@@ -7,6 +7,7 @@ import { keptRefused } from './lift-gate.mjs';
 import { atHome } from './talk-home.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
+import { asRuling } from './ruling-model.mjs';
 import path from 'node:path';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { orderOf, orderText } from './ruled-order.mjs';
@@ -234,9 +235,11 @@ const SEEN = 'You ruled that the build did not stand. Having seen the '
  * an unanswered ask. `note`: what the comparison of that build says. */
 export async function stillNo(ctx, kind, note) {
   const t = owedTalk(readOrder(ctx.file), kind);
-  const said = await seatsOf(ctx).say(t.ruler, `${SEEN}\n--- your ruling `
-    + `---\n${owedRuling(readOrder(ctx.file), kind)}\n--- the changed `
-    + `build ---\n${JSON.stringify(builtOf(ctx, note))}`);
+  // the manager's own yes or no is a ruling too (5dp, 5dh)
+  const said = await asRuling(() => seatsOf(ctx).say(t.ruler, `${SEEN}\n--- `
+    + `your ruling ---\n${owedRuling(readOrder(ctx.file), kind)}\n--- the `
+    + 'changed build is the work above'),
+  builtOf(ctx, JSON.stringify(note)));
   if (!String(said ?? '').trim()) return ''; // silence buys nothing
   const got = readSaid(said);
   if (got.kind === 'unreadable') {

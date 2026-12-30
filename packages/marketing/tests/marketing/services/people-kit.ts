@@ -2,6 +2,7 @@
 // contract's fixtures stored for the demo client, stored actions and
 // releases built straight through the Store with the contract's
 // shapes (M2a stores the real ones), and the three services.
+import { fileAll } from "./inputs-kit";
 import { readFileSync } from "node:fs";
 import {
   MARKETING_ARTIFACTS, MARKETING_LIFECYCLE, marketingPayloadHash,
@@ -35,8 +36,8 @@ function expand(v: unknown): unknown {
   return v;
 }
 
-/** The plan screen's documents, each as a signed-off, unreleased,
- * unapproved document of the client. */
+/** The documents the client is only shown, each as a signed-off,
+ * unreleased, unapproved document of the client. */
 export const PLAN_DOCS = ["budget-allocation", "creative-direction",
   "content-calendar", "community-rules",
   "paid-media-plan"] as const;
@@ -73,14 +74,15 @@ export function document(name: string, client: string, more = {}) {
       ? { key: "campaign-1" } : {}) };
 }
 
-/** Stores the plan screen's documents, signed off. */
+/** Stores the shown documents, signed off. */
 export async function storePlanDocs(r: Rig, only: readonly string[] =
   PLAN_DOCS) {
-  for (const n of only) {
-    const w = await r.host.ports.store.create(r.client, "document",
-      document(n, r.client));
-    if (!w.ok) throw new Error(`${n}: ${w.message}`);
-  }
+  const { store } = r.host.ports;
+  await fileAll(store, r.client, only.map((n) => document(n, r.client)),
+    async (d) => {
+      const w = await store.create(r.client, "document", d);
+      if (!w.ok) throw new Error(`${d.envelope.artifact}: ${w.message}`);
+    });
 }
 
 /** A post the agent finished after the calendar's release. */

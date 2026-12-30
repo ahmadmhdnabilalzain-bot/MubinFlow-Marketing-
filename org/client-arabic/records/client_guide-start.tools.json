@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:guide-start",
  "textHash": [
-  "342476a0d924961e4c0f8cc28523e80e68df5fbdd3b6bf363e73",
-  "5589ebc61ccd"
+  "5b0563cde0725cbf526c4483199502143b74c7e8e1ed3a6b4df1",
+  "2a60264a5104"
  ],
  "lines": [
   {
@@ -166,27 +166,6 @@
    ]
   },
   {
-   "id": "client.guide-start.help",
-   "ar": [
-    "هل تعثرت؟ أخبرنا بالخطوة التي وصلت إليها وسنساعدك ",
-    "على إتمام الربط."
-   ],
-   "en": [
-    "Stuck? Tell us which step you reached and we will ",
-    "help you connect it."
-   ]
-  },
-  {
-   "id": "client.guide-start.back",
-   "ar": "العودة إلى البداية",
-   "en": "Back to start"
-  },
-  {
-   "id": "client.guide-start.next",
-   "ar": "التالي:",
-   "en": "Next:"
-  },
-  {
    "id": "client.guide-start.steps_h",
    "ar": "الخطوات",
    "en": "Steps"
@@ -206,16 +185,6 @@
     "Sources: the provider's own help pages, read on ",
     "{date}"
    ]
-  },
-  {
-   "id": "client.guide-start.other",
-   "ar": "النسخة الإنجليزية",
-   "en": "Arabic version"
-  },
-  {
-   "id": "client.guide-start.lang",
-   "ar": "العربية",
-   "en": "English"
   },
   {
    "id": "client.guide-start.pending",
@@ -453,5 +422,28 @@
    "message": "unknown to the lexicon of Modern Standard Arabic",
    "clearedBecause": "correct plural of نطاق; not in the dictionary"
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "342476a0d924961e4c0f8cc28523e80e68df5fbdd3b6bf363e73",
+   "5589ebc61ccd"
+  ],
+  "rows": [
+   {
+    "mark": "70680633a8ae0dd1"
+   },
+   {
+    "mark": "cbb18d0b559b88d6"
+   },
+   {
+    "mark": "94d3439ec424fc93"
+   },
+   {
+    "mark": "6f2ed741a63f3d8b"
+   },
+   {
+    "mark": "785629a0abef51fd"
+   }
+  ]
+ }
 }

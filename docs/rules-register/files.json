@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 15,
+   "rules": 17,
    "kinds": "all",
    "words": [
-    "branch goes to main. The owner is \"they\". Never ask again ",
-    "what stands here ⏎ December). They attach it to the first ",
-    "message. Never any part of it in"
+    "goes to main next. The owner is \"they\". Never ask again ",
+    "what stands here or ⏎ December). They attach it to the ",
+    "first message. Never any part of it in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14299,6 +14299,36 @@
    ]
   },
   {
+   "id": "org/client-arabic/groups/guide-any.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Keep your host password to yourself. We never ask you for ",
+    "it.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/guide-back.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"If your email uses your domain name, do not remove or ",
+    "change the \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/groups/guide-check.json",
    "rules": 1,
    "kinds": "all",
@@ -14388,6 +14418,21 @@
    ]
   },
   {
+   "id": "org/client-arabic/groups/guide-more.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"You do not have a website yet, so there is nothing to ",
+    "replace.\" ⏎ \"Never send us a password.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/groups/guide-start.json",
    "rules": 3,
    "kinds": "all",
@@ -14420,40 +14465,11 @@
    ]
   },
   {
-   "id": "org/client-arabic/groups/intake-paid-search.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"which should we never advertise?\" ⏎ \"performance max, ",
-    "video? Say I don't know to let us advise.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/groups/intake-paid.json",
    "rules": 1,
    "kinds": "all",
    "words": [
     "\"What result must paid media deliver: leads, sales, \","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/groups/intake-search-keywords.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"brands we must never target.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14534,7 +14550,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 69,
+   "rules": 64,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -15089,36 +15105,6 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_intake-paid-search.json",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "\"page that is ready, or must we write and build them?\" ⏎ ",
-    "\"first, and which should we never advertise?\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_intake-paid-search.tools.json",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "\"page that is ready, or must we write and build them?\" ⏎ ",
-    "\"first, and which should we never advertise?\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/records/client_intake-paid.json",
    "rules": 1,
    "kinds": "all",
@@ -15138,38 +15124,6 @@
    "kinds": "all",
    "words": [
     "\"What result must paid media deliver: leads, sales, \","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_intake-search-keywords.json",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "\"or brands we must never target.\" ⏎ \"the rewrite changed a ",
-    "word that must not differ: A \","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "org/client-arabic/records/client_intake-search-keywords.",
-    "tools.json"
-   ],
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"or brands we must never target.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15555,22 +15509,6 @@
    ]
   },
   {
-   "id": "org/intake/paid-search.json",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "\"must be in hand before payment. `with`: files whose lines ",
-    "it\", ⏎ \"Is anything not ready yet that we must not talk ",
-    "about?\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/intake/paid-social.json",
    "rules": 4,
    "kinds": "all",
@@ -15594,22 +15532,6 @@
     "\"must be in hand before payment. `with`: files whose lines ",
     "it\", ⏎ \"What result must paid media deliver: leads, ",
     "sales,\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/intake/search-keywords.json",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "\"must be in hand before payment. `with`: files whose lines ",
-    "it\", ⏎ \"Is anything not ready yet that we must not talk ",
-    "about?\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16692,8 +16614,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16708,8 +16630,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16724,8 +16646,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16845,8 +16767,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16861,8 +16783,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16877,8 +16799,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16893,8 +16815,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16909,8 +16831,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16925,8 +16847,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16941,8 +16863,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16957,8 +16879,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16987,8 +16909,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17003,8 +16925,8 @@
    "kinds": "website",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17019,8 +16941,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17035,8 +16957,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17051,8 +16973,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17067,8 +16989,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17083,8 +17005,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17099,8 +17021,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17115,8 +17037,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17131,8 +17053,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17147,8 +17069,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17163,8 +17085,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17179,8 +17101,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17195,8 +17117,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17211,8 +17133,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17227,8 +17149,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17243,8 +17165,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17259,8 +17181,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17275,8 +17197,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17291,8 +17213,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17307,8 +17229,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17323,8 +17245,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17339,8 +17261,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17355,8 +17277,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17371,8 +17293,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17387,8 +17309,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17403,8 +17325,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17419,8 +17341,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17435,8 +17357,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17451,8 +17373,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17467,8 +17389,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17483,8 +17405,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17499,8 +17421,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17515,8 +17437,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17531,8 +17453,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17547,8 +17469,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17563,8 +17485,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17579,8 +17501,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17595,8 +17517,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17611,8 +17533,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17627,8 +17549,8 @@
    "kinds": "seo-geo",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17658,8 +17580,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17674,8 +17596,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17690,8 +17612,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17706,8 +17628,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17722,8 +17644,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17738,8 +17660,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17754,8 +17676,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17770,8 +17692,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17786,8 +17708,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17802,8 +17724,8 @@
    "kinds": "website",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17818,8 +17740,8 @@
    "kinds": "website",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17834,8 +17756,8 @@
    "kinds": "website",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17864,8 +17786,8 @@
    "kinds": "website",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17880,8 +17802,8 @@
    "kinds": "website",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17896,8 +17818,8 @@
    "kinds": "website",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17912,8 +17834,8 @@
    "kinds": "website",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17928,8 +17850,8 @@
    "kinds": "website",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17944,8 +17866,8 @@
    "kinds": "website",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17960,8 +17882,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17976,8 +17898,8 @@
    "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "⏎ \"description\": \"what it must become, so it can be seen ",
+    "or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -20397,92 +20319,6 @@
    ]
   },
   {
-   "id": "packages/connect-pinterest/src/call.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// may go, but a write is never sent blindly again. ⏎ /** ",
-    "One call. Never repeated here: a write is sent once. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-pinterest/src/ctx.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** Looks at a video's processing: at most `max`, ",
-    "`everyMs` apart;"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/connect-pinterest/tests/review-processes.test.ts"
-   ]
-  },
-  {
-   "id": "packages/connect-pinterest/src/ledger.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* taken over with its steps kept. A durable ledger must ",
-    "make it"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/connect-pinterest/tests/review-once.test.ts"
-   ]
-  },
-  {
-   "id": "packages/connect-pinterest/src/link.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// scopes, so none is checked: Pinterest refuses a call a ",
-    "scope does"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-pinterest/src/media.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** The bucket address is Pinterest's answer: it is used ",
-    "only if it is"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-pinterest/src/session.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** Forgets a sealed credential; a failure is said, never ",
-    "ignored. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/connect-shopify/src/cart.ts",
    "rules": 1,
    "kinds": "all",
@@ -22344,7 +22180,7 @@
   },
   {
    "id": "packages/contract/src/marketing-consult.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// never replaces a review, a sign-off, a release or a ",
@@ -22907,6 +22743,22 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-points.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* `text` alone: it is read, never rewritten and never ",
+    "written anew. */ ⏎ /** Only on a point stored before the ",
+    "parts: read, never written. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-policy.ts",
    "rules": 6,
    "kinds": "all",
@@ -23014,8 +22866,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// provider's balance must hold. ⏎ /** What each ",
-    "provider's balance must hold: advice, never an order to"
+    "// Charges and invoices, top-ups, and what each provider's ",
+    "balance must ⏎ /** What each provider's balance must hold: ",
+    "advice, never an order to"
    ],
    "check": "code",
    "evidence": [
@@ -23512,6 +23365,21 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/round2-dubai-day.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-public.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A contact the client filed as private never goes out ",
+    "(LEDGER 5dq). The"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -26387,7 +26255,7 @@
   },
   {
    "id": "packages/engine/src/marketing/silence.ts",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// never approved by silence: the agency's recommendation, ",
@@ -26641,7 +26509,7 @@
   },
   {
    "id": "packages/engine/src/marketing/talks.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// refuse. Silence, time or a finished task is never a ",
@@ -27687,7 +27555,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-missing-doors.test.ts"
+    "packages/host-prod/tests/ads-missing-doors.test.ts",
+    "packages/host-prod/tests/public-known.test.ts"
    ]
   },
   {
@@ -27811,7 +27680,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-files-kit.ts",
-    "packages/host-prod/tests/client-profile.test.ts"
+    "packages/host-prod/tests/answers-doors.test.ts"
    ]
   },
   {
@@ -27903,13 +27772,14 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "* done: we never host or launch a client's site. */ ⏎ // ",
-    "the folder must still be the one approved (4qh)"
+    "* done: we never host or launch a client's site. A file a ",
+    "step holds is ⏎ // the folder must still be the one ",
+    "approved (4qh)"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/delivery-named-host.test.ts",
-    "packages/host-prod/tests/review-today-locks.test.ts"
+    "packages/host-prod/tests/delivery-busy.test.ts",
+    "packages/host-prod/tests/delivery-named-host.test.ts"
    ]
   },
   {
@@ -28212,17 +28082,15 @@
   },
   {
    "id": "packages/host-prod/src/order-file-lock.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** Runs `fn` only if the file is free now; null when it ",
-    "is not. */"
+    "is not. */ ⏎ * the next pass, never waited for. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/delivery-busy.test.ts"
    ]
   },
   {
@@ -28328,6 +28196,21 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/public-door.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// ad, a post, a logo sheet, a file. It refuses aloud a ",
+    "phone or e-mail"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/queue-runner.ts",
    "rules": 1,
    "kinds": "all",
@@ -28363,11 +28246,9 @@
     "// wins, however many hosts share the database, and a slot ",
     "taken is never"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/runner-lanes.test.ts"
    ]
   },
   {
@@ -28453,7 +28334,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/review-runner-pace.test.ts",
-    "packages/host-prod/tests/seat-roads-list.ts"
+    "packages/host-prod/tests/runner-lanes.test.ts"
    ]
   },
   {
@@ -28570,7 +28451,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-missing-doors.test.ts",
-    "packages/host-prod/tests/film-check.test.ts"
+    "packages/host-prod/tests/delivery-busy.test.ts"
    ]
   },
   {
@@ -30356,11 +30237,12 @@
     "what the message ⏎ /** Why a person must look at this ",
     "message, if they must. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/consent-row-",
+     "closes.test.ts"
+    ]
    ]
   },
   {
@@ -31023,6 +30905,24 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/hand-up.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// a failed read is said, never passed off as \"nobody said ",
+    "anything\" ⏎ /** The task's words. What to do stands first ",
+    "and is never cut. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/hand-up-unre",
+     "ad.test.ts"
+    ],
+    "packages/marketing/tests/marketing/services/hand-up.test.ts"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/input.ts",
    "rules": 3,
    "kinds": "all",
@@ -31051,6 +30951,22 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-canon.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// 5dq, 5dv): the agent records the client's meaning, and ",
+    "code never"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-line-",
+     "skips.test.ts"
+    ]
    ]
   },
   {
@@ -31240,11 +31156,12 @@
     "back into it. ⏎ * is made and filed. Never throws the chat ",
     "over. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-line-",
+     "skips.test.ts"
+    ]
    ]
   },
   {
@@ -31292,8 +31209,8 @@
      "-line.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-no-of",
-     "fers.test.ts"
+     "packages/marketing/tests/marketing/services/intake-line-",
+     "skips.test.ts"
     ]
    ]
   },
@@ -31517,7 +31434,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-lines.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// as in hand, never with a bare yes or no where a fact is ",
@@ -31926,6 +31843,10 @@
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-line-",
+     "walk.test.ts"
+    ],
     [
      "packages/marketing/tests/marketing/services/list-example",
      "s-door.test.ts"
@@ -32405,11 +32326,12 @@
    "words": [
     "// unread is never \"nothing was sent back\": the post waits"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/action-roads",
+     ".test.ts"
+    ]
    ]
   },
   {
@@ -33159,7 +33081,7 @@
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
     [
-     "packages/marketing/tests/marketing/services/round2-spend",
+     "packages/marketing/tests/marketing/services/action-roads",
      ".test.ts"
     ]
    ]
@@ -33257,15 +33179,35 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/talk-seen.ts",
-   "rules": 1,
+   "id": "packages/marketing/src/marketing/services/talk-ruler-view.ts",
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// none, this refuses aloud: nothing stands in for the ",
-    "client."
+    "// never wrote is said to have written nothing; a part ",
+    "that should be ⏎ * what a ruler reads is never cut. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/talk-seen.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// Where the store holds none, or cannot be read, this ",
+    "refuses aloud, with ⏎ * nothing is said to have, so no ",
+    "talk waits on words that never come. */"
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/talk-seen-st",
+     "ates.test.ts"
+    ],
     "packages/marketing/tests/marketing/services/talk-seen.test.ts"
    ]
   },
@@ -33367,11 +33309,9 @@
     "// a confirmation. The old \"answered\" was never confirmed ",
     "by its asker, so"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/hand-up.test.ts"
    ]
   },
   {
@@ -33889,7 +33829,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost-misc.ts",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "* reason; a cancelled task is never reopened. */ ⏎ /** The ",
@@ -34601,6 +34541,21 @@
     "// Delivery of a finished site (LEDGER 4qt): we never ",
     "host, so every ⏎ * licence lines are read from the asset ",
     "records, never given. A zip"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/zip-guide-pdf.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// text itself) and the registry's own font files, never ",
+    "system fonts."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -39716,7 +39671,7 @@
   },
   {
    "id": "packages/site-deploy/src/scheduler-orders.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// before and after payment, never more than one in 24 ",
@@ -44733,7 +44688,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-core.ts",
-   "rules": 9,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "/** Spreading the month: the days a plan covers at most. ",
@@ -46622,12 +46577,12 @@
   },
   {
    "id": "packages/worker-service/src/types.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "* or null. A client never read is never walked, so it is ",
-    "alerted. */ ⏎ /** The operations mail: a record of a stop, ",
-    "never a question that"
+    "* up at a later tick, and never waits for it. */ ⏎ * or ",
+    "null. A client never read is never walked, so it is ",
+    "alerted. */"
    ],
    "check": "code",
    "evidence": [
@@ -63289,12 +63244,11 @@
   },
   {
    "id": "skills/document-shapes/access-checklist.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63305,12 +63259,11 @@
   },
   {
    "id": "skills/document-shapes/agency-recommendation.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63321,12 +63274,11 @@
   },
   {
    "id": "skills/document-shapes/arabic-brand-sheet.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63337,11 +63289,11 @@
   },
   {
    "id": "skills/document-shapes/assessment-arabic.json",
-   "rules": 6,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
+    "\"what it must become, so it can be seen or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63352,11 +63304,11 @@
   },
   {
    "id": "skills/document-shapes/assessment-copy.json",
-   "rules": 6,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
+    "\"what it must become, so it can be seen or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63367,11 +63319,11 @@
   },
   {
    "id": "skills/document-shapes/assessment-design.json",
-   "rules": 6,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
+    "\"what it must become, so it can be seen or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63382,11 +63334,11 @@
   },
   {
    "id": "skills/document-shapes/assessment-paid.json",
-   "rules": 6,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
+    "\"what it must become, so it can be seen or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63397,11 +63349,11 @@
   },
   {
    "id": "skills/document-shapes/assessment-search.json",
-   "rules": 6,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
+    "\"what it must become, so it can be seen or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63412,11 +63364,11 @@
   },
   {
    "id": "skills/document-shapes/assessment-social.json",
-   "rules": 6,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
+    "\"what it must become, so it can be seen or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63427,11 +63379,11 @@
   },
   {
    "id": "skills/document-shapes/assessment-website.json",
-   "rules": 6,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
+    "\"what it must become, so it can be seen or checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63442,12 +63394,11 @@
   },
   {
    "id": "skills/document-shapes/brand-guidelines.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63458,12 +63409,11 @@
   },
   {
    "id": "skills/document-shapes/budget-allocation.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63474,12 +63424,11 @@
   },
   {
    "id": "skills/document-shapes/business-kit.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63490,12 +63439,11 @@
   },
   {
    "id": "skills/document-shapes/campaign-build.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63506,12 +63454,11 @@
   },
   {
    "id": "skills/document-shapes/card-preview.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63522,12 +63469,11 @@
   },
   {
    "id": "skills/document-shapes/client-brief.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63538,12 +63484,11 @@
   },
   {
    "id": "skills/document-shapes/client-report.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63554,12 +63499,11 @@
   },
   {
    "id": "skills/document-shapes/client-update.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63570,7 +63514,7 @@
   },
   {
    "id": "skills/document-shapes/community-rules.json",
-   "rules": 7,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "\"never\": { ⏎ \"never\","
@@ -63584,12 +63528,11 @@
   },
   {
    "id": "skills/document-shapes/competitor-watch.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63600,12 +63543,11 @@
   },
   {
    "id": "skills/document-shapes/composite-pass.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63616,12 +63558,11 @@
   },
   {
    "id": "skills/document-shapes/concept-cards.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63632,12 +63573,11 @@
   },
   {
    "id": "skills/document-shapes/concept-preview.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63648,12 +63588,11 @@
   },
   {
    "id": "skills/document-shapes/content-calendar.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63664,12 +63603,11 @@
   },
   {
    "id": "skills/document-shapes/content-pillars.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63680,12 +63618,11 @@
   },
   {
    "id": "skills/document-shapes/copy-deliverable.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63696,12 +63633,11 @@
   },
   {
    "id": "skills/document-shapes/council-record.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63712,12 +63648,11 @@
   },
   {
    "id": "skills/document-shapes/creative-brief.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63728,12 +63663,11 @@
   },
   {
    "id": "skills/document-shapes/creative-direction.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63744,12 +63678,11 @@
   },
   {
    "id": "skills/document-shapes/cro-audit.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63760,12 +63693,11 @@
   },
   {
    "id": "skills/document-shapes/design-deliverable.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63776,12 +63708,11 @@
   },
   {
    "id": "skills/document-shapes/disclosure-record.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63792,12 +63723,11 @@
   },
   {
    "id": "skills/document-shapes/engagement-log.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63808,12 +63738,11 @@
   },
   {
    "id": "skills/document-shapes/escalation.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63824,12 +63753,11 @@
   },
   {
    "id": "skills/document-shapes/generation-plan.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63840,12 +63768,11 @@
   },
   {
    "id": "skills/document-shapes/grade-pass.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63856,12 +63783,11 @@
   },
   {
    "id": "skills/document-shapes/keyword-map.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63872,12 +63798,11 @@
   },
   {
    "id": "skills/document-shapes/learning-log.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63888,12 +63813,11 @@
   },
   {
    "id": "skills/document-shapes/logo-brief.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63904,12 +63828,11 @@
   },
   {
    "id": "skills/document-shapes/logo-routes.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63920,12 +63843,11 @@
   },
   {
    "id": "skills/document-shapes/marketing-strategy.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63936,12 +63858,11 @@
   },
   {
    "id": "skills/document-shapes/measurement-plan.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63952,12 +63873,11 @@
   },
   {
    "id": "skills/document-shapes/meeting-notes.json",
-   "rules": 11,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63968,12 +63888,11 @@
   },
   {
    "id": "skills/document-shapes/onboarding-pack.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63984,12 +63903,11 @@
   },
   {
    "id": "skills/document-shapes/optimisation-plan.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64000,12 +63918,11 @@
   },
   {
    "id": "skills/document-shapes/paid-media-plan.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64016,12 +63933,11 @@
   },
   {
    "id": "skills/document-shapes/paid-report.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64032,12 +63948,11 @@
   },
   {
    "id": "skills/document-shapes/performance-dashboard.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64048,12 +63963,11 @@
   },
   {
    "id": "skills/document-shapes/performance-report.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64064,12 +63978,11 @@
   },
   {
    "id": "skills/document-shapes/production-plan.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64080,12 +63993,11 @@
   },
   {
    "id": "skills/document-shapes/project-plan.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64096,12 +64008,11 @@
   },
   {
    "id": "skills/document-shapes/publishing-log.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64112,12 +64023,11 @@
   },
   {
    "id": "skills/document-shapes/qa-report.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64128,12 +64038,11 @@
   },
   {
    "id": "skills/document-shapes/ranking-report.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64144,12 +64053,11 @@
   },
   {
    "id": "skills/document-shapes/request-routing.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64160,12 +64068,11 @@
   },
   {
    "id": "skills/document-shapes/research-dossier.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64176,12 +64083,11 @@
   },
   {
    "id": "skills/document-shapes/review-decision.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64192,12 +64098,11 @@
   },
   {
    "id": "skills/document-shapes/roadmap-90d.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64208,12 +64113,11 @@
   },
   {
    "id": "skills/document-shapes/rough-cut.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64224,12 +64128,11 @@
   },
   {
    "id": "skills/document-shapes/seo-audit.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "seo-geo",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64240,11 +64143,12 @@
   },
   {
    "id": "skills/document-shapes/seo-change-set.json",
-   "rules": 6,
+   "rules": 2,
    "kinds": "seo-geo",
    "words": [
     "{\"heading\": \"Do not touch\", \"key\": \"doNotTouch\"}, ⏎ ",
-    "\"description\": \"in full: what, where, what it must become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64255,12 +64159,11 @@
   },
   {
    "id": "skills/document-shapes/social-report.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64271,12 +64174,11 @@
   },
   {
    "id": "skills/document-shapes/sop.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64287,12 +64189,11 @@
   },
   {
    "id": "skills/document-shapes/sound-pass.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64303,12 +64204,11 @@
   },
   {
    "id": "skills/document-shapes/status-report.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64319,12 +64219,11 @@
   },
   {
    "id": "skills/document-shapes/task-log.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64335,12 +64234,11 @@
   },
   {
    "id": "skills/document-shapes/trend-watch.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64351,12 +64249,11 @@
   },
   {
    "id": "skills/document-shapes/usage-report.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64367,12 +64264,11 @@
   },
   {
    "id": "skills/document-shapes/video-brief.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64383,12 +64279,11 @@
   },
   {
    "id": "skills/document-shapes/video-deliverable.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64399,12 +64294,12 @@
   },
   {
    "id": "skills/document-shapes/website-brief.json",
-   "rules": 6,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\" ⏎ \"priority\": {\"type\": \"string\", \"enum\": [\"must\", ",
+    "\"should\", \"later\"]},"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64415,12 +64310,11 @@
   },
   {
    "id": "skills/document-shapes/website-build.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64431,12 +64325,11 @@
   },
   {
    "id": "skills/document-shapes/website-concept-pictures.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64447,7 +64340,7 @@
   },
   {
    "id": "skills/document-shapes/website-concept.json",
-   "rules": 7,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "\"never\": { ⏎ \"required\": [\"tone\", \"arabicNote\", \"never\"],"
@@ -64461,12 +64354,11 @@
   },
   {
    "id": "skills/document-shapes/website-copy.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64477,12 +64369,11 @@
   },
   {
    "id": "skills/document-shapes/website-design.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64493,12 +64384,11 @@
   },
   {
    "id": "skills/document-shapes/website-launch.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64509,12 +64399,11 @@
   },
   {
    "id": "skills/document-shapes/website-motion-choice.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64525,12 +64414,11 @@
   },
   {
    "id": "skills/document-shapes/website-motion.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64541,12 +64429,11 @@
   },
   {
    "id": "skills/document-shapes/website-visuals.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64557,12 +64444,11 @@
   },
   {
    "id": "skills/document-shapes/win-plan.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64573,12 +64459,11 @@
   },
   {
    "id": "skills/document-shapes/work-request.json",
-   "rules": 5,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"in full: what, where, what it must ",
-    "become\""
+    "\"description\": \"what it must become, so it can be seen or ",
+    "checked\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86464,7 +86349,7 @@
    "words": [
     "2. Never exceed the approved monthly budget or daily cap. ",
     "A daily ⏎ than once in 7 days, never above the plan total ",
-    "[judgment]. Inside"
+    "[judgment]. The"
    ],
    "check": "review",
    "reasonKey": "guidance",

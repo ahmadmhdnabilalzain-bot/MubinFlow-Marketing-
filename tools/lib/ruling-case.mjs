@@ -4,7 +4,7 @@
 // in words with the reason; nothing is cut.
 import fs from 'node:fs';
 import path from 'node:path';
-import { briefOf } from './model-door.mjs';
+import { briefOf, DoorRefusal } from './model-door.mjs';
 import { contextParts } from './order-context.mjs';
 import { deciding, modelNow, questionDecided, workDecided }
   from './ruling-model.mjs';
@@ -13,6 +13,9 @@ import { jobDir, usageContext } from './usage.mjs';
 
 const briefSaid = (job, dir) => {
   try { return briefOf(job, dir).text; } catch (e) {
+    // only a brief that is not there is said; one that cannot be read
+    // stops the ruling, to be asked again
+    if (!(e instanceof DoorRefusal)) throw e;
     return `No signed client brief goes with this ruling: ${e.message}.`;
   }
 };
@@ -39,6 +42,12 @@ export function rulingCase(at = usageContext()) {
     '--- the client\'s own words ---',
     dir ? wordsSaid(dir) : `No client words: ${none}.`].join('\n\n');
 }
+
+/** A seat with a door of its own whose every ask is a manager's ruling:
+ * the brief and the words of `at` go ahead of it. */
+export const casedSeat = (seat, at) => ({ ...seat,
+  ask: (q) => seat.ask([rulingCase(at),
+    '--- the question now put to you ---', q].join('\n\n')) });
 
 /** `task` with what a ruling is shown, inside a manager's decision: for
  * the model door, and for a seat that has a door of its own. */

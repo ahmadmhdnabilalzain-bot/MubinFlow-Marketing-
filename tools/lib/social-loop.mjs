@@ -41,7 +41,7 @@ const rules = (langs) => 'You write social posts for a business '
   + `${langs.map((l) => `"${l}"`).join(',')}}}. `
   + '`hashtags`: one for the '
   + 'UAE, one or two for the sector, one for the brand, within the '
-  + 'platform limit (Instagram 5, Pinterest 10, Threads 1, LinkedIn '
+  + 'platform limit (Instagram 5, Threads 1, LinkedIn '
   + 'and X 3), never a banned or unrelated tag. A reel or a story '
   + '(kind "reel" or "story") is a video and carries `motion`: '
   + '{"family","component","props"}, one component of the studio '

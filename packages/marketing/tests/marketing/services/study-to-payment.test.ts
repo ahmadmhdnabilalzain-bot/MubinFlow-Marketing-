@@ -1,3 +1,4 @@
+import { YES_AT } from "./yes-kit";
 import { describe, expect, it } from "vitest";
 import {
   marketingOrchestrator, marketingPeriodPayment, marketingSpendGate,
@@ -7,6 +8,7 @@ import { fx } from "../kit";
 import {
   CLIENT, PERIOD, approveAsClient, m2aRig, type M2aRig,
 } from "./m2a-kit";
+import { createCited } from "./inputs-kit";
 
 const NEXT = "2027-01-01-31d";
 
@@ -40,7 +42,7 @@ async function pay(r: M2aRig) {
     client: CLIENT, tier: "standard", period: { start: "2026-12-01",
       end: "2026-12-31", days: 31 }, lines: [{ kind: "service",
       description: "Period", quantity: 1, unitFils: 100, netFils: 100 }],
-    netFils: 100, grossFils: 100, state: "paid",
+    netFils: 100, grossFils: 100, state: "paid", briefYes: YES_AT,
     notices: [], createdAt: "2026-12-06T08:00:00.000Z" } as never);
   if (!w.ok) throw new Error(w.message);
 }

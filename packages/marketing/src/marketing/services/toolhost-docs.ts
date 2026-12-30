@@ -95,7 +95,7 @@ export async function marketingToolDecide(env: MarketingToolEnv,
   if (unsaid) return marketingToolNo("not-ready", unsaid);
   const move = i.decision === "return"
     ? { kind: "return" as const, by, date: now.date,
-      items: i.openItems.map((o) => o.item),
+      items: i.openItems.flatMap((o) => o.change ?? []),
       ...(i.closes === undefined ? {} : { closes: i.closes }) }
     : i.kind === "sign-off"
       ? { kind: "sign-off" as const, by, date: now.date,

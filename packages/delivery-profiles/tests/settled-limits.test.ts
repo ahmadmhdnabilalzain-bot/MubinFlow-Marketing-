@@ -7,9 +7,6 @@ describe("the settled copy limits", () => {
     expect([getCopyLimit("instagram.caption")?.hashtagsMax,
       getCopyLimit("tiktok.caption")?.hashtagsMax]).toEqual([5, 5]);
   });
-  it("puts a pin title's point in the first 25 characters", () => {
-    expect(getCopyLimit("pinterest.title")?.recommendedMax).toBe(25);
-  });
 });
 
 describe("X video and Reels ad text, as settled", () => {

@@ -134,6 +134,25 @@ export function standing(kind: string, client: string, over = {}) {
     limits: { perActionCap: "100.00", budgetCap: "1000.00" }, ...over };
 }
 
+/** A client at level 2 with a released content calendar, its limits and,
+ * unless `used` is false, an empty usage row. */
+export async function calendarRelease(h: WorkerHost, limits: object,
+  used = true) {
+  await levelTwo(h);
+  await h.s.create(h.client, "standing-release",
+    standing("released-content-calendar", h.client, { limits }));
+  if (used) {
+    await h.s.create(h.client, "standing-usage", { record: "rec-1",
+      client: h.client, period: "2026-12-01-31d", amountSpent: "0.00",
+      actionsPerDay: [] });
+  }
+}
+
+/** A post that goes out under the calendar release, with no person. */
+export const calendarPost = (h: WorkerHost, n: number) => postAction(h, n, {
+  classId: "publish-post-made-after-calendar-release",
+  allowedBy: { by: "standing", record: "rec-1" } });
+
 /** Puts the client at level 2: review off, plan approved. */
 export async function levelTwo(h: WorkerHost) {
   const g = await h.s.get(h.client, "switch", h.client) as any;

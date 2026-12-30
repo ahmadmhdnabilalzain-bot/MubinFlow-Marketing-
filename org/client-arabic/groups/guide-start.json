@@ -50,17 +50,9 @@
       "from the provider you choose, and these pages guide you step by ",
       "step."
     ],
-    "help": [
-      "Stuck? Tell us which step you reached and we will help you ",
-      "connect it."
-    ],
-    "back": "Back to start",
-    "next": "Next:",
     "steps_h": "Steps",
     "notes_h": "Good to know",
     "sources_h": "Sources: the provider's own help pages, read on {date}",
-    "other": "Arabic version",
-    "lang": "English",
     "pending": [
       "The Arabic text of this page is still being checked, so the ",
       "English is shown here."
@@ -119,17 +111,9 @@
       "المواقع. تشتري أنت اسم نطاقك واستضافتك من الجهة التي تختارها، ",
       "وترشدك هذه الصفحات خطوة بعد خطوة."
     ],
-    "help": [
-      "هل تعثرت؟ أخبرنا بالخطوة التي وصلت إليها وسنساعدك على إتمام ",
-      "الربط."
-    ],
-    "back": "العودة إلى البداية",
-    "next": "التالي:",
     "steps_h": "الخطوات",
     "notes_h": "معلومات مفيدة",
     "sources_h": "المصادر: صفحات المساعدة الخاصة بالجهة، قُرئت بتاريخ {date}",
-    "other": "النسخة الإنجليزية",
-    "lang": "العربية",
     "pending": [
       "لا يزال النص العربي لهذه الصفحة قيد المراجعة، لذلك يظهر هنا النص ",
       "الإنجليزي."

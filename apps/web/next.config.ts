@@ -15,7 +15,7 @@ const config: NextConfig = {
   // Native addons cannot be bundled; Node loads them as they are.
   serverExternalPackages: [
     "@napi-rs/canvas", "paper", "harfbuzzjs", "fontkit", "opentype.js",
-    "playwright-core", "esbuild",
+    "playwright-core", "esbuild", "takumi-pdf", "@takumi-rs/core",
   ],
   // Uploads: a permit and samples, a client's papers and pictures. The
   // proxy keeps as much, and it holds every other request to a small

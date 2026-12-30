@@ -33,7 +33,7 @@ const filmClass = (kind: string) =>
     ? { rateClass: "film" as const } : {};
 
 type Body = Record<string, any>;
-type Doc = { period?: string; key?: string; jobNumber?: string; body: Body;
+type Doc = { period?: string; key?: string; body: Body; jobNumber?: string;
   envelope: { artifact: string; version: number; status: string } };
 export type ApprovedPost = { piece: string; post: string;
   state: "stored" | "updated" } | { piece: string; state: "left";
@@ -125,11 +125,13 @@ const hashOf = (post: Body) =>
   marketingPayloadHash("post", bodyOf(post) as never);
 const arabic = (words: string) => /[\u0600-\u06FF]/.test(words);
 
-async function hold(c: Ctx, post: Body, slot: Slot, id: string) {
+async function hold(c: Ctx, post: Body, slot: Slot, id: string,
+  job: string | undefined) {
   const person = MARKETING_ACTION_CLASSES.find((x) => x.id === CLASS)
     ?.person ?? "client";
   const w = await c.s.create(c.client, "action", { id, client: c.client,
     classId: CLASS, agent: "social-media-manager",
+    ...(job ? { jobNumber: job } : {}),
     platform: post.platform,
     item: { type: "calendar-slot", id: marketingSlotKey(slot.slot.id) },
     carriesArabic: arabic(post.words),
@@ -161,7 +163,7 @@ const fresh = async (c: Ctx, d: Doc, m: Made, id: string) => {
     state: "ready", platformFields: {} };
   const w = await c.s.create(c.client, "post", post as never);
   if (!w.ok) throw new Error(`post ${d.key}: ${w.message}`);
-  await hold(c, post, m.slot, idOf("action", c.client, id));
+  await hold(c, post, m.slot, idOf("action", c.client, id), d.jobNumber);
   return { piece: d.key!, post: id, state: "stored" as const };
 };
 
@@ -185,7 +187,7 @@ Promise<ApprovedPost | null> {
     const post = { ...next, state: "ready" };
     if (!same || had.state !== "ready") await swap(c, "post", post);
     await hold(c, post, m.slot, idOf("action", c.client, had.id,
-      ...(mine.length ? [hashOf(post)] : [])));
+      ...(mine.length ? [hashOf(post)] : [])), d.jobNumber);
     return { piece: d.key!, post: had.id, state: "stored" };
   }
   if (same && live.payload.hash === hashOf(had)) return null;

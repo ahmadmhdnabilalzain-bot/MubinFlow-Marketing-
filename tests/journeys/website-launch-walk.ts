@@ -259,8 +259,8 @@ const walk = (lang: Lang) => async () => {
   say(`hand-over: zip delivered for ${given.delivered.join(",")}; zip `
     + `holds ${given.entries.length} files: ${given.entries.join(", ")}`);
   expect(given.delivered).toEqual([job]);
-  expect(given.entries).toContain("guide/index.html");
-  expect(given.entries).toContain("guide/ar/index.html");
+  expect(given.entries).toContain("guide/website-guide-en.pdf");
+  expect(given.entries).toContain("guide/website-guide-ar.pdf");
   expect(given.entries).toContain("index.html");
   t.line("delivery", sent!.text!);
   say(`client sees (${lang}): "${sent!.text![lang].slice(0, 100)}"`);

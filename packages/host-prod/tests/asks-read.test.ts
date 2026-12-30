@@ -16,7 +16,6 @@ const NOT_ASKS: Record<string, string> = {
   "adjust-chat": "the chat's own turns; its ask is job-adjustment",
   "job-request-routing": "the app's note of where a request went",
   // read and written by the packages' own services, never by the tools
-  "plan-approval": "the plan's own services",
   "client-request": "the orchestrator's queue",
   "client-change": "the orchestrator's sent-back road",
   "post-answer": "the post revision services",

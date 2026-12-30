@@ -46,6 +46,9 @@ async function rehearse(file) {
   const concept = cardConcept(order, pickedCard(order), brand, rule);
   const w = await openMakeHost(s.file, order);
   const had = await docOf(w, ART);
+  const next0 = stand.submission(order, concept, brand, 1)();
+  const { fileSources } = await import('./made-order.mjs');
+  await fileSources(w, next0.document.envelope.builtFrom);
   await w.close();
   const { sealCardLines } = await import('./concept-expand.mjs');
   const { refiled } = await import('./seal-version.mjs');

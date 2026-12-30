@@ -1,5 +1,6 @@
 // The reply of a request outside the order carries the same line the
 // chat record has.
+import { KIT_ORDER } from "./services/yes-kit";
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_OUTSIDE_ORDER, marketingAdjustmentRefusal,
@@ -14,6 +15,7 @@ import {
 } from "@payroll/contract";
 import { passFloor } from "./floor-kit";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
+import { createCited } from "./services/inputs-kit";
 
 const OP = "operator-own", C = "rimal-cafe";
 const op = { kind: "agent", id: "operations-manager" } as const;
@@ -32,12 +34,12 @@ async function world(build = true) {
   await store.create(C, "client-file", { client: C, number: "C-0042",
     strict: true, createdAt: now() });
   const j = await marketingOpenJob(env, { client: C, kind: "website",
-    title: "Site", by: op });
+    title: "Site", order: KIT_ORDER, by: op });
   const job = j.ok ? j.job.number : "";
   if (build) {
     const f = loadFixture("website-build");
     const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-    const r = await store.create(C, "document", { client: C,
+    const r = await createCited(store, C, { client: C,
       jobNumber: job, envelope: { ...base, client: C, version: 40,
         status: "signed-off", signOff: { by: "operations-manager",
           date: "2027-07-01" } }, body: f["body"] } as never);

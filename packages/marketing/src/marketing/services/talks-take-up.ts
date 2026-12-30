@@ -2,7 +2,7 @@
 // an ended, cancelled or finished task never ends or strands a talk.
 import {
   marketingAboutHeld, marketingHeldOver, marketingTalkHeldAlarm,
-  marketingTalkRowsOver,
+  marketingTalkHeldSubject, marketingTalkRowsOver,
 } from "./talks-held";
 import { type MarketingTask } from "@payroll/contract";
 import {
@@ -37,6 +37,19 @@ type Tx = Parameters<typeof marketingTalkFollow>[0];
 /** The task where `who` makes its move of the talk. */
 const taskOf = (t: MarketingTalk, who: string) =>
   who === t.asker ? t.askerTask : t.consultTask;
+
+/** Closes the talk's open row on a task gone or unread. */
+async function placed(ops: MarketingStoreOps, client: string,
+  c: MarketingTalk, now: string) {
+  const subject = marketingTalkHeldSubject(c);
+  const row = await ops.get(client, "alarm", `talk-held/${subject}`);
+  if (row.ok && row.record.closedAt === undefined
+    && row.record.figures.startsWith(`talk ${c.id}: the task of `)
+    && !await marketingHeldOver(ops, client, subject,
+      "the task is placed", now)) {
+    throw new Error(`talk-held/${subject} could not be closed`);
+  }
+}
 
 /** Follows one talk again; true when a move has a new task. */
 async function again(ops: MarketingStoreOps, client: string, id: string,
@@ -199,6 +212,13 @@ async function takeUp(ops: MarketingStore, client: string,
   await oldNames(ops, client, l.records.map((r) => r.record), now);
   await marketingWhichOrderAgain(ops, client, now);
   for (const { record: c } of l.records) {
+    if (c.unshown) {
+      const at = await whereAsked(ops as Tx, c, now);
+      if (at.period !== undefined
+        && await again(ops, client, c.id,
+          { now, period: at.period }) === true) taken += 1;
+      continue;
+    }
     for (const who of marketingTalkWaits(c)) {
       const t = await ops.get(client, "task", taskOf(c, who));
       // a channel that acts in its own code has no task to look for, and
@@ -208,10 +228,15 @@ async function takeUp(ops: MarketingStore, client: string,
           && who === c.asker && !c.turns.some((x) => x.by === who)))) {
         continue;
       }
+      // the task is there: the row that said it was not has nothing left
+      if (t.ok) await placed(ops, client, c, now);
       // a task not found is asked for first: only where one is placed is
       // silence right, for a talk just opened or one about a held row
       const quiet = !t.ok && t.code === "not-found"
-        && (!c.turns.some((x) => x.by === who)
+        // the event that opens a talk is filed under the answerer and
+        // is nothing that seat said or was asked before
+        && (!c.turns.some((x, n) => x.by === who
+          && (n > 0 || x.kind !== "event"))
           && c.channel === "escalation"
           || await marketingAboutHeld(ops, c));
       const stays = t.ok ? t.record.agent !== who

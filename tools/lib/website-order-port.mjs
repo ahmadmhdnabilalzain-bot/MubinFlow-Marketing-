@@ -4,6 +4,7 @@
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
 import { sweepHeld } from './held-sweep.mjs';
+import { jobHome } from './job-home.mjs';
 import { withOutcome } from './run-outcome.mjs';
 import { releaseRow } from './talk-release.mjs';
 import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
@@ -13,7 +14,6 @@ import { ruledOn } from './site-ruled.mjs';
 import { reopenForRuling, ruledDocs, SITE_DOCS } from './site-stale.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { answerFrom } from './second-read.mjs';
 import { freshReadSeats } from './second-read-wiring.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { withUsage } from './usage.mjs';
@@ -47,8 +47,8 @@ export function jobNumberOf(file, id) {
   if (o.jobNumber) return o.jobNumber;
   const jobs = path.resolve(path.dirname(file), '..', '..');
   const inner = `INT-${id}`;
-  return fs.existsSync(path.join(path.dirname(file), 'internal', inner))
-    || fs.existsSync(path.join(jobs, 'internal', inner)) ? inner : id;
+  return fs.existsSync(jobHome(path.dirname(file), inner))
+    || fs.existsSync(jobHome(jobs, inner)) ? inner : id;
 }
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
@@ -175,15 +175,6 @@ export function websiteOrderPort(client, files, flow, dry = false,
       finish({ file: files[id] }, cr.round);
     }
   };
-  /** The answer to a question the senior seat asked joins the order. */
-  const takeWords = async (c, id) => {
-    if (!picks?.words) return;
-    // read as a writer reads: what is filed while we wait is kept
-    const order = readOrderFile(files[id]);
-    if (answerFrom(order, await picks.words(c))) {
-      writeOrderFile(files[id], order);
-    }
-  };
   /** The client's approval and hosting choice join the order file
    * (WL-10), once the build stands. */
   const takeActs = async (c, id) => {
@@ -217,7 +208,6 @@ export function websiteOrderPort(client, files, flow, dry = false,
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
       if (!dry) await takeChanges(c, id);
-      await takeWords(c, id);
       await takeActs(c, id);
       // a refusal another build has answered in full is closed by any tick
       if (readJson(files[id]).signed?.includes('website-build')) {

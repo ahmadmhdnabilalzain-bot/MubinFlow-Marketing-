@@ -4,6 +4,8 @@
 // real order seams, the film's doors faked, the describer faked with a
 // description that leaves one beat out. Nothing is sent, nothing spent.
 // Prints the transcript lines, then one JSON line of the findings.
+import { standInBriefSeats }
+  from './social-video-brief-standin.mjs';
 import { SEAT_YES } from './seat-yes.mjs';
 import { standInTalk } from './social-talk-standin.mjs';
 import { ruleAnswer } from './rule-read-standin.mjs';
@@ -70,7 +72,7 @@ const talkDir = () => ({ dir: fs.mkdtempSync(
 
 function rig(name, { make, fix, describe }) {
   const log = { calls: [], repairs: [], seat: [], desc: 0 };
-  const agents = { write: loopWriter(askOf(make),
+  const agents = { ...standInBriefSeats, write: loopWriter(askOf(make),
     { config: open, folder: talkDir() }),
     repair: async (_b, p, why) => { log.repairs.push(why);
       return fix(p, log.repairs.length); },
@@ -161,7 +163,7 @@ const out = {};
     + 'and a sign with lettering', 'Loaves on warm marble in soft morning '
     + 'light, no text, no people'];
   const seen = [];
-  const agents = { write: loopWriter(askOf(post),
+  const agents = { ...standInBriefSeats, write: loopWriter(askOf(post),
     { config: open, folder: talkDir() }),
     repair: async (_b, p, why) => { asked.push(why); return p; },
     seat: async () => SEAT_YES, revise: async (_b, p) => p };

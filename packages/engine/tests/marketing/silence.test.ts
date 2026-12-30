@@ -80,9 +80,12 @@ describe("silence approves a piece", () => {
     }));
   });
 
-  it("never on the plan's own screen", () => {
-    expect(marketingSilenceVerdict(base({ planScreen: true,
-      now: at(500) })).approved).toBe(false);
+  it("never for the documents a client only sees (5dw)", () => {
+    for (const artifact of ["budget-allocation", "creative-direction",
+      "content-calendar", "community-rules", "paid-media-plan"] as const) {
+      expect(marketingSilenceVerdict(base({ artifact, now: at(500) }))
+        .approved, artifact).toBe(false);
+    }
   });
 
   it("is monotone: once approved, a later time approves too", () => {

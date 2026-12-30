@@ -93,8 +93,8 @@ Person: client.
 #### `run-creative-in-paid`
 Load copy or creative into paid media
 Agent: creative-director. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: released-paid-plan.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
 Person: client.
 
 #### `send-creative-to-people`
@@ -113,11 +113,11 @@ Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: released-content-calendar.
 Person: client.
 
-#### `write-copy-inside-released-paid-plan`
-Release finished advert copy that the released plan names
+#### `write-copy-inside-paid-plan`
+Release finished advert copy that the paid media plan names
 Agent: copywriter. Kind: internal. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: released-paid-plan.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
 Person: client.
 
 ### graphic-designer
@@ -162,8 +162,8 @@ Person: client.
 #### `send-boost-brief`
 Hand off a boost for paid release
 Agent: social-media-manager. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: released-paid-plan.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
 Person: client.
 
 #### `restart-social-after-stop`
@@ -220,8 +220,8 @@ Person: none.
 #### `move-budget-between-channels`
 Move budget between channels
 Agent: performance-lead. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: budget-move-limits.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
 Person: client.
 
 #### `spend-above-envelope-or-add-channel`
@@ -280,6 +280,6 @@ Person: none.
 #### `optimise-bids-and-budgets`
 Auto-optimise bids and budgets in limits
 Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: budget-and-bid-limits.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
 Person: client.

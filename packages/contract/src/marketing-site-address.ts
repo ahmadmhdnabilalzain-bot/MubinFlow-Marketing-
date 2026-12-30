@@ -157,7 +157,7 @@ export function marketingSiteOwn(address: string, website: string | null,
  * a link the client gave. */
 const SOCIAL = ["instagram.com", "facebook.com", "fb.com", "tiktok.com",
   "x.com", "twitter.com", "linkedin.com", "snapchat.com", "youtube.com",
-  "youtu.be", "threads.net", "pinterest.com", "wa.me", "whatsapp.com",
+  "youtu.be", "threads.net", "wa.me", "whatsapp.com",
   "t.me", "telegram.org"];
 
 /** Whether an address is a page of a social platform. */

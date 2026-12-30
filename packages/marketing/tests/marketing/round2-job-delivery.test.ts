@@ -6,6 +6,7 @@ import {
   marketingRefuse, type MarketingStore,
 } from "../../src/marketing";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
+import { createCited } from "./services/inputs-kit";
 
 const C = "rimal-cafe";
 const client = { kind: "client", id: "owner" } as const;
@@ -37,7 +38,7 @@ async function world() {
   const job = j.ok ? j.job.number : "";
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  await store.create(C, "document", { client: C, jobNumber: job,
+  await createCited(store, C, { client: C, jobNumber: job,
     envelope: { ...base, client: C, version: 40, status: "signed-off",
       signOff: { by: "operations-manager", date: "2027-07-01" } },
     body: f["body"] } as never);

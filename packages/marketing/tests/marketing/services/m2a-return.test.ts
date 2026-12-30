@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { change } from "../change-parts";
 import type { MarketingTask } from "@payroll/contract";
 import {
   marketingEnsureTask,
 } from "../../../src/marketing/services/orchestrator-tasks";
 import {
-  CLIENT, PERIOD, answersOf, m2aRig, scriptOf, stateOf, submission, walkAll,
+  CLIENT, PERIOD, answersOf, m2aRig, scriptOf, stateOf, submission,
+  onFile, walkAll,
 } from "./m2a-kit";
 
 const ART = "access-checklist";
@@ -24,14 +26,15 @@ function literal(t: MarketingTask, more: (t: MarketingTask) =>
   if (first) return first;
   if (t.step !== "submit") return scriptOf(t);
   return { ...scriptOf(t), calls: [{ tool: "artifact_submit" as const,
-    input: submission(t.artifact, named(t), "for-review", CLIENT,
-      false, answersOf(t.todo)) }] };
+    input: onFile(t, t.artifact, submission(t.artifact, named(t),
+      "for-review", CLIENT, false, answersOf(t.todo))) }] };
 }
 
 const send = (t: MarketingTask, items: string[]) => ({ calls: [{
   tool: "signoff_decide" as const, input: { client: CLIENT,
     ref: { artifact: t.artifact, version: t.version }, kind: "sign-off",
     decision: "return", openItems: items.map((item) => ({ item,
+      change: change(item),
       owner: OWNER })) } }] });
 
 async function tasksOf(r: Awaited<ReturnType<typeof m2aRig>>,
@@ -72,7 +75,7 @@ describe("a returned document is revised as the next version", () => {
           asked = true;
           return { calls: [{ tool: "review_record" as const, input: {
             client: CLIENT, ref: { artifact: BG, version: 1 },
-            points: [{ id: "bg-1", text: "Name the login owner",
+            points: [{ id: "bg-1", ...change("Name the login owner"),
               rule: "the brand guidelines name who logs in",
               kind: "blocking", ground: "fact" }] } }] };
         }

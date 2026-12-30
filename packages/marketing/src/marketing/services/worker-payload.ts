@@ -184,9 +184,11 @@ export function marketingWorkerAlready(p: MarketingWorkerPayload): boolean {
 }
 
 /** The client's own budget yes, asked before a campaign is created,
- * switched on, changed or raised. A pause spends nothing. */
-async function adsYes(store: MarketingStore, client: string,
+ * switched on, changed or raised, or a post boosted. A pause spends
+ * nothing. */
+async function adsYes(store: MarketingStore, a: MarketingAction,
   p: MarketingWorkerPayload) {
+  const client = a.client;
   switch (p.op) {
     case "createCampaign":
       return marketingAdsYes(store, client, p.spec.common.total);
@@ -195,6 +197,8 @@ async function adsYes(store: MarketingStore, client: string,
         p.campaign.id);
     case "raiseTotal":
       return marketingAdsYes(store, client, p.total, p.campaign.id);
+    case "boost":
+      return marketingAdsYes(store, client, p.amount, a.id);
     default: return undefined;
   }
 }
@@ -214,7 +218,7 @@ export async function marketingWorkerPayload(
   if (!moneyTied(a, m.payload)) {
     return no("amount-mismatch", "the amount is not the payload's money");
   }
-  const money = await adsYes(store, a.client, m.payload);
+  const money = await adsYes(store, a, m.payload);
   return money ? no(money.code, money.message)
     : { ok: true, payload: m.payload };
 }

@@ -11,7 +11,7 @@ import {
   marketingTestClock, marketingViewerOff,
   type MarketingAnswer, type MarketingClock, type MarketingHostHands,
   type MarketingHostOptions, type MarketingMemoryHost, type MarketingNotify,
-  type MarketingPorts,
+  type MarketingOrderYes, type MarketingPorts,
 } from "@payroll/marketing/marketing";
 import { openFileAudit, type FileAudit } from "./audit";
 import { openFileFiles } from "./files";
@@ -26,6 +26,9 @@ export type FileHostOptions = MarketingHostOptions & {
   clock?: MarketingClock;
   /** Lets a test put the folder inside the repository. */
   allowInsideRepository?: boolean;
+  /** The folder holds one order given as a file: the yes to its brief,
+   * read at each write that newly cites one. */
+  orderYes?: () => MarketingOrderYes | null;
 };
 
 /** A host over a folder. Same shape as the in-memory host. */
@@ -61,7 +64,9 @@ export async function openFileHost(folder: string,
   const ids = await openFileIds(join(held.path, "ids.jsonl"));
   if (!ids.ok) return fail(ids.message);
   const store = await openFileStore({ dir: join(held.path, "store"), clock,
-    caps: capabilities, ...(options.transactionMs === undefined ? {}
+    caps: capabilities,
+    ...(options.orderYes ? { orderYes: options.orderYes } : {}),
+    ...(options.transactionMs === undefined ? {}
       : { transactionMs: options.transactionMs }) });
   if (!store.ok) { ids.ids.close(); return fail(store.message); }
   const audit = await openFileAudit(join(held.path, "audit"));

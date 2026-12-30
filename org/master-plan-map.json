@@ -315,7 +315,7 @@
    "where": [
     "packages/connect-meta", "packages/connect-tiktok",
     "packages/connect-linkedin", "packages/connect-youtube",
-    "packages/connect-pinterest", "packages/connect-x",
+    "packages/connect-x",
     "packages/connect-gbp", "packages/listening", "packages/ig-study",
     "packages/engine/src/marketing/spend-watch.ts"
    ],

@@ -172,7 +172,7 @@ describe("sign-up, tier, payment, invoice", () => {
 });
 
 
-describe("study progress and the study fee", () => {
+describe("study progress", () => {
   it("with no fee, shows the study's progress at once", async () => {
     const ctx = await browser.newContext({ viewport: { width: 390,
       height: 844 } });

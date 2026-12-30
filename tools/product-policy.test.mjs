@@ -26,10 +26,8 @@ const data = (classes = [cls('draft')]) => ({
   screens: {
     intake: { person: 'client', verb: 'confirm', gesture: 'Confirm.',
       documents: [{ artifact: 'brief', when: 'always' }] },
-    plan: { person: 'client', verb: 'approve', gesture: 'Approve.',
-      period: 'x', renews: true, note: 'Renews.', charges: 'c',
-      documents: [{ artifact: 'plan', when: 'new-or-major' }],
-      standing: ['cal'] },
+    strategy: { person: 'client', verb: 'approve', gesture: 'Approve.',
+      documents: [{ artifact: 'plan', when: 'new-or-major' }] },
     batch: { person: 'client', verb: 'release', gesture: 'Release.',
       documents: [{ artifact: 'copy', when: 'always' }],
       actions: ['post'] },
@@ -75,12 +73,12 @@ test('every part of the table says each row and stays within 80', () => {
     'Shows: preview.', 'A piece leaves when: posted everywhere.',
     '#### `arabicCheck`', 'Default: on.', 'Even at level 2.',
     'Performed by: the client.',
-    'the person the held item names', 'own grant, never by the plan',
-    '#### `replies`', 'Creates cal on the plan screen',
+    'the person the held item names', 'own grant or a setting',
+    '#### `replies`', 'Creates cal only when the setting',
     '#### `queue`', 'Grants: cal (client)', 'Gesture: confirm.',
     'Client approval: always. Release: yes, by client.',
     'Needs: copy (has-copy).', 'Service: always. Cadence: monthly.',
-    'Screen: plan.', 'no-one (the product never does it']) {
+    'Screen: strategy.', 'no-one (the product never does it']) {
     assert.ok(text.includes(need), need);
   }
 });

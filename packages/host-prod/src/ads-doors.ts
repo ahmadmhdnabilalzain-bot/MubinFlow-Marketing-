@@ -61,6 +61,7 @@ import { bidderOf, capSeatOf } from "./ads-bidder";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
+import { publicOf } from "./public-door";
 
 /** What a host that joins a platform adds; none is set in production
  * before the owner opens the platforms (4uo, 4lh). */
@@ -292,6 +293,7 @@ Promise<CreativeMaker> {
   const assets = clientAssets(h);
   const brief = briefOfBook(h);
   return preflightedMaker(e, adsMaker({ ask, brief, media: assets.media,
+    allowed: (c) => publicOf(h.ports.store, c),
     film: assets.film,
     form: async (o) => orderForm(h, await forms.read(o)) }),
   read ? panelReadOver(read) : null,
@@ -381,7 +383,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     doors: replyDoors,
     now: h.time.iso, model: s.model ?? recordedReplyModel,
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
-      ?? { approved: [], never: [], regulated: true } }), facts), rec);
+      ?? { approved: [], never: [], regulated: true } }), facts,
+  (c) => publicOf(h.ports.store, c)), rec);
   const order = adsOrderPort(h);
   const decide = s.ask !== undefined ? s.ask : await decideOf(
     process.env, { job: "INT-ads-bids", capEnv: "MARKETING_ADS_CAP_USD",

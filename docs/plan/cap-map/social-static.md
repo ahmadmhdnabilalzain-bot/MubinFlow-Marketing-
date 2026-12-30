@@ -199,12 +199,12 @@ Proof files live under `lab/cap-map/social-static/out/` (made by
 - Unit: cm-ss-loop.
 
 ### T18 Platform-native size set (MISSING)
-- Evidence: 99 "Facebook, Instagram, LinkedIn, X, Pinterest, TikTok,
+- Evidence: 99 "Facebook, Instagram, LinkedIn, X, TikTok,
   Google" from one plan; SS "one idea in, hundreds of on-brand variants
   out, across markets and formats".
 - Ours: `MARKETING_SHAPES` is 1:1, 4:5, 9:16 only; `set.ts` refuses
   anything else. The sizes are known in `packages/delivery-profiles`
-  (`data-meta-ads.ts`, `data-li-snap-x-ads.ts`, `data-pinterest.ts`).
+  (`data-meta-ads.ts`, `data-li-snap-x-ads.ts`).
 - Proof of absence: `out/run.txt`: "REFUSED landscape 1.91:1 ad".
 - Unit: cm-ss-sizes.
 
@@ -334,7 +334,7 @@ recorded stand-in (4sm). Each unit files its run in
 - Tests: each shape's pixel size equals the profile; copy never spills;
   every output passes `delivery-profiles` `measureFile`.
 - Live proof: one post made into six sizes for Meta, LinkedIn, X,
-  Pinterest, Google Business Profile; files and measure report.
+  Google Business Profile; files and measure report.
 - Needs: nothing.
 
 ### cm-ss-variants (about 3 h): closes T19

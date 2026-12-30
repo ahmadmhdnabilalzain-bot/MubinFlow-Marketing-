@@ -12,7 +12,7 @@ import { afterAll, beforeAll, describe, expect, it, vi }
 import { openRoad, type Road } from "../src";
 import { pieceChain } from "../src/steps-piece-gap";
 import {
-  answerUntilCalendar, chooseTier, openAndStudy, payOrder,
+  answerUntilCalendar, openAndStudy, orderAndSayYes, payOrder,
 } from "../src/steps-study";
 import {
   clientAnswers, makeMedia, piecesWait, publishAtTheHours, silenceReleases,
@@ -61,13 +61,17 @@ const T = 480_000;
 function steps() {
   it("1 signs up", () => signUp(r));
   it("2 sets the business up", () => setUp(r));
-  it("3 links X and TikTok through their sign-in", async () => {
+  it("3 is opened and studied", () => openAndStudy(r), T);
+  it("4 orders and says yes once", () => orderAndSayYes(r));
+  it("5 pays", () => payOrder(r));
+  // accounts are connected after payment
+  it("6 links X and TikTok through their sign-in", async () => {
     await linkBySignIn(r, "x");
     await linkBySignIn(r, "tiktok");
+    const c: any = await r.w.ports.store.list(r.client, "connection");
+    expect(c.records.filter((x: any) => x.record.state === "linked")
+      .map((x: any) => x.record.platform).sort()).toEqual(["tiktok", "x"]);
   });
-  it("4 is opened and studied", () => openAndStudy(r), T);
-  it("5 chooses a tier", () => chooseTier(r), T);
-  it("6 pays", () => payOrder(r));
   it("7 plan and calendar", () => answerUntilCalendar(r), T);
   it("7b the piece chain walks", () => pieceChain(r), T);
   it("8 makes a picture and a film", () => makeMedia(r), T);

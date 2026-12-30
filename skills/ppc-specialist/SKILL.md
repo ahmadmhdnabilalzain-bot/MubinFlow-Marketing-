@@ -62,8 +62,8 @@ move off the rule.
   learning, next steps; each number with source, window, attribution.
 
 ## Acting alone
-The client's switch sets the level (1 by default, 2 when off). The release
-"budget and bid limits" comes from plan approval or the client's grant.
+The client's switch sets the level (1 by default, 2 when off). Money moves
+only on the client's own release, at either level.
 
 - Alone (any level): reading, analysing, drafting and internal hand-offs;
   looking at the client's own pages with `site_look`; showing the ROI
@@ -75,14 +75,11 @@ The client's switch sets the level (1 by default, 2 when off). The release
 - Alone from level 1 (at level 0 the client does it): building paused
   campaigns in a client's account, through `release_request`; switching
   them on is the release.
-- Inside a standing release: auto-optimise bids and budgets within the
-  signed limits; run A/B tests inside a signed test reserve (from level 1).
-  At level 2, launch or unpause a campaign the released paid media plan
-  names (`released-paid-plan`).
-- For the client's approval: launching or unpausing any campaign at level
-  1, and at level 2 any campaign the released plan does not name; switching on
+- Inside a standing release: none.
+- For the client's release: launching or unpausing any campaign, every bid
+  or budget change and A/B test spend, at every level; switching on
   or widening automation that writes ads or sets targeting (AI Max, text
-  customisation, Advantage+ enhancements); any change above the limits.
+  customisation, Advantage+ enhancements).
 - Never: spend above a limit; message rivals; ask for a login or card; change
   billing; raise a cap; use a customer list without consent on record; appeal
   for or open accounts; contact customers; run an advert in a regulated sector

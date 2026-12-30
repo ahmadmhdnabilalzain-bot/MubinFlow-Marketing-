@@ -8,17 +8,15 @@ export type Held = { line: string; in?: MarketingIntakeService[] };
 export type Ours = { ours: string };
 export type Walk = Record<string, Held | Ours>;
 
-const PAID: MarketingIntakeService[] = ["paid", "paid-social",
-  "paid-search"];
-const SEARCH: MarketingIntakeService[] = ["search-optimisation",
-  "search-keywords"];
+const PAID: MarketingIntakeService[] = ["paid-social"];
+const SEARCH: MarketingIntakeService[] = ["search-optimisation"];
 const logo = (line: string): Held => ({ line, in: ["logo-identity"] });
 const social = (line: string): Held =>
   ({ line, in: ["organic-social"] });
 const paid = (line: string): Held => ({ line, in: PAID });
 const seo = (line: string): Held =>
   ({ line, in: ["search-optimisation"] });
-const ads = (line: string): Held => ({ line, in: ["paid"] });
+const ads = (line: string): Held => ({ line, in: ["paid-social"] });
 const line = (l: string): Held => ({ line: l });
 
 /** Answers code reads back from the conversation. */

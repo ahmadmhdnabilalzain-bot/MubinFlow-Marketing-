@@ -36,6 +36,7 @@
         "disclosure-record",
         "copy-deliverable",
         "design-deliverable",
+        "video-brief",
         "production-plan",
         "generation-plan",
         "rough-cut",
@@ -61,7 +62,6 @@
       "available": true,
       "artifacts": [
         "content-calendar",
-        "video-brief",
         "trend-watch",
         "publishing-log",
         "social-report"

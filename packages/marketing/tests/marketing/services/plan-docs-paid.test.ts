@@ -1,4 +1,5 @@
 // No plan work before payment (ruling 5dw).
+import { YES_AT } from "./yes-kit";
 import { describe, expect, it } from "vitest";
 import {
   marketingPaidGate, MARKETING_PLAN_DOCUMENTS,
@@ -14,7 +15,7 @@ const held = async (r: any) => {
   await paidOrder({ client: CLIENT, host: r.host });
   const l: any = await r.ports.store.list(CLIENT, "signup-order");
   const o = l.records[0];
-  const { briefYes: _y, paidAt: _p, ...rest } = o.record;
+  const { paidAt: _p, ...rest } = o.record;
   const w = await r.ports.store.replace(CLIENT, "signup-order", { ...rest,
     state: "awaiting-payment", differs: [{ session: "cs_1",
       dueFils: 100_000, paidFils: 50_000 }] }, o.version);

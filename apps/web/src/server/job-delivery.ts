@@ -175,8 +175,13 @@ export async function saveHosting(k: HostKit, seat: Seat, client: string,
   const host = text(f, "host") as MarketingHostChoice;
   const domain = text(f, "domain");
   const registrar = text(f, "registrar");
+  // both may be left unsaid: the guide is then made as it stands (5ei)
+  const hostedWith = text(f, "hostedWith");
+  const site = text(f, "hasWebsite");
   const r = await marketingHostingAnswered(envOf(k), client, job,
     byClient(seat), { host, registrar,
+      ...(hostedWith ? { hostedWith } : {}),
+      ...(site ? { hasWebsite: site === "yes" } : {}),
       ...(domain ? { domain } : {}),
       dnsHolder: host === "cloudflare" ? "cloudflare"
         : host === "godaddy" ? "godaddy"

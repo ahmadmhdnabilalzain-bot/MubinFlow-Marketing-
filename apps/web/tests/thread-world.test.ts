@@ -336,6 +336,36 @@ describe("ninety thousand characters in a chat", () => {
     expect(g.ok && g.record.turns.some((t) =>
       t.text.includes("note.txt"))).toBe(true);
   });
+  it("is listed by the API while it still waits its turn", async () => {
+    const token = await tokenFor("owner@kestrel.example");
+    const later = () => {
+      let resolve = () => {};
+      const promise = new Promise<void>((r) => { resolve = r; });
+      return { promise, resolve };
+    };
+    const gate = later();
+    const running = later();
+    setAdjustAgent(async () => {
+      running.resolve();
+      await gate.promise;
+      return { say: "I will make it larger. Shall I?" };
+    });
+    const first = call("POST", "/messages", token,
+      { text: "Please make the heading warmer." });
+    await running.promise;
+    const second = "Please make the logo a little bigger too.";
+    await call("POST", "/messages", token, { text: second });
+    const got = await call("GET", "/messages", token);
+    gate.resolve();
+    await first;
+    expect(got.status, JSON.stringify(got.body)).toBe(200);
+    const listed = (r: { body: any }) => r.body.entries.filter(
+      (e: any) => e.text.en === second).length;
+    expect(listed(got)).toBe(1);
+    // once answered it is in the record, and still listed once
+    const after = await call("GET", "/messages", token);
+    expect(listed(after)).toBe(1);
+  });
   it("is kept whole in the intake chat", async () => {
     const st = w.kit.ports.store;
     const g = await st.get(CLIENT, "intake-chat", CLIENT);

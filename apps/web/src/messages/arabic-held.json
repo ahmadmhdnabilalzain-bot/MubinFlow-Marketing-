@@ -59,13 +59,19 @@
   "me.figures.alarms.by.operations-manager",
   "states.away.line",
   "me.messages.download",
-    "refusal.too-long",
-    "me.adsPreview.tooLong",
-    "payFirst.why",
-    "payFirst.ready",
-    "payFirst.list-not-complete",
-    "payFirst.order-waits",
-    "payFirst.finish",
-    "payFirst.form-not-filled"
-  ]
+  "refusal.too-long",
+  "me.adsPreview.tooLong",
+  "payFirst.why",
+  "payFirst.ready",
+  "payFirst.list-not-complete",
+  "payFirst.order-waits",
+  "payFirst.finish",
+  "payFirst.form-not-filled",
+  "app.job.guidePdf",
+  "app.job.hostedWith",
+  "app.job.siteNow",
+  "app.job.siteUnsaid",
+  "app.job.siteYes",
+  "app.job.siteNo"
+ ]
 }

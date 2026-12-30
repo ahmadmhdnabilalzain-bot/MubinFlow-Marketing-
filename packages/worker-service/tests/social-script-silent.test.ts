@@ -117,3 +117,21 @@ describe("a refused key on the check of an edit", () => {
     expect(rows[0]!.value.seat).toBe("operations-manager");
   });
 });
+
+describe("a video whose make throws", () => {
+  it("keeps the reason on the piece until it is made", async () => {
+    const r = monthRig({ mix: MIX1, firstDay: "2026-12-28", plan: true });
+    await r.tick();
+    const make = r.ports.makeVideo!;
+    r.ports.makeVideo = async () => { throw new Error("no render"); };
+    r.acts.push({ id: "a1", piece: "p9", kind: "script-approve", at: "" });
+    r.hours(2); await r.tick();
+    const p9 = async () => (await r.state())!.pieces
+      .find((p) => p.id === "p9")!;
+    expect((await p9()).reasons).toEqual(["no render"]);
+    r.ports.makeVideo = make;
+    r.hours(24); await r.tick();
+    expect((await p9()).scripting!.made).toBe(true);
+    expect((await p9()).reasons).toBeUndefined();
+  });
+});

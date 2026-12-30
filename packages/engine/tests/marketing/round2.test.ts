@@ -14,7 +14,8 @@ import type { MarketingCarryInput } from "../../src/marketing/carry-out";
 import { marketingStandingCovers } from "../../src/marketing/standing-cover";
 import { marketingSpendCheck } from "../../src/marketing/spend";
 import {
-  action, classBy, codeOf, CLIENT, operatorRelease, record, release,
+  action, classBy, codeOf, CLIENT, operatorRelease, paidByPerson as paid,
+  record, release,
   request, spendFacts, TODAY, uid, usage,
 } from "./outward-kit";
 import type { Class } from "./outward-kit";
@@ -23,9 +24,6 @@ const flagOf = (p: string) => MARKETING_NEVER.find((n) => n.person === p)!
   .id as MarketingNeverId;
 const pub = () => classBy((c) => c.kind === "public"
   && c.level2 === "standing" && !/reply/.test(c.id));
-const paid = () => classBy((c) => c.kind === "paid"
-  && c.level2 === "standing" && c.owner !== "all"
-  && c.standing === "released-paid-plan");
 const persons = (d: ReturnType<typeof marketingDecideAction>) =>
   d.ok ? [] : d.persons;
 
@@ -102,89 +100,65 @@ describe("2. every date is checked", () => {
 });
 
 describe("3. one usage snapshot, many actions", () => {
-  const c = paid();
-  const rec = record(c, { limits: { budgetCap: "50.00",
-    perActionCap: "50.00" } });
+  const c = pub();
+  const rec = record(c, { limits: { perDay: 5 } });
   const item = (n: number) => { const i = carry(c, { level: 2,
-    amount: "10.00", record: rec, usage: undefined });
-    const { usage: _u, spend: _s, ...facts } = i.facts;
-    return { ...i, action: action(c, { id: uid(100 + n), amount: "10.00",
+    record: rec, usage: undefined });
+    const { usage: _u, ...facts } = i.facts;
+    return { ...i, action: action(c, { id: uid(100 + n),
       idempotencyKey: `idem-${String(n).padStart(8, "0")}` }), facts }; };
-  const run = (n: number, spend = spendFacts()) =>
-    marketingMayCarryOutBatch({ items: Array.from({ length: n }, (_, k) =>
-      item(k)), usage: [usage(rec)], spend });
-  it("ten of 10.00 against a record cap of 50.00: only five pass", () => {
+  const run = (n: number) => marketingMayCarryOutBatch({ items:
+    Array.from({ length: n }, (_, k) => item(k)), usage: [usage(rec)] });
+  it("ten against a daily limit of five: only five pass", () => {
     const r = run(10);
     if (!r.ok) throw new Error(r.message);
-    const ok = r.results.filter((x) => x.answer.ok);
-    expect(ok.length).toBe(5);
-    expect(r.usage[0]!.amountSpent).toBe("50.00");
+    expect(r.results.filter((x) => x.answer.ok).length).toBe(5);
     expect(r.usage[0]!.actionsPerDay).toEqual([{ day: TODAY, count: 5 }]);
   });
-  it("the same ten judged one by one on one snapshot all pass: the "
-    + "reason for the batch", () => {
-    const one = marketingMayCarryOut(item(0));
-    expect(one.ok).toBe(false);
+  it("one judged without the usage fails, with it passes: the reason "
+    + "for the batch", () => {
+    expect(marketingMayCarryOut(item(0)).ok).toBe(false);
     const alone = marketingMayCarryOut({ ...item(0), facts: { ...item(0)
-      .facts, usage: usage(rec), spend: spendFacts() } });
+      .facts, usage: usage(rec) } });
     expect(alone.ok).toBe(true);
   });
-  it("the period's boosting budget binds across the batch", () => {
-    const big = record(c, { limits: { budgetCap: "900.00" } });
-    const i = (n: number) => ({ ...item(n), facts: { ...item(n).facts,
-      record: big } });
+  it("the period's boosting budget binds across released boosts", () => {
+    const p = paid();
+    const buy = (n: number) => { const i = carry(p, { level: 1,
+      amount: "10.00", usage: undefined }, { releases: [release({
+        actions: [{ action: uid(200 + n), payloadHash: "a".repeat(64) }] })] });
+      const { spend: _s, ...facts } = i.facts;
+      return { ...i, action: action(p, { id: uid(200 + n), amount: "10.00",
+        idempotencyKey: `buy-${String(n).padStart(9, "0")}` }), facts }; };
     const r = marketingMayCarryOutBatch({ items: [0, 1, 2, 3, 4, 5, 6]
-      .map(i), usage: [usage(big)], spend: spendFacts({ budget: "30.00" }) });
+      .map(buy), usage: [], spend: spendFacts({ budget: "30.00" }) });
     if (!r.ok) throw new Error(r.message);
     expect(r.results.filter((x) => x.answer.ok).length).toBe(3);
   });
-  it("the daily limit binds across the batch", () => {
-    const day = record(c, { limits: { budgetCap: "900.00", perDay: 2 } });
-    const i = (n: number) => ({ ...item(n), facts: { ...item(n).facts,
-      record: day } });
-    const r = marketingMayCarryOutBatch({ items: [0, 1, 2, 3].map(i),
-      usage: [usage(day)], spend: spendFacts() });
-    if (!r.ok) throw new Error(r.message);
-    expect(r.results.filter((x) => x.answer.ok).length).toBe(2);
-  });
   it("refuses an action listed twice", () => {
     const r = marketingMayCarryOutBatch({ items: [item(0), item(0)],
-      usage: [usage(rec)], spend: spendFacts() });
+      usage: [usage(rec)] });
     expect(r).toMatchObject({ ok: false, code: "invalid-request" });
-  });
-  it("a batch does not count the batch's own stored actions twice", () => {
-    const stored = [0, 1].map((n) => ({ id: uid(100 + n), amount: "10.00",
-      state: "stored" as const }));
-    const r = run(5, spendFacts({ budget: "50.00", actions: stored }));
-    if (!r.ok) throw new Error(r.message);
-    expect(r.results.filter((x) => x.answer.ok).length).toBe(5);
   });
 });
 
 describe("4. a paid decision runs the spend check", () => {
   const c = paid();
+  const go = (amount: string, spend: object) => marketingMayCarryOut(
+    carry(c, { level: 1, amount, spend }, { releases: [release()] }));
+  const running = (total: string) => spendFacts({ budget: "100.00",
+    campaigns: [{ id: uid(7), total, totalEnforced: true }] });
   it("needs the spend facts", () => {
     const { spend: _s, ...bare } = request(c);
     expect(codeOf(marketingDecideAction(bare as MarketingActionRequest)))
       .toBe("invalid-request");
   });
   it("refuses while the boosting budget is spent", () => {
-    const r = request(c, { amount: "50.00", spend: spendFacts({
-      budget: "100.00", campaigns: [{ id: uid(7), total: "60.00",
-        totalEnforced: true }] }) });
-    expect(codeOf(marketingDecideAction(r))).toBe("above-budget");
-  });
-  it("allows up to what remains", () => {
-    const r = request(c, { amount: "50.00", spend: spendFacts({
-      budget: "100.00", campaigns: [{ id: uid(7), total: "50.00",
-        totalEnforced: true }] }) });
-    expect(codeOf(marketingDecideAction(r))).toBe("ok");
-  });
-  it("a person's release of a paid action is held to it too", () => {
-    const i = carry(c, { level: 1, amount: "50.00", spend: spendFacts({
-      budget: "40.00" }) }, { releases: [release()] });
-    expect(marketingMayCarryOut(i)).toMatchObject({ ok: false,
+    expect(go("50.00", running("60.00"))).toMatchObject({ ok: false,
       code: "above-budget" });
+  });
+  it("allows up to what remains, once a person releases", () => {
+    expect(go("50.00", running("50.00"))).toMatchObject({ ok: true });
   });
 });
 

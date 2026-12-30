@@ -140,6 +140,9 @@ export type Reply = { words: string; drop: string[] };
 
 /** What the machine calls. Each audit gives its findings. */
 export interface SearchPorts {
+  /** What the client called public and filed as private: a change to
+   * their site passes the same door as any output (5dq). */
+  publicOf?(client: string): Promise<string[] & { known?: readonly string[] }>;
   audit(step: string, site: string): Promise<FindingIn[]>;
   /** The pages the AI reading saw; the geo files come only from them. */
   geoRead?(site: string): Promise<GeoRead>;
@@ -161,7 +164,7 @@ export interface SearchPorts {
   have?(who: string, talk: MarketingTalk): Promise<TalkReceipt>;
   /** The manager's raw reply to the take-back question. */
   takeBack?(set: ChangeSet, talk: MarketingTalk, question: string,
-    client?: string): Promise<unknown>;
+    seen: MarketingSeen, client?: string): Promise<unknown>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide where the client can
    * download it, and answers its reference. */
@@ -312,7 +315,7 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     o.pack = inLanguages({ ...packFiles(o.set as ChangeSet, o.geo),
       ...placementFiles(places), ...themeFiles(o.themes, langs) }, langs);
     await p.store(o, o.pack);
-    const z = deliveryZip(o.pack, langs);
+    const z = await deliveryZip(o.pack, langs);
     const ref = await p.storeZip(o, z.name, z.bytes);
     o.zip = { name: z.name, paths: z.paths, ref };
     o.handedAt = at;

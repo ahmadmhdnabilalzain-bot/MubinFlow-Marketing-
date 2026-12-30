@@ -3,9 +3,10 @@
 // by our taking the client's answer for them. What a line is comes from
 // its file (org/intake); this is only the rule.
 import {
-  MARKETING_CHAT_ASKED, type MarketingIntakeChatState,
+  MARKETING_CHAT_ASKED, MARKETING_SECTORS, type MarketingIntakeChatState,
   type MarketingIntakeQuestion, type MarketingIntakeService,
 } from "@payroll/contract";
+import { marketingLineNames, marketingNamesRefusal } from "./intake-canon";
 import {
   MARKETING_YES_WORDS, marketingIntakeFieldsFor, marketingIntakeSet,
 } from "./intake-chat-sets";
@@ -13,20 +14,25 @@ import {
   marketingOrderAsk, marketingSaysNone, marketingServiceWaits,
 } from "./service-order";
 
-/** A line that a "none" cannot close: the service needs the thing. */
+/** A line that a "none" cannot close: the service needs the thing; and
+ * one a skip rule reads, which holds only canonical names. */
 export type MarketingIntakeAsked = MarketingIntakeQuestion
-  & { waitsFor?: string };
+  & { waitsFor?: string; ruled?: boolean };
 
 const NOTHING = { logo: false, site: false };
 
 /** The line that records `field`, or none. */
 export function marketingIntakeLine(service: MarketingIntakeService,
   field: string): MarketingIntakeAsked | undefined {
-  const q = marketingIntakeSet(service).stages.flatMap((s) => s.questions)
-    .find((x) => x.field === field);
-  return q && field === "logoFiles"
-    && marketingServiceWaits(service, NOTHING).includes("logo")
-    ? { ...q, waitsFor: service } : q;
+  const all = marketingIntakeSet(service).stages.flatMap((s) => s.questions);
+  const q = all.find((x) => x.field === field);
+  if (!q) return q;
+  const ruled = all.some((x) => x.skipIf && "line" in x.skipIf
+    && x.skipIf.line === field);
+  const waits = field === "logoFiles"
+    && marketingServiceWaits(service, NOTHING).includes("logo");
+  return { ...q, ...(ruled ? { ruled } : {}),
+    ...(waits ? { waitsFor: service } : {}) };
 }
 
 const bare = (s: string) => s.normalize("NFC").toLowerCase()
@@ -97,46 +103,35 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
     || (q.oneAtLeast === true && /^(none|nothing)$/.test(v)))) {
     return `"${q.field}" needs ${q.inHand}; a yes or no alone is not it`;
   }
-  return undefined;
+  return q.ruled ? marketingNamesRefusal(q.field!, value) : undefined;
 }
 
 /** A profile, a chat link or a map is not a website of their own. */
 const NOT_OWN = new RegExp("(^|\\.)(instagram|facebook|fb|tiktok|linkedin|"
   + "youtube|snapchat|twitter|x|linktr|wa|whatsapp|google|goo)\\.[a-z.]+$");
-const NOT_LIVE = /^(none|no|not)\b|\bnot (yet )?live\b|\bwill (buy|get)\b/;
 
-const HOST = new RegExp("(?<![@\\p{L}\\p{N}.-])(?:https?://)?(?:www\\.)?"
-  + "([\\p{L}\\p{N}-]+(?:\\.[\\p{L}\\p{N}-]+)*\\.\\p{L}{2,})(?:/\\S*)?", "gu");
+/** Whether a canonical address answer is a website of their own. */
+const ownSite = (v: string): boolean => v !== "none" && !NOT_OWN.test(
+  new URL(v.includes("://") ? v : `https://${v}`).hostname);
 
-/** Whether the words give a website of the client's own that is up. */
-function ownSite(value: string): boolean {
-  const v = value.trim().toLowerCase();
-  if (NOT_LIVE.test(v)) return false;
-  const hosts = v.matchAll(HOST);
-  return [...hosts].some((m) => !NOT_OWN.test(m[1]!));
-}
-
-const has = (v: string, word: string) => (word.length < 3
-  ? new RegExp(`\\b${word.trim()}\\b`).test(v) : v.includes(word));
-
-/** Whether the line's own condition leaves it out: the sector needs no
- * permit, or a line the client has answered says it does not apply. */
+/** Whether the line's own condition leaves it out: a sector of our list
+ * needs no permit, or a line the client has answered, in its canonical
+ * names, says it does not apply. */
 export function marketingLineSkipped(st: Pick<MarketingIntakeChatState,
   "service" | "sector" | "floor">, q: MarketingIntakeQuestion): boolean {
   const rule = q.skipIf;
   if (rule === undefined) return false;
   if ("sector" in rule) {
-    return st.sector !== undefined && !q.requiredFor?.includes(st.sector);
+    return st.sector !== undefined && MARKETING_SECTORS.includes(st.sector)
+      && !q.requiredFor?.includes(st.sector);
   }
   const at = st.floor[rule.line];
   if (at?.said === undefined) return false;
-  if ("address" in rule) {
-    return ownSite(at.value) === rule.address;
-  }
-  // "no Arabic" names what they do not take
-  const v = bare(at.value).replace(/\b(no|not|without) \S+/g, "");
-  if (rule.is !== undefined) return v.startsWith(rule.is);
-  return rule.lacks?.every((w) => !has(v, w)) === true;
+  const names = marketingLineNames(rule.line, at.value);
+  if (!names) return false;
+  if ("address" in rule) return ownSite(names[0]!) === rule.address;
+  if (rule.is !== undefined) return names.includes(rule.is);
+  return rule.lacks?.every((w) => !names.includes(w)) === true;
 }
 
 /** Every line this order needs, by field. */

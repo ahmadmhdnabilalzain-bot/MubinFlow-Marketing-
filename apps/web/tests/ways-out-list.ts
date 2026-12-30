@@ -260,6 +260,8 @@ export const NO_WORK: Record<string, string> = {
     "an answer in a live chat",
   "apps/web/src/app/client/messages/download/[job]/[version]/route.ts":
     "a delivered version stays with the client",
+  "apps/web/src/app/client/job/[job]/guide/route.ts":
+    "set-up instructions of a delivered job, none of the made work (5ei)",
   "apps/web/src/app/api/v1/[...path]/route.ts":
     "the app's road to the same server functions",
 };

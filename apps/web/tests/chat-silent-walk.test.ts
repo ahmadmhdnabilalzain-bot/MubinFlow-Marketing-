@@ -18,6 +18,8 @@ import { loadFixture } from
 import { CLIENT, jobWorld } from "./job-world";
 import { payOrder, seedPreviews } from "./concept-seed";
 import { seedThread } from "./thread-world";
+import { createCited } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 
 process.env["MARKETING_AUTH"] = "scripted";
 type W = Awaited<ReturnType<typeof jobWorld>>;
@@ -149,7 +151,8 @@ describe("a silent seat, end to end", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     await seedPreviews(w.kit, w.job);
     const f = loadFixture("website-concept");
-    const made = await w.kit.ports.store.create(CLIENT, "document",
+    // what the concept cites is on file, under the client's yes
+    const made = await createCited(w.kit.ports.store, CLIENT,
       { client: CLIENT, jobNumber: w.job, envelope: {
         ...(f["envelope"] as object), client: CLIENT, version: 50,
         status: "signed-off" }, body: f["body"] } as never);

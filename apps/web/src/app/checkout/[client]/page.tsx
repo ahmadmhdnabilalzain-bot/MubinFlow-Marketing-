@@ -19,7 +19,7 @@ import { lineNamer } from "../../../lib/line-text";
 import { waitingFor } from "../../../server/data/waiting";
 import { clientWorld } from "../../../server/signup";
 import { seatForClient } from "../../../server/signup-seat";
-import { chooseTier, startPayment } from "./actions";
+import { orderService, startPayment } from "./actions";
 import { pageTitle } from "../../../lib/page-title";
 
 /** The order that stands for the one asked for. */
@@ -52,10 +52,8 @@ export default async function Checkout({ params, searchParams }: {
   const a = await w.book.account(client);
   const every = await w.book.orders(client);
   // an order another one replaced is never offered for payment: a link
-  // to it shows the order that took its place; nor is a stored study
-  // fee, which is not sold (LEDGER 5dr)
-  const all = every.filter((o) => o.replacedBy === undefined
-    && o.tier !== "study");
+  // to it shows the order that took its place
+  const all = every.filter((o) => o.replacedBy === undefined);
   const asked = newestOf(every, q.order);
   // a job asks for payment of its own order by id (LEDGER 4lt)
   const order = all.find((o) => o.id === asked)
@@ -65,7 +63,6 @@ export default async function Checkout({ params, searchParams }: {
     && !(order.service ?? order.orderedServices?.[0]);
   const progress = await w.progress(client);
   const asks = await waitingFor(seat, client);
-  const names = await w.flow.tierNames(client);
   const gate = await w.spend(client);
   const paying = order ? await w.flow.payState(client, order.id)
     : { ok: false as const, code: "no-order" };
@@ -89,8 +86,7 @@ export default async function Checkout({ params, searchParams }: {
     <Progress p={progress} />
     {asks.ok ? <Questions rows={asks.value.filter(
       (x) => x.for === "client").map((x) => askLabel(x))} /> : null}
-    <Card>{names.length === 0 ? <p>{t("noTiers")}</p>
-      : <form action={chooseTier} className="flex flex-col gap-2">
+    <Card><form action={orderService} className="flex flex-col gap-2">
       <input type="hidden" name="client" value={client} />
       <label className="grid gap-1 text-sm">{held("start")}
         <input type="date" name="start" required dir="ltr"
@@ -118,11 +114,10 @@ export default async function Checkout({ params, searchParams }: {
           <input type="radio" name="changes" value={v} required />
           {change(k as "own" | "more")}</label>)}
       </fieldset> : null}
-      {names.map((n) => <button key={n} name="tier" value={n}
+      <button data-testid="order-service"
         className={"min-h-11 rounded-xl border border-line px-3 "
-          + "text-start hover:bg-wash"}>{t(`tier.${n}` as never)}
-      </button>)}
-    </form>}</Card>
+          + "text-start hover:bg-wash"}>{held("order")}</button>
+    </form></Card>
     {unnamed ? <Card data-testid="order">
       <PayStep client={client} order={order!.id} action={startPayment}
         waiting="list-not-complete"
@@ -130,7 +125,8 @@ export default async function Checkout({ params, searchParams }: {
     </Card> : order ? <Card data-testid="order">
       <h2 className="text-lg font-semibold">
         {order.tier === "change" ? held("tierChange")
-          : t(`tier.${order.tier}` as never)}{DOT}
+          : serviceChat(order.service ?? order.orderedServices?.[0] ?? "")
+            ?.name[locale]}{DOT}
         <span>{range(locale, order.period.start, order.period.end)}</span>
         </h2>
       {!w.shows(order) ? <p className="mt-3 text-sm"

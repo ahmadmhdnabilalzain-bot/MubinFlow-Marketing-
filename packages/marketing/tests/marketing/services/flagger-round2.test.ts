@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  MARKETING_ACTION_CLASSES, MARKETING_STANDING_RELEASES,
-  marketingStatedWords,
+  MARKETING_ACTION_CLASSES,
 } from "@payroll/contract";
 import { marketingWithin, marketingRefuse } from "../../../src/marketing";
 import { fx, uid } from "../kit";
@@ -369,30 +368,5 @@ describe("10. hostile objects", () => {
         expect(r.ok).toBe(false);
       }
     }
-  });
-});
-
-describe("11. a standing record with a cap and no usage row", () => {
-  it("stays flagged and says the row is missing", async () => {
-    const k = await flaggerKit();
-    const kind = MARKETING_ACTION_CLASSES.find((c) => c.kind === "paid"
-      && c.standing !== null && c.level2 === "standing")!;
-    const std = MARKETING_STANDING_RELEASES.find((s) =>
-      s.id === kind.standing)!;
-    const states = Object.fromEntries(marketingStatedWords(std.id)
-      .map((w) => [w, /platform/.test(w) ? "meta-ads" : "slot-1"]));
-    await put(k, "standing-release" as never, { id: "rec-1", kind: std.id,
-      client: k.client, owner: std.owner, states, level: 2,
-      ...(std.basedOn ? { basedOn: { artifact: std.basedOn, version: 1 } }
-        : {}), limits: { budgetCap: "500.00" }, start: "2026-12-01",
-      end: "2027-06-01", status: "active", releasedOn: "2026-11-30",
-      releasedBy: { name: "Layla", role: "Owner" } });
-    await put(k, "action" as never, paidAction(1, k.client, "10.00", {
-      classId: kind.id, agent: kind.owner,
-      allowedBy: { by: "standing", record: "rec-1" } }));
-    const r = await k.flagger.flagAction({ client: k.client,
-      action: uid(1) }) as any;
-    expect(r.flags.map((f: any) => f.evidence).join(" "))
-      .toContain("usage-row-missing");
   });
 });

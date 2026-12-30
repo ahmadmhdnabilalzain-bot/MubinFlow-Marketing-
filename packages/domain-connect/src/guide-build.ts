@@ -18,7 +18,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { marketingGuideProblems, type GuidePage } from "./guide-check";
 import {
-  GuideMute, guideFault, guideJudged, guideRuled, guideSaid,
+  GuideMute, guideFault, guideJudged, guideRuled, guideSaid, guideSeen,
 } from "./guide-talk";
 
 /** What the drafter is given and what it hands back: the guide, the
@@ -91,6 +91,7 @@ export async function marketingBuildGuide(env: MarketingJobEnv,
     .map((s) => `${s.id}: ${s.note}`) ?? [];
   const id = { id: `guide:${client}:${key}`.slice(0, 120), client };
   let talk: MarketingTalk | undefined = task.talk;
+  let pages: GuidePage[] = [];
   while (task.rounds < MARKETING_TALK_ROUNDS) {
     const round = task.rounds + 1;
     const made = await guideSaid("web developer", () => d.drafter({
@@ -111,6 +112,7 @@ export async function marketingBuildGuide(env: MarketingJobEnv,
         note: note(b) }));
     } else {
       draft = made.draft as MarketingGuideDraft;
+      pages = made.read;
       try {
         ({ steps, said } = await checkRound(d, draft, made.read));
       } catch (e) {
@@ -137,7 +139,9 @@ export async function marketingBuildGuide(env: MarketingJobEnv,
     }
   }
   if (talk) {
-    talk = await guideRuled(talk, d.seats, env.now, async (t) => {
+    const seats = { ...d.seats, seen: () => guideSeen(task, task.draft,
+      pages, findings.join("; ")) };
+    talk = await guideRuled(talk, seats, env.now, async (t) => {
       const w = await keep({ ...task, talk: t });
       if (!w.ok) throw new Error(`guide talk not kept: ${w.message}`);
     });

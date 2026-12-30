@@ -60,8 +60,11 @@ export async function ruling(r, t, spec, at) {
   const v = ruleOf(reply);
   if (v) {
     const m = r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
-    return m.ok && v.stands === false
-      ? { ...m, talk: { ...ruledOnWork(m.talk, work), prints } } : m;
+    // words that say nothing are no ruling: asked again, and counted
+    if (m.ok || !r.marketingTalkSaysNothing(t, v.words)) {
+      return m.ok && v.stands === false
+        ? { ...m, talk: { ...ruledOnWork(m.talk, work), prints } } : m;
+    }
   }
   const now = r.marketingTalkEvent(t, t.ruler, RULE_AGAIN, at());
   return { ok: true, talk: now,

@@ -15,6 +15,7 @@ import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
+import { jobHome } from './job-home.mjs';
 
 const RANKER = 'graphic-designer';
 const RULING = ' stands true: the card is shown; stands false: it '
@@ -115,7 +116,8 @@ function talkOn({ state, mend, d, talks }, id, note) {
 
 /** The talks' rows go to the job's folder, where the run has one. */
 export const atJob = (talks, d) => (d.jobsRoot && d.job ? atHome(talks,
-  { file: path.join(d.jobsRoot, d.job, 'held.json'), job: d.job }) : talks);
+  { file: path.join(jobHome(d.jobsRoot, d.job), 'held.json'),
+    job: d.job }) : talks);
 
 /** Talks over every noted card. `tools`: adjust(cards, notes) -> cards,
  * score(cards, prior) -> { kept, below }. `first`: the cards and score
@@ -142,7 +144,7 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
     // a ruling settles the ranker's judgement: never a gate's refusal,
     // nor a card nobody scored
     const kept0 = faults.length && talk && keptRefused(talk,
-      { dir: d.jobsRoot && path.join(d.jobsRoot, d.job), job: d.job });
+      { dir: d.jobsRoot && jobHome(d.jobsRoot, d.job), job: d.job });
     const accepted = !kept0 && !state.gone.has(id) && !scoreless(state, id)
       && (!ruling || talk.stands === true || Boolean(talk.acted))
       && (ruling && talk.stands === true || !faults.length);

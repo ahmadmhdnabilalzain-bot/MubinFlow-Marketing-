@@ -7,11 +7,9 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import type { SqlRunner } from "../../host-pg/src";
 import { S } from "../../host-pg/src/stmts";
 import { marketingPeriodOf, type MarketingTask } from "@payroll/contract";
-import { marketingScreenOf } from "@payroll/engine/marketing";
 import { marketingDemoCapabilities, marketingFixture }
   from "@payroll/marketing/marketing";
 import { scripted } from "../../pilot/tests/kit";
-import { pilotPay } from "../../pilot/src/enter-pay";
 import type { ProdHost } from "../../host-prod/src";
 import type { ServicePorts } from "../src/types";
 import { readWork } from "../src/work";
@@ -190,26 +188,20 @@ export const pct = (xs: number[], p: number) => {
 export const refusals: string[] = [];
 
 /** What a person at a client would do next, done at once: the client
- * approves, the access list is released, the plan is approved. The
- * count of answers made. */
+ * approves and the access list is released. The count of answers
+ * made. */
 export const answerPeople = (...a: Parameters<typeof answering>) =>
   people.run(true, () => answering(...a));
 
 async function answering(h: ProdHost, svc: {
   queue: Record<string, (i: unknown) => Promise<{ ok: boolean;
     code?: unknown }>>;
-  plan: { approve(i: unknown): Promise<{ ok: boolean; code?: unknown }>;
-    settle(b: unknown, i: unknown): Promise<{ ok: boolean }> };
 }, client: string, period: string, session: string): Promise<number> {
   const ports = h.ports as unknown as ServicePorts;
   const r = await readWork(ports, client, period);
   if (!r.ok) return 0;
   let n = 0;
   for (const s of r.work.waiting) {
-    if (s.screen === "plan") {
-      if (r.work.agent.length > 0 || await busy(h, client)) continue;
-      n += await plan(h, svc, client, period,
-      session); continue; }
     const call = s.kind === "release" ? svc.queue["releaseDocument"]
       : s.kind === "client-approve" ? svc.queue["approveDocument"]
         : undefined;
@@ -224,44 +216,6 @@ async function answering(h: ProdHost, svc: {
       .slice(0, 160)}`);
   }
   return n;
-}
-
-/** The plan is approved once, over every plan document: a client with
- * work still queued or running is not asked yet (the pilot asks only
- * when the walk has ended). */
-async function busy(h: ProdHost, client: string) {
-  const r = await h.db.query("select count(*) as n from queue_units where "
-    + "client = $1 and kind = 'agent-run' and state in ('queued','running')",
-  [client]);
-  return Number(r.rows[0]?.n ?? 0) > 0;
-}
-
-async function plan(h: ProdHost, svc: Parameters<typeof answerPeople>[1],
-  client: string, period: string, session: string) {
-  const l = await h.ports.store.list(client, "document");
-  if (!l.ok) return 0;
-  const best = new Map<string, number>();
-  for (const x of l.records) {
-    const e = x.record.envelope;
-    if (marketingScreenOf(e.artifact as never) !== "plan") continue;
-    if (e.status !== "signed-off" && e.status !== "released") continue;
-    best.set(e.artifact, Math.max(best.get(e.artifact) ?? 0, e.version));
-  }
-  if (best.size === 0) { refusals.push("plan: no plan documents"); return 0; }
-  const paid = await pilotPay({ ports: h.ports,
-    host: { capabilities: h.capabilities } } as never,
-    { client, period, people: { owner: OWNER } } as never,
-    "2026-12-06T09:00:00.000Z");
-  if (!paid.ok) { refusals.push(`pay ${paid.why}`); return 0; }
-  let moved = 0;
-  for (const [artifact, version] of best) {
-    const doc = { session, client, artifact, version };
-    await svc.queue.approveDocument!(doc);
-    const out = await svc.queue.releaseDocument!(doc);
-    if (!out.ok) refusals.push(`plan ${JSON.stringify(out).slice(0, 200)}`);
-    else moved = 1;
-  }
-  return moved;
 }
 
 export const T0 = Date.UTC(2026, 11, 7, 6);
@@ -302,11 +256,14 @@ export async function setUp(h: ProdHost, c: string) {
   const paid = await h.ports.store.create(c, "signup-order", { id: `${c}-o1`,
     client: c, period: p, tier: "standard", lines: [{ kind: "service",
       description: "The period", quantity: 1, unitFils: 100,
-      netFils: 100 }], netFils: 100, grossFils: 100, 
+      netFils: 100 }], netFils: 100, grossFils: 100,
+    // the client's one yes to the whole brief, as the chat keeps it
+    briefYes: { at: "2026-12-01T00:00:00.000Z", by: OWNER.userId,
+      hash: "a".repeat(64) },
     state: "paid", paidAt: "2026-12-01T00:00:00.000Z", notices: [],
     createdAt: "2026-12-01T00:00:00.000Z" } as never);
   if (!paid.ok) throw new Error(`${c} order: ${paid.message}`);
-  // and has answered both lists plan approval asks for (5dp)
+  // and has answered both lists the order asks for (5dp)
   for (const s of ["organic-social", "paid-social"]) {
     await completeList(h.ports.store, c, `${c}-o1`, s);
   }

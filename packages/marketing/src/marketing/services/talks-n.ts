@@ -4,6 +4,7 @@
 // `attempt-judge` (the quality reviewer's refusal of an attempt,
 // answered by the maker's next attempt). The reviewer's next verdict
 // confirms or asks again; the third refusal goes up.
+import { MARKETING_NO_BRIEF_YET } from "./talk-ruler-view";
 import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
@@ -11,13 +12,15 @@ import {
   marketingTalkActed, marketingTalkDue, marketingTalkHeld, marketingTalkUp,
   marketingTalkVerdict, marketingMarkOf, marketingTalkOnRuling,
   marketingTalkFile, marketingTalkFiled, marketingTalkRead,
-  marketingTalkMended, type MarketingTalk, type MarketingTalkSeats,
+  marketingTalkMended, type MarketingSeen, type MarketingTalk,
+  type MarketingTalkSeats,
   type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
 } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingRulerWords } from "./talk-seen";
 import type { MakeAttempt } from "./make-attempts";
 import { marketingActHeld } from "./talks-acted";
 import { marketingNewBytes } from "./attempt-bytes";
@@ -109,7 +112,8 @@ const INTAKE_ASKS = "account-manager";
 const INTAKE_ANSWERS = "client-onboarding";
 
 export type MarketingIntakeRuler = {
-  rule: (t: MarketingTalk) => Promise<{ enough: boolean; words: string }>;
+  rule: (t: MarketingTalk, seen: MarketingSeen) =>
+    Promise<{ enough: boolean; words: string }>;
   have: MarketingTalkSeats["have"];
   takeBack?: MarketingTalkSeats["takeBack"];
 };
@@ -173,7 +177,12 @@ export async function marketingIntakeAsked(store: MarketingStore,
 async function judged(store: MarketingStore,
   c: { client: string; order: string; enough: boolean; gaps: string[];
     words?: string | undefined; made?: string | undefined; work: unknown;
-    at: string },
+    at: string;
+    /** The draft judged, as the ruler reads it. */
+    draft: string;
+    /** What the client typed in forms, and the chat in hand. */
+    form?: object | undefined; said?: readonly { from: string;
+      text: string; at: string }[] | undefined },
   ruler?: MarketingIntakeRuler):
   Promise<{ enough: boolean; held: string | null }> {
   const ids = intakeIds(c.client, c.order);
@@ -203,10 +212,14 @@ async function judged(store: MarketingStore,
   if (t && ruler && t.ruler !== undefined && t.state !== "confirmed") {
     await save(store, t);
     const seats: MarketingTalkSeats = { have: ruler.have,
+      seen: async () => ({ brief: `${MARKETING_NO_BRIEF_YET} The list `
+        + `as filled so far: ${c.draft}`,
+        client: await marketingRulerWords(store, c.client, c.form, c.said),
+        work: c.draft }),
       ...(ruler.takeBack
         ? { takeBack: marketingRuling(ruler.takeBack) } : {}),
-      rule: marketingRuling(async (x) => {
-        const r = await ruler.rule(x);
+      rule: marketingRuling(async (x: MarketingTalk, s?: MarketingSeen) => {
+        const r = await ruler.rule(x, s!);
         return { words: r.words, stands: r.enough };
       }) };
     t = await marketingTalkUp(t, seats, () => c.at, async (x) => {
@@ -226,10 +239,7 @@ async function judged(store: MarketingStore,
 }
 
 export async function marketingIntakeJudged(store: MarketingStore,
-  c: { client: string; order: string; enough: boolean; gaps: string[];
-    words?: string | undefined; made?: string | undefined; work: unknown;
-    at: string },
-  ruler?: MarketingIntakeRuler):
+  c: Parameters<typeof judged>[1], ruler?: MarketingIntakeRuler):
   Promise<{ enough: boolean; held: string | null }> {
   return judged(store, c, ruler).catch((x) => unread(x, async (why) => {
     await marketingUnreadTell(store, c.client, c.at);

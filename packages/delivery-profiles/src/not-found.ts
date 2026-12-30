@@ -15,6 +15,6 @@ export const NOT_FOUND: readonly { where: string; what: string }[] = [
     + "which a re-encode happens; no page states it." },
   { where: "all platforms", what: "A loudness target: no page read "
     + "states one." },
-  { where: "pinterest, threads, whatsapp", what: "No profile: the "
-    + "contract names none of the three as a platform." },
+  { where: "threads, whatsapp", what: "No profile: the "
+    + "contract names neither of the two as a platform." },
 ];

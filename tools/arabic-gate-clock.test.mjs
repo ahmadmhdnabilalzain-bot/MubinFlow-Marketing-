@@ -29,8 +29,8 @@ const fails = failing('a');
 
 function world() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-clock-'));
-  const dir = path.join(root, 'WL-1');
-  fs.mkdirSync(dir);
+  const dir = path.join(root, 'internal', 'WL-1');
+  fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, '{"approvals":[]}');
   const run = async ({ editor, writer, ruler = [ruled] }) => {

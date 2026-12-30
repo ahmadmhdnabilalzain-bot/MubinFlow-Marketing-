@@ -176,9 +176,8 @@
         }
       ],
       "cadence": "once",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client",
+      "clientApproval": "none",
+      "release": false,
       "needsWhen": [
         {
           "artifact": "win-plan",
@@ -251,6 +250,9 @@
           "artifact": "assessment-website",
           "status": "signed-off"
         }
+      ],
+      "cites": [
+        { "artifact": "research-dossier", "status": "signed-off" }
       ],
       "cadence": "once",
       "clientApproval": "none",

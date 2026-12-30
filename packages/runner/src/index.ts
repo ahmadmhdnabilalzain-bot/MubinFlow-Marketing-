@@ -1,5 +1,6 @@
 export { asIntake } from "./intake-usage";
-export { serviceIds, storedServices } from "./services";
+export { serviceIds, storedServices, storedAnswers,
+  answersFor } from "./services";
 export { createRunner, sessionFor, type RunnerConfig } from "./runner";
 export { longWatch, type LongRun } from "./long-run";
 export { readAgentFile, type AgentFile } from "./definition";

@@ -25,9 +25,10 @@ const silent = (e) => e.noAnswer === true && /no output/.test(e.message);
 const alive = (pid) => {
   try { process.kill(pid, 0); } catch { return false; }
   // a killed child that waits to be collected is over
-  const stat = `/proc/${pid}/stat`;
-  return !fs.existsSync(stat)
-    || !/\) Z /.test(fs.readFileSync(stat, 'utf8'));
+  if (!fs.existsSync('/proc/self/stat')) return true;
+  try {
+    return !/\) Z /.test(fs.readFileSync(`/proc/${pid}/stat`, 'utf8'));
+  } catch { return false; } // collected since the look above
 };
 
 async function gone(files) {

@@ -72,7 +72,8 @@ describe("the client's search pack", () => {
     expect(r.status).toBe(200);
     expect(r.headers.get("content-disposition")).toContain(o.zip!.name);
     const bytes = Buffer.from(await r.arrayBuffer());
-    expect(bytes.equals(deliveryZip(o.pack!, ["en"]).bytes)).toBe(true);
+    expect(bytes.equals((await deliveryZip(o.pack!, ["en"])).bytes))
+      .toBe(true);
     // a restart reads the same file from the disk
     expect((await get()).status).toBe(200);
   });

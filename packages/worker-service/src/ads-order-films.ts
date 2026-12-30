@@ -1,5 +1,6 @@
 // An ad that waits for its film's report (ads-signature.ts): it is tried
 // again each run, and it holds back its own platform alone.
+import { noTry } from "../../../tools/lib/seat-silence.mjs";
 import { MAX_TRIES, type AdsRun, type AdsState } from "./ads-core";
 import type { AdsPlatform } from "./ads-ports";
 import { oursHeld } from "./ads-waits";
@@ -33,7 +34,8 @@ export async function signWaiting(r: AdsRun) {
       delete c.print;
       c.late = true;
     } catch (e) {
-      r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
+      // a seat that did not answer refused nothing: it is asked again
+      if (!noTry(e)) r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
       r.s.held[id] = [String((e as Error).message)];
     }
   }

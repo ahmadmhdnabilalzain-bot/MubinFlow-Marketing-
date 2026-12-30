@@ -12,6 +12,9 @@ import path from 'node:path';
 const { socialSeams } = await import('./lib/social-order-seams.mjs');
 const { standInArabic } = await import('./lib/social-arabic.mjs');
 const { standInPng } = await import('./lib/social-pictures.mjs');
+const { standInTalk } = await import('./lib/social-talk-standin.mjs');
+const { standInBriefSeats } = await import(
+  './lib/social-video-brief-standin.mjs');
 
 const AT = '2026-12-21T08:00:00Z';
 const reel = (more = {}) => ({ kind: 'reel', platform: 'instagram',
@@ -21,7 +24,7 @@ const reel = (more = {}) => ({ kind: 'reel', platform: 'instagram',
     text: { text: 'Coffee by nine.', lang: 'en' }, size: 150, y: 0.4 } },
   ...more });
 
-function rig({ revised, repaired } = {}) {
+function rig({ revised, repaired, agents, count = 1 } = {}) {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-'));
   const paid = [];
   const render = async ({ id, dir }) => {
@@ -36,16 +39,19 @@ function rig({ revised, repaired } = {}) {
   };
   const seams = socialSeams({ arabicGate: standInArabic, base,
     platform: 'instagram', jobsRoot: path.join(base, 'jobs'), job: 'gate',
-    agents: { write: async () => [reel()], seat: async () => SEAT_YES,
+    agents: { ...standInBriefSeats,
+      write: async () => Array.from({ length: count }, () => reel()),
+      seat: async () => SEAT_YES,
       repair: async (_b, p) => repaired ?? p,
-      revise: async () => revised },
+      revise: async () => revised, ...agents },
     pictures: async () => { paid.push('picture');
       return { bytes: standInPng(), standIn: true }; },
     motion: { refusal: async () => [], render },
     describe: async () => ({ text: 'a film' }),
+    talkAsk: standInTalk,
     briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'cafe',
       goals: 'reach', tone: 'warm' }) });
-  return { seams, paid };
+  return { seams, paid, base };
 }
 
 const newLook = reel({ picture: 'A different counter at noon' });
@@ -109,4 +115,69 @@ test('an approval holds for its own words only', async () => {
   const got = await seams.revise('c', 'o1', p, 'say tea');
   assert.match(got.rescript.en, /Tea by ten/);
   assert.deepEqual(paid, []);
+});
+
+const briefPath = (base, p) => path.join(base, 'pieces', 'c', 'o1',
+  `${p.id}.video-brief.json`);
+
+for (const count of [12, 24]) {
+  test(`a month of ${count}: each video gets its own signed brief`,
+    async () => {
+      const { seams, base } = rig({ count });
+      const plan = await seams.makePlan('c', 'o1', count, AT);
+      assert.equal(plan.pieces.length, count, plan.message);
+      for (const p of plan.pieces) {
+        await seams.makeVideo('c', 'o1', p, p.script);
+        const brief = JSON.parse(fs.readFileSync(briefPath(base, p), 'utf8'));
+        assert.equal(brief.envelope.signOff.by, 'creative-director');
+        assert.equal(brief.script, p.script.en);
+      }
+    });
+}
+
+for (const [name, agents, why] of [
+  ['with no writer of the brief', { videoBrief: undefined }, /no seat writes/],
+  ['while the seat returns the brief', { briefSeat: async () => ({ ok: false,
+    reasons: ['It drops the script.'] }) }, /video-brief|the talk is kept/],
+  ['while a question waits', { videoBrief: async () => ({
+    questions: ['Who may approve the price claim?'] }) },
+  /Who may approve the price claim/]]) {
+  test(`no film ${name}`, async () => {
+    const { seams, paid, base, p } = await planned({ agents });
+    await assert.rejects(seams.makeVideo('c', 'o1', p, p.script), why);
+    assert.equal(fs.existsSync(briefPath(base, p)), false);
+    assert.deepEqual(paid, []);
+  });
+}
+
+test('take the signature away and nothing more is made', async () => {
+  let looks = 0;
+  const { seams, paid, base, p } = await planned({ agents: { revise:
+    async () => reel({ picture: `Another counter, take ${looks++}` }) } });
+  const made = await seams.makeVideo('c', 'o1', p, p.script);
+  const file = briefPath(base, p);
+  const signed = JSON.parse(fs.readFileSync(file, 'utf8'));
+  paid.length = 0;
+  for (const unsigned of [{ envelope: { status: 'draft' } },
+    { envelope: { status: 'signed-off', signOff: { by: 'copywriter' } } },
+    { script: 'another script' }]) {
+    fs.writeFileSync(file, JSON.stringify({ ...signed, ...unsigned }));
+    await assert.rejects(seams.revise('c', 'o1', { ...p, ...made },
+      'another counter'), /video-brief is signed/, JSON.stringify(unsigned));
+  }
+  assert.deepEqual(paid, []);
+});
+
+test('the question of a brief leaves once the brief is signed', async () => {
+  let asked = 0;
+  const videoBrief = async (...a) => (asked++ === 0
+    ? { questions: ['Who may approve the price claim?'] }
+    : standInBriefSeats.videoBrief(...a));
+  const { seams, base, p } = await planned({ agents: { videoBrief } });
+  const rows = () => JSON.parse(fs.readFileSync(path.join(base, 'pieces',
+    'c', 'o1', 'held.json'), 'utf8')).map((r) => r.matter);
+  await assert.rejects(seams.makeVideo('c', 'o1', p, p.script), /price/);
+  assert.deepEqual(rows(), [`video-brief:${p.id}`]);
+  await seams.makeVideo('c', 'o1', p, p.script);
+  assert.deepEqual(rows(), []);
 });

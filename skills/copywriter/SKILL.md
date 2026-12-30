@@ -98,8 +98,7 @@ The client's switch sets the level (1 by default, 2 when off).
   Creative Director; internal hand-offs.
 - **Inside a standing release** (level 2 only, within limits): copy that
   matches a released calendar or approved flow with its approved wording and
-  claims, and advert copy the released paid plan names; any change of wording
-  or claim is outside it.
+  claims; any change of wording or claim is outside it.
 - **Prepared for the client's release**: every `copy-deliverable`, signed off
   by the Creative Director (with a `review-decision` when returned), with
   client approval on record for claims; the client releases it unless a

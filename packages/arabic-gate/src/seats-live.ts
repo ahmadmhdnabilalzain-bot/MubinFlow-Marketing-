@@ -35,11 +35,11 @@ export function marketingRuntimeSeats(runtime: { models: Record<string,
   return { editor, second };
 }
 
-/** The model of the creative director, who rules a talk that goes up. */
-export function marketingRulerModel(runtime: { models: Record<string,
-  string> }): string {
-  const m = runtime.models["creative-director"];
-  if (!m) throw new Error("org/runtime.json has no creative-director row");
+/** The model a talk that goes up is ruled on (5dh). */
+export function marketingRulerModel(runtime: { rulingModel?: string }):
+  string {
+  const m = runtime.rulingModel;
+  if (!m) throw new Error("org/runtime.json has no rulingModel");
   return m;
 }
 

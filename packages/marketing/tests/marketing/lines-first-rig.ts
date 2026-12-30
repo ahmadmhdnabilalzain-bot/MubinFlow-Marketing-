@@ -1,4 +1,5 @@
 // A job with a built site, and the wait for a client's line on file.
+import { createCited } from "./services/inputs-kit";
 import {
   marketingMemoryStore, marketingOpenJob, type MarketingStore,
 } from "../../src/marketing";
@@ -21,7 +22,8 @@ export async function adjustWorld() {
   const job = j.ok ? j.job.number : "";
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  await store.create(C, "document", { client: C, jobNumber: job,
+  await createCited(store, C,
+    { client: C, jobNumber: job,
     envelope: { ...base, client: C, version: 40, status: "signed-off",
       signOff: { by: "operations-manager", date: "2027-07-01" } },
     body: f["body"] } as never);

@@ -1,5 +1,7 @@
 // A website job ready to deliver (LEDGER 4qt): the build, the floor,
 // the client's approval and the site bar, for the zip tests.
+import { KIT_ORDER } from "./services/yes-kit";
+import { fileCited } from "./services/inputs-kit";
 import { expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -64,7 +66,7 @@ export async function world(day = 16) {
   await store.create(C, "client-file", { client: C, number: "C-0042",
     strict: true, createdAt: now() });
   const j = await marketingOpenJob(env, { client: C, kind: "website",
-    title: "Site", by: agent });
+    title: "Site", order: KIT_ORDER, by: agent });
   const job = j.ok ? j.job.number : "";
   await marketingStartJobStep(env, { client: C, job,
     artifact: "website-launch", kind: "sign-off" as const,
@@ -77,6 +79,8 @@ export type W = Awaited<ReturnType<typeof world>>;
 export async function ready(w: W, between?: () => Promise<unknown>,
   assets = true) {
   const b = loadFixture("website-build");
+  await fileCited(w.store, C,
+    { ...b, jobNumber: w.job } as never);
   await w.store.create(C, "document", { client: C, jobNumber: w.job,
     envelope: { ...b["envelope"], client: C, version: V },
     body: b["body"] } as never);
@@ -101,9 +105,15 @@ export async function ready(w: W, between?: () => Promise<unknown>,
 
 /** The entries of a zip, read back. */
 export function readZip(buf: Buffer): Map<string, string> {
+  return new Map([...readZipBytes(buf)].map(([k, v]) =>
+    [k, v.toString()]));
+}
+
+/** The same entries as bytes, for the PDFs. */
+export function readZipBytes(buf: Buffer): Map<string, Buffer> {
   let end = buf.length - 22;
   while (end >= 0 && buf.readUInt32LE(end) !== 0x06054b50) end--;
-  const out = new Map<string, string>();
+  const out = new Map<string, Buffer>();
   let at = buf.readUInt32LE(end + 16);
   for (let i = 0; i < buf.readUInt16LE(end + 10); i++) {
     const method = buf.readUInt16LE(at + 10), size = buf.readUInt32LE(at + 20);
@@ -112,7 +122,7 @@ export function readZip(buf: Buffer): Map<string, string> {
     const start = local + 30 + buf.readUInt16LE(local + 26)
       + buf.readUInt16LE(local + 28);
     const raw = buf.subarray(start, start + size);
-    out.set(name, (method === 0 ? raw : inflateRawSync(raw)).toString());
+    out.set(name, method === 0 ? raw : inflateRawSync(raw));
     at += 46 + n + buf.readUInt16LE(at + 30) + buf.readUInt16LE(at + 32);
   }
   return out;
