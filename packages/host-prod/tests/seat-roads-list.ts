@@ -20,7 +20,7 @@ export const SEAT_ROADS: Record<string, Road> = {
   "host-prod/src/services.ts": { walks: ["intake sorter",
     "intake sorter, through the built host", "intake file reader"] },
   "host-prod/src/build.ts": { walks: ["intake picture looker",
-    "mail reader"], notWalked: "agent runs: not walked yet" },
+    "mail reader", "agent run of a website order"] },
   "runner/src/index.ts": { walks: [],
     notWalked: "exports only" },
   "runner/src/sorter.ts": { walks: ["intake sorter"] },

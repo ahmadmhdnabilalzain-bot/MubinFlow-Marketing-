@@ -24,6 +24,7 @@ import { hostGate } from "../src/gate";
 import { gateTalksStep } from "../src/gate-talks-step";
 import { decideOf, readerOf } from "../src/model-ask";
 import { freshDb, hand, host, START } from "./kit";
+import { ensureJobFolder } from "../src/job-usage";
 import { paidOrder } from "./seat-order";
 import { SEAT_ROADS } from "./seat-roads-list";
 import { SERVER_UNSET, standInClaude } from "./seat-stand-in";
@@ -57,9 +58,11 @@ beforeAll(() => {
   writeFileSync(path.join(box, "bin", "claude"),
     standInClaude(called));
   chmodSync(path.join(box, "bin", "claude"), 0o755);
-  mkdirSync(path.join(ORDERS, "C-0001"), { recursive: true });
-  writeFileSync(path.join(ORDERS, "C-0001", "order.json"),
-    JSON.stringify({ sector: "restaurant" }));
+  for (const c of ["C-0001", "walk-client"]) {
+    mkdirSync(path.join(ORDERS, c), { recursive: true });
+    writeFileSync(path.join(ORDERS, c, "order.json"),
+      JSON.stringify({ sector: "restaurant" }));
+  }
   for (const k of SERVER_UNSET) delete process.env[k];
   Object.assign(process.env, { MF_JOBS_ROOT: path.join(box, "jobs"),
     MARKETING_ORDERS_DIR: ORDERS,
@@ -69,6 +72,16 @@ afterAll(() => {
   process.env = kept;
   rmSync(box, { recursive: true, force: true });
 });
+
+function signBrief(order: string) {
+  const docs = path.join(box, "jobs", order, "docs");
+  mkdirSync(docs, { recursive: true });
+  writeFileSync(path.join(docs, "client-brief.json"), JSON.stringify({
+    envelope: { status: "signed-off", version: 1,
+      signOff: { by: "operations-manager", date: "2026-12-01" },
+      clientApproval: { name: "Noor", date: "2026-12-01" } },
+    body: {} }));
+}
 
 const asked = () => existsSync(called)
   ? readFileSync(called, "utf8").length : 0;
@@ -239,6 +252,29 @@ const WALKS: Record<string, () => Promise<void>> = {
       en: "Your sales this month were AED 500.",
       ar: "إليكم ملخص مبيعاتكم لهذا الشهر." } as never)
       .catch(() => undefined);
+    expect(sdk.calls.length).toBeGreaterThan(before);
+    await h.close();
+  },
+  "agent run of a website order": async () => {
+    const before = sdk.calls.length;
+    const h = await host(await freshDb(), {},
+      { jobs: { root: path.join(box, "jobs") } });
+    const client = "walk-client", order = "walk-order";
+    await paidOrder(h, { client, order, job: "C-0002-J001",
+      doc: "client-brief" });
+    signBrief(order);
+    // the folder the host makes when it opens the order's job
+    await ensureJobFolder(h.ports.store, path.join(box, "jobs"), client,
+      "C-0002-J001");
+    const got = await h.queue.handlers["agent-run"]!.run({ client,
+      payload: { task: { client, jobNumber: "C-0002-J001",
+        id: "1c0b5c58-0a1d-4c1e-8f3a-444444444444",
+        agent: "web-developer", artifact: "website-build", step: "make",
+        todo: "Build the home page.", builtFrom: [], version: 1,
+        state: "queued", createdAt: h.time.iso(),
+        period: "2026-12-08-1d" } },
+    } as never);
+    expect(got).toMatchObject({ result: { run: { state: "done" } } });
     expect(sdk.calls.length).toBeGreaterThan(before);
     await h.close();
   },
