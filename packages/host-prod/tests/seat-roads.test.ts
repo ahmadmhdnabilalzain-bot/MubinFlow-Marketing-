@@ -7,6 +7,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import type { RunContext } from "@payroll/marketing-queue";
 import { sdkSee } from "@payroll/marketing-intake-reader";
 import {
   doorSession, modelSorter, newStats, runnerIntakeLooker,
@@ -82,6 +83,11 @@ afterAll(() => {
   process.env = kept;
   rmSync(box, { recursive: true, force: true });
 });
+
+/** No road here takes more from a vendor in the middle of its run. */
+const ctx: RunContext = { more: async () => {
+  throw new Error("nothing more is taken here");
+} };
 
 const signBrief = (order: string) =>
   signed(path.join(box, "jobs"), order);
@@ -260,7 +266,7 @@ const WALKS: Record<string, () => Promise<void>> = {
   "mail reader": async () => {
     const before = sdk.calls.length;
     const h = await host(await freshDb(),
-      { mailReader: undefined });
+      { mailReader: null });
     await checkClientMessage({ client: "walk-client", key: "delivery/m1",
       en: "Your sales this month were AED 500.",
       ar: "إليكم ملخص مبيعاتكم لهذا الشهر." } as never)
@@ -286,7 +292,7 @@ const WALKS: Record<string, () => Promise<void>> = {
         todo: "Build the home page.", builtFrom: [], version: 1,
         state: "queued", createdAt: h.time.iso(),
         period: "2026-12-08-1d" } },
-    } as never);
+    } as never, ctx);
     expect(got).toMatchObject({ result: { run: { state: "done" } } });
     expect(sdk.calls.length).toBeGreaterThan(before);
     await h.close();

@@ -26,10 +26,8 @@ import { world } from "./order-world";
 // the pre-make pause (LEDGER 4tr) holds every visual step; no variable
 // lifts it, so a test that makes with fakes opens the gate in code
 import "../../../tools/lib/gate-testkit.mjs";
-// @ts-expect-error plain module of the tools
 import { conceptFingerprint } from "../../../tools/lib/step-loop.mjs";
 import { hashOf, headlineLines }
-  // @ts-expect-error plain module of the tools
   from "../../../tools/lib/arabic-headlines.mjs";
 
 const OID = "00000000-0000-4000-8000-0000000000a1";

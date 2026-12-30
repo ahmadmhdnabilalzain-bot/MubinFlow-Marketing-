@@ -91,8 +91,7 @@ async function searchShown() {
   const search = { ...searchWiring({ store: x.h.ports.store,
     ask: async () => { throw new Error("no model"); },
     out: fs.mkdtempSync(path.join(os.tmpdir(), "s-")),
-    now: x.h.time.iso, rules: { seat: "performance-lead",
-      escalateTo: "creative-director" } }),
+    now: x.h.time.iso, rules: { seat: "performance-lead" } }),
   open: async () => [{ order: "s1", since }] };
   return { x, w: { env: {}, search } as RunnerWiring };
 }
@@ -107,7 +106,8 @@ async function adsShown() {
       pause: async () => {}, totals: async () => ({ spendAed: 0,
         reach: 0, clicks: 0, results: 0 }) },
     creatives: standInCreatives, ask: null,
-    read: async () => ({ verdict: "clear", why: "", costMicros: 0 }) });
+    read: async () => JSON.stringify(
+      { verdict: "clear", why: "", costMicros: 0 }) });
   // a client whose silence approves after 48 hours: not regulated
   const profile = marketingFixture("client-profile") as object;
   expect(await x.h.ports.store.create(CLIENT, "profile", { ...profile,
