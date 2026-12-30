@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 16,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "branch goes to main. The owner is \"they\". Never ask again ",
@@ -28126,8 +28126,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/agent-silent.test.ts",
-    "packages/host-prod/tests/job-usage.test.ts"
+    "packages/host-prod/tests/job-usage.test.ts",
+    "packages/host-prod/tests/seat-agent-run.test.ts"
    ]
   },
   {
@@ -30986,11 +30986,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/gate-kept.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// shown; a piece that changed, or that a check then ",
-    "refuses, drops it"
+    "refuses, drops it ⏎ * never holds another's yes. */"
    ],
    "check": "review",
    "reasonKey": "guidance",

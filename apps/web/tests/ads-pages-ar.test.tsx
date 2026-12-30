@@ -22,9 +22,6 @@ const now = vi.hoisted(() => ({ lang: "en" as "en" | "ar",
   unread: false, months: [] as unknown[] }));
 // the platforms' group has its Arabic and no gate record yet: read as
 // gated, as the other client screens' Arabic test does
-// a paid client (the unpaid one is unpaid-connect.test)
-vi.mock("../src/server/paid-connect", () => ({
-  mayConnect: async () => true }));
 vi.mock("../../../org/client-arabic/gated.json", async (orig) => {
   const o = (await orig()) as { default: { gated: string[] } };
   return { default: { ...o.default,
@@ -86,8 +83,7 @@ beforeAll(async () => {
     descriptions: ["خبز"] };
   first!.creative.media = { kind: "image", file: "a.png" };
   first!.creative.film = FILM;
-  // their own words for this ad, filed and not taken: said at the ad
-  first!.refused = "a claim we do not make";
+  first!.refused = "empty";
   second!.status = "rewriting";
   s.plan!.wholeUae = true;
   await r.records.put(ADS_ORDER_STATE, key, s);
