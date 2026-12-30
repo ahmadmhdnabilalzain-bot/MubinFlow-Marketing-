@@ -28855,11 +28855,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/chat-silence.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// A seat that is silent, refuses our key or is held, in a ",
-    "chat with a"
+    "// A seat that is silent, refuses our key or is held, or a ",
+    "call our own ⏎ // door refuses, in a chat with a client, ",
+    "is no try: the words stay on"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -29831,11 +29832,9 @@
     "something ⏎ * seat that fails to answer, or a draft that ",
     "is never good enough,"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/floor-guide-refused.test.ts"
    ]
   },
   {
@@ -29920,6 +29919,21 @@
    "words": [
     "/** What a ruling says the writer must now do with the ",
     "piece. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/gate-kept.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// shown; a piece that changed, or that a check then ",
+    "refuses, drops it"
    ],
    "check": "review",
    "reasonKey": "guidance",
