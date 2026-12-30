@@ -4,7 +4,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { loadPriceTable } from "../src";
+import { loadPriceTable, maySpend } from "../src";
 import { choiceFor } from "../src/period";
 import { PERIOD, payByEvent, newClient, world } from "./kit";
 
@@ -49,5 +49,19 @@ describe("an order with no recommendation on file", () => {
       .toMatchObject({ ok: false, code: "no-price" });
     expect((await w.flow.pay(client, o.order.id,
       { success: "/ok", cancel: "/no" })).ok).toBe(false);
+  });
+  // set-up takes 30 days; a social month from that day has 31
+  it("is found under the period entered for the same day", async () => {
+    const planned = `${PERIOD.start}-30d`;
+    const w = world({ prices, paymentsOn: true, planned });
+    const client = await newClient(w);
+    const o = await w.flow.choose(client, "",
+      { start: PERIOD.start, month: true }, "organic-social");
+    if (!o.ok) throw new Error(o.message);
+    await w.book.saveOrder({ ...o.order, package: 1 });
+    w.brief.confirmed = true;
+    await payByEvent(w, client, o.order.id);
+    expect(await maySpend(w.book, client, planned))
+      .toMatchObject({ ok: true });
   });
 });
