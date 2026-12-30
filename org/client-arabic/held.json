@@ -8,6 +8,11 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "ads-core": {
+   "owesFilm": [
+    "add the film file your YouTube link plays"
+   ]
+  },
   "search-watch": {
    "approve": [
     "read your change set and approve it or send your comments"

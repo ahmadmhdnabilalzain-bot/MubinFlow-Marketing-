@@ -217,8 +217,8 @@ function owedByClient(s: AdsState | undefined): boolean {
     && shownAds(s!).length > 0;
 }
 
-/** Their film file alone is waited for: reminded like any step, never
- * closed for it, as no message of ours names the file yet. */
+/** Their film file alone is waited for: a wait on the client like any
+ * other, reminded and closed on the same days. */
 const filmOnly = (s: AdsState | undefined) => !!s && !s.asks?.make
   && filmAwaited(s);
 
@@ -238,7 +238,7 @@ function askedAt(s: AdsState): string {
 }
 
 type AdsFact = { order: string; paid: boolean; waiting: boolean;
-  owes?: say.Words; keepOpen?: boolean; waitingSince: string;
+  owes?: say.Words; waitingSince: string;
   lastClientActionAt: string; askedAt?: string; approved: boolean;
   lastRoundAt?: string; roundsUsed: number };
 
@@ -265,7 +265,9 @@ export function adsOrderWatch(records: ServiceRecords,
         const waits = film || owedByClient(s);
         const since = s ? (waits ? askedAt(s) : s.since) : rec.paidAt;
         out.push({ order, paid: true, waiting: waits,
-          ...(film ? { keepOpen: true }
+          // the first reminder, a day in, is what asks for the file
+          ...(film ? { owes: adsLine("ads-core.owesFilm"), askedAt:
+            new Date(Date.parse(since) + 24 * HOUR).toISOString() }
             : waits ? { owes: OWES[step]! } : {}), waitingSince: since,
           lastClientActionAt: s?.lastClientAt ?? since,
           ...(waits && step === "link" && s?.linkAsked

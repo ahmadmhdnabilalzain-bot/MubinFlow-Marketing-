@@ -77,11 +77,11 @@ describe("an ad that waits for the client's own film file", () => {
       expect(await open(w.matters())).toEqual([]);
       expect(await open(w.rows())).toEqual([]);
       expect(await w.delays()).toEqual([]);
-      // reminded daily; never closed for a silence about a thing no
-      // message of ours has named yet
+      // reminded daily, by the file's name; asked from the first one
       expect(await w.fact()).toMatchObject({ waiting: true,
-        keepOpen: true });
-      expect((await w.fact()).owes).toBeUndefined();
+        askedAt: "2026-12-02T09:00:00.000Z" });
+      expect((await w.fact()).owes?.en)
+        .toBe("add the film file your YouTube link plays");
     });
 
   it("sends no advice on ads while there is no ad to see", async () => {
@@ -101,6 +101,5 @@ describe("an ad that waits for the client's own film file", () => {
     const f = await w.fact();
     expect(f.waiting).toBe(true);
     expect(f.owes?.en).toContain("approve your ads");
-    expect("keepOpen" in f).toBe(false);
   });
 });
