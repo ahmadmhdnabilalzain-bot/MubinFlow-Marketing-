@@ -65,11 +65,20 @@ export function platforms() {
   return { seams, log, linked, setSpend };
 }
 
+/** What each seat of the ad's talk says, asked about the claim it could
+ * not settle. A ruling never lifts the claims gate. */
+const TALK: [RegExp, string][] = [
+  [/^You are the manager/, "Hold the line that promises the best bread; "
+    + "show the client the ads that claim nothing."],
+  [/^You (write|read) paid/, "I accept the ruling: the promising line "
+    + "stays held and the other ads go to the client."]];
+
 /** The readers' stand-in: an ad that promises results fails the gate. */
 export const reader: Parameters<typeof preflightMaker>[2] = async (q) => ({
   verdict: q.question.startsWith("Does the ad promise")
     && /guaranteed|مضمون/.test(q.material) ? "stop" : "clear",
-  why: "recorded reader", costMicros: 0 });
+  why: TALK.find(([seat]) => seat.test(q.role))?.[1] ?? "recorded reader",
+  costMicros: 0 });
 
 /** A maker with two Meta ads, one of them making a claim. */
 export const maker: Parameters<typeof preflightMaker>[1] = async (c, o,
