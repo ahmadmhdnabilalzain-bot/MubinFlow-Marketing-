@@ -30360,11 +30360,12 @@
     "what the message ⏎ /** Why a person must look at this ",
     "message, if they must. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/consent-row-",
+     "closes.test.ts"
+    ]
    ]
   },
   {
