@@ -1,0 +1,199 @@
+{
+ "note": [
+          "The noes of LEDGER 5bh to 5em that stand (5bc).",
+          "A \"gap\" has no block yet; it gets one by \"due\".",
+          "A no he takes back leaves with its block (5bb)."
+         ],
+ "noes": [
+          {
+           "id": "5by",
+           "no": "5by",
+           "words": ["That's why it's not just coded answers"],
+           "instead": ["an open conversation led by the agent"],
+           "block": {
+                     "file": "packages/marketing/src/marketing/services/setup.ts",
+                     "fn": "choices"
+                    },
+           "attempt": {
+                       "file": "packages/marketing/tests/marketing/services/setup.test.ts",
+                       "test": "takes no business fact as a tick (5by)"
+                      }
+          },
+          {
+           "id": "5bz",
+           "no": "5bz",
+           "words": ["never, never, ever a chat gets refreshed or gone"],
+           "instead": ["every chat kept in the client's profile"],
+           "gap": ["no refusal of a chat reset"],
+           "due": "2027-01-10"
+          },
+          {
+           "id": "5ca",
+           "no": "5ca",
+           "words": ["i cant finalize prices"],
+           "instead": ["the price is shown before paying"],
+           "block": {
+                     "file": "tools/lib/owner-terms-gate.mjs",
+                     "fn": "ownerTermsFaults"
+                    },
+           "attempt": {
+                       "file": "tools/owner-terms-unset-price.test.mjs",
+                       "test": "a figure, a range, free or a come-back"
+                      }
+          },
+          {
+           "id": "5bu",
+           "no": "5bu",
+           "words": [
+                     "after that, it's purely the agents working with each ",
+                     "other"
+                    ],
+           "instead": ["a named agent makes each open choice"],
+           "block": {
+                     "file": "packages/signup/src/pay-ask.ts",
+                     "fn": "marketingPayAsk"
+                    },
+           "attempt": {
+                       "file": "packages/signup/tests/pay-first.test.ts",
+                       "test": "refuses while the list is short"
+                      }
+          },
+          {
+           "id": "5cw",
+           "no": "5cw",
+           "words": ["There's no conversation after that"],
+           "instead": ["everything asked before payment"],
+           "block": {
+                     "file": "packages/signup/src/pay-ask.ts",
+                     "fn": "marketingPayAsk"
+                    },
+           "attempt": {
+                       "file": "packages/signup/tests/pay-first.test.ts",
+                       "test": "refuses while the list is short"
+                      }
+          },
+          {
+           "id": "5dp-close",
+           "no": "5dp",
+           "words": [
+                     "he cannot end the conversation with the client unless ",
+                     "he is 100% sure that all what is needed has been ",
+                     "taken"
+                    ],
+           "instead": ["the order waits on hold"],
+           "block": {
+                     "file": "packages/signup/src/pay-ask.ts",
+                     "fn": "marketingPayAsk"
+                    },
+           "attempt": {
+                       "file": "packages/signup/tests/pay-first.test.ts",
+                       "test": "refuses while the brief is not confirmed"
+                      }
+          },
+          {
+           "id": "5dp-words",
+           "no": "5dp",
+           "words": ["It cannot be just summarized or limited"],
+           "instead": ["the words go whole"],
+           "block": {"file": "tools/words-whole.test.mjs", "fn": "cuts"},
+           "attempt": {
+                       "file": "tools/words-whole.test.mjs",
+                       "test": "a planted cut of a held reason is found"
+                      }
+          },
+          {
+           "id": "5dp-manager",
+           "no": "5dp",
+           "words": ["a staff cannot disagree with his manager"],
+           "instead": ["the agent asks only what is unclear"],
+           "gap": ["no code refuses the disagreement"],
+           "due": "2027-01-10"
+          },
+          {
+           "id": "5df",
+           "no": "5df",
+           "words": [
+                     "there shouldnt be a single case where they dont ",
+                     "finish their conversation without a final ",
+                     "confirmation"
+                    ],
+           "instead": ["the one who opened it confirms"],
+           "block": {
+                     "file": "tools/lib/talk-gate.mjs",
+                     "fn": "orderTalkProblems"
+                    },
+           "attempt": {
+                       "file": "tools/talk-gate.test.mjs",
+                       "test": "a talk is found wherever a record keeps it"
+                      }
+          },
+          {
+           "id": "5dg",
+           "no": "5dg",
+           "words": [
+                     "Why shall we put a limit on the type of conversation?"
+                    ],
+           "instead": ["open talks, as in a company"],
+           "block": {
+                     "file": "tools/lib/approvals.mjs",
+                     "fn": "checkApprovals"
+                    },
+           "attempt": {
+                       "file": "tools/check-org.test.mjs",
+                       "test": "5dg: approvals may hold no cap"
+                      }
+          },
+          {
+           "id": "5dq-connect",
+           "no": "5dq",
+           "words": ["we will not connect to the client unless he paid"],
+           "instead": ["accounts linked after payment"],
+           "gap": ["the screen holds it; no server refusal found"],
+           "due": "2027-01-10"
+          },
+          {
+           "id": "5dv",
+           "no": "5dv",
+           "words": ["we don't copy what those references do exactly"],
+           "instead": ["we upgrade them"],
+           "block": {"file": "tools/lib/pre-make.mjs", "fn": "premake"},
+           "attempt": {
+                       "file": "tools/owner-noes-product.test.mjs",
+                       "test": "no 4pk:"
+                      }
+          },
+          {
+           "id": "5dw",
+           "no": "5dw",
+           "words": ["the concepts won't be shared unless the client pays"],
+           "instead": ["concepts start once paid"],
+           "block": {"file": "tools/lib/pay-first.mjs", "fn": "payHolds"},
+           "attempt": {
+                       "file": "tools/owner-noes-product.test.mjs",
+                       "test": "no 4re:"
+                      }
+          },
+          {
+           "id": "5cm",
+           "no": "5cm",
+           "words": [
+                     "we don't just generate content for the sake of ",
+                     "generating"
+                    ],
+           "instead": ["each piece has its reason on file"],
+           "gap": ["no piece is refused for no reason"],
+           "due": "2027-01-10"
+          },
+          {
+           "id": "5ck",
+           "no": "5ck",
+           "words": [
+                     "all the pictures you generated for the furniture and ",
+                     "whatever are rejected"
+                    ],
+           "instead": ["the director names its idea first"],
+           "gap": ["a picture on a plain brief is not refused"],
+           "due": "2027-01-10"
+          }
+         ]
+}
