@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ruled } from './lib/had-testkit.mjs';
+import { atHome } from './lib/talk-home.mjs';
 import { HAVE_ASK, ruleOf, settle, talkRules } from './lib/talks.mjs';
 
 const VAGUE = ['better better', 'redo redo', 'wow wow', 'none, none',
@@ -14,6 +15,8 @@ const VAGUE = ['better better', 'redo redo', 'wow wow', 'none, none',
   'see above', 'same as above', 'as above', 'x', 'أفضل', 'لا شيء',
   'not good enough', 'up to you', 'whatever works', 'as you see fit'];
 const ABOUT = 'The text is cut off.';
+// every talk is filed under its job, so a held one has somewhere to tell
+const filed = () => atHome([], { on: {}, job: 'J1' });
 const unclear = JSON.stringify({ confirmed: false,
   words: 'I cannot do this without guessing: what exactly changes?' });
 
@@ -25,9 +28,9 @@ test('the ask of every side names the test', () => {
 for (const vague of VAGUE) {
   test(`"${vague}" leads to no work and back to the manager`, async () => {
     const rulings = [], shown = [];
-    const t = await settle([], { id: 'J/x', channel: 'app-look',
+    const t = await settle(filed(), { id: 'J/x', channel: 'app-look',
       opener: 'creative-director', answerer: 'web-developer',
-      about: ABOUT, answer: 'It fits.', save: () => {},
+      about: ABOUT, answer: 'It fits.', save: () => {}, material: () => 'the page',
       read: async () => ({ settled: false, words: 'It is still cut.' }),
       again: async () => 'It still fits.',
       rule: async (x) => { rulings.push(x); return ruled(vague, false); },
@@ -41,9 +44,9 @@ for (const vague of VAGUE) {
 
 test('an echoed ruling is counted and not bought for ever', async () => {
   let bought = 0;
-  await assert.rejects(settle([], { id: 'J/e', channel: 'app-look',
+  await assert.rejects(settle(filed(), { id: 'J/e', channel: 'app-look',
     opener: 'creative-director', answerer: 'web-developer', about: ABOUT,
-    answer: 'It fits.', save: () => {},
+    answer: 'It fits.', save: () => {}, material: () => 'the page',
     read: async () => ({ settled: false, words: 'It is still cut.' }),
     again: async () => 'It still fits.',
     rule: async () => { bought += 1; return ruled(ABOUT, false); },
