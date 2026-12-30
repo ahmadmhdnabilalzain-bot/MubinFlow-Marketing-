@@ -3,6 +3,7 @@
 // the real adapters of the host, keeps the order in the service's own
 // records, and queues one plain message when the order reaches a client
 // step, starts work, or is whole. No step waits on a person of ours.
+import { noteNudge, reminded } from "./silence-nudge";
 import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import {
   marketingTalkReleased,
@@ -82,6 +83,11 @@ const outbox = (e: JobEnv): NonNullable<SearchPorts["tell"]> => async (
 const heard = (e: JobEnv): NonNullable<SearchPorts["heard"]> => (
   o, key, shownAt, now) => clientTold(e.host.ports, e.records, o.client,
   { base: key, keys: [key], shownAt, now });
+
+const nudge = (e: JobEnv): NonNullable<SearchPorts["nudge"]> => ({
+  reminded: (o, base, end, now) => reminded(e, o.client,
+    { base, scope: `search/${o.id}`, end, now }),
+  sent: (o, base, n) => noteNudge(e.records, o.client, base, n) });
 
 /** Client memory for a search order: the hand-over joins the record, and
  * the month's report states the bar (its figures come from the
@@ -184,6 +190,7 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
       marketingTalkReleased(e.host.ports.store, o.client, t)));
   }
   const r = await tick(o, { ...p, tell: outbox(e), heard: heard(e),
+    nudge: nudge(e),
     save: (x) => e.records.put(COLLECTION, keyOf(x.client, x.id), x),
     held: (client) => deliveryHold(e, client, o.id), ...memory(e),
     talkStore: e.host.ports.store }, at,
@@ -282,8 +289,9 @@ const shortOf = (o: SearchOrder): string | null =>
 function standing(o: SearchOrder): string | null {
   if (o.stuck) return `search-order:${o.id} stopped: ${o.stuck}`;
   if (!o.quiet) return shortOf(o);
-  return `search-order:${o.id} waits at ${o.quiet.step}: the seat gave no `
-    + "answer; the clock asks again";
+  return `search-order:${o.id} waits at ${o.quiet.step}: ${o.quiet.held
+    ? "the draft is held by our review (4ts)" : "the seat gave no answer"}; `
+    + "the clock asks again";
 }
 
 /** The team's matter of an order that stands, cleared once it goes on. */

@@ -7,9 +7,10 @@ import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import {
-  marketingJobFolder, marketingOk, marketingRefuse,
+  marketingHeldAlarm, marketingHeldOver, marketingJobFolder,
+  marketingOk, marketingRefuse, marketingShown,
   type MarketingFolderFile, type MarketingRunner,
-  type MarketingStoreOps,
+  type MarketingStore, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
 import { withOrderFile } from "../../../tools/lib/sector-bar-door.mjs";
 
@@ -49,12 +50,37 @@ async function writeCap(files: MarketingFolderFile[], jobsRoot: string) {
   }
 }
 
+// our own door or gateway turning a call away, not the model failing
+export const DOOR_REFUSED =
+  /\b(usage|sector bar|generation loop|talk|rule)\b[^:]{0,20}refused/;
+
+/** A run our own door refused is one team row for the job's agent,
+ * closed by the next run that gets through. */
+async function seatRow(store: MarketingStore, client: string,
+  task: { jobNumber?: string | undefined; agent: string },
+  run: { state: string; errorData?: unknown; endedAt?: unknown }) {
+  const subject = `seat ${task.jobNumber ?? "no job"} ${task.agent}`;
+  const at = String(run.endedAt ?? new Date().toISOString());
+  const why = String(run.errorData ?? "");
+  if (run.state === "done") {
+    await marketingHeldOver(store, client, subject, "a run got through",
+      at);
+  } else if (DOOR_REFUSED.test(why)) {
+    await marketingHeldAlarm(store, client, subject, "your work",
+      marketingShown(`We refused our own call, so ${task.agent} has not run. `
+        + why, 400), at, "run");
+  }
+}
+
 /** The runner, after the cap of the task's job is in its folder and
  * under the client's order file. */
 export function withJobCap(runner: MarketingRunner,
-  store: MarketingStoreOps, jobsRoot: string): MarketingRunner {
-  const run: MarketingRunner["run"] = (client, ask) =>
-    inOrderFile(client, () => runner.run(client, ask));
+  store: MarketingStore, jobsRoot: string): MarketingRunner {
+  const run: MarketingRunner["run"] = async (client, ask) => {
+    const out = await inOrderFile(client, () => runner.run(client, ask));
+    if (out.ok) await seatRow(store, client, ask.task, out.run);
+    return out;
+  };
   return { run: async (client, ask) => {
     const job = ask.task.jobNumber;
     // an internal job (INT-<name>) has no client folder to read

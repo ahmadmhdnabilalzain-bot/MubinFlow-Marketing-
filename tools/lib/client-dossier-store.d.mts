@@ -11,5 +11,5 @@ export function storeOlder(store: unknown):
 export function fileOldUploads(o: { store: unknown; records: unknown;
   client: string;
   read(client: string, ref: string): Promise<Uint8Array | null>;
-  text(bytes: Uint8Array, name: string): Promise<string>;
+  text(bytes: Uint8Array, name: string): Promise<string | null>;
   ask: unknown }): Promise<void>;

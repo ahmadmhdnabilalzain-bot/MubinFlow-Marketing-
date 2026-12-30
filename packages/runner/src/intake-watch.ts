@@ -10,6 +10,7 @@ import {
 import type { IntakeAgentsConfig, IntakeAgentStats } from "./intake-agents";
 import { asData } from "./prompt";
 import { SONNET } from "../../../tools/lib/claude-pair.mjs";
+import { endFault } from "../../../tools/lib/seat-silence.mjs";
 import { keptAnswer } from "./kept-answer";
 import { withUsage } from "../../../tools/lib/usage.mjs";
 import { asIntake } from "./intake-usage";
@@ -81,6 +82,8 @@ function reading<I extends { client: string }>(
     stats.perCall.push({ agent: "watch", costMicros: end.costMicros,
       turns: end.turns, ...end.usage });
     why = `${end.reason}${end.error ? `: ${end.error}` : ""}`;
+    const fault = got === null ? endFault(end) : null;
+    if (fault) throw fault;
     return got;
   };
   return async (input: I) => {

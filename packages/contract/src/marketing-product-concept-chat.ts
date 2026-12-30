@@ -28,6 +28,8 @@ export const MarketingConceptChat = z.strictObject({
   pending: z.strictObject({ concept: text(1, 60), change: text(1, 600),
     at: Timestamp }).optional(),
   notice: text(1, 1200).optional(),
+  /** Times in a row the seat gave no answer; absent once it has. */
+  silences: z.number().int().min(1).optional(),
 });
 export type MarketingConceptChat = z.infer<typeof MarketingConceptChat>;
 

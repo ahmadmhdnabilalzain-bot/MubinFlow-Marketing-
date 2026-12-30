@@ -4,7 +4,9 @@
 // stored row for the account manager with the order's id. Only the answer
 // goOn buys one more try; stop or settled buys none. A call is counted
 // before it is made, so one a dead process never heard of still counts.
-import { unanswered } from "./search-quiet";
+import {
+  quietDue, quieted, unanswered, type Quiet,
+} from "./search-quiet";
 import { createHash } from "node:crypto";
 import { MARKETING_TALK_ASKS } from "@payroll/contract";
 import {
@@ -12,15 +14,14 @@ import {
 } from "@payroll/marketing/marketing";
 import { COLL, type AdsRun } from "./ads-core";
 import { AdsSilent } from "./ads-ports";
-import { dueAfter } from "./order-held";
 import type { JobEnv } from "./jobs";
 
 /** `place` is `link`, `plan`, `make` or `build-<platform>`. */
 export type AdsAsk = { n: number; go: number; row?: true;
   /** A call begun and not heard of: the process may have died in it. */
   open?: true;
-  /** A seat that gives no answer: since when, and how often. */
-  quiet?: { since: string; n: number };
+  /** A seat that gives no answer, on its clock (search-quiet.ts). */
+  quiet?: Quiet;
   /** The row stands and tries of its own are left after a silence. */
   spare?: boolean;
   /** The days the row asks a person to set by hand. */
@@ -122,7 +123,7 @@ export async function noAnswer(r: AdsRun, place: string, why: string,
   const a = askOf(r, place);
   delete a.open;
   if (!now && !a.row && a.n < MARKETING_TALK_ASKS) return;
-  const all = a.n + (a.quiet?.n ?? 0);
+  const all = a.n + (a.quiet?.tries ?? 0);
   const tail = `Asked ${all} time${all === 1 ? "" : "s"}. `
     + (a.quiet ? "It is asked again by the clock and goes on by itself once "
       + "it answers." : FREE.includes(place) ? "It is tried at every pass; "
@@ -191,20 +192,18 @@ async function held(r: AdsRun, place: string): Promise<boolean> {
     a.go = row!.goOns!;
     return false;
   }
-  return !!q && Date.parse(r.at) - Date.parse(q.since)
-    < dueAfter(q.n - 1) * 60_000;
+  return !!q && !quietDue(q, r.at, false);
 }
 
 /** One asking that brought no answer is no try on the work. One row by
  * the third; a row already there is made to say it goes on by itself. */
 async function silence(r: AdsRun, place: string, why: string) {
   const a = askOf(r, place);
-  // the clock runs from the first miss (order-held.ts dueAfter)
-  a.quiet = { since: a.quiet?.since ?? r.at, n: (a.quiet?.n ?? 0) + 1 };
+  a.quiet = quieted(a.quiet, place, r.at);
   a.n -= 1;
   // a talk that told the team already holds the one row of this silence
   if (!a.row && await talkStands(r)) return;
-  if (a.row ? a.quiet.n === 1 : a.quiet.n >= MARKETING_TALK_ASKS) {
+  if (a.row ? a.quiet.tries === 1 : a.quiet.tries >= MARKETING_TALK_ASKS) {
     await noAnswer(r, place, why, true);
   }
 }

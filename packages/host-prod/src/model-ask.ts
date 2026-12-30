@@ -94,7 +94,11 @@ Promise<Ask | null> {
           model: marketingModelNow(q.model as string),
           system: q.system as string, task: q.task as string })),
     { folder: { job, root } });
-    if (r.held) throw new Error("review held (4ts): the draft is not final");
+    // held: no try on the step; heldDraft: its row says why it waits
+    if (r.held) {
+      throw Object.assign(new Error("review held (4ts): the draft is not "
+        + "final"), { held: true, heldDraft: true });
+    }
     return r.content;
   };
 }

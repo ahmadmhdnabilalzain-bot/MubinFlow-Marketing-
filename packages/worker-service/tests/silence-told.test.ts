@@ -43,6 +43,8 @@ describe("the logo kit", () => {
     await r.tick(120);
     expect(r.added).toEqual([]);
     await deliver(r.records, at(120));
+    await r.tick(145);
+    await deliver(r.records, at(145)); // its reminder
     await r.tick(167);
     expect(r.added).toEqual([]);
     await r.tick(169);
@@ -76,5 +78,20 @@ describe("the one told check", () => {
     const broken = { store: { get: async () => ({ ok: false,
       code: "transaction-failed" }) } } as never;
     expect(await ask(r, broken)).toBeNull();
+  });
+});
+
+describe("the logo kit after the runner was down", () => {
+  it("is reminded first, and accepted 24 hours later", async () => {
+    const r = await logo(48);
+    await r.tick(1); // the kit is in front of them
+    await deliver(r.records, at(1));
+    await r.tick(200);
+    expect(r.added).toEqual([]);
+    await deliver(r.records, at(200));
+    await r.tick(223);
+    expect(r.added).toEqual([]);
+    await r.tick(224);
+    expect(r.added).toEqual(["accepted"]);
   });
 });

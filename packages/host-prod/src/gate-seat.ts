@@ -8,7 +8,7 @@ import { withUsage } from "../../../tools/lib/usage.mjs";
 import { ensureJobFolder, inOrderFile } from "./job-usage";
 
 export type Judged = { client: string; job?: string | undefined;
-  order?: string | undefined };
+  order?: string | undefined; unplaced?: true | undefined };
 
 const SEAT = { step: "release-gate", role: "quality-reviewer" };
 
@@ -36,6 +36,8 @@ async function servicesOf(store: MarketingStore, client: string,
 
 export const gateSeat = (store: MarketingStore) =>
   async <T>(p: Judged, work: () => Promise<T>): Promise<T> => {
+    // judged with no brief would pass what the brief forbids
+    if (p.unplaced) throw new Error("the piece's job cannot be told");
     if (!p.job && !p.order) {
       return asIntake({ client: p.client, ...SEAT }, work);
     }

@@ -28,7 +28,7 @@ import { hostReadBack } from "../src/read-back-wiring";
 import { ENV, freshDb, FULL, hand, host, START } from "./kit";
 import { withUsage } from "../../../tools/lib/usage.mjs";
 import { ensureJobFolder, inOrderFile } from "../src/job-usage";
-import { paidOrder } from "./seat-order";
+import { paidOrder, signBrief as signed } from "./seat-order";
 import { SEAT_ROADS } from "./seat-roads-list";
 import { SERVER_UNSET, standInClaude } from "./seat-stand-in";
 
@@ -83,21 +83,16 @@ afterAll(() => {
   rmSync(box, { recursive: true, force: true });
 });
 
-function signBrief(order: string) {
-  const docs = path.join(box, "jobs", order, "docs");
-  mkdirSync(docs, { recursive: true });
-  writeFileSync(path.join(docs, "client-brief.json"), JSON.stringify({
-    envelope: { status: "signed-off", version: 1,
-      signOff: { by: "operations-manager", date: "2026-12-01" },
-      clientApproval: { name: "Noor", date: "2026-12-01" } },
-    body: {} }));
-}
+const signBrief = (order: string) =>
+  signed(path.join(box, "jobs"), order);
 
 async function written(o: Parameters<typeof askOf>[1]) {
   const before = asked();
   const ask = await askOf(process.env, o);
-  await ask!({ role: "copywriter", system: "Write.", task: "A line." })
-    .catch(() => undefined);
+  // held today (4ts): no try on the caller's step, and it says so
+  await expect(ask!({ role: "copywriter", system: "Write.",
+    task: "A line." })).rejects.toMatchObject(
+    { held: true, heldDraft: true });
   expect(asked()).toBeGreaterThan(before);
 }
 

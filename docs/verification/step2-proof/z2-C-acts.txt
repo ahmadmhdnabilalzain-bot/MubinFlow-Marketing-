@@ -15,3 +15,21 @@ tool tests importing the comment code, with client-act 3 and 4:
 # tests 194
 # pass 194
 # fail 0
+
+Own edits while a change waits, and edits not taken (real order
+jobs, preview and door; stand-in writers):
+worker-service social, order, ads, client-act:
+ Test Files  138 passed (138)
+      Tests  1162 passed (1162)
+host-prod ads:
+ Test Files  46 passed (46)
+      Tests  304 passed (304)
+
+A refused own edit on the client's plan page (act filed, real order
+job and view, page rendered):
+PAGE en: Not saved: A claim we cannot make, or a word you told us never to use
+.
+PAGE ar: Not saved: A claim we cannot make, or a word you told us never to use
+.
+(ads-app.edit* are held lines: the Arabic page shows them in English,
+as the door's own refusal does.)
