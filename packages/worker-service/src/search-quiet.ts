@@ -24,8 +24,9 @@ export const unanswered = (e: unknown): boolean => isSilence(e)
 export const refused = (e: unknown): boolean =>
   (e as { account?: unknown } | null)?.account === true;
 
-/** Counted from the first silence; a late run makes no missed asking up
- * (the job runner's rule, jobs.ts). */
+/** Counted from the first silence. The next time is the first one of the
+ * clock still to come, so times missed in a gap are never made up;
+ * `tries` counts only the askings made. */
 export function quieted(was: Quiet | undefined, step: string,
   at: string): Quiet {
   const had = was?.step === step ? was : undefined;
@@ -33,9 +34,9 @@ export function quieted(was: Quiet | undefined, step: string,
   const tries = (had?.tries ?? 0) + 1;
   const after = (from: string, minutes: number) =>
     new Date(Date.parse(from) + minutes * 60_000).toISOString();
-  const due = after(since, dueAfter(tries - 1));
-  return { step, since, tries, last: at,
-    next: Date.parse(due) > Date.parse(at) ? due : after(at, dueAfter(0)) };
+  let n = tries - 1;
+  while (Date.parse(after(since, dueAfter(n))) <= Date.parse(at)) n += 1;
+  return { step, since, tries, last: at, next: after(since, dueAfter(n)) };
 }
 
 /** True where the seat is asked at `at`: the clock is due, or a talk or a
