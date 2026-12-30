@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:hosting",
  "textHash": [
-  "261bee0b5b9cf5259b7ccec0b668c767e303f04cb2816ab27fcf",
-  "8e15752ec46f"
+  "063cc76608088e0220484a11bbc077c55bbcda63ac59c8b063e5",
+  "4f2d517211b0"
  ],
  "lines": [
   {
@@ -20,21 +20,6 @@
    "en": [
     "We deliver your finished website as a zip file, ",
     "with a note in English and Arabic."
-   ]
-  },
-  {
-   "id": "client.hosting.link-up",
-   "ar": [
-    "يضم الملف المضغوط مجلد الدليل: افتح ",
-    "guide/index.html. تشتري أنت اسم نطاقك واستضافتك من ",
-    "الجهة التي تختارها، ويرشدك الدليل خطوة بعد خطوة في ",
-    "ذلك."
-   ],
-   "en": [
-    "Your zip holds a guide folder: open ",
-    "guide/index.html. You buy your own domain name and ",
-    "hosting from the provider you choose, and the guide ",
-    "takes you through it step by step."
    ]
   }
  ],
@@ -143,5 +128,16 @@
     }
    ]
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "261bee0b5b9cf5259b7ccec0b668c767e303f04cb2816ab27fcf",
+   "8e15752ec46f"
+  ],
+  "rows": [
+   {
+    "mark": "629dad9e7a904f5b"
+   }
+  ]
+ }
 }

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "5ei",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/zip-guide.test.ts: the PDF guide",
+      "packages/marketing/tests/marketing/zip-guide-scenario.test.ts: live",
+      "apps/web/tests/job-guide.test.ts: the job page's guide"
+    ],
+    "fix": "None needed; a zip without the guide is not delivered"
+  }
+]

@@ -100,7 +100,7 @@ describe("4qt: delivery to a client with no host", () => {
       .toEqual(["index.html", "assets/app.css", "assets/logo.svg",
         "reports/LICENCE.txt", "reports/scan-report.md",
         "reports/audit-ai-visibility-schema.md", "README.txt"]);
-    expect(zip.has("guide/index.html")).toBe(true);
+    expect(zip.has("guide/website-guide-en.pdf")).toBe(true);
     const r = await marketingClientRecord(w.store, C);
     if (!r.ok) throw new Error(r.message);
     const o = r.record.orders[0];

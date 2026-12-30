@@ -1,0 +1,90 @@
+{
+  "en": {
+    "title": "Any other host: upload your website",
+    "intro": [
+      "Every host lets you upload files, by a file manager on its website ",
+      "or by FTP, a way of sending files from your computer. This works ",
+      "whoever your host is."
+    ],
+    "s1": [
+      "Sign in to the control panel of your host. The address, user name ",
+      "and password are usually in the welcome email from your host."
+    ],
+    "s2": [
+      "Look for a section called `File Manager`, `Files` or `Website ",
+      "files`, and for one called `FTP` or `SFTP`."
+    ],
+    "s3": [
+      "With the file manager: open the folder your domain name shows, often ",
+      "called `public_html`, `www` or `htdocs`."
+    ],
+    "s4": [
+      "Upload your website files and folders into it, keeping the folders ",
+      "as they are. If it takes only files, upload one zip of them and ",
+      "extract it there."
+    ],
+    "s5": [
+      "With FTP instead: install a free FTP program such as FileZilla and ",
+      "enter the host name, user name, password and port your host gives ",
+      "you. Choose SFTP or FTPS if offered."
+    ],
+    "s6": [
+      "Leave out the `guide` folder and `README.txt`: they are for you, not ",
+      "for your visitors."
+    ],
+    "s7": [
+      "Check that `index.html` sits directly in that folder, not inside ",
+      "another folder."
+    ],
+    "s8": "Open your domain name in a browser and check the pages.",
+    "n1": [
+      "If you cannot find these, ask your host: where do I upload my ",
+      "website files for my domain name?"
+    ],
+    "n2": [
+      "Keep your host password to yourself. We never ask you for it."
+    ]
+  },
+  "ar": {
+    "title": "أي جهة استضافة أخرى: رفع موقعك",
+    "intro": [
+      "تتيح لك كل جهة استضافة رفع الملفات، إما بمدير ملفات في موقعها أو عبر ",
+      "FTP، وهي طريقة لإرسال الملفات من حاسوبك. وتصلح هذه الخطوات أيًّا ",
+      "كانت جهة الاستضافة."
+    ],
+    "s1": [
+      "سجّل الدخول إلى لوحة التحكم لدى جهة الاستضافة. يكون العنوان واسم ",
+      "المستخدم وكلمة المرور عادةً في رسالة الترحيب التي وصلتك منها."
+    ],
+    "s2": [
+      "ابحث عن قسم باسم `File Manager` أو `Files` أو `Website files`، وعن ",
+      "قسم باسم `FTP` أو `SFTP`."
+    ],
+    "s3": [
+      "باستخدام مدير الملفات: افتح المجلد الذي يعرضه اسم نطاقك، ويُسمى ",
+      "غالبًا `public_html` أو `www` أو `htdocs`."
+    ],
+    "s4": [
+      "ارفع ملفات موقعك ومجلداته إليه مع الإبقاء على المجلدات كما هي. وإذا ",
+      "كان لا يقبل إلا الملفات فارفع ملف ضغط واحدًا يضمها ثم استخرجه هناك."
+    ],
+    "s5": [
+      "أو باستخدام FTP: ثبّت برنامج FTP مجانيًا مثل FileZilla، وأدخل اسم ",
+      "المضيف واسم المستخدم وكلمة المرور ورقم المنفذ التي تزوّدك بها جهة ",
+      "الاستضافة. واختر SFTP أو FTPS إن توفرا."
+    ],
+    "s6": [
+      "استثنِ المجلد `guide` والملف `README.txt`؛ فهما لك لا لزوّارك."
+    ],
+    "s7": [
+      "تأكد من أن الملف `index.html` موجود في ذلك المجلد مباشرة، وليس داخل ",
+      "مجلد آخر."
+    ],
+    "s8": "افتح اسم نطاقك في المتصفح وتحقق من الصفحات.",
+    "n1": [
+      "إذا لم تجد هذه الأقسام فاسأل جهة الاستضافة: أين أرفع ملفات موقعي ",
+      "الخاصة باسم نطاقي؟"
+    ],
+    "n2": "احتفظ بكلمة مرور الاستضافة لنفسك؛ فنحن لا نطلبها منك أبدًا."
+  }
+}

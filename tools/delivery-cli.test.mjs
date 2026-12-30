@@ -79,9 +79,9 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
     { host: 'none-yet', registrar: '', dnsHolder: 'unknown' })]);
   assert.match(none, /RECORDED hosting none-yet/);
   // 4rz, 4qt: no host or domain is chosen or sold by us; the client is
-  // pointed to the guides in the zip.
-  assert.match(none, /STEP Your zip holds a guide folder: open guide\/index/);
-  assert.match(none, /GUIDE guide\/index\.html in the zip/);
+  // pointed to the PDF guide in the zip (5ei).
+  assert.match(none, /STEP Your zip holds a PDF guide in the guide folder/);
+  assert.match(none, /GUIDE guide\/website-guide-en\.pdf and -ar\.pdf/);
   assert.doesNotMatch(none, /Pick a registrar|we host|buy from us/i);
   assert.match(run(['hosting', order, put('h2.json', { host: 'cloudflare',
     registrar: 'Cloudflare', dnsHolder: 'cloudflare' })]),
@@ -90,8 +90,7 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
   assert.match(run(['hosting', order, put('h3.json', { host: 'cloudflare',
     registrar: 'Cloudflare', domain: 'mubinflow.example',
     dnsHolder: 'cloudflare' })]),
-  new RegExp('RECORDED hosting cloudflare\\nGUIDE guide/cloudflare\\.html '
-    + 'in the zip'));
+  /RECORDED hosting cloudflare\nGUIDE guide\/website-guide-en\.pdf/);
   assert.doesNotMatch(run(['launch', order]), /no hosting|no domain/);
 });
 

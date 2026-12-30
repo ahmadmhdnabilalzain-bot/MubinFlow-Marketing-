@@ -1,13 +1,14 @@
-// The set-up guide pages of every website zip (LEDGER 4rx): which
-// pages there are, what kind each is, and the provider help pages its
-// steps were written from (read on GUIDE_READ_ON). Their text is in
-// the client Arabic store, one group per page (guide-<id>).
+// The sections of the set-up guide PDF of every website zip (LEDGER
+// 4rx, 5ei): which there are, what kind each is, and the provider help
+// pages its steps were written from (read on GUIDE_READ_ON). Their text
+// is in the client Arabic store, one group per section (guide-<id>).
 export type GuideKind = "registrar" | "host" | "both" | "pointing";
 export type GuidePage = {
   id: string; kind: GuideKind;
   /** The provider's own name, shown as it is in both languages. */
   name?: string;
-  /** Else the key of the label in the group guide-start. */
+  /** Else the key of the label in the group guide-start; a section
+   * with neither is named by its own title. */
   label?: string;
   sources: readonly string[];
 };
@@ -77,12 +78,15 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
     GH_DOM] },
   { id: "cpanel", kind: "host", label: "n_cpanel",
     sources: [`${CP}files/file-manager/`, `${CP}files/ftp-accounts/`] },
+  // the two sections of no one provider, so with no provider page
+  { id: "any", kind: "host", sources: [] },
   { id: "dns", kind: "pointing", label: "n_dns",
     sources: [A_REC, NC_A, PORK, CF_DNS, NL_EXT] },
   { id: "https", kind: "pointing", label: "n_https",
     sources: [NL_SSL, VC_SSL, CF_SSL, GH_SSL, CP_SSL] },
   { id: "check", kind: "pointing", label: "n_check",
     sources: [GH_DOM] },
+  { id: "back", kind: "pointing", sources: [] },
 ];
 
 /** The group of the store that holds a page's text. */

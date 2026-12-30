@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:zip",
  "textHash": [
-  "35ac2c031431d9e12a8d0e6f7920aeebab494ed0cf841a9ee1cd",
-  "13ac00377e56"
+  "6be294e7dc191fc03bc5532f9ec3fa9546d870d59dd618ca1d45",
+  "c81b3ed2249b"
  ],
  "lines": [
   {
@@ -47,32 +47,6 @@
    "id": "client.zip.readme",
    "ar": "‏README.txt: هذه الملاحظة",
    "en": "README.txt: this note"
-  },
-  {
-   "id": "client.zip.guide",
-   "ar": [
-    "‏guide/index.html: كيف تنشر موقعك على الإنترنت خطوة ",
-    "بعد خطوة، مع أي مزوّد لأسماء النطاقات والاستضافة"
-   ],
-   "en": [
-    "guide/index.html: how to put your website online, ",
-    "step by step, with any domain name provider and host"
-   ]
-  },
-  {
-   "id": "client.zip.upload",
-   "ar": [
-    "لنشره على الإنترنت، ارفع كل الملفات إلى استضافتك ",
-    "باستثناء المجلد guide وهذه الملاحظة، مع الإبقاء على ",
-    "المجلدات كما هي. افتح guide/index.html أولًا؛ فهو ",
-    "يبيّن لك الطريقة."
-   ],
-   "en": [
-    "To put it online, upload every file except the ",
-    "guide folder and this note to your host, keeping ",
-    "the folders as they are. Open guide/index.html ",
-    "first: it shows you how."
-   ]
   },
   {
    "id": "client.zip.delivery",
@@ -369,5 +343,19 @@
     }
    ]
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "35ac2c031431d9e12a8d0e6f7920aeebab494ed0cf841a9ee1cd",
+   "13ac00377e56"
+  ],
+  "rows": [
+   {
+    "mark": "008bacb2b5cdad1c"
+   },
+   {
+    "mark": "1d23886260dcf615"
+   }
+  ]
+ }
 }
