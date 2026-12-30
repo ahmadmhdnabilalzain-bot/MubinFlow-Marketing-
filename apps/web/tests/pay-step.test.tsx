@@ -42,10 +42,7 @@ describe("the payment step", () => {
       const waiting = await html(code);
       expect(waiting, code).not.toContain("<button");
       expect(waiting, code).not.toContain("<form");
-      const owed = ["list-not-complete", "form-not-filled"];
-      expect(waiting, code).toContain(owed.includes(code)
-        ? (l === "en" ? en : ar).signup.checkoutHeld.listNotComplete
-        : m[code as "payments-off"]);
+      expect(waiting, code).toContain(m[code]);
       expect(waiting, code).toContain("Work starts as soon as you pay.");
       expect(waiting, code).toContain(`data-code="${code}"`);
     }

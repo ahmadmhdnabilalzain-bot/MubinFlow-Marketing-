@@ -62,7 +62,7 @@ test('every sold document is handed on, and no row is without a step',
       assert.ok(knownSteps().includes(step), `${step} is no step`);
       assert.ok(ids.includes(row), `${step}: ${row} is no row`);
     }
-    assert.equal(closed.length, 3);
+    assert.equal(closed.length, 2);
     for (const c of closed) assert.ok(c.reason.join(' ').length > 20);
     t.diagnostic(`${sold.length} sold documents handed on, `
       + `${extra.length} loop steps`);

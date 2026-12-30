@@ -261,12 +261,13 @@ for (const [how, breakIt] of Object.entries(NEEDED)) {
     fs.mkdirSync(path.dirname(doc), { recursive: true });
     breakIt(doc, { envelope: { openItems: [] }, body: {} });
     const file = put(path.join(dir, 'order.json'), { jobNumber: 'J',
+      client: 'c',
       awaiting: [{ artifact: 'client-brief', doc }] });
     const view = ownerView(file);
     assert.match(view.brief.open[0], /cannot be read/);
     assert.match(view.brief.text, /cannot be read/);
     assert.equal(rows(file).approvals.length, 1);
-    const said = await ownerSign(file, 'brief', { typed: 'x', by: 'y' });
+    const said = await ownerSign(file, { typed: 'x', by: 'y', client: 'c' });
     assert.equal(said.ok, false);
     assert.match(said.lines[0], /^REFUSED unreadable/);
   });

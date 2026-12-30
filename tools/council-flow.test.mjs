@@ -84,7 +84,7 @@ const given = (p) => /in this\s+order: ([S0-9, ]+)\./.exec(p)?.[1]
   .split(', ') ?? [];
 
 function concept(id, n, logo, cols, statement, p) {
-  const ruleId = /### ([A-Z]\d+)\./.exec(p)?.[1] ?? 'L1';
+  const ruleId = /Item ids you may cite: ([^\s.]+)/.exec(p)?.[1];
   return { headline: `H ${id} ${n}`, message: `Msg ${id}${n}x ${id}${n}y`,
     leadBelief: `Bel ${id}${n}x ${id}${n}y`,
     centralIdea: `Ide ${id}${n}x ${id}${n}y`,

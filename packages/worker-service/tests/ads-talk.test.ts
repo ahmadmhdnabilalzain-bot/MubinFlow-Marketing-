@@ -333,7 +333,8 @@ describe("the manager's \"stands\" after \"does not stand\"", () => {
     const asked: string[] = [];
     const r = rig();
     const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
-      async () => [ad(BAD)], read, yesSigner, FORM, () => START, async (_role, q) => {
+      async () => [ad(BAD)], read, yesSigner, FORM, () => START,
+      async (_role, q) => {
         asked.push(q);
         return { takeBack: false, words: "Cut the claim." };
       }), () => START);

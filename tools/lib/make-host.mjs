@@ -266,8 +266,6 @@ export async function runStep(w, spec, deps = {}) {
   const session = heard.session;
   const runner = createRunner({ root, clock: w.clock, ids: w.host.ids,
     session,
-    // a real order, not a test's session: the search must be whole
-    strictSearch: !deps.session,
     limits: deps.limits ?? LIMITS, sink, services: SERVICES,
     ...(spec.shared ? { shared: spec.shared } : {}),
     liftStep: { jobNumber: spec.jobNumber, runsDir: spec.runsDir },
