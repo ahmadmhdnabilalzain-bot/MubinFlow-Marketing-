@@ -18,7 +18,8 @@ const C = "demo-bakery";
 async function world(unread: boolean, matter: object = {},
   job?: object) {
   const store = marketingMemoryStore();
-  let t = marketingTalkOpen({ id: marketingTeamTalkId(C, "k1", AT), client: C, n: 1,
+  const id = marketingTeamTalkId(C, "k1", AT);
+  let t = marketingTalkOpen({ id, client: C, n: 1,
     channel: "team-queue", opener: "arabic-editor", to: "copywriter",
     askerTask: "a1", consultTask: "c1", question: "Which line?" }, AT);
   const boss = marketingTalkRuler(t.asker, t.to);
