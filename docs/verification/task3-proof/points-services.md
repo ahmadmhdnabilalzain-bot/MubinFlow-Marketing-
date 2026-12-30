@@ -8,7 +8,7 @@ started. `skills/` and knowledge work: LATER.
 
 | Point | Verdict | What decided it (test or finding)            |
 |-------|---------|----------------------------------------------|
-| 5.1   | GAP     | five-services tests pass; leftover sets (A)  |
+| 5.1   | DONE    | leftover sets removed after the reading (A)  |
 | 5.7   | DONE    | code and tests only; nothing started         |
 | 5.8   | GAP     | web tests red here, green on main (B)        |
 | 6.1   | DONE    | `mayConnect` opened: 25 tests red            |
@@ -37,7 +37,7 @@ started. `skills/` and knowledge work: LATER.
 | 6.24  | DONE    | paid gate removed: 2 tests red; unpaid-doors |
 | 6.25  | DONE    | start after payment removed: 5 tests red     |
 
-Counts: 13 DONE, 15 GAP, 0 OWNER. No line is for the owner.
+Counts: 14 DONE, 14 GAP, 0 OWNER. No line is for the owner.
 
 Limits of the DONE lines: 6.4, 6.18, 6.19 and 6.22 rest partly on what
 a model is told or judges; no live model ran. 6.25 needs the host's
@@ -50,12 +50,13 @@ not whole". I did not identify them.
 
 ## Gaps and the smallest mend
 
-**(A) 5.1, 6.2.** `paid`, `paid-search` and `search-keywords` are
-still chat sets (`contract/src/marketing-intake-stages.ts:15`) that no
-chat in `org/service-chats.json` starts. `campaigns` and `landing` of
-paid-search are never asked of a paid ads client. Mend: move or drop
-the two lines, delete the unused sets, and refuse a sixth set in the
-five-services test.
+**(A) 5.1, 6.2. Mended after the reading, on this branch.** `paid`,
+`paid-search` and `search-keywords` were question sets no chat starts.
+`paid-search` and `search-keywords` are deleted with their Arabic.
+`paid.json` stays as the lines the paid ads set is built from. The one
+Google question that set lacked, the campaign types, is added there;
+its Arabic is held in English. The landing page was already asked. The
+five-services and parity tests refuse a set no chat starts.
 
 **(B) 5.8, 6.6, 6.7.** Whole `apps/web` suite: 38 of 333 files fail,
 16 tests red, 155 skipped. `ads-pages-ar`, `chat-silent-walk`,
@@ -99,4 +100,14 @@ questions.
 - tools, five services and no email marketing: 72 passed.
 - tools, client examples: 11 passed.
 
-Every deliberate break was restored. No product code is changed.
+Every deliberate break was restored. The reading changed no product code. Mend (A) did; its runs:
+
+- `packages/contract` 3807 passed; `packages/runner` 339 passed.
+- `packages/marketing` 5136 passed, 4 failed (`chat-silence-order`,
+  `client-act-5`); the same 4 fail without the change.
+- `packages/host-prod` order, payment and intake files: 256 passed.
+- `apps/web` pay, connect and chat files: 11 files pass.
+- tools: chat, client, intake, Arabic and service files: 6 fail, the
+  same 6 as without the change.
+- every changed package type-checks.
+- a stray set file, and the campaign line removed, each turn tests red.

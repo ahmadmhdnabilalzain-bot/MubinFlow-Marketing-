@@ -31,8 +31,8 @@ let w: Awaited<ReturnType<typeof jobWorld>>;
 beforeAll(async () => {
   w = await jobWorld({ brief: false });
   // the client has a logo and a site: no order here waits for one (4lu)
-  const store = w.kit.ports.store, key = `${CLIENT}/paid-search`;
-  await giveList(store, CLIENT, "earlier", "paid-search");
+  const store = w.kit.ports.store, key = `${CLIENT}/paid-social`;
+  await giveList(store, CLIENT, "earlier", "paid-social");
   const r = await store.get(CLIENT, "intake-chat", key);
   if (!r.ok) throw new Error(r.message);
   const at = new Date().toISOString();
