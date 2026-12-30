@@ -7,6 +7,8 @@ import { describe, expect, it } from "vitest";
 import { marketingDocumentStorageKey } from "@payroll/contract";
 import { marketingHoldsRemoved } from "@payroll/marketing/marketing";
 import { loadFixture } from "../../contract/tests/marketing-fixture";
+import { createCited }
+  from "../../marketing/tests/marketing/services/inputs-kit";
 import { canonTop, sumTop } from "../src/canon";
 import { openFileHost } from "../src";
 import { tempDir } from "./kit";
@@ -39,8 +41,7 @@ const OWN: Record<string, { period?: string; jobNumber?: string; key?: string;
   provisional?: object }> = {
   "budget-allocation": { period: "2026-12-01-31d", provisional: PROVISIONAL },
   "content-pillars": { period: "2026-12-01-90d", provisional: PROVISIONAL },
-  "marketing-strategy": { jobNumber: "C-0001-J001",
-    provisional: PROVISIONAL },
+  "marketing-strategy": { provisional: PROVISIONAL },
   "disclosure-record": { period: "2026-12-01-31d", key: "p1" },
 };
 const open = (dir: string) =>
@@ -69,15 +70,19 @@ async function reopen(kind: string, change: (body: any) => void) {
       openedAt: "2026-12-22T09:00:00.000Z" } as never);
     if (!job.ok) throw new Error(job.message);
   }
-  const made = await store.create(C, "document", doc as never);
+  // what it cites is filed first: nothing builds on an unfiled document
+  const made = await createCited(store, C, doc as never);
   if (!made.ok) throw new Error(made.message);
   await one.host.close();
   const path = join(dir, "store", `${C}.jsonl`);
   const lines = (await readFile(path, "utf8")).trim().split("\n");
-  const o = JSON.parse(lines.pop()!);
+  // the document's own line, the cited ones stay as they are
+  const mine = lines.findLastIndex((l) =>
+    JSON.parse(l).ops[0].args[1].envelope?.artifact === kind);
+  const o = JSON.parse(lines[mine]!);
   delete o.sum;
   change(o.ops[0].args[1].body);
-  lines.push(canonTop({ ...o, sum: sumTop(o) }));
+  lines[mine] = canonTop({ ...o, sum: sumTop(o) });
   await writeFile(path, `${lines.join("\n")}\n`);
   const two = await open(dir);
   if (!two.ok) return { opened: two.message };
