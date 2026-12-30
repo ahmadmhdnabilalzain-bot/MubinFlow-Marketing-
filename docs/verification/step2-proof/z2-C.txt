@@ -11,3 +11,19 @@ PART 2  extra list
     7 of 7 pass, 56 s.
   cd packages/marketing && npx vitest run org-23-walk
     3 of 3 pass.
+  Talk tests, *held*, loop-*, pay-first, judge-walk,
+  lift-released-roads, paid-door-walk (229 files, by
+  node --test --test-concurrency=2, 48 min):
+    1587 of 1587 pass, 0 skipped, 0 todo.
+  Lists the brief reads: told to the lead by message.
+
+PART 4  opened by the client (a rig of this worker, not committed:
+  the built-in logo walk with three more orders, real web app in dev,
+  records as files, stand-in pictures and words). 9 of 9 pass.
+  logo kit, social zip, search pack: owner gets 200 and a zip;
+  monthly report: read on its own page from its link (307).
+  Another client: 404 on all four. Signed out: 401 on all four.
+  After a restart: the same, both clients signed in again (this file
+  host keeps app tokens in memory). Social zip was clicked in the
+  chat thread and saved. Its bytes are a 15-byte stand-in.
+  One finding told to the lead by message.
