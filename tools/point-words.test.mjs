@@ -19,7 +19,9 @@ const told = (e) => [ownOf(e, 'gulf-reader').back.own[0],
   returnedOf(e).back.blocking[0], listed(pointsOf(e, {}))];
 
 test('a point in five parts is told in full', () => {
-  for (const line of told(envelope(PARTS))) {
+  const lines = told(envelope(PARTS));
+  assert.equal(lines.length, 3);
+  for (const line of lines) {
     assert.match(line, /It reads as translated\. Where: The first line\./);
     assert.match(line, /How: Use everyday words/);
     assert.doesNotMatch(line, /undefined/);
@@ -27,7 +29,9 @@ test('a point in five parts is told in full', () => {
 });
 
 test('a point stored before the parts keeps its text', () => {
-  for (const line of told(envelope({ text: 'Too long.' }))) {
+  const lines = told(envelope({ text: 'Too long.' }));
+  assert.equal(lines.length, 3);
+  for (const line of lines) {
     assert.match(line, /g1-1.*Too long\./);
   }
 });
