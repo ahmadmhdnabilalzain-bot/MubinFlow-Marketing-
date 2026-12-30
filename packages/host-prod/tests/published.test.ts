@@ -14,7 +14,9 @@ it("lists every artifact once, with a door or a reason", () => {
 });
 
 it("each door it names does call the door", () => {
-  for (const file of new Set(Object.values(PUBLISHED))) {
+  const files = [...new Set(Object.values(PUBLISHED))];
+  expect(files.length).toBeGreaterThan(0);
+  for (const file of files) {
     const code = fs.readFileSync(
       path.join(__dirname, "..", "src", file), "utf8");
     expect(code, file).toMatch(/publicDoor\(/);
