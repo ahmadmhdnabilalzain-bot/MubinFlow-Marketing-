@@ -152,7 +152,6 @@ export async function marketingNoteAlarm(store: MarketingStoreOps,
   if (!got.ok || got.record.closedAt !== undefined) {
     return { ok: false, why: "no open alarm" };
   }
-  }
   const w = await store.replace(client, "alarm", { ...got.record,
     noted: [...got.record.noted ?? [], { by, at, words }] }, got.version);
   return w.ok ? { ok: false, why: NOT_BOUGHT, noted: true }
