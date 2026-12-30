@@ -4,6 +4,7 @@
 // stored row for the account manager with the order's id. Only the answer
 // goOn buys one more try; stop or settled buys none. A call is counted
 // before it is made, so one a dead process never heard of still counts.
+import { unanswered } from "./search-quiet";
 import { createHash } from "node:crypto";
 import { MARKETING_TALK_ASKS } from "@payroll/contract";
 import {
@@ -201,6 +202,8 @@ async function silence(r: AdsRun, place: string, why: string) {
   // the clock runs from the first miss (order-held.ts dueAfter)
   a.quiet = { since: a.quiet?.since ?? r.at, n: (a.quiet?.n ?? 0) + 1 };
   a.n -= 1;
+  // a talk that told the team already holds the one row of this silence
+  if (!a.row && await talkStands(r)) return;
   if (a.row ? a.quiet.n === 1 : a.quiet.n >= MARKETING_TALK_ASKS) {
     await noAnswer(r, place, why, true);
   }
@@ -231,7 +234,9 @@ export async function asked<T>(r: AdsRun, place: string,
   } catch (x) {
     const a = askOf(r, place);
     delete a.open;
-    if (x instanceof AdsSilent) await silence(r, place, x.message);
+    if (x instanceof AdsSilent || unanswered(x)) {
+      await silence(r, place, (x as Error).message);
+    }
     else if (!theirs(x) && !await talkStands(r)) {
       await failed(r, place, String((x as Error).message));
     } else if (!a.row) delete r.s.asks![place];
