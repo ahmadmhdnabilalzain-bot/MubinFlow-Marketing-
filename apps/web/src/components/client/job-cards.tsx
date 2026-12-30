@@ -1,15 +1,9 @@
 // The smaller cards of the client's job page: payment (only where
 // payments are on), the changes asked for, and the final approval.
-<<<<<<< HEAD
 import { owesAnswers } from "../../lib/pay-mend";
-import { getLocale, getTranslations } from "next-intl/server";
-import { Received } from "../signup/received";
-||||||| merged common ancestors
-import { getLocale, getTranslations } from "next-intl/server";
-=======
-import { OrderWaits } from "./order-waits";
 import { getTranslations } from "next-intl/server";
->>>>>>> origin/claude/w-fourth-join
+import { Received } from "../signup/received";
+import { OrderWaits } from "./order-waits";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { MARKETING_REVISION_ROUNDS } from "@payroll/contract";
@@ -32,33 +26,21 @@ export async function JobPay({ v, client }: P) {
   if (v.ended && !v.paid) return null;
   const t = await getTranslations("me.job");
   const p = await getTranslations("payFirst");
-<<<<<<< HEAD
   // held in English until its Arabic passes the gate (4wa)
   const held = await getTranslations("signup.checkoutHeld");
-  const lang = (await getLocale()) === "ar" ? "ar" : "en";
-||||||| merged common ancestors
-  const lang = (await getLocale()) === "ar" ? "ar" : "en";
-=======
->>>>>>> origin/claude/w-fourth-join
   const need = v.payable === false ? v.need : undefined;
   return <Card data-testid="pay">
     <CardHeader level={2} title={t("pay.title")} action={v.paid
       ? <span data-testid="paid"><Status tone="ok">{t("pay.paid")}
       </Status></span> : undefined} />
     {v.paid ? null : <>
-<<<<<<< HEAD
-      {need?.why ? <Received why={need.why} />
-        : <p className="app-t-body">{!v.order ? t("pay.noOrder")
-        : need && owesAnswers(need.code) ? held("listNotComplete")
-||||||| merged common ancestors
-      <p className="app-t-body">{!v.order ? t("pay.noOrder")
-=======
-      {need?.words && need.service
-        ? <OrderWaits service={need.service} words={need.words} />
-        : <p className="app-t-body">{!v.order ? t("pay.noOrder")
->>>>>>> origin/claude/w-fourth-join
-        : need && p.has(need.code as never) ? p(need.code as never)
-          : t("pay.ask")}</p>}
+      {need?.why ? <Received why={need.why} href={need.mend} />
+        : need?.words && need.service
+          ? <OrderWaits service={need.service} words={need.words} />
+          : <p className="app-t-body">{!v.order ? t("pay.noOrder")
+            : need && owesAnswers(need.code) ? held("listNotComplete")
+              : need && p.has(need.code as never) ? p(need.code as never)
+                : t("pay.ask")}</p>}
       {need?.href ? <Button asChild className="mt-3 w-full sm:w-auto">
         <Link data-testid="pay-first" href={need.href}>
           {p("finish")}</Link>
@@ -117,7 +99,7 @@ export async function JobChanges({ v, job, typed }:
       : <form action={askChange}
       key={typed?.request ?? ""} className="mt-4 grid gap-3">
       <Hidden job={job} />
-      <WordGuard kind="chat">
+      <WordGuard>
         <Field id="change-request" label={t("changes.ask")}>
           <Textarea name="request" required
             defaultValue={typed?.request ?? ""} /></Field>

@@ -34,17 +34,7 @@ export function TalkFiles({ talk, words, labels }: { talk: string;
     <input type="file" name="files" multiple required
       aria-label={labels.files}
       className="min-h-11 w-full min-w-0 text-sm" />
-<<<<<<< HEAD
-    <WordGuard kind="chat">
-      <Textarea name="text" dir="auto" aria-label={labels.say} />
-    </WordGuard>
-||||||| merged common ancestors
-    <WordGuard>
-      <Textarea name="text" dir="auto" aria-label={labels.say} />
-    </WordGuard>
-=======
     <Textarea name="text" dir="auto" aria-label={labels.say} />
->>>>>>> origin/claude/w-fourth-join
     {state === "bad" ? <p role="alert"
       className="app-t-small text-app-bad">{words.notSent}</p> : null}
     <Button type="submit" variant="secondary" disabled={state === "going"}>

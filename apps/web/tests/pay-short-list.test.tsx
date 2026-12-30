@@ -38,7 +38,7 @@ const FORMS: Record<string, [string, string]> = {
 
 /** The line and the link, on the job page and on the checkout page. */
 async function told(order: string, job: string) {
-  const need = (await payNeed(w.owner, CLIENT, order))!;
+  const need = (await payNeed(CLIENT, order))!;
   const view = await jobOf(w.owner, CLIENT, job);
   if (!view.ok) throw new Error(view.message);
   const card = await html(await JobPay(

@@ -8,14 +8,7 @@ import {
   type MarketingIntakeService,
 } from "@payroll/contract";
 import {
-<<<<<<< HEAD
   marketingIntakeLine, marketingIntakeText,
-||||||| merged common ancestors
-import type {
-  MarketingIntakeAgent, MarketingIntakeReviewer,
-=======
-  marketingIntakeLine,
->>>>>>> origin/claude/w-fourth-join
   type MarketingIntakeAgent, type MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
 
@@ -28,11 +21,6 @@ const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
   way: "known" as const, status: "met" as const }];
 
-<<<<<<< HEAD
-const fieldsOf = (service: MarketingIntakeService) => {
-||||||| merged common ancestors
-const floorOf = (service: MarketingIntakeService) => {
-=======
 /** A story line wants the whole story (LEDGER 5dq). */
 const told = (service: MarketingIntakeService, field: string) => {
   const words = marketingIntakeLine(service, field)?.minWords ?? 0;
@@ -40,10 +28,8 @@ const told = (service: MarketingIntakeService, field: string) => {
     () => `answer for ${field}`).join(", ");
 };
 
-const floorOf = (service: MarketingIntakeService) => {
->>>>>>> origin/claude/w-fourth-join
+const fieldsOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
-<<<<<<< HEAD
   return [...new Set<string>([...f.required, ...f.optional,
     ...MARKETING_POSITIONING_FIELDS])];
 };
@@ -82,23 +68,13 @@ const floorOf = (service: MarketingIntakeService, turns: Turn[]) => {
   return fieldsOf(service).flatMap((field) => {
     const question = asks.get(field);
     if (question === undefined) {
-      return [{ field, value: ANSWERS[field] ?? `answer for ${field}` }];
+      return [{ field, value: ANSWERS[field]
+        ?? (field === "motion" && service === "website"
+          ? "film" : told(service, field)) }];
     }
     return ours.includes(question)
       ? [{ field, value: "yes", answer, question }] : [];
   });
-||||||| merged common ancestors
-  const all = new Set<string>([...f.required, ...f.optional,
-    ...MARKETING_POSITIONING_FIELDS]);
-  return [...all].map((field) => ({ field,
-    value: ANSWERS[field] ?? `answer for ${field}` }));
-=======
-  const all = new Set<string>([...f.required, ...f.optional,
-    ...MARKETING_POSITIONING_FIELDS]);
-  return [...all].map((field) => ({ field,
-    value: ANSWERS[field] ?? (field === "motion" && service === "website"
-      ? "film" : told(service, field)) }));
->>>>>>> origin/claude/w-fourth-join
 };
 
 const DIFFERENCE = "Baked the same day";
