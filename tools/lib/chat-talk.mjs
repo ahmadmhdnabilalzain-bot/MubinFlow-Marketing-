@@ -64,8 +64,9 @@ export async function replyTalk(o) {
   // an open talk is taken up; after a settled one, other words are
   // another talk, never the yes given to the earlier ones
   // the chat's own tag: two chats of one order never share a row
+  const got = tagOf(o.reply);
   const id = open ? talks.at(-1).id : `${ctx.job ?? 'chat'}/reply-${
-    String(o.book.tag).slice(0, 8)}-${tagOf(o.reply).slice(0, 8)}`;
+    String(o.book.tag).slice(0, 8)}-${got.slice(0, 8)}`;
   const spec = {
     id, channel: 'chat-reply',
     opener: reviewer, answerer: maker, about: o.points
