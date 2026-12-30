@@ -5,8 +5,8 @@ type Road = { walks: string[]; notWalked?: string };
 const SUPPORT = ["support, no order, none bought",
   "support, no order, website bought", "support, on a website order",
   "support, on a social order"];
-const MEDIA = "a maker's HTTP (fal, google, elevenlabs, runpod) with a "
-  + "key from the vault: needs a whole host";
+const NO_SEAT = "asks no seat of its own: the maker's seat is walked "
+  + "through vendors.ts";
 const ADS = ["ads reader panel", "ads click cap"];
 
 
@@ -35,8 +35,9 @@ export const SEAT_ROADS: Record<string, Road> = {
   "arabic-gate/src/seats-live.ts": { walks: [],
     notWalked: "called by tools/arabic-gate.mjs, not by the server" },
   "host-prod/src/comment-wiring.ts": { walks: ["comment reader"] },
-  "host-prod/src/vendors.ts": { walks: [], notWalked: MEDIA },
-  "host-prod/src/film-part.ts": { walks: [], notWalked: MEDIA },
-  "host-prod/src/first-shot.ts": { walks: [], notWalked: MEDIA },
-  "host-prod/src/note-source.ts": { walks: [], notWalked: MEDIA },
+  "host-prod/src/vendors.ts": {
+    walks: ["media maker, the prompt's writer"] },
+  "host-prod/src/film-part.ts": { walks: [], notWalked: NO_SEAT },
+  "host-prod/src/first-shot.ts": { walks: [], notWalked: NO_SEAT },
+  "host-prod/src/note-source.ts": { walks: [], notWalked: NO_SEAT },
 };

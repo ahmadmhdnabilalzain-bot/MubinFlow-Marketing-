@@ -25,7 +25,8 @@ import { hostTeamSeat } from "../src/team-decide-step";
 import { gateTalksStep } from "../src/gate-talks-step";
 import { askOf, decideOf, readerOf } from "../src/model-ask";
 import { hostReadBack } from "../src/read-back-wiring";
-import { freshDb, hand, host, START } from "./kit";
+import { ENV, freshDb, FULL, hand, host, START } from "./kit";
+import { withUsage } from "../../../tools/lib/usage.mjs";
 import { ensureJobFolder, inOrderFile } from "../src/job-usage";
 import { paidOrder } from "./seat-order";
 import { SEAT_ROADS } from "./seat-roads-list";
@@ -341,6 +342,35 @@ const WALKS: Record<string, () => Promise<void>> = {
       lifted.now = false;
     }
     expect(asked()).toBeGreaterThan(before);
+  },
+  // a picture or film asked for inside an agent run: its prompt is
+  // written by a seat before the maker is sent anything
+  "media maker, the prompt's writer": async () => {
+    const h = await host(await freshDb(), { env: { ...ENV,
+      FAL_KEY: "fal-test-key-0001" }, http: { media: async () => {
+      throw new Error("nothing may be sent");
+    } } }, { secrets: { ...FULL.secrets, "fal-key": "FAL_KEY" },
+      vendors: { ...FULL.vendors, media: { fal: { on: true,
+        keySecret: "fal-key" } } } } as never);
+    const client = "walk-client", job = "C-0002-J001";
+    await paidOrder(h, { client, order: "walk-order", job });
+    signBrief("walk-order");
+    await ensureJobFolder(h.ports.store, path.join(box, "jobs"), client,
+      job);
+    const put = await h.ports.files.put(client, { purpose:
+      "request-sheet", extension: "json", bytes: new TextEncoder().encode(
+        JSON.stringify({ sheet: 1, kind: "image", prompt:
+          "A tray of warm date bread on a counter." })) }) as
+      { ref: string };
+    const before = asked();
+    await withUsage({ job, step: "website-build", role: "web-developer",
+      services: ["website"] }, () => inOrderFile(client, () =>
+      h.ports.media.generate(client, { requestSheet: put.ref,
+        kind: "image", provider: "fal", model: "nano_banana_3",
+        step: "generate", piece: "p1", stepId: "s1", component: "c1",
+        asked: { width: 1024, height: 1024, format: "png" } } as never)));
+    expect(asked()).toBeGreaterThan(before);
+    await h.close();
   },
   "intake file reader": async () => {
     const before = sdk.calls.length;
