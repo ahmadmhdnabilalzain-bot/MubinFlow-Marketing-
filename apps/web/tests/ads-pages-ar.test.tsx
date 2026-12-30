@@ -86,6 +86,8 @@ beforeAll(async () => {
     descriptions: ["خبز"] };
   first!.creative.media = { kind: "image", file: "a.png" };
   first!.creative.film = FILM;
+  // their own words for this ad, filed and not taken: said at the ad
+  first!.refused = "a claim we do not make";
   second!.status = "rewriting";
   s.plan!.wholeUae = true;
   await r.records.put(ADS_ORDER_STATE, key, s);
