@@ -1,0 +1,131 @@
+Late parts joined on 30 December: scenario runs. No model, no paid call.
+
+## 1. w-two-lanes 54b4740ee6
+
+Real host and database, two lanes. A long step holds demo-bakery's order
+file; the real delivery pass goes on beside it.
+
+SCN +0.01s long step holds demo-bakery
+SCN +0.01s delivery pass reads demo-florist
+SCN +0.10s delivery pass reads demo-florist
+SCN +0.21s delivery pass reads demo-florist
+SCN +0.30s delivery pass reads demo-florist
+SCN +0.41s delivery pass reads demo-florist
+SCN +0.51s delivery pass reads demo-florist
+SCN +0.60s delivery pass reads demo-florist
+SCN +0.81s delivery pass reads demo-florist
+SCN +0.90s delivery pass reads demo-florist
+SCN +1.00s delivery pass reads demo-florist
+SCN +1.11s delivery pass reads demo-florist
+SCN +1.21s delivery pass reads demo-florist
+SCN +1.31s delivery pass reads demo-florist
+SCN +1.41s delivery pass reads demo-florist
+SCN +1.50s 14 delivery passes while the long step was at work
+SCN +1.50s long step ends
+SCN +1.51s delivery pass reads demo-bakery
+SCN +1.51s delivery pass reads demo-florist
+SCN +1.52s long step holds demo-bakery
+(later passes repeat: both clients read, the long step takes and ends)
+
+## 2. w-road-documents 61a509eab4
+
+Kept: 541fa25b11. Its new test on the old source:
+  x closes that row once the task is placed (expected 2 to be 1)
+  with the source: 7 of 7 pass.
+
+Left out, already done by step 2:
+  d3c620ab46  host-prod/src/reply-wait-step.ts (row-waits), shown by
+              host-prod/src/team-queue.ts
+  90d93c4a5e  waits-for-yes words stand in apps/web/src/lib/team-words.ts;
+              its arabic-scope line is not needed (0 findings without)
+  61a509eab4  changes.ts uses marketingSlotKey (piece-id.ts)
+
+d3c620ab46's own case on the lead's machinery, real host and database:
+SCN day 1: team page []
+SCN day 2: team page ["row-waits/open"]
+SCN day 3: team page ["row-waits/open"]
+SCN day 4: team page ["row-waits/open"]
+SCN day 5: team page ["row-waits/open"]
+
+## 3. One job folder for every writer (w-job-dir)
+
+Run: a paid card order for job C-0012-J001 on the real runner and port,
+stand-ins for the model and the pictures. The second reading refuses each
+prompt, the team's rows are answered, the pictures are then bought.
+
+```
+held list: clients/C-0012/jobs/C-0012-J001-site/people/held.json
+row: run C-0012-J001 preview-makes:C-0012-J001/card-preview-card-b-1
+  2026-12-07T09:15:00.000Z
+row: run C-0012-J001 preview-makes:C-0012-J001/card-preview-card-b-2
+  2026-12-07T09:15:00.000Z
+row: run C-0012-J001 preview-makes:C-0012-J001/card-preview-card-p-2
+  2026-12-07T09:15:00.000Z
+row: run C-0012-J001 preview-makes:C-0012-J001/card-preview-card-p-4
+  2026-12-07T09:15:00.000Z
+row: run C-0012-J001 preview-makes:C-0012-J001/card-preview-card-s-2
+  2026-12-07T09:15:00.000Z
+pictures 0 held, 5 after go-on; open rows 0
+```
+
+The first run of this scenario on the join showed two rows a card (`run`
+and `list`): the job-rows step matched a job folder by its whole name.
+It now reads the job number from the folder's name.
+
+## 4. What a ruling manager is shown (w-full-talks-b)
+
+Run: a talk with no ruler yet settled is sent up on a real order in the
+test rig, twice, and the managing director's own task is read back.
+Lines are cut at 150 characters for this file only.
+
+```
+--- client wrote: task of managing-director, 11305 characters
+The signed brief, as data:
+The client's own words, as data:
+The client's messages:
+No red on the flower shop page, please.
+The work, as data:
+The matter, as it was raised: May the headline use red?
+
+A colleague, copywriter, asks you something in the middle of their task. You 
+may first ask anyone you need (`consult`). Answer with `consult_answer` (
+--- client wrote nothing: task of managing-director, 11320 characters
+The signed brief, as data:
+The client's own words, as data:
+The client has written nothing in the chat; their answers stand in the brief.
+The work, as data:
+The matter, as it was raised: May the headline use red?
+
+A colleague, copywriter, asks you something in the middle of their task. You 
+may first ask anyone you need (`consult`). Answer with `consult_answer` (
+
+```
+
+## 5. w-built-from: cite only what is filed; no film without its brief
+
+Tool host, artifact_submit, social-media-manager on community-rules:
+cites brand-guidelines v77 (never filed): refused: store-failed: the document 
+builds on brand-guidelines v77, which is not on file for this client and order: 
+find the filed document with artifact_read and cite that version; if none is 
+filed, say it is missing and escalate. Never leave a source out to get the 
+write through
+cites only what is filed 
+[{"artifact":"brand-guidelines","version":1},{"artifact":"marketing-strategy","v
+ersion":1}]: accepted
+
+The order flow, stand-in seats (tools/social-script-gate.test.mjs):
+✔ the month plan pays for nothing and gives the script
+✔ the whole set pays for nothing and gives the script
+✔ one piece at a time pays for nothing and gives the script
+✔ a comment redo of an unapproved video pays for nothing
+✔ a repair of an unapproved video pays for nothing
+✔ once approved the video is made, and its redo may be too
+✔ an approval holds for its own words only
+✔ a month of 12: each video gets its own signed brief
+✔ a month of 24: each video gets its own signed brief
+✔ no film with no writer of the brief
+✔ no film while the seat returns the brief
+✔ no film while a question waits
+✔ take the signature away and nothing more is made
+ℹ pass 13
+ℹ fail 0

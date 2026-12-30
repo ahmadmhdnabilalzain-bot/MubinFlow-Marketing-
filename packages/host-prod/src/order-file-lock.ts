@@ -4,6 +4,7 @@
 import { tryOrderLock, withOrderLock }
   from "@payroll/marketing-worker-service";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
+import { eachClient } from "./each-client";
 import { pgRecords } from "./kv";
 
 const key = (client: string) => `order-file:${client}`;
@@ -20,3 +21,15 @@ export const underOrderFile = <T>(db: SqlRunner, client: string,
 export const ifOrderFileFree = <T>(db: SqlRunner, client: string,
   fn: () => Promise<T>) =>
   tryOrderLock(records(db), key(client), fn, HELD);
+
+/** A step holds the client's order file now. */
+export const orderFileBusy = async (db: SqlRunner, client: string) =>
+  await ifOrderFileFree(db, client, async () => true) === null;
+
+/** Every client whose order file is free; one that is held is left for
+ * the next pass, never waited for. */
+export const eachFreeClient = (db: SqlRunner, clients: readonly string[],
+  run: (client: string) => Promise<void>) =>
+  eachClient(clients, async (c) => {
+    if (!await orderFileBusy(db, c)) await run(c);
+  });

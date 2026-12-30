@@ -22,7 +22,8 @@ async function ruled() {
     const a = await marketingIntakeAsked(r.ports.store,
       { ...c, words, work: brief });
     if (a.silent) return false;
-    return (await marketingIntakeJudged(r.ports.store, { ...c, enough,
+    return (await marketingIntakeJudged(r.ports.store, { draft: "{}", ...c,
+      enough,
       made: words, work: brief, gaps: enough ? [] : ["no audience"],
       words: enough ? "It names them now." : "No audience." }, RULER))
       .enough;

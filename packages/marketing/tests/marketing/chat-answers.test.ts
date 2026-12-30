@@ -1,5 +1,6 @@
 // The order chats mark each reply with the messages it answers and store
 // one reply for them: a turn run again asks no agent and writes nothing.
+import { createCited } from "./services/inputs-kit";
 import { describe, expect, it } from "vitest";
 import {
   marketingAdjustChat, marketingConceptChat, marketingMemoryStore,
@@ -29,15 +30,18 @@ async function world() {
   await store.create(C, "client-file", { client: C, number: "C-0042",
     strict: true, createdAt: AT });
   const j = await marketingOpenJob(env, { client: C, kind: "website",
-    title: "Site", by: { kind: "agent", id: "operations-manager" } });
+    // the job's order: the build cites the brief its client said yes to
+    title: "Site", order: "7f6b2c0e-2222-4a4a-9b9b-222222222222",
+    by: { kind: "agent", id: "operations-manager" } });
   const job = j.ok ? j.job.number : "";
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  const made = await store.create(C, "document", { client: C,
+  const made = await createCited(store, C,
+    { client: C,
     jobNumber: job, envelope: { ...base, client: C, version: 40,
       status: "signed-off", signOff: { by: "operations-manager",
         date: "2027-07-01" } }, body: f["body"] } as never);
-  expect(made.ok, MARKETING_BUILD_MAKER).toBe(true);
+  expect(made.ok ? "" : made.message, MARKETING_BUILD_MAKER).toBe("");
   return { store, job, ports: { store, clock } as never };
 }
 const agents = (turns: { from: string }[]) =>

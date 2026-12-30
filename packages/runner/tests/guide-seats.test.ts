@@ -24,8 +24,12 @@ const TALK = { ruler: "operations-manager",
 describe("the seats of a guide's talk", () => {
   it("the ruling is the manager's own words over the talk", async () => {
     const { seen, seats } = seatsOf({ said: "Hold the guide." });
-    expect(await seats.rule(TALK)).toBe("Hold the guide.");
-    expect(seen[0]!.first).toContain("Step two is not on the page.");
+    expect(await seats.rule(TALK, { brief: "THE BRIEF",
+      client: "CLIENT WORDS", work: "THE WORK" })).toBe("Hold the guide.");
+    for (const part of ["THE BRIEF", "CLIENT WORDS", "THE WORK",
+      "Step two is not on the page."]) {
+      expect(seen[0]!.first).toContain(part);
+    }
   });
   it("a side answers yes or no in its own words", async () => {
     const { seats } = seatsOf({ confirmed: false, said: "I do not." });

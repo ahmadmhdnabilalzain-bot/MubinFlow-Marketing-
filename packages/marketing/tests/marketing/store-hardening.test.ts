@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingFixture, marketingMemoryStore } from "../../src/marketing";
 import { action, fx, uid } from "./kit";
+import { fileCited } from "./services/inputs-kit";
 
 const A = "demo-bakery", B = "demo-cafe";
 const T0 = "2026-12-06T09:00:00.000Z";
@@ -202,6 +203,7 @@ describe("the records the contract has landed", () => {
     const { client: _c, ...noClient } = rec;
     const body = name === "operator-settings-record" ? noClient : rec;
     const who = name === "stored-document" ? marketingFixture(name) : null;
+    if (who) await fileCited(s, who.client as string, who as never);
     const r = who ? await s.create(who.client as string, c as never, who)
       : await s.create(A, c as never, body);
     expect(r, JSON.stringify(r)).toMatchObject({ ok: true });

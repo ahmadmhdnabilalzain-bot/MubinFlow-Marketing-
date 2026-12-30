@@ -6,6 +6,7 @@ import {
 } from "@payroll/contract";
 import {
   MARKETING_COLLECTIONS, marketingCopy, marketingJobNamed,
+  marketingBriefYesRule, marketingBuiltFromNew, marketingBuiltFromRule,
   marketingJobRule, marketingOk, marketingRefuse, marketingHoldsRemoved,
   marketingReadStored, marketingOnlySignerMoved,
   marketingTalkNamed, MARKETING_TALK_UNHELD, marketingTalkEmpty,
@@ -129,6 +130,17 @@ export function marketingStoreOps(
       ? marketingTalkNamed(c, k.record) : undefined;
     if (talk !== undefined && !d.get("consult")?.has(talk)) {
       return no("invalid-record", MARKETING_TALK_UNHELD);
+    }
+    // a create on a taken key writes nothing: it answers "exists" below
+    const refs = live && !(version === null && at)
+      ? marketingBuiltFromNew(c, k.record, at?.record) : [];
+    if (refs.length > 0) {
+      const held = [...table(d, "document").values()].map((x) => x.record);
+      const unheld = marketingBuiltFromRule(refs, k.record, held)
+        ?? (named === undefined ? null : marketingBriefYesRule(refs, held,
+          d.get("job")?.get(named)?.record as never,
+          [...table(d, "signup-order").values()].map((x) => x.record)));
+      if (unheld) return no("invalid-record", unheld);
     }
     if (version === null && at) return no("exists", "the key is taken");
     if (version !== null && !at) return no("not-found", "no such record");

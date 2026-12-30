@@ -857,8 +857,8 @@ tools:
     `gulf-reader`
   - signed off by: `creative-director`
   - client approval: always
-  - needs first: `production-plan` (signed-off); `rough-cut` (signed-off);
-    `grade-pass` (draft); `sound-pass` (draft)
+  - needs first: `video-brief` (signed-off); `production-plan` (signed-off);
+    `rough-cut` (signed-off); `grade-pass` (draft); `sound-pass` (draft)
   - needs first when the production plan declares compositing: `composite-pass`
     (draft)
   - needs first when the asset carries copy: `copy-deliverable` (draft)

@@ -180,8 +180,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if ("error" in read) return { error: read.error };
     // the reviewer's verdict moves its talk with the onboarding agent
     const j = await marketingIntakeJudged(d.ports.store, { ...talk,
-      enough: v.enough, gaps: v.gaps, words: v.words, made: words, work },
-    d.ruler)
+      enough: v.enough, gaps: v.gaps, words: v.words, made: words, work,
+      draft: JSON.stringify(input), said: st.turns,
+      form: await d.form?.(st.client, st.order) }, d.ruler)
       .catch(asError);
     if (j instanceof Error) return { error: j.message };
     const r: MarketingIntakeReview = { enough: j.enough,

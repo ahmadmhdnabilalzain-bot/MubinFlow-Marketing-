@@ -4,6 +4,7 @@ import {
   setTask, walk,
 } from "./mt1-kit";
 import { runFor } from "./m2a-kit";
+import { fileCited } from "./inputs-kit";
 
 describe("an ideas session, rounds until confirmed", () => {
   it("runs round 1 blind, round 2 on it, and the close last", async () => {
@@ -137,6 +138,8 @@ describe("an ideas session, rounds until confirmed", () => {
     async () => {
       const r = await meetingRig(undefined, { rounds: 1 });
       const ref = { artifact: "project-plan", version: 1 };
+      await fileCited(r.ports.store, CLIENT,
+        { envelope: { builtFrom: [ref] } });
       const { id } = await callIdeas(r, { attendees:
         ["copywriter", "graphic-designer"], refs: [ref, ref] });
       for (const t of await tasksOf(r, "meeting-r1")) {

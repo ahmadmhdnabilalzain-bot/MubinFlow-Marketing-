@@ -1,5 +1,7 @@
 // A website job ready to deliver (LEDGER 4qt): the build, the floor,
 // the client's approval and the site bar, for the zip tests.
+import { KIT_ORDER } from "./services/yes-kit";
+import { fileCited } from "./services/inputs-kit";
 import { expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -64,7 +66,7 @@ export async function world(day = 16) {
   await store.create(C, "client-file", { client: C, number: "C-0042",
     strict: true, createdAt: now() });
   const j = await marketingOpenJob(env, { client: C, kind: "website",
-    title: "Site", by: agent });
+    title: "Site", order: KIT_ORDER, by: agent });
   const job = j.ok ? j.job.number : "";
   await marketingStartJobStep(env, { client: C, job,
     artifact: "website-launch", kind: "sign-off" as const,
@@ -77,6 +79,8 @@ export type W = Awaited<ReturnType<typeof world>>;
 export async function ready(w: W, between?: () => Promise<unknown>,
   assets = true) {
   const b = loadFixture("website-build");
+  await fileCited(w.store, C,
+    { ...b, jobNumber: w.job } as never);
   await w.store.create(C, "document", { client: C, jobNumber: w.job,
     envelope: { ...b["envelope"], client: C, version: V },
     body: b["body"] } as never);

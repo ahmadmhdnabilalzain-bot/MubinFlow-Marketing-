@@ -188,6 +188,13 @@ agency-recommendation, copy-deliverable (asset-carries-copy), generation-plan
 (piece-is-generated), arabic-brand-sheet (piece-carries-arabic), logo-routes
 (logo-sold-alone).
 
+#### `video-brief`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: content-calendar, content-pillars, brand-guidelines, creative-brief,
+copy-deliverable, arabic-brand-sheet (piece-carries-arabic).
+
 #### `production-plan`
 Service: always. Cadence: per-campaign.
 Client approval: none. Release: no.
@@ -230,8 +237,8 @@ Needs: rough-cut.
 Service: always. Cadence: per-campaign.
 Client approval: always. Release: yes, by client.
 Screen: batch.
-Needs: production-plan, rough-cut, grade-pass, sound-pass, composite-pass
-(piece-needs-compositing), copy-deliverable (asset-carries-copy),
+Needs: video-brief, production-plan, rough-cut, grade-pass, sound-pass,
+composite-pass (piece-needs-compositing), copy-deliverable (asset-carries-copy),
 arabic-brand-sheet (piece-carries-arabic).
 
 #### `optimisation-plan`
@@ -274,12 +281,6 @@ Screen: shown to the client.
 Needs: status-report, performance-report.
 
 #### `escalation`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
-#### `sop`
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.

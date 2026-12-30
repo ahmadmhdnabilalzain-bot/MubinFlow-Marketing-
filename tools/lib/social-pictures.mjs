@@ -12,6 +12,7 @@ import { neverSent } from './paid-pictures.mjs';
 import { asPiece, pieceAt } from './paid-piece.mjs';
 import { placeNow } from './paid-place.mjs';
 import { paidJobsDir } from './paid-jobs.mjs';
+import { jobHome } from './job-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -273,7 +274,7 @@ export async function pictureOrStandIn(o) {
 
 /** Where the order's job folder is, under MF_JOBS_ROOT. */
 export function jobDir(root, job) {
-  const dir = path.join(root, 'internal', job);
+  const dir = jobHome(root, job);
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }

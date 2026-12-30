@@ -268,8 +268,11 @@ export function keptSeat(dir, ask, good = () => true) {
   { drop: () => fs.rmSync(dir(), { recursive: true, force: true }) });
 }
 
-const rowsAt = ({ root, job, dir }) => (root && job
-  ? path.join(root, job, 'people') : dir);
+/** The job's people folder; with no job folder, the run's own. */
+function rowsAt({ root, job, dir }) {
+  const own = root && job ? jobDir(root, job) : null;
+  return own ? path.join(own, 'people') : dir;
+}
 
 /** A held talk has its own row, which is then the piece's one row. */
 export const noSpentRow = (a) => rowGoneIn(rowsAt(a), a.matter);

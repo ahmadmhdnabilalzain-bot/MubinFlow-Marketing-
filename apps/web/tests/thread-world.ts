@@ -2,6 +2,8 @@
 // they can run here: an intake chat, a zip delivery with its message,
 // the follow-up "no host yet" and its 30-day reminder, a site-live
 // notice and an adjustment chat. For the thread tests and the live run.
+import { createCited, dropStandIn }
+  from "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -68,11 +70,16 @@ async function seedAdjust(w: W, build: boolean) {
     const f = loadFixture("website-build");
     const { release: _r, ...base } = f["envelope"] as
       { release?: unknown };
-    await s.create(CLIENT, "document", { client: CLIENT,
-      jobNumber: w.job, envelope: { ...base, client: CLIENT, version: 40,
+    await createCited(s, CLIENT, { client: CLIENT, jobNumber: w.job,
+      envelope: { ...base, client: CLIENT, version: 40,
         status: "signed-off", signOff: { by: "operations-manager",
           date: "2027-07-01" } }, body: f["body"] } as never);
   }
+  // the zips here are of a site with no pictured concept: the one filed
+  // only so that other documents have what they cite is taken away, or
+  // the release check compares a picture this world never made (4qh)
+  await dropStandIn({ client: CLIENT, ports: { store: s } } as never,
+    "website-concept", 1);
   const t = (n: number) => new Date(Date.now() + 5000 + n).toISOString();
   await s.create(CLIENT, "adjust-chat", { client: CLIENT,
     jobNumber: w.job, turns: [

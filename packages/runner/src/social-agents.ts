@@ -15,6 +15,7 @@ import {
   type IntakeAgentStats,
 } from "./intake-agents";
 import { asData } from "./prompt";
+import { videoBriefAgents } from "./social-video-brief-agents";
 import { languagesOf, namesOf, type Lang }
   from "../../../tools/lib/social-languages.mjs";
 import type { SessionTool } from "./types";
@@ -512,5 +513,5 @@ export function runnerSocialAgents(cfg: IntakeAgentsConfig,
       const { verdict, reasons, face } = r.value;
       return { ok: verdict === "approve", reasons,
         ...(verdict === "return" && face ? { face } : {}) };
-    }, stats };
+    }, ...videoBriefAgents(cfg, stats), stats };
 }
