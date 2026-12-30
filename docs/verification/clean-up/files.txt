@@ -3,8 +3,8 @@
 # path | why it is useless | what was searched | bytes | fingerprint
 # fingerprint: first 16 characters of the git blob id.
 # Before: 45253 files, 1951667162 bytes.
-# Listed: 9658 files, 1024352773 bytes.
-# After (if all go): 35595 files, 927314389 bytes.
+# Listed: 9680 files, 1021726720 bytes.
+# After: see the report; newer work lands beside this list.
 # Since: 6 docs/pool-report files taken off (a generator writes them, a
 # test reads them); 12 lifts added at the end. Totals above are before.
 # Also off: lab/cap-imagery (rule 4iv asks its shots).
@@ -712,6 +712,10 @@ docs/knowledge-drafts/rv-k-roi.md | old report or draft | path,name,folder in co
 docs/knowledge-drafts/rv-k-seo-fix.md | old report or draft | path,name,folder in code, tests, data, kept papers | 12419 | 5495919ed03f7d19
 docs/knowledge-drafts/rv-k-site-commerce.md | old report or draft | path,name,folder in code, tests, data, kept papers | 11866 | 4a272a32a27f29df
 docs/knowledge-drafts/rv-k-site-story.md | old report or draft | path,name,folder in code, tests, data, kept papers | 10106 | 92f0a5b63d2f678a
+
+## docs/owner (2)
+docs/owner/letters-to-vendors.md | no ledger rule, test or handover names it | path,name in ledger, tests, handover (lead, 30 Dec) | 14006 | 3a165880259dac46
+docs/owner/platform-applications.md | no ledger rule, test or handover names it | path,name in ledger, tests, handover (lead, 30 Dec) | 15585 | 6da9e14adf5fb127
 
 ## docs/plan (14)
 docs/plan/ads-management-service.md | plan of finished or dropped work | path,name,folder in code, tests, data, kept papers | 14550 | d38d897f549ea7a6
@@ -2104,9 +2108,10 @@ docs/verification/w-composer-media/arabic-and-track.jpg | the Marketing app's sc
 docs/verification/w-composer-media/film-and-3d.jpg | the Marketing app's screenshots leave docs | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 82781 | dfc71e24719a525b
 docs/verification/w-composer-media/frame-set.jpg | the Marketing app's screenshots leave docs | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 113583 | c88c966fd612c0cf
 
-## docs/verification/w-door (2)
+## docs/verification/w-door (3)
 docs/verification/w-door/run.md | old run record or report | path,name,folder in code, tests, data, kept papers | 1072 | 97e5bff6c05d3614
 docs/verification/w-door/seat-answer.md | docs/verification files only documents named go | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 365 | d4f25abab2323c51
+docs/verification/w-door/usage-live.jsonl | paid rows are summed in spend/ trials file | path,name in ledger, tests, handover (lead, 30 Dec) | 9264 | 6697ea49f0d75d18
 
 ## docs/verification/w-film-remake (2)
 docs/verification/w-film-remake/run.txt | old run record or report | path,name,folder in code, tests, data, kept papers | 621 | 582ac36667a2e665
