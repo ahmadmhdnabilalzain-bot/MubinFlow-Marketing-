@@ -130,6 +130,11 @@
     "Please answer again whether your film file and your YouTube ",
     "link are the same film."
    ],
+   "standing.waits": [
+    "Your change waits for your yes. Until you say yes to your updated ",
+    "brief in your ads chat, your ads run as you agreed before, at no ",
+    "more than AED {aed} a month."
+   ],
    "standing.agreed": [
     "Monthly ad budget agreed: AED {aed}. Nothing is spent before ",
     "you pay."

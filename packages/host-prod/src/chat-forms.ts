@@ -99,8 +99,9 @@ function doors(prod: Host) {
       filed: async (c: string, o: string) =>
         (await ads.read(o))?.client === c,
       file: async (c: string, o: string, f: Record<string, unknown>) => {
-        await ads.save(c, o, MarketingAdsFormInput.parse(f));
-        return { ok: true as const };
+        const kept = await ads.save(c, o, f);
+        return kept.ok ? { ok: true as const }
+          : { ok: false as const, message: kept.why };
       } },
   } as const;
 }
