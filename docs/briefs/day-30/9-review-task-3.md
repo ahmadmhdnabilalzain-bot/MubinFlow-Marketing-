@@ -11,8 +11,9 @@ What the owner ordered, and the code is held to, not a single line against:
 
 - Five services only: website; logo and identity; social media content, 12
   or 24 pieces a month; search; ads management on social platforms, no
-  Pinterest. No e-mail marketing, no billboards, no sixth service, no old
-  name, question, price row or switch of one.
+  Pinterest. Nothing else: no sixth service, nothing that
+  `tools/five-services.test.mjs` lists, no old name, question, price row
+  or switch of one.
 - 23 agents, `org/org.json`; none of the eight removed.
 - No limit ends a conversation and no guess is made for a client: what is
   missing is asked (5dp, 5dq, 5ds in LEDGER.md; read them).
