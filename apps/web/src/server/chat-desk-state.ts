@@ -1,8 +1,6 @@
 // What the chat desk keeps of one talk (LEDGER 5bz), and the small
 // pure rules over it. The talk record is never deleted.
-import type {
-  Quiet, ServiceRecords,
-} from "@payroll/marketing-worker-service";
+import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import { dueAfter } from "../../../../tools/lib/talk-due.mjs";
 
 export const DESK = "chat-talk";
@@ -47,7 +45,7 @@ export type Talk = { client: string; service: string; said: Msg[];
   /** When the team was told: the shared clock counts from here. */
   since?: number | undefined;
   /** A silent or refusing seat: the shared quiet clock, no try. */
-  quiet?: Quiet | undefined;
+  quiet?: { since: number; next: number } | undefined;
   lease: { owner: string; until: number } | null;
   run: { since: number; step: Step;
     /** The turn's last sign of life. */
