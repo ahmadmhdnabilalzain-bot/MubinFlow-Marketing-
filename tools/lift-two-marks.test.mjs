@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { withBasis } from './lib/judge-basis-testkit.mjs';
 import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { HARD_WORDS } from './lib/hard-words.mjs';
 import { HARD_KINDS } from './lib/may-lift.mjs';
@@ -69,8 +70,8 @@ async function picture(fault, kind = 'light') {
     decidedBy: null, done: true, talks: [], orderFileVersion: 1 };
   const file = path.join(dir, 'order.json');
   fs.mkdirSync(path.join(dir, 'docs'));
-  fs.writeFileSync(file, JSON.stringify({ client: 'c', orderVersion: 1,
-    records: [made], signed: ['website-concept'] }));
+  fs.writeFileSync(file, JSON.stringify(withBasis(dir, { client: 'c',
+    orderVersion: 1, records: [made], signed: ['website-concept'] })));
   let pictures = 1;
   const ask = async ({ task, model }) => {
     let text = lifting(task, kind) ?? had('I have it.');

@@ -3,6 +3,7 @@
 // tools/fixtures/made-order; each test takes its own copy of them.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { ROOT, tempDir } from './cards-test-kit.mjs';
 import { keepOrderFile } from './order-profile.mjs';
 import { recordMade } from './picture-record.mjs';
@@ -87,7 +88,7 @@ async function fileUnapproved(file, order, doc) {
   const { envelope, body } = JSON.parse(fs.readFileSync(doc, 'utf8'));
   const { clientApproval, ...unapproved } = envelope;
   // the file says what the store says: nobody has approved it yet
-  fs.writeFileSync(doc, `${JSON.stringify({ envelope: unapproved, body },
+  writeAtomic(doc, `${JSON.stringify({ envelope: unapproved, body },
     null, 1)}\n`);
   const w = await openMakeHost(file, order);
   try {
@@ -121,7 +122,7 @@ export async function madeAwaitingBrief(top) {
     readBack: { status: 'awaiting-client', seat: 'quality-reviewer',
       at: '2026-12-20T05:00:00.000Z' } };
   delete order.briefArabic;
-  fs.writeFileSync(made.file, `${JSON.stringify(order, null, 2)}\n`);
+  writeAtomic(made.file, `${JSON.stringify(order, null, 2)}\n`);
   await fileUnapproved(made.file, order, path.join(made.dir,
     'docs/client-brief.json'));
   return { ...made, order };
