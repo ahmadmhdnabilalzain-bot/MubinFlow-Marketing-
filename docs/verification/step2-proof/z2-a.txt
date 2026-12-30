@@ -4,3 +4,12 @@ No model call, no paid call.
 
 08:07Z started: website.sh CASES=maker CLOSES="goon none page"
        and CASES=none CLOSES="goon none page", two trees, side by side.
+
+Part 1, website rig (08:07Z to 08:42Z), 0ba5f9887d, clean trees:
+  CASES=none  CLOSES="goon none page": delivered day 3 / 3 / 3.
+  CASES=maker CLOSES="goon none page": delivered day 9 / held, client
+  told (3 notices of delay or hold) / 9.
+  6 of 6 as the rig's rule asks. No tracked change left in the trees.
+  builder and judge: run by the lead, not by this letter.
+
+Part 2: proof-rig-media started 08:31Z.
