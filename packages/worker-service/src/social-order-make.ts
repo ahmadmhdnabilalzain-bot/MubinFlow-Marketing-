@@ -10,8 +10,8 @@ import { hoursSince } from "./social-order-rules";
 import { keepStory, save, show, type Ctx, tellPromise }
   from "./social-order-ctx";
 import { makingLine } from "./social-order-lines";
-import { closeRows, stopAsked, stoppedSince, DONE }
-  from "./order-held";
+import { closeRows } from "./order-close";
+import { stopAsked, stoppedSince, DONE } from "./order-held";
 import {
   endChange, endedByStop, heldAnswered, piecePassed, raiseHeld,
 } from "./social-order-held";
