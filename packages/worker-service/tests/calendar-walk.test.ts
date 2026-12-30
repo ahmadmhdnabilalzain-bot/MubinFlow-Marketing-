@@ -21,8 +21,8 @@ const CLIENT = "walk-c01";
 const SPEED = 200;
 const STALL_MS = 90_000;
 
-describe("one client, intake to an approved content calendar", () => {
-  it("makes the calendar and the client approves it", async () => {
+describe("one client, intake to a released content calendar", () => {
+  it("makes the calendar and it reaches the client", async () => {
     const clock = speedClock(T0, SPEED);
     const counters: Counters = { runs: [], inside: 0, peak: 0, twice: [] };
     const session = standIn(clock, () => 2, counters);
@@ -54,7 +54,8 @@ describe("one client, intake to an approved content calendar", () => {
       if (!l.ok) return null;
       return l.records.map((x) => x.record).filter((d) =>
         d.envelope.artifact === "content-calendar"
-        && d.envelope.clientApproval !== undefined)[0] ?? null;
+        // one yes and a paid order: no approval of its own (5dw)
+        && d.envelope.status === "released")[0] ?? null;
     };
     let seen = -1, seenAt = Date.now(), answers = 0;
     let made = await calendar();
