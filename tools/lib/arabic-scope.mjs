@@ -215,6 +215,8 @@ export const RULES = [
     'dialect-markers', 'promise-check', 'sector-claims-scan',
     'text-hygiene', 'translated-tells'].map((n) => `tools/gates/${n}.mjs`)],
   'words and letter ranges looked for in text; never shown'),
+  M('packages/site-workspace/starters/cap-aiux-starter/src/mock/stream.js',
+    'punctuation the sample stream pauses on; no words'),
   S('tools/arabic-image-check.mjs',
     'one right and one wrong line the image build tries the checkers on'),
   M('tools/lib/languagetool-server.mjs',
