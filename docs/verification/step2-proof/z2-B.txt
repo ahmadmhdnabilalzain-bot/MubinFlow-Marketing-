@@ -81,3 +81,6 @@ Silence, unpaid orders, the domain wait
    website-launch journey with the client away 10 days at payment and
    at domain (walk instrumented in a throwaway tree), e06e4a1f02: 2/2;
    one reminder a day at each, no delay line
+   full host-prod suite on e06e4a1f02: 278 files passed, 4 skipped;
+   1355 tests passed, 4 skipped
+   full site-deploy suite on e06e4a1f02: 70 files, 409/409
