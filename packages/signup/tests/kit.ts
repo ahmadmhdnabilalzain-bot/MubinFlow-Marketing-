@@ -42,7 +42,9 @@ export function world(opts: { strict?: boolean;
   brief?: { confirmed: boolean }; prices?: PriceTable;
   paymentsOn?: boolean;
   /** LEDGER 5ca: a practice client, and who hears of an unset price. */
-  practice?: boolean; unpriced?: (client: string) => void } = {}) {
+  practice?: boolean; unpriced?: (client: string) => void;
+  /** The key of the period the client entered at set-up. */
+  planned?: string } = {}) {
   const host = marketingMemoryHost({ start: "2026-12-07T09:00:00.000Z" });
   const t = Date.parse("2026-12-07T09:00:00Z");
   const now = () => new Date(t);
@@ -55,6 +57,7 @@ export function world(opts: { strict?: boolean;
     supplier, texts, now,
     tiers: storeTiers(host.ports.store, now),
     ...(opts.strict ? { strictJobs: true } : {}),
+    ...(opts.planned ? { planned: async () => opts.planned } : {}),
     // every order is paid for only on a full intake list and a price
     listMissing: async () => brief.confirmed ? [] : ["your brief"],
     ...(opts.prices ? { prices: opts.prices } : {}),
