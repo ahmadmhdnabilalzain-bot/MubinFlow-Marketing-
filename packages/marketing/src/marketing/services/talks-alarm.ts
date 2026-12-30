@@ -52,7 +52,8 @@ async function open(tx: Tx, a: MarketingAlarm, at: string) {
   const t = marketingTalkOpen({ id, client: a.client,
     channel: "escalation", opener: "account-manager",
     to: "operations-manager",
-    question: `${marketingAlarmKey(a)}: ${a.figures}`,
+    question: `${marketingAlarmKey(a)}: ${a.figures} The client sees it `
+      + `in these words: "${a.clientWords}"`,
     jobNumber: a.jobNumber }, at);
   const w = await tx.create(a.client, "consult",
     { ...t, ...(a.piece ? { piece: a.piece } : {}) });

@@ -313,3 +313,9 @@ whole card step and left no talk for the clock to take up.
 
 `tools/talk-probes/second-read.mjs` reads only what the talks still wait
 for. After the second stop (LEDGER 4er) the approval stays held by design.
+
+claude/w-answers-reach-2 (1fe74a5ffd): DO NOT JOIN. It stands on
+46191bca4f, which holds 32 commits of claude/w-no-limits that are still
+waiting; a merge would record them as joined and they could be lost.
+The answers work and its data-loss fix are on claude/w-answers-reach-3,
+cherry-picked on claude/w-org-23 7eafd080d7.

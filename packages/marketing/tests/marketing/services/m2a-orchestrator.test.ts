@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { changed } from "../change-parts";
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
 import {
   marketingTriggers,
@@ -236,8 +237,8 @@ describe("orchestrator: returned work carries its open items", () => {
           return { calls: [{ tool: "signoff_decide", input: {
             client: CLIENT, ref: { artifact: "access-checklist",
               version: 1 }, kind: "sign-off", decision: "return",
-            openItems: [{ item: "Add the ad account", owner:
-              "client-onboarding" }] } }] };
+            openItems: changed([{ item: "Add the ad account",
+              owner: "client-onboarding" }]) } }] };
         }
         return scriptOf(t);
       } });

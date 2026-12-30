@@ -22,7 +22,7 @@ import { type AnswerKeep,
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { withPictures } from "@payroll/marketing-vision";
 import {
-  createRunner, type ModelSession,
+  createRunner, storedAnswers, type ModelSession,
 } from "@payroll/marketing-runner";
 import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
 import type { MarketingOperatorSettings } from "@payroll/contract";
@@ -148,6 +148,7 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
     strictSearch: d.strictSearch === true,
     services: servicesOrRow(d.ports.store, () => new Date(d.now())
       .toISOString()), talks: d.ports.store,
+    answers: storedAnswers(d.ports.store),
     ...(jobsRoot ? { jobsRoot } : {}) });
   const real = jobsRoot ? withJobCap(made, d.ports.store, jobsRoot) : made;
   const tools = (u: { payload: unknown }) => {

@@ -1,0 +1,26 @@
+Run of claude/w-answers-reach-3, 2026-12-26: the real door and
+publish step. No model call: whether a real reader finds a contact
+written in words has not been run.
+
+tracked runtime files 20, refused 0
+"055|987|6543" refused
+"055\n987\n6543" refused
+"owner آت nakhla.example" refused
+"owner (آت) nakhla (نقطة) example" refused
+"Instagram @nakhla.cafe" passes
+"Unit 3 lessons" passes
+"Our 1st street food festival" passes
+
+What the reader of a piece is given:
+## Contacts the client called private
+- e-mail address: owner@nakhla.example
+- phone number: 971559876543
+One question more: does the piece give away any of these, in any words or form (digits spelt as words, split up, disguised or described)? If it does, that is a blocking finding: say where, without repeating the contact.
+
+Test runs of the same code:
+contract 3766 passed (before the engine change, contract untouched by it)
+engine 2967; runner 397 and 1 skipped; host-prod 1066 and 4 skipped
+worker-service 1345, 2 failed: calendar-walk and combo-order-live, both
+of which also fail on 418eb069b7
+pilot 70, 1 failed: long walk, which also fails on 7eafd080d7
+tools/talk-vague-rulings 26

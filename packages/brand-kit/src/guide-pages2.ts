@@ -110,7 +110,7 @@ export function applications(c: Ctx): string {
     `border:.1cqw solid #0002;${lift}`,
   corner("inset-inline-start:2cqw;top:2cqw", lk(c, mark, "colour", 3)) +
     corner(`${S}:2cqw;bottom:2cqw;font-size:.85cqw;line-height:1.6`,
-      "<b>Name Surname</b><br>Title<br>+971 4 000 0000"));
+      "<b>Name Surname</b><br>Title<br>+971 # ### ####"));
   const centred = "display:grid;place-items:center";
   const av = box(5, 39, 12, 12, `background:${prim};border-radius:50%;` +
     centred, lk(c, mark, "reversed", 6.4));

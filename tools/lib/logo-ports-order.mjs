@@ -37,7 +37,9 @@ export function orderFileOf(dir, brief, sheet) {
   put('business-read.md', `${sheet.tradeName.en}: ${sheet.about.en}\n`);
   put('order.json', JSON.stringify({
     intake: { file: path.join(at, 'intake.json') },
-    businessRead: { file: path.join(at, 'business-read.md') } }));
+    businessRead: { file: path.join(at, 'business-read.md') },
+    // every seat's door adds these to what it reads (5dq)
+    ...(brief?.clientAnswers ? { clientSaid: brief.clientAnswers } : {}) }));
   return path.join(at, 'order.json');
 }
 
@@ -93,7 +95,8 @@ const approver = ({ job, orderFile, dir, call = raw }) => async (q, st) => {
 /** The order's signed brief, from what really happened: the account
  * manager's pass and the client's own typed words. */
 export function signBrief(jobDir, job, s) {
-  writeSignedBrief(jobDir, job, { business: s.name, brief: s.text },
+  writeSignedBrief(jobDir, job, { business: s.name, brief: s.text,
+    ...(s.clientAnswers ? { clientAnswers: s.clientAnswers } : {}) },
     s.name, s.date, { by: s.by, said: s.said });
 }
 
@@ -136,7 +139,9 @@ export function orderPorts({ dir, job, order = job, brief, sheet, signed,
   writeCap(jobDir, cap);
   writeOrderId(jobDir, job);
   const id = gateJob(job);
-  if (signed) signBrief(jobDir, job, signed);
+  // every seat of the job reads the client's own answers (5dq)
+  if (signed) signBrief(jobDir, job, { ...signed,
+    clientAnswers: brief?.clientAnswers });
   const orderFile = orderFileOf(dir, brief, sheet);
   return { brief: briefWriter({ dir, job, order, orderFile,
     facts: { brief, sheet } }),

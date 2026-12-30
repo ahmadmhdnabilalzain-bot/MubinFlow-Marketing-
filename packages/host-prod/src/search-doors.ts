@@ -10,6 +10,7 @@ import { marketingJobSeen } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import path from "node:path";
+import { publicDoor } from "./public-door";
 import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import { audit } from "@payroll/marketing-site-audit";
 import { sectionOf } from "@payroll/marketing-site-audit";
@@ -174,9 +175,12 @@ export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
   wordpress?: (client: string) =>
   Promise<{ wp: FixDoor & PageReader; log?: FixLog } | null>;
   /** The client's profile (4zq) as the block a writer's task carries. */
-  profile?: ProfileOf };
+  profile?: ProfileOf;
+  /** What the client called public: the pack's files pass it (5dq). */
+  publicOf?: (client: string) => Promise<string[]> };
 
-export type ProfileOf = (client: string) => Promise<string>;
+export type ProfileOf = (client: string, order?: string) =>
+  Promise<string>;
 
 /** The fix lane of the order over the client's own WordPress: the
  * changes are worked out by reading it, and written only after their yes
@@ -201,6 +205,7 @@ export function searchDoors(o: DoorOpts): SearchPorts {
   const fixes = fixesOf(o);
   return {
     ...(fixes ? { fixes } : {}),
+    ...(o.publicOf ? { publicOf: o.publicOf } : {}),
     audit: async (step, site) => {
       const a = await read(site);
       if (step === "audit-technical") {
@@ -233,7 +238,11 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) }) })),
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE_FORM, task: talk.answer! })),
-    store: folderStore(path.join(o.out, "pack")),
+    store: async (order: SearchOrder, files) => {
+      publicDoor(Object.values(files), await o.publicOf?.(order.client)
+        ?? []);
+      await folderStore(path.join(o.out, "pack"))(order, files);
+    },
     storeZip: keepSearchZip,
     facts: reportFacts({ ask: o.ask, now: o.now
       ?? (() => new Date().toISOString()),
@@ -243,7 +252,7 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       ?? (() => new Date().toISOString()),
     ...(o.gsc ? { gsc: o.gsc } : {}) }),
     report: async (order) => {
-      const known = await o.profile?.(order.client) ?? "";
+      const known = await o.profile?.(order.client, order.id) ?? "";
       // the client's languages only, never one more (5bf)
       const said = languagesOf(order).map((l) => l === "ar"
         ? "Arabic" : "English").join(" then ");
