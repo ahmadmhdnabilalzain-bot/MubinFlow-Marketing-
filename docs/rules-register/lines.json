@@ -35135,6 +35135,20 @@
    ]
   },
   {
+   "id": "org/kept-by-owner.json:4",
+   "file": "org/kept-by-owner.json",
+   "line": 4,
+   "words": [
+    "\"What the owner said is never deleted (25 December ",
+    "2026).\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/kept-by-owner.test.mjs"
+   ]
+  },
+  {
    "id": "org/knowledge-map.json:956",
    "file": "org/knowledge-map.json",
    "line": 956,
@@ -39478,9 +39492,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:517",
+   "id": "org/old-ways.json:511",
    "file": "org/old-ways.json",
-   "line": 517,
+   "line": 511,
    "words": [
     "\"do not hold the order\","
    ],
@@ -39493,9 +39507,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:533",
+   "id": "org/old-ways.json:527",
    "file": "org/old-ways.json",
-   "line": 533,
+   "line": 527,
    "words": [
     "\"text\": \"Do not hold the order on it.\""
    ],
@@ -39508,9 +39522,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:558",
+   "id": "org/old-ways.json:552",
    "file": "org/old-ways.json",
-   "line": 558,
+   "line": 552,
    "words": [
     "\"id\": \"5dp-refuse\","
    ],
@@ -39523,9 +39537,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:563",
+   "id": "org/old-ways.json:557",
    "file": "org/old-ways.json",
-   "line": 563,
+   "line": 557,
    "words": [
     "\"(may|can) (refuse|reject|overrule) (the )?(manager|\","
    ],
@@ -39538,9 +39552,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:579",
+   "id": "org/old-ways.json:573",
    "file": "org/old-ways.json",
-   "line": 579,
+   "line": 573,
    "words": [
     "\"text\": \"A maker may refuse the manager's decision.\""
    ],
@@ -39553,9 +39567,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:641",
+   "id": "org/old-ways.json:635",
    "file": "org/old-ways.json",
-   "line": 641,
+   "line": 635,
    "words": [
     "\"old\": \"a must the order goes on without, to be settled ",
     "later\","
@@ -39569,9 +39583,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:643",
+   "id": "org/old-ways.json:637",
    "file": "org/old-ways.json",
-   "line": 643,
+   "line": 637,
    "words": [
     "\"a detail of the later build[^.]{0,80}is not such a must\","
    ],
@@ -39584,9 +39598,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:644",
+   "id": "org/old-ways.json:638",
    "file": "org/old-ways.json",
-   "line": 644,
+   "line": 638,
    "words": [
     "\"must stays `?open`? only when no concept\""
    ],
@@ -39599,11 +39613,27 @@
    ]
   },
   {
-   "id": "org/old-ways.json:658",
+   "id": "org/old-ways.json:652",
    "file": "org/old-ways.json",
-   "line": 658,
+   "line": 652,
    "words": [
     "\"A must stays `open` only when no concept co\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:743",
+   "file": "org/old-ways.json",
+   "line": 743,
+   "words": [
+    "\"old\": \"an intake that never asks for examples, or drops ",
+    "one\","
    ],
    "kinds": "all",
    "check": "review",
@@ -40318,6 +40348,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/kept-by-owner.test.mjs",
     "tools/site-study-pass.test.mjs"
    ]
   },

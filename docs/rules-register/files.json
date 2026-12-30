@@ -21823,12 +21823,11 @@
   },
   {
    "id": "packages/contract/src/marketing-art-council-record.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "* at most. A council that ran longer is refused as a ",
-    "record. */ ⏎ /** At least three members, on at least two ",
-    "models (one vendor may do). */"
+    "/** At least three members, on at least two models (one ",
+    "vendor may do). */"
    ],
    "check": "code",
    "evidence": [
@@ -22516,7 +22515,7 @@
   },
   {
    "id": "packages/contract/src/marketing-fields.ts",
-   "rules": 8,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// `<id>.patches.json`; the schema stays tight. A section ",
@@ -24943,21 +24942,6 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/admath-test.test.ts"
-   ]
-  },
-  {
-   "id": "packages/engine/src/marketing/agency-diff.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* assumed value (never compared: it is not a figure that ",
-    "was kept). */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -31526,11 +31510,12 @@
     "// job's order, never guessed, and checked to be that ",
     "client's and that"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-read-",
+     "refused.test.ts"
+    ]
    ]
   },
   {
@@ -33720,7 +33705,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost-intake.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// (intake-text.ts) cuts and cleans a file's text and ",
@@ -37995,6 +37980,21 @@
    "check": "code",
    "evidence": [
     "packages/runner/tests/system-prompt.test.ts"
+   ]
+  },
+  {
+   "id": "packages/runner/src/quiet.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// A tool of our own that says nothing is told to the ",
+    "model, never ended ⏎ // and never sent twice. A silent ",
+    "model is the session's to watch"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/sdk-tool-watch.test.ts",
+    "packages/runner/tests/tool-guard.test.ts"
    ]
   },
   {

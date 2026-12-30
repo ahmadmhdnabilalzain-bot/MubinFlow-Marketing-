@@ -20,7 +20,7 @@ describe("intake_read, the signed part", () => {
     const r = await t9Rig();
     const up = async (n: number, name: string, seen?: typeof look) => {
       const f = await r.ports.files.put(C, { purpose: "logo",
-        bytes: new Uint8Array([n, n, n]), extension: name.split(".")[1] });
+        bytes: new Uint8Array([n, n, n]), extension: name.split(".")[1]! });
       if (!f.ok) throw new Error(f.message);
       return { name, ref: f.ref, read: true, summary: name, at: AT,
         ...(seen ? { look: seen } : {}) };
