@@ -79,7 +79,8 @@ describe("a turn that failed", () => {
     await w.after(4_000);
     expect(w.tries()).toBe(1);
     await w.after(1_000);
-    expect(await w.said()).toEqual(["client We sell cakes", "agent real answer 1"]);
+    expect(await w.said()).toEqual(["client We sell cakes",
+      "agent real answer 1"]);
     expect((await w.view()).busy).toBe(false);
     expect(w.team).toEqual([]);
   });
@@ -92,7 +93,8 @@ describe("a turn that failed", () => {
     expect(w.tries()).toBe(3);
     expect(w.team).toHaveLength(1);
     await w.after(10 * MIN);
-    expect(await w.said()).toEqual(["client We sell cakes", "agent real answer 1"]);
+    expect(await w.said()).toEqual(["client We sell cakes",
+      "agent real answer 1"]);
   });
 
   it("then keeps the shared clock, the team told once", async () => {
@@ -124,7 +126,8 @@ describe("a turn that failed", () => {
     await w.post("m2", "And we deliver");
     expect(w.heard.at(-1)!.map((t) => t.split(" I like")[0]))
       .toEqual(["We sell cakes", "And we deliver"]);
-    expect(await w.said()).toEqual(["client We sell cakes", "client And we deliver", "agent real answer 2"]);
+    expect(await w.said()).toEqual(["client We sell cakes",
+      "client And we deliver", "agent real answer 2"]);
     expect((await w.view()).busy).toBe(false);
   });
 
@@ -133,7 +136,8 @@ describe("a turn that failed", () => {
     await w.post("m1", "We sell cakes");
     for (const ms of [5_000, 30_000]) await w.after(ms);
     await w.post("m2", "And we deliver");
-    expect(await w.said()).toEqual(["client We sell cakes", "client And we deliver", "agent real answer 2"]);
+    expect(await w.said()).toEqual(["client We sell cakes",
+      "client And we deliver", "agent real answer 2"]);
     await w.after(10 * MIN);
     expect(w.tries()).toBe(5);
     expect((await w.view()).busy).toBe(false);
@@ -153,7 +157,8 @@ describe("a turn that failed", () => {
     await w.crash("m1", "We sell cakes");
     expect(await w.said()).toEqual(["client We sell cakes"]);
     await w.after(MIN + 1_000);
-    expect(await w.said()).toEqual(["client We sell cakes", "agent real answer 1"]);
+    expect(await w.said()).toEqual(["client We sell cakes",
+      "agent real answer 1"]);
     expect((await w.view()).busy).toBe(false);
   });
 });
