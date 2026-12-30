@@ -1,298 +1,275 @@
 {
  "note": [
-          "The noes of LEDGER 5bh to 5em that stand (5bc).",
-          "A \"gap\" has no block yet; it gets one by \"due\".",
-          "A no he takes back leaves with its block (5bb)."
-         ],
+  "The noes of LEDGER 5bh to 5em that stand (5bc).",
+  "A \"gap\" has no block yet; it gets one by \"due\".",
+  "A no he takes back leaves with its block (5bb)."
+ ],
  "noes": [
-          {
-           "id": "5bk",
-           "no": "5bk",
-           "words": ["there is no point of mentioning \"live\" on an app"],
-           "instead": ["a named product is a ready one"],
-           "block": {
-                     "file": "tools/lib/readiness-mark.mjs",
-                     "fn": "readinessFaults"
-                    },
-           "attempt": {
-                       "file": "tools/readiness-mark.test.mjs",
-                       "test": "5bk: planted marks"
-                      }
-          },
-          {
-           "id": "5bm",
-           "no": "5bm",
-           "words": ["no one should be used any old versions"],
-           "instead": ["Sonnet 5.6 and Opus 5.6"],
-           "block": {
-                     "file": "tools/lib/claude-pair.mjs",
-                     "fn": "pairRefusal"
-                    },
-           "attempt": {
-                       "file": "tools/owner-noes-week.test.mjs",
-                       "test": "no 5bm:"
-                      }
-          },
-          {
-           "id": "5bq",
-           "no": "5bq",
-           "words": [
-                     "I will not consider the current pictures as files ",
-                     "that I saw"
-                    ],
-           "instead": ["an agent writes each prompt, then reviewed"],
-           "block": {
-                     "file": "tools/lib/prompt-record.mjs",
-                     "fn": "recordFaults"
-                    },
-           "attempt": {
-                       "file": "tools/prompt-door.test.mjs",
-                       "test": "no writer or no second reading is refused"
-                      }
-          },
-          {
-           "id": "5br",
-           "no": "5br",
-           "words": ["I don't want this to go by code straight away"],
-           "instead": ["an agent judges by meaning"],
-           "block": {
-                     "file": "tools/lib/card-meaning.mjs",
-                     "fn": "meaningRead"
-                    },
-           "attempt": {
-                       "file": "tools/card-meaning.test.mjs",
-                       "test": "a word code finds is a note"
-                      }
-          },
-          {
-           "id": "5bs",
-           "no": "5bs",
-           "words": ["we don't do just pictures"],
-           "instead": ["what moves is named"],
-           "block": {
-                     "file": "tools/lib/opening-moments.mjs",
-                     "fn": "cardMomentFaults"
-                    },
-           "attempt": {
-                       "file": "tools/opening-moments.test.mjs",
-                       "test": "planted: a card that leaves a moment unnamed"
-                      }
-          },
-          {
-           "id": "5cb",
-           "no": "5cb",
-           "words": ["i am afraid it doesnt take to the product page"],
-           "instead": ["the walk ends on the full page"],
-           "gap": ["no build is refused for a bare end"],
-           "due": "2027-01-10"
-          },
-          {
-           "id": "5cc",
-           "no": "5cc",
-           "words": [
-                     "i selected concept 1 already so what is going on now?"
-                    ],
-           "instead": ["a pick is final"],
-           "block": {
-                     "file": "packages/client-api/src/handlers.ts",
-                     "fn": "pickConcept"
-                    },
-           "attempt": {
-                       "file": "packages/client-api/tests/api.test.ts",
-                       "test": "pick: final at once"
-                      }
-          },
-          {
-           "id": "5ce",
-           "no": "5ce",
-           "words": [
-                     "just a normal card with a picture inside and its all ",
-                     "about f&b"
-                    ],
-           "instead": ["strongest screens, several trades"],
-           "gap": ["no check of trades or screens"],
-           "due": "2027-01-10"
-          },
-          {
-           "id": "5co",
-           "no": "5co",
-           "words": ["make sure that it is really forbidden"],
-           "instead": ["the blacklist stops the work"],
-           "gap": ["the clean pool blacklist stops nothing"],
-           "due": "2027-01-10"
-          },
-          {
-           "id": "5cs",
-           "no": "5cs",
-           "words": ["nothing goes in until it's tested and it's used"],
-           "instead": ["tried, used and read twice"],
-           "gap": ["no entry record is checked"],
-           "due": "2027-01-10"
-          },
-          {
-           "id": "5cv-code",
-           "no": "5cv",
-           "words": ["I don't want images generated by code"],
-           "instead": ["made pictures"],
-           "block": {"file": "tools/lib/web-assemble.mjs", "fn": "assemble"},
-           "attempt": {
-                       "file": "tools/owner-noes-drawn.test.mjs",
-                       "test": "no drawn-website:"
-                      }
-          },
-          {
-           "id": "5cv-maker",
-           "no": "5cv",
-           "words": ["we gotta use that all the time"],
-           "instead": ["Nano Banana 3 for every website picture"],
-           "gap": ["no refusal of another model on a website job"],
-           "due": "2027-01-10"
-          },
-          {
-           "id": "5cx",
-           "no": "5cx",
-           "words": ["There's no point of keeping junk"],
-           "instead": ["the replaced thing is deleted"],
-           "gap": ["no one check of old ways stands"],
-           "due": "2027-01-10"
-          },
-          {
-           "id": "5da",
-           "no": "5da",
-           "words": ["Before you generate i wanna see the prompts"],
-           "instead": ["his yes on the exact prompt"],
-           "gap": ["no own-site picture waits for his yes"],
-           "due": "2027-01-10"
-          },
-          {
-           "id": "5dd",
-           "no": "5dd",
-           "words": ["dont integrate anything from it to the code"],
-           "instead": ["those guides are deleted"],
-           "gap": ["nothing refuses their return"],
-           "due": "2027-01-10"
-          },
-          {
-           "id": "5de",
-           "no": "5de",
-           "words": ["i dont wanna see the old organization chart"],
-           "instead": ["the chart of 23 agents"],
-           "block": {"file": "tools/lib/gone-names.mjs", "fn": "namesGone"},
-           "attempt": {
-                       "file": "tools/org-23.test.mjs",
-                       "test": "no file or path names a removed seat"
-                      }
-          },
-          {
-           "id": "5di-services",
-           "no": "5di",
-           "words": [
-                     "Anything apart from the agreed services after ",
-                     "adjustments need to be removed totally from the code"
-                    ],
-           "instead": ["five services"],
-           "block": {
-                     "file": "tools/lib/five-services.mjs",
-                     "fn": "catalogueProblems"
-                    },
-           "attempt": {
-                       "file": "tools/five-services.test.mjs",
-                       "test": "planted: a sixth service or route"
-                      }
-          },
-          {
-           "id": "5di-email",
-           "no": "5di",
-           "words": ["We dont do email marketing"],
-           "instead": ["no such service"],
-           "block": {
-                     "file": "tools/lib/no-email-marketing.mjs",
-                     "fn": "wiringProblems"
-                    },
-           "attempt": {
-                       "file": "tools/no-email-marketing.test.mjs",
-                       "test": "planted: the service returns"
-                      }
-          },
-          {
-           "id": "5dk",
-           "no": "5dk",
-           "words": ["exclude pinterest"],
-           "instead": ["the other platforms"],
-           "block": {
-                     "file": "packages/contract/src/marketing-product-ids.ts",
-                     "fn": "MarketingAdPlatformId"
-                    },
-           "attempt": {
-                       "file": "tools/owner-noes-week.test.mjs",
-                       "test": "no 5dk:"
-                      }
-          },
-          {
-           "id": "5dl",
-           "no": "5dl",
-           "words": [
-                     "there shouldnt be any task in the code that doest ",
-                     "have an owner"
-                    ],
-           "instead": ["one named agent a task"],
-           "gap": ["task 4 is not on this version"],
-           "due": "2027-01-10"
-          },
-          {
-           "id": "5dm",
-           "no": "5dm",
-           "words": [
-                     "Just dont delete apps screenshots you did already for ",
-                     "my products and the 53 website study as well"
-                    ],
-           "instead": ["both are kept"],
-           "gap": ["no refusal of their deletion"],
-           "due": "2027-01-10"
-          },
-          {
-           "id": "5dt",
-           "no": "5dt",
-           "words": ["there shouldn't be any agent connected to it now"],
-           "instead": ["no agent reads the old pool"],
-           "gap": ["the cut is not on this version"],
-           "due": "2027-01-10"
-          },
-          {
-           "id": "5ec",
-           "no": "5ec",
-           "words": [
-                     "the old ones should never merge or continue their ",
-                     "work"
-                    ],
-           "instead": ["kept, never joined"],
-           "block": {"file": "tools/lib/old-work.mjs", "fn": "oldRows"},
-           "attempt": {
-                       "file": "tools/old-work.test.mjs",
-                       "test": "a commit written before the start is caught"
-                      }
-          },
-          {
-           "id": "5ee",
-           "no": "5ee",
-           "words": ["I dont a single useless line of code or file in repo"],
-           "instead": ["every file and line used"],
-           "gap": ["the clean-up's check is not built"],
-           "due": "2027-01-10"
-          },
-          {
-           "id": "5ei",
-           "no": "5ei",
-           "words": ["we won't connect with the host"],
-           "instead": ["the files and a PDF guide"],
-           "block": {
-                     "file": "packages/domain-connect/src/cli.ts",
-                     "fn": "main"
-                    },
-           "attempt": {
-                       "file": "tools/domain-connect.test.mjs",
-                       "test": "the command line has no write path"
-                      }
-          }
-         ]
+  {
+   "id": "5bk",
+   "no": "5bk",
+   "words": ["there is no point of mentioning \"live\" on an app"],
+   "instead": ["a named product is a ready one"],
+   "block": {
+    "file": "tools/lib/readiness-mark.mjs",
+    "fn": "readinessFaults"
+   },
+   "attempt": {
+    "file": "tools/readiness-mark.test.mjs",
+    "test": "5bk: planted marks"
+   }
+  },
+  {
+   "id": "5bm",
+   "no": "5bm",
+   "words": ["no one should be used any old versions"],
+   "instead": ["Sonnet 5.6 and Opus 5.6"],
+   "block": {"file": "tools/lib/claude-pair.mjs", "fn": "pairRefusal"},
+   "attempt": {"file": "tools/owner-noes-week.test.mjs", "test": "no 5bm:"}
+  },
+  {
+   "id": "5bq",
+   "no": "5bq",
+   "words": [
+    "I will not consider the current pictures as files ",
+    "that I saw"
+   ],
+   "instead": ["an agent writes each prompt, then reviewed"],
+   "block": {"file": "tools/lib/prompt-record.mjs", "fn": "recordFaults"},
+   "attempt": {
+    "file": "tools/prompt-door.test.mjs",
+    "test": "no writer or no second reading is refused"
+   }
+  },
+  {
+   "id": "5br",
+   "no": "5br",
+   "words": ["I don't want this to go by code straight away"],
+   "instead": ["an agent judges by meaning"],
+   "block": {"file": "tools/lib/card-meaning.mjs", "fn": "meaningRead"},
+   "attempt": {
+    "file": "tools/card-meaning.test.mjs",
+    "test": "a word code finds is a note"
+   }
+  },
+  {
+   "id": "5bs",
+   "no": "5bs",
+   "words": ["we don't do just pictures"],
+   "instead": ["what moves is named"],
+   "block": {
+    "file": "tools/lib/opening-moments.mjs",
+    "fn": "cardMomentFaults"
+   },
+   "attempt": {
+    "file": "tools/opening-moments.test.mjs",
+    "test": "planted: a card that leaves a moment unnamed"
+   }
+  },
+  {
+   "id": "5cb",
+   "no": "5cb",
+   "words": ["i am afraid it doesnt take to the product page"],
+   "instead": ["the walk ends on the full page"],
+   "gap": ["no build is refused for a bare end"],
+   "due": "2027-01-10"
+  },
+  {
+   "id": "5cc",
+   "no": "5cc",
+   "words": ["i selected concept 1 already so what is going on now?"],
+   "instead": ["a pick is final"],
+   "block": {
+    "file": "packages/client-api/src/handlers.ts",
+    "fn": "pickConcept"
+   },
+   "attempt": {
+    "file": "packages/client-api/tests/api.test.ts",
+    "test": "pick: final at once"
+   }
+  },
+  {
+   "id": "5ce",
+   "no": "5ce",
+   "words": [
+    "just a normal card with a picture inside and its all ",
+    "about f&b"
+   ],
+   "instead": ["strongest screens, several trades"],
+   "gap": ["no check of trades or screens"],
+   "due": "2027-01-10"
+  },
+  {
+   "id": "5co",
+   "no": "5co",
+   "words": ["make sure that it is really forbidden"],
+   "instead": ["the blacklist stops the work"],
+   "gap": ["the clean pool blacklist stops nothing"],
+   "due": "2027-01-10"
+  },
+  {
+   "id": "5cs",
+   "no": "5cs",
+   "words": ["nothing goes in until it's tested and it's used"],
+   "instead": ["tried, used and read twice"],
+   "gap": ["no entry record is checked"],
+   "due": "2027-01-10"
+  },
+  {
+   "id": "5cv-code",
+   "no": "5cv",
+   "words": ["I don't want images generated by code"],
+   "instead": ["made pictures"],
+   "block": {"file": "tools/lib/web-assemble.mjs", "fn": "assemble"},
+   "attempt": {
+    "file": "tools/owner-noes-drawn.test.mjs",
+    "test": "no drawn-website:"
+   }
+  },
+  {
+   "id": "5cv-maker",
+   "no": "5cv",
+   "words": ["we gotta use that all the time"],
+   "instead": ["Nano Banana 3 for every website picture"],
+   "gap": ["no refusal of another model on a website job"],
+   "due": "2027-01-10"
+  },
+  {
+   "id": "5cx",
+   "no": "5cx",
+   "words": ["There's no point of keeping junk"],
+   "instead": ["the replaced thing is deleted"],
+   "gap": ["no one check of old ways stands"],
+   "due": "2027-01-10"
+  },
+  {
+   "id": "5da",
+   "no": "5da",
+   "words": ["Before you generate i wanna see the prompts"],
+   "instead": ["his yes on the exact prompt"],
+   "gap": ["no own-site picture waits for his yes"],
+   "due": "2027-01-10"
+  },
+  {
+   "id": "5dd",
+   "no": "5dd",
+   "words": ["dont integrate anything from it to the code"],
+   "instead": ["those guides are deleted"],
+   "gap": ["nothing refuses their return"],
+   "due": "2027-01-10"
+  },
+  {
+   "id": "5de",
+   "no": "5de",
+   "words": ["i dont wanna see the old organization chart"],
+   "instead": ["the chart of 23 agents"],
+   "block": {"file": "tools/lib/gone-names.mjs", "fn": "namesGone"},
+   "attempt": {
+    "file": "tools/org-23.test.mjs",
+    "test": "no file or path names a removed seat"
+   }
+  },
+  {
+   "id": "5di-services",
+   "no": "5di",
+   "words": [
+    "Anything apart from the agreed services after ",
+    "adjustments need to be removed totally from the code"
+   ],
+   "instead": ["five services"],
+   "block": {
+    "file": "tools/lib/five-services.mjs",
+    "fn": "catalogueProblems"
+   },
+   "attempt": {
+    "file": "tools/five-services.test.mjs",
+    "test": "planted: a sixth service or route"
+   }
+  },
+  {
+   "id": "5di-email",
+   "no": "5di",
+   "words": ["We dont do email marketing"],
+   "instead": ["no such service"],
+   "block": {
+    "file": "tools/lib/no-email-marketing.mjs",
+    "fn": "wiringProblems"
+   },
+   "attempt": {
+    "file": "tools/no-email-marketing.test.mjs",
+    "test": "planted: the service returns"
+   }
+  },
+  {
+   "id": "5dk",
+   "no": "5dk",
+   "words": ["exclude pinterest"],
+   "instead": ["the other platforms"],
+   "block": {
+    "file": "packages/contract/src/marketing-product-ids.ts",
+    "fn": "MarketingAdPlatformId"
+   },
+   "attempt": {"file": "tools/owner-noes-week.test.mjs", "test": "no 5dk:"}
+  },
+  {
+   "id": "5dl",
+   "no": "5dl",
+   "words": [
+    "there shouldnt be any task in the code that doest ",
+    "have an owner"
+   ],
+   "instead": ["one named agent a task"],
+   "gap": ["task 4 is not on this version"],
+   "due": "2027-01-10"
+  },
+  {
+   "id": "5dm",
+   "no": "5dm",
+   "words": [
+    "Just dont delete apps screenshots you did already for ",
+    "my products and the 53 website study as well"
+   ],
+   "instead": ["both are kept"],
+   "gap": ["no refusal of their deletion"],
+   "due": "2027-01-10"
+  },
+  {
+   "id": "5dt",
+   "no": "5dt",
+   "words": ["there shouldn't be any agent connected to it now"],
+   "instead": ["no agent reads the old pool"],
+   "gap": ["the cut is not on this version"],
+   "due": "2027-01-10"
+  },
+  {
+   "id": "5ec",
+   "no": "5ec",
+   "words": ["the old ones should never merge or continue their ", "work"],
+   "instead": ["kept, never joined"],
+   "block": {"file": "tools/lib/old-work.mjs", "fn": "oldRows"},
+   "attempt": {
+    "file": "tools/old-work.test.mjs",
+    "test": "a commit written before the start is caught"
+   }
+  },
+  {
+   "id": "5ee",
+   "no": "5ee",
+   "words": ["I dont a single useless line of code or file in repo"],
+   "instead": ["every file and line used"],
+   "gap": ["the clean-up's check is not built"],
+   "due": "2027-01-10"
+  },
+  {
+   "id": "5ei",
+   "no": "5ei",
+   "words": ["we won't connect with the host"],
+   "instead": ["the files and a PDF guide"],
+   "block": {"file": "packages/domain-connect/src/cli.ts", "fn": "main"},
+   "attempt": {
+    "file": "tools/domain-connect.test.mjs",
+    "test": "the command line has no write path"
+   }
+  }
+ ]
 }

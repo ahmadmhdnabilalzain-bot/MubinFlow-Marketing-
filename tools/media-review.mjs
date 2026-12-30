@@ -28,6 +28,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // The judgement is a talk with the maker (lib/media-talk.mjs): a
 // returned work holds its step until a new version is passed.
 import { isSilence } from './lib/seat-silence.mjs';
+import { GENERATED_QUESTION } from './lib/ui-bans.mjs';
 import { findingsOf } from './lib/may-lift.mjs';
 import { ASK_AGAIN, holdUnsaid, saysNothing, unsaidGone }
   from './lib/media-unsaid.mjs';
@@ -107,6 +108,9 @@ export function kitFiles(role, name, root = ROOT) {
   return kits[name];
 }
 
+export const MADE_LOOK = "\n\n---\nWhen you judge a picture or a page, "
+  + `ask: ${GENERATED_QUESTION}`;
+
 /** The system text and the list of files in it. The role's SKILL.md
  * comes first, then the business read, the kit and the frameworks;
  * a file named twice is sent once. */
@@ -144,6 +148,9 @@ export function buildSystem(role,
       : `${head}: ${shown}`;
     parts.push(head ? `\n\n# ${title}\n\n${text}` : text);
   }
+  // the creative director judges pictures and pages: each one faces the
+  // owner's question, whatever the task asks besides (LEDGER 4se D)
+  if (role === "creative-director") parts.push(MADE_LOOK);
   return { text: parts.join(""), sent };
 }
 
