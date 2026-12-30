@@ -20,6 +20,7 @@ function port(after: After) {
   const seen = { released: 0, tried: 0, made: 0 };
   const held = (at: string) => ({ ok: false, code: "held",
     message: "held", held: [{ order: ORDER, matter: MATTER,
+      to: "account-manager",
       why: "Talk business-read/sign-off is held.", at, clock: true }] });
   return { seen, orders: async () => [ORDER],
     state: async () => (seen.made ? { step: "done", done: true }
@@ -70,8 +71,8 @@ async function walk(after: After) {
   await tick();
   const [row] = await rows();
   await marketingHeldAlarm(h.ports.store, CLIENT, "another matter", "x",
-    "Another matter.", h.time.iso(), "run", undefined, undefined,
-    undefined, undefined, ORDER);
+    "Another matter.", h.time.iso(), "run", "account-manager",
+    undefined, undefined, undefined, ORDER);
   clock.add(60_000);
   await marketingAnswerAlarm(h.ports.store, CLIENT, "talk-held",
     row!.subject, h.time.iso(), "account-manager",
