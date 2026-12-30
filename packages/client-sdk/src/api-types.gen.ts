@@ -166,6 +166,7 @@ export interface Responses {
         bytes: number;
         sha256: string;
         url: string;
+        of: "website" | "files";
       }
         | null;
     }>;
