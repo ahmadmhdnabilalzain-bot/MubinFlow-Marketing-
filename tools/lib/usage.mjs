@@ -406,92 +406,6 @@ export function doorOf(c, dir) {
   }
 }
 
-<<<<<<< HEAD
-/** A site call short of the website guide is refused before it is paid. */
-function refuseShort(c, k) {
-  const why = k && openingProblem(c.step, k.pool.guides);
-  if (why) fail(`job ${c.job ?? "none"}: ${why}`);
-}
-
-/** A guide that is missing does not stop the call (4zo): the nearest
- * guides, or a provisional one from research, go with it, and the gap is
- * kept for the audit step. */
-async function withGapsFilled(k, c) {
-  if (!k.gaps?.length || isFilling()) return k;
-  const dir = gapDir(process.env, c.root);
-  // a step in no row has its guides already: recorded, never researched
-  const unlisted = k.gaps.filter((g) => g.undeclared).map((g) => ({
-    action: g.action, why: g.why, used: "nearest" }));
-  for (const g of unlisted) {
-    keepGap(dir, { action: g.action, missing: g.why, used: g.used });
-  }
-  const lacking = k.gaps.filter((g) => !g.undeclared);
-  const got = lacking.length ? await fillGaps(lacking, {
-    task: c.actionText ?? c.query ?? "", dir, ask: seatAsk,
-    maker: c.role ?? "project-manager", say: talkSeat,
-    ...fileTalks(path.join(dir, "talks", `${c.job ?? "none"}.json`)) })
-    : { block: "", record: [] };
-  k.pool.guides = { ...k.pool.guides, gaps: [...unlisted, ...got.record] };
-  return { ...k, guides: [k.guides, got.block].filter(Boolean)
-    .join("\n\n") };
-}
-
-/** A side of the guide talk, asked under its own role. */
-const talkSeat = (role, step, task, channel) => withUsage({ role,
-  step: `guide-talk-${step}` }, () => seatAsk({ channel,
-  model: modelOfAgent(role), system: "", task }));
-
-/** The research and check seats: metered like any call. */
-async function seatAsk(q) {
-  // never bundled into the web app: Node loads it when a call is made
-  const { claudeAsk } = await import(
-    /* turbopackIgnore: true */ "./claude-ask.mjs");
-  return (await claudeAsk({ ...q, step: "guide-gap" })).text;
-}
-
-||||||| merged common ancestors
-/** A site call short of the website guide is refused before it is paid. */
-function refuseShort(c, k) {
-  const why = k && openingProblem(c.step, k.pool.guides);
-  if (why) fail(`job ${c.job ?? "none"}: ${why}`);
-}
-
-/** A guide that is missing does not stop the call (4zo): the nearest
- * guides, or a provisional one from research, go with it, and the gap is
- * kept for the audit step. */
-async function withGapsFilled(k, c) {
-  if (!k.gaps?.length || isFilling()) return k;
-  const dir = gapDir(process.env, c.root);
-  // a step in no row has its guides already: recorded, never researched
-  const unlisted = k.gaps.filter((g) => g.undeclared).map((g) => ({
-    action: g.action, why: g.why, used: "nearest" }));
-  for (const g of unlisted) {
-    keepGap(dir, { action: g.action, missing: g.why, used: g.used });
-  }
-  const lacking = k.gaps.filter((g) => !g.undeclared);
-  const got = lacking.length ? await fillGaps(lacking, {
-    task: c.actionText ?? c.query ?? "", dir, ask: seatAsk,
-    maker: c.role ?? "project-manager", say: talkSeat,
-    ...fileTalks(path.join(dir, "talks", `${c.job ?? "none"}.json`)) })
-    : { block: "", record: [] };
-  k.pool.guides = { ...k.pool.guides, gaps: [...unlisted, ...got.record] };
-  return { ...k, guides: [k.guides, got.block].filter(Boolean)
-    .join("\n\n") };
-}
-
-/** A side of the guide talk, asked under its own role. */
-const talkSeat = (role, step, task, channel) => withUsage({ role,
-  step: `guide-talk-${step}` }, () => seatAsk({ channel,
-  model: modelOfAgent(role), system: "", task }));
-
-/** The research and check seats: metered like any call. */
-async function seatAsk(q) {
-  const { claudeAsk } = await import("./claude-ask.mjs");
-  return (await claudeAsk({ ...q, step: "guide-gap" })).text;
-}
-
-=======
->>>>>>> origin/claude/w-fourth-join
 /** A review's notes judge work, they are not client copy: the copy's
  * size-word check (copyAmbitionFaults, 4rb) does not apply to them;
  * every other check does. */
@@ -692,87 +606,19 @@ export async function gatedFetch(url, init = {}) {
   let callId = crypto.randomUUID();
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
-<<<<<<< HEAD
-  let res, buf, a, good, cut;
-  // the guides line alone is no answer: asked once more, both counted,
-  // and the second answer is treated as the first
-  for (let asks = 0; ; asks += 1) {
-    leave();
-    try {
-      res = await fetch(url, init);
-      buf = Buffer.from(await res.arrayBuffer());
-      answered(res.status, buf.toString("utf8"), () => toLine(c, r, e, {
-        ...readAnswer(r, e, res.status, Object.fromEntries(res.headers),
-          buf), status: res.status, order, callId, door,
-        outcome: res.ok ? "ok" : "error" }));
-    } catch (err) {
-      append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
-        door }));
-      throw err;
-    }
-    const headers = Object.fromEntries([...res.headers]
-      .map(([k, v]) => [k.toLowerCase(), v]));
-    a = readAnswer(r, e, res.status, headers, buf);
-    good = res.status >= 200 && res.status < 300;
-    // an answer another model served is paid for, filed and not taken
-    const by = good && r.provider === "anthropic" && r.json?.model
-      ? answeredBy(buf) : null;
-    if (by && !servedExact(r.json.model, [by])) {
-      append(dir, toLine(c, r, e, { ...a, status: res.status, order,
-        callId, door, outcome: "error" }));
-      takenFrom(r.json.model, [by]);
-    }
-    cut = k && good ? withoutGuides(buf) : { buf };
-    if (!cut.empty || asks > 0) break;
-    append(dir, toLine(c, r, e, { ...a, status: res.status, order,
-      callId, door, outcome: "ok" }));
-    checkCap(c, dir, e, r.provider);
-    callId = crypto.randomUUID();
-    append(dir, toLine(c, r, e, { micros: null, outcome: "pending",
-      order, callId, basis: "pending", door }));
-||||||| merged common ancestors
-  let res, buf, a, good, cut;
-  // the guides line alone is no answer: asked once more, both counted,
-  // and the second answer is treated as the first
-  for (let asks = 0; ; asks += 1) {
-    try {
-      res = await fetch(url, init);
-      buf = Buffer.from(await res.arrayBuffer());
-    } catch (err) {
-      append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
-        door }));
-      throw err;
-    }
-    const headers = Object.fromEntries([...res.headers]
-      .map(([k, v]) => [k.toLowerCase(), v]));
-    a = readAnswer(r, e, res.status, headers, buf);
-    good = res.status >= 200 && res.status < 300;
-    // an answer another model served is paid for, filed and not taken
-    const by = good && r.provider === "anthropic" && r.json?.model
-      ? answeredBy(buf) : null;
-    if (by && !servedExact(r.json.model, [by])) {
-      append(dir, toLine(c, r, e, { ...a, status: res.status, order,
-        callId, door, outcome: "error" }));
-      takenFrom(r.json.model, [by]);
-    }
-    cut = k && good ? withoutGuides(buf) : { buf };
-    if (!cut.empty || asks > 0) break;
-    append(dir, toLine(c, r, e, { ...a, status: res.status, order,
-      callId, door, outcome: "ok" }));
-    checkCap(c, dir, e, r.provider);
-    callId = crypto.randomUUID();
-    append(dir, toLine(c, r, e, { micros: null, outcome: "pending",
-      order, callId, basis: "pending", door }));
-=======
   let res, buf;
+  leave();
   try {
     res = await fetch(url, init);
     buf = Buffer.from(await res.arrayBuffer());
+    answered(res.status, buf.toString("utf8"), () => toLine(c, r, e, {
+      ...readAnswer(r, e, res.status, Object.fromEntries(res.headers),
+        buf), status: res.status, order, callId, door,
+      outcome: res.ok ? "ok" : "error" }));
   } catch (err) {
     append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
       door }));
     throw err;
->>>>>>> origin/claude/w-fourth-join
   }
   const headers = Object.fromEntries([...res.headers]
     .map(([k, v]) => [k.toLowerCase(), v]));

@@ -51,7 +51,7 @@ export function pairTask(a, b, swap = false) {
     + '[END DATA]\n\nHow different are X and Y as whole designs (big '
     + 'idea, story, structure, visual world, hero device), 0 = the same '
     + 'design, 10 = nothing in common? Reply with one JSON object only: '
-    + '{"difference": n, "reason": "one short line"}.';
+    + '{"difference": n, "reason": "your whole reason"}.';
 }
 
 /** The rating from the judge's answer; throws when it has none. */
@@ -68,7 +68,7 @@ export function parseDifference(answer) {
 const pairs = (items) => items.flatMap((a, i) => items.slice(i + 1)
   .map((b) => [a, b]));
 
-const SHAPE = '{"difference": n, "reason": "one short line"}';
+const SHAPE = '{"difference": n, "reason": "your whole reason"}';
 
 /** One pair rated; an unreadable answer is repaired, not asked again. */
 async function ratePair(ask, a, b, swap) {

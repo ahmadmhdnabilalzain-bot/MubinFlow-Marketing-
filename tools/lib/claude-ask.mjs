@@ -16,15 +16,9 @@ import { killOnStop, turnBeat } from "./turn-stop.mjs";
 import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
-<<<<<<< HEAD
-import { withKnowledge, withPassages } from "./model-door.mjs";
+import { withKnowledge } from "./model-door.mjs";
 import { asDecided } from "./ruling-case.mjs";
 import { accepts, answered, doorIn } from "./paid-answers.mjs";
-||||||| merged common ancestors
-import { withKnowledge, withPassages } from "./model-door.mjs";
-=======
-import { withKnowledge } from "./model-door.mjs";
->>>>>>> origin/claude/w-fourth-join
 import { gatedCommand } from "./usage.mjs";
 import { askedIn, openAsk } from "./open-talk.mjs";
 import { unnamedProblem } from "./call-name.mjs";
