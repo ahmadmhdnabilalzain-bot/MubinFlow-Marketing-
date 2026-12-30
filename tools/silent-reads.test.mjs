@@ -38,7 +38,7 @@ test('an unreadable preview record never drops the preview step', () => {
       { artifact: 'council-record', files: ['x/c.md'] }] };
   const read = (f) => (f === 'c.json' ? { body: { landingConcepts: [] } }
     : undefined);
-  assert.equal(nextStep(order, true, read).step, 'concept-preview');
+  assert.equal(nextStep(order, read).step, 'concept-preview');
 });
 
 test('a design the order asks for that fails is thrown, not dropped',
