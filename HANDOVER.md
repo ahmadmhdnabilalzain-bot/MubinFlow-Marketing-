@@ -1,9 +1,11 @@
 # Handover
 
-Updated: 2026-12-30T16:09Z
+Updated: 2026-12-30T17:37Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
-is being finished now. This file is renewed every 2 hours (5en).
+is being finished now. This file is renewed every 2 hours (5en). The owner
+sleeps since 17:45Z (5eo): finish all five tasks, each tested, green, merged
+and proven on main; then save this file and wait for their next word.
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
 holds every earlier lead's branch whole, and core Z2 with its records: THIS
@@ -25,28 +27,31 @@ or in the files below.
    December). They attach it to the first message. Never any part of it in
    git: this repository is public.
 7. The lead's rulings, in force: `docs/handover/2026-12-26-rulings.md`, -b,
-   -c, and `2026-12-27-rulings-d.md` to -g. LEDGER.md 5db to 5en.
+   -c, and `2026-12-27-rulings-d.md` to -g. LEDGER.md 5db to 5eo.
 8. In another account: merge this branch into your own, `pnpm install`,
    keys only by the secure form; this account's sessions cannot be reached.
 9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 16:15Z
+## NOW, 30 DECEMBER, 17:40Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
 - Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD; its code was frozen at
-  8d18d3b410. A draft pull request from this branch to main is open and its
-  check is the last one: PUSH NOTHING while it runs. Not merged. A red is
-  read to its cause, mended with a test, and the check runs again.
+  8d18d3b410, only tests and records changed since. A draft pull request
+  from this branch to main is open (71) and its check is the last one: PUSH
+  NOTHING while it runs. Not merged. The run on 8720edb4ee had three reds,
+  each in a test file (a list, a list, a race in a helper), all mended in
+  this push; its other parts passed. A red is read to its cause, never
+  loosened.
 - Every fault found with a client's words, a silent agent and a team row is
   mended here, each with a test seen red first. Results:
   `docs/verification/step2-proof/`.
-- The shared proof on the frozen commit: C (8 whole suites), D (two
-  own-server proofs), A (the walks with a silent agent; the website judge,
-  silent for 40 days, still runs). B, E, the silence lists, the seat roads
-  and the row rules are done and in.
+- The shared proof on the frozen commit is green in C (8 whole suites; it
+  stands by to run them on main), D (two own-server proofs, queue, worker
+  service) and A (walks with a silent agent). Of the website judge silent
+  for 40 days, "none" passed; "page" and "goon" still run in A.
 - Merge when the check and the shared proof are both green; then the whole
   proof on main; then a short report to the owner.
 - Owed to the owner: main 030b8e90ab has the same website refusal (read in
@@ -55,20 +60,19 @@ or in the files below.
 - After all builds are merged and green the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
-- Task 3: `claude/w-fourth-with-2` 3376a443da holds its joined areas and
-  step 2; whole suites run there. Reviewers' branches `claude/w-review-3-*`
-  are taken in there as they are done (web and the first of servers and
-  chats are in; tools and the rest follow). Beside it `claude/w-late-parts`
-  (six of six joined, checks running), `claude/w-host-guide-pdf`,
-  `claude/w-fourth-2`. Then proof and pull request. Being mended there: a
-  client is told when a held post's date passes; money leaves only on the
-  client's own yes to a figure, whatever the road. 5do stands there as an
-  open order, due 1 January, until the clean-up joins.
-- Task 4: `claude/w-every-task-2` fe8ad27be9: 891 tasks, each with one
-  agent; being joined to with-2 and tested whole. Task 5:
-  `claude/w-clean-own-order` and `claude/w-clean-code`. UNWIRED goes when
-  it has no live caller, no sold line and no order of the owner; nothing is
-  deleted on main.
+- Task 3: `claude/w-fourth-with-2` 1eb4601ee8 (typecheck and quick checks
+  green) is the one joined branch; the session "join 5" takes the rest in:
+  `claude/w-fourth-2` 4dc117a7c0, `claude/w-review-3-web` 0a427fcaa5, the
+  Pinterest unit on `claude/w-review-3-chats`, `claude/w-review-3-late`
+  (late parts and the PDF guide), `claude/w-review-3-servers`, and
+  `claude/w-plan-step` (the plan approval goes; money keeps the client's own
+  yes). Then the whole suites once, proof and pull request. 5do stands there
+  as an open order, due 1 January, until the clean-up joins.
+- Task 4: `claude/w-every-task-2`: 891 tasks, each with one agent; being
+  joined to with-2. Task 5: `claude/w-clean-own-order`,
+  `claude/w-clean-files` and `claude/w-clean-code`. UNWIRED goes when it has
+  no live caller, no sold line and no order of the owner; nothing is deleted
+  on main.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 

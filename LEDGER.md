@@ -5884,3 +5884,11 @@ The owner's words are in
   replaces the 30 minutes of 4uw and 4zr; what an update holds stays.
   Rule: while work runs, HANDOVER.md is brought up to date and pushed at
   least every 2 hours; the check fails past 2 hours.
+- **5eo** (2026-12-30) Owner, about 17:45 UTC, for the night: "you can open
+  as many subsessions as you need ... I'm hoping that I'm gonna wake up and
+  all these tasks are done. So as soon as you finish task 5, you can save a
+  handover and wait for the next instruction. Of course, when I say you
+  finish, I mean green, tested, merge, proven, everything." It confirms 5em.
+  Rule: a task is finished only when it is tested, green, merged and proven
+  on main; after task 5 the lead saves the handover and starts nothing more
+  until the owner's next word.
