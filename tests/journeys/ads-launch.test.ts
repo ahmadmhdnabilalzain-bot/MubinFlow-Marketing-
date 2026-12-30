@@ -5,6 +5,7 @@
 // campaign writers, spend, figures), the creative maker and the readers.
 // No account is real, nothing is published, nobody is contacted.
 import fs from "node:fs";
+import { briefApproved } from "./signed-intake";
 import { describe, expect, it } from "vitest";
 import { marketingClientLine } from "../../packages/contract/src";
 import { actAds, allOrderWatch } from "../../packages/host-prod/src";
@@ -105,6 +106,8 @@ async function brief(c: C) {
   const f = (await allOrderWatch(w.h, w.wiring)!.facts(client))
     .find((x) => x.order === order);
   expect(f).toMatchObject({ paid: true });
+  // the brief's own approval: the ads seats read the signed brief
+  await briefApproved(w, client);
   await approvePlan(w, client, order);
 }
 

@@ -161,5 +161,8 @@ export async function briefChat(w: World, client: string, order: string,
   const yes = await chat.confirm(ref, "yes", false,
     MARKETING_NO_LIST_SHOWN);
   if (!yes.ok) throw new Error(yes.message);
+  // as the app does: the signed intake is filed
+  const hand = await chat.handOver(ref);
+  if (!hand.ok) throw new Error(hand.message);
   return { st, a, b };
 }

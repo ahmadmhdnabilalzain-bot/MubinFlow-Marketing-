@@ -8,13 +8,12 @@ import { deps, scratch } from './lib/interaction-testkit.mjs';
 import { interactionStep } from './lib/website-interaction.mjs';
 import { accountFault, noAnswer } from './lib/seat-silence.mjs';
 
-const errors = () => [noAnswer('the seat gave no answer'),
-  accountFault('the key was refused')];
-
 test('the interaction step throws a silent seat on', async (t) => {
-  for (const err of errors()) {
-    const d = { ...deps(entries()), ask: async () => { throw err; } };
-    await assert.rejects(interactionStep(scratch(t).ctx, d),
-      (e) => e === err);
-  }
+  const thrownBy = (err) => interactionStep(scratch(t).ctx,
+    { ...deps(entries()), ask: async () => { throw err; } })
+    .then(() => null, (e) => e);
+  const silent = noAnswer('the seat gave no answer');
+  const refused = accountFault('the key was refused');
+  assert.equal(await thrownBy(silent), silent);
+  assert.equal(await thrownBy(refused), refused);
 });

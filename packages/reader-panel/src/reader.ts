@@ -33,7 +33,7 @@ async function once(a: Ask, id: ReaderId, system: string, p: Piece,
     at, seconds: r.seconds, costMicros: r.costMicros };
   const v = r.value;
   if (!v) {
-    return { ...base, ok: false, error: r.error ?? "no answer",
+    return { ...base, ok: false, mute: true, error: r.error ?? "no answer",
       findings: [] };
   }
   const bad = placed(v.findings, p.lines)
@@ -68,7 +68,8 @@ export async function compare(a: Ask, intent: string, english: string[],
       model: a.model, at, seconds: r.seconds, costMicros: r.costMicros,
       findings: [] };
     if (!r.value) {
-      return { ...base, ok: false, error: r.error ?? "no answer" };
+      return { ...base, ok: false, mute: true,
+        error: r.error ?? "no answer" };
     }
     return { ...base, ok: true, drift: r.value.drift,
       verdict: r.value.drift ? "failed" : "passed",

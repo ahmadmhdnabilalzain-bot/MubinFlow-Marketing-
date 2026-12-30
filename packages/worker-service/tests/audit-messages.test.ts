@@ -60,7 +60,9 @@ describe("a later preview of a search change set", () => {
       if (!keys.includes(k)) keys.push(k); },
     // the sender stands in: what was queued has gone
     heard: async (_o: unknown, _k: string, shownAt: string) =>
-      ({ window: 48, since: shownAt }) };
+      ({ window: 48, since: shownAt }),
+    // the reminder went out: the rule's own tests are silence-nudge
+    nudge: { reminded: async () => true, sent: async () => undefined } };
     const o = (revised: number) => ({ id: "S1", done: ["preview"],
       shownAt: "2026-12-20T08:00:00Z", stage: "final", reminded: false,
       revised }) as never;

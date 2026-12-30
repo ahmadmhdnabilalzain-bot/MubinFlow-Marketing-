@@ -97,13 +97,15 @@ async function refused(env: Env, c: Chat, name: string,
   throw new Error(w.message);
 }
 
-/** The fault row names the matter; what broke is kept beside it. */
-async function fault(env: Env, client: string, name: string, raw: string,
+/** The fault row names the matter; what broke is kept beside it. A
+ * draft our own review holds (4ts) is said to be that. */
+async function fault(env: Env, client: string, name: string, e: unknown,
   order: string) {
-  const subject = `${name} fault`;
-  await row(env, client, subject, name,
-    `${name}: the watcher cannot run: the line failed twice running`,
-    order);
+  const subject = `${name} fault`, raw = String(e);
+  const held = (e as { heldDraft?: unknown } | null)?.heldDraft === true;
+  await row(env, client, subject, name, `${name}: ${held
+    ? "the line's draft is held by our review"
+    : "the watcher cannot run: the line failed twice running"}`, order);
   const got = await env.store.get(client, "alarm", `talk-held/${subject}`);
   if (got.ok && got.record.detail !== raw) {
     await env.store.replace(client, "alarm",
@@ -247,7 +249,7 @@ export async function marketingWatchLate(env: Env,
       if (c.st.safeRoad?.late?.stuck) continue;
       // one failed pass is waited out; the second in a row is told
       if (c.st.safeRoad?.late?.faulted) {
-        await fault(env, client, name, String(e), st.order);
+        await fault(env, client, name, e, st.order);
       }
       await tried(env, c, false, true);
     }

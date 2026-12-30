@@ -75,3 +75,20 @@ Client-waits, head 67af2773dd, 40 days, the client does nothing at the step
   ads link day 3, preview day 4, money day 5: to day 40
   logo facts, search access: not measured by these rigs
   website, social, intake: still running at the time of writing
+
+The order net's row, closed only by the rule that filed it
+  journey rigs, 40 days: logo held at pick and ads held at link keep one
+  team row, never reopened
+  unit, hourly for 40 days: sent up once, at a person from day 7
+  worker-service 2100 passed 2 skipped; host-prod 1439 passed 4 skipped
+
+The ads seats on the one quiet clock (search-quiet.ts)
+  after days with no ticks: one asking, then 10 min, 1 h, then every 6 h
+  worker-service 2104 passed 2 skipped
+  host-prod 1438 of 1439 (4 skipped), the one red mended, then the 27 ads
+  test files 245 passed
+
+The council: a seat with no answer is handed on, not failed
+  7 new tests (silent, refused key, held door), marketing council 211,
+  runner council 54, visual flow and concept gates 130 passed
+  marketing suite 4944 of 4945; the one red is a file not touched here

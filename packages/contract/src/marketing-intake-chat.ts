@@ -98,6 +98,8 @@ export type MarketingIntakeTurn = z.infer<typeof Turn>;
 export const MarketingIntakeUpload = z.strictObject({
   name: marketingData(120), ref: boundedData(200, "id"),
   read: z.boolean(), summary: marketingData(1000, 0), at: Timestamp,
+  /** The seat that reads or looks at it was silent: asked again. */
+  waiting: z.literal(true).optional(),
   /** The question the file answers, when it has its own: a rival's
    * logo is never read as the client's material. */
   field: z.enum(["rivalLogos"]).optional(),
@@ -226,6 +228,8 @@ export const MarketingIntakeChatState = z.strictObject({
     faulted: z.literal(true).optional(),
     /** The store refused the line: told, and not asked for again. */
     stuck: z.literal(true).optional() }).optional() }).optional(),
+  /** Times in a row the seat gave no answer; absent once it has. */
+  silences: z.number().int().min(1).optional(),
   /** Why the agent's last try was refused, for its next turn. */
   notice: marketingData(1200, 0).optional(),
   /** The client's one yes to the whole brief, before the link: the pay

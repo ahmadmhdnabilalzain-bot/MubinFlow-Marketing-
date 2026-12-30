@@ -1,6 +1,7 @@
 // The writer's check of a client's edited script. A silent seat or a
 // refused key is no verdict on the edit: it waits, is asked again on the
-// quiet clock and stands as one row for the team from the third silence.
+// quiet clock and stands as one row for the team: a refused key at once,
+// a silence from the third.
 import type { Ctx } from "./social-order-ctx";
 import type { PieceState } from "./social-order-types";
 import { quietDue, quieted, refused, unanswered } from "./search-quiet";
@@ -23,8 +24,8 @@ export async function checked(c: Ctx, p: PieceState, text: string) {
   const unrun = { ok: false as const,
     reasons: ["the writer's checks could not be run"] };
   if (s.quiet) {
-    const woken = s.quiet.tries >= SILENT_TOLD
-      && await spendMark(c.e, key, c.at);
+    // the team's "done" on the row has it asked at once
+    const woken = await spendMark(c.e, key, c.at);
     if (!quietDue(s.quiet, c.at, woken)) return null;
   }
   try {
@@ -34,11 +35,14 @@ export async function checked(c: Ctx, p: PieceState, text: string) {
   } catch (e) {
     if (!unanswered(e) && !refused(e)) return unrun;
     s.quiet = quieted(s.quiet, "script-check", c.at);
-    if (s.quiet.tries >= SILENT_TOLD) {
+    // a refused key is the team's at once, a silence from the third
+    if (refused(e) || s.quiet.tries >= SILENT_TOLD) {
+      const since = s.quiet.since.slice(0, 16).replace("T", " ");
       await fileMatter(c.e, key, { client: c.client, order: c.order,
         kind: "social-held", at: c.at, reasons: [`The client edited the `
-          + `script of ${p.id} and the writer has not answered its check `
-          + `since ${s.quiet.since.slice(0, 16).replace("T", " ")} UTC. `
+          + `script of ${p.id} and ${refused(e)
+            ? "our key or credit for the writer was refused on its check"
+            : "the writer has not answered its check"} since ${since} UTC. `
           + "It is asked again by itself."] });
     }
     return null;

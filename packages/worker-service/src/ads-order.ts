@@ -4,11 +4,12 @@
 // the client to approve the money, and only then starts. Silence may
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
-import { unanswered } from "./search-quiet";
+import { heldDraft, unanswered } from "./search-quiet";
+import { noteNudge, reminded } from "./silence-nudge";
 import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import { recordStops } from "./stops";
 import { deliveryHold } from "./talk-hold";
-import { fileMatter } from "./team-matter";
+import { clearMatter, fileMatter } from "./team-matter";
 import {
   approve, dropMoved, mediaOf, stampPrints, tellUnread,
 } from "./ads-mark";
@@ -107,12 +108,24 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
       step: "client-approve", shownAt: heard?.since ?? r.at, now: r.at,
       window: heard?.window ?? "never", regulated: false });
     const age = Date.parse(r.at) - Date.parse(c.shownAt);
-    if (v.approved) approve(c, "silence");
-    else if (v.why === "not-yet" && age >= MARKETING_REMINDER_HOURS * HOUR
+    const end = Date.parse(c.shownAt) + win(r) * HOUR;
+    if (v.approved) {
+      if (await reminded(r.e, r.client, { base: key,
+        scope: `ads/${r.order}`, end, now: r.at })) approve(c, "silence");
+    } else if (v.why === "not-yet" && age >= MARKETING_REMINDER_HOURS * HOUR
       && !r.s.reminded.includes(r.s.plan!.id)) {
       r.s.reminded.push(r.s.plan!.id);
       await tell(r, `remind/${r.s.plan!.id}`, say.silenceReminder(
-        stamp(new Date(Date.parse(c.shownAt) + win(r) * HOUR))));
+        stamp(new Date(end))), "reminder");
+      // the one mail stands for every creative waiting with it
+      for (const x of open) if (x.told) {
+        await noteNudge(r.e.records, r.client, x.told, { at: r.at,
+          key: `ads/${r.order}/remind/${r.s.plan!.id}`,
+          until: new Date(end).toISOString() });
+      }
+    } else if (heard) {
+      await reminded(r.e, r.client, { base: key, scope: `ads/${r.order}`,
+        end: Date.parse(heard.since) + heard.window * HOUR, now: r.at });
     }
   }
   return ready.length > 0 && open.every((c) => c.status === "approved")
@@ -225,6 +238,7 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
           delayMatter(`ads-order:${order}`, name), at);
       }
       delete s.held[name]; delete s.failures[name];
+      await clearMatter(e, heldKey(r, name));
       markDone(s, began, name, at, had);
     }
   } catch (x) { return failed(r, x, running); }
@@ -236,6 +250,9 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     : !shut && CLIENT.includes(waiting) ? "waiting-client"
       : Object.keys(s.held).length > 0 ? "held" : "waiting-time" };
 }
+
+const heldKey = (r: AdsRun, step: string) =>
+  `${r.client}/triage/ads-order:${r.order}/held-draft/${step}`;
 
 /** A stranger's account is the client's to mend; a click cap has its own
  * talk and row. */
@@ -250,6 +267,12 @@ async function failed(r: AdsRun, x: unknown,
   if (unanswered(x)) {
     const at = s.step;
     s.held[at] = [String((x as Error).message)];
+    if (heldDraft(x)) {
+      await fileMatter(r.e, heldKey(r, at), { client: r.client,
+        order: r.order, kind: "ads-held", at: r.at, reasons: [`The ${
+          at} step waits: its draft is held by our review. ${
+          s.held[at]![0]}`] });
+    }
     if (running) s.step = "running";
     await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
     return { job: `ads-order:${r.order}`, slot: at, state: "retrying",
