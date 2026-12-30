@@ -6,6 +6,7 @@
 // runs on a throwaway copy of the order; the results are filed in
 // lab/sector-bar-join/.
 //   node --import tsx tools/lib/sector-bar-ab-testkit.mjs with <outdir>
+import { LIVE } from './website-order.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -45,7 +46,7 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const JOB = 'INT-rehearsal';
 const top = fs.mkdtempSync(path.join(os.tmpdir(), `bar-${mode}-`));
 const dir = path.join(top, 'order');
-fs.cpSync(path.join(ROOT, 'jobs/mubinflow-ae-site'), dir,
+fs.cpSync(path.join(ROOT, LIVE), dir,
   { recursive: true });
 const jobs = path.join(top, 'jobs');
 fs.mkdirSync(path.join(jobs, 'internal', JOB), { recursive: true });

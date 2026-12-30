@@ -1,6 +1,7 @@
 // LEDGER 5bf: an Arabic-only site asks no translation: its first screen,
 // form and legal labels carry no English, legal text filed only in
 // English stops the order, and the concept names only chosen languages.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,7 +19,7 @@ import { MarketingWebsiteCopyBody } from
   '../packages/contract/src/marketing-art-website-copy.ts';
 
 const order = (codes) => ({ ...JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8')),
+  `${FROZEN}/order.json`, 'utf8')),
 ...(codes ? { languages: codes } : {}) });
 const seats = (o) => {
   const log = [];

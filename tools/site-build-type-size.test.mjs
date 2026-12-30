@@ -1,5 +1,6 @@
 // Product text in a picture is never drawn too small to read: the build
 // measures filed type size times drawn scale.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -53,7 +54,7 @@ test('a filed type size reaches the picture and picks the twin', () => {
 
 test('every screen on the order has its type size filed', () => {
   const order = JSON.parse(fs.readFileSync(
-    'jobs/mubinflow-ae-site/order.json', 'utf8'));
+    `${LIVE}/order.json`, 'utf8'));
   const shown = order.screenAssets.filter((a) => !/results|approvals/
     .test(a.id));
   for (const { id, file } of shown) {

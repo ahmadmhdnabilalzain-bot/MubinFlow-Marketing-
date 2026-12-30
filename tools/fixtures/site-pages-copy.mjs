@@ -1,6 +1,7 @@
 // A stand-in website-copy for the inner pages, free to build and clean
 // under site-guard's word bans. Arabic strings are ones already in the
 // repository (source.js, client lines): none is written here.
+import { LIVE } from '../lib/website-order.mjs';
 import fs from 'node:fs';
 import { CLIENT_APP } from '../lib/site-cta.mjs';
 import { SOURCE } from '../../docs/briefs/site-v3-client/source.js';
@@ -191,7 +192,7 @@ const contactFixture = () => ({
 });
 
 const filed = (doc, lang) => fs.readFileSync(new URL(
-  `../../jobs/mubinflow-ae-site/docs/legal/${doc}.${lang}.txt`,
+  `../../${LIVE}/docs/legal/${doc}.${lang}.txt`,
   import.meta.url), 'utf8');
 
 /** A legal page carries the client's filed text, as it stands. */

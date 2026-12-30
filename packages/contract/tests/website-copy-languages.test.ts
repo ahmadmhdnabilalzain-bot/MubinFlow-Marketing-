@@ -1,5 +1,6 @@
 // LEDGER 5bf: website text is held by language code. An old record is
 // converted once, loses nothing and is never rewritten on disk.
+import { LIVE } from "../../../tools/lib/website-order.mjs";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { marketingCopyByLanguage }
@@ -7,7 +8,7 @@ import { marketingCopyByLanguage }
 import { MarketingStoredDocument }
   from "../src/marketing-product-stored";
 
-const file = new URL("../../../jobs/mubinflow-ae-site/docs/website-copy"
+const file = new URL(`../../../${LIVE}/docs/website-copy`
   + ".json", import.meta.url);
 const own = () => JSON.parse(readFileSync(file, "utf8")).body;
 

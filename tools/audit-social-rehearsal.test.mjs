@@ -1,5 +1,6 @@
 // A rehearsal on stand-ins leaves our own client's filed profile as it
 // found it: what stand-ins say is learned by a copy, never by the file.
+import { LIVE } from './lib/website-order.mjs';
 import './lib/own-site-fixture.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +9,7 @@ import path from 'node:path';
 import { rehearse } from './lib/social-rehearsal.mjs';
 
 const FILE = path.resolve(import.meta.dirname, '..',
-  'jobs/mubinflow-ae-site/client-profile.json');
+  `${LIVE}/client-profile.json`);
 
 test('a rehearsal does not write to the filed profile', async () => {
   const before = fs.readFileSync(FILE, 'utf8');

@@ -1,5 +1,6 @@
 // 5bi: the picked concept was filed with two live products; the first
 // screen and our own words still speak for all three. Nothing is sent.
+import { FROZEN } from './lib/website-order.mjs';
 import './lib/gate-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ import { factsOf } from './lib/site-facts.mjs';
 import { englishOfScreen } from './lib/site-first-screen.mjs';
 
 const ORDER = JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8'));
+  `${FROZEN}/order.json`, 'utf8'));
 
 test('5bi: the closing line of Projects is its walkthrough', () => {
   const closing = orderCardLines(ORDER).join(' ');

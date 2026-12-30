@@ -1,5 +1,6 @@
 // Our offer is read from the signed brief as it is written: no mark is
 // needed (5bk), and a brief that does not name the product is refused.
+import { LIVE } from './lib/website-order.mjs';
 import './lib/own-site-fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +9,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { OWN, openOwnOrder } from './lib/social-own-order.mjs';
 
-const LIVE = 'jobs/mubinflow-ae-site';
 const open = async (edit) => {
   const { fileRecords } = await import(
     '../packages/worker-service/src/records.ts');

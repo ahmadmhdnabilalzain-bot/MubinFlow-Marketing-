@@ -1,5 +1,6 @@
 // Review of W-OWN-SITE-PROJECTS (4vd): one test a fault found and mended.
 // The order as it stands, not a two-product copy of it. Nothing is sent.
+import { LIVE } from './lib/website-order.mjs';
 import './lib/gate-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -16,7 +17,7 @@ import { ownSiteProductFaults } from './lib/site-launch-step.mjs';
 import { pageRows } from './lib/site-rows.mjs';
 
 const ORDER = JSON.parse(fs.readFileSync(
-  'jobs/mubinflow-ae-site/order.json', 'utf8'));
+  `${LIVE}/order.json`, 'utf8'));
 const f = factsOf(ORDER);
 const NAMES = f.live;
 const KEYS = ['ctaLabel', 'ctaLabel2', 'ctaLabel3'];

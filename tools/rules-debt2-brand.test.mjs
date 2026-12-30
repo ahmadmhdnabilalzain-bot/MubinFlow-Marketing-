@@ -2,6 +2,7 @@
 // businesses of every size; no page, brief or pack for our own brand
 // narrows it to small or mid-sized. Amendment 3 stands on the site
 // order, and the text made for our own site is scanned for the narrowing.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,7 +16,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const tracked = (dir) => execFileSync('git', ['ls-files', '-z', dir],
   { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0')
   .filter((f) => f && fs.existsSync(path.join(ROOT, f)));
-const SITE = 'jobs/fixtures-own-site';
+const SITE = FROZEN;
 
 const SMALL = new RegExp('small[- ]and[- ](mid|medium)|small(,| or) mid'
   + '|small[- ]to[- ]mid|\\bSMEs?\\b|small[- ]business|mid[- ]sized only',

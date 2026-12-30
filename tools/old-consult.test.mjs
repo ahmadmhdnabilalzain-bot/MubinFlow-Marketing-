@@ -2,6 +2,7 @@
 // site order holds two): read as it was written, never written again
 // that way, never counted as confirmed. An open one holds delivery until
 // its asker's new talk on the matter is confirmed.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,7 +19,7 @@ const hold = await at('marketing/src/marketing/services/talks.ts');
 const { marketingTalksTakeUp } = await at(
   'marketing/src/marketing/services/talks-take-up.ts');
 
-const SITE = path.join(root, 'jobs/mubinflow-ae-site/order.json.store');
+const SITE = path.join(root, `${LIVE}/order.json.store`);
 const CLIENT = 'mubinflow-ae-site';
 const OLD = '51a09cff-b0de-4715-863a-c17b334f6c50';
 const NOW = '2026-12-25T09:00:00.000Z';

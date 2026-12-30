@@ -2,6 +2,7 @@
 // order whose Arabic name is its Latin brand is refused when it holds
 // the brand in Arabic letters; the Arabic gate's own run and verify
 // carry the same rule.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -52,7 +53,7 @@ test('4pu: the Arabic gate (verify) refuses a served transliteration',
   });
 
 test('4pu: the real mubinflow.ae Arabic copy keeps MubinFlow Latin', () => {
-  const dir = path.join(ROOT, 'jobs/mubinflow-ae-site');
+  const dir = path.join(ROOT, LIVE);
   const order = JSON.parse(fs.readFileSync(path.join(dir, 'order.json'),
     'utf8'));
   const doc = JSON.parse(fs.readFileSync(path.join(dir,

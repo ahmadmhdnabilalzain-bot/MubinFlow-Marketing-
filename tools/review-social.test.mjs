@@ -1,4 +1,5 @@
 // Faults found by the independent review of the designed social order.
+import { LIVE } from './lib/website-order.mjs';
 import './lib/ts-load.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -31,7 +32,7 @@ test('a site step is lifted when its runs sit in its own job', () => {
 });
 
 test('an order file with no id is named by its job folder', () => {
-  const real = 'jobs/mubinflow-ae-site/order.json';
+  const real = `${LIVE}/order.json`;
   const order = JSON.parse(fs.readFileSync(new URL(`../${real}`,
     import.meta.url), 'utf8'));
   assert.equal(orderIdOf(order, real), 'mubinflow-ae-site');

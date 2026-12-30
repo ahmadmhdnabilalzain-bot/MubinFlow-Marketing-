@@ -1,6 +1,7 @@
 // A setting the owner has given lives on the host: the order says its
 // name, its use and when it was given, never its value; the documents
 // then ask the client for nothing.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -20,7 +21,7 @@ const ROWS = [
 
 /** The order as filed, with or without the fact (memory only). */
 const order = (hostSettings) => ({ ...JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8')), hostSettings });
+  `${FROZEN}/order.json`, 'utf8')), hostSettings });
 const ctx = () => ({ cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'h-')),
   seat: async ({ task }) => JSON.stringify({
     text: `${task.split('\n').at(-1).slice(0, 100)}.` }) });

@@ -11,8 +11,12 @@ export const ROOTS = ['engines', 'skills', 'evals', 'org', 'tools', 'agents',
 // The owner's words are kept verbatim: never reflowed, never checked. They
 // are the files whose path starts with OWNER_WORDS.
 // packages/studio/assets is fetched or made on a machine (git-ignored).
+// The website order and the demo screens' record are filed data, kept as
+// they were written.
 export const OWNER_WORDS = 'docs/history/chat-owner-';
-export const SKIP_PATHS = ['packages/studio/assets'];
+export const SKIP_PATHS = ['packages/studio/assets',
+  'tools/fixtures/website-order',
+  'docs/briefs/site-v3-client/screens/insurance-brokers/demo'];
 // Skills copied from public sources keep their own text; a folder that
 // starts with "_" there is ours and is checked.
 export const EXTERNAL = 'skills/external';

@@ -1,6 +1,7 @@
 // The opening shows a hand-set part of each product screen. A part is set
 // for one picture: a screen taken again can be cut through its words, so
 // a new picture stops here until someone has looked at the opening.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -25,7 +26,7 @@ test('every hand-set part was looked at with the filed picture', () => {
   const set = new Set([...css.matchAll(
     /\.st-stack \[data-screen=([\w-]+)\] img/g)].map((m) => m[1]));
   assert.deepEqual([...set].sort(), Object.keys(LOOKED_AT).sort());
-  const order = JSON.parse(read('jobs/mubinflow-ae-site/order.json'));
+  const order = JSON.parse(read(`${LIVE}/order.json`));
   for (const { id, file } of order.screenAssets) {
     if (!set.has(id)) continue;
     const sha = createHash('sha256').update(read(file)).digest('hex');

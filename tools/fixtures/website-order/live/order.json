@@ -1,0 +1,2229 @@
+{
+  "brand": {
+    "kind": "existing",
+    "logo": {
+      "file": "mubinflow-wordmark-ink.svg, mubinflow-wordmark-paper.svg, favicon.svg, app-icon-180.png",
+      "from": "client-upload"
+    },
+    "colours": [
+      {
+        "hex": "10151C",
+        "from": "client-upload"
+      },
+      {
+        "hex": "232B36",
+        "from": "client-upload"
+      },
+      {
+        "hex": "F4F6F8",
+        "from": "client-upload"
+      },
+      {
+        "hex": "434C59",
+        "from": "client-upload"
+      },
+      {
+        "hex": "5B6471",
+        "from": "client-upload"
+      },
+      {
+        "hex": "AEB7C4",
+        "from": "client-upload"
+      },
+      {
+        "hex": "F7C948",
+        "from": "client-upload"
+      }
+    ],
+    "fonts": [],
+    "tone": [
+      {
+        "note": "Ultra-luxury and minimal, calm modern motion, never loud; offer clear in seconds. Never pure white.",
+        "from": "client-upload"
+      }
+    ],
+    "confirmedByClient": true
+  },
+  "guidelinesOrdered": false,
+  "sector": "software",
+  "sectorWords": "We build business systems for UAE companies, one for each sector: a CRM and ERP platform with eight products, including a marketing agency service and a product for insurance brokers",
+  "profile": {
+    "file": "tools/fixtures/website-order/live/client-profile.json",
+    "client": "mubinflow"
+  },
+  "client": "mubinflow-ae-site",
+  "signed": [
+    "assessment-website",
+    "client-brief",
+    "website-concept"
+  ],
+  "orderId": "mubinflow-ae-site",
+  "payments": [],
+  "job": "agency-only",
+  "scenario": "upgrade",
+  "ownSite": true,
+  "orderVersion": 1,
+  "pictures": 1,
+  "intake": {
+    "kind": "chat",
+    "file": "lab/w-site-mubinflow/intake/signed-intake.json"
+  },
+  "benchmarks": [
+    {
+      "id": "b1",
+      "url": "https://lusion.co/",
+      "like": "Real 3D scene and smooth scroll motion; feels engineered, not decorated.",
+      "dir": "clients/mubinflow-ae-site/mubinflow-ae-site/b1"
+    },
+    {
+      "id": "b2",
+      "url": "https://obys.agency/",
+      "like": "Confident type, generous space, motion that guides through the page.",
+      "dir": "clients/mubinflow-ae-site/mubinflow-ae-site/b2"
+    },
+    {
+      "id": "b3",
+      "url": "https://horizonx.so/",
+      "like": "Premium product presentation and polished motion.",
+      "dir": "clients/mubinflow-ae-site/mubinflow-ae-site/b3"
+    }
+  ],
+  "assetsMissing": {
+    "copy": true,
+    "photos": true,
+    "logo": false
+  },
+  "records": [
+    {
+      "artifact": "assessment-website",
+      "role": "web-developer",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "tools/fixtures/website-order/live/docs/assessment-website.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T15:35:00.178+04:00",
+      "finished": "2026-12-18T15:36:34.536+04:00",
+      "costUsd": 0.533393,
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/assessment-website.json": "e1d13114a3843374bf10744a3f2f384a2b3820c3d613271457007aebf9675a1a"
+      }
+    },
+    {
+      "artifact": "assessment-website",
+      "role": "operations-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "tools/fixtures/website-order/live/docs/assessment-website.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T15:36:34.660+04:00",
+      "finished": "2026-12-18T15:36:56.915+04:00",
+      "costUsd": 0.173647,
+      "orderFileVersion": 1,
+      "verdict": "changes-asked",
+      "fingerprints": {
+        "docs/assessment-website.json": "e1d13114a3843374bf10744a3f2f384a2b3820c3d613271457007aebf9675a1a"
+      }
+    },
+    {
+      "artifact": "assessment-website",
+      "role": "web-developer",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 2,
+      "files": [
+        "tools/fixtures/website-order/live/docs/assessment-website.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 1,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T15:36:56.995+04:00",
+      "finished": "2026-12-18T15:38:04.816+04:00",
+      "costUsd": 0.266812,
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/assessment-website.json": "v2:5c937ed53ca9bf6d7ea91ba9662e9da1709fec6dff4de27270890a7615091a7a"
+      }
+    },
+    {
+      "artifact": "assessment-website",
+      "role": "operations-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 2,
+      "files": [
+        "tools/fixtures/website-order/live/docs/assessment-website.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 1,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T15:38:04.927+04:00",
+      "finished": "2026-12-18T15:38:24.246+04:00",
+      "costUsd": 0.135506,
+      "orderFileVersion": 1,
+      "verdict": "approved",
+      "fingerprints": {
+        "docs/assessment-website.json": "e1d13114a3843374bf10744a3f2f384a2b3820c3d613271457007aebf9675a1a"
+      }
+    },
+    {
+      "artifact": "client-brief",
+      "role": "client-onboarding",
+      "kind": "make",
+      "model": "claude-sonnet-5-6",
+      "round": 1,
+      "files": [
+        "tools/fixtures/website-order/live/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-24T14:08:04.020+04:00",
+      "finished": "2026-12-24T14:10:19.021+04:00",
+      "costUsd": 1.455083,
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/client-brief.json": "v2:54b3c54b6ef303e683ac87ea8f8d0125fe57f28e250b8715b646856a78d97311"
+      }
+    },
+    {
+      "artifact": "client-brief",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-opus-5-6",
+      "round": 1,
+      "files": [
+        "tools/fixtures/website-order/live/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "account-manager",
+      "done": true,
+      "started": "2026-12-24T14:10:19.250+04:00",
+      "finished": "2026-12-24T14:11:00.351+04:00",
+      "costUsd": 2.277346,
+      "orderFileVersion": 1,
+      "verdict": "approved",
+      "ownerLift": {
+        "ledger": "5bl",
+        "words": "Allow all site reviews"
+      },
+      "fingerprints": {}
+    },
+    {
+      "artifact": "client-brief",
+      "role": "owner",
+      "kind": "sign-off",
+      "verdict": "approved",
+      "version": 11,
+      "typed": "confirmed",
+      "said": "Asked on 2026-12-24 \"Do you confirm version 11 of the mubinflow.ae brief, so the concepts can start?\", the owner typed: \"brief confirmed\".",
+      "round": 1,
+      "done": true,
+      "at": "2026-12-24T14:20:44.870+04:00",
+      "files": [
+        "tools/fixtures/website-order/live/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "costUsd": 0,
+      "orderFileVersion": 1,
+      "fingerprints": {}
+    },
+    {
+      "artifact": "website-concept",
+      "role": "creative-director",
+      "kind": "make",
+      "model": "unknown",
+      "round": 1,
+      "files": [
+        "tools/fixtures/website-order/live/docs/website-concept.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-24T18:34:48.093+04:00",
+      "finished": "2026-12-24T18:34:48.093+04:00",
+      "costUsd": 1.413438,
+      "orderFileVersion": 1,
+      "reviewFile": "tools/fixtures/website-order/live/docs/website-concept-review-4.md",
+      "reviewFiles": [
+        "tools/fixtures/website-order/live/docs/website-concept-review-1.md",
+        "tools/fixtures/website-order/live/docs/website-concept-review-2.md",
+        "tools/fixtures/website-order/live/docs/website-concept-review-4.md"
+      ],
+      "docMark": "sha256:02d313ae8c6d9e047a75a222037cc00c514674aa20a1b7af800d857e9057a7c5",
+      "fingerprints": {
+        "docs/website-concept.json": "v2:08fecd48dd57ff9b27ca7db196bff913b548ee7e24521fea239131e32f22ebcb"
+      }
+    },
+    {
+      "artifact": "website-concept",
+      "role": "creative-director",
+      "kind": "sign-off",
+      "model": "claude-opus-5-6",
+      "round": 1,
+      "files": [
+        "tools/fixtures/website-order/live/docs/website-concept.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "creative-director",
+      "done": true,
+      "started": "2026-12-24T18:41:17.574+04:00",
+      "finished": "2026-12-24T18:41:17.574+04:00",
+      "costUsd": 0,
+      "orderFileVersion": 1,
+      "verdict": "approved",
+      "version": 36,
+      "reviewFile": "tools/fixtures/website-order/live/docs/website-concept-review-4.md",
+      "reviewFiles": [
+        "tools/fixtures/website-order/live/docs/website-concept-review-1.md",
+        "tools/fixtures/website-order/live/docs/website-concept-review-2.md",
+        "tools/fixtures/website-order/live/docs/website-concept-review-4.md"
+      ],
+      "fingerprints": {}
+    }
+  ],
+  "sent": [],
+  "intakeHistory": [
+    {
+      "at": "2026-12-18T07:37:11.581Z",
+      "superseded": "lab/w-site-mubinflow/intake/signed-intake-v1.json",
+      "kept": "/home/user/MubinFlow-Marketing-/tools/fixtures/website-order/live/superseded-intakes/2026-12-18T07-37-11-581Z-signed-intake-v1.json",
+      "replacedBy": "lab/w-site-mubinflow/intake/signed-intake.json"
+    }
+  ],
+  "names": {
+    "en": "MubinFlow",
+    "ar": "MubinFlow",
+    "arKept": true
+  },
+  "businessRead": {
+    "file": "tools/fixtures/website-order/live/docs/business-read.md",
+    "version": 1,
+    "briefVersion": 2,
+    "amendmentsSeen": 2,
+    "writtenBy": "marketing-strategist",
+    "signedBy": "account-manager",
+    "costUsd": 0.614975
+  },
+  "awaiting": [],
+  "remakes": [
+    {
+      "at": "2026-12-18T10:20:58.454Z",
+      "artifact": "client-brief",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-18T10-20-58-454Z-client-brief.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-18T10-20-58-454Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-18T11:10:06.732Z",
+      "artifact": "client-brief",
+      "version": 3,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-18T11-10-06-732Z-client-brief.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-18T11-10-06-732Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-18T11:33:12.873Z",
+      "artifact": "business-read",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-18T11-33-12-873Z-business-read.md"
+    },
+    {
+      "at": "2026-12-20T03:53:30.103Z",
+      "artifact": "business-read",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-20T03-53-30-103Z-business-read.md"
+    },
+    {
+      "at": "2026-12-20T04:02:03.474Z",
+      "artifact": "council-record",
+      "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-20T04:02:03.474Z",
+      "artifact": "website-concept",
+      "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-20T04:02:03.474Z",
+      "artifact": "concept-preview",
+      "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-20T06:42:21.120Z",
+      "artifact": "client-brief",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-20T06-42-21-120Z-client-brief.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-20T06-42-21-120Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-20T06:58:25.485Z",
+      "artifact": "client-brief",
+      "version": 5,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-20T06-58-25-485Z-client-brief.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-20T06-58-25-485Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-20T07:14:05.332Z",
+      "artifact": "client-brief",
+      "version": 6,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-20T07-14-05-332Z-client-brief.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-20T07-14-05-332Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-20T07:23:13.076Z",
+      "artifact": "client-brief",
+      "version": 7,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-20T07-23-13-076Z-client-brief.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-20T07-23-13-076Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-21T15:37:39.239Z",
+      "artifact": "council-record",
+      "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-21T15:37:39.239Z",
+      "artifact": "website-concept",
+      "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-21T15:37:39.239Z",
+      "artifact": "concept-preview",
+      "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-21T19:59:44.750Z",
+      "artifact": "client-brief",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-21T19-59-44-750Z-client-brief.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-21T19-59-44-750Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-22T01:05:27.706Z",
+      "artifact": "website-brief",
+      "version": 2,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-22T01-05-27-706Z-website-brief.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-22T01-05-27-706Z-website-brief.records.json",
+      "why": "source corrected before the client's approval"
+    },
+    {
+      "at": "2026-12-22T02:22:54.405Z",
+      "artifact": "website-brief",
+      "version": 3,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-22T02-22-54-405Z-website-brief.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-22T02-22-54-405Z-website-brief.records.json",
+      "why": "source corrected before the client's approval"
+    },
+    {
+      "at": "2026-12-24T10:11:00.406Z",
+      "artifact": "client-brief",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-24T10-11-00-406Z-client-brief.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-24T10-11-00-406Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.868Z",
+      "artifact": "website-brief",
+      "version": 4,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-868Z-website-brief.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-868Z-website-brief.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.887Z",
+      "artifact": "measurement-plan",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-887Z-measurement-plan.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-887Z-measurement-plan.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.897Z",
+      "artifact": "arabic-brand-sheet",
+      "version": 2,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-897Z-arabic-brand-sheet.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-897Z-arabic-brand-sheet.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.910Z",
+      "artifact": "website-copy",
+      "version": 4,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-910Z-website-copy.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-910Z-website-copy.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.925Z",
+      "artifact": "website-visuals",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-925Z-website-visuals.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-925Z-website-visuals.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.941Z",
+      "artifact": "website-design",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-941Z-website-design.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-941Z-website-design.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.952Z",
+      "artifact": "website-build",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-952Z-website-build.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-45-952Z-website-build.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:57.184Z",
+      "artifact": "council-record",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-57-184Z-council-record.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-57-184Z-council-record.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:57.199Z",
+      "artifact": "website-concept",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-57-199Z-website-concept.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-57-199Z-website-concept.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:57.209Z",
+      "artifact": "website-concept-pictures",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-57-209Z-website-concept-pictures.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-24T10-20-57-209Z-website-concept-pictures.records.json"
+    },
+    {
+      "at": "2026-12-24T14:34:49.223Z",
+      "artifact": "website-concept",
+      "version": 1,
+      "doc": "tools/fixtures/website-order/live/superseded/2026-12-24T14-34-49-223Z-website-concept.doc.json",
+      "records": "tools/fixtures/website-order/live/superseded/2026-12-24T14-34-49-223Z-website-concept.records.json"
+    }
+  ],
+  "amendments": [
+    {
+      "date": "2026-12-18",
+      "by": "MubinFlow owner",
+      "said": "mubinflow.ae is the brand site for mubinflow and must cover all its products: MubinFlow - Marketing; MubinFlow - Insurance Brokers (book a demo); and, coming soon, MubinFlow - Projects Management, Legal, F & B, Event Management, Facilities Management and Factories.",
+      "changes": [
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - Projects Management",
+          "status": "coming"
+        },
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - Legal",
+          "status": "coming"
+        },
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - F&B",
+          "status": "coming"
+        },
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - Event Management",
+          "status": "coming"
+        },
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - Facilities Management",
+          "status": "coming"
+        },
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - Factories",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "MubinFlow (mubinflow.ae) is a massive, multi-sector software and technology company, the most advanced in its field, building complete systems for every sector (insurance brokers live; marketing next; six more sectors coming). It must read as an international tech leader, never as a small-business tool. Owner, on the last five concepts: \"in terms of the text ... trash, absolute trash. ... we are a software solution company that is literally doing everything for different sectors. ... This is literally the strongest, most advanced tech company in the world ... if I open a new session that does not know anything about my repo ... it will come with better options than this.\" And: \"the vision should be always really big and ambition. every client would like to have the best thing.\"",
+      "changes": [
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "tone",
+          "was": "quiet, plain",
+          "to": "A big, ambitious, international technology company: the most advanced in its field. Never the voice of a small-business tool."
+        },
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "MubinFlow (mubinflow.ae) is a massive, multi-sector software and technology company, the most advanced in its field, building complete systems for every sector (insurance brokers live; marketing next; six more sectors coming). It must read as an international tech leader, never as a small-business tool."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "we serve all size. small, mid and big companies.",
+      "changes": [
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "MubinFlow serves UAE businesses of every size: small, mid-sized and large companies alike. No line narrows the audience to small or mid-sized businesses."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "all apps are labeled this way: MubinFlow - Insurance Brokers, MubinFlow - Marketing, MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories. they all share the same logo. the extension after the dash is difference. all those apps will be tailored systems that will be sold for related companies. only the marketing app is what lives on our website. the rest are directed to contact page for demo booking or any inquiry.",
+      "changes": [
+        {
+          "kind": "product",
+          "action": "change",
+          "name": "MubinFlow - Insurance Brokers",
+          "was": "MubinFlow for Insurance Brokers",
+          "status": "live"
+        },
+        {
+          "kind": "product",
+          "action": "change",
+          "name": "MubinFlow - Marketing",
+          "was": "MubinFlow Marketing",
+          "status": "next"
+        },
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "logo",
+          "to": "All products share the one official MubinFlow logo; the product name after the dash is the only difference."
+        },
+        {
+          "kind": "service",
+          "action": "add",
+          "name": "Contact for a demo or inquiry, product preselected, for every product except MubinFlow - Marketing (no sign-up, price or start)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "marketing app should launch soon so keep it \"live\" and its linked to the app you are building now",
+      "changes": [
+        {
+          "kind": "product",
+          "action": "change",
+          "name": "MubinFlow - Marketing",
+          "status": "live"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "MubinFlow - Marketing Start opens our client app (sign-in and start), not Contact"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "pages should have products and all apps should be there except the marketing since its treated differently. and within it there is a detailed explanation that is written professionally about every product. (Products section: the seven tailored products, each with its own detailed, professionally written page reached from it, each leading to Contact with the product preselected; MubinFlow - Marketing keeps its own treatment.)",
+      "changes": [
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "Products"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Insurance Brokers (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Projects Management (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Legal (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - F&B (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Event Management (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Facilities Management (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Factories (product page)"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "MubinFlow - Marketing (own page, Live, Start opens our client app)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "for content written, the agents should upgrade.",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "All site copy is rewritten and upgraded by the copy agents, never carried over; Privacy and Terms keep their legal substance but are re-edited",
+          "was": "Privacy and Terms carried over as they are"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "project management is half way built; factories almost built; \"its live of course\" (Insurance Brokers); \"for content written, the agents should upgrade.\"; \"for websites to me horizonx has the strongest library and kits and models\" (LEDGER 4te, 4tf, 4tg, 4th, 4tl)",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Product pages: our copy team writes every product page; facts come only from the filed order materials (the MubinFlow product repository, project.management and the factories repository), with names stripped. This closes the open item product-text (LEDGER 4te, 4tf, 4tg, 4th)"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Privacy and Terms: re-edited for language only, keeping their legal substance; the owner is the managing director; nothing is drafted beyond the existing substance. This closes the open item legal-text (LEDGER 4te)"
+        },
+        {
+          "kind": "service",
+          "action": "add",
+          "name": "Benchmark: horizonx.so is the website bar and the main aspirational benchmark, not only a taste reference (LEDGER 4tl)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "but those apps are not just erp and crm. they go beyond that and they significantly smoothen companies' workflow and reporting and could lead into higher efficiency and possibility of less staff and they integrate with AI and relative tools. so my apps cover every aspect that a company would require. its like an all in one solution that will cover all their needs. (LEDGER 4tm; the word for the integration follows 4kl: smart)",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Every product is an all-in-one system for its sector, never described as only CRM or ERP: it covers every part of a company's work, smooths workflow and reporting, and connects with smart tools. Efficiency and leaner staffing are what the system makes possible, never a promised result or a figure (LEDGER 4tm)",
+          "was": "Sector-specific CRM and ERP business systems"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "about the AI its fine for that purpose (LEDGER 4to: a product page may say AI where it states that the product integrates with AI tools; everywhere else smart stays, 4kl)",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "The word AI: a product page may say AI (and its Arabic) only where it states that the product integrates with AI tools; everywhere else on the site the word is smart, and AI never describes our agency's own work to clients (LEDGER 4to, 4kl)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "by": "MubinFlow owner",
+      "said": "i have an idea. lets remove all coming soon products and keep only the live ones",
+      "changes": [
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Projects Management"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Legal"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - F&B"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Event Management"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Facilities Management"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Factories"
+        },
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "The site shows only the two live products, MubinFlow - Insurance Brokers and MubinFlow - Marketing. No roadmap, no coming-soon mark and no count of further products appears on any page, concept or picture (LEDGER 4ya)."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "by": "MubinFlow owner",
+      "said": "think of it like how Odoo or other companies, they make modules for sales, for marketing ... For us, the difference is we actually expand it further ... It's an all-in-one solution for business sectors. This is basically what is MubinFlow. So when we say it's marketing, it basically covers everything related to marketing. When we say insurance brokers, it covers everything that any insurance broker would need. / we're aiming to be the strongest and most advanced software solution provider company in the region / AI ... we can avoid it with smart for the time being ... If it's mentioned in the right way, I don't mind ... But I don't want the emphasis to be just AI / they are not a rival ... Who would be a rival? Any big tech company that sells different solutions. (LEDGER 4yb)",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "What MubinFlow is (brand definition, sectorWords and competitive position)",
+          "to": "MubinFlow is an all-in-one business solution, built sector by sector. Where most business software sells separate modules (sales, marketing, accounts), each MubinFlow product is a complete system for one sector, covering everything a business in that sector needs. MubinFlow - Marketing covers everything a company's marketing needs; MubinFlow - Insurance Brokers covers everything an insurance brokerage needs."
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Actions: MubinFlow - Insurance Brokers goes to a contact form (demo or inquiry); MubinFlow - Marketing goes straight into the client app, where prices are seen; no prices appear anywhere on the site"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "Vision (a section of About): We aim to be the strongest and most advanced software solution provider in the region. It states an aim, never a claim of fact"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Customers: UAE businesses of every company size; no wording that narrows MubinFlow to small businesses"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "The word AI (replaces Amendment 10): smart leads; AI appears only where it is accurate and in context, never in the headline idea or as the emphasis of a page or concept"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Competitors for the creative director's sector study: horizonx.so is a benchmark for scrolling and UI only, not a rival; direct rivals are large multi-solution software companies: Odoo (named by the owner), and for the owner to confirm Zoho, Microsoft Dynamics 365 and Salesforce; rivals are never named on the site"
+        },
+        {
+          "kind": "service",
+          "action": "keep",
+          "name": "Look, tone, pages, Privacy, Terms and footer stay as they are"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "MubinFlow owner",
+      "said": "i am adding one more product to it. I have attached a reference so the agents know everything about the product.",
+      "changes": [
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - Projects",
+          "status": "live"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "Projects"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Actions: MubinFlow - Projects",
+          "to": "Book a walkthrough, by the site form with Projects already chosen; no price is shown"
+        },
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "The site shows three live products, MubinFlow - Insurance Brokers, MubinFlow - Marketing and MubinFlow - Projects. No price, no roadmap and nothing marked as coming (LEDGER 4ya, 5bi)."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "MubinFlow owner",
+      "said": "the brief is fine. just i think there is no point of mentioning \"live\" on an app since we are mentioning only ready productions. earlier we mentioned that word cause we had some apps as \"coming soon\" which is not applicable anymore",
+      "changes": [
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "No product carries a readiness mark: no \"live\" and no \"coming soon\", in the brief, copy, cards or page; a product that is named is ready. \"Live\" may stay where it means something else, such as a record that updates as people work or the go-live step of a set-up; where a reader could take it for a status, reword it (\"one shared record\"). The site shows three products, MubinFlow - Insurance Brokers, MubinFlow - Marketing and MubinFlow - Projects. No price and no roadmap (LEDGER 4ya, 5bi, 5bk)."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "MubinFlow owner",
+      "said": "these are the options to animate this i believe:\n1. Interactive Mouse-Tilt (Parallax Hover)\nThis gives the cards a tactile, physical feel as the user moves their cursor\nacross the hero section.\n\n* How it works: Wrap the three-card container in `perspective: 1200px`. Track\n  the user's cursor `(x, y)` coordinates relative to the center of the screen\n  and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and\n  `8deg`).\n* Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher\n  `translateZ(30px)` value than the side cards so it pops forward as the group\n  tilts.\n\n2. Scroll-Driven Unfold (Entering the Viewport)\nInstead of the cards sitting static on load, have them settle into their angled\npositions as the user loads or scrolls the page.\n\n* How it works: Start the left and right cards folded inward (`rotateY(35deg)`\n  and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them\n  out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a\n  spring physics curve (`stiffness: 100, damping: 20`).\n\n3. Hover Focus Pop-Out\nWhen a user hovers over one specific product card, bring it to the front.\n\n* How it works: On hover of an individual card, smoothly transition its\n  `rotateY` to `0deg` (facing flat toward the user), scale it up slightly\n  (`scale(1.04)`), and brighten its border glow while slightly dimming the other\n  two cards.\n\nwhy didnt the agent think of any of these?\n\nI'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen",
+      "changes": [
+        {
+          "kind": "opening",
+          "action": "add",
+          "name": "arrival",
+          "to": "2. Scroll-Driven Unfold (Entering the Viewport)\nInstead of the cards sitting static on load, have them settle into their angled\npositions as the user loads or scrolls the page.\n\n* How it works: Start the left and right cards folded inward (`rotateY(35deg)`\n  and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them\n  out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a\n  spring physics curve (`stiffness: 100, damping: 20`)."
+        },
+        {
+          "kind": "opening",
+          "action": "add",
+          "name": "pointer",
+          "to": "1. Interactive Mouse-Tilt (Parallax Hover)\nThis gives the cards a tactile, physical feel as the user moves their cursor\nacross the hero section.\n\n* How it works: Wrap the three-card container in `perspective: 1200px`. Track\n  the user's cursor `(x, y)` coordinates relative to the center of the screen\n  and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and\n  `8deg`).\n* Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher\n  `translateZ(30px)` value than the side cards so it pops forward as the group\n  tilts."
+        },
+        {
+          "kind": "opening",
+          "action": "add",
+          "name": "hover-focus",
+          "to": "3. Hover Focus Pop-Out\nWhen a user hovers over one specific product card, bring it to the front.\n\n* How it works: On hover of an individual card, smoothly transition its\n  `rotateY` to `0deg` (facing flat toward the user), scale it up slightly\n  (`scale(1.04)`), and brighten its border glow while slightly dimming the other\n  two cards."
+        },
+        {
+          "kind": "opening",
+          "action": "add",
+          "name": "press",
+          "to": "I'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "MubinFlow owner",
+      "said": "keep all screens in english in terms of app screenshot",
+      "changes": [
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "All app screens shown on the product pages are in English, on the Arabic pages too (LEDGER 5ci). This says nothing about which languages the Brokers app is offered in."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "MubinFlow owner",
+      "said": "all apps have arabic and english but most people in UAE use english for business",
+      "changes": [
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "Each product page says the system works in English and Arabic, once and plainly on Insurance Brokers. English leads; no page makes Arabic a headline claim (LEDGER 5cj)."
+        }
+      ]
+    }
+  ],
+  "spend": {
+    "cap": "none",
+    "until": "order-finished",
+    "by": "MubinFlow owner",
+    "said": "I am granting you approval to generate pictures with nano banana 3 for my website",
+    "date": "2026-12-24",
+    "pictures": {
+      "model": "nano_banana_3",
+      "order": "mubinflow-ae-site"
+    }
+  },
+  "ownerGo": false,
+  "councilAmendments": 10,
+  "readBack": {
+    "status": "awaiting-client",
+    "seat": "quality-reviewer",
+    "at": "2026-12-20T06:17:37.098Z",
+    "factsHash": "388d25937f78ded0",
+    "facts": {
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "colours": [
+        "10151C",
+        "232B36",
+        "434C59",
+        "5B6471",
+        "AEB7C4",
+        "F4F6F8",
+        "F7C948"
+      ],
+      "brandKind": "existing",
+      "deliverableCount": 9,
+      "launchDate": null,
+      "live": [
+        "MubinFlow - Insurance Brokers",
+        "MubinFlow - Marketing"
+      ],
+      "coming": [
+        "MubinFlow - Event Management",
+        "MubinFlow - F&B",
+        "MubinFlow - Facilities Management",
+        "MubinFlow - Factories",
+        "MubinFlow - Legal",
+        "MubinFlow - Projects Management"
+      ]
+    },
+    "diff": [],
+    "faults": [],
+    "summary": {
+      "en": "Signed brief: MubinFlow, upgrade of mubinflow.ae.\nMaker: MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nLicence: DET Dubai Trader Licence No. 1633275. No TRN.\nPages: Home, Insurance Brokers, About, Contact, Privacy, Terms, in English and Modern Standard Arabic, full right-to-left.\nPrivacy and Terms: carried over as they are.\nCopy and pictures: written and made by us, finished, no placeholders.\nLogos: the official logos. Fonts: ours. Never pure white.\nColours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, #F7C948.\nLive: MubinFlow - Insurance Brokers, MubinFlow - Marketing.\nComing soon: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nButtons: Start on MubinFlow - Marketing opens our client app; only Marketing is self-serve. Every other product leads to Contact with the product preselected, and Book a demo sits on MubinFlow - Insurance Brokers.\nForm: email only.\nLaunch: no fixed date; the client team points mubinflow.ae after approving the final preview.\nAmendments:\n1. The site covers all eight products.\n2. The tone is big, ambitious and international, never a small-business tool.\n3. The audience is every size of business: small, mid-sized and large.\n4. Products are named MubinFlow - <Name> and share one logo; all but Marketing lead to Contact.\n5. Marketing stays live, and Start opens our client app.",
+      "ar": "العقد الموقّع: MubinFlow، ترقية mubinflow.ae.\nالصانع: MubinFlow من صنع QuotesDone Technologies، دبي، الإمارات العربية المتحدة.\nالرخصة: DET Dubai Trader Licence No. 1633275. بلا TRN.\nالصفحات: الرئيسية، Insurance Brokers، من نحن، اتصل بنا، الخصوصية، الشروط، بالإنجليزية والعربية الفصحى، مع اتجاه كامل من اليمين إلى اليسار.\nالخصوصية والشروط: منقولتان كما هما.\nالنصوص والصور: نكتبها ونصنعها نحن، جاهزة، بلا نصوص مؤقتة.\nالشعارات: الشعارات الرسمية. الخطوط: من عندنا. لا أبيض صرفاً أبداً.\nالألوان: #10151C، #232B36، #F4F6F8، #434C59، #5B6471، #AEB7C4، #F7C948.\nمتاح الآن: MubinFlow - Insurance Brokers، MubinFlow - Marketing.\nقريباً: MubinFlow - Projects Management، MubinFlow - Legal، MubinFlow - F&B، MubinFlow - Event Management، MubinFlow - Facilities Management، MubinFlow - Factories.\nالأزرار: زر ابدأ في MubinFlow - Marketing يفتح تطبيق العميل، وMarketing وحده بخدمة ذاتية. كل منتج آخر يقود إلى صفحة اتصل بنا مع تحديد المنتج مسبقاً، وزر احجز عرضاً في MubinFlow - Insurance Brokers.\nالنموذج: بريد إلكتروني فقط.\nالإطلاق: بلا تاريخ ثابت؛ فريق العميل يوجّه mubinflow.ae بعد اعتماد المعاينة النهائية.\nالتعديلات:\n1. يغطي الموقع المنتجات الثمانية كلها.\n2. النبرة كبيرة وطموحة ودولية، وليست صوت أداة للأعمال الصغيرة.\n3. الجمهور أعمال بكل الأحجام: صغيرة ومتوسطة وكبيرة.\n4. تُسمّى المنتجات MubinFlow - <Name> بشعار واحد، وكلها غير Marketing تقود إلى اتصل بنا.\n5. يبقى Marketing متاحاً، وزر ابدأ يفتح تطبيق العميل."
+    },
+    "lang": "en",
+    "history": [
+      {
+        "at": "2026-12-20T05:23:35.443Z",
+        "status": "held"
+      },
+      {
+        "at": "2026-12-20T05:24:17.143Z",
+        "status": "held"
+      },
+      {
+        "at": "2026-12-20T05:24:43.927Z",
+        "status": "held"
+      },
+      {
+        "at": "2026-12-20T05:26:17.610Z",
+        "status": "awaiting-client"
+      },
+      {
+        "at": "2026-12-20T05:31:24.643Z",
+        "status": "awaiting-client"
+      },
+      {
+        "at": "2026-12-20T06:10:24.179Z",
+        "status": "awaiting-client"
+      },
+      {
+        "at": "2026-12-20T06:12:31.507Z",
+        "status": "awaiting-client"
+      },
+      {
+        "at": "2026-12-20T06:14:48.873Z",
+        "status": "held"
+      },
+      {
+        "at": "2026-12-20T06:15:21.955Z",
+        "status": "awaiting-client"
+      }
+    ]
+  },
+  "clientQueue": [
+    {
+      "id": "m1",
+      "kind": "read-back",
+      "queuedAt": "2026-12-20T05:26:17.610Z",
+      "status": "queued",
+      "lang": "en",
+      "body": {
+        "en": "MubinFlow, made by QuotesDone Technologies, Dubai, is upgrading mubinflow.ae. Audience: owners and managers of small and mid-sized UAE businesses. The site is in English and Modern Standard Arabic, fully right-to-left.\nProducts (eight in all). Live: MubinFlow for Insurance Brokers. Not live yet: MubinFlow - Marketing. Coming soon: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nPages: Home, Insurance Brokers, About, Contact, Privacy, Terms. Contact is an email form only. Privacy and Terms are carried over as they are.\nGoals: the Marketing card's Start opens Contact with Marketing preselected, and links to the Marketing app once the client says it is live. Book a demo on Insurance Brokers opens Contact with that product preselected.\nLook: ultra-luxury, minimal, calm modern motion, studied from lusion.co, obys.agency and horizonx.so. The official logo files are confirmed. Colours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948. Never pure white. We choose the fonts.\nContent: we write finished English and Arabic copy and make finished pictures, with no placeholders. The client supplies two product descriptions and real Insurance Brokers screenshots.\nFooter: company lines and DET Dubai Trader Licence No. 1633275; no TRN.\nLaunch: no fixed date. The client's team approves the final preview, then points the domain, and updates text after launch.\nAmendment 1 (2026-12-18): six coming-soon products were added, as listed above.\nAmendment 2 (2026-12-20): the tone changed to a big, ambitious, international technology company, never a small-business tool.\nStatus: the client typed Confirmed on the final changed list. Nothing is open.",
+        "ar": "موقع mubinflow.ae من إنتاج QuotesDone Technologies في دبي قيد التحديث. الجمهور: أصحاب ومديرو الشركات الصغيرة والمتوسطة في الإمارات. الموقع بالإنجليزية والعربية الفصحى مع اتجاه كامل من اليمين إلى اليسار.\nالمنتجات (ثمانية). متاح: MubinFlow for Insurance Brokers. غير متاح بعد: MubinFlow - Marketing. قريباً: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nالصفحات: الرئيسية، وسطاء التأمين، من نحن، التواصل، الخصوصية، الشروط. التواصل عبر نموذج بريد إلكتروني فقط. تُنقل الخصوصية والشروط كما هي.\nالأهداف: زر البدء في بطاقة Marketing يفتح صفحة التواصل مع اختيار Marketing مسبقاً، ثم يرتبط بتطبيق Marketing عندما يعلن العميل أنه متاح. زر حجز عرض توضيحي في صفحة وسطاء التأمين يفتح التواصل مع اختيار المنتج مسبقاً.\nالمظهر: فخامة فائقة وبساطة وحركة هادئة حديثة، بالاستلهام من lusion.co وobys.agency وhorizonx.so. ملفات الشعار الرسمية مؤكدة. الألوان: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4، واللون المميز #F7C948. لا أبيض خالصاً أبداً. نحن نختار الخطوط.\nالمحتوى: نكتب نصوصاً نهائية بالإنجليزية والعربية ونصنع صوراً نهائية بلا أي عناصر مؤقتة. يقدم العميل وصفين للمنتجات ولقطات شاشة حقيقية لتطبيق وسطاء التأمين.\nالتذييل: بيانات الشركة ورخصة DET Dubai Trader رقم 1633275، بلا رقم تسجيل ضريبي.\nالإطلاق: لا تاريخ محدد. يعتمد فريق العميل المعاينة النهائية ثم يوجّه النطاق، ويحدّث النصوص بعد الإطلاق.\nالتعديل الأول (2026-12-18): أُضيفت ستة منتجات قادمة، كما في القائمة أعلاه.\nالتعديل الثاني (2026-12-20): صار الأسلوب شركة تقنية دولية كبيرة وطموحة، لا أداة لشركات صغيرة أبداً.\nالحالة: كتب العميل Confirmed على القائمة النهائية المعدلة. لا شيء مفتوح."
+      },
+      "confirm": "the client confirms the page in en"
+    },
+    {
+      "id": "m2",
+      "kind": "read-back",
+      "queuedAt": "2026-12-20T05:31:24.643Z",
+      "status": "queued",
+      "lang": "en",
+      "body": {
+        "en": "MubinFlow, by QuotesDone Technologies, Dubai, upgrades mubinflow.ae. Scope: Home, Insurance Brokers, About, Contact, Privacy, Terms, in English and Arabic (MSA), full RTL. Contact is an email form only. Privacy and Terms carry over unchanged. We write all copy and make all pictures; no placeholders. Colours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, #F7C948. Never pure white. Official logos; we choose fonts. Live: MubinFlow for Insurance Brokers. Coming soon: MubinFlow - Event Management, MubinFlow - F&B, MubinFlow - Facilities Management, MubinFlow - Factories, MubinFlow - Legal, MubinFlow - Projects Management. The Marketing app is not live; its card Start opens Contact with Marketing preselected. Amendment 1: six coming-soon products were added. Amendment 2: the tone is now big, ambitious and international. Amendment 3: the audience is businesses of every size. Footer: DET Dubai Trader Licence No. 1633275; no TRN. The client approves the final preview and points the domain; no fixed date.",
+        "ar": "تطوّر QuotesDone Technologies في دبي موقع mubinflow.ae. النطاق: الرئيسية، Insurance Brokers، من نحن، اتصل بنا، الخصوصية، الشروط، بالإنجليزية والعربية الفصحى وبتخطيط كامل من اليمين إلى اليسار. الاتصال بنموذج بريد فقط. تُنقل الخصوصية والشروط كما هما. نكتب كل النصوص ونصنع كل الصور دون عناصر مؤقتة. الألوان: #10151C، #232B36، #F4F6F8، #434C59، #5B6471، #AEB7C4، #F7C948، ولا أبيض نقيًّا. الشعارات رسمية والخطوط من اختيارنا. متاح: MubinFlow for Insurance Brokers. قريبًا: MubinFlow - Event Management، MubinFlow - F&B، MubinFlow - Facilities Management، MubinFlow - Factories، MubinFlow - Legal، MubinFlow - Projects Management. تطبيق Marketing غير متاح بعد، وزر Start في بطاقته يفتح صفحة الاتصال مع اختيار Marketing. التعديل 1: أُضيفت ستة منتجات قريبة. التعديل 2: النبرة طموحة ودولية وكبيرة. التعديل 3: الجمهور شركات من كل الأحجام. التذييل: رخصة DET دبي رقم 1633275 دون TRN. يوافق العميل على المعاينة النهائية ويربط النطاق، ولا موعد ثابت."
+      },
+      "confirm": "the client confirms the page in en"
+    },
+    {
+      "id": "m3",
+      "kind": "read-back",
+      "queuedAt": "2026-12-20T06:10:24.179Z",
+      "status": "queued",
+      "lang": "en",
+      "body": {
+        "en": "MubinFlow (mubinflow.ae), by QuotesDone Technologies, Dubai: upgrade of the brand site for tailored sector systems for UAE companies of every size.\nLive: MubinFlow - Insurance Brokers.\nNext: MubinFlow - Marketing.\nComing soon: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nPages: Home, Insurance Brokers, About, Contact, Privacy, Terms; English and Arabic, full right-to-left; email form only.\nMarketing Start opens Contact with Marketing preselected.\nColours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948; never pure white.\nFooter: DET Dubai Trader Licence No. 1633275; no TRN.\nAmendment 1: six coming-soon products added.\nAmendment 2: tone is big, ambitious, international technology leader.\nAmendment 3: audience is every company size.\nAmendment 4: one shared logo; only Marketing lives on the site; others lead to Contact, product preselected.\nNo fixed launch date; client confirmed.",
+        "ar": "MubinFlow (mubinflow.ae) من QuotesDone Technologies في دبي: ترقية موقع العلامة بأنظمة قطاعية مخصصة لشركات الإمارات من كل الأحجام.\nمتاح: MubinFlow - Insurance Brokers.\nالتالي: MubinFlow - Marketing.\nقريباً: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nالصفحات: الرئيسية، وسطاء التأمين، من نحن، تواصل، الخصوصية، الشروط؛ بالإنجليزية والعربية الفصحى، بتخطيط كامل من اليمين إلى اليسار؛ نموذج بريد فقط.\nزر ابدأ في التسويق يفتح التواصل مع التسويق محدداً.\nالألوان: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4، والتمييز #F7C948؛ ولا أبيض نقياً.\nالتذييل: رخصة DET دبي رقم 1633275؛ بلا TRN.\nالتعديل 1: أُضيفت ستة منتجات قادمة.\nالتعديل 2: النبرة شركة تقنية دولية كبيرة وطموحة ورائدة.\nالتعديل 3: الجمهور شركات بكل الأحجام.\nالتعديل 4: شعار واحد مشترك؛ التسويق وحده على الموقع؛ والبقية تقود إلى صفحة التواصل مع المنتج محدداً.\nلا موعد إطلاق ثابت؛ العميل أكد."
+      },
+      "confirm": "the client confirms the page in en"
+    },
+    {
+      "id": "m4",
+      "kind": "read-back",
+      "queuedAt": "2026-12-20T06:12:31.507Z",
+      "status": "queued",
+      "lang": "en",
+      "body": {
+        "en": "Brief: MubinFlow, by QuotesDone Technologies, Dubai, upgrades mubinflow.ae for UAE businesses. Pages: Home, Insurance Brokers, About, Contact, Privacy, Terms, in English and Arabic (MSA), full RTL. Contact is an email form. Colours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, #F7C948; never pure white. Fonts are ours. No launch date; the client points the domain after approving the preview. Footer: Licence No. 1633275, no TRN.\nLive: MubinFlow - Insurance Brokers, MubinFlow - Marketing.\nComing soon: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nAmendments:\n1. Six coming-soon products join the site.\n2. The tone is an ambitious international technology leader.\n3. We serve businesses of every size.\n4. All products share one logo; only Marketing is self-serve, the others lead to Contact with the product preselected.\n5. Marketing stays live; its Start opens our client app.",
+        "ar": "الموجز: تطوّر MubinFlow من QuotesDone Technologies في دبي موقع mubinflow.ae لشركات الإمارات. الصفحات: الرئيسية، MubinFlow - Insurance Brokers، من نحن، اتصل بنا، الخصوصية، الشروط، بالإنجليزية والعربية الفصحى وبتخطيط كامل من اليمين إلى اليسار. التواصل عبر نموذج بريد إلكتروني. الألوان: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, #F7C948؛ ولا أبيض نقيًا. الخطوط من اختيارنا. لا تاريخ إطلاق؛ يوجّه العميل النطاق بعد اعتماد المعاينة. التذييل: رخصة رقم 1633275 دون TRN.\nمتاح: MubinFlow - Insurance Brokers, MubinFlow - Marketing.\nقريبًا: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nالتعديلات:\n1. تنضم ستة منتجات قادمة إلى الموقع.\n2. النبرة شركة تقنية دولية طموحة رائدة.\n3. نخدم الشركات من كل الأحجام.\n4. شعار واحد لكل المنتجات؛ Marketing وحده ذاتي الخدمة، والبقية إلى صفحة اتصل بنا مع تحديد المنتج.\n5. يبقى Marketing متاحًا، وزر Start يفتح تطبيق العميل."
+      },
+      "confirm": "the client confirms the page in en"
+    },
+    {
+      "id": "m5",
+      "kind": "read-back",
+      "queuedAt": "2026-12-20T06:15:21.955Z",
+      "status": "queued",
+      "lang": "en",
+      "body": {
+        "en": "Signed brief: upgrade of mubinflow.ae.\nMaker: MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nLicence: DET Dubai Trader Licence No. 1633275. No TRN. © 2026 QuotesDone Technologies.\nPages: Home, MubinFlow - Insurance Brokers, About, Contact, Privacy, Terms.\nLanguages: English and Modern Standard Arabic, full right-to-left.\nPrivacy and Terms: carried over as they are from the current site; we draft no legal terms.\nCopy and pictures: written and made by us, finished, no placeholders. The client supplies two product descriptions and real app screenshots.\nLogos: the official logo files, one logo for every product.\nFonts: ours.\nColours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948. Never pure white.\nForm: email contact form only, sent to the inbox the client sets.\nLaunch: no fixed date; the client team points the domain after approving the final preview.\nLive: MubinFlow - Insurance Brokers, MubinFlow - Marketing.\nComing soon: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nButtons: ابدأ on MubinFlow - Marketing opens our client app; احجز عرضاً on MubinFlow - Insurance Brokers opens Contact with the product preselected. Every other product leads to Contact with the product preselected.\nAmendments:\n1. Six products are added as coming soon.\n2. The tone is a big, ambitious, international technology leader, never a small-business tool.\n3. The audience is UAE businesses of every size.\n4. Products are named \"MubinFlow - <Name>\" and share one logo; only MubinFlow - Marketing is self-serve.\n5. MubinFlow - Marketing stays Live, and ابدأ opens our client app, not Contact.",
+        "ar": "العقد الموقّع: تطوير موقع mubinflow.ae.\nالصانع: MubinFlow من إنتاج QuotesDone Technologies، دبي، الإمارات العربية المتحدة.\nالرخصة: DET Dubai Trader Licence No. 1633275. بلا TRN. © 2026 QuotesDone Technologies.\nالصفحات: الرئيسية، MubinFlow - Insurance Brokers، من نحن، اتصل بنا، الخصوصية، الشروط.\nاللغتان: الإنجليزية والعربية الفصحى، باتجاه كامل من اليمين إلى اليسار.\nالخصوصية والشروط: تُنقل كما هي من الموقع الحالي، ولا نصوغ أي شروط قانونية.\nالنصوص والصور: نكتبها ونصنعها نحن، جاهزة بلا عناصر نائبة. يقدّم العميل وصفين للمنتجات ولقطات حقيقية للتطبيق.\nالشعارات: ملفات الشعار الرسمية، شعار واحد لكل المنتجات.\nالخطوط: من اختيارنا.\nالألوان: #10151C، #232B36، #F4F6F8، #434C59، #5B6471، #AEB7C4، واللون المميز #F7C948. لا أبيض نقياً أبداً.\nالنموذج: نموذج بريد إلكتروني فقط، يصل إلى الصندوق الذي يحدده العميل.\nالإطلاق: بلا تاريخ ثابت؛ يوجّه فريق العميل النطاق بعد اعتماد المعاينة النهائية.\nمتاح الآن: MubinFlow - Insurance Brokers، MubinFlow - Marketing.\nقريباً: MubinFlow - Projects Management، MubinFlow - Legal، MubinFlow - F&B، MubinFlow - Event Management، MubinFlow - Facilities Management، MubinFlow - Factories.\nالأزرار: ابدأ في MubinFlow - Marketing يفتح تطبيق العملاء لدينا؛ احجز عرضاً في MubinFlow - Insurance Brokers يفتح صفحة اتصل بنا مع المنتج محدداً مسبقاً. كل منتج آخر يقود إلى اتصل بنا مع المنتج محدداً مسبقاً.\nالتعديلات:\n1. أُضيفت ستة منتجات بوصفها قريباً.\n2. النبرة شركة تقنية دولية كبيرة وطموحة، وليست أداة لأعمال صغيرة.\n3. الجمهور شركات الإمارات من كل الأحجام.\n4. تُسمّى المنتجات \"MubinFlow - <Name>\" وتشترك في شعار واحد؛ MubinFlow - Marketing وحده ذاتي الخدمة.\n5. يبقى MubinFlow - Marketing متاحاً، وابدأ يفتح تطبيق العملاء لدينا لا صفحة اتصل بنا."
+      },
+      "confirm": "the client confirms the page in en"
+    },
+    {
+      "id": "m6",
+      "kind": "read-back",
+      "queuedAt": "2026-12-20T06:17:37.098Z",
+      "status": "queued",
+      "lang": "en",
+      "body": {
+        "en": "Signed brief: MubinFlow, upgrade of mubinflow.ae.\nMaker: MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nLicence: DET Dubai Trader Licence No. 1633275. No TRN.\nPages: Home, Insurance Brokers, About, Contact, Privacy, Terms, in English and Modern Standard Arabic, full right-to-left.\nPrivacy and Terms: carried over as they are.\nCopy and pictures: written and made by us, finished, no placeholders.\nLogos: the official logos. Fonts: ours. Never pure white.\nColours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, #F7C948.\nLive: MubinFlow - Insurance Brokers, MubinFlow - Marketing.\nComing soon: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.\nButtons: Start on MubinFlow - Marketing opens our client app; only Marketing is self-serve. Every other product leads to Contact with the product preselected, and Book a demo sits on MubinFlow - Insurance Brokers.\nForm: email only.\nLaunch: no fixed date; the client team points mubinflow.ae after approving the final preview.\nAmendments:\n1. The site covers all eight products.\n2. The tone is big, ambitious and international, never a small-business tool.\n3. The audience is every size of business: small, mid-sized and large.\n4. Products are named MubinFlow - <Name> and share one logo; all but Marketing lead to Contact.\n5. Marketing stays live, and Start opens our client app.",
+        "ar": "العقد الموقّع: MubinFlow، ترقية mubinflow.ae.\nالصانع: MubinFlow من صنع QuotesDone Technologies، دبي، الإمارات العربية المتحدة.\nالرخصة: DET Dubai Trader Licence No. 1633275. بلا TRN.\nالصفحات: الرئيسية، Insurance Brokers، من نحن، اتصل بنا، الخصوصية، الشروط، بالإنجليزية والعربية الفصحى، مع اتجاه كامل من اليمين إلى اليسار.\nالخصوصية والشروط: منقولتان كما هما.\nالنصوص والصور: نكتبها ونصنعها نحن، جاهزة، بلا نصوص مؤقتة.\nالشعارات: الشعارات الرسمية. الخطوط: من عندنا. لا أبيض صرفاً أبداً.\nالألوان: #10151C، #232B36، #F4F6F8، #434C59، #5B6471، #AEB7C4، #F7C948.\nمتاح الآن: MubinFlow - Insurance Brokers، MubinFlow - Marketing.\nقريباً: MubinFlow - Projects Management، MubinFlow - Legal، MubinFlow - F&B، MubinFlow - Event Management، MubinFlow - Facilities Management، MubinFlow - Factories.\nالأزرار: زر ابدأ في MubinFlow - Marketing يفتح تطبيق العميل، وMarketing وحده بخدمة ذاتية. كل منتج آخر يقود إلى صفحة اتصل بنا مع تحديد المنتج مسبقاً، وزر احجز عرضاً في MubinFlow - Insurance Brokers.\nالنموذج: بريد إلكتروني فقط.\nالإطلاق: بلا تاريخ ثابت؛ فريق العميل يوجّه mubinflow.ae بعد اعتماد المعاينة النهائية.\nالتعديلات:\n1. يغطي الموقع المنتجات الثمانية كلها.\n2. النبرة كبيرة وطموحة ودولية، وليست صوت أداة للأعمال الصغيرة.\n3. الجمهور أعمال بكل الأحجام: صغيرة ومتوسطة وكبيرة.\n4. تُسمّى المنتجات MubinFlow - <Name> بشعار واحد، وكلها غير Marketing تقود إلى اتصل بنا.\n5. يبقى Marketing متاحاً، وزر ابدأ يفتح تطبيق العميل."
+      },
+      "confirm": "the client confirms the page in en"
+    }
+  ],
+  "materials": [
+    {
+      "id": "ib-brochure",
+      "repo": "https://github.com/ahmadmhdnabilalzain-bot/MubinFlow",
+      "path": "docs/broker/brochure/brochure2.html",
+      "scope": "insurance-brokers",
+      "ledger": "4tf",
+      "commit": "58e0daba1c738371748c76dde2a15c126eb2f336",
+      "sha256": "76fb519c4816dde1a628f287a99d06ac5e670c3aa79a3bcda06fcf2e32ca88b1"
+    },
+    {
+      "id": "ib-vocabulary",
+      "repo": "https://github.com/ahmadmhdnabilalzain-bot/MubinFlow",
+      "path": "docs/broker/VOCABULARY.md",
+      "scope": "insurance-brokers",
+      "ledger": "4tf",
+      "commit": "58e0daba1c738371748c76dde2a15c126eb2f336",
+      "sha256": "d6d01c9887eb8c46036413842882e243eedebbdf4436ca1c22c597183637a902"
+    }
+  ],
+  "approvals": [
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-20T10:58:25.490+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-20T11:14:05.341+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-20T11:23:13.081+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-concept",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-21T18:09:11.239+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-21T23:59:44.760+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-concept",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-22T02:53:28.385+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-brief",
+      "seat": "operations-manager",
+      "decidedBy": "operations-manager",
+      "via": "make",
+      "at": "2026-12-22T03:59:26.313+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "measurement-plan",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-22T04:36:19.735+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-brief",
+      "seat": "operations-manager",
+      "decidedBy": "operations-manager",
+      "via": "make",
+      "at": "2026-12-22T05:06:36.156+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "arabic-brand-sheet",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-22T05:36:09.620+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-brief",
+      "seat": "operations-manager",
+      "decidedBy": "operations-manager",
+      "via": "make",
+      "at": "2026-12-22T06:24:09.833+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-copy",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-22T13:00:53.645+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-24T14:11:00.419+04:00",
+      "docMark": "sha256:0a33bb7fa5ccf6a1ab1fa9d64c475922d54c31db87ea78af82a05743148aa664"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-concept",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-24T16:26:11.362+04:00",
+      "docMark": "sha256:d3bd0a23d5d39603d1df0fdec292427dea396c0a730bd3dc810de80573c9c860"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-concept",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-24T18:34:48.093+04:00",
+      "docMark": "sha256:02d313ae8c6d9e047a75a222037cc00c514674aa20a1b7af800d857e9057a7c5"
+    }
+  ],
+  "standIn": {
+    "file": "tools/fixtures/website-order/live/docs/client-brief.json",
+    "by": "lead"
+  },
+  "judgeBy": "owner",
+  "barTest": {
+    "oursWins": null,
+    "rounds": 1,
+    "retried": false,
+    "path": "create-edit",
+    "reasons": [],
+    "narrow": [
+      4
+    ]
+  },
+  "productFeatures": {
+    "file": "tools/fixtures/website-order/live/docs/product-features.json"
+  },
+  "sectorPatterns": {
+    "names": [
+      "suite-first",
+      "industry-led",
+      "product-catalogue",
+      "proof-wall",
+      "authority-badge",
+      "ai-front-door"
+    ],
+    "ledger": "4xt"
+  },
+  "freshEyes": {
+    "sector": [
+      "software",
+      "technology",
+      "tech",
+      "saas",
+      "it company",
+      "platform"
+    ],
+    "offer": [
+      "system",
+      "platform",
+      "software",
+      "products",
+      "apps",
+      "applications",
+      "suite"
+    ]
+  },
+  "screenAssets": [
+    {
+      "id": "marketing-content-calendar",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-content-calendar.png"
+    },
+    {
+      "id": "marketing-concepts",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts.png"
+    },
+    {
+      "id": "marketing-dashboard",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard.png"
+    },
+    {
+      "id": "marketing-dashboard-ar",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-ar.png"
+    },
+    {
+      "id": "marketing-order-timeline",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline.png"
+    },
+    {
+      "id": "marketing-order-timeline-ar",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-ar.png"
+    },
+    {
+      "id": "marketing-approvals",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-approvals.png"
+    },
+    {
+      "id": "marketing-results",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results.png"
+    },
+    {
+      "id": "broker-home",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp"
+    },
+    {
+      "id": "broker-quotes",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes.webp"
+    },
+    {
+      "id": "broker-renewals",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp"
+    },
+    {
+      "id": "client-claims",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp"
+    },
+    {
+      "id": "company-fleet",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp"
+    },
+    {
+      "id": "company-medical",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp"
+    },
+    {
+      "id": "broker-home-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-home-phone.webp"
+    },
+    {
+      "id": "broker-quotes-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes-phone.webp"
+    },
+    {
+      "id": "broker-renewals-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals-phone.webp"
+    },
+    {
+      "id": "client-claims-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/client-claims-phone.webp"
+    },
+    {
+      "id": "company-fleet-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet-phone.webp"
+    },
+    {
+      "id": "company-medical-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/company-medical-phone.webp"
+    },
+    {
+      "id": "marketing-results-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results-phone.png"
+    },
+    {
+      "id": "marketing-concepts-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts-phone.png"
+    },
+    {
+      "id": "marketing-content-calendar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-content-calendar-phone.png"
+    },
+    {
+      "id": "marketing-dashboard-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-phone.png"
+    },
+    {
+      "id": "marketing-dashboard-ar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-ar-phone.png"
+    },
+    {
+      "id": "marketing-concepts-ar",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts-ar.png"
+    },
+    {
+      "id": "marketing-results-ar",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results-ar.png"
+    },
+    {
+      "id": "marketing-order-timeline-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-phone.png"
+    },
+    {
+      "id": "marketing-order-timeline-ar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-ar-phone.png"
+    },
+    {
+      "id": "marketing-concepts-ar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts-ar-phone.png"
+    },
+    {
+      "id": "marketing-results-ar-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results-ar-phone.png"
+    },
+    {
+      "id": "marketing-approvals-phone",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-approvals-phone.png"
+    },
+    {
+      "id": "projects-project-home",
+      "product": "MubinFlow - Projects",
+      "file": "docs/briefs/site-v3-client/screens/projects/projects-project-home.png",
+      "demo": true
+    },
+    {
+      "id": "projects-drawing-sheet",
+      "product": "MubinFlow - Projects",
+      "file": "docs/briefs/site-v3-client/screens/projects/projects-drawing-sheet.png",
+      "demo": true
+    },
+    {
+      "id": "projects-review",
+      "product": "MubinFlow - Projects",
+      "file": "docs/briefs/site-v3-client/screens/projects/projects-review.png",
+      "demo": true
+    },
+    {
+      "id": "projects-signature",
+      "product": "MubinFlow - Projects",
+      "file": "docs/briefs/site-v3-client/screens/projects/projects-signature.png",
+      "demo": true
+    },
+    {
+      "id": "view-claim-broker",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-broker.webp",
+      "demo": true
+    },
+    {
+      "id": "view-claim-broker-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-broker-phone.webp",
+      "demo": true
+    },
+    {
+      "id": "marketing-month",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-month.webp",
+      "demo": true
+    },
+    {
+      "id": "marketing-ideas",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-ideas.webp",
+      "demo": true
+    }
+  ],
+  "legalTexts": {
+    "privacy": {
+      "en": {
+        "file": "tools/fixtures/website-order/live/docs/legal/privacy.en.txt",
+        "source": "https://mubinflow.ae/privacy/",
+        "date": "2026-12-22",
+        "sha256": "7c02ddc3bf48fc1d0577b4207ad58a14653a0011c1b716479bc409bf03a2b3b2"
+      },
+      "ar": {
+        "file": "tools/fixtures/website-order/live/docs/legal/privacy.ar.txt",
+        "source": "https://mubinflow.ae/ar/privacy/",
+        "date": "2026-12-22",
+        "sha256": "050f4ef100262acdaa0480f3e40eb86396c4f1136d9edb1891ec360e82590765"
+      }
+    },
+    "terms": {
+      "en": {
+        "file": "tools/fixtures/website-order/live/docs/legal/terms.en.txt",
+        "source": "https://mubinflow.ae/terms/",
+        "date": "2026-12-22",
+        "sha256": "64972fd39b0d3f2047e301cf5c3170040d8254482a22076c25fed4c881ce6e1d"
+      },
+      "ar": {
+        "file": "tools/fixtures/website-order/live/docs/legal/terms.ar.txt",
+        "source": "https://mubinflow.ae/ar/terms/",
+        "date": "2026-12-22",
+        "sha256": "133fb3a75b89f3ab7ddedd9803b6b18d5076b3adc30faef776deacb7bd41d286"
+      }
+    }
+  },
+  "shortlist": [
+    "card-s-3"
+  ],
+  "picks": [
+    {
+      "pick": "card-s-3",
+      "order": [
+        "card-s-3"
+      ],
+      "turnedDown": [],
+      "comments": "1 approved",
+      "by": {
+        "name": "owner",
+        "role": "owner"
+      },
+      "at": "2026-12-21T20:45:25.032Z"
+    }
+  ],
+  "shown": [
+    {
+      "client": "mubinflow-ae-site",
+      "order": "mubinflow-ae-site",
+      "step": "website-concept-pictures",
+      "shown": [
+        "card-s-3"
+      ],
+      "picked": "card-s-3",
+      "at": "2026-12-21T20:45:25.032Z"
+    },
+    {
+      "client": "mubinflow-ae-site",
+      "order": "mubinflow-ae-site",
+      "step": "concept-card-pick",
+      "shown": [
+        "card-s-3",
+        "card-s-4",
+        "card-b-3",
+        "card-s-1",
+        "card-s-2"
+      ],
+      "picked": "card-s-3",
+      "at": "2026-12-21T20:45:25.032Z"
+    },
+    {
+      "client": "mubinflow-ae-site",
+      "order": "mubinflow-ae-site",
+      "step": "concept-card-pick",
+      "shown": [
+        "card-s-2",
+        "card-b-1",
+        "card-p-4",
+        "card-b-2",
+        "card-s-3"
+      ],
+      "picked": "card-b-1",
+      "at": "2026-12-24T10:47:11.414Z"
+    }
+  ],
+  "needsMet": [
+    {
+      "for": "website-brief",
+      "need": "marketing-strategy",
+      "sources": [
+        "client-brief",
+        "business read",
+        "picked concept"
+      ],
+      "fields": [
+        "signed: client-brief",
+        "businessRead.file",
+        "picks or ownerPick.ids"
+      ],
+      "at": "2026-12-22T03:56:58.013+04:00"
+    },
+    {
+      "for": "measurement-plan",
+      "need": "access-checklist",
+      "sources": [
+        "signed intake"
+      ],
+      "fields": [
+        "floor.domain.value",
+        "floor.enquiries.value"
+      ],
+      "at": "2026-12-22T04:34:21.955+04:00"
+    },
+    {
+      "for": "measurement-plan",
+      "need": "agency-recommendation",
+      "sources": [
+        "confirmed deliverables"
+      ],
+      "fields": [
+        "deliverables.confirmedAt",
+        "deliverables.list"
+      ],
+      "at": "2026-12-22T04:34:21.955+04:00"
+    }
+  ],
+  "hostSettings": [
+    {
+      "setting": "SITE_FORM_INBOX",
+      "for": "contact-inbox",
+      "given": true,
+      "on": "2026-12-21",
+      "ledger": "4xg"
+    },
+    {
+      "setting": "SITE_APP_URL",
+      "for": "client-app",
+      "given": true,
+      "on": "2026-12-21",
+      "ledger": "4xh"
+    }
+  ],
+  "socialLinks": [
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/quotesdone.technologies"
+    },
+    {
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/company/quotesdone/"
+    },
+    {
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@quotesdone.technologies"
+    },
+    {
+      "platform": "youtube",
+      "url": "https://youtube.com/@quotesdone.technologies"
+    },
+    {
+      "platform": "facebook",
+      "url": "https://www.facebook.com/share/1Bm84ttJGy/"
+    }
+  ],
+  "origin": "https://mubinflow.ae",
+  "screensDir": "docs/briefs/site-v3-client/screens/insurance-brokers",
+  "brandDir": "docs/briefs/site-v3-client/brand",
+  "arabicHeadlines": {
+    "concept": "card-s-3",
+    "hash": "e8eaa59495a824e3e9787a2b7b4d7b22245b9151593946c5f40a24f34df56c0b",
+    "approved": true,
+    "models": [
+      "claude-sonnet-5-6",
+      "claude-opus-5-6"
+    ],
+    "at": "2026-12-22T09:04:50.705Z"
+  },
+  "ownerThrough": [
+    {
+      "step": "website-visuals",
+      "at": "2026-12-22T09:15:31.219Z",
+      "note": "made, no model judge (4xe); the owner reviews the build"
+    },
+    {
+      "step": "website-design",
+      "at": "2026-12-22T09:24:23.020Z",
+      "note": "made, no model judge (4xe); the owner reviews the build"
+    }
+  ],
+  "wording": [
+    {
+      "from": {
+        "en": "See complete business systems built for the work you do.",
+        "ar": "شاهدوا أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه."
+      },
+      "to": {
+        "en": "Complete business systems built for the work you do.",
+        "ar": "أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه."
+      },
+      "by": "owner",
+      "said": "Remove the word \"see\"",
+      "on": "2026-12-22",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "(being found on Google and named in smart assistants' answers)",
+        "ar": "(الظهور في Google وورود اسمكم في إجابات المساعدات الذكية)"
+      },
+      "to": {
+        "en": "(written for Google search and for smart assistants)",
+        "ar": "(محتوى مكتوب لبحث Google وللمساعدات الذكية)"
+      },
+      "by": "quality-reviewer",
+      "said": "It reads as a promised result",
+      "on": "2026-12-22",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "(written for Google search and for smart assistants)",
+        "ar": "(أي للظهور في Google ولورود ذكركم في إجابات المساعدات الذكية)"
+      },
+      "to": {
+        "en": "(written for Google search and for smart assistants)",
+        "ar": "(أي محتوى مكتوب لبحث Google وللمساعدات الذكية)"
+      },
+      "by": "quality-reviewer",
+      "said": "It reads as a promised result",
+      "on": "2026-12-22",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "your lines of business",
+        "ar": "خطوط أعمالكم"
+      },
+      "to": {
+        "en": "your lines of business",
+        "ar": "فروع التأمين لديكم"
+      },
+      "by": "quality-reviewer",
+      "said": "Reads as translated",
+      "on": "2026-12-22",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "producer commission",
+        "ar": "وتُدفع عمولة موظفي المبيعات المنتجين ضمن الرواتب"
+      },
+      "to": {
+        "en": "producer commission",
+        "ar": "وتُصرف عمولات موظفي المبيعات مع الرواتب"
+      },
+      "by": "quality-reviewer",
+      "said": "Reads as translated",
+      "on": "2026-12-22",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "We build complete systems, sector by sector",
+        "ar": "قطاعًا تلو قطاع"
+      },
+      "to": {
+        "en": "We build complete systems, sector by sector",
+        "ar": "قطاعًا بعد قطاع"
+      },
+      "by": "quality-reviewer",
+      "said": "One phrase for one thing on every page",
+      "on": "2026-12-22",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "into one system that connects with smart tools",
+        "ar": "في نظام واحد يتصل بالأدوات الذكية"
+      },
+      "to": {
+        "en": "into one smart system, with less paperwork and less manual work",
+        "ar": "في نظام ذكي واحد، مع تقليل المعاملات الورقية والعمل اليدوي"
+      },
+      "by": "owner",
+      "said": "reduce the documentation and keep things automated and the manual work",
+      "on": "2026-12-22",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "Its screens bring planned content and creative ideas into one place.",
+        "ar": "وتجمع شاشاته المحتوى المخطط له والأفكار الإبداعية في مكان واحد."
+      },
+      "to": {
+        "en": "One marketing manager can run it, with no need for a full team.",
+        "ar": "ويكفي مدير تسويق واحد لإدارته، دون الحاجة إلى فريق كامل."
+      },
+      "by": "owner",
+      "said": "They can have one marketing manager in the company who will use our app, and that's it.",
+      "on": "2026-12-22",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "## Content calendar and creative concepts\n\nThe MubinFlow - Marketing screens include a content calendar and a concepts view. The calendar sets out planned content, and the concepts view holds creative ideas for your company. Both sit in the same system, so planning and creative work stay together rather than in separate tools.",
+        "ar": "## تقويم المحتوى والتصورات الإبداعية\n\nتشمل شاشات MubinFlow - Marketing تقويمًا للمحتوى وقسمًا للتصورات الإبداعية. يعرض التقويم المحتوى المخطط له، ويضم قسم التصورات الأفكار الإبداعية الخاصة بشركتكم. وكلاهما موجود ضمن النظام نفسه، ولذلك يبقى التخطيط والعمل الإبداعي معًا في مكان واحد بدلًا من توزّعهما على أدوات منفصلة."
+      },
+      "to": {
+        "en": "## One marketing manager, the work of a full team\n\nWith MubinFlow - Marketing, one marketing manager using our app does the work that otherwise needs a full marketing team. Your business gets social posts, ads, logos, websites and content for search engines and smart assistants. Plans and ideas sit in one place. You approve every piece before use and see what was done and its cost.",
+        "ar": "## مدير تسويق واحد يقوم بعمل فريق كامل\n\nمع MubinFlow - Marketing، ينجز مدير تسويق واحد بالاستعانة بتطبيقنا العمل الذي يتطلب في العادة فريق تسويق كاملًا. تحصل منشأتكم على منشورات التواصل الاجتماعي والإعلانات والشعارات والمواقع الإلكترونية ومحتوى لمحركات البحث والمساعدات الذكية. تجتمع الخطط والأفكار في مكان واحد، وتعتمدون كل عمل قبل استخدامه، وتطّلعون على ما أُنجز وتكلفته."
+      },
+      "by": "MubinFlow owner",
+      "said": "A passage that describes screens is mended to say what the buyer gets (23 December 2026)",
+      "on": "2026-12-23",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "## Vision\n\nWe aim to be the strongest and most advanced software solution provider in the region. That aim shapes how we build: one sector at a time, each system complete for the people who run the business and the teams who work in it.",
+        "ar": "## الرؤية\n\nنطمح إلى أن نكون المزوّد الأقوى والأكثر تقدمًا للحلول البرمجية في المنطقة. وهذا الطموح هو ما يرسم الطريقة التي نبني بها أنظمتنا: قطاعًا واحدًا في كل مرة، على أن يكون كل نظام متكاملًا لمن يتولّون إدارة المنشأة، وللفرق التي تعمل فيها."
+      },
+      "to": {
+        "en": "## Vision\n\nWe aim to be the strongest and most advanced software solution provider in the region. That aim shapes how we build: one sector at a time, each system complete for the people who run the business and the teams who work in it.\n\n## Our founder\n\nAhmad Alzain founded QuotesDone Technologies, the Dubai company that MubinFlow belongs to, and he leads its products. He holds a B.Eng in Electronics and Communication and spent close to a decade in systems engineering, technical sales and procurement in the UAE and the wider region.",
+        "ar": "## الرؤية\n\nنطمح إلى أن نكون المزوّد الأقوى والأكثر تقدمًا للحلول البرمجية في المنطقة. وهذا الطموح هو ما يرسم الطريقة التي نبني بها أنظمتنا: قطاعًا واحدًا في كل مرة، على أن يكون كل نظام متكاملًا لمن يتولّون إدارة المنشأة، وللفرق التي تعمل فيها.\n\n## مؤسس الشركة\n\nأحمد الزين هو مؤسس QuotesDone Technologies، وهي الشركة التي يتبع لها MubinFlow ومقرها دبي، ويتولى قيادة منتجاتها. وهو حاصل على بكالوريوس الهندسة في الإلكترونيات والاتصالات، وأمضى قرابة عشر سنوات في هندسة الأنظمة والمبيعات التقنية والمشتريات في دولة الإمارات والمنطقة الأوسع."
+      },
+      "by": "MubinFlow owner",
+      "said": "A short founder passage on the About page, from the facts on the company page (23 December 2026)",
+      "on": "2026-12-23",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "from": {
+        "en": "## Our founder\n\nAhmad Alzain founded QuotesDone Technologies, the Dubai company that MubinFlow belongs to, and he leads its products. He holds a B.Eng in Electronics and Communication and spent close to a decade in systems engineering, technical sales and procurement in the UAE and the wider region.",
+        "ar": "## مؤسس الشركة\n\nأحمد الزين هو مؤسس QuotesDone Technologies، وهي الشركة التي يتبع لها MubinFlow ومقرها دبي، ويتولى قيادة منتجاتها. وهو حاصل على بكالوريوس الهندسة في الإلكترونيات والاتصالات، وأمضى قرابة عشر سنوات في هندسة الأنظمة والمبيعات التقنية والمشتريات في دولة الإمارات والمنطقة الأوسع."
+      },
+      "to": {
+        "en": "## Our founder\n\nAhmad Alzain founded QuotesDone Technologies, the Dubai company behind our products, and he leads them. He holds a B.Eng in Electronics and Communication and spent close to a decade in systems engineering, technical sales and procurement in the UAE and the wider region.",
+        "ar": "## مؤسس الشركة\n\nأحمد الزين هو مؤسس QuotesDone Technologies، الشركة المالكة لمنتجاتنا ومقرها دبي، ويتولى قيادة هذه المنتجات. وهو حاصل على بكالوريوس الهندسة في الإلكترونيات والاتصالات، وأمضى قرابة عشر سنوات في هندسة الأنظمة والمبيعات التقنية والمشتريات في دولة الإمارات والمنطقة الأوسع."
+      },
+      "by": "MubinFlow owner",
+      "said": "A short founder passage on the About page, from the facts on the company page (23 December 2026)",
+      "on": "2026-12-23",
+      "models": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ]
+    }
+  ],
+  "pastPicks": [
+    {
+      "ids": [
+        "card-s-3"
+      ],
+      "by": "owner",
+      "words": "1 approved",
+      "at": "2026-12-21T20:45:25.032Z",
+      "card": {
+        "id": "card-s-3",
+        "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb",
+        "pictureFile": "tools/fixtures/website-order/live/docs/card-preview/card-s-3/preview.png",
+        "cards": "tools/fixtures/website-order/live/docs/concept-cards.json",
+        "readerOutcome": "held",
+        "fixes": {
+          "menu": [
+            "Home",
+            "Products",
+            "Marketing",
+            "About",
+            "Contact"
+          ],
+          "banned": [
+            "Pricing",
+            "Sign in",
+            "Contact sales"
+          ],
+          "noFigures": [
+            "MubinFlow - Marketing"
+          ]
+        }
+      },
+      "shown": [
+        {
+          "id": "card-s-3",
+          "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb"
+        },
+        {
+          "id": "card-s-4",
+          "picture": "sha256:67c4f23e0d3517293a96e590b59c16dc61bade3ee3fce628471e4e0f032bab33"
+        },
+        {
+          "id": "card-b-3",
+          "picture": "sha256:4e037b42b2254d99ddd5934f199f5f6b79511a4616dbd10885d7e6365799aa09"
+        },
+        {
+          "id": "card-s-1",
+          "picture": "sha256:fa31f293653beadd398b751456a74f54aa0144083a17e28724f0253990f3f8cc"
+        },
+        {
+          "id": "card-s-2",
+          "picture": "sha256:85d5819d2ef49bf96216290d9ecf90871e00fe90142feaf5a0568ef362956fff"
+        }
+      ],
+      "replacedBy": {
+        "said": "since its settled then the agent should start building the concepts",
+        "date": "2026-12-24"
+      }
+    }
+  ],
+  "ownerPick": {
+    "ids": [
+      "card-b-1"
+    ],
+    "by": "owner",
+    "words": "yea concept 1 is good and we can proceed. and as a note that you need to check since this is also testing the system, confirm that the agents didnt break any role while designing these.",
+    "at": "2026-12-24T10:47:11.414Z",
+    "card": {
+      "id": "card-b-1",
+      "picture": "sha256:ad343ef72400ac82bb9450d2d61c7f57b55e652837abe56bb78af30ea55b9719",
+      "pictureFile": "tools/fixtures/website-order/live/docs/card-preview/card-b-1/preview.png",
+      "cards": "tools/fixtures/website-order/live/docs/concept-cards.json",
+      "readerOutcome": "held",
+      "fixes": {}
+    },
+    "shown": [
+      {
+        "id": "card-s-2",
+        "picture": "sha256:8fa6a29ad9bc93f42e25473a390ce429e1245e92cf920cc53e1ee2e562cd93e0"
+      },
+      {
+        "id": "card-b-1",
+        "picture": "sha256:ad343ef72400ac82bb9450d2d61c7f57b55e652837abe56bb78af30ea55b9719"
+      },
+      {
+        "id": "card-p-4",
+        "picture": "sha256:4da1f2961ae54098d70baca0cca5ff2654ba2a971e970dbd4f5771f6b4ae4947"
+      },
+      {
+        "id": "card-b-2",
+        "picture": "sha256:a00771e9f2ea77c4b73c5784d278a8bfa23d9db121df6adb7b242e346756eb35"
+      },
+      {
+        "id": "card-s-3",
+        "picture": "sha256:5bd3730c13988eb7758517bbb068f1cce8df552d057fc0e247d7f9e3a1d37695"
+      }
+    ]
+  },
+  "unbuilt": {
+    "MubinFlow - Projects": [
+      "quality",
+      "safety",
+      "permit",
+      "authority approval",
+      "authority inspection",
+      "authority permission",
+      "material",
+      "delivery",
+      "deliveries",
+      "budget",
+      "cost",
+      "money",
+      "claim",
+      "variation",
+      "tender",
+      "client decision",
+      "handover",
+      "chat",
+      "specified",
+      "specification",
+      "method statement"
+    ]
+  },
+  "productFacts": {
+    "MubinFlow - Marketing": {
+      "say": [
+        {
+          "fact": "You talk to an account manager agent, in the app, in English or Arabic.",
+          "file": "apps/web/src/server/job-change.ts:1; apps/web/src/messages/en.json:10"
+        },
+        {
+          "fact": "Social posts: you receive the month's posts and films in the app, approve each with one touch or say no with a comment; it then goes back to the maker and a new version comes, and one round of changes per social post is included.",
+          "file": "apps/web/src/messages/en.json (me.waiting.lead, me.piece.withMaker); packages/engine/src/marketing/revisions.ts:13"
+        },
+        {
+          "fact": "Approved posts are published to the accounts you connect, and nothing is posted that you have not approved; each version you were shown and each approval stays on your record.",
+          "file": "apps/web/src/messages/en.json (me.connect.posts, me.waiting.version); packages/piece-post/src/post.ts:14"
+        },
+        {
+          "fact": "Ads: you receive an ads plan for each platform and the ads; nothing is spent until you approve it; you approve each ad or ask for a change and a new version shows; a monthly page shows what each platform reports as spent and as results.",
+          "file": "apps/web/src/messages/en.json (me.adsPreview, me.adsFigures)"
+        },
+        {
+          "fact": "Website: it is built and tested on phones and computers, shown to you on a private link where you ask for changes, then set up in your own Cloudflare account; it comes in English and Arabic.",
+          "file": "apps/web/src/messages/en.json (me.jobProgress, me.launch.access, support.faq.languages)"
+        },
+        {
+          "fact": "Logo and identity: you receive logo ideas to pick from, can ask for one more set and for changes, then download the files: logo, business cards, email signature and stamp.",
+          "file": "org/client-arabic/held.json (app-logo)"
+        },
+        {
+          "fact": "Search (SEO and GEO): your pages are checked and you receive the findings with a fix for each, keyword themes and content briefs.",
+          "file": "org/client-arabic/held.json (search)"
+        },
+        {
+          "fact": "It works without a full team of your own, and one marketing manager can run it.",
+          "file": "signed brief v11"
+        }
+      ],
+      "never": [
+        "cost",
+        "costs",
+        "price",
+        "prices",
+        "AED",
+        "is enough",
+        "replace",
+        "replaces",
+        "live",
+        "free"
+      ]
+    },
+    "MubinFlow - Insurance Brokers": {
+      "say": [
+        {
+          "fact": "Online sale is for individuals and families: they can buy online; a company starts a quote from a vehicle list, staff census or site schedule.",
+          "file": "docs/briefs/site-v3-client/insurance-brokers.md"
+        },
+        {
+          "fact": "It keeps a full audit trail, client consent on every channel, and hides money amounts with one click.",
+          "file": "docs/briefs/site-v3-client/insurance-brokers.md (A back office that ties out)"
+        },
+        {
+          "fact": "Book a demo on the site form: it runs on your own lines of business, and the form opens with MubinFlow - Insurance Brokers already chosen.",
+          "file": "claude/w-walk-in tools/lib/site-cta.mjs, site-build/pages/client/contact.js"
+        },
+        {
+          "fact": "The system works in English and Arabic.",
+          "file": "amendment 17, the owner's words (LEDGER 5cj)"
+        }
+      ],
+      "never": [
+        "walkthrough",
+        "live"
+      ]
+    },
+    "MubinFlow - Projects": {
+      "say": [
+        {
+          "fact": "Each client has its own copy, hosted in the UAE with a provider agreed with them and never shared with another client.",
+          "file": "docs/briefs/site-v3-client/projects.md:130-131"
+        },
+        {
+          "fact": "Book a walkthrough: the site form opens with MubinFlow - Projects already chosen.",
+          "file": "docs/briefs/site-v3-client/projects.md:148-151"
+        },
+        {
+          "fact": "The main contractor submits drawings and new revisions, for itself and its subcontractors; the consultant reviews one queue with due dates, then decides, signs and stamps; the developer sees progress and what is holding it up.",
+          "file": "docs/briefs/site-v3-client/projects.md:28 and views"
+        }
+      ],
+      "never": [
+        "live"
+      ]
+    }
+  },
+  "conceptNotes": [
+    {
+      "by": "lead",
+      "ledger": [
+        "5bs",
+        "5bt"
+      ],
+      "screenIds": [
+        "broker-home",
+        "broker-quotes",
+        "marketing-month",
+        "marketing-ideas",
+        "projects-project-home",
+        "projects-review"
+      ],
+      "text": "Screens: those chosen on record, from which a stranger says what each product does; a panel may show two views in turn, each whole or nearly whole. Motion: say what the visitor can do and what moves at rest, on hover, on press, on scroll, on a phone, with reduced motion and by keyboard. Pressing a panel walks in through its screen to that product's page, with a way back; the card's scroll that turns the leaves stays as the second way in. Depth: live 3D with the light baked in advance, and a lighter version for weak phones."
+    }
+  ],
+  "textEdits": [
+    {
+      "applied": "2026-12-24",
+      "page": "Projects",
+      "from": "Samples and method statements wait",
+      "to": "Samples wait",
+      "why": "not producible today: the document kinds are material submittal and shop drawing only (project.management packages/contracts/src/document-control/submittals.ts, and its API test); the owner's document names method statements as planned, not done. Lead's order, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Projects",
+      "from": "drawings, samples and method statements in one queue",
+      "to": "drawings and samples in one queue",
+      "why": "not producible today: the document kinds are material submittal and shop drawing only (project.management packages/contracts/src/document-control/submittals.ts, and its API test); the owner's document names method statements as planned, not done. Lead's order, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": "Set that against this. Client records, renewal reminders, quotations from several insurers, premiums, commissions and claims, in one system for UAE insurance brokers.",
+      "to": "MubinFlow - Insurance Brokers keeps client records, renewal reminders, quotations from several insurers, premiums, commissions and claims in one system for UAE insurance brokers.",
+      "why": "lead's order after reading the rewrite, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": " With us, you approve every piece of work and see what was done and its cost.",
+      "to": "",
+      "why": "lead's order after reading the rewrite, 2026-12-24: that line belongs to our own services, not to a brokerage demo"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Projects",
+      "from": "leaving them to sit apart",
+      "to": "leaving them in separate places",
+      "why": "lead's order after reading the rewrite, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": "Our team answers every request, and the walkthrough",
+      "to": "The walkthrough",
+      "why": "no file shows that every request is answered; the words came from a review note handed to the writer, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Marketing",
+      "from": "A rejected post goes back to its maker and a new version comes to you.",
+      "to": "A rejected post goes back to its maker and a new version comes to you; one round of changes per social post is included.",
+      "why": "lead's order, 2026-12-24: the same promise with no price word; the writer left the limit out"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": "Client records, renewal reminders, quotations from several insurers, premiums, commissions and claims, in one system for UAE insurance brokers.",
+      "to": "MubinFlow - Insurance Brokers keeps client records, renewals, quotations from several insurers, premiums, commissions and claims in one system for UAE insurance brokers.",
+      "why": "lead's order, 2026-12-24: the sentence had no verb"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": "premiums, receipts, overdue follow-up and commission statements reconciled line by line.",
+      "to": "insurer commission statements are reconciled line by line, alongside premium records, receipts and overdue follow-up.",
+      "why": "lead's order, 2026-12-24: only commission statements are reconciled line by line"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": "The demo runs on your own lines of business,",
+      "to": "The system works in English and Arabic. The demo runs on your own lines of business,",
+      "why": "lead's order, 2026-12-24: the owner's answer on languages (LEDGER 5cj)"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Marketing",
+      "from": "set up in your own Cloudflare account.",
+      "to": "set up in your own account with Cloudflare, the service that puts it online.",
+      "why": "lead's order, 2026-12-24: Cloudflare was not explained"
+    }
+  ],
+  "reviewDecided": [
+    "A social post: \"one round of changes per social post is included\"; no page says \"free\".",
+    "Insurance Brokers calls the meeting a \"demo\"; Projects calls it a \"walkthrough\".",
+    "Online purchase is for individuals and families only; companies start a quote.",
+    "No page says that a team answers every request: no file shows it.",
+    "Every product works in English and Arabic; English leads and no page makes Arabic a headline claim."
+  ]
+}

@@ -2,6 +2,7 @@
 // holds and no other (LEDGER 4tc, 4lc): accounts, the client's own icon,
 // the contact page and the Emirates; a founder or founding date only
 // when filed for the company that owns the brand.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -30,7 +31,7 @@ test('what the order does not hold is left out', () => {
 });
 
 const order = JSON.parse(fs.readFileSync(
-  'jobs/mubinflow-ae-site/order.json', 'utf8'));
+  `${LIVE}/order.json`, 'utf8'));
 
 const graph = (org) => JSON.parse(/ld\+json">(.*?)<\/script>/s.exec(
   headTags({ origin: ctx.origin, brand: 'Acme', org, pages: [] },

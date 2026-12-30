@@ -1,13 +1,14 @@
 // Screens filed on an order need their folder's record and its screen
 // list with the fictional-data label: without both the website brief
 // gets no proof row and the site is refused.
+import { LIVE } from './lib/website-order.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
 import { proofOf, screensItem } from './lib/site-proof.mjs';
 
 const order = JSON.parse(fs.readFileSync(
-  'jobs/mubinflow-ae-site/order.json', 'utf8'));
+  `${LIVE}/order.json`, 'utf8'));
 
 test('every product with screens on file has its proof row', () => {
   const names = [...new Set(order.screenAssets.map((a) => a.product))];

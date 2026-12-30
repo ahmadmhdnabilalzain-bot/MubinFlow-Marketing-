@@ -1,4 +1,4 @@
-// Guards the Insurance Brokers product screens (lab/client-zero):
+// Guards the Insurance Brokers demo screens, kept with the app's screens:
 // every picture exists at the right width, carries the Example mark,
 // fits its viewport, and shows only example contact details.
 import test from 'node:test';
@@ -6,8 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const DIR = 'lab/client-zero/tree/clients/C-0001/jobs/' +
-  'C-0001-J001-website/media/product-screens-broker';
+const DIR = 'docs/briefs/site-v3-client/screens/insurance-brokers/demo';
 const inv = JSON.parse(fs.readFileSync(path.join(DIR, 'inventory.json')));
 const WIDTH = { desktop: 1440, phone: 390 };
 

@@ -1,5 +1,6 @@
 // Review of W-MODELS-56 (4yr): records of past runs on 5.5 still hold,
 // and a call's expected cost uses the 5.6 prices.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,7 +12,7 @@ import { estimateSeatUsd, estimateSeatTokens, EXPECTED_OUT_TOKENS }
   from './lib/seat-cost.mjs';
 
 const read = (f) => fs.readFileSync(f, 'utf8');
-const FILED = 'jobs/mubinflow-ae-site/docs/website-concept-bench.json';
+const FILED = `${LIVE}/docs/website-concept-bench.json`;
 const judged = (model) => () => JSON.stringify(
   { ...JSON.parse(read(FILED)), model });
 const notBy = (l) => /not (judged|made) by/.test(l);

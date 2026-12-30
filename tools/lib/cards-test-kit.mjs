@@ -1,6 +1,7 @@
 // Shared set-up of the card path's tests: the stored own-site order and
 // a made-up order of another business (the path is never special to one
 // order), both read from files, never invented inline.
+import { LIVE } from './website-order.mjs';
 import './sector-bar-testkit.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -28,7 +29,7 @@ export function tempDir(prefix) {
 export function ownOrder() {
   process.chdir(ROOT);
   return JSON.parse(fs.readFileSync(path.join(ROOT,
-    'jobs/mubinflow-ae-site/order.json'), 'utf8'));
+    `${LIVE}/order.json`), 'utf8'));
 }
 
 /** A made-up order of three live products and its own colours, patterns

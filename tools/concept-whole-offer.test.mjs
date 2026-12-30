@@ -1,5 +1,6 @@
 // LEDGER 4xr: a home or company page concept presents the whole offer.
 // A statement is the angle of a concept, never its scope.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { wholeOfferFaults } from './lib/concept-whole-offer.mjs';
@@ -68,7 +69,7 @@ async () => {
   const { wholeOfferGate } = await import('./lib/concept-gates.mjs');
   const { default: fs } = await import('node:fs');
   const order = JSON.parse(fs.readFileSync(new URL(
-    '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));
+    `../${LIVE}/order.json`, import.meta.url), 'utf8'));
   // made concepts, not the order's filed one: that changes as it is signed
   const made = (id) => ({ id, status: 'approved',
     headline: 'Marketing you approve.', centralIdea: 'The work waits.',

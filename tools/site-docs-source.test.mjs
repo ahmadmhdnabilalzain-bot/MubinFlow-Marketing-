@@ -1,5 +1,6 @@
 // The one source rule and the free guard of the website documents: a
 // made-up business in the test kit, then the real order's returned v1.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -57,7 +58,7 @@ test('nothing is cut: every sentence is kept, however long (4za)', () => {
   assert.equal(whole([long]), long);
 });
 
-const ORDER = 'jobs/fixtures-own-site';
+const ORDER = FROZEN;
 const docsIn = (v) => (!v || typeof v !== 'object' ? []
   : v.envelope?.artifact ? [v] : Object.values(v).flatMap(docsIn));
 const stored = () => fs.readFileSync(`${ORDER}/order.json.store/store/`

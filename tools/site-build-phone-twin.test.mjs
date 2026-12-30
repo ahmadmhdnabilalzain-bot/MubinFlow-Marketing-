@@ -1,5 +1,6 @@
 // A phone reads the product's own phone screens: the twin filed beside
 // each desktop picture, and the further captures a product page shows.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -36,7 +37,7 @@ test('each filed screen has its phone twin, listed and labelled', () => {
 });
 
 test('the order lists them as the screen list does', () => {
-  const order = read('jobs/mubinflow-ae-site/order.json');
+  const order = read(`${LIVE}/order.json`);
   const filed = order.screenAssets.filter((a) => a.product === DESK);
   assert.equal(screenAssetsOf({ screenAssets: filed }).length, 14);
   assert.deepEqual(filed.map((a) => [a.id, a.file]), read(`${DIR}/screens`

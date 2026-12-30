@@ -1,6 +1,7 @@
 // A document waiting for the client is remade, as our own act, when the
 // code that fills it would now say otherwise; a client's words reach
 // the writer after the code rebuild and are answered.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -19,7 +20,7 @@ import { beforeProjects } from './lib/before-projects.mjs';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 // the V2 brief and its plan are of the two-product order
 const order = () => beforeProjects(
-  read('jobs/fixtures-own-site/order.json'));
+  read(`${FROZEN}/order.json`));
 const V2 = read('lab/w-site-docs/test/website-brief-v2.json');
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'remake-'));
 const changed = (body) => codeChanged('website-brief', factsOf(order()),

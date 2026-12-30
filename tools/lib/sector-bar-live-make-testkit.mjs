@@ -6,6 +6,7 @@
 // guides, studies and reference pages are stand-ins of our own.
 //   node --import tsx tools/lib/sector-bar-live-make-testkit.mjs
 // Its output is filed in lab/sector-bar-wire/run.txt.
+import { LIVE } from './website-order.mjs';
 import '../../tools/lib/open-hold-for-tests.mjs';
 import '../../tools/lib/gate-testkit.mjs';
 import '../../tools/lib/sector-bar-testkit.mjs';
@@ -36,7 +37,7 @@ const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const JOB = 'INT-rehearsal';
 const top = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-live-'));
 const dir = path.join(top, 'order');
-fs.cpSync(path.join(ROOT, 'jobs/mubinflow-ae-site'), dir,
+fs.cpSync(path.join(ROOT, LIVE), dir,
   { recursive: true });
 const jobs = path.join(top, 'jobs');
 fs.mkdirSync(path.join(jobs, 'internal', JOB), { recursive: true });

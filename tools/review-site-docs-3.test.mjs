@@ -1,4 +1,5 @@
 // The holes the reviews listed in the free guard: each one refused.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,7 +9,7 @@ import { clientWords } from './lib/site-client-words.mjs';
 import { beforeProjects } from './lib/before-projects.mjs';
 import { byLanguage } from './lib/site-page-text.mjs';
 
-const ORDER = 'jobs/fixtures-own-site/order.json';
+const ORDER = `${FROZEN}/order.json`;
 const refused = (artifact, cut) => {
   const order = beforeProjects(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
   const doc = JSON.parse(fs.readFileSync(

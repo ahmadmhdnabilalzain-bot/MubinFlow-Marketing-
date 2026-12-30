@@ -1,5 +1,6 @@
 // The guard on the first screen's words: passes as made, refuses a
 // changed English or a faulty Arabic line.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,7 +9,7 @@ import { contentOf } from './lib/site-client.mjs';
 import { beforeProjects } from './lib/before-projects.mjs';
 import { byLanguage } from './lib/site-page-text.mjs';
 
-const ORDER = 'jobs/fixtures-own-site/order.json';
+const ORDER = `${FROZEN}/order.json`;
 const refused = (cut) => {
   const order = beforeProjects(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
   const doc = JSON.parse(fs.readFileSync(

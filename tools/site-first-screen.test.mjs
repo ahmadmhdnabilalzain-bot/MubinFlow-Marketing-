@@ -1,5 +1,6 @@
 // The first screen's words of website-copy: English word for word from
 // the signed concept, Arabic through the seat and the gate, none missing.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import { englishOfScreen, firstScreen } from './lib/site-first-screen.mjs';
 import { MarketingWebsiteCopyBody } from
   '../packages/contract/src/marketing-art-website-copy.ts';
 
-const ORDER = 'jobs/fixtures-own-site/order.json';
+const ORDER = `${FROZEN}/order.json`;
 const concept = () => conceptOf(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
 const facts = { live: [], notLive: [] };
 const AR = 'نرحب بكم';

@@ -1,6 +1,7 @@
 // What an order holds is in the client's one profile (LEDGER 4zq): filed
 // in the same step as the order is written, and a paid step is refused
 // while the profile lacks any of it.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -99,7 +100,7 @@ test('a paid step is refused while the profile lacks the order', async () => {
 // yesterday: the profile of 23 December, before Projects and the pick
 test('mubinflow.ae: yesterday\'s profile is refused, today\'s passes', () => {
   const repo = path.resolve(import.meta.dirname, '..');
-  const order = read(path.join(repo, 'jobs/mubinflow-ae-site/order.json'));
+  const order = read(path.join(repo, `${LIVE}/order.json`));
   const today = read(path.join(repo, order.profile.file));
   const w = world();
   const yesterday = { ...today, approved: [], products: ['Insurance Brokers',
@@ -129,14 +130,14 @@ test('every MubinFlow order names the one profile', () => {
   for (const f of ['mubinflow-ae-site/order.json',
     'mubinflow-app-look/order.json']) {
     assert.deepEqual(read(path.join(repo, 'jobs', f)).profile, {
-      file: 'jobs/mubinflow-ae-site/client-profile.json',
+      file: `${LIVE}/client-profile.json`,
       client: 'mubinflow' }, f);
   }
 });
 
 test('a copy of one of our orders never writes the filed profile', () => {
   const repo = path.resolve(import.meta.dirname, '..');
-  const order = read(path.join(repo, 'jobs/mubinflow-ae-site/order.json'));
+  const order = read(path.join(repo, `${LIVE}/order.json`));
   const filed = path.join(repo, order.profile.file);
   const before = fs.readFileSync(filed, 'utf8');
   const copy = path.join(tmp(), 'order.json');
