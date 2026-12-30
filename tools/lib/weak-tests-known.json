@@ -493,10 +493,6 @@
  "packages/marketing/tests/marketing/services/w1-piece.test.ts": [
   "every:7a315fa0d8"
  ],
- "packages/marketing/tests/marketing/zip-guide.test.ts": [
-  "loop-only:3290b17c58",
-  "loop-only:53a5b002e8"
- ],
  "packages/media-gen/tests/cost-parts.test.ts": [
   "loop-only:00d0aef5c2"
  ],
