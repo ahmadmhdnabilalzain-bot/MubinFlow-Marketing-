@@ -3,7 +3,7 @@ import fc from "fast-check";
 import {
   MARKETING_ARTIFACTS,
   MARKETING_LIFECYCLE,
-  MARKETING_SCREENS,
+  MARKETING_SCREENS, MARKETING_SHOWN,
   MarketingServiceId,
   MarketingStatus,
 } from "@payroll/contract";
@@ -286,11 +286,11 @@ describe("level 0", () => {
       by: "managing-director" }]);
     expect(non("paused")).toEqual([]);
   });
-  it("the strategy and plan screens list some documents", () => {
+  it("the strategy screen lists documents and some are only shown", () => {
     const s = MARKETING_SCREENS as unknown as Record<string,
       { documents?: unknown[] }>;
     expect((s.strategy?.documents ?? []).length).toBeGreaterThan(0);
-    expect((s.plan?.documents ?? []).length).toBeGreaterThan(0);
+    expect(MARKETING_SHOWN.length).toBeGreaterThan(0);
   });
 });
 
