@@ -1,7 +1,7 @@
 // Interface strings. The scripted replies live in mock/copy.js.
 export const UI = {
   en: {
-    lang: 'en', dir: 'ltr', tag: 'en-GB', speech: 'en-GB', other: 'عربي',
+    lang: 'en', dir: 'ltr', tag: 'en-GB', speech: 'en-GB', other: 'Arabic',
     title: 'Campaign planner',
     badge: 'Sample replies, not a live assistant',
     placeholder: 'Type your answer', send: 'Send', stop: 'Stop',
@@ -21,24 +21,10 @@ export const UI = {
     lede: 'A guided assistant asks, then shows a plan and a time to '
       + 'talk. The replies here are samples.',
   },
-  ar: {
-    lang: 'ar', dir: 'rtl', tag: 'ar-AE', speech: 'ar-AE', other: 'English',
-    title: 'مخطط الحملات', badge: 'ردود تجريبية، وليست مساعداً حياً',
-    placeholder: 'اكتب إجابتك', send: 'إرسال',
-    stop: 'إيقاف', mic: 'تحدّث', micOn: 'إيقاف',
-    listen: 'قراءة بصوت عالٍ', listening: 'جارٍ الاستماع',
-    silence: 'إيقاف القراءة', close: 'إغلاق', open: 'ابدأ',
-    thinking: 'المخطط يكتب الرد', replied: 'رد المخطط',
-    stopped: 'تم الإيقاف.', failed: 'حدث خطأ. حاول مرة أخرى.',
-    noMic: 'الإملاء غير متاح في هذا المتصفح. اكتب بدلاً منه.',
-    noVoice: 'لا يوجد صوت مثبت لهذه اللغة. نص فقط.',
-    micDenied: 'الميكروفون محظور. اسمح به من إعدادات الموقع.',
-    planTitle: 'الخطة الأولية', perWeek: 'منشورات أسبوعياً',
-    month: 'شهرياً', pick: 'اختر موعداً', book: 'احجز هذا الموعد',
-    held: 'تم حجز الموعد', demoNote: 'عرض تجريبي فقط. لم يُحجز شيء.',
-    gulf: 'بتوقيت الخليج', eyebrow: 'استوديو تجريبي، دبي',
-    h1: 'خطّط للربع القادم في ثلاثة أسئلة.',
-    lede: 'مساعد موجَّه يسأل ثم يعرض خطة وموعداً للحديث. '
-      + 'الردود هنا نماذج تجريبية.',
-  },
+};
+// Arabic words come only from the writer and its gate (5bf): the sample
+// here is the English one, set right to left.
+UI.ar = {
+  ...UI.en, lang: 'ar', dir: 'rtl', tag: 'ar-AE', speech: 'ar-AE',
+  other: 'English',
 };

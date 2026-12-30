@@ -27,6 +27,7 @@ import type {
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
+import { toolGuard } from "../../runner/src/quiet";
 import { batchRun, type BatchHttp, type BatchKeep }
   from "./batch-session";
 import { costOf, MODEL_MAX_OUTPUT, priceOf, type ModelPrice,
@@ -165,6 +166,7 @@ export function meteredSession(c: MeteredConfig): ModelSession {
     }
     const usage = zero();
     let cost = 0, turns = 0;
+    const own = { ...r, dispatch: toolGuard(r.dispatch, r.limits) };
     for (;;) {
       const stop = await before(c, r, turns, usage, cost);
       if (stop) return stop;
@@ -179,7 +181,7 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       cost += tally(price, a.json.usage ?? {}, usage);
       r.emit({ kind: "turn", turns, costMicros: cost,
         usage: { ...usage } });
-      const next = await follow(r, a.json, msgs);
+      const next = await follow(own, a.json, msgs);
       if (next === "finished") return fin("finished", turns, usage, cost);
       if (next === "cut") return fin("error", turns, usage, cost,
         "the reply was cut at max_tokens");

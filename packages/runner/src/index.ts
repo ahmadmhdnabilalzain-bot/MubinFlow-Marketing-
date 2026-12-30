@@ -55,3 +55,4 @@ export {
   type SocialBrief, type WrittenPiece,
 } from "./social-agents";
 export { runnerConsentReader } from "./consent-reader";
+export { QUIET_SECONDS, toolGuard } from "./quiet";

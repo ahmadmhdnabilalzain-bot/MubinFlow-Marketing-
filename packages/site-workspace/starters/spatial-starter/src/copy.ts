@@ -19,29 +19,18 @@ export interface Copy {
   cta: string;
 }
 
-export const COPY: Record<Locale, Copy> = {
-  en: {
-    stillAlt: 'Describe the composed still: subject, light, setting.',
-    skip: 'Skip to content',
-    brand: 'Brand',
-    nav: ['Link one', 'Link two'],
-    stops: [
-      { kicker: '01', lines: ['Headline', 'one.'], fit: -1 },
-      { kicker: '02', lines: ['Headline', 'two.'], fit: -1 },
-      { kicker: '03', lines: ['Headline', 'three.'], fit: 1 },
-    ],
-    cta: 'Action label',
-  },
-  ar: {
-    stillAlt: 'صف الصورة الثابتة: الموضوع والضوء والمكان.',
-    skip: 'انتقل إلى المحتوى',
-    brand: 'العلامة',
-    nav: ['رابط أول', 'رابط ثان'],
-    stops: [
-      { kicker: '01', lines: ['العنوان', 'الأول.'], fit: -1 },
-      { kicker: '02', lines: ['العنوان', 'الثاني.'], fit: -1 },
-      { kicker: '03', lines: ['العنوان', 'الثالث.'], fit: 1 },
-    ],
-    cta: 'نص الإجراء',
-  },
+const SAMPLE: Copy = {
+  stillAlt: 'Describe the composed still: subject, light, setting.',
+  skip: 'Skip to content',
+  brand: 'Brand',
+  nav: ['Link one', 'Link two'],
+  stops: [
+    { kicker: '01', lines: ['Headline', 'one.'], fit: -1 },
+    { kicker: '02', lines: ['Headline', 'two.'], fit: -1 },
+    { kicker: '03', lines: ['Headline', 'three.'], fit: 1 },
+  ],
+  cta: 'Action label',
 };
+
+// Arabic words come only from the writer and its gate (5bf).
+export const COPY: Record<Locale, Copy> = { en: SAMPLE, ar: SAMPLE };
