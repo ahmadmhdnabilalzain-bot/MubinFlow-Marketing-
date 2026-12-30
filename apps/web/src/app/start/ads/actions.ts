@@ -5,7 +5,7 @@ import { kit } from "../../../server/host";
 import { loadServer } from "../../../server/load";
 import { signWords } from "../../../server/signed-words";
 import { requireSeat } from "../../../server/seat";
-import { signupWorld } from "../../../server/signup";
+import { clientWorld } from "../../../server/signup";
 import { moneyOf } from "../../../server/data/mine-money";
 
 type Saved = { ok: true } | { ok: false; code: string; why: string };
@@ -66,7 +66,7 @@ export async function saveAdsForm(form: FormData) {
     Promise<unknown>): Promise<Saved> }>(ADS_PAGE);
   const r = await m.adsFormSaved(prod, seat.client, order,
     marketingAdsFormFields(form),
-    async (c, o) => (await signupWorld()).closePage(c, o));
+    async (c, o) => (await clientWorld()).closePage(c, o));
   if (!r.ok) {
     return back({ error: r.code, why: r.why,
       ...(form.get("youtube-film-same") ? { again: "film" } : {}) }, true);
