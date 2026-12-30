@@ -28,7 +28,7 @@ it("moves every kind of row on, and keeps it one row", async () => {
     seat: "quality-reviewer", to: "account-manager", at,
     why: "Talk talk-1 is held: no answer." }]));
   expect(await marketingHeldAlarm(h.ports.store, CLIENT, "run J-1 x",
-    "job J-1", "job J-1 is held", at, "run")).toBe(true);
+    "job J-1", "job J-1 is held", at, "run", "account-manager")).toBe(true);
   expect(await raiseAlarm({ store: h.ports.store,
     now: async () => h.time.iso() } as never, CLIENT, "week-behind",
   "instagram/reach/2026-W51", "reach is behind", "reach")).toBe(true);

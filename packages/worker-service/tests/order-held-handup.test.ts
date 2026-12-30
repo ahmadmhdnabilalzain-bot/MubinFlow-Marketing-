@@ -13,6 +13,7 @@ const run = async (rec: Pick<OrderRecord, "held">, handUp: number,
   day: number) => {
   const at = `2026-12-${day}T08:00:00Z`;
   const row: HeldRow = { order: "WL-15", matter: "talk-1",
+    to: "account-manager",
     why: "The talk is held.", at, ...(handUp ? { handUp } : {}) };
   const r: Extract<JobResult, { code: "held" }> =
     { ok: false, code: "held", message: row.why, held: [row] };

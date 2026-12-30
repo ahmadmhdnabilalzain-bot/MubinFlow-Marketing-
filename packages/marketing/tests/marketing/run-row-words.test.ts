@@ -14,7 +14,7 @@ describe("words only on a run row", () => {
   it("are noted on the open row, and say what is needed", async () => {
     const store = marketingMemoryStore();
     await marketingHeldAlarm(store, C, "run o1 logo/brief x", "your order",
-      "a held step", AT, "run");
+      "a held step", AT, "run", "account-manager");
     const said = await marketingToolAlarm({ run: { client: C,
       agent: "account-manager", task: { period: "2026-12-01-31d" } },
     ports: { store, clock: { now: async () => ({ ok: true,

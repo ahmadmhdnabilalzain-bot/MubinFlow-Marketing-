@@ -17,7 +17,7 @@ describe.each([["a lost send", "paid:abc123"], ["a file gone", "social-paper"],
     const raise = async (n: number) => {
       const subject = `run J-1 ${matter} ${at(n)}`;
       await marketingHeldAlarm(store, CLIENT, subject, "job J-1", "held",
-        at(n), "run");
+        at(n), "run", "account-manager");
       return subject;
     };
     const press = (subject: string) => marketingAnswerAlarm(store, CLIENT,
@@ -48,7 +48,7 @@ describe.each([["a lost send", "paid:abc123"], ["a file gone", "social-paper"],
       const store = marketingMemoryStore();
       const subject = `run J-1 ${matter} ${at(1)}`;
       const raise = (n: number) => marketingHeldAlarm(store, CLIENT,
-        subject, "job J-1", `held ${n}`, at(n), "run");
+        subject, "job J-1", `held ${n}`, at(n), "run", "account-manager");
       const press = (round: number) => marketingAnswerAlarm(store, CLIENT,
         "talk-held", subject, at(5), "account-manager",
         { kind: "action", words: "Buy it again.", goOn: true, round });

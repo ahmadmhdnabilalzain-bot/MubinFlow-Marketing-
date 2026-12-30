@@ -6,6 +6,7 @@ import { rig, stub } from "./social-order-kit";
 import { alarms } from "./social-alarm-kit";
 
 const row = { order: "o1", matter: "set-face/p2", why: "two faces",
+    to: "account-manager",
   at: "2026-12-21T08:00:00Z" };
 
 describe("a set with two faces", () => {

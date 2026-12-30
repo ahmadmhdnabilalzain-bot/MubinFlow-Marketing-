@@ -90,7 +90,7 @@ export async function world(jobOf = (o: string) =>
   /** A person notes another matter of the same client. */
   const unrelated = async () => {
     await marketingHeldAlarm(h.ports.store, CLIENT, "ads budget x", "x",
-      "the budget", h.time.iso(), "run");
+      "the budget", h.time.iso(), "run", "account-manager");
     now.add(60_000);
     await marketingAnswerAlarm(h.ports.store, CLIENT, "talk-held",
       "ads budget x", h.time.iso(), "account-manager",

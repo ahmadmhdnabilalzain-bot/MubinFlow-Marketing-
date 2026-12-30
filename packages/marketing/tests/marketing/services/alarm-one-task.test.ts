@@ -25,7 +25,7 @@ async function world() {
       by: { kind: "agent", id: "operations-manager" } });
   if (!job.ok) throw new Error(job.message);
   await marketingHeldAlarm(store, CLIENT, "picture order-1", "a picture",
-    "the shop has no picture", day(0), "run");
+    "the shop has no picture", day(0), "run", "account-manager");
   const walk = async (period: string, at: string) => {
     for (const s of await marketingFigureSteps(store, CLIENT, period, at)) {
       const got = await marketingEnsureTask(store, CLIENT, s,

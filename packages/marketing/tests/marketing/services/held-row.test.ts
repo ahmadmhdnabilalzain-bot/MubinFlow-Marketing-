@@ -12,7 +12,8 @@ const AT = "2026-12-20T09:00:00.000Z", LATER = "2026-12-21T09:00:00.000Z";
 const world = () => {
   const s = marketingMemoryStore();
   const raise = (why: string, at = AT) =>
-    marketingHeldAlarm(s, C, "m1", "the matter", why, at, "run");
+    marketingHeldAlarm(s, C, "m1", "the matter", why, at, "run",
+      "account-manager");
   const rows = async () => {
     const l = await s.list(C, "alarm");
     return l.ok ? l.records.map((x) => x.record) : [];
@@ -135,7 +136,8 @@ describe("a held matter's row", () => {
     const w = world();
     const told = () => marketingHeldAlarm(w.s, C,
       { subject: "talk T1",
-        talk: { id: "T1" } as never }, "talk T1", "silent", AT);
+        talk: { id: "T1" } as never }, "talk T1", "silent", AT,
+      undefined, "account-manager");
     await told();
     const got = await w.s.get(C, "alarm", "talk-held/talk T1");
     if (!got.ok) throw new Error(got.message);

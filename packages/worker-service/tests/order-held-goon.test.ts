@@ -5,6 +5,7 @@ import { holdRun } from "../src/order-held";
 import type { OrderRecord } from "../src/order-kind";
 
 const row = { order: "o1", matter: "wish-judge/p1", why: "p1 is held",
+    to: "account-manager",
   clock: true, at: "2026-12-21T08:00:00Z" };
 type Alarm = { subject: string; answer?: object; closedAt?: string;
   figures?: string; history?: { answer?: object }[] };
@@ -69,6 +70,7 @@ describe("an ordinary hold that comes back", () => {
   it("never has two open rows for one matter", async () => {
     const w = world();
     const plain = { order: "o1", matter: "logo/brief", why: "held",
+    to: "account-manager",
       at: "2026-12-21T08:00:00Z" };
     const rec: Pick<OrderRecord, "held"> = {};
     const hold = (at: string, more: object = {}) => holdRun(w.e,

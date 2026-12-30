@@ -192,7 +192,8 @@ describe("a job resting on a held talk", () => {
     const run = () => runSlot(e, row, "c1", "s", "ads", NEXT, "Asia/Dubai",
       async () => ({ ok: true }), false);
     expect(await run()).toBeNull();
-    await marketingHeldAlarm(store, "c1", "talk t", "t", "held", AT, "ads");
+    await marketingHeldAlarm(store, "c1", "talk t", "t", "held", AT, "ads",
+      "account-manager");
     expect(await marketingAnswerAlarm(store, "c1", "talk-held", "talk t",
       LATER, "account-manager", { kind: "action", words: "Ask again." }))
       .toEqual({ ok: true });

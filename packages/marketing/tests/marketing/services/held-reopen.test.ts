@@ -16,7 +16,8 @@ const at = (day: number) => `2026-12-${String(day).padStart(2, "0")}`
 async function world(subject: string) {
   const store = marketingMemoryStore();
   const raise = (when: string) => marketingHeldAlarm(store, CLIENT, subject,
-    subject, "the shop has no picture", when, "client-words");
+    subject, "the shop has no picture", when, "client-words",
+    "account-manager");
   const open = async () => {
     const got = await store.list(CLIENT, "alarm",
       (a) => a.answer === undefined && a.closedAt === undefined);

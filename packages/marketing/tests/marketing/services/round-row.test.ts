@@ -13,7 +13,7 @@ async function world(matter: string) {
   const store = t.r.ports.store;
   const subject = `run C-0001-J001 ${matter} ${AT}`;
   await marketingHeldAlarm(store, CLIENT, subject, "job C-0001-J001",
-    "job C-0001-J001: round 2 is held", AT, "run");
+    "job C-0001-J001: round 2 is held", AT, "run", "account-manager");
   const row = async () => {
     const got = await store.get(CLIENT, "alarm", `talk-held/${subject}`);
     if (!got.ok) throw new Error(got.message);

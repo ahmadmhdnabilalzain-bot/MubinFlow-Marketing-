@@ -118,7 +118,8 @@ describe("what counts as cared for", () => {
 
   it("an open row, matter or queue item of the order", async () => {
     expect(await quiet(still, (r) => marketingHeldAlarm(r.store, C,
-      "stuck o1 make", "order o1", "x", at(0), "run"))).toBe(true);
+      "stuck o1 make", "order o1", "x", at(0), "run",
+      "account-manager"))).toBe(true);
     expect(await quiet(still, (r) => r.records.put("senior-queue",
       `${C}/triage/social-order:o1/x`, { status: "open", at: at(0),
         reasons: [] }))).toBe(true);

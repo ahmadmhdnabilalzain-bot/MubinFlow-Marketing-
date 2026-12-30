@@ -25,7 +25,7 @@ async function world(opened: number, subjects: string[], asked = 0) {
     number: "C-0007", strict: true, createdAt: NOW } as never);
   for (const subject of subjects) {
     await marketingHeldAlarm(store, CLIENT, subject, "a held talk", "why",
-      NOW, "run");
+      NOW, "run", "account-manager");
     const got = await store.get(CLIENT, "alarm", `talk-held/${subject}`);
     if (!got.ok) throw new Error(got.message);
     const history = Array.from({ length: opened }, () =>

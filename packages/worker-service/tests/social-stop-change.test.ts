@@ -6,6 +6,7 @@ import { act, rig, stub } from "./social-order-kit";
 import { alarms } from "./social-alarm-kit";
 
 const row = { order: "o1", matter: "wish-judge/x", why: "x is held",
+    to: "account-manager",
   clock: true, at: "2026-12-21T08:00:00Z" };
 
 describe("a stop on a held change", () => {

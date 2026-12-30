@@ -13,6 +13,7 @@ it("tells a changed row once more, and only once", async () => {
       rec, { ok: false, code: "held", message: row.why, held: [row] }, row.at);
   };
   const first: HeldRow = { order: "WL-15", matter: "shot-a",
+    to: "account-manager",
     why: "The take is owed.", at: "2026-12-21T08:00:00Z" };
   const next: HeldRow = { ...first, why: "The take was lost.",
     at: "2026-12-22T08:00:00Z",

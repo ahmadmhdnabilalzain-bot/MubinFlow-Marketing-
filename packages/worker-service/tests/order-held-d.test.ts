@@ -13,6 +13,7 @@ import type { JobPorts, JobResult, WebsiteOrderPorts }
 const WHY = "The logo is held: the final seat sent it back three times.";
 const HELD: JobResult = { ok: false, code: "held", message: WHY,
   held: [{ order: "WL-15", matter: "logo", why: WHY,
+    to: "account-manager",
     at: "2026-12-21T07:00:00Z" }] };
 
 /** The real store, its leases granted: no run context here. */

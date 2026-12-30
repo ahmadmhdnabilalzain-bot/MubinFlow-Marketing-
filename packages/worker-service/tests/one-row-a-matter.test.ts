@@ -38,13 +38,14 @@ function world() {
   const holdOf = (day: number, matters: string[], step?: string) =>
     holdRun(e, C, "o1", rec, { ok: false, code: "held", message: "",
       held: matters.map((matter) => ({ order: "o1", matter, why: "silent",
+    to: "account-manager",
         at: at(day) })) }, at(day), step);
     const passed = (day: number, step?: string) =>
     closeAnswered(e, C, "o1", at(day), step);
   /** A row as it was stored before rows named their matter. */
   const old = (matter: string, day: number) => marketingHeldAlarm(store, C,
     `run o1 ${matter} ${at(day)}`, "job o1", "job o1: silent", at(day),
-    "run");
+    "run", "account-manager");
   return { hold, holdOf, rows, goOn, rec, passed, old };
 }
 

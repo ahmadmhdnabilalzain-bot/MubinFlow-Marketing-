@@ -140,6 +140,7 @@ describe("a held talk buys no make", () => {
       const id = String((a[2] as { id?: string }).id ?? a[2]);
       asked.push(id);
       return { held: [{ order: "o1", matter: `revise/${id}`, why: WHY,
+    to: "account-manager",
         at: "2026-12-21T08:00:00Z" }] } as never;
     };
     act(s, { kind: "comment", piece: "p1", text: "warmer" } as never);

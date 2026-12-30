@@ -32,7 +32,8 @@ describe("an id no shelf knows", () => {
     const s = marketingMemoryStore();
     await marketingHeldAlarm(s, C,
       { subject: "talk nowhere",
-        talk: { id: "nowhere" } as never }, "x", "held", AT);
+        talk: { id: "nowhere" } as never }, "x", "held", AT,
+      undefined, "account-manager");
     expect(await answer(s, "talk nowhere")).toEqual({ ok: false,
       why: "no shelf keeps this talk; nothing was recorded" });
     expect((await alarms(s))[0]!.answer).toBeUndefined();

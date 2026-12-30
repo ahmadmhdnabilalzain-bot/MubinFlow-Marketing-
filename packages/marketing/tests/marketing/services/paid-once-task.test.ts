@@ -19,7 +19,7 @@ async function rig(throws: boolean) {
   const now = await r.ports.clock.now();
   if (!now.ok) throw new Error("no clock");
   expect(await marketingHeldAlarm(r.ports.store, CLIENT, SUBJECT, "x",
-    "talk t-9 is held", now.instant, "run")).toBe(true);
+    "talk t-9 is held", now.instant, "run", "account-manager")).toBe(true);
   return r;
 }
 type R = Awaited<ReturnType<typeof rig>>;

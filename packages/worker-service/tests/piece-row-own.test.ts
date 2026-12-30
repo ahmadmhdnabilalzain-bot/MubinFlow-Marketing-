@@ -27,6 +27,7 @@ describe("a piece's row while another piece passes", () => {
     };
     const hold = (day: number) => raiseHeld(Object.assign(c,
       { at: at(day) }), b, [{ order: "o1", matter: "p2/copy-review",
+    to: "account-manager",
       why: "silent", at: at(day) }]);
     // the app reads the row and presses with the round it shows
     const press = async (round: number, day: number) => {
