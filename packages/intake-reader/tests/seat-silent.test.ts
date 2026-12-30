@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   accountFault, noAnswer,
 } from "../../../tools/lib/seat-silence.mjs";
+import { DoorRefusal } from "../../../tools/lib/model-door.mjs";
+import { UsageRefusal } from "../../../tools/lib/usage.mjs";
 import { createIntakeReader } from "../src/reader";
 import type { See } from "../src/types";
 import { pdfOf, pngOf } from "./kit";
@@ -28,4 +30,13 @@ describe("a seat that gives no answer to the reader", () => {
       await expect(read(failing(noAnswer("quiet")), pdf, "pdf"))
         .rejects.toThrow("quiet");
     });
+});
+
+describe("our own door refuses the reader's call", () => {
+  it("is thrown on too: the file waits", async () => {
+    for (const e of [new UsageRefusal("over the cap"),
+      new DoorRefusal("no pool")]) {
+      await expect(read(failing(e), pngOf(), "png")).rejects.toBe(e);
+    }
+  });
 });

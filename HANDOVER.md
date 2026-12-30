@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-30T13:04Z
+Updated: 2026-12-30T14:39Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 is being finished now. This file is renewed every 2 hours (5en).
@@ -32,60 +32,53 @@ or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 13:04Z
+## NOW, 30 DECEMBER, 14:45Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
 - Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD. Not merged, no pull
   request yet. Results: `docs/verification/step2-proof/`.
-- Second trial of GitHub's whole check, run 52738105480 on a3f3bfc4c6:
-  finished, 76 of 78 green. The two reds were old lists in tests, both
-  corrected here since. The final head needs its own whole check.
-- Taken in since 11:35Z, each read and tested by the lead:
-  - every road from the server to an agent names its job, order and services
-    (website runs, watch after an order, release gate, first chat), with a
-    guard that goes red on a new road without a test (seat roads);
-  - an order's row to the team closes only by the rule that filed it: 865
-    reminders before, 1 now, and a person is reached from day 7 (A);
-  - one reminder a day, not two; no delay line while the client reads the
-    scripts or after delivery; the website silent to its end, 9 of 9 (B);
-  - no word of a client is lost: 7 of 10 faults mended, and a client's own
-    edit no longer drops a waiting change (C, D).
-- Being mended or proven, each with a test first:
-  - A, `claude/w-z2-proof-a`: rows two rules touch; the ads clock; the list
-    of 11:27Z; then the known host and the website silent, on the new head;
-  - `claude/w-z2-seat-roads`: the client's yes is kept when our own last
-    check was silent; the sorter, the clock of open chats, three whole order
-    flows through the real door, held drafts;
-  - B, `claude/w-z2-proof-b`: no approval by silence without a reminder
-    really sent; the website's client-wait walk;
-  - C, `claude/w-z2-proof-c`: the page shows a refused edit; on "FREEZE
-    <sha>" it runs the 8 whole suites;
-  - D, `claude/w-z2-proof-d`: stand-in stores without a list; the two
-    own-server proofs again after the freeze;
-  - `claude/w-z2-chat-silence`: a silent agent in the chats and the file
-    reader (the last 3 of the 10 faults);
-  - E: the whole tools suite, seven parts left.
+- Trials of GitHub's whole check run on `claude/w-closed-loop` (push this
+  head there, then dispatch check.yml). Trial 3, run 52761848223 on
+  e449668db4: 15 parts red, each cause corrected here since. Trial 4, run
+  52771935167 on 59e26d137a: running. The final head needs its own.
+- All 10 faults with a client's words are mended, and two more: nothing is
+  approved by silence without a reminder really sent; every order without
+  its payment is reminded once a day. Also in: a client's yes is kept when
+  our own last check was silent; a call our own door refuses is one team
+  row; a yes given before new words were shown does not count.
+- Being mended, each with a test first:
+  - A, `claude/w-z2-proof-a`: five client lines that did not exist, each
+    held until its Arabic is approved;
+  - B, `claude/w-z2-proof-b`, and `claude/w-z2-catch-marketing`: every
+    place where a silent agent could be taken for an answer, and a guard;
+  - `claude/w-z2-two-rules`: a team row closes only by the rule that filed
+    it; the ads launch's own hour;
+  - D, `claude/w-z2-proof-d`: a row whose close failed closes at the next
+    pass; two own-server proofs after the freeze;
+  - C, `claude/w-z2-proof-c`: waits for "FREEZE <sha>", then 8 whole suites;
+  - E: the last tool parts.
 - Then: freeze; the last commit WITHOUT `[skip ci]`; a draft pull request
   from this branch; push nothing while its check runs; merge when the check
   and the shared proof are green; the whole proof on main; a short report.
 - Owed to the owner: main 030b8e90ab has the same website refusal (read in
   code, not run); the earlier walks missed it because their website agents
-  were stand-ins behind the paid door. Client lines still missing: "the
-  change you asked for is being made first" and a word for a refused edit.
+  were stand-ins behind the paid door.
 - After all builds are merged and green the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
-- Task 3: joined on `claude/w-fourth-joined`; step 2's mends are being
-  merged into it on `claude/w-fourth-with-2`. Beside it `w-late-parts` and
-  `w-host-guide-pdf`. Then reviews, proof, pull request. To mend there: a
+- Task 3: `claude/w-fourth-with-2` bc1b9ba495 holds its joined areas and
+  step 2 up to dbfc73b2f3; whole suites run there now. Five reviewers, one
+  an area: `claude/w-review-3-web`, `-servers`, `-chats`, `-tools`, `-late`.
+  Beside it `claude/w-late-parts` (five of six) and
+  `claude/w-host-guide-pdf`. Then proof and pull request. To mend there: a
   client is not told when a held post's date passes. 5do stands there as an
   open order, due 1 January, until the clean-up joins.
-- Task 4: `claude/w-every-task-2` (899 tasks, 16 with no agent; one command,
-  `node tools/every-task.mjs`); the lead rules on the 16. Task 5:
-  `claude/w-clean-files`, `claude/w-clean-own-order` (the old site folder is
-  gone there) and `claude/w-clean-code`; the lead decides LIBRARY and
-  UNWIRED; nothing is deleted on main.
+- Task 4: `claude/w-every-task-2`; the lead gave each of the 16 tasks its
+  agent, no default owner; built on with-2 now. Task 5:
+  `claude/w-clean-own-order` and `claude/w-clean-code`. UNWIRED goes when
+  it has no live caller, no sold line and no order of the owner; nothing is
+  deleted on main.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 

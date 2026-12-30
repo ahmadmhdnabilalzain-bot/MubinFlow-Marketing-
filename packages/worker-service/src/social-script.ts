@@ -159,6 +159,7 @@ export async function takeScriptComment(c: Ctx,
   }
   if (r.ok) {
     s.text = r.script; s.edits += 1; delete s.returned;
+    s.worded = c.at;
     p.request = a.text;
     await tellScript(c, p);
   } else await returnEdit(c, p, a.id, r.reasons);
@@ -178,17 +179,25 @@ export async function takeScriptAct(c: Ctx, a: ClientAct) {
     await tell(c, `${p.id}/script-settled/${a.id}`, "stage",
       socialLine("script-settled", slots(p)));
   } else if (a.kind === "script-approve") {
+    // a yes given before these words were shown is no yes to them
+    if (s.worded && a.at < s.worded) return true;
     await checkOver(c, p);
     approve(c, p, "client");
     await tell(c, `${p.id}/script-approved`, "stage",
       socialLine("script-approved", slots(p)));
   } else if (a.kind === "script-edit") {
+    const waited = s.quiet !== undefined;
     const r = await checked(c, p, a.text);
     if (r === null) {
       await save(c);
       return false;
     }
-    if (r.ok) {
+    if (r.ok && waited) {
+      // words that waited are shown again before anything is made
+      s.text = r.script; s.edits += 1; delete s.returned;
+      s.worded = c.at;
+      await tellScript(c, p);
+    } else if (r.ok) {
       s.text = r.script; s.edits += 1; approve(c, p, "edited");
       await tell(c, `${p.id}/script-approved`, "stage",
         socialLine("script-approved", slots(p)));

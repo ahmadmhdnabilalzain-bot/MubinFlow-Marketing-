@@ -37,7 +37,8 @@ import {
 import type { ServiceRecords } from "./records";
 import { rulesOf } from "./silence";
 import type { ServiceSettings } from "./settings";
-import type { JobPorts, JobResult, ServiceHost } from "./types";
+import type { HeldRow, JobPorts, JobResult, ServiceHost }
+  from "./types";
 
 /** One job's state for one client, as the console reads it. */
 export type JobState = {
@@ -102,8 +103,14 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
   }
 }
 
-const failed = (x: unknown): JobResult => ({ ok: false, code: codeOf(x),
-  message: String((x as Error)?.message ?? x) });
+function failed(x: unknown): JobResult {
+  const message = String((x as Error)?.message ?? x);
+  // a held door is held wherever it is thrown; it carries its row
+  const held = (x as { held?: unknown } | undefined)?.held;
+  if (!held) return { ok: false, code: codeOf(x), message };
+  return { ok: false, code: "held", message,
+    held: typeof held === "object" ? [held as HeldRow] : [] };
+}
 
 async function pacingWatch(e: JobEnv, client: string, at: string,
   zone: string): Promise<JobResult> {
