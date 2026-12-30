@@ -1,6 +1,8 @@
 // Made work is shown to nobody while its order waits for payment: every
 // page and file route that hands it out, shown on the paid order first
 // and then asked again on the same order unpaid.
+import { createCited }
+  from "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync }
   from "node:fs";
@@ -147,7 +149,8 @@ async function seed() {
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
   const s = w.kit.ports.store;
-  await s.create(CLIENT, "document", { client: CLIENT, jobNumber: w.job,
+  await createCited(s, CLIENT,
+      { client: CLIENT, jobNumber: w.job,
     envelope: { ...base, client: CLIENT, version: 40,
       status: "signed-off", signOff: { by: "operations-manager",
         date: "2027-07-01" } }, body: f["body"] } as never);
@@ -165,7 +168,8 @@ async function seed() {
     "marketing-product", "post.json"), "utf8"));
   const cal = loadFixture("content-calendar");
   const { release: _c, ...env } = cal["envelope"] as { release?: unknown };
-  const doc = await s.create(CLIENT, "document", { client: CLIENT,
+  const doc = await createCited(s, CLIENT,
+      { client: CLIENT,
     jobNumber: w.job, period: "2026-12-01-31d",
     envelope: { ...env, client: CLIENT, version: 2, status: "released",
       release: { by: "operations-manager", date: "2027-07-02",
