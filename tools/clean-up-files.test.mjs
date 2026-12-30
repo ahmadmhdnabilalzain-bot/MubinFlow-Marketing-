@@ -4,17 +4,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import {
   ALLOW, ROOT, inPieces, listed, reader, tracked, unnamed,
 } from './unused-files.mjs';
 
-const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const LIST = 'docs/verification/clean-up/files.txt';
+import { LIST, plan, rows, staged } from './clean-up-apply.mjs';
 
-export const rows = (text) => text.split('\n')
-  .map((l) => l.split(' | ')).filter((c) => c.length === 5
-    && !c[0].startsWith('#')).map((c) => ({ file: c[0], id: c[4] }));
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 /** What of the list stands again; `same` may hold a listed content. */
 export function back(list, files, same) {
@@ -25,18 +21,11 @@ export function back(list, files, same) {
     || (ids.has(f.id) && !free.has(f.file))).map((f) => f.file);
 }
 
-const staged = () => execFileSync('git', ['ls-files', '-s', '-z'],
-  { cwd: ROOT, encoding: 'utf8', maxBuffer: 1e9 }).split('\0')
-  .filter(Boolean).map((l) => {
-    const [meta, file] = l.split('\t');
-    return { file, id: meta.split(' ')[1].slice(0, 16) };
-  });
-
 test('5ee: nothing the clean-up removed stands again', () => {
   const list = rows(read(LIST));
   assert.ok(list.length > 9000, `only ${list.length} rows read`);
   const same = listed(read('org/clean-up-same.json'));
-  assert.deepEqual(back(list, staged(), same).slice(0, 20), []);
+  assert.deepEqual(back(list, staged(ROOT), same).slice(0, 20), []);
 });
 
 test('5ee: a planted return by path or by content is caught', () => {
@@ -71,4 +60,12 @@ test('5ee: a long path is listed in pieces and read back whole', () => {
   const text = inPieces(paths);
   assert.deepEqual(text.split('\n').filter((l) => l.length > 80), []);
   assert.deepEqual(listed(text), paths);
+});
+
+test('5ee: the command removes what is listed, never a changed file', () => {
+  const list = rows(['a | w | s | 1 | aaaa', 'b | w | s | 1 | bbbb',
+    'gone | w | s | 1 | cccc'].join('\n'));
+  const files = [{ file: 'a', id: 'aaaa' }, { file: 'b', id: 'other' },
+    { file: 'kept', id: 'aaaa' }];
+  assert.deepEqual(plan(list, files), { remove: ['a'], changed: ['b'] });
 });

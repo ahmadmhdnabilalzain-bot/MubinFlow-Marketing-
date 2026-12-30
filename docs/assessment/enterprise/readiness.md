@@ -97,8 +97,8 @@ lead can brief at once.
 ## Cost bands
 
 Costs marked "no fee stated" come from the platform pages recorded in
-`docs/owner/platform-applications.md` and `docs/owner/keys-and-
-accounts.md` (read 2026-12-06 and 07). All other bands (lawyers,
+`docs/owner/keys-and-accounts.md`
+(read 2026-12-06 and 07). All other bands (lawyers,
 insurance, tests, certificates, hires, vendors) are rough bands from
 general market knowledge, not read from a page for this audit, and
 may be out by a factor of two. Get quotes before any decision.

@@ -120,8 +120,7 @@ What to know before switching it on:
 - TikTok's sharing guidelines list as not acceptable "a utility tool
   to help upload contents to the account(s) you or your team
   manages". Whether an agency tool for clients falls inside that
-  sentence is not stated. A letter to TikTok is drafted (letter 1
-  in the vendor letters).
+  sentence is not stated. TikTok is to be asked in writing.
 - Until the audit, every post the app makes is private and at most 5
   users may post in 24 hours. The first public posts depend on the
   audit as well as the review.
@@ -235,8 +234,8 @@ and ElevenLabs. Prices are in dated tables, refused when older than
   (off by default) before any client's material is sent.
 - A client's pictures go to a provider only when the host allows it
   for that client; unset, the answer is no for everyone.
-- Letters 4 to 7 in the vendor letters ask whether fal.ai,
-  Higgsfield, Runway and ElevenLabs terms cover use for many clients.
+- Still to ask: whether fal.ai, Higgsfield, Runway and ElevenLabs
+  terms cover use for many clients.
 
 Finishing (Phase 4). The professional engines need a machine with a
 GPU and a DaVinci Resolve Studio licence. The Resolve engine "has not
@@ -279,8 +278,6 @@ provider refuses until they are confirmed.
 ## Where this comes from
 
 - `docs/owner/keys-for-phase-1.md`
-- `docs/owner/platform-applications.md`
-- `docs/owner/letters-to-vendors.md`
 - `packages/connect-<name>/README.md`, for meta, tiktok, youtube,
   gbp, linkedin, snapchat, x, email and whatsapp
 - `packages/pay-stripe/README.md`
