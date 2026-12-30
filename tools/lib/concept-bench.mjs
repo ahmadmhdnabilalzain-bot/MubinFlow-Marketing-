@@ -3,6 +3,7 @@
 // strength, suite fit, distinctness and premium feel. Our set reaches
 // "awaiting owner go" only when it is not beaten overall. Pure parts:
 // the judge's call is in tools/concept-bench.mjs.
+import { aloneOf, unlabelled } from './strict-answer.mjs';
 import { readFileSync } from 'node:fs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -62,9 +63,8 @@ export function benchTask(items, context = '') {
 
 /** The judge's scores from its answer; throws if one is missing. */
 export function parseScores(answer, labels) {
-  const m = /\{[\s\S]*\}/.exec(String(answer));
-  if (!m) throw new Error('the judge gave no scores');
-  const scores = JSON.parse(m[0]);
+  const scores = aloneOf(unlabelled(String(answer)));
+  if (!scores) throw new Error('the judge gave no scores');
   for (const l of labels) {
     for (const k of CRITERIA) {
       const v = scores[l]?.[k];

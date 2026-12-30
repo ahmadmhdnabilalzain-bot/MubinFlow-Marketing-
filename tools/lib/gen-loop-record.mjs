@@ -1,6 +1,7 @@
 // The loop record (LEDGER 4ty): what every delivered artefact carries
 // to show it passed all five steps, and the delivery check that
 // refuses an artefact without a whole record.
+import { aloneOf } from "./strict-answer.mjs";
 import { judgingObject } from "./judging-object.mjs";
 import crypto from "node:crypto";
 import { isOpus, isSonnet, LoopRefusal } from "./gen-loop-config.mjs";
@@ -10,18 +11,10 @@ export const STEPS = ["pool", "draft", "review", "adjust", "final"];
 export const sha = (x) => crypto.createHash("sha256").update(x)
   .digest("hex");
 
-/** The text of an answer that holds one JSON object (it may be fenced). */
+/** The seat's object said alone, else a refusal naming `what`. */
 export function jsonOf(text, what) {
-  const t = String(text ?? "");
-  // the whole span first: a string inside may hold a code fence
-  const m = /```(?:json)?\s*([\s\S]*?)```/.exec(t);
-  for (const body of [t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1),
-    m?.[1]]) {
-    try {
-      const v = JSON.parse(body);
-      if (v && typeof v === "object") return v;
-    } catch { /* the next form */ }
-  }
+  const got = aloneOf(String(text ?? ""));
+  if (got) return got;
   throw new LoopRefusal(`${what} is not one JSON object`);
 }
 

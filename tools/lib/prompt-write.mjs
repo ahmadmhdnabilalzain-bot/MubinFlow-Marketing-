@@ -2,7 +2,8 @@
 // the generation loop (LEDGER 5bq, 4ty, 4tz). Both calls are handed the
 // maker's guide pages whole; the second reading's words are the ones sent,
 // and they are filed for the usage gateway (lib/prompt-record.mjs).
-import { objectOf } from './strict-answer.mjs';
+import { objectOf, aloneOf }
+  from './strict-answer.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -58,14 +59,7 @@ const SHAPE = 'Answer JSON only: {"prompt":"the prompt with every '
   + '"adjustments":["each change and why"]}. "adjustments" is empty when '
   + 'the draft stands.';
 
-const json = (text) => {
-  const found = /\{[\s\S]*\}/.exec(String(text));
-  if (!found) return null;
-  try { return JSON.parse(found[0]); } catch (e) {
-    if (e instanceof SyntaxError) return null;
-    throw e;
-  }
-};
+const json = (text) => aloneOf(String(text));
 
 /** The second reading's object, alone: words beside it may be a form
  * quoted by a seat that read nothing. Null where it is none. */

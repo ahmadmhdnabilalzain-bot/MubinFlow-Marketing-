@@ -3,6 +3,8 @@
 // answer was taken as a pass or a verdict. WAITS: a reader another work
 // mends; its name leaves this list when it no longer passes. UNFED: no
 // reading the walk can call, so the walk cannot see it.
+import { CUT_GOOD, CUT_READ } from './judge-walk-cut-testkit.mjs';
+
 const thrown = (read) => async (text) => {
   try { return await read(text); } catch { return false; }
 };
@@ -22,6 +24,7 @@ const returns = (name, fn, ...rest) => thrown(async (text) => {
 });
 
 export const READ = {
+  ...CUT_READ,
   'gen-loop-talk': returns('gen-loop-talk', 'verdict'),
   // its three judges are read in contact-read: none may take silence
   'contact-check': thrown(async (t) => {
@@ -205,6 +208,7 @@ const BLIND = [
 export const QUOTED = [...BLIND, ...BLIND.map((q) => (g) => q(signed(g)))];
 
 export const GOOD = {
+  ...CUT_GOOD,
   'gen-loop-talk': say({ settled: true, words: 'I go on.' }),
   'contact-check': say({ sign: true }),
   'floor-all': say({ A: Object.fromEntries(['type', 'colour', 'layout',

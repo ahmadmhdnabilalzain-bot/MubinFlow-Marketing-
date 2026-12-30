@@ -105,6 +105,11 @@ async function research(gap, o) {
   return got.guide ? got : { note: `web guide refused: ${got.refused}` };
 }
 
+/** True or false where the reply is that one word, else undefined: a seat
+ * that quotes the question has answered nothing. */
+export const yesNo = (said) => ({ YES: true, NO: false })[String(said)
+  .trim().replace(/[."']/g, '').toUpperCase()];
+
 async function answers(near, task, gap, o) {
   if (!near.length) return false;
   const q = { channel: 'guide-research',
@@ -118,10 +123,10 @@ async function answers(near, task, gap, o) {
   const had = textAt(file);
   if (had) return JSON.parse(had).yes;
   const said = await o.ask(q);
-  const yes = /\bYES\b/.test(said);
-  // an answer with neither word is unread: asked again another time
-  if (yes || /\bNO\b/.test(said)) save(file, { yes });
-  return yes;
+  const yes = yesNo(said);
+  // an answer that is neither word is unread: asked again another time
+  if (yes !== undefined) save(file, { yes });
+  return yes === true;
 }
 
 /** Appends a gap once; only words of our own go into it. */

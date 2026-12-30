@@ -3,6 +3,7 @@
 // maker's guides opened whole. A second reading against the same guides
 // adjusts it. Code supplies the exact facts, cuts the screen crops from
 // the real files and refuses a picture whose prompt has no such record.
+import { aloneOf } from './strict-answer.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -80,11 +81,7 @@ export const reviewTask = (card, b, draft) => `${
   + `${shape(b)} plus "adjustments": ["each change and why"] (empty when the `
   + 'draft stands).';
 
-const json = (text) => {
-  try { return JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]); } catch {
-    return null;
-  }
-};
+const json = (text) => aloneOf(String(text));
 
 const boxOk = ([x, y, w, h] = []) => [x, y, w, h].every(Number.isFinite)
   && x >= 0 && y >= 0 && w >= 0.7 && h >= 0.7 && x + w <= 1.001
