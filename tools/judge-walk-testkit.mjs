@@ -47,6 +47,27 @@ export const READ = {
     (await lib('own-module-step')).scoreSaid(t) >= 90),
   'social-genfilm-people': thrown(async (t) =>
     (await lib('social-genfilm-people')).peopleSaid(t)?.believed === true),
+  'film-bar-door': thrown(async (t) => {
+    const door = (await lib('film-bar-door')).compareBarDoor({ model: 'm',
+      watch: async () => ({ seen: { hook: 'a loaf' } }),
+      ask: async () => ({ text: t }) });
+    const got = await door('f.mp4', [{ id: 'hook', bar: 'b' }]);
+    return got.aspects.hook?.pass === true;
+  }),
+  // the stranger's product is "right" only by the checker's own object
+  'screen-choice': async (t) => {
+    const held = {};
+    const ask = async (q) => ({ text: { choose: say({ views: ['s1'] }),
+      read: say({ says: 'it files post' }) }[q.seat] ?? t });
+    await (await lib('screen-choice')).chooseViews({ name: 'P', does: 'd',
+      screens: [{ id: 's1', bytes: Buffer.from('a') }] }, { ask, held })
+      .catch(() => {});
+    return held.rounds?.[0]?.verdict === 'right';
+  },
+  'site-used': thrown(async (t) => {
+    const read = await lib('site-used');
+    return !!(read.usedSaid(t, []) || read.wrongSaid(t));
+  }),
   'logo-adjust': thrown(async (t) =>
     !!(await lib('logo-adjust')).routeIn(t)),
   // a seat's decision said among other words is none
@@ -197,6 +218,10 @@ export const GOOD = {
   'logo-symbol-ports': say({ verdict: 'approve', reasons: ['Clear.'] }),
   'own-module-step': say({ score: 95, adjustments: [] }),
   'social-genfilm-people': say({ believed: true, words: 'They look real.' }),
+  'film-bar-door': say({ aspects: { hook: { pass: true, seen: 'x' } } }),
+  'screen-choice': say({ verdict: 'right', why: 'It does.' }),
+  'site-used': say({ wrong: false, words: 'It holds.',
+    own: { wrong: false, words: '' } }),
   'logo-adjust': say({ route: { name: 'a' } }),
   'approval-seats': say({ verdict: 'approve', reasons: ['Clear.'] }),
   'cards-drop-talk': say({ agrees: true, words: 'I agree.' }),

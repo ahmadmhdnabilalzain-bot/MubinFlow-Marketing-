@@ -4,6 +4,7 @@
 import { printOf } from './ask-print.mjs';
 import { judged } from './people-shoot.mjs';
 import { watchPeople } from './motion-people.mjs';
+import { askedWhole } from './strict-answer.mjs';
 import { withUsage } from './usage.mjs';
 
 export const viewerPrompt = (aspects) => 'You watch a finished short film '
@@ -27,10 +28,11 @@ export const compareBarDoor = ({ watch, ask, model }) => {
   if (!got?.seen || aspects.some((a) => !String(got.seen[a.id] ?? '')
     .trim())) throw new Error('the viewer did not write of every line of '
     + 'the bar');
-  const r = await ask({ channel: 'film-bar',
-    step: 'judge', model, task: TASK(aspects, got.seen),
-    files: [] });
-  return JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]);
+  // the object said alone, else asked again: a form quoted by a seat that
+  // saw nothing is no verdict
+  return (await askedWhole((why) => ask({ channel: 'film-bar',
+    step: 'judge', model, task: `${TASK(aspects, got.seen)}${why}`,
+    files: [] }), (o) => (o.aspects ? o : undefined))).got;
 };
   // everything the two seats are given besides the film itself
   compare.print = (aspects) => printOf(viewerPrompt(aspects),
