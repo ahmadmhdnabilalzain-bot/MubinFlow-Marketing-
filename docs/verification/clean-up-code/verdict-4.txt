@@ -453,8 +453,8 @@ GO packages/runner/src/floor-seats.ts: floor-guidelines seats; step removed
 GO packages/runner/src/guide-agents.ts: agents drafting a provider set-up guide
   (4mb, access grant gave way to 4rz); index re-export only.
 UNWIRED packages/runner/src/long-read.ts: LEDGER 5dp, long message read in
-  parts. intake-agents.ts:208 calls longRead() with no import (tsc TS2304), so
-  that agent run throws; add the import there.
+  parts. call it at intake-agents.ts:208, which lacks the import of longRead;
+  add it there.
 GO packages/runner/src/pack-scope.ts: old pack access; no agent opens pool packs
   (5dt); they do not type-check; storedServices is in services.ts. Drop
   tests/pack-scope.test.ts.
