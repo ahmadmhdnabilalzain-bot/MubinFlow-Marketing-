@@ -6,6 +6,11 @@ import { readFileSync } from 'node:fs';
 import { registerHooks, stripTypeScriptTypes } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
+// the packages look for the repository from the working folder; a tool
+// may be run from any folder, so it names its own repository
+process.env.MARKETING_REPO_ROOT ||=
+  fileURLToPath(new URL('../..', import.meta.url));
+
 const RELATIVE = /^\.{1,2}\//;
 const TRIES = ['.ts', '.tsx', '/index.ts', '/index.tsx'];
 

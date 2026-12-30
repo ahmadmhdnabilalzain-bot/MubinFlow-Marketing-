@@ -46,7 +46,9 @@ describe("a sorter that gives no answer", () => {
       client: r.client, files: [{ purpose: "other", ref }] });
     expect(got.ok).toBe(true);
     const [rec] = await r.list(r.client, "intake");
-    expect(rec.reads[0].parts.every((p: any) => p.held)).toBe(true);
+    const { parts } = rec.reads[0];
+    expect(parts.length).toBeGreaterThan(0);
+    expect(parts.filter((p: any) => !p.held)).toEqual([]);
   });
   it("answers as before for any other fault", async () => {
     const s = marketingScriptedSorter(() => "fact");

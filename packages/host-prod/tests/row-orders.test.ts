@@ -17,6 +17,8 @@ const CLIENT_LEVEL: Record<string, string> = {
   "talk-seen.ts": "no words of the client on record",
   "plan-held.ts": "the client is not priced, for every order",
   "setup-row.ts": "a client's set-up or records, for every order",
+  "orchestrator-unheard.ts": "a silent task seat: one row a client",
+  "support-asked.ts": "a refused key asking support, of no one order",
 };
 
 const ROOT = path.resolve(import.meta.dirname, "../..");

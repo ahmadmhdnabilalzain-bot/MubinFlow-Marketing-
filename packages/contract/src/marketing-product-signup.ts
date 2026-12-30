@@ -16,8 +16,7 @@ const Fils = z.number().int().min(0).max(99_999_999_999);
  * product passes to a platform: its tax treatment is not decided by
  * the product, and the line says so (`taxNote`). */
 export const MarketingSignupLine = z.strictObject({
-  // "study": on a record of the fee that once was; never written now
-  kind: z.enum(["content", "boosting", "service", "study"]),
+  kind: z.enum(["content", "boosting", "service"]),
   description: text(1, 250),
   quantity: z.number().int().min(1).max(100_000),
   unitFils: Fils,

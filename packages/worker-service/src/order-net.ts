@@ -10,7 +10,8 @@ import { closeOwed } from "./order-close";
 import { filed, filer } from "./order-net-row";
 import { CLIENT_STEPS, logoState } from "./logo-order";
 import { logoEvents } from "./logo-store";
-import { noticeLate } from "./delay-late";
+import { filmAwaited, oursHeld } from "./ads-waits";
+import { noticeLate, OUR_AD } from "./delay-late";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingShown,
 } from "@payroll/marketing/marketing";
@@ -136,14 +137,23 @@ const social: Kind = { ...flow, held: (r, now) => {
 } };
 
 /** A running campaign is watched to the end of the days its plan covers. */
-const ads: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
-  const o = r as unknown as AdsState;
+const adsStep = (o: AdsState, now: number): Held => {
   // a step of the client's that failed on our side is ours until it passes
   if (["link", "creatives", "money"].includes(o.step)
     && !o.failures?.[o.step]) return client(o.since);
   return o.step === "running" && o.plan
     && Date.parse(o.plan.startDate) + PLAN_DAYS * DAY > now
     ? clear : stuck(o.step);
+};
+
+/** An ad held on our side is late on us, whatever step the others are at;
+ * a film file awaited from the client raises no row. */
+const ads: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
+  const o = r as unknown as AdsState;
+  const step = filmAwaited(o) && !o.failures?.[o.step] ? clear
+    : adsStep(o, now);
+  return oursHeld(o).length
+    ? { ...step, stuck: [...step.stuck, OUR_AD] } : step;
 } };
 
 const search: Kind = { ...flow,

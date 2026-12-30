@@ -806,8 +806,7 @@
         },
         "piece": "{present} على {platform}",
         "pieceSeconds": "{present} على {platform}، {n} ثانية",
-        "boosting": "ترويج المنشورات المنشورة",
-        "study": "دراسة عملك وتوصيتها"
+        "boosting": "ترويج المنشورات المنشورة"
       }
     },
     "plan": {

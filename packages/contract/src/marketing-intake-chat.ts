@@ -210,6 +210,10 @@ export const MarketingIntakeChatState = z.strictObject({
     turn: z.number().int().min(0), told: z.boolean(),
     /** The one line sent after a manager ruled on the reply stopped. */
     passed: MarketingPassedWords.optional(),
+    /** The same service bought again while this waited: the new order
+     * and what the client wrote since. */
+    again: z.strictObject({ order: marketingData(100), at: Timestamp,
+      words: z.array(Turn).max(MARKETING_RUNAWAY_ITEMS) }).optional(),
     /** A waiting hand-over's line not yet passed, and when it was
      * tried and sent nothing. */
     late: z.strictObject({ tries: z.array(Timestamp)

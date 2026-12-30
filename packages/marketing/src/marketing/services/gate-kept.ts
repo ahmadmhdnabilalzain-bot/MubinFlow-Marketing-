@@ -9,6 +9,7 @@ import { marketingKeyedId, marketingNow } from "./common";
 import { marketingGateActions, type MarketingGateConfig }
   from "./gate-queue";
 import type { MarketingGateRecord, MarketingKept } from "./gate-record";
+import { marketingApart } from "./record-apart";
 import { marketingBatchReleaseStep } from "./queue-batch";
 import { marketingReleaseStep } from "./queue-release";
 import { marketingAuditSigner, marketingTx } from "./queue-seat";
@@ -94,7 +95,26 @@ async function again(p: Ports, g: MarketingGateConfig, client: string,
   await dropped(p, client, ids);
 }
 
-/** Every kept yes of every client that is due. */
+async function ofClient(p: Ports, g: MarketingGateConfig, client: string,
+  now: string): Promise<void> {
+  const l = await p.store.list(client, "gate-result",
+    (r) => r.kept !== undefined);
+  if (!l.ok) throw new Error(l.message);
+  const presses = new Map<string, { k: MarketingKept; ids: string[] }>();
+  for (const { record: r } of l.records) {
+    const k = r.kept!, key = JSON.stringify([k.at, k.pairs]);
+    const had = presses.get(key) ?? { k, ids: [] };
+    had.ids.push(r.id);
+    presses.set(key, had);
+  }
+  for (const { k, ids } of presses.values()) {
+    if (now < marketingTalkWakeSlot(k.at, k.tried)) continue;
+    await again(p, g, client, k, ids, now);
+  }
+}
+
+/** Every kept yes of every client that is due; one client's bad record
+ * never holds another's yes. */
 export async function marketingKeptApprovals(p: Ports,
   g: MarketingGateConfig): Promise<void> {
   const now = await marketingNow(p);
@@ -102,19 +122,8 @@ export async function marketingKeptApprovals(p: Ports,
   const all = await p.store.operatorViewClientIds();
   if (!all.ok) throw new Error(all.message);
   for (const client of all.clients) {
-    const l = await p.store.list(client, "gate-result",
-      (r) => r.kept !== undefined);
-    if (!l.ok) throw new Error(l.message);
-    const presses = new Map<string, { k: MarketingKept; ids: string[] }>();
-    for (const { record: r } of l.records) {
-      const k = r.kept!, key = JSON.stringify([k.at, k.pairs]);
-      const had = presses.get(key) ?? { k, ids: [] };
-      had.ids.push(r.id);
-      presses.set(key, had);
-    }
-    for (const { k, ids } of presses.values()) {
-      if (now.instant < marketingTalkWakeSlot(k.at, k.tried)) continue;
-      await again(p, g, client, k, ids, now.instant);
-    }
+    await marketingApart({ store: p.store, holder: client,
+      now: () => now.instant }, client, { kind: "gate-result", id: client },
+    () => ofClient(p, g, client, now.instant));
   }
 }

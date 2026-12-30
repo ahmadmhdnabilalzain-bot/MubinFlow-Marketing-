@@ -14,6 +14,7 @@ import {
 import { COLL, type AdsRun } from "./ads-core";
 import { AdsSilent } from "./ads-ports";
 import type { JobEnv } from "./jobs";
+import { clearMatter, TEAM_MATTERS } from "./team-matter";
 
 /** `place` is `link`, `plan`, `make` or `build-<platform>`. */
 export type AdsAsk = { n: number; go: number; row?: true;
@@ -273,6 +274,9 @@ export async function watched<T>(r: AdsRun, place: "link" | "plan",
 /** A closed order asks nothing: its rows close. */
 export async function closeAsks(e: JobEnv, client: string, order: string,
   at: string): Promise<void> {
+  // no ad of a closed order is waited for
+  for (const m of await e.records.list(TEAM_MATTERS,
+    `${client}/${order}/ad-waits/`)) await clearMatter(e, m.key);
   const rows = await e.host.ports.store.list(client, "alarm", (x) =>
     !x.closedAt && x.order === order && x.subject.startsWith(START));
   if (!rows.ok) return;

@@ -30,7 +30,7 @@ export default async function Plan() {
   if (!tiers.ok) return <Refusal code={tiers.code} message={tiers.message} />;
   if (!money.ok) return <Refusal code={money.code} message={money.message} />;
   const today = uaeDayAt();
-  const mine = money.value.orders.filter((o) => o.tier !== "study");
+  const mine = money.value.orders;
   const order = mine.find((o) => today >= o.period.start
     && today <= o.period.end) ?? mine[0];
   const o = await getTranslations("me.orders");
