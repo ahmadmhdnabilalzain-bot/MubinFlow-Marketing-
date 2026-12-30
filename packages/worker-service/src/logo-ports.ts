@@ -5,8 +5,9 @@
 // are tools made over the real agents and files (tools/lib/logo-*.mjs);
 // tests stand in. A maker's refusal holds the step and says why.
 import { fileHandOver, openClientRecord } from "./client-memory";
-import { feedbackTaken,
-  logoState, setsMade, revisionsPending, CLIENT_STEPS, PAID_STEPS,
+import {
+  feedbackTaken, logoState, setsMade, revisionsPending, CLIENT_STEPS,
+  PAID_STEPS,
   MAX_ROUNDS, type LogoEvent,
 } from "./logo-order";
 import type { JobEnv, JobRan } from "./jobs";
@@ -80,17 +81,17 @@ const LEAVES: Record<string, LogoEvent["kind"]> = { adjust: "adjusted",
 
 /** The words the client wrote that no run has answered yet. */
 function said(list: LogoEvent[], of: "feedback" | "taste" | "fact") {
-  // counted by the feedbacks read, one with no words among them
+  // counted by the asks read, one with no words among them
   if (of === "feedback") {
     return list.filter((e) => e.kind === "feedback")
       .slice(feedbackTaken(list)).flatMap((e) => !e.text ? []
         : [e.concept ? `${e.concept}: ${e.text}` : e.text]);
   }
-  const asked = list.flatMap((e) => e.kind === "revision-asked"
-    && e.matter === of && e.text
-    ? [e.piece ? `${e.piece}: ${e.text}` : e.text] : []);
   const done = of === "taste" ? "revision-made" : "fixed";
-  return asked.slice(list.filter((e) => e.kind === done).length);
+  return list.filter((e) => e.kind === "revision-asked" && e.matter === of)
+    .slice(list.filter((e) => e.kind === done).length)
+    .flatMap((e) => !e.text ? [] : [e.piece ? `${e.piece}: ${e.text}`
+      : e.text]);
 }
 
 type Extra = { languages?: string[]; brief?: string; reviewer?: string };
