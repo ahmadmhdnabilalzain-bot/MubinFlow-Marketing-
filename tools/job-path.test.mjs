@@ -24,6 +24,8 @@ test('no place but jobDir builds a job path by hand', () => {
   const packages = fs.readdirSync(path.join(ROOT, 'packages'));
   const all = [...files(path.join(ROOT, 'tools')), ...packages.flatMap((p) =>
     ['src', 'live'].flatMap((d) => files(path.join(ROOT, 'packages', p, d))))];
+  // a walk that finds no file would pass whatever the code says
+  assert.ok(all.length > 500, String(all.length));
   const found = all.filter((f) => !f.endsWith('tools/lib/job-name.mjs')
     && BUILT.test(fs.readFileSync(f, 'utf8')))
     .map((f) => path.relative(ROOT, f)).sort();
