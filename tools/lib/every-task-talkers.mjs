@@ -104,7 +104,7 @@ function constant(src, file, expr, seen = new Set()) {
   const shared = /["']@payroll\/(contract|engine)/.test(text)
     ? src.files('packages/contract/src', '.ts') : [];
   return [...importsOf(src, file, text), ...shared].flatMap((f) =>
-    constant(src, f, expr, seen)).slice(0, 8);
+    constant(src, f, expr, seen));
 }
 
 export function importsOf(src, file, text = bare(src.read(file))) {
