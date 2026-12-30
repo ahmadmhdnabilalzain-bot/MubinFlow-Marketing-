@@ -7,7 +7,7 @@
 // plan trace of the made film is held against the same plan the client
 // approved. With these present the worker service never calls makeSet.
 import { heldKeptFilm } from './social-film-kept.mjs';
-import { isSilence } from './seat-silence.mjs';
+import { noTry } from './seat-silence.mjs';
 import { isFilm, motionReasons } from './social-film.mjs';
 import { gateCopy } from './social-order-text.mjs';
 import { filmLanguageFaults, languagesOf, strayArabic }
@@ -124,7 +124,7 @@ async function month(k, c, o, n, at, firstDay, mix) {
 /** A silent seat, a refused key and a held ask are no failed try: they
  * go on as thrown, and the job runner's clock asks again. */
 function notMade(e) {
-  if (isSilence(e) || e.account || e.held) throw e;
+  if (noTry(e)) throw e;
   return { ok: false, message: String(e.message) };
 }
 
@@ -190,7 +190,9 @@ export function scriptSeams(k) {
         if (why.length) return { ok: false, reasons: why };
         await k.keep(c, o, p.id, w);
         return { ok: true, script: scriptOf(w) };
-      } catch (e) { return { ok: false, reasons: [String(e.message)] }; }
+      } catch (e) {
+        return { ok: false, reasons: [notMade(e).message] };
+      }
     },
   };
 }

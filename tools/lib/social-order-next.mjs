@@ -1,6 +1,7 @@
 // Writing the month and making one piece of it (LEDGER 4wm, 4wr). The
 // month writer serves the whole set, the script-first plan and the
 // one-at-a-time order; `k` holds the doors of social-order-seams.mjs.
+import { isSilence } from './seat-silence.mjs';
 import { withoutScreens } from './social-layout-screens.mjs';
 import path from 'node:path';
 import { withActions } from './actions.mjs';
@@ -161,8 +162,8 @@ export const nextSeam = (writeMonth, whole, forPiece) => ({
       const why = unmade || piece.design?.failed ? '' : kindFault(piece);
       return why ? { ok: false, message: why } : { ok: true, piece };
     } catch (e) {
-      // a silence is the order's clock's to run again: thrown on
-      if (e.noAnswer) throw e;
+      // a silence or a refused key is the order's clock's to run again
+      if (isSilence(e) || e.account) throw e;
       // a comment not read yet holds the piece: no failed make
       return { ok: false, message: String(e.message),
         ...(e.held && { code: 'held', held: [e.held] }) };
