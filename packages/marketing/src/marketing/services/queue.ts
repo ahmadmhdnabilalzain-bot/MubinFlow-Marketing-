@@ -23,8 +23,7 @@ import { marketingQueueList } from "./queue-reading";
 import { marketingGateActions, type MarketingGateConfig }
   from "./gate-queue";
 import { marketingShowReleased } from "./queue-show";
-import { marketingKeepYes, marketingKeptApprovals, marketingPressStep }
-  from "./gate-kept";
+import { marketingKeepYes, marketingPressStep } from "./gate-kept";
 import { marketingAuditSigner, marketingSeat, marketingTx,
 } from "./queue-seat";
 import {
@@ -50,8 +49,6 @@ export function marketingQueue(
   return {
     /** What waits for the signed-in person, as the client or the operator. */
     list: guard((i) => marketingQueueList(ports, i)),
-    /** Every kept yes our check left unfinished, asked again when due. */
-    keptApprovals: () => marketingKeptApprovals(ports, gate),
     /** The exact actions released, each against its hash as shown. */
     release: guard((i) => release(ports, i, gate)),
     /** A release withdrawn by the same kind of person. */

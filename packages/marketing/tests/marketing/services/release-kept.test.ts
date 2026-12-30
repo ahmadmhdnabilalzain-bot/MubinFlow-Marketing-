@@ -2,7 +2,9 @@
 // yes is kept and the clock asks the gate again. It goes through only
 // for exactly what was shown, and nothing is released unpressed.
 import { describe, expect, it } from "vitest";
-import { marketingQueue } from "../../../src/marketing";
+import {
+  marketingKeptApprovals, marketingQueue, type MarketingGateConfig,
+} from "../../../src/marketing";
 import { peopleRig, storePost } from "./people-kit";
 
 const shown = (a: any) => ({ action: a.id, hash: a.payload.hash });
@@ -12,14 +14,15 @@ const piece = (id: string) => ({ id, kind: "text" as const,
 async function world() {
   const r = await peopleRig();
   const seat = { silent: true, says: "released", asked: 0 };
-  const q = marketingQueue(r.ports as any, r.settings, {
+  const gate: MarketingGateConfig = {
     pieceOf: async (x) => piece(x.id), ports: {
       under: (async (p: { client: string }) => {
         seat.asked += 1;
         if (seat.silent) throw new Error("the seat gave no answer");
         return { piece: "x", records: [], lines: [],
           status: seat.says, held: "held: it states a price" };
-      }) as never } });
+      }) as never } };
+  const q = marketingQueue(r.ports as any, r.settings, gate);
   const a = await storePost(r, 1, { carriesArabic: true, state: "held" });
   const get = async (kind: string, id: string) =>
     ((await r.host.ports.store.get(r.client, kind as never, id)) as any)
@@ -30,7 +33,7 @@ async function world() {
     shown: [shown(a)] }) as Promise<any>;
   const later = async (at: string) => {
     r.host.test.clock.set(at);
-    await q.keptApprovals();
+    await marketingKeptApprovals(r.ports as any, gate);
   };
   return { r, q, a, seat, get, releases, press, later };
 }
