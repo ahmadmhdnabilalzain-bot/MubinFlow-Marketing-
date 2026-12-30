@@ -6,6 +6,8 @@
 // sees the preview. A paid order never receives canned text: with no
 // door, no signed brief, or no usable answer the maker throws, and the
 // machine holds the order under that reason and tries again.
+import { aloneSaid }
+  from "../../../tools/lib/strict-answer.mjs";
 import { unlessSilent } from "../../../tools/lib/seat-silence.mjs";
 import { createHash } from "node:crypto";
 import { marketingSpoken } from "@payroll/contract";
@@ -79,9 +81,8 @@ function tooLong(platform: string, en: string, ar: string) {
 export function creativesFrom(text: string, plan: AdsPlan,
   never: readonly string[], chosen: readonly MarketingLang[]):
 { ok: true; creatives: AdsCreative[] } | { ok: false; why: string } {
-  const json = /\{[\s\S]*\}/.exec(text)?.[0];
   let ads: Record<string, unknown>[] = [];
-  try { ads = (JSON.parse(json ?? "") as { ads: typeof ads }).ads; }
+  try { ads = (aloneSaid(text) as { ads: typeof ads }).ads; }
   catch { return { ok: false, why: "the creative maker's answer was not "
     + "the ads asked for" }; }
   const out: AdsCreative[] = [];
@@ -164,7 +165,7 @@ export function panelReadOver(ask: Ask): PanelRead {
       const text = await ask({ role: "gulf-reader",
         system: `${READER}\n${q.role}`,
         task: `${q.question}\n\nAd:\n${q.material}` });
-      const a = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "") as {
+      const a = aloneSaid(text) as {
         verdict?: string; why?: string };
       const why = String(a.why ?? "");
       // a verdict with no reason is no reading

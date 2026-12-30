@@ -2,6 +2,8 @@
 // not decide it, so it confirms the decision, or says what is still open
 // and is answered again; the third round goes to the manager above both.
 // Matters nobody raised, or decided by their own seat, open no talk.
+import { aloneOf }
+  from "../../../tools/lib/strict-answer.mjs";
 import { marketingApart } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
@@ -109,7 +111,7 @@ function seats(d: DecideDeps, client: string, ask: Ask,
       const text = await say(seat, marketingTalkRuled(t) ? RULED : CONFIRM,
         t);
       try {
-        const got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "null") as
+        const got = aloneOf(text) as
           { settled?: unknown; words?: unknown } | null;
         return typeof got?.settled === "boolean" && got.words
           ? { settled: got.settled, words: String(got.words) } : null;
