@@ -51,7 +51,7 @@ export async function raiseHelp(k: HostKit, client: string,
   if (!page.startsWith("/client")) return { ok: false as const,
     code: "bad-page", message: "that page is not one of yours" };
   const words = String(f.get("words") ?? "").trim();
-  if (tooLong(words, "support")) return { ok: false as const,
+  if (tooLong(words)) return { ok: false as const,
     code: "too-long", message: "shorten the words and send them again" };
   const input: MarketingTicketInput = { kind, page, words,
     lang: String(f.get("lang")) === "ar" ? "ar" : "en",
