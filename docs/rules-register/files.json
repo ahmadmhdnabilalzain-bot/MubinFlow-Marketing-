@@ -26666,6 +26666,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/delivery-named-host.test.ts",
     "packages/host-prod/tests/review-today-locks.test.ts"
    ]
   },
@@ -26895,8 +26896,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/job-usage.test.ts",
-    "packages/host-prod/tests/seat-agent-run.test.ts"
+    "packages/host-prod/tests/agent-silent.test.ts",
+    "packages/host-prod/tests/job-usage.test.ts"
    ]
   },
   {
@@ -27505,8 +27506,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-social-host.test.ts",
-    "packages/host-prod/tests/study-order.test.ts"
+    "packages/host-prod/tests/panel-silent.test.ts",
+    "packages/host-prod/tests/review-social-host.test.ts"
    ]
   },
   {
@@ -30530,7 +30531,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-sort.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// classifier is given the words as data, never as ",
@@ -31916,11 +31917,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/support-asked.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* record refuses: line ends and control marks become one ",
-    "space. */"
+    "space. */ ⏎ /** For `.catch`: a held call and a refused ",
+    "key mean the seat was never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31960,11 +31962,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/support-promise.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "* answer; \"no answer needed\" or \"do not send\" ends the ",
-    "matter unsaid. */"
+    "matter unsaid. */ ⏎ // a seat never asked gives no answer: ",
+    "the client still gets the line"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45341,11 +45344,9 @@
     "// the answers come first: a long reason is cut, never ",
     "they"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/remake-silent.test.ts"
    ]
   },
   {
