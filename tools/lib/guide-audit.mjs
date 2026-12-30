@@ -3,6 +3,8 @@
 // the work made with it got, then accepted (and, in a checkout, put into
 // the pool) or left provisional. Run by tools/scheduler-tick.mjs once a
 // day, or by hand: node tools/guide-gaps.mjs audit.
+import { aloneSaid }
+  from './strict-answer.mjs';
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -80,8 +82,7 @@ async function verdictTalk(id, first, guide, page, results, o) {
         system: "You audit craft notes, strictly.",
         task: `${question(actionMap(o.root)
         .actions[id].is, guide, page, results)}\nYou are asked: ${q}` });
-      got = JSON.parse(said.slice(said.indexOf("{"),
-        said.lastIndexOf("}") + 1));
+      got = aloneSaid(said);
     } });
   // a ruling that the verdict does not stand was audited again above; a
   // talk still held lets nothing through
@@ -101,8 +102,7 @@ async function one(id, o) {
     page, results) });
   let got;
   try {
-    got = JSON.parse(said.slice(said.indexOf("{"),
-      said.lastIndexOf("}") + 1));
+    got = aloneSaid(said);
   } catch { got = { verdict: "keep-provisional", why: "no verdict" }; }
   got = await verdictTalk(id, got, guide, page, results, o);
   // the corrected notes pass the same check as the first ones

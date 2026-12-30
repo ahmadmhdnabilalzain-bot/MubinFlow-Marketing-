@@ -141,7 +141,7 @@ describe("approve and ask a change", () => {
       const d = r.ok ? r.value.entries.find((e) => e.kind === "delivery")
         : undefined;
       expect(d?.download).toMatchObject({ job: ORDER, version: 1,
-        url: `/client/messages/download/${ORDER}/1` });
+        of: "files", url: `/client/messages/download/${ORDER}/1` });
       expect((await zipOf(w.owner, CLIENT, ORDER, 1)).ok).toBe(true);
       expect((await zipOf(olive, CLIENT, ORDER, 1)).ok).toBe(false);
       expect((await zipOf(olive, OLIVE, ORDER, 1)).ok).toBe(false);

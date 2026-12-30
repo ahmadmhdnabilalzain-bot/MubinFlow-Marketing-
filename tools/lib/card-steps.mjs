@@ -8,7 +8,7 @@ import path from 'node:path';
 import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
 import { MEND } from './card-meaning.mjs';
-import { jsonOf } from './gen-loop-record.mjs';
+import { jsonOf, madeJson } from './gen-loop-record.mjs';
 import { carryTalks, fileCardRows, heldAsFiled, heldForRules,
   reworkAgain,
   talkReply, talkWaits }
@@ -48,7 +48,7 @@ function readable(q, text) {
       const got = jsonOf(text, 'the rule read');
       return Boolean(got.findings ?? got.drafts);
     }
-    if (MEND.test(q.task)) return Boolean(jsonOf(text, 'the card').card);
+    if (MEND.test(q.task)) return Boolean(madeJson(text, 'the card').card);
     if (q.system === FRESH_SYSTEM) return Boolean(freshAnswers(text));
     if (q.system === rankSystem) {
       const n = Object.keys(parseScores(text)).length;

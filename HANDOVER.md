@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-30T08:06Z (lead). The owner, 07:35Z: "You are the lead ...
+Updated: 2026-12-30T08:55Z (lead). The owner, 07:35Z: "You are the lead ...
 and carry on" (LEDGER 5el). Step 2 is being finished now.
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
@@ -29,6 +29,43 @@ or in the files below.
 9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
+
+## NOW, 30 DECEMBER, 10:33Z
+
+- Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
+  this one; its branch is named in its brief. Session ids: list_sessions.
+- Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD, no longer Z2. The
+  eight faults the proof found are listed, each with its test, in
+  `docs/verification/step2-proof/film-silence-mend.txt`; all mended here
+  but the rest of the eighth (readers in packages: worker C).
+- To take in, after their final reports: worker C
+  (`claude/w-z2-proof-c`, its one guard against a quoted verdict) and the
+  owner's noes (`claude/w-z2-noes`; its gaps go to tasks 3, 4 and 5).
+  Running: D counts paid calls while the website judge is silent; A walks
+  every client step of every service for a false row, then silent social,
+  search and ads seats; B the search table.
+- Trial of the whole check, run 52723377374 on cafe8480eb, seven reds: five
+  are mended here (generated text, a weak test, the rules list over its
+  size), one is the noes, one a clock test that passes alone.
+- Run `npm run gen:text` after EVERY change of this file: the sweep counts
+  its rule lines.
+- Green on Z2: website rigs 12 of 12, forty days 5 of 5, search table 36 of
+  36, two servers 32 of 32, social forty 10 of 10, social rig 18, random
+  stops 10 roads, known host, talk table 60 kinds, 23 agents, ads silent.
+  Running on the new head: social and search tables, logo, one social,
+  search and ads seat silent, website silent then back with nobody acting.
+- Next for step 2: take in E, C and the noes; freeze; the pull request and its
+  whole check;
+  the merge; the whole proof on main.
+- Task 3: joined on `claude/w-fourth-joined`; six area branches
+  `claude/w-fourth-1` to `-6` are joined into it by the lead. Types clean;
+  tests not all green yet. Then step 2's mends, `w-late-parts`,
+  `w-host-guide-pdf`, reviews, proof, pull request. To mend there: a client
+  is not told when a held post's date passes.
+- Task 4: `claude/w-every-task-2` (16 tasks found with no agent). Task 5:
+  `claude/w-clean-files`; the four readers' verdicts on every code file are
+  on `claude/w-clean-code` and `claude/w-clean-read-2` to `-4`; the lead
+  decides LIBRARY and UNWIRED; nothing deleted yet.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 

@@ -2,6 +2,7 @@
 // is counted and nothing gives up. The order's clock asks again 10 minutes,
 // one hour and six hours after the first silence, then every six hours,
 // for as long as the order is open.
+import { isSilence } from "../../../tools/lib/seat-silence.mjs";
 import { dueAfter } from "./order-held";
 
 /** The step a seat has not answered: since when, how often asked, when
@@ -15,10 +16,8 @@ const SAME_MS = 5 * 60_000;
 /** True where the model door says no answer was had: none came at all
  * (claude-ask.mjs `noAnswer`), or it holds the ask to make later
  * (paid-row.mjs `later`, a held row on the fault). Neither is a try. */
-export const unanswered = (e: unknown): boolean => {
-  const f = e as { noAnswer?: unknown; held?: unknown } | null;
-  return f?.noAnswer === true || Boolean(f?.held);
-};
+export const unanswered = (e: unknown): boolean => isSilence(e)
+  || Boolean((e as { held?: unknown } | null)?.held);
 
 /** True where our key or credit was refused (seat-silence.mjs
  * `accountFault`): no try is counted, the team is told at once. */

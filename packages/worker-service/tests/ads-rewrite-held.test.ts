@@ -2,6 +2,7 @@
 // one open team row, the client told once, and the row marked done buys
 // one more try that goes on by itself. Stand-ins only.
 import { describe, expect, it } from "vitest";
+import { AdsSilent } from "../src/ads-ports";
 import { at, own, rig } from "./ads-kit";
 
 describe("a change that cannot be written", () => {
@@ -38,5 +39,43 @@ describe("a change that cannot be written", () => {
     expect((await r.state()).creatives["cr-meta"]!.creative.text.en)
       .toBe("Warm bread");
     expect(await rows()).toEqual([]);
+  });
+
+  it("a silent writer costs no try: one row, asked on, and it goes on by "
+    + "itself", async () => {
+    const r = rig();
+    const net = { back: 10 * 24, hour: 0, calls: 0 };
+    r.ports.preview.rewrite = async (_c, _o, old) => {
+      net.calls++;
+      if (net.hour < net.back) throw new AdsSilent("no answer came.");
+      return { ...old, text: { en: "Warm bread", ar: old.text.ar } };
+    };
+    await r.pay();
+    r.st.linked = [own("meta"), own("tiktok")];
+    await r.tick(at(0));
+    r.act({ kind: "revise", creative: "cr-meta", note: "warmer", at: at(1) });
+    const open = async () => (await r.records.list<{ status: string;
+      reasons: string[] }>("senior-queue")).filter((x) =>
+      x.key.includes("ads-rewrite") && x.value.status === "open");
+    let most = 0;
+    for (let h = 1; h < net.back; h += 1) {
+      net.hour = h;
+      await r.tick(at(h));
+      most = Math.max(most, (await open()).length);
+    }
+    expect(most).toBe(1);
+    const [row] = await open();
+    expect(row!.value.reasons[0]).toContain("It is asked again by itself");
+    // ten minutes, an hour, then every six hours: never given up
+    expect(net.calls).toBeGreaterThan(30);
+    expect((await r.msgs()).filter((m) =>
+      m.en.includes("could not finish"))).toHaveLength(1);
+    for (let h = net.back; h < net.back + 12; h += 1) {
+      net.hour = h;
+      await r.tick(at(h));
+    }
+    expect((await r.state()).creatives["cr-meta"]!.creative.text.en)
+      .toBe("Warm bread");
+    expect(await open()).toEqual([]);
   });
 });

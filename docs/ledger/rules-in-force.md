@@ -2543,10 +2543,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   lines read, its fingerprint and the faults found; the audit is called done
   only when a check finds a row for every file. Until then he is told what share
   is read, never that the pool is audited.
-- 5bh: this is the order of work, each step finished before the next is called
-  done. Where two lines of the pool clash and no word of his settles it, the
+- 5bh: Where two lines of the pool clash and no word of his settles it, the
   higher standard holds, in visuals above all; his own decisions stand, and no
-  no of his is loosened by it (5bc).
+  no of his is loosened by it (5bc). (Replaced in part by 5cl.)
 - 5bi: mubinflow.ae shows three live products: MubinFlow - Insurance Brokers,
   MubinFlow - Marketing and MubinFlow - Projects (one live record of a building
   project, for developers, consultants and main contractors in the UAE). The
@@ -2872,23 +2871,10 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5ea: merge 2 lands in two steps; loops are done only after both.
 - 5eb: no worker waits for the weekly allowance.
 - 5ec: old paused work stays shut.
-- 5ed: only steps 1 and 2 have workers until the owner says otherwise.
 - 5ee: the clean-up covers all files, code lines and spent branches.
-- 5ef: nothing new is started in step 2.
 - 5eg: nothing is added until each of the five tasks is confirmed to them.
-- 5eh: no new sub-session is opened until the owner says so.
 - 5ei: every website client gets the files and a PDF guide that covers every
   common host, whatever host they name; we connect nothing.
-- 5ej: the lead finishes step 2 fully, starts nothing after it, then writes a
-  deep, detailed hand-over and stops.
-- 5ek: results and state are saved in the repository, step 2 stays open, and the
-  next account goes on from the hand-over.
-- 5el: step 2 goes on from the newest saved state; no new sub-session is opened,
-  and what follows step 2 waits for their word.
 - 5em: finished and checked sub-sessions are archived; as many workers as the
   work needs are opened; all five tasks are finished one after the other, each
-  with its proof, without waiting for a new word in between. Then, about 08:15
-  UTC, on sub-sessions from before the five tasks: "if it contradicts with the
-  stuff that we are doing ... definitely no changes in the plan. We have to
-  finish step 2 now, then task 3, 4, 5, whatever is pending." It confirms 5ec:
-  that older work is not used.
+  with its proof, without waiting for a new word in between.

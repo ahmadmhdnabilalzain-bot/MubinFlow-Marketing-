@@ -5,8 +5,9 @@ import { adWordsWhy } from "./ads-words-gate";
 import { marketingAdLanguages } from "@payroll/contract";
 import { MAX_TRIES, tell, type AdsRun, type AdsState } from "./ads-core";
 import * as say from "./ads-order-texts";
-import { type AdsAct } from "./ads-ports";
+import { AdsSilent, type AdsAct } from "./ads-ports";
 import { adShown, approve, moneyShown } from "./ads-mark";
+import { quietDue, quieted, unanswered } from "./search-quiet";
 
 /** The client's acts, each taken once. An act of another client's
  * sign-in counts for nothing; money counts only when it was asked and
@@ -48,6 +49,34 @@ export async function acts(r: AdsRun): Promise<void> {
   }
 }
 
+/** Silences of one change after which the team and the client are told. */
+const SILENT_TOLD = 3;
+
+/** The writer gave no answer: no try is counted and the clock asks again.
+ * After the third silence the team has one row, closed when the change is
+ * written, and the client is told once. */
+async function unwritten(r: AdsRun, id: string, key: string, why: string) {
+  const c = r.s.creatives[id]!;
+  c.quiet = quieted(c.quiet, `rewrite/${c.rounds}`, r.at);
+  if (c.quiet.tries < SILENT_TOLD) return;
+  await tell(r, `rewrite-held/${id}/${c.rounds}`, say.held());
+  await fileMatter(r.e, key, { client: r.client, order: r.order,
+    kind: "ads-held", at: r.at, reasons: [`The client asked for a change `
+      + `to an ad and its writer has not answered since ${
+        c.quiet.since.slice(0, 16).replace("T", " ")} UTC: “${c.note}”. ${
+        why} It is asked again by itself.`] });
+}
+
+/** True where the clock of a silent writer has not come to its next
+ * asking, nor has a person marked the row done. */
+async function resting(r: AdsRun, id: string, key: string) {
+  const c = r.s.creatives[id]!;
+  if (c.quiet?.step !== `rewrite/${c.rounds}`) return false;
+  const woken = c.quiet.tries >= SILENT_TOLD
+    && await spendMark(r.e, key, r.at);
+  return !quietDue(c.quiet, r.at, woken);
+}
+
 /** Each ad the client asked to have changed is written again; while it
  * cannot be, it is held and the team has it. */
 export async function rewrite(r: AdsRun) {
@@ -59,18 +88,23 @@ export async function rewrite(r: AdsRun) {
     // after the last try, only the team's matter marked done buys one
     if ((r.s.failures[n] ?? 0) >= MAX_TRIES
       && !await spendMark(r.e, `${key}/end`, r.at)) continue;
+    if (await resting(r, id, key)) continue;
     try {
       if (!r.p.preview.rewrite) throw new Error("no writer is joined");
       c.creative = await r.p.preview.rewrite(r.client, r.order, c.creative,
         c.note ?? "");
       Object.assign(c, { status: "shown", shownAt: r.at });
-      delete c.told;
+      delete c.told; delete c.quiet;
       delete c.print;
       delete c.note; delete r.s.held[id];
       await clearMatter(r.e, key);
       await clearMatter(r.e, `${key}/end`);
     } catch (e) {
       r.s.held[id] ??= ["the change asked for is not made yet"];
+      if (e instanceof AdsSilent || unanswered(e)) {
+        await unwritten(r, id, key, (e as Error).message);
+        continue;
+      }
       const tries = r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
       const end = tries >= MAX_TRIES ? " It is not tried again by itself: "
         + "mark this done for one more try." : "";

@@ -3,6 +3,7 @@
 // and what they use today says which would stop them. Only that one is
 // written out, so no paid word or picture goes to the first thought. A
 // buyer who takes none sends the writer back for new ones with the reason.
+import { aloneOf } from './strict-answer.mjs';
 import { WORDS_AGAIN } from './said-words.mjs';
 import { withActions } from './actions.mjs';
 import { parseDoc } from './social-layout.mjs';
@@ -219,7 +220,8 @@ export const ideaChooser = (ask, { config } = {}) => async (
   // the buyer's verdict on the talk is its own reply, as it came
   let last = '';
   const said = () => last;
-  const call = async (task) => parseDoc(last = (await named({ task, system: '',
+  const call = async (task, read = parseDoc) => read(last
+    = (await named({ task, system: '',
     model: loopModels(config ?? loopConfig()).draft, files: [],
     step: 'review' })).text);
   const task = `${IDEA}\n\n${OFFER}\nThe piece is a ${kind
@@ -243,7 +245,7 @@ export const ideaChooser = (ask, { config } = {}) => async (
     'creative-director', () => withActions({ stepAs: 'social-idea-choice' },
       () => call(`${CHOOSE}\n\n<buyer>${whoIs(p)}</buyer>\n${passed
         ? `<refused>${passed}</refused>\n` : ''}\n<ideas>${
-        listed(ideas)}</ideas>${more}`))), ideas.length);
+        listed(ideas)}</ideas>${more}`, (t) => aloneOf(t)))), ideas.length);
   const say = (role, step, words) => door(`social-talk-${step}`, role,
     async () => (await named({ task: words, system: '', files: [],
       model: loopModels(config ?? loopConfig()).draft, step: 'review' }))

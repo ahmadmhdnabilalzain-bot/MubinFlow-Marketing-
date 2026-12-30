@@ -11,7 +11,7 @@
 // filed: the run ends as an error that says so. The loop record rides
 // on the end as `loop`.
 import { generate } from "./gen-loop.mjs";
-import { jsonOf } from "./gen-loop-record.mjs";
+import { madeJson } from "./gen-loop-record.mjs";
 import { loopConfig } from "./gen-loop-config.mjs";
 import { usageContext, withUsage } from "./usage.mjs";
 
@@ -87,7 +87,7 @@ function port(inner, r, o, ctx, st) {
     t.said = t.said.replace(OUT, "").trimEnd();
     t.messages = [...t.messages.slice(0, -1), t.said];
     st.final = t;
-    return { text: JSON.stringify({ outcomes: m ? jsonOf(m[1],
+    return { text: JSON.stringify({ outcomes: m ? madeJson(m[1],
       "the outcomes block").outcomes : [], text: serial(t) }),
     model: c.model };
   };
