@@ -17,7 +17,7 @@ type Ports = Pick<MarketingActPorts, "store" | "visualEvidence">;
 
 /** The yes on the brief's order: the order of its job, or, for a brief
  * with no job, one of the client's own orders. */
-async function orderYes(p: Ports, client: string, job?: string) {
+async function orderYes(p: Pick<Ports, "store">, client: string, job?: string) {
   if (job === undefined) {
     const all = await p.store.list(client, "signup-order",
       (o) => o.briefYes !== undefined);
@@ -28,6 +28,18 @@ async function orderYes(p: Ports, client: string, job?: string) {
   if (id === undefined) return undefined;
   const order = await p.store.get(client, "signup-order", id);
   return order.ok ? order.record.briefYes : undefined;
+}
+
+/** What a client's own approval of a brief keeps as its proof: their
+ * words, and with them the order's yes, which the Store asks for. */
+export async function marketingBriefProof(p: Pick<Ports, "store">,
+  client: string, version: number, said: string): Promise<string> {
+  const l = await p.store.list(client, "document", (d) =>
+    d.envelope.artifact === "client-brief"
+    && d.envelope.version === version);
+  if (!l.ok || !l.records[0]) return said;
+  const yes = await orderYes(p, client, l.records[0].record.jobNumber);
+  return yes ? `${said}; yes to the brief ${yes.hash}`.slice(-300) : said;
 }
 
 /** How many briefs were given the client's yes or its release. */
