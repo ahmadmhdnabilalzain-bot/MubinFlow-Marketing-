@@ -1685,18 +1685,11 @@
     "opens": "No concept is made for you before it is paid.",
     "ready": "Your answers are complete. Pay in full to open the work.",
     "action": "Pay the full amount",
-<<<<<<< HEAD
-||||||| merged common ancestors
-    "waits": "Nothing after payment starts until it is paid.",
-    "brief-not-confirmed": "Confirm your brief first. Then we ask for payment.",
-    "form-not-filled": "Your ads order needs its form filled in first.",
-=======
     "waits": "Nothing after payment starts until it is paid.",
     "list-not-complete": "Some answers are missing. Finish them in the chat.",
     "order-waits": "Saved, waiting its turn. Nothing to pay yet.",
     "finish": "Finish your answers",
     "form-not-filled": "Your ads order needs its form filled in first.",
->>>>>>> origin/claude/w-fourth-join
     "arabic-logo-not-ready": "Arabic only logo kits are not ready yet.",
     "dialect-held": "Your dialect order waits: we check formal Arabic only.",
     "payments-off": "Payment is not open yet. Your order waits here.",

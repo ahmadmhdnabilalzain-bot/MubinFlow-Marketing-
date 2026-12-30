@@ -33,16 +33,9 @@ export function DirectionPick({ d, order, l, pick }: {
     <form action={pick} className="grid gap-2">{hidden}
       <label htmlFor="other-idea" className="app-t-label">
         {w(l, "other")}</label>
-<<<<<<< HEAD
-      <Textarea id="other-idea" name="text" dir="auto" required
-        maxLength={300} />
-||||||| merged common ancestors
-      <Textarea id="other-idea" name="text" dir="auto" required />
-=======
-      <WordGuard>
+      <WordGuard kind="other">
         <Textarea id="other-idea" name="text" dir="auto" required />
       </WordGuard>
->>>>>>> origin/claude/w-fourth-join
       <Button type="submit" variant="secondary" block
         data-testid="other-idea">{w(l, "send")}</Button></form>
   </section>;

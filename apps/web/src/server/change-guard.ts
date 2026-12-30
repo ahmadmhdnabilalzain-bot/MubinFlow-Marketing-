@@ -39,15 +39,9 @@ async function fact(k: HostKit, seat: Seat, client: string, job: string,
   words: string): Promise<Guarded> {
   const wordsData = `[fact correction for ${job}, not a revision round] `
     .concat(words);
-<<<<<<< HEAD
-  if (tooLong(wordsData, "change")) return TOO_LONG;
-||||||| merged common ancestors
-  if (tooLong(wordsData)) return TOO_LONG;
-=======
->>>>>>> origin/claude/w-fourth-join
   const at = await k.ports.clock.now();
   // past what one request holds, numbered requests keep every word
-  const parts = tooLong(wordsData)
+  const parts = tooLong(wordsData, "other")
     ? marketingWordParts(wordsData, CLIENT_WORDS_MAX - 40)
       .map((p, i, all) => `[part ${i + 1} of ${all.length}] ${p}`)
     : [wordsData];
@@ -66,14 +60,6 @@ async function fact(k: HostKit, seat: Seat, client: string, job: string,
 
 export async function guardChange(k: HostKit, seat: Seat, client: string,
   job: string, words: string): Promise<Guarded | null> {
-<<<<<<< HEAD
-  // the one abuse guard on a client's words: told, never cut (4za)
-  if (tooLong(words, "chat")) return TOO_LONG;
-||||||| merged common ancestors
-  // the one abuse guard on a client's words: told, never cut (4za)
-  if (tooLong(words)) return TOO_LONG;
-=======
->>>>>>> origin/claude/w-fourth-join
   // a card number is seen and nothing of the words is kept
   const card = marketingCardRefusal(words);
   if (card) return card;
