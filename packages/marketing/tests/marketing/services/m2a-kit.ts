@@ -236,7 +236,7 @@ export async function m2aRig(more: {
       status: "signed-off", date: DATE,
       signOff: { by: "account-manager", date: DATE },
       clientApproval: { name: "Faisal", role: "Operations manager",
-        date: DATE, proof: RIG.job ? YES_PROOF : "Email" } } };
+        date: DATE, proof: YES_PROOF } } };
   // the order of a job has its own signed brief: a ruling reads it
   for (const of of [{}, ofJob()].slice(0, RIG.job === undefined ? 1 : 2)) {
     const put = await store.create(CLIENT, "document",

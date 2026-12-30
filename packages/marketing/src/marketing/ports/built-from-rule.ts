@@ -53,7 +53,8 @@ function fileYesRule(refs: readonly Ref[], yes: MarketingOrderYes | null) {
  * to: the brief's approval proof holds the hash of the order's yes. A
  * client's job for a sold service that carries no order can hold no yes,
  * and is refused; our own jobs and other kinds of job ask nothing. A
- * client with orders cites no brief without naming the order's job.
+ * document that names no job is the client's own: the brief it cites is
+ * one that one of the client's orders said yes to.
  * `file`: the store of an order given as a file answers from that
  * order's own yes instead (null when it holds none). */
 export function marketingBriefYesRule(refs: readonly Ref[],
@@ -63,24 +64,22 @@ export function marketingBriefYesRule(refs: readonly Ref[],
   const brief = refs.find((r) => r.artifact === "client-brief");
   if (!brief) return null;
   if (file !== undefined) return fileYesRule(refs, file);
-  if (!job) {
-    return orders.length === 0 ? null : `the document builds on `
-      + `client-brief v${brief.version} and names no job, so no order's `
-      + `yes to it can be read${THEN}`;
-  }
-  if (job.order === undefined) {
+  if (job && job.order === undefined) {
     if (job.client === OWN || !SOLD.includes(job.kind ?? "")) return null;
     return `the document builds on client-brief v${brief.version}, and ${
       job.number} is a ${job.kind} job with no order, so no yes to its `
       + `brief is on file${THEN}`;
   }
-  const yes = (orders as Order[]).find((o) => o.id === job.order)
-    ?.briefYes?.hash;
+  if (!job && orders.length === 0) return null;
+  const yeses = (orders as Order[])
+    .filter((o) => !job || o.id === job.order)
+    .flatMap((o) => (o.briefYes ? [o.briefYes.hash] : []));
   const wrong = refs.filter((r) => r.artifact === "client-brief"
     && !(held as Cited[]).some((d) => d.envelope?.artifact === r.artifact
-      && d.envelope.version === r.version && yes !== undefined
-      && d.envelope.clientApproval?.proof.includes(yes) === true
-      && (d.jobNumber === undefined || d.jobNumber === job.number)));
+      && d.envelope.version === r.version
+      && yeses.some((y) => d.envelope!.clientApproval?.proof.includes(y))
+      && (!job || d.jobNumber === undefined
+        || d.jobNumber === job.number)));
   return wrong.length === 0 ? null : `the document builds on client-brief v${
     wrong[0]!.version}, which is not the brief the client said yes to for `
     + `this order${THEN}`;

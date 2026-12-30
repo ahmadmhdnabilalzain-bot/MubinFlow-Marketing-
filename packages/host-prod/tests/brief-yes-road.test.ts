@@ -1,6 +1,7 @@
-// A document an agent files for a client's order carries that order's
-// job, or is refused: the brief's yes rule is never skipped by a missing
-// job. Filed by the agent's own hand-in, on the host's own store.
+// The brief's yes rule is never skipped by a missing job: a document an
+// agent files with or without one is refused unless the client said yes
+// to the brief it cites. Filed by the agent's own hand-in, on the
+// host's own store.
 import { describe, expect, it } from "vitest";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingToolHost,
@@ -48,10 +49,9 @@ async function handIn(jobNumber?: string) {
 }
 
 describe("an agent's document for a client's order", () => {
-  it("is refused when it names no job", async () => {
+  it("is refused with no job and no yes to the brief", async () => {
     const r = await handIn();
-    expect(r.answer.ok).toBe(false);
-    expect(r.answer.message).toMatch(/names no job/);
+    expect(r.answer.message).toMatch(/not the brief the client said yes/);
     expect(r.kept).toBe(0);
   });
   it("is refused when its job's order has no yes to the brief", async () => {

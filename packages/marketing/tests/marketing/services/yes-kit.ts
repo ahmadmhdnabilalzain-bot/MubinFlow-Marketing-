@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import type { MarketingStoreOps } from "../../../src/marketing";
 
 const YES = "a".repeat(64);
-const YES_AT = { at: "2026-12-06T09:00:00Z", by: "Sam", hash: YES };
+export const YES_AT = { at: "2026-12-06T09:00:00Z", by: "Sam", hash: YES };
 /** The approval proof that holds that yes. */
 export const YES_PROOF = `yes to the brief ${YES}`;
 /** The order the kits' jobs are opened under. */
