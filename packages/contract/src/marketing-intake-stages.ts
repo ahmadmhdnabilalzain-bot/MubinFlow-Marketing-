@@ -101,8 +101,7 @@ export type MarketingIntakeSet = z.infer<typeof MarketingIntakeSet>;
 
 /** The platforms a client may give an account handle on. */
 export const MARKETING_HANDLE_PLATFORMS = ["instagram", "tiktok",
-  "facebook", "x", "youtube", "linkedin", "snapchat", "pinterest",
-  "threads"] as const;
+  "facebook", "x", "youtube", "linkedin", "snapchat", "threads"] as const;
 
 /** A reference the client named, and what they like about it: a web
  * address the client typed, or an account handle on a platform. A

@@ -29,11 +29,6 @@ export const COPY_SOURCES: Record<string, Source> = {
     + "single-image-ads/specs"),
   "threads-posts": row("Threads posts: limitations",
     "https://developers.facebook.com/documentation/threads/posts"),
-  "pin-specs": row("Review Pin specs",
-    "https://help.pinterest.com/en/article/review-pin-specs"),
-  "pin-ad-specs": row("Review ad specs, Pinterest Business help",
-    "https://help.pinterest.com/en/business/article/"
-    + "pinterest-product-specs"),
   "x-count": row("Counting Characters",
     "https://docs.x.com/fundamentals/counting-characters"),
   "yt-upload": row("Upload videos: title and description limits",

@@ -3,10 +3,10 @@
 // platform's own limit, and refused in words when a tag is banned or
 // has nothing to do with the client. The limits follow
 // skills/social-media-manager/frameworks/hashtags-and-keywords.md:
-// Instagram five, Pinterest ten, Threads one, LinkedIn and X three;
+// Instagram five, Threads one, LinkedIn and X three;
 // TikTok and the rest five (the recommendation reads the caption).
 export const LIMITS: Record<string, number> = { instagram: 5,
-  pinterest: 10, threads: 1, linkedin: 3, x: 3, tiktok: 5, facebook: 5,
+  threads: 1, linkedin: 3, x: 3, tiktok: 5, facebook: 5,
   youtube: 5, snapchat: 5 };
 export const DEFAULT_LIMIT = 5;
 

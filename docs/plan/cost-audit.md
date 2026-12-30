@@ -67,7 +67,7 @@ is not the rate).
   10 clients a month; verdict: keep (free).
 - 20. **Google Places, Maps**: place look-ups; charged per request after free
   quota; under USD 5 at 10 clients a month; verdict: free route.
-- 21. **Meta, TikTok, LinkedIn, X, Snap, Pinterest, WhatsApp**: publish, read
+- 21. **Meta, TikTok, LinkedIn, X, Snap, WhatsApp**: publish, read
   own data; charged free (X and WhatsApp have usage fees); not read at 10
   clients a month; verdict: keep.
 - 22. **Postgres host, object store**: the store; charged per plan; not read

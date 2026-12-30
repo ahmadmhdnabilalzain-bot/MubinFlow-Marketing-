@@ -15,8 +15,6 @@
  "packages/connect-linkedin/src/http.ts":
   ["if (n > max) { await reader?.cancel()"],
  "packages/connect-meta/src/http.ts": ["if (n > max) { await reader?.cancel()"],
- "packages/connect-pinterest/src/http.ts":
-  ["if (n > max) { await reader?.cancel()"],
  "packages/connect-shopify/src/http.ts":
   ["if (n > max) { await reader?.cancel()"],
  "packages/connect-snapchat/src/http.ts":
