@@ -17,11 +17,6 @@ const ALLOWED = {
     'no reading is "unanswered": the message is held for a person',
   [`${M}/intake-sort-screen.ts {classifier.classify}`]:
     'no reading is "not routine": the message goes to a person',
-  [`${M}/floor-guide.ts {q.m.ask}`]:
-    'throws on a refused key and a held call; else spends the budget',
-  [`${M}/floor-guide.ts {drafted}`]: 'the run is held with the reason',
-  [`${M}/floor-guide.ts {talks.answeredIds}`]:
-    'the run is held with the reason',
   [`${M}/intake-chat-core.ts {d.reviewer}`]:
     'the error is kept whole and handed back as `fault`',
   [`${M}/orchestrator-run.ts {p.runner.run}`]:

@@ -2404,6 +2404,10 @@
    ]
   },
   "intake-paid": {
+   "q.campaigns": [
+    "For Google ads, which campaign types: search, shopping, ",
+    "performance max, video? Say none, or ask us to advise."
+   ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
     "and who decides? Tell me all you can; a voice note is fine."
@@ -2604,86 +2608,6 @@
     "Are there ads or brands you like? A name is enough; say ",
     "what you like in each, or say none. Only if you like: it ",
     "is never a must."
-   ]
-  },
-  "intake-paid-search": {
-   "q.offer": [
-    "Tell me fully what you sell: each thing you offer, who it is ",
-    "for, what it costs or the range, and what sets you apart."
-   ],
-   "q.language": [
-    "Which language or languages should the ads be in: English, ",
-    "Arabic or both? Arabic is formal Arabic unless you want a ",
-    "dialect, and say which. UAE consumer law (Federal Law 15 of ",
-    "2020, article 26) asks for Arabic in adverts to consumers, ",
-    "with other languages beside it. This is not legal advice. ",
-    "The choice is yours."
-   ],
-   "q.buyer": [
-    "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? Tell me all you can; a voice note is fine."
-   ],
-   "q.today": [
-    "Before they come to you, what do those buyers use or do ",
-    "today?"
-   ],
-   "q.annoys": [
-    "What annoys them about doing it that way?"
-   ],
-   "q.proof": [
-    "What can you show for it? A review, a photo, a number or ",
-    "a finished job is enough."
-   ],
-   "q.notReady": [
-    "Is anything not ready yet that we must not talk about? ",
-    "Say nothing if all is ready."
-   ],
-   "q.assets": [
-    "Do you have ad copy already written? Send it, or say ",
-    "none."
-   ],
-   "q.references": [
-    "Are there ads or brands you like? A name is enough; say ",
-    "what you like in each, or say none. Only if you like: it ",
-    "is never a must."
-   ]
-  },
-  "intake-search-keywords": {
-   "q.offer": [
-    "Tell me fully what you sell: each thing you offer, who it is ",
-    "for, what it costs or the range, and what sets you apart."
-   ],
-   "q.buyer": [
-    "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? Tell me all you can; a voice note is fine."
-   ],
-   "q.today": [
-    "Before they come to you, what do those buyers use or do ",
-    "today?"
-   ],
-   "q.annoys": [
-    "What annoys them about doing it that way?"
-   ],
-   "q.proof": [
-    "What can you show for it? A review, a photo, a number or ",
-    "a finished job is enough."
-   ],
-   "q.notReady": [
-    "Is anything not ready yet that we must not talk about? ",
-    "Say nothing if all is ready."
-   ],
-   "q.assets": [
-    "Do you have a keyword list already? Send it, or say ",
-    "none."
-   ],
-   "q.references": [
-    "When you search for what you sell, which sites that come ",
-    "up do you like? Say what you like in each, or say none. ",
-    "Only if you like: it is never a must."
-   ],
-   "q.socialPages": [
-    "Send the links to your social media pages, such as ",
-    "Instagram, or say you have none."
    ]
   },
   "intake-search-optimisation": {

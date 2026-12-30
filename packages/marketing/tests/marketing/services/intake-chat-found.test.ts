@@ -15,7 +15,7 @@ import { t9Rig } from "./t9-kit";
 const SITE = "https://dune-bakery.example/";
 const AT = "2026-12-25T10:00:00.000Z";
 const SERVICES = ["website", "logo-identity", "organic-social",
-  "paid-social", "paid-search", "search-optimisation"] as const;
+  "paid-social", "search-optimisation"] as const;
 const state = (over: object = {}) => ({ client: "demo-bakery",
   order: "o1", service: "website", floor: {}, benchmarks: [],
   turns: [{ from: "client", at: AT, text: `We are Dune, ${SITE}` }],

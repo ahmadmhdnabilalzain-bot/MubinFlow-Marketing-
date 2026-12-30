@@ -128,8 +128,8 @@ describe("the rules", () => {
   });
   it("ask the reviewer for the list and the assets", () => {
     expect(stagedReviewRules("website")).toMatch(/upgrade/);
-    expect(stagedReviewRules("paid-search")).not.toMatch(/upgrade/);
-    expect(stagedReviewRules("paid-search")).toMatch(/deliverable list/);
+    expect(stagedReviewRules("paid-social")).not.toMatch(/upgrade/);
+    expect(stagedReviewRules("paid-social")).toMatch(/deliverable list/);
   });
   it("reach the reviewer's run", async () => {
     const seen: SessionRequest[] = [];

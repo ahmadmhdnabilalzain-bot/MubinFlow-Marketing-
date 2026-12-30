@@ -310,6 +310,16 @@
      "ownYes": true
     },
     {
+      "id": "campaigns", "field": "campaigns", "required": true,
+      "en": [
+        "For Google ads, which campaign types: search, shopping,",
+        "performance max, video? Say none, or ask us to advise."
+      ],
+      "what": "Google campaign types wanted", "usedBy": ["paid/ads-order"],
+      "readFrom": [], "inHand": "Named types, that we advise, or none",
+      "answer": "taste", "ownYes": false
+    },
+    {
      "id": "keywords", "field": "keywords", "required": true,
      "en": [
       "For search ads: which keywords or words to buy, which",
@@ -446,7 +456,7 @@
      "what": "The Snapchat Public Profile ID", "usedBy": ["paid/ads-order"],
      "readFrom": [], "inHand": "The ID as shown", "answer": "fact",
      "ownYes": true, "notNeeded": "Snapchat is not chosen",
-     "skipIf": {"line": "channels", "lacks": ["snap"]}
+     "skipIf": {"line": "channels", "lacks": ["snapchat"]}
     },
     {
      "id": "linkedinPage", "field": "linkedinPage", "required": false,
@@ -502,7 +512,7 @@
      "usedBy": ["paid/ads-order"], "readFrom": [],
      "inHand": "That it is added", "answer": "fact", "ownYes": true,
      "notNeeded": "X is not chosen",
-     "skipIf": {"line": "channels", "lacks": ["x", " x", "twitter"]}
+     "skipIf": {"line": "channels", "lacks": ["x"]}
     },
     {
      "id": "redditSetup", "field": "redditSetup", "required": false,

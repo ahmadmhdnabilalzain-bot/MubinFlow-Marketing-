@@ -14465,40 +14465,11 @@
    ]
   },
   {
-   "id": "org/client-arabic/groups/intake-paid-search.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"which should we never advertise?\" ⏎ \"performance max, ",
-    "video? Say I don't know to let us advise.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/groups/intake-paid.json",
    "rules": 1,
    "kinds": "all",
    "words": [
     "\"What result must paid media deliver: leads, sales, \","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/groups/intake-search-keywords.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"brands we must never target.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14579,7 +14550,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 69,
+   "rules": 64,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -15134,36 +15105,6 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_intake-paid-search.json",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "\"page that is ready, or must we write and build them?\" ⏎ ",
-    "\"first, and which should we never advertise?\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_intake-paid-search.tools.json",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "\"page that is ready, or must we write and build them?\" ⏎ ",
-    "\"first, and which should we never advertise?\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/records/client_intake-paid.json",
    "rules": 1,
    "kinds": "all",
@@ -15183,38 +15124,6 @@
    "kinds": "all",
    "words": [
     "\"What result must paid media deliver: leads, sales, \","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_intake-search-keywords.json",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "\"or brands we must never target.\" ⏎ \"the rewrite changed a ",
-    "word that must not differ: A \","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "org/client-arabic/records/client_intake-search-keywords.",
-    "tools.json"
-   ],
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"or brands we must never target.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15600,22 +15509,6 @@
    ]
   },
   {
-   "id": "org/intake/paid-search.json",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "\"must be in hand before payment. `with`: files whose lines ",
-    "it\", ⏎ \"Is anything not ready yet that we must not talk ",
-    "about?\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/intake/paid-social.json",
    "rules": 4,
    "kinds": "all",
@@ -15639,22 +15532,6 @@
     "\"must be in hand before payment. `with`: files whose lines ",
     "it\", ⏎ \"What result must paid media deliver: leads, ",
     "sales,\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/intake/search-keywords.json",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "\"must be in hand before payment. `with`: files whose lines ",
-    "it\", ⏎ \"Is anything not ready yet that we must not talk ",
-    "about?\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31077,6 +30954,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-canon.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// 5dq, 5dv): the agent records the client's meaning, and ",
+    "code never"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-line-",
+     "skips.test.ts"
+    ]
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/intake-chat-ac",
     "tions.ts"
@@ -31263,11 +31156,12 @@
     "back into it. ⏎ * is made and filed. Never throws the chat ",
     "over. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-line-",
+     "skips.test.ts"
+    ]
    ]
   },
   {
@@ -31315,8 +31209,8 @@
      "-line.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-no-of",
-     "fers.test.ts"
+     "packages/marketing/tests/marketing/services/intake-line-",
+     "skips.test.ts"
     ]
    ]
   },
@@ -31540,7 +31434,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-lines.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// as in hand, never with a bare yes or no where a fact is ",
@@ -31949,6 +31843,10 @@
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-line-",
+     "walk.test.ts"
+    ],
     [
      "packages/marketing/tests/marketing/services/list-example",
      "s-door.test.ts"

@@ -178,10 +178,15 @@ const SPOKEN = [{ field: "contact", value: "Mariam, 0501234567" },
   { field: "enquiries", value: "WhatsApp, answered by Mariam" },
   { field: "licence", value: "Trade licence number shown as given" }];
 /** Every line of a service's list: those spoken, then the rest. */
+const CANONICAL: Record<string, string> = { pieces: "none",
+  language: "english", channels: "instagram", package: "12" };
 /** A story line wants the whole story (LEDGER 5dq). */
 export function inFull(service: MarketingIntakeService, field: string,
   said = `${field} as the client said it`) {
-  const words = marketingIntakeLine(service, field)?.minWords ?? 0;
+  const line = marketingIntakeLine(service, field);
+  // a line a skip rule reads takes only its canonical names
+  if (line?.ruled) return CANONICAL[field] ?? "none";
+  const words = line?.minWords ?? 0;
   const times = 1 + Math.floor(words / said.split(" ").length);
   return Array.from({ length: times }, () => said).join(", ");
 }
