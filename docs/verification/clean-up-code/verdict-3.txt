@@ -1,0 +1,1273 @@
+# Verdicts for read-3.txt: 469 paths
+# GO 300, KEEP 155, UNWIRED 14. Nothing deleted, no code changed.
+# Searched for each: who imports its exports (through index files, dynamic
+# imports, loads by package name and the @src alias), its path and file name
+# in tracked files, package scripts, CI, ledger-map rows, the tests those
+# rows name, and current guides. lab, jobs and history papers do not count.
+# "mend" = a list or matrix row names the file and must change with it.
+# A path longer than the line breaks after a "/".
+## engines/files-gateway
+KEEP engines/files-gateway/worker.d.mts: types of the gateway Worker; source of
+  the deployed gateway Worker, its client is
+  packages/edit-remote/src/gateway.ts:1
+KEEP engines/files-gateway/worker.mjs: the signed-address file gateway Worker;
+  source of the deployed gateway Worker, its client is
+  packages/edit-remote/src/gateway.ts:1
+## packages/arabic-gate
+KEEP packages/arabic-gate/src/vet.ts: Vetting of the checkers; rule 4me:
+  org/ledger-map/4me.json:11 names test
+  packages/arabic-gate/tests/vet-live.test.ts
+## packages/arabic-nlp
+GO packages/arabic-nlp/py/analyse.py: Join tokenising, dialect routing and
+  sentiment for each comment; comment analysis; arabic-gate does Arabic, no
+  importer
+GO packages/arabic-nlp/py/backends.py: The models behind a port; comment
+  analysis; arabic-gate does Arabic, no importer
+GO packages/arabic-nlp/py/job.py: Route Arabic comments by dialect and score
+  sentiment; comment analysis; arabic-gate does Arabic, no importer
+GO packages/arabic-nlp/py/routes.py: Turn a dialect label into a route for the
+  copy and reply agents; comment analysis; arabic-gate does Arabic, no importer
+GO packages/arabic-nlp/py/tokenise.py: Tokenise Arabic comments with CAMeL Tools
+  (offline, no model); comment analysis; arabic-gate does Arabic, no importer
+GO packages/arabic-nlp/src/check.ts: Check routing against a labelled set and
+  say where it went wrong; comment analysis; arabic-gate does Arabic, no
+  importer
+GO packages/arabic-nlp/src/index.ts: entry of the Arabic comment job; comment
+  analysis; arabic-gate does Arabic, no importer
+GO packages/arabic-nlp/src/run.ts: Run the Python job as a separate process and
+  check what it says; comment analysis; arabic-gate does Arabic, no importer
+GO packages/arabic-nlp/src/schema.ts: What goes in and out of the Arabic comment
+  job; comment analysis; arabic-gate does Arabic, no importer
+GO packages/arabic-nlp/src/words.ts: Plain words for a report, so the limits
+  travel with the numbers; comment analysis; arabic-gate does Arabic, no
+  importer
+## packages/brand-kit
+GO packages/brand-kit/scripts/mockups-proof.ts: Free proof for the mock-up
+  scenes; proof script of the mock-ups; no script or CI
+GO packages/brand-kit/src/capture-tokens.ts: Capture a client's public page with
+  our capture tool, then write its ..; brand-kit export no product code or
+  command imports; mend its rows in org/master-plan-map.json
+GO packages/brand-kit/src/letterforms-data.ts: Stroke skeletons for a drawn
+  geometric alphabet, one unit square per ..; brand-kit export no product code
+  or command imports
+GO packages/brand-kit/src/letterforms.ts: Drawn wordmark options; brand-kit
+  export no product code or command imports
+GO packages/brand-kit/src/print-cmyk.ts: Print output, step 5; print steps
+  reached from the index only; mend matrix row
+  docs/standards/skill-matrix-logo.md
+GO packages/brand-kit/src/print-ink.ts: Print output, step 4; print steps
+  reached from the index only
+GO packages/brand-kit/src/print-preflight.ts: Print output, step 6; print steps
+  reached from the index only; mend matrix row
+  docs/standards/skill-matrix-business-kit.md and 1 more
+GO packages/brand-kit/src/safe-check.ts: The check on a delivered picture or
+  video frames; brand-kit export no product code or command imports; mend matrix
+  row docs/standards/creative-director-matrix-part-2.md and 2 more
+GO packages/brand-kit/src/safe-contrast.ts: Text contrast on the pixels behind
+  the text, with colour.ts; brand-kit export no product code or command imports;
+  mend its rows in org/master-plan-map.json; mend matrix row
+  docs/standards/skill-matrix-graphic-designer.md and 1 more
+GO packages/brand-kit/src/safe-types.ts: Contrast and safe-zone check; brand-kit
+  export no product code or command imports
+GO packages/brand-kit/src/safe-zone.ts: The safe zone of a placement, read from
+  delivery-profiles, as a ..; brand-kit export no product code or command
+  imports; mend matrix row docs/standards/skill-matrix-graphic-designer.md
+GO packages/brand-kit/src/shadows.ts: Box shadows read from CSS text, as W3C
+  shadow tokens; brand-kit export no product code or command imports
+GO packages/brand-kit/src/site-tokens.ts: Design tokens of a client's existing
+  site; brand-kit export no product code or command imports; mend its rows in
+  org/master-plan-map.json
+GO packages/brand-kit/src/tokens.ts: W3C design tokens (the Design Tokens
+  Community Group format) from a ..; brand-kit export no product code or command
+  imports; mend its rows in org/brand-matrix.json, org/master-plan-map.json
+## packages/business-kit
+GO packages/business-kit/scripts/measure.ts: Runs the whole kit flow on one
+  made-up UAE business and files what it ..; one-off measuring run; no script or
+  CI
+GO packages/business-kit/src/idml/index.ts: the IDML template list; IDML,
+  kashida and page PDF path; no product importer
+GO packages/business-kit/src/idml/model.ts: What a template says, before it is
+  written as IDML; IDML, kashida and page PDF path; no product importer
+GO packages/business-kit/src/idml/parts.ts: The fixed parts of an IDML package;
+  IDML, kashida and page PDF path; no product importer
+GO packages/business-kit/src/idml/pdf.ts: A proof PDF of a template through the
+  existing PDF writer; IDML, kashida and page PDF path; no product importer
+GO packages/business-kit/src/idml/spread.ts: Spreads, pages, frames and stories;
+  IDML, kashida and page PDF path; no product importer
+GO packages/business-kit/src/idml/tpl-card.ts: Two business cards, one per
+  pattern family; IDML, kashida and page PDF path; no product importer
+GO packages/business-kit/src/idml/tpl-common.ts: What every template shares;
+  IDML, kashida and page PDF path; no product importer
+GO packages/business-kit/src/idml/tpl-sheets.ts: The letterhead template; IDML,
+  kashida and page PDF path; no product importer
+GO packages/business-kit/src/idml/writer.ts: IDML writer, from the published
+  IDML specification (Adobe, "IDML File ..; IDML, kashida and page PDF path; no
+  product importer; mend matrix row
+  docs/standards/skill-matrix-graphic-designer.md
+GO packages/business-kit/src/idml/xml.ts: Tiny XML helpers for the IDML parts;
+  IDML, kashida and page PDF path; no product importer
+GO packages/business-kit/src/idml/zipw.ts: A zip writer for the IDML package;
+  IDML, kashida and page PDF path; no product importer
+GO packages/business-kit/src/kashida.ts: Justified Arabic with kashida (the
+  stretch bar, U+0640); IDML, kashida and page PDF path; no product importer;
+  mend its rows in org/brand-matrix.json; mend matrix row
+  docs/standards/skill-matrix-business-kit.md
+GO packages/business-kit/src/pdf-out.ts: Pages to a PDF with pdf-lib; IDML,
+  kashida and page PDF path; no product importer
+## packages/connect-shopify
+UNWIRED packages/connect-shopify/src/call.ts: order: "Integrations with shopify"
+  available, LEDGER.md:868; call from the website order,
+  packages/host-prod/src/connectors.ts; keep or go is also still open with the
+  owner
+UNWIRED packages/connect-shopify/src/cart.ts: order: "Integrations with shopify"
+  available, LEDGER.md:868; call from the website order,
+  packages/host-prod/src/connectors.ts; keep or go is also still open with the
+  owner
+UNWIRED packages/connect-shopify/src/ctx.ts: order: "Integrations with shopify"
+  available, LEDGER.md:868; call from the website order,
+  packages/host-prod/src/connectors.ts; keep or go is also still open with the
+  owner
+UNWIRED packages/connect-shopify/src/http.ts: order: "Integrations with shopify"
+  available, LEDGER.md:868; call from the website order,
+  packages/host-prod/src/connectors.ts; keep or go is also still open with the
+  owner
+UNWIRED packages/connect-shopify/src/index.ts: order: "Integrations with
+  shopify" available, LEDGER.md:868; call from the website order,
+  packages/host-prod/src/connectors.ts; keep or go is also still open with the
+  owner
+UNWIRED packages/connect-shopify/src/market.ts: order: "Integrations with
+  shopify" available, LEDGER.md:868; call from the website order,
+  packages/host-prod/src/connectors.ts; keep or go is also still open with the
+  owner
+UNWIRED packages/connect-shopify/src/price.ts: order: "Integrations with
+  shopify" available, LEDGER.md:868; call from the website order,
+  packages/host-prod/src/connectors.ts; keep or go is also still open with the
+  owner
+UNWIRED packages/connect-shopify/src/queries.ts: order: "Integrations with
+  shopify" available, LEDGER.md:868; call from the website order,
+  packages/host-prod/src/connectors.ts; keep or go is also still open with the
+  owner
+UNWIRED packages/connect-shopify/src/read.ts: order: "Integrations with shopify"
+  available, LEDGER.md:868; call from the website order,
+  packages/host-prod/src/connectors.ts; keep or go is also still open with the
+  owner
+UNWIRED packages/connect-shopify/src/setup.ts: order: "Integrations with
+  shopify" available, LEDGER.md:868; call from the website order,
+  packages/host-prod/src/connectors.ts; keep or go is also still open with the
+  owner
+UNWIRED packages/connect-shopify/src/shape.ts: order: "Integrations with
+  shopify" available, LEDGER.md:868; call from the website order,
+  packages/host-prod/src/connectors.ts; keep or go is also still open with the
+  owner
+## packages/connect-youtube
+GO packages/connect-youtube/src/quota.ts: The quota a piece costs, from the
+  table of `pages.ts`; quota estimate nobody calls
+## packages/delivery-profiles
+GO packages/delivery-profiles/src/captions-check.ts: The caption check; table or
+  caption path no product code reads; mend matrix row
+  docs/standards/skill-matrix-arabic-editor.md and 1 more
+GO packages/delivery-profiles/src/captions-plan.ts: The burnt-in caption plan;
+  table or caption path no product code reads
+KEEP packages/delivery-profiles/src/captions-write.ts: SRT and WebVTT files from
+  captions; rule 4mn: org/ledger-map/4mn-no-gemini-arabic.json:10 names test
+  packages/media-gen/tests/stt.test.ts
+GO packages/delivery-profiles/src/copy-sources.ts: The pages the copy limits
+  were read from, on the day read; table or caption path no product code reads;
+  mend its rows in org/old-ways.json
+GO packages/delivery-profiles/src/display-data.ts: Google display; table or
+  caption path no product code reads; mend its rows in
+  tools/lib/five-services-allowed.json
+GO packages/delivery-profiles/src/market-check.ts: The checker for the display
+  profiles; table or caption path no product code reads
+GO packages/delivery-profiles/src/market-core.ts: The Google display profiles;
+  table or caption path no product code reads
+GO packages/delivery-profiles/src/market-facts.ts: A short way to say where a
+  figure comes from, for the display rows; table or caption path no product code
+  reads
+GO packages/delivery-profiles/src/market-index.ts: The display rows, and a
+  lookup; table or caption path no product code reads
+GO packages/delivery-profiles/src/not-found.ts: What no page read could give, so
+  no profile states it; table or caption path no product code reads
+## packages/edit
+GO packages/edit/engines/resolve/bridge.py: Runs beside DaVinci Resolve Studio
+  and answers the finishing; Resolve finishing is deferred; nothing starts it
+GO packages/edit/engines/resolve/stand-in/DaVinciResolveScript.py: A stand-in
+  for Resolve's scripting module, for tests only; Resolve finishing is deferred;
+  nothing starts it
+KEEP packages/edit/src/audiogram.ts: An audiogram; rule 4au:
+  org/ledger-map/1a-4ck.json:961 names test
+  packages/edit/tests/time-tools.test.ts
+KEEP packages/edit/src/bench.ts: The editor's bench; imported by kept
+  packages/edit/src/service.ts:6
+GO packages/edit/src/captions.ts: Burned-in captions from word timings; bench
+  operation no kept code or command reaches; mend matrix row
+  docs/standards/skill-matrix-film-editor.md
+KEEP packages/edit/src/cut.ts: Cutting: pure edits of a timeline; imported by
+  kept packages/edit/src/service.ts:8
+KEEP packages/edit/src/dead-air.ts: Dead-air removal; evidence of rule 4jt at
+  org/ledger-map/4gt-4lb.json:780
+KEEP packages/edit/src/deinterlace.ts: Deinterlace; evidence of rule 4jt at
+  org/ledger-map/4gt-4lb.json:779
+GO packages/edit/src/edl.ts: CMX3600 EDL, written and read; bench operation no
+  kept code or command reaches; mend matrix row
+  docs/standards/skill-matrix-colour-grading.md and 1 more
+GO packages/edit/src/fcpxml.ts: FCPXML 1.10, written and read (the dialect this
+  module writes; bench operation no kept code or command reaches; mend matrix
+  row docs/standards/skill-matrix-film-editor.md
+KEEP packages/edit/src/hls-pack.ts: One film packed as an adaptive HLS ladder;
+  imported by tools/live/web-blocks/fixtures.mjs:60, which is not on an unused
+  list
+GO packages/edit/src/interchange.ts: What a round trip must keep; bench
+  operation no kept code or command reaches
+KEEP packages/edit/src/joins.ts: The join between two clips, set by name;
+  imported by kept packages/edit/src/service.ts:9
+GO packages/edit/src/overlays.ts: Finished overlays with transparency (the
+  studio's title files) laid ..; bench operation no kept code or command reaches
+GO packages/edit/src/plate-lock.ts: Product plate-lock; bench operation no kept
+  code or command reaches; mend matrix row
+  docs/standards/skill-matrix-compositing.md
+KEEP packages/edit/src/redact.ts: Redact: hide a pixel box in a clip by blur,
+  pixelation or delogo; rule 4jt: org/ledger-map/4gt-4lb.json:779 names test
+  packages/edit/src/deinterlace.ts
+KEEP packages/edit/src/refuse-route.ts: The refusals of `refuse.ts`, routed;
+  rule 4au: org/ledger-map/1a-4ck.json:960 names test
+  packages/edit/tests/refuse-route.test.ts
+KEEP packages/edit/src/refuse.ts: What this bench cannot do, said plainly; rule
+  5ay: org/ledger-map/4vi-launch-terms.json:1383 names test
+  packages/edit/tests/film-sizes.test.ts
+GO packages/edit/src/resolve-bridge.ts: Two ways to reach a ResolveSession;
+  Resolve finishing is deferred; no product caller
+KEEP packages/edit/src/service.ts: The service behind the three tools; rule 4au:
+  org/ledger-map/1a-4ck.json:960 names test
+  packages/edit/tests/refuse-route.test.ts
+KEEP packages/edit/src/smart-cut.ts: A frame-exact cut of an H.264 file that
+  re-encodes only the frames ..; rule 4au: org/ledger-map/1a-4ck.json:961 names
+  test packages/edit/tests/time-tools.test.ts
+GO packages/edit/src/sphere.ts: Sphere view; bench operation no kept code or
+  command reaches
+GO packages/edit/src/straighten.ts: Straighten; bench operation no kept code or
+  command reaches
+KEEP packages/edit/src/takes.ts: Choosing among takes; imported by kept
+  packages/edit/src/service.ts:16
+KEEP packages/edit/src/tools.ts: The tools an agent reaches the bench by, and
+  the service behind them; imported by kept packages/edit/src/service.ts:18
+## packages/engine
+GO packages/engine/src/marketing/agency-diff.ts: Agency diff; agency arithmetic
+  no flow calls
+GO packages/engine/src/marketing/agency-flow.ts: Agency flow; agency arithmetic
+  no flow calls; mend matrix row docs/standards/skill-matrix-project-manager.md
+GO packages/engine/src/marketing/agency-items.ts: Agency items; agency
+  arithmetic no flow calls; mend matrix row
+  docs/standards/skill-matrix-project-manager.md
+GO packages/engine/src/marketing/agency-load.ts: Agency load; agency arithmetic
+  no flow calls
+KEEP packages/engine/src/marketing/agency-margin.ts: Agency margin; rule 4g:
+  org/ledger-map/1a-4ck.json:413 names test
+  packages/engine/tests/marketing/agency-margin.test.ts
+GO packages/engine/src/marketing/agency-stats.ts: Agency statistics; agency
+  arithmetic no flow calls
+GO packages/engine/src/marketing/ai-answer-read.ts: Reads one AI answer;
+  replaced by packages/ai-visibility, which is used; mend matrix row
+  docs/standards/skill-matrix-marketing-strategist.md
+GO packages/engine/src/marketing/ai-answer-run.ts: Runs the fixed set through
+  the passed-in caller, once per product per ..; replaced by
+  packages/ai-visibility, which is used; mend its rows in
+  org/master-plan-map.json; mend matrix row
+  docs/standards/skill-matrix-marketing-strategist.md and 1 more
+GO packages/engine/src/marketing/ai-answer-set.ts: The fixed prompt set;
+  replaced by packages/ai-visibility, which is used
+GO packages/engine/src/marketing/ai-answer-trend.ts: Rates and the trend over
+  runs; replaced by packages/ai-visibility, which is used; mend its rows in
+  org/master-plan-map.json; mend matrix row
+  docs/standards/skill-matrix-seo-specialist.md
+GO packages/engine/src/marketing/ai-answer-types.ts: types of the AI-answer
+  check; replaced by packages/ai-visibility, which is used
+GO packages/engine/src/marketing/arabic-copy-check.ts: Arabic copy checker;
+  replaced by packages/arabic-gate, which is used; mend matrix row
+  docs/standards/skill-matrix-community.md and 3 more
+GO packages/engine/src/marketing/arabic-copy-numerals.ts: its numeral rule;
+  replaced by packages/arabic-gate, which is used; mend matrix row
+  docs/standards/skill-matrix-arabic-editor.md
+GO packages/engine/src/marketing/arabic-copy-punct.ts: its punctuation rule;
+  replaced by packages/arabic-gate, which is used; mend matrix row
+  docs/standards/skill-matrix-arabic-editor.md
+GO packages/engine/src/marketing/arabic-copy.ts: its entry; replaced by
+  packages/arabic-gate, which is used
+GO packages/engine/src/marketing/community-check.ts: Compare the figures an
+  agent wrote in an engagement log with the ones ..; creator rights or
+  community, not sold; mend matrix row docs/standards/skill-matrix-community.md
+GO packages/engine/src/marketing/feed-check.ts: Checks a read feed against the
+  Google Merchant Center and Meta ..; product feed check; packages/feed-opt is
+  what runs; mend its rows in tools/fixtures/word-checks.json; mend matrix row
+  docs/standards/skill-matrix-ppc-specialist.md
+GO packages/engine/src/marketing/feed-read.ts: Reads a product feed (CSV, TSV,
+  RSS or Atom XML) into rows of named ..; product feed check; packages/feed-opt
+  is what runs
+GO packages/engine/src/marketing/feed-rules.ts: The field rules a product feed
+  is held to, for Google Merchant Center ..; product feed check;
+  packages/feed-opt is what runs
+GO packages/engine/src/marketing/figures-read.ts: A platform's answer made into
+  our figures; agency arithmetic no flow calls; mend matrix row
+  docs/standards/skill-matrix-marketing-strategist.md
+GO packages/engine/src/marketing/gulf-calendar-check-content.ts: content
+  calendar checker; checker no flow calls
+GO packages/engine/src/marketing/gulf-calendar-check-plan.ts: project plan date
+  checker; checker no flow calls
+GO packages/engine/src/marketing/gulf-calendar-check.ts: One thing a check
+  found, with where and why; checker no flow calls; mend matrix row
+  docs/standards/skill-matrix-account-manager.md and 6 more
+GO packages/engine/src/marketing/gulf-calendar-keys.ts: One key date of a
+  country; module no product code or command imports
+GO packages/engine/src/marketing/health-score.ts: Account health; agency
+  arithmetic no flow calls; mend its rows in org/master-plan-map.json; mend
+  matrix row docs/standards/skill-matrix-account-manager.md
+GO packages/engine/src/marketing/kpi-tree-input.ts: The KPI tree's input; agency
+  arithmetic no flow calls
+GO packages/engine/src/marketing/kpi-tree.ts: The KPI tree; agency arithmetic no
+  flow calls; mend matrix row docs/standards/skill-matrix-marketing-analyst.md
+  and 2 more
+GO packages/engine/src/marketing/lexicon-attest.ts: How well a word is attested
+  for one country on one day; replaced by packages/arabic-gate, which is used;
+  mend matrix row docs/standards/skill-matrix-gulf-reader.md
+GO packages/engine/src/marketing/lexicon-check.ts: usage word check; replaced by
+  packages/arabic-gate, which is used; mend matrix row
+  docs/standards/skill-matrix-arabic-editor.md and 2 more
+GO packages/engine/src/marketing/lexicon-data.ts: Emirati usage list; replaced
+  by packages/arabic-gate, which is used
+GO packages/engine/src/marketing/lexicon-match.ts: usage word finder; replaced
+  by packages/arabic-gate, which is used; mend matrix row
+  docs/standards/skill-matrix-gulf-reader.md
+GO packages/engine/src/marketing/lexicon-sensitive.ts: Religious and royal terms
+  that route a line to a person; replaced by packages/arabic-gate, which is
+  used; mend matrix row docs/standards/skill-matrix-arabic-editor.md and 2 more
+GO packages/engine/src/marketing/preflight-claim-match.ts: Whether a
+  substantiation record is about a claim; old pre-flight entry; live checks are
+  the council and ads pre-flights; no caller
+GO packages/engine/src/marketing/preflight-claims.ts: The claims gate; old
+  pre-flight entry; live checks are the council and ads pre-flights; no caller;
+  mend its rows in org/master-plan-map.json, tools/fixtures/word-checks.json;
+  mend matrix row docs/standards/creative-director-matrix-part-2.md and 3 more
+GO packages/engine/src/marketing/preflight-consent.ts: The consent gate; e-mail
+  consent or creator posts, not sold; no caller; mend its rows in
+  org/master-plan-map.json; mend matrix row
+  docs/standards/skill-matrix-graphic-designer.md
+GO packages/engine/src/marketing/preflight-disclosure.ts: What a creator post's
+  own words tell a reader about the return; old pre-flight entry; live checks
+  are the council and ads pre-flights; no caller
+GO packages/engine/src/marketing/preflight-endorsement.ts: The endorsement gate;
+  e-mail consent or creator posts, not sold; no caller; mend matrix row
+  docs/standards/creative-director-matrix-part-2.md and 1 more
+GO packages/engine/src/marketing/preflight-read.ts: The blind reader's step for
+  a preflight run that came back `read`; old pre-flight entry; live checks are
+  the council and ads pre-flights; no caller
+GO packages/engine/src/marketing/preflight-words-child.ts: Word lists for claims
+  about babies and children; old pre-flight entry; live checks are the council
+  and ads pre-flights; no caller
+GO packages/engine/src/marketing/preflight-words.ts: Word lists for the
+  pre-flight gates, English and Arabic, each entry ..; old pre-flight entry;
+  live checks are the council and ads pre-flights; no caller; mend matrix row
+  docs/standards/skill-matrix-copywriter.md and 1 more
+GO packages/engine/src/marketing/preflight.ts: The pre-flight run; old
+  pre-flight entry; live checks are the council and ads pre-flights; no caller;
+  mend its rows in org/master-plan-map.json; mend matrix row
+  docs/standards/skill-matrix-ppc-specialist.md
+GO packages/engine/src/marketing/rates-table.ts: The rate table; agency
+  arithmetic no flow calls; mend matrix row
+  docs/standards/skill-matrix-costing.md
+GO packages/engine/src/marketing/rights-check.ts: Is one record good for one
+  use? Read against a post's platform ..; creator rights or community, not sold;
+  mend its rows in org/master-plan-map.json; mend matrix row
+  docs/standards/skill-matrix-trends.md
+GO packages/engine/src/marketing/rights-gate.ts: `rightsGate`; creator rights or
+  community, not sold; mend its rows in org/master-plan-map.json; mend matrix
+  row docs/standards/creative-director-matrix-part-2.md and 1 more
+GO packages/engine/src/marketing/schedule-back.ts: Back-scheduling; agency
+  arithmetic no flow calls
+GO packages/engine/src/marketing/schedule-check.ts: Schedule check; agency
+  arithmetic no flow calls; mend matrix row
+  docs/standards/skill-matrix-project-manager.md and 1 more
+GO packages/engine/src/marketing/schedule-core.ts: Schedule core; agency
+  arithmetic no flow calls; mend matrix row
+  docs/standards/skill-matrix-project-manager.md
+GO packages/engine/src/marketing/schedule-level.ts: Load levelling; agency
+  arithmetic no flow calls
+GO packages/engine/src/marketing/schedule-slip.ts: Slip forecast; agency
+  arithmetic no flow calls
+GO packages/engine/src/marketing/taste-entries-ar.ts: Arabic stock phrasing,
+  from skills/taste/slop-arabic.md (read ..; checker no flow calls; mend its
+  rows in tools/lib/five-services-allowed.json
+GO packages/engine/src/marketing/taste-entries-en.ts: English stock phrasing,
+  from skills/taste/slop-english.md (read ..; checker no flow calls
+GO packages/engine/src/marketing/taste-entries-gulf.ts: Gulf cliches, from
+  skills/taste/gulf-cliches.md (read 2026-12-10); checker no flow calls; mend
+  matrix row docs/standards/skill-matrix-creative-director.md and 1 more
+GO packages/engine/src/marketing/taste-entry.ts: A taste-lint entry; checker no
+  flow calls
+GO packages/engine/src/marketing/taste-lint-structure.ts: Habits that no single
+  phrase shows; checker no flow calls
+GO packages/engine/src/marketing/taste-lint.ts: Taste lint; checker no flow
+  calls; mend matrix row docs/standards/skill-matrix-copywriter.md and 1 more
+GO packages/engine/src/marketing/trend-call.ts: The call on one thing; trend
+  work; no trend agent among the 23, no caller; mend matrix row
+  docs/standards/skill-matrix-trends.md
+GO packages/engine/src/marketing/trend-check.ts: The document check for a trend
+  watch; trend work; no trend agent among the 23, no caller; mend matrix row
+  docs/standards/skill-matrix-trends.md
+GO packages/engine/src/marketing/trend-rate.ts: Rate of rise from public posts,
+  by the rule in ..; trend work; no trend agent among the 23, no caller; mend
+  matrix row docs/standards/skill-matrix-trends.md
+GO packages/engine/src/marketing/trend-read.ts: The blind reader's step for a
+  trend that the word screen stopped; trend work; no trend agent among the 23,
+  no caller
+GO packages/engine/src/marketing/trend-rules.ts: The four rules of "rising", as
+  written in ..; trend work; no trend agent among the 23, no caller
+GO packages/engine/src/marketing/trend-screen-data.ts: The sensitivity screen's
+  word lists, from the seven questions in ..; trend work; no trend agent among
+  the 23, no caller; mend matrix row docs/standards/skill-matrix-trends.md
+GO packages/engine/src/marketing/trend-screen.ts: The sensitivity screen with
+  red gates; trend work; no trend agent among the 23, no caller; mend matrix row
+  docs/standards/skill-matrix-social-media-manager.md and 1 more
+## packages/marketing
+UNWIRED packages/marketing/src/marketing/services/combo-chat.ts: chat of the
+  combined order (4rl, 4rq, 4sn); call from the same order registration as
+  combo-order.ts
+## packages/motion-html
+GO packages/motion-html/src/gif.ts: Our own cap for a loop file, in bytes;
+  template or helper reached from the index only; goes with its unused caller
+  tools/live/frame-rate/proof.mjs
+GO packages/motion-html/src/probe.ts: render probe for HTML motion; template or
+  helper reached from the index only; mend its rows in org/video-paths.json;
+  goes with its unused caller packages/text-presets/scripts/prove.ts
+KEEP packages/motion-html/src/templates/callouts.ts: Callouts; imported by kept
+  packages/motion-html/src/templates/walkthrough.ts:12
+KEEP packages/motion-html/src/templates/cursor-layer.ts: The cursor; imported by
+  kept packages/motion-html/src/templates/walkthrough.ts:13
+KEEP packages/motion-html/src/templates/device-frame.ts: The flow placed in a
+  phone or a laptop; imported by kept
+  packages/motion-html/src/templates/walkthrough.ts:14
+GO packages/motion-html/src/templates/end-card.ts: end card motion template;
+  template or helper reached from the index only
+GO packages/motion-html/src/templates/logo-reveal.ts: logo reveal motion
+  template; template or helper reached from the index only
+GO packages/motion-html/src/templates/lower-third.ts: lower third motion
+  template; template or helper reached from the index only
+KEEP packages/motion-html/src/templates/screen-flow.ts: An ordered list of
+  screens, each with a hold and a move (cut, slide ..; imported by kept
+  packages/motion-html/src/templates/walkthrough.ts:15
+KEEP packages/motion-html/src/templates/walkthrough.ts: A product walkthrough;
+  rule 4pk: org/ledger-map/4lc-4mx.json:1035 names test
+  packages/motion-html/tests/walkthrough.notes.test.ts
+KEEP packages/motion-html/src/walkthrough/compile.ts: The whole check, in one
+  place; walkthrough tool (4pb, 4pk) loads it through tools/walkthrough.mjs:63
+KEEP packages/motion-html/src/walkthrough/geometry.ts: Where things are;
+  walkthrough tool (4pb, 4pk) loads it through tools/walkthrough.mjs:63
+KEEP packages/motion-html/src/walkthrough/image-size.ts: The pixel size of a PNG
+  or WebP file, read from its header, so a ..; walkthrough tool (4pb, 4pk) loads
+  it through tools/walkthrough.mjs:63
+KEEP packages/motion-html/src/walkthrough/mix.ts: Timed click and whoosh cues
+  from our own sound library, mixed onto ..; walkthrough tool (4pb, 4pk) loads
+  it through tools/walkthrough.mjs:63
+KEEP packages/motion-html/src/walkthrough/notes.ts: reference notes teach, they
+  are never templates; rule 4pk: org/ledger-map/4lc-4mx.json:1035 names test
+  packages/motion-html/tests/walkthrough.notes.test.ts
+KEEP packages/motion-html/src/walkthrough/plan.ts: The spec turned into times
+  and places, with every rule of the sheet ..; walkthrough tool (4pb, 4pk) loads
+  it through tools/walkthrough.mjs:63
+KEEP packages/motion-html/src/walkthrough/render.ts: Render a walkthrough;
+  walkthrough tool (4pb, 4pk) loads it through tools/walkthrough.mjs:63
+KEEP packages/motion-html/src/walkthrough/spec.ts: The input of a walkthrough;
+  walkthrough tool (4pb, 4pk) loads it through tools/walkthrough.mjs:63
+KEEP packages/motion-html/src/walkthrough/track.ts: The cursor's route, the safe
+  zone and the sound cues; walkthrough tool (4pb, 4pk) loads it through
+  tools/walkthrough.mjs:63
+## packages/pilot
+GO packages/pilot/src/cli.ts: `pilot run <folder>` drives the client in the
+  folder as far as its ..; old pilot run page and command; apps/web replaced it;
+  drop script "pilot" of packages/pilot/package.json
+GO packages/pilot/src/page-account.ts: The plain-words account, built only from
+  the run folder; old pilot run page and command; apps/web replaced it
+GO packages/pilot/src/page-account2.ts: The plain-words account, continued; old
+  pilot run page and command; apps/web replaced it
+GO packages/pilot/src/page-beside.ts: What ran beside what; old pilot run page
+  and command; apps/web replaced it
+GO packages/pilot/src/page-data.ts: Everything the page shows, read from the run
+  folder alone; old pilot run page and command; apps/web replaced it
+GO packages/pilot/src/page-docs.ts: The documents, in the order they were made;
+  old pilot run page and command; apps/web replaced it
+GO packages/pilot/src/page-html.ts: The small pieces the page is made of; old
+  pilot run page and command; apps/web replaced it
+GO packages/pilot/src/page-index.ts: Lookups over the run's records, shared by
+  the plain-words account; old pilot run page and command; apps/web replaced it
+GO packages/pilot/src/page-intake.ts: What the client wrote at intake, sorted by
+  what each statement is ..; old pilot run page and command; apps/web replaced
+  it
+GO packages/pilot/src/page-more.ts: The renders, the stops for a person and the
+  totals; old pilot run page and command; apps/web replaced it
+GO packages/pilot/src/page-phase1.ts: Phase 1 on the page; old pilot run page
+  and command; apps/web replaced it; mend matrix row
+  docs/standards/skill-matrix-client-onboarding.md
+GO packages/pilot/src/page-recommend.ts: "The agency's recommendation"; old
+  pilot run page and command; apps/web replaced it
+GO packages/pilot/src/page-runs.ts: The agents' runs; old pilot run page and
+  command; apps/web replaced it
+GO packages/pilot/src/page.ts: The run page; old pilot run page and command;
+  apps/web replaced it
+## packages/proof-clinic
+KEEP packages/proof-clinic/checks/run.mjs: Round 48 RES1; proof site; keep or go
+  is still the owner's, docs/verification/clean-up-code/README.md:32
+KEEP packages/proof-clinic/scripts/measure.ts: Throttled phone run; proof site;
+  keep or go is still the owner's, docs/verification/clean-up-code/README.md:32
+## packages/proof-law
+KEEP packages/proof-law/checks/run.mjs: Round 48 RES1; proof site; keep or go is
+  still the owner's, docs/verification/clean-up-code/README.md:32
+KEEP packages/proof-law/scripts/judge.ts: Runs site-judge on the home page and
+  on the article page; proof site; keep or go is still the owner's,
+  docs/verification/clean-up-code/README.md:32
+KEEP packages/proof-law/scripts/perf.ts: Throttled phone profile (CPU 4x, 1.6
+  Mbps down, 150 ms RTT, 390x844); proof site; keep or go is still the owner's,
+  docs/verification/clean-up-code/README.md:32
+KEEP packages/proof-law/scripts/pin.ts: Frames through the pinned redline
+  section, for the maker to look at; proof site; keep or go is still the
+  owner's, docs/verification/clean-up-code/README.md:32
+KEEP packages/proof-law/scripts/shots.ts: Screenshots of every page, both
+  languages, both sizes, for the maker; proof site; keep or go is still the
+  owner's, docs/verification/clean-up-code/README.md:32
+## packages/queue
+GO packages/queue/src/client-blobs.ts: Files in the object store under the
+  client's own prefix; handler no worker registers
+GO packages/queue/src/run-handler.ts: The handler of the kind `agent-run`;
+  handler no worker registers
+## packages/scroll-kit
+GO packages/scroll-kit/live/address-bar.ts: Live run; live proof run; no script
+  or CI; mend its rows in org/video-paths.json,
+  tools/fixtures/browser-starts.json
+GO packages/scroll-kit/live/baseline.ts: The page script as it was before the
+  address-bar rule, read from git ..; live proof run; no script or CI
+GO packages/scroll-kit/src/budget.ts: The transfer budget of a set of frames;
+  frame scroll kit reached from the index only; mend matrix row
+  docs/standards/skill-matrix-web.md
+GO packages/scroll-kit/src/extract.ts: Frame extraction; frame scroll kit
+  reached from the index only; mend its rows in org/video-paths.json
+KEEP packages/scroll-kit/src/feature-story.ts: A long-scroll product story with
+  a media slot for every feature; website block imports it:
+  tools/lib/web-runtime/markup/story.ts:1
+KEEP packages/scroll-kit/src/index.ts: The scroll-scrub kit; gen:check imports
+  the package index, tools/gen-web-blocks.mjs:2 (drop dead exports)
+GO packages/scroll-kit/src/manifest.ts: The manifest of an extraction, and the
+  check of frames against it; frame scroll kit reached from the index only
+GO packages/scroll-kit/src/pacing.ts: Pacing: how much scrolling each part of
+  the film gets; frame scroll kit reached from the index only; mend matrix row
+  docs/standards/skill-matrix-web.md
+GO packages/scroll-kit/src/page.ts: The static page; frame scroll kit reached
+  from the index only
+GO packages/scroll-kit/src/probe.ts: render probe for HTML motion; frame scroll
+  kit reached from the index only
+GO packages/scroll-kit/src/run.ts: Running ffmpeg and ffprobe; frame scroll kit
+  reached from the index only
+GO packages/scroll-kit/src/runtime.ts: The page scripts, read from the files
+  that the tests also read; frame scroll kit reached from the index only
+GO packages/scroll-kit/src/runtime/frames.cjs: The bounded frame loader of the
+  page; frame scroll kit reached from the index only
+GO packages/scroll-kit/src/runtime/scrub.cjs: The page side of the scroll scrub;
+  frame scroll kit reached from the index only; mend its rows in
+  org/talk-channels.json
+GO packages/scroll-kit/src/seam.ts: The seam check; frame scroll kit reached
+  from the index only; mend its rows in org/video-paths.json
+GO packages/scroll-kit/src/site.ts: Writing the whole site; frame scroll kit
+  reached from the index only
+KEEP packages/scroll-kit/src/types.ts: The shapes the scroll kit passes around;
+  imported by kept packages/scroll-kit/src/feature-story.ts:5
+## packages/sdf-solids
+KEEP packages/sdf-solids/src/index.ts: index tool; gen:check imports the package
+  index, tools/gen-web-blocks.mjs:2
+## packages/site-shop
+GO packages/site-shop/scripts/live-run.ts: The live run; stand-in payment door
+  and its one-off live run; mend its rows in tools/lib/arabic-scope.mjs
+GO packages/site-shop/src/recorded-door.ts: The recorded payment door; stand-in
+  payment door and its one-off live run; goes with its unused caller
+  packages/host-prod/scripts/commerce-live.ts
+UNWIRED packages/site-shop/src/refund.ts: the client's refund rule on their shop
+  (4sn); call from the refund request path in
+  packages/host-prod/src/commerce-shop.ts
+## packages/site-workspace
+KEEP packages/site-workspace/starters/blender-products-starter/blender/bake.py:
+  Bake AO and a lightmap for the opaque parts of one product; starter site the
+  seed act copies (5dt): packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/blender-products-starter/blender/
+  bottle.py: Product 1; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/blender-products-starter/blender/build.py:
+  Build one product, save the .blend and export a raw GLB; starter site the seed
+  act copies (5dt): packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/blender-products-starter/blender/
+  common.py: Shared helpers for the scripted products (bpy 5.3, headless);
+  starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/blender-products-starter/blender/
+  export_baked.py: Export the baked .blend to GLB with AO as native glTF
+  occlusion; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/blender-products-starter/blender/
+  lantern.py: Product 2; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/blender-products-starter/blender/phone.py:
+  Product 3; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/blender-products-starter/blender/
+  stills.py: Cycles still of one product on a seamless studio floor; starter
+  site the seed act copies (5dt): packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/blender-products-starter/blender/
+  textures.py: Self-made textures (CC0); starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/cap-aiux-starter/server/
+  ai-sdk-route.example.js: EXAMPLE ONLY, not wired in; starter site the seed act
+  copies (5dt): packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/cap-perf-starter/copy-basis.mjs: Copies
+  the Basis transcoder next to the page so no CDN is needed; starter site the
+  seed act copies (5dt): packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/cap-perf-starter/tools/bake-env.mjs: Bakes
+  the prefiltered room environment into public/env/room.bin so ..; starter site
+  the seed act copies (5dt): packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/cap-perf-starter/tools/bake.html: bake
+  tool; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/cap-perf-starter/tools/bake.js: Runs in a
+  browser page driven by tools/bake-env.mjs; starter site the seed act copies
+  (5dt): packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/cap-physics-starter/src/lib/field.js:
+  Spring-home plus pointer-repel forces for a cluster of dynamic bodies; starter
+  site the seed act copies (5dt): packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/cap-physics-starter/src/lib/grab.js: Drag
+  and throw; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/cap-physics-starter/src/lib/items.js: Pile
+  objects are copies of one supplied 3D model; starter site the seed act copies
+  (5dt): packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/cap-physics-starter/src/lib/motion.js:
+  Physics-feel without an engine; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/cap-physics-starter/src/lib/stage.js:
+  Renderer, fixed camera, HDRI, key/rim light with soft shadows, no ..; starter
+  site the seed act copies (5dt): packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/cap-physics-starter/src/lib/tier.js: GPU
+  and device tiering; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/cap-physics-starter/src/pile-example.js:
+  pile example tool; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/spatial-starter/src/materials/displace.ts:
+  Module 3c; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/spatial-starter/src/materials/glass.tsx:
+  Module 3a; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/spatial-starter/src/materials/metal.tsx:
+  Module 3b; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/spatial-starter/src/materials/
+  noise.glsl.ts: Compact 3D simplex noise (Ashima Arts / Stefan Gustavson, MIT);
+  starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/spatial-starter/tools/browser.mjs: Shared
+  helpers for the shot and fps tools; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/spatial-starter/tools/check-modes.mjs:
+  Smoke-test the three alternate modes; starter site the seed act copies (5dt):
+  packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/spatial-starter/tools/fps.mjs: Measure
+  frames per second at three scroll positions (1440 x 900); starter site the
+  seed act copies (5dt): packages/host-prod/src/workspace-part.ts:34
+KEEP packages/site-workspace/starters/spatial-starter/tools/shoot.mjs: Shoot
+  1440 and 375 at scroll 0, 50% and 100% into shots/; starter site the seed act
+  copies (5dt): packages/host-prod/src/workspace-part.ts:34
+## packages/social-templates
+GO packages/social-templates/src/reflow-css.ts: The style of a reflowed post and
+  the check that no copy spills; resize of one post to all sizes; no caller
+GO packages/social-templates/src/reflow.ts: One post made into every network
+  size; resize of one post to all sizes; no caller
+## packages/spec-cost
+KEEP packages/spec-cost/src/mix.ts: The cost of a package month from its mix;
+  rule 4cl: org/ledger-map/4cl-4gs.json:7 names test
+  packages/spec-cost/tests/spec-cost.test.ts
+KEEP packages/spec-cost/src/quote.ts: The quote reads the sheet; rule 4fx:
+  org/ledger-map/4cl-4gs.json:884 names test
+  packages/spec-cost/tests/quote.test.ts
+## packages/video-fx
+KEEP packages/video-fx/src/decode.ts: Decodes a clip to float rasters, one at a
+  time, through FFmpeg; website bake runs the package, loaded by name at
+  tools/lib/web-bake-blocks.mjs:138
+KEEP packages/video-fx/src/encode.ts: Encodes float rasters to an H.264 MP4
+  through FFmpeg; website bake runs the package, loaded by name at
+  tools/lib/web-bake-blocks.mjs:138
+KEEP packages/video-fx/src/history.ts: The previous-frame buffer; website bake
+  runs the package, loaded by name at tools/lib/web-bake-blocks.mjs:138
+KEEP packages/video-fx/src/index.ts: video-fx; website bake runs the package,
+  loaded by name at tools/lib/web-bake-blocks.mjs:138
+KEEP packages/video-fx/src/presets.ts: The presets; website bake runs the
+  package, loaded by name at tools/lib/web-bake-blocks.mjs:138
+KEEP packages/video-fx/src/run.ts: A clip in, a clip out; website bake runs the
+  package, loaded by name at tools/lib/web-bake-blocks.mjs:138
+KEEP packages/video-fx/src/temporal.ts: The moves that need the frames before
+  this one; website bake runs the package, loaded by name at
+  tools/lib/web-bake-blocks.mjs:138
+KEEP packages/video-fx/src/tool.ts: Runs FFmpeg and FFprobe and reads a clip's
+  size, rate and length; website bake runs the package, loaded by name at
+  tools/lib/web-bake-blocks.mjs:138
+## packages/watch
+GO packages/watch/src/digest-pass.ts: One look at the task list; digest and
+  console sums; no job or page calls them
+GO packages/watch/src/digest-rules.ts: Which tasks are overdue or at risk, and
+  the causes to alert on; digest and console sums; no job or page calls them
+GO packages/watch/src/digest-scripted.ts: A stand-in task port and a small day
+  of tasks, for tests; digest and console sums; no job or page calls them
+GO packages/watch/src/view.ts: The numbers the console shows, derived from a
+  snapshot; digest and console sums; no job or page calls them
+## packages/worker-service
+GO packages/worker-service/scripts/search-weekly-proof.ts: Free proof of the
+  weekly notes (S18); one-off proof, live or dry run; no script, CI or current
+  guide
+GO packages/worker-service/scripts/w-instant-build-proof.ts: Live proof of the
+  instant build; one-off proof, live or dry run; no script, CI or current guide
+GO packages/worker-service/scripts/w-script-first-proof.ts: Live proof of the
+  script-first flow; one-off proof, live or dry run; no script, CI or current
+  guide
+GO packages/worker-service/src/cli.ts: Runs the service over a run folder until
+  stopped (SIGINT or SIGTERM); old service command; host-prod runs the service;
+  drop script "serve" of packages/worker-service/package.json
+UNWIRED packages/worker-service/src/combo-order.ts: combined identity and
+  website order (4rl, 4rq, 4sn); register it with the order kinds in
+  packages/host-prod (waits, docs/plan/rival-units.md:324)
+GO packages/worker-service/src/figures-learn.ts: What is learned and when to
+  post; replaced by the result lessons flow (4wl)
+GO packages/worker-service/src/pilot-host.ts: The pilot's host as the service's
+  host; pilot host; only other unused files use it; goes with its unused caller
+  packages/e2e-agency/src/later.ts
+## tools
+KEEP tools/ad-script-check.mjs: The ad and video script check; named by
+  skills/copywriter/playbooks/video-and-reel-scripts.md:250
+GO tools/app-art.mjs: makes our own sample pictures; generator run by hand once;
+  no script, CI or current guide; mend its rows in org/gen-loop-sites.json,
+  org/reference-consumers.json and 3 more
+KEEP tools/app-judge.mjs: Judges app screens with free, deterministic checks,
+  and can prepare ..; named by docs/standards/app-design.md:81
+KEEP tools/app-look.mjs: The order for the client app's own look, by command;
+  the command of the app-look order, rule 5ac LEDGER.md:4760
+GO tools/approvals-live.mjs: A live run of the approval wiring; one-off proof,
+  live or dry run; no script, CI or current guide; mend its rows in
+  docs/flow-map/flow.json, tools/talk-guard-allowed.json
+GO tools/arabic-extract-groups.mjs: Extracts the client messages written in code
+  (Words functions) into ..; one-off proof, live or dry run; no script, CI or
+  current guide; goes with its unused caller tools/lib/arabic-apply-record.mjs
+KEEP tools/arabic-queue.mjs: Writes docs/verification/arabic-gate-queue.md;
+  named by tools/lead/regen.sh:8
+GO tools/arabic-retire.mjs: Take the rows of lines that no longer exist out of
+  every filed client ..; one-off proof, live or dry run; no script, CI or
+  current guide
+KEEP tools/asset-3d.mjs: 3D asset pipeline; rule 4tp: its test reads it,
+  tools/pre-make.test.mjs:194
+KEEP tools/audit-read.mjs: The record of a line by line reading; named by
+  LEDGER.md:4756
+GO tools/bar-test.mjs: The blind bar test's command line; one-off proof, live or
+  dry run; no script, CI or current guide
+KEEP tools/branch-delete.mjs: Deletes a branch (remote, then local if present)
+  only with a reason ..; rule 4lr: its test reads it,
+  tools/branch-delete.test.mjs:7
+GO tools/captions-live.mjs: The live proof of the captions step (W-CAPTIONS);
+  one-off proof, live or dry run; no script, CI or current guide
+GO tools/card-art.mjs: makes card sample pictures; generator run by hand once;
+  no script, CI or current guide; mend its rows in org/gen-loop-sites.json,
+  org/reference-consumers.json and 3 more
+GO tools/card-bans-run.mjs: The live run of the card gates; one-off proof, live
+  or dry run; no script, CI or current guide
+KEEP tools/case-study.mjs: command line check; named by
+  skills/seo-specialist/library/d21/case-study-template.md:5
+KEEP tools/category-certificate.mjs: the certificate of one category, printed
+  from the data and the checks ..; rule 4nu: its test reads it,
+  tools/category-certificate.test.mjs:5
+KEEP tools/cd-judge.mjs: creative director judge command; rule 4oh: its test
+  reads it, tools/cd-judge.test.mjs:11
+KEEP tools/chat-record.mjs: Writes the chat between the owner and the lead into
+  one Markdown file ..; named by LEDGER.md:4691
+KEEP tools/check-handover-fresh.mjs: the handover is never more than 30 minutes
+  behind the newest commit; evidence of rule 4uw at
+  org/ledger-map/4uw-fresh.json:7
+GO tools/check-negative-tests.mjs: Lists the tests that only check that
+  something is absent; one-off proof, live or dry run; no script, CI or current
+  guide
+KEEP tools/check-seo-rivals.mjs: checks the filed search rivals, matrix and
+  measured table; rule 4nj: its test reads it, tools/seo-rivals.test.mjs:5
+KEEP tools/check-sources-opened.mjs: A claim stands on a page that was opened;
+  named by docs/standards/knowledge-pack.md:150
+GO tools/check-sources.py: Check every skills/sources.md; one-off proof, live or
+  dry run; no script, CI or current guide
+GO tools/clean-pool-finder.mjs: The finder and the standard of the clean website
+  pool, held to the ..; one-off proof, live or dry run; no script, CI or current
+  guide
+KEEP tools/clean-pool-pictures.mjs: Numbered picture sheets for the clean pool's
+  website cases, built ..; rule 4ox: its test reads it,
+  tools/video-paths.test.mjs:54
+GO tools/clean-pool-sheets.mjs: Fills the app's private storage with the clean
+  cases' picture sheets; one-off proof, live or dry run; no script, CI or
+  current guide; mend its rows in tools/fixtures/seat-catches.json
+GO tools/client-memory-dry-run.mjs: Free dry run of client memory (no model, no
+  paid call, no real order); one-off proof, live or dry run; no script, CI or
+  current guide; mend its rows in docs/flow-map/flow.json
+GO tools/client-profile.mjs: The client's profile from the command line; one-off
+  proof, live or dry run; no script, CI or current guide; mend its rows in
+  org/talk-channels.json
+KEEP tools/client-wording.mjs: Files a client's change to words already
+  approved, after the Arabic ..; named by docs/briefs/lead-notes.md:64
+GO tools/collect-talks.mjs: Records what the talk probes and test runs do;
+  one-off proof, live or dry run; no script, CI or current guide
+KEEP tools/concept-distinct.mjs: The distinctness gate on a stored
+  website-concept document, as `make` ..; rule 4rq: its test reads it,
+  tools/rules-4rq.test.mjs:119
+KEEP tools/concept-gates.mjs: Every gate `make <order> website-concept` runs
+  before it files, on ..; rule 4xx: its test reads it,
+  tools/converge.test.mjs:151
+GO tools/contra-live.mjs: W-CONTRA live run; one-off proof, live or dry run; no
+  script, CI or current guide
+KEEP tools/converge-replay.mjs: am-40: replays recorded submissions of a
+  website-concept order ..; rule 4xx: its test reads it,
+  tools/converge.test.mjs:13
+KEEP tools/cost-report.mjs: The cost report; rule 4ro: its test reads it,
+  tools/cost-report.test.mjs:6
+KEEP tools/cost-watch.mjs: Cost watch; rule 4ui: its test reads it,
+  tools/cost-watch.test.mjs:5
+GO tools/count-talk-calls.mjs: What the confirmed talks add in model calls;
+  one-off proof, live or dry run; no script, CI or current guide; mend its rows
+  in org/talk-channels.json
+GO tools/craft-cgi-vfx-dry-run.mjs: Dry run of the effects craft
+  (docs/briefs/w-craft-pack.md, slice ..; one-off proof, live or dry run; no
+  script, CI or current guide
+GO tools/create-pass.mjs: Free dry run of the two passes; one-off proof, live or
+  dry run; no script, CI or current guide; mend its rows in
+  docs/flow-map/flow.json
+GO tools/cursors-beat.mjs: rival comparison of cursors; one-off comparison or
+  catalogue run; no script, CI or current guide; mend its rows in
+  org/cursor-pairs.json, org/gen-loop-skip.json and 2 more
+GO tools/cursors-rows.mjs: Settles every cursor-library row of the HorizonX
+  catalogue from the ..; one-off comparison or catalogue run; no script, CI or
+  current guide
+GO tools/domain-connect.mjs: Connect a client's domain with one link; one-off
+  proof, live or dry run; no script, CI or current guide
+GO tools/drop-concepts.mjs: The owner drops concepts after seeing the five;
+  one-off proof, live or dry run; no script, CI or current guide
+KEEP tools/effects-beat.mjs: effects beat tool; rule 4nh: its test reads it,
+  tools/effects-beat.test.mjs:10
+GO tools/effects-demos.mjs: Builds the demo page and the still fallback of each
+  live effect of ..; one-off proof, live or dry run; no script, CI or current
+  guide
+KEEP tools/effects-imagery-judge.mjs: effects imagery judge tool; rule 4op: its
+  test reads it, tools/verdict-void.test.mjs:26
+GO tools/effects-imagery-sheets.mjs: Side-by-side sheets of the re-judged pairs;
+  one-off proof, live or dry run; no script, CI or current guide
+GO tools/effects-imagery.mjs: effect imagery maker run; one-off proof, live or
+  dry run; no script, CI or current guide; mend its rows in
+  org/gen-loop-sites.json, org/reference-consumers.json and 3 more
+GO tools/effects-measure.mjs: Phone frame rate and weight of each live effect;
+  one-off proof, live or dry run; no script, CI or current guide
+KEEP tools/element-library.mjs: The element library of ours; rule 4tn: its test
+  reads it, tools/element-guidelines.test.mjs:12
+GO tools/exam-floors.mjs: Every exam file under main's count; one-off proof,
+  live or dry run; no script, CI or current guide
+KEEP tools/export-review.mjs: Review of a delivered film, from the file alone;
+  named by skills/video-editing/export-review.md:23
+GO tools/fal-proof.mjs: The sanctioned path to a live render proof; one-off
+  proof, live or dry run; no script, CI or current guide; mend its rows in
+  org/talk-channels.json, tools/lib/model-places.mjs
+GO tools/film-long-proof.mjs: Free proof of the long generated film; one-off
+  proof, live or dry run; no script, CI or current guide; mend its rows in
+  org/video-paths.json
+GO tools/find-gone.mjs: Prints every place in the tracked files that names a
+  removed seat, as ..; one-off proof, live or dry run; no script, CI or current
+  guide
+KEEP tools/floor-all.mjs: floor all tool; evidence of rule 4nt at
+  org/ledger-map/4lc-4mx.json:592
+KEEP tools/floor-social.mjs: floor social tool; rule 4nt: its test reads it,
+  tools/floor-social.test.mjs:5
+GO tools/gap-lib-style-run.mjs: The free proof of W-GAP-LIB-STYLE; one-off
+  proof, live or dry run; no script, CI or current guide; mend its rows in
+  org/acceptance/runs/reopen/gap-lib-style-live.txt
+KEEP tools/gateway-token.mjs: Makes the file gateway's bearer token and signing
+  key and sets them ..; sets the kept gateway Worker's secrets,
+  packages/edit-remote/README.md:9
+GO tools/gen-loop-session-scenario.mjs: Live scenario of loopSession on a real
+  runner step; one-off proof, live or dry run; no script, CI or current guide;
+  mend its rows in org/talk-channels.json
+GO tools/genfilm-assemble-proof.mjs: The free live proof of the film's assembly
+  (parity T23); one-off proof, live or dry run; no script, CI or current guide
+GO tools/genfilm-proof-b.mjs: The free proofs of parity-film-b (f-takes,
+  f-finish, f-record); one-off proof, live or dry run; no script, CI or current
+  guide; mend its rows in org/gen-loop-skip.json
+GO tools/genfilm-sound-proof.mjs: The free proof of one whole prepared film,
+  script to mixed file; one-off proof, live or dry run; no script, CI or current
+  guide
+GO tools/handover-scenario.mjs: A dry walk of a made-up client's website order
+  to its hand-over; one-off proof, live or dry run; no script, CI or current
+  guide; mend its rows in docs/flow-map/flow.json
+GO tools/health-while-checking.mjs: command line check; one-off proof, live or
+  dry run; no script, CI or current guide; mend its rows in
+  org/gen-loop-skip.json, tools/flag-loops.json
+GO tools/host-smoke.mjs: command line check; one-off proof, live or dry run; no
+  script, CI or current guide
+GO tools/hx-blank.mjs: Finds HorizonX tool captures whose stage is blank or a
+  spinner (rule; one-off proof, live or dry run; no script, CI or current guide
+KEEP tools/intake-refile.mjs: File a signed intake again; named by
+  docs/briefs/next-lead/3-left.md:109
+GO tools/interaction-review.mjs: The live second-agent review of one order's
+  live-3D plan, as one ..; one-off proof, live or dry run; no script, CI or
+  current guide
+GO tools/interface-beat.mjs: rival comparison of interface kits; one-off
+  comparison or catalogue run; no script, CI or current guide; mend its rows in
+  org/gen-loop-skip.json, org/interface-pairs.json and 4 more; goes with its
+  unused caller tools/talk-probes/interface-beat.mjs
+GO tools/interface-rows.mjs: Writes the verdicts of tools/interface-beat.mjs
+  into the catalogue; one-off comparison or catalogue run; no script, CI or
+  current guide
+KEEP tools/journeys-run.mjs: The live run of LEDGER 4sy and 4kg; rule 4sj: its
+  test reads it, tools/device-profiles.test.mjs:50
+GO tools/launch-run.mjs: Launch load; one-off proof, live or dry run; no script,
+  CI or current guide
+GO tools/lead-checks.sh: The lead's checks after every merge (HANDOVER.md,
+  "START HERE" 4); one-off proof, live or dry run; no script, CI or current
+  guide
+KEEP tools/lead-edit-guard.mjs: the lead builds nothing; evidence of rule 4bw at
+  org/ledger-map/1a-4ck.json:1338
+KEEP tools/leaders.mjs: Study how a category's leaders write their first screen
+  (4qn); rule 4qn: its test reads it, tools/leaders.test.mjs:11
+KEEP tools/lessons-export.mjs: Reads a lessons JSON file (an array of lessons,
+  or {items; rule 4lb: its test reads it, tools/lessons-export.test.mjs:7
+KEEP tools/line-audit.mjs: Proves the coverage of the line-by-line audit of the
+  pool; evidence of rule 5bg at org/ledger-map/4vi-launch-terms.json:1459
+GO tools/live-run.mjs: One command to run every owner-held step live, the day
+  the owner ..; one-off proof, live or dry run; no script, CI or current guide
+GO tools/load-run.mjs: Load harness (W-CAPACITY); one-off proof, live or dry
+  run; no script, CI or current guide
+GO tools/logo-bans-run.mjs: The live run of the logo gates; one-off proof, live
+  or dry run; no script, CI or current guide
+KEEP tools/logo-beat.mjs: logo beat tool; imported by kept
+  tools/pack-beat.mjs:21
+GO tools/logo-kit-marks.mjs: Which marks of the library the kit can carry, and
+  from what size (the ..; one-off proof, live or dry run; no script, CI or
+  current guide
+KEEP tools/logo-live-run.mjs: logo live run tool; rule 4ta: its test reads it,
+  tools/logo-live-run.test.mjs:21
+GO tools/logo-remake.mjs: Makes the kit and the zip again from an order folder's
+  recorded ..; one-off proof, live or dry run; no script, CI or current guide
+GO tools/logo-rows.mjs: Moves the catalogue rows of the placeholder logo library
+  and the ..; one-off comparison or catalogue run; no script, CI or current
+  guide
+GO tools/meaning-check-scenario.mjs: The rule read in each service, on the real
+  loop and the real pool ..; one-off proof, live or dry run; no script, CI or
+  current guide; mend its rows in org/talk-channels.json
+GO tools/mockup-beat.mjs: rival comparison of mock-ups; one-off comparison or
+  catalogue run; no script, CI or current guide; mend its rows in
+  org/gen-loop-skip.json, org/reference-consumers.json and 2 more
+GO tools/nb3-request-sheets.mjs: Free proof for the Nano Banana 3 guide
+  (W-NB3-GUIDE); one-off proof, live or dry run; no script, CI or current guide;
+  mend its rows in org/gen-loop-skip.json
+KEEP tools/no-hosting-scan.mjs: we never host a client's site; rule 4qt: its
+  test reads it, tools/no-hosting.test.mjs:8
+GO tools/order-callers.list.mjs: Every writer of an order (writeOrderFile, or
+  the flow's injected ..; one-off proof, live or dry run; no script, CI or
+  current guide; mend its rows in docs/flow-map/flow.json
+KEEP tools/order-margin.mjs: The margin of one order; rule 4lt: its test reads
+  it, tools/order-margin.test.mjs:49
+GO tools/order-timing.mjs: Minutes from payment to the first deliverable, per
+  service, read from ..; one-off proof, live or dry run; no script, CI or
+  current guide
+GO tools/own-demo-screens.mjs: Retakes the pictures of our own product from its
+  public demo (made-up ..; one-off proof, live or dry run; no script, CI or
+  current guide; mend its rows in tools/fixtures/browser-starts.json
+GO tools/own-demo-story.mjs: Retakes the pictures of our own product's story
+  from its public demo ..; one-off proof, live or dry run; no script, CI or
+  current guide; mend its rows in tools/fixtures/browser-starts.json,
+  tools/lib/arabic-scope.mjs
+KEEP tools/owner-show.mjs: Stages a picture for the owner only with a passing
+  verdict beside the ..; evidence of rule 4nt at org/ledger-map/4lc-4mx.json:591
+KEEP tools/pace-review.mjs: Pace review of a rendered film; named by
+  skills/video-editing/pace-review.md:23
+GO tools/pacing-store-dry-run.mjs: Free dry run, one proof of three things
+  (owner rule 4wk, LEDGER 4vy); one-off proof, live or dry run; no script, CI or
+  current guide
+KEEP tools/pack-beat.mjs: pack beat tool; rule 4ox: its test reads it,
+  tools/video-paths.test.mjs:82
+GO tools/pages-gone.mjs: Every skills page on main and gone now, with the commit
+  that removed ..; one-off proof, live or dry run; no script, CI or current
+  guide
+KEEP tools/period-model-allow.mjs: lines the pack scan lets through, each with
+  its reason; rule 4nr: its test reads it, tools/period-model-packs.test.mjs:5
+KEEP tools/period-model-scan.mjs: we sell per job and as packages; rule 4nr: its
+  test reads it, tools/period-model-packs.test.mjs:11
+GO tools/period-watch-dry-run.mjs: Free dry run of the period comparison, pacing
+  watch and report (4wk); one-off proof, live or dry run; no script, CI or
+  current guide
+KEEP tools/pick-host.mjs: when the machine is loaded, new tasks go to sub
+  sessions; evidence of rule 4ux at org/ledger-map/4ux-host.json:7
+GO tools/prompt-door-make-scenario.mjs: `media_make`'s make through the real
+  usage gateway on this machine ..; one-off proof, live or dry run; no script,
+  CI or current guide; mend its rows in org/gen-loop-skip.json,
+  org/talk-channels.json
+GO tools/prompt-door-scenario.mjs: One scenario a road through the real usage
+  gateway on this machine ..; one-off proof, live or dry run; no script, CI or
+  current guide; mend its rows in org/gen-loop-skip.json, org/talk-channels.json
+GO tools/prompt-pair-scenario.mjs: The five filed records of a written set, paid
+  through the real ..; one-off proof, live or dry run; no script, CI or current
+  guide; mend its rows in org/gen-loop-skip.json,
+  tools/fixtures/seat-catches.json
+GO tools/prompt-set.mjs: Writes one job's prompts as a set (5bq); one-off proof,
+  live or dry run; no script, CI or current guide; mend its rows in
+  org/talk-channels.json
+KEEP tools/proof-wall.mjs: command line check; named by
+  skills/seo-specialist/library/d21/reviews-capture-display.md:48
+GO tools/props-3d.mjs: The prop library tool; generator run by hand once; no
+  script, CI or current guide; mend its rows in org/rival-gaps/website.json,
+  org/video-paths.json
+GO tools/props-blend.py: Blender and FBX export of the prop library; generator
+  run by hand once; no script, CI or current guide
+GO tools/props-judge.mjs: judge run for the 3D prop library; one-off comparison
+  or catalogue run; no script, CI or current guide; mend its rows in
+  org/action-sites.json, org/gen-loop-skip.json and 2 more
+KEEP tools/props-rows.mjs: Writes the catalogue rows of the 3d-prop-library,
+  env-3d and ..; rule 4op: its test reads it, tools/verdict-void.test.mjs:29
+GO tools/props-spec.mjs: Builds tools/lib/asset-3d/props/spec.json from the
+  catalogue rows of ..; generator run by hand once; no script, CI or current
+  guide
+GO tools/reframe-proof.mjs: The proof run of the reframe, beats and hand-off
+  steps, free and local; one-off proof, live or dry run; no script, CI or
+  current guide
+GO tools/render-concepts-written.mjs: node tools/render-concepts-written.mjs
+  <order.json> [--out file] ..; one-off proof, live or dry run; no script, CI or
+  current guide
+GO tools/render-tools-setup.sh: What a box needs to render and assemble the
+  social order's media ..; one-off proof, live or dry run; no script, CI or
+  current guide
+GO tools/result-lessons-dry-run.mjs: Free dry run of results teaching the
+  agents; one-off proof, live or dry run; no script, CI or current guide; mend
+  its rows in org/talk-channels.json
+GO tools/rival-gaps-seed.mjs: Writes org/rival-gaps/<service>.json with one open
+  row for every ..; one-off proof, live or dry run; no script, CI or current
+  guide
+GO tools/rule-hunt-words-find.mjs: Candidate finder for the words family of the
+  rule hunt (brief ..; one-off proof, live or dry run; no script, CI or current
+  guide
+GO tools/rule-net.mjs: Candidate lines for the pictures, films and sound rules,
+  by concept ..; one-off proof, live or dry run; no script, CI or current guide
+GO tools/rule-reach.mjs: Do the owner's rule cards reach the seats? Builds the
+  real text the ..; one-off proof, live or dry run; no script, CI or current
+  guide; mend its rows in org/talk-channels.json
+KEEP tools/run-costs.mjs: Prints what a run folder's agent runs cost, by role,
+  by document and ..; named by docs/standards/skill-matrix-costing.md:30
+GO tools/run-probe.mjs: Runs one tools channel's probe and hands its talks to
+  probeFaults, as ..; one-off proof, live or dry run; no script, CI or current
+  guide
+GO tools/scenes-3d.mjs: The real-time scene library; generator run by hand once;
+  no script, CI or current guide
+GO tools/scenes-judge.mjs: judge run for the 3D scene library; one-off
+  comparison or catalogue run; no script, CI or current guide; mend its rows in
+  org/action-sites.json, org/gen-loop-skip.json and 2 more
+GO tools/scheduler-scenario.mjs: scheduler scenario run; one-off proof, live or
+  dry run; no script, CI or current guide; mend its rows in
+  org/gen-loop-skip.json
+GO tools/scheduler-tick.mjs: The scheduler's one entry point for production ..;
+  one-off proof, live or dry run; no script, CI or current guide
+GO tools/scope-alert-run.mjs: command line check; one-off proof, live or dry
+  run; no script, CI or current guide
+GO tools/seat-sees-social-live.mjs: fix-seat-sees live proof, social seat on its
+  own; one-off proof, live or dry run; no script, CI or current guide; mend its
+  rows in org/gen-loop-skip.json, org/talk-channels.json and 1 more
+GO tools/seat-sees-website-live.mjs: fix-seat-sees live proof, website; one-off
+  proof, live or dry run; no script, CI or current guide; mend its rows in
+  org/gen-loop-skip.json, org/reference-consumers.json and 3 more
+GO tools/shaders-beat.mjs: rival comparison of shaders; one-off comparison or
+  catalogue run; no script, CI or current guide; mend its rows in
+  org/gen-loop-skip.json, org/reference-consumers.json and 2 more
+KEEP tools/sheets-seen.mjs: How many sheets of a folder this session has truly
+  looked at, and ..; named by docs/briefs/lead-notes.md:440
+GO tools/site-bar-check.mjs: Mechanical checks for the web-developer minimum
+  bar; one-off proof, live or dry run; no script, CI or current guide
+GO tools/site-basics.mjs: command line check; one-off proof, live or dry run; no
+  script, CI or current guide; mend its rows in org/seo-matrix.json
+KEEP tools/site-build-run.mjs: The paid whole-site build in one command, through
+  the flow's own port ..; named by docs/briefs/lead-notes.md:61
+GO tools/site-field-repair.mjs: A field repair of approved website words;
+  one-off proof, live or dry run; no script, CI or current guide; mend its rows
+  in org/talk-channels.json, org/talk-lifts.json and 2 more; mend its importer
+  tools/lib/held-roads-testkit.mjs; goes with its unused caller
+  tools/talk-probes/ruled-field-repair.mjs
+GO tools/site-launch-scenario.mjs: The launch, run whole through the order's own
+  port against a stand-in ..; one-off proof, live or dry run; no script, CI or
+  current guide
+GO tools/site-launch.mjs: A site's launch by hand, the same coded steps the
+  order runs; one-off proof, live or dry run; no script, CI or current guide
+GO tools/site-provenance-kit.mjs: The licence text the delivery would read for a
+  font id, from the ..; one-off proof, live or dry run; no script, CI or current
+  guide
+KEEP tools/site-study-pass.mjs: Whether a study of a reference site may be
+  marked `studied`; 53-website study: docs/handover/2026-12-23-study.md:28
+KEEP tools/site-visit.mjs: Visit a website as a person does, on a rented
+  graphics machine, and ..; named by docs/briefs/lead-notes.md:15
+GO tools/social-3d-live.mjs: Made-layer live proof; one-off proof, live or dry
+  run; no script, CI or current guide; mend its rows in org/gen-loop-skip.json,
+  org/video-paths.json
+KEEP tools/social-briefing-ask.mjs: The model calls of the briefing proof; rule
+  4ul: its test reads it, tools/social-briefing.test.mjs:16
+KEEP tools/social-briefing-check.mjs: Code checks of one briefing chat; rule
+  4ul: its test reads it, tools/social-briefing.test.mjs:12
+KEEP tools/social-briefing-file.mjs: Files a briefing run's transcripts and
+  scores; rule 4ul: its test reads it, tools/social-briefing.test.mjs:17
+KEEP tools/social-briefing-grade.mjs: Grades one briefing chat; rule 4ul: its
+  test reads it, tools/social-briefing.test.mjs:13
+KEEP tools/social-briefing-prompts.mjs: The words of the briefing proof; rule
+  4ul: its test reads it, tools/social-briefing.test.mjs:15
+KEEP tools/social-briefing-run.mjs: The live proof of the briefing agent; rule
+  4ul: its test reads it, tools/social-briefing.test.mjs:14
+GO tools/social-calendar-dry-run.mjs: A package-2 social order on fakes, from
+  the first-day choice and the ..; one-off proof, live or dry run; no script, CI
+  or current guide
+GO tools/social-calendar-shots.mjs: Screenshots of the client's month page at
+  390 and 1440 px; one-off proof, live or dry run; no script, CI or current
+  guide; mend its rows in tools/fixtures/browser-starts.json
+GO tools/social-design-live.mjs: Live proof of the design step; one-off proof,
+  live or dry run; no script, CI or current guide; mend its rows in
+  org/gen-loop-skip.json, org/video-paths.json and 1 more
+GO tools/social-doors-live.mjs: Client file door, live proof; one-off proof,
+  live or dry run; no script, CI or current guide; mend its rows in
+  org/gen-loop-skip.json, tools/lib/arabic-scope.mjs
+GO tools/social-film-board.mjs: The script and storyboard of our order's
+  cinematic reel (p3), free of ..; one-off proof, live or dry run; no script, CI
+  or current guide; mend its rows in org/action-sites.json,
+  org/gen-loop-sites.json and 4 more
+GO tools/social-film-live.mjs: soc-film live proof; one-off proof, live or dry
+  run; no script, CI or current guide; mend its rows in org/gen-loop-skip.json,
+  tools/flag-loops.json and 1 more
+GO tools/social-order-live.mjs: SOC-07 live text run; one-off proof, live or dry
+  run; no script, CI or current guide; mend its rows in org/gen-loop-skip.json,
+  org/talk-channels.json and 1 more
+GO tools/social-order-open.mjs: Opens our own social order (three named pieces,
+  one at a time) from ..; one-off proof, live or dry run; no script, CI or
+  current guide
+GO tools/social-order-rehearsal.mjs: Our own social order from start to delivery
+  on stand-ins; one-off proof, live or dry run; no script, CI or current guide
+GO tools/social-order-scenario.mjs: A realistic UAE social content order, from
+  payment to three approved ..; one-off proof, live or dry run; no script, CI or
+  current guide; mend its rows in docs/flow-map/flow.json, tools/flag-loops.json
+  and 1 more
+GO tools/social-people-live.mjs: Live proof of people pictures kept across a
+  set; one-off proof, live or dry run; no script, CI or current guide; mend its
+  rows in tools/fixtures/seat-catches.json
+GO tools/social-seat-live.mjs: A short live run of the social post draft through
+  the seat command; one-off proof, live or dry run; no script, CI or current
+  guide; mend its rows in org/talk-channels.json
+KEEP tools/social-study-agree.mjs: The check that needs no frames; imported by
+  kept tools/social-study.mjs:21
+GO tools/social-study-bakeoff.mjs: The measure of the claim check; one-off
+  proof, live or dry run; no script, CI or current guide
+KEEP tools/social-study-collect.mjs: Collects one public business profile with a
+  logged-out headless ..; imported by kept tools/social-study.mjs:18
+GO tools/social-study-ig.mjs: Depth probe for public Instagram profiles, logged
+  out; one-off proof, live or dry run; no script, CI or current guide; mend its
+  rows in tools/fixtures/browser-starts.json
+GO tools/social-study-probe.mjs: Access probe; one-off proof, live or dry run;
+  no script, CI or current guide; mend its rows in
+  tools/fixtures/browser-starts.json
+KEEP tools/social-study-read.mjs: The readers of the profile study; rule 5au:
+  its test reads it, tools/film-watch-hold.test.mjs:16
+GO tools/social-study-tt.mjs: Depth probe for public TikTok profiles, logged
+  out; one-off proof, live or dry run; no script, CI or current guide; mend its
+  rows in tools/fixtures/browser-starts.json
+KEEP tools/social-study.mjs: The profile study step; rule 4um: its test reads
+  it, tools/debt-w1.test.mjs:70
+GO tools/social-video-live.mjs: R3 live proof; one-off proof, live or dry run;
+  no script, CI or current guide; mend its rows in org/gen-loop-skip.json,
+  org/video-paths.json and 1 more
+GO tools/sound-library.mjs: Our sound library, made in code; generator run by
+  hand once; no script, CI or current guide
+KEEP tools/step-tools.mjs: `node --import tsx tools/step-tools.mjs [--write]`;
+  named by tools/lead/regen.sh:6
+GO tools/strategy-statements.mjs: Runs the strategy statements step
+  (tools/lib/strategy-statements.mjs); one-off proof, live or dry run; no
+  script, CI or current guide
+GO tools/talk-row.mjs: One or more rows of the planted-ruling test, for the
+  author of a talk; one-off proof, live or dry run; no script, CI or current
+  guide; mend its rows in tools/flag-loops.json
+GO tools/talk-table.mjs: Prints the talk table, one line a kind, from planted
+  runs; one-off proof, live or dry run; no script, CI or current guide
+GO tools/template-art.mjs: makes page template art; generator run by hand once;
+  no script, CI or current guide; mend its rows in org/gen-loop-sites.json,
+  org/reference-consumers.json and 4 more
+GO tools/templates-beat.mjs: rival comparison of templates; one-off comparison
+  or catalogue run; no script, CI or current guide; mend its rows in
+  org/gen-loop-skip.json, org/reference-consumers.json and 2 more; goes with its
+  unused caller tools/talk-probes/templates-beat.mjs
+KEEP tools/test-ts.mjs: Runs every package's tests, one package at a time; npm
+  script check:ts, package.json:29
+GO tools/texture-pack.mjs: Procedural PBR texture pack; generator run by hand
+  once; no script, CI or current guide; mend its rows in
+  org/rival-gaps/website.json
+KEEP tools/usage-report.mjs: The usage report, the operations manager's own
+  reading of a job's ..; named by
+  skills/operations-manager/playbooks/usage-recording.md:44
+KEEP tools/verdict-void-rows.mjs: Puts every catalogue row that rests on a
+  verdict made before the cut ..; rule 4op: its test reads it,
+  tools/verdict-void.test.mjs:28
+GO tools/video-acting-proof.mjs: Free proof of the performance cues
+  (W-VIDEO-ACTING); one-off proof, live or dry run; no script, CI or current
+  guide; mend its rows in org/gen-loop-skip.json
+GO tools/viewed-answers.mjs: Reads the saved viewing answers of a study and
+  lists every one that ..; one-off proof, live or dry run; no script, CI or
+  current guide
+KEEP tools/visual-probe.mjs: What a page does that a still picture of it does
+  not show; run by kept tools/visual-recapture.mjs through
+  tools/lib/probe-jobs.mjs:49
+KEEP tools/visual-recapture.mjs: Rival pictures are never committed; rule 4nv:
+  its test reads it, tools/visual-recapture.test.mjs:3
+GO tools/w-e2-scenario.mjs: Live run of the order rules over a scratch file
+  store, 31 simulated ..; one-off proof, live or dry run; no script, CI or
+  current guide; mend its rows in tools/lib/arabic-scope.mjs
+GO tools/w-e3-scenario.fixture.mjs: Live run; one-off proof, live or dry run; no
+  script, CI or current guide
+GO tools/w-makers-live.mjs: The live run of the picture makers on a SCRATCH copy
+  of the own-site ..; one-off proof, live or dry run; no script, CI or current
+  guide; mend its rows in docs/flow-map/flow.json, tools/talk-guard-allowed.json
+GO tools/walk-live.mjs: Live proof of `order_pictures`; one-off proof, live or
+  dry run; no script, CI or current guide; mend its rows in org/video-paths.json
+KEEP tools/walkthrough.mjs: Turn a client's real screens into a branded
+  walkthrough reel; rule 4pk: its test reads it,
+  tools/note-overlap-wiring.test.mjs:22
+KEEP tools/watermark.mjs: Makes a watermarked preview, or reads the job number
+  of one; named by
+  skills/generation-specialist/playbooks/website-pictures-from-concept.md:89
+GO tools/web-adapters-proof.mjs: Live proof of the markup and bake adapters
+  (R2B, LEDGER 4kg, 4vy); one-off proof, live or dry run; no script, CI or
+  current guide
+GO tools/web-ban-fit-live.mjs: Free proof of W-GAP-BAN-FIT-A; one-off proof,
+  live or dry run; no script, CI or current guide; mend its rows in
+  org/acceptance/runs/reopen/gap-ban-fit-a-live.txt
+GO tools/web-blocks-live.mjs: Live proof of the web block catalogue (R1, LEDGER
+  4kg); one-off proof, live or dry run; no script, CI or current guide; mend its
+  rows in tools/fixtures/browser-starts.json
+GO tools/web-blocks-probe.mjs: Reads every listed web block and checks it
+  against the code; one-off proof, live or dry run; no script, CI or current
+  guide
+GO tools/web-orders-live.mjs: Live proof of W-CAP-WEB-ORDERS; one-off proof,
+  live or dry run; no script, CI or current guide; mend its rows in
+  docs/flow-map/flow.json, org/gen-loop-skip.json and 2 more
+GO tools/web-reach-bake-live.mjs: Live order of the bake blocks (W-CAP-BUILD,
+  LEDGER 4kg, 4vy); one-off proof, live or dry run; no script, CI or current
+  guide; mend its rows in docs/flow-map/flow.json, org/gen-loop-skip.json and 2
+  more
+GO tools/web-rebuild-lab.mjs: Rebuilds the six committed builds of
+  lab/cap/web-orders with the ..; one-off proof, live or dry run; no script, CI
+  or current guide
+GO tools/website-tick.mjs: One free, dry tick of the website-order job over a
+  copy of an order ..; one-off proof, live or dry run; no script, CI or current
+  guide; mend its rows in docs/flow-map/flow.json
+KEEP tools/app-judge/lighthouse.mjs: Lighthouse through the pre-installed
+  Chromium; imported by kept tools/app-judge.mjs:15
+KEEP tools/app-judge/packet.mjs: Prepares a blind comparison packet for the paid
+  judge; rule 4qv: its test reads it, tools/app-judge.test.mjs:11
+KEEP tools/app-judge/tokens.mjs: Reads the app colour tokens from app-tokens.css
+  and checks that every ..; rule 4qv: its test reads it,
+  tools/app-judge.test.mjs:7
