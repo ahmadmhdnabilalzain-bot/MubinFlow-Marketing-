@@ -11,8 +11,10 @@ import {
   marketingServiceOf, type MarketingHave, type MarketingJobFacts,
   type MarketingStartResult,
 } from "@payroll/engine/marketing";
-import { marketingClientLine, marketingModelOf, type MarketingServiceId }
-  from "@payroll/contract";
+import {
+  marketingClientLine, marketingModelOf, MARKETING_HOST_ANSWERS,
+  type MarketingHostAnswer, type MarketingServiceId,
+} from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingStoreOps } from "../ports/store";
@@ -100,9 +102,8 @@ export async function marketingMayBuild(s: Reads, client: string,
 }
 
 /** The hosts a client may name, and what to do when there is none yet. */
-export const MARKETING_HOST_CHOICES = ["cloudflare", "uae-registrar",
-  "godaddy", "other", "none-yet"] as const;
-export type MarketingHostChoice = (typeof MARKETING_HOST_CHOICES)[number];
+export const MARKETING_HOST_CHOICES = MARKETING_HOST_ANSWERS;
+export type MarketingHostChoice = MarketingHostAnswer;
 
 /** What a client with no host is told (LEDGER 4qt): we never host the
  * site; it comes as a zip, and the link-up comes when they have a host. */
