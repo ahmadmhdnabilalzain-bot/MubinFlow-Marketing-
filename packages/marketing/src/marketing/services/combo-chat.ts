@@ -21,6 +21,9 @@ import { marketingReadSaid, type MarketingSecondSeat }
   from "./consent-said";
 import { marketingCardRefusal } from "./card-words";
 import {
+  marketingChatHeard, marketingChatSilent, marketingNoTry,
+} from "./chat-silence";
+import {
   marketingSaidFor, marketingWords, marketingWordTurns,
 } from "./chat-words";
 import { marketingChatClean } from "./intake-chat-fields";
@@ -57,7 +60,7 @@ type Pending = { kind: "concept"; concept: string; headline: string;
     change: string; at: string };
 export type ComboChatState = { turns: { from: "client" | "agent";
   text: string; at: string; answers?: string[] }[]; pending?: Pending;
-  notice?: string };
+  notice?: string; silences?: number };
 
 export type ComboAgentInput = {
   turns: { from: "client" | "agent"; text: string }[];
@@ -245,6 +248,8 @@ export function marketingComboChat(d: ComboChatDeps) {
         left: comboRoundsLeft(combo, ctx.limits) };
       const t = await d.agent(input).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
+      // no answer is no try: counted, and the client's words stay
+      if (t instanceof Error && marketingNoTry(t)) return silent(x, t);
       if (t instanceof Error) { notice = t.message; break; }
       // a no said here counts like one said anywhere
       await marketingReadSaid({ ...d.ports, second: d.second },
@@ -258,6 +263,16 @@ export function marketingComboChat(d: ComboChatDeps) {
     await d.records.put("combo-chat", `${combo.client}/${combo.id}`,
       { ...st, notice: (notice ?? "no turn") });
     return marketingRefuse("agent-refused", notice ?? "no turn");
+  }
+
+  async function silent(x: { combo: ComboRecord; st: ComboChatState;
+    at: string }, fault: Error): Promise<Answer> {
+    const { combo, st } = x;
+    const s = await marketingChatSilent(d.ports.store, combo.client,
+      `combo/${combo.id}`, st.silences, fault, x.at);
+    await d.records.put("combo-chat", `${combo.client}/${combo.id}`,
+      { ...st, silences: s.silences });
+    return s.refusal;
   }
 
   async function conclude(x: { combo: ComboRecord; st: ComboChatState;
@@ -278,6 +293,8 @@ export function marketingComboChat(d: ComboChatDeps) {
       if (q) next.pending = q;
     }
     await d.records.put("combo-chat", `${combo.client}/${combo.id}`, next);
+    await marketingChatHeard(d.ports.store, combo.client,
+      `combo/${combo.id}`, st.silences, at);
     return marketingOk({ say, ...(filed ? { filed } : {}) });
   }
 

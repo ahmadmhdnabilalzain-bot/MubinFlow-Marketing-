@@ -1,5 +1,6 @@
 // The runner: runs the task's agent against a model session, with
 // only its own prompt, packs and tools, and records the run.
+import { endFault } from "../../../tools/lib/seat-silence.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -350,6 +351,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     seconds: secs });
   await chain;
   if (!lost) await end.recorded?.().catch(() => {});
+  // a seat not reached is no run: the fault goes on to who keeps the clock
+  const unheard = stop ? null : endFault(end);
+  if (unheard) throw unheard;
   return MarketingAgentRun.parse({ id: cfg.ids(), client: t.client,
     task: t.id, agent: t.agent, model: agent.model.slice(0, 80),
     state: reason ? "failed" : "done", usage: { inputTokens:

@@ -13,6 +13,7 @@ import {
   marketingPositioningTaken, marketingPositioningUnshown,
   type MarketingResearchInput,
 } from "../../../src/marketing";
+import { noAnswer } from "../../../../../tools/lib/seat-silence.mjs";
 import { DIFFERENCE, POSITIONING } from "./intake-positioning-fixture";
 import {
   CLIENT, scriptedWith, verdicts, YES,
@@ -64,6 +65,25 @@ describe("the research step", () => {
     const got = await chat.reply(`${CLIENT}/organic-social`, "Cakes");
     expect(got.ok && got.state.research).toMatchObject({ findings: [],
       failed: "search is down" });
+  });
+  it("keeps no failure for a silent researcher: asked again", async () => {
+    const r = await t9Rig();
+    const s = scriptedWith(true, say("Hi"),
+      say("Noted", { floor: [offer] }),
+      say("Noted", { floor: [offer] }));
+    let calls = 0;
+    const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+      reviewer: verdicts(YES).reviewer, research: async () => {
+        if (++calls === 1) throw noAnswer("the seat gave no answer");
+        return { at: "2026-12-22", findings: [FINDING], names: [] };
+      } });
+    await chat.start(OPEN);
+    const ref = `${CLIENT}/organic-social`;
+    expect(await chat.reply(ref, "Cakes")).toMatchObject({ ok: false,
+      code: "agent-silent" });
+    const again = await chat.reply(ref, "Are you there?");
+    expect(again.ok && again.state.research?.failed).toBeUndefined();
+    expect(calls).toBe(2);
   });
 });
 

@@ -2,6 +2,7 @@
 // (LEDGER 4zd, 4ze): the research run once before the brief is written,
 // the one follow-up a vague answer gets, and the positioning the agent
 // writes, held to its sources and shown to the client before Approve.
+import { marketingNoTry } from "./chat-silence";
 import {
   MARKETING_POSITIONING_FIELDS, MarketingPositioning,
   marketingAnswerVague, marketingPositioningFaults,
@@ -53,6 +54,8 @@ export async function marketingResearched(
       await research(marketingResearchInput(st)));
     return { ...st, research: found };
   } catch (e) {
+    // no answer is no failed research: the chat asks again
+    if (marketingNoTry(e)) throw e;
     const why = e instanceof Error ? e.message : String(e);
     return { ...st, research: { at: day, findings: [], names: [],
       failed: marketingChatClean(why) || "the research failed" } };
