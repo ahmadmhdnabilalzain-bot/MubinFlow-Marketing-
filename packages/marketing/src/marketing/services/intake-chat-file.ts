@@ -109,15 +109,15 @@ export async function marketingWaitingRead(d: MarketingIntakeChatDeps,
   let now = st;
   for (const u of st.uploads.filter((x) => x.waiting)) {
     const f = await d.ports.files.read(st.client, u.ref);
-    if (!f.ok) return { state: now, fault: new Error(f.message) };
-    const got = await seen(d, now, u.name, f.bytes);
-    if ("fault" in got) return { state: now, fault: got.fault };
-    let next: MarketingIntakeUpload;
-    if (secret(got)) {
+    // a file that is not there any more waits for nothing
+    const got = f.ok ? await seen(d, now, u.name, f.bytes) : null;
+    if (got && "fault" in got) return { state: now, fault: got.fault };
+    let next: MarketingIntakeUpload = { name: u.name, ref: u.ref,
+      at: u.at, read: false, summary: "" };
+    if (f.ok && got && secret(got)) {
       await d.ports.files.remove(st.client, u.ref);
-      next = { name: u.name, ref: u.ref, at: u.at, read: false,
-        summary: SECRET };
-    } else {
+      next = { ...next, summary: SECRET };
+    } else if (f.ok && got) {
       next = await recorded(d, now, { ...u, field: u.field }, f.bytes, got);
     }
     const note = `[the file ${u.name} was looked at: ${next.read

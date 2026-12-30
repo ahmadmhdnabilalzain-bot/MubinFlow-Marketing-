@@ -285,7 +285,8 @@ function attempt(d: DeskDeps, client: string, service: string,
     untilFree(async () => live ? perform(d, client, service, mine, step,
       () => live, turn) : { ok: false, code: "hung" })).catch(
     (e: unknown): DeskSaid => ({ ok: false,
-      code: silentCode(e) ?? "thrown", message: e instanceof Error ? e.message : String(e) }));
+      code: silentCode(e) ?? "thrown",
+      message: e instanceof Error ? e.message : String(e) }));
   return Promise.race([done, stopped]);
 }
 
