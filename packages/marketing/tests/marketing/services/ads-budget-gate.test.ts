@@ -6,7 +6,8 @@ import { marketingPayloadHash } from "@payroll/contract";
 import { uid, fx } from "../kit";
 import { paidOrder } from "./paid-kit";
 import {
-  DUE, madeCampaign, release, workerHost, type WorkerHost,
+  boostAction, DUE, madeCampaign, publicPost, release, setBudget,
+  workerHost, type WorkerHost,
 } from "./worker-kit";
 
 const yes = (h: WorkerHost, adAed: number) => paidOrder(h as never,
@@ -91,4 +92,43 @@ describe("no campaign without the client's own budget yes", () => {
       const after = await h.s.get(h.client, "platform-campaign", c.id) as any;
       expect(after.record.total).toBe("800.00");
     });
+});
+
+describe("a boost spends, so it asks the same yes (4gr, 4hn)", () => {
+  async function boost(h: WorkerHost, n: number, amount: string) {
+    const a = await boostAction(h, n, await publicPost(h, n + 100), amount);
+    await release(h, 900, [a]);
+    return result(h);
+  }
+  const host = async () => {
+    const h = await workerHost({ adsYes: false });
+    await setBudget(h, "5000.00");
+    return h;
+  };
+
+  it("boosts nothing for a client with no paid ads order", async () => {
+    const h = await host();
+    expect(await boost(h, 1, "10.00")).toContain("no-client-budget-yes");
+  });
+
+  it("boosts nothing above the agreed figure", async () => {
+    const h = await host();
+    await yes(h, 300);
+    expect(await boost(h, 1, "400.00")).toContain("over-client-budget");
+  });
+
+  it("counts the campaigns standing against a boost", async () => {
+    const h = await host();
+    await yes(h, 500);
+    await madeCampaign(h, 30, "450.00");
+    expect(await boost(h, 1, "100.00")).toContain("over-client-budget");
+  });
+
+  it("counts the boosts already carried out", async () => {
+    const h = await host();
+    await yes(h, 150);
+    expect(await boost(h, 1, "100.00")).toContain('"done"');
+    await create(h, 30, "100.00");
+    expect(await result(h)).toContain("over-client-budget");
+  });
 });
