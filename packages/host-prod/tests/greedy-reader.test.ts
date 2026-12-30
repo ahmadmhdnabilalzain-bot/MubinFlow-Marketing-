@@ -8,7 +8,10 @@ import { expect, test } from "vitest";
 const ROOT = path.resolve(import.meta.dirname, "../..");
 /** The pattern, any-character twins of it, and the brace scanners. An
  * anchored test (`/^\{...\}$/`) reads nothing. */
-const DIGS = /(?<!\^)\\\{(\[\\s\\S\]|\[\^\]|\(\.\|\\n\))\*|(?:indexOf|lastIndexOf)\(\s*["'`][{}]/g;
+const DIGS = new RegExp([
+  String.raw`(?<!\^)\\\{(\[\\s\\S\]|\[\^\]|\(\.\|\\n\))\*`,
+  String.raw`(?:indexOf|lastIndexOf)\(\s*["'\`][{}]`,
+].join("|"), "g");
 /** The digging readers that stand: how many digs, and who judges. */
 const MADE: Record<string, [number, string]> = {
   "host-prod/src/ads-bidder.ts": [1, "click cap: the cap-seat colleague"],

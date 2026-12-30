@@ -55,9 +55,9 @@ const CASES: [string, object, Read][] = [
   }],
   ["take back", { takeBack: true, words: "I take it back" },
     marketingTakeBackRead],
-  ["cap seat", { agreed: true, words: "fine" }, async (t) =>
+  ["cap seat", { stands: true, words: "fine" }, async (t) =>
     (await capSeatOf(async () => t)("c", "o", { role: "ads-manager",
-      flag: "agreed", question: "?", material: "" })).yes ?? null],
+      flag: "stands", question: "?", material: "" })).yes ?? null],
   ["ad panel", { verdict: "clear", why: "reads well" }, async (t) => {
     const got = await panelReadOver(async () => t)(
       { role: "r", question: "q", material: "m" });
