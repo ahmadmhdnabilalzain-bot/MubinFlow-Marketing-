@@ -56,6 +56,16 @@ export async function makeTasks(tx: MarketingStoreOps,
 const stepOf = (round: number) =>
   MEETING_STEPS[round === 1 ? 1 : 2];
 
+/** The round a `meeting-r2` task was made for, by its id; the open
+ * one for a task made some other way. */
+export function roundOfTask(m: MarketingMeeting, task: string,
+  agent: string): number {
+  for (let n = 2; n <= m.rounds; n++) {
+    if (meetingTaskId(m.id, stepOf(n), agent, n) === task) return n;
+  }
+  return m.rounds;
+}
+
 /** Whether a round is in: each attendee has spoken, or their task for
  * it is blocked, done without a word, or failed past its retries. */
 export async function roundIn(tx: MarketingStoreOps, m: MarketingMeeting,
