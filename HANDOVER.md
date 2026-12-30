@@ -35,8 +35,9 @@ or in the files below.
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
 - Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD, no longer Z2. Eight
-  faults found and mended: the list is
-  `docs/verification/step2-proof/film-silence-mend.txt`. Taken in since: the made/verdict readers of tools
+  faults found and mended; the list is
+  `docs/verification/step2-proof/film-silence-mend.txt`. Taken in since: the
+  made/verdict readers of tools
   (worker E), the owner's noes to 5em (17 gaps, for tasks 3 to 5).
 - Found since, being mended, each with a test:
   - silence of the social writer and the ads reader is counted as failure
