@@ -10,3 +10,8 @@ export async function ownWords<T>(call: () => Promise<T>,
   }
   throw new Error(`${who} gave no words of its own`);
 }
+
+/** A side of a talk with no words of its own is a silent one: no try is
+ * counted against the work (the runner's `noAnswer`). */
+export const mute = (who: string) => Object.assign(
+  new Error(`${who} gave no words of its own`), { noAnswer: true });

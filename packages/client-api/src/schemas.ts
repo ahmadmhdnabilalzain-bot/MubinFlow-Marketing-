@@ -120,11 +120,14 @@ export const ThreadEntry = z.strictObject({
     bytes: z.number().int(), sha256: z.string(),
     /** Fetch it with the same bearer token (or the web cookie); only
      * the client the zip was delivered to is given it. */
-    url: z.string() })),
+    url: z.string(),
+    /** What is in it: the website, or files such as posts. */
+    of: z.enum(["website", "files"]) })),
 });
 export type ThreadEntry = z.infer<typeof ThreadEntry>;
 export const ReplyTo = z.strictObject({
-  chat: z.enum(["intake", "adjust", "readback"]), job: z.string().nullable() });
+  chat: z.enum(["intake", "adjust", "readback", "order"]),
+  job: z.string().nullable(), jobs: z.array(z.string()).optional() });
 export const Messages = z.strictObject({
   /** The one thread, oldest first. */
   entries: z.array(ThreadEntry), unread: z.number().int(),
@@ -139,10 +142,14 @@ export const Messages = z.strictObject({
 export type Messages = z.infer<typeof Messages>;
 export const MessageBody = z.strictObject({
   text: z.string().trim().min(1).max(WORDS_MAX.chat) });
+/** `shown`: the brief's `list`; left out, the list is asked again. */
+export const ApproveBody = z.strictObject({
+  shown: z.string().max(64).optional() });
+export const ConfirmBody = MessageBody.extend(ApproveBody.shape);
 /** A reply: `chat` and `job` name the chat; when absent, the chat
  * that takes a reply now. */
 export const ReplyBody = MessageBody.extend({
-  chat: z.enum(["intake", "adjust", "readback"]).optional(),
+  chat: z.enum(["intake", "adjust", "readback", "order"]).optional(),
   job: z.string().max(40).optional() });
 export const Marked = z.strictObject({ ok: z.literal(true),
   marked: z.number().int() });
@@ -221,7 +228,9 @@ export type Notifications = z.infer<typeof Notifications>;
  * languages. `image` is a path served with the same sign-in. */
 export const Concept = z.strictObject({
   id: z.string(), headline: z.strictObject({ en: z.string(),
-    ar: z.string() }), image: z.string() });
+    ar: z.string() }), image: z.string(),
+  /** The print of the picture shown; send it back with the pick. */
+  print: z.string().optional() });
 export const ConceptState = z.enum(["none", "ready", "picked",
   "more-asked"]);
 /** Whether "none of these: five new ones" is open (once for an order). */
@@ -242,6 +251,7 @@ export type Concepts = z.infer<typeof Concepts>;
 export const PickBody = z.strictObject({
   concept: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/),
   comments: z.string().trim().max(WORDS_MAX.concept).optional(),
+  print: z.string().regex(/^[0-9a-f]{64}$/).optional(),
 });
 
 /** The confirmed brief, read back in plain words (LEDGER 4qp). */
@@ -251,6 +261,8 @@ export const Brief = z.strictObject({
   make: z.array(z.string()), pages: z.array(z.string()),
   languages: z.array(z.string()), vision: z.string(),
   approvedAt: Stamp.nullable(),
+  /** The print of the list shown: confirm and approve send it back. */
+  list: z.string(),
 });
 export type Brief = z.infer<typeof Brief>;
 export const MoreBody = z.strictObject({

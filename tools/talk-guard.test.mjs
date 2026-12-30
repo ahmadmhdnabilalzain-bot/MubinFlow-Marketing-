@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { allowed, named, namesOf, rulingUnread, saidByCode, sources,
   talksEmptied, treeOf } from './lib/talk-guard.mjs';
+import { turnsByCode } from './lib/talk-guard-turns.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const TOOLS = path.join(ROOT, 'tools');
@@ -27,7 +28,7 @@ const hitsOf = (check, files) => files.flatMap((f) => {
   return got.map(([line, why]) => ({ file: path.relative(ROOT, f),
     at: line, text: lines[line - 1].trim(), why }));
 });
-const CHECKS = [talksEmptied, rulingUnread, saidByCode];
+const CHECKS = [talksEmptied, rulingUnread, saidByCode, turnsByCode];
 const ROWS = JSON.parse(fs.readFileSync(path.join(TOOLS,
   'talk-guard-allowed.json'), 'utf8'));
 const ALL = Object.fromEntries(Object.entries(TREES).map(([n, files]) =>
@@ -200,9 +201,36 @@ for (const name of Object.keys(TREES)) {
     assert.deepEqual(found(name, rulingUnread), []);
   });
   test(`no turn in ${name} is written by code`, () => {
-    assert.deepEqual(found(name, saidByCode), []);
+    assert.deepEqual([...found(name, saidByCode),
+      ...found(name, turnsByCode)], []);
   });
 }
+
+test('code words filed as a turn are seen in part of a talk', () => {
+  const seen = (code) => planted(turnsByCode,
+    `import './talks.mjs';\n${code}`);
+  assert.equal(seen(`step(o, s, { again: async () => 'I have sent it.' });`),
+    1);
+  assert.equal(seen(`const said = (v) => v;
+    step(o, s, { again: (w) => said('I mended it.') });`), 1);
+  assert.equal(seen(`const M = 'made again';
+    step(o, s, { again: async () => { await mend(); return M; } });`), 1);
+  assert.equal(seen(`step(o, s, { read: async () => ({ settled: false,
+    words: all.join('; ') || JSON.stringify({ buyer }) }) });`), 1);
+  assert.equal(seen('step(o, s, { have: (who) => `${who} has it` });'), 1);
+  // a reader answers with an object: a bare string it passes on is a flag
+  assert.equal(seen(`const seen = (t) => (t ? null : 'ask');
+    step(o, s, { read: async (t) => { const v = seen(t);
+      return v === 'ask' ? ask(t) : v; } });`), 0);
+  assert.equal(seen('step(o, s, { again: async (w) => '
+    + '`Version 2: ${(await ask(w)).done}` });'), 0);
+  assert.equal(seen(`step(o, s, { again: async (w) => (await mend(w)).words,
+    rule: (t) => say(t.ruler, 'rule', 'the turns'),
+    have: (who, t) => say(who, 'have', \`--- \${t.answer}\`),
+    read: (t) => say(reviewer, 'confirm', shown(t)) });`), 0);
+  assert.equal(seen(`step(o, s, { again: async () => ({ event: 'Filed.' }) });`
+  ), 0);
+});
 
 test('a list joined by code is nobody\'s yes or no', () => {
   const t = (x) => planted(saidByCode, `const r = async () => (${x});`);

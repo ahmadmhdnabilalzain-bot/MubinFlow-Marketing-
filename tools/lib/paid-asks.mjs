@@ -1,12 +1,15 @@
 // A paid ask that fails is sent twice at most, then held with the reason
 // (owner: credits are not wasted). The count is written before the send,
-// so a killed run is counted too; an answer clears it. A person allows
-// the ask again by removing its file.
+// so a killed run is counted too; an answer clears it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { UsageRefusal } from './usage.mjs';
 
 export const ASKS = 2;
+/** What a send with no id is called: lost, never refused. */
+// 'no answer came' is what the film and people rows read it by
+export const LOST = 'sent, answer lost (no answer came): look at the '
+  + 'provider\'s list, then release';
 
 /** A count kept in the one-file form (`<at>.json`), read once and moved
  * into the folder; the old file goes only when the new ones stand. */
@@ -60,9 +63,8 @@ export function asking(dir, key) {
   const at = path.join(dir, 'asks', key);
   carry(at);
   const f = take(at);
-  if (!f) return { refused: `it was asked twice and failed `
-    + `twice (${whyOf(at) ?? 'no answer was kept'}): held, and no more is `
-    + `asked until a person removes ${at}` };
+  if (!f) return { refused: `it was asked twice and failed twice (${
+    whyOf(at) ?? 'no answer was kept'}): held, and no more is asked` };
   const unsent = () => fs.rmSync(f, { force: true });
   return {
     done: () => fs.rmSync(at, { recursive: true, force: true }),

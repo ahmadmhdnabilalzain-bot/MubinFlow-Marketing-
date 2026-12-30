@@ -5810,3 +5810,85 @@ The owner's words are in
   cover everything. I dont a single useless line of code or file in repo".
   Told: 2,402 branches wholly on main have no use, the 233 old ones stay.
   Rule: the clean-up covers all files, code lines and spent branches.
+- **5ef** (2026-12-26) Owner, at 06:07 UTC: "Wrap up step 2". Read by the
+  lead as: finish it now. The scope is frozen; each worker closes only the
+  points already on its list, then stops; what is unfinished goes, written
+  down, to a later merge. The proof before main stays as ordered.
+  Rule: nothing new is started in step 2.
+- **5eg** (2026-12-27) Owner, at 00:54 to 01:17 UTC: "I need a confirmation
+  that the 5 tasks are done fully the way i requested first. Otherwise no
+  point of adding more"; "You have 2 hours max to solve step 2"; then, going
+  to sleep: "When i wake up after 6 hours. I am expecting all 5 tasks to be
+  done fully the way i requested". Read by the lead as: 5ed's stop ends for
+  the newer orders, task 4 and the clean-up; the order and the proof before
+  and after each merge stay. Told at once that all five in 6 hours is not
+  expected.
+  Rule: nothing is added until each of the five tasks is confirmed to them.
+- **5eh** (2026-12-27) Owner, at 12:56 UTC: "Start wrapping up the sub
+  sessions running one by one and dont open new ones"; then: "I am really
+  frustrated. Almost 65% of my weekly usage is gone and you were not able
+  to finish one step." Read by the lead as: each worker finishes only what
+  it has in hand, pushes, reports once and is closed; what is not begun is
+  written down as open. It ends 5eb (no worker waits for the weekly
+  allowance) and the opening of workers under 5eg. Step 2 is then closed
+  from the written list with the fewest sessions.
+  Rule: no new sub-session is opened until the owner says so.
+- **5ei** (2026-12-27) Owner, at 14:40 UTC, on a client with their own host:
+  "we said we won't connect with the host. What we will do is that we will
+  provide them the files and a PDF that is a guide of how to put it. And we
+  will cover all options. I mean, in the delivery, we will ask them, like,
+  where do you host it? If they have an existing website or not. If they
+  don't, then maybe we can do it on Cloudflare or something like that. I
+  mean, I don't want to get into that still, because that is just the last
+  part". Confirms 4qt, 4rz and 4rx; the Cloudflare thought is not decided.
+  Rule: every website client gets the files and a PDF guide that covers every
+  common host, whatever host they name; we connect nothing.
+- **5ej** (2026-12-27) Owner, at 17:22 UTC: "You will finish step 2 fully
+  then stop. And then create a deep detailed handover". The rest of the five
+  tasks (the fourth merge, task 4, the clean-up) waits for their word.
+  Rule: the lead finishes step 2 fully, starts nothing after it, then writes
+  a deep, detailed hand-over and stops.
+- **5ek** (2026-12-27) Owner, at 23:05 UTC, told that the lead would close
+  step 2 to new finds: "no dont close the door. save the results of the test
+  and update the handover. next week i will open another account of claude
+  and continue this step and pending steps so make sure the handover is
+  extremely detailed". Step 2 is not merged now: it goes on next week, from
+  the saved state, in a new account; the other steps follow it. It moves the
+  days of 5df, 5dg, 5ea to 5eb and 5ed to 5ej to 10 January 2027.
+  Rule: results and state are saved in the repository, step 2 stays open, and
+  the next account goes on from the hand-over.
+- **5el** (2026-12-30) Owner, at 07:35 UTC: "You are the lead. Read
+  HANDOVER.md on branch claude/adoring-rubin-ijyjx6, then the attached
+  private file, and carry on." Read by the lead as: 5ek's pause ends and
+  step 2 is finished now, from the newest saved state. "Dont open new ones"
+  (5eh) stands, so the lead runs the proof itself.
+  Rule: step 2 goes on from the newest saved state; no new sub-session is
+  opened, and what follows step 2 waits for their word.
+- **5em** (2026-12-30) Owner, at 07:50 UTC: "if whatever subsession that is
+  related to this repo, and they are done and they committed their work and
+  everything, then archive them ... unless they are not done or you didn't
+  check them properly. Then after the cleanup, proceed. We need to finish all
+  the tasks today"; then: "you can open as much subsessions as you want, and
+  let's proceed." It lifts "Dont open new ones" (5eh) and the wait for their
+  word before what follows step 2 (5ej, 5ek, 5el). The order of the five
+  tasks and the proof before and after each merge stay.
+  Then, about 08:00 UTC, on sub-sessions from before the five tasks: "if it
+  contradicts with the stuff that we are doing ... definitely no changes in
+  the plan. We have to finish step 2 now, then task 3, 4, 5, whatever is
+  pending." It confirms 5ec: that older work is not used.
+  Rule: finished and checked sub-sessions are archived; as many workers as
+  the work needs are opened; all five tasks are finished one after the other,
+  each with its proof, without waiting for a new word in between.
+- **5en** (2026-12-30) Owner, at 11:30 UTC: "you don't need to update the
+  [handover] every half an hour. You can do it every 2 hours for now." It
+  replaces the 30 minutes of 4uw and 4zr; what an update holds stays.
+  Rule: while work runs, HANDOVER.md is brought up to date and pushed at
+  least every 2 hours; the check fails past 2 hours.
+- **5eo** (2026-12-30) Owner, about 17:45 UTC, for the night: "you can open
+  as many subsessions as you need ... I'm hoping that I'm gonna wake up and
+  all these tasks are done. So as soon as you finish task 5, you can save a
+  handover and wait for the next instruction. Of course, when I say you
+  finish, I mean green, tested, merge, proven, everything." It confirms 5em.
+  Rule: a task is finished only when it is tested, green, merged and proven
+  on main; after task 5 the lead saves the handover and starts nothing more
+  until the owner's next word.

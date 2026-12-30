@@ -1,0 +1,103 @@
+results in /tmp/proof-1gzRhn
+== straight
+sends 21 places 21 over1 0 {'/google/nano-banana-3': 11, '/google/nano-banana-3/edit': 5, '/meta/muse-image-2/edit': 1, '/v1/text-to-speech/v-en-1': 1, '/fal-ai/elevenlabs/speech-to-text/scribe-v2': 1, '/alibaba/happy-wan/reference-to-video': 1, '/alibaba/happy-wan/image-to-video': 1}
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+open rows: 0
+== seed 1 cut five times
+sends 21 places 21 over1 0 {'/google/nano-banana-3': 11, '/google/nano-banana-3/edit': 5, '/meta/muse-image-2/edit': 1, '/v1/text-to-speech/v-en-1': 1, '/fal-ai/elevenlabs/speech-to-text/scribe-v2': 1, '/alibaba/happy-wan/reference-to-video': 1, '/alibaba/happy-wan/image-to-video': 1}
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+open rows: 0
+== cut at first status
+sends 21 places 21 over1 0 {'/google/nano-banana-3': 11, '/google/nano-banana-3/edit': 5, '/meta/muse-image-2/edit': 1, '/v1/text-to-speech/v-en-1': 1, '/fal-ai/elevenlabs/speech-to-text/scribe-v2': 1, '/alibaba/happy-wan/reference-to-video': 1, '/alibaba/happy-wan/image-to-video': 1}
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+open rows: 0
+== cut at first submit
+sends 21 places 21 over1 0 {'/google/nano-banana-3': 11, '/google/nano-banana-3/edit': 5, '/meta/muse-image-2/edit': 1, '/v1/text-to-speech/v-en-1': 1, '/fal-ai/elevenlabs/speech-to-text/scribe-v2': 1, '/alibaba/happy-wan/reference-to-video': 1, '/alibaba/happy-wan/image-to-video': 1}
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+open rows: 1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45: 15485 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45: 16511 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45: 16980 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45: 17726 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45: 18248 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+results in /tmp/proof-aOVs8e
+== straight
+sends 21 places 21 over1 0 {'/google/nano-banana-3': 11, '/google/nano-banana-3/edit': 5, '/meta/muse-image-2/edit': 1, '/v1/text-to-speech/v-en-1': 1, '/fal-ai/elevenlabs/speech-to-text/scribe-v2': 1, '/alibaba/happy-wan/reference-to-video': 1, '/alibaba/happy-wan/image-to-video': 1}
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+open rows: 0
+== seed 2 cut five times
+sends 21 places 21 over1 0 {'/google/nano-banana-3': 11, '/google/nano-banana-3/edit': 5, '/meta/muse-image-2/edit': 1, '/v1/text-to-speech/v-en-1': 1, '/fal-ai/elevenlabs/speech-to-text/scribe-v2': 1, '/alibaba/happy-wan/reference-to-video': 1, '/alibaba/happy-wan/image-to-video': 1}
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+open rows: 0
+== cut at first status
+sends 21 places 21 over1 0 {'/google/nano-banana-3': 11, '/google/nano-banana-3/edit': 5, '/meta/muse-image-2/edit': 1, '/v1/text-to-speech/v-en-1': 1, '/fal-ai/elevenlabs/speech-to-text/scribe-v2': 1, '/alibaba/happy-wan/reference-to-video': 1, '/alibaba/happy-wan/image-to-video': 1}
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+open rows: 0
+== cut at first submit
+sends 21 places 21 over1 0 {'/google/nano-banana-3': 11, '/google/nano-banana-3/edit': 5, '/meta/muse-image-2/edit': 1, '/v1/text-to-speech/v-en-1': 1, '/fal-ai/elevenlabs/speech-to-text/scribe-v2': 1, '/alibaba/happy-wan/reference-to-video': 1, '/alibaba/happy-wan/image-to-video': 1}
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+open rows: 1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45: 10806 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45: 12070 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45: 12909 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45: 13370 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45: 13678 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+results in /tmp/proof-8k6Dl9
+== straight
+sends 21 places 21 over1 0 {'/google/nano-banana-3': 11, '/google/nano-banana-3/edit': 5, '/meta/muse-image-2/edit': 1, '/v1/text-to-speech/v-en-1': 1, '/fal-ai/elevenlabs/speech-to-text/scribe-v2': 1, '/alibaba/happy-wan/reference-to-video': 1, '/alibaba/happy-wan/image-to-video': 1}
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+open rows: 0
+== seed 3 cut five times
+sends 21 places 21 over1 0 {'/google/nano-banana-3': 11, '/google/nano-banana-3/edit': 5, '/meta/muse-image-2/edit': 1, '/v1/text-to-speech/v-en-1': 1, '/fal-ai/elevenlabs/speech-to-text/scribe-v2': 1, '/alibaba/happy-wan/reference-to-video': 1, '/alibaba/happy-wan/image-to-video': 1}
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+open rows: 0
+== cut at first status
+sends 21 places 21 over1 0 {'/google/nano-banana-3': 11, '/google/nano-banana-3/edit': 5, '/meta/muse-image-2/edit': 1, '/v1/text-to-speech/v-en-1': 1, '/fal-ai/elevenlabs/speech-to-text/scribe-v2': 1, '/alibaba/happy-wan/reference-to-video': 1, '/alibaba/happy-wan/image-to-video': 1}
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+open rows: 0
+== cut at first submit
+sends 21 places 21 over1 0 {'/google/nano-banana-3': 11, '/google/nano-banana-3/edit': 5, '/meta/muse-image-2/edit': 1, '/v1/text-to-speech/v-en-1': 1, '/fal-ai/elevenlabs/speech-to-text/scribe-v2': 1, '/alibaba/happy-wan/reference-to-video': 1, '/alibaba/happy-wan/image-to-video': 1}
+delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
+delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
+open rows: 1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45:  6342 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45:  7743 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45:  8345 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45:  9612 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+/tmp/claude-0/s/308519991903/scratchpad/tr-prove/tools/lead/proof/rigs/media.sh: line 45: 10536 Killed                  MARKETING_PAID_JOBS=$1/paid-jobs ORDER_DIR=$1 timeout 260 node --import tsx tools/lib/proof-run.mjs > "$1/$2.log" 2>&1
+ok 1 - straight: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 2 - seed 1 cut five times: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 3 - cut at first status: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 4 - cut at first submit: 21 sends, 0 twice, 3 pieces, 1 open rows
+ok 5 - straight: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 6 - seed 2 cut five times: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 7 - cut at first status: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 8 - cut at first submit: 21 sends, 0 twice, 3 pieces, 1 open rows
+ok 9 - straight: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 10 - seed 3 cut five times: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 11 - cut at first status: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 12 - cut at first submit: 21 sends, 0 twice, 3 pieces, 1 open rows
+ORDER CASES 12, FAILED 0

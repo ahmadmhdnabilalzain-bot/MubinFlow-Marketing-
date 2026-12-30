@@ -26,6 +26,7 @@ const jobEnv = (ports: JobPorts) => ({ records: memoryRecords(),
   settings: SERVICE_DEFAULTS, owner: "t", ports,
   host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
     store: { get: async () => ({ ok: false }),
+      list: async () => ({ ok: true, records: [] }),
       acquireRunLease: async () => ({ ok: true }),
       renewRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } });
@@ -144,7 +145,6 @@ describe("an open talk stops delivery", () => {
 
   it("ads: no campaign is started, then both are", async () => {
     const r = adsRig();
-    const talk = openTalk(r.e, C);
     await r.pay();
     r.st.linked = [own("meta"), own("tiktok")];
     await r.tick(START);
@@ -155,6 +155,8 @@ describe("an open talk stops delivery", () => {
       totalAed: number } }>("ads-order", `${C}/${ORDER}`);
     r.act({ kind: "approve-money", plan: s!.plan.id,
       totalAed: s!.plan.totalAed, at: at(2) });
+    // opened once the money is in: the start itself asks
+    const talk = openTalk(r.e, C);
     const held = await r.tick(at(3));
     expect(r.log.filter((l) => l.startsWith("start:"))).toEqual([]);
     expect(held[0]).toMatchObject({ slot: "launch", state: "held" });
@@ -162,6 +164,22 @@ describe("an open talk stops delivery", () => {
     await r.tick(at(4));
     expect(r.log.filter((l) => l.startsWith("start:"))).toHaveLength(2);
   });
+
+  it("ads: nothing is shown, built or asked while one is open",
+    async () => {
+      const r = adsRig();
+      const talk = openTalk(r.e, C);
+      await r.pay();
+      r.st.linked = [own("meta"), own("tiktok")];
+      const held = await r.tick(START);
+      expect(held[0]).toMatchObject({ slot: "creatives",
+        state: "held" });
+      expect(r.st.shows).toBe(0);
+      expect(r.log).toEqual(["linked"]);
+      talk.settle();
+      await r.tick(at(1));
+      expect(r.st.shows).toBe(1);
+    });
 
   it("search: nothing is handed over, then it is", async () => {
     const rules = searchRules(JSON.parse(readFileSync(new URL(
@@ -172,7 +190,8 @@ describe("an open talk stops delivery", () => {
     const e = jobEnv({ searchOrders: { rules, approve: gateApprover(),
       audit: async (step: string) =>
         step === "audit-onpage" ? found : [],
-      store: async () => undefined } } as never);
+      store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip" } } as never);
     const tick = () => searchJobs(e as never, row("search-order"), "c1", T);
     const done = async () => (await e.records.get<SearchOrder>(
       "search-order", "c1/S1"))!.done;

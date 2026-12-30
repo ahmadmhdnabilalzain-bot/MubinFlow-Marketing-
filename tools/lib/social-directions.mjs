@@ -2,8 +2,13 @@
 // designed (LEDGER 4zh): three truly different ideas in plain words,
 // each with one line on why it would catch their buyer, and the one we
 // would pick. The client taps one or says what they would rather.
+import { madeOf } from './strict-answer.mjs';
+import { sentBack } from './talk-state.mjs';
+import { keptRefused, whyRefused } from './lift-gate.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
-import { received } from './talk-seat.mjs';
+import { bossTalk, received } from './talk-seat.mjs';
+import { unfinished } from './talk-unfinished.mjs';
+import { waitingAt } from './waiting-work.mjs';
 import { talkProblems } from './talks.mjs';
 
 const TASK = 'You plan one campaign for a business in the United Arab '
@@ -30,7 +35,7 @@ export function tooAlike(a, b) {
 }
 
 export function parseDirections(text) {
-  const doc = JSON.parse(String(text).match(/\{[\s\S]*\}/)[0]);
+  const doc = madeOf(String(text));
   const options = (doc.options ?? []).map((o) => ({
     say: short(o?.say, 180), why: short(o?.why, 180) }));
   if (options.length !== 3 || options.some((o) => !o.say || !o.why)) {
@@ -49,7 +54,19 @@ export function parseDirections(text) {
 /** `ask` is the metered seat call; one more try when the first answer
  * is not three different directions. */
 export async function makeDirections({ ask, model, brief, say, talks = [],
-  save }) {
+  save, order, beside, dir }) {
+  // the three wait beside the talks, for this brief alone, until the
+  // campaign is taken on
+  const key = JSON.stringify(brief);
+  const file = beside?.('direction') ?? waitingAt();
+  // the talk on file comes before new directions: only its word is asked
+  // a talk a person released is carried on by its own round below, which
+  // seats the maker: this look, which seats none, leaves that one alone
+  const owed = () => unfinished({ talks, save, order, matter:
+    'direction/campaign', ...(dir ? { dir } : { on: {} }),
+    of: (t) => t.id.startsWith('direction/campaign#') && !sentBack(t),
+    material: () => 'the three directions on the talk', ...bossTalk(say) });
+  const closed = await owed();
   const three = async (asked) => {
     let why = '';
     for (let tries = 0; ; tries++) {
@@ -62,13 +79,33 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
       }
     }
   };
-  let got = await three('');
-  const talk = await received(talks, {
-    prefix: 'direction/campaign', channel: 'direction',
-    maker: 'copywriter', director: 'creative-director', say, save,
-    material: () => JSON.stringify(got),
-    redo: async (q) => { got = await three(`\nThe writer asks: ${q}`); } });
-  const [open] = talkProblems([talk]);
-  if (open) throw new Error(`the campaign is not taken on: ${open}`);
+  const had = file.get()?.key === key ? file.get().got : undefined;
+  const keep = (g) => file.put({ key, got: g });
+  // a late yes goes on with the same three, unless the ruling is against
+  const last = talks.findLast((t) => t.id.startsWith('direction/campaign#'));
+  if (had && closed === 'closed' && last.stands !== false
+    && !keptRefused(last, { dir, job: order })) {
+    file.drop();
+    return had;
+  }
+  let got = had ?? await three('');
+  keep(got);
+  // a talk left held files its row on the run that leaves it
+  try {
+    const talk = await received(talks, {
+      prefix: 'direction/campaign', channel: 'direction',
+      maker: 'copywriter', director: 'creative-director', say, save,
+      material: () => JSON.stringify(got),
+      redo: async (q) => {
+        got = await three(`\nThe writer asks: ${q}`);
+        keep(got);
+      } });
+    const [open] = keptRefused(talk, { dir, job: order })
+      ? [whyRefused(talk.id)] : talkProblems([talk]);
+    if (open) throw new Error(`the campaign is not taken on: ${open}`);
+  } finally {
+    if (order) await owed();
+  }
+  file.drop();
   return got;
 }

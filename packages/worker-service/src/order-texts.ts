@@ -1,6 +1,8 @@
 // What a client of a website order is told, in two languages. Each
 // builder returns one plain pair of sentences: no ids, no rule numbers.
-import { marketingClientLine } from "@payroll/contract";
+import {
+  MARKETING_AS_IT_WAS_LINE, MARKETING_ASK_IN_CHAT, marketingClientLine,
+} from "@payroll/contract";
 import { AUTO_STEPS, CLIENT_STEPS, type Words } from "./order-steps";
 
 export type { Words };
@@ -29,6 +31,12 @@ export function needsYou(step: string, time: string): Words {
 
 /** The order is paid and a step of ours cannot start yet. */
 export const waitingOnUs: Words = marketingClientLine("order.waiting-us");
+
+/** A change closed without being made. */
+export const asItWas: Words = MARKETING_AS_IT_WAS_LINE;
+
+/** For a picture we will not make: no person is promised (4qp). */
+export const askInChat: Words = marketingClientLine(MARKETING_ASK_IN_CHAT);
 
 /** The website documents wait for the client's one approval. */
 export const documentsWait: Words =

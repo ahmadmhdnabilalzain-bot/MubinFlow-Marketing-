@@ -1,5 +1,6 @@
 // The answer to a tool run's held alarm reopens the order's held talks
 // where they are filed, by the one way there is, and no others.
+import { noteLine } from './lib/usage-watch.mjs';
 import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -20,9 +21,12 @@ async function heldTalk() {
   const run = () => settle(talks, { id: 'copy-review:1',
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'the heading', answer: 'the page',
-    spent: true, rule: async () => ruled('Say the hour.', false),
+    spent: true, material: () => 'the page',
+    rule: async () => ruled('Say the hour.', false),
     have: async () => had('I have it.'),
     act: onNewWork(() => 'page', async () => {
+      // a paid make sent and broken: each is one of the two tries
+      noteLine({ callId: `c${Math.random()}`, provider: 'fal' });
       throw new Error('OUTAGE 529');
     }) });
   for (let n = 0; n < 4; n += 1) await run().catch(() => {});

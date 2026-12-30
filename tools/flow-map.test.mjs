@@ -132,8 +132,8 @@ test('the graph has the split, loops and approvals of 4lx', () => {
   const ids = g.nodes.map((n) => n.id);
   for (const id of ['site', 'logo', 'enough', 'premium', 'changes',
     'council', 'pay', 'hosting', 'live', 'open', 'brand', 'gather',
-    'host-check', 'host-guide',
-    'host-ok', 'distinct', 'guide-have', 'guide-build', 'floorg', 'floor1',
+    'host-check',
+    'host-ok', 'distinct', 'floorg', 'floor1',
     'floor2', 'free', 'corder']) {
     assert.ok(ids.includes(id), id);
   }
@@ -221,7 +221,7 @@ test('4lv: a probe whose file or test is gone is found (planted)', () => {
 
 // LEDGER 4lx: each split of the chart has both of its branches, to
 // different places, each branch with its proof.
-const SPLITS = ['site', 'logo', 'guide-have', 'changes'];
+const SPLITS = ['site', 'logo', 'changes'];
 export function splitProblems(graph) {
   const out = [];
   for (const n of graph.nodes.filter((x) => x.kind === 'decision')) {

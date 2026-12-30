@@ -26,9 +26,6 @@ const SETS = {
     /await giveUp\(records, row, ask\);\s*return null;/],
   // no run is left: the ruled document is held
   'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(done\)\) why/],
-  // a fault goes only on a ruling that stands: against it, it stays open
-  'lib/contact-talk.mjs': ['lib/contact-talk.mjs',
-    /!unsettled\(t\) && t\.stands === true/],
 };
 /** Those on the seats of judge-talk.mjs. A caller that passes no rework
  * has its ruled talk held, never filed as acted, and stops on the line:
@@ -77,6 +74,12 @@ test('every beat fails its command on a ruling against it', () => {
  * a person's words release it, by `talk-reopen.mjs`. */
 const FLOORS = Object.fromEntries(['floor-all.mjs', 'floor-gate.mjs']
   .map((f) => [f, [f, /holdRuled\(a, v\.talk\)/]]));
+// the beats' hold goes the same way
+FLOORS['lib/judge-held.mjs'] = ['lib/judge-held.mjs',
+  /holdRuled\(\{ out, job, kind, subject \}, talk, seats\)/];
+// and the concept preview, which prints no verdict
+FLOORS['lib/make-preview.mjs'] = ['lib/make-preview.mjs',
+  /root: deps\.jobsRoot \}, v\.talk\)/];
 
 test('each floor gate files the hold of a ruled piece', () => {
   same(/import \{[^}]*\bholdRuled\b/, FLOORS);

@@ -8,6 +8,9 @@ import { mayAsk, type LogoEvent } from "../src/logo-order";
 import { claudeSeatDrafter } from "../src/support-draft";
 import { MIX1, monthRig } from "./social-month-kit";
 
+// a client who has bought nothing
+const bare = { list: async () => ({ ok: true, records: [] }) } as never;
+
 describe("a regulated client's script", () => {
   const rig = () => monthRig({ mix: MIX1, firstDay: "2026-12-28",
     plan: true, regulated: true });
@@ -68,10 +71,11 @@ describe("the support drafter", () => {
       "import { spawn } from 'node:child_process';\n"
       + "spawn('sleep', ['30'], { stdio: 'inherit' });\n"
       + "setInterval(() => {}, 1000);\n");
-    const draft = claudeSeatDrafter(root, root, "INT-t", 500);
-    const got = await draft({ seat: "account-manager", matter: "other",
-      topic: "other", lang: "en", message: "hello", round: 1 } as never);
-    expect(got).toMatchObject({ ok: false,
-      message: expect.stringContaining("time limit") });
+    const draft = claudeSeatDrafter(root, root, bare, "INT-t", 500);
+    // a hung seat has given no answer: thrown on as silence
+    await expect(draft({ seat: "account-manager", matter: "other",
+      topic: "other", lang: "en", message: "hello", round: 1 } as never))
+      .rejects.toMatchObject({ noAnswer: true,
+        message: expect.stringContaining("time limit") });
   }, 8000);
 });

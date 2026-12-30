@@ -73,19 +73,20 @@ export type ClientApiPorts = {
   /** Sends one word of the chat: a reply, or the confirming word. */
   say(seat: ApiSeat, client: string,
     kind: "reply" | "confirm" | "approve", text: string,
-    service?: string): Promise<{ ok: boolean; code?: string | undefined;
+    service?: string, shown?: string):
+    Promise<{ ok: boolean; code?: string | undefined;
     message?: string | undefined }>;
   /** The one thread: every entry in time order, where a reply may
    * go, and the chat's own state. */
   thread(seat: ApiSeat, client: string, service?: string): Rd<{
     entries: ThreadRow[]; unread: number;
-    reply: { chat: "intake" | "adjust" | "readback";
+    reply: { chat: "intake" | "adjust" | "readback" | "order";
       job: string | null } | null;
     intake: { status: string; ready: boolean;
       notice: string | null } | null }>;
   /** A reply to a chat that takes one now. */
   reply(seat: ApiSeat, client: string, to: {
-    chat: "intake" | "adjust" | "readback";
+    chat: "intake" | "adjust" | "readback" | "order";
     job?: string | undefined }, text: string,
     service?: string): Rd<true>;
   /** The client opened the thread: its notices are read. */
@@ -109,7 +110,8 @@ export type ClientApiPorts = {
   Rd<ConceptsRead>;
   /** Files the client's own pick; refused for anyone else. */
   pickConcept(seat: ApiSeat, client: string, order: string,
-    pick: { concept: string; comments: string }): Rd<true>;
+    pick: { concept: string; comments: string; print?: string }):
+  Rd<true>;
   /** Asks for one more set of five (once for an order). */
   moreConcepts(seat: ApiSeat, client: string, order: string,
     why: string): Rd<true>;

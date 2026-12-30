@@ -8,7 +8,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { judgingDoors } from './lib/social-order-judge.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
+import { openRows } from './lib/held-rows.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   languages: ['en'], positioning: { buyer: { say: 'A cafe owner' },
@@ -33,7 +34,7 @@ const reading = (ok) => ({ myBusiness: true, clearInThree: true,
 const OWN = 'Say the hour before I take it.';
 const say = (confirmed, words) => JSON.stringify({ confirmed, words });
 
-async function run({ takes, stands, changes, reads: answer, dir = fs
+async function run({ takes, stands, changes, spaced, reads: answer, dir = fs
   .mkdtempSync(path.join(os.tmpdir(), 'reader-words-')) }) {
   const talksOf = () => fileTalks(path.join(dir, 'talks.json'));
   const orders = [];
@@ -44,11 +45,13 @@ async function run({ takes, stands, changes, reads: answer, dir = fs
     if (JSON.stringify(why ?? '').includes('Name the hour.')) {
       orders.push(why);
       paid.push('ruled');
+      if (spaced) return { ...was, caption: { en: ` ${was.caption.en}  \n` } };
       if (!changes) return was;
     }
     return { ...was, caption: { en: `${was.caption.en} Six.` } };
   };
-  const { designed } = judgingDoors({ dir: () => dir, talksOf,
+  const { designed } = judgingDoors({ dir: () => dir, jobOf: () => 'J-1',
+    talksOf,
     sidecar: () => path.join(dir, 'none.json'), filed: () => {},
     briefOf: async () => BRIEF, brandFor: async () => ({}),
     buyer: async () => {
@@ -61,17 +64,23 @@ async function run({ takes, stands, changes, reads: answer, dir = fs
       passed: [] }),
     door: async (_s, _r, _c, _o, fn) => fn(),
     agents: { repair: writer, revise: writer },
-    talkSay: () => async (_role, step) => {
+    talkSay: () => async (_role, step, task) => {
+      // a missing hour is no matter of taste: every sentence is hard
+      const lift = task && lifting(task, {});
+      if (lift) return lift;
       if (step === 'read') {
         asks.push(step);
         return answer ? answer(asks.length) : say(reads > takes, OWN);
       }
+      // the director takes the piece made on the ruling
+      if (step === 'confirm') return '{"settled":true,"words":"I take it."}';
       return step === 'have' ? had('I have the ruling.')
         : ruled('Name the hour.', stands);
     },
   });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
-  return { done, orders, paid, asks, talks: () => talksOf().talks };
+  const rows = () => openRows(path.join(dir, 'order.json'));
+  return { done, orders, paid, asks, rows, talks: () => talksOf().talks };
 }
 
 test('a ruling that does not stand reaches the writer', async () => {
@@ -85,6 +94,12 @@ test('a writer who changes nothing on the ruling holds', async () => {
   await assert.rejects(r.done, /ruled and not acted on/);
   // held: no buyer is paid to read the same words again
   assert.equal(r.paid.at(-1), 'ruled');
+});
+
+test('a remake that differs only in spaces is no new work', async () => {
+  const r = await run({ takes: 99, stands: false, spaced: true });
+  await assert.rejects(r.done, /ruled and not acted on/);
+  assert.equal(r.paid.at(-1), 'ruled', 'no buyer paid to read it again');
 });
 
 const yes = (r) => r.talks()[0].turns.filter((x) => x.kind === 'confirm'
@@ -112,7 +127,9 @@ test('an answer with no confirmed field is asked again', async () => {
 test('the director\'s no holds against a reading that passes', async () => {
   const r = await run({ takes: 1, stands: true, changes: true,
     reads: () => say(false, OWN) });
-  await r.done;
+  await assert.rejects(r.done, /is ruled "stands", not lifted/);
+  assert.equal(r.talks()[0].notLifted, 'a finding is defect');
+  assert.deepEqual(r.rows().map((x) => x.talk), [r.talks()[0].id]);
   const turns = r.talks()[0].turns;
   const ruled = turns.findIndex((x) => x.kind === 'ruling');
   assert.ok(ruled > 0);

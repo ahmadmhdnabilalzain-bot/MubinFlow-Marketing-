@@ -10,12 +10,12 @@
 // Everything it files carries the actor {kind: "system"}.
 import {
   marketingOk, marketingSendQueued, marketingFollowUpTick,
+  marketingAboutNote, marketingTalkShut,
   type MarketingJobEnv, type MarketingSendChannel,
 } from "@payroll/marketing/marketing";
 import type { Http } from "./http";
 import type { FileLiveInput } from "./live-file";
 import { runAutoLiveCheck, type LiveNotice } from "./live-auto";
-import type { Resolver } from "./resolve-check";
 import { runOrderRules, type OrderWatch } from "./scheduler-orders";
 
 /** The small store the scheduler keeps its own state in. */
@@ -45,7 +45,7 @@ export type SchedulerDeps = {
    * is not there to compare. */
   liveInput(client: string, job: string, domain: string):
   Promise<FileLiveInput | null>;
-  http: Http; resolver: Resolver;
+  http: Http;
   /** The orders that wait on the client (4rg, 4rm); absent: none. */
   orders?: OrderWatch;
 };
@@ -101,7 +101,7 @@ async function liveOne(d: SchedulerDeps, client: string, job: string,
     why: "no build to compare" };
   let told = true;
   const r = await runAutoLiveCheck(d.env, client, input,
-    { http: d.http, resolver: d.resolver, tell: async (n) => {
+    { http: d.http, tell: async (n) => {
       told = await queueNote(d.env, client, job, n);
     } }, was?.attempt ?? 0);
   const passed = r.ok && r.passed;
@@ -121,7 +121,8 @@ async function liveDue(d: SchedulerDeps, client: string) {
   return marketingOk({ out });
 }
 
-type WorkerNote = { client: string; en: string; ar: string };
+type WorkerNote = { client: string; en: string; ar: string;
+  key: string; kind?: string };
 
 /** The worker's own queued notes (stage changes, delays) go to the
  * channel too, once each: a `<key>` in `client-message-handed` marks
@@ -136,7 +137,12 @@ async function handWorkerNotes(d: SchedulerDeps, client: string,
     if (m.client !== client
       || await d.records.get("client-message-handed", key)
       || await d.records.get("client-message-sent", key)) continue;
-    if (to === null) { c.held.push(key); continue; }
+    const about = await marketingAboutNote(d.env.store, client, m);
+    if (to === null || (about
+      && await marketingTalkShut(d.env.store, client, about))) {
+      c.held.push(key);
+      continue;
+    }
     const r = await d.channel.send({ id: `note/${key}`, client, to,
       subject: "A note from your marketing team", en: m.en, ar: m.ar });
     if (!r.ok) { c.held.push(key); continue; }

@@ -25,7 +25,7 @@ import {
 } from "../../packages/worker-service/src";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
-import { readZip } from "../../apps/web/src/server/zip-store";
+import { readZip } from "../../packages/worker-service/src/zip-store";
 import { contentZip } from "../../apps/web/src/server/content-zip";
 import { stripePay } from "../../packages/pay-stripe/src";
 import { serviceJobs } from "../../packages/host-prod/src";
@@ -270,6 +270,8 @@ describe.each(LANGS)("social content: the links it mails lead somewhere "
         ports: { socialOrders: ports(facts, acts, []) },
         host: { run: {}, ports: { notify: { put: async () => ({ ok:
           true }) }, store: { get: async () => ({ ok: false }),
+          // delivery reads the talks: none are open here
+          list: async () => ({ ok: true, records: [] }),
           acquireRunLease: async () => ({ ok: true }),
           releaseRunLease: async () => ({ ok: true }) } } } };
       const row = JOBS.find((j) => j.id === "social-order")!;

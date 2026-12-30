@@ -13,6 +13,7 @@ import {
   marketingScriptedClassifier,
   type MarketingPorts,
 } from "@payroll/marketing/marketing";
+import { signedFilms } from "./film-order";
 import type { JobEnv } from "./jobs";
 
 const CLASS = "publish-post-made-after-calendar-release";
@@ -21,7 +22,9 @@ type Ports = Pick<MarketingPorts, "store" | "clock" | "audit" | "notify">;
 
 export type PostToRelease = { client: string; order: string; piece: string;
   platform: string; words: string; fingerprint: string;
-  how: "client-signed-in" | "silence"; at: string };
+  how: "client-signed-in" | "silence"; at: string;
+  /** The SHA-256 of each film the post sends. */
+  films: readonly string[] };
 
 /** A lower-case id of the post as it now stands: the same file, the same
  * flags and the same notice. */
@@ -59,7 +62,7 @@ type Facts = NonNullable<Awaited<ReturnType<typeof factsOf>>>;
 
 async function judge(ports: Ports, x: PostToRelease, f: Facts) {
   const attention = await marketingAttentionHoldOf(ports.store, x.client,
-    { type: "calendar-slot", id: x.piece });
+    { type: "calendar-slot", id: x.piece }, x.films);
   return marketingDecideAction({ action: CLASS, agent: AGENT,
     client: x.client, level: f.level.level, today: f.today, flags: [],
     holds: f.holds, ...(attention ? { attentionHold: true } : {}),
@@ -121,6 +124,7 @@ export async function postHolds(e: JobEnv, x: PostToRelease):
   Promise<string[]> {
   const f = await factsOf(e.host.ports, x.client);
   if (!f) return ["no-switch"];
+  await signedFilms(e, x);
   const d = await judge(e.host.ports, x, f);
   const why = [
     ...(f.level.why?.reason === "paused" ? ["client-paused"] : []),

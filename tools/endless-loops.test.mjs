@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { endlessLoops } from './lib/endless-loops.mjs';
+import { flagLoops } from './lib/flag-loops.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const listed = JSON.parse(fs.readFileSync(path.join(root,
@@ -45,3 +46,55 @@ test('a new loop with no stop is found, however it is written', () => {
       .length, 3);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+// A `while` on a flag its work may leave unchanged spins for ever and asks
+// nobody (brief-arabic, a second "stands"). Each is listed by its head with
+// what ends it; a new one, or one with no reason, fails here. The reasons
+// are read from the code, not each proven by a run.
+const flags = JSON.parse(fs.readFileSync(path.join(root,
+  'tools/flag-loops.json'), 'utf8'));
+
+/** The listed loops that say nothing of what ends them. */
+const unsaid = (list) => Object.entries(list).flatMap(([file, rows]) => rows
+  .filter((r) => !r.ends?.join(' ').trim()).map((r) => `${file}: ${r.loop}`));
+
+test('each loop on a flag is listed by its head, with what ends it', () => {
+  const got = {};
+  for (const l of flagLoops(root)) (got[l.file] ??= []).push(l.cond);
+  assert.deepEqual(got, Object.fromEntries(Object.entries(flags)
+    .map(([file, rows]) => [file, rows.map((r) => [r.loop].flat()
+      .join(' '))])));
+  assert.deepEqual(unsaid(flags), []);
+});
+
+test('planted: a listed loop with no reason is found', () => {
+  assert.deepEqual(unsaid({ a: [{ loop: 'x', ends: [' '] }, { loop: 'y' }] }),
+    ['a: x', 'a: y']);
+});
+
+/** Each shape a flag may hide in, and a counted loop that is none. */
+const PLANTED = {
+  'a while': ['while (more(t)) { t = await t.next(); }', 'more(t)'],
+  'a do … while': ['do { await ask(); } while (again);', 'again'],
+  'a for on a flag': ['for (; go;) { go = await ask(); }', 'go'],
+  'a for that sets its flag': ['for (let go = true; go;) { await ask(); }',
+    'go'],
+  'a function that awaits itself': ['await f(ask);', 'f() awaits itself'],
+  'a flag beside a count': ['while (x.left > 0 || x.go) { await ask(); }',
+    'x.left > 0 || x.go'],
+};
+
+for (const [name, [body, cond]] of Object.entries(PLANTED)) {
+  test(`planted: ${name} is found`, () => {
+    const dir = fs.mkdtempSync(path.join(root, 'tools', '.loops-'));
+    try {
+      fs.writeFileSync(path.join(dir, 'a.mjs'), 'export async function f(ask)'
+        + ` { ${body} }\n`);
+      fs.writeFileSync(path.join(dir, 'b.mjs'), 'export async function g(ask) '
+        + '{ for (let n = 0; n < 2; n += 1) await ask(); }\n');
+      const under = `${path.relative(root, dir)}${path.sep}`;
+      assert.deepEqual(flagLoops(root).filter((l) => l.file.startsWith(under))
+        .map((l) => l.cond), [cond]);
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+}

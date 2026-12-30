@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Card, Frame } from "../../../components/signup/frame";
 import { Received } from "../../../components/signup/received";
-import { signupWorld } from "../../../server/signup";
+import { clientWorld } from "../../../server/signup";
 import { seatForClient } from "../../../server/signup-seat";
 import { pageTitle } from "../../../lib/page-title";
 
@@ -12,7 +12,7 @@ export default async function Invoices({ params }:
   { params: Promise<{ client: string }> }) {
   const { client } = await params;
   await seatForClient(client);
-  const w = await signupWorld();
+  const w = await clientWorld();
   const t = await getTranslations("signup");
   const mine = await w.book.invoices(client);
   const gate = await w.spend(client);

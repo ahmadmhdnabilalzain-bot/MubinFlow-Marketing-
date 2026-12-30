@@ -11,37 +11,16 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { Http } from "@payroll/marketing-connect-zernio";
 import type { Handler } from "@payroll/marketing-queue";
-import { readFile, stat } from "node:fs/promises";
-import path from "node:path";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { postedOf } from "./schedule-posts";
+import { socialFiles } from "./social-files";
 import { serviceHost } from "./service-host";
+
+export { socialFiles };
 
 export type ScheduleWiring = { ports: SchedulePorts; handler: Handler }
   | { off: string };
-
-/** The content order's files where its pictures are kept
- * (`<base>/pieces/<client>/<order>/<name>`, tools/lib/social-order-seams):
- * read by the file's own name only, never a path, and nothing outside the
- * order's folder. */
-export function socialFiles(base: string): NonNullable<
-  ScheduleDoors["files"]> {
-  return { read: async (client, order, name) => {
-    const ok = (s: string) => /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(s);
-    if (![client, order, name].every(ok)) return null;
-    try {
-      return new Uint8Array(await readFile(path.join(base, "pieces",
-        client, order, name)));
-    } catch { return null; }
-  },
-  path: async (client, order, name) => {
-    const ok = (s: string) => /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(s);
-    if (![client, order, name].every(ok)) return null;
-    const file = path.join(base, "pieces", client, order, name);
-    return (await stat(file).catch(() => null))?.isFile() ? file : null;
-  } };
-}
 
 /** Whether a client's pieces must be released by a person: unless the
  * client's profile says, outright, that it is not regulated. */

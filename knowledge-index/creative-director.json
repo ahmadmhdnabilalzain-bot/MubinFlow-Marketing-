@@ -2268,9 +2268,9 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"h93f4ce7fc6",
+   "hash":"hf929e05572",
    "tags":[
-   "note","sign","changes","fail","files","review","brief","decline"
+   "note","sign","changes","order","files","fail","review","brief"
   ],"sections":[
    [1,1,"Playbook: review creative and sign off or decline"],
    [9,2,"Trigger"],
@@ -2281,9 +2281,9 @@
    [120,2,"Choosing"],
    [132,2,"Quality gate"],
    [138,2,"Pictures and films: the Opus seat judges"],
-   [163,2,"Output"],
-   [167,2,"Failure modes"],
-   [180,2,"Effort"]
+   [165,2,"Output"],
+   [169,2,"Failure modes"],
+   [182,2,"Effort"]
   ]},
   {"file":
    "rights-clearance.md",

@@ -5,6 +5,7 @@
 // agent from the provider's own help pages and checked by a second
 // agent; only a checked guide is kept for the next client.
 import { z } from "zod";
+import { MarketingAnswersTo } from "./marketing-intake-chat";
 import { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
 import { MARKETING_RUNAWAY_CHARS, Timestamp, text, said }
   from "./primitives";
@@ -15,7 +16,8 @@ import { MARKETING_RUNAWAY_ITEMS, MARKETING_URL_CHARS, boundedText }
   from "./marketing-bounds";
 
 const Say = z.strictObject({ from: z.enum(["client", "agent"]),
-  text: text(1, 4000), at: Timestamp });
+  text: text(1, 4000), at: Timestamp, 
+  ids: MarketingAnswersTo, answers: MarketingAnswersTo });
 
 /** The chat that takes changes to a built site. Key: the job. The
  * `pending` request is what the agent last said back to the client and
@@ -29,6 +31,8 @@ export const MarketingAdjustChat = z.strictObject({
     route: z.enum(["revision", "request-routing"]).default("revision"),
     reason: text(1, 200).optional() }).optional(),
   notice: text(1, 1200).optional(),
+  /** Times in a row the seat gave no answer; absent once it has. */
+  silences: z.number().int().min(1).optional(),
 });
 export type MarketingAdjustChat = z.infer<typeof MarketingAdjustChat>;
 
@@ -43,6 +47,8 @@ export const MarketingSceneChat = z.strictObject({
     // bound: id: the changed field keys and values
     changes: z.record(z.string().max(60), z.union([z.string().max(60),
       z.number().finite(), z.boolean()])) }).optional(),
+  /** Times in a row the seat gave no answer; absent once it has. */
+  silences: z.number().int().min(1).optional(),
 });
 export type MarketingSceneChat = z.infer<typeof MarketingSceneChat>;
 
@@ -121,6 +127,7 @@ export const MarketingJobRequestRouting = z.strictObject({
   reason: z.enum(["second-adjustment", "not-a-revision"]),
   state: z.enum(MARKETING_REQUEST_ROUTING_STATES),
   askedAt: Timestamp,
+  answers: MarketingAnswersTo,
   /** What a record from the quoting days held, kept as it was. */
   was: z.strictObject({
     state: z.enum(["awaiting-quote", "quoted", "paid", "used"]),

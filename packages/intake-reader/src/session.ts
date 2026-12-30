@@ -2,7 +2,9 @@
 // and the fields a paper states, asked in as many strict questions as
 // the file needs, so no page is left out for its number. Nothing here
 // throws; what cannot be done is said, page by page, so the text can
-// say what was left out.
+// say what was left out. A seat that gave no answer is also marked,
+// for the reader to say that the file waits.
+import { chatNoTry } from "../../../tools/lib/seat-silence.mjs";
 import { questionOf, readAnswer, SYSTEM } from "./answer";
 import { keepFields } from "./fields";
 import type {
@@ -13,6 +15,8 @@ export type Seen = {
   seen: Map<number, string[]>; failed: Map<number, string>;
   fields: Field[]; model: string | null; costMicros: number;
   notes: string[];
+  /** The fault of a silent or refusing seat: no reading to keep. */
+  silent?: unknown;
 };
 
 const FIELDED = new Set(["licence", "profile", "other"]);
@@ -27,7 +31,8 @@ function limited<T>(ms: number, run: (s: AbortSignal) => Promise<T>) {
   const stop = new Promise<never>((_, no) => {
     timer = setTimeout(() => { ctl.abort(); no(new Error("time")); }, ms);
   });
-  return Promise.race([run(ctl.signal), stop]).finally(
+  // a door that throws at once must not leave the limit running alone
+  return Promise.race([(async () => run(ctl.signal))(), stop]).finally(
     () => clearTimeout(timer));
 }
 
@@ -66,11 +71,13 @@ const fail = (out: Seen, send: PagePlan[], why: string) => {
 };
 
 async function call(
-  see: See, ask: Ask, lim: ReaderLimits, out: Seen,
+  see: See, ask: Ask, lim: ReaderLimits, out: Seen, client: string,
 ): Promise<SeeReply | null> {
   try {
     const r = await limited(lim.maxSeconds * 1000, (signal) => see({
-      system: SYSTEM, signal, maxCostMicros: lim.maxCostMicros,
+      system: SYSTEM, signal, maxCostMicros: lim.maxCostMicros, client,
+      takes: (got) => readAnswer(got.text,
+        ask.send.map((p) => p.n)) !== null,
       prompt: questionOf([...ask.given, ...ask.send]),
       parts: ask.send.flatMap(partsOf) }));
     out.costMicros += r.costMicros;
@@ -79,6 +86,7 @@ async function call(
   } catch (e) {
     const why = (e as Error).message === "time" ? "time limit"
       : "the model did not answer";
+    if (chatNoTry(e)) out.silent ??= e;
     fail(out, ask.send, why);
     out.notes.push(why);
     return null;
@@ -115,7 +123,7 @@ function fieldsOf(
 /** Sees the picture pages and lists fields; records what it cost. */
 export async function seePages(
   see: See | undefined, pages: readonly PagePlan[], purpose: string,
-  lim: ReaderLimits, now: () => number = Date.now,
+  client: string, lim: ReaderLimits, now: () => number = Date.now,
 ): Promise<Seen> {
   const out: Seen = { seen: new Map(), failed: new Map(), fields: [],
     model: null, costMicros: 0, notes: [] };
@@ -128,7 +136,7 @@ export async function seePages(
   const until = now() + lim.maxFileSeconds * 1000;
   for (const ask of asksOf(pages, fielded, lim.pagesPerQuestion)) {
     if (now() > until) { fail(out, ask.send, "time limit"); continue; }
-    const reply = await call(see, ask, lim, out);
+    const reply = await call(see, ask, lim, out, client);
     if (reply) found.push(...settle(reply, ask, out));
   }
   if (fielded) fieldsOf(found, pages, out);

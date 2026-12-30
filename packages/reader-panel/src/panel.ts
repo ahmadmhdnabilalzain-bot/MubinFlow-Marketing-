@@ -29,6 +29,8 @@ export type Returned = { findings: Finding[]; notes: string[] };
 export type Rewritten = { lines: string[]; words: string };
 
 export type PanelOptions = {
+  /** Whose piece is read. */
+  client: string;
   session: ModelSession;
   /** The model name kept on every record. */
   model: string;
@@ -60,7 +62,7 @@ const last = (rs: ReadingRecord[]) => rs[rs.length - 1]!;
 type Round = {
   final: ReadingRecord[];
   records: ReadingRecord[]; verdicts: Verdict[]; findings: Finding[];
-  notes: string[]; risks: RiskHit[]; drift: boolean;
+  notes: string[]; risks: RiskHit[]; drift: boolean; mute: boolean;
 };
 
 async function oneRound(a: Ask, root: string, p: Piece, w: Where):
@@ -86,7 +88,8 @@ async function oneRound(a: Ask, root: string, p: Piece, w: Where):
     }
   }
   const drift = cmp.length === 0 || last(cmp).drift !== false;
-  return { records, final, verdicts, risks, drift, notes,
+  const mute = records.some((r) => r.mute && final.includes(r));
+  return { records, final, verdicts, risks, drift, notes, mute,
     findings: final.flatMap((r) => r.findings) };
 }
 
@@ -97,7 +100,7 @@ const cost = (rs: ReadingRecord[]) =>
  * the back-translation shows no drift. */
 export async function readPanel(piece: Piece, o: PanelOptions):
   Promise<PanelResult> {
-  const a: Ask = { session: o.session, model: o.model,
+  const a: Ask = { client: o.client, session: o.session, model: o.model,
     limits: o.limits ?? LIMITS };
   const now = o.now ?? (() => new Date());
   const records: ReadingRecord[] = [];
@@ -105,7 +108,18 @@ export async function readPanel(piece: Piece, o: PanelOptions):
   let findings: Finding[] = [];
   const talks = new PanelTalks(o.talks ?? marketingTalkMemory(),
     o.matter ?? `${piece.channel}:${piece.intent}`);
-  if (o.rewritten) await talks.answer(o.rewritten, now().toISOString());
+  if (o.rewritten) {
+    const at = now().toISOString();
+    const rulings = o.rewrite ? await talks.owedAgain(cur.lines, at) : [];
+    if (rulings.length > 0) {
+      const got = await o.rewrite!(cur, { findings: [], notes: rulings });
+      if (got.words.trim()) {
+        await talks.answer(got.words, at, got.lines);
+        cur = { ...cur, lines: got.lines };
+      }
+    }
+    await talks.answer(o.rewritten, at, cur.lines);
+  }
   for (let round = 1; ; round++) {
     // the talks are added by `end`, the one way out
     type Read = Omit<PanelResult, "talks">;
@@ -116,7 +130,8 @@ export async function readPanel(piece: Piece, o: PanelOptions):
       Promise<PanelResult> => {
       // an open talk nobody answered goes up: no word is made for anyone
       const lifted = res.status !== "passed" || await talks.held() !== null
-        ? await talks.finish(o.ruler, () => now().toISOString()) : null;
+        ? await talks.finish(o.ruler, () => now().toISOString(), cur.lines)
+        : null;
       const held = await talks.held();
       const stands = res.status === "refused" && seen !== undefined
         && lifted !== null && lifted.size > 0
@@ -133,7 +148,10 @@ export async function readPanel(piece: Piece, o: PanelOptions):
     findings = r.findings;
     await talks.read(r.final, r.drift, { writer: o.rewrite !== undefined,
       at: now().toISOString() });
-    const res = { ...done("refused", r.risks), rounds: round };
+    const faulted = r.final.some((x) => x.ok && x.verdict !== "passed");
+    const res = { ...done("refused", r.risks), rounds: round,
+      ...(r.mute && !faulted
+        ? { unread: r.notes.join("; ") } : {}) };
     if (r.risks.length > 0) return end({ ...res, status: "refused-risky" });
     if (r.verdicts.every((v) => v === "passed") && !r.drift) {
       return end({ ...res, status: "passed" });
@@ -142,7 +160,7 @@ export async function readPanel(piece: Piece, o: PanelOptions):
     const got = await o.rewrite(cur, { findings: r.findings,
       notes: r.notes.concat(r.drift ? ["the meaning drifted"] : []) });
     if (!got.words.trim()) return end(res, r);
-    await talks.answer(got.words, now().toISOString());
+    await talks.answer(got.words, now().toISOString(), got.lines);
     cur = { ...cur, lines: got.lines };
   }
 }

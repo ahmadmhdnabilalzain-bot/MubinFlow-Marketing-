@@ -79,7 +79,7 @@ describe("a start refused on the second platform", () => {
 });
 
 describe("a closed order whose pause fails", () => {
-  it("says so, files it, and still stops the other", async () => {
+  it("tells the team, not the client, and still stops the other", async () => {
     const w = world(["meta", "tiktok"], { pauseFails: "meta" });
     await approved(w, ["meta", "tiktok"]);
     await w.pass(at(4));
@@ -88,7 +88,7 @@ describe("a closed order whose pause fails", () => {
     await w.pass(at(30));
     expect(w.state.get("tiktok-c1")).toBe("paused");
     const said = (await w.msgs()).map((m) => m.en).join(" ");
-    expect(said).toContain("could not pause");
+    expect(said).not.toContain("could not pause");
     expect(said).not.toContain("we paused every");
     const matters = await w.records.list("senior-queue");
     expect(JSON.stringify(matters)).toContain("should be ended");

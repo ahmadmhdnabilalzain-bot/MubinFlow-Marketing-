@@ -2,6 +2,7 @@
 // account manager with the person's answer, releases it with their own
 // words, filed as theirs. It is then asked anew under the same limits.
 //   node tools/talk-reopen.mjs <verdict file> --words "..."
+//     --by <seat>    (who releases it; a floor verdict needs it)
 //     [--talk <id>]  (where the file holds more than one held talk)
 // A floor verdict's talk is on its shelf beside it, and its maker is asked
 // at once.
@@ -10,33 +11,44 @@ import { fileURLToPath } from 'node:url';
 import { reopenFloor } from './lib/floor-hold.mjs';
 import { held, reopen } from './lib/talk-ruling.mjs';
 import { keepJson, readKept } from './lib/talks.mjs';
+import { atHome, fromList } from './lib/talk-home.mjs';
+import { unlifted } from './lib/talk-state.mjs';
+import { handedBack } from './lib/talk-superseded.mjs';
 
-/** Releases the one held talk of `file` (or the held talk `id`). */
-export function reopenHeld(file, words, id) {
+/** Releases the one held talk of `file` (or the held talk `id`); one whose
+ * "stands" lifted nothing goes back to its maker instead. */
+export function reopenHeld(file, words, id, by) {
   const rec = readKept(file, {});
   // a verdict file keeps `talks`; a shelf file is the list itself
   const talks = Array.isArray(rec) ? rec : rec.talks ?? [];
-  const waiting = talks.filter((t) => held(t) && (!id || t.id === id));
+  const waiting = talks.filter((t) => (held(t) || unlifted(t))
+    && (!id || t.id === id));
   if (waiting.length !== 1) {
     throw new Error(`${file}: no one held talk to reopen; held: ${
       waiting.map((t) => t.id).join(', ') || 'none'}`);
   }
   const [talk] = waiting;
-  talks[talks.indexOf(talk)] = reopen(talk, words);
+  if (!unlifted(talk)) {
+    talks[talks.indexOf(talk)] = reopen(talk, words, by);
+    keepJson(file, rec);
+    return talk.id;
+  }
+  talks[talks.indexOf(talk)] = handedBack(talk, { words, by });
   keepJson(file, rec);
   return talk.id;
 }
 
 /** One held talk released, wherever its verdict file keeps it. */
-export const reopenAny = ({ file, words, talk }, seats) =>
-  (readKept(file, {}).talk ? reopenFloor(file, words, seats)
-    : reopenHeld(file, words, talk));
+export const reopenAny = ({ file, words, talk, by, clock }, seats) =>
+  (readKept(file, {}).talk
+    ? reopenFloor(file, words, seats, { by, clock })
+    : reopenHeld(file, words, talk, by));
 
 export function parseArgs(argv) {
   const a = {};
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (k === '--words' || k === '--talk') a[k.slice(2)] = argv[++i];
+    if (['--words', '--talk', '--by'].includes(k)) a[k.slice(2)] = argv[++i];
     else if (!k.startsWith('--') && !a.file) a.file = k;
     else throw new Error(`unknown argument ${k}`);
   }

@@ -14,8 +14,6 @@ const REAL = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 const TABLE = 'packages/marketing/src/marketing/services/step-agents.ts';
 const USER = 'packages/signup/src/flow.ts';
-const arts = new Map([['website-build', { producer: 'web-developer',
-  reviewers: ['quality-reviewer'] }]]);
 
 function tree({ table, user }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-'));
@@ -32,28 +30,28 @@ const USES = 'const a = marketingStepAgent("payment");\n';
 
 test('a step agent in the table and used by code is read', () => {
   const root = tree({ table: TBL, user: USES });
-  assert.deepEqual(codeAgents(root, ['step:payment'], arts),
+  assert.deepEqual(codeAgents(root, ['step:payment']),
     { roles: ['account-manager'], problems: [] });
 });
 
 test('planted: the table row is deleted', () => {
   const root = tree({ table: TBL.replace(/ {2}payment.*\n/, ''),
     user: USES });
-  const r = codeAgents(root, ['step:payment'], arts);
+  const r = codeAgents(root, ['step:payment']);
   assert.deepEqual(r.roles, []);
   assert.match(r.problems[0], /not in the MARKETING_STEP_AGENTS/);
 });
 
 test('planted: no code calls the step any more', () => {
   const root = tree({ table: TBL, user: 'const a = 1;\n' });
-  const r = codeAgents(root, ['step:payment'], arts);
+  const r = codeAgents(root, ['step:payment']);
   assert.deepEqual(r.roles, []);
   assert.match(r.problems[0], /no code calls marketingStepAgent/);
 });
 
 test('planted: an unknown reference is refused', () => {
   const root = tree({ table: TBL, user: USES });
-  assert.match(codeAgents(root, ['nonsense'], arts).problems[0],
+  assert.match(codeAgents(root, ['nonsense']).problems[0],
     /unknown agent reference/);
 });
 
@@ -72,8 +70,7 @@ test('the real chart: every node has agents read from code', () => {
   // no grant, DNS change or revoke: we hold no client access (4rz)
   assert.deepEqual(g.nodes.filter((n) => ['host-grant', 'host-set',
     'host-revoke', 'ok-grant'].includes(n.id)), []);
-  for (const id of ['start', 'floorg', 'pay', 'hosting', 'guide-have',
-    'guide-build', 'host-guide']) {
+  for (const id of ['start', 'floorg', 'pay', 'hosting']) {
     const n = g.nodes.find((x) => x.id === id);
     assert.ok(n.agents.length > 0, `${id} has an agent`);
     assert.ok(n.proof.every((p) => p.id !== 'agents'), id);

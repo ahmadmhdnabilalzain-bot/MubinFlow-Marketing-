@@ -5,6 +5,8 @@
 // silent shot starts from the last frame of the one before), the
 // shots joined, its mouth and face measured, or it says it could not.
 // Every call is a port of `d` (the real ones: ./social-genfilm-ports).
+import { writeAtomic } from './atomic-write.mjs';
+import { keptJson } from './needed-file.mjs';
 import { cutToBar } from './film-assemble.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -61,13 +63,25 @@ async function genFilm({ w, plate, id, dir, d: doors, files,
     return await run({ film: ex.film, cut: ex.cut, plate, id, dir, d,
       models: gate.models, list: gate.list });
   } catch (e) {
-    if (e?.held) throw e; // never a result; a spent door: no mending
+    // neither is a result: a spent door, or a seat with no answer (the
+    // step is run again by the order's clock: no mending, no try)
+    if (e?.held || e?.noAnswer) throw e;
     return { ...(e?.unprepared ? { unprepared: true } : {}),
       error: String(e?.message ?? e) };
   }
 }
 
 const at = (dir, name) => path.join(dir, name);
+/** The parts the film asks for and did not get. A film short of one is
+ * never handed in as whole. */
+export function missingParts(film, fin) {
+  const missing = [
+    film.score && fin?.score?.verdict !== 'laid' && 'music',
+    fin?.effects?.verdict === 'not run' && 'sound effects',
+    film.captions === true && fin?.captions?.verdict !== 'burned'
+      && 'captions'].filter(Boolean);
+  return missing.length ? { missing } : {};
+}
 const tried = async (fn) => {
   try { return await fn(); } catch (e) {
     return { verdict: 'not run', reason: String(e?.message ?? e) };
@@ -86,15 +100,16 @@ async function previs({ plan, plate, id, dir, d, shape }) {
 }
 
 /** The speaker's voice, cast once for this film and held after. */
-async function castOf({ film, list, id, dir, d }) {
+export async function castOf({ film, list, id, dir, d }) {
   const file = at(dir, `${id}-voice-cast.json`);
-  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  const had = keptJson(file, 'kept voice cast', { dir });
+  if (had !== null) return had;
   const got = await d.castVoice({ film, list });
   fs.writeFileSync(file, `${JSON.stringify(got, null, 1)}\n`);
   return got;
 }
 
-async function voiceOf({ film, list, id, dir, d }) {
+export async function voiceOf({ film, list, id, dir, d }) {
   const lines = film.shots.filter((s) => s.line !== undefined);
   if (!lines.length) return undefined;
   const text = lines.map((s) => s.line).join(' ');
@@ -102,7 +117,9 @@ async function voiceOf({ film, list, id, dir, d }) {
   const cast = await castOf({ film, list, id, dir, d });
   const voice = cast.voiceId;
   const v = await d.speech({ text, voice, language });
-  fs.writeFileSync(at(dir, `${id}-voice.mp3`), v.bytes);
+  // no sound is a failed take: the film is held, never sent silent
+  if (!v.bytes?.length) throw new Error('the voice came back empty');
+  writeAtomic(at(dir, `${id}-voice.mp3`), v.bytes);
   const seconds = await d.seconds(at(dir, `${id}-voice.mp3`));
   const check = d.voiceCheck ? await tried(() => d.voiceCheck({
     bytes: v.bytes, text, language, seconds })) : undefined;
@@ -127,6 +144,7 @@ async function makeShot({ s, film, start, speaker, voice, guest, plate,
     prompt: s.extends ? call.prompt : prompt }, plate, speaker });
   const seconds = s.seconds + handleOf(s);
   const got = await d.shot({ fn: s.fn, seconds, shot: s.id,
+    ...(s.release && { release: s.release }),
     ...(s.model ? { model: s.model } : {}), size: film.size,
     ratio: shapeOfFilm(film).made, ...call,
     ...(s.spoken ? { audio: voice.bytes } : {}) });
@@ -146,7 +164,7 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
     let got = await makeShot({ s: one, film, start, speaker, voice,
       guest, plate, prev, d });
     const file = at(dir, `${id}-${s.id}.mp4`);
-    fs.writeFileSync(file, got.bytes);
+    writeAtomic(file, got.bytes);
     const make = (extra) => makeShot({ s: { ...one, scene: `${one.scene} `
       + extra }, film, start, speaker, voice, guest, plate, prev, d });
     const ladder = film.retry ? await retake({ s: one, got, file, id,
@@ -227,7 +245,8 @@ async function recordOf({ r, film, cut, id, dir, out, d }) {
     ...(extension ? { extension } : {}), ...r.rate,
     ...(r.title ? { title: r.title } : {}), bar: r.bar,
     ...await longRecord(film, cut),
-    checks: r.checks, ...(fin ? { finish: fin } : {}), spendUsd: spend };
+    checks: r.checks, ...(fin ? { finish: fin } : {}), spendUsd: spend,
+    ...missingParts(film, fin) };
 }
 
 async function run({ film, cut, plate, id, dir, d, models = {}, list }) {

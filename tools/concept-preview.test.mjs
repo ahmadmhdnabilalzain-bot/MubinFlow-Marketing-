@@ -110,8 +110,8 @@ async () => {
   assert.ok(row.reasons.length > 0);
 });
 
-// The title is the one org/ledger-map names; it now remakes twice, in
-// plain words (three rounds), as the run's audit asked.
+// The title is the one org/ledger-map names: two paid pictures ever, so
+// one remake, in plain words (lead's ruling on 5ef).
 test('4qf: a judge fail remakes once with the whole verdict, then '
   + 'holds', async () => {
   const s = seams({ verdicts: [verdict('back'), verdict('back', 2),
@@ -119,9 +119,9 @@ test('4qf: a judge fail remakes once with the whole verdict, then '
   const f = facts({}, { m });
   const row = await previewOne(concept(), f, s.d);
   assert.equal(row.outcome, 'held');
-  assert.equal(row.rounds, 3);
-  assert.equal(s.calls.image, 3);
-  assert.equal(s.calls.floor, 3);
+  assert.equal(row.rounds, 2);
+  assert.equal(s.calls.image, 2);
+  assert.equal(s.calls.floor, 2);
   assert.match(s.calls.tasks[1], /fell short of the reference list on type/);
   assert.doesNotMatch(s.calls.tasks[1], /"criterion":"type"/);
   assert.match(row.reasons.join(' '), /fell short .* on type/);
@@ -129,11 +129,11 @@ test('4qf: a judge fail remakes once with the whole verdict, then '
   const dir = path.join(f.docs, 'concept-preview', 'council-1');
   const log = JSON.parse(fs.readFileSync(path.join(dir, 'verdict.json'),
     'utf8'));
-  assert.deepEqual(log.map((x) => x.round), [1, 2, 3]);
+  assert.deepEqual(log.map((x) => x.round), [1, 2]);
   const said = fs.readFileSync(path.join(dir, 'prompt.txt'), 'utf8');
   assert.match(said, /=== round 1, attempt 1 ===/);
   assert.match(said, /=== round 2, attempt 1 ===/);
-  assert.match(said, /=== round 3, attempt 1 ===/);
+  assert.doesNotMatch(said, /=== round 3/);
 });
 
 test('4qf: a fail then a pass is passed after one remake, with the '
@@ -273,8 +273,9 @@ test('4qf: a concept naming a missing mark is held at preflight, never '
 test('4qf: the image call is the typed fal edit, 16:9 at 2K, with the '
   + 'references as data addresses, through the metered seam', async () => {
   const seen = [];
-  const got = await makeImage({ prompt: prompt(), refs: [{ label:
-    'wordmark', bytes: PNG }, { label: 'screen a', bytes: PNG }] }, {
+  const got = await makeImage({ place: 'preview-test/1', prompt: prompt(),
+    refs: [{ label: 'wordmark', bytes: PNG },
+      { label: 'screen a', bytes: PNG }] }, {
     check: { notes: [], sections: [] },
     run: async (ctx, op) => {
       seen.push({ ctx, op });
@@ -290,8 +291,9 @@ test('4qf: the image call is the typed fal edit, 16:9 at 2K, with the '
   assert.equal(typeof seen[0].ctx.http, 'function');
   assert.ok(got.png.equals(PNG));
   assert.ok(got.costUsd > 0);
-  await assert.rejects(makeImage({ prompt: 'x', refs: [{ label: 'bad',
-    bytes: Buffer.from('not a picture') }] }, { check: { notes: [],
+  await assert.rejects(makeImage({ place: 'preview-test/2', prompt: 'x',
+    refs: [{ label: 'bad', bytes: Buffer.from('not a picture') }] },
+  { check: { notes: [],
     sections: [] } }), /reference refused/);
 });
 
@@ -337,7 +339,7 @@ test('4qf: runFalOp runs from a tool with the gateway context: submit, '
       images: [{ url: FILE }] }));
     return { status: 200, headers: {}, body: new Uint8Array(PNG) };
   };
-  const got = await makeImage({ planId: 'plan-1',
+  const got = await makeImage({ place: 'preview-test/3', planId: 'plan-1',
     prompt: prompt(), refs: [{ label:
     'wordmark', bytes: PNG }] }, { http, check: { notes: [], sections: [] } });
   assert.ok(got.png.equals(PNG));
@@ -402,14 +404,14 @@ test('am-33: a call the gateway refused is held as "usage refused", '
   + 'never as a submit that went out', async () => {
   const http = async () => { throw new UsageRefusal('job INT-x: its order '
     + 'file holds no cap (order-file/cap.json)'); };
-  await assert.rejects(makeImage({ planId: 'plan-1',
+  await assert.rejects(makeImage({ place: 'preview-test/4', planId: 'plan-1',
     prompt: prompt(), refs: [{ label: 'w',
     bytes: PNG }] }, { check: { notes: [], sections: [] }, http }),
   (e) => /usage refused: job INT-x: its order file holds no cap/
     .test(e.message) && /nothing was sent/.test(e.message)
     && !/submit went out/.test(e.message));
   const lost = async () => { throw new Error('socket hang up'); };
-  await assert.rejects(makeImage({ planId: 'plan-1',
+  await assert.rejects(makeImage({ place: 'preview-test/5', planId: 'plan-1',
     prompt: prompt(), refs: [{ label: 'w',
     bytes: PNG }] }, { check: { notes: [], sections: [] }, http: lost }),
   /the submit went out and no answer came/);

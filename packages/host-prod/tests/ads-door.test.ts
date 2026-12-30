@@ -8,6 +8,7 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
+import { isSilence } from "../../../tools/lib/seat-silence.mjs";
 import { bidderOf } from "../src/ads-bidder";
 import { adsMaker, panelReadOver } from "../src/ads-maker";
 import { askOf, decideOf, readerOf } from "../src/model-ask";
@@ -98,4 +99,43 @@ describe("the ads seats at the knowledge door", () => {
       material: "Warm bread" })).toMatchObject({ verdict: "clear" });
     expect(usage("INT-door-read").at(-1)!.agent).toBe("gulf-reader");
   }, 120_000);
+});
+
+describe("a click cap ruled on", () => {
+  it("shows the specialist the ruling whole and that cap", async () => {
+    let task = "";
+    const bid = bidderOf(async (q) => { task = q.task;
+      return '{"cpcAed": 1, "reason": "lower"}'; }, async () => ({
+      goal: "visits", emirates: ["dubai"], languages: ["english"] }) as never);
+    await bid("c", "o1", { platform: "meta", dailyAed: 50, days: 30,
+      bid: { aed: 3, why: "busy season" } } as never,
+    "Set it lower: the budget is small.");
+    expect(task).toContain("Set it lower: the budget is small.");
+    expect(task).toContain("AED 3, because: busy season");
+  });
+});
+
+describe("a click cap with no answer", () => {
+  const read = async () => ({ goal: "visits", emirates: ["dubai"],
+    languages: ["english"] }) as never;
+  const line = { platform: "youtube", dailyAed: 19, days: 30 } as never;
+  const failed = (bid: ReturnType<typeof bidderOf>) =>
+    bid("c", "o1", line).then(() => null, (e: unknown) => e);
+  it("is a silence where no model door is joined", async () => {
+    expect(isSilence(await failed(bidderOf(null, read)))).toBe(true);
+  });
+  it("is not where the answer cannot be read", async () => {
+    const e = await failed(bidderOf(async () => "no idea", read));
+    expect(e).toBeInstanceOf(Error);
+    expect(isSilence(e)).toBe(false);
+  });
+});
+
+describe("a panel reader's reply with no words", () => {
+  it.each(["", "...", "-"])("is no reading: %j", async (why) => {
+    const read = panelReadOver(async () =>
+      JSON.stringify({ verdict: "clear", why }));
+    expect(await read({ role: "r", question: "q", material: "m" }))
+      .toMatchObject({ verdict: "failed" });
+  });
 });

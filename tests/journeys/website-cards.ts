@@ -40,6 +40,8 @@ export function cardSeams(order: () => string) {
   return { get models() { return probe().models; },
     get readerModel() { return probe().readerModel; },
     get brandDir() { return path.dirname(order()); },
+    // the walk's own jobs folder, as the real host gives its makers
+    get jobsRoot() { return process.env["MF_JOBS_ROOT"]; },
     ask: bakery,
     seat: (q: unknown) => deps().seat(q),
     image: (a: unknown) => deps().image(a),
@@ -47,7 +49,8 @@ export function cardSeams(order: () => string) {
     expand: async (a: unknown) => {
       const { pick } = a as { pick: string };
       return { costUsd: 0, model: "claude-sonnet-5-6", concept: { id: pick,
-        status: "approved", headline: "Rooms that feel settled / غرف هادئة",
+        // in the card's own words, as the real seat is told to write them
+        status: "approved", headline: headlineOf(order(), pick),
         centralIdea: "the cake, made to order", message: "made to order",
         leadBelief: "fresh", statement: "S1", lookAndFeel: "warm",
         // the seat keeps the palette as given: the kept colours, with
@@ -56,6 +59,16 @@ export function cardSeams(order: () => string) {
         palette: withInkAndGround(CARD_COLOURS),
         heroTreatment: "the cake" } };
     } };
+}
+
+/** The picked card's headline, "English / Arabic" (4yg). */
+function headlineOf(order: string, id: string): string {
+  const { kept } = JSON.parse(fs.readFileSync(path.join(
+    path.dirname(order), "docs", "concept-cards.json"), "utf8")) as {
+    kept: { id: string; filled: { headline: string;
+      headlineAr?: string } }[] };
+  const { headline, headlineAr } = kept.find((k) => k.id === id)!.filled;
+  return [headline, headlineAr].filter(Boolean).join(" / ");
 }
 
 /** A card needs a ground and a text colour that reads on it: the

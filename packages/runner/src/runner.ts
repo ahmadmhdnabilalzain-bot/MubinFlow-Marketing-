@@ -1,5 +1,6 @@
 // The runner: runs the task's agent against a model session, with
 // only its own prompt, packs and tools, and records the run.
+import { endFault } from "../../../tools/lib/seat-silence.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -10,7 +11,8 @@ import { modelReader, type AskModel } from "./sorter";
 import { documentActions, judging } from "../../../tools/lib/actions.mjs";
 import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
-  type MarketingClock, type MarketingRunner,
+  marketingRuledBeside, type MarketingClock, type MarketingRunner,
+  type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
 import { lifecycleOf } from "../../../tools/lib/gen-loop-lifecycle.mjs";
 import { Budget, costFlag } from "./budget";
@@ -49,6 +51,9 @@ export type RunnerConfig = {
   /** The model that chooses passages by meaning; a host whose sessions
    * are real (strictSearch) has one by default. */
   reader?: AskModel;
+  /** Where the talks are on file: a task whose talk was ruled is run
+   * with the ruling and the refused work whole beside it. */
+  talks?: MarketingStoreOps;
   /** The repository root that holds `agents/` and `skills/`. */
   root: string; session: ModelSession; sink: RunSink;
   /** Client material every agent of the client shares (brand source,
@@ -237,9 +242,11 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     name: artifactInfo(cfg.root, t.artifact)?.name ?? "", step: t.step,
     sector: t.sector ?? "" });
   const system = buildSystemPrompt(agent) + sharedBlock(cfg.shared);
+  const ruled = cfg.talks ? await marketingRuledBeside(cfg.talks, t) : "";
   const first = `${cfg.preamble ? `${cfg.preamble}\n\n` : ""}${
     buildFirstMessage(cfg.root, t, stepPreload(know, t,
-      artifactInfo(cfg.root, t.artifact)))}`;
+      artifactInfo(cfg.root, t.artifact)))}${
+    ruled ? `\n\n${asData("the talk on file", ruled)}` : ""}`;
   const only = toolNamesFor(cfg.root, agent.id, t);
   const tools = sessionTools(agent, only);
   // a talk turn reaches no paid search either
@@ -288,8 +295,10 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     }, () => session.run({
       system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,
+      // what was asked and answered for this task is found by it
+      runKey: t.id,
       ...(marketingBatchable(t.artifact, tools.length, native.length)
-        ? { batch: true as const, runKey: t.id } : {}),
+        ? { batch: true as const } : {}),
       emit: (e) => {
         if (e.kind === "message") {
           record({ kind: "message", at: new Date().toISOString(),
@@ -342,6 +351,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     seconds: secs });
   await chain;
   if (!lost) await end.recorded?.().catch(() => {});
+  // a seat not reached is no run: the fault goes on to who keeps the clock
+  const unheard = stop ? null : endFault(end);
+  if (unheard) throw unheard;
   return MarketingAgentRun.parse({ id: cfg.ids(), client: t.client,
     task: t.id, agent: t.agent, model: agent.model.slice(0, 80),
     state: reason ? "failed" : "done", usage: { inputTokens:

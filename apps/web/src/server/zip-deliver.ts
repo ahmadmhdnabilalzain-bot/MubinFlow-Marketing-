@@ -16,7 +16,7 @@ import { standsNow } from "./build-gate";
 import type { HostKit } from "./kit";
 import { hostRights } from "./asset-rights";
 import { buildSiteReports } from "./site-reports";
-import { keepZip } from "./zip-store";
+import { keepZip } from "@payroll/marketing-worker-service/zip-store";
 
 type Site = { path: string; bytes: Uint8Array }[];
 

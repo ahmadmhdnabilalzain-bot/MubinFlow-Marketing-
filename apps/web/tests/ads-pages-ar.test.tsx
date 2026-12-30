@@ -83,6 +83,7 @@ beforeAll(async () => {
     descriptions: ["خبز"] };
   first!.creative.media = { kind: "image", file: "a.png" };
   first!.creative.film = FILM;
+  first!.refused = "empty";
   second!.status = "rewriting";
   s.plan!.wholeUae = true;
   await r.records.put(ADS_ORDER_STATE, key, s);

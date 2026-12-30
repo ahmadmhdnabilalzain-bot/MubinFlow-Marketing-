@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { sharedMarks } from './lib/shared-lists.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TEST_RUN = new RegExp("(^|/)tools/[^/]+\\.test\\.mjs$"
@@ -19,8 +20,8 @@ const TEST_RUN = new RegExp("(^|/)tools/[^/]+\\.test\\.mjs$"
   + "|^vitest\\.journeys\\.config\\.ts$");
 
 /** Each file that differs from the last commit, new ones included (not
- * the ignored), with a mark of what it holds now; empty outside a
- * repository. */
+ * the ignored, but for the shared lists), with a mark of what it holds
+ * now; empty outside a repository. */
 function dirty(root) {
   const git = (...a) => execFileSync('git', a,
     { cwd: root, encoding: 'utf8', stdio: 'pipe' }).split('\0');
@@ -29,12 +30,12 @@ function dirty(root) {
     names = [...git('diff', '--name-only', '-z', 'HEAD'),
       ...git('ls-files', '--others', '--exclude-standard', '-z')];
   } catch { return new Map(); }
-  return new Map(names.filter(Boolean).map((n) => {
+  return new Map([...sharedMarks(root), ...names.filter(Boolean).map((n) => {
     const f = path.join(root, n);
     return [n, fs.existsSync(f) && fs.statSync(f).isFile()
       ? crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex')
       : 'gone'];
-  }));
+  })]);
 }
 
 /** No test file of a tools run may take longer: a stuck one is named. */
@@ -46,9 +47,17 @@ export const limited = (args) => args.flatMap((a) => a === '--test'
  * the exit code once the folder is gone. The name is short, because a
  * browser puts a socket inside it and socket paths are limited. */
 export function withTmp(cmd, args, { base = os.tmpdir(), env = process.env,
-  stdio = 'inherit' } = {}) {
+  stdio = 'inherit', test = false } = {}) {
   const dir = fs.mkdtempSync(path.join(base, 'mf-'));
-  const child = spawn(cmd, args, { stdio, env: { ...env, TMPDIR: dir } });
+  // paid records stay in this folder too, never the home folder's
+  // and a test run's spend lines, also from a child that dropped the
+  // test runner's own mark: never the checkout's spend/
+  const spend = test ? { MF_SPEND_ROOT: env.MF_SPEND_ROOT
+    ?? path.join(dir, 'spend') } : {};
+  const child = spawn(cmd, args, { stdio, env: { ...env, ...spend,
+    TMPDIR: dir,
+    MARKETING_PAID_JOBS: env.MARKETING_PAID_JOBS
+      ?? path.join(dir, 'paid-jobs') } });
   const pass = (s) => child.kill(s);
   const signals = ['SIGINT', 'SIGTERM', 'SIGHUP'];
   for (const s of signals) process.on(s, pass);
@@ -68,7 +77,7 @@ export function withTmp(cmd, args, { base = os.tmpdir(), env = process.env,
 export async function checked(cmd, args, { root = ROOT, ...opts } = {}) {
   const held = args.some((a) => TEST_RUN.test(a));
   const before = held ? dirty(root) : new Map();
-  const code = await withTmp(cmd, args, opts);
+  const code = await withTmp(cmd, args, { ...opts, test: held });
   const after = held ? dirty(root) : new Map();
   const changed = [...new Set([...before.keys(), ...after.keys()])]
     .filter((n) => before.get(n) !== after.get(n));

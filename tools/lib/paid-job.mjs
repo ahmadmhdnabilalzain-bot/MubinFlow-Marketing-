@@ -53,6 +53,15 @@ async function settle(at, had, look) {
     + 'nothing is bought again');
 }
 
+/** The slot of the paid call under way, or undefined. */
+export const slotNow = () => slots.getStore()?.slot;
+
+/** The slot with its order's folder: the same card of two orders is two. */
+export function slotPlace() {
+  const at = slots.getStore();
+  return at && `${path.basename(path.dirname(at.file))}/${at.slot}`;
+}
+
 /** `buy()` once. `look(entry)` asks the provider about an accepted job:
  * { png }, { gone } (ended, not charged) or { open: why }. Outside a
  * slot, `buy` alone. */
@@ -67,7 +76,9 @@ export async function paidImage({ buy, look }) {
   try {
     return await buy();
   } catch (e) {
-    if (!e?.chargeUnknown) throw e;
+    // the paid door holds a send with no answer itself, with its row and
+    // its release: a second hold here would outlast that release
+    if (!e?.chargeUnknown || e.state === 'lost') throw e;
     const entry = { why: String(e.message), job: e.job ?? null,
       endpoint: e.endpoint, costUsd: e.costUsd, looks: 0,
       at: new Date().toISOString() };

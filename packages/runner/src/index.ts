@@ -1,9 +1,11 @@
+export { asIntake } from "./intake-usage";
 export { serviceIds, storedServices } from "./pack-scope";
 export { createRunner, sessionFor, type RunnerConfig } from "./runner";
 export { readAgentFile, type AgentFile } from "./definition";
 export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";
 export { PackAccess } from "./packs";
 export { sdkSession } from "./sdk-session";
+export { keptAnswer, type Kept } from "./kept-answer";
 export {
   doorSession, knowledgeSystem, knowledgeMessage, outsiderSession,
   type DoorSessionSpec,
@@ -48,7 +50,7 @@ export {
 export type { RunnerExtra } from "./intake-agents";
 export { runnerIntakeLooker } from "./intake-looker";
 export {
-  INTAKE_WATCH_RULES, runnerIntakeWatch, runnerMailReader,
+  MARKETING_WATCH_RULES, runnerIntakeWatch, runnerMailReader,
 } from "./intake-watch";
 export { runnerIntakeSeats } from "./intake-seats";
 export { runnerPositioningResearch } from "./positioning-seat";
@@ -56,3 +58,4 @@ export {
   runnerSocialAgents, type FilmFacts, type Motion, type SeatAnswer,
   type SocialBrief, type WrittenPiece,
 } from "./social-agents";
+export { runnerConsentReader } from "./consent-reader";

@@ -4,6 +4,10 @@ import type { Instrumentation } from "next";
 
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  // a server never sleeps long on a file's lock (tools/lib/file-lock.mjs)
+  process.env.MF_LOCKS_SERVING = "1";
+  const { ensureTsLoader } = await import("./server/ts-loader");
+  await ensureTsLoader();
   const { renamedSettingNotes } =
     await import("../../../tools/lib/renamed-settings.mjs");
   for (const note of renamedSettingNotes(process.env)) console.warn(note);

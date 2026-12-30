@@ -6,6 +6,8 @@
 // so the same writer, vetting, pictures and film maker are used, and the
 // plan trace of the made film is held against the same plan the client
 // approved. With these present the worker service never calls makeSet.
+import { heldKeptFilm } from './social-film-kept.mjs';
+import { noTry } from './seat-silence.mjs';
 import { isFilm, motionReasons } from './social-film.mjs';
 import { gateCopy } from './social-order-text.mjs';
 import { filmLanguageFaults, languagesOf, strayArabic }
@@ -17,6 +19,7 @@ import { inParallel } from './parallel.mjs';
 import { formOfWritten, PARALLEL } from './social-order-form.mjs';
 import { motionWords, takes } from './social-script-words.mjs';
 import { passedTakes } from './social-genfilm-prepared.mjs';
+import { pieceMade } from './social-order-design.mjs';
 import { fileApproval } from './social-script-approval.mjs';
 import { claimFaults } from './social-positioning.mjs';
 
@@ -100,13 +103,29 @@ async function month(k, c, o, n, at, firstDay, mix) {
     mix);
   const pieces = await inParallel(made, PARALLEL, async (w, i) => {
     const id = `p${i + 1}`;
-    if (isFilm(w)) return scriptPiece(c, o, id, w, k.keep);
+    // a video held at the wish check shows no script until it passed
+    if (isFilm(w) && !w.unmade) return scriptPiece(c, o, id, w, k.keep);
     await k.keep(c, o, id, w);
-    const r = await k.picture(c, o, id, w, people[i]);
+    if (w.unmade) return { ...k.asPiece(id, w, { standIn: false },
+      undefined), files: [], hook: hookOf(w) };
+    const { got: r, failed } = await pieceMade(() => k.picture(c, o, id, w,
+      people[i]));
+    // it holds this piece alone: the others are made and shown
+    if (failed) {
+      return { ...k.asPiece(id, w, { standIn: false, files: [] }),
+        design: { failed }, hook: hookOf(w) };
+    }
     await k.samePicture(c, o, id);
     return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
   });
   return { pieces, win };
+}
+
+/** A silent seat, a refused key and a held ask are no failed try: they
+ * go on as thrown, and the job runner's clock asks again. */
+function notMade(e) {
+  if (noTry(e)) throw e;
+  return { ok: false, message: String(e.message) };
 }
 
 export function scriptSeams(k) {
@@ -117,7 +136,7 @@ export function scriptSeams(k) {
       try {
         const { pieces } = await month(k, c, o, n, at, firstDay, mix);
         return { ok: true, pieces };
-      } catch (e) { return { ok: false, message: String(e.message) }; }
+      } catch (e) { return notMade(e); }
     },
     /** The set asked for whole is planned the same way: no door of the
      * order makes a video before its script is approved. */
@@ -125,7 +144,7 @@ export function scriptSeams(k) {
       try {
         const { pieces, win } = await month(k, c, o, n, at, firstDay, mix);
         return { ok: true, pieces, ...(win ? { winners: win } : {}) };
-      } catch (e) { return { ok: false, message: String(e.message) }; }
+      } catch (e) { return notMade(e); }
     },
     /** A film held for its test take is made again when the take's
      * verdict on file says pass: how many takes there are then. */
@@ -137,8 +156,9 @@ export function scriptSeams(k) {
         `${p.id}: the video is asked for from a script that is not the `
         + 'approved plan');
       fileApproval(k.dir(c, o), p.id, w);
-      const r = await k.pictured(c, o, p.id, w);
-      await k.samePicture(c, o, p.id);
+      const lost = heldKeptFilm(k.dir(c, o), k.jobOf(o), p.id);
+      if (lost) return { ...p, film: lost };
+      const r = await k.stillOf(c, o, p.id, w);
       const m = await k.madeFilm(c, o, p.id, w, r.bytes);
       // a render that needed the plan changed is not the approved video
       if (m.changed || scriptOf(m.w).en !== script.en) throw new Error(
@@ -170,7 +190,9 @@ export function scriptSeams(k) {
         if (why.length) return { ok: false, reasons: why };
         await k.keep(c, o, p.id, w);
         return { ok: true, script: scriptOf(w) };
-      } catch (e) { return { ok: false, reasons: [String(e.message)] }; }
+      } catch (e) {
+        return { ok: false, reasons: [notMade(e).message] };
+      }
     },
   };
 }

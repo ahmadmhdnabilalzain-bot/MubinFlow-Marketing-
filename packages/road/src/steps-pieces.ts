@@ -6,9 +6,10 @@ import { profileCheck } from "@payroll/marketing-host-prod";
 import { marketingSilenceSent } from "@payroll/marketing/marketing";
 import { makeFilm, makePicture, toJpeg } from "./media";
 import { operatorLimits } from "./open-client";
-import { drain, openService } from "./figures";
+import { asAgent, drain, openService } from "./figures";
 import { enterPiece, stateVerdict } from "./pieces";
 import type { Road } from "./road";
+import { pgRecords } from "../../host-prod/src/kv";
 
 export async function makeMedia(r: Road) {
   const p: any = await makePicture(r.w, r.client, "piece-picture-1");
@@ -115,6 +116,7 @@ export async function clientAnswers(r: Road) {
       action: pieces[2]!.action.id },
     wordsData: "Please say oat milk, not plant milk." });
   expect(back.ok, JSON.stringify(back)).toBe(true);
+  await takeUp(r, "00000000-0000-4000-8000-0000000000f1");
   const post3: any = await w.ports.store.get(client, "post",
     pieces[2]!.post.id);
   expect(post3.record.state).toBe("changes-requested");
@@ -130,6 +132,19 @@ export async function clientAnswers(r: Road) {
     + "one back with a comment (its post is now changes-requested and "
     + "its action cancelled with the comment) and left one unanswered.",
   { released: 2, returned: post3.record.state, silent: a4.record.state });
+}
+
+/** The account manager takes up a change no maker takes by itself, the
+ * day it arrives, and says so on its row; the row itself stays until a
+ * new version of the post. */
+export async function takeUp(r: Road, change: string) {
+  const { w, client } = r;
+  const am = await asAgent(w, client, "account-manager", "client-report",
+    r.period);
+  const a: any = await am.call("alarm_answer", { client, kind: "talk-held",
+    subject: `sent back ${change}`, answer: { kind: "reason",
+      words: "Taken up: a new version of the post is being arranged." } });
+  expect(a.ok, JSON.stringify(a)).toBe(true);
 }
 
 export async function publishAtTheHours(r: Road) {
@@ -184,9 +199,15 @@ export async function silenceReleases(r: Road) {
   await twoWorkers(r, "due-3");
   const a: any = await w.ports.store.get(client, "action",
     r.pieces[3]!.action.id);
-  // the three films' own actions were left unanswered too: released by
-  // the same rule, and not sent before their slots
-  expect(rep.pieces).toHaveLength(4);
+  // the three films' own actions were left unanswered too: watched, they
+  // are released by the same rule and not sent before their slots; watched
+  // by nobody, each waits with an open row on our team's page
+  expect(rep.pieces).toHaveLength(r.watched ? 4 : 1);
+  const rows = (await pgRecords(w.h.db, w.h.time.iso).list<{ kind: string;
+    status: string }>("senior-queue", client))
+    .map((x) => x.value).filter((x) =>
+      x.kind === "film-unwatched" && x.status === "open");
+  expect(rows).toHaveLength(r.watched ? 0 : 3);
   expect(rep.pieces).toContainEqual(expect.objectContaining({ client,
     action: r.pieces[3]!.action.id, window: 48 }));
   expect(a.record.allowedBy).toEqual({ by: "silence-rule", setting:

@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingConceptChat,
   type MarketingConceptAgentTurn,
+  marketingMemoryStore,
 } from "../../../src/marketing";
 import {
   marketingComboChat, type ComboAgentTurn, type ComboRecord,
@@ -58,7 +59,7 @@ describe("combined-order chat", () => {
       { say: "Yes, it covers the logo and the site. Happy with it?" },
       { say: "Done.", confirmed: true }];
     const chat = marketingComboChat({ records, tries: 1,
-      ports: { clock: clock as never },
+      ports: { store: marketingMemoryStore(), clock: clock as never },
       agent: async () => turns.shift()! });
     const say = (w: string) => chat.reply("demo-bakery", "c1", w, me,
       { concepts: CONCEPTS, limits: { logo: 2, website: 2 } });

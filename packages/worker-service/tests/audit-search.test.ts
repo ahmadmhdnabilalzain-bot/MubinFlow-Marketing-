@@ -20,7 +20,8 @@ describe("a payment made while another order is worked on", () => {
     const ports: SearchJobPorts = { rules, approve: gateApprover(),
       seen: async (_o: unknown, work: string) =>
         ({ brief: "b", client: "c", work }),
-      store: async () => undefined, audit: async () => {
+      store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip", audit: async () => {
         if (!paidNow) { paidNow = true;
           await recordClientStep(records, "c1", "S2", "payment", "evt2"); }
         return []; } };

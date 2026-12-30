@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { adWordsWhy, StartRefused } from "../src";
 import { adsRunJobs } from "../src/ads-run";
+import { finishItem, listQueue } from "../../host-prod/src/team-queue";
 import { at, C, ORDER, own, rig, START, type Rig } from "./ads-kit";
 
 const state = async (r: Rig) => (await r.records.get<{ plan: { id: string;
@@ -53,6 +54,40 @@ describe("a build the client can mend", () => {
     expect(await r.records.list("senior-queue")).toMatchObject([{ value:
       { client: C, order: ORDER, kind: "ads-held", status: "open" } }]);
   });
+});
+
+describe("done on a held build", () => {
+  const held = async () => {
+    const r = rig();
+    let ok = false;
+    const build = r.ports.writers.meta!.build;
+    r.ports.writers.meta!.build = async (...x) => (ok ? build(...x)
+      : { ok: false, why: "not in dirhams", mend: "currency" });
+    await toBuild(r);
+    const rows = async () => (await listQueue(r.records as never))
+      .filter((i) => i.kind === "ads-held" && i.state === "open");
+    const [item] = await rows();
+    await finishItem(r.records as never, item!.id,
+      { id: "u1", name: "u1", owner: false }, "Seen to.", at(2));
+    expect(await rows()).toEqual([]);
+    return { r, rows, mend: () => { ok = true; } };
+  };
+
+  it("looks again: a hold that still stands comes back", async () => {
+    const h = await held();
+    await h.r.tick(at(3));
+    expect(await h.rows()).toHaveLength(1);
+  });
+
+  it("looks again: a mended hold goes on, once, and stays gone",
+    async () => {
+      const h = await held();
+      h.mend();
+      await h.r.tick(at(3));
+      await h.r.tick(at(27));
+      expect(h.r.log.filter((l) => l === "build:meta")).toHaveLength(1);
+      expect(await h.rows()).toEqual([]);
+    });
 });
 
 describe("a start that comes too late", () => {
@@ -145,11 +180,20 @@ describe("a regulated business", () => {
       { of: m!.value.at, done: { note: "read" }, log: [] });
     await r.tick(at(2));
     expect(r.log).toContain("build:meta");
+    const built = () => r.log.filter((l) => l === "build:meta").length;
+    expect(built()).toBe(1);
+    await r.tick(at(3));
+    await r.tick(at(27));
+    expect(built()).toBe(1);
+    const all = await r.records.list<{ kind: string; status: string }>(
+      "senior-queue");
+    expect(all.filter((x) => x.value.kind === "ads-release")
+      .map((x) => x.value.status)).toEqual(["cleared"]);
   });
 });
 
 describe("a pause that does not go through", () => {
-  it("is said to the client and the team, never silent", async () => {
+  it("is the team's matter, not the client's, never silent", async () => {
     const r = rig();
     await toBuild(r);
     await approve(r);
@@ -159,7 +203,7 @@ describe("a pause that does not go through", () => {
     await adsRunJobs(r.e as never, r.ports, C, at(72), true);
     await adsRunJobs(r.e as never, r.ports, C, at(96), true);
     expect((await r.msgs()).map((m) => m.en).join(" "))
-      .toContain("could not pause");
+      .not.toContain("could not pause");
     expect((await r.records.list("senior-queue")).length).toBeGreaterThan(0);
   });
 });

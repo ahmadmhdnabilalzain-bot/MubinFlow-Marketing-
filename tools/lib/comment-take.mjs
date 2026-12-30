@@ -10,11 +10,20 @@ import { readComment } from './comment-reading.mjs';
 import { ruleAndHave, seatSay } from './talk-say.mjs';
 import { settle, talkProblems, talkRules } from './talks.mjs';
 import { held as isHeld, PERSON_ASKS, reopen } from './talk-ruling.mjs';
+import { dueAfter } from './talk-due.mjs';
+import { atHome } from './talk-home.mjs';
+import { noTry } from './seat-silence.mjs';
 
 export const COMMENTS = 'client-comments';
 export const MOST_TRIES = 3;
+/** Silences of one comment after which the team has its row. */
+export const SILENT_TOLD = 3;
 
 const keyOf = (c, id) => `${c}/${id}`;
+
+/** One matter is one row, the comment's own (`comment-unread`): a talk
+ * about it files its rows nowhere else. */
+const ownRow = (talks) => atHome(talks, { on: { approvals: [] } });
 
 /** Files the comment as it was written. `id` names the act it came as,
  * so filing it twice keeps one. */
@@ -41,15 +50,69 @@ async function actedOn(records, c) {
   return Boolean(work?.done) && work.of === sent?.at;
 }
 
-/** What is to be taken up: unread with tries left, and a comment whose
- * ruling was not had once a person has acted on it. */
+/** True where the clock has come to the next asking of a silent seat. */
+const due = ({ quiet }) => !quiet || Date.now()
+  >= Date.parse(quiet.last) + dueAfter(quiet.n - 1) * 60_000;
+
+/** The time a comment was written; the queue is read by it, never by
+ * the key. */
+const written = (c) => Date.parse(c.at) || 0;
+
+/** A comment a later one must not be read ahead of. */
+export const waits = (c) => Boolean(c) && c.status === 'unread'
+  && Boolean(c.quiet || c.tries < MOST_TRIES);
+
+/** What is to be taken up, oldest first: unread with tries left, one a
+ * silent seat or a refused key left once the clock comes to it or a
+ * person has acted, and a comment whose ruling was not had once a person
+ * has acted on it. While an older one rests, no newer one is read. */
 export async function unreadComments(records, client) {
+  const rows = (await records.list(COMMENTS, `${client}/`))
+    .map((x) => x.value).filter((c) => c.status === 'unread')
+    .sort((a, b) => written(a) - written(b));
   const out = [];
-  for (const { value: c } of await records.list(COMMENTS, `${client}/`)) {
-    if (c.status === 'unread' && (c.tries < MOST_TRIES
-      || (c.unruled && await actedOn(records, c)))) out.push(c);
+  for (const c of rows) {
+    if (!due(c) && !await actedOn(records, c)) break;
+    if (c.quiet || c.tries < MOST_TRIES
+      || (c.unruled && await actedOn(records, c))) out.push(c);
   }
   return out;
+}
+
+const SILENT = 'the reading of a client comment has had no answer; it is '
+  + 'asked again by itself';
+const REFUSED = 'the key or the credit of the seat that reads client '
+  + 'comments was refused; mend it, then mark this done. It is also asked '
+  + 'again by itself';
+
+/** No answer, a refused key or a held door: no try is counted and the
+ * clock asks again. A refused key has its row at once, a silence from the
+ * third one; an answer closes it. */
+async function unanswered(records, row, e) {
+  const last = new Date().toISOString();
+  const quiet = { since: row.quiet?.since ?? last, last,
+    n: (row.quiet?.n ?? 0) + 1 };
+  const again = await actedOn(records, row);
+  await records.put(COMMENTS, keyOf(row.client, row.id), { ...row, quiet,
+    error: String(e.message ?? e) });
+  if (!e.account && quiet.n < SILENT_TOLD) return;
+  // one row a comment; a person's "done" is spent by one asking
+  const was = await records.get('senior-queue', matterOf(row));
+  const why = e.account ? REFUSED : SILENT;
+  if (was?.status === 'open' && !again && was.reasons?.[0] === why) return;
+  await records.put('senior-queue', matterOf(row), { client: row.client,
+    kind: 'comment-unread', silent: true, seat: 'account-manager',
+    status: 'open', reasons: [why],
+    at: again ? laterThan(was?.at) : was?.at ?? quiet.since });
+}
+
+/** An answer came: the silent seat's row closes itself. */
+async function answered(records, row) {
+  const was = await records.get('senior-queue', matterOf(row));
+  if (was?.silent && was.status === 'open') {
+    await records.put('senior-queue', matterOf(row),
+      { ...was, status: 'cleared' });
+  }
 }
 
 /** The tries are spent: a talk still open goes to the seat above both,
@@ -62,6 +125,7 @@ async function ruleOpenTalks(ask, talks, save, again) {
   // a call that fails is an ask with no ruling: two, then the stop
   let lost;
   const rule = (t) => seats.rule(t).catch((e) => {
+    if (noTry(e)) throw e;
     lost = e.message;
     return '';
   });
@@ -78,8 +142,9 @@ async function ruleOpenTalks(ask, talks, save, again) {
       // no reading came, so no maker can act: the senior gets the ruling
       opener: t.asker, answerer: t.to, save, act: null,
       material: () => `No reading of the comment was made: ${t.question}`,
-      rule, have: seats.have }).catch((e) => {
-      throw new Error(lost ? `${e.message} (${lost})` : e.message);
+      rule, have: seats.have, lift: seats.lift }).catch((e) => {
+      throw new Error(lost ? `${e.message} (${lost})` : e.message,
+        { cause: e });
     });
     ruled.push(...done.turns.filter((x) => x.kind === 'ruling')
       .map((x) => x.text));
@@ -90,9 +155,11 @@ async function ruleOpenTalks(ask, talks, save, again) {
 async function failed(records, was, e, ask) {
   // the talk and the reading of this run are on the filed row
   const row = await records.get(COMMENTS, keyOf(was.client, was.id)) ?? was;
+  if (noTry(e)) return unanswered(records, row, e);
+  delete row.quiet;
   const tries = row.tries + 1;
   await records.put(COMMENTS, keyOf(row.client, row.id), { ...row, tries,
-    error: String(e.message ?? e).slice(0, 300) });
+    error: String(e.message ?? e) });
   if (tries >= MOST_TRIES) await giveUp(records, row, ask);
 }
 
@@ -101,17 +168,25 @@ async function failed(records, was, e, ask) {
 async function giveUp(records, row, ask) {
   const key = keyOf(row.client, row.id);
   const held = await records.get(COMMENTS, key);
-  held.talks ??= [];
+  ownRow(held.talks ??= []);
   // taken up again only once a person marked it done (unreadComments)
   const again = Boolean(held.unruled);
   delete held.unruled;
   const keep = () => records.put(COMMENTS, key, held);
   let stop;
+  let mute;
   const rulings = await ruleOpenTalks(ask, held.talks, keep, again)
     .catch((x) => {
-      stop = x.message;
+      if (noTry(x)) mute = x;
+      else stop = x.message;
       return [];
     });
+  if (mute) {
+    if (again) held.unruled = true;
+    return unanswered(records, held, mute);
+  }
+  delete held.quiet;
+  await answered(records, held);
   if (stop === undefined) stop = talkProblems(held.talks)[0];
   if (stop !== undefined) {
     held.unruled = true;
@@ -155,7 +230,7 @@ export async function takeComment({ records, profile = records, ask, model,
   const lessons = (await openLessons(records, row.service))
     .map((r) => r.lesson);
   const key = keyOf(row.client, row.id);
-  const held = { ...row, talks: row.talks ?? [] };
+  const held = { ...row, talks: ownRow(row.talks ?? []) };
   const save = () => records.put(COMMENTS, key, held);
   const keep = { talks: held.talks, save, id: `${key}/reading`,
     reading: held.held, hold: (r) => { held.held = r; return save(); } };
@@ -172,7 +247,8 @@ export async function takeComment({ records, profile = records, ask, model,
   const filed = await fileLessons(records, reading.lessons, {
     client: row.client, comment: row.words, at: row.at,
     service: row.service, terms: [...terms, row.client] });
-  const { held: _, ...done } = held;
+  await answered(records, held);
+  const { held: _, quiet: __, ...done } = held;
   await records.put(COMMENTS, key, { ...done, status: 'read', reading,
     lessons: filed });
   return { reading, kept, lessons: filed };

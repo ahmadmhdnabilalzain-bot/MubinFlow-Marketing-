@@ -2,6 +2,7 @@
 // the one generation loop, metered under the order's job number and
 // spend rule, its answer kept on disk so that a restart pays nothing
 // twice. Faults are told all at once and repaired by field only.
+import { keptJson, keptPaid } from './needed-file.mjs';
 import { marked } from './site-arabic-fields.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +10,7 @@ import crypto from 'node:crypto';
 import { writeAtomic } from './atomic-write.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
-import { jsonOf } from './gen-loop-record.mjs';
+import { jsonOf, madeJson } from './gen-loop-record.mjs';
 import { sharedStable, sharedTask } from './site-shared.mjs';
 import { keepable } from './talks.mjs';
 import { withStable } from './stable-mark.mjs';
@@ -35,9 +36,9 @@ async function live(ctx, spec, held) {
   // fails never buys the same draft again
   const ask = async (c) => {
     if (c.step !== 'draft') return paid(c);
-    if (fs.existsSync(held)) {
-      return { text: fs.readFileSync(held, 'utf8'), costUsd: 0,
-        model: c.model };
+    const had = keptPaid(held, 'kept draft', { dir: ctx.cacheDir });
+    if (had !== null) {
+      return { text: had.toString('utf8'), costUsd: 0, model: c.model };
     }
     const said = await paid(c);
     fs.mkdirSync(path.dirname(held), { recursive: true });
@@ -63,15 +64,21 @@ export async function seatJson(ctx, spec, used = []) {
       JSON.stringify(facts ?? null)}`)}.json`);
   const file = at(spec.facts);
   used.push(file);
-  if (spec.was && !fs.existsSync(file) && fs.existsSync(at(spec.was))) {
+  const read = () => keptJson(file, 'kept seat answer',
+    { dir: ctx.cacheDir });
+  let had = read();
+  if (had === null && spec.was && fs.existsSync(at(spec.was))) {
     fs.copyFileSync(at(spec.was), file);
+    had = read();
   }
-  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (had !== null) return had;
   // the key leaves the context out: it grows as documents are filed
   const sent = { ...spec, message: sharedTask(ctx, spec) };
   const held = file.replace(/json$/, 'draft');
   const text = await (ctx.seat ?? ((s) => live(ctx, s, held)))(sent);
-  const out = jsonOf(text, `the answer of ${spec.step}`);
+  // a talk step judges; every other step makes
+  const reader = /^talk-/.test(spec.step) ? jsonOf : madeJson;
+  const out = reader(text, `the answer of ${spec.step}`);
   fs.mkdirSync(ctx.cacheDir, { recursive: true });
   if (keepable(`${spec.system}\n${spec.task}`, out)) {
     writeAtomic(file, `${JSON.stringify(out, null, 2)}\n`);

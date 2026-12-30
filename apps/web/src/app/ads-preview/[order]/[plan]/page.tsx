@@ -1,5 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import {
+  marketingAdEditLine as editLine, marketingAdEditReason as editReason,
+} from "@payroll/contract";
 import { Card } from "../../../../components/ui/card";
 import { Button } from "../../../../components/ui/button";
 import { Badge } from "../../../../components/ui/badge";
@@ -7,6 +10,7 @@ import { appLine } from "../../../../lib/app-lines";
 import { pageTitle } from "../../../../lib/page-title";
 import { requireClientPerson } from "../../../../server/seat";
 import { adsDoor } from "./door";
+import { Finishing } from "../../../../components/client/finishing";
 import { CauseForm } from "./cause-form";
 import { PauseCard } from "./pause-card";
 import { approveAd, approveBudget, changeAd } from "./actions";
@@ -22,8 +26,6 @@ const said = (r: string | undefined) => SAID.find((x) => x === r);
 /** The ads plan the client signs in to open (LEDGER 4un, 4ry): the
  * budget, each ad in English and in Arabic, and the buttons. It is the
  * client's own budget paid to the platforms; no fee of ours is shown. */
-const EDIT_WHY: Record<string, string> = { claim: "editClaim",
-  length: "editLength", made: "editMade", busy: "editBusy" };
 /** Why a tap on an ad was not taken. */
 const NOT_TAKEN: Record<string, string> = { changing: "adChanging",
   changed: "adChanged", made: "editMade" };
@@ -47,11 +49,14 @@ export default async function AdsPreview({ params, searchParams }: {
   const ready = v.creatives.every((c) => c.status === "approved"
     && !c.changing);
   return <div className="rise mx-auto grid max-w-2xl gap-4">
+    {v.finishing ? <Finishing /> : null}
+    {v.creatives.some((c) => c.moved)
+      ? <Finishing line="checkingNew" /> : null}
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className={SM} dir="auto">{t("lead")} {t("leadNote")}</p>
     {q.e === "edit" ? <p role="alert" data-testid="edit-failed"
       className={`${SM} rounded-xl border p-3`}>{held("editFailed")}{" "}
-      {held(EDIT_WHY[q.why ?? ""] ?? "editOther")}</p> : q.e
+      {held(editLine(q.why ?? ""))}</p> : q.e
       ? <p role="alert" className={`${SM} rounded-xl border p-3`}>
       {NOT_TAKEN[q.e] ? held(NOT_TAKEN[q.e]!)
         : q.e === "card" ? refusal("card-number-refused")
@@ -87,6 +92,11 @@ export default async function AdsPreview({ params, searchParams }: {
           rel="noreferrer">{c.film}</a></p> : null}
       <AdWords client={seat.client} order={order} plan={plan} ad={c}
         open={!v.moneyAsked} />
+      {c.refused ? <p role="alert" data-testid={`refused-${c.id}`}
+        className={`mt-2 ${SM} rounded-xl border p-3`}>
+        {appLine("ads-app", "editNotUsed", lang, {
+          why: held(editLine(editReason(c.refused))) })}
+      </p> : null}
       {c.changing ? <p className={`mt-2 ${SM}`}
         data-testid={`changing-${c.id}`}>{held("adChanging")}</p>
         : c.status === "approved" ? <Badge tone="accent">{t("approved")}
@@ -116,6 +126,8 @@ export default async function AdsPreview({ params, searchParams }: {
       ? <form action={approveBudget}><input type="hidden" name="order"
         value={order} /><input type="hidden" name="plan" value={plan} />
       <input type="hidden" name="total" value={v.plan.totalAed} />
+      {v.moneyMark ? <input type="hidden" name="shown"
+        value={v.moneyMark} /> : null}
       <Button type="submit" data-testid="approve-money">
         {t("approveMoney", { total: v.plan.totalAed })}</Button></form>
       : <p className={SM} data-testid="money-wait">{t("moneyWait")}</p>}

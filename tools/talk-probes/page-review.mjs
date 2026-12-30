@@ -12,8 +12,10 @@ import { pageReviewDue, pageReviewStep } from '../lib/page-review.mjs';
 import { pageTalkProblems } from '../lib/page-review-talk.mjs';
 import { POINTS } from '../lib/page-review-verdict.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
-import { had, ruled } from '../lib/had-testkit.mjs';
+import { had, lifting, ruled } from '../lib/had-testkit.mjs';
 import { reviewed } from '../lib/sector-bar-step.mjs';
+import { refusedPage } from '../lib/site-build/refused.mjs';
+import { makes, SAME, seesNew, step, walking } from './plant.mjs';
 
 const rubric = JSON.stringify({ scores: Object.fromEntries(
   aspectsAsked('page', []).map((a) => [a, 9])), critique: Object.fromEntries(
@@ -27,7 +29,9 @@ const site = (n) => ({ originality: n, points: Object.fromEntries(
     page: 'home', seen: 'the first screen as it was walked' }])) });
 
 /** One made-up order; `run(ours)` steps it, `build()` adds a new build. */
-function world() {
+export function world({ stands = false } = {}) {
+  // set, the builder is asked and hands back the pages unchanged
+  const idle = { on: false };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'page-talk-'));
   fs.mkdirSync(path.join(dir, 'build'));
   fs.writeFileSync(path.join(dir, 'build', 'index.html'), '<h1>Words.</h1>');
@@ -43,12 +47,19 @@ function world() {
   const read = () => JSON.parse(fs.readFileSync(file, 'utf8'));
   let n = 0;
   // the builder: what it answers is what stands built
-  const page = counted(async (q) => `<h1>Words.</h1><!-- ${
-    n += 1} ${q.differences} -->`);
+  // each build shows words the last one did not
+  const page = counted(async (q) => `<h1>Words.</h1><p>${
+    'Again. '.repeat(n += 1)}</p><!-- ${q.differences}${makes(q)} -->`);
   const builds = [];
   const maker = async (q) => {
     builds.push(q.differences);
-    fs.writeFileSync(path.join(dir, 'build', 'index.html'), await page(q));
+    if (!idle.on) {
+      // the refused page, read as the real maker reads it
+      const { note } = await refusedPage(q.refused,
+        { shots: async () => [] });
+      fs.writeFileSync(path.join(dir, 'build', 'index.html'),
+        await page({ ...q, note }));
+    }
     return { records: [{ ...record, finished: `r${builds.length}` }],
       doc: { envelope: { version: 1 }, body: {} } };
   };
@@ -64,14 +75,29 @@ function world() {
   };
   const calls = [];
   const ask = (ours, lost) => async (q) => {
+    // the two seats of a "stands" find only taste
+    const lift = lifting(q.task);
+    if (lift) return { text: lift, costUsd: 0, model: 'judge-probe' };
+    // the look at every page is its own test's matter: all right here
+    if (q.step === 'pages') {
+      return { text: '{"met":true,"words":"Read."}', costUsd: 0,
+        model: 'judge-probe' };
+    }
     calls.push(q.step);
     if (q.step === lost) throw new Error('the seat run failed');
     if (q.step === 'rubric') {
       return { text: rubric, costUsd: 0, model: 'judge-probe' };
     }
     if (q.step === 'rule') return {
-      text: ruled('Mend the first screen.', false) };
+      text: ruled('Mend the first screen.', stands) };
     if (q.step === 'have') return { text: had('I have it and act on it.') };
+    // whether the page as it stands built meets the ruling
+    if (q.step === 'met') {
+      const built = () => fs.readFileSync(path.join(dir, 'build',
+        'index.html'), 'utf8');
+      return { text: JSON.stringify({ met: !walking() || seesNew(built()),
+        seen: true, words: 'Read.' }) };
+    }
     const letters = /websites, ([A-Z, ]+), each/.exec(q.task)[1].split(', ');
     const own = q.files.find((f) => f.bytes.toString() === 'ours')
       .name.split('-')[1];
@@ -86,8 +112,9 @@ function world() {
       ({ name: s.store, sheets: { main: [sheet], phone: [sheet] } })),
     ask: counted(ask(ours, lost)), fileVerdict: async () => {} } });
   const run = (ours, lost) => pageReviewStep(ctx(ours, lost));
-  const back = () => reviewed(ctx(3));
-  return { run, back, build, builds, read, calls, file };
+  // in the walk to `acted` the repair passes the score: `met` alone decides
+  const back = () => reviewed(ctx(walking() ? 9 : 3));
+  return { run, back, build, builds, read, calls, file, idle };
 }
 
 const talk = (w) => w.read().talks[0];
@@ -110,13 +137,20 @@ export default async function probe() {
   }
   await assert.rejects(never.run(3, 'rule'), /seat run failed/);
   assert.equal(pageReviewDue(never.read()), true);
-  const ruled = await never.run(3);
+  const ruled = await step(() => never.run(3),
+    () => pageTalkProblems(never.read()).join('; '), SAME);
   assert.match(ruled.returns[0], /^ruling: /);
   // a repair is left: the builder is given the ruling, nothing is held
   await never.back();
   assert.match(never.builds.at(-1), /^ruling: /);
-  assert.equal(never.read().approvals, undefined);
-  await never.run(3);
+  // a row of the failed ruling run is gone again: nothing is held
+  assert.deepEqual(never.read().approvals ?? [], []);
+  await never.run(walking() ? 9 : 3);
+  // the work is right: the run after it simply goes on
+  if (process.env.TALK_PLANT === 'fresh') {
+    await never.run(9);
+    assert.deepEqual(pageTalkProblems(never.read()), []);
+  }
   return { block, confirmed: talk(good), third: talk(never),
     spent: await noRepairLeft() };
 }

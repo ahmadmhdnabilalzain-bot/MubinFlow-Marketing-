@@ -4,20 +4,28 @@
 // them: code writes no sentence of its own. A source called wrong goes
 // to its maker and back; a fact the client gave, a fault in its own
 // document and silence hold the work for the Account Manager.
+import { atHome } from './talk-home.mjs';
+import { later } from './talk-outcome.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
+import { askOrSilent } from './talk-ask.mjs';
+import { PRODUCER } from './site-doc-frame.mjs';
+import { askerSigns } from './hand-over-round.mjs';
+import { silentRow } from './silent-row.mjs';
+import { ASKINGS, askedFor } from './site-used-asks.mjs';
+import { fileSource, replaced, sourceRemake, unmade }
+  from './site-used-remake.mjs';
 import { rowOn, rowsOff } from './held-file.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
 import { against, AGREED, disowned, UNREAD } from './talk-ruling.mjs';
 import { LATER, settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
+import { aloneOf } from './strict-answer.mjs';
 
 // the host's refusal names them; the real-host test ties the two
 // (tools/site-used-wrong.test.mjs)
 const ASK = /own sentence for (.+?): what you took/;
-const ASKINGS = 3;
 const PART = 100_000;
 const CLIENT_GIVEN = new Set(['client-brief']);
 
@@ -31,6 +39,21 @@ export const sourceText = (body) => {
     text.slice(i * PART, (i + 1) * PART)}`).join('\n');
 };
 
+/** The stored document's next version, filed once. */
+async function keepVersion(w, found, artifact, version, body) {
+  const next = version + 1;
+  const had = await w.store.list(w.client, 'document', (d) =>
+    d.envelope.artifact === artifact && d.envelope.version === next);
+  if (had.records?.length) return;
+  const made = await w.store.create(w.client, 'document', { ...found,
+    body,
+    envelope: { ...found.envelope, version: next, reviews: [],
+      status: askerSigns(artifact) ? 'signed-off' : 'in-review' } });
+  if (!made.ok) {
+    throw new Error(`${artifact} v${next} was not stored: ${made.message}`);
+  }
+}
+
 async function sourceOf(w, at) {
   const [artifact, version] = at.split('@');
   const l = await w.store.list(w.client, 'document', (d) =>
@@ -39,7 +62,9 @@ async function sourceOf(w, at) {
   const found = l.records?.[0]?.record;
   if (!found) throw new Error(`hand-over: ${at} cannot be read`);
   return { at, artifact, version: Number(version),
-    maker: found.envelope.author, text: sourceText(found.body) };
+    maker: found.envelope.author, text: sourceText(found.body),
+    body: found.body,
+    keep: (body) => keepVersion(w, found, artifact, Number(version), body) };
 }
 
 /** `ctx.seat` (a test's stand-in) replaces the paid call. */
@@ -53,22 +78,23 @@ export async function say(ctx, role, step, task) {
     ask: ctx.ask ?? orderAsk(claudeAsk, ctx.file) }, role, task);
 }
 
-function hold(ctx, artifact, why, seat) {
+function hold(ctx, artifact, why, seat, matter = `used/${artifact}`,
+  clocked = false) {
   ctx.order.waits = { ...ctx.order.waits, [artifact]: why };
   // said for the Account Manager: the row the host tells them from
-  rowOn(ctx.order, {
+  const row = {
     order: ctx.jobNumber ?? ctx.order.jobNumber ?? ctx.orderNumber
       ?? ctx.order.orderId,
-    matter: `used/${artifact}`, seat, why });
+    matter, seat, why };
+  if (clocked) rowOn(ctx.order, silentRow(row));
+  else rowOn(ctx.order, row);
   ctx.save();
   return { hold: why };
 }
 
 /** The answer in its whole shape, or undefined. */
-function read(text, names) {
-  let got;
-  try { got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null'); }
-  catch { return undefined; }
+export function usedSaid(text, names) {
+  const got = aloneOf(String(text));
   const words = (x) => String(x?.words ?? '').trim();
   const own = got?.own;
   if (typeof own?.wrong !== 'boolean' || (own.wrong && !words(own))
@@ -79,22 +105,13 @@ function read(text, names) {
       wrong: got[at].wrong })) };
 }
 
-/** The producer's answer: the one kept, else asked, every asking on
- * record before it is paid; undefined once all are used up. */
-async function spoken(ctx, agent, artifact, names, task) {
+/** The producer's answer: the one kept, else asked (site-used-asks.mjs). */
+function spoken(ctx, agent, artifact, names, task) {
   const file = path.join(ctx.cacheDir,
     `used-${artifact}-${keyOf(`${agent}\n${task}`)}.json`);
-  const kept = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : { asked: 0 };
-  fs.mkdirSync(ctx.cacheDir, { recursive: true });
-  while (!kept.answer && kept.asked < ASKINGS) {
-    kept.asked += 1;
-    writeAtomic(file, `${JSON.stringify(kept)}\n`);
-    kept.answer = read(await say(ctx, agent, `used-${artifact}`, task),
-      names);
-    writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
-  }
-  return kept.answer;
+  return askedFor({ file, order: ctx.order, matter: `used/${artifact}` },
+    async () => usedSaid(
+      await say(ctx, agent, `used-${artifact}`, task), names));
 }
 
 const handOver = (source, agent) => `hand-over/${source.at}>${agent}`;
@@ -109,15 +126,21 @@ function idFor(talks, source, agent, doubt) {
     ?? (all.length ? `${base}#${all.length + 1}` : base);
 }
 
+/** What the note of a hand-over says: no dispute of anyone's. */
+const noteAbout = (source, agent) => `${source.at} was handed to ${agent}.`;
+
 /** The producer's sentence, on the order as that hand-over's confirmed
- * talk: delivery does not ask for it again. */
+ * talk: delivery does not ask for it again. A note a stopped run left
+ * half filed is finished. */
 async function onOrder(ctx, agent, source, words) {
   const talks = ctx.order.talks ??= [];
-  if (talks.some((t) => t.id === handOver(source, agent))) return;
+  const had = talks.find((t) => t.id === handOver(source, agent));
+  if (had && (had.state === 'confirmed'
+    || had.question !== noteAbout(source, agent))) return;
   return settle(talks, { id: handOver(source, agent), channel: 'hand-over',
     opener: agent, answerer: source.maker, save: ctx.save, event: 'opener',
     material: () => source.text,
-    about: `${source.at} was handed to ${agent}.`,
+    about: noteAbout(source, agent),
     read: async () => ({ settled: true, words }),
     again: async () => LATER });
 }
@@ -134,14 +157,17 @@ async function answerOf(ctx, source, t) {
       + `questions your document.\n\n${heard(source, t)}\n\nAnswer one `
       + 'JSON object: {"wrong":true|false (true: the point is right and '
       + 'your document must be corrected),"words":"your answer"}.');
-    let got;
-    try { got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null'); }
-    catch { got = null; }
-    const words = String(got?.words ?? '').trim();
-    if (typeof got?.wrong === 'boolean' && words) {
-      return { wrong: got.wrong, words };
-    }
+    const got = wrongSaid(text);
+    if (got) return got;
   }
+}
+
+/** A maker's answer to a doubt, said alone, else undefined. */
+export function wrongSaid(text) {
+  const got = aloneOf(String(text));
+  const words = String(got?.words ?? '').trim();
+  return typeof got?.wrong === 'boolean' && words
+    ? { wrong: got.wrong, words } : undefined;
 }
 
 /** The maker's turn: its own words. What code makes of its answer is an
@@ -163,27 +189,42 @@ async function makerSays(ctx, source, t) {
 const openDoubt = (talks, source, agent) => {
   const base = handOver(source, agent);
   return talks.find((t) => t.state !== 'confirmed'
-    && (t.id === base || t.id.startsWith(`${base}#`)))?.question;
+    && t.question !== noteAbout(source, agent)
+    && (t.id === base || t.id.startsWith(`${base}#`)));
+};
+
+const readable = (text) => {
+  try { return verdictOf(text); } catch { return undefined; }
 };
 
 /** The doubt to the source's maker and back until the producer confirms
  * (three rounds, then the manager): `{ words }`, the producer's last, or
  * `{ why }` the source may not be built on. */
 async function talked(ctx, agent, source, doubt) {
-  const talks = ctx.order.talks ??= [];
+  const talks = atHome(ctx.order.talks ??= [],
+    { on: ctx.order, job: ctx.jobNumber });
+  // a website document is made again by make (site-ruled.mjs); any
+  // other source is rewritten by its maker here
+  const act = PRODUCER[source.artifact]
+    ? async () => later('the next version is waited for')
+    : sourceRemake(ctx, agent, source, (role, step, task) =>
+      say(ctx, role, step, task));
+  const id = idFor(talks, source, agent, doubt);
+  act.wake?.(talks, id);
   const talk = await settle(talks, {
-    id: idFor(talks, source, agent, doubt),
+    id,
     channel: 'hand-over', opener: agent, answerer: source.maker,
     about: doubt, save: ctx.save, material: () => source.text,
     again: (_q, now) => makerSays(ctx, source, now),
-    read: async (t) => (disowned(t) ? LATER
-      : verdictOf(await say(ctx, agent, 'used-read',
-        `${heard(source, t)}\n\nAnswer one JSON object: {"settled":`
-        + `true|false,"words":"…"}. ${holds('approval', 'change')}`))),
-    // a ruling waits for the source's writer (site-ruled.mjs)
-    act: async () => LATER,
+    // neither settled nor open is no answer: asked again, then held
+    read: async (t) => (disowned(t) ? LATER : askOrSilent(t, t.asker,
+      () => say(ctx, agent, 'used-read', `${heard(source, t)}\n\nAnswer `
+        + 'one JSON object: {"settled":true|false,"words":"…"}. '
+        + holds('approval', 'change')), readable, ctx.save)),
+    act,
     ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
       task)) });
+  await act.told?.(talks, talk.id);
   const [why] = against([talk], source.at);
   if (why) return { why };
   if (talk.state !== 'confirmed') {
@@ -216,13 +257,23 @@ const taskOf = (artifact, document, sources) => {
 export async function producerSays(ctx, artifact, agent, document,
   sources) {
   const names = sources.map((s) => s.at);
-  const got = await spoken(ctx, agent, artifact, names,
+  const asked = await spoken(ctx, agent, artifact, names,
     taskOf(artifact, document, sources));
   const tell = `for the Account Manager: ${agent}`;
-  if (!got) {
-    return hold(ctx, artifact, `${tell} gave no sentence on ${
-      names.join(', ')} in ${ASKINGS} askings (${artifact})`, agent);
+  if (asked.silent) {
+    return hold(ctx, artifact, `${tell} gave no answer on ${artifact} (${
+      asked.silent}); the clock asks again`, agent, undefined, true);
   }
+  if (asked.spent) {
+    // a silence before may have left a clocked row: this one has none
+    rowsOff(ctx.order, [`used/${artifact}`]);
+    const held = hold(ctx, artifact, `${tell} gave no sentence on ${
+      names.join(', ')} in ${ASKINGS} askings (${artifact}). A go-on on `
+      + 'this row asks three times anew; words alone ask nothing', agent);
+    asked.spent();
+    return held;
+  }
+  const got = asked.answer;
   if (got.own.wrong) {
     return hold(ctx, artifact, `${tell} says its own ${artifact} is `
       + `wrong: ${got.own.words}`, agent);
@@ -237,21 +288,43 @@ export async function producerSays(ctx, artifact, agent, document,
   for (const [i, said] of got.said.entries()) {
     const { artifact: name, version } = sources[i];
     const talks = ctx.order.talks ?? [];
-    const [refused] = against(talks, said.at);
-    const doubt = openDoubt(talks, sources[i], agent)
+    const base = handOver(sources[i], agent);
+    // a ruling is against the version, whoever reads it
+    const gone = async () => {
+      const t = replaced(ctx.order.talks ?? [], said.at);
+      if (!t) return undefined;
+      const signed = await fileSource(ctx, agent, sources[i], t);
+      return hold(ctx, artifact, `${tell} may not build on ${said.at}: its `
+        + `maker gave a new version on a ruling; ${signed
+          ? 'the next run reads it' : 'it is not yet signed off'}`, agent,
+      `hand-over/${said.at}>${agent}`);
+    };
+    const stale = await gone();
+    if (stale) return stale;
+    // a ruled source its maker has still to meet is taken up again
+    const owed = PRODUCER[name] ? undefined : unmade(talks, base);
+    const [refused] = owed ? [] : against(talks, said.at);
+    const doubt = (owed ?? openDoubt(talks, sources[i], agent))?.question
       ?? (said.wrong ? said.words : undefined);
     const { words, why } = refused || !doubt
       ? { words: said.words, why: refused }
       : await talked(ctx, agent, sources[i], doubt);
+    const late = await gone();
+    if (late) return late;
     if (why) {
+      // a talk still to be ended gives the row its name, so that a release
+      // of the row reopens it
       return hold(ctx, artifact, `${tell} may not build on ${said.at} `
-        + `(${doubt ?? said.words}); ${why}`, agent);
+        + `(${doubt ?? said.words}); ${why}`, agent,
+      (owed ?? openDoubt(ctx.order.talks ?? [], sources[i], agent)
+        ?? unmade(ctx.order.talks ?? [], base))?.id);
     }
     await onOrder(ctx, agent, sources[i], words);
     rows.push({ ref: { artifact: name, version }, words });
   }
   // it goes on: an earlier hold's row is no longer true
-  if (rowsOff(ctx.order, [`used/${artifact}`])) ctx.save();
+  if (rowsOff(ctx.order, [`used/${artifact}`,
+    ...sources.map((x) => handOver(x, agent))])) ctx.save();
   return { rows };
 }
 

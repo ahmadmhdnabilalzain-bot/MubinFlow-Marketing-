@@ -2,6 +2,7 @@
 // first, the first set at once after payment, both languages, the
 // senior seat before the client, one reminder, silence approves, one
 // free change, delivery. Each rule has a planted fault that must fail.
+import { alarmStore } from "./social-alarm-store";
 import { describe, expect, it } from "vitest";
 import { JOBS } from "../src/jobs-table";
 import { socialOrderJobs } from "../src/social-order";
@@ -61,11 +62,11 @@ function rig(s: ReturnType<typeof stub>) {
     ports: { socialOrders: s.ports } as JobPorts,
     host: { run: {}, ports: {
       notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }),
+      store: alarmStore({
         list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
-        releaseRunLease: async () => ({ ok: true }) } } } } as never;
+        releaseRunLease: async () => ({ ok: true }) }) } } } as never;
   const row = JOBS.find((j) => j.id === "social-order")!;
   return { rec, e,
     tick: () => socialOrderJobs(e, row, "demo-bakery",
@@ -266,7 +267,8 @@ describe("delivery", () => {
     async () => {
       const s = stub({ deliverFails: 1 });
       const r = rig(s);
-      await r.tick(); r.hours(49); await r.tick();
+      await r.tick(); r.hours(25); await r.tick();
+      r.hours(24); await r.tick();
       expect((await r.state())!.done).toBeUndefined();
       r.hours(24); await r.tick();
       expect(s.calls.deliver).toBe(2);

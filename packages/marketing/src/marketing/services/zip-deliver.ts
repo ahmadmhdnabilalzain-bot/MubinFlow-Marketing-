@@ -1,9 +1,9 @@
-// Delivery to a client with no host (LEDGER 4qt): we never host the
-// site, so the finished site goes out as a zip with a README in
-// English and Arabic. One transaction files the delivery, the history
-// events, the message that carries the download and the follow-up "no
-// host yet", then closes the order on our side. Nothing waits on the
-// client getting a host.
+// Delivery of a finished site (LEDGER 4qt): we never host, so every
+// client gets it as a zip with a README in English and Arabic, whatever
+// host they named. One transaction files the delivery, the history
+// events and the message that carries the download, with the follow-up
+// "no host yet" for a client with none, then closes the order on our
+// side. Nothing waits on the client getting a host.
 import { marketingTalkHold } from "./talks";
 import {
   marketingDeliveryKey, type MarketingClientMessage, type MarketingJobBy,
@@ -84,11 +84,6 @@ async function mayDeliver(env: MarketingJobEnv, i: MarketingZipInput):
   if (!job.ok || job.record.kind !== "website") {
     return marketingRefuse("no-site-job", "no website job of that number");
   }
-  const h = await env.store.get(i.client, "job-hosting", i.job);
-  if (h.ok && h.record.host !== "none-yet") {
-    return marketingRefuse("has-host", "the client named a host: the "
-      + "site is connected there, not sent as a zip");
-  }
   const talks = await marketingTalkHold(env.store, i.client, i.job);
   if (talks !== null) return marketingRefuse("not-ready", talks);
   const p = await marketingLaunchProblems(env.store, i.client, i.job,
@@ -140,9 +135,11 @@ export async function marketingDeliverZip(env: MarketingJobEnv,
       + `reports: ${noReport.join(", ")}`);
   }
   const fileName = `${i.job}-v${i.version}.zip`;
+  const hosted = await env.store.get(i.client, "job-hosting", i.job);
   const at = env.now();
   const delivery: MarketingJobDelivery = { client: i.client,
-    jobNumber: i.job, version: i.version, kind: "zip", host: "none-yet",
+    jobNumber: i.job, version: i.version, kind: "zip",
+    host: hosted.ok ? hosted.record.host : "none-yet",
     name: fileName, stored: i.keep(fileName, bytes),
     sha256: createHash("sha256").update(bytes).digest("hex"),
     bytes: bytes.length, files: listing, at };
@@ -164,14 +161,21 @@ function file(env: MarketingJobEnv, by: MarketingJobBy,
       const made = await tx.create(c, col, rec);
       if (!made.ok) return made;
     }
-    const up = await marketingRaiseNoHost(tx, c, job, d.at);
-    if (!up.ok) return up;
-    for (const [kind, what] of [["delivered", `Site delivered as a zip `
-      + `(${d.name}, no host yet)`], ["follow-up", "Follow-up raised: "
-      + "no host yet; reminders at 30 and 90 days"], ["closed",
-      "Closed on our side: delivered, nothing waits on a host"]] as const) {
+    const none = d.host === "none-yet";
+    if (none) {
+      const up = await marketingRaiseNoHost(tx, c, job, d.at);
+      if (!up.ok) return up;
+    }
+    const events = [["delivered", `Site delivered as a zip (${d.name}, `
+      + `${none ? "no host yet" : `host: ${d.host}`})`],
+    ...none ? [["follow-up", "Follow-up raised: no host yet; reminders "
+      + "at 30 and 90 days"] as const] : [],
+    ["closed", "Closed on our side: delivered, nothing waits on a host"],
+    ] as const;
+    for (const [kind, what] of events) {
       const ev = await marketingLogIn(tx, env.now, { client: c, job, by,
-        kind, ref: d.name, what });
+        kind: kind as "delivered" | "follow-up" | "closed", ref: d.name,
+        what });
       if (!ev.ok) return ev;
     }
     return marketingOk({ delivery: d, message });

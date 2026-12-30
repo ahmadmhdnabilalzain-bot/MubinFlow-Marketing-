@@ -34,7 +34,7 @@ export async function ruleStep(ctx, draft, apply) {
     const a = await ports.model({ channel: "rule-read",
       step: "review", model: models.review,
       system: r.system, task: r.task, files: r.files,
-      segments: ctx.pool.segments, job });
+      segments: ctx.pool.segments, job, read: r.read });
     record.calls.push({ step: "rules", model: a.model ?? models.review,
       segments: ctx.pool.segments.map((s) => s.sha) });
     return { text: a.text, model: a.model ?? models.review };
@@ -43,6 +43,8 @@ export async function ruleStep(ctx, draft, apply) {
     sections: ports.sections?.(job), role: job.madeBy,
     notes: [...job.notes ?? [], ...wordNotes(draft, ctx.pool.services)],
     talks: record.rules?.talks,
+    // filed beside the piece: a held round run again pays for nothing twice
+    kept: ctx.part?.kept, rows: ctx.part?.rows, job: ctx.part?.job,
     write: async (d, f) => (await apply(ctx, d, asAdjustments(f))).text });
   record.rules = out.record;
   if (out.record.status !== "clear") {

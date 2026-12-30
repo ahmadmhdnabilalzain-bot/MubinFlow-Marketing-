@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { intakeIn, mustRead } from './named-intake.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -31,11 +32,13 @@ function studyText() {
 /** Whether the client's site has Arabic, as the signed intake says. */
 export function hasArabic(order) {
   try {
-    const i = JSON.parse(fs.readFileSync(path.resolve(ROOT,
-      order.intake.file), 'utf8'));
+    const i = intakeIn(path.resolve(ROOT, order.intake.file));
     return /arabic/i.test(JSON.stringify([i.floor, i.deliverables,
       i.brief]));
-  } catch { return false; }
+  } catch (e) {
+    mustRead(order, e);
+    return false;
+  }
 }
 
 /** How a card reaches its sector's references, from lines in the pool. */

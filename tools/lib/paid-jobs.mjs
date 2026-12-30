@@ -3,22 +3,89 @@
 // killed, leaves the provider's job id here, and the next run collects
 // that job instead of buying it again. Frames already paid for are kept
 // beside them.
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { crc32 } from 'node:zlib';
+import { tryLock } from './file-lock.mjs';
+import { heldRecord } from './paid-record.mjs';
 import { usageContext } from './usage.mjs';
+import { keptJson, keptPaid, paidFile } from './needed-file.mjs';
 
 /** How long a submit with no answer (so no job id) holds its work. */
 export const UNKNOWN_HOLD_MS = 24 * 3_600_000;
 const FRAME_KEEP_MS = 7 * 24 * 3_600_000;
 
+// a folder named relative is read from the repository, never from where
+// a process happened to start: one order, one folder, one lock
+// (not `new URL('../../', ...)`: a web build reads that as an import)
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '..', '..');
+
 /** `MARKETING_PAID_JOBS`; else inside the jobs folder, which a server
  * keeps across deploys; else (a developer's machine) the home folder. */
-export const paidJobsDir = (env = process.env) => env.MARKETING_PAID_JOBS
-  || (env.MF_JOBS_ROOT ? path.join(env.MF_JOBS_ROOT, '.paid-jobs')
-    : path.join(os.homedir(), '.mubinflow', 'paid-jobs'));
+export const paidJobsDir = (env = process.env) => path.resolve(REPO,
+  env.MARKETING_PAID_JOBS || (env.MF_JOBS_ROOT
+    ? path.join(env.MF_JOBS_ROOT, '.paid-jobs')
+    : path.join(os.homedir(), '.mubinflow', 'paid-jobs')));
+
+let differed = false;
+
+/** Where an order's paid records live: in the order's own folder, whatever
+ * the environment or the start folder says; `other` (the environment's)
+ * only where there is no order file. */
+export function paidDirFor(orderDir, other = paidJobsDir()) {
+  const at = orderDir && path.resolve(REPO, orderDir);
+  if (!at || !fs.existsSync(path.join(at, 'order.json'))) return other;
+  const own = path.join(at, '.paid-jobs');
+  if (process.env.MARKETING_PAID_JOBS && !differed) {
+    differed = true;
+    console.warn('paid records stay in the order\'s own folder, not in '
+      + 'MARKETING_PAID_JOBS');
+  }
+  return own;
+}
+
+/** The place itself or a level below it, never a part of a name. */
+const within = (name, place) => name === place
+  || name.startsWith(`${place}/`) || name.startsWith(`${place}#`);
+
+/** Whether the door holds anything asked at `place` for the order in
+ * `orderDir`: something there to collect. A record nobody can read may be
+ * that very thing: it stops the run, never says no. */
+export function askedAt(place, orderDir) {
+  const dir = paidDirFor(orderDir);
+  if (!fs.existsSync(dir)) return false;
+  return fs.readdirSync(dir).filter((n) => n.endsWith('.json')).some((n) => {
+    const rec = heldRecord(path.join(dir, n));
+    // a record from before it named its place is known by its label
+    return within(String(rec?.place ?? rec?.piece ?? ''), place);
+  });
+}
+
+/** Whether a send of this slot (`slot`, the start of its places) other
+ * than `take` went out and has no known end: nothing else of the slot may
+ * be sent beside it, however the task is now worded. That send's
+ * { key, home }, or null. */
+export function openAtSlot(slot, take, orderDir) {
+  const dir = paidDirFor(orderDir);
+  if (!fs.existsSync(dir)) return null;
+  for (const n of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    const rec = heldRecord(path.join(dir, n));
+    const place = String(rec?.place ?? '');
+    if (rec?.unknown && !rec.released && place.startsWith(slot)
+      && !within(place, take)) {
+      return { key: n.slice(0, -5), home: rec.home };
+    }
+  }
+  return null;
+}
+
+/** The jobs folder the host keeps orders in. */
+export const jobsRootDir = (env = process.env) =>
+  path.resolve(REPO, env.MF_JOBS_ROOT || 'jobs');
 
 export const jobKey = (...parts) => createHash('sha256')
   .update(JSON.stringify(parts)).digest('hex').slice(0, 32);
@@ -40,66 +107,21 @@ export function saveWhole(file, data) {
   fs.renameSync(part, file);
 }
 
-function read(file) {
-  try {
-    return JSON.parse(fs.readFileSync(file, 'utf8'));
-  } catch {
-    return null;
-  }
-}
-
 const NONE = { rec: null, held: false, busy: false, put() {}, drop() {},
   done() {} };
 const TAKEN = { ...NONE, busy: true };
 
-// who holds a claim: this run of this process on this boot of this host
-const BOOT = (() => {
-  try {
-    return fs.readFileSync('/proc/sys/kernel/random/boot_id', 'utf8').trim();
-  } catch {
-    return String(Math.round(Date.now() / 1000 - os.uptime()));
+/** Runs `fn` alone on the lock at `file`: a second run waits for it. */
+export async function alone(file, fn, every = 200) {
+  let release;
+  while (!(release = tryLock(file))) {
+    await new Promise((done) => setTimeout(done, every));
   }
-})();
-const ME = { host: os.hostname(), boot: BOOT, pid: process.pid,
-  run: randomUUID() };
-/** A holder refreshes its lock; one silent this long is gone. */
-export const BEAT_MS = 15_000;
-const SILENT_MS = 8 * BEAT_MS;
-
-/** Whether the holder written in a lock is gone. */
-function gone(lock) {
-  const o = read(lock);
-  let at;
-  try { at = fs.statSync(lock).mtimeMs; } catch { return true; }
-  if (Date.now() - at > SILENT_MS) return true;
-  if (!o || o.host !== ME.host) return false;
-  if (o.boot !== ME.boot) return true;
-  // a pid used again: our own number in another run
-  if (o.pid === ME.pid) return o.run !== ME.run;
-  return !alive(o.pid);
-}
-
-/** Creates the lock, or takes over a dead holder's; false when held. */
-function lockIt(lock) {
-  const words = JSON.stringify(ME);
   try {
-    fs.writeFileSync(lock, words, { flag: 'wx', mode: 0o600 });
-    return true;
-  } catch (e) {
-    if (e.code !== 'EEXIST') throw e;
+    return await fn();
+  } finally {
+    release();
   }
-  if (!gone(lock)) return false;
-  // one taker for each dead holder
-  let dead;
-  try { dead = fs.readFileSync(lock, 'utf8'); } catch { return lockIt(lock); }
-  const turn = `${lock}.${jobKey(dead, fs.statSync(lock).mtimeMs)}`;
-  try {
-    fs.writeFileSync(turn, words, { flag: 'wx' });
-  } catch {
-    return false;
-  }
-  saveWhole(lock, words);
-  return true;
 }
 
 /** Takes the record of one piece of work before anything is done for it.
@@ -111,12 +133,13 @@ export function claim(dir, key) {
   const file = path.join(dir, `${key}.json`);
   const lock = path.join(dir, `${key}.lock`);
   fs.mkdirSync(dir, { recursive: true });
-  if (!lockIt(lock)) return TAKEN;
-  const beat = setInterval(() => {
-    try { fs.utimesSync(lock, new Date(), new Date()); } catch { /* gone */ }
-  }, BEAT_MS);
-  beat.unref();
-  const found = read(file);
+  const release = tryLock(lock);
+  if (!release) return TAKEN;
+  let found;
+  try { found = heldRecord(file) ?? null; } catch (e) {
+    release();
+    throw e;
+  }
   const old = found?.keepMs && Date.now() - found.at > found.keepMs;
   return {
     rec: old ? null : found,
@@ -125,10 +148,7 @@ export function claim(dir, key) {
     put: (next) => saveWhole(file, JSON.stringify(
       { at: Date.now(), ...next, pid: process.pid })),
     drop: () => fs.rmSync(file, { force: true }),
-    done: () => {
-      clearInterval(beat);
-      fs.rmSync(lock, { force: true });
-    },
+    done: release,
   };
 }
 
@@ -154,9 +174,54 @@ export const unknownWords = (dir, key) => 'an earlier submit of this work '
 export function openJobs(dir, kind) {
   if (!dir || !fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter((n) => n.endsWith('.json'))
-    .map((n) => ({ key: n.slice(0, -5), ...read(path.join(dir, n)) }))
+    .map((n) => ({ key: n.slice(0, -5), ...heldRecord(path.join(dir, n)) }))
     .filter((r) => r.kind === kind);
 }
+
+const savedAt = (record, i) => path.join(path.dirname(record), 'paid',
+  `${path.basename(record)}-${i}`);
+
+/** The bytes of a job, saved the moment they arrive: `record` is its
+ * record's path without the ending. */
+export const savePaid = (record, files) => files
+  .forEach((f, i) => saveWhole(savedAt(record, i), f));
+
+/** The saved bytes, all `n` of them, or null. Null only where a file is
+ * not there; where the record says it was `bought`, gone is said aloud. A
+ * look that fails is thrown with its row: nothing is bought again. */
+export function savedPaid(record, n, bought = false) {
+  const at = { dir: path.dirname(record) };
+  const got = Array.from({ length: n }, (_v, i) => {
+    const file = savedAt(record, i);
+    return bought ? paidFile(file, undefined, at)
+      : keptPaid(file, 'saved paid file', at);
+  });
+  return got.includes(null) ? null : got;
+}
+
+/** Lets go of jobs whose bytes a piece's own record now holds: the record
+ * first, so no record ever points at bytes that are gone. An ask named by
+ * its place stays until it expires: the same take asked again, by another
+ * run too, reads it, and the next take has its own name. */
+export function letGo(records = []) {
+  for (const record of records) {
+    // a record that cannot be read is kept, with its files
+    try {
+      if (keptJson(`${record}.json`, 'paid record',
+        { dir: path.dirname(record) })?.placed) continue;
+    } catch (e) {
+      if (!e.unreadable) throw e;
+      continue;
+    }
+    fs.rmSync(`${record}.json`, { force: true });
+    for (let i = 0; fs.existsSync(savedAt(record, i)); i += 1) {
+      fs.rmSync(savedAt(record, i), { force: true });
+    }
+  }
+}
+
+/** How long a provider keeps a job's result, and so do we. */
+export const PAID_KEEP_MS = 7 * 24 * 3_600_000;
 
 /** A PNG with every chunk present, each with its right check sum. */
 export function wholePng(buf) {
@@ -180,7 +245,7 @@ export function keptFrame(dir, key) {
   const file = path.join(dir, 'frames', `${key}.png`);
   if (!fs.existsSync(file)) return null;
   const png = fs.readFileSync(file);
-  const meta = read(`${file}.json`);
+  const meta = heldRecord(`${file}.json`);
   return wholePng(png) && meta ? { png, meta } : null;
 }
 
@@ -213,16 +278,4 @@ export function mayHaveBeenTaken(e) {
   const lost = /time(d)? ?out|abort|socket|hang up|reset|terminated/i;
   return lost.test(words)
     || /fetch failed|network|HTTP 5\d\d|no answer/i.test(words);
-}
-
-/** For a script that calls a queued render itself: the files are saved
- * in its job folder, and only then is the job's record let go. */
-export function keptThenLetGo(dir, got) {
-  if (dir) {
-    const files = got.files ?? [got.bytes ?? got.audio].filter(Boolean);
-    files.forEach((f, i) => saveWhole(
-      path.join(dir, 'paid', `${jobKey(got.id)}-${i}`), f));
-  }
-  got.stored?.();
-  return got;
 }

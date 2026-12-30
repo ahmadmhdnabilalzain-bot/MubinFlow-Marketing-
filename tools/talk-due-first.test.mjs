@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { test } from 'node:test';
-import { replyBook, replyTalk } from './lib/chat-talk.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { mock, test } from 'node:test';
+import { replyBook } from './lib/chat-book.mjs';
+import { replyTalk } from './lib/chat-talk.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { judgeTalk } from './lib/judge-talk.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { settle } from './lib/talks.mjs';
@@ -16,7 +17,10 @@ const acts = (t) => t.turns.filter((x) => x.kind === 'event'
   && /New work came|Cut/.test(x.text)).length;
 
 test('chat: a crash in the act, then other words: one talk, acted once',
-  async () => {
+  async (t) => {
+    // a broken call is due again on the clock, ten minutes on
+    mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    t.after(() => mock.timers.reset());
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'due-'));
     const ctx = { dir, job: 'j', role: 'account-manager' };
     const say = async (_who, _model, system, task) => {
@@ -41,6 +45,7 @@ test('chat: a crash in the act, then other words: one talk, acted once',
       } });
     await assert.rejects(run('I made it shorter.', 'shorter one'),
       /lost in the act/);
+    mock.timers.setTime(Date.now() + 11 * 60_000);
     const out = await run('Here is another go.', 'quite another reply');
     const { talks } = replyBook(ctx, 'ask');
     assert.equal(talks.length, 1);
@@ -52,13 +57,14 @@ test('chat: a crash in the act, then other words: one talk, acted once',
 const spec = (over = {}) => ({ id: 'k1', channel: 'x',
   opener: 'creative-director', answerer: 'copywriter', about: 'the words',
   answer: 'v1', read: async () => ({ settled: false, words: 'Still not.' }),
+  material: () => 'the draft',
   again: async () => 'v2', rule: async () => ruled('Cut it.', false),
   have: async () => had('I have it.'), ...over });
 const lose = async () => { throw new Error('lost in the act'); };
 
 test('a new version does not open a talk over a ruling not acted on',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     await assert.rejects(settle(talks, spec({ act: lose })), /lost/);
     await settle(talks, spec({ answer: 'other words', about: 'other',
       act: async () => 'Cut.' }));
@@ -69,8 +75,9 @@ test('a new version does not open a talk over a ruling not acted on',
 
 test('a judged piece acts on the ruling on record before a new talk',
   async () => {
-    const talks = [];
-    const up = { rule: spec().rule, have: spec().have, act: null };
+    const talks = jobTalks();
+    const up = { material: () => 'the draft',
+      rule: spec().rule, have: spec().have, act: null };
     const judged = (over) => judgeTalk(talks, { base: 'j/1', channel: 'x',
       opener: 'creative-director', answerer: 'copywriter', about: 'the words',
       look: spec().read, remake: async () => ({ event: 'Made again.' }),
@@ -86,7 +93,7 @@ test('a judged piece acts on the ruling on record before a new talk',
 
 test('a call that only opens a talk never marks its ruling as acted',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     await assert.rejects(settle(talks, spec({ act: lose })), /lost/);
     await settle(talks, { id: 'k1', channel: 'x', read: async () => null,
       opener: 'creative-director', answerer: 'copywriter' });
@@ -97,7 +104,7 @@ test('a call that only opens a talk never marks its ruling as acted',
 
 test('a call that only opens a talk leaves a ruling still to be asked',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     await assert.rejects(settle(talks, spec({ rule: lose })), /lost/);
     assert.ok(talks[0].ruler);
     await settle(talks, { id: 'k1', channel: 'x', read: async () => null,

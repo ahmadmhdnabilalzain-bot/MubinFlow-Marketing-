@@ -11,6 +11,7 @@ import path from 'node:path';
 import { jobDir, writeOrderId } from './usage.mjs';
 import { draftSay } from './draft-say.mjs';
 import { premake } from './pre-make.mjs';
+import { holdFor, unreadFaults } from './needed-file.mjs';
 import { against } from './talk-ruling.mjs';
 import {
   READ, READ_SIGNER, READ_WRITER, arabicKept, filedVersion, makeProblems,
@@ -32,11 +33,13 @@ import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
 import { guidelinesOf } from './website-steps.mjs';
 import { escalation, heldWhy } from './make-escalate.mjs';
-import { readHeard, secondRead } from './second-read.mjs';
+import { readHeard, secondRead, secondReader, takeUpRead }
+  from './second-read.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { supersede, file } from './visual-flow-filing.mjs';
+import { againOf, inputsOf, waitsForClient } from './make-waits.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
  * the lifecycle); null when the lifecycle has no such artifact. */
@@ -104,17 +107,19 @@ export async function runOne(w, artifact, life, next, doc, base, deps) {
     status: after?.record.envelope.status };
 }
 
-/** The maker's run on a ruling, as the next version of the document: its
- * words go whole in the shared material (a task is cut at 2000). */
+/** `shared` with the manager's words whole: a task is cut at 2,000. */
+export const ruledShared = (shared, words) => `${shared}\n\n`
+  + `--- the manager ruled on this document, do all of it ---\n${words}`;
+
+/** The maker's run on a ruling, as the next version of the document. */
 const remakeOn = (w, artifact, base, deps, now) => ({
   work: async () => (await docOf(w, artifact))?.record.body,
   make: async (words) => {
     const doc = await docOf(w, artifact);
     const { life, runs } = now();
     const next = { agent: life.prod, kind: 'start',
-      version: doc.record.envelope.version + 1, shared: `${base.shared}\n\n`
-        + `--- the manager ruled on this document, do all of it ---\n${
-          words}` };
+      version: doc.record.envelope.version + 1,
+      shared: ruledShared(base.shared, words) };
     const r = await runOne(w, artifact, life, next, doc, base, deps);
     runs.push(r);
     if (!r.ok) throw new Error(`${life.prod}: ${r.why}`);
@@ -137,6 +142,25 @@ const readAgain = (artifact, life, doc, base, deps) => {
     reasons: [...back.notes, ...back.blocking] });
 };
 
+/** The maker's fix of the returned version, so its returns stay with it
+ * and the second reader may decide on what comes of it. */
+const fixOn = (w, artifact, base, deps, now) => async (words) => {
+  const doc = await docOf(w, artifact);
+  const { life, runs } = now();
+  const r = await runOne(w, artifact, life, { agent: life.prod,
+    kind: 'submit', version: doc.record.envelope.version, fix: [words] },
+  doc, base, deps);
+  runs.push(r);
+  if (!r.ok) throw new Error(`${life.prod}: ${r.why}`);
+};
+
+const takenUp = (w, artifact, remake, base, deps, now) => deps.talkAsk
+  ? takeUpRead(base.order, artifact, { work: remake.work,
+    make: fixOn(w, artifact, base, deps, now) }, async (i) => deps.talkAsk(i,
+    JSON.stringify(await remake.work())),
+  () => deps.write(deps.file, base.order))
+  : undefined;
+
 /** The maker's runs and the signer's, over the product store; the
  * store's own state decides each (a made document is not made again,
  * so a run that stopped early is carried on, and a document the signer
@@ -150,23 +174,34 @@ export async function makeDoc(w, artifact, first, base, deps) {
   let limit = MAX_RUNS;
   let raised = false;
   const talk = makeTalks(w, artifact, life.prod, base, deps);
-  talk.remakes(remakeOn(w, artifact, base, deps, () => ({ life, runs })));
+  const remake = remakeOn(w, artifact, base, deps, () => ({ life, runs }));
+  talk.remakes(remake);
   // the maker's `artifact_check` runs the gates applied below (am-40)
   w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
     order: base.order, body }));
+  const unmet = await talk.finish()
+    ?? await takenUp(w, artifact, remake, base, deps,
+      () => ({ life, runs }));
+  if (unmet) return { runs, why: unmet };
+  const reader = secondReader(base.order, artifact);
+  if (reader) life = { ...life, signer: reader };
   for (;;) {
     const doc = currentOf(await docOf(w, artifact), life);
     const at = doc?.record.envelope.status;
     if (at === 'signed-off') {
       const why = await talk.end(doc);
-      if (why) return { runs, why };
+      if (why) {
+        talk.keepRuns(runs);
+        return { runs, why };
+      }
       // a version made on a ruling is signed like any other
       if ((await docOf(w, artifact))?.record.envelope.version
         !== doc.record.envelope.version) {
         limit += 2;
         continue;
       }
-      return { doc, runs, escalations, talks: talk.talks };
+      return { doc, runs: [...talk.takeRuns(), ...runs], escalations,
+        talks: talk.talks };
     }
     let next = nextOf(doc, life);
     const up = next?.kind === 'sign-off'
@@ -209,7 +244,9 @@ export async function makeDoc(w, artifact, first, base, deps) {
         // after a second stop, which is final
         const up = raised ? {} : await talk.spent(life.signer, doc);
         if (!up.ruler || read.why.startsWith('make-second-stop:')) {
-          return { runs, why: up.why ?? read.why };
+          // a second stop is final and says so, whatever was ruled
+          return { runs, why: read.why.startsWith('make-second-stop:')
+            ? read.why : up.why ?? read.why };
         }
         raised = true;
         life = { ...life, signer: up.ruler };
@@ -243,7 +280,8 @@ export async function makeDoc(w, artifact, first, base, deps) {
       // the signer is asked over the document it has just read
       const text = JSON.stringify((await docOf(w, artifact))?.record.body);
       const heard = await readHeard(base.order, artifact, life.signer,
-        undefined, deps.talkAsk && ((i) => deps.talkAsk(i, text)));
+        undefined, deps.talkAsk && ((i) => deps.talkAsk(i, text)),
+        () => deps.write(deps.file, base.order));
       if (heard) deps.write(deps.file, base.order);
     }
     if (!r.ok) return { runs, why: `make-run-failed: ${next.agent}: `
@@ -269,6 +307,11 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   { config: deps.premake });
   if (gate.length) return refuse(gate.map((r) => `${r.rule}: ${r.why}`));
   const order = deps.read(fileName);
+  // nothing is judged, or paid for, on a file that cannot be read
+  // the read's own make writes it anew: it does not wait on itself
+  const unread = holdFor(fileName, opts['job-number'], unreadFaults(
+    artifact === READ ? { ...order, businessRead: undefined } : order));
+  if (unread.length) return refuse(unread);
   const life = lifeOf(artifact, order, deps);
   const jobsRoot = opts['jobs-root'] ?? process.env.MF_JOBS_ROOT;
   const folder = jobsRoot && opts['job-number']
@@ -290,6 +333,20 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     extra: council?.problems ?? (SITE_DOCS.includes(artifact)
       ? unmetLines(order, artifact, life?.needs ?? []) : undefined) });
   if (bad.length > 0) return refuse(bad);
+  const why = againOf(opts);
+  if (why === null) {
+    return refuse(['again-empty: --again needs the reason, in words']);
+  }
+  // the website documents and concept steps keep their own remake rules
+  const plain = !SITE_DOCS.includes(artifact)
+    && !['website-concept', 'concept-preview'].includes(artifact);
+  const inputs = plain ? inputsOf(order, deps.premake) : undefined;
+  const stands = () => against(order.talks, `${artifact}@${life?.after}`)
+    .length === 0;
+  if (plain && !why && waitsForClient(order, artifact, inputs, stands())) {
+    console.log(`${artifact} waits for the client: it is not made again`);
+    return;
+  }
   const unheard = await draftSay({ file: fileName, artifact, jobsRoot,
     jobNumber: opts['job-number'], seat: deps.seat });
   if (unheard) return refuse([unheard]);
@@ -328,7 +385,11 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     }
     const made = await makeDoc(w, artifact, life, base, d);
     if (!made.doc) return refuse([made.why]);
-    await file(w, fileName, order, artifact, made, life, d);
+    await file(w, fileName, order, artifact, { ...made, inputs }, life, d);
+    if (why && order.remakes?.length) {
+      order.remakes.at(-1).why = why;
+      d.write(fileName, order);
+    }
   } finally { await w.close(); }
 }
 

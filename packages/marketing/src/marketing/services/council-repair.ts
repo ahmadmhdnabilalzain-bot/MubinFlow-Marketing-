@@ -21,7 +21,8 @@ export const COUNCIL_PREFACE = [
   "client-brief, page by page until it says it was the last page; it",
   "names the pack files to read whole before you answer. Write and",
   "submit nothing. Your LAST message is the JSON object itself, in",
-  "full; never point to an earlier message. Then the files you opened.",
+  "full, and nothing else: no line before or after it, not even the",
+  "files you opened; never point to an earlier message.",
 ].join(" ");
 
 /** The index of the question's first character in `prompt`, or -1

@@ -3,6 +3,7 @@
 // group is shown in Arabic only once its gate record passes; until then
 // the client reads the English in its place.
 import {
+  marketingAdEditLine, marketingAdEditReason,
   marketingClientArabicShown, marketingClientLine,
   type MarketingClientVars,
 } from "@payroll/contract";
@@ -45,3 +46,9 @@ export function adsLine(id: string, vars: MarketingClientVars = {},
   return refuseCallOffer({ en: e.en, ar: marketingClientArabicShown(group)
     ? marketingClientLine(id, arVars).ar : e.en });
 }
+
+/** The client's own words for an ad were not taken, and why. */
+export const editNotUsed = (why: string) => {
+  const line = `ads-app.${marketingAdEditLine(marketingAdEditReason(why))}`;
+  return adsLine("ads-app.editNotUsed", { why: adsLine(line, {}).en });
+};

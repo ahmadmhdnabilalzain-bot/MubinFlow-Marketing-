@@ -52,9 +52,14 @@ process.stdin.on('data', (d) => { got += d; }).on('end', () => {
   const at = a.indexOf('--system-prompt-file');
   const sys = (at > 0 ? fs.readFileSync(a[at + 1], 'utf8')
     : a[a.indexOf('--system-prompt') + 1]) + task;
-  const ids = [...sys.matchAll(/^- ([a-z0-9-]+-\\d+): /gm)].map((m) => m[1]);
+  const from = sys.lastIndexOf('### The points, by number');
+  const ids = [...(from < 0 ? '' : sys.slice(from))
+    .matchAll(/^- ([a-z0-9-]+-\\d+): /gm)].map((m) => m[1]);
   const bar = ids.length ? '\\n<bar>\\n' + ids.map((i) => i
-    + ': it does not apply to a confirmation').join('\\n') + '\\n</bar>' : '';
+    + (sys.includes('yes or no, and what you saw')
+      ? ': yes - nothing in it breaks this'
+      : ': it does not apply to a confirmation')).join('\\n')
+    + '\\n</bar>' : '';
   console.log(JSON.stringify({ type: 'result', result: text + bar, usage: {},
     is_error: false, total_cost_usd: 0, session_id: 's',
     modelUsage: { [model]: {} } }));
@@ -121,7 +126,8 @@ test('floor-all names its order, and its talk is released', async (t) => {
   const before = kept();
   const release = (file, ...more) => promisify(execFile)('node',
     [path.join(root, 'tools/talk-reopen.mjs'), file, '--words',
-      'Show it once more.', ...more], { cwd: root });
+      'Show it once more.', '--by', 'account-manager', ...more],
+    { cwd: root });
   const bad = [[{ jobNumber: undefined }, /names no order number/],
     [{ jobNumber: 'INT-none x' }, /names no order number/],
     [{ orderFile: undefined }, /names no order file/],

@@ -4,12 +4,14 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeFilm, motionReasons } from './social-film.mjs';
+import { lostSends } from './social-held.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
 import { titleRuleFaults } from './social-genfilm-title.mjs';
 import {
   requiredScriptReasons
 } from '../../packages/engine/src/marketing/ad-script.ts';
 import { sameScript } from './social-order-script.mjs';
+import { keptBytes } from './needed-file.mjs';
 import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
 import { assertApproved } from './social-script-approval.mjs';
 import { assertWritten } from './social-writer-seat.mjs';
@@ -47,8 +49,20 @@ export function vettingDoors(k) {
           await catFor(c, o))));
     }
   };
-  const platePng = (c, o, id) => fs.readFileSync(path.join(dir(c, o),
-    `${id}.png`));
+  // a film's still: the kept or late-arrived take first, else one buy
+  const stillOf = async (c, o, id, w) => {
+    const r = await k.pictured(c, o, id, w);
+    await samePicture(c, o, id);
+    return r;
+  };
+  // the still on disk is used again; one lost on the way is got as a new
+  // video's is
+  const plateOf = async (c, o, id, w) => {
+    const file = path.join(dir(c, o), `${id}.png`);
+    // unreadable is thrown, never absent: it would be bought again
+    return keptBytes(file, 'still of the film')
+      ?? (await stillOf(c, o, id, w)).bytes;
+  };
   // a `film` ask is made by the generated film (soc-film): its doors
   // are the real ones unless `genPorts(c, o, dir)` gives a test's own
   // `filmOf` has already asserted the script's approval
@@ -64,7 +78,7 @@ export function vettingDoors(k) {
     assertWritten(id, w);
     assertApproved(dir(c, o), id, w);
     return makeFilm({ w, id, mp: motion, plate: plate
-      ?? platePng(c, o, id), dir: dir(c, o), gen: gen(c, o),
+      ?? await plateOf(c, o, id, w), dir: dir(c, o), gen: gen(c, o),
     files: await clientFiles(c, o) });
   };
   // a render the studio refuses (a contrast the page cannot show) goes
@@ -81,8 +95,10 @@ export function vettingDoors(k) {
     let w = w0;
     for (let tries = 0; ; tries++) {
       const film = await filmOf(c, o, id, w, plate);
-      // an unprepared film is not the writer's render fault: no repair
-      if (!film?.error || film.unprepared || tries === 2) return { w, film };
+      // an unprepared film is not the writer's render fault: no repair,
+      // and nothing is mended over a send that has no answer
+      if (!film?.error || film.unprepared || tries === 2
+        || lostSends(dir(c, o), jobOf(o)).length) return { w, film };
       const next = await mend(c, o, w, film);
       if (!sameScript(w0, next)) return { w, changed: true,
         film: { error: 'the render needs a change to the approved script: '
@@ -96,19 +112,27 @@ export function vettingDoors(k) {
   // a written piece that breaks a standing wish goes back to the writer
   // until the judge reads it and finds no breach, else the order stops:
   // the client never sees it (4zh)
-  const wished = async (c, o, w0) => {
+  const wished = async (c, o, w0, id) => {
     if (!wishFaults) return w0;
     const key = createHash('sha256').update(JSON.stringify(w0))
       .digest('hex').slice(0, 16);
-    return settleWishes(w0, { id: `${o}/wish-${key}`, say: wishSay?.(c, o),
-      held: heldFile(path.join(dir(c, o), 'talks', `wish-${key}.json`)),
-      check: (w) => wishFaults(c, o, w),
-      mend: async (w, why) => gated(c, o, await door('social-repair',
-        'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
-          w, why, await catFor(c, o)))) });
+    const held = heldFile(path.join(dir(c, o), 'talks', `wish-${key}.json`),
+      jobOf(o));
+    try {
+      return await settleWishes(w0, { id: `${o}/wish-${key}`, held,
+        say: wishSay?.(c, o), check: (w) => wishFaults(c, o, w, id),
+        mend: async (w, why) => gated(c, o, await door('social-repair',
+          'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
+            w, why, await catFor(c, o)))) });
+    } catch (e) {
+      // no answer on this piece: the others go on; nothing is paid for
+      // this one until the judge has spoken (the senior step makes it)
+      if (e.unread !== 'wish-judge') throw e;
+      return { ...held.piece ?? w0, unmade: true };
+    }
   };
   return {
-    vetted, platePng, gen, realPorts, filmOf, madeFilm, fresh, samePicture,
+    vetted, stillOf, gen, realPorts, filmOf, madeFilm, fresh, samePicture,
     wished
   };
 }

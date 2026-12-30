@@ -20,7 +20,9 @@ import 'tsx';
 import { OWNER_ONLY } from './lib/judge-by.mjs';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
-import { holdRuled, orderFileOf, underOrder }
+import { floorRow } from './lib/floor-row.mjs';
+import { askedIfStands, holdRuled, orderFileOf, piecePrint,
+  underOrder }
   from './lib/floor-hold.mjs';
 import { held } from './lib/talk-ruling.mjs';
 import { passes, unsettled, waits } from './lib/talk-state.mjs';
@@ -33,6 +35,7 @@ import {
 import { layoutGate } from './lib/floor-layout-gate.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { cachedCaptureDir, pruneCache } from './lib/capture-cache.mjs';
+import { paidPlace } from './lib/bought-place.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:page-layout'];
@@ -117,7 +120,7 @@ export function finish(a, v) {
     + r.reason);
   if (v.talk && unsettled(v.talk)) console.log(
     `  talk ${v.talk.id} is not settled: it holds the work`);
-  if (v.talk && (waits(v.talk) || held(v.talk))) holdRuled(a, v.talk);
+  if (v.talk) holdRuled(a, v.talk);
   if (!passes(v)) process.exitCode = 3;
 }
 
@@ -128,6 +131,7 @@ export function finish(a, v) {
  * verdict is returned; the answers are filed beside `a.out`. */
 export async function floorVerdict(a, d = {}) {
   if (a.judgeBy === 'owner') throw new Error(`floor judge: ${OWNER_ONLY}`);
+  paidPlace(a.out);
   if (d.ensure) await d.ensure();
   else await ensureReferences({ pack: ['creative-director'],
     guidelines: true });
@@ -168,13 +172,14 @@ export async function floorVerdict(a, d = {}) {
         : Number(a.seed)), now,
     capture: (url) => referenceCapture(url, a.kind, cap, now()),
     judge: checkedSeat(withContext(judge, a.context), seat) };
-    return await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
+    const v = await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
       subject: a.subject, round, sector: a.sector, ours,
       ...(a.concept ? { concept: a.concept } : {}),
       ...(a.words ? { words: a.words } : {}),
       guidelines: m.marketingFloorGuidelinesInUse(
         (await import('../packages/contract/src/index.ts'))
           .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });
+    return await askedIfStands(v, deps, piecePrint(a.ours));
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
@@ -186,8 +191,11 @@ export async function main(argv, d = {}) {
       fs.readFileSync(a.order, 'utf8')));
   }
   const order = orderFileOf(a);
-  const v = await underOrder(order, () => floorVerdict(a, d));
-  finish(a, order ? { ...v, orderFile: order } : v);
+  // a thrown call ends the command with its one row
+  await floorRow(a, async () => {
+    const v = await underOrder(order, () => floorVerdict(a, d));
+    finish(a, order ? { ...v, orderFile: order } : v);
+  });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

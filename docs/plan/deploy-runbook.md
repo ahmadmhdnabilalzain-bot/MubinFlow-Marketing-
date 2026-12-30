@@ -196,8 +196,25 @@ Sign-up and payments:
 
 Paths the app writes and reads (set to a persistent disk):
 
-- `MARKETING_BUILDS_DIR`, `MARKETING_ZIPS_DIR`, `MF_JOBS_ROOT`,
-  `MARKETING_SERVICE_FOLDER`, `MARKETING_PUSH_FILE`, `MF_REPO_ROOT`,
+- `MF_JOBS_ROOT`: the jobs folder, where model calls are metered; every
+  chat turn is refused without it. **ready**: the image's start script
+  sets `/var/lib/marketing/jobs`; mount a volume there. On it: each
+  job's folder, with its cost cap, its line for every model call
+  (`usage.jsonl`), the refused calls and the work files. **Back it up**
+  with the database: a lost folder loses what the job has spent. It is
+  written by **one machine at a time**: never two hosts on one volume,
+  and never a second copy of it in use. The compose file names the
+  volume `jobs`.
+- At a new release, **nothing here stops the old server first** (there
+  is no deploy script): stop the old app, runner and workers, and see
+  them exit, before starting the new ones.
+- `MARKETING_ZIPS_DIR` and `MARKETING_BUILDS_DIR`: the delivered zips
+  and the built sites. One program writes them and another reads them, so
+  both take the same absolute path; nothing is guessed where it is unset.
+  **ready**: the start script sets `/var/lib/marketing/zips` and
+  `/var/lib/marketing/builds` and does not start on a folder it cannot
+  write; mount a volume on each and back them up with the database.
+- `MARKETING_SERVICE_FOLDER`, `MARKETING_PUSH_FILE`, `MF_REPO_ROOT`,
   `MARKETING_OPERATOR_CLIENT`. **missing**: choose the folders.
 - `MARKETING_PAID_JOBS`: the record of paid renders not yet collected,
   so none is bought twice after a deploy. **ready**: the image sets it to
@@ -283,6 +300,10 @@ Per part, only when switched on:
 
       pnpm --filter @payroll/marketing-host-prod migrate <config.json>
 
+  Run by hand, `migrate`, `worker` and `runner` each need
+  `MF_JOBS_ROOT` set to the jobs folder, as an absolute path; without it
+  they stop and name it. The image's start script sets it.
+
   Run it before the first start and before every release that adds a
   file. It has not been run against a real database by this unit.
 - Row-level isolation is on (`database.isolation`): it needs the
@@ -292,6 +313,8 @@ Per part, only when switched on:
 
 ## 7. The worker and the clock
 
+- `MF_JOBS_ROOT=<absolute jobs folder>` is set for both the worker and
+  the runner, the same folder as the app's.
 - `pnpm --filter @payroll/marketing-host-prod worker <config.json>`
   runs the queue's workers and the worker service until SIGINT or
   SIGTERM, with `GET /health` on `health.workerPort`. Run at least one,
@@ -307,7 +330,18 @@ Per part, only when switched on:
       pnpm --filter @payroll/marketing-host-prod app <config.json>
       (with MARKETING_APP_COMMAND set to the web start command)
 
-  `GET /health` is on `health.appPort`. Watch both health addresses.
+  The web start command, exactly (the host runs it from
+  `packages/host-prod`; a package manager in between keeps the server
+  running after a stop):
+
+      cd ../../apps/web && \
+        NODE_OPTIONS="$NODE_OPTIONS --import=tsx" \
+        exec node_modules/.bin/next start
+
+  `GET /health` is on `health.appPort`. Watch both health addresses, and
+  the web app's own `/health`: each answers 200 while it serves and names
+  what stopped (a background half, or the chat desk that sends held
+  replies); the team is alerted of it once.
 - Quiet hours are 22:00 to 08:00 Gulf time: only "your site is live"
   goes out in them.
 

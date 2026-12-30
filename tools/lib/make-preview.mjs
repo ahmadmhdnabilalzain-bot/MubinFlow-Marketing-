@@ -7,6 +7,7 @@
 // passed or is held and why, and what it cost. A held concept never
 // stops the run (LEDGER 4mq), and no money figure does (4ys): spend is
 // metered and reported.
+import { holdRuled } from './floor-hold.mjs';
 import { guidesText } from './prompt-write.mjs';
 import { ENDPOINT } from './preview-image.mjs';
 import { ownerPickedIds } from './owner-pick.mjs';
@@ -15,6 +16,7 @@ import path from 'node:path';
 import { buildSystem } from '../media-review.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderContext } from './order-context.mjs';
+import { keepOrderFile } from './order-profile.mjs';
 import { poolBlock } from './gen-loop-pool.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
 
@@ -42,6 +44,7 @@ import { runPool, sizeOf } from './preview-pool.mjs';
 import { previewFactsOf } from './preview-facts.mjs';
 import { assertNoModelJudge, ownerJudges } from './judge-by.mjs';
 import { summaryLines, summaryOf, writeSummary } from './preview-summary.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -54,6 +57,16 @@ const JUDGES = ['judge:page-layout'];
 const list = (v) => (Array.isArray(v) ? v : []);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
+
+/** The hold of a floor talk no command prints: the verdict is kept
+ * beside its talk, where the release opens it, and a held one has its
+ * row. */
+function holdKept(a, v, deps) {
+  fs.writeFileSync(a.out, `${JSON.stringify({ jobNumber: a.job, ...v,
+    orderFile: path.resolve(deps.file) }, null, 2)}\n`);
+  holdRuled({ out: a.out, job: a.job, kind: 'pictures', subject: a.subject,
+    root: deps.jobsRoot }, v.talk);
+}
 
 /** The seams of a run: the real ones, each replaceable by a test's. */
 export function seamsOf(order, opts, deps) {
@@ -71,12 +84,14 @@ export function seamsOf(order, opts, deps) {
   const gate = deps.floorGate ?? (async (a) => (await import(
     '../floor-gate.mjs')).floorVerdict(a));
   // The judge's seat, metered: its context names the order (am-35).
-  const floor = deps.floor ?? ((a) => meter(JUDGE, () => {
+  const floor = deps.floor ?? ((a) => meter(JUDGE, async () => {
     assertNoModelJudge(order, 'the floor judge');
-    return gate({ judgeBy: order.judgeBy, kind: 'pictures', job: a.job,
+    const v = await gate({ judgeBy: order.judgeBy, kind: 'pictures', job: a.job,
       subject: a.subject, sector: a.sector, round: a.round, ours: a.ours,
       concept: a.concept, out: a.out,
       context: withPool(orderContext(order), POOL()) });
+    if (v.talk) holdKept(a, v, deps);
+    return v;
   }));
   return { model, one: deps.previewOne ?? previewOne,
     d: { ask, talkAsk, image, floor } };
@@ -103,12 +118,16 @@ async function factsOf(w, order, opts, deps, model) {
   const limits = await import('../../packages/media-gen/src/'
     + 'prompt-limits.ts');
   return { order, opts, m, root, model, before: previewOf(order)?.doc,
+    orderFile: path.resolve(deps.file),
     sector: order.sector ?? sector,
     job: opts['job-number'], jobsRoot: deps.jobsRoot, judge: judgeOf(),
     docs: path.join(dirOf(deps.file), 'docs'),
     system: buildSystem(WRITER).text,
     shared: `${sharedOf(order, text)}\n\n${guidelinesOf(deps.premake).text}`,
-    context: withPool(orderContext(order), POOL()), pool: POOL().segments,
+    // the profile as any write of the order leaves it, filed first: a held
+    // row written later must not change what a passed concept was judged on
+    context: withPool(orderContext(keepOrderFile(path.resolve(deps.file),
+      order)), POOL()), pool: POOL().segments,
     suite: suiteRecordOf(order),
     pf: previewFactsOf(order, suiteRecordOf(order)),
     limits: deps.limits ?? limitsOf(order), tmp: tmpDir(),
@@ -218,7 +237,7 @@ async function fileIt(w, fileName, order, life, k, deps) {
     + `does not match its contract: ${why.join('; ')}`]);
   supersedePreview(order, fileName);
   fs.mkdirSync(path.dirname(k.docFile), { recursive: true });
-  fs.writeFileSync(k.docFile, json(k.doc));
+  writeAtomic(k.docFile, json(k.doc));
   order.records.push(k.rec);
   const passed = k.rows.filter((r) => r.outcome === 'passed').length;
   if (passed > 0 && !ownerJudges(order)) {

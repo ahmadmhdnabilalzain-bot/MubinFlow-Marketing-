@@ -1,7 +1,8 @@
 // LEDGER 4rg, 4rl, 4rm: an order that waits on the client is reminded
 // every 24 hours, closed after 30 silent days once paid, and asked for
 // its issue 7 days after the last round. The system acts; no person.
-import { marketingClientArabicShown } from "@payroll/contract";
+import { marketingClientArabicShown, marketingClientLineHeld }
+  from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { C, DAY, H, ORDER, orderWorld } from "./order-kit";
 
@@ -41,6 +42,23 @@ describe("4rg: one reminder every 24 hours while the client owes us",
         for (let i = 0; i < 3; i++) { w.jump(DAY); await w.run(); }
         expect(ids(w, "nudge")).toHaveLength(1);
       });
+    it("an order's own reminder is that day's one", async () => {
+      const w = await orderWorld(true);
+      const own = (order: string, kind: string) => w.deps.records.put(
+        "client-message", `${C}/${order}/${kind}`, { client: C, kind,
+          key: `social/${order}/p1/${kind}`, at: w.env.now() });
+      w.jump(25 * H);
+      await own("another-order", "reminder");
+      await own(ORDER, "preview");
+      await own(ORDER, "reminder");
+      await w.run();
+      w.jump(23 * H);
+      await w.run();
+      expect(ids(w, "nudge")).toEqual([]);
+      w.jump(2 * H);
+      await w.run();
+      expect(ids(w, "nudge")).toHaveLength(1);
+    });
     it("silence before payment closes nothing: reminders go on for "
       + "60 days", async () => {
       const w = await orderWorld(false);
@@ -66,7 +84,12 @@ describe("4rg: thirty days of silence after payment closes the order",
         expect(closing?.en).toContain("new order");
         // 4me: Arabic only once its group has a gate record; until then
         // the client reads the English in its place
+        // 30 days counted from our question, never from the payment
+        expect(closing?.en).toMatch(new RegExp("We asked you to .+ on "
+          + "\\d{1,2} [A-Z][a-z]+ \\d{4} and have not heard back for 30 "
+          + "days, so we have closed this order"));
         expect(marketingClientArabicShown("order-notes")
+          && !marketingClientLineHeld("order-notes.closed")
           ? /[\u0600-\u06FF]/.test(closing?.ar ?? "")
           : closing?.ar === closing?.en).toBe(true);
         const nudges = ids(w, "nudge").length;
@@ -74,6 +97,16 @@ describe("4rg: thirty days of silence after payment closes the order",
         await w.run();
         expect(ids(w, "nudge")).toHaveLength(nudges);
         expect(ids(w, "closed")).toHaveLength(1);
+      });
+    it("says the day we asked, not the day the count starts from",
+      async () => {
+        const w = await orderWorld(true);
+        const was = w.deps.orders!;
+        w.deps.orders = { facts: async (c) => (await was.facts(c)).map(
+          (f) => ({ ...f, askedAt: "2026-11-20T09:00:00.000Z" })) };
+        for (let i = 0; i < 33; i++) { w.jump(DAY); await w.run(); }
+        const closing = w.channel.sent.find((m) => m.id.endsWith("closed"));
+        expect(closing?.en).toContain("on 20 November 2026 and");
       });
     it("a client who acts on day 29 is not closed", async () => {
       const w = await orderWorld(true);

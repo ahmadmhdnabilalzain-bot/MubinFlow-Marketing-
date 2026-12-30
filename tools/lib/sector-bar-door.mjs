@@ -14,6 +14,8 @@ import { barFirst } from './sector-bar-wins.mjs';
 import { GUIDE_ONLY, studiesProblem, withoutHousekeeping }
   from './sector-bar-studies.mjs';
 import { currentScope } from './judging-hold.mjs';
+import { unjudged } from './unjudged.mjs';
+import { tellHeld } from './people-takes.mjs';
 
 export class BarRefusal extends Error {
   constructor(m) { super(`sector bar refused: ${m}`); }
@@ -34,8 +36,13 @@ export const withSectorBar = (read, fn) => store.run(read, fn);
 
 /** The same, over an order file; a website call in it is refused when
  * the file cannot be read. */
-export const withOrderFile = (file, fn) => withSectorBar(
-  () => readOrderAt(file), fn);
+export const withOrderFile = (file, fn) => orderFiles.run(file,
+  () => withSectorBar(() => readOrderAt(file), fn));
+
+const orderFiles = new AsyncLocalStorage();
+/** The file of the order in hand, where the caller named one. */
+export const orderFileInHand = () => orderFiles.getStore()
+  ?? process.env.MF_ORDER_FILE;
 
 function readOrderAt(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
@@ -81,14 +88,17 @@ const studies = (c) => !GUIDE_ONLY.includes(c.role);
 const HOW = ['After your answer, even where you are told to answer with '
   + 'JSON or the text alone, add a block (taken off before the answer is '
   + 'read), one line for every point number, saying how this work meets '
-  + 'it (or where it does not apply to this task):', '<bar>',
+  + 'it (or where it does not apply to this task). One line for each '
+  + 'point, only the ids listed, no heading, nothing after the last point:',
+'<bar>',
 'any-1: how', '...', '</bar>'];
 const JUDGE_HOW = ['After your answer, even where you are told to answer '
   + 'with JSON alone, add a block (taken off before the answer is read), '
   + 'one line for every point number: yes or no, and what you saw. A '
   + 'maker saying it met a point is a claim; only your own look counts. '
   + 'On a no, name the aspect it is about, one of concept, pictures, '
-  + 'motion, design, build, words, sound, arabic:', '<bar>',
+  + 'motion, design, build, words, sound, arabic. One line for each point, '
+  + 'only the ids listed, no heading, nothing after the last point:', '<bar>',
 'any-1: yes - what you saw', 'any-2: no (motion) - what you saw', '...',
 '</bar>'];
 
@@ -118,15 +128,53 @@ const TAG = /\n?\s*<bar>([\s\S]*?)<\/bar>\s*/g;
 const textHolder = (a) => (typeof a?.text === 'string' ? a
   : typeof a?.answer?.text === 'string' ? a.answer : null);
 
-/** Takes the block off the answer: { id: how }. */
-export function takeBar(a) {
+/** A line that begins with a point's id, after marks alone. */
+const POINT = /^[^\p{L}\p{N}]*([a-z0-9-]+-\d+)\s*:\s*(.*)$/iu;
+/** The only headings a block may stand under. */
+const HEADINGS = ['points', 'bar', 'the bar'];
+const heading = (l) => HEADINGS.includes(l.trim().toLowerCase()
+  .replace(/\s*:$/, ''));
+
+/** A block's points, or null where it is not the door's: one line a
+ * point, each under an id that was asked for (of `ids`, where the caller
+ * knows them), under one of HEADINGS at most. Any other line, and it is
+ * not: nothing a seat said is taken off with the block. */
+function points(block, ids) {
+  const all = block.split('\n').filter((l) => l.trim());
+  const got = [];
+  for (const [n, line] of all.entries()) {
+    const [, id, words] = /^\s/.test(line) && got.length ? []
+      : POINT.exec(line) ?? [];
+    if (id && (!ids || ids.includes(id))) got.push([id, words.trim()]);
+    else if (n > 0 || !heading(line)) return null;
+  }
+  return got.length ? got : null;
+}
+
+/** Takes the door's block off the answer: { id: how }. Anything that is not
+ * the door's stays with the answer, for its reader to see. */
+export function takeBar(a, ids) {
   const at = textHolder(a);
   if (!at) return {};
-  const said = [...at.text.matchAll(TAG)].map((m) => m[1]).join('\n');
-  if (said) at.text = at.text.replace(TAG, '\n').trim();
-  return Object.fromEntries(said.split('\n').map((l) =>
-    /^\W*([a-z0-9-]+-\d+)\s*:\s*(.{8,})$/i.exec(l.trim()))
-    .filter(Boolean).map((m) => [m[1], m[2].trim()]));
+  const said = [];
+  at.text = at.text.replace(TAG, (all, block) => {
+    const got = points(block, ids);
+    if (!got) return all;
+    said.push(...got);
+    return '\n';
+  }).trim();
+  return Object.fromEntries(said.filter(([, words]) => words.length >= 8
+    && !unjudged(words)));
+}
+
+/** The point ids a run's own messages list; none listed, none; a run that
+ * carries no message of its own (undefined) is not asked to know them. */
+function askedIn(r) {
+  if (r.system === undefined) return undefined;
+  return [r.system, r.first].filter((t) => typeof t === 'string')
+    .flatMap((t) => t.split('### The points, by number\n').slice(1))
+    .flatMap((part) => [...part.split('\n\n')[0]
+      .matchAll(/^- ([a-z0-9-]+-\d+):/gm)].map((m) => m[1]));
 }
 
 /** An agent's session with the block taken off its messages and kept in
@@ -135,7 +183,7 @@ export function barless(session, said) {
   return { run: (r) => session.run({ ...r, emit: (e) => {
     if (e.kind !== 'message') return r.emit(e);
     const at = { text: e.text };
-    const got = takeBar(at);
+    const got = takeBar(at, askedIn(r));
     said.push(...Object.entries(got).map(([k, v]) => `${k}: ${v}`));
     return at.text === '' ? undefined : r.emit({ ...e, text: at.text });
   } }) };
@@ -165,8 +213,8 @@ function file(dir, step, row, said) {
 }
 
 function agentTake({ a, bar, c, dir, judging }) {
-  const said = answered(takeBar({ text: `<bar>\n${a.barSaid}\n</bar>` }),
-    judging);
+  const said = answered(takeBar({ text: `<bar>\n${a.barSaid}\n</bar>` },
+    bar.points.map((p) => p.id)), judging);
   file(dir, c.step, bar.row, said);
   const no = judging ? Object.keys(said).filter((id) => !said[id].yes) : [];
   if (judging) a.barAnswers = said;
@@ -200,6 +248,22 @@ export function barDoor(c) {
 
 const answered = (said, judging) => (judging ? judged(said) : said);
 
+/** The refusal of an answer still short after the re-ask. On an order it
+ * carries the one row that holds it: no clock, so nothing is bought again
+ * until a person answers it. */
+function unsaidRefusal(c, left) {
+  const why = `the answer does not say how it meets: ${left.join(', ')}`;
+  const e = new BarRefusal(why);
+  const file = orderFileInHand();
+  if (file && c.job) {
+    e.held = tellHeld(path.dirname(path.resolve(file)),
+      `${c.job}/bar-unsaid`, `The step ${c.step ?? 'in hand'} of job ${
+        c.job} is held: asked twice, ${why}. Nothing more is bought. Answer `
+      + 'this row to have the step run again.', c.job, 'quality-reviewer');
+  }
+  return e;
+}
+
 async function readAnswer({ a, again, dir, c, bar, judging }) {
   // an agent run is never run twice: it has already filed its work,
   // so what it left unsaid is recorded (its document is gated)
@@ -207,17 +271,17 @@ async function readAnswer({ a, again, dir, c, bar, judging }) {
     return agentTake({ a, bar, c, dir, judging });
   }
   let got = a;
-  let said = answered(takeBar(got), judging);
+  const ids = bar.points.map((p) => p.id);
+  let said = answered(takeBar(got, ids), judging);
   if (unsaid(bar, said).length > 0) {
     const b = await again();
     const costs = [got.costUsd, b.costUsd];
     got = { ...b, costUsd: costs.every(Number.isFinite)
       ? costs[0] + costs[1] : null };
-    said = answered(takeBar(got), judging);
+    said = answered(takeBar(got, ids), judging);
   }
   const left = unsaid(bar, said);
-  if (left.length > 0) throw new BarRefusal('the answer does not say '
-    + `how it meets: ${left.join(', ')}`);
+  if (left.length > 0) throw unsaidRefusal(c, left);
   file(dir, c.step, bar.row, said);
   const no = judging ? Object.keys(said).filter((id) => !said[id].yes) : [];
   if (judging) got.barAnswers = said;

@@ -18,9 +18,15 @@ import { blindSet } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';
 import { pageWords } from './page-review-words.mjs';
-import { pageTalk, pageTalkProblems, waitingReview }
+import { endMet, holdMet, waitingMet } from './page-met-wait.mjs';
+import { pagesSeen } from './page-pages-seen.mjs';
+import { nothingShows } from './page-review-code.mjs';
+import { buildMark, CannotSay, pageCannot, pageMet, pageOwed, pageRuleFirst,
+  pageRefusal, pageTalk, pageTalkProblems, seenAgain, pageUnended, ruledBuild,
+  waitingReview }
   from './page-review-talk.mjs';
 import { withUsage } from './usage.mjs';
+import { askJudge } from './silent-judge.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const LEAST = 3;
@@ -113,43 +119,112 @@ async function keep(ctx, verdict, seen) {
 /** What the order keeps of one review: its outcome and the reviewer's
  * own words. */
 function seenOf(order, verdict) {
+  // a hard fail says why; else the director's own note on the art
+  const hard = verdict.cd.math?.hardFails ?? [];
   const why = [...verdict.notes.slice(1), ...(verdict.cd.pass ? []
-    : [`creative director: ${verdict.cd.notes.art}`])];
+    : [`creative director: ${hard.join('; ') || verdict.cd.notes.art}`])];
   const returns = why.length ? why : ['below the references'];
   return { record: buildRecordOf(order).stamp, outcome: verdict.outcome,
     at: uae(Date.now()), returns, words: verdict.outcome === 'pass'
       ? verdict.cd.notes.art : returns.join(' | ') };
 }
 
-/** A new review of the build, kept; else why it waits. */
+const seatOf = (ctx) => {
+  const ask = metered(ctx);
+  return (role, q) => ask(q, role);
+};
+
+const tooFew = (n) => ({ ok: false, code: 'not-connected', message: 'page '
+  + `review: the pictures of ${n} reference(s) are on file, `
+  + `at least ${LEAST} are needed (MF_BAR_FRAMES; tools/bar-sheets.mjs)` });
+
+/** A new review of the build, kept; else why it waits. A build judged
+ * already, its repair question unanswered, is not judged again. */
 async function review(ctx, order) {
-  const got = pageReferences(barFor(order), ctx.deps);
-  if (got.got.length < LEAST) {
-    return { wait: { ok: false, code: 'not-connected', message: 'page '
-      + `review: the pictures of ${got.got.length} reference(s) are on file, `
-      + `at least ${LEAST} are needed (MF_BAR_FRAMES; tools/bar-sheets.mjs)`
-    } };
+  const { stamp } = buildRecordOf(order);
+  const had = waitingMet(order, stamp);
+  if (had?.held) return { wait: had.held };
+  let verdict = had?.verdict;
+  if (!verdict) {
+    const got = pageReferences(barFor(order), ctx.deps);
+    if (got.got.length < LEAST) return { wait: tooFew(got.got.length) };
+    // a silent reviewer is no try: the clock asks again (silent-judge)
+    const asked = await askJudge({ file: ctx.file, job: ctx.jobNumber,
+      matter: `page-review:silent:${stamp}`, seat: 'creative-director',
+      what: 'page review' }, () => judge(ctx, got, metered(ctx)));
+    if (asked.silent) {
+      return { wait: { ok: false, code: 'not-connected',
+        message: `page review: held: ${asked.silent}` } };
+    }
+    verdict = asked.got;
   }
-  const verdict = await judge(ctx, got, metered(ctx));
-  const seen = seenOf(order, verdict);
+  // a ruling owed is met only when the reviewer says so of this build;
+  // with none owed, the reviewer is shown every page
+  const passed = verdict.outcome === 'pass';
+  const ruled = passed ? await pageMet(ctx, seatOf(ctx)) : null;
+  const look = ruled ?? (passed ? await pagesSeen(ctx, seatOf(ctx)) : null);
+  if (look?.silent) {
+    const matter = look.talk ?? `page-review:${ctx.jobNumber}:pages`;
+    return { wait: holdMet(ctx, matter, stamp, verdict, had) };
+  }
+  endMet(ctx);
+  if (look && !look.met) {
+    verdict = { ...verdict, outcome: 'fail', notes: [...verdict.notes,
+      `${ruled ? 'ruling not met' : 'a page fails'}: ${
+        look.words || 'the reviewer did not say'}`] };
+  }
+  const seen = { ...seenOf(order, verdict),
+    ...(ruled?.met ? { met: true, words: ruled.words } : {}) };
   await keep(ctx, verdict, seen);
   return { seen };
 }
 
 /** { ok: true } when the page passed or none is due; { ok: false,
  * returns } with the reasons for the builder; else why it waits. */
-export async function pageReviewStep(ctx) {
-  const order = readOrder(ctx.file);
-  if (!pageReviewDue(order)) return { ok: true };
-  let seen = waitingReview(order, buildRecordOf(order).stamp);
+export async function pageReviewStep(given) {
+  const ctx = { ...given, looks: new Map() };
+  try {
+    const refused = await pageRefusal(ctx);
+    if (refused) {
+      return { ok: false, code: 'not-connected',
+        message: `page review: held: ${refused}` };
+    }
+    const order = readOrder(ctx.file);
+    if (!pageReviewDue(order)) return { ok: true };
+    return await reviewed(ctx, order);
+  } catch (e) {
+    if (e instanceof CannotSay) return pageCannot(ctx, e.message);
+    throw e;
+  }
+}
+
+async function reviewed(ctx, order) {
+  // no seat is paid to judge a build nobody can read
+  const mark = buildRecordOf(order) && await buildMark(ctx, order);
+  if (mark) seenAgain(ctx);
+  const seat = seatOf(ctx);
+  await pageRuleFirst(ctx, seat);
+  const { stamp } = buildRecordOf(order);
+  let seen = waitingReview(order, stamp) ?? (ruledBuild(readOrder(ctx.file),
+    mark) && list(order.pageReviews).findLast((r) => r.record === stamp));
   if (!seen) {
+    const same = await nothingShows(ctx, order);
+    if (same) return same;
     const made = await review(ctx, order);
     if (made.wait) return made.wait;
     seen = made.seen;
   }
-  const ask = metered(ctx);
-  const ruling = await pageTalk(ctx, seen, (role, q) => ask(q, role));
-  if (seen.outcome === 'pass') return { ok: true };
-  return { ok: false, returns: [...(ruling ? [`ruling: ${ruling}`] : []),
-    ...list(seen.returns)] };
+  const ruling = await pageTalk(ctx, seen, seat);
+  const held = await pageUnended(ctx, seat);
+  if (held) {
+    return { ok: false, code: 'not-connected',
+      message: `page review: held: ${held}` };
+  }
+  // never ok over a ruling to refuse that is not yet met
+  if (seen.outcome === 'pass' && !pageOwed(readOrder(ctx.file))) {
+    return { ok: true };
+  }
+  return { ok: false, ...(ruling && { ruled: true }),
+    returns: [...(ruling ? [`ruling: ${ruling}`] : []),
+      ...list(seen.returns)] };
 }

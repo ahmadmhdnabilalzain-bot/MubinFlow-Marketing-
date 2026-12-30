@@ -1,6 +1,8 @@
 // The client's logo screen (LEDGER 4rf, 4rn): only an order of the
 // signed-in client's own, which is a logo order, is ever read or acted
 // on. Refusals are the client's words, held by their code.
+import { orderHeld } from "./made-work";
+import { jobTalkShut, orderWaits } from "./talk-shut";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import type { LogoAct } from "@payroll/marketing-worker-service";
@@ -22,20 +24,27 @@ async function own(seat: Seat, client: string, order: string,
 }
 
 export async function logoScreen(seat: Seat, client: string,
-  order: string): Promise<Result<Node.LogoScreen>> {
+  order: string):
+  Promise<Result<Node.LogoScreen & { finishing?: true }>> {
   const s = await own(seat, client, order,
     ["client-owner", "client-member"]);
   if (!s.ok) return s;
   const v = await (await node()).screenOf(client, order);
-  return v ? yes(v) : no("not-found", "there is no such logo order");
+  if (!v) return no("not-found", "there is no such logo order");
+  const talk = await jobTalkShut(s.value.ports.store, client, order);
+  return yes(talk || await orderHeld(s.value.ports.store, client, order)
+    ? { ...v, ...(talk ? { finishing: true as const } : {}),
+      ideas: [], files: [], zip: false, picked: null,
+      canPick: false, canMore: false, canFeedback: false,
+      canChange: false, canAccept: false } : v);
 }
 
 export async function ideaPicture(seat: Seat, client: string,
   order: string, id: string) {
   const s = await own(seat, client, order,
     ["client-owner", "client-member"]);
-  return s.ok ? (await node()).pictureOfIdea(client, order, id)
-    : undefined;
+  return s.ok && !await orderWaits(s.value.ports.store, client, order)
+    ? (await node()).pictureOfIdea(client, order, id) : undefined;
 }
 
 /** The client's logo order that waits for a fact of theirs, if any. */
@@ -70,6 +79,11 @@ export async function logoDo(seat: Seat, client: string, order: string,
   a: LogoAct): Promise<string> {
   const s = await own(seat, client, order, ["client-owner"]);
   if (!s.ok) return "owner-only";
+  // a new choice waits while a talk about the work is open
+  if ((a.kind === "pick" || a.kind === "accept")
+    && await jobTalkShut(s.value.ports.store, client, order)) {
+    return "finishing";
+  }
   const text = "text" in a ? a.text ?? "" : "";
   if ("text" in a && !text.trim()) return "say-what";
   if (tooLong(text, "chat")) return "too-long";

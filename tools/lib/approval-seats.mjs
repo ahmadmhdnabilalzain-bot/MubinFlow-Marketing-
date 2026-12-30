@@ -3,10 +3,12 @@
 // refused when another model answered. The answer is plain JSON.
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
+import { markOf } from './make-util.mjs';
 import { orderAsk } from './order-context.mjs';
 import { assertSees, isVisual } from './seat-eyes.mjs';
 import { modelOfSeat } from './talk-say.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
+import { AGAIN, aloneOf } from './strict-answer.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:strategy'];
@@ -65,22 +67,31 @@ function whom(i) {
 
 /** The task text of one call. */
 export function taskOf(i, doc) {
+  // the two seats of a "stands" are asked in their own words (lift-ask)
+  if (i.kind === 'lift') return i.task;
   const seen = (i.positions ?? []).map((p) => `${p.seat} ${p.kind}: `
     + `${(p.reasons ?? []).join('; ')}`).join('\n');
   const [head, form] = TALK[i.kind]?.(i)
     ?? [`You are ${i.seat}. Review ${i.artifact} and decide.`, REVIEW];
   const ways = i.closing === true ? ' This is your closing reading of '
     + 'it: approve, or return it with what is still open.' : '';
-  const again = i.unclear === true ? ' Your last answer gave no reason. '
+  const bare = i.unclear === true ? ' Your last answer gave no reason. '
     + 'Give it in "reasons": what is wrong, or why it passes.' : '';
+  const again = i.unreadable === true ? ` ${AGAIN}` : bare;
   return `${head}${ways}${again}\n\nDocument:\n${doc}\n\nEarlier positions:\n`
     + `${seen || 'none'}${whom(i)}\n\n${form}`;
 }
 
+/** The seat's one object, said alone: an approval quoted is none, and
+ * no refusal either: it is unusable, and asked again. */
 export function parseAnswer(text) {
-  const m = /\{[\s\S]*\}/.exec(text);
-  if (!m) throw new Error('approval seat: no JSON in the answer');
-  return JSON.parse(m[0]);
+  const got = aloneOf(text);
+  if (got) return got;
+  // no words at all is silence, thrown on as it is; words that cannot be
+  // read are unusable and counted
+  throw Object.assign(new Error('approval seat: no JSON object in the '
+    + 'answer'), String(text ?? '').trim() ? { unusable: true }
+    : { noAnswer: true });
 }
 
 // a consult's moves are its own talk; the rest return to the maker
@@ -102,14 +113,18 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
       || i.kind === 'consult');
     const files = eyes ? await look?.(i.artifact, i) : [];
     if (eyes) assertSees(files, `${i.seat} on ${i.artifact}`);
-    const r = await ask({ channel: channelOf(i), actions: ACTIONS,
+    // the print of these very bytes is what an approval is filed for
+    const doc = docOf(i.artifact);
+    const call = () => ask({ channel: channelOf(i), actions: ACTIONS,
       model, system: `You are the ${i.seat} of a `
-      + 'UAE marketing agency.', task: taskOf(i, docOf(i.artifact)),
+      + 'UAE marketing agency.', task: taskOf(i, doc),
     ...(files.length ? { files } : {}) });
+    const r = await call();
     if (!r.model.startsWith(model.replace(/\[.*$/, ''))) {
       throw new Error(`the ${i.seat} seat is ${model}; answered by `
         + r.model);
     }
-    return { ...parseAnswer(r.text), costUsd: r.costUsd };
+    return { ...parseAnswer(r.text), costUsd: r.costUsd,
+      handed: markOf(doc) };
   };
 }

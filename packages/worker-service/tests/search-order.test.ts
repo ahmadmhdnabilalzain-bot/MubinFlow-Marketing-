@@ -32,6 +32,7 @@ SearchPorts => ({
     verdict: verdicts[0] ?? "approved", at: "",
     notes: verdicts.shift() === "returned" ? ["Mend the title."] : [] }),
   store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip",
   report: async () => "report made",
 });
 /** Runs to the client's preview, approves it, and runs on. */
@@ -76,6 +77,10 @@ describe("the search order", () => {
   it("runs the monthly report only when it was sold", async () => {
     const o = paidOrder(true);
     await approved(o);
+    // made when its month has passed, not on the day of the hand-over
+    expect(o.done).not.toContain("monthly-report");
+    o.handedAt = "2026-01-01T00:00:00.000Z";
+    await tick(o, ports(), "2026-03-01T00:00:00.000Z", rules);
     expect(o.done).toContain("monthly-report");
     expect(o.log).toContain("report made");
   });

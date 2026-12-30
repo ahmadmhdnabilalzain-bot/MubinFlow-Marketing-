@@ -43,11 +43,13 @@ export async function orderWorld(paid: boolean) {
       const v = records.get(`${c}|${k}`);
       return v === undefined ? undefined : JSON.parse(v) as T; },
     put: async (c, k, v) => { records.set(`${c}|${k}`,
-      JSON.stringify(v)); } },
+      JSON.stringify(v)); },
+    list: async <T>(c: string) => [...records]
+      .filter(([k]) => k.startsWith(`${c}|`)).map(([k, v]) =>
+        ({ key: k.slice(c.length + 1), value: JSON.parse(v) as T })) },
     emailOf: async () => "owner@demobakery.example",
     clients: async () => [C], liveInput: async () => null,
     http: async () => { throw new Error("no site"); },
-    resolver: { a: async () => [], cname: async () => [] },
     orders: storeOrderWatch(store, async () => said.v) };
   const run = () => runScheduler(deps);
   const jump = (ms: number) => { skew += ms; };

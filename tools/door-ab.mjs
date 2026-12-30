@@ -4,7 +4,8 @@
 // briefs of the pool's subjects, same Sonnet maker, blind Opus judge.
 //   node tools/door-ab.mjs gated            (write lab/door-ab/gated.json)
 //   node tools/door-ab.mjs prep             (the ten orders, from the briefs)
-//   node tools/door-ab.mjs run [--dry-run] [--only id] [--budget usd]
+//   node tools/door-ab.mjs run --pay|--dry-run [--only id] [--budget usd]
+// `run` is by hand, never by the program: it refuses to pay without --pay.
 //   node tools/door-ab.mjs report           (docs/verification/w-door-ab.txt)
 // The briefs, the answers and the judge's notes stay in lab/private/
 // door-ab/ (git-ignored); anything pushed calls the businesses site A to D.
@@ -26,6 +27,7 @@ import { useSpawn } from "./lib/claude-spawn.mjs";
 import { fakeSeat } from "./lib/door-ab-fake.mjs";
 import { openHoldFile } from "./lib/pool-exam-run.mjs";
 import { pathToFileURL } from 'node:url';
+import { writeAtomic } from './lib/atomic-write.mjs';
 
 export const PRIVATE = path.join(REPO, "lab", "private", "door-ab");
 const JUDGE_SYSTEM = "You are a world-class creative director judging two "
@@ -66,11 +68,11 @@ export function prepOrders(briefs, jobs) {
   for (const b of briefs) {
     const d = path.join(jobs, b.order, "docs");
     fs.mkdirSync(d, { recursive: true });
-    fs.writeFileSync(path.join(d, "client-brief.json"), JSON.stringify({
+    writeAtomic(path.join(d, "client-brief.json"), JSON.stringify({
       envelope: { status: "signed-off", signOff: "lab", clientApproval:
         "lab", version: 1, date: "2026-12-20" }, business: b.business,
       audience: b.audience, goal: b.goal, service: b.service }));
-    fs.writeFileSync(path.join(jobs, b.order, "order.json"), "{}");
+    writeAtomic(path.join(jobs, b.order, "order.json"), "{}");
   }
 }
 
@@ -155,6 +157,7 @@ export function parse(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const x = argv[i];
     if (x === "--dry-run") a.dry = true;
+    else if (x === "--pay") a.pay = true;
     else if (x === "--split") a.split = true;
     else if (/^--(only|budget|out)$/.test(x)) a[x.slice(2)] = argv[(i += 1)];
     else if (x.startsWith("--")) throw new Error(`unknown ${x}`);
@@ -190,6 +193,9 @@ async function main(argv) {
   }
   if (cmd !== "run") throw new Error("usage: door-ab.mjs "
     + "gated|prep|run|report");
+  if (!a.dry && !a.pay) {
+    throw new Error("the paid run is run by hand: add --pay");
+  }
   servicesOf(["website"]);
   if (a.split) process.env.MF_DOOR_SPLIT = "1"; // arm B: the cards
   if (a.dry) {

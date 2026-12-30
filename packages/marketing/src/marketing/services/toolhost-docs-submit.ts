@@ -1,7 +1,8 @@
 // `artifact_submit`: a new version by its producer, as a draft or into
 // review, through the status machine and the checks that guard it.
+import { marketingUnchanged } from "./changes-unchanged";
 import {
-  MARKETING_OLD_COPY, marketingIsOldCopy,
+  MARKETING_OLD_COPY, marketingIsOldCopy, MarketingJobNumber,
   MarketingArtifactSubmitInput, type MarketingArtifactCheckInput,
   type MarketingEnvelope,
 } from "@payroll/contract";
@@ -26,6 +27,7 @@ import { marketingActFiled } from "./talks-acted";
 import { marketingAnswerTalks } from "./talks-b";
 import {
   marketingAuditMove, marketingMoveFacts, marketingMajorOf,
+  marketingFindDoc, marketingRunAt,
 } from "./toolhost-moves";
 import { refusal } from "./toolhost-refusal";
 import {
@@ -83,6 +85,19 @@ function identityOf(env: MarketingToolEnv) {
     ? { key: step.key } : {}) };
 }
 
+/** The order a filed version carries: that of the version before it, so
+ * a document keeps one name; else its task's, never a word of the
+ * agent's. An internal run's number names no job folder. */
+async function orderOf(env: MarketingToolEnv, tx: MarketingStoreOps,
+  e: MarketingEnvelope) {
+  const before = e.version > 1 ? await marketingFindDoc(tx, env.run.client,
+    { artifact: e.artifact, version: e.version - 1 },
+    marketingRunAt(env.run)) : null;
+  const n = MarketingJobNumber.safeParse(before ? before.record.jobNumber
+    : env.run.task.jobNumber);
+  return n.success ? { jobNumber: n.data } : {};
+}
+
 /** What a step's own gates say of a body (the host's code, given to
  * the tool host as `opts.stepGates`); [] when none are given. */
 async function stepFaults(env: MarketingToolEnv, artifact: string,
@@ -131,7 +146,8 @@ export async function marketingSubmitFaults(env: MarketingToolEnv,
       message: view.message }] };
   }
   const major = marketingMajorOf(view.view, i.document.envelope.artifact);
-  const doc = { client: env.run.client, body: i.document.body,
+  const doc = { client: env.run.client,
+    ...await orderOf(env, tx, i.document.envelope), body: i.document.body,
     ...identityOf(env), ...(major === undefined ? {} : { major }),
     envelope: { ...i.document.envelope, status: "draft" as const } };
   const next = await marketingRevision(env, tx, i);
@@ -149,6 +165,33 @@ export async function marketingSubmitFaults(env: MarketingToolEnv,
     envelope } };
 }
 
+/** `artifact_submit` with `unchanged`: the version before stands. */
+async function unchanged(env: MarketingToolEnv, i: Submit,
+  reason: string): Promise<MarketingToolAnswer> {
+  const { ports, run } = env;
+  const e = i.document.envelope;
+  const at = await ports.clock.now();
+  if (!at.ok) return refusal("store-failed", "no clock");
+  const key = (identityOf(env) as { key?: string }).key;
+  const r = await marketingFiling(env, async (tx: MarketingStoreOps) => {
+    // only the maker of this document, held to every check of a hand-in
+    const { faults, plan } = await marketingSubmitFaults(env, tx, i);
+    if (!plan) return marketingFaultsRefusal(faults);
+    const u = await marketingUnchanged(tx, { client: run.client,
+      artifact: e.artifact, version: e.version - 1, key, reason,
+      at: at.instant });
+    if (!u.ok) return u;
+    if (!await marketingActFiled(tx, run.client, u.envelope,
+      run.task.jobNumber,
+      { now: at.instant, period: run.task.period! })) {
+      return marketingRefuse("store-failed", "the talk was not updated");
+    }
+    return marketingOk({ artifact: e.artifact, version: e.version - 1,
+      status: u.envelope.status, unchanged: true });
+  });
+  return r.ok ? marketingOk({ output: r }) : refusal(r.code, r.message);
+}
+
 /** `artifact_submit`: a new version by its producer, as a draft or into
  * review, through the status machine. A refusal lists every fault of
  * the tool host's checks at once. */
@@ -156,6 +199,7 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
   i: Submit): Promise<MarketingToolAnswer> {
   const { ports, run } = env;
   await marketingCiteSweep(env);
+  if (i.unchanged) return unchanged(env, i, i.unchanged);
   const r = await marketingFiling(env,
     async (tx: MarketingStoreOps) => {
       const { faults, plan } = await marketingSubmitFaults(env, tx, i);

@@ -4,6 +4,7 @@
 // trusted body's own pages are read and made into a short provisional
 // guide. The gap is kept (no client text) for the audit step, and the
 // judge of the work reads the same guide.
+import { printOf } from "./ask-print.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -104,15 +105,28 @@ async function research(gap, o) {
   return got.guide ? got : { note: `web guide refused: ${got.refused}` };
 }
 
+/** True or false where the reply is that one word, else undefined: a seat
+ * that quotes the question has answered nothing. */
+export const yesNo = (said) => ({ YES: true, NO: false })[String(said)
+  .trim().replace(/[."']/g, '').toUpperCase()];
+
 async function answers(near, task, gap, o) {
   if (!near.length) return false;
-  const said = await o.ask({ channel: 'guide-research',
+  const q = { channel: 'guide-research',
     model: CHEAP, system: "Answer YES or NO.",
-    task: `## The task\n${task.slice(0, 2000)}\n\n## The guides\n${near.map(
-      (g) => g.body.slice(0, 6000)).join("\n\n")}\n\nTHE TASK NOW: do these `
+    task: `## The task\n${task}\n\n## The guides\n${near.map(
+      (g) => g.body).join("\n\n")}\n\nTHE TASK NOW: do these `
     + `guides say how to do this work: ${gap.is}? Reply with one word only, `
-    + "YES or NO." });
-  return /\bYES\b/.test(said);
+    + "YES or NO." };
+  const file = path.join(o.dir, "judged",
+    `${printOf(q)}.json`);
+  const had = textAt(file);
+  if (had) return JSON.parse(had).yes;
+  const said = await o.ask(q);
+  const yes = yesNo(said);
+  // an answer that is neither word is unread: asked again another time
+  if (yes !== undefined) save(file, { yes });
+  return yes === true;
 }
 
 /** Appends a gap once; only words of our own go into it. */

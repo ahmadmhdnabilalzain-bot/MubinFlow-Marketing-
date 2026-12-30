@@ -3,6 +3,7 @@
 // signed-in person's session, so every rule the services hold holds
 // here; the answer comes back as a note in the address, in the
 // service's own words.
+import { heard } from "../../server/heard";
 import { MARKETING_SILENCE_DEFAULT_HOURS }
   from "@payroll/engine/marketing";
 import { periodOf } from "../../lib/period";
@@ -22,7 +23,9 @@ import { kit } from "../../server/host";
 import { requireClientPerson } from "../../server/seat";
 import { services } from "../../server/services";
 
-type Said = { ok: boolean; code?: string; message?: string };
+type Said = { ok: boolean; code?: string; message?: string;
+  /** Their yes is kept while our own last check is finished. */
+  received?: boolean };
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const list = (f: FormData, k: string) => f.getAll(k).map(String);
 
@@ -34,7 +37,7 @@ function back(to: string, said: Said): never {
   const u = new URL(to, "http://x");
   u.searchParams.delete("r"); u.searchParams.delete("e");
   u.searchParams.delete("m");
-  if (said.ok) u.searchParams.set("r", "ok");
+  if (said.ok) u.searchParams.set("r", said.received ? "checking" : "ok");
   else {
     u.searchParams.set("e", said.code ?? "other");
     // the service's own reason stays out of the address: the client
@@ -204,6 +207,7 @@ export async function sayNo(f: FormData) {
     : { type: "document", artifact: text(f, "artifact"),
       version: Number(text(f, "version")),
       ...(text(f, "period") ? { period: text(f, "period") } : {}) };
+  await heard((await seatOf()).seat.client, "say-no", words);
   back(to, await s.changes.ask({ ...base, id: randomUUID(), about,
     wordsData: words }));
 }
@@ -226,6 +230,7 @@ export async function askRevision(f: FormData) {
   if (!words) back(to, { ok: false, code: "bad-input",
     message: "say what to change" });
   if (tooLong(words, "change")) back(to, TOO_LONG);
+  await heard(seat.client, "revision", words);
   const k = await kit();
   const r = await marketingRequestRevision({ store: k.ports.store,
     changes: (await services()).changes }, { client: seat.client,

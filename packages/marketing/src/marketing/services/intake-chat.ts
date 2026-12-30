@@ -8,8 +8,12 @@ const UPLOADS_HELD = 40;
 // own site for an upgrade, a second agent's recorded yes on the brief
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
+import { marketingHolding } from "./chat-once";
 import { marketingLogoHoldsOf } from "./intake-logo";
 import { marketingCardRefusal } from "./card-words";
+import { marketingChatHeard } from "./chat-silence";
+import { marketingKeepFile, marketingUnreadNote }
+  from "./intake-chat-file";
 import {
   MarketingIntakeChatState, marketingChatRef, marketingChatSplit,
   type MarketingIntakeService, type MarketingIntakeUpload,
@@ -19,7 +23,7 @@ import {
   marketingPrefillFromProfile, marketingProfileLinks,
 } from "./intake-chat-profile";
 import { marketingOk, marketingRefuse } from "../ports";
-import { marketingChatCore } from "./intake-chat-core";
+import { marketingChatCore, marketingChatUnheld } from "./intake-chat-core";
 import {
   marketingChatClean, marketingChatProblems, marketingChatReviewed,
   marketingChatScenario,
@@ -30,9 +34,11 @@ import {
 } from "./chat-words";
 import { marketingPrefillAtStart } from "./intake-chat-prefill";
 import {
-  MARKETING_CONFIRM_HINT, MARKETING_NOT_YET, marketingDeliverablesHash,
+  MARKETING_CONFIRM_HINT, MARKETING_LIST_CHANGED, MARKETING_NOT_YET,
+  marketingDeliverablesHash,
   marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
+import { marketingMarkUploads } from "./consent-mark";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
 import { MARKETING_NOT_RELEASED } from "./intake-release";
@@ -57,6 +63,8 @@ export {
 export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   const { load, save, keep, advance, socialOf, surveyed, open } =
     marketingChatCore(d);
+  /** A reopening takes the client's yes away: its page closes before
+   * the agent is asked. Any other loss is seen when the record is saved. */
   const notTaken = async () => {
     const why = await d.beforeChange?.();
     return why ? marketingRefuse("payment-page-open", why) : null;
@@ -99,13 +107,11 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const at = await stamp(d.ports);
       if (!held.ok) return held;
       const safe = marketingScrubbed(words);
-      const said = at
-        ? marketingWordTurns("client" as const, safe.words, at) : [];
+      const said = at ? marketingHolding(marketingWordTurns(
+        "client" as const, safe.words, at), d.saying?.()) : [];
       if (said.length === 0) {
         return marketingRefuse("empty", "say something");
       }
-      const refused = await notTaken();
-      if (refused) return refused;
       await marketingProfileLinks(d.profile, held.record, safe.words);
       return advance({ ...held.record,
         turns: [...held.record.turns, ...said] }, held.record, safe.seen);
@@ -128,40 +134,51 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("too-many", `a chat keeps ${UPLOADS_HELD} `
           + "files; nothing was taken");
       }
-      const refused = await notTaken();
-      if (refused) return refused;
       const ups: MarketingIntakeUpload[] = [];
       d.step?.("reading-files");
+      let fault: unknown;
       for (const f of files) {
-        const up = await keepFile(d, client, f, at, held.record,
-          field);
+        const up = await marketingKeepFile(d, f, at, held.record, field);
         if (!up.ok) return up;
         ups.push(up.upload);
+        fault ??= up.fault;
       }
       const notes = ups.map((u) => `[the client uploaded ${u.name}: ${
-        u.read ? u.summary : unreadNote(u.name)}]`);
+        u.read ? u.summary : marketingUnreadNote(u)}]`);
       const safe = marketingScrubbed(words);
       const texts = [...marketingWordParts(safe.words),
         ...marketingPackNotes(notes)];
       const st = held.record;
       await marketingProfileLinks(d.profile, st, safe.words);
       return advance({ ...st, uploads: [...st.uploads, ...ups],
-        turns: [...st.turns, ...texts.map((text) =>
-          ({ from: "client" as const, text, at }))] }, st, safe.seen);
+        turns: [...st.turns, ...marketingHolding(texts.map((text) =>
+          ({ from: "client" as const, text, at })), d.saying?.())] }, st,
+      safe.seen, fault);
     },
-    /** The agent tries again after it was refused. */
+    /** The agent tries again after it was refused or gave no answer,
+     * while the chat is open; a chat that is over closes its row. */
     async resume(client: string) {
-      const held = await load(client);
-      if (!held.ok) return marketingRefuse("no-chat", "no chat is open");
-      return advance(held.record, held.record);
+      const held = await open(client);
+      if (held.ok) return advance(held.record, held.record);
+      const was = await load(client);
+      const at = await stamp(d.ports);
+      if (was.ok && at) {
+        await marketingChatHeard(d.ports.store, was.record.client,
+          `intake/${was.record.service}`, was.record.silences, at);
+      }
+      return held;
     },
     state: (client: string) => load(client),
     /** The client confirms the list: one click on Approve (`click`),
      * or a yes in the set's confirming word or a short synonym ("yes",
      * "ok", "approve", "نعم", "موافق"). The reviewer's yes must stand
      * for this brief and the word is taken on the deliverable list as
-     * it now is. The turn keeps the exact words and the time. */
-    async confirm(client: string, typed: string, click = false) {
+     * it now is. `shown` is the print of the list the client's page
+     * showed: an answer to an older list confirms nothing, and a caller
+     * that shows no list says so. The turn
+     * keeps the exact words and the time. */
+    async confirm(client: string, typed: string, click = false,
+      shown?: MarketingShownList) {
       const held = await load(client);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
@@ -180,6 +197,10 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (st.status !== "open" || st.deliverables === undefined) {
         return marketingRefuse("not-ready", MARKETING_NOT_YET);
       }
+      if (shown !== MARKETING_NO_LIST_SHOWN
+        && shown !== st.deliverables.sha256) {
+        return marketingRefuse("list-changed", MARKETING_LIST_CHANGED);
+      }
       if (!click && !marketingIsConfirmWord(set, typed)) {
         return marketingRefuse("not-a-yes", MARKETING_CONFIRM_HINT);
       }
@@ -189,8 +210,6 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("not-ready", [MARKETING_NOT_YET,
           ...marketingLogoHoldsOf(st), ...owed].join(" "));
       }
-      const refused = await notTaken();
-      if (refused) return refused;
       const list = st.deliverables;
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         deliverables: { ...list, confirmedAt: at,
@@ -198,7 +217,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         turns: [...st.turns, { from: "client", text: said, at }] }, st);
     },
     /** One click on Approve: the same as typing yes. */
-    approve(client: string) { return this.confirm(client, "", true); },
+    approve(client: string, shown?: MarketingShownList) {
+      return this.confirm(client, "", true, shown);
+    },
     /** The client changes the list after confirming: the chat opens
      * again, the confirmation and the review are cleared, a signed
      * intake file is marked superseded (kept) and the reopening is
@@ -209,7 +230,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (card) return card;
       const held = await load(client);
       const at = await stamp(d.ports);
-      if (!held.ok) return marketingRefuse("no-chat", "no chat is open");
+      if (!held.ok) return marketingChatUnheld(held);
       const st = held.record;
       if (st.status === "open" || st.confirmedAt === undefined) {
         return marketingRefuse("not-confirmed", "the intake was never "
@@ -241,75 +262,29 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
       const s = marketingSignIntake(held.record, at);
       if (!s.ok) return marketingRefuse("not-ready", s.problems.join("; "));
+      const signed = { ...s.signed,
+        uploads: await marketingMarkUploads(d, s.signed, at,
+          held.record.reopenings?.some((r) => r.supersededRef)
+            ? held.record.uploads : []) };
       const f = await d.ports.files.put(client, { purpose: "evidence",
         extension: "json", bytes: new TextEncoder().encode(
-          JSON.stringify(s.signed, null, 2)) });
+          JSON.stringify(signed, null, 2)) });
       if (!f.ok) return marketingRefuse("store-failed", f.message);
       const w = await save({ ...held.record, status: "handed-over",
         signedRef: f.ref }, held.record);
-      return w.ok ? marketingOk({ signed: s.signed as MarketingSignedIntake,
+      return w.ok ? marketingOk({ signed: signed as MarketingSignedIntake,
         ref: f.ref }) : marketingRefuse("store-failed", w.message);
     },
   };
 }
 
-/** A film is far larger than a logo (4wj): it is kept as one. */
-const FILM = /^(mp4|mov|m4v|webm)$/;
+/** What the caller's page showed: the list's print, or that it shows
+ * none. Left out, the list is asked again. */
+export const MARKETING_NO_LIST_SHOWN = { noList: true } as const;
+export type MarketingShownList = string | typeof MARKETING_NO_LIST_SHOWN;
 
-const unreadNote = (name: string) =>
-  FILM.test(name.split(".").pop()!.toLowerCase())
-    ? "a film; you see none of its frames: ask for screenshots"
-    : "it could not be read";
-
-async function keepFile(d: MarketingIntakeChatDeps, client: string,
-  f: { name: string; bytes: Uint8Array }, at: string,
-  st: MarketingIntakeChatState, field?: MarketingIntakeUpload["field"]) {
-  const name = marketingChatClean(f.name) || "file";
-  const ext = (/\.([a-z0-9]{1,8})$/i.exec(name)?.[1] ?? "").toLowerCase();
-  const r = d.reader ? await d.reader({ bytes: f.bytes, extension: ext,
-    purpose: "other" }).catch(() => null) : null;
-  if (r?.ok && marketingScrubbed(r.text).seen) {
-    return marketingRefuse("upload-refused", `${name} holds a password or `
-      + "secret, so it was not kept. Take it out and send it again.");
-  }
-  const put = await d.ports.files.put(client, {
-    purpose: FILM.test(ext) ? "media" : "other", bytes: f.bytes,
-    ...(ext ? { extension: ext } : {}) });
-  if (!put.ok) return marketingRefuse("upload-refused", put.message);
-  const look = d.looker && PICTURE.test(ext)
-    ? await d.looker({ bytes: f.bytes, extension: ext, name,
-      needs: st.needs ?? [] }).catch(() => null) : null;
-  // the whole document becomes a fact sheet in the profile (4zq); a
-  // rival's logo is not a fact about the client
-  if (!field) {
-    await d.profile?.file?.(client, { name, bytes: f.bytes, ref: put.ref,
-      text: r?.ok ? r.text : "", order: st.order, service: st.service,
-      product: st.product });
-  }
-  const saw = look ? `${look.shows}${look.own ? "" : "; NOT the client's"}${
-    look.sharp ? "" : "; NOT sharp or large enough"}${look.privateData
-    ? "; SHOWS PRIVATE DATA" : ""}` : "";
-  const upload: MarketingIntakeUpload = { name, ref: put.ref,
-    read: r?.ok === true || look !== null, at,
-    summary: r?.ok ? summaryOf(r.text) : summaryOf(saw),
-    ...(field ? { field } : {}), ...(look ? { look } : {}) };
-  return marketingOk({ upload });
-}
-
-const PICTURE = /^(png|jpe?g|webp)$/;
-
-/** The contract's ceilings of a reason and of an upload's summary. */
+/** The contract's ceiling of a reason. */
 const REASON_HELD = 500;
-const SUMMARY_HELD = 1000;
-const IN_FILE = " [the rest is in the file]";
-
-/** The start of a read file, saying so where there is more. The file
- * itself is kept whole. */
-function summaryOf(text: string): string {
-  const [first = "", ...rest] = marketingWordParts(text,
-    SUMMARY_HELD - IN_FILE.length);
-  return rest.length === 0 ? first : `${first}${IN_FILE}`;
-}
 
 /** The chat service. */
 export type MarketingIntakeChat = ReturnType<typeof marketingIntakeChat>;

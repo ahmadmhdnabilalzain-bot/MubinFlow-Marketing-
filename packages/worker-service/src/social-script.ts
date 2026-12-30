@@ -8,6 +8,7 @@
 // approved, and no unchecked client text reaches a prompt. A video is
 // made only from its approved
 // script, never before. Statics and carousels have no script step.
+import { reminded } from "./silence-nudge";
 import { later } from "./answer-window";
 import { promised } from "./social-promise";
 import { plainProblems } from "./client-messages";
@@ -19,9 +20,13 @@ import {
   heardAt, keepStory, save, slots, tell, type Ctx,
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
+import { notWhole } from "./social-whole";
+import { checked, checkOver } from "./social-script-check";
+import { heldAnswered, raiseHeld } from "./social-order-held";
 import type {
   ClientAct, PieceState, SocialPiece,
 } from "./social-order-types";
+import { refused, unanswered } from "./search-quiet";
 import { addWorkingDays } from "./social-work-days";
 
 /** The default window on a script, in UAE working days (48 hours). */
@@ -121,14 +126,6 @@ export async function tellScript(c: Ctx, p: PieceState) {
     && p.scripting) p.scripting.told = bySilence(c) ? c.hours : null;
 }
 
-/** The writer's checks on the client's words; never throws. */
-async function checked(c: Ctx, p: PieceState, text: string) {
-  const unrun = { ok: false as const,
-    reasons: ["the writer's checks could not be run"] };
-  return (c.p.checkScript?.(c.client, c.order, p, text)
-    ?? Promise.resolve(unrun)).catch(() => unrun);
-}
-
 /** An edit that failed the checks is returned in words and not used.
  * The checks' own words may name a rule or a tool: only plain words
  * reach the client, in the record and in the message. */
@@ -148,16 +145,21 @@ async function returnEdit(c: Ctx, p: PieceState, act: string,
 }
 
 /** A comment (not a full edited script) on a script still open: the
- * writer revises it, and it waits for the owner again. False when the
- * piece has no open script. */
+ * writer revises it, and it waits for the owner again. Null when the
+ * piece has no open script; false while the check waits. */
 export async function takeScriptComment(c: Ctx,
-  a: ClientAct & { kind: "comment" }): Promise<boolean> {
+  a: ClientAct & { kind: "comment" }): Promise<boolean | null> {
   const p = c.rec.pieces.find((x) => x.id === a.piece);
   const s = p?.scripting;
-  if (!p || s?.status !== "open") return false;
+  if (!p || s?.status !== "open") return null;
   const r = await checked(c, p, a.text);
+  if (r === null) {
+    await save(c);
+    return false;
+  }
   if (r.ok) {
     s.text = r.script; s.edits += 1; delete s.returned;
+    s.worded = c.at;
     p.request = a.text;
     await tellScript(c, p);
   } else await returnEdit(c, p, a.id, r.reasons);
@@ -171,23 +173,38 @@ export async function takeScriptComment(c: Ctx,
 export async function takeScriptAct(c: Ctx, a: ClientAct) {
   const p = c.rec.pieces.find((x) => x.id === a.piece);
   const s = p?.scripting;
-  if (!p || !s) return;
+  if (!p || !s) return true;
   if (s.status !== "open") {
+    await checkOver(c, p);
     await tell(c, `${p.id}/script-settled/${a.id}`, "stage",
       socialLine("script-settled", slots(p)));
   } else if (a.kind === "script-approve") {
+    // a yes given before these words were shown is no yes to them
+    if (s.worded && a.at < s.worded) return true;
+    await checkOver(c, p);
     approve(c, p, "client");
     await tell(c, `${p.id}/script-approved`, "stage",
       socialLine("script-approved", slots(p)));
   } else if (a.kind === "script-edit") {
+    const waited = s.quiet !== undefined;
     const r = await checked(c, p, a.text);
-    if (r.ok) {
+    if (r === null) {
+      await save(c);
+      return false;
+    }
+    if (r.ok && waited) {
+      // words that waited are shown again before anything is made
+      s.text = r.script; s.edits += 1; delete s.returned;
+      s.worded = c.at;
+      await tellScript(c, p);
+    } else if (r.ok) {
       s.text = r.script; s.edits += 1; approve(c, p, "edited");
       await tell(c, `${p.id}/script-approved`, "stage",
         socialLine("script-approved", slots(p)));
     } else await returnEdit(c, p, a.id, r.reasons);
   }
   await save(c);
+  return true;
 }
 
 /** A regulated client's script waits for their own word: a day after
@@ -234,9 +251,13 @@ export async function watchScripts(c: Ctx) {
     return;
   }
   let approved = 0;
-  for (const p of open(c)) {
+  for (const p of open(c).filter((x) => !x.scripting!.quiet)) {
     const end = await closesAt(c, p);
-    if (end === null || Date.parse(c.at) < Date.parse(end)) continue;
+    // the reminder goes in the last day, and silence waits for it
+    if (end === null || !await reminded(c.e, c.client, { now: c.at,
+      base: `social/${c.order}/${p.id}/script/${p.scripting!.edits}`,
+      scope: `social/${c.order}`, end: Date.parse(end) })
+      || Date.parse(c.at) < Date.parse(end)) continue;
     approve(c, p, "silence");
     approved += 1;
   }
@@ -284,6 +305,31 @@ export async function reopenScript(c: Ctx, p: PieceState,
 
 type Made = (c: Ctx, p: PieceState) => Promise<void>;
 
+/** Throws of a video's make before its piece is held as any other. */
+const MOST_THROWS = 3;
+
+/** The maker's video. One that keeps throwing comes back as a film with
+ * its error: held with the same row and go on as any missing part. */
+async function filmed(c: Ctx, p: PieceState) {
+  const s = p.scripting!;
+  try {
+    const m = await c.p.makeVideo!(c.client, c.order,
+      { ...p, script: s.text }, s.text);
+    delete s.failed;
+    delete s.throws;
+    return m;
+  } catch (e) {
+    s.failed = c.at;
+    // no answer, a refused key or a hold is no throw of the maker:
+    // it is asked again on the clock for as long as the order is open
+    if (unanswered(e) || refused(e)) throw e;
+    s.throws = (s.throws ?? 0) + 1;
+    if (s.throws < MOST_THROWS) throw e;
+    return { ...p, standIn: false,
+      film: { error: String((e as Error).message) } };
+  }
+}
+
 /** Makes each video whose script is approved, once, in groups of four;
  * a video with its script still open is not touched. `after` takes a
  * made video on to the senior seat's check. */
@@ -293,13 +339,23 @@ export async function makeApproved(c: Ctx, after: Made) {
     === "approved" && !p.scripting.made);
   for (let i = 0; i < todo.length; i += 4) {
     await Promise.all(todo.slice(i, i + 4).map(async (p) => {
+      // held on a send: the row's answer first, then it is made
+      if (p.talkHeld?.some((h) => h.matter.startsWith("paid:"))
+        && !await heldAnswered(c, p, () => save(c))) return;
       const ran = await runSlot(c.e, c.row, c.client, `${c.order}:video`,
         `social-order:${c.order}:video:${p.id}:${p.scripting!.edits}`
           + `:${p.scripting!.resumed ?? 0}`, c.at,
         c.zone, async () => {
           const s = p.scripting!;
-          const m = await c.p.makeVideo!(c.client, c.order,
-            { ...p, script: s.text }, s.text);
+          const m = await filmed(c, p);
+          if ("held" in m) {
+            // held on our side: nothing waits for the client's word
+            s.failed = c.at;
+            await raiseHeld(c, p, m.held);
+            await save(c);
+            return { ok: false, code: "held", held: m.held,
+              message: m.held[0]!.why };
+          }
           Object.assign(p, { files: m.files, standIn: m.standIn,
             ...(m.film ? { film: m.film } : {}),
             ...(m.design ? { design: m.design } : {}),
@@ -307,10 +363,13 @@ export async function makeApproved(c: Ctx, after: Made) {
           s.made = true;
           // a film refused for unprepared parts is held with the parts
           // named (carry): no seat judges it and no writer is asked again
-          if (!p.film?.unprepared) keepStory(c.rec, p);
+          if (!p.film?.unprepared && !notWhole(p)) keepStory(c.rec, p);
           await save(c);
           await after(c, p);
-          return { ok: true };
+          // never done while the piece it made lacks its film
+          return p.status === "held" && notWhole(p) ? { ok: false,
+            code: "held", message: `${p.id}: ${notWhole(p)}`, held: [] }
+            : { ok: true };
         });
       if (ran) c.out.push(ran);
     }));

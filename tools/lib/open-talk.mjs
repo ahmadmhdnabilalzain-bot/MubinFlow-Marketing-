@@ -11,9 +11,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
+import { actionContext } from './actions.mjs';
+import { rowGoneIn } from './held-file.mjs';
+import { clearJudged, stillOpen, takeUp, workMarks }
+  from './open-talk-versions.mjs';
 import { agentOf } from './model-door.mjs';
+import { bareQuestion } from './lift-ask.mjs';
+import { liftSeat } from './talk-seats.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
-import { keepJson, readKept, FULL, settle, talkRules, whole }
+import { keepJson, readKept, FULL, settle, talkRules, unsettled, whole }
   from './talks.mjs';
 import { jobDir, usageContext, withUsage } from './usage.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
@@ -31,7 +37,9 @@ const running = new Set();
 /** What a seat is told, once, so that it knows it may ask. */
 export const inviteText = (me) => 'Ask whoever knows before you guess. '
   + 'Instead of the work you may answer with only this JSON: '
-  + '{"ask":{"to":"<agent id>","question":"..."}}. Agents: '
+  + '{"ask":{"to":"<agent id>","question":"...","refuses":false}}, '
+  + '"refuses" true where you find fault with work made, not where you only '
+  + 'need to know something. Agents: '
   + `${agents().map((a) => a.id).filter((a) => a !== me).join(', ')}.`;
 
 /** The question in an answer, or null when the answer is the work. */
@@ -57,6 +65,17 @@ export const NO_OPEN_ASK = [
     why: 'a stranger who knows nothing of the work' },
 ];
 
+const print = (text) => crypto.createHash('sha256').update(text)
+  .digest('hex').slice(0, 10);
+
+/** What a call is about: the piece being made, else the request itself.
+ * Two pieces of one step never take up each other's talk. */
+function aboutOf(o) {
+  const piece = actionContext().pieceId;
+  return print(piece ? `piece:${piece}` : JSON.stringify([o.task,
+    (o.files ?? []).map((f) => [f.name, String(f.bytes ?? '')])]));
+}
+
 /** Who is calling and where its talks are kept; null: no open talk. */
 function seatOf(o) {
   const c = usageContext();
@@ -68,7 +87,7 @@ function seatOf(o) {
   let id;
   try { id = agentOf(c.role); } catch { return null; }
   const name = `${c.step}--${id}`.replace(/[^\w.-]+/g, '_');
-  return { id, job: c.job, step: c.step,
+  return { id, job: c.job, step: c.step, about: aboutOf(o),
     client: /^C-\d{4}/.exec(c.job)?.[0] ?? 'us',
     file: path.join(dir, 'talks', `${name}.json`) };
 }
@@ -76,8 +95,11 @@ function seatOf(o) {
 const load = (file) => readKept(file, []);
 
 function keep(t, talk) {
-  const all = load(t.seat.file).filter((x) => x.id !== talk.id);
-  keepJson(t.seat.file, [...all, talk]);
+  const was = load(t.seat.file);
+  // the run holding the talk does not know another found it unclear
+  const unclear = was.some((x) => x.id === talk.id && x.unclear);
+  keepJson(t.seat.file, [...was.filter((x) => x.id !== talk.id),
+    unclear && talk.unclear === undefined ? { ...talk, unclear } : talk]);
 }
 
 const said = (talk, me) => talk.turns.map((x) =>
@@ -95,9 +117,10 @@ function taskNow(t, want) {
 }
 
 /** One call of the seat itself. */
-async function turn(t, want) {
+/** The seat's own next call; `named` where it only answers a talk. */
+async function turn(t, want, named) {
   const invite = t.mute ? undefined : inviteText(t.seat.id);
-  const r = await t.send({ ...t.o, task: taskNow(t, want),
+  const r = await t.send({ ...t.o, ...named, task: taskNow(t, want),
     ...(invite ? { invite } : {}) });
   t.calls += 1;
   t.spent += r.costUsd ?? 0;
@@ -145,13 +168,19 @@ async function verdict(t, talk) {
       return { settled: true, words: line[1] };
     }
     const ask = askedIn(r.text);
-    if (ask?.to === talk.to) return { settled: false, words: ask.question };
-    if (ask && !refusal(t, ask)) r = (await talkWith(t, ask))
-      ?? await turn(t, want);
+    if (ask?.to === talk.to) {
+      if (ask.refuses !== false) talk.bare = false;
+      return { settled: false, words: ask.question };
+    }
+    const why = ask && refusal(t, ask);
+    if (ask && !why) r = (await talkWith(t, ask)) ?? await turn(t, want);
     else if (reminded++) {
       throw new Error(`talk ${talk.id}: ${t.seat.id} did not say SETTLED `
         + 'or ask again');
-    } else r = await turn(t, want);
+    } else {
+      if (why) t.notes.push(`Your question was not put: ${why}.`);
+      r = await turn(t, want);
+    }
   }
 }
 
@@ -163,15 +192,19 @@ const spec = (t, talk, list) => ({ id: talk.id, channel: 'open-talk',
   read: (x) => verdict(t, x),
   again: (words, x) => colleague(t, x.to,
     brief(t, x, `Answer it. ${FULL}`)),
+  // a bare question refused nothing: the ruling is its answer
+  lift: (x, o) => (x.bare ? bareQuestion()
+    : liftSeat((seat, task) => colleague(t, seat, task))(x, o)),
   rule: (x) => colleague(t, x.ruler, brief(t, x, 'You are above both: '
     + `rule on it. ${RULE_ASK}`)),
-  act: newWords(list, talk.id, talk.answer,
-    (task, x) => colleague(t, x.to, brief(t, x, task)),
-    async (task) => (await turn(t, task)).text,
-    () => { t.talks.set(talk.id, list[0]); keep(t, list[0]); }),
+  act: newWords({ first: talk.answer,
+    ask: (task, x) => colleague(t, x.to, brief(t, x, task)),
+    check: async (task) => (await turn(t, task)).text,
+    save: () => { t.talks.set(talk.id, list[0]); keep(t, list[0]); } }),
   have: async (who, x) => (who === t.seat.id
+    // a question of the talk, not the seat's work: the talk counts it
     ? (await turn(t, `Talk ${x.id} was ruled on: ${x.answer}\n`
-      + HAVE_ASK)).text
+      + HAVE_ASK, { work: undefined, channel: 'open-talk' })).text
     : colleague(t, who, brief(t, x, HAVE_ASK))) });
 
 /** Takes one talk to its confirmation; the reply that came with the
@@ -186,23 +219,46 @@ async function run(t, talk) {
   try {
     await settle(list, { ...spec(t, talk, list), save });
     cleared(list[0]);
+    // a "which piece" row on this talk goes when the talk ends
+    if (list[0].state === 'confirmed') {
+      rowGoneIn(path.dirname(path.dirname(t.seat.file)), talk.id);
+    }
   } finally { running.delete(key); }
   return t.next;
 }
 
+/** The talk's identity: order, step, seat, colleague, what it is about
+ * and the question, so a run that asks it again finds it. A closed one of
+ * that identity is history: the next takes the number after it. */
+function identity(t, ask, question) {
+  const base = `${t.seat.job}/${t.seat.step}/${t.seat.id}>${ask.to}@${
+    t.seat.about}#${print(question)}`;
+  const all = load(t.seat.file);
+  for (let n = 1; ; n += 1) {
+    const id = n === 1 ? base : `${base}~${n}`;
+    const had = all.find((x) => x.id === id);
+    // a replaced talk is history too: the question is put again
+    if (!had || (unsettled(had) && !had.replacedBy)) return { id, had };
+  }
+}
+
 async function talkWith(t, ask) {
   const { marketingTalkOpen } = await talkRules();
+  const question = whole(ask.question.trim(), t.seat.id);
+  const { id, had } = identity(t, ask, question);
+  if (had) return run(t, had);
   const talk = marketingTalkOpen({ channel: 'open-talk', opener: t.seat.id,
-    id: `${t.seat.job}/${t.seat.step}/${t.seat.id}>${ask.to}#${
-      crypto.randomUUID().slice(0, 8)}`, client: t.seat.client,
-    to: ask.to, question: whole(ask.question.trim(), t.seat.id),
+    id, client: t.seat.client, to: ask.to, question,
     jobNumber: t.seat.job }, new Date().toISOString());
-  keep(t, talk);
+  // only the seat's own "refuses": false; anything else is marked as usual
+  const named = { ...talk, ...workMarks(t),
+    ...(ask.refuses === false && { bare: true }) };
+  keep(t, named);
   if ((t.talks.size + 1) % MANY_TALKS === 0) {
     console.warn(`MANY TALKS ${talk.id}: talk ${t.talks.size + 1} of this `
       + `call, USD ${t.spent.toFixed(4)} spent in it so far`);
   }
-  return run(t, talk);
+  return run(t, named);
 }
 
 /** Why a question cannot be put; null when it can. */
@@ -210,30 +266,26 @@ function refusal(t, ask) {
   if (ask.to === t.seat.id) return 'you cannot ask yourself';
   // the same words to the same colleague move nothing: no call is paid
   const had = [...t.talks.values()].some((x) => x.state === 'confirmed'
-    && x.to === ask.to
+    && !x.replacedBy && x.to === ask.to
     && x.question === ask.question.trim());
   if (had) return `you asked that already and have ${ask.to}'s answer`;
+  if (stillOpen(t, load(t.seat.file), ask.to)) {
+    return `your talk with ${ask.to} on this work is still open`;
+  }
   return agents().some((a) => a.id === ask.to) ? null
     : `"${ask.to}" is no agent of the agency (a person is not asked here)`;
 }
 
-/** Talks this seat opened on this step and never confirmed (a lost
- * run) are taken up before anything else. */
-async function takeUp(t) {
-  let r = null;
-  for (const x of load(t.seat.file)) {
-    if (x.state !== 'confirmed' && !running.has(`${t.seat.file}#${x.id}`)) {
-      r = await run(t, x);
-    }
-  }
-  return r;
-}
-
 async function converse(t) {
-  let r = await takeUp(t) ?? await turn(t);
+  const open = { list: load(t.seat.file), keep, run,
+    going: (x) => running.has(`${t.seat.file}#${x.id}`) };
+  let r = await takeUp(t, open) ?? await turn(t);
   for (let refused = 0; ;) {
     const ask = askedIn(r.text);
-    if (!ask) return r;
+    if (!ask) {
+      clearJudged(t, load(t.seat.file));
+      return r;
+    }
     const why = t.mute ? 'you cannot ask now, someone is waiting for your '
       + 'answer: answer' : refusal(t, ask);
     if (why) {

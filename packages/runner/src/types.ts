@@ -81,7 +81,9 @@ export type SessionRequest = {
   batch?: true;
   /** The run, the same after a restart: a sent batch is kept by it. */
   runKey?: string;
-  dispatch(name: string, input: unknown): Promise<ToolReply>;
+  /** `again`: the chat loop's mend, whose words replace refused ones. */
+  dispatch(name: string, input: unknown, again?: boolean):
+    Promise<ToolReply>;
   emit(e: SessionEvent): void;
   /** Called once when the answer begins (the cache can then be read). */
   started?: () => void;
@@ -91,6 +93,10 @@ export type SessionRequest = {
 export type SessionEnd = {
   reason: "finished" | "max-turns" | "aborted" | "error";
   turns: number; usage: RunUsage; costMicros: number; error?: string;
+  /** The seat gave nothing (tools/lib/seat-silence.mjs): no failed try. */
+  silent?: true;
+  /** Our key or credit was refused: ours to mend, no failed try. */
+  account?: true;
   /** Tokens written to the prompt cache, where the session knows. */
   cacheWriteTokens?: number;
   /** The session sent the run through the batch endpoint. */

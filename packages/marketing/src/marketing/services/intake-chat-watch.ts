@@ -3,11 +3,15 @@
 // back to the chat agent once, with the reason; refused again, or a
 // client that is lost or angry, takes the safe road: one honest line,
 // nothing sold, nothing charged, a record and a notice to our team.
+import { marketingWatchLang } from "./intake-watch-lang";
 import {
   MARKETING_SIGNUP_SERVICES,
   type MarketingIntakeChatState, type MarketingIntakeService,
 } from "@payroll/contract";
 import { marketingIntakeSet } from "./intake-chat-sets";
+import { marketingHeldAlarm } from "./talks-held";
+import { marketingShown } from "./standing-row";
+import type { MarketingStore } from "../ports";
 import { marketingWordTurns } from "./chat-words";
 import { statedSums, theirNumbers } from "../owner-terms-figures";
 
@@ -26,7 +30,8 @@ MarketingFigure[] => statedSums(reply).map((sum) => {
   return { sum, from: from ?? "nowhere" };
 });
 
-export type MarketingWatchInput = { service: MarketingIntakeService;
+export type MarketingWatchInput = { client: string;
+  service: MarketingIntakeService;
   /** The talk so far, the client's last words last. */
   turns: { from: "client" | "agent"; text: string }[];
   /** The reply about to be sent. */
@@ -41,7 +46,10 @@ export type MarketingWatchInput = { service: MarketingIntakeService;
   /** True when this reply was rewritten after a refusal. */
   again: boolean;
   /** The services we sell today, by name. */
-  sold: string[] };
+  sold: string[];
+  /** A manager's ruling on an earlier reply, where one stands: the
+   * reply passes only if it does what was ruled. */
+  ruled?: string };
 export type MarketingWatchVerdict = { ok: boolean;
   /** The client has given up, or is too angry to be sold to. */
   lost: boolean; reason: string;
@@ -70,7 +78,8 @@ export const marketingSoldServices = (): string[] =>
 export function marketingWatchInput(st: MarketingIntakeChatState,
   reply: string, again: boolean, given: MarketingFigureSources = {
     form: [], message: [], file: [] }): MarketingWatchInput {
-  return { service: st.service, reply, again, figures: figuresOf(reply, given),
+  return { client: st.client, service: st.service, reply, again,
+      figures: figuresOf(reply, given),
     turns: st.turns.map((t) => ({ from: t.from, text: t.text })),
     brief: st.brief, deliverables: st.deliverables?.list ?? [],
     ready: st.ready, sold: marketingSoldServices() };
@@ -97,4 +106,24 @@ export async function marketingSafeRoad(watch: MarketingWatch,
   const { notice: _n, ...rest } = st;
   return { ...rest, ready: false, safeRoad: { at, reason: why, turn, told },
     turns: [...st.turns, ...marketingWordTurns("agent" as const, line, at)] };
+}
+
+/** The one row of a chat handed to a person: every pass names it so. */
+export const marketingChatRowName = (st: { order: string;
+  service: string }) =>
+  `chat ${st.order}-${st.service}`.replace(/[^\w. -]/g, "-");
+
+/** The team's row for a conversation on the safe road: the client's
+ * message and why. One for the conversation; false where not filed. */
+export function marketingSafeRoadRow(store: MarketingStore,
+  st: MarketingIntakeChatState): Promise<boolean> {
+  const road = st.safeRoad!;
+  const said = st.turns.filter((t) => t.from === "client").at(-1)?.text;
+  const name = marketingChatRowName(st);
+  return marketingHeldAlarm(store, st.client, name, "your chat with us",
+    marketingShown(`${name}: a person has this chat.`
+      + (marketingWatchLang(st) === "ar" ? " This client writes in Arabic."
+        : "") + ` Why: ${road.reason}. The client wrote: ${said ?? ""}`, 400),
+    road.at, "chat", undefined,
+    undefined, undefined, undefined, st.order);
 }

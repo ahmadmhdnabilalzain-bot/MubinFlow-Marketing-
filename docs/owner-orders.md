@@ -1,13 +1,13 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-26T05:12Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-27T23:18Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
 - `o` passed on its own version by a worker's or GitHub's check,
 - `-` not yet.
 
-The owner's live page is made from this file every 30 minutes. A new order
+The owner's live page is made from this file when a line changes. A new order
 is added here the moment it comes.
 
 ## 1 Task 1: the 23 agents
@@ -32,38 +32,38 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` Price-per-click talk is back; the second reader says yes to it
 - **2.2** No talk ends without a final confirmation
-  `----` 7 of 57 kinds whole at last count; shared door: 209 of 4,330 tests red
+  `----` 12 of 58 kinds whole at last count; new count on the last version
 - **2.3** The manager's approval after checking the work is the confirmation
-  `----` A manager says no, nothing changes, it goes on: 9 kinds; step 2
+  `----` In step 2: built and tested there, not on main yet
 - **2.4** Talks are open, like in a real company
   `o---` The last limits are being removed, see below
 - **2.5** The old way is removed or replaced fully
   `----` All 23 agents read whole; the old lines found are being removed
 - **2.6** Proof before the merge and again on main
-  `----` Step 1: 41 of 48 parts passed, 3 faults found, one mended, two in work
+  `----` Step 1 proven on main, 48 of 48; step 2 is not merged
 - **2.7** Merge 2 goes to main in two steps (your word, 26 December)
-  `----` My proof passed so far (499 tests, types, app build); again on the last
+  `----` Step 1 on main and proven; step 2 built, goes on next week
 
 ## 3 Why an order stops, and how it never does
 
 - **3.1** No "no usable answer": its cause found and mended
-  `----` Being built
+  `----` Most of it in step 2, not on main; the rest after it
 - **3.2** An agent does not disagree with its manager
   `o---` Written: a question or "I am stopped by", never a no
 - **3.3** The manager has the whole brief and chat history
-  `o---` No decision without the work shown, by report; app in work
+  `o---` No decision without the work shown, by report; in step 2
 - **3.4** Managers run on the higher model
   `o---` Opus for decisions written for all three; comes with merge 2
 - **3.5** The chat cannot end with something still missing
-  `----` Being built
+  `----` Not finished: its work is saved, waits until after step 2
 - **3.6** Nothing assumed, nothing left to sort out later
   `----` A guess can no longer be stored as a fact, by report; merge 3
 - **3.7** Missing: no payment, no link, order on hold
   `o---` Payment reads the list; the study fee and old roads go out
 - **3.8** "Later": chat saved, on hold, told to come back
-  `----` Being built
+  `----` Not finished: its work is saved, waits until after step 2
 - **3.9** A manager's change reaches the maker as a task
-  `o---` Nine kinds passed with nothing changed; mended in step 2
+  `o---` 11 more kinds in the app by report, with their reader; step 2
 - **3.10** The maker does it, the manager checks it
   `o---` Same work as the line above
 - **3.11** Words arrive whole: not cut, summed up or limited
@@ -75,7 +75,7 @@ is added here the moment it comes.
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk
-  `o---` Built by report; the last test files are being mended
+  `o---` Built, by report; in step 2, not on main yet
 
 ## 4 What a conversation between agents holds
 
@@ -88,7 +88,7 @@ is added here the moment it comes.
 - **4.4** A manager says exactly what changes, and how
   `----` Refused when a part is missing, on two kinds; others follow
 - **4.5** A vague wish ("more luxurious") is not accepted
-  `----` Reader got 23 vague ones through; being repaired by meaning
+  `----` Not finished: 23 vague wishes got through; after step 2
 - **4.6** It holds for every craft and case, not examples
   `----` By kind of message, no trade named; not wired yet
 
@@ -97,15 +97,15 @@ is added here the moment it comes.
 - **5.1** Exactly five services, nothing else in the code
   `yo--` I ran it: 74 of 75 checks pass; dead lines out, not joined yet
 - **5.2** Letterhead and presentation are in service 2
-  `yyy-` Checked by me on the saved version; waits for main
+  `yyyy` On main, in the logo service; main is green
 - **5.3** Social media packages of 12 and 24 a month
-  `yyy-` Checked by me: 3 or 6 of each kind; no 16 or 30 left
+  `yyyy` On main: 12 and 24, 3 or 6 of each kind; main is green
 - **5.4** Paid ads on all platforms, Meta added
-  `yyy-` Checked by me: eight platforms, Meta first; waits for main
+  `yyyy` On main: eight platforms, Meta first; main is green
 - **5.5** No Pinterest ads
-  `yyy-` Checked by me: not one of the ad platforms; waits for main
+  `yyyy` On main: not one of the ad platforms; main is green
 - **5.6** No email marketing, no email campaigns, no billboards
-  `yyy-` Checked by me: none in the product or the agents; waits for main
+  `yyyy` On main: none offered anywhere; main is green
 - **5.7** Proved by the code only, no service is tested
   `y---` My own run is by code and tests only; no service was started
 - **5.8** Proof before the merge and again on main
@@ -116,7 +116,7 @@ is added here the moment it comes.
 - **6.1** Accounts are connected only after payment
   `o---` Shut until that service is paid; a reader said yes
 - **6.2** One full checklist for each of the five services
-  `o---` Weak answers closed a point; being mended
+  `o---` Not finished: weak answers closed a point; after step 2
 - **6.3** Every possible scenario thought of in the list
   `----` 500 invented clients played; harder cases looked for now
 - **6.4** No line closed by a bare yes or no
@@ -134,13 +134,13 @@ is added here the moment it comes.
 - **6.10** It says what it checked, then what is missing
   `o---` Written; tried on made-up pages only
 - **6.11** It asks what is missing one after the other
-  `----` Being built
+  `----` Not finished: its work is saved, waits until after step 2
 - **6.12** It confirms the list is complete, 100%
-  `----` Client sees the whole brief and says yes before the link; in work
+  `----` Whole brief shown, one yes before the link; after step 2
 - **6.13** Only then can payment be asked
   `o---` Link and payment read the list; study fee is out, by report
 - **6.14** The same for every service, the logo included
-  `----` Being built
+  `----` Not finished: its work is saved, waits until after step 2
 - **6.15** No website yet: a longer brief, the client tells us all
   `o---` Nothing left unasked for clients with nothing, by report
 - **6.16** Logical order: logo first, then website, then search
@@ -158,16 +158,16 @@ is added here the moment it comes.
 - **6.22** A partial answer: it goes deeper until it is whole
   `o---` Half answer keeps payment shut in all five, by report
 - **6.23** The payment link comes only when the whole list is covered
-  `----` Two ways to pay with a list not whole; the mend is being tested
+  `----` Not finished: two ways to pay with a list not whole
 - **6.24** No concept and no other work before payment, in every service
   `----` No AI call and no work unpaid in all five, by report
 - **6.25** He pays, and the concepts start by themselves
-  `----` Works nowhere by itself yet: found, being built and timed
+  `----` Not finished: works nowhere by itself yet; after step 2
 
 ## 7 Task 4: an agent for every task
 
 - **7.1** Every task in the code belongs to a named agent
-  `----` Not started: after tasks 1 to 3
+  `----` List made: 712 tasks, 0 name no agent; by report, not on main
 - **7.2** A task that is not needed is deleted
   `----` Not started
 - **7.3** Proof before the merge and again on main
@@ -215,7 +215,7 @@ is added here the moment it comes.
 - **9.5** No agent can meet an old way in a later test
   `----` The 23 agents' instructions are being read whole
 - **9.6** Each point confirmed and proved to you
-  `----` This list, updated every 30 minutes
+  `----` This list; a line changes only when its proof does
 - **9.7** No answer or work goes against what you decided
   `----` Checked before each merge
 - **9.8** Old paused work is kept, never touched, never joined

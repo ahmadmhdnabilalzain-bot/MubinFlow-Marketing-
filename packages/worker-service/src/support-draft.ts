@@ -3,13 +3,23 @@
 // (tools/claude-seat.mjs) for the seat that holds the entry. The seat
 // answers in both languages and says whether it settles the matter; if
 // not, the entry goes up.
+import { aloneOf, unlabelled }
+  from "../../../tools/lib/strict-answer.mjs";
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { marketingModelOf } from "@payroll/contract";
+import {
+  MARKETING_SIGNUP_SERVICES, marketingModelOf,
+} from "@payroll/contract";
+import { ACCOUNT_EXIT, SILENT_EXIT }
+  from "../../../tools/lib/claude-run.mjs";
+import { killDescendants } from "../../../tools/lib/kill-tree.mjs";
+import { accountFault, noAnswer }
+  from "../../../tools/lib/seat-silence.mjs";
 import type {
-  MarketingSupportAsk, MarketingSupportDraft, MarketingSupportDrafter,
+  MarketingStore, MarketingSupportAsk, MarketingSupportDraft,
+  MarketingSupportDrafter,
 } from "@payroll/marketing/marketing";
 
 
@@ -54,19 +64,13 @@ export const SUPPORT_SYSTEM = (seat: string, matter: string,
   '"settled": true or false}. Give each text whole.',
 ].join(" ");
 
-/** Reads the model's answer: the JSON object in it, or null. */
+/** Reads the model's answer: its object said alone, or null. */
 export function readDraft(text: string): MarketingSupportDraft | null {
-  const m = /\{[\s\S]*\}/.exec(text);
-  if (!m) return null;
-  try {
-    const j = JSON.parse(m[0]) as Record<string, unknown>;
-    if (typeof j["en"] === "string" && typeof j["ar"] === "string"
-      && typeof j["settled"] === "boolean" && j["en"].trim()
-      && j["ar"].trim()) {
-      return { ok: true, en: j["en"], ar: j["ar"], settled: j["settled"] };
-    }
-  } catch { /* not JSON */ }
-  return null;
+  const j = aloneOf(unlabelled(text));
+  // empty words are an answer with nothing in it: counted as that
+  return j && typeof j["en"] === "string" && typeof j["ar"] === "string"
+    && typeof j["settled"] === "boolean"
+    ? { ok: true, en: j["en"], ar: j["ar"], settled: j["settled"] } : null;
 }
 
 /** How long one reply may take before its process is ended. */
@@ -85,8 +89,11 @@ const run = (root: string, args: string[], env: NodeJS.ProcessEnv,
       done({ code, text });
     };
     const timer = setTimeout(() => {
+      // the seat's Claude command has a group of its own
+      killDescendants(p.pid!);
       try { process.kill(-p.pid!, "SIGKILL"); } catch { p.kill("SIGKILL"); }
-      end(1, `the reply passed its time limit of ${limitMs} ms`);
+      // a seat that hangs has given no answer
+      end(SILENT_EXIT, `the reply passed its time limit of ${limitMs} ms`);
     }, limitMs);
     p.stdout.on("data", (d) => (t += d));
     p.stderr.on("data", (d) => (t += d));
@@ -94,31 +101,82 @@ const run = (root: string, args: string[], env: NodeJS.ProcessEnv,
     p.on("close", (c) => end(c ?? 1, t));
   });
 
-/** The drafter over the repository's metered Claude command. `jobs` is
- * the folder the gateway keeps its usage lines in. */
+export type SeatCall = { root: string; jobs: string; job: string;
+  role: string; step: string; system: string; task: object;
+  limitMs?: number | undefined;
+  /** The services the call is paid under; with `noOrder` no order, and
+   * so no brief, stands behind it. */
+  services?: readonly string[]; noOrder?: boolean;
+  /** The order file of a call on a website order. */
+  orderFile?: string | undefined };
+
+/** One metered call for one seat over the repository's Claude command,
+ * on the seat's own model; its answer as text. */
+export async function seatCall(c: SeatCall): Promise<
+  { ok: true; text: string } | { ok: false; message: string;
+    code?: "over-cap" }> {
+  const dir = mkdtempSync(path.join(tmpdir(), "seat-call-"));
+  try {
+    writeFileSync(path.join(dir, "system.md"), c.system);
+    writeFileSync(path.join(dir, "task.md"), JSON.stringify(c.task));
+    const r = await run(c.root, ["--model", marketingModelOf(c.role),
+      "--system", path.join(dir, "system.md"),
+      "--task", path.join(dir, "task.md"),
+      "--out", path.join(dir, "out.md"), "--job", c.job, "--step", c.step,
+      "--role", c.role, "--work", "reply",
+      ...(c.services ? ["--services", c.services.join(",")] : []),
+      ...(c.noOrder ? ["--no-order", "yes"] : [])],
+    { ...process.env, MF_JOBS_ROOT: c.jobs, ...(c.orderFile
+      ? { MF_ORDER_FILE: c.orderFile } : {}) },
+    c.limitMs ?? DRAFT_LIMIT_MS);
+    // neither is an answer: thrown on to who keeps the clock
+    if (r.code === SILENT_EXIT) throw noAnswer(r.text.slice(-200));
+    if (r.code === ACCOUNT_EXIT) throw accountFault(r.text.slice(-200));
+    if (r.code !== 0) return { ok: false, message: r.text.slice(-200),
+      ...(/seat spend refused/.test(r.text)
+        ? { code: "over-cap" as const } : {}) };
+    return { ok: true, text: readFileSync(path.join(dir, "out.md"), "utf8") };
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+type Order = { id: string; state: string; service?: string;
+  orderedServices?: string[] };
+
+/** What a support ask is paid under: the services of its own order, else
+ * all the client has bought, else all five of the agency. */
+async function underOf(store: Pick<MarketingStore, "list">,
+  a: MarketingSupportAsk) {
+  const l = await store.list(a.client, "signup-order");
+  if (!l.ok) throw new Error(l.message);
+  const orders = l.records.map((x) => x.record as Order);
+  const of = (o: Order) => [o.service, ...(o.orderedServices ?? [])]
+    .filter((s): s is string => !!s);
+  const own = orders.filter((o) => o.id === a.order).flatMap(of);
+  const bought = orders.filter((o) => o.state === "paid").flatMap(of);
+  const services = [...new Set(own.length ? own
+    : bought.length ? bought : MARKETING_SIGNUP_SERVICES)];
+  const dir = process.env["MARKETING_ORDERS_DIR"];
+  // the order file is a website order's: the door reads its sector there
+  const orderFile = a.order && dir && services.includes("website")
+    ? path.join(dir, a.client, "order.json") : undefined;
+  return { services, orderFile, noOrder: !a.order };
+}
+
+/** The drafter over that call. `jobs` is the folder the gateway keeps
+ * its usage lines in; `store` says what the client bought. */
 export function claudeSeatDrafter(root: string, jobs: string,
-  job = "INT-support", limitMs = DRAFT_LIMIT_MS): MarketingSupportDrafter {
+  store: Pick<MarketingStore, "list">, job = "INT-support",
+  limitMs = DRAFT_LIMIT_MS): MarketingSupportDrafter {
   return async (a: MarketingSupportAsk) => {
-    const dir = mkdtempSync(path.join(tmpdir(), "support-draft-"));
-    try {
-      writeFileSync(path.join(dir, "system.md"),
-        SUPPORT_SYSTEM(a.seat, a.matter, a.final === true));
-      writeFileSync(path.join(dir, "task.md"), JSON.stringify({
-        topic: a.topic, language: a.lang, order: a.order ?? null,
-        message: a.message, round: a.round,
-        passedUpFrom: a.from ?? null,
-        ...a.note ? { accountManagerSays: a.note } : {} }));
-      const r = await run(root, ["--model", marketingModelOf(a.seat),
-        "--system",
-        path.join(dir, "system.md"), "--task", path.join(dir, "task.md"),
-        "--out", path.join(dir, "out.md"), "--job", job, "--step",
-        `support-${a.seat}-r${a.round}`, "--role", a.seat, "--work", "reply"],
-      { ...process.env, MF_JOBS_ROOT: jobs }, limitMs);
-      if (r.code !== 0) return { ok: false, message: r.text.slice(-200),
-        ...(/seat spend refused/.test(r.text)
-          ? { code: "over-cap" as const } : {}) };
-      const d = readDraft(readFileSync(path.join(dir, "out.md"), "utf8"));
-      return d ?? { ok: false, message: "the seat's answer was not usable" };
-    } finally { rmSync(dir, { recursive: true, force: true }); }
+    const r = await seatCall({ root, jobs, job, limitMs, role: a.seat,
+      ...await underOf(store, a),
+      step: `support-${a.seat}-r${a.round}`,
+      system: SUPPORT_SYSTEM(a.seat, a.matter, a.final === true),
+      task: { topic: a.topic, language: a.lang, order: a.order ?? null,
+        message: a.message, round: a.round, passedUpFrom: a.from ?? null,
+        ...a.note ? { accountManagerSays: a.note } : {} } });
+    if (!r.ok) return r;
+    return readDraft(r.text)
+      ?? { ok: false, message: "the seat's answer was not usable" };
   };
 }

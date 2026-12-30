@@ -6,8 +6,8 @@
 // tests stand in. A maker's refusal holds the step and says why.
 import { fileHandOver, openClientRecord } from "./client-memory";
 import {
-  logoState, setsMade, revisionsPending, CLIENT_STEPS, PAID_STEPS,
-  MAX_ROUNDS, type LogoEvent,
+  feedbackTaken, logoState, setsMade, revisionsPending, CLIENT_STEPS,
+  PAID_STEPS, MAX_ROUNDS, type LogoEvent,
 } from "./logo-order";
 import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
@@ -38,6 +38,10 @@ export interface LogoMakers {
   gates(c: string, o: string): Promise<Made>;
   approve(c: string, o: string): Promise<Made>;
   deliver(c: string, o: string): Promise<Made>;
+  /** The words that answered a held row's alarm, taken to its talk. */
+  release?(c: string, o: string,
+    said: { matter: string; words: string; by: string;
+      clock?: boolean }): Promise<void>;
   maySpend(c: string, o: string, step: string):
   Promise<{ ok: true } | { ok: false; reason: string }>;
 }
@@ -59,6 +63,7 @@ export function logoOrderPorts(ev: LogoEvents, m: LogoMakers,
       return n > 0 ? { ...st, round: n + 1 } : st;
     },
     maySpend: (c, o, step) => m.maySpend(c, o, step),
+    release: async (c, o, said) => { await m.release?.(c, o, said); },
     async run(c, o, step, at) {
       const list = await ev.list(c, o);
       const r = await work(m, step, c, o, list);
@@ -75,14 +80,18 @@ const LEAVES: Record<string, LogoEvent["kind"]> = { adjust: "adjusted",
 
 /** The words the client wrote that no run has answered yet. */
 function said(list: LogoEvent[], of: "feedback" | "taste" | "fact") {
-  const asked = list.flatMap((e) => e.kind === "feedback"
-    && of === "feedback" && e.text
-    ? [e.concept ? `${e.concept}: ${e.text}` : e.text]
-    : e.kind === "revision-asked" && e.matter === of && e.text
-      ? [e.piece ? `${e.piece}: ${e.text}` : e.text] : []);
-  const done = of === "feedback" ? "adjusted"
-    : of === "taste" ? "revision-made" : "fixed";
-  return asked.slice(list.filter((e) => e.kind === done).length);
+  // counted by the asks read, one with no words among them
+  if (of === "feedback") {
+    return list.flatMap((e) => e.kind === "feedback" ? [e] : [])
+      .slice(feedbackTaken(list)).flatMap((e) => !e.text ? []
+        : [e.concept ? `${e.concept}: ${e.text}` : e.text]);
+  }
+  const done = of === "taste" ? "revision-made" : "fixed";
+  return list.flatMap((e) => e.kind === "revision-asked"
+    && e.matter === of ? [e] : [])
+    .slice(list.filter((e) => e.kind === done).length)
+    .flatMap((e) => !e.text ? [] : [e.piece ? `${e.piece}: ${e.text}`
+      : e.text]);
 }
 
 type Extra = { languages?: string[]; brief?: string; reviewer?: string };
@@ -120,7 +129,8 @@ function eventsAfter(step: string, list: LogoEvent[], at: string,
     case "routes":
     case "routes-more": return [{ kind: "routes", set: setsMade(list) + 1,
       routes: 5, at }];
-    case "adjust": return [{ kind: "adjusted", at }];
+    case "adjust": return [{ kind: "adjusted", at,
+      through: list.filter((e) => e.kind === "feedback").length }];
     // one run makes every change asked so far, so each ask is closed
     case "revise": return Array.from({ length: Math.max(1,
       revisionsPending(list, "taste")) }, () => ({

@@ -39,8 +39,9 @@ export interface MarketingRunner {
   /** What became of the run already placed for a task, without placing
    * one: its run, `pending` while it goes on, a refusal when it ended
    * without one. Nothing when no run was placed. Hosts that wait for
-   * runs inside `run` need not have it. */
-  collect?(client: string, task: MarketingTask): Promise<
+   * runs inside `run` need not have it. `since` is when the take began:
+   * what failed before it, or is already on record, is not its answer. */
+  collect?(client: string, task: MarketingTask, since?: string): Promise<
     MarketingAnswer<{ run: MarketingAgentRun }, MarketingRunnerCode>
     | undefined>;
 }

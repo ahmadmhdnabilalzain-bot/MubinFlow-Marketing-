@@ -1,5 +1,6 @@
 // Stand-ins for the held-row road: one website order under the real job
 // runner, the real port and the real store; only the step's work is made up.
+import { noteLine } from './usage-watch.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -22,9 +23,13 @@ export async function heldTalk(id) {
   const run = () => settle(talks, { id, channel: 'copy-review',
     opener: 'creative-director', answerer: 'copywriter',
     about: 'the heading', answer: 'the page', spent: true,
+    material: () => 'the page',
     rule: async () => ruled('Say the hour.', false),
     have: async () => had('I have it.'),
     act: onNewWork(() => 'page', async () => {
+      // a paid make that was sent and broke: each is one of the two tries
+      noteLine({ callId: `held-${talks.length}-${Math.random()}`,
+        provider: 'fal' });
       throw new Error('OUTAGE 529');
     }) });
   for (let n = 0; n < 4; n += 1) await run().catch(() => {});
@@ -54,7 +59,7 @@ export function world(seats) {
     { floorSeats: seats }), state: async () => ({ step: 'council-record' }),
     maySpend: async () => ({ ok: true }) };
   const store = leased(marketingMemoryStore());
-  const env = { records: memoryRecords(), settings: SERVICE_DEFAULTS,
+  let env = { records: memoryRecords(), settings: SERVICE_DEFAULTS,
     owner: 't', host: { run: {}, ports: { store,
       notify: { put: async () => ({ ok: true }) } } },
     ports: { platforms: async () => [], posts: async () => [],
@@ -67,7 +72,16 @@ export function world(seats) {
       return (Array.isArray(v) ? v : v.approvals ?? [])
         .filter((r) => r.kind === 'held');
     });
-  return { jobs, dir, order, rows, runs: () => runs,
+  const tickAt = async (minute) => {
+    now = new Date(Date.parse(day(0)) + minute * 60_000).toISOString();
+    return (await runJobs(env, 'cafe', now))
+      .find((j) => j.job === 'website-order:w1')?.state;
+  };
+  return { jobs, dir, order, rows, runs: () => runs, tickAt,
+    now: () => now,
+    record: () => env.records.get('website-order', 'cafe/w1'),
+    // another process takes over: only what was stored is left
+    restart: () => { env = { ...env, owner: 'u' }; },
     step: (fn) => { work = fn; },
     tick: async (n) => {
       now = day(n);
@@ -78,7 +92,8 @@ export function world(seats) {
       .records.map((r) => r.record)
       .filter((a) => a.kind === 'talk-held')
       .sort((a, b) => a.subject.localeCompare(b.subject)),
-    answer: (subject) => answerAlarm({ store,
+    // `goOn`: for a row whose release may buy
+    answer: (subject, goOn) => answerAlarm({ store,
       now: async () => now.replace('T08', 'T09') }, 'cafe', 'talk-held',
-    subject, { kind: 'action', words: WORDS }) };
+    subject, { kind: 'action', words: WORDS, ...(goOn && { goOn }) }) };
 }

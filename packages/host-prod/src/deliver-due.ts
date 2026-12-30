@@ -9,6 +9,7 @@ import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
 import { marketingRecordAsset } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { eachClient } from "./each-client";
+import { heldRow, rowOver } from "./held-row";
 import { releaseHeld, tellHeld } from "./release-hold";
 import { websiteOrders, type OrderDeps, writeAtomic } from "./runner-orders";
 import { underOrderFile } from "./order-file-lock";
@@ -19,7 +20,7 @@ import { receiveSite } from "./form-receiver";
 
 export type Deliver = (i: { client: string; job: string; version: number;
   name: string; files: { path: string; bytes: Uint8Array }[] }) =>
-  Promise<{ ok: boolean; message?: string }>;
+  Promise<{ ok: boolean; message?: string; code?: string }>;
 
 type Made = { artifact?: string; loop?: { job?: string;
   render?: { model?: string; route?: string } } };
@@ -81,7 +82,10 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   const key = `deliver:${c}:${job}`;
   const seen = await h.db.query("select 1 from host_kv where area = "
     + "'runner-done' and key = $1", [key]);
-  if (seen.rows.length > 0) return null;
+  if (seen.rows.length > 0) {
+    await rowOver(h, c, `zip-refused ${job}`, "the zip went out");
+    return null;
+  }
   // the folder must still be the one approved (4qh)
   if (await releaseHeld(h, { client: c, job, file, builds: d.builds })) {
     return null;
@@ -97,19 +101,25 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
       const a = await h.ports.store.get(c, "signup-account", c);
       return a.ok ? a.record.email : null;
     } });
-  if (!sent.ok) {
-    await tellHeld(h, c, job, sent.message);
+  const refused = async (why: string) => {
+    await heldRow(h, c, `zip-refused ${job}`, "your website",
+      `The zip of ${job} did not go out.`, why, job);
+    await tellHeld(h, c, job, why);
     return null;
-  }
+  };
+  if (!sent.ok) return refused(sent.message);
   const r = await d.deliver({ client: c, job, version: 1,
     name: `${c}-site`, files: sent.files });
-  if (!r.ok) {
-    await tellHeld(h, c, job, r.message ?? "the delivery was refused");
+  // no address yet: that wait is the client's, never a team row
+  if (!r.ok && r.code === "origin-unknown") {
+    await rowOver(h, c, `zip-refused ${job}`, "the address is the client's");
     return null;
   }
+  if (!r.ok) return refused(r.message ?? "the delivery was refused");
   await h.db.query("insert into host_kv values ('runner-done', $1, "
     + "'1', $2) on conflict (area, key) do nothing", [key, h.time.iso()]);
   await markDelivered(h, c, file, h.time.iso());
+  await rowOver(h, c, `zip-refused ${job}`, "the zip went out");
   return job;
 }
 

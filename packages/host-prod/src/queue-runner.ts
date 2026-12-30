@@ -2,7 +2,9 @@
 import {
   marketingOk, marketingRefuse, type MarketingRunner,
 } from "@payroll/marketing/marketing";
-import { getUnit, unitByKey, type Unit } from "@payroll/marketing-queue";
+import {
+  getUnit, unitByKey, type Handler, type Unit,
+} from "@payroll/marketing-queue";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import type { NewWork } from "./queue";
 
@@ -39,7 +41,7 @@ export function queuedRunner(db: SqlRunner,
   },
   /** What became of the run placed for a task; the unit that `place`
    * would take, found without placing one. */
-  collect: async (client, task) => {
+  collect: async (client, task, since) => {
     let u: Unit | null = null;
     for (let i = 0; ; i++) {
       const found = await unitByKey(db, client, keyOf(task.id, i));
@@ -47,7 +49,14 @@ export function queuedRunner(db: SqlRunner,
       u = found;
       if (!ended(u) && !await usedUp(client, u, o.kept)) break;
     }
-    if (u === null) return undefined;
+    // asked for one take: a used-up unit answered an earlier one, and
+    // so did one that failed before it began. With no take named, the
+    // recorded run is what settles the task that still runs
+    if (u === null || (since !== undefined
+      && (await usedUp(client, u, o.kept)
+        || (ended(u) && u.createdMs < Date.parse(since))))) {
+      return undefined;
+    }
     return endOf(u) ?? marketingRefuse("pending", "the run is in the queue");
   } };
 }
@@ -67,8 +76,7 @@ function endOf(u: Unit | null): Ended | undefined {
     return run ? marketingOk({ run: run as never })
       : marketingRefuse("unavailable", "the run left no record");
   }
-  const budgetHeld = u?.state === "held" && waits(u.heldReason);
-  if (u?.state === "failed" || (u?.state === "held" && !budgetHeld)) {
+  if (u && ended(u)) {
     return marketingRefuse("unavailable", `the run did not finish: `
       + `${u.state === "held" ? u.heldReason : u.lastCause}`);
   }
@@ -81,7 +89,15 @@ type Kept = (client: string, run: string) => Promise<boolean>;
 const keyOf = (task: string, i: number) =>
   i === 0 ? `run:${task}` : `run:${task}:r${i}`;
 
-const ended = (u: Unit) => u.state === "failed" || u.state === "held";
+/** A unit that ended without a run: failed, or held for a reason that
+ * does not lift by itself. One held for the budget or for payment is
+ * still the task's own. */
+const ended = (u: Unit) => u.state === "failed"
+  || (u.state === "held" && !waits(u.heldReason));
+
+/** The cause of a unit that stepped aside for an earlier one: no try
+ * of its own, so it is not counted among the five. */
+const ASIDE = "an earlier unit of this run stands";
 
 /** A finished run already on record is spent: the task, queued again, is
  * asked afresh. One not yet on record is handed back, never bought twice. */
@@ -100,7 +116,31 @@ async function place(push: (w: NewWork) => Promise<{ unit: Unit }>,
   for (let i = 0, lost = 0; ; i++) {
     const { unit } = await push({ client, kind: "agent-run",
       payload: { task, ...(run ? { run } : {}) }, key: keyOf(task.id, i) });
-    if (ended(unit)) { if (++lost === 5) return unit; continue; }
+    if (ended(unit)) {
+      if (unit.lastCause !== ASIDE && ++lost === 5) return unit;
+      continue;
+    }
     if (!await usedUp(client, unit, kept)) return unit;
   }
 }
+
+/** Whether an earlier unit of the same run still stands: going, waiting
+ * or done and not yet on record. */
+async function shadowed(db: SqlRunner, u: Unit, kept?: Kept) {
+  const at = /^run:(.*?):r(\d+)$/.exec(u.uniqueKey ?? "");
+  if (!at) return false;
+  for (let i = 0; i < Number(at[2]); i++) {
+    const first = await unitByKey(db, u.client, keyOf(at[1]!, i));
+    if (first && !ended(first)
+      && !await usedUp(u.client, first, kept)) return true;
+  }
+  return false;
+}
+
+/** The handler of a run, buying only where no earlier unit of the same
+ * run stands: a second one queued beside it ends without a buy. */
+export const oneBuy = (h: Handler, db: SqlRunner, kept?: Kept):
+Handler => ({ ...h, run: async (u, ctx) =>
+  await shadowed(db, u, kept)
+    ? { ok: false, cause: ASIDE, retryable: false, costMicros: 0 }
+    : h.run(u, ctx) });

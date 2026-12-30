@@ -15,6 +15,7 @@ import type { SearchJobPorts } from "./search-jobs";
 import type { Rules, SearchOrder } from "./search-order";
 import { readPages } from "./search-placements";
 import { levelOfGeo, setProblems, type FindingIn } from "./search-set";
+import { keepZip } from "./zip-store";
 
 type AuditRun = Awaited<ReturnType<typeof audit>>;
 const UA = { "user-agent": "MubinFlowReader" };
@@ -111,13 +112,9 @@ export const folderStore = (dir: string) => async (o: SearchOrder,
   }
 };
 
-/** The delivery zip kept beside the pack. */
-export const folderZip = (dir: string) => async (o: SearchOrder,
-  name: string, bytes: Uint8Array) => {
-  const d = path.join(dir, o.client, o.id);
-  mkdirSync(d, { recursive: true });
-  writeFileSync(path.join(d, name), bytes);
-};
+/** The delivery zip, kept where the client's download reads it. */
+export const keepSearchZip = async (o: SearchOrder, _name: string,
+  bytes: Uint8Array) => keepZip(o.client, bytes);
 
 /** The ports the job needs, over a folder for the packs. */
 export function searchJobPorts(o: { packs: string; rules: Rules;
@@ -130,7 +127,7 @@ export function searchJobPorts(o: { packs: string; rules: Rules;
   return { audit: read, geoRead: read.geoRead, approve: gateApprover(),
     seen: (x, work) => marketingJobSeen(o.store, x.client, x.id, work,
       x.brief, x.brief),
-    store: folderStore(o.packs), storeZip: folderZip(o.packs),
+    store: folderStore(o.packs), storeZip: keepSearchZip,
     ...(seeds.length > 0 ? { placementPages: () => readPages(seeds,
       new Date().toISOString().slice(0, 10)) } : {}),
     rules: o.rules };

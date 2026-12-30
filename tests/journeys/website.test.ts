@@ -11,6 +11,8 @@ import { describe, expect, it } from "vitest";
 import { marketingClientLine } from "../../packages/contract/src";
 import { LANGS, signedPaid, Trail, type Lang } from "./kit";
 import { answerList, confirmBrief, SECRET, signUp, world } from "./world";
+import { briefChat } from "./website-wire";
+import { CARD_COLOURS } from "./website-cards";
 
 describe.each(LANGS)("website journey (%s)", (lang: Lang) => {
   it("runs from sign-up to the concepts, or names the missing step",
@@ -31,6 +33,10 @@ describe.each(LANGS)("website journey (%s)", (lang: Lang) => {
         code: "list-not-complete" });
       await confirmBrief(w, client, job);
       t.did("readback-confirm");
+      // the chat held and handed over: its signed intake opens the file
+      const chat = await briefChat(w, client, order.id, lang,
+        CARD_COLOURS);
+      if (!chat.handed.ok) throw new Error(chat.handed.message);
       await answerList(w, client, order.id);
       const asked = await w.s.flow.pay(client, order.id,
         { success: "/ok", cancel: "/no" });
@@ -39,12 +45,8 @@ describe.each(LANGS)("website journey (%s)", (lang: Lang) => {
       const ev = signedPaid({ session: kept.session!, client,
         order: kept.id, amount: 250_000, secret: SECRET,
         nowMs: w.h.time.ms(), id: "web1" });
-      // the flow's order file of this client (opened with the job)
-      const dir = path.join(w.ordersDir, client);
-      fs.mkdirSync(dir, { recursive: true });
-      const file = path.join(dir, "order.json");
-      fs.writeFileSync(file, JSON.stringify({ client, brand: {
-        kind: "existing" }, orderVersion: 1, signed: [], records: [] }));
+      // the paid unit opens this from the signed intake
+      const file = path.join(w.ordersDir, client, "order.json");
       expect((await w.s.callback(ev.body, "t=1,v1=00")).ok).toBe(false);
       expect((await w.s.callback(ev.body, ev.header)).ok).toBe(true);
       expect((await w.s.book.order(client, order.id))?.state)
@@ -104,6 +106,7 @@ function rig(order: object) {
       {}) },
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
+        list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } };
   const row = { id: "website-order", every: "order", hour: 0, what: "" };

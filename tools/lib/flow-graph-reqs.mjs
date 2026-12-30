@@ -45,10 +45,10 @@ export const GREQS = [
     'counts only when the client confirmed it', probes: [fn(
     'tools/lib/brand-source.mjs', 'brandConditions',
     'tools/brand-source.test.mjs')] },
-  { id: 'verify-loop', ledger: '4mb', text: 'records or site wrong: the ' +
-    'client is told what is wrong and does the step again',
-  probes: [fn('packages/domain-connect/src/plain.ts',
-    'marketingPlainProblems', 'packages/domain-connect/tests/plain.test.ts')] },
+  { id: 'verify-loop', ledger: '4mb', text: 'the site not live yet: the ' +
+    'client is told and checks again', probes: [fn(
+    'apps/web/src/server/job-delivery.ts', 'checkConnected',
+    'apps/web/tests/job-delivery.test.ts')] },
   { id: 'floor-set', ledger: '4mg', text: 'the floor sites are in code by ' +
     'sector, and a sector with none uses the whole set', probes: [fn(
     'packages/contract/src/marketing-floor.ts', 'marketingFloorFor',

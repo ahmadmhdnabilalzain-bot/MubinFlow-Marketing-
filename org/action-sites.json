@@ -65,6 +65,7 @@
    "judge:picture-place"
   ],
   "tools/lib/read-back.mjs": ["client-message"],
+  "packages/worker-service/src/watch-seats.ts": ["client-message"],
   "tools/lib/client-flow-commands.mjs": [
    "client-message",
    "client-question",
@@ -94,7 +95,6 @@
   "apps/web/src/server/chat-people.ts": ["client-message", "client-question"],
   "packages/e2e-agency/src/practice/sessions.ts": ["client-message",
     "client-question"],
-  "apps/web/scripts/w-briefs-run.ts": ["client-question"],
   "packages/host-prod/src/model-ask.ts": [
    "ad-copy",
    "ad-bid",
@@ -141,10 +141,14 @@
   "a read or a sort of the client's own files: it makes nothing": [
    "packages/intake-reader/src/sdk-see.ts",
    "packages/runner/src/sorter.ts",
-   "tools/lib/document-read.mjs"
+   "tools/lib/document-read.mjs",
+   "tools/intake-refile.mjs"
   ],
   "a dry run, paid services stood in: makes nothing for an order": [
    "tools/lib/motion-model-kit.mjs"
+  ],
+  "it hands the runner its session, the actions declared on it": [
+   "packages/host-prod/src/worker.ts"
   ],
   "it asks through the seam social-pictures declares": [
    "tools/lib/social-people.mjs"

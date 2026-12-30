@@ -35,14 +35,17 @@ export async function openRun({ records, folder, say, wiring = {},
   const env = { records, settings: SERVICE_DEFAULTS, owner: 'social-run',
     ports: { socialOrders: wired.ports }, host: { run: {}, ports: {
       notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }),
+      // the records are kept, so a held row can be raised and answered
+      store: { get: (...a) => talks.get(...a),
         list: (...a) => talks.list(...a),
+        create: (...a) => talks.create(...a),
+        replace: (...a) => talks.replace(...a),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } };
   const row = JOBS.find((j) => j.id === 'social-order');
   const iso = () => new Date(clock()).toISOString();
-  return { records, ws,
+  return { records, ws, alarms: talks,
     tick: () => socialOrderJobs(env, row, C, iso(), 'Asia/Dubai'),
     // the act's id is its moment: a second run never overwrites one
     act: (a) => ws.recordSocialAct(records, C, O,

@@ -7,8 +7,8 @@
 // page in the client's language is what the client confirms; until then
 // the order's steps are held. The model call is `deps.ask` (stubbed in
 // tests); the order's record is `order.readBack`.
+import { printOf } from './ask-print.mjs';
 import fs from 'node:fs';
-import path from 'node:path';
 import crypto from 'node:crypto';
 import { languagesOf, launchDateOf } from './visual-flow-amend.mjs';
 import { answerIn, languagesIn } from './scope-languages.mjs';
@@ -20,8 +20,9 @@ import {
 import {
   amendmentCount, missingFacts, requiredFacts,
 } from './read-back-facts.mjs';
-import { pageTalk } from './read-back-talk.mjs';
+import { owedState, pageTalk } from './read-back-talk.mjs';
 import { talkProblems } from './talks.mjs';
+import { intakeIn, mustRead } from './named-intake.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['client-message'];
@@ -37,9 +38,11 @@ const list = (v) => [...new Set((v ?? []).map((x) => String(x).trim()))]
 
 const intakeOf = (order) => {
   try {
-    return JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
-      'utf8'));
-  } catch { return undefined; }
+    return intakeIn(order.intake.file);
+  } catch (e) {
+    mustRead(order, e);
+    return undefined;
+  }
 };
 
 /** The client's language for what it confirms: the intake's, else
@@ -194,20 +197,28 @@ export async function readBack(order, deps) {
     return { problems: ['only an order on a signed intake has a read-back'] };
   }
   const { system, task } = taskOf(order);
+  // the same brief already read, with no talk open: nothing is asked
+  const of = printOf(system, task, ACTIONS);
+  if (order.readBack?.of === of && !order.readBackTalk
+    && !talkProblems(order.readBack.talks).length) {
+    return { order, readBack: order.readBack };
+  }
   const faults = (got) => [...factDiff(factsOf(order), got.facts)
     .map((d) => `${d.fact} differs`),
   ...summaryProblems(got.summary, got.facts, signedOf(order))];
   const named = deps.ask && ((q) => deps.ask({ channel: 'read-back', ...q }));
   const { got, talks } = await pageTalk({ seat: READ_BACK_SEAT, system, task,
-    actions: ACTIONS, faults, key: hashOf(factsOf(order)) },
+    actions: ACTIONS, faults, key: hashOf(factsOf(order)),
+    order: order.jobNumber ?? order.orderId,
+    rows: deps.file ? { file: deps.file } : { on: order } },
   { ...deps, ask: named },
-  structuredClone(order.readBackTalk ?? {}));
+  structuredClone(order.readBackTalk ?? owedState(order.readBack)));
   if (!got) {
     return { problems: ['the read-back seat did not answer in the shape '
       + 'asked'] };
   }
   const { readBackTalk: _, ...done } = order;
-  return recordReadBack(done, got, { ...deps, talks });
+  return recordReadBack(done, got, { ...deps, talks, of });
 }
 
 /** The signed facts the page must keep, and the amendments' count. */
@@ -232,6 +243,7 @@ export function recordReadBack(order, got, deps = {}) {
   const held = diff.length > 0 || faults.length > 0;
   const rec = { status: held ? 'held' : 'awaiting-client', seat:
     READ_BACK_SEAT, at, factsHash: hashOf(facts), facts, diff, faults,
+    of: deps.of,
     summary: got.summary, lang, talks: deps.talks,
     history: [...(order.readBack?.history ?? []),
       ...(order.readBack ? [{ at: order.readBack.at, status:

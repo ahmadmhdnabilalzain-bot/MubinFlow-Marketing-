@@ -48,15 +48,17 @@ export async function marketingSiteCheck(
   const at = now.toISOString();
   const built = e.pages.length > 0 && e.pages.every((p) => p.bytes);
   if (built) {
-    const r = await liveCheck(http, lk, { domain: e.domain,
-      pointsAt: e.pointsAt, version: 1, at, pages: e.pages
-        .map((p) => ({ path: p.path, bytes: p.bytes as Uint8Array })) });
+    const r = await liveCheck(http, { domain: e.domain, version: 1, at,
+      pages: e.pages.map((p) => ({ path: p.path,
+        bytes: p.bytes as Uint8Array })) });
+    // this screen also says whether the client's records are made
     const dns = await dnsRead(lk, e);
     return { domain: e.domain, at, mode: "as-built", https: r.https,
       found: dns.found, ...(dns.error ? { dnsError: dns.error } : {}),
-      dnsPointsAtHost: r.dnsPointsAtHost, passed: r.passed,
+      dnsPointsAtHost: dns.problems.length === 0,
+      passed: r.passed && dns.problems.length === 0,
       pages: r.pages.map((p) => ({ path: p.path, status: p.status })),
-      problems: r.problems };
+      problems: [...r.problems, ...dns.problems] };
   }
   const pages = [];
   for (const p of e.pages) {

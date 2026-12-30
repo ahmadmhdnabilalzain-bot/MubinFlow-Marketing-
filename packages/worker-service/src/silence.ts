@@ -3,6 +3,7 @@
 // the move on the document and tells the client. It never approves a
 // plan, a budget, a recommendation, a regulated client's piece, or
 // anything a person must release; the engine says so, not this file.
+import { reminded } from "./silence-nudge";
 import { MARKETING_SILENCE_DOCUMENTS } from "@payroll/contract";
 import {
   marketingApplyMove, marketingIsPieceDocument,
@@ -13,11 +14,13 @@ import {
   chosenHours, later, noteUnread, toldAt, watchUnsent,
 } from "./answer-window";
 import {
-  marketingKeyedId, marketingOk, marketingPieceIdOf, marketingRefuse,
+  marketingAboutDocument, marketingKeyedId, marketingOk, marketingPieceIdOf,
+  marketingRefuse, marketingTalkShut,
 } from "@payroll/marketing/marketing";
 import { clientTold } from "./client-told";
 import { mailPiece } from "./piece-mail";
 import type { ServiceRecords } from "./records";
+import { talkHoldRow } from "./talk-holds";
 import { CLIENT_RULES_DEFAULT, type ClientRules } from "./settings";
 import type { ServicePorts } from "./types";
 import type { ClientWork } from "./work";
@@ -224,7 +227,19 @@ export async function approveBySilence(ports: ServicePorts,
       planScreen: s.screen === "plan",
       stage: (isFinalPreview(s, revised, pieceIds(w.client, s.key!))
         ? "final" : "first") as Stage });
-    if (!v.approved) continue;
+    if (!v.approved && !(v.why === "not-yet"
+      && s.kind === "client-approve")) continue;
+    const base = `piece/${s.artifact}/${s.version}/${s.key ?? "-"}`;
+    if (s.kind === "client-approve" && !await reminded(
+      { host: { ports }, records }, w.client, { base, scope: base, now,
+        end: Date.parse(since) + Number(window) * 3_600_000 })
+      || !v.approved) continue;
+    // the silence yes is counted only when the piece could go
+    const shut = await marketingTalkShut(ports.store, w.client,
+      marketingAboutDocument(d.record));
+    await talkHoldRow(records, w.client,
+      `silence/${s.artifact}/${s.version}/${s.key}`, shut, now);
+    if (shut) continue;
     const proof = marketingSilenceProof(v.window, v.hoursWaited);
     if (!await move(ports, w, s, proof, w.view.today)) continue;
     await tell(ports, w, s, now, s.kind);

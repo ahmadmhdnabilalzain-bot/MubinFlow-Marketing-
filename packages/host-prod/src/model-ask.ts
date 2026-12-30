@@ -43,7 +43,7 @@ const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
 
 /** The model a roster seat runs on (org/runtime.json); any other role
  * is refused before a call is made. */
-function seatModel(role: string): string {
+export function seatModel(role: string): string {
   const model = modelForRole(role, "");
   if (!model) throw new Error(`role "${role}" is not on the roster`);
   return model;
@@ -94,7 +94,11 @@ Promise<Ask | null> {
           model: marketingModelNow(q.model as string),
           system: q.system as string, task: q.task as string })),
     { folder: { job, root } });
-    if (r.held) throw new Error("review held (4ts): the draft is not final");
+    // held: no try on the step; heldDraft: its row says why it waits
+    if (r.held) {
+      throw Object.assign(new Error("review held (4ts): the draft is not "
+        + "final"), { held: true, heldDraft: true });
+    }
     return r.content;
   };
 }

@@ -83,6 +83,7 @@
     "exists": "This is already there.",
     "revision-used": "Your two revision rounds are used. Ask us for a new set.",
     "approve-again": "This page was old. Check your site, then approve.",
+    "unread": "Your site cannot be read just now. Please try again shortly.",
     "internal-error": "Something went wrong on our side. Please try again soon."
   },
   "operator": {
@@ -443,11 +444,13 @@
       "version": "Version {n}",
       "isNew": "New version",
       "withMaker": "Back with the maker. A new version will come.",
+      "withTeam": "With our team. We will come back to you.",
       "yourComment": "What you asked for on version {n}",
       "stateLabel": {
         "draft": "Being made",
         "ready": "Ready",
         "changes-requested": "Sent back, with the maker",
+        "with-team": "Sent back, with our team",
         "scheduled": "Booked to go out",
         "publishing": "Going out now",
         "public": "Published",
@@ -631,13 +634,30 @@
           "post-behind": "A post did less than usual",
           "week-behind": "A week behind the path",
           "days-not-read": "Figures not read",
-          "grant-lapse": "Access about to end"
+          "grant-lapse": "Access about to end",
+          "talk-held": "A matter waiting on our team",
+          "spend-pace": "Ad spend off its pace",
+          "spend-daily-cap": "A day's ad spend passed its cap",
+          "spend-lifetime-cap": "Ad spend near the total budget",
+          "spend-cost-rise": "The cost of each result rose",
+          "spend-no-conversions": "Ad spend with no conversions"
         },
         "doing": "What we are doing",
         "waiting": "Your account manager answers by {by}.",
         "action": "Action",
         "reason": "Reason",
-        "escalated": "Sent up to the operations manager"
+        "escalated": "Sent up to the operations manager",
+        "stillNeeds": "Still needs: {what}",
+        "need": {
+          "chat": "your own reply, a decision not to send, or a change",
+          "declared": "one of the replies this row offers",
+          "go-on": "a go on, which buys one more run"
+        },
+        "noted": "Noted, not an answer",
+        "by": {
+          "account-manager": "Account manager",
+          "operations-manager": "Operations manager"
+        }
       },
       "sources": {
         "title": "Readings and their sources",
@@ -904,11 +924,7 @@
         "failed": "{domain} was checked live and did not pass."
       },
       "connect": {
-        "title": "Connect {provider}",
-        "guideNeeded": "Your set-up guide for {provider} is being made.",
-        "link": "Open the link to grant access",
-        "done": "I have done this: check my site",
-        "picture": "Picture of this screen"
+        "done": "I have done this: check my site"
       },
       "adjust": {
         "title": "Ask for a change",
@@ -1037,6 +1053,7 @@
       "previewTitle": "Your change set",
       "intro": "What we found on {site}, most important first.",
       "preparing": "We are still preparing it. We will message you soon.",
+      "download": "Download your files",
       "approvedByClient": "You approved it.",
       "approvedBySilence": "Approved after {hours} hours of silence.",
       "silence": "No reply in {hours} hours: we approve it.",
@@ -1424,6 +1441,7 @@
       "bad-period": "Give the day the plan starts and how many days it runs.",
       "past-start": "The plan cannot start before today.",
       "bad-tier": "That tier cannot be ordered.",
+      "service-not-picked": "Which service is this order for?",
       "already-paid": "This package is paid.",
       "order-replaced": "Dates changed: old page closed. Pay this order.",
       "other": "Something did not work. Please try again.",
@@ -1655,6 +1673,9 @@
   },
   "states": {
     "loading": "Loading your page",
+    "away": {
+      "line": "We can't show this right now. Please try again in a few minutes."
+    },
     "problem": {
       "title": "This page did not load",
       "lead": "Nothing is lost. Try again soon, or tell your manager.",
@@ -1679,6 +1700,9 @@
     "no-price": "The price is not set yet. Your order waits here."
   },
   "appConcepts": {
+    "checkingNew": "A new version is being checked.",
+    "finishingNew": "A new version is being finished.",
+    "finishing": "Your team is still finishing this.",
     "title": "Choose your direction",
     "lead": "Five ideas for your website, each drawn as a full page.",
     "concept": "Idea {n}",

@@ -4,6 +4,7 @@
 // math and the pass are computed by code from the piece's own words and
 // the scores; a stored verdict whose figures do not follow from them is
 // refused, never trusted (LEDGER 4lc).
+import { marketingSameValues as same } from "./marketing-same";
 import { z } from "zod";
 import { text } from "./primitives";
 import {
@@ -66,9 +67,6 @@ export const marketingCdFaultsOf = (p: PieceT, template: boolean):
   copy: p.copy, brief: [...p.facts, ...p.results],
   focal: p.focal?.count ?? null, hasResult: p.results.length > 0,
   ...(p.signedHeadlines ? { signed: p.signedHeadlines } : {}) });
-
-const same = (a: unknown, b: unknown) =>
-  JSON.stringify(a) === JSON.stringify(b);
 
 /** Why a verdict's figures do not follow from its piece and scores. */
 export function marketingCdFigureProblems(v: Pick<MarketingCdVerdict,

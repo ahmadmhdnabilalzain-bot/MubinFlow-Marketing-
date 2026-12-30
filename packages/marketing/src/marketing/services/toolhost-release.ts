@@ -18,13 +18,18 @@ import {
 } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingReadView, type MarketingView } from "./orchestrator-facts";
-import { marketingFindDoc, marketingMoveStored } from "./toolhost-moves";
+import {
+  marketingFindDoc, marketingMoveStored, marketingRunAt,
+} from "./toolhost-moves";
 import {
   marketingBuildPayload, type MarketingBuilt,
 } from "./toolhost-payload";
 import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
+import {
+  marketingPieceHeld, marketingRefusedWords,
+} from "./consent-release";
 import { marketingNoBudgetFor, marketingSpendFacts } from "./toolhost-spend";
 import { marketingAttentionHoldOf } from "./toolhost-review";
 import { marketingDocumentReady, marketingStepCalls } from "./toolhost-gate";
@@ -45,7 +50,8 @@ export async function judge(env: MarketingToolEnv, tx: MarketingStoreOps,
       `${i.standingRelease}/${v.period}`);
   const kind = MARKETING_ACTION_CLASSES.find((c) => c.id === i.action)?.kind;
   const holds = await heldPlatforms(tx, client, b.platform);
-  const attention = await marketingAttentionHoldOf(tx, client, b.item);
+  const attention = await marketingAttentionHoldOf(tx, client, b.item,
+    b.type === "post" ? b.ref : undefined);
   return marketingDecideAction({ holds,
     ...(attention ? { attentionHold: true } : {}), action: i.action,
     agent, client,
@@ -164,7 +170,7 @@ async function releasePolicy(env: MarketingToolEnv, tx: MarketingStoreOps,
   i: Input, b: MarketingBuilt, v: MarketingView) {
   if (!marketingPolicyApplies(i.action)) return { kind: "pass" as const };
   const g = b.body === undefined && i.ref !== undefined
-    ? await marketingFindDoc(tx, env.run.client, i.ref, env.run.step)
+    ? await marketingFindDoc(tx, env.run.client, i.ref, marketingRunAt(env.run))
     : null;
   return marketingPolicyDoor(tx, env.run.client,
     marketingWordsOf(b.body ?? g?.record.body), v.today);
@@ -190,13 +196,33 @@ async function actionId(tx: MarketingStoreOps, client: string, i: Input,
   }
 }
 
+/** A piece made with a picture since refused does not leave. */
+async function pictureHold(env: MarketingToolEnv, i: Input) {
+  if (i.ref === undefined) return null;
+  const g = await marketingFindDoc(env.ports.store, env.run.client, i.ref,
+    env.run.step);
+  const content = [i, g?.record.body];
+  const now = await env.ports.clock.now();
+  if (!now.ok) return marketingToolNo("facts-unreadable", "no clock");
+  // two pieces of one kind are told apart by their key
+  const key = g?.record.key;
+  const piece = key ? `${i.ref.artifact} ${key}` : i.ref.artifact;
+  const held = await marketingPieceHeld(env.ports.store, env.run.client,
+    piece, content, now.instant);
+  if (!held.length) return null;
+  const theirs = await marketingRefusedWords(env.ports.store,
+    env.run.client, held);
+  return marketingToolNo("action-refused", `${piece} uses a picture the `
+    + `client has not left in use: ${held.join(", ")}. ${theirs}`.trim());
+}
+
 async function gateOf(env: MarketingToolEnv, tx: MarketingStoreOps,
   i: Input, v: MarketingView) {
   if (i.ref === undefined) return null;
   const step = marketingStepCalls(env, i.ref);
   if (step) return step;
   const g = await marketingFindDoc(tx, env.run.client, i.ref,
-    env.run.step);
+    marketingRunAt(env.run));
   if (!g) return marketingToolNo("no-such-document", "none stored");
   return marketingDocumentReady(env, i.action, g.record,
     g.record.major ?? v.major);
@@ -213,6 +239,8 @@ export async function marketingToolRelease(env: MarketingToolEnv,
     return marketingToolNo("action-refused", "the win plan is the "
       + "agency's own paper: it is never shown to a client (LEDGER 4ba)");
   }
+  const pictured = await pictureHold(env, i);
+  if (pictured) return pictured;
   const r = await store(env, i);
   if (!r.ok && r.code === "gated") {
     return marketingRefuse("refused" as const, r.message);

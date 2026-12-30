@@ -93,4 +93,21 @@ describe("the read-back of a paid order", () => {
     expect(w.paid).toEqual([]);
     await w.h.close();
   }, 60_000);
+
+  it("names a missing service as the reason, not an unreadable record",
+    async () => {
+      const w = await paidLogo(PAGE);
+      const got = await w.h.ports.store.get(CLIENT, "signup-order",
+        w.order);
+      if (!got.ok) throw new Error(got.message);
+      const { service: _none, ...rest } = got.record;
+      expect(await w.h.ports.store.replace(CLIENT, "signup-order", rest,
+        got.version)).toMatchObject({ ok: true });
+      await w.step.run();
+      const held = await w.records.get<{ reasons: string[] }>(
+        "senior-queue", `${CLIENT}/read-back/${w.order}`);
+      expect(held!.reasons.join(" "))
+        .toContain("no service is set for the paid order");
+      await w.h.close();
+    }, 60_000);
 });

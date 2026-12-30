@@ -7,7 +7,8 @@
 //   node tools/claude-seat.mjs --model <id> --system s.md
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
 import 'tsx';
-import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
+import { LEAN } from "./lib/claude-spawn.mjs";
+import { ACCOUNT_EXIT, runClaude, SILENT_EXIT } from "./lib/claude-run.mjs";
 import { takenFrom } from "./lib/claude-pair.mjs";
 export { LEAN };
 import fs from "node:fs";
@@ -20,6 +21,9 @@ import { estimateSeatTokens, estimateSeatUsd } from
   "./lib/seat-cost.mjs";
 import { withKnowledge, withPassages } from "./lib/model-door.mjs";
 import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
+import { accepts, answered, doorIn } from "./lib/paid-answers.mjs";
+import { choiceOf } from "./lib/second-read.mjs";
+import { faultOf, isSilence, noAnswer } from "./lib/seat-silence.mjs";
 import { withScope } from "./lib/judging-hold.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
 import {
@@ -58,19 +62,25 @@ export function claudeArgs(model, system) {
   return args;
 }
 
-function claude(model, system, task) {
-  return new Promise((resolve, reject) => {
-    const args = claudeArgs(model, system);
-    const p = spawnClaude(args);
-    let out = ""; let err = "";
-    p.stdout.on("data", (d) => (out += d));
-    p.stderr.on("data", (d) => (err += d));
-    p.on("error", reject);
-    p.on("close", (c) => c === 0 ? resolve(out)
-      : reject(new Error(`claude exited ${c}: ${(err || out).slice(-300)}`)));
-    p.stdin.end(task);
-  });
+async function claude(model, system, task) {
+  const { code, out, err } = await runClaude(claudeArgs(model, system), task);
+  if (code === 0 && out.trim()) return out;
+  throw endedBy(code, out, err);
 }
+
+/** A client that gave no result, as its error: nothing at all, or typed
+ * trouble that passes by itself, is silence (lib/seat-silence.mjs). */
+function endedBy(code, out, err) {
+  const words = `claude exited ${code}: ${(err || out).slice(-300)}`;
+  if (!`${out}${err}`.trim()) return noAnswer(words);
+  let got;
+  try { got = JSON.parse(out); } catch { return new Error(words); }
+  return got.is_error
+    ? faultOf(words, { status: got.api_error_status }) : new Error(words);
+}
+
+/** Who reads an answer before it is kept (`--read`). */
+const READERS = { "second-read": choiceOf };
 
 /** The door's prefix and whether the API's cache holds it now. */
 const warmth = (k, model) => ({ prefix: k.prefix,
@@ -79,13 +89,19 @@ const warmth = (k, model) => ({ prefix: k.prefix,
 /** One metered call through the usage gateway. No cap holds it
  * (LEDGER 4ui): its expected and actual cost are logged, and a call
  * over its expectation is flagged. */
-async function oneCall(a, { model, system, task, step }) {
+async function oneCall(a, { model, system, task, step, read }) {
   // `--answers lines`: the gate's writer returns LINE records
   const answers = a.answers;
   const alias = aliasOf(model);
+  const reading = read ?? READERS[a.read];
+  let door;
+  doorIn();
   const r = await withUsage({ actions: ACTIONS,
     job: a.job, step: step ?? a.step,
-    role: a.role ?? "arabic-editor", service: a.service }, () => gatedCommand({
+    role: a.role ?? "arabic-editor", service: a.service,
+    services: a.services?.split(","),
+    // the caller's word that no order stands, so no brief either
+    preBrief: a["no-order"] === "yes" || undefined }, () => gatedCommand({
     provider: "anthropic", model, query: task, answers,
     stepKind: step?.endsWith("-review") ? "review" : "make",
     // what the door packed decides it, so a run's budget is kept honest
@@ -94,14 +110,15 @@ async function oneCall(a, { model, system, task, step }) {
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
       task) }, async (k) => {
     const full = withKnowledge(system, k);
-    const j = JSON.parse(await claude(model, full,
-      withPassages(task, k)));
+    door = await asked({ model, full, sent: withPassages(task, k),
+      step: step ?? a.step });
+    const j = door.got;
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix, Date.now(), model);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);
     return { costUsd: j.total_cost_usd ?? 0, requestId: j.session_id,
-      units: { tokensIn: j.usage?.input_tokens
+      units: { tokensIn: (j.usage?.input_tokens ?? 0)
         + (j.usage?.cache_creation_input_tokens ?? 0)
         + (j.usage?.cache_read_input_tokens ?? 0),
       tokensOut: j.usage?.output_tokens,
@@ -109,7 +126,19 @@ async function oneCall(a, { model, system, task, step }) {
       cacheWrite: j.usage?.cache_creation_input_tokens ?? 0 },
     text: j.result, model: at };
   }));
+  // kept as proved only once its reader took it
+  if (await accepts(reading, r.text)) door.accept();
+  else if (reading) door.reject();
+  door.returned();
   return r;
+}
+
+/** The command's answer, from the store where this request was paid: the
+ * result as the command reports it, and `accept`, `returned`. */
+function asked({ model, full, sent, step }) {
+  return answered({ model, task: sent, system: full, step }, async () =>
+    JSON.parse(await claude(model, full, sent)),
+  (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))));
 }
 
 /** A seat's own drafting (`--work`) is a generation: it runs the
@@ -119,8 +148,8 @@ async function oneCall(a, { model, system, task, step }) {
 async function generated(a, system, task, d = {}) {
   const cfg = loopConfig(d.root);
   // the work's own word ("support") is no service: the call names one
-  const service = a.service ?? process.env.MF_USAGE_SERVICE
-    ?? cfg.workServices?.[a.work];
+  const service = a.service ?? a.services?.split(",")[0]
+    ?? process.env.MF_USAGE_SERVICE ?? cfg.workServices?.[a.work];
   const r = await generateWith({ actions: ACTIONS,
     id: `${a.job}:${a.step}`, kind: "text",
     service, task }, (c) => oneCall(a, { ...c,
@@ -223,6 +252,7 @@ async function seat(a, d) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   main(process.argv.slice(2)).catch((e) => {
     console.error(e.message);
-    process.exit(1);
+    process.exit(isSilence(e) ? SILENT_EXIT
+      : e.account ? ACCOUNT_EXIT : 1);
   });
 }

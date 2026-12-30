@@ -1,11 +1,12 @@
 // A take chosen by eye is kept (LEDGER 4zd): the cover is that very
 // picture, cropped, and the person in it becomes the cast person of every
 // later picture. Nothing is generated: a chosen picture is never redrawn.
+import { madeOf } from './strict-answer.mjs';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import { bibleOf, filePerson } from './people-cast.mjs';
-import { received } from './talk-seat.mjs';
+import { heldAnswer, received } from './talk-seat.mjs';
 import { talkProblems } from './talks.mjs';
 
 const sharp = createRequire(new URL(
@@ -87,13 +88,15 @@ export async function lockStep({ w, dir, take, character, ask, model, say,
     const { text } = await ask({ channel: 'direction',
       step: 'lock-person', model,
       task: `${LOOK}${asked}`, files: [{ name: 'picture.png', bytes }] });
-    const got = JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
-    if (!got.head || !got.person) throw new Error('the main person was '
+    const got = madeOf(String(text));
+    if (!got?.head || !got.person) throw new Error('the main person was '
       + 'not found in the take');
     return got;
   };
-  let seen = await look('');
-  const talk = await received(talks, { prefix: `direction/lock/${take}`,
+  const prefix = `direction/lock/${take}`;
+  const kept = heldAnswer(talks, prefix);
+  let seen = kept ? JSON.parse(kept) : await look('');
+  const talk = await received(talks, { prefix,
     channel: 'direction', maker: 'generation-specialist',
     director: 'creative-director', material: () => JSON.stringify(seen), say,
     save, handlesHeld: 'the lock stops below, saying nothing is locked',

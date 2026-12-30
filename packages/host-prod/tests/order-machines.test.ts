@@ -26,8 +26,8 @@ import { world } from "./order-world";
 // the pre-make pause (LEDGER 4tr) holds every visual step; no variable
 // lifts it, so a test that makes with fakes opens the gate in code
 import "../../../tools/lib/gate-testkit.mjs";
+import { conceptFingerprint } from "../../../tools/lib/step-loop.mjs";
 import { hashOf, headlineLines }
-  // @ts-expect-error plain module of the tools
   from "../../../tools/lib/arabic-headlines.mjs";
 
 const OID = "00000000-0000-4000-8000-0000000000a1";
@@ -76,7 +76,15 @@ function approvedPick(dir: string) {
   const file = path.join(dir, "concept.json");
   fs.writeFileSync(file,
     JSON.stringify({ body: { landingConcepts: [concept] } }));
-  return { records: { artifact: "website-concept", files: [file] },
+  // the picture of the one preview made: the pick takes its print
+  const picture = path.join(dir, "idea-1.png");
+  fs.writeFileSync(picture, "the picture picked");
+  const preview = path.join(dir, "preview.json");
+  fs.writeFileSync(preview, JSON.stringify({ body: {
+    fingerprint: conceptFingerprint([concept]), previews: [
+      { concept: concept.id, image: picture, outcome: "passed" }] } }));
+  return { preview: { artifact: "concept-preview", files: [preview] },
+    records: { artifact: "website-concept", files: [file] },
     arabicHeadlines: { concept: concept.id, approved: true,
       hash: hashOf(headlineLines(concept)),
       models: ["claude-opus-5-5", "claude-sonnet-5-5"] } };
@@ -103,7 +111,7 @@ describe("a signed paid event reaches each order machine", () => {
           "website-concept", "website-concept-pictures", "website-visuals",
           "website-design", "website-motion"], records: [
           { artifact: "council-record" }, ok.records,
-          { artifact: "concept-preview" },
+          ok.preview,
           { artifact: "website-concept-pictures" }] }));
       expect((await w.s.callback(w.ev.body, "0".repeat(64))).ok).toBe(false);
       await w.round();
@@ -299,6 +307,17 @@ describe("a signed paid event reaches each order machine", () => {
     await w.round();
     expect(got).toEqual([OID]);
     await w.h.close();
+  }, 60_000);
+  it("a paid search order this host cannot start is still told it "
+    + "was received", async () => {
+    const none = await paidOther("search-optimisation", { env: {} });
+    await none.round();
+    const { queuedMessages } = await import(
+      "@payroll/marketing-worker-service");
+    const said = await queuedMessages(pgRecords(none.h.db,
+      none.h.time.iso), CLIENT);
+    expect(said.map((m) => m.key)).toContain(`order/${OID}/received`);
+    await none.h.close();
   }, 60_000);
   it("logo: the signed intake's answers reach the order's file",
     async () => {

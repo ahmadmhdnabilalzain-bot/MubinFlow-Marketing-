@@ -6,16 +6,17 @@
 // through the knowledge door, each by the seat the machine names. Nothing
 // here is scripted: a seat's answer that is not what was asked for is
 // refused and the step is tried again by the next tick.
+import { aloneOf, aloneSaid, madeOf, unlabelled }
+  from "../../../tools/lib/strict-answer.mjs";
 import { marketingJobSeen } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingTalk } from "@payroll/engine/marketing";
-import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import { audit } from "@payroll/marketing-site-audit";
 import { sectionOf } from "@payroll/marketing-site-audit";
 import { readiness } from "@payroll/marketing-ai-visibility";
-import { HAVE_FORM, receiptOf }
+import { folderStore, HAVE_FORM, keepSearchZip, receiptOf }
   from "@payroll/marketing-worker-service";
 import type {
   ChangeSet, SearchOrder, SearchPorts, SearchRules,
@@ -110,10 +111,8 @@ const shown = (set: ChangeSet) => ({ site: set.site,
 const turnsOf = (t: MarketingTalk) =>
   (t.turns ?? []).map((x) => ({ by: x.by, kind: x.kind, text: x.text }));
 
-export function replyOf(text: string): { words: string; drop: string[] } {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const j = m ? JSON.parse(m[0]) as { words?: unknown; drop?: unknown }
-    : null;
+function replyFrom(got: unknown): { words: string; drop: string[] } {
+  const j = got as { words?: unknown; drop?: unknown } | null;
   if (!j || typeof j.words !== "string" || !j.words.trim()
     || !Array.isArray(j.drop) || j.drop.some((d) => typeof d !== "string")) {
     throw new Error("the seat's answer is not a reply");
@@ -121,11 +120,14 @@ export function replyOf(text: string): { words: string; drop: string[] } {
   return { words: j.words, drop: j.drop as string[] };
 }
 
+/** The maker's reply: made content, which the approver judges next. */
+export const replyOf = (text: string) => replyFrom(madeOf(text));
+
 /** The ruler's answer: a reply that says whether the set stands. */
-function rulingOf(text: string) {
-  const got = replyOf(text);
-  const { stands } = JSON.parse(/\{[\s\S]*\}/.exec(text)![0]) as
-    { stands?: unknown };
+export function rulingOf(text: string) {
+  const said = aloneSaid(text);
+  const got = replyFrom(said);
+  const { stands } = said as { stands?: unknown };
   if (typeof stands !== "boolean") {
     throw new Error("the ruling does not say whether the set stands");
   }
@@ -148,8 +150,8 @@ const SYSTEM = "You are the senior seat that approves a change set for a "
 /** The seat's answer, or a refusal: nothing else is taken as a verdict. */
 export function verdictOf(text: string): { verdict: "approved" | "returned";
   notes: string[] } {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const j = m ? JSON.parse(m[0]) as { verdict?: unknown; notes?: unknown }
+  const m = aloneOf(unlabelled(text));
+  const j = m ? m as { verdict?: unknown; notes?: unknown }
     : null;
   if (!j || (j.verdict !== "approved" && j.verdict !== "returned")
     || !Array.isArray(j.notes) || j.notes.length > 5
@@ -229,15 +231,13 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       { role: talk.ruler!,
       system: RULING, task: JSON.stringify({ ...shown(set), seen,
         turns: turnsOf(talk) }) }))),
+    takeBack: marketingRuling(async (set, talk, question) => o.ask({
+      role: talk.ruler!, system: question,
+      task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) }) })),
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE_FORM, task: talk.answer! })),
-    store: async (order: SearchOrder, files) => {
-      const d = path.join(o.out, "pack", order.client, order.id);
-      mkdirSync(d, { recursive: true });
-      for (const [n, t] of Object.entries(files)) {
-        writeFileSync(path.join(d, path.basename(n)), t);
-      }
-    },
+    store: folderStore(path.join(o.out, "pack")),
+    storeZip: keepSearchZip,
     facts: reportFacts({ ask: o.ask, now: o.now
       ?? (() => new Date().toISOString()),
     ...(o.gsc ? { gsc: o.gsc } : {}),

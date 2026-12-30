@@ -7,8 +7,9 @@ import {
   MARKETING_INTAKE_FIELDS, MARKETING_POSITIONING_FIELDS,
   type MarketingIntakeService,
 } from "@payroll/contract";
-import type {
-  MarketingIntakeAgent, MarketingIntakeReviewer,
+import {
+  marketingIntakeLine, marketingIntakeText,
+  type MarketingIntakeAgent, type MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
 
 type Env = Record<string, string | undefined>;
@@ -20,12 +21,51 @@ const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
   way: "known" as const, status: "met" as const }];
 
-const floorOf = (service: MarketingIntakeService) => {
+const fieldsOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
-  const all = new Set<string>([...f.required, ...f.optional,
-    ...MARKETING_POSITIONING_FIELDS]);
-  return [...all].map((field) => ({ field,
-    value: ANSWERS[field] ?? `answer for ${field}` }));
+  return [...new Set<string>([...f.required, ...f.optional,
+    ...MARKETING_POSITIONING_FIELDS])];
+};
+
+/** The questions of the lines that close by consent only. */
+const consents = (service: MarketingIntakeService) =>
+  fieldsOf(service).flatMap((field) => {
+    const line = marketingIntakeLine(service, field);
+    if (line?.answer !== "consent") return [];
+    const en = line.en as string | string[];
+    return [{ field,
+      ask: typeof en === "string" ? en : marketingIntakeText(en) }];
+  });
+
+type Turn = { from: string; text: string };
+
+/** What we said just before the client's latest messages. */
+const lastAsked = (turns: Turn[]) => {
+  let i = turns.length - 1;
+  while (i >= 0 && turns[i]!.from === "client") i -= 1;
+  const ours: string[] = [];
+  for (; i >= 0 && turns[i]!.from !== "client"; i -= 1) {
+    ours.push(turns[i]!.text);
+  }
+  return ours.join(" ");
+};
+
+/** Each answer. A consent is declared only when we have just asked
+ * for it, and is what the client's reply said, never taken for
+ * granted. */
+const floorOf = (service: MarketingIntakeService, turns: Turn[]) => {
+  const asks = new Map(consents(service).map((c) => [c.field, c.ask]));
+  const ours = lastAsked(turns);
+  const reply = turns.filter((t) => t.from === "client").at(-1)?.text;
+  const answer = /\byes\b/i.test(reply ?? "") ? "yes" : "unclear";
+  return fieldsOf(service).flatMap((field) => {
+    const question = asks.get(field);
+    if (question === undefined) {
+      return [{ field, value: ANSWERS[field] ?? `answer for ${field}` }];
+    }
+    return ours.includes(question)
+      ? [{ field, value: "yes", answer, question }] : [];
+  });
 };
 
 const DIFFERENCE = "Baked the same day";
@@ -56,12 +96,14 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
     }
     // a second order opens on what was said before (5bz)
     if (!spoke) {
-      return { say: i.profile?.includes("Earlier talks")
+      const open = i.profile?.includes("Earlier talks")
         ? "I have what you told us before. What is new this time?"
-        : "Tell me about your business." };
+        : "Tell me about your business.";
+      return { say: [open, ...consents(service).map((c) => c.ask)]
+        .join(" ") };
     }
     return { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
-      + "as agreed.", ready: true, floor: floorOf(service),
+      + "as agreed.", ready: true, floor: floorOf(service, i.state.turns),
       needs: NEEDS, positioning: POSITIONING,
       sector: { words: "A home bakery", id: "food-drink" },
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],

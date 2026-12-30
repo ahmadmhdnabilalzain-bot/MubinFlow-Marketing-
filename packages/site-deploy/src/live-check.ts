@@ -1,20 +1,18 @@
 // The live check (LEDGER 4lo): the site is on the client's own domain.
-// HTTPS answers, DNS points at the host, and each built page is served
-// as built. Handing over files proves none of this. The record it
-// returns is what the job files; nothing here writes.
+// HTTPS answers there and each built page is served as built. We never
+// host it (4qt), so no address of ours is looked for. Handing over files
+// proves none of this. The record it returns is what the job files;
+// nothing here writes.
 import { createHash } from "node:crypto";
 import type { Http } from "./http";
-import { type Expected, type Resolver, recordProblems }
-  from "./resolve-check";
 
 export type BuiltPage = { path: string; bytes: Uint8Array };
 export type LiveInput = {
-  domain: string; pointsAt: Pick<Expected, "type" | "content">;
-  pages: readonly BuiltPage[]; version: number; at: string;
+  domain: string; pages: readonly BuiltPage[]; version: number; at: string;
 };
 export type LiveResult = {
   domain: string; version: number; at: string;
-  https: boolean; dnsPointsAtHost: boolean;
+  https: boolean;
   pages: { path: string; status: number; matchesBuild: boolean }[];
   passed: boolean; problems: string[];
 };
@@ -32,10 +30,8 @@ async function page(
   } catch { return { path: p.path, status: 0, matchesBuild: false }; }
 }
 
-/** Runs the three checks; `passed` only when all three hold. */
-export async function liveCheck(
-  http: Http, resolver: Resolver, i: LiveInput,
-): Promise<LiveResult> {
+/** Runs the checks; `passed` only when all hold. */
+export async function liveCheck(http: Http, i: LiveInput): Promise<LiveResult> {
   const problems: string[] = [];
   const pages = [];
   for (const p of i.pages) pages.push(await page(http, i.domain, p));
@@ -45,18 +41,7 @@ export async function liveCheck(
     problems.push(`${p.path} is not served as built (status ${p.status})`);
   }
   if (pages.length === 0) problems.push("no built page was named");
-  let dnsProblems: string[];
-  try {
-    dnsProblems = await recordProblems(resolver,
-      [{ name: i.domain, ...i.pointsAt }]);
-  } catch (e) {
-    dnsProblems = [`DNS could not be read: ${e instanceof Error
-      ? e.message : "fault"}`];
-  }
-  problems.push(...dnsProblems);
-  const dnsPointsAtHost = dnsProblems.length === 0;
-  const passed = https && dnsPointsAtHost && pages.length > 0
-    && pages.every((p) => p.matchesBuild);
+  const passed = https && pages.every((p) => p.matchesBuild);
   return { domain: i.domain, version: i.version, at: i.at, https,
-    dnsPointsAtHost, pages, passed, problems };
+    pages, passed, problems };
 }

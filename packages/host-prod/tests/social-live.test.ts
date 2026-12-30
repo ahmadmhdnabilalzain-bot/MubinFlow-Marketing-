@@ -112,7 +112,7 @@ describe.skipIf(!LIVE && !REPLAY)("W-SOCPROD live: sign-up to the zip", () => {
       "social-delivery", `${CLIENT}/${w.order}`);
     expect(d?.sha256).toMatch(/^[0-9a-f]{64}$/);
     const { readZip } = await import(pathToFileURL(path.resolve(
-      import.meta.dirname, "../../../apps/web/src/server/zip-store.ts"))
+      import.meta.dirname, "../../worker-service/src/zip-store.ts"))
       .href) as { readZip(c: string, r: string): Uint8Array | null };
     const bytes = readZip(CLIENT, d!.ref)!;
     expect(createHash("sha256").update(bytes).digest("hex"))

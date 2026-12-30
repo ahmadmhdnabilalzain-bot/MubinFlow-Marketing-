@@ -1,13 +1,17 @@
 // A ruling that the work does not stand (4rd): the maker is handed the
 // ruling's words, and only new work closes the talk.
+import { jobTalks } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import { sheetTalk } from './lib/document-sheet-talk.mjs';
 import { readComment } from './lib/comment-reading.mjs';
 import { chooseViews } from './lib/screen-choice.mjs';
 
 const RULED = 'Name the price in dirhams.';
 const no = '{"settled":false,"words":"still open"}';
+// the checker's finding, `said` being its reply as it came
+const FOUND = { lost: ['a date'], wrong: [],
+  said: '{"lost":["a date"],"wrong":[]}' };
 const ruling = JSON.stringify({ stands: false, words: RULED });
 const have = '{"confirmed":true,"words":"I have it."}';
 const moves = (step) => (step === 'rule' ? ruling
@@ -17,10 +21,10 @@ const ofTask = (system, task) => (/Rule on|did not agree/.test(
   ? have : no);
 
 async function sheet(change) {
-  const held = { talks: [], sheet: ['one'], save: async () => {} };
+  const held = { talks: jobTalks(), sheet: ['one'], save: async () => {} };
   const asked = [];
   const run = sheetTalk(held, 's/1', 'the file', {
-    check: async () => ({ lost: ['a date'], wrong: [], said: 'a date' }),
+    check: async () => FOUND,
     mend: async (_, text) => {
       asked.push(text);
       return change && text.includes(RULED) ? ['one', 'two'] : ['one'];
@@ -39,7 +43,7 @@ test('document sheet: the writer is handed the ruling', async () => {
 });
 
 async function comment(change) {
-  const talks = [];
+  const talks = jobTalks();
   const asked = [];
   await readComment({ comment: 'make it bolder', piece: 'p', told: {},
     service: 'website', model: 'm', keep: { talks, id: 'c/1' },
@@ -55,7 +59,7 @@ async function comment(change) {
 }
 
 test('comment reading: a ruling not acted on holds it', async () => {
-  const talks = [];
+  const talks = jobTalks();
   await assert.rejects(readComment({ comment: 'make it bolder', piece: 'p',
     told: {}, service: 'website', model: 'm', keep: { talks, id: 'c/1' },
     ask: async (q) => ({ text: q.task.includes('"earlierWishes"')
@@ -71,7 +75,7 @@ test('comment reading: only a new reading is acted', async () => {
 });
 
 async function screens(change) {
-  const held = { rounds: [], talks: [] };
+  const held = { rounds: [], talks: jobTalks() };
   const screens = ['home', 'list'].map((id) => ({ id,
     bytes: Buffer.from(id) }));
   const asked = [];
@@ -91,7 +95,7 @@ async function screens(change) {
 
 test('screen check: the director is ruled and must choose anew', async () => {
   const run = async (change) => {
-    const held = { rounds: [], talks: [] };
+    const held = { rounds: [], talks: jobTalks() };
     const screens = ['home', 'list'].map((id) => ({ id,
       bytes: Buffer.from(id) }));
     await chooseViews({ name: 'P', does: 'runs work', screens }, { held,
@@ -137,7 +141,7 @@ function director(verdict, newOn) {
 
 test('screen: a second try asks the director again', async () => {
   for (const verdict of ['vague', 'right']) {
-    const held = { rounds: [], talks: [] };
+    const held = { rounds: [], talks: jobTalks() };
     const d = director(verdict, 2);
     for (let run = 0; run < 2; run += 1) {
       await chooseViews({ name: 'P', does: 'd', screens: SCREENS },
@@ -159,36 +163,44 @@ const dies = (done) => {
   };
 };
 
-test('screen: a run that dies after the new choice still acts', async () => {
-  const held = { rounds: [], talks: [] };
+test('screen: a run that dies after the new choice still acts', async (t) => {
+  // a broken call is due again on the clock, ten minutes on
+  mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  t.after(() => mock.timers.reset());
+  const held = { rounds: [], talks: jobTalks() };
   held.save = dies(() => held.rounds.at(-1)?.views[0] === 'list');
   const d = director('vague', 1);
   const run = () => chooseViews({ name: 'P', does: 'd', screens: SCREENS },
     { held, ask: d.ask });
   await assert.rejects(run(), /the run died/);
+  mock.timers.setTime(Date.now() + 11 * 60_000);
   await run().catch(() => {});
   assert.equal(d.asked.length, 1, 'the saved choice is not paid for twice');
   assert.ok(held.talks[0].acted);
 });
 
-test('sheet: a run that dies after the mend still acts', async () => {
-  const held = { talks: [], sheet: ['one'] };
+test('sheet: a run that dies after the mend still acts', async (t) => {
+  // a broken call is due again on the clock, ten minutes on
+  mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  t.after(() => mock.timers.reset());
+  const held = { talks: jobTalks(), sheet: ['one'] };
   held.save = dies(() => held.sheet.length === 2);
   let mends = 0;
   const run = () => sheetTalk(held, 's/1', 'the file', {
-    check: async () => ({ lost: ['a date'], wrong: [], said: 'a date' }),
+    check: async () => FOUND,
     mend: async (_, text) => (text.includes(RULED)
       ? (mends += 1, ['one', 'two']) : ['one']),
     keep: (raw) => raw,
     ask: async (q) => ({ text: ofTask(q.system, q.task) }) });
   await assert.rejects(run(), /the run died/);
+  mock.timers.setTime(Date.now() + 11 * 60_000);
   await run();
   assert.equal(mends, 1);
   assert.ok(held.talks[0].acted);
 });
 
 test('comment reading: a saved new reading is not read again', async () => {
-  const talks = [];
+  const talks = jobTalks();
   let held;
   let asked = 0;
   let dead = false;

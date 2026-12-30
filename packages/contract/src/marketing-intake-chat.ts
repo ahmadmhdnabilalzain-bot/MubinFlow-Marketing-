@@ -4,6 +4,7 @@
 // holds only gates: a tiny floor of facts the business cannot run
 // without, the site survey for an upgrade, a second agent's recorded
 // "enough" on the current brief, and the client's own confirmation.
+import { MarketingPassedWords } from "./marketing-support-entry";
 import { MarketingArabicVariety } from "./marketing-arabic-variety";
 import { z } from "zod";
 import { MarketingBrandSource } from "./marketing-brand-source";
@@ -86,20 +87,38 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
 ]);
 export type MarketingWebsiteStudy = z.infer<typeof MarketingWebsiteStudy>;
 
+/** The client messages an agent's turn answers: a chat record takes a
+ * reply to the same ones once. Older turns have none. */
+export const MarketingAnswersTo = z.array(marketingData(200)).min(1)
+  .max(MARKETING_RUNAWAY_ITEMS).optional();
+
 const Turn = z.strictObject({
   from: z.enum(["agent", "client"]), text: marketingData(4000),
-  at: Timestamp });
+  at: Timestamp,
+  /** The client messages this client's turn holds, by their ids. */
+  ids: MarketingAnswersTo, answers: MarketingAnswersTo });
 export type MarketingIntakeTurn = z.infer<typeof Turn>;
 
 /** A file the client handed over in the chat, read to text. */
 export const MarketingIntakeUpload = z.strictObject({
   name: marketingData(120), ref: boundedData(200, "id"),
   read: z.boolean(), summary: marketingData(1000, 0), at: Timestamp,
+  /** The seat that reads or looks at it was silent: asked again. */
+  waiting: z.literal(true).optional(),
   /** The question the file answers, when it has its own: a rival's
    * logo is never read as the client's material. */
   field: z.enum(["rivalLogos"]).optional(),
   /** What an agent saw when it looked at a picture. */
-  look: MarketingUploadLook.optional() });
+  look: MarketingUploadLook.optional(),
+  /** The door's answer for this picture, written when the intake is
+   * filed. The order's tools read this and nothing else of it; absent,
+   * the picture is held. */
+  use: z.strictObject({ allowed: z.boolean(),
+    // bound: id: a sha-256 in hex, and a question's record id
+    print: z.string().max(64), consent: z.string().max(60).optional(),
+    why: marketingData(300).optional(),
+    /** Held now, and usable or unmarked before: made work may hold it. */
+    was: z.boolean().optional() }).optional() });
 export type MarketingIntakeUpload = z.infer<typeof MarketingIntakeUpload>;
 
 /** The second agent's judgement of the draft brief, read cold. */
@@ -123,6 +142,8 @@ export const MarketingIntakeChatState = z.strictObject({
   scenario: MarketingIntakeScenario.nullable(),
   turns: z.array(Turn).max(MARKETING_RUNAWAY_ITEMS),
   floor: z.record(marketingData(40), At),
+  /** Consents the client refused, with the message that did. */
+  declined: z.record(marketingData(40), At).optional(),
   /** Answers already known, put in `floor` before the client spoke and
    * still to be confirmed or corrected by the client: field -> where it
    * came from. A field leaves this list when the client answers it. */
@@ -175,7 +196,25 @@ export const MarketingIntakeChatState = z.strictObject({
   /** The watch took this conversation off the normal road: nothing is
    * sold or charged; `told` says whether our team got the notice. */
   safeRoad: z.strictObject({ at: Timestamp, reason: marketingData(2000),
-    turn: z.number().int().min(0), told: z.boolean() }).optional(),
+    turn: z.number().int().min(0), told: z.boolean(),
+    /** The one line sent after a manager ruled on the reply stopped. */
+    passed: MarketingPassedWords.optional(),
+    /** A waiting hand-over's line not yet passed, and when it was
+     * tried and sent nothing. */
+    late: z.strictObject({ tries: z.array(Timestamp)
+      .max(MARKETING_RUNAWAY_ITEMS),
+    draft: z.strictObject({ en: marketingData(2000),
+      ar: marketingData(2000) }).optional(),
+    /** Drafts of this round the checker refused: two, then held. */
+    noes: z.number().int().min(0).max(2).optional(),
+    /** The last reading said the client may be giving up. */
+    lost: z.literal(true).optional(),
+    /** The last pass threw: a second in a row is told. */
+    faulted: z.literal(true).optional(),
+    /** The store refused the line: told, and not asked for again. */
+    stuck: z.literal(true).optional() }).optional() }).optional(),
+  /** Times in a row the seat gave no answer; absent once it has. */
+  silences: z.number().int().min(1).optional(),
   /** Why the agent's last try was refused, for its next turn. */
   notice: marketingData(1200, 0).optional(),
   confirmedAt: Timestamp.optional(),

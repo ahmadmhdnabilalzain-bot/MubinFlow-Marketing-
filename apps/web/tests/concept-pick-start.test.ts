@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { conceptsOf, pickConcept, startAtPick } from
   "../src/server/data/mine-concepts";
 import { CLIENT, jobWorld } from "./job-world";
-import { payOrder, seedPreviews } from "./concept-seed";
+import { payOrder, seedPreviews, shownPrint } from "./concept-seed";
 
 // LEDGER 4xm: a pick starts the order at once, with no wait for the
 // tick: it puts the same unit a payment puts.
@@ -24,13 +24,15 @@ afterAll(async () => { await w?.kit.close(); });
 describe("the pick starts the order (LEDGER 4xm)", () => {
   it("puts nothing when the pick is refused", async () => {
     const r = await pickConcept(w.owner, CLIENT, w.orderId,
-      { concept: "idea-9", comments: "" });
+      { concept: "idea-9", comments: "",
+  print: shownPrint("idea-9") });
     expect(r.ok).toBe(false);
     expect(units).toEqual([]);
   });
   it("puts the start unit at once when the pick is filed", async () => {
     const r = await pickConcept(w.owner, CLIENT, w.orderId,
-      { concept: "idea-3", comments: "" });
+      { concept: "idea-3", comments: "",
+  print: shownPrint("idea-3") });
     expect(r.ok).toBe(true);
     expect(units).toEqual([{ client: CLIENT, kind: "website-order-start",
       key: `pick:${w.orderId}`, payload: { order: w.orderId } }]);

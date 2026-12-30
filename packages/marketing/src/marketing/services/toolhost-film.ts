@@ -102,7 +102,8 @@ async function one(env: MarketingToolEnv, port: MarketingFilmPort, j: Job,
       seconds: MARKETING_FILM_LIMITS.seconds,
       frames: MARKETING_FILM_LIMITS.frames,
       ...(j.site ? { site: j.site } : {}),
-      ...(j.url ? { url: j.url } : {}) });
+      ...(j.url ? { url: j.url } : {}),
+      client: env.run.client, page: say(j.address) });
     if (!a.ok) {
       notes.push(`film of ${say(j.address)} at ${j.width}px: `
         + `${a.code}, ${say(a.message)}`);

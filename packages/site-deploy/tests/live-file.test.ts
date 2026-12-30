@@ -5,13 +5,11 @@ import {
   marketingMemoryStore, marketingOpenJob, marketingStartJobStep,
   marketingCloseStep, type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
-import { marketingCheckLiveAndFile, type Resolver } from "../src";
+import { marketingCheckLiveAndFile } from "../src";
 import { on, reply, scripted } from "./kit";
 
 const D = "demobakery.example", C = "demo-bakery", OP = "operator-own";
 const enc = (s: string) => new TextEncoder().encode(s);
-const res = (a: string[]): Resolver => ({ a: async () => a,
-  cname: async () => [] });
 const agent = { kind: "agent", id: "project-manager" } as const;
 
 async function world() {
@@ -29,7 +27,7 @@ async function world() {
   return { env, store, job: j.ok ? j.job.number : "" };
 }
 const input = (job: string) => ({ jobNumber: job, domain: D,
-  pointsAt: { type: "A" as const, content: "198.51.100.7" }, version: 1,
+  version: 1,
   pages: [{ path: "/", bytes: enc("<h1>Home</h1>") }] });
 const site = (body: string) => scripted(
   on("GET", `https://${D}/`, reply(200, body))).http;
@@ -38,7 +36,7 @@ describe("the live check, filed", () => {
   it("files a pass as the job's live check", async () => {
     const w = await world();
     const r = await marketingCheckLiveAndFile(w.env, C, agent,
-      { http: site("<h1>Home</h1>"), resolver: res(["198.51.100.7"]) },
+      { http: site("<h1>Home</h1>") },
       input(w.job));
     expect(r.result.passed).toBe(true);
     expect(r.filed.ok).toBe(true);
@@ -49,7 +47,7 @@ describe("the live check, filed", () => {
   it("files a failure too, and it stands in the history", async () => {
     const w = await world();
     const r = await marketingCheckLiveAndFile(w.env, C, agent,
-      { http: site("<h1>Other</h1>"), resolver: res(["198.51.100.7"]) },
+      { http: site("<h1>Other</h1>") },
       input(w.job));
     expect(r.result.passed).toBe(false);
     const all = await w.store.list(C, "job-live-check");

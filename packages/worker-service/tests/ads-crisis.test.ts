@@ -212,7 +212,9 @@ describe("what it never does", () => {
     await r.watch(at(30));
     expect(r.calls).toEqual(["pause:meta"]);
     const mail = await r.msgs();
-    expect(mail.some((m) => m.en.includes("could not pause"))).toBe(true);
+    expect(mail.some((m) => m.en.includes("could not pause"))).toBe(false);
+    expect((await r.records.list("senior-queue")).length)
+      .toBeGreaterThan(0);
     r.t.fail.clear();
     await r.watch(at(30.5));
     expect(r.calls).toEqual(["pause:meta", "pause:tiktok"]);

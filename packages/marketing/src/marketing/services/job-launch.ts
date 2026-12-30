@@ -1,6 +1,7 @@
 // Filing the hosting answer, each adjustment round, the client's final
 // approval and the live check of a website job (LEDGER 4lo). Each is
 // one record and one history event in one transaction.
+import { marketingFiledFor, marketingUnfiled } from "./chat-once";
 import {
   MARKETING_BUILD_MAKER, MARKETING_BUILD_REVIEWER,
 } from "./job-adjust";
@@ -69,7 +70,7 @@ async function marketingConnected(tx: MarketingStoreOps,
 }
 
 type Ask = Pick<MarketingAdjustmentRound, "client" | "jobNumber"
-  | "request" | "paidBy">;
+  | "request" | "paidBy" | "answers">;
 
 /** A client asks for a change: the next round, not yet done. */
 export function marketingAskAdjustment(env: Env, by: MarketingJobBy,
@@ -86,13 +87,19 @@ export async function marketingAskAdjustmentIn(tx: MarketingStoreOps,
   const all = await tx.list(a.client, "job-adjustment",
     (x) => x.jobNumber === a.jobNumber);
   if (!all.ok) return all;
+  const rounds = all.records.map((x) => x.record);
+  const had = marketingFiledFor(rounds, a.answers,
+    (r) => r.request === a.request);
+  if (had) return marketingOk({ round: had.round });
   if (all.records.some((x) => !x.record.done)) return marketingRefuse(
     "round-open", "the last change is not done yet");
   const round = all.records.reduce((m, x) =>
     Math.max(m, x.record.round), 0) + 1;
   if (round > MARKETING_REVISION_ROUNDS) return marketingRefuse(
     "rounds-used", MARKETING_ROUNDS_USED_MESSAGE);
+  const answers = marketingUnfiled(rounds, a.answers);
   const rec: MarketingAdjustmentRound = { ...a, round,
+    ...(answers?.length ? { answers } : {}),
     of: MARKETING_REVISION_ROUNDS, askedAt: now(), done: false };
   const put = await tx.create(a.client, "job-adjustment", rec);
   if (!put.ok) return put;
@@ -144,6 +151,9 @@ export function marketingDoneAdjustment(env: Env, by: MarketingJobBy,
   });
 }
 
+/** How the refusal for a change still open begins. */
+export const MARKETING_CHANGE_OPEN = "adjustment round ";
+
 /** The client's approval of the final version, written once. Only the
  * client gives it (4lo): an agent's record of it is refused. It is also
  * refused until the page has passed the floor beside the whole
@@ -156,6 +166,15 @@ export function marketingFinalApproval(env: Env, by: MarketingJobBy,
   }
   marketingEnsureReferences({ evidence: true });
   return onJob(env, a.client, a.jobNumber, async (tx) => {
+    // a change asked for is made and shown before anything is approved
+    const rounds = await tx.list(a.client, "job-adjustment", (x) =>
+      x.jobNumber === a.jobNumber);
+    if (!rounds.ok) return rounds;
+    const open = rounds.records.find((x) => !x.record.done);
+    if (open) {
+      return marketingRefuse("not-ready",
+        `${MARKETING_CHANGE_OPEN}${open.record.round} is not done`);
+    }
     const floor = env.ownerPassed === a.version ? []
       : await marketingVisualProblems(tx, a.client, { kind: "page",
         subject: a.jobNumber, version: `v${a.version}` }, env.evidence,
@@ -169,7 +188,9 @@ export function marketingFinalApproval(env: Env, by: MarketingJobBy,
     // only the newest counts: a change and back is approved again
     const last = had.records.map((x) => x.record)
       .sort((x, y) => x.at.localeCompare(y.at)).at(-1);
-    if (last && last.fingerprint === a.fingerprint) {
+    const voided = env.voidedAt !== undefined && last !== undefined
+      && last.at <= env.voidedAt;
+    if (last && last.fingerprint === a.fingerprint && !voided) {
       return marketingRefuse("exists", "this version is already approved");
     }
     const put = await tx.create(a.client, "job-approval", a);

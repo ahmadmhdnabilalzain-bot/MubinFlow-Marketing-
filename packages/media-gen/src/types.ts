@@ -137,6 +137,9 @@ export type CallContext = {
   /** Which piece of work this call is; a wanted second take of the same
    * words has another. */
   work?: string;
+  /** The place and take the bytes are for, where the caller counts takes
+   * itself: it alone names the paid record; the request must match it. */
+  piece?: string;
   /** The id of the pool-carrying plan call that wrote the prompt of this
    * render; a render with none is refused (LEDGER 4tz). */
   planId?: string;
@@ -173,6 +176,8 @@ export type MadeImage = { bytes: Uint8Array; mime: string;
 export type Made = {
   /** Called once the files are stored (see queue-film.ts). */
   stored?: () => void;
+  /** The paid record behind it, for a caller that files it later. */
+  record?: string;
   bytes: Uint8Array; extension: string; model: string;
   /** Every picture, in the provider's order, when a call made more
    * than one (layer 0 first for a layer split). `bytes` is the first. */
@@ -202,6 +207,9 @@ export type Failure = {
   /** The call went out and no answer came, so whether money was
    * taken is not known. */
   chargeUnknown?: boolean;
+  /** Where the paid work stands, where nothing is filed: only `failed`
+   * and `refused` count as a try of the ask. */
+  state?: string;
   /** The provider's job of an accepted call, to be looked up again. */
   job?: PaidJob;
 };

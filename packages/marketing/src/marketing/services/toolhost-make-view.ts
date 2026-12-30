@@ -1,6 +1,8 @@
 // What `media_make` reads and shows: the signed plan, the history the
 // engine's rule judges, the viewer's look at a file, the count of
 // redoes and the answer. A model or an adapter is never in an answer.
+import { marketingPickDoc } from "./doc-pick";
+import { marketingRunAt } from "./toolhost-moves";
 import {
   MarketingGenerationPlanBody, type MarketingGenerationAsset,
   type MarketingMediaMakeInput,
@@ -42,7 +44,7 @@ export async function loadPlan(env: MarketingToolEnv,
     d.envelope.artifact === "generation-plan" && d.key === i.piece
     && d.envelope.version === i.plan.version);
   if (!l.ok) return marketingToolNo("store-failed", l.message);
-  const doc = l.records[0]?.record;
+  const doc = marketingPickDoc(l.records, marketingRunAt(run))?.record;
   const body = doc ? MarketingGenerationPlanBody.safeParse(doc.body) : null;
   if (!doc || !body?.success) {
     return marketingToolNo("plan-refused", "no-plan: this piece has no "

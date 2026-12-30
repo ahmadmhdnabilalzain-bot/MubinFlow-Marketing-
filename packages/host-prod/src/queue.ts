@@ -8,21 +8,21 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { queuedFinishJobs } from "./finish-jobs";
-import { queuedRunner } from "./queue-runner";
+import { oneBuy, queuedRunner } from "./queue-runner";
 import {
   marketingFinishAct, marketingFlagger, marketingScriptedClassifier,
   type FinishPayload,
   marketingToolHost, marketingMeter,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
-import {
+import { type AnswerKeep,
   enqueue, limitRowsFor, setLimits, QUEUE_DEFAULTS,
   PRIORITY, type Handler, type QueueSettings, type Unit,
 } from "@payroll/marketing-queue";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { withPictures } from "@payroll/marketing-vision";
 import {
-  createRunner, storedServices, type ModelSession,
+  createRunner, type ModelSession,
 } from "@payroll/marketing-runner";
 import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
 import type { MarketingOperatorSettings } from "@payroll/contract";
@@ -30,9 +30,10 @@ import { DEFAULT_KINDS, lendMax, type HostConfig } from "./config";
 import { agentHandler, kindHandlers } from "./handlers";
 import { loggedAll } from "./error-log";
 import { PAIR } from "../../../tools/lib/claude-pair.mjs";
-import { withJobCap } from "./job-usage";
+import { withJobCap, unheardRow } from "./job-usage";
 import type { KindBounds } from "./health";
 import type { PartBook } from "./parts";
+import { servicesOrRow } from "./services-held";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "../../..");
@@ -59,6 +60,8 @@ export type NewWork = { client: string; kind: string; key?: string;
 export type HostQueue = ReturnType<typeof buildQueue>;
 
 export type QueueDeps = { config: HostConfig; db: SqlRunner;
+  /** The model's kept answers, cleared when a run's end is written. */
+  answers?: AnswerKeep;
   ports: MarketingPorts; cap: MarketingCapabilities; session: ModelSession;
   settings: () => Promise<MarketingOperatorSettings>;
   root?: string;
@@ -78,7 +81,7 @@ export type QueueDeps = { config: HostConfig; db: SqlRunner;
   /** The real parts the tools reach: brand kit, senders, finishing,
    * the speed test. */
   tools?: Pick<Parameters<typeof marketingToolHost>[2], "parts" | "finish"
-    | "speed" | "firstShot" | "workspace"> };
+    | "speed" | "firstShot" | "workspace" | "looker"> };
 
 /** What one agent run may take from the vendor, before it starts; the
  * cost ceiling is the configuration's (`queue.runCeilingMicros`). */
@@ -143,7 +146,8 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
       d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
     session: d.session, sink: { event: () => undefined },
     strictSearch: d.strictSearch === true,
-    services: storedServices(d.ports.store),
+    services: servicesOrRow(d.ports.store, () => new Date(d.now())
+      .toISOString()), talks: d.ports.store,
     ...(jobsRoot ? { jobsRoot } : {}) });
   const real = jobsRoot ? withJobCap(made, d.ports.store, jobsRoot) : made;
   const tools = (u: { payload: unknown }) => {
@@ -151,11 +155,18 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
     return (run ? inner.forRun(run) : noRun) as never;
   };
   // each run is held against the limit of its own agent's model
-  return agentHandler(real, tools, (u) => ({ needs: [{
+  const handler = agentHandler(real, tools, (u) => ({ needs: [{
     vendor: `anthropic:${modelOfAgent(d.config, u)}`, keyId: "default", want: {
       requests: RUN_PLAN.requests, "input-tokens": RUN_PLAN.inputTokens,
       "output-tokens": RUN_PLAN.outputTokens } }],
-  costCeilingMicros: d.config.queue.runCeilingMicros }));
+  costCeilingMicros: d.config.queue.runCeilingMicros }),
+  unheardRow(d.ports.store, () => new Date(d.now()).toISOString()));
+  const answers = d.answers;
+  if (!answers) return handler;
+  return { ...handler, ended: async (u) => {
+    const id = (u.payload as { task?: { id?: string } } | null)?.task?.id;
+    if (id) await answers.drop(id);
+  } };
 }
 
 /** The model the agent of a run is seated on (org/runtime.json); the
@@ -190,9 +201,11 @@ export function buildQueue(d: QueueDeps) {
   const inner = toolsOf(finish ? { ...d, tools: { ...d.tools,
     finish: finish.host } } : d), tools = tracked(inner);
   const iso = () => new Date(d.now()).toISOString();
+  const kept = async (c: string, run: string) =>
+    (await d.ports.store.get(c, "agent-run", run)).ok;
   const handlers: Record<string, Handler> = loggedAll(kindHandlers({
-    ports: d.ports,
-    cap: d.cap, now: iso, agent: agentOf(d, inner), alerts: d.alerts,
+    ports: d.ports, cap: d.cap, now: iso, alerts: d.alerts,
+    agent: oneBuy(agentOf(d, inner), d.db, kept),
     figures: { store: d.ports.store, read: (c, i) =>
       d.ports.connector.read(c, i), now: async () => iso() },
     ...(finish ? { finish: finish.act } : {}),
@@ -203,9 +216,7 @@ export function buildQueue(d: QueueDeps) {
   return { settings, kinds, bounds, handlers, enqueue: push, tools,
     runner: queuedRunner(d.db, push, d.now, { tools: RUN,
       waitMs: d.config.queue.runWaitMs,
-      background: d.config.queue.background,
-      kept: async (c, run) =>
-        (await d.ports.store.get(c, "agent-run", run)).ok }),
+      background: d.config.queue.background, kept }),
     /** The vendor limits and budgets the queue binds the kinds by. */
     init: async () => {
       if (model.on) {

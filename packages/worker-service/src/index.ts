@@ -1,5 +1,5 @@
-export { createService, type Service, type ServiceOptions, type TickReport }
-  from "./service";
+export { createService, type Service,
+  type ServiceOptions, type TickReport } from "./service";
 export { pilotHost } from "./pilot-host";
 export { fileRecords, memoryRecords, profileStore, type ServiceRecords }
   from "./records";
@@ -10,6 +10,7 @@ export {
 export type {
   JobPorts, JobResult, ServiceHost, ServicePorts, WalkRequest,
   WebsiteOrderPorts,
+  FilmCheck,
 } from "./types";
 export { JOBS, dueSlot, type JobRow } from "./jobs-table";
 export { heartbeatLost, type Heartbeat } from "./status";
@@ -76,13 +77,18 @@ export { scriptWindow, SCRIPT_DAYS } from "./social-script";
 export { SPLIT, splitOf, withSplit } from "./social-split";
 export { progressOf, type Making, type Progress } from "./social-window";
 export { supportHook, type SupportHookOptions } from "./support-hook";
+export { claudeWatchAfter, watchAfterHook } from "./watch-after-hook";
 export { claudeSeatDrafter } from "./support-draft";
 export {
   recordClientAct as recordSearchAct,
   recordClientStep as recordSearchStep, searchJobs, startSearchOrder,
 } from "./search-jobs";
 export { queuedMessages } from "./client-messages";
-export { searchPreviewLink } from "./search-client";
+export { deliveryZip, searchPreviewLink } from "./search-client";
+export { keepSearchZip } from "./search-adapters";
+export { keepZip, readZip } from "./zip-store";
+export { keptFolder } from "./kept-folder";
+export { refused, unanswered } from "./search-quiet";
 export { arabicAloneReady } from "./search-set";
 export { runWeekly, startWeekly, weekRange, weeklyNote, weeksDue, WEEKS }
   from "./search-weekly";
@@ -101,6 +107,9 @@ export {
   logoOrderPorts, logoJobs, type LogoEvents, type LogoMakers,
 } from "./logo-ports";
 export { logoOrderWatch } from "./logo-watch";
+// every step only the client can take, for the scan of the closing line
+export { CLIENT_STEPS } from "./order-steps";
+export { CLIENT_STEPS as LOGO_CLIENT_STEPS } from "./logo-order";
 export {
   logoEvents, logoFileOf, markLogoPaid, openLogoOrder, type LogoFile,
   type LogoIntake,
@@ -176,6 +185,7 @@ export {
 } from "./social-load";
 export type { Cap } from "./social-first-day";
 export type { Capacity } from "./social-window";
+export { adsClientWrote, adsWroteSubject } from "./ads-client-wrote";
 export { MONTH_MAX_RUNS, maxRunsFor, expectedRuns, worstRuns, PACKAGE_2_PIECES }
   from "./month-runs";
 export { cleanDisk, diskCleanJob, planClean, CLEAN_DEFAULTS }
@@ -193,16 +203,23 @@ export {
   storeApprovedPosts, type ApprovedPost,
 } from "./approved-posts";
 // A start refused for a reason the client is told (the writers).
-export { AnswerLost, StartRefused } from "./ads-ports";
+export { AdsSilent, AnswerLost, StartRefused } from "./ads-ports";
 export { adActRefusal } from "./ads-act-gate";
-export { adChanging, adMark } from "./ads-mark";
+export { adChanging, adMark, adShown, approvedStill, moneyShown,
+  type MediaRead }
+  from "./ads-mark";
 export type { AdsMend } from "./ads-ports";
 export type { AdsSearchWords, AdsSeen } from "./ads-ports";
 export { adWordsWhy } from "./ads-words-gate";
 export type { AdWords, ClaimProof } from "./ads-words-gate";
 export { GATE } from "./ads-preflight";
-export { fileMatter, clearMatter, TEAM_MATTERS, type Matter }
+export { fileMatter, clearMatter, spendMark, stoppedMatter, FREES,
+  TEAM_MATTERS, type Matter }
   from "./team-matter";
 export { BASELINE_DAYS, crisisBaseline, recordedNegative }
   from "./ads-crisis-signals";
-export type { AdsFilled } from "./ads-talk";
+export type { AdsFilled, AdsTakeBack } from "./ads-talk";
+export { jobNorm, orderJobNames } from "./job-names";
+export { answersOf } from "./order-held";
+export * from "./queue-kinds";
+export { delayed, delayMatter, delayPassed } from "./delay-lines";

@@ -5,11 +5,13 @@
 // way work reaches an agent in a client job. Its last message is its
 // answer. The blind bench is a plain question with no packs: a judge
 // that holds none of the agency's habits.
+import { keptAnswer } from "./kept-answer";
 import { marketingModelNow } from "@payroll/contract/ruling";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { query } from "@anthropic-ai/claude-agent-sdk";
+import { heardFrom } from "../../../tools/lib/seat-silence.mjs";
 import {
   marketingDayPeriodKey, type MarketingAgentId, type MarketingTask,
 } from "@payroll/contract";
@@ -152,7 +154,15 @@ export function split(prompt: string): { data: string; todo: string } {
     : { data: prompt.slice(0, at), todo: prompt.slice(at) };
 }
 
-async function plain(c: MarketingClaudeMemberConfig,
+/** A tool-free seat's answer: kept once the council can read it. */
+function plain(c: MarketingClaudeMemberConfig,
+  a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
+  return keptAnswer({ client: c.client, seat: c.id, model: c.model,
+    phase: a.phase, system: a.system, prompt: a.prompt },
+  () => asked(c, a), (got) => a.takes?.(got) ?? false);
+}
+
+async function asked(c: MarketingClaudeMemberConfig,
   a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
   pinned(c.model);
   const home = mkdtempSync(path.join(tmpdir(), "council-home-"));
@@ -175,7 +185,7 @@ async function plain(c: MarketingClaudeMemberConfig,
       env,
       ...(c.exe ? { pathToClaudeCodeExecutable: c.exe } : {}),
       ...heldStart(c.exe, env) } });
-    for await (const m of q) {
+    for await (const m of heardFrom(q, ctl)) {
       const x = m as Record<string, any>;
       if (x["type"] === "result" && x["subtype"] === "success") {
         takenFrom(model, Object.keys(x["modelUsage"] ?? {}));

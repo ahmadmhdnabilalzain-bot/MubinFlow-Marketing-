@@ -1,12 +1,13 @@
 // The owner, 24 December: a re-run takes what is on file and never buys it
 // again; two makes at most over the order; a refused thing is kept.
-import test from "node:test";
+import test, { mock } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { openGate } from "./lib/pre-make.mjs";
 import { UsageRefusal } from "./lib/usage.mjs";
+import { noteLine } from "./lib/usage-watch.mjs";
 import { generate } from "./lib/gen-loop.mjs";
 import { config, fakeModel, job } from "./lib/gen-loop-testkit.mjs";
 import { ruled } from './lib/had-testkit.mjs';
@@ -28,6 +29,12 @@ function seat(judge) {
     adjust: () => JSON.stringify({ outcomes: [{ index: 0,
       status: "applied" }], text: "draft v2" }) });
 }
+/** A call that left for the maker and failed, as the gate writes it: only
+ * such a call is a make (gen-loop-make.mjs). */
+const lost = (why) => {
+  noteLine({ callId: `c-${Math.random()}`, provider: "fal" });
+  throw new Error(why);
+};
 const passes = () => [];
 const faulty = () => [FAULT];
 const vendor = (calls) => async (c) => {
@@ -50,10 +57,13 @@ test("a re-run takes the filed thing and buys nothing", async () => {
   assert.equal(b.record.taken, true);
 });
 
-test("a judge call that failed judges the same file again", async () => {
+test("a judge call that failed judges the same file again", async (t) => {
+  mock.timers.enable({ apis: ["Date"], now: Date.now() });
+  t.after(() => mock.timers.reset());
   const shelf = taking(), calls = [];
   await assert.rejects(() => run(shelf, () => {
     throw new Error("the judge timed out"); }, calls), /timed out/);
+  mock.timers.setTime(Date.now() + 10 * 60_000);
   const r = await run(shelf, passes, calls);
   assert.equal(calls.length, 1);
   assert.equal(String(r.content), "made 1");
@@ -81,7 +91,7 @@ test("a second make cut off is made alone, never the first", async () => {
   await assert.rejects(() => generate(job({ kind: "picture",
     madeBy: "gateway", premakeConfig: openGate(), shelf }), {
     config: config(false), model: seat(faulty), render: async (c) => {
-      if (n++) throw new Error("the maker is away");
+      if (n++) lost("the maker is away");
       return vendor(calls)(c); } }), /away/);
   await assert.rejects(() => run(shelf, faulty, calls), /made 2 times|twice/);
   assert.equal(calls.length, 1, "two counted: the failed call was one");
@@ -91,7 +101,7 @@ test("two failed calls are two: no third is bought", async () => {
   const shelf = taking();
   const away = () => generate(job({ kind: "picture", madeBy: "gateway",
     premakeConfig: openGate(), shelf }), { config: config(false),
-    model: seat(passes), render: async () => { throw new Error("away"); } });
+    model: seat(passes), render: async () => lost("away") });
   await assert.rejects(away, /away/);
   await assert.rejects(away, /away/);
   const calls = [];
@@ -132,9 +142,11 @@ test("a make the spend gate refused is not counted", async () => {
     model: seat(passes), render: async () => {
       asked += 1;
       throw new UsageRefusal("the order's cap is reached"); } });
-  for (let i = 0; i < 2; i += 1) await assert.rejects(refused, UsageRefusal);
-  // no retry within a run: the gate would refuse again
-  assert.equal(asked, 2);
+  for (let i = 0; i < 2; i += 1) await assert.rejects(refused, /cap is/);
+  // held with its row: the gate is not asked again on the next run
+  assert.equal(asked, 1);
+  // the row answered: it is looked at again
+  fs.rmSync(path.join(shelf.dir, "held.json"));
   const r = await run(shelf, passes, calls);
   assert.equal(String(r.content), "made 1");
 });

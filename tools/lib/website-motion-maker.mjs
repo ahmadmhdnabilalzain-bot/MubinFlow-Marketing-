@@ -7,6 +7,7 @@
 // after compression, so the record holds the very files the site shows.
 // 3D also leaves the frame set of a scroll sequence (website-frames.mjs).
 // A live film costs money; nothing here runs without a joined writer.
+import { wholeOutput } from './atomic-write.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,8 +34,8 @@ import { SONNET }
 
 const kit = () => import(new URL(
   '../../packages/scene-kit/src/render/index.ts', import.meta.url).href);
-const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args],
-  { stdio: ['ignore', 'ignore', 'pipe'] });
+const ff = (args) => wholeOutput(args, (a) => execFileSync('ffmpeg',
+  ['-y', '-v', 'error', ...a], { stdio: ['ignore', 'ignore', 'pipe'] }));
 const stop = (message) => ({ ok: false, code: 'failed', message });
 
 /** Encodes until the file is under `aim`; `tries` are qualities from

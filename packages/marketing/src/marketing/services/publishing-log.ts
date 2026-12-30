@@ -4,6 +4,7 @@
 // states what the platform answered and nothing it did not: a reading
 // is the count at the time of writing, and the analyst takes the later
 // ones. A new version is written only when the set of posts changes.
+import { marketingSlotKey } from "./piece-id";
 import { marketingCarriesArabic } from "@payroll/engine/marketing";
 import {
   marketingDayPeriodKey, type MarketingAction, type MarketingPost,
@@ -43,7 +44,8 @@ function rowsOf(p: MarketingPost, a: MarketingAction,
   rel: MarketingRelease, at: string, id: string) {
   const kind = FORMAT[p.kind] as string;
   const count = kind === "text" ? 1 : Math.max(1, p.media.length);
-  return { id, post: { logId: id, calendarId: a.item?.id ?? p.id,
+  return { id, post: { logId: id, calendarId: a.item?.type === "calendar-slot"
+    ? marketingSlotKey(a.item.id) : a.item?.id ?? p.id,
     platform: p.platform, planned: gulf(p.dueAt),
     published: gulf(p.publishedAt ?? at),
     method: "the host's action worker, released by the client" },

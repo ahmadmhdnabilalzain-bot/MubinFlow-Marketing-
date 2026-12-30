@@ -8,6 +8,7 @@ import path from 'node:path';
 import { writerGate } from './arabic-talk.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
+import { placeGone } from './held-file.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
 import { gatedAgain } from './site-gate-again.mjs';
 import { engineFaults } from './site-engine-check.mjs';
@@ -75,7 +76,7 @@ async function ask(ctx, lines, step) {
   // later (`confirmChanges`), a change too
   const gate = !ctx.cacheDir ? twice : writerGate(twice, () => ({
     dir: ctx.cacheDir, changes: Boolean(ctx.confirmChanges),
-    order: ctx.file, job: ctx.jobNumber,
+    order: ctx.file, job: ctx.jobNumber, piece: step,
     say: siteSay(ctx) }));
   const r = await gate(sent, step, { known });
   if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${
@@ -111,6 +112,11 @@ async function held(ctx, step, lines, check) {
   return { out, faults: [...lost, ...check(out)] };
 }
 
+/** `step`'s document passed whole: no line of it, kept, moved or
+ * dropped, holds the order any more. */
+const passedWhole = (ctx, step) => placeGone(ctx.file ?? ctx.cacheDir,
+  step, () => true);
+
 /** The gate's lines once they pass `check`; throws when they do not. */
 async function asked(ctx, step, lines, check) {
   const { out, faults } = await held(ctx, step, lines, check);
@@ -125,6 +131,7 @@ export async function gateOnce(ctx, step, lines, check = () => []) {
   const file = recordFile(ctx, step, lines);
   if (fs.existsSync(file)) return read(file);
   const out = await asked(ctx, step, lines, check);
+  passedWhole(ctx, step);
   keep(ctx, file, out);
   return out;
 }
@@ -182,6 +189,7 @@ export async function gateGroups(ctx, step, groups) {
   }
   if (failed.length > 0) throw new Error(`${step}: the Arabic gate's `
     + `rewrite broke the page: ${failed.join('; ')}`);
+  passedWhole(ctx, step);
   return new Map(filed.map((g) => [g.key, read(g.file)]));
 }
 

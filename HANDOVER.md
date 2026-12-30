@@ -1,77 +1,114 @@
 # Handover
 
-Updated: 2026-12-26T05:20Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-30T17:37Z
 
-Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
+The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
+is being finished now. This file is renewed every 2 hours (5en). The owner
+sleeps since 17:45Z (5eo): finish all five tasks, each tested, green, merged
+and proven on main; then save this file and wait for their next word.
 
-## THE ORDER IN FORCE NOW (5db to 5ed, the owner awake)
-THREE MERGES: 1 = 23 agents, ON MAIN since 20:27Z (75bd4e8a, pull request
-69), main's own check 51843490795: 31 of 31, PROVEN; 2 = loops +
-services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
-5dw. Then four, five.
-NO ONE runs host-prod/tests/six-orders.test.ts without 7eaf52c2: it starts
-the REAL model. No worker is held back for the weekly allowance (5eb).
-MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
-   STEP 1 = `w-join-23-loops` 2773ed42 (M 2f4mwkwaPS2J9Z1aG4), joined on my
-   branch. GitHub's check of 15dcdd93: 46 of 48 good; its three faults (chat's
-   default service, words for held money, eval-run's first load) are mended in
-   2773ed42 and read by me. The whole check runs on MY head through PR 70
-   (pushed 05:2xZ without skip ci): push NOTHING to this branch until it ends,
-   a new push replaces the run. Then my proof anew (names, services, talks,
-   typecheck, web build: all good on 15dcdd93), PR 70 out of draft, main, the
-   same proof on main. Reds: M; payment K 2e6PQSRBPrWR6T2pZc; browser and
-   packages 2fJsWnxv1b2qqWE2mW. P 2gFGW8LK3XUjhKjAKr: YES on its payment. Left
-   out on purpose: 41f764b9 (merge 3), 7d708a9c (step 2, in `w-app-clock-b`).
-   Known talk faults go to step 2, named in the proof.
-   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop`. A reader's table of 57
-   kinds (never pushed): 7 whole. WAITS MOST FOR one door that files every
-   held row: 2ghZ3bdpHXz6ykAPau `w-talks-one-row` c956bb74 (209 of 4,330 red),
-   N 2dfyTdusDqehizQ4Sg helps on `w-one-row-n`. READERS' NO stands on:
-   `w-no-paid-repeat` (2gWqNddtE8CPqP3A4U; one fingerprint of everything the
-   model is given; its older head e7053106 is in core), D 2ecpFHfEvD3gRVAPpR
-   `w-talks-d` (builds bought without a yes), J 2h9orvwKfzN3Su1HbN `w-talks-j`
-   (compare pages opened in a browser, never source), H 2eNy3j6D6s93EfmEuV
-   `w-app-clock-engine` b9d2b129 (intake watch, seven points). Read by nobody
-   yet: H `w-wish-talk` 65fa1315, `w-talks-word` 37f5ff90, J `w-page-quiet`
-   a0e569c9 (P reads). Q 2fvRRW9QgeY1ubgwwe `w-full-talks-c`, web
-   2cfYPrHtCimGnQSWG1 `w-talks-copy` 3c9576a7 (not yet), L 2cfnmfnfSwqDsyZ7KA
-   `w-talks-l9` (then: a client's late photo must reach a running order), p2
-   2fb6Lf7Am818gLYsdC `w-chat-reply` (a failed chat turn is never lost). App:
-   2fnRiF7RtmfAjEJtiw `w-app-clock-b` 3adade7e. 2dcDznHVwUcBBfXqFQ checks its
-   old points on core. Readers: 2eyGofKkN6RMWLfFJC (the 57 again),
-   2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3, 2ehDAU9eN2GumQaRnf. Then check.yml
-   on core.
-ONLY STEPS 1 AND 2 HAVE WORKERS (5ed, 04:51Z): "Start wrapping up the sub
-sessions that are not related to step 1 and 2." Those of merge 3 and of the
-clean-up save, hand over and stay idle; their branches are kept; nobody
-goes on with them before the owner's word.
-MERGE 3 (STOPPED). Joined: `w-old-pool-join` f36cda9a (2hLXYKhrvyYV7NYHEW;
-   reds ads-door 5, no-ceiling 3, no-count-end 1); then list A `w-tiers-out`
-   ad8fc320, step 1, the three old SIZES (docs/verification/tiers-readers.md)
-   on a new branch; agent lines `w-agent-lines` (I read 37baf3c9 first);
-   payment `w-payment-door` 224da4c0, refused: paid 12, form 24 made 24; ads
-   budget `w-paid-budget` 9fe6689b; journeys `w-journeys-reds` afad67ee, 12
-   red; examples 05910a45, 3bdbec5b, 453d2da8; `w-answers-reach-3` d87a267a,
-   `w-built-from` 10832ce1; browser `w-intake-browser` 0992dd07,
-   `w-intake-reds`; no limits 820ca445 (revert 88de7841, c0394f93); H
-   bb695614, `w-job-dir`, 862ea6bf, `w-service-order`; K 41f764b9, 7e30ea37,
-   17ae19aa; `w-old-ways` joins LAST, once (155 conflicts); file map 69e57f3c
-   (9,249 files, 551 MB) made anew at the end.
-   Before EVERY merge: rev-list each branch of the day. NO ORDER WALKED.
-4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
-5. CLEAN-UP (5dm, 5do: BESIDE the three, joined after them): w-clean-up;
-   2cre8xjFoLm3HSrX9E `w-clean-lab` 4413a3a9, now `w-made-up-order` 0eef33a5;
-   `w-clean-docs` fee5435a. Kept: screens of Brokers, Projects, the 53
-   study. His website order, old trials go.
-   IT COVERS EVERYTHING (5ee, 05:13Z): "I dont a single useless line of
-   code or file in repo": unused files, exports, lines, spent briefs, and
-   the 2,402 branches whole on main (never the 233 of 5ec); then a check.
-   The audit report and its list of fixes are void: "audit report is
-   useless now cause the whole code changed" (26 December). No work on it.
-   THEN (5dn) small tests, one at a time, by his word, each run twice.
-HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
-HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
-is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
+Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
+holds every earlier lead's branch whole, and core Z2 with its records: THIS
+branch goes to main. The owner is "they". Never ask again what stands here
+or in the files below.
+
+## START HERE, in this order
+
+1. CLAUDE.md, then this file.
+2. `docs/briefs/next-lead/1-step2-state.md`: step 2, what is proven, what is
+   red and why, the next ten steps.
+3. `docs/briefs/next-lead/2-proof.md`: how to run every proof again.
+4. `docs/briefs/next-lead/3-left.md`: tasks 2 to 5, what is left, in order,
+   and on which branch each piece is.
+5. `docs/briefs/next-lead/4-owner.md`: the last orders and their state, how
+   to talk to the owner, what is settled, open and owed. Before it,
+   `docs/handover/2026-12-26-decisions.md`: the orders since 25 December.
+6. The PRIVATE file, sent to the owner in the chat (the newest one, of 27
+   December). They attach it to the first message. Never any part of it in
+   git: this repository is public.
+7. The lead's rulings, in force: `docs/handover/2026-12-26-rulings.md`, -b,
+   -c, and `2026-12-27-rulings-d.md` to -g. LEDGER.md 5db to 5eo.
+8. In another account: merge this branch into your own, `pnpm install`,
+   keys only by the secure form; this account's sessions cannot be reached.
+9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
+   needed, finish all five tasks today, archive the finished ones. 29 were
+   archived at 07:58Z, every head checked on GitHub.
+
+## NOW, 30 DECEMBER, 17:40Z
+
+- Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
+  this one; its branch is named in its brief. Session ids: list_sessions.
+- Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD; its code was frozen at
+  8d18d3b410, only tests and records changed since. A draft pull request
+  from this branch to main is open (71) and its check is the last one: PUSH
+  NOTHING while it runs. Not merged. The run on 8720edb4ee had three reds,
+  each in a test file (a list, a list, a race in a helper), all mended in
+  this push; its other parts passed. A red is read to its cause, never
+  loosened.
+- Every fault found with a client's words, a silent agent and a team row is
+  mended here, each with a test seen red first. Results:
+  `docs/verification/step2-proof/`.
+- The shared proof on the frozen commit is green in C (8 whole suites; it
+  stands by to run them on main), D (two own-server proofs, queue, worker
+  service) and A (walks with a silent agent). Of the website judge silent
+  for 40 days, "none" passed; "page" and "goon" still run in A.
+- Merge when the check and the shared proof are both green; then the whole
+  proof on main; then a short report to the owner.
+- Owed to the owner: main 030b8e90ab has the same website refusal (read in
+  code, not run); the earlier walks missed it because their website agents
+  were stand-ins behind the paid door.
+- After all builds are merged and green the lead lifts the judging hold in
+  `org/gen-loop.json` (4vx), never a worker.
+- Run `npm run gen:text` after EVERY change of this file.
+- Task 3: `claude/w-fourth-with-2` 1eb4601ee8 (typecheck and quick checks
+  green) is the one joined branch; the session "join 5" takes the rest in:
+  `claude/w-fourth-2` 4dc117a7c0, `claude/w-review-3-web` 0a427fcaa5, the
+  Pinterest unit on `claude/w-review-3-chats`, `claude/w-review-3-late`
+  (late parts and the PDF guide), `claude/w-review-3-servers`, and
+  `claude/w-plan-step` (the plan approval goes; money keeps the client's own
+  yes). Then the whole suites once, proof and pull request. 5do stands there
+  as an open order, due 1 January, until the clean-up joins.
+- Task 4: `claude/w-every-task-2`: 891 tasks, each with one agent; being
+  joined to with-2. Task 5: `claude/w-clean-own-order`,
+  `claude/w-clean-files` and `claude/w-clean-code`. UNWIRED goes when it has
+  no live caller, no sold line and no order of the owner; nothing is deleted
+  on main.
+
+## THE FIVE TASKS, IN THEIR ORDER
+
+"1- 23 agents 2- closed loops 3- company services. All three has to be
+tested with proof before and after merge on main. And Not a single line in
+code goes against them"; 4 "confirming that there isnt a single task that
+is not assigned to a specific agent"; 5 the clean-up. Then small tests, by
+their word only. Nothing else is worked on, no service is tested, and
+nothing old is touched.
+
+- 1: DONE, on main, proven before and after.
+- 2: step 1 on main and proven; step 2 built, NOT merged.
+- 3: the five services are on main; the newer orders about the client's
+  checklist and payment wait in the fourth merge.
+- 4: a list on a branch, not on main. 5: prepared, nothing deleted.
+
+Merges: first 75bd4e8a (23 agents), second 030b8e90 (step 1, pull request
+70). MAIN IS STILL 030b8e90ab. Third: step 2. Then the newer orders of 25
+December, in small merges; the clean-up; task 4.
+
+- DEPLOY NOTHING over an old store: records saved by older code do not open.
+  The mend is in `w-agent-lines` 1f4ca134. No client exists yet.
+- Main's own check goes red by date from 27 December on (12 ledger rows
+  dated 26 December). The merge of step 2 mends that; it is no new fault.
+
+## STEP 2, WHAT NEVER GOES IN
+
+- What step 2 holds and how it was built:
+  `docs/briefs/next-lead/1-step2-state.md`. The proof's tools:
+  `claude/w-prove` a15e6052e4 with `proof-tools.patch` from
+  `docs/verification/step2-proof/`.
+- NEVER to core: what carries 9b9953d2 without its undoing; one-row-n
+  80ecf4b7, a32916cb; page-fresh 70d3af48 alone; talks-d 081140ba. Never
+  `w-talks-d` 8a7df82c alone, never talks-l9 e6a5ca43, never the tip of
+  w-failed-reads f1e5588c, never `claude/w-measured-costs`.
+
 ## OLD WORK: NOBODY TOUCHES IT (5ec), WHOEVER THE LEAD IS
 
 Owner, 26 December: "the old ones should never merge or continue their
@@ -85,8 +122,7 @@ An older line anywhere that says one of them "waits to join" is void. No
 commit written before that time is in a version now being made (checked
 26 December, 04:41Z, 16 versions); `tools/old-work.test.mjs` refuses one.
 Main itself was built on the work of 23 to 25 December (merge 1).
-One worker is older than the tasks, 2cre8xjFoLm3HSrX9E: it does task five
-on new branches; its old `w-clear-out` a1f64c9cd0 is shut too.
+`w-clear-out` a1f64c9cd0 is shut too.
 Prefix claude/w-, session prefix session_013JoX; each session is idle.
 
 - CLEAN POOL: page-plan ff7d568ad and make-words c2b259890, make-pictures
@@ -119,92 +155,6 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
   (2dA6Ng8JydKWHCLXun), marketing-showcase 3e9c0262f (2h5B4HsvWVQB35i87b),
   practice-clients 3526673b88 (2gYrgA66WX9FSCFbPf).
 
-## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cy)
-
-- Brief 11 confirmed; no "live" or "coming soon" mark; Projects leads to
-  the contact form, its screens come from project.management (public, read
-  only; never touch its online demo). It still lists parts as example
-  pages: settle before its page goes public.
-- He PICKED CONCEPT 1 (card-b-1, folio of three panels) in LIVE 3D (5bs,
-  5bt); press a panel, walk in, and land on that product's own full page
-  (5cb). The build must BE the picture; it comes to him only when the lead
-  has put it beside it and found it equal (5cc). He gave the movement:
-  tilt with the pointer, unfold on arrival, hover focus, then walk in
-  (5cd).
-- Rule check by meaning (5br); agents finish alone after the pick (5bu);
-  real material before concepts (5bv); an open interview (5bw, 5by);
-  practice clients first (5bx); a chat is never silent or lost (5bz).
-- Every selling price is 0 = not set yet; no figure, zero or "free" is
-  ever stated (5ca). He names prices when the builds give real costs.
-- A product is shown by its strongest screen, examples from several
-  trades, never food alone (5ce). The app's look is remade later (5cf) by his
-  two lists: `docs/standards/app-look-owner.md`, `-2.md` (5cg, 5ch).
-- Screenshots of our apps are always English, on Arabic pages too (5ci).
-  All three apps work in English and Arabic; English leads (5cj). But
-  the Brokers code still parks Arabic: told to him twice; settle before
-  that page is public.
-
-TO ASK HIM with prices: a post after its free round; working days.
-## Code
-
-- LATER, only on the owner's word: packages/site-deploy still publishes a
-  client's site; we never host (4qt). Our own site's part stays.
-- Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
-  running check. Wait for END in the regen log before a commit.
-- Never join `claude/w-measured-costs`.
-
-## Rules that are easy to break
-
-- No film watched by Google Flash and nothing paid beyond 5bj without his
-  yes ("i dont want my credits wasted for nothing"). The offer of one
-  full audit of ATELIER (2 dollars at most) is unanswered.
-- Films 1080p or 720p, no 4K (5ay). No GSAP. UAE only.
-- Every no of his is a block in code (5bc).
-- Sessions titled "P4 · ..." are his other project: leave them alone.
-- Never touch the volumes `mubinflow-gpu-studio` and `jewelry-agent` nor
-  the endpoint `gpu-studio`. Nothing in the store is deleted.
-- The repository is public: no private word, no list of weaknesses.
-
-## Promised to him, still owed
-True audit numbers; how many studies were invented and what they fed;
-the full list of his website asks; who reads the "rules in force" list;
-his site tested on an ordinary laptop and phone; the seven missed items;
-free design resources; the headroom trial at launch; the competitor's
-gaps used on mubinflow.ae; the final upgrade list with sound; the guide
-checks nobody runs; our measured costs, told to him directly; that the
-ElevenLabs plan cannot be read with today's key, so every spoken film
-stops before anything is paid.
-
-## A new lead starts here
-
-1. CLAUDE.md, this file, then
-   `docs/handover/2026-12-23-decisions.md` (what he decided, how he
-   wants to be told things) and `docs/briefs/lead-notes.md` (commands,
-   lessons).
-2. LEDGER.md from 5aa on; the chat word for word in
-   `docs/history/chat-lead2-2026-12-24.md` and the ones before it.
-3. Merge this branch into yours, `pnpm install`. The private file (plan,
-   word list of the chat record) comes from him, never into git.
-4. Check the connections with one small request each. Keys do not move
-   with the account: missing ones by the secure form, never in chat.
-5. Make the two tasks at minutes 12 and 42 that rewrite this file, the
-   lead notes and the chat record. Watch the open pull request.
-6. Sessions of the former account cannot be reached: their work is on
-   the branches named here; start each open unit again from its brief.
-
-## How he sells
-
-How he sells, which every text must carry (4zd to 4zg): MubinFlow sells
-complete systems, one per business sector, ready made, never modules;
-like Odoo or Zoho in standing. Insurance Brokers is sold to the owner or
-manager of a UAE insurance brokerage, whose work is spread today over a
-quotation system, a CRM, an ERP, payroll "and many more", with many
-staff, and whose clients have no app. Ours is one system with different
-access; the brokerage's clients get their own app (individuals with
-their family, companies with their fleet). Never say it is on an app
-store until he says so. Marketing is not sold that way: one marketing
-manager with our app in place of a full team.
-
 ## Joining branches
 
 - Merge helpers are in tools/lead/ (README there): join.sh, finish.sh,
@@ -212,29 +162,46 @@ manager with our app in place of a full team.
   conflict ours is taken for generated files; org/pool-ingests.json,
   spend/*.jsonl and org/client-arabic/held*.json are joined by keeping
   both sides; then everything is generated again.
+- Before EVERY merge: `git rev-list --count --no-merges <join>..<hash>` is 0
+  for each branch of the day; beware of reverts.
 - After any merge or LEDGER change: `bash tools/lead/regen.sh`, wait for
   END and "# fail 0", restore `spend` and `lab/door-ab/gated.json`.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5ee. A push of notes alone: [skip ci].
+- next ledger number: 5en. A push of notes alone: [skip ci].
+
+## Rules that are easy to break
+
+- NO ONE runs host-prod/tests/six-orders.test.ts without 7eaf52c2: it
+  starts the REAL model. No paid run, no picture, no service test.
+- No worker is held back for the weekly allowance (5eb).
+- Models: only Sonnet 5.6 and Opus 5.6; workers run Sonnet.
+- No film is watched by Google Flash without their yes. Films 1080p or
+  720p. No GSAP. UAE only. Website pictures by Nano Banana 3 only.
+- Every no of theirs is a block in code (5bc). What is replaced is deleted.
+- Sessions titled "P4 · ..." are another project: leave them alone.
+- Never touch the volumes `mubinflow-gpu-studio` and `jewelry-agent` nor
+  the endpoint `gpu-studio`. Nothing in the store is deleted.
+- LATER, on their word: packages/site-deploy still publishes a client's
+  site; we never host (4qt). Never join `claude/w-measured-costs`.
+- Ledger row 5el is due 1 January.
+- Ledger rows of step 2 (5df, 5dg, 5ea, 5eb, 5ed to 5ek) are due 10
+  January 2027, moved by 5ek; paused work 15 January. The ledger's test
+  goes red the day after: settle them, or ask the owner for a new day.
 
 ## Services and keys (they do not move with the account)
 
 - Render: staging web service srv-dckg603l550s739hvk20
   (mubinflow-marketing-staging, Standard plan, deploys the former
   integration branch; health /marketing/health, sign-in
-  /marketing/sign-in) and
-  Postgres dpg-dckg556q1p3s738v3fj0-a (basic_256mb). Env vars on the
-  service: SUPABASE_URL, SUPABASE_ANON_KEY, NODE_OPTIONS
-  --max-old-space-size=768. The new account's session needs Render
-  connected to read or deploy.
+  /marketing/sign-in) and Postgres dpg-dckg556q1p3s738v3fj0-a (basic_256mb).
+  Env vars on the service: SUPABASE_URL, SUPABASE_ANON_KEY, NODE_OPTIONS
+  --max-old-space-size=768. The new account's session needs Render connected
+  to read or deploy.
 - Supabase project "mubinflow-marketing": sign-in only; the owner set
   the staging URL in its URL configuration (4xv).
 - Keys are injected by the environment of the former account for:
   api.render.com, api.runpod.io, rest.runpod.io, api.zernio.com (reads
   only, 4xc), queue.fal.run, mf-gemini-relay.mubinflow.workers.dev.
 - Ours at RunPod: mf-site-study (140 GB). No Anthropic API yet (4us).
-
-## Reporting to the owner
-Short plain text: what changed, what it means, next, his one decision.

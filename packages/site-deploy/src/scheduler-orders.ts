@@ -33,6 +33,8 @@ export type OrderFacts = { order: string; job?: string; paid: boolean;
   waiting: boolean; owes?: { en: string; ar: string };
   /** When it began to wait, and the client's last act (ISO). */
   waitingSince: string; lastClientActionAt: string;
+  /** The day the question was put, where the count starts later than it. */
+  askedAt?: string;
   approved: boolean; roundsUsed: number; lastRoundAt?: string };
 
 export interface OrderWatch {
@@ -69,9 +71,20 @@ async function note(env: MarketingJobEnv, f: OrderFacts, client: string,
   });
 }
 
+/** When the order's own service last reminded the client of it, or 0: one
+ * wait has one reminder a day, whichever of the two went first. */
+async function ownRemindedAt(records: SchedulerRecords, client: string,
+  order: string) {
+  type Own = { client: string; kind: string; key: string; at: string };
+  const all = await records.list?.<Own>("client-message") ?? [];
+  return Math.max(0, ...all.map((x) => x.value).filter((m) =>
+    m.client === client && m.kind === "reminder"
+    && m.key.split("/").includes(order)).map((m) => ms(m.at)));
+}
+
 async function remind(env: MarketingJobEnv, f: OrderFacts, client: string,
-  s: OrderRuleState, at: string): Promise<OrderRuleState> {
-  const from = Math.max(ms(f.waitingSince), s.lastNudgeAt
+  s: OrderRuleState, at: string, own: number): Promise<OrderRuleState> {
+  const from = Math.max(ms(f.waitingSince), own, s.lastNudgeAt
     ? ms(s.lastNudgeAt) : 0);
   if (!f.waiting || ms(at) - from < REMIND_EVERY_MS) return s;
   const n = s.nudges + 1;
@@ -89,13 +102,15 @@ async function closeIfSilent(env: MarketingJobEnv, f: OrderFacts,
   // no order is closed while a talk between agents is not confirmed
   if (await marketingTalkHold(env.store, client, f.job) !== null) return s;
   const r = await note(env, f, client, `${f.order}/closed`,
-    "order-closed", NOTES.closed, "Order closed: 30 days of silence "
-    + "after payment, no refund");
+    "order-closed", NOTES.closed(f.owes ?? OWES_WORDS,
+    f.askedAt ?? f.waitingSince),
+    "Order closed: 30 days of silence "
+    + "since the client was asked, no refund");
   if (!r.ok) return s;
   if (f.job && !await closeJob(env, client, f.job)) return s;
   await records.put("order-close", `${client}/${f.order}`, { client,
     order: f.order, at, by: SYSTEM, refund: false,
-    reason: "30 days without the client after payment" });
+    reason: "30 days without the client since they were asked" });
   await w.close?.(client, f.order, at);
   return { ...s, closedAt: at };
 }
@@ -135,7 +150,8 @@ export async function runOrderRules(env: MarketingJobEnv, client: string,
       ?? { nudges: 0 };
     if (was.closedAt) continue;
     let s = await closeIfSilent(env, f, client, was, at, w, records);
-    if (!s.closedAt) s = await remind(env, f, client, s, at);
+    if (!s.closedAt) s = await remind(env, f, client, s, at,
+      await ownRemindedAt(records, client, f.order));
     if (!s.closedAt) s = await askIssue(env, f, client, s, at, records,
       w.supportLink);
     if (JSON.stringify(s) !== JSON.stringify(was)) {

@@ -14,6 +14,8 @@ import type { CheckInput } from "@payroll/marketing-arabic-check";
 export type GateKind = "text" | "image" | "page" | "logo";
 
 export type GatePiece = {
+  /** Whose piece it is. */
+  client: string;
   id: string; kind: GateKind;
   /** The piece's words, one entry per line. */
   lines: string[];
@@ -22,6 +24,8 @@ export type GatePiece = {
   /** The job and order the piece is for, where it has them: its
    * talks carry both. */
   job?: string; order?: string;
+  /** Jobs of two orders could have made it and nothing tells which. */
+  unplaced?: true;
   /** A logo's artwork and what it is meant to read as. */
   svg?: string; brief?: Brief;
   /** How a rendered piece is read back (text, font, page, image). */
@@ -59,6 +63,10 @@ export type GatePorts = {
   ruler?: MarketingTalkSeats;
   /** Where the talks are kept; without it they end with the run. */
   talks?: MarketingTalkShelf;
+  /** The host's name for the job these seats work in; without one the
+   * door refuses a metered call. */
+  under?: <T>(piece: Pick<GatePiece, "client" | "job" | "order" | "unplaced">,
+    work: () => Promise<T>) => Promise<T>;
   /** The writer, given the findings once more. */
   rewrite?: (piece: Piece, back: Returned) => Promise<Rewritten>;
   /** The machine render check; the default is arabic-check's. */

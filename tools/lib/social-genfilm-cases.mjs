@@ -188,7 +188,7 @@ const AT = '2026-12-21T08:00:00Z';
 // what the client's zip holds of the piece: the film, no made record
 async function inZip(z) {
   const { readZip } = await import(new URL(
-    '../../apps/web/src/server/zip-store.ts', import.meta.url).href);
+    '../../packages/worker-service/src/zip-store.ts', import.meta.url).href);
   const bytes = z.ok && Buffer.from(readZip('c1', z.ref));
   return { film: !!bytes && bytes.includes('p1.mp4'),
     records: !!bytes && bytes.includes('record.json') };

@@ -2,6 +2,7 @@
 // judged blind beside the social rivals' own feed pictures (their shown
 // work), not beside web pages. Pure parts: the task, the parse and the
 // comparison; the call itself is in tools/floor-social.mjs.
+import { judgingObject } from './judging-object.mjs';
 import { verdictCounts } from './verdict-void.mjs';
 
 /** Whether a social floor verdict is a pass that counts (LEDGER 4op):
@@ -27,9 +28,8 @@ export const taskOf = (order) => [`Four sets of social feed pictures, `
   + ' for every letter.'].join('\n');
 
 export function parseScores(text, letters) {
-  const m = /\{[\s\S]*\}/.exec(text);
-  if (!m) throw new Error('floor social: the answer had no scores');
-  const j = JSON.parse(m[0]);
+  const j = judgingObject(text);
+  if (!j) throw new Error('floor social: the answer had no scores');
   for (const l of letters) for (const c of POINTS) {
     const v = j[l]?.[c];
     if (!(typeof v === 'number' && v >= 0 && v <= 10)) {

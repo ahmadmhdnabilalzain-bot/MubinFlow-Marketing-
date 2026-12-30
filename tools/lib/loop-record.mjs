@@ -1,8 +1,10 @@
 // The loop's prompts on record (LEDGER 5bq): the generation loop has the
 // write, the second reading and the adjustments in hand, so it files the
 // record the gateway asks for before each render it pays.
+import { aloneOf } from './strict-answer.mjs';
 import { craftMap, jobCraft } from './craft-handover.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
+import { MOST_FAILED } from './paid-call.mjs';
 import { buildRecord, fileRecord } from './prompt-record.mjs';
 
 /** What the second reading is asked for beside its adjustments. */
@@ -11,14 +13,8 @@ export const FOLLOWED = ' Add "followed": ["at least one line of the craft '
 
 /** The guide lines a review answer quotes; [] when it quotes none. */
 export function followedOf(text) {
-  const found = /\{[\s\S]*\}/.exec(String(text));
-  if (!found) return [];
-  let got;
-  try { got = JSON.parse(found[0]); } catch (e) {
-    if (!(e instanceof SyntaxError)) throw e;
-    return [];
-  }
-  return Array.isArray(got.followed)
+  const got = aloneOf(String(text));
+  return Array.isArray(got?.followed)
     ? got.followed.filter((l) => typeof l === 'string') : [];
 }
 
@@ -58,5 +54,8 @@ export function recordPlan(ctx, plan) {
     seat: ctx.job.seat ?? 'generation-loop',
     writerModel: ctx.models.draft, writerCallId: writer,
     reviewCallId: review, followed, guides: files,
-    adjustments: ctx.record.adjustments }), { draws: ctx.job.draws ?? 1 });
+    // each candidate may be sent as often as the paid door sends a take:
+    // its second send of a failed one is the same reviewed prompt
+    adjustments: ctx.record.adjustments }),
+  { draws: (ctx.job.draws ?? 1) * MOST_FAILED });
 }

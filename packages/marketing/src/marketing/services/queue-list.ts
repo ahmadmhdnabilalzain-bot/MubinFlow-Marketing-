@@ -27,12 +27,14 @@ import {
 } from "./queue-types";
 import { marketingAttentionShown } from "./toolhost-review";
 import {
-  marketingRegulatedOf, marketingSilenceNote, marketingSilenceSettingOf,
+  marketingHeldFilmNote, marketingRegulatedOf, marketingSilenceNote,
+  marketingSilenceSettingOf,
 } from "./queue-silence";
 import {
   marketingActionEntry, marketingDocumentEntry, marketingTaskEntry,
   type MarketingQueueEntry,
 } from "./queue-view";
+import { marketingKeptAll } from "./talks-read";
 
 type Reads = Pick<MarketingStoreOps, "get" | "list">;
 type Seat = { kind: "client" | "operator" | null; owner: boolean };
@@ -109,6 +111,14 @@ function stillWaiting(a: MarketingAction, item: MarketingItemFacts,
   });
 }
 
+/** The actions, with their hashes, whose client's yes is kept while our
+ * own gate check is finished (gate-kept.ts). */
+async function keptYes(r: Reads, client: string): Promise<Set<string>> {
+  const l = await r.list(client, "gate-result", (x) => x.kept !== undefined);
+  return new Set(l.ok ? l.records.flatMap((x) => x.record.kept!.pairs
+    .map((p) => `${p.action} ${p.hash}`)) : []);
+}
+
 async function actionEntries(r: Reads, client: string, seat: Seat,
   clock: Pick<MarketingClock, "localDate" | "now">):
   Promise<MarketingQueueEntry[]> {
@@ -123,6 +133,8 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
     || a.state === "held" || g.facts.items.get(a.id)!.flags.length > 0);
   if (list.length === 0) return [];
   const releases = rels.records.map((x) => x.record);
+  // a yes we have and are still checking is not asked for twice
+  const mine = seat.kind === "client" ? await keptYes(r, client) : new Set();
   const now = await clock.now();
   const sil = { ...await marketingSilenceSettingOf(r, client),
     regulated: await marketingRegulatedOf(r, client),
@@ -146,22 +158,28 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
     }
     if (ans.ok || !("persons" in ans) || !ans.persons) return [];
     const item = g.facts.items.get(a.id)!;
-    return stillWaiting(a, item, g.facts, releases, ans.persons)
+    const asked = mine.has(`${a.id} ${a.payload.hash}`)
+      ? ans.persons.filter((p) => p !== "client") : ans.persons;
+    return stillWaiting(a, item, g.facts, releases, asked)
       .map(async (p) => marketingActionEntry(r, a, { person: p,
       canAct: seat.kind === p && (p !== "client" || seat.owner),
       why: { code: ans.code, message: ans.message, flags:
         g.facts.items.get(a.id)!.flags },
       ...(item.facts.attentionHold === true ? { attention:
         await marketingAttentionShown(r, client, a.item) } : {}),
-      silence: marketingSilenceNote(a, { ...sil,
-        persons: ans.persons ?? [] }) }));
+      silence: marketingHeldFilmNote(item.facts.attentionHold === true)
+        ?? marketingSilenceNote(a, { ...sil,
+          persons: ans.persons ?? [] }) }));
   }));
 }
 
 async function taskEntries(r: Reads, client: string, seat: Seat) {
-  const t = await r.list(client, "task", (x) => x.state === "blocked");
-  return t.ok ? t.records.map((x) => marketingTaskEntry(client, x.record,
-    seat.kind === "operator")) : [];
+  const t = await marketingKeptAll(r, client, "task",
+    (x) => x.state === "blocked");
+  // a queue without them would read as nothing blocked
+  if (t.is === "unread") throw new Error(t.why);
+  return t.records.map((x) => marketingTaskEntry(client, x.record,
+    seat.kind === "operator"));
 }
 
 /** Everything that waits in one client's queue, for one seat. */

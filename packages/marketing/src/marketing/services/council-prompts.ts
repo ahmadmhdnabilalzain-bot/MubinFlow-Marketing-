@@ -14,6 +14,8 @@ import { z } from "zod";
 import { coreItemsText, coreNeverText } from "./council-core";
 import { suiteRecord } from "./council-facts";
 import { conceptLimits } from "./council-limits";
+import { aloneOf, madeOf }
+  from "../../../../../tools/lib/strict-answer.mjs";
 
 /** The fields code fills, so the seat does not write them. */
 const FILLED = (i: MarketingCouncilInput) => ["logo",
@@ -286,38 +288,26 @@ const Verdicts = z.object({ verdicts: z.array(z.object({ label: z.string(),
 const Backs = z.object({ backs: z.array(z.string())
   .max(MARKETING_COUNCIL_BACKS), comment: marketingData(1500) });
 
-/** The first JSON object in a model's text (it may add words after,
- * such as a line naming the files it opened). */
+/** The object in a seat's made content (a note, concepts), words
+ * beside it allowed. Never a verdict's reader. */
 export function jsonOf(text: string): unknown {
-  const t = text.replace(/```(?:json)?/g, "");
-  for (let at = t.indexOf("{"); at >= 0; at = t.indexOf("{", at + 1)) {
-    let depth = 0;
-    let quoted = false;
-    for (let i = at; i < t.length; i++) {
-      const c = t[i];
-      if (quoted) {
-        if (c === "\\") i += 1; else if (c === '"') quoted = false;
-      } else if (c === '"') quoted = true;
-      else if (c === "{") depth += 1;
-      else if (c === "}" && --depth === 0) {
-        try { return JSON.parse(t.slice(at, i + 1)); } catch { break; }
-      }
-    }
-  }
-  throw new Error("the answer holds no JSON object");
+  const v = madeOf(text);
+  if (!v) throw new Error("the answer holds no JSON object");
+  return v;
 }
 
 const fail = (e: z.ZodError) => new Error("the answer is not the asked "
   + `shape: ${e.issues.slice(0, 3).map((x) =>
     `${x.path.join(".")} ${x.message}`).join("; ")}`);
 
-function read<S extends z.ZodType>(s: S, text: string): z.infer<S> {
-  const r = s.safeParse(jsonOf(text));
+/** `got`: `jsonOf` for what a seat made, `aloneOf` for its verdict. */
+function read<S extends z.ZodType>(s: S, got: unknown): z.infer<S> {
+  const r = s.safeParse(got);
   if (!r.success) throw fail(r.error);
   return r.data;
 }
 
-export const readNote = (text: string) => read(Notes, text);
+export const readNote = (text: string) => read(Notes, jsonOf(text));
 /** What code does to each concept as written, before the shape is
  * read (the fixed facts it fills: council-facts). */
 export type Fill = (concept: unknown) => void;
@@ -339,11 +329,11 @@ export const readRefill = (text: string, fill?: Fill): Body[] => {
 };
 /** The verdicts on the refill drafts shown: one for each label. */
 export function readVerdicts(text: string, labels: readonly string[]) {
-  const v = read(Verdicts, text).verdicts;
+  const v = read(Verdicts, aloneOf(text)).verdicts;
   if (v.length !== labels.length
     || !labels.every((l) => v.some((x) => x.label === l))) {
     throw new Error("the verdicts are not one for each draft shown");
   }
   return v;
 }
-export const readBacks = (text: string) => read(Backs, text);
+export const readBacks = (text: string) => read(Backs, aloneOf(text));

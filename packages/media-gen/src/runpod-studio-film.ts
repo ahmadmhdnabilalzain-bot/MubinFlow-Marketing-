@@ -10,8 +10,10 @@
 // environment. Costs are not computed here: the host's money check
 // runs before this is called.
 import { limited } from "./ask-limit";
+import { teamRow, watched, type FilmRow } from "./runpod-film-row";
 import {
-  claim, heldUnknown, inProgress, jobKey, mayHaveBeenTaken, paidJobsDir,
+  claim, inProgress, jobKey, mayHaveBeenTaken, paidJobsDir,
+  PAID_KEEP_MS, savedPaid, savePaid,
   scope, unknownWords, type Claim,
 } from "../../../tools/lib/paid-jobs.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
@@ -47,6 +49,8 @@ export type FilmDeps = {
   jobs?: string | undefined;
   /** Whose film it is: one client never collects another's. */
   client?: string;
+  /** Where the team's row goes for a send with no job id. */
+  row?: FilmRow | undefined;
 };
 
 /** RunPod keeps a finished job's answer for a short time only. */
@@ -196,9 +200,29 @@ async function submit(deps: FilmDeps, key: string, base: string,
   return { id: String(j.id) };
 }
 
+/** A built page's film once stored: the same bytes of page asked again
+ * are answered from it, since nothing else could come back. A public
+ * address is filmed anew: its page may have changed. */
+function keepStored(record: string, open: Claim,
+  out: FilmAnswer & { ok: true }) {
+  savePaid(record, [out.video, ...out.frames]);
+  open.put({ film: { n: out.frames.length + 1, renderer: out.renderer,
+    gpu: out.gpu, seconds: out.seconds }, keepMs: PAID_KEEP_MS });
+}
+
+function storedFilm(record: string, rec: any): FilmAnswer | undefined {
+  const film = rec?.film;
+  const files = film ? savedPaid(record, film.n) : null;
+  if (!files) return undefined;
+  const [video, ...frames] = files.map((f) => new Uint8Array(f));
+  return { ok: true, video: video!, frames, renderer: film.renderer,
+    gpu: film.gpu, seconds: film.seconds };
+}
+
 /** The sent job, waited for and read. */
 async function made(d: Parameters<typeof waitFor>[0], key: string,
-  base: string, sent: { id: string }, open: Claim): Promise<FilmAnswer> {
+  base: string, sent: { id: string }, open: Claim, record: string):
+  Promise<FilmAnswer> {
   const done = await waitFor(d, key, base, sent.id);
   // unreadable is left open; an end or a cancel closes the record
   if ("ok" in done) {
@@ -208,7 +232,10 @@ async function made(d: Parameters<typeof waitFor>[0], key: string,
   const out = answerOf(done, sent.id, key);
   bookEnd(sent.id, { ok: out.ok,
     ...(out.ok ? {} : { reason: out.message }) });
-  if (out.ok) return { ...out, stored: () => open.drop() };
+  if (out.ok) {
+    return { ...out, stored: () => record ? keepStored(record, open, out)
+      : open.drop() };
+  }
   open.drop();
   return out;
 }
@@ -223,28 +250,35 @@ Promise<FilmAnswer> {
   if (problem) return problem;
   const d = { ...deps,
     http: withTimeout(deps.http, deps.requestMs ?? 120_000) };
-  const jobs = deps.jobs
-    ?? (deps.http === fetchHttp ? paidJobsDir() : undefined);
+  // never without a folder: the piece is this film's own input
+  const jobs = deps.jobs ?? paidJobsDir();
   const base = `${BASE}/${deps.endpointId}`;
   const secret = deps.key;
   const input = filmInput(ask);
-  const key = jobs ? jobKey("film", scope(deps.client), deps.endpointId,
-    input) : "";
-  const open = claim(jobs, key);
-  if (open.busy) return no("failed", inProgress("runpod film: this film"));
+  const key = jobKey("film", scope(deps.client), deps.endpointId, input);
+  const taken = claim(jobs, key);
+  if (taken.busy) return no("failed", inProgress("runpod film: this film"));
+  const { open, lost } = watched(taken);
+  // only a built page is known by its bytes (`record`: where it is kept)
+  const record = ask.site && jobs ? `${jobs}/${key}` : "";
   try {
-    if (heldUnknown(open.rec)) {
+    const had = record ? storedFilm(record, open.rec) : undefined;
+    if (had) return had;
+    // held until a person's release, however long: never sent by itself
+    if (lost()) {
       return no("failed", `runpod film: ${unknownWords(jobs!, key)}`);
     }
     // a new film is asked twice at most for the order (ask-limit.ts)
     if (open.rec?.id) return await made(d, secret, base,
-      { id: open.rec.id }, open);
+      { id: open.rec.id }, open, record);
     return await limited({ jobs, client: deps.client, url: base,
-      body: input }, async () => {
+      body: input, released: !!open.rec?.released }, async () => {
       const sent = await submit(d, secret, base, input, open);
-      return "ok" in sent ? sent : made(d, secret, base, sent, open);
+      return "ok" in sent ? sent
+        : made(d, secret, base, sent, open, record);
     }, (why) => no("refused", `runpod film: ${why}`));
   } finally {
+    if (lost()) teamRow(key, ask.width, d.row);
     open.done();
   }
 }

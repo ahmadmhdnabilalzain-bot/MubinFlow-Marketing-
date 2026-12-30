@@ -3,8 +3,9 @@
 import type { z } from "zod";
 import * as h from "./handlers";
 import {
-  Accounts, AnswerBody, Brief, CodeBody, CodeSent, ConceptChat,
-  ConceptSaid, Concepts, Devices, Done,
+  Accounts, AnswerBody, ApproveBody, Brief, CodeBody, CodeSent,
+  ConceptChat,
+  ConceptSaid, ConfirmBody, Concepts, Devices, Done,
   Home, Marked, Me, MessageBody, Messages, MoreBody, Notes, Notifications,
   OrderDetail, Orders, PickBody, PushBody, PushKey, PushSaved, Questions,
   RefreshBody, ReplyBody, Reports, SupportBody, SupportFiled, SupportForm,
@@ -62,7 +63,7 @@ export const ROUTES: Route[] = [
     run: h.read }),
   seat({ id: "confirm", method: "POST", path: "/brief/confirm",
     summary: "Confirm the brief with the confirming word",
-    body: MessageBody, response: Done,
+    body: ConfirmBody, response: Done,
     statuses: [200, 400, 401, 403, 409], run: h.say("confirm"),
     query: ["service"] }),
   seat({ id: "concepts", method: "GET", path: "/orders/{id}/concepts",
@@ -94,8 +95,8 @@ export const ROUTES: Route[] = [
     run: h.brief,
     query: ["service"] }),
   seat({ id: "brief-approve", method: "POST", path: "/brief/approve",
-    summary: "Approve the brief (one click)", response: Done,
-    statuses: [200, 401, 403, 409], run: h.approveBrief,
+    summary: "Approve the brief (one click)", body: ApproveBody,
+    response: Done, statuses: [200, 400, 401, 403, 409], run: h.approveBrief,
     query: ["service"] }),
   seat({ id: "support-form", method: "GET", path: "/support",
     summary: "The support form, with my e-mail and orders",

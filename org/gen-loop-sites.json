@@ -86,11 +86,10 @@
   },
   {
    "files": [
-    "apps/web/scripts/w-briefs-run.ts",
     "apps/web/src/server/chat-people.ts"
    ],
    "kind": "text",
-   "why": "client chat: loop, not held, review off (4ua); w-briefs too"
+   "why": "client chat: loop, not held, review off (4ua)"
   },
   {
    "files": [
@@ -101,7 +100,8 @@
   },
   {
    "files": [
-    "packages/host-prod/src/model-ask.ts"
+    "packages/host-prod/src/model-ask.ts",
+    "packages/worker-service/src/watch-seats.ts"
    ],
    "kind": "text",
    "why": "search and ads seat text: askOf runs generateWith"

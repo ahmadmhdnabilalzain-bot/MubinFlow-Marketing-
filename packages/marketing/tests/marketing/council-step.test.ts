@@ -55,6 +55,38 @@ describe("the council step on the host", () => {
     expect(again.ok ? "" : again.code).toBe("council-done");
     expect(await docs(w)).toHaveLength(1);
   });
+  it("ends once, whichever write its process dies at", async () => {
+    let at = 1;
+    for (;; at += 1) {
+      const w = await world();
+      let writes = 0, dead = false;
+      const dying = new Proxy(w.store, { get: (store, key) => {
+        const real = Reflect.get(store, key) as (...a: never[]) => unknown;
+        if (!["create", "replace", "transaction"].includes(String(key))) {
+          return real;
+        }
+        return (...a: never[]) => {
+          writes += 1;
+          if (writes >= at) dead = true;
+          if (dead) throw new Error("the process died");
+          return real.apply(store, a);
+        };
+      } });
+      const i = { client: C, jobNumber: w.job, input: { ...input,
+        job: w.job }, members: three(), briefVersion: 1 };
+      await marketingRunCouncilStep({ ...w.env, store: dying }, by, i)
+        .catch(() => undefined);
+      if (!dead) break;
+      // the next process runs the step again, and once more
+      const next = await marketingRunCouncilStep(w.env, by,
+        { ...i, members: three() });
+      expect(next.ok || next.code === "council-done").toBe(true);
+      await marketingRunCouncilStep(w.env, by,
+        { ...i, members: three() });
+      expect(await docs(w), `died at write ${at}`).toHaveLength(1);
+    }
+    expect(at).toBeGreaterThan(1);
+  }, 120_000);
   it("files nothing for a refused council", async () => {
     const w = await world();
     const r = await marketingRunCouncilStep(w.env, by, { client: C,

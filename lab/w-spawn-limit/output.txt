@@ -1,0 +1,5 @@
+node --import tsx lab/w-spawn-limit/run.mjs (27 December 2026)
+seat command: exit 75; the seat gave no output for 3 s
+  after 6 s; processes started 2, still running 0
+gate seat: noAnswer=true
+  after 5 s; processes started 2, still running 0

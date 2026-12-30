@@ -3,13 +3,16 @@
 // card written out. Each step asks the spend rule and its own turn,
 // journals every answer, and files its record. `deps`: { ask, image,
 // expand, models, readerModel, live, jobsRoot, brandDir, screensDir }.
-import fs from 'node:fs';
+import { keptJson } from './needed-file.mjs';
 import path from 'node:path';
 import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
 import { MEND } from './card-meaning.mjs';
-import { jsonOf } from './gen-loop-record.mjs';
-import { heldAsFiled, holdSet, talkReply, talkWaits } from './card-hold.mjs';
+import { jsonOf, madeJson } from './gen-loop-record.mjs';
+import { carryTalks, fileCardRows, heldAsFiled, heldForRules,
+  reworkAgain,
+  talkReply, talkWaits }
+  from './card-talk-step.mjs';
 import { isRuleSystem } from './rule-reader.mjs';
 import { parseCards } from './concept-cards.mjs';
 import { parseScores, rankSystem, samePairs } from './concept-select.mjs';
@@ -21,6 +24,7 @@ import { cardExpandStep } from './card-expand-step.mjs';
 import { cardConceptPicturesStep } from './card-concept-pictures.mjs';
 import { docsDir, fileDoc, fileStep, readOrder } from './card-record.mjs';
 import { onCardPath } from './card-path.mjs';
+import { papersUnread } from './needed-file.mjs';
 import { allowance } from './website-steps.mjs';
 import { stateOf } from './website-state.mjs';
 
@@ -44,7 +48,7 @@ function readable(q, text) {
       const got = jsonOf(text, 'the rule read');
       return Boolean(got.findings ?? got.drafts);
     }
-    if (MEND.test(q.task)) return Boolean(jsonOf(text, 'the card').card);
+    if (MEND.test(q.task)) return Boolean(madeJson(text, 'the card').card);
     if (q.system === FRESH_SYSTEM) return Boolean(freshAnswers(text));
     if (q.system === rankSystem) {
       const n = Object.keys(parseScores(text)).length;
@@ -64,7 +68,7 @@ const keptOnly = (ask) => async (q) => {
 /** The set's record on file, if a run has filed one. */
 function filed(file) {
   const f = path.join(docsDir(file), 'concept-cards.json');
-  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+  return keptJson(f, 'kept card set', { dir: path.dirname(file) });
 }
 
 /** The writers, the gates, the reader and the ranking. A short set is
@@ -75,16 +79,17 @@ async function cardsStep({ file, deps, jobNumber }) {
   const before = filed(file);
   const waits = heldAsFiled(file, before, jobNumber);
   if (waits) return fail('failed', waits);
-  const asked = askedAfresh(before);
-  const rec = await runCards(order, { models: deps.models,
-    job: jobNumber, jobsRoot: deps.jobsRoot,
+  const asked = reworkAgain(askedAfresh(before), before, file, jobNumber);
+  const d = { models: deps.models, job: jobNumber, jobsRoot: deps.jobsRoot,
     ask: afreshAsk(keptOnly(deps.ask), (call) => journaled(dir, 'cards',
-      call), deps.models, asked) });
+      call), deps.models, asked) };
+  const rec = await carryTalks(heldForRules(await runCards(order, d)),
+    before, file, d);
   const body = { mode: deps.live ? 'paid' : 'rehearsal', ...rec, asked,
     ...(talkWaits(rec) ? { rowFiled: true } : {}),
     at: new Date().toISOString() };
   const doc = fileDoc(file, 'concept-cards', body);
-  holdSet(file, rec, jobNumber);
+  await fileCardRows(file, rec, d);
   if (rec.status !== 'ready') {
     return fail('failed', `concept-cards held: ${rec.reasons
       .join(' | ')}`);
@@ -104,9 +109,12 @@ export async function runCardStep(step, ctx) {
   if ((order.signed ?? []).includes(step)) {
     return { ok: true, note: `${step} already filed` };
   }
+  // no seat is asked on papers that cannot all be read
+  const unread = papersUnread(ctx.file, ctx.jobNumber);
+  if (unread.length) return fail('not-connected', unread.join('; '));
   const may = allowance(order, step);
   if (!may.ok) return fail('not-connected', may.reason);
-  const at = stateOf(order).step;
+  const at = stateOf(order, ctx.file).step;
   if (at !== step) {
     return fail('failed', `${step} is out of turn: the order stands at ${at}`);
   }

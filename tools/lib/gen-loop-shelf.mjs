@@ -6,7 +6,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { fileHeldIn } from "./held-file.mjs";
+import { writeAtomic } from "./atomic-write.mjs";
 import { jobDir, usageContext } from "./usage.mjs";
 
 const sha = (v) => crypto.createHash("sha256").update(v).digest("hex");
@@ -17,23 +17,24 @@ function folder(job) {
   return c.dir ?? (c.root && c.job ? jobDir(c.root, c.job) : null);
 }
 
-/** One thing: its id, the task its sheet is written from, the model and
- * the reference files. */
-const keyOf = (job) => sha(JSON.stringify([job.id, job.task,
+/** One thing: its id, its place (with none, the task its sheet is written
+ * from), the model and the reference files. */
+const keyOf = (job) => sha(JSON.stringify([job.id, job.place ?? job.task,
   job.model ?? null, job.shelf?.refs ?? null,
   (job.files ?? []).map((f) => sha(f.bytes ?? String(f)))])).slice(0, 24);
 
 /** Writes one made thing into `at` as `<n>.json` and its bytes. */
-function file(at, n, { plan, made, faults, status }) {
+function file(at, n, { plan, made, faults, status, was }) {
   fs.mkdirSync(at, { recursive: true });
   const to = (end) => path.join(at, `${n}.${end}`);
-  fs.writeFileSync(to("content"), made.content);
+  writeAtomic(to("content"), made.content);
   const files = (made.files ?? []).map((f, i) => {
-    fs.writeFileSync(to(`file${i}`), f.bytes);
+    writeAtomic(to(`file${i}`), f.bytes);
     return f.name;
   });
   const { content, files: _, ...rest } = made;
-  fs.writeFileSync(to("json"), JSON.stringify({ n, plan, status, faults,
+  // the one write that files it: a reader meets the old entry or this one
+  writeAtomic(to("json"), JSON.stringify({ n, plan, status, faults, was,
     text: typeof content === "string", files, made: rest }, null, 1));
 }
 
@@ -47,14 +48,19 @@ function read(at, n) {
   return { ...e, made: { ...e.made, content, files } };
 }
 
-/** Makes counted for `key`, less those that turned out to be tries. */
-function counted(dir, key) {
+/** The count's lines for `key`. */
+function lines(dir, key) {
   const log = path.join(dir, "makes.jsonl");
-  if (!fs.existsSync(log)) return 0;
+  if (!fs.existsSync(log)) return [];
   return fs.readFileSync(log, "utf8").split("\n").filter(Boolean)
-    .map((l) => JSON.parse(l)).filter((l) => l.key === key)
-    .reduce((n, l) => n + (l.tried ? -1 : 1), 0);
+    .map((l) => JSON.parse(l)).filter((l) => l.key === key);
 }
+
+/** Makes counted for `key`: each number once, as its last word on it
+ * says (a try takes it back once, however often it is asked and tried). */
+const counted = (dir, key) => [...new Map(lines(dir, key)
+  .filter((l) => !l.spent).map((l) => [l.n, !l.tried])).values()]
+  .filter(Boolean).length;
 
 /** The shelf of one job: { take, count(entry), last(), put(n, entry) }. */
 export function shelfOf(job) {
@@ -71,11 +77,14 @@ export function shelfOf(job) {
   };
   return {
     take,
+    dir,
+    /** The one piece: what the thing is and all it is made from. */
+    key,
     /** Where one run at a time is held; null where each run buys. */
     lock: take ? path.join(dir, "locks", `${key}.lock`) : null,
     count: log,
-    /** The Account Manager's row for a thing held, beside what was made. */
-    held: (row) => dir && fileHeldIn(dir, row),
+    /** The counted make failed for good: nothing of it is collected. */
+    spent: (entry) => log({ ...entry, spent: true }),
     /** The counted call was never accepted: it is taken back. */
     tried: (entry) => log({ ...entry, tried: true }),
     /** { n bought over every run, filed: the newest filed thing }. */
@@ -83,7 +92,12 @@ export function shelfOf(job) {
       const n = take ? counted(dir, key) : 0;
       let filed = null;
       for (let i = n; i > 0 && !filed; i -= 1) filed = read(at, i);
-      return { n, filed };
+      // a make counted and never filed: paid, perhaps, and still owed
+      const last = n > (filed?.n ?? 0)
+        ? lines(dir, key).findLast((l) => l.n === n) : undefined;
+      const owed = last && !last.tried && !last.spent && last.plan
+        ? last : undefined;
+      return { n, filed, owed };
     },
     put(n, entry) {
       if (take) file(at, n, entry);

@@ -10,8 +10,9 @@ import { keepable } from '../talks.mjs';
 import { claudeAsk } from '../claude-ask.mjs';
 import { generateWith } from '../gen-loop-ports.mjs';
 import { loopConfig } from '../gen-loop-config.mjs';
-import { jsonOf } from '../gen-loop-record.mjs';
+import { madeJson } from '../gen-loop-record.mjs';
 import { withUsage } from '../usage.mjs';
+import { withOrderFile } from '../sector-bar-door.mjs';
 import { dirOf, sha } from './order.mjs';
 
 export const MAKER = 'graphic-designer';
@@ -36,15 +37,19 @@ const keyOf = (ctx, spec) => sha(JSON.stringify([
   spec.task, (spec.files ?? []).map((f) => sha(f.bytes))])).slice(0, 16);
 
 /** Through the loop: a making call. */
-async function make(ctx, spec) {
+async function make(ctx, spec, held) {
   const count = async (c) => {
     const r = await ctx.ask({ ...c, files: spec.files ?? [] });
     ctx.spent.usd += r.costUsd ?? 0;
     ctx.spent.calls += 1;
     return r;
   };
+  // the files and the answer last refused are part of what is made
+  const no = `${held}.refused`;
   const r = await generateWith({ id: `${ctx.order.job}:${spec.step}`,
-    kind: 'website', service: 'website', madeBy: 'gateway', task: spec.task },
+    kind: 'website', service: 'website', madeBy: 'gateway', task: spec.task,
+    files: spec.files ?? [],
+    ...(fs.existsSync(no) && { of: sha(fs.readFileSync(no)) }) },
   (q) => meter(ctx, `${spec.step}-${q.step}`, spec.role, () => count({ ...q,
     system: `${spec.system}\n\n${q.system}` })), { config: ctx.loop,
     folder: { job: ctx.order.job, root: ctx.jobsRoot } });
@@ -68,7 +73,8 @@ export async function askSeat(ctx, spec) {
   const held = path.join(ctx.cacheDir, `${spec.step}-${keyOf(ctx, spec)}.txt`);
   if (fs.existsSync(held)) return fs.readFileSync(held, 'utf8');
   ctx.log(`call ${spec.step} (${spec.role})`);
-  const text = await (spec.judging ? judge : make)(ctx, spec);
+  const text = await withOrderFile(ctx.file, () => (spec.judging ? judge
+    : make)(ctx, spec, held));
   fs.mkdirSync(ctx.cacheDir, { recursive: true });
   try { spec.check?.(text); } catch (e) {
     writeAtomic(`${held}.refused`, text);
@@ -81,7 +87,7 @@ export async function askSeat(ctx, spec) {
 /** A JSON answer; `shape(value)` may refuse it. */
 export async function askJson(ctx, spec, shape) {
   const read = (text) => {
-    const v = jsonOf(text, `the answer of ${spec.step}`);
+    const v = madeJson(text, `the answer of ${spec.step}`);
     shape?.(v);
     return v;
   };

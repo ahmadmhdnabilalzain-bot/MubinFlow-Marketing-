@@ -3,8 +3,11 @@
 // the creative director's verdict confirms it or asks again, and the
 // mended piece, judged again, is the next answer. Give the same shelf to
 // the next round's judging, or the talk cannot be carried.
+import { aloneOf, saidWords } from "../../../../../tools/lib/strict-answer.mjs";
 import {
-  marketingTalkJudged, marketingTalkMemory, type MarketingTalk,
+  marketingTalkJudged, marketingTalkLine, marketingTalkMemory,
+  marketingTalkMute,
+  marketingTalkSilenced, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
@@ -31,9 +34,7 @@ export const MARKETING_JUDGE_WORDS = 'Add to the same JSON object a key '
 
 /** The judge's own words in a reply, or null where it gave none. */
 export function marketingJudgeWords(text: string): string | null {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const w = m ? (JSON.parse(m[0]) as { words?: unknown }).words : undefined;
-  return typeof w === "string" && w.trim() !== "" ? w.trim() : null;
+  return saidWords(aloneOf(text)?.["words"])?.trim() ?? null;
 }
 
 /** `open`: what is still wrong, null when content, undefined when this
@@ -43,13 +44,26 @@ export async function marketingFloorTalk(d: MarketingJudgeTalkDeps,
   i: { id: string; maker: string; open: string | null | undefined;
     words?: string | undefined; made?: string | undefined;
     version: string; at: string }): Promise<MarketingTalk | undefined> {
-  if (i.open === undefined) return d.talks?.get(i.id);
-  return marketingTalkJudged(d.talks ?? marketingTalkMemory(), {
+  const shelf = d.talks ?? marketingTalkMemory();
+  // the piece's talks are a line: the newest is the one in hand
+  const newest = async () => (await marketingTalkLine(shelf, i.id)).at(-1);
+  if (i.open === undefined) return d.talks ? newest() : undefined;
+  const verdict = {
     id: i.id, client: "mubinflow-floor", channel: "floor-judge",
     opener: MARKETING_FLOOR_JUDGE, answerer: i.maker,
     open: i.open === null ? null : i.words ?? "",
     ...(i.open === null ? {} : { found: i.open }), at: i.at,
     words: i.words, mended: i.made, handed: i.made,
     ...(i.made === undefined
-      ? { event: `the piece, ${i.version}, was made` } : {}) }, d.seats);
+      ? { event: `the piece, ${i.version}, was made` } : {}) } as const;
+  try {
+    return await marketingTalkJudged(shelf, verdict, d.seats);
+  } catch (e) {
+    // a silent manager loses no verdict: the talk is held for the clock
+    const t = await newest();
+    if (!t?.ruler || !marketingTalkSilenced(t).includes(t.ruler)) throw e;
+    const held = marketingTalkMute(t, t.ruler, i.at);
+    await shelf.put(held);
+    return held;
+  }
 }

@@ -9,7 +9,7 @@ describe("the migrations", () => {
     const first = await migrateAll(db);
     expect(first.host).toContain("001_records.sql");
     expect(first.queue).toEqual(["001_queue.sql", "002_batches.sql",
-      "003_untold.sql"]);
+      "003_untold.sql", "004_told.sql", "005_owed.sql"]);
     expect(first.own).toEqual(["101_host.sql", "102_secrets.sql"]);
     expect(first.isolated).toContain("queue_units");
     const again = await migrateAll(db);
@@ -68,6 +68,30 @@ describe("every agent run is a unit", () => {
       + "order by seq");
     expect(all.rows.map((x) => x.unique_key)).toEqual(["run:t2",
       "run:t2:r1"]);
+    await h.close();
+  });
+});
+
+describe("a unit whose run is on record", () => {
+  it("is not handed back for a take that placed none, and settles a "
+    + "task asked with no take", async () => {
+    const db = await freshDb();
+    const h = await host(db, { now: hand(undefined, 50) });
+    const first = await h.queue.enqueue({ client: CLIENT, kind:
+      "agent-run", key: "run:t3", payload: { task: { id: "t3" } } });
+    await db.query("update queue_units set state = 'done', result = $2 "
+      + "where id = $1", [first.unit.id,
+      JSON.stringify({ run: { id: "run-9", task: "t3" } })]);
+    const booked = new Set<string>();
+    const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
+      { kept: async (_c, id) => booked.has(id) });
+    const task = { id: "t3" } as never;
+    const since = new Date(h.time.ms()).toISOString();
+    expect(await runner.collect!(CLIENT, task, since))
+      .toMatchObject({ ok: true });
+    booked.add("run-9");
+    expect(await runner.collect!(CLIENT, task, since)).toBeUndefined();
+    expect(await runner.collect!(CLIENT, task)).toMatchObject({ ok: true });
     await h.close();
   });
 });
@@ -149,4 +173,45 @@ describe("the passes by the clock", () => {
       expect(alarms).toContain(CLIENT);
       await h.close();
     });
+});
+
+describe("units set aside for an earlier one", () => {
+  const ASIDE = "an earlier unit of this run stands";
+  /** `causes`, one failed unit each, then one run over them. */
+  async function over(causes: string[]) {
+    const db = await freshDb();
+    const h = await host(db, { now: hand(undefined, 50) });
+    for (const [i, cause] of causes.entries()) {
+      const { unit } = await h.queue.enqueue({ client: CLIENT,
+        kind: "agent-run", key: i ? `run:t9:r${i}` : "run:t9",
+        payload: { task: { id: "t9" } } });
+      await db.query("update queue_units set state = 'failed', "
+        + "last_cause = $2 where id = $1", [unit.id, cause]);
+    }
+    let passes = 0;
+    const runner = queuedRunner(db, (w) => {
+      passes += 1;
+      return h.queue.enqueue(w);
+    }, h.time.ms, { pollMs: 10, waitMs: 100 });
+    const got: any = await runner.run(CLIENT, { task: { id: "t9" } as never,
+      tools: undefined as never });
+    const n = await db.query("select count(*)::int as n from queue_units");
+    await h.close();
+    return { passes, units: n.rows[0]!.n, code: got.code };
+  }
+
+  it("every earlier one aside: one pass each, one new unit, and an end",
+    async () => {
+      expect(await over(Array(7).fill(ASIDE)))
+        .toEqual({ passes: 8, units: 8, code: "not-started" });
+    });
+  it("an aside one is no try: four real ones still leave a fifth",
+    async () => {
+      expect(await over([...Array(3).fill(ASIDE), ...Array(4).fill("x")]))
+        .toMatchObject({ passes: 8, units: 8 });
+    });
+  it("five real ones end it, and no new unit is made", async () => {
+    expect(await over([...Array(3).fill(ASIDE), ...Array(5).fill("x")]))
+      .toMatchObject({ passes: 8, units: 8 });
+  });
 });

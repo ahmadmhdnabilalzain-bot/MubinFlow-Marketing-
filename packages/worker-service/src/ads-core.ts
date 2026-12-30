@@ -3,6 +3,7 @@
 // and the small helpers. The collections named here are the contract
 // with the units that read them (the daily run, the month's report, the
 // replies): `ads-order` holds the state, `ads-order-config` the record.
+import type { AdWords } from "./ads-words-gate";
 import type { ClaimProof } from "./ads-words-gate";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
@@ -15,6 +16,8 @@ import type {
 import * as say from "./ads-order-texts";
 import { adsLine } from "./ads-lines";
 import { forecastPlan } from "./ads-forecast";
+import type { AdsAsk } from "./ads-asks";
+import type { Quiet } from "./search-quiet";
 
 export const ORDERS = "ads-order-config";
 export const COLL = "ads-order";
@@ -29,19 +32,36 @@ export const PLAN_DAYS = 30;
 export type AdsOrderRecord = { paid: true; paidAt: string;
   event?: string; closed?: boolean };
 
-export type AdsStep = "link" | "plan" | "creatives" | "build" | "money"
-  | "launch" | "running";
+export const ADS_STEPS = ["link", "plan", "creatives", "build", "money",
+  "launch", "running"] as const;
+export type AdsStep = (typeof ADS_STEPS)[number];
 export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved" | "rewriting";
   how?: "client-signed-in" | "silence"; rounds: number;
+  /** The mark of the ad as it was approved. */
+  approvedMark?: string;
+  /** The sha256 of the media's bytes as they were shown. */
+  print?: string;
+  /** It changed after it was shown: said so until approved again. */
+  moved?: true;
   /** The change asked for, until the new words are made. */
   note?: string;
+  /** The client's own words, given while a change waits: they stand
+   * whatever the writer sends back. */
+  own?: AdWords;
+  /** Why the client's own words were not taken; the preview says it. */
+  refused?: string;
+  /** Its writer gives no answer: the clock that asks again. */
+  quiet?: Quiet;
   /** The mail that told the client of this version; unset for one
    * changed since, or filed before it was kept. */
   told?: string };
 
 export type AdsRetired = { platform: AdsPlatform; campaignId: string;
-  plan: string; replacedBy: string; at: string };
+  plan: string; replacedBy: string; at: string;
+  /** Made with other bytes: its row's number, and whether the platform
+   * has said it is off. */
+  stale?: number; off?: true };
 
 export type AdsState = { step: AdsStep; since: string;
   /** The client's last act, for the scheduler's rules. */
@@ -56,8 +76,36 @@ export type AdsState = { step: AdsStep; since: string;
   plan?: AdsPlan; planNo?: number; link?: string;
   creatives: Record<string, CreativeState>; reminded: string[];
   built: Partial<Record<AdsPlatform, AdsBuilt>>;
+  /** A campaign spends over the client's budget: nothing is started. */
+  overBudget?: true;
+  /** Daily figures declared set on a platform by hand, and when. */
+  setByHand?: Partial<Record<AdsPlatform, { aed: number; at: string }>>;
+  /** The lowest figure agreed since the campaign stopped. */
+  atStop?: Partial<Record<AdsPlatform, number>>;
+  /** The daily figure now agreed with the client, and since when. */
+  agreed?: Partial<Record<AdsPlatform, { aed: number; at: string }>>;
+  /** The prints a build was sent with, until it is recorded. */
+  building?: Partial<Record<AdsPlatform, string>>;
+  /** The client's support entries already on the order's row, and when a
+   * manager paused on their word: nothing is started after it. */
+  wrote?: string[];
+  clientStop?: string;
+  /** The first day of a campaign whose days were moved at its start. */
+  starts?: Partial<Record<AdsPlatform, string>>;
+  /** The plan the campaigns were built for, and its first day then. */
+  builtFor?: { plan: string; start: string };
+  /** The askings of the maker and writers that brought nothing. */
+  asks?: Record<string, AdsAsk>;
+  remakes?: Partial<Record<AdsPlatform, number>>;
+  /** How often the money is asked again for changed files. */
+  moneyAgain?: number;
   /** When the money was asked; only an act after it counts. */
   moneyAsked?: string; money?: AdsMoneyApproval;
+  /** When the client was last asked for their ad accounts, and since when
+   * our own check of them has been failing. */
+  linkAsked?: string; linkDownAt?: string;
+  /** Milliseconds since then that our check was failing. */
+  linkAway?: number;
   /** Paused campaigns of an earlier plan, kept (never deleted): the
    * client's view shows them as stopped, replaced by the new plan. */
   retired?: AdsRetired[];
@@ -66,6 +114,9 @@ export type AdsState = { step: AdsStep; since: string;
   /** The click caps asked for, by platform: what was asked about, how
    * often without an answer, and the answer. */
   bids?: Record<string, { key: string; mark: string; tries: number;
+    at?: string;
+    /** The seat's clock while it gives no answer. */
+    silent?: Quiet;
     said?: { aed: number; why: string } }>;
   held: Record<string, string[]>;
   /** When each step was passed; only steps passed while watched. */
@@ -82,6 +133,13 @@ export const fresh = (at: string): AdsState => ({ step: "link", since: at,
 export type AdsRun = { e: JobEnv; p: AdsPorts; client: string;
   order: string; at: string; cfg: AdsConfig & { form: MarketingAdsForm };
   s: AdsState };
+
+/** The first of a launched campaign's days: the plan's own, the day it
+ * began where that was earlier, or the day its dates were moved to. */
+export function firstDay(s: AdsState, x: AdsPlatform): string {
+  const began = gulfDate(s.launched[x]!.at), start = s.plan!.startDate;
+  return s.starts?.[x] ?? (began < start ? began : start);
+}
 
 /** Dates a step passed now: not one already behind the step the order
  * stood at (`began`), nor a later one whose result was there already
@@ -101,9 +159,10 @@ export function replanned(s: AdsState, at: string) {
   delete s.done.build;
 }
 
-export const tell = (r: AdsRun, key: string, w: say.Words) =>
+export const tell = (r: AdsRun, key: string, w: say.Words,
+  kind = "stage") =>
   queueClientMessage(r.e, { client: r.client, key:
-    `ads/${r.order}/${key}`, kind: "stage", at: r.at, ...w });
+    `ads/${r.order}/${key}`, kind, at: r.at, ...w });
 
 /** The Gulf day (UTC+4) of an instant, and a day moved by whole days. */
 export const gulfDate = (iso: string) => new Date(Date.parse(iso)
@@ -140,11 +199,34 @@ export function makePlan(order: string, form: MarketingAdsForm,
     forecast: forecastPlan(plan, at) };
 }
 
+/** Whether the client is what the order waits for: never while a step of
+ * our side is open, so silence closes no order for our own fault. */
+function owedByClient(s: AdsState | undefined): boolean {
+  const step = s?.step ?? "link";
+  if (step === "link") {
+    return !s?.asks?.link && Boolean(s?.linkAsked || s?.asked.length);
+  }
+  if (step === "money") return !!s!.moneyAsked && !s!.money;
+  return step === "creatives" && !!s!.link && !s!.asks?.make
+    && Object.values(s!.creatives).some((c) => c.status === "shown");
+}
+
+/** When the question the client is asked now was put to them: the 30 days
+ * count from it, never from the payment or an earlier step (4rg). */
+function askedAt(s: AdsState): string {
+  const put = s.step === "link" ? s.linkAsked && new Date(
+      Date.parse(s.linkAsked) + (s.linkAway ?? 0)).toISOString()
+    : s.step === "money" ? s.moneyAsked
+    : Object.values(s.creatives).filter((c) => c.status === "shown")
+      .map((c) => c.shownAt).sort().at(-1);
+  return put ?? s.since;
+}
+
 /** What the scheduler's order rules read of an ads order (the shape of
- * `OrderFacts`): it waits on the client at the link, creatives and money
- * steps; `since` is when the present step began. The reminder every 24
- * hours, the 7-day question and the 30-day close follow from these facts
- * once the host joins this watch with `combineWatches`. */
+ * `OrderFacts`): it waits on the client at the link, at ads shown and at
+ * the money asked; `since` is when that question was put. The reminder
+ * every 24 hours, the 7-day question and the 30-day close follow from
+ * these facts once the host joins this watch with `combineWatches`. */
 export function adsOrderWatch(records: ServiceRecords,
   orders: (client: string) => Promise<string[]>) {
   const OWES: Record<string, say.Words> = {
@@ -159,12 +241,13 @@ export function adsOrderWatch(records: ServiceRecords,
         const rec = await records.get<AdsOrderRecord>(ORDERS, key);
         if (!rec || rec.closed) continue;
         const s = await records.get<AdsState>(COLL, key);
-        const step = s?.step ?? "link", since = s?.since ?? rec.paidAt;
-        const waits = step === "link" || step === "creatives"
-          || step === "money";
+        const step = s?.step ?? "link", waits = owedByClient(s);
+        const since = s ? (waits ? askedAt(s) : s.since) : rec.paidAt;
         out.push({ order, paid: true, waiting: waits,
           ...(waits ? { owes: OWES[step]! } : {}), waitingSince: since,
           lastClientActionAt: s?.lastClientAt ?? since,
+          ...(waits && step === "link" && s?.linkAsked
+            ? { askedAt: s.linkAsked } : {}),
           approved: step === "running",
           ...(s?.lastRoundAt ? { lastRoundAt: s.lastRoundAt } : {}),
           roundsUsed: Object.values(s?.creatives ?? {}).reduce(

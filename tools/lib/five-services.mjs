@@ -3,6 +3,7 @@
 // else may be sold, and no removed service, document or name may return
 // in any tracked file.
 import { execFileSync } from 'node:child_process';
+import { ledgerQuote } from './ledger-quote.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -213,7 +214,8 @@ const trackedFiles = (root) => execFileSync('git', ['ls-files', '-z'],
 export function hitLines(file, text, rules = BANNED) {
   const named = (t) => rules.some((b) =>
     (!b.only || b.only.test(file)) && b.re.test(t));
-  return [file, ...text.split('\n').map((l) => l.trim())].filter(named);
+  return [file, ...text.split('\n').map((l) => l.trim())]
+    .filter((l) => named(l) && !ledgerQuote(file, l));
 }
 
 /** { file: hit lines } over every tracked file not history or a guard. */

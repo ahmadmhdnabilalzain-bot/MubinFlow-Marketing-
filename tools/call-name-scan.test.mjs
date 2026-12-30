@@ -79,6 +79,24 @@ export function unnamed(file, text) {
   }).map((m) => `${file}:${code.slice(0, m.index).split('\n').length}`);
 }
 
+// a request composed for the metered door: a spread of what some caller
+// gave is no name, the request says it itself
+const METERED = /\bmeteredAsk\([^()]*\)\(\s*\{/g;
+
+export function unmetered(file, text) {
+  const code = bare(text);
+  return [...code.matchAll(METERED)].filter((m) => !partsOf(code,
+    m.index + m[0].length - 1).some((p) => /^(channel|work)\b/.test(p)))
+    .map((m) => `${file}:${code.slice(0, m.index).split('\n').length}`);
+}
+
+test('a metered request that only spreads its caller is found', () => {
+  const bad = "meteredAsk(job, ask)({ step: 'talk', files: [], ...q });";
+  assert.equal(unmetered('tools/x.mjs', bad).length, 1);
+  assert.deepEqual(unmetered('tools/x.mjs', bad.replace('files',
+    "channel: 'people-judge', files")), []);
+});
+
 test('a request written with no name is found', () => {
   const bad = 'await (deps.ask ?? claudeAsk)({ model, task });\n'
     + 'await d.ask({ model, system, task });';
@@ -93,6 +111,7 @@ test('a request written with no name is found', () => {
 test('every written request names its channel or its work', () => {
   const found = sources().filter((f) => !ELSEWHERE[f])
     .flatMap((f) =>
-    unnamed(f, fs.readFileSync(path.join(ROOT, f), 'utf8')));
+    [unnamed, unmetered].flatMap((find) =>
+      find(f, fs.readFileSync(path.join(ROOT, f), 'utf8'))));
   assert.deepEqual(found, []);
 });

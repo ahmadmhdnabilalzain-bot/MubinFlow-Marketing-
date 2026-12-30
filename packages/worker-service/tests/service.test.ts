@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { createService } from "../src/service";
 import { memoryRecords } from "../src/records";
 import { pilotHost } from "../src/pilot-host";
@@ -66,6 +67,37 @@ describe("the service takes every client forward", () => {
       expect(st?.why).toContain("limit of 5 agent runs");
     }
     expect(t.w.runs).toBe(10);
+    await p.close();
+  }, 240_000);
+
+  it("past a period's runs nothing more is started", async () => {
+    const { p, t } = await twoClients();
+    const s = createService({ host: pilotHost(p), jobs: fakeJobs().ports,
+      records: memoryRecords(),
+      settings: { runsPerPeriod: 4, runsPerTurn: 2 } });
+    await tickUntilQuiet(s, 12);
+    for (const c of CLIENTS) expect((await held(p, c)).runs).toBe(4);
+    expect(t.w.runs).toBe(8);
+    const rows = async (c: string) => {
+      const l = await p.ports.store.list(c, "alarm",
+        (a) => a.subject.startsWith("ceiling "));
+      return l.ok ? l.records.map((x) => x.record) : [];
+    };
+    for (const c of CLIENTS) {
+      await s.tick();
+      const [row, ...more] = await rows(c);
+      expect(more).toEqual([]);
+      expect(row!.owner).toBe("account-manager");
+      expect(row!.figures).toMatch(/4 runs.*goOn/);
+    }
+    const [c] = CLIENTS;
+    expect(await marketingAnswerAlarm(p.ports.store, c!, "talk-held",
+      (await rows(c!))[0]!.subject, "2026-12-07T10:00:00.000Z",
+      "account-manager", { kind: "action", words: "One more please.",
+        goOn: true })).toEqual({ ok: true });
+    await tickUntilQuiet(s, 12);
+    expect((await held(p, c!)).runs).toBe(5);
+    expect(await rows(c!)).toHaveLength(1);
     await p.close();
   }, 240_000);
 

@@ -9,7 +9,7 @@ import { cardExactFaults } from './opening-moments.mjs';
 import { studyIndex } from './study-lines.mjs';
 import { gateFindings } from './gate-rules.mjs';
 import { shortOf, slotTable } from './concept-slots.mjs';
-import { jsonOf } from './gen-loop-record.mjs';
+import { madeJson } from './gen-loop-record.mjs';
 import { mendRound, ROUNDS } from './rule-reader.mjs';
 import { jobDir, withUsage } from './usage.mjs';
 import path from 'node:path';
@@ -84,7 +84,7 @@ async function opened(order, card, d, seat, spend, first) {
     const r = await paid(d, seat.role, { step: 'adjust', model: seat.model,
       system: seat.system, task: mendTask(row.card, faults.map(told)) },
     spend);
-    const next = jsonOf(r.text, 'the card correction').card;
+    const next = madeJson(r.text, 'the card correction').card;
     if (!next) throw new Error('the writer gave no corrected card');
     row.card = fillTyped({ ...row.card, ...next, id: card.id,
       lens: card.lens }, t);
@@ -121,8 +121,8 @@ async function readLoop(order, rows, d, spend) {
     .map((r) => [r.id, r]));
   if (!by.size) return;
   const dir = d.jobsRoot && jobDir(d.jobsRoot, d.job);
-  const got = await mendRound({ services: 'website',
-    ...(dir ? { kept: path.join(dir, 'rule-reads') } : {}),
+  const got = await mendRound({ services: 'website', job: d.job,
+    kept: dir && path.join(dir, 'rule-reads'), rows: dir,
     drafts: [...by.values()].map((r) => ({ id: r.id, text: cardText(r.card),
       by: r.by,
       notes: cardFindings(order, r.card).notes })),

@@ -7,6 +7,7 @@ import {
   answerOf, heardAt, lineFor, tell, type Ctx,
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
+import { pieceTurn } from "./social-turn";
 
 const HOUR = 3_600_000;
 
@@ -18,9 +19,12 @@ const stamp = (ms: number): string => new Intl.DateTimeFormat("en-GB", {
 /** When each waiting thing began to wait. */
 function waiting(c: Ctx): string[] {
   const d = c.rec.direction;
-  return [...c.rec.pieces.flatMap((p) =>
-    p.status === "waiting" && p.shownAt ? [p.shownAt]
-      : p.scripting?.status === "open" ? [p.scripting.openedAt] : []),
+  return [...c.rec.pieces.flatMap((p) => {
+    const turn = pieceTurn(p);
+    const since = turn === "client-script" ? p.scripting!.openedAt
+      : turn === "client-piece" ? p.shownAt : undefined;
+    return since ? [since] : [];
+  }),
   ...(d && !d.chosen ? [d.shownAt] : [])];
 }
 

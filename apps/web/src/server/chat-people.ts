@@ -3,10 +3,12 @@
 // signed-in model client, and the intake reader for uploads. Loaded
 // by Node as it is (see `loadServer`), never bundled.
 import path from "node:path";
+import { MARKETING_SIGNUP_SERVICES } from "@payroll/contract";
 import { createIntakeReader, sdkSee } from "@payroll/marketing-intake-reader";
 import {
   runnerAdjustAgent, runnerConceptAgent, runnerIntakeSeats,
   runnerSceneAgent, runnerScopeAgent, runnerIntakeLooker,
+  runnerConsentReader,
   chatSession, doorSession, sdkSession,
 } from "@payroll/marketing-runner";
 import { claudeAsk } from "../../../../tools/lib/claude-ask.mjs";
@@ -39,6 +41,7 @@ export function runnerChatPeople(
     console.error(JSON.stringify({ event: "intake-safe-road", ...n }));
   } };
   return { ...seats, watch, looker: runnerIntakeLooker(cfg, seats.stats),
+    second: runnerSecondSeatOf(root, seats.stats),
     reader: createIntakeReader({ see: sdkSee() }).reader };
 }
 
@@ -49,12 +52,17 @@ const POOLS: [RegExp, string][] = [[/^logo/, "logo-and-identity"],
 
 /** The two seats of a document's fact sheet (4zq). */
 export const runnerSheetAsk: SheetAsk = async ({ role, system, task,
-  service: from }) => {
-  const service = POOLS.find(([re]) => re.test(from ?? ""))?.[1]
-    ?? "website";
-  return withUsage({ role, step: "fact-sheet", service }, () => claudeAsk({
-    work: 'client-brief',
-    model: modelOfAgent(role), system, task }));
+  service: from, work }) => {
+  // before a service is known, every one the client may be asking for
+  const pool = POOLS.find(([re]) => re.test(from ?? ""))?.[1];
+  const services = pool ? [pool] : [...MARKETING_SIGNUP_SERVICES];
+  // a question is named as one, so that a no is never kept as work
+  const asked = { model: modelOfAgent(role), system, task };
+  // a sheet is read in the intake, before any brief (4su)
+  return withUsage({ role, step: "fact-sheet", services,
+    preBrief: true }, () => work
+    ? claudeAsk({ work, ...asked })
+    : claudeAsk({ channel: "document-sheet", ...asked }));
 };
 
 /** The account manager as the adjustment chat's agent. */
@@ -92,4 +100,14 @@ export function runnerConceptAgentOf(
     doorSession(sdkSession(), { estimateUsd: 0.12,
       actions: CONCEPT })),
     limits: CHAT_LIMITS });
+}
+
+/** The second seat of a client's consent: the words alone, read cold. */
+export function runnerSecondSeatOf(
+  root = path.resolve(process.cwd(), "..", ".."),
+  stats?: Parameters<typeof runnerConsentReader>[1]) {
+  // it never speaks to the client, so it is on no chat loop
+  return runnerConsentReader({ root, session: doorSession(sdkSession(),
+    { estimateUsd: 0.12, actions: ACTIONS }), limits: CHAT_LIMITS },
+  stats);
 }

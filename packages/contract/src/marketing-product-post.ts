@@ -3,6 +3,7 @@ import { z } from "zod";
 import { MARKETING_RUNAWAY_CHARS, Timestamp }
   from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { MarketingJobNumber } from "./marketing-product-job";
 import { MarketingRef, marketingProse } from "./marketing-fields";
 import {
   MarketingClientId, MarketingContentKind, MarketingFileRef,
@@ -41,11 +42,18 @@ export const MarketingPost = z.strictObject({
   platform: MarketingPlatformId,
   kind: MarketingContentKind,
   builtFrom: z.array(MarketingRef).min(1),
+  /** The job it was made in: two jobs can hold the same versions. */
+  jobNumber: MarketingJobNumber.optional(),
   media: z.array(MarketingFileRef),
   words: marketingProse(5000).optional(),
   /** The language, where the words' script cannot tell it (5bf). */
   language: MarketingLanguageChoice.optional(),
   dueAt: Timestamp,
+  /** Its planned time passed: shown with no date and never sent until
+   * one is stored. `dueAt` is still the planned one. */
+  undated: z.literal(true).optional(),
+  /** A person gave its date: a remake keeps it. */
+  dated: z.literal(true).optional(),
   state: MarketingPostState,
   platformPostId: boundedData(200, "id").optional(),
   /** When it went public, set at publish: figures are read from it. */

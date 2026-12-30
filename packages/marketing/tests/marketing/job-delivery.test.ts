@@ -190,7 +190,7 @@ describe("hosting, adjustments, approval, live check", () => {
     expect(r.ok ? "" : r.message).toContain("not checked live");
     await marketingFileLiveCheck(w.env, agent, { client: C,
       jobNumber: w.job, domain: "rimal.example", version: 1, at: w.now(),
-      https: true, dnsPointsAtHost: true, pages: [{ path: "/",
+      https: true, pages: [{ path: "/",
         status: 200, matchesBuild: true }], passed: true });
     const w2 = await marketingCloseStep(w.env, k, agent, "approved");
     expect(w2.ok ? "" : w2.message).not.toContain("not checked live");

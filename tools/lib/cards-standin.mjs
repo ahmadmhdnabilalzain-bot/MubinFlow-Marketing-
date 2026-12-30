@@ -187,9 +187,15 @@ const beside = (order, cards) => cards.map((c) => ({ ...c,
   reaches: 'A real model and a directed camera, as its sector leads do.',
   studyLines: STUDY, phone: 'The same scene upright, moved by swipe.',
   carries: '3D made in advance', ...(hasArabic(order) ? {
-    headlineAr: '\u0646\u0638\u0627\u0645 \u0648\u0627\u062d\u062f',
-    leadAr: '\u0646\u0638\u0627\u0645 \u0644\u0643\u0644 '
-      + '\u0642\u0637\u0627\u0639' } : {}) }));
+    headlineAr: named('\u0646\u0638\u0627\u0645 '
+      + '\u0648\u0627\u062d\u062f', c.headline),
+    leadAr: named('\u0646\u0638\u0627\u0645 \u0644\u0643\u0644 '
+      + '\u0642\u0637\u0627\u0639', c.lead) } : {}) }));
+
+/** The Arabic names the country where its English does, as a writer's
+ * would: the two are read as a pair. */
+const named = (ar, en) => (/\bUAE\b/.test(en)
+  ? `${ar} \u0641\u064a \u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a` : ar);
 
 /** A concept carries the whole brief (4xs): an order with a third
  * live product names it in every card. */

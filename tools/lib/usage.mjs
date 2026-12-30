@@ -17,10 +17,17 @@
 // MF_JOBS_ROOT (clients/<C-0001>/jobs/<job>-<kind>/, LEDGER 4ki;
 // an internal job INT-<name> sits in <root>/internal/<job>/). The cap
 // is `order-file/cap.json` in the job folder: {"capUsd": 5}.
+import { STOPPED, stoppedNow } from './stop-look.mjs';
 import { noteLine } from "./usage-watch.mjs";
+import { writeAtomic } from "./atomic-write.mjs";
+import { answered, sending, unlogged } from "./paid-mark.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
+import { papersUnread } from "./needed-file.mjs";
+import { jobDir } from "./job-name.mjs";
+import { orderFileInHand } from "./sector-bar-door.mjs";
+import { parseJson } from "./own-record.mjs";
 import { answeredBy, pinned, pinnedBody, servedExact, takenFrom }
   from "./claude-pair.mjs";
 import { geminiRefusal } from "./gemini-role.mjs";
@@ -47,7 +54,8 @@ import { takeRecord } from "./prompt-record.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
-import { assertClaude, recordSpend, withTruth } from "./spend.mjs";
+import { assertClaude, importLines, recordSpend, withTruth }
+  from "./spend.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
@@ -76,6 +84,8 @@ export class UsageRefusal extends Error {
   constructor(message) {
     super(`usage refused: ${message}`);
     this.name = "UsageRefusal";
+    /** Our own door, not the client's doing. */
+    this.ours = true;
   }
 }
 
@@ -115,15 +125,7 @@ export function usageContext() {
     ...defined(store.getStore()) };
 }
 
-/** The job folder of a job number under a jobs root, or null. */
-export function jobDir(root, job) {
-  const c = /^(C-\d{4})-J\d{3}$/.exec(job);
-  if (!c) return path.join(root, "internal", job);
-  const base = path.join(root, "clients", c[1], "jobs");
-  if (!fs.existsSync(base)) return null;
-  const hit = fs.readdirSync(base).find((n) => n.startsWith(`${job}-`));
-  return hit ? path.join(base, hit) : null;
-}
+export { jobDir };
 
 /** The time, in the UAE's +04:00. */
 export function nowUae(d = new Date()) {
@@ -166,7 +168,7 @@ export function readCap(dir) {
 /** Writes the cap of a job into its order file. */
 export function writeCap(dir, capUsd) {
   fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
-  fs.writeFileSync(path.join(dir, CAP_FILE),
+  writeAtomic(path.join(dir, CAP_FILE),
     `${JSON.stringify({ capUsd })}\n`);
 }
 
@@ -188,7 +190,7 @@ export function spentUsd(lines) {
 export function readOrderId(dir) {
   const f = path.join(dir, ORDER_FILE);
   if (!fs.existsSync(f)) return null;
-  const id = JSON.parse(fs.readFileSync(f, "utf8")).orderId;
+  const id = parseJson(fs.readFileSync(f, "utf8")).orderId;
   return typeof id === "string" && ORDER_ID.test(id) ? id : null;
 }
 
@@ -216,7 +218,7 @@ export function writeOrderId(dir, orderId, service) {
   if (have !== null && have !== orderId) fail(`this job belongs to `
     + `order ${have}; it cannot also belong to ${orderId}`);
   fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
-  fs.writeFileSync(path.join(dir, ORDER_FILE),
+  writeAtomic(path.join(dir, ORDER_FILE),
     `${JSON.stringify({ orderId, ...(service ? { service } : {}) })}\n`);
 }
 
@@ -224,6 +226,11 @@ function fail(msg) {
   refusal = msg;
   console.error(`usage refused: ${msg}`);
   throw new UsageRefusal(msg);
+}
+
+/** Every paid call passes here first: work a person stopped buys none. */
+async function refuseStopped() {
+  if (await stoppedNow()) throw new UsageRefusal(STOPPED);
 }
 
 /** Why a caller has no job folder, or { dir }; nothing is created. */
@@ -244,6 +251,10 @@ function folder(c) {
   const f = folderOf(c);
   if (f.why) fail(f.why);
   if (c.job.startsWith("INT-")) fs.mkdirSync(f.dir, { recursive: true });
+  // no paid make, by any door, on papers that cannot all be read
+  const unread = papersUnread(orderFileInHand()
+    ?? path.join(f.dir, "order.json"), c.job);
+  if (unread.length) fail(`job ${c.job}: ${unread.join("; ")}`);
   return f.dir;
 }
 
@@ -619,7 +630,14 @@ export async function gatedFetch(url, init = {}) {
   const method = init.method ?? (url instanceof Request ? url.method
     : "GET");
   const r = readRequest(href, method, bodyOf(init), init.meter);
-  if (!r) return fetch(url, init);
+  // a paid road's mark is written last, as the call leaves (paid-mark.mjs)
+  const leave = () => {
+    if (method === "POST") sending();
+  };
+  if (!r) {
+    leave();
+    return fetch(url, init);
+  }
   const held = heldReason(r);
   if (held) fail(held);
   const c = usageContext();
@@ -627,7 +645,11 @@ export async function gatedFetch(url, init = {}) {
     use: c.use,    provider: r.provider, model: modelOf(r), body: bodyOf(init),
     url: href });
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
-  if (!isPaid(r)) return fetch(url, init);
+  if (!isPaid(r)) {
+    leave();
+    return fetch(url, init);
+  }
+  await refuseStopped();
   if (r.provider === "anthropic" && r.method === "POST" && r.json) {
     pinnedBody(r.json);
   }
@@ -689,9 +711,14 @@ export async function gatedFetch(url, init = {}) {
   // the guides line alone is no answer: asked once more, both counted,
   // and the second answer is treated as the first
   for (let asks = 0; ; asks += 1) {
+    leave();
     try {
       res = await fetch(url, init);
       buf = Buffer.from(await res.arrayBuffer());
+      answered(res.status, buf.toString("utf8"), () => toLine(c, r, e, {
+        ...readAnswer(r, e, res.status, Object.fromEntries(res.headers),
+          buf), status: res.status, order, callId, door,
+        outcome: res.ok ? "ok" : "error" }));
     } catch (err) {
       append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
         door }));
@@ -730,11 +757,21 @@ export async function gatedFetch(url, init = {}) {
     await judged(dir, c, r, e, k, { ...a, costUsd,
       text: textOfAnswer(r.provider, buf) }, callId, order);
   }
-  append(dir, toLine(c, r, e, { ...a, status: res.status, order, callId,
+  const line = toLine(c, r, e, { ...a, status: res.status, order, callId,
     door, outcome: good ? "ok" : "error",
     ...(good ? {} : { ...lost(e, r, res.status),
-      reason: `HTTP ${res.status} ${buf.toString("utf8", 0, 200)}` }) }));
+      reason: `HTTP ${res.status} ${buf.toString("utf8", 0, 200)}` }) });
+  unlogged(line, () => append(dir, line));
   return new Response(buf, { status: res.status, headers: res.headers });
+}
+
+/** The line a run died owing, after its answer and before its log: booked
+ * in the usage log and the spend ledger, each once, however often asked. */
+export function bookOwed(dir, owed) {
+  const had = readUsage(dir).find((l) => l.callId === owed.callId
+    && l.outcome !== "pending" && !l.corrects);
+  if (had) importLines([{ line: had, source: path.join(dir, USAGE_FILE) }]);
+  else append(dir, owed);
 }
 
 /** A job or machine that was paid for by an earlier call has ended: the
@@ -770,6 +807,8 @@ export async function gatedHttp(r) {
   return { status: res.status, headers,
     body: new Uint8Array(await res.arrayBuffer()) };
 }
+gatedFetch.marks = true;
+gatedHttp.marks = true;
 
 /** One run of a command seat; an answer that is the guides line alone is
  * asked once more, and costs what both cost. */
@@ -806,6 +845,7 @@ async function doorWords(c, dir, bar) {
  * and returns only a short list, so it carries no role's pool. `send`
  * makes the call: (system, prompt) -> { text, costUsd, units? }. */
 export async function gatedReader(spec, send) {
+  await refuseStopped();
   if (!READER_SYSTEMS.includes(spec.system)
     || spec.prompt.length > PROMPT_MAX) {
     fail("the search reader takes its own prompts only; a making or "
@@ -845,6 +885,7 @@ export async function gatedReader(spec, send) {
  * still leaves the record of the call; the answer line closes it,
  * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
+  await refuseStopped();
   if (spec.provider === "anthropic") pinned(spec.model);
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,

@@ -2,7 +2,7 @@
 // the key from the vault only, nothing sent while `live` is off, the
 // handler on the queue, the order on the clock, the spend rule real.
 import { marketingFixture } from "@payroll/marketing/marketing";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   SCHEDULE_ORDERS, scheduleOrderJobs,
 } from "@payroll/marketing-worker-service";
@@ -295,6 +295,8 @@ describe("the content order's files on the host", () => {
 describe("a held scheduling order on the owner's Health view", () => {
   it("planted: no form is a held job, counted in runs.held, with its "
     + "why, and cleared once the form is filed", async () => {
+    // a stand-in for the scheduling vendor: tests reach nobody outside
+    vi.stubGlobal("fetch", async () => new Response("{}", { status: 503 }));
     const h = await host(await freshDb(), WITH_KEY, ON);
     const ports = (await registerSchedule(h))!;
     const rec = pgRecords(h.db, h.time.iso);
@@ -322,5 +324,25 @@ describe("a held scheduling order on the owner's Health view", () => {
     const t = await read();
     expect(t.runs.held).toBe(0);
     expect(t.heldOrders).toEqual([]);
+    vi.unstubAllGlobals();
+  });
+});
+
+describe("the files a client attached to a content order", () => {
+  it("are named by their bytes from the order form's index", async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync } =
+      await import("node:fs");
+    const os = await import("node:os");
+    const path = await import("node:path");
+    const { socialFiles } = await import("../src/social-files");
+    const base = mkdtempSync(path.join(os.tmpdir(), "own-"));
+    const dir = path.join(base, "files", "c1", "o1");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, "index.json"),
+      JSON.stringify([{ id: "promo", sha256: "a".repeat(64) }]));
+    const f = socialFiles(base);
+    expect(await f.theirs!("c1", "o1")).toEqual(["a".repeat(64)]);
+    expect(await f.theirs!("c1", "o2")).toEqual([]);
+    expect(await f.theirs!("..", "o1")).toEqual([]);
   });
 });

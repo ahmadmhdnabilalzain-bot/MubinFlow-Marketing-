@@ -22,14 +22,17 @@ const ready = (over: object = {}): Script => () => ({ say: READBACK,
   ready: true, ...over });
 
 const look = { shows: "The booking screen", own: true, sharp: true,
-  privateData: false };
+  privateData: false, face: false, child: false };
 
 /** A chat with a looker and one upload already in the record. */
-async function withLook(steps: Script[], seen = look) {
+async function withLook(steps: Script[], seen = look,
+  second?: "yes" | "no" | "unclear") {
   const r = await t9Rig({});
   const chat = marketingIntakeChat({ ports: r.ports,
     agent: scripted(...steps).agent, reviewer: verdicts(YES).reviewer,
-    looker: async () => seen });
+    looker: async () => seen,
+    ...(second ? { second: async () => [{ picture: "*", says: second,
+      condition: false }] } : {}) });
   await chat.start({ client: CLIENT, order: "o1", service: "website" });
   return { chat };
 }
@@ -78,7 +81,7 @@ describe("real material", () => {
       const { chat } = await withLook([() => ({ say: "Hello." }),
         ready({ needs: [met], materials: [claim] })]);
       const r = await chat.upload(CLIENT, file, `here they are ${LIKES}`);
-      expect(r.ok && r.state.materials?.[0]).toMatchObject({
+      expect(r.ok && r.state.materials?.[0], JSON.stringify(r)).toMatchObject({
         need: "screens", name: "booking.png", source: "client-upload" });
     });
 
@@ -99,19 +102,50 @@ describe("real material", () => {
       expect(r.ok).toBe(false);
     });
 
-  it("captures a public page only on the client's own yes", () => {
-    const up = { name: "a.png", ref: "r1", look };
-    const st = { uploads: [up], needs: [SCREENS], turns: [
-      { from: "client", text: "Yes, take them from demo.example.ae" }],
-    } as never;
-    const take = (permission?: string) => marketingNeedsTaken(st, {
-      materials: [{ need: "screens", name: "a.png",
-        address: "demo.example.ae", permission }] }, "2026-12-24T00:00:00Z");
-    expect(take().problems.join()).toContain("client's yes");
-    expect(take("please do").problems.join()).toContain("client's yes");
-    expect(take("Yes, take them").materials[0]).toMatchObject({
-      source: "public-capture", permission: "Yes, take them" });
+  const PAGE = "https://demo.example.ae/";
+  const address = { need: "screens", name: claim.name, address: PAGE };
+  /** We ask about `page`, the client answers, the agent claims it. */
+  async function captured(answer: string, page = PAGE,
+    says: "yes" | "no" | "unclear" = "yes", quoted?: string) {
+    const claimed = quoted ? { ...address, permission: quoted } : address;
+    const { chat } = await withLook([() => ({ say: "Hello." }),
+      () => ({ say: "May we take screens from that page?",
+        ...(page ? { asks: { kind: "page" as const, of: page } } : {}) }),
+      ready({ needs: [met], materials: [claimed],
+        consent: [{ picture: PAGE, says },
+          { picture: "*", says: "not_mentioned" }] })], look, says);
+    await chat.upload(CLIENT, file, `here they are ${LIKES}`);
+    const r = await chat.reply(CLIENT, answer);
+    const held = await chat.state(CLIENT);
+    return { r, materials: held.ok ? held.record.materials ?? [] : [] };
+  }
+
+  it.each(["yes please", "نعم"])(
+    "captures a public page on the client's plain yes: %s", async (w) => {
+      const c = await captured(w);
+      expect(c.materials, JSON.stringify(c.r)).toMatchObject([{
+        source: "public-capture", permission: w }]);
+    });
+
+  it.each(["no", "لا", "yes, except the prices page", "who sees it?"])(
+    "captures nothing on: %s", async (w) => {
+      expect((await captured(w, PAGE, "unclear")).materials).toEqual([]);
+    });
+
+  // the gate's own refusal: both seats say yes and it still takes
+  // nothing, for no question about that page was ever put to them
+  it("refuses \"please do\" for a page nobody asked about", async () => {
+    const c = await captured("please do", "", "yes", "please do");
+    expect(c.materials, JSON.stringify(c.r)).toEqual([]);
+    expect(JSON.stringify(c.r)).toContain("has not said yes to it");
   });
+
+  it("a yes with no question about that page captures nothing",
+    async () => {
+      expect((await captured("yes", "")).materials).toEqual([]);
+      expect((await captured("yes", "https://other.example.ae/"))
+        .materials).toEqual([]);
+    });
 });
 
 describe("a password typed into the chat", () => {

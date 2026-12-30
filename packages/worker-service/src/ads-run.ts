@@ -7,7 +7,7 @@
 // touches a campaign the machine did not start.
 import {
   addDays, COLL, gulfDate, HOUR, MAX_TRIES, ORDERS, type AdsOrderRecord,
-  type AdsState,
+  type AdsState, firstDay,
 } from "./ads-core";
 import { queueClientMessage } from "./client-messages";
 import { PLATFORM_NAMES } from "./platform-names";
@@ -44,6 +44,8 @@ export type RunState = {
     spentAed: number; detail?: string }>>;
   /** Days a platform spent above its daily limit: noted, never raised. */
   over: string[];
+  /** Days read while still running: read again once over. */
+  part?: string[];
   failures: Partial<Record<AdsPlatform, number>>;
   /** Passes in a row in which a pause could not be made. */
   stuck?: Partial<Record<AdsPlatform, number>>;
@@ -72,14 +74,18 @@ async function read(c: Ctx, x: AdsPlatform): Promise<void> {
   const built = c.s.built[x]!, mine = c.rs.days[x] ??= {};
   const from = gulfDate(c.s.launched[x]!.at);
   for (let d = from; d <= c.today; d = addDays(d, 1)) {
-    if (d in mine && d < addDays(c.today, -1)) continue;
+    const note = `${x} ${d}`, part = c.rs.part ??= [];
+    if (d in mine && d < addDays(c.today, -1) && !part.includes(note)) {
+      continue;
+    }
     const v = await c.p.run.spend(c.client, c.order, x, built.campaignId, d);
     if (!Number.isFinite(v.spentAed) || v.spentAed < 0) {
       throw new Error(`${x}: the spend of ${d} could not be read`);
     }
     mine[d] = Math.ceil(v.spentAed);
     await readInsights(c, x, built.campaignId, d);
-    const note = `${x} ${d}`;
+    if (d === c.today && !part.includes(note)) part.push(note);
+    if (d < c.today && part.includes(note)) part.splice(part.indexOf(note), 1);
     if (mine[d]! > built.dailyAed && !c.rs.over.includes(note)) {
       c.rs.over.push(note);
     }
@@ -125,9 +131,7 @@ function costWhy(c: Ctx, x: AdsPlatform): boolean {
 function reason(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan): Why | null {
   const spent = spentOn(c.rs, x);
   if (spent >= pp.totalAed || spentAll(c.rs) >= c.cap) return "total";
-  const began = gulfDate(c.s.launched[x]!.at);
-  const first = began < c.plan.startDate ? began : c.plan.startDate;
-  if (c.today > addDays(first, pp.days - 1)) return "days";
+  if (c.today > addDays(firstDay(c.s, x), pp.days - 1)) return "days";
   // One more day may spend as much as the biggest day so far.
   const day = Math.max(pp.dailyAed, ...Object.values(c.rs.days[x] ?? {}));
   const early = NO_TOTAL.includes(x) || c.s.built[x]!.dailyOnly === true;

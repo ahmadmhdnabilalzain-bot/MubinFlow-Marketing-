@@ -83,6 +83,7 @@
     "exists": "هذا موجود من قبل.",
     "revision-used": "استُخدمت جولتا التعديل المشمولتان. اطلب مجموعة جديدة.",
     "approve-again": "هذه الصفحة قديمة. راجعوا موقعكم ثم وافقوا من جديد.",
+    "unread": "تعذّر قراءة موقعكم الآن. حاولوا بعد قليل.",
     "internal-error": "حدث خلل من جانبنا. حاولوا بعد قليل."
   },
   "operator": {
@@ -443,11 +444,13 @@
       "version": "النسخة {n}",
       "isNew": "نسخة جديدة",
       "withMaker": "عادت إلى صانعها. ستصلك نسخة جديدة.",
+      "withTeam": "لدى فريقنا. سنعود إليكم.",
       "yourComment": "ما طلبته في النسخة {n}",
       "stateLabel": {
         "draft": "قيد الإعداد",
         "ready": "جاهز",
         "changes-requested": "أُعيد إلى صانعه",
+        "with-team": "أُعيد، وهو لدى فريقنا",
         "scheduled": "محجوز للنشر",
         "publishing": "يُنشر الآن",
         "public": "منشور",
@@ -631,13 +634,30 @@
           "post-behind": "منشور أقل من المعتاد",
           "week-behind": "أسبوع دون المسار",
           "days-not-read": "أرقام لم تُقرأ",
-          "grant-lapse": "الإذن على وشك الانتهاء"
+          "grant-lapse": "الإذن على وشك الانتهاء",
+          "talk-held": "A matter waiting on our team",
+          "spend-pace": "Ad spend off its pace",
+          "spend-daily-cap": "A day's ad spend passed its cap",
+          "spend-lifetime-cap": "Ad spend near the total budget",
+          "spend-cost-rise": "The cost of each result rose",
+          "spend-no-conversions": "Ad spend with no conversions"
         },
         "doing": "ما نفعله",
         "waiting": "يجيب مدير حسابك قبل {by}.",
         "action": "إجراء",
         "reason": "سبب",
-        "escalated": "رُفع إلى مدير العمليات"
+        "escalated": "رُفع إلى مدير العمليات",
+        "stillNeeds": "Still needs: {what}",
+        "need": {
+          "chat": "your own reply, a decision not to send, or a change",
+          "declared": "one of the replies this row offers",
+          "go-on": "a go on, which buys one more run"
+        },
+        "noted": "Noted, not an answer",
+        "by": {
+          "account-manager": "Account manager",
+          "operations-manager": "Operations manager"
+        }
       },
       "sources": {
         "title": "القراءات ومصادرها",
@@ -904,11 +924,7 @@
         "failed": "فُحص {domain} مباشرة ولم ينجح."
       },
       "connect": {
-        "title": "ربط {provider}",
-        "guideNeeded": "يجري إعداد دليل الإعداد الخاص بـ {provider}.",
-        "link": "افتح الرابط لمنح الوصول",
-        "done": "أنجزت ذلك: افحصوا موقعي",
-        "picture": "صورة هذه الشاشة"
+        "done": "أنجزت ذلك: افحصوا موقعي"
       },
       "adjust": {
         "title": "طلب تعديل",
@@ -1037,6 +1053,7 @@
       "previewTitle": "مجموعة تغييراتك",
       "intro": "ما وجدناه في {site}، الأهم أولاً.",
       "preparing": "ما زلنا نُعدّها. سنراسلك عندما تصبح جاهزة.",
+      "download": "Download your files",
       "approvedByClient": "اعتمدتها أنت.",
       "approvedBySilence": "اعتُمدت بعد {hours} ساعة من الصمت.",
       "silence": "إن لم تردّ خلال {hours} ساعة اعتمدناها.",
@@ -1424,6 +1441,7 @@
       "bad-period": "حددوا يوم بدء الخطة وعدد أيامها.",
       "past-start": "لا يمكن أن تبدأ الخطة قبل اليوم.",
       "bad-tier": "لا يمكن طلب هذه الباقة.",
+      "service-not-picked": "Which service is this order for?",
       "already-paid": "هذه الباقة مدفوعة.",
       "order-replaced": "Dates changed: old page closed. Pay this order.",
       "other": "حدث خطأ. حاول مرة أخرى.",
@@ -1655,6 +1673,9 @@
   },
   "states": {
     "loading": "جارٍ تحميل صفحتك",
+    "away": {
+      "line": "تعذّر تحميل هذه الصفحة"
+    },
     "problem": {
       "title": "تعذّر تحميل هذه الصفحة",
       "lead": "لم يضع شيء. حاول بعد قليل أو أخبر مدير حسابك.",
@@ -1679,6 +1700,9 @@
     "no-price": "لم يُحدَّد السعر بعد. يبقى طلبك هنا."
   },
   "appConcepts": {
+    "checkingNew": "تجري مراجعة نسخة جديدة.",
+    "finishingNew": "يجري إكمال نسخة جديدة.",
+    "finishing": "فريقك ما زال يُكمل هذا.",
     "title": "اختر اتجاهك",
     "lead": "خمس أفكار لموقعك، كل فكرة مرسومة كصفحة كاملة.",
     "concept": "الفكرة {n}",

@@ -1,7 +1,8 @@
 // The approval binds to what the job page showed: the button carries the
 // fingerprint, the click is refused unless it is what stands, and the
 // inbox is filed only as a hash.
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync }
+  from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { prerender } from "react-dom/static";
@@ -11,11 +12,13 @@ import { loadFixture } from
 import { passFloor } from
   "../../../packages/marketing/tests/marketing/floor-kit";
 import { JobApproval } from "../src/components/client/job-cards";
+import { Refusal } from "../src/components/refusal";
 import { jobAct, jobOf } from "../src/server/data/mine-job";
 import en from "../src/messages/en.json";
 import { CLIENT, jobWorld } from "./job-world";
 
 vi.mock("next-intl/server", () => ({
+  getLocale: async () => "en",
   getTranslations: async (ns: string) => {
     const m = ns.split(".").reduce<unknown>((o, k) => (o as Record<string,
       unknown>)[k], en) as Record<string, string>;
@@ -118,5 +121,36 @@ describe("the approval binds to what the page showed", () => {
     expect((await view()).approval).toMatchObject({ fingerprint: shown,
       version: 40 });
     expect(await records()).toHaveLength(2);
+  });
+
+  it("is given again where the order's approval names no build",
+    async () => {
+      const last = (await records()).map((r) => r.at).sort().at(-1)!;
+      const file = path.join(dir, "order.json");
+      const order = JSON.parse(readFileSync(file, "utf8")) as object;
+      writeFileSync(file, JSON.stringify({ ...order,
+        approved: { at: last, version: 40 } }));
+      const shown = (await view()).shown!;
+      expect(await card()).toContain("<form");
+      expect(await click(shown)).toEqual({ ok: true });
+      expect(await records()).toHaveLength(3);
+      // once given, it is not asked a third time
+      expect(await card()).not.toContain("<form");
+      expect(await click(shown)).toMatchObject({ code: "exists" });
+    });
+});
+
+describe("an approval while a change is open", () => {
+  it("says the change comes first", async () => {
+    const put = await w.kit.ports.store.create(CLIENT, "job-adjustment", {
+      client: CLIENT, jobNumber: w.job, round: 1, request: "Bigger title",
+      askedAt: new Date().toISOString(), done: false });
+    if (!put.ok) throw new Error(put.message);
+    settings("fourth");
+    const r = await click((await view()).shown!);
+    expect(r).toMatchObject({ ok: false, code: "change-first" });
+    const html = new Response((await prerender(await Refusal(
+      { code: "change-first", message: "" }))).prelude);
+    expect(await html.text()).toContain("being made first");
   });
 });

@@ -67,9 +67,8 @@ export function scheduler(w: W, h: Http) {
     emailOf: async () => "owner@demobakery.example",
     clients: async () => [C],
     liveInput: async (_c, job, domain) => ({ jobNumber: job, domain,
-      version: 1, pointsAt: { type: "A", content: "198.51.100.7" },
+      version: 1,
       pages: [{ path: "/", bytes: enc("<h1>Home</h1>") }] }),
-    http: h, resolver: { a: async () => ["198.51.100.7"],
-      cname: async () => [] } };
+    http: h };
   return { channel, deps, run: () => runScheduler(deps) };
 }

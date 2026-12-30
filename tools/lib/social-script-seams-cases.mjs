@@ -43,7 +43,13 @@ const voice = (t) => /^Voice: (.*)$/m.exec(t)?.[1];
 const newWords = (p) => ({ ...p, film: { ...p.film,
   shots: p.film.shots.map((s, i) => i === 0 ? { ...s,
     line: 'A line nobody approved.' } : s) } });
-const agents = { ...dry.agents, repair: async (b, p, why) => (
+// a carousel names its family, so its slides are really drawn; every
+// family waits for the floor, so this dry run draws as a studio proof
+const drawn = (p) => p.kind === 'carousel'
+  ? { ...p, design: { ...p.design, family: 'crumb' } } : p;
+const agents = { ...dry.agents,
+  write: async (...a) => (await dry.agents.write(...a)).map(drawn),
+  repair: async (b, p, why) => (
   why[0] === 'seat: say more' && p.film ? newWords(p)
     : dry.agents.repair(b, p, why)), revise: async (_b, p, req) => {
   if (req === 'new words' && p.film) {
@@ -71,9 +77,12 @@ const render = async ({ id, dir }) => {
 const glog = [];
 const ports = fakePorts(glog);
 ports.join = async (files, o) => { fs.writeFileSync(o, 'film'); };
+// the host's two music doors: a film asked for music and short of it waits
+ports.music = async () => ({ bytes: Buffer.from('mp3'), costUsd: 0.01 });
+ports.mix = async () => {};
 const wired = await socialOrderWiring({ arabicGate: standInArabic,
   records: recs, model: 'fake',
-  base: folder, jobsRoot: path.join(folder, 'jobs'), agents,
+  base: folder, jobsRoot: path.join(folder, 'jobs'), agents, proof: true,
   // the pictures play made ones: a marked stand-in is never shown
   pictures: async (a) => ({ ...await dry.picture(a), standIn: false }),
   motion: { refusal: REAL.refusal, render },
@@ -87,6 +96,7 @@ const env = { records: recs, settings: SERVICE_DEFAULTS, owner: 'dry',
   ports: { socialOrders: wired.ports }, host: { run: {}, ports: {
     notify: { put: async () => ({ ok: true }) },
     store: { get: async () => ({ ok: false }),
+      list: async () => ({ ok: true, records: [] }),
       acquireRunLease: async () => ({ ok: true }),
       renewRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } };

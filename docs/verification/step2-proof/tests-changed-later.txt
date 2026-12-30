@@ -1,0 +1,93 @@
+- tests changed 27 Dec: lift-hand-over 'silent for ever: one row, four
+askings, then nobody is asked' -> every 6 h, stops at close/person's ruling
+(w-second-read); order-chat-unnamed + yes-parts need a non-empty list (core N)
+doors 728f26d0e3: delay-lines, delay-table, stops (team line names the
+matter); order.looking-into-it and order.carries-on deleted (replaced by
+named lines)
+page-fresh: builds steady take shown green on GitHub run 52089831040
+tools-tests 4
+card walk (chat worker money mend): old "every kill point ends passed (exit
+0) after two clean runs" -> new "the two writes between the provider's answer
+and the id on disk may end held 'sent, answer lost' with nothing sent again;
+more than two is red; every picture sent booked once"
+doors 28980427d9: delay-lines "never a fourth", stops third line,
+social-held-late (one delay.team line naming the post, not slot-held)
+lost-answer 88740b02a: "paid+piece test dropped" - asked which and what
+covers it
+told-walk 9a18ae7273: judge-walk new case change-picture; mend of its loose
+reading coming
+told-walk 2b9ed30cd6: adjust-check.test, change-looks.test (whole answers
+only; quoted choice or pass = none), judge-walk change-picture case new
+doors fc5b13b2d7: schedule-held-words.test new
+doors: schedule lines test renders every client line with real ids;
+endless-loops.json page-seen -> page-seen-retry (P)
+- review-post-open.test: 'posted' 1 -> 0 in 9533f5dee7 (P, Q); back to 1 with
+new words by doors (asked 11:23Z). arabic-moved list: posted entry dropped in
+Q, comes back
+- order net fb787313fc: month "late post moves and is told" -> "one line, no
+new date, the yes moves it once"; "late yes: moved told once per post" -> "no
+moved line, one waits line per post"
+- ruling-drop.test (01442ae2ac): dropped before a send = 2 makes as clean;
+dropped after a sent line counts, never a third buy (new case)
+- tools/build-refusal-reason.test.mjs -> build-said.test.mjs on page-fresh
+35a85db796 (asked whose name is right)
+- order-rules/closing line: "30 days since you paid" -> "since we asked"
+(941070d80b); its Arabic is held
+- app join 08196d1dbe: chat-sign-back expects /client/orders passed on (was
+/client)
+- doors 04286ba10d (one delay line a day per order, three a hold):
+delay-lines, delay-table, delay-late, true-notices, stops, website-order,
+social-held-late changed; delay.message-time and delay.not-done deleted;
+delay-one-order.test new (exact old->new asked)
+- doors 2fcf2b6e7e: owner-terms-gate reads
+posted/held/postYourself/slotMoved/partly; never-set-up client gets no held
+line (new case)
+- order net 59af8ada97: no-day post delivered; healthy one-by-one 0 rows
+- doors 8eeffab8d2, old -> new: 1 stops.test "back on track in about 1 hour /
+next in about 4 hours / holding your work…carries on" -> "write to you
+tomorrow at the latest / not been able to finish / holding your…"; 2
+delay-lines short,still(h0,1) -> short,team(h0,24); short,still,team,on ->
+short,team,on; "no 'still' without a try" -> no line names a time; 3
+delay-table short,still,team -> two, a day apart; 4 true-notices day job of
+ours 1/2 lines -> none; job,still,team -> job,team; 5 jobs.test trend study
+"in about 1 hour" -> no client line; 6 website-order ["delay…","try again
+on our own"] -> ["delay…"]; 7 social-held-late 3x "still with our team" ->
+1x "holding your post for"; "not approved in time" -> "waits for your yes to
+its script"; 8 host review-stopped 2 lines -> stop, "moving again", stop; 9
+review-post-open no posted line -> "Your post for 23 Dec 2026 on Instagram is
+out."; 10 arabic-moved silenceReminder/held(id) calls removed, posted held in
+English; 11 owner-terms-gate posted(id,time)/held(id,why) ->
+posted(day,platform)/held(post,why), postYourself, slotMoved, partly; 12
+marketing unread-walk one named read added (asked-person.ts had:task); 13
+booked-day line wrap; new: delay-late, delay-one-order, delay-open-ask,
+client-words, schedule-held-words, schedule-lines-named
+- catcher 97161b97b0: paid-walk.test -> kit + card/site/social files;
+paid-yes-site-picture 1->4 files, speech 1->4, words 1->2; long-files guard
+times each file by the runner's summary; web-b-screen "play refused" ->
+"video error" (texture.ts), new unit case; pause-reach: own lost-context
+case; social-picture-pipe:112 bounds processor time (1000) not the clock;
+shader-library browser tests alone
+- R a127b16acb: silent-client.test.ts:16 and
+build-approved-compare.test.mjs:49 need a non-empty list (stricter);
+dead-lock-lease.test.ts import mended; endless-loops lists untilFree;
+client-arabic order-notes 'closed' text replaced (names what and which day;
+Arabic held)
+- floor-clock 129d6c81ee: tools/talk-floor-clock.test: the world gets the two
+lifting seats, refusal case added (test file only)
+- changed check: headline-places ignores Arabic vowel marks/tatweel
+(028f52e226), so wrong marks on an approved headline no longer hold; the
+Arabic judge reads them
+- changed check: week-behind row closes only when a later finished week is
+good (row-recheck.ts week), was: period standing not behind
+- changed checks: live check no longer reads the domain's address (4qt)
+- zip-delivery.test "a client who named a host gets it connected, not a zip"
+goes: 4qt/4rx, every client gets the zip
+- restored schedule-order Arabic group/records as on main (e051b73f73 had
+taken one line); dead line goes at that group's next gate
+- seo-launch, seo-geo, seo-report-revise journeys: the monthly report comes
+after its month (e21be74cfa), no more in the hand-over's run
+- seo journeys set MARKETING_ZIPS_DIR; weekly notes skipped only while held
+for the Arabic gate
+flow-agent-code / flow-map: guide-build (and neighbours if dead) off the
+chart; no-silent-cut: three list rows gone (nothing is cut); ways-out: two
+download doors added

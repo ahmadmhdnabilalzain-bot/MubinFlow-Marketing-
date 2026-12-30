@@ -6,8 +6,8 @@ import { createHash } from "node:crypto";
 import rejected from "../../../../org/rejected-pieces.json" with {
   type: "json" };
 import { crc32 } from "node:zlib";
-import { marketingClientArabicShown, marketingClientLine,
-  marketingClientLineHeld }
+import { MARKETING_ASK_IN_CHAT, marketingClientArabicShown,
+  marketingClientLine, marketingClientLineHeld }
   from "@payroll/contract";
 
 export type ContentPiece = {
@@ -67,12 +67,14 @@ export function contentEntries(pieces: ContentPiece[]): Entry[] {
   const rows = [both ? "date,platform,folder,caption,caption_ar,files"
     : "date,platform,folder,caption,files"];
   const used = new Map<string, number>();
-  for (const p of [...pieces].sort((a, b) => a.date.localeCompare(b.date)
+  for (const p of [...pieces].sort((a, b) =>
+    (a.date ?? "").localeCompare(b.date ?? "")
     || a.platform.localeCompare(b.platform))) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date)) {
+    // a piece on file with no day is handed over all the same
+    if (p.date && !/^\d{4}-\d{2}-\d{2}$/.test(p.date)) {
       throw new Error(`the day "${p.date}" is not YYYY-MM-DD`);
     }
-    const base = `${p.date}-${safe(p.platform)}`;
+    const base = `${p.date || "undated"}-${safe(p.platform)}`;
     const n = (used.get(base) ?? 0) + 1;
     used.set(base, n);
     const dir = `${base}-${String(n).padStart(2, "0")}`;
@@ -85,7 +87,7 @@ export function contentEntries(pieces: ContentPiece[]): Entry[] {
         + (/\.[a-z0-9]+$/i.exec(f.name)?.[0].toLowerCase() ?? ""),
       data: Buffer.from(f.bytes) });
     }
-    rows.push([p.date, p.platform, dir, p.caption,
+    rows.push([p.date ?? "", p.platform, dir, p.caption,
       ...(both ? [p.captionAr ?? ""] : []),
       p.files.map((f) => f.name).join(" ")].map(cell).join(","));
   }
@@ -134,10 +136,18 @@ function contactLeakIn(files: { name: string; bytes: Uint8Array }[]) {
     .toLowerCase().includes(contact))?.name : undefined;
 }
 
+/** What a client calls a piece by its form. */
+const NAMED: Record<string, string> = { static: "post",
+  carousel: "carousel", motion: "video", cinematic: "video" };
+
 /** The package for a client, or the reason it is not given: nothing
  * is handed over before the order is paid, and an empty package is no
  * package. */
-export function contentZip(o: { paid: boolean; pieces: ContentPiece[] }):
+export function contentZip(o: { paid: boolean; pieces: ContentPiece[];
+  /** Pieces left out unmade: the package names them in fixed words,
+   * never leaving them out silently. No team words go with them. */
+  notMade?: { day: string; form: string; part?: string | undefined }[]
+    | undefined }):
 { ok: true; zip: Buffer } | { ok: false; reason: string } {
   if (!o.paid) return { ok: false, reason: "the order is not paid yet" };
   if (o.pieces.length === 0) return { ok: false,
@@ -148,6 +158,11 @@ export function contentZip(o: { paid: boolean; pieces: ContentPiece[] }):
   if (refused) return { ok: false, reason: `${refused.name} is a picture `
     + "the owner refused, and it is not used again" };
   const entries = contentEntries(o.pieces);
+  if (o.notMade?.length) entries.push({ name: "not-included.txt",
+    data: Buffer.from(["Not included in this package:",
+      ...o.notMade.map((x) => `- ${x.part ? `the ${x.part} of ` : ""}the ${
+        NAMED[x.form] ?? "piece"} of ${x.day}`),
+      marketingClientLine(MARKETING_ASK_IN_CHAT).en, ""].join("\n")) });
   const leak = contactLeakIn(entries.map((e) =>
     ({ name: e.name, bytes: e.data })));
   if (leak) return { ok: false, reason: `${leak} carries our private `

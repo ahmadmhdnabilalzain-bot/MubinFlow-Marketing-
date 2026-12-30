@@ -1,0 +1,8 @@
+Z2 0ba5f9887d, by the lead on its machine, 27/28 December 2026
+
+install --frozen-lockfile: exit 0
+pnpm -r --no-bail typecheck: exit 0, 0 errors
+apps/web npm run build: exit 0
+packages/host-prod npx vitest run (1168 s):
+ Test Files  276 passed | 4 skipped (280)
+      Tests  1338 passed | 4 skipped (1342)

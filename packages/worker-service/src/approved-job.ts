@@ -1,6 +1,7 @@
 // The post step as the service's tick runs it: what became a post is
 // reported, and what cannot be one reaches the account manager.
 import { storeApprovedPosts } from "./approved-posts";
+import { filmsWatched } from "./film-watch-job";
 import { jobFailed, type JobEnv, type JobRan } from "./jobs";
 
 /** Once for each piece and reason, never at every tick. */
@@ -22,10 +23,12 @@ export async function approvedPieces(e: JobEnv, client: string,
     return;
   }
   try {
-    for (const r of await storeApprovedPosts(s, client, at)) {
+    for (const r of await storeApprovedPosts(s, client, at,
+      e.host.filmCheck)) {
       if (r.state === "left") await fileLeft(e, client, r.piece, r.why, at);
       else out.push({ job: `piece-post:${r.piece}`, slot: r.piece,
         state: "done" });
     }
+    await filmsWatched(e, s, client, at);
   } catch (x) { out.push(jobFailed("piece-post", client, at, x)); }
 }

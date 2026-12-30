@@ -5,7 +5,6 @@
 // live, and tells the client once, in English and Arabic, when it is.
 import { marketingClientLine } from "@payroll/contract";
 import type { Http } from "./http";
-import type { Resolver } from "./resolve-check";
 import { marketingCheckLiveAndFile, type FileLiveInput }
   from "./live-file";
 
@@ -34,7 +33,7 @@ export function liveNotice(
   return { kind, ...marketingClientLine(`live.${kind}`, { domain }) };
 }
 
-export type AutoLiveDeps = { http: Http; resolver: Resolver;
+export type AutoLiveDeps = { http: Http;
   /** Tells the client; called once, when the site is first live. */
   tell: (n: LiveNotice) => Promise<void> };
 

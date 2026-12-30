@@ -28,6 +28,24 @@ async function world(paid: boolean) {
 }
 
 describe("the scheduler on a logo order", () => {
+  it("names what was asked as a thing to do, at every client step",
+    async () => {
+      const paid: LogoEvent[] = [{ kind: "intake" },
+        { kind: "brief-confirmed" }, { kind: "paid" } as LogoEvent];
+      const asked = [[...paid, { kind: "facts-asked",
+        fact: "English name" } as never],
+      [...paid, { kind: "brief-written" } as never]];
+      for (const events of asked) {
+        const records = memoryRecords();
+        await records.put("logo-order", "c/L1", { step: "x", since: START });
+        const [f] = await logoOrderWatch({ orders: async () => ["L1"],
+          list: async () => events, add: async () => {} }, records,
+        () => START).facts("c");
+        // it reads after "We asked you to ..."
+        expect(f!.owes!.en).toMatch(/^(send|confirm) [^.]+$/);
+      }
+    });
+
   it("reminds once a day before payment, never twice in 24 hours",
     async () => {
       const { w, sent } = await world(false);

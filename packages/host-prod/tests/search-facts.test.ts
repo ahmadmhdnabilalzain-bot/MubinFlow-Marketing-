@@ -126,3 +126,36 @@ describe("the month report over the doors", () => {
         state: "checked" });
     });
 });
+
+describe("the AI-answer check with a silent analyst", () => {
+  const mute = [
+    Object.assign(new Error("no line"), { noAnswer: true }),
+    Object.assign(new Error("held for later"), { held: {} })];
+  it("is no failed check: the report waits to ask again", async () => {
+    for (const fault of mute) {
+      const read = reportFacts({ now: NOW,
+        ask: async () => { throw fault; } })(order());
+      await expect(read).rejects.toBe(fault);
+    }
+  });
+  it("one question left unanswered waits too, none is dropped",
+    async () => {
+      let n = 0;
+      const ask: Ask = async () => {
+        if (++n === 2) throw mute[0]!;
+        return "Demo Bakery.";
+      };
+      await expect(reportFacts({ ask, now: NOW })(order()))
+        .rejects.toBe(mute[0]);
+    });
+  it("a refused key or credit is no failed check either", async () => {
+    const fault = Object.assign(new Error("no credit"), { account: true });
+    await expect(reportFacts({ now: NOW,
+      ask: async () => { throw fault; } })(order())).rejects.toBe(fault);
+  });
+  it("a real fault is still said as a failed check", async () => {
+    const f = await reportFacts({ now: NOW,
+      ask: async () => { throw new Error("broken"); } })(order());
+    expect(f.answers).toEqual({ state: "failed", why: "broken" });
+  });
+});

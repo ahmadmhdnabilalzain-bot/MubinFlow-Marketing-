@@ -29,8 +29,10 @@ export function marketingAlarmWords(kind: MarketingAlarmKind,
       + `the usual level (${what}). Your account manager is reviewing it.`;
     case "spend-no-conversions": return `Ads spent money with no `
       + `conversions recorded (${what}). We are checking the ads and tracking.`;
-    case "talk-held": return `A matter of yours is waiting on our team `
-      + `(${what}). Your account manager has been told.`;
+    case "talk-held": return what.endsWith(", your answer")
+      ? `We are waiting for your answer (${what.slice(0, -13)}).`
+      : `A matter of yours is waiting on our team (${what}). Your account `
+        + "manager has been told.";
   }
 }
 
@@ -49,17 +51,57 @@ export function marketingAnswerBy(raisedAt: string): string {
   return new Date(t).toISOString();
 }
 
-/** Alarms open and past their time, to go to the operations manager. */
+/** A row is open until it is closed: what is said on it stands beside. */
+export const marketingRowOpen = (a: MarketingAlarm) =>
+  a.closedAt === undefined;
+
+/** Rows only the thing they name ends: the records, the set-up, the chat,
+ * the price, the packs of a task's work. */
+const STANDS_UNTIL_MENDED =
+  /^(setup|lost|chat|order-file|unpriced|services) /;
+
+/** A held row words do not finish: a budget's needs its figure, a
+ * client's row its answer, a fault its mending. */
+const wordsEndNothing = (a: MarketingAlarm) => a.agreedAed !== undefined
+  || (a.kind === "talk-held" && ((a.shelf === "client-words"
+    && !/^(maker|ceiling) /.test(a.subject))
+    || STANDS_UNTIL_MENDED.test(a.subject)));
+
+/** Whether the row still waits for someone. On a held row the account
+ * manager's words alone end nothing (a figures alarm is answered by its
+ * action or reason); a declared reply, a held talk's way out, a goOn or
+ * the operations manager's own answer end the waiting. */
+export function marketingRowWaits(a: MarketingAlarm): boolean {
+  if (!marketingRowOpen(a)) return false;
+  if (a.answer === undefined) return true;
+  return !a.answer.reply && a.answer.by === "account-manager"
+    && wordsEndNothing(a);
+}
+
+/** Whether both managers were silent on it, so that it is a person's: sent
+ * up a business day ago and still waiting, or the operations manager too
+ * answered only in words. */
+export function marketingRowAtPerson(a: MarketingAlarm,
+  now: string): boolean {
+  if (!marketingRowOpen(a) || a.escalatedAt === undefined
+    || a.answer?.reply) return false;
+  if (a.answer?.by === "operations-manager") return wordsEndNothing(a);
+  return marketingRowWaits(a) && marketingAnswerBy(a.escalatedAt) <= now;
+}
+
+/** Alarms waiting past their time, to go to the operations manager. */
 export function marketingAlarmsToEscalate(alarms: readonly MarketingAlarm[],
   now: string): MarketingAlarm[] {
-  return alarms.filter((a) => a.answer === undefined
-    && a.closedAt === undefined && a.escalatedAt === undefined
+  return alarms.filter((a) => marketingRowWaits(a)
+    && a.escalatedAt === undefined
+    // a reply's row is asked on its own clock and never sent up
+    && a.draft === undefined && a.waits === undefined
     && a.answerBy <= now);
 }
 
-/** Alarms still open (no answer), oldest first. */
+/** Alarms still waiting, oldest first. */
 export const marketingOpenAlarms = (alarms: readonly MarketingAlarm[]) =>
-  alarms.filter((a) => a.answer === undefined && a.closedAt === undefined)
+  alarms.filter(marketingRowWaits)
     .sort((a, b) => a.raisedAt < b.raisedAt ? -1 : 1);
 
 /** A grant lapses soon when it ends within this many days. */

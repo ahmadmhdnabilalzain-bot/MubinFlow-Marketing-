@@ -5,6 +5,11 @@
 // planned and one picked, a second agent scores it to 90 and it is
 // adjusted. Nothing here asks the client. Every call is metered under the
 // order's spend rule, its answer kept, and held by 4ts like any review.
+import { noTry } from './seat-silence.mjs';
+import { WORDS_AGAIN } from './said-words.mjs';
+import { Refused } from './talk-ruling.mjs';
+import { askRead } from './unread-ask.mjs';
+import { AGAIN } from './strict-answer.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +20,7 @@ import { conceptOf } from './concept-of.mjs';
 import { loopConfig, LoopRefusal, loopModels, reviewHeld }
   from './gen-loop-config.mjs';
 import { claimGeneration } from './generation-lift.mjs';
-import { jsonOf, parseReview } from './gen-loop-record.mjs';
+import { parseReview, madeJson } from './gen-loop-record.mjs';
 import { judgeTalk, ruledStop, upSeats }
   from './judge-talk.mjs';
 import { heldPlan, ruledRework, ruledRun }
@@ -25,12 +30,16 @@ import { intakeOf, orderContext } from './order-context.mjs';
 import { dirOf } from './make-util.mjs';
 import { designRich } from './rich-media-record.mjs';
 import { writeAtomic } from './atomic-write.mjs';
+import { accepts } from './paid-answers.mjs';
+import { inTalk } from './paid-held.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { withUsage } from './usage.mjs';
 import { planNotes } from './interaction-notes.mjs';
 import * as P from './interaction-plan.mjs';
 import { entries, indexText, opened, SELECT_LIMIT_NOTE, selectionFaults }
   from './interaction-index.mjs';
+import { rowGone } from './held-file.mjs';
+import { atHome } from './talk-home.mjs';
 
 export const PLAN_DOC = path.join('docs', 'interaction-plan.json');
 const SYSTEM = 'You are a senior of a UAE marketing agency planning a '
@@ -56,27 +65,33 @@ export async function adjusted(call, task) {
   }
 }
 
-/** One agent's call: kept on disk, so a restart never pays twice. */
+/** One agent's call: kept on disk once `read` took its answer, so a restart
+ * never pays twice; a talk's own question is never kept. */
 function caller(ctx, deps, record) {
   const dir = path.join(dirOf(ctx.file), 'docs', 'interaction-calls');
-  return async (name, { role, model, actions, task, review,
-    system = SYSTEM }) => {
+  return async (name, { role, model, actions, task, review, read,
+    system = SYSTEM, sound }) => {
     const kept = path.join(dir, `${name}-${sha(`${model}\n${task}`)}.txt`);
     const guides = forCall({ declared: actions, review }).record;
     const row = { step: `website-interaction-${name}`, role, model,
       taskChars: task.length, guideChars: guides.chars,
       guides: guides.opened.map((g) => g.file), costUsd: 0 };
     record.calls.push(row);
-    if (fs.existsSync(kept)) return fs.readFileSync(kept, 'utf8');
+    const talk = inTalk();
+    if (!talk && fs.existsSync(kept)) return fs.readFileSync(kept, 'utf8');
     const meter = (sent) => withUsage({ job: ctx.jobNumber, step: row.step,
       role, service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
     () => (deps.ask ?? claudeAsk)({ channel: 'interaction-score', model,
-      system, task: sent,
+      system, task: sent, read,
       actions, step: review ? 'review' : 'draft' }));
     const said = await adjusted(meter, task);
     row.costUsd = said.costUsd ?? 0;
-    fs.mkdirSync(dir, { recursive: true });
-    writeAtomic(kept, said.text);
+    // an answer nobody can read is not kept: asking again reaches the seat
+    if (!talk && sound?.(said.text).kind !== 'unreadable'
+      && await accepts(read, said.text)) {
+      fs.mkdirSync(dir, { recursive: true });
+      writeAtomic(kept, said.text);
+    }
     return said.text;
   };
 }
@@ -84,7 +99,7 @@ function caller(ctx, deps, record) {
 /** The answer read, and what is wrong with it. */
 function parsed(text, name, check) {
   try {
-    const out = jsonOf(text, `the ${name}`);
+    const out = madeJson(text, `the ${name}`);
     return { out, bad: check(out) };
   } catch (e) {
     if (!(e instanceof LoopRefusal)) throw e;
@@ -94,15 +109,18 @@ function parsed(text, name, check) {
 
 /** Asks once, and once more naming the faults of the code gate. */
 async function gated(ask, name, spec, check) {
-  let text = await ask(name, spec);
+  const read = (t) => parsed(t, name, check).bad.length === 0;
+  let text = await ask(name, { ...spec, read });
   let { out, bad } = parsed(text, name, check);
   if (bad.length) {
-    text = await ask(`${name}-repair`, { ...spec, task: `${spec.task}\n\n`
+    text = await ask(`${name}-repair`, { ...spec, read, task: `${spec.task}\n\n`
       + `Your answer:\n${text}\n\nFaults, all of them:\n- ${bad
         .join('\n- ')}\nAnswer the whole corrected JSON.` });
     ({ out, bad } = parsed(text, name, check));
   }
-  if (bad.length) throw new Error(`${name} does not stand: ${bad.join('; ')}`);
+  if (bad.length) {
+    throw new Refused(`${name} does not stand: ${bad.join('; ')}`);
+  }
   return out;
 }
 
@@ -179,18 +197,24 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
   const { base, done } = planTalk(record.talks,
     `${ctx.jobNumber}/interaction-score`, which);
   let now = record.plan ??= plan;
-  const look = async () => {
-    const text = await ask(`review-${record.reviews.length + 1}`, {
-      role: 'quality-reviewer', model: ctx.models.review, review: true,
-      actions: ['judge:opening-interaction', 'judge:live-3d-scene'],
-      task: `${P.REVIEW_TASK}\n\n${c.known}\n\n${data('the plan',
-        JSON.stringify(now))}${noted(now)}` });
-    const score = Number(jsonOf(text, 'the review').score);
-    const { adjustments } = parseReview(text, []);
-    const review = { score, adjustments, reply: text.trim() };
+  const look = async (_t, _answer, again) => {
+    const more = again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '';
+    const name = `review-${record.reviews.length + 1}`;
+    const task = `${P.REVIEW_TASK}\n\n${c.known}\n\n${data('the plan',
+      JSON.stringify(now))}${noted(now)}`;
+    // the score decides a pass: read strictly, else asked on the clock
+    const { score, adjustments, reply } = await askRead({
+      root: path.dirname(path.resolve(ctx.file)), order: ctx.jobNumber,
+      matter: `${ctx.jobNumber}/unread-interaction-score`,
+      seat: 'quality-reviewer', read: P.readReview,
+      ask: (again) => ask(name, { role: 'quality-reviewer',
+        model: ctx.models.review, review: true, sound: P.readReview,
+        actions: ['judge:opening-interaction', 'judge:live-3d-scene'],
+        task: (again ? `${task}\n\n${AGAIN}` : task) + more }) });
+    const review = { score, adjustments, reply };
     record.reviews.push(review);
     // the talk holds the reviewer's own reply, never a line of ours
-    return { settled: score >= P.PASS, words: review.reply };
+    return { settled: score >= P.PASS, words: review.reply, json: true };
   };
   const remake = async (ruling) => {
     const { adjustments } = record.reviews.at(-1);
@@ -228,6 +252,7 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
   if (ruledStop(talk)) {
     if (!talk.acted) throw heldPlan(ctx, talk);
   }
+  if (talk.state === 'confirmed') rowGone(ctx.file, base, ctx.order);
   return record.plan;
 }
 
@@ -278,7 +303,8 @@ export async function interactionStep(ctx, deps = {}) {
   }
   if (!deps.live) return fail('not-connected', 'dry; live is off');
   // a talk a stopped run left is taken up, with its reviews and plan
-  const talks = had?.record?.talks ?? [];
+  const talks = atHome(had?.record?.talks ?? [],
+    { rows: ctx.file, job: ctx.jobNumber });
   const kept = same ? had.record : {};
   // an open talk is carried on with what the reviewer last said
   const open = talkProblems(talks).length > 0;
@@ -294,6 +320,7 @@ export async function interactionStep(ctx, deps = {}) {
     return await withOrderFile(ctx.file, () => steps(ctx, deps, concept,
       file, record, { key, same }));
   } catch (e) {
+    if (noTry(e)) throw e;
     file({ status: 'refused', why: e.message });
     return fail('failed', e.message);
   }

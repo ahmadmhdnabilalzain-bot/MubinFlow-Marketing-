@@ -12,6 +12,7 @@ import { websiteCopy } from '../lib/site-copy-doc.mjs';
 import { returnedCopy } from '../lib/site-copy-return.mjs';
 import { returnSeats, returnedOf } from '../lib/site-return-testkit.mjs';
 import { AR, FACTS, ORDER, ctxOf } from '../lib/site-testkit.mjs';
+import { SAME, step } from './plant.mjs';
 
 const LINE = 'contactForm.send.ar';
 const ORDERED = 'Say it is the request.';
@@ -30,8 +31,10 @@ function world(said) {
       open: settled ? [] : [{ id: LINE, why: 'say it is the request' }] });
     }
     if (spec.step.startsWith('arabic-talk-mend')) {
-      // after a ruling the line comes back changed: new work
-      const ar = spec.task.includes('which you follow') ? `${AR} الآن` : AR;
+      // after a ruling the line comes back changed: new work; under `old`
+      // the seat gives its line as it was
+      const ar = spec.task.includes('which you follow')
+        && process.env.TALK_PLANT !== 'old' ? `${AR} الآن` : AR;
       return JSON.stringify({ lines: [{ id: LINE, ar }] });
     }
     if (spec.step.startsWith('arabic-talk-rule')) {
@@ -51,7 +54,8 @@ function world(said) {
   return { run: () => websiteCopy(ORDER, FACTS, ctx), talk };
 }
 
-/** A returned version is held the same way as the first. */
+/** A returned version is held the same way as the first, and the same
+ * command run again, the writer back, takes its talk to the end. */
 async function onReturn(document) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'arabic-back-'));
   const seats = returnSeats(dir, () => {
@@ -60,6 +64,10 @@ async function onReturn(document) {
   seats.seat = counted(seats.seat);
   await assert.rejects(returnedCopy(ORDER, FACTS, returnedOf(document),
     seats), /writer run failed; talk arabic-pass:.*not confirmed/);
+  const back = returnSeats(dir);
+  back.seat = counted(back.seat);
+  await returnedCopy(ORDER, FACTS, returnedOf(document), back);
+  assert.equal(back.seen.calls.length, 1, 'only the reading is bought');
 }
 
 export default async function probe() {
@@ -76,6 +84,6 @@ export default async function probe() {
   assert.equal(document.body.contactForm.send.ar, AR);
   await onReturn(document);
   const never = world(() => false);
-  await never.run();
+  await step(() => never.run(), undefined, SAME);
   return { block, confirmed: good.talk(), third: never.talk() };
 }

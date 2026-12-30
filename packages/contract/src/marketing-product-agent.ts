@@ -24,10 +24,14 @@ export const MarketingTask = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
   jobNumber: MarketingTaskJobNumber.optional(),
+  /** Declared: a support matter of a client with no order. */
+  noOrder: z.literal(true).optional(),
   agent: MarketingAgentId,
   artifact: z.union([MarketingArtifactId, z.literal("consult")]),
   step: z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/),
   todo: marketingProse(2000),
+  /** Askings the seat left unanswered; none of them is a run. */
+  silences: z.number().int().min(1).optional(),
   /** The floor sector of the client's business, set on a task for a
    * judged piece so that its maker is given that sector's guidelines
    * (LEDGER 4ol). */
@@ -74,6 +78,8 @@ export const MarketingAgentRun = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber.optional(),
   task: MarketingId,
+  /** As on its task: a support matter with no order. */
+  noOrder: z.literal(true).optional(),
   agent: MarketingAgentId,
   model: boundedText(1, 80, "id"),
   state: z.enum(["running", "done", "failed", "cancelled"]),
@@ -93,3 +99,16 @@ export const MarketingAgentRun = z.strictObject({
   }
 });
 export type MarketingAgentRun = z.infer<typeof MarketingAgentRun>;
+
+/** A paid run on its way: written before it leaves, so that nothing is
+ * bought again where no result followed; the result is kept on it until
+ * the run and its cost are on the books. Key: the task. */
+export const MarketingRunStart = z.strictObject({
+  client: MarketingClientId,
+  id: MarketingId,
+  at: Timestamp,
+  /** The runs the task had on file when this one started. */
+  before: z.int().min(0),
+  run: MarketingAgentRun.optional(),
+});
+export type MarketingRunStart = z.infer<typeof MarketingRunStart>;

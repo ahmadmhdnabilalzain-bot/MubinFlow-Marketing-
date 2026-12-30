@@ -20,13 +20,16 @@ export async function readAnswer(ask, task, read) {
   let now = task;
   for (let n = 0; ; n += 1) {
     let text;
-    try { text = await ask(now); } catch (e) {
+    // the paid door files only what this reader takes
+    try { text = await ask(now, read); } catch (e) {
       if (!broke(e) || n === ANSWER_REPAIRS) throw e;
       now = rewordTask(task, e);
       continue;
     }
     try { return read(text); } catch (e) {
-      if (!(e instanceof LoopRefusal) || n === ANSWER_REPAIRS) throw e;
+      if (!(e instanceof LoopRefusal)) throw e;
+      // what arrived goes with the refusal: it was an answer
+      if (n === ANSWER_REPAIRS) throw Object.assign(e, { answer: text });
       now = `${task}\n\n--- your last answer ---\n${text}\n\n--- it `
         + `cannot be used ---\n${e.message}\nAnswer again, whole: the one `
         + "JSON object only, no words around it, every quote and line "

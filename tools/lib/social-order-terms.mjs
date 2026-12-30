@@ -72,7 +72,8 @@ export async function keptAnswer(file, asked, make, uses = USES) {
   let was = null;
   try { was = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* new */ }
   const good = was?.key === key && was.uses < uses;
-  const now = good ? { ...was, uses: was.uses + 1 }
+  // `open`: this reading has not yet been answered for (noTry)
+  const now = good ? { ...was, uses: was.uses + 1, open: true }
     : { key, uses: 0, answer: await make() };
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(now, null, 1));

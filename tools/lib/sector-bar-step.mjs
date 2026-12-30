@@ -5,12 +5,25 @@
 // filed on the order, where the door tells that seat on its next call.
 // The judging holds stand as they are (4oj, 4ua). `deps`: { ask, shoot,
 // frames, jobsRoot, loop, model }.
+import { settleBuild } from './build-refusal.mjs';
+import { named } from './build-said.mjs';
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
+import { buildUnread } from './build-needs.mjs';
+import { comparesSince, endCompare, giveUpCompare, takeCompare }
+  from './compare-held.mjs';
+import { rowGone } from './held-file.mjs';
+import { askJudge } from './silent-judge.mjs';
+import { unsettled } from './talk-state.mjs';
 import { repair } from './build-match-step.mjs';
+import {
+  closeRound, endRound, keepRefused, releasedRound, roundBuild, roundOf,
+  roundOpen, rowFiled, spentRound, takeRelease, unchanged
+} from './build-release.mjs';
+import { noteTry, repairsSince } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
-import { buildRuled, buildTalks, owedRuling, ranked, withRuling }
-  from './build-talk.mjs';
+import { buildAsked, buildRuled, buildTalks, latestMaker, owedRuling,
+  owedTalk, ranked, ruledYes, withRuling } from './build-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
@@ -24,7 +37,7 @@ import { barFor } from './sector-bar.mjs';
 import { builtDepthProblems } from './sector-bar-depth.mjs';
 import { pageHeld } from './page-review-talk.mjs';
 import { pageReviewDue, pageReviewStep } from './page-review.mjs';
-import { contactDue, contactStep, lineOf } from './contact-check.mjs';
+import { contactDue, contactStep, linesOf } from './contact-check.mjs';
 import { barDue, blindSet, combineDuels, compareTask, enough, oursAlone,
   POINTS_TASK, readPoints, readRanking, verdictOf }
   from './sector-bar-compare.mjs';
@@ -116,54 +129,120 @@ export function fileCompare(order, entry) {
 const reasons = (entry) => entry.returns.map((r) =>
   `${r.seat}: ${r.why}`).join(' | ');
 
-function note(file, kind) {
-  const order = readOrder(file);
-  const stamp = buildRecordOf(order).stamp;
-  writeOrder(file, { ...order, barTries: [...list(order.barTries),
-    { kind, record: stamp, at: uae(Date.now()) }] });
-}
-
-const tries = (order, kind, stamp) => list(order.barTries).filter((t) =>
-  t.kind === kind && (!stamp || t.record === stamp)).length;
+const KEY = 'barTries';
+const note = (file, kind) => noteTry(file, KEY, kind);
 
 /** The talk brought up to the latest comparison on file. */
-const heard = (ctx) => buildTalks(ctx, 'bar-compare',
-  ranked(list(readOrder(ctx.file).barCompare).at(-1)));
+const heard = async (ctx) => {
+  await buildTalks(ctx, 'bar-compare',
+    ranked(list(readOrder(ctx.file).barCompare).at(-1)));
+  keepRefused(ctx, BAR);
+};
+/** A released round is talked of by its ruler alone until it passes. */
+const unlessRound = (ctx) => (releasedRound(ctx, BAR) || spent(ctx) ? null
+  : heard(ctx));
 
-const repairsLeft = (ctx) => tries(readOrder(ctx.file), 'repair')
-  < BAR_REPAIRS;
-/** The open talks are ruled; a repair still to be paid for is said so. */
-const ruled = (ctx, why) => (ctx.maker && repairsLeft(ctx)
+const spent = (ctx) => spentRound(ctx, BAR);
+const repairsLeft = (ctx) => !spent(ctx)
+  && repairsSince(ctx.file, KEY, BAR_REPAIRS);
+/** True where the builder is owed a build on a ruling. Past the repairs
+ * only a confirmed one opens. */
+const owed = (ctx) => !spent(ctx) && owedRuling(readOrder(ctx.file), BAR)
+  && (repairsLeft(ctx) || ruledYes(readOrder(ctx.file), BAR));
+/** The open talks are ruled; a build still to follow is said so. `mine`:
+ * the builder is faulted. */
+const ruled = (ctx, why, mine = true, last = false) => (ctx.maker && mine
+  && !last && !spent(ctx)
   ? buildRuled(ctx, 'bar-compare', `The builder has not repaired it: ${why}. `
-    + 'One more build follows your ruling.', true)
+    + 'One more build follows your ruling.', true, () => repairsLeft(ctx)
+      || ruledYes(readOrder(ctx.file), BAR))
   : buildRuled(ctx, 'bar-compare', `No further build will be made: ${why}.`));
 /** True where the manager ruled that this compared build goes on. */
 const passed = (ctx, entry) => ruledOn(readOrder(ctx.file), 'bar-compare',
   entry.record);
+
+/** The round is over and the site still falls short: held, one row on the
+ * builder's talk. Nothing is asked or bought again. */
+function heldOut(ctx, why) {
+  const talk = latestMaker(readOrder(ctx.file), BAR);
+  endRound(ctx, BAR, { matter: talk?.id, seat: talk?.to,
+    why: `${BAR} is held: ${named(ctx.file, why)}` });
+  pageHeld(ctx.file, ctx.jobNumber);
+  return failed(`${why}; it goes back to the seats named`);
+}
+
+/** The ruled builds are all made: open talks are ruled, then it ends. */
+async function roundOver(ctx, why) {
+  await ruled(ctx, 'the ruling has had its builds', true, true);
+  return heldOut(ctx, why);
+}
+
+/** A build on the manager's ruling and the builder's reasons `told`. */
+async function inRound(ctx, told, why) {
+  // the ruled build answers the hold: its row goes as the first is bought
+  const talk = owedTalk(readOrder(ctx.file), BAR);
+  if (talk && !roundOf(ctx, BAR)?.built) rowGone(ctx.file, talk.id);
+  const { again, over, wait } = await roundBuild(ctx, BAR, why,
+    (words, refused) => {
+      note(ctx.file, 'repair');
+      return repair(ctx, withRuling(told, words), refused);
+    });
+  if (wait) return { ok: false, code: 'failed', message: `${BAR}: ${wait}` };
+  if (again?.ok) {
+    return { ok: true, rebuilt: true,
+      ...(again.doc ? { doc: again.doc } : {}) };
+  }
+  const ended = over ? await roundOver(ctx, why) : null;
+  return again ?? ended;
+}
 
 /** The builder's reasons mend the build; { out } ends the step. */
 async function sendBack(ctx, entry) {
   const mine = entry.returns.filter((r) => BUILD_SEATS.includes(r.seat));
   const why = entry.why ?? 'the site is below the middle of its '
     + `references or fails a point (${reasons(entry)})`;
+  // no build before the yes
+  try { await buildAsked(ctx, BAR); } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+    return failed(e.message);
+  }
+  takeRelease(ctx, BAR, KEY);
+  // nothing is left to buy: a site that falls short is held as it stands
+  if (spent(ctx)) {
+    if (passed(ctx, entry)) return { ok: true };
+    // after a finished talk this is a new matter, with its own
+    const talk = latestMaker(readOrder(ctx.file), BAR);
+    if (!talk || !unsettled(talk)) {
+      await heard(ctx);
+      await ruled(ctx, 'no build is left', true, true);
+    }
+    return heldOut(ctx, why);
+  }
+  const onRuling = () => ctx.maker && mine.length
+    && (roundOpen(ctx, BAR) || owed(ctx)) && !passed(ctx, entry);
+  const built = () => inRound(ctx, mine.map((r) => r.why).join('; '), why);
+  if (onRuling()) return built();
   if (!ctx.maker || mine.length === 0 || !repairsLeft(ctx)) {
-    await ruled(ctx, 'no repair is left for the builder');
+    await ruled(ctx, 'no repair is left for the builder', mine.length > 0);
+    keepRefused(ctx, BAR);
+    // the ruled build is owed though the repairs are spent
+    if (onRuling()) return built();
     pageHeld(ctx.file, ctx.jobNumber);
     if (passed(ctx, entry)) return { ok: true };
     return failed(`${why}; it goes back to the seats named`);
   }
   note(ctx.file, 'repair');
-  const again = await repair(ctx, withRuling(mine.map((r) => r.why)
-    .join('; '), owedRuling(readOrder(ctx.file), 'bar-compare')));
+  const again = await repair(ctx, mine.map((r) => r.why).join('; '),
+    entry.refused);
   if (!again.ok) {
     if (again.code !== 'not-connected') {
-      await ruled(ctx, 'the repair was refused');
+      await ruled(ctx, named(ctx.file, 'the repair was refused'));
       if (!repairsLeft(ctx)) pageHeld(ctx.file, ctx.jobNumber);
       if (passed(ctx, entry)) return { ok: true };
     }
     return again;
   }
-  await heard(ctx);
+  await unlessRound(ctx);
   return { ok: true, rebuilt: true,
     ...(again.doc ? { doc: again.doc } : {}) };
 }
@@ -181,7 +260,9 @@ export async function reviewed(ctx) {
   if (done.ok || !done.returns) return done;
   return sendBack(ctx, { why: `the reviewer refused the page: ${
     done.returns.join(' | ')}`, returns: done.returns.map((r) => ({
-    seat: BUILD_SEATS[0], why: r })) });
+    seat: BUILD_SEATS[0], why: r })),
+  // a repair on a manager's ruling is shown the page as it was built
+  ...(done.ruled && { refused: builtDir(ctx.file) }) });
 }
 
 /** Why the contact check may not ask now, or null. */
@@ -204,21 +285,63 @@ async function contacted(ctx) {
   const words = done.findings.filter((f) => f.owner === 'copywriter');
   if (words.length) {
     if (!ctx.copy) return failed('the copy goes back to its writer');
-    const revised = await ctx.copy(words.map(lineOf));
+    const revised = await ctx.copy(linesOf(words));
     if (!revised.ok) return revised;
   }
-  const returns = done.findings.map((f) => ({ seat: BUILD_SEATS[0],
-    why: lineOf(f) }));
+  const returns = linesOf(done.findings).map((why) => ({
+    seat: BUILD_SEATS[0], why }));
+  // a repair on a manager's ruling is shown the pages as they were built
+  const ruled = done.findings.some((f) => f.ruling);
   return sendBack(ctx, { why: `a page does not lead to contact or buy: ${
-    returns.map((r) => r.why).join(' | ')}`, returns });
+    returns.map((r) => r.why).join(' | ')}`, returns,
+  ...(ruled && { refused: builtDir(ctx.file) }) });
 }
+
+const builtDir = (file) => path.resolve(path.dirname(file),
+  buildOf(readOrder(file), file).dir);
 
 /** `ctx`: { file, flow, jobNumber, deps, maker, copy }. */
 export async function barCompareStep(ctx) {
+  try {
+    const out = await stepped(ctx);
+    // passed or built anew: a row of a comparison given up is over
+    if (out.ok) endCompare(ctx, BAR);
+    return out;
+  } finally {
+    // the last judging of a build: its old refusal may now be answered
+    settleBuild(ctx.file, ctx.jobNumber);
+    rowFiled(ctx, BAR);
+  }
+}
+
+/** Why the references a due comparison needs cannot be shown. */
+function refsLost(order, file, deps) {
+  const bar = barDue(order, file) && barFor(order);
+  if (!bar?.ok) return [];
+  const why = enough((deps.frames ?? referenceSheets)(bar.row.id,
+    bar.studies));
+  return why ? [why] : [];
+}
+
+/** Every try failed: held on one row, the Account Manager told. */
+function uncompared(ctx, stamp) {
+  const why = `the build could not be compared in ${COMPARES} tries`;
+  giveUpCompare(ctx, { kind: BAR, stamp, why });
+  return failed(why);
+}
+
+async function stepped(ctx) {
   const { file, deps = {} } = ctx;
   const order = readOrder(file);
   // checked first: a flat build is never worth a comparison
   const flat = builtDepthProblems(order, file);
+  // all of these can end in a paid build or call: what it needs is read
+  if (ctx.maker && (flat.length || contactDue(order)
+    || barDue(order, file))) {
+    const lost = buildUnread(file, ctx.jobNumber, refsLost(order, file,
+      deps));
+    if (lost.length) return wait(lost.join('; '));
+  }
   if (flat.length) {
     return sendBack(ctx, { why: flat.join('; '), returns: [
       { seat: BUILD_SEATS[0], why: flat.join('; ') }] });
@@ -226,6 +349,7 @@ export async function barCompareStep(ctx) {
   const contact = await contacted(ctx);
   if (!contact.ok || contact.rebuilt) return contact;
   if (!barDue(order, file)) {
+    closeRound(ctx, BAR);
     await heard(ctx);
     return reviewed(ctx);
   }
@@ -238,18 +362,39 @@ export async function barCompareStep(ctx) {
   const have = list(order.barCompare).findLast((e) => e.record === stamp
     && e.build?.sha256 === sha);
   if (have) {
-    await heard(ctx);
+    await unlessRound(ctx);
     return sendBack(ctx, have);
   }
-  if (tries(order, 'compare', stamp) >= COMPARES) {
-    return failed(`the build could not be compared in ${COMPARES} tries`);
-  }
+  takeCompare(ctx, { kind: BAR, key: KEY, stamp });
+  const spentTries = () => comparesSince(readOrder(file), KEY, stamp)
+    >= COMPARES;
+  if (spentTries()) return uncompared(ctx, stamp);
   const got = await shown(order, file, deps);
   if (got.lack) return wait(got.lack);
-  note(file, 'compare');
-  const entry = await compare(ctx, got);
+  let asked;
+  try {
+    asked = await askJudge({ file, job: ctx.jobNumber,
+      matter: `${BAR}:silent:${stamp}`, seat: 'creative-director',
+      what: BAR }, () => compare(ctx, got));
+  } catch (e) {
+    // an answer that cannot be used is a try; a held door asked nothing
+    if (e.held || e.account) throw e;
+    note(file, 'compare');
+    if (spentTries()) return uncompared(ctx, stamp);
+    throw e;
+  }
+  if (asked.silent) return failed(asked.silent);
+  const entry = asked.got;
   writeOrder(file, fileCompare(readOrder(file), entry));
+  // compared at last: a row that said it could not be is over
+  endCompare(ctx, BAR);
+  if (entry.weaker) {
+    await unlessRound(ctx);
+    return sendBack(ctx, entry);
+  }
+  if (unchanged(ctx, BAR)) return roundOver(ctx, 'nothing seen changed');
+  closeRound(ctx, BAR);
   await heard(ctx);
   // the reviewer's look is the next run of this step
-  return entry.weaker ? sendBack(ctx, entry) : { ok: true };
+  return { ok: true };
 }

@@ -37,10 +37,15 @@ export type MarketingSupportInput = {
   client: string | null; topic: MarketingSupportTopic; email: string;
   /** Who is asking: the signed-in person, or the visitor's network. */
   visitor: string;
-  order?: string | undefined; message: string; lang: "en" | "ar" };
+  order?: string | undefined; message: string; lang: "en" | "ar";
+  /** The help ticket raised with it. */
+  ticket?: string | undefined;
+  /** Written in an order's chat: it is answered there, not by mail. */
+  chat?: true | undefined };
 
 const one = (s: string) => s.replace(/\s+/g, " ").trim();
 const ACK = marketingClientLine("support-entry.ack");
+const CHAT_ACK = marketingClientLine("support-entry.ackChat");
 
 /** Files the entry and queues its acknowledgement. */
 export async function marketingFileSupport(env: MarketingSupportEnv,
@@ -61,7 +66,8 @@ export async function marketingFileSupport(env: MarketingSupportEnv,
       + String(all.records.length + 1 + tries).padStart(4, "0");
     const parsed = Entry.safeParse({ id, client, signedIn: i.client !== null,
       topic: i.topic, email: i.email, ...(i.order ? { order: i.order }
-        : {}), message, lang: i.lang, at: env.now(),
+        : {}), ...(i.ticket ? { ticket: i.ticket } : {}), message,
+      lang: i.lang, at: env.now(),
       matter: route.matter, seat: route.seat,
       escalatesTo: route.escalatesTo,
       forward: forwardTo ? "queued" : "no-address", state: "open" });
@@ -73,7 +79,8 @@ export async function marketingFileSupport(env: MarketingSupportEnv,
       if (!made.ok) return made;
       const msg = await tx.create(client, "client-message", {
         id: `msg-${id}`, client, direction: "out", state: "queued",
-        reason: "support-received", text: ACK, to: i.email,
+        reason: "support-received", text: i.chat ? CHAT_ACK : ACK,
+        to: i.email,
         at: parsed.data.at });
       if (!msg.ok || !forwardTo) return msg.ok ? marketingOk() : msg;
       const fwd = await tx.create(client, "client-message", {

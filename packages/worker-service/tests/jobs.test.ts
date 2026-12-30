@@ -99,47 +99,51 @@ describe("the jobs, run by the service", () => {
       const c = movingClock(gulf("2026-12-07", 8));
       const p = await open({ clock: c.clock });
       await addClient(p, "demo-bakery");
-      const j = fakeJobs((w) => w === "trend" ? { ok: false, code: "failed",
-        message: LONG } : { ok: true });
+      // a job that is no reading (readings.test.ts has those)
+      const runs: string[] = [];
+      const j = fakeJobs();
+      j.ports.cleanDisk = async (_c, slot) => {
+        runs.push(slot);
+        return { ok: false, code: "failed", message: LONG };
+      };
       const rec = memoryRecords();
       const s = createService({ host: jobsOnly(p), jobs: j.ports,
         records: rec });
       const state = () => rec.get<JobState>("job-state",
-        "demo-bakery/trend-watch");
+        "demo-bakery/disk-clean");
       await s.tick();
-      expect(j.calls.trend.length).toBe(1);
+      expect(runs.length).toBe(1);
       expect((await state())?.state).toBe("retrying");
       c.minutes(10);
       await s.tick();
-      expect(j.calls.trend.length).toBe(1);
+      expect(runs.length).toBe(1);
       c.minutes(10);
       await s.tick();
-      expect(j.calls.trend.length).toBe(2);
+      expect(runs.length).toBe(2);
       expect((await state())?.nextTryAt).toBe(
         new Date(Date.parse(c.at()) + 60 * 60_000).toISOString());
       expect(await operatorItems(p)).toBe(0);
       c.minutes(61);
       await s.tick();
-      expect(j.calls.trend.length).toBe(3);
+      expect(runs.length).toBe(3);
       const last = await state();
       expect(last?.state).toBe("gave-up");
       expect(last?.lastError).toContain("refused");
       const filed = await rec.get<{ reasons: string[] }>("senior-queue",
-        `demo-bakery/triage/trend-watch/${last?.slot}`);
+        `demo-bakery/triage/disk-clean/${last?.slot}`);
       expect(filed?.reasons[0]).toContain(LONG);
       expect(await operatorItems(p)).toBe(0);
       const t = await rec.get<{ seat: string }>("triage",
-        `demo-bakery/trend-watch/${last?.slot}`);
+        `demo-bakery/disk-clean/${last?.slot}`);
       expect(t?.seat).toBe("operations-manager");
       const told = await queuedMessages(rec, "demo-bakery");
-      expect(told.length).toBe(1);
-      expect(told[0]!.en).toContain("in about 1 hour");
-      expect(told[0]!.en).not.toMatch(/\d{4}-\d{2}-\d{2}|\bdays?\b/);
+      // a study of ours: the client, waiting for nothing, hears nothing
+      expect(told).toEqual([]);
       expect((t as { expectedMinutes?: number } | undefined)
         ?.expectedMinutes).toBe(60);
       c.hours(5);
       await s.tick();
-      expect(j.calls.trend.length).toBe(3);
+      expect(runs.length).toBe(3);
       await p.close();
     }, 60_000);
 

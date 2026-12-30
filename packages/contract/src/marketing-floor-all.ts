@@ -7,6 +7,7 @@
 // unreachable. Nothing is shown to the owner or a client, or delivered,
 // without a passing verdict of that piece's own version. Figures are
 // computed by code, never trusted (LEDGER 4lc).
+import { marketingSameValues as same } from "./marketing-same";
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import {
@@ -184,9 +185,6 @@ const shape = {
   basis: z.literal("bar").optional(),
 };
 type Shape = z.infer<z.ZodObject<typeof shape>>;
-
-const same = (a: unknown, b: unknown) =>
-  JSON.stringify(a) === JSON.stringify(b);
 
 /** Why a verdict skipped one of the four live aspects of its kind: ours
  * or a reference has no score on one and it is neither a named gap

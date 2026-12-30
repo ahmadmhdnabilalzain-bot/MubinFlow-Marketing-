@@ -135,7 +135,9 @@ async function build(
   if (aed === null) return marketingRefuse("bad-cost", "not money");
   const parsed = MarketingCostEntry.safeParse({
     id, client: i.client, period: f.period
+      // what was paid is booked though the period cannot be read
       ?? await marketingPeriodAt(p.store, i.client, day.date)
+        .catch(() => null)
       ?? marketingDayPeriodKey(day.date),
     ...(f.piece === undefined ? {} : { piece: f.piece }),
     ...(i.task === undefined ? {} : { task: i.task }),

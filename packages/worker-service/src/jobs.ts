@@ -2,14 +2,24 @@
 // a lease of its own (one holder at a time across processes), its state
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
+import { untilFree } from "../../../tools/lib/file-lock.mjs";
+import { delayMatter, wordsOf, delayed, delayHeld, delayPassed }
+  from "./delay-lines";
+import { closeAnswered } from "./order-close";
+import { dueAfter } from "./order-held";
 import { randomUUID } from "node:crypto";
 import {
-  changeMark, recordStops, restMinutes, talkAnswered, tellStillTrying,
+  changeMark, recordStops, restMinutes, talkAnswered, WEEK_AT,
   unchanged,
 } from "./stops";
-import { triage, wordsOf } from "./triage";
-import { clearMatter, readBackMatter } from "./team-matter";
+import { triage, triageKey, triageMatter }
+  from "./triage";
+import { clearMatter, readBackMatter, freed, spendMark }
+  from "./team-matter";
 import { logError } from "./error-log";
+import { isSilence } from "../../../tools/lib/seat-silence.mjs";
+import { isReading, notRead, SLOW_MINUTES, watchReading }
+  from "./readings";
 import { portMatters } from "./port-matters";
 import { approvedPieces } from "./approved-job";
 import { recordPacing, weeklyPacing } from "./pacing-steps";
@@ -28,7 +38,8 @@ import {
 import type { ServiceRecords } from "./records";
 import { rulesOf } from "./silence";
 import type { ServiceSettings } from "./settings";
-import type { JobPorts, JobResult, ServiceHost } from "./types";
+import type { HeldRow, JobPorts, JobResult, ServiceHost }
+  from "./types";
 
 /** One job's state for one client, as the console reads it. */
 export type JobState = {
@@ -37,6 +48,10 @@ export type JobState = {
   lastError?: string; lastOk?: string; reported?: boolean;
   /** What stood when a stopped job last failed (stops.ts). */
   mark?: string;
+  /** Times running a seat of this slot gave no answer. */
+  silent?: number; silentSince?: string;
+  /** Since when the reading of this slot has failed (readings.ts). */
+  failingSince?: string;
   state: "done" | "retrying" | "not-connected" | "gave-up" | "held";
 };
 
@@ -83,9 +98,19 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
     }
     return { ok: false, code: "failed", message: `no reader for ${row.id}` };
   } catch (x) {
-    return { ok: false, code: "failed", message: String(
-      (x as Error)?.message ?? x) };
+    // a lock's refusal is no failure: it is waited out, not put in words
+    if ((x as { lockWait?: boolean }).lockWait) throw x;
+    return failed(x);
   }
+}
+
+function failed(x: unknown): JobResult {
+  const message = String((x as Error)?.message ?? x);
+  // a held door is held wherever it is thrown; it carries its row
+  const held = (x as { held?: unknown } | undefined)?.held;
+  if (!held) return { ok: false, code: codeOf(x), message };
+  return { ok: false, code: "held", message,
+    held: typeof held === "object" ? [held as HeldRow] : [] };
 }
 
 async function pacingWatch(e: JobEnv, client: string, at: string,
@@ -123,6 +148,13 @@ async function eachPlatform(e: JobEnv, client: string, at: string,
     message: bad.join("; ") };
 }
 
+/** What a thrown error says of the run (tools/lib/seat-silence.mjs). */
+function codeOf(x: unknown) {
+  if (isSilence(x)) return "no-answer" as const;
+  return (x as { account?: boolean } | undefined)?.account
+    ? "account" as const : "failed" as const;
+}
+
 /** The state after a result: done, waiting to retry, or given up. An
  * order's step (`again`) is never closed by giving up: it rests and is
  * tried again, or the order would wait for a person for good. */
@@ -134,6 +166,18 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
   if (r.code === "held") {
     return { ...base, failures: 0, lastError: r.message, state: "held" };
   }
+  // silence is neither a failure nor a reason to give up
+  if (r.code === "no-answer") {
+    const same = was?.slot === base.slot ? was : undefined;
+    const n = same?.silent ?? 0;
+    const since = same?.silentSince ?? at;
+    // counted from the first silence; a late run does not make one up
+    const due = after(since, dueAfter(n));
+    return { ...base, failures: was?.failures ?? 0, silent: n + 1,
+      silentSince: since, lastError: r.message,
+      nextTryAt: due > at ? due : after(at, dueAfter(0)),
+      state: "retrying" };
+  }
   if (r.code === "not-connected") {
     // a tool of ours that is missing may be back at any moment
     const wait = r.message.startsWith("missing-tool") ? 0.5
@@ -142,9 +186,20 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
       `not connected: ${r.message}`, nextTryAt: after(at, wait),
     state: "not-connected" };
   }
+  // key or credit refused: no try is counted, the team is told at once
+  if (r.code === "account") {
+    return { ...base, failures: was?.failures ?? 0, lastError: r.message,
+      nextTryAt: after(at, restMinutes(Infinity)), state: "gave-up" };
+  }
   const failures = (was?.slot === base.slot ? was.failures : 0) + 1;
   const wait = e.settings.retryMinutes[Math.min(failures - 1,
     e.settings.retryMinutes.length - 1)]!;
+  if (isReading(base.job)) {
+    const since = was?.slot === base.slot ? was.failingSince ?? at : at;
+    return { ...base, failures, failingSince: since, lastError: r.message,
+      nextTryAt: after(at, failures < 3 ? wait : SLOW_MINUTES),
+      state: "retrying" };
+  }
   if (failures >= 3) return { ...base, failures, lastError: r.message,
     state: "gave-up", ...(again ? { nextTryAt:
       after(at, restMinutes(failures - 3)) } : { doneSlot: base.slot }) };
@@ -155,14 +210,17 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
 const after = (at: string, minutes: number) =>
   new Date(Date.parse(at) + minutes * 60_000).toISOString();
 
-/** The third failure is triaged; the fourth tells the client that we
- * are still trying. Later ones add nothing the client has not heard. */
+/** The third failure is triaged; each later one says how the step
+ * stands, and the one place for delay lines decides what is heard. */
 async function report(e: JobEnv, client: string, s: JobState,
   at: string) {
   if (s.failures === 3) await triage(e, client, s, at);
-  else if (s.failures === 4) {
-    await tellStillTrying(e, client, `delay/${s.job}/${s.slot}/still`, at,
-      wordsOf(s.job).en);
+  else if (s.failures > 3) {
+    const week = s.failures >= WEEK_AT;
+    await delayed(e, client, {
+      matter: delayMatter(s.job, s.slot), at, again: true,
+      what: wordsOf(s.job),
+      ...(week || !s.nextTryAt ? { team: true } : {}) });
   }
 }
 
@@ -205,9 +263,15 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
   const was = await e.records.get<JobState>("job-state", key(client, name));
   if (was?.doneSlot === slot) return null;
   // a new slot (a newer build) does not sit out the old one's rest
-  const rests = was?.state !== "gave-up" || was.slot === slot;
-  const answered = was?.nextTryAt !== undefined
-    && await talkAnswered(e, client, was.lastRunAt ?? "");
+  const rests = was === undefined || was.slot === slot
+    || (was.state !== "gave-up" && !isReading(name));
+  // an answered talk, or the matter marked done, ends the rest
+  const woken = was?.nextTryAt !== undefined
+    && await talkAnswered(e, client, was.lastRunAt ?? "",
+      row.every === "order" ? name.split(":")[1] : undefined);
+  const answered = woken || (was?.nextTryAt !== undefined
+    && was.state === "gave-up" && await freed(e,
+    triageKey(client, name, slot)));
   if (!answered && rests && was?.nextTryAt !== undefined
     && was.nextTryAt > at) {
     return null;
@@ -228,16 +292,44 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     const again = await e.records.get<JobState>("job-state",
       key(client, name));
     if (again?.doneSlot === slot) return null;
-    const r = work ? await work().catch((x): JobResult => ({ ok: false,
-      code: "failed", message: String((x as Error)?.message ?? x) }))
-      : await attempt(e, row, client, slot, at, zone);
+    if (again && again.slot !== slot) await notRead(e, again, at);
+    if (again?.state === "gave-up") {
+      await spendMark(e, triageKey(client, name, slot), at);
+    }
+    // a killed server's lock is waited out here, the lease kept: no try
+    const r = await untilFree(() => work ? work()
+      : attempt(e, row, client, slot, at, zone)).catch(failed);
     const next = settle(e, again, { job: name, client, slot,
       failures: again?.failures ?? 0, lastRunAt: at, state: "retrying" },
     r, at, row.every === "order");
+    // the try an answer bought failed where it stood: the one row says so
+    if (woken && next.state === "gave-up") {
+      next.lastError = `the last answer did not help: ${next.lastError}`;
+    }
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
     await readBackMatter(e, next, again, at);
-    if (next.state === "gave-up") await report(e, client, next, at);
+    await watchReading(e, next, again, at);
+    if (next.state === "held" && row.every === "order") {
+      await delayHeld(e, client, delayMatter(name, slot), at);
+    }
+    if (next.state === "done") {
+      await delayPassed(e, client, delayMatter(name, slot), at);
+    }
+    // an order's step ran: the answered rows of its runs are over
+    const order = name.split(":")[1];
+    if (next.state === "done" && row.every === "order" && order) {
+      await closeAnswered(e, client, order, at, slot.split(":")[1]);
+    }
+    if (next.state === "gave-up") {
+      if (r.ok === false && r.code === "account") {
+        await triage(e, client, next, at);
+      } else await report(e, client, next, at);
+    }
+    // failed again after it was marked done: a new matter
+    if (next.state === "gave-up" && next.failures > 3) {
+      await triageMatter(e, client, next, at);
+    }
     // it works again: the matter filed when it gave up is cleared
     // a later day's run says nothing of the day that failed
     if (next.state === "done" && again && again.failures >= 3
@@ -263,10 +355,21 @@ async function postJobs(e: JobEnv, row: JobRow, client: string, at: string,
   const out: JobRan[] = [];
   const posts = await e.ports.posts(client, at);
   for (const p of posts) {
-    for (const h of row.marks ?? [row.afterHours!]) {
-      if (postReadyAt(p.publishedAt, h) > at) continue;
+    const ready = (row.marks ?? [row.afterHours!])
+      .filter((h) => postReadyAt(p.publishedAt, h) <= at);
+    for (const [i, h] of ready.entries()) {
+      const name = `read-post:${p.post}:${h}`;
+      // a later mark replaces one that could not be read
+      if (i < ready.length - 1) {
+        const was = await e.records.get<JobState>("job-state",
+          key(client, name));
+        if (was && was.doneSlot !== was.slot && was.failingSince) {
+          await notRead(e, was, at);
+          continue;
+        }
+      }
       const ran = await runSlot(e, row, client, `${p.post}:${h}`,
-        `read-post:${p.post}:${h}`, at, zone, () =>
+        name, at, zone, () =>
           e.ports.readPost(client, p.post, markOf(h)));
       if (ran) out.push(ran);
     }

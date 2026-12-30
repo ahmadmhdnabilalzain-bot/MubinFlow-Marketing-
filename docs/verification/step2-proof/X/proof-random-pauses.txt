@@ -1,0 +1,80 @@
+TAP version 13
+# PAUSE film-direct: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# Subtest: film-direct: 20 random pauses
+ok 1 - film-direct: 20 random pauses
+  ---
+  duration_ms: 316900.40959
+  type: 'test'
+  ...
+# PAUSE film-loop: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# Subtest: film-loop: 20 random pauses
+ok 2 - film-loop: 20 random pauses
+  ---
+  duration_ms: 259062.12692
+  type: 'test'
+  ...
+# PAUSE model3d: 20 trials, 2 paid each, one run not ok in 0, bad 0
+# Subtest: model3d: 20 random pauses
+ok 3 - model3d: 20 random pauses
+  ---
+  duration_ms: 200090.679486
+  type: 'test'
+  ...
+# PAUSE restyle: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# Subtest: restyle: 20 random pauses
+ok 4 - restyle: 20 random pauses
+  ---
+  duration_ms: 315152.669342
+  type: 'test'
+  ...
+# PAUSE logo: 20 trials, 2 paid each, one run not ok in 0, bad 0
+# Subtest: logo: 20 random pauses
+ok 5 - logo: 20 random pauses
+  ---
+  duration_ms: 287556.494661
+  type: 'test'
+  ...
+# PAUSE speech: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# Subtest: speech: 20 random pauses
+ok 6 - speech: 20 random pauses
+  ---
+  duration_ms: 385603.437859
+  type: 'test'
+  ...
+# PAUSE music: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# Subtest: music: 20 random pauses
+ok 7 - music: 20 random pauses
+  ---
+  duration_ms: 336171.904151
+  type: 'test'
+  ...
+# PAUSE words: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# Subtest: words: 20 random pauses
+ok 8 - words: 20 random pauses
+  ---
+  duration_ms: 304994.071643
+  type: 'test'
+  ...
+# PAUSE picture: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# Subtest: picture: 20 random pauses
+ok 9 - picture: 20 random pauses
+  ---
+  duration_ms: 276350.327088
+  type: 'test'
+  ...
+# PAUSE site-picture: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# Subtest: site-picture: 20 random pauses
+ok 10 - site-picture: 20 random pauses
+  ---
+  duration_ms: 420212.590622
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3106754.287123

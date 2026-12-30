@@ -2,6 +2,8 @@
 // the people road (people/held.json). The host reads it and tells the
 // Account Manager; the run itself ends with the record's sentence.
 
+import { noteHeld } from './paid-held.mjs';
+
 const sentence = (why) => {
   const s = String(why).replace(/\s+/g, ' ').trim().replace(/\.+$/, '');
   return `${s[0].toUpperCase()}${s.slice(1)}.`;
@@ -9,13 +11,32 @@ const sentence = (why) => {
 
 /** `order` is the job number, `matter` what is held, `seat` who was asked.
  * The row holds the order it names (held-rows.mjs), so it must name one. */
-export const heldRow = ({ order, matter, seat, why, at }) => {
+export const heldRow = ({ order, matter, seat, why, at, piece, places,
+  handUp, clock, open, unread, settled, reason, talk, ...more }) => {
   if (!order) {
     throw new Error(`the held row for ${matter} names no order, so it `
       + `would hold nothing: ${why}`);
   }
+  // a reason that is a talk's names its talk, or nothing would end it
+  if (more.owner && !talk) {
+    throw new Error(`the held row for ${matter} is a talk's and names none`);
+  }
+  // no row is written around a name that is not there; an error it
+  // quotes may still say the word
+  if (matter === undefined || seat === undefined
+    || /^\s*undefined\b|\bundefined is held\b/i.test(why)) {
+    throw new Error(`the held row for ${matter} names what is not there: ${
+      why}`);
+  }
+  noteHeld();
   return { kind: 'held', order, matter, seat, to: 'account-manager',
-    why: sentence(why), at };
+    why: sentence(why), at, ...(handUp && { handUp }),
+    ...(piece && { piece, places }),
+    // the order's clock asks it again (order-held.ts)
+    ...(clock && { clock }),
+    ...(open && { open }), ...(unread && { unread }),
+    ...(settled && { settled }), ...(reason && { reason }),
+    ...(talk && { talk }), ...more };
 };
 
 /** The error that ends a held run: no caller may take it for a result. */

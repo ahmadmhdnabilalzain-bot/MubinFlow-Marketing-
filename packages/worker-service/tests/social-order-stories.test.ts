@@ -1,5 +1,6 @@
 // SOC-21 (LEDGER 4ul): every piece, post or reel, is also shared as a
 // story made from the same piece; the count follows the package.
+import { alarmStore } from "./social-alarm-store";
 import { describe, expect, it } from "vitest";
 import { JOBS } from "../src/jobs-table";
 import { socialOrderJobs } from "../src/social-order";
@@ -17,6 +18,9 @@ const make = (id: string, kind: SocialPiece["kind"]): SocialPiece => ({
   caption: { en: `Fresh ${id}`, ar: `طازج ${id}` }, files: [`${id}.mp4`],
   // a reel is a motion film as the studio records one
   ...(kind === "reel" ? { film: { file: `${id}.mp4`, uses: {} } } : {}),
+  // a carousel records the frames drawn and has a file for each
+  ...(kind === "carousel" ? { design: { slides: 2 },
+    files: [`${id}.png`, `${id}-2.png`] } : {}),
   standIn: false });
 
 type Row = { id: string; kind: string; status: string;
@@ -51,11 +55,11 @@ function rig(count: number, kinds: SocialPiece["kind"][]) {
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { socialOrders: ports } as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }),
+      store: alarmStore({
         list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
-        releaseRunLease: async () => ({ ok: true }) } } } } as never;
+        releaseRunLease: async () => ({ ok: true }) }) } } } as never;
   const row = JOBS.find((j) => j.id === "social-order")!;
   return { asked, delivered, acts,
     tick: () => socialOrderJobs(e, row, "c1",
@@ -109,7 +113,9 @@ describe("SOC-21: a story beside every piece", () => {
       const r = rig(1, ["post"]);
       await r.tick();
       expect(r.delivered).toHaveLength(0);
-      r.hours(49);
+      r.hours(25);
+      await r.tick(); // the reminder
+      r.hours(24);
       await r.tick();
       expect(r.delivered[0]!.map((p) => p.id)).toEqual(["p1", "p1-story"]);
     });

@@ -14,7 +14,7 @@ export const POSTING_ONLY: readonly ZernioArea[] = ["posting"];
 export const SCOPE_REFUSING =
   ["bluesky", "telegram", "discord", "snapchat", "whatsapp",
     "tiktokads", "googleads"] as const;
-export type Req = { method: "GET" | "POST" | "PUT"; url: string;
+export type Req = { method: "GET" | "POST" | "PUT" | "PATCH"; url: string;
   headers: Record<string, string>; body?: string; bytes?: Uint8Array;
   /** A file sent from disk in pieces, with its size. */
   file?: { path: string; size: number } };

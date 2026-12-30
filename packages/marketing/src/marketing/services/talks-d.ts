@@ -5,10 +5,15 @@
 // ruled on again, three rulings at most; a silent seat gets three askings
 // in all. Then the talk holds, no seat is called and the account manager
 // is told once. No talk closes without each side's own confirmation.
+import { marketingSpoken } from "@payroll/contract";
+import { marketingTalkWoken } from "./talks-wake";
 import {
   marketingSaid,
+  marketingTakeBackRead, marketingTalkTakeBack, marketingTalkTakeBackOwed,
+  marketingTalkTakeBackQuestion,
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
   marketingTalkConfirm, marketingTalkDue, marketingTalkEvent,
+  marketingTalkSides,
   marketingTalkNoDue, marketingTalkNoes, marketingTalkOpen,
   marketingTalkRefused, marketingTalkRule, marketingTalkRuled,
   marketingTalkSilent, marketingTalkUnclear, marketingTalkUnheard,
@@ -17,7 +22,9 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStore } from "../ports";
 import { marketingKeyedId } from "./common";
-import { marketingTalkHeldAlarm } from "./talks-held";
+import {
+  marketingHeldAlarm, marketingHeldOver, marketingTalkHeldAlarm,
+} from "./talks-held";
 
 /** What the seats say, in their own words; null when a seat gave nothing
  * to act on. `fact` is what was done: filed as an event, never as a
@@ -29,6 +36,8 @@ export type MarketingTeamSeats = {
     Promise<{ words: string; fact?: string; stands?: boolean } | null>;
   confirm(t: MarketingTalk, seat: string):
     Promise<{ settled: boolean; words: string } | null>;
+  /** The manager's raw reply to the take-back question. */
+  takeBack?: (t: MarketingTalk, question: string) => Promise<unknown>;
 };
 
 /** The seat answered but what it decided could not be done: no fault of
@@ -68,7 +77,7 @@ async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
   Promise<MarketingTalkMove | "vague" | null> {
   const said = await seats.decide(t, who);
-  if (said === null) return null;
+  if (said === null || !marketingSpoken(said.words)) return null;
   const rules = !(t.state === "open" && t.ruler === undefined);
   if (rules && typeof said.stands !== "boolean") return "vague";
   const m = rules
@@ -83,15 +92,20 @@ async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
  * could not be asked, "undone" when its decision failed to be done. */
 async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
-  Promise<MarketingTalkMove | "undone" | "vague" | null> {
+  Promise<MarketingTalkMove | "undone" | "vague" | "held" | "key" | null> {
   try {
+    if (marketingTalkTakeBackOwed(t) && who === t.ruler) {
+      const back = marketingTakeBackRead(await seats.takeBack?.(t,
+        marketingTalkTakeBackQuestion(t)));
+      return back && marketingTalkTakeBack(t, who, back, now);
+    }
     if ((t.state === "open" && t.ruler === undefined)
       || (who === t.ruler
         && (!marketingTalkRuled(t) || marketingTalkNoDue(t)))) {
       return await decided(t, who, seats, now);
     }
     const c = await seats.confirm(t, who);
-    if (c === null) return null;
+    if (c === null || !marketingSpoken(c.words)) return null;
     if (c.settled) {
       return marketingTalkConfirm(t, who, marketingSaid(c.words, who), now);
     }
@@ -100,6 +114,9 @@ async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
       : marketingTalkRefused)(t, who, marketingSaid(c.words, who), now);
   } catch (x) {
     console.error(`talk ${t.id}: ${who} was not moved: ${String(x)}`);
+    // a held call is no try; a refused key is ours, told at once
+    if ((x as { held?: unknown } | null)?.held) return "held";
+    if ((x as { account?: unknown } | null)?.account) return "key";
     return x instanceof MarketingTeamActFailed ? "undone" : null;
   }
 }
@@ -111,8 +128,11 @@ function next(t: MarketingTalk, asked: Set<string>) {
   const noes: string[] = marketingTalkNoes(t);
   const spent = (w: typeof t.asker) => marketingTalkSilent(t, w)
     || (w === t.ruler && marketingTalkUnclear(t, w));
-  const sides = marketingTalkWaits(t)
-    .filter((w) => !noes.includes(w) && !spent(w));
+  // on a ruling in force each side has its say before the manager's
+  // answer to a no is asked
+  const due = marketingTalkRuled(t) && !marketingTalkTakeBackOwed(t)
+    ? marketingTalkSides(t) : marketingTalkWaits(t);
+  const sides = due.filter((w) => !noes.includes(w) && !spent(w));
   if (sides.length) return sides.find((w) => !asked.has(w));
   const by = marketingTalkNoDue(t) ? t.ruler : undefined;
   return by !== undefined && !asked.has(by) && !spent(by) ? by : undefined;
@@ -135,6 +155,19 @@ const held = (t: MarketingTalk) => marketingTalkDue(t)
   || (t.ruler !== undefined && marketingTalkUnclear(t, t.ruler))
   || (marketingTalkNoes(t).length > 0 && !marketingTalkNoDue(t));
 
+const keySubject = (t: MarketingTalk) => `key talk ${t.id}`;
+
+/** The team's one row for a refused key, closed by the answer. */
+async function keyRefused(store: MarketingStore, client: string,
+  t: MarketingTalk, seat: string, now: string) {
+  const subject = keySubject(t);
+  if (!await marketingHeldAlarm(store, client, { talk: t, subject },
+    subject, `our key or credit was refused asking ${seat} on talk `
+    + `${t.id}. It is asked again by itself.`, now)) {
+    throw new Error(`talk ${t.id}: the team was not told of the key`);
+  }
+}
+
 /** The open talks of the team queue for a client, moved as far as the
  * seats will go; each move is stored before the next is asked. */
 export async function marketingTeamTalkRun(store: MarketingStore,
@@ -153,24 +186,44 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       if (w.ok) [t, version] = [to, w.version];
       return w.ok;
     };
+    const woke = await marketingTalkWoken(store, client, t, now);
+    if (woke !== t && !await keep(woke)) continue;
     const asked = new Set<string>();
     for (let seat = next(t, asked); seat; seat = next(t, asked)) {
       const m = await moveOf(t, seat, seats, now);
       if (m === "undone") break;
+      if (m === "held" || m === "key") {
+        asked.add(seat);
+        if (m === "key") await keyRefused(store, client, t, seat, now);
+        continue;
+      }
       if (m === null || m === "vague") {
         asked.add(seat);
         const note = m === null ? marketingTalkUnheard : marketingTalkVague;
         if (!await keep(note(t, seat, now))) break;
         continue;
       }
-      if (!m.ok) throw new Error(`talk ${t.id}: ${m.why}`);
+      if (!m.ok) {
+        // noted before anything else: the seat is not asked again here
+        console.error(`talk ${t.id}: ${seat}'s move was refused: ${m.why}`);
+        asked.add(seat);
+        if (!await keep(marketingTalkUnheard(t, seat, now))) break;
+        continue;
+      }
       if (!await keep(actedOn(m.talk, now))) break;
+      if (!await marketingHeldOver(store, client, keySubject(t),
+        "the seat answered", now)) {
+        console.error(`talk ${t.id}: the key row was not closed`);
+      }
       // a new ruling is a new question for each side
       if (m.talk.turns.at(-1)?.kind === "ruling"
         || m.talk.turns.at(-2)?.kind === "ruling") asked.clear();
+      // a wake is one asking: the rest goes on at the next pass
+      if (woke !== got.record) break;
     }
     if (held(t) && !await marketingTalkHeldAlarm(store, client, t,
-      `talk ${t.id} on a team matter is held: ${t.question}`, now)) {
+      `talk ${t.id} on a team matter is held: ${t.question}`, now,
+      undefined, "talk-open")) {
       throw new Error(`talk ${t.id}: the account manager was not told`);
     }
     out.push(t);

@@ -2,12 +2,13 @@
 // over the concepts, or asks for more, talks to the account manager,
 // who asks what is missing and files one adjustment of one concept
 // after the client's yes. There is no third set. Loaded by file address.
-import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { turnAnswers, turnSaying } from "../../../../tools/lib/turn-stop.mjs";
+import { secondSeat } from "./second-seat";
 import {
   marketingConceptChat, type MarketingConceptAgent,
   type MarketingConceptShown,
 } from "@payroll/marketing/marketing";
+import { withOrder } from "./job-call";
 import { withUsage } from "./usage-context";
 import { loadServer } from "./load";
 import type { HostKit } from "./kit";
@@ -55,26 +56,13 @@ function shownIn(body: Body):
     setsMade: (body.earlierSets?.length ?? 0) + 1 };
 }
 
-/** The order's file gives the call its sector bar (LEDGER 5af): with
- * no orders folder or file the call is refused at the door. */
-async function withOrder<T>(client: string, fn: () => Promise<T>) {
-  const at = (name: string) => path.join(process.cwd(), "..", "..",
-    "tools", "lib", name);
-  const door = await import(/* webpackIgnore: true */
-    /* turbopackIgnore: true */ pathToFileURL(at(
-      "sector-bar-door.mjs")).href) as
-    typeof import("../../../../tools/lib/sector-bar-door.mjs");
-  const dir = process.env["MARKETING_ORDERS_DIR"];
-  return dir ? door.withOrderFile(path.resolve(dir, client, "order.json"),
-    fn) as Promise<T> : fn();
-}
-
 /** The client says something in the concept chat. */
 export async function conceptSay(k: HostKit, seat: Seat, client: string,
   job: string, words: string, body: Body, lockedTo?: string,
   heard = false) {
   const chat = marketingConceptChat({ ports: k.ports,
-    agent: await agentOf(), heard });
+    agent: await agentOf(), heard, answers: turnAnswers, saying: turnSaying,
+    second: await secondSeat() });
   // the call names its job, step and role: the door (4sk) needs them
   return withOrder(client, () => withUsage({ job, step: "concept-chat",
     role: "account-manager", service: "website" },

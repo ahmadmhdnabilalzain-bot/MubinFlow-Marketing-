@@ -4,13 +4,21 @@
 // true to the brief, or a plain question to the client. The same signer
 // then reads the result at the same bar. It happens once for each
 // document of an order; a second stop is told to the owner.
+import { judgingObject } from './judging-object.mjs';
+import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { modelOfAgent } from './seat-model.mjs';
-import { answered, finishTalks, judged, openOf, raise, readOpen }
-  from './approval-talks.mjs';
+import { SILENT_EXIT } from './claude-run.mjs';
+import { killDescendants } from './kill-tree.mjs';
+import { noAnswer, quietLimit } from './seat-silence.mjs';
+import { actOn, answered, finishPiece, finishTalks, heldTalks, judged, openOf,
+  raise, readOpen, waiting } from './approval-talks.mjs';
+import { meetHandedBack } from './approval-back.mjs';
+import { handInWhy } from './hand-in.mjs';
+import { rowOn } from './held-file.mjs';
 
 export const ROADS = ['another-road', 'smaller-scope', 'ask-client'];
 
@@ -42,9 +50,8 @@ export const caseOf = ({ artifact, brief, body, reasons }) => [
 
 /** The seat's choice from its answer; throws when it is not usable. */
 export function choiceOf(text) {
-  const found = /\{[\s\S]*\}/.exec(text);
-  if (!found) throw new Error('the second read gave no JSON object');
-  const c = JSON.parse(found[0]);
+  const c = judgingObject(text);
+  if (!c) throw new Error('the second read gave no JSON object');
   if (!ROADS.includes(c.road)) {
     throw new Error(`the second read chose no road: ${c.road}`);
   }
@@ -58,6 +65,28 @@ export function choiceOf(text) {
     ...(c.road === 'ask-client' ? { ar: c.ar.trim() } : {}) };
 }
 
+export { SILENT_EXIT };
+
+/** The seat command as its own process: it prints nothing until it has
+ * its answer, so the seat's quiet limit bounds the whole run, and past it
+ * all it started is killed too. */
+function seatRun(args, cwd) {
+  return new Promise((done, fail) => {
+    const p = spawn('node', args, { cwd, stdio: ['ignore', 'ignore', 'pipe'],
+      detached: true });
+    const limit = quietLimit(p, (e) => { killDescendants(p.pid); fail(e); });
+    let err = '';
+    p.stderr.on('data', (d) => { err += d; limit.heard(); });
+    p.on('error', (e) => { limit.off(); fail(e); });
+    p.on('close', (c) => {
+      limit.off();
+      if (c === 0) return done();
+      const why = err.slice(-300) || `the seat command ended with ${c}`;
+      fail(c === SILENT_EXIT ? noAnswer(why) : new Error(why));
+    });
+  });
+}
+
 /** One metered call of the seat through tools/claude-seat.mjs. */
 export async function askSenior({ root, seat, job, artifact, task }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'second-read-'));
@@ -65,18 +94,11 @@ export async function askSenior({ root, seat, job, artifact, task }) {
     const at = (f) => path.join(dir, f);
     fs.writeFileSync(at('system.md'), secondReadSystem(seat));
     fs.writeFileSync(at('task.md'), task);
-    await new Promise((done, fail) => {
-      const p = spawn('node', [path.join(root, 'tools/claude-seat.mjs'),
-        '--model', modelOfAgent(seat), '--system', at('system.md'), '--task',
-        at('task.md'), '--out', at('out.md'), '--job', job, '--step',
-        `second-read-${artifact}`, '--role', seat], { cwd: root,
-        stdio: ['ignore', 'ignore', 'pipe'], timeout: 300_000 });
-      let err = '';
-      p.stderr.on('data', (d) => (err += d));
-      p.on('error', fail);
-      p.on('close', (c) => (c === 0 ? done()
-        : fail(new Error(err.slice(-300) || 'the call ran out of time'))));
-    });
+    await seatRun([path.join(root, 'tools/claude-seat.mjs'),
+      '--model', modelOfAgent(seat), '--system', at('system.md'), '--task',
+      at('task.md'), '--out', at('out.md'), '--job', job, '--step',
+      `second-read-${artifact}`, '--role', seat, '--read', 'second-read'],
+    root);
     return choiceOf(fs.readFileSync(at('out.md'), 'utf8'));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
@@ -136,35 +158,79 @@ export const answerDue = (order, artifact) => (order.approvals ?? [])
 
 /** The talks of an order's second reads, as approval-talks runs them.
  * `ask` is a real seat call; only a ruling or a closing needs it. */
-const runOf = (order, artifact, ask) => {
-  const run = { talks: (order.talks ??= []), artifact, ask, records: [],
-    open: (id) => run.talks.find((t) => t.id === id) };
+const runOf = (order, artifact, ask, save) => {
+  // a row is filed on the order in memory: `save` writes the order
+  const run = { talks: (order.talks ??= []), artifact, ask, save,
+    records: [],
+    open: (id) => run.talks.find((t) => t.id === id),
+    // this road calls no maker: the ruled piece waits on one row
+    nobody: (t) => rowOn(order, { order: order.jobNumber ?? order.orderId,
+      matter: t.id, seat: t.to, clock: true, why: handInWhy(t, t.to) }) };
+  atHome(run.talks, { on: order });
   return run;
 };
 
+/** The seat whose second read a released finding was met for: it reads the
+ * new piece. */
+export const secondReader = (order, artifact) => (order.talks ?? [])
+  .find((t) => t.id.startsWith(`second-read:${artifact}:`) && t.back
+    && t.acted)?.asker;
+
+/** The second read's talks as a `make` takes them up, before anything is
+ * bought: a finding a release handed back goes to the maker (`by`: `work()`
+ * is what stands, `make(words)` the maker's run), a silent seat is asked
+ * again where its time has come, and what still holds is said. */
+export async function takeUpRead(order, artifact, by, ask, save) {
+  if (!heldTalks(order.talks, artifact).length) return undefined;
+  const run = { ...runOf(order, artifact, ask, save), work: by.work,
+    rework: (_a, [words]) => by.make(words), rows: { on: order },
+    order: order.jobNumber ?? order.orderId,
+    now: () => new Date().toISOString() };
+  await meetHandedBack(run);
+  try {
+    await finishPiece(run);
+    return undefined;
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+    return `make-held: ${e.message}`;
+  } finally {
+    save();
+  }
+}
+
 /** Opens the talk: the seat waits to see its road taken. */
-export const openRead = (order, artifact, seat, maker, line) =>
-  raise(runOf(order, artifact), 'second-read', seat, maker, line,
-    { handedOver: true });
+export const openRead = (order, artifact, seat, maker, line, save) =>
+  raise(runOf(order, artifact, undefined, save), 'second-read', seat, maker,
+    line, { handedOver: true });
 
 /** The seat's next reading of what the maker made of it: `v` where the
  * seat already gave it in its own words, else the seat is asked. True
  * when the talk was heard; with neither, it waits for its closing. */
-export async function readHeard(order, artifact, seat, v, ask) {
-  const run = runOf(order, artifact, ask);
+export async function readHeard(order, artifact, seat, v, ask, save) {
+  const run = runOf(order, artifact, ask, save);
+  const filed = await sayRuled(run);
   const t = openOf(run, 'second-read', seat);
-  if (!t || (!v && !ask)) return false;
+  if (!t || (!v && !ask)) return filed;
   // the hand-over is the maker's move; it said nothing, so it is an event
   await answered(run, t,
     { event: `A new version of ${artifact} was handed in.` });
   const open = openOf(run, 'second-read', seat);
   await (v ? judged(run, open, v) : readOpen(run, open));
+  await sayRuled(run);
   return true;
 }
 
+/** Each ruled and unmet talk of these reads is acted on or said; true
+ * where there was one, so the caller writes the order. */
+async function sayRuled(run) {
+  const owed = waiting(run).filter((t) => t.stands === false);
+  for (const t of owed) await actOn(run, t);
+  return owed.length > 0;
+}
+
 /** Nothing more will be made: each open talk goes to its end. */
-export const closeReads = (order, artifact, ask) =>
-  finishTalks(runOf(order, artifact, ask));
+export const closeReads = (order, artifact, ask, save) =>
+  finishTalks(runOf(order, artifact, ask, save));
 
 /** After the last return in the make loop: the step the maker takes
  * next, or `why`, when the order stops here. `c`: { artifact, life, doc,
@@ -188,14 +254,15 @@ export async function secondRead(c) {
     brief: base.shared, body: doc.record.body, reasons, root: deps.root,
     job: base.job, ask: deps.secondRead });
   const talkAsk = (i) => deps.talkAsk(i, JSON.stringify(doc.record.body));
+  const save = () => deps.write(deps.file, base.order);
   if (got.second) {
-    await closeReads(base.order, artifact, talkAsk);
+    await closeReads(base.order, artifact, talkAsk, save);
     deps.write(deps.file, base.order);
     return { why: `make-second-stop: ${seat} returned ${artifact} again `
       + 'after its second read; nothing is sent' };
   }
   await openRead(base.order, artifact, seat, life.prod,
-    roadLine(seat, got.choice));
+    roadLine(seat, got.choice), save);
   deps.write(deps.file, base.order);
   return got.choice.road === 'ask-client'
     ? { why: asksClient(got.choice) }

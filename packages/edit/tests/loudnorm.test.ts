@@ -14,7 +14,7 @@ const film = (name: string, vol: string, audio = true) => {
   const f = path.join(dir, name);
   execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i",
     "testsrc=size=320x240:rate=30:duration=4", ...(audio ? ["-f", "lavfi",
-      "-i", "anoisesrc=d=4:c=pink:a=0.3", "-af", `volume=${vol}`, "-c:a",
+      "-i", "anoisesrc=d=4:c=pink:a=0.3:s=5", "-af", `volume=${vol}`, "-c:a",
       "aac", "-shortest"] : []), "-c:v", "libx264", "-pix_fmt", "yuv420p",
   f]);
   return f;

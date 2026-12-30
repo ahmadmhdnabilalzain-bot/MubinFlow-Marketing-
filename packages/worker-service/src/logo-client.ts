@@ -6,6 +6,7 @@
 // the link to the zip. The windows are the engine's own constants and
 // verdict (marketingSilenceVerdict), not a second reading. A line is
 // said once (the key keeps it from being said twice).
+import { noteNudge, reminded } from "./silence-nudge";
 import {
   marketingSilenceVerdict, MARKETING_FIRST_WINDOW_HOURS,
   MARKETING_REMINDER_HOURS,
@@ -37,6 +38,7 @@ type Review = { shownAt: string; stage: "first" | "final";
 /** The key's mark of a review: a later kit's mail is said again. */
 const tagOf = (stage: "first" | "final", round: number) =>
   round > (stage === "first" ? 1 : 2) ? `${stage}-${round}` : stage;
+const HOUR = 3_600_000;
 const hoursSince = (from: string, now: string) =>
   (Date.parse(now) - Date.parse(from)) / 3_600_000;
 
@@ -84,7 +86,13 @@ async function watchReview(e: JobEnv, ev: LogoEvents, say: Say,
     "design-deliverable", step: "client-approve", shownAt: heard.since,
   now: at, window: heard.window, regulated: file?.regulated ?? true,
   stage });
-  if (v?.approved) {
+  const base = `logo/${order}/${tag}`;
+  const end = Date.parse(heard?.since ?? r.shownAt) + HOUR
+    * (heard?.window ?? MARKETING_FIRST_WINDOW_HOURS);
+  if (v?.approved && !await reminded(e, client,
+    { base, scope: `logo/${order}`, end, now: at })) {
+    r = { ...r, reminded: true };
+  } else if (v?.approved) {
     await ev.add(client, order, { kind: "accepted", at });
     await say(`silence/${tag}`, "stage", "silence", undefined,
       { hours: MARKETING_FIRST_WINDOW_HOURS });
@@ -97,6 +105,12 @@ async function watchReview(e: JobEnv, ev: LogoEvents, say: Say,
     await say(`reminder/${tag}`, "reminder",
       regulated ? "reminder-regulated" : "reminder",
       logoPieceLink(order, "kit"), { hours: MARKETING_FIRST_WINDOW_HOURS });
+    if (!regulated && heard) await noteNudge(e.records, client, base, { at,
+      key: `logo/${order}/reminder/${tag}`,
+      until: new Date(end).toISOString() });
+  } else if (heard && !(file?.regulated ?? true)) {
+    await reminded(e, client,
+      { base, scope: `logo/${order}`, end, now: at });
   }
   await e.records.put("logo-review", key, r);
 }

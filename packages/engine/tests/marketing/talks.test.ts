@@ -25,6 +25,10 @@ describe("a talk ends only when its opener confirms", () => {
     expect(c.state).toBe("confirmed");
     expect(marketingTalkWaits(c)).toEqual([]);
   });
+  it("is not confirmed by marks alone", () => {
+    const t = ok(marketingTalkAnswer(open(), "web-developer", "Warm.", AT));
+    expect(marketingTalkConfirm(t, "copywriter", " ... ", AT).ok).toBe(false);
+  });
   it("cannot be confirmed before an answer", () => {
     expect(marketingTalkConfirm(open(), "copywriter", "ok", AT).ok)
       .toBe(false);

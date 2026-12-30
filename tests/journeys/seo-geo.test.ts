@@ -22,6 +22,8 @@ import {
 } from "../../packages/host-prod/src";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { clientTold } from "../../packages/worker-service/src/client-told";
+import { noteNudge, reminded }
+  from "../../packages/worker-service/src/silence-nudge";
 import { queueClientMessage }
   from "../../packages/worker-service/src/client-messages";
 import { marketingChatKey } from "../../packages/contract/src";
@@ -56,6 +58,7 @@ const portsOf = (said: Said[] = [], zips: string[] = []): SearchPorts => ({
   approve: async (_s, seat): Promise<Approval> => ({ seat,
     verdict: "approved", at: "", notes: [] }),
   store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip",
   storeZip: async (_o, name) => { zips.push(name); },
   tell: async (_o, key, kind, _line, _at, link) => {
     if (!said.some((m) => m.key === key)) said.push({ key, kind,
@@ -174,7 +177,13 @@ describe.each(LANGS)("seo-geo after sign-up (%s)", (lang: Lang) => {
     expect(r.waitingFor).toBeNull();
     expect(o.done).toEqual(expect.arrayContaining(["audit-technical",
       "audit-onpage", "audit-local", "audit-geo", "change-set", "approval",
-      "handover", "monthly-report"]));
+      "handover"]));
+    // the report is of the month after the hand-over: not made in it
+    await tick(o, portsOf(), "2027-01-20", rules);
+    expect(o.done).not.toContain("monthly-report");
+    await tick(o, portsOf(), "2027-01-21", rules);
+    await tick(o, portsOf(), "2027-01-22", rules);
+    expect(o.done.filter((d) => d === "monthly-report")).toHaveLength(1);
     expect(o.set?.approval?.seat).toBe(rules.seat);
     const pack = o.pack ?? {};
     expect(Object.keys(pack)).toEqual(expect.arrayContaining([
@@ -218,7 +227,11 @@ describe("seo-geo client steps (SEO-10 to SEO-13)", () => {
           ...(link ? { link } : {}) });
       },
       heard: (o, key, shownAt, now) => clientTold(host.ports as never,
-        records, o.client, { base: key, keys: [key], shownAt, now }) };
+        records, o.client, { base: key, keys: [key], shownAt, now }),
+      nudge: {
+        reminded: (o, base, end, now) => reminded({ host, records } as never,
+          o.client, { base, scope: `search/${o.id}`, end, now }),
+        sent: (o, base, n) => noteNudge(records, o.client, base, n) } };
     const go = async (h: number, run: () => Promise<unknown>) => {
       w.clock.set(Date.parse(at(h)));
       await run();

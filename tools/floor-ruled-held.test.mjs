@@ -103,7 +103,9 @@ test('still bad: held with one row, reopened by a person, tried again',
     const orderFile = path.join(s.dir, 'order.json');
     fs.writeFileSync(orderFile, JSON.stringify({ sector: 'software' }));
     finish(a, { ...verdict(s.talk), orderFile });
-    assert.equal(fs.existsSync(row), false);
+    // the piece is waited for: it has its row already (a job may have no
+    // clock to file it later)
+    assert.equal(JSON.parse(fs.readFileSync(row, 'utf8')).length, 1);
     const bad = await s.judge(5, { mended: 'I moved it.' });
     finish(a, { ...verdict(bad), orderFile });
     finish(a, { ...verdict(bad), orderFile });
@@ -113,7 +115,8 @@ test('still bad: held with one row, reopened by a person, tried again',
       ['held', 'f1', 'account-manager']);
     assert.match(rows[0].why, /Cut the second panel/);
 
-    const free = (words) => reopenAny({ file: out, words }, s.seats);
+    const free = (words) => reopenAny(
+      { file: out, words, by: 'account-manager' }, s.seats);
     await assert.rejects(free(' '), /needs the words/);
     await free('Show it once more.');
     assert.match(s.asked.at(-1), /Show it once more\./);

@@ -8,13 +8,15 @@ import path from "node:path";
 import {
   query, type SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
+import { heardFrom } from "../../../tools/lib/seat-silence.mjs";
 import { randomUUID } from "node:crypto";
-import { cleanEnv, knowledgeMessage, knowledgeSystem }
+import { asIntake, cleanEnv, knowledgeMessage, knowledgeSystem }
   from "@payroll/marketing-runner";
 import { CACHE_ENV, claudeUnits, sdkSystem }
   from "../../../tools/lib/prompt-cache.mjs";
 import { PIN_ENV, takenFrom }
   from "../../../tools/lib/claude-pair.mjs";
+import { keptAnswer } from "@payroll/marketing-runner/kept-answer";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import type { See, SeeReply, SeeRequest } from "./types";
 import { SONNET }
@@ -54,14 +56,19 @@ function mainModel(use: unknown, fallback: string): string {
 export function sdkSee(model: string = SONNET, exe?: string): See {
   // through the knowledge door (LEDGER 4sk): the call names its job, step
   // and role with `withUsage`; its rules and brief go into the system
-  return (r) => gatedCommand({ provider: "anthropic", model,
-    query: r.prompt, estimateUsd: 0.15 }, async (k) => {
+  // one turn, no tools: kept once the reader can read it
+  return (r) => asIntake({ client: r.client, step: "intake-see",
+    role: "client-onboarding" }, () => keptAnswer({ client: r.client,
+    seat: "see", model,
+    system: r.system, prompt: r.prompt, parts: r.parts },
+  () => gatedCommand({ provider: "anthropic", model, query: r.prompt,
+    estimateUsd: 0.15 }, async (k) => {
     const got = await seeOnce({ ...r,
       system: knowledgeSystem(r.system, k),
       prompt: knowledgeMessage(r.prompt, k) });
-    return { costUsd: got.costMicros / 1_000_000, requestId: randomUUID(),
-      ...got };
-  });
+    return { costUsd: got.costMicros / 1_000_000,
+      requestId: randomUUID(), ...got };
+  }), r.takes));
   async function seeOnce(r: SeeRequest):
   Promise<SeeReply & { units: Record<string, number> }> {
     const home = mkdtempSync(path.join(tmpdir(), "reader-home-"));
@@ -81,7 +88,7 @@ export function sdkSee(model: string = SONNET, exe?: string): See {
         env,
         ...(exe ? { pathToClaudeCodeExecutable: exe } : {}),
         ...heldStart(exe, env) } });
-      for await (const m of q) {
+      for await (const m of heardFrom(q, abort)) {
         const x = m as Record<string, any>;
         if (x["type"] !== "result") continue;
         cost = Math.round(Number(x["total_cost_usd"] ?? 0) * 1_000_000);

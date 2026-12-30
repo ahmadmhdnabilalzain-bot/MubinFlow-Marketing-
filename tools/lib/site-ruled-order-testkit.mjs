@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { jobTalks } from './had-testkit.mjs';
 import { seedOrder } from '../live/web-assemble/seed.mjs';
 import { settle, LATER } from './talks.mjs';
 
@@ -13,12 +14,13 @@ export const RULING = 'State that no single man is ever addressed.';
 /** The talk as the used-source road leaves it once the manager rules. */
 async function ruledTalk(artifact) {
   const AT = `${artifact}@1`;
-  const talks = [];
+  const talks = jobTalks();
   const yes = async () => ({ confirmed: true, words: 'I have the ruling.' });
   await settle(talks, { id: `hand-over/${AT}>copywriter`,
     channel: 'hand-over', opener: 'copywriter', answerer: 'arabic-editor',
     about: 'The rule names no single reader.', answer: 'It does.',
-    handedOver: true, read: async () => ({ settled: false, words: 'No.' }),
+    handedOver: true, material: () => 'The sheet.',
+    read: async () => ({ settled: false, words: 'No.' }),
     again: async () => 'It does.', ruler: undefined, spent: true,
     rule: async () => ({ stands: false, words: RULING }), have: yes,
     act: async () => LATER, client: 'stand-in-marsa' });
@@ -36,7 +38,17 @@ export async function ruledOrder(artifact = 'arabic-brand-sheet') {
   return { file, jobs: path.join(out, 'jobs') };
 }
 
+/** Each run comes at the clock's time: a call that broke is due again.
+ * Deleting `notBefore` skips the wait; the real-time run of a lost call
+ * stands behind it, run outside these tests. */
+function dueAgain(file) {
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  for (const t of order.talks ?? []) delete t.notBefore;
+  fs.writeFileSync(file, JSON.stringify(order));
+}
+
 export function run({ file, jobs }, mode, clock, port = '') {
+  dueAgain(file);
   const kit = path.join(import.meta.dirname, 'site-ruled-testkit.mjs');
   const r = spawnSync(process.execPath, ['--import', 'tsx', kit, file, jobs,
     mode, ...(clock ? [clock] : [])], { encoding: 'utf8',
