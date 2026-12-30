@@ -54,7 +54,7 @@ function seats(verdicts, alike) {
 export function firstLooks(seat) {
   const had = new Set();
   return (a) => {
-    const review = a.system.startsWith('---\nname: managing-director')
+    const review = /^- Title: Managing Director /m.test(a.system)
       && !had.has(a.task);
     had.add(a.task);
     return review ? reading(seat)(a) : seat(a);

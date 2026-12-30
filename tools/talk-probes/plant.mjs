@@ -339,7 +339,9 @@ export function plant(fn) {
       if (given.includes(MARK)) seen.ruledMade += 1;
     }
     const out = (v) => {
-      if (rerun && asksHave(v, given, asked)) seen.asks += 1;
+      // the lift's two lists of faults ask no one to have a ruling
+      const listing = files.some((f) => f.file === 'tools/lib/lift-ask.mjs');
+      if (rerun && !listing && asksHave(v, given, asked)) seen.asks += 1;
       const have = unhad() ? asksHave(v, given, asked)
         : asked && typeof json(textOf(v))?.confirmed === 'boolean';
       if (mode() === 'two' && !seen.refused && seen.ruled > 0

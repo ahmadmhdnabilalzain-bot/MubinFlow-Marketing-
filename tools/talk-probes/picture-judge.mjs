@@ -125,9 +125,11 @@ function sendPhoto({ dir, file }, bytes = 'the shop') {
   const photo = path.join(dir, 'shop.png');
   fs.writeFileSync(photo, bytes);
   const intake = path.join(dir, 'intake.json');
-  fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
-    ref: photo, use: { allowed: true }, look: { own: true, sharp: true,
-      privateData: false, shows: 'the shop' } }] }));
+  // the upload adds to the signed intake: the client's words stay
+  const signed = read(read(file).intake.file);
+  fs.writeFileSync(intake, JSON.stringify({ ...signed, uploads: [{
+    name: 'shop.png', ref: photo, use: { allowed: true }, look: { own: true,
+      sharp: true, privateData: false, shows: 'the shop' } }] }));
   fs.writeFileSync(file, JSON.stringify({ ...read(file),
     intake: { kind: 'chat', file: intake } }));
 }
