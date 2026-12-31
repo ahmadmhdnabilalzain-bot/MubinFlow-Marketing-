@@ -88,7 +88,7 @@ async function walk(s: typeof SERVICES[number]) {
   await shot(p, `${s.id}-1-checkout`);
   await p.fill("input[name=days]", "30");
   await p.check(`input[name=service][value=${s.intake}]`);
-  await p.locator("button[name=tier]").first().click();
+  await p.click("[data-testid=order-service]");
   if (s.intake === "organic-social") await fileSocialForm(p, shot);
   await p.waitForURL(/\/client\/chat/, { timeout: 90_000 });
   await mainText(p);
