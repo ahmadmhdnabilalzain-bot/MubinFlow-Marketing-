@@ -114,21 +114,12 @@ const answered = (now, spec, shown, file, read = ruleOf, asked) => askUntil(
   (x) => read(x) ?? undefined,
   () => file(now));
 
-/** True where `who`'s time has come since its last question: asked again
- * and still asking, it is answered now. */
-const cameBack = (t, who) => {
-  const turns = sinceRelease(t);
-  const i = turns.findLastIndex((x) => x.kind === 'again' && x.by === who);
-  return i >= 0 && turns.slice(i + 1)
-    .some((x) => x.reasked && x.by === who);
-};
-
 /** One side's word on the ruling. A side does not refuse it: where it does
  * not confirm, its words are a question, the manager answers each new one
  * in full and the side is asked again. The answer is the ruling as it now
  * is, "stands" and all. No count of questions ends the talk (LEDGER 5dg):
- * the very same question, already answered, rests on one row, and after
- * the third ruling the next waits for the talk to come back. `file` keeps
+ * the very same question, already answered, rests on one row, and the
+ * engine's clock says when the manager is asked again. `file` keeps
  * each asking. */
 export async function confirmHad(r, t, spec, at, file) {
   // whose confirmation, not whose move: a no may be the manager's to answer
@@ -185,7 +176,6 @@ async function sideHad(r, t, spec, at, file, who) {
   // another side's question is the manager's own matter: this side is due
   const open = unread?.startsWith(`${NO_ANSWER}${who}: `) ? unread
     : undefined;
-  const back = cameBack(now, who);
   if (owed || open) {
     let again;
     if (owed) {
@@ -230,15 +220,13 @@ async function sideHad(r, t, spec, at, file, who) {
   // a new question still waiting is ruled on before its side is asked
   const waiting = r.marketingTalkNoes(now).includes(who)
     && now.turns.findLast((x) => x.kind === 'again' && x.by === who)?.text;
-  // a coming back answers one question of a slow talk
-  let spare = back;
+  // where the manager is not to be asked, the side's own turn goes on
   if (waiting && !answeredBefore(now, who, waiting)
-    && (back || !r.marketingTalkSlow(now))) {
-    spare = false;
+    && !await stillWaits(now, now.ruler)) {
     const move = await put(waiting);
     if ('end' in move) return move.end;
   }
-  for (let n = 0; ; n += 1) {
+  for (;;) {
     const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
       () => file(now));
     if (h === LATER) return later();
@@ -249,8 +237,7 @@ async function sideHad(r, t, spec, at, file, who) {
     const no = r.marketingTalkRefused(now, who, said, at());
     if (!no.ok) return no;
     now = no.talk;
-    if (answeredBefore(now, who, said)
-      || (!(spare && !n) && r.marketingTalkSlow(now))) {
+    if (answeredBefore(now, who, said)) {
       // the question is on the talk: the engine's clock asks again
       return { ok: true, talk: now, held: true };
     }
