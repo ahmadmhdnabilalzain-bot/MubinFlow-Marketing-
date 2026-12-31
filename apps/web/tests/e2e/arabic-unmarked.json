@@ -48,7 +48,7 @@
   "NO",
   "Nothing to approve yet",
   "Notifications",
-  "Your website documents appear here when they are ready"
+  "Your website text appears here when it is ready"
  ],
  "/client/figures": [
   "Each figure beside the period before, per",
@@ -118,8 +118,7 @@
  "/client/plan": [
   "AED",
   "NO",
-  "Notifications",
-  "Your website, full price"
+  "Notifications"
  ],
  "/client/preview/[job]": [
   "NO",
