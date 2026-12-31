@@ -9,6 +9,7 @@ import { marketingIntakeJob, marketingMemoryHost }
   from "@payroll/marketing/marketing";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
+// @ts-expect-error: a JavaScript test kit, with no types
 import { fakeCommand } from "../../../tools/lib/open-talk-testkit.mjs";
 import { jobDir, readUsage } from "../../../tools/lib/usage.mjs";
 
@@ -72,7 +73,7 @@ describe("a paid read before any order's job", () => {
 
       expect(seen.length).toBeGreaterThan(0);
       const job = marketingIntakeJob(C);
-      const dir = jobDir(path.join(root, "jobs"), job);
+      const dir = jobDir(path.join(root, "jobs"), job)!;
       expect(existsSync(dir)).toBe(true);
       expect((readUsage(dir) ?? []).map((u) => u.job)).toContain(job);
       // every call of the read named what it was for: none was refused
