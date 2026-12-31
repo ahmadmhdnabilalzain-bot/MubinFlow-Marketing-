@@ -143,10 +143,12 @@ describe("level 0", () => {
     expect(stepsOf(have, { level: 0 }).some((s) => s.kind === "start"))
       .toBe(false);
   });
-  it("a plan document shown for approval can still be approved", () => {
+  it("a signed plan document is released by its manager, asking the client "
+    + "nothing", () => {
     const s = stepsOf(have, { level: 0, hold: "no-plan" }).filter((x) =>
       x.artifact === "budget-allocation");
-    expect(s).toMatchObject([{ kind: "client-approve" }]);
+    expect(s).toMatchObject([{ kind: "release",
+      by: "managing-director" }]);
   });
   it("drafting that is under way carries on", () => {
     expect(stepsOf(have, { level: 0 }).some((s) => s.kind === "submit"))

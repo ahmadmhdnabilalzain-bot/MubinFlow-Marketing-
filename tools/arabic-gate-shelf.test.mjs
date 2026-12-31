@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import { ALL_POINTS } from './lib/points-testkit.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'gate-shelf-'));
 const AR = 'سجّل الدخول إلى حسابك.';
@@ -23,9 +24,15 @@ function standInRepo() {
 import fs from 'node:fs';
 const a = (f) => process.argv[process.argv.indexOf(f) + 1];
 const role = a('--role'), task = fs.readFileSync(a('--task'), 'utf8');
+// points only where the call asks for them, as a real seat does
+const points = task.includes('"points"') ? ${JSON.stringify(ALL_POINTS)}
+  : undefined;
+const last = points ? '\\nPOINTS: ' + JSON.stringify(points) : '';
 fs.writeFileSync(a('--out'), /The ruling on the text/.test(task)
-  ? 'CONFIRMED: yes\\nSAID: I have it.' : /did not agree/.test(task)
-  ? '{"stands": false, "words": "It stays held."}' : role === 'copywriter'
+  ? 'CONFIRMED: yes\\nSAID: I have it.' + last
+  : /did not agree/.test(task)
+  ? JSON.stringify({ stands: false, words: 'It stays held.', points })
+  : role === 'copywriter'
     ? 'LINE a: ${AR}\\n'
       + 'SAID: I kept the wording.'
     : 'VERDICT: faults\\nSAID: The wording must change.\\n'
@@ -47,7 +54,7 @@ test.before(async () => {
 test.after(() => server.close());
 
 function filed(jobs, job) {
-  const dir = path.join(jobs, job, 'talks', 'arabic-gate');
+  const dir = path.join(jobs, 'internal', job, 'talks', 'arabic-gate');
   return fs.readdirSync(dir).map((f) =>
     JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
 }
@@ -83,4 +90,16 @@ test('the social gate files its talk', async () => {
     repo: standInRepo() });
   assert.equal((await gate(LINES, { o: 'ord-1', id: 'p1' })).approved, false);
   ruled(filed(jobs, 'INT-3'));
+});
+
+test('a client job\'s held Arabic lies in the client\'s folder', async () => {
+  const { livePageGate } = await import('./lib/site-arabic-gate.mjs');
+  const jobs = tmp();
+  const home = path.join(jobs, 'clients', 'C-0001', 'jobs', 'C-0001-J001-x');
+  fs.mkdirSync(home, { recursive: true });
+  const gate = livePageGate({ root: standInRepo(),
+    jobNumber: 'C-0001-J001', jobsRoot: jobs, brand: 'Demo' });
+  assert.equal((await gate(LINES, 'website-copy-home')).approved, false);
+  assert.ok(fs.readdirSync(path.join(home, 'arabic-held')).length > 0);
+  assert.equal(fs.existsSync(path.join(jobs, 'internal')), false);
 });

@@ -23,13 +23,14 @@ export async function orderWorld(paid: boolean) {
     at: now() });
   await store.create(C, "client-file", { client: C, number: "C-0007",
     strict: true, createdAt: now() });
-  await store.create(C, "signup-order", { id: ORDER, client: C,
+  const filed = await store.create(C, "signup-order", { id: ORDER, client: C,
     period: { start: "2026-12-01", end: "2026-12-30", days: 30 },
-    tier: "website", lines: [{ kind: "service", description: "Site",
+    lines: [{ kind: "service", description: "Site",
       quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
-    grossFils: 100, creditFils: 0,
+    grossFils: 100,
     state: paid ? "paid" : "awaiting-payment",
     ...(paid ? { paidAt: now() } : {}), notices: [], createdAt: now() });
+  if (!filed.ok) throw new Error(filed.message);
   const j = await marketingOpenJob(env, { client: C, kind: "website",
     title: "Site", order: ORDER, by: sys });
   const job = j.ok ? j.job.number : "";

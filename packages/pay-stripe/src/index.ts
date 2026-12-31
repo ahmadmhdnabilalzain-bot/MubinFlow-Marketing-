@@ -100,6 +100,10 @@ export function sessionForm(i: CheckoutInput): string {
   f.set("metadata[period]", i.period);
   // The client pays in AED, so the margin is known in AED (LEDGER 4lt).
   f.set("adaptive_pricing[enabled]", "false");
+  // a declined card is told of the payment, not the page: it must
+  // say whose order it was
+  f.set("payment_intent_data[metadata][client]", i.client);
+  f.set("payment_intent_data[metadata][order]", i.period);
   f.set("payment_intent_data[statement_descriptor_suffix]",
     SELLER.statement);
   invoiceFields(f, i.period);
@@ -119,6 +123,7 @@ export const asObj = (x: unknown): Record<string, unknown> =>
 
 const KINDS: Record<string, PayEvent["kind"]> = {
   "checkout.session.completed": "paid",
+  "payment_intent.payment_failed": "declined",
   "checkout.session.async_payment_succeeded": "paid",
   "checkout.session.async_payment_failed": "failed",
   "checkout.session.expired": "expired",
@@ -143,14 +148,16 @@ export function eventOf(body: string): R<{ event: PayEvent }, PayCode> {
   }
   // `order` is the name now; `period` serves events already made.
   const order = typeof meta.order === "string" ? meta.order : meta.period;
+  // a session's sum is amount_total; a payment's is amount
+  const sum = kind === "declined" ? o.amount : o.amount_total;
   if (typeof meta.client !== "string" || typeof order !== "string"
-    || !Number.isSafeInteger(o.amount_total)
+    || !Number.isSafeInteger(sum)
     || typeof o.currency !== "string") {
     return refuse("bad-event", "The session lacks our fields.");
   }
   return { ok: true, event: { id: e.id, kind, session: o.id,
     client: meta.client, period: order,
-    amount: o.amount_total as number,
+    amount: sum as number,
     currency: o.currency.toUpperCase(),
     ...(typeof o.invoice === "string" && o.invoice
       ? { invoice: { id: o.invoice } } : {}) } };

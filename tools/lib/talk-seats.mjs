@@ -3,6 +3,7 @@
 // several talks, and the seat above two agents that rules after three
 // rounds, on its own model and with its own instructions.
 import { asTalk } from './paid-held.mjs';
+import { Unpointed } from './talk-door.mjs';
 import { changed } from './really-changed.mjs';
 import { ruledText } from './talk-state.mjs';
 import fs from 'node:fs';
@@ -72,7 +73,7 @@ export const rulingOf = (t) => (t?.turns && ruledText(t)) || undefined;
 
 /** The model and instructions of an agent's own seat. */
 export async function agentSeat(agent) {
-  const { buildSystem } = await import('../media-review.mjs');
+  const { buildSystem } = await import('./seat-system.mjs');
   const { models } = JSON.parse(fs.readFileSync(new URL(
     '../../org/runtime.json', import.meta.url), 'utf8'));
   if (!models[agent]) throw new Error(`no model for the seat ${agent}`);
@@ -84,7 +85,8 @@ const MENDED = 'You were asked to mend these points and have made the work '
 
 /** An answer that says nothing is asked once more; then the run stops. */
 export async function askedTwice(ask, read) {
-  try { return read(await asTalk(ask)); } catch {
+  try { return read(await asTalk(ask)); } catch (e) {
+    if (e instanceof Unpointed) throw e;
     return read(await asTalk(ask));
   }
 }

@@ -8,6 +8,8 @@ import { describe, expect, it } from "vitest";
 import { runnerSteps, runnerTick, searchWiring, type RunnerWiring }
   from "../src";
 import { CLIENT, freshDb, hand, host } from "./kit";
+import { listStandIn } from "./list-stand";
+import { fileForm, world as social } from "./social-world";
 
 process.env["MF_JOBS_ROOT"] ??= fs.mkdtempSync(path.join(os.tmpdir(), "j-"));
 const HOUR = 3_600_000;
@@ -24,8 +26,8 @@ async function world(order: Record<string, unknown>) {
   await h.ports.store.create(CLIENT, "signup-account", { client: CLIENT,
     business: "Demo", email: "o@demo.example", createdAt: at });
   const made = await h.ports.store.create(CLIENT, "signup-order", {
-    id: "o1", client: CLIENT, tier: "standard", netFils: 100,
-    grossFils: 100, creditFils: 0, state: "awaiting-payment",
+    id: "o1", client: CLIENT, netFils: 100,
+    grossFils: 100, state: "awaiting-payment",
     notices: [], createdAt: at, lines: [{ kind: "service",
       description: "Work", quantity: 1, unitFils: 100, netFils: 100 }],
     period: { start: "2026-12-08", end: "2027-01-06", days: 30 },
@@ -66,11 +68,26 @@ describe("an unpaid order", () => {
   }, 300_000);
 
   it("that can be paid now is asked to pay", async () => {
-    const x = await world({ tier: "study" });
-    const sent = await threeDays(x, ON);
+    const clock = hand();
+    const w = await social({ deps: { now: clock } });
+    await fileForm(w.h, w.order);
+    await listStandIn(w.h, CLIENT, w.order, "organic-social");
+    expect(await w.s.flow.payState(CLIENT, w.order)).toEqual({ ok: true });
+    const sent = await threeDays({ h: w.h, clock }, ON);
     oneADay(sent);
     expect(sent[0]!.en).toContain("complete your payment");
   }, 300_000);
+
+  it("that waits for a logo they have ordered is not asked for it",
+    async () => {
+      const x = await world({ service: "organic-social" });
+      const o = await x.h.ports.store.get(CLIENT, "signup-order", "o1");
+      if (!o.ok) throw new Error("no order");
+      await x.h.ports.store.create(CLIENT, "signup-order", { ...o.record,
+        id: "o2", service: "logo-identity", state: "paid",
+        paidAt: o.record.createdAt } as never);
+      expect(await threeDays(x, ON)).toEqual([]);
+    }, 300_000);
 
   it("beside another watch of the same order: still one", async () => {
     const x = await world({ service: "search-optimisation" });
@@ -94,7 +111,7 @@ describe("an unpaid order", () => {
   }, 300_000);
 
   it("is not asked to pay while payments are off", async () => {
-    const x = await world({ tier: "study" });
+    const x = await world({});
     expect(await threeDays(x, { env: { MARKETING_PAYMENTS: "0" } }))
       .toEqual([]);
   }, 300_000);

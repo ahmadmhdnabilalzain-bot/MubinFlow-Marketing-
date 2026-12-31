@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import 'tsx';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { pointedText } from './lib/points-testkit.mjs';
 import { holdRuled, reopenFloor } from './lib/floor-hold.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 
@@ -16,10 +17,10 @@ const { MarketingConsult } = await import(
   '../packages/contract/src/marketing-consult.ts');
 
 const silent = async (_, task) => (/"confirmed"|"takes"/.test(task) ? ''
-  : JSON.stringify({ stands: false, words: 'Cut.' }));
+  : pointedText(JSON.stringify({ stands: false, words: 'Cut.' })));
 const yes = async (_, task) => (/"takes"/.test(task)
   ? '{"takes":true,"words":"Cutting."}'
-  : '{"confirmed":true,"words":"I have it."}');
+  : pointedText('{"confirmed":true,"words":"I have it."}'));
 const seatsOf = (ask) => judgeSeats({ job: 'INT-x', ask });
 /** What the verdict's reader sees of a tool's talk. */
 const reads = (t) => MarketingConsult.parse(
@@ -33,9 +34,9 @@ async function world(t) {
     process.env.MF_JOBS_ROOT = had ?? '';
     fs.rmSync(root, { recursive: true, force: true });
   });
-  const dir = path.join(root, 'INT-x', 'floor');
+  const dir = path.join(root, 'internal', 'INT-x', 'floor');
   fs.mkdirSync(dir, { recursive: true });
-  const order = path.join(root, 'INT-x', 'order.json');
+  const order = path.join(root, 'internal', 'INT-x', 'order.json');
   fs.writeFileSync(order, '{"jobNumber":"INT-x"}');
   const judge = (n, seats) => marketingTalkJudged(talkShelf(dir), {
     id: 'floor:logo', client: 'mubinflow-floor', channel: 'floor-judge',

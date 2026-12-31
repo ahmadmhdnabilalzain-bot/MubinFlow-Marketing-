@@ -5,9 +5,7 @@ import {
   MarketingCount,
   MarketingEvidence,
   MarketingMeasure,
-  marketingKnownAsked,
-  marketingKnownAskedAssumed as KAA,
-  marketingOptionalSection,
+  marketingKnown,
   marketingOrNotApplicable,
   marketingProse,
   marketingSection,
@@ -17,10 +15,11 @@ import { marketingArtifact } from "./marketing-envelope";
 import { MarketingPositioning } from "./marketing-positioning";
 
 const Who = z.strictObject({ name: text(1, 80), role: text(1, 120) });
-// What only the client knows may be "not known", with who is asked.
-const KA = marketingKnownAsked;
+// A line the client gave no answer to is left out, saying so: a signed
+// brief asks nobody anything (5dq).
+const KA = marketingKnown;
 const Reckoning = z.strictObject({
-  results: marketingKnownAsked(MarketingCount),
+  results: marketingKnown(MarketingCount),
   arithmetic: text(1, 160),
 });
 const Dated = z.strictObject({ from: IsoDate, to: IsoDate });
@@ -32,12 +31,12 @@ const Snapshot = marketingSection({
   licenceNumber: KA(text(1, 60)),
   zone: KA(z.enum(["mainland", "free-zone"])),
   address: KA(text(1, 200)),
-  phone: marketingKnownAsked(text(1, 40)),
+  phone: marketingKnown(text(1, 40)),
   website: text(1, 200),
   business: marketingProse(1200),
   markets: z.array(text(1, 160)).min(1),
   customerLanguages: z.array(Lang).min(1),
-  customerLanguageShare: marketingKnownAsked(text(1, 120)),
+  customerLanguageShare: marketingKnown(text(1, 120)),
   serviceLines: z.array(text(1, 120)).min(1),
   contractStart: KA(IsoDate),
   businessModel: text(1, 300).optional(),
@@ -63,37 +62,37 @@ const BusinessGoal = marketingSection({
 
 const GoalTargetCeilingLeadDefinition = marketingSection({
   metric: text(1, 160),
-  baselineValue: KAA(z.number()),
+  baselineValue: KA(z.number()),
   baselineSource: text(1, 200),
-  targetValue: KAA(z.number()),
-  targetDate: KAA(IsoDate),
-  costCeiling: KAA(Money),
+  targetValue: KA(z.number()),
+  targetDate: KA(IsoDate),
+  costCeiling: KA(Money),
   resultDefinition: text(1, 160),
   leadDefinition: z.strictObject({
     counts: marketingProse(600),
     doesNotCount: marketingProse(400),
   }),
-  valueFirstVisit: marketingKnownAsked(Money),
-  valueTwelveMonth: marketingKnownAsked(Money),
+  valueFirstVisit: marketingKnown(Money),
+  valueTwelveMonth: marketingKnown(Money),
   closeRates: marketingTable(z.strictObject({
     step: text(1, 120),
-    rate: marketingKnownAsked(MarketingMeasure),
+    rate: marketingKnown(MarketingMeasure),
   }), { min: 1 }),
-  capacityCeiling: marketingKnownAsked(text(1, 200)),
+  capacityCeiling: marketingKnown(text(1, 200)),
 });
 
 const Budget = marketingSection({
-  mediaMonthly: KAA(Money),
-  vatBasis: marketingKnownAsked(z.enum(["included", "excluded"])),
-  agencyFee: KAA(Money),
+  mediaMonthly: KA(Money),
+  vatBasis: marketingKnown(z.enum(["included", "excluded"])),
+  agencyFee: KA(Money),
   platformPayer: KA(z.enum(["client-card", "agency-card", "invoiced"])),
   resultsBoughtAtCeiling: Reckoning,
   extraResultsNeeded: Reckoning,
   coverage: z.strictObject({
-    value: marketingKnownAsked(MarketingMeasure),
+    value: marketingKnown(MarketingMeasure),
     assumption: text(1, 300),
   }),
-  verdict: marketingKnownAsked(
+  verdict: marketingKnown(
     z.enum(["workable", "tight", "unrealistic"])),
 });
 
@@ -111,7 +110,7 @@ const Customers = marketingSection({
 
 const Competitor = z.strictObject({
   name: text(1, 120),
-  siteAddress: marketingOrNotApplicable(marketingKnownAsked(text(1, 160))),
+  siteAddress: marketingOrNotApplicable(marketingKnown(text(1, 160))),
   kind: z.enum(["direct", "indirect", "aspirational"]),
   whyListed: text(1, 200),
   evidence: MarketingEvidence,
@@ -120,15 +119,15 @@ const Competitor = z.strictObject({
 const OfferAndSalesProcess = marketingSection({
   pricePoints: marketingTable(z.strictObject({
     item: text(1, 160),
-    amount: marketingKnownAsked(Money),
+    amount: marketingKnown(Money),
   }), { min: 1 }),
-  marginPercent: marketingKnownAsked(MarketingMeasure),
+  marginPercent: marketingKnown(MarketingMeasure),
   enquiryChannels: z.array(
     z.enum(["phone", "whatsapp", "form", "email", "walk-in"])).min(1),
   whoAnswers: KA(text(1, 200)),
   openingHours: KA(text(1, 200)),
   responseTime: z.strictObject({
-    typical: marketingKnownAsked(MarketingMeasure),
+    typical: marketingKnown(MarketingMeasure),
     range: text(1, 200),
   }),
   enquiryToSale: KA(marketingProse(600)),
@@ -184,7 +183,7 @@ const Account = z.strictObject({
 const ChannelsAndHistory = marketingSection({
   accounts: marketingTable(Account),
   ranBefore: KA(text(1, 300)),
-  claimedResults: marketingKnownAsked(text(1, 300)),
+  claimedResults: marketingKnown(text(1, 300)),
   neverTried: z.array(text(1, 160)),
   conversionEvents: z.union([z.literal("none"), marketingTable(
     z.strictObject({
@@ -199,7 +198,7 @@ const Baseline = marketingSection({
   takenOn: IsoDate,
   numbers: marketingTable(z.strictObject({
     number: text(1, 160),
-    value: marketingKnownAsked(MarketingMeasure),
+    value: marketingKnown(MarketingMeasure),
     sourceAndWindow: text(1, 200),
     trackingClass: z.enum(["trusted", "partial", "broken"]),
   }), { min: 1 }),
@@ -209,26 +208,12 @@ const ConstraintsAndPermits = marketingSection({
   permits: marketingTable(z.strictObject({
     permit: text(1, 160),
     status: KA(z.enum(["held", "outstanding"])),
-    number: marketingKnownAsked(text(1, 60)),
+    number: marketingKnown(text(1, 60)),
   })),
   claimsRestrictions: z.array(text(1, 300)),
   seasonality: text(1, 200),
-  capacityLimits: marketingKnownAsked(text(1, 200)),
-  blackoutDates: marketingKnownAsked(z.array(Dated)),
-});
-
-// The questions for the client: the brief's not-knowns, grouped and
-// worded for the client. Present while any is open; else not applicable.
-// It is the agency's working list, never shown to the client as a form
-// (`LEDGER.md` 4le): the client's choices are on the set-up screen.
-const Question = z.strictObject({
-  field: text(1, 120),
-  group: z.enum(["business", "people", "money", "customers", "access"]),
-  ask: text(1, 300),
-  why: text(1, 300),
-});
-const Questions = marketingOptionalSection({
-  questions: marketingTable(Question, { min: 1 }),
+  capacityLimits: marketingKnown(text(1, 200)),
+  blackoutDates: marketingKnown(z.array(Dated)),
 });
 
 /** The body of the client brief: one key per section of the template. */
@@ -248,13 +233,17 @@ export const MarketingClientBriefBody = z.strictObject({
   /** Who buys and why the client is stronger (LEDGER 4zd, 4ze); the
    * brief is refused at submit while it has a fault. */
   positioning: MarketingPositioning.optional(),
+  /** The order's own signed answers, by field, word for word: put by
+   * the code at submit, never written by an agent. */
+  // bound: id: a line's field and its saved answer, as signed
+  orderAnswers: z.record(z.string().max(40), z.string().max(600))
+    .optional(),
   competitors: marketingTable(Competitor),
   offerAndSalesProcess: OfferAndSalesProcess,
   brandAndAssets: BrandAndAssets,
   channelsAndHistory: ChannelsAndHistory,
   baseline: Baseline,
   constraintsAndPermits: ConstraintsAndPermits,
-  questionsForClient: Questions,
 });
 export type MarketingClientBriefBody =
   z.infer<typeof MarketingClientBriefBody>;
@@ -279,5 +268,4 @@ export const MARKETING_CLIENT_BRIEF_SECTIONS = {
   "10. Channels and history": "channelsAndHistory",
   "11. Baseline": "baseline",
   "12. Constraints and permits": "constraintsAndPermits",
-  "13. Questions for the client": "questionsForClient",
 } as const;

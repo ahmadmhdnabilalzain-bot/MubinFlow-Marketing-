@@ -130,8 +130,6 @@ const HOST = rows("optional", [
     "Playwright's own"],
   ["CHROME_PATH", "Chromium that Lighthouse drives", "no vitals gate"],
   ["LIGHTHOUSE_BIN", "the Lighthouse command", "no vitals gate"],
-  ["RERANK_PYTHON", "Python of the knowledge reranker",
-    "searches keep word order only"],
   ["MARKETING_PAID_JOBS", "folder that records paid renders not yet "
     + "collected; on a disk that survives a restart",
     "a live host refuses paid renders"],
@@ -174,7 +172,6 @@ const WEB = rows("optional", [
   ["MARKETING_PAY_SECRET", "secret of the scripted payment (test)",
     "a test value"],
   ["MARKETING_SIGNUP", "`scripted` sign-up (test)", "the real one"],
-  ["MARKETING_SIGNUP_DEMO_TIERS", "demo tiers (test)", "real tiers"],
   ["MARKETING_AUTH", "`scripted` sign-in, refused in production",
     "the real sign-in"],
   ["MARKETING_DEV_SIGNIN", "development sign-in, refused in production",

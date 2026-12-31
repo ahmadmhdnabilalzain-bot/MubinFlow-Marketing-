@@ -32,17 +32,6 @@ describe("who may be asked, and about what", () => {
     expect(others.length).toBeGreaterThan(20);
     expect(refused).toEqual([]);
   });
-  it("a matter the signed brief already asks the client", async () => {
-    const r = await m2aRig();
-    await storeDoc(r, "client-brief", 2, "signed-off", { signOff: {
-      by: "account-manager", date: "2026-12-06" } }, CLIENT, false,
-    (b: any) => {
-      b.snapshot.zone = { notKnown: "The licence copy", askedOf: "owner" };
-      return b;
-    });
-    const a = await ask(await open(r), PM, "What is the zone?");
-    expect(a.ok, a.message).toBe(true);
-  });
   it("refuses one colleague that is none, and asks nobody", async () => {
     const r = await m2aRig();
     const a = await ask(await open(r), [PM, "nobody"]);
@@ -204,7 +193,7 @@ describe("the one asked may ask before it answers", () => {
 describe("room for a real message", () => {
   const long = (w: string) => `${w} `.repeat(20_000
     / (w.length + 1)).trim();
-  it("holds 20,000 characters a turn and tells how to read", async () => {
+  it("holds 20,000 characters a turn, whole in each task", async () => {
     const r = await m2aRig();
     const h = await open(r);
     const q = long("tone");
@@ -213,14 +202,12 @@ describe("room for a real message", () => {
     expect(a.ok, a.message).toBe(true);
     const id = a.output.consult as string;
     const c = await moveOf(r, id, PM);
-    expect(c.task.todo.length).toBeLessThanOrEqual(2000);
-    expect(c.task.todo).toContain("talk_read");
+    expect(c.task.todo).toContain(q);
     expect(c.task.builtFrom.length).toBe(2);
     await answer(r, id, PM, long("warm"));
     const t = await taskOf(r, h.task.id);
-    expect(t.todo.length).toBeLessThanOrEqual(2000);
+    expect(t.todo).toContain(long("warm"));
     expect(t.todo).toContain("talk_close");
-    expect(t.todo).toContain("talk_read");
     const rec = await talkOf(r, id);
     expect(rec.turns!.map((x) => x.text)).toEqual([q, long("warm")]);
     expect((await call(h.host, "talk_read", {})).ok).toBe(true);

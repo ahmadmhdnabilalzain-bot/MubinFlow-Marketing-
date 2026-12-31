@@ -47,15 +47,8 @@ test('4vc: the gen-loop reviews spread the usage context (it names '
   }
 });
 
-test('4vc: the exam maker, reviewer and judge name one service', () => {
-  const src = read('tools/lib/pool-exam-run.mjs');
-  assert.match(src, /role,\s+service: ctx\.service/);
-  const j = src.slice(src.indexOf('barJudge({'));
-  assert.match(j.slice(0, 400), /: ctx\.service/);
-});
-
-test('4vc: the floor seats of the runner name the service', () => {
-  const src = read('packages/runner/src/floor-seats.ts');
+test('4vc: the metered seats of the runner name the service', () => {
+  const src = read('packages/runner/src/metered-seat.ts');
   assert.match(src, /role: c\.role,\s+service: c\.service/);
 });
 
@@ -107,7 +100,7 @@ test('4vc: floor-social names social-content, the beat names website, '
   const rubric = JSON.parse(read('org/cd-rubric.json'));
   // read from the source: importing the tool needs the TS loader
   const body = /SERVICE_OF_KIND = \{([\s\S]*?)\};/.exec(
-    read('tools/floor-all.mjs'))[1];
+    read('tools/lib/service-of-kind.mjs'))[1];
   const of = Object.fromEntries([...body.matchAll(
     /'?([\w-]+)'?:\s*'([\w-]+)'/g)].map((m) => [m[1], m[2]]));
   for (const k of Object.keys(rubric.kinds)) {

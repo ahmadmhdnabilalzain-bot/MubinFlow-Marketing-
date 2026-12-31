@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { MARKETING_COLLECTIONS } from
   "../../marketing/src/marketing/ports/collections";
+import { runnerSteps, runnerTick } from "../src";
 import { changeWorld } from "./change-kit";
 import { stand } from "./change-stand";
 
@@ -16,7 +17,6 @@ const NOT_ASKS: Record<string, string> = {
   "adjust-chat": "the chat's own turns; its ask is job-adjustment",
   "job-request-routing": "the app's note of where a request went",
   // read and written by the packages' own services, never by the tools
-  "plan-approval": "the plan's own services",
   "client-request": "the orchestrator's queue",
   "client-change": "the orchestrator's sent-back road",
   "post-answer": "the post revision services",
@@ -48,6 +48,12 @@ describe("the client's asks", () => {
       };
     }
     await w.tick();
+    // the kit ticks the jobs alone; what a client writes in support is
+    // read by the runner's step that wakes the held talks
+    const wake = runnerSteps(w.h, {}, "w").filter((x) =>
+      x.id === "talks-wake");
+    expect(wake).toHaveLength(1);
+    await runnerTick(w.h, wake, "w");
     expect(ASKS.filter((k) => !read.has(k))).toEqual([]);
   }, 60_000);
 });

@@ -2,6 +2,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { createCited } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { writeBuild } from "@payroll/marketing-site-deploy";
 import { marketingCloseStep, marketingStartJobStep }
   from "@payroll/marketing/marketing";
@@ -41,8 +43,8 @@ describe("payment releases the build of its own order", () => {
   it("is not released by another order's payment", async () => {
     const other = await w.w.book.order(CLIENT, w.orderId);
     if (!other) throw new Error("no order");
-    await w.w.book.saveOrder({ ...other, id: `${CLIENT}-study`,
-      tier: "study", state: "paid" });
+    await w.w.book.saveOrder({ ...other, id: `${CLIENT}-other`,
+      state: "paid" });
     expect((await view()).gate.ok).toBe(false);
   });
   it("is released when its own order is paid", async () => {
@@ -85,7 +87,7 @@ describe("hosting, changes, approval and the live check", () => {
     expect(none.ok).toBe(false);
     const f = loadFixture("website-build");
     const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-    const put = await w.kit.ports.store.create(CLIENT, "document", {
+    const put = await createCited(w.kit.ports.store, CLIENT, {
       client: CLIENT, jobNumber: w.job, envelope: { ...base,
         client: CLIENT, version: 40, status: "signed-off",
         signOff: { by: "operations-manager", date: "2027-07-01" } },

@@ -50,17 +50,6 @@ export const NO_SEAMS: SocialSeams = {
     + "connected on this host"] }),
   repair: async (_c, _o, p) => p, revise: async (_c, _o, p) => p };
 
-/** The pieces of a paid order: its `content` lines when the tier priced
- * them; else the smallest package, twice a week (4ci), over the days of
- * the order's period, and never fewer than one. */
-export function piecesOf(o: { lines: { kind: string; quantity: number }[];
-  period: { days: number } }): number {
-  const n = o.lines.filter((l) => l.kind === "content")
-    .reduce((t, l) => t + l.quantity, 0);
-  if (n > 0) return n;
-  return Math.max(1, Math.floor(2 * o.period.days / 7));
-}
-
 /** Whether a client's sector is regulated, as the profile says; a
  * profile that cannot be read counts as regulated (a person releases). */
 const regulatedIn = (p: { regulated?: { verdict?: string } } | undefined) =>
@@ -182,7 +171,6 @@ SocialOrderPorts {
     ...(seams.fileSha ? { fileSha: seams.fileSha } : {}),
     ...(seams.comments ? { comments: seams.comments } : {}),
     ...(seams.directions ? { directions: seams.directions } : {}),
-    ...(seams.buyerGaps ? { buyerGaps: seams.buyerGaps } : {}),
     senior: seams.senior,
     ...(seams.release ? { release: seams.release } : {}),
     ...(seams.over ? { over: seams.over } : {}),
@@ -222,7 +210,9 @@ SocialOrderPorts {
       const at = pays.ok ? pays.records.map((x) => x.record.at).sort()[0]
         : undefined;
       const split = sp ?? form?.videoSplit;
-      const mix = form ? mixForForm({ package: form.package,
+      // the package: the form's, else the one on the order's own line
+      const pkg = form?.package ?? order.package;
+      const mix = pkg ? mixForForm({ package: pkg,
         ...(split ? { videoSplit: split } : {}) }) : undefined;
       return { briefConfirmed: hand?.briefConfirmed === true
           || await confirmed(c, { id: o }),
@@ -232,8 +222,7 @@ SocialOrderPorts {
         ...(await ar.get("client-away", c) ? { away: true } : {}),
         regulated: hand?.regulated ?? regulatedIn(prof.ok
           ? prof.record as never : undefined),
-        count: hand?.count ?? (form ? piecesForPackage(form.package)
-          : piecesOf(order)),
+        ...(pkg ? { count: piecesForPackage(pkg) } : {}),
         ...(at && order.state === "paid" ? { paidAt: at } : {}),
         ...(day?.day ?? form?.firstDay ? { firstDay: day?.day
           ?? form!.firstDay! } : {}),

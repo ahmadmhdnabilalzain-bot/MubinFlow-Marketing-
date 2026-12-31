@@ -125,8 +125,6 @@ own (its value); the part that uses it is "not connected" without it.
   Playwright's own.
 - `CHROME_PATH`: Chromium that Lighthouse drives. Without it: no vitals gate.
 - `LIGHTHOUSE_BIN`: the Lighthouse command. Without it: no vitals gate.
-- `RERANK_PYTHON`: Python of the knowledge reranker. Without it: searches keep
-  word order only.
 - `MARKETING_PAID_JOBS`: folder that records paid renders not yet collected;
   on a disk that survives a restart. Without it: a live host refuses paid
   renders.
@@ -169,7 +167,6 @@ own (its value); the part that uses it is "not connected" without it.
 - `MARKETING_PAY_SECRET`: secret of the scripted payment (test). Without it: a
   test value.
 - `MARKETING_SIGNUP`: `scripted` sign-up (test). Without it: the real one.
-- `MARKETING_SIGNUP_DEMO_TIERS`: demo tiers (test). Without it: real tiers.
 - `MARKETING_AUTH`: `scripted` sign-in, refused in production. Without it: the
   real sign-in.
 - `MARKETING_DEV_SIGNIN`: development sign-in, refused in production. Without

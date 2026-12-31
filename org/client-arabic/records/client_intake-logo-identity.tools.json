@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:intake-logo-identity",
  "textHash": [
-  "3e4ae012a1fb4ecb76e89d8821d9863560094b43bf493990c754",
-  "1b2ac9716485"
+  "72180dc85ec3881610447e81bf787c26c8601c89fa8e0c9d484a",
+  "a92998671c4a"
  ],
  "lines": [
   {
@@ -214,39 +214,6 @@
    "id": "client.intake-logo-identity.stage.local-details",
    "ar": "التفاصيل المحلية",
    "en": "Local details"
-  },
-  {
-   "id": "client.intake-logo-identity.dir.refined-wordmark",
-   "ar": [
-    "علامة نصية راقية: الاسم مرسوم بعناية بالإنجليزية ",
-    "والعربية."
-   ],
-   "en": [
-    "Refined wordmark: the name drawn with care, English ",
-    "and Arabic."
-   ]
-  },
-  {
-   "id": "client.intake-logo-identity.dir.symbol-led-mark",
-   "ar": [
-    "علامة يقودها الرمز: شكل بسيط يعمل بوضوح حتى بحجم ",
-    "صغير."
-   ],
-   "en": [
-    "Symbol-led mark: a simple shape that works very ",
-    "small."
-   ]
-  },
-  {
-   "id": "client.intake-logo-identity.dir.arabic-calligraphic",
-   "ar": [
-    "خط عربي فني: أسلوب حروف عربية مرسومة يُقرن بالحروف ",
-    "اللاتينية."
-   ],
-   "en": [
-    "Arabic calligraphic: a hand-drawn Arabic letter ",
-    "style, paired with Latin."
-   ]
   }
  ],
  "date": "2026-12-21",
@@ -333,6 +300,15 @@
   "rows": [
    {
     "mark": "0d3755129ebf3856"
+   },
+   {
+    "mark": "bb1e0cc7e425da7c"
+   },
+   {
+    "mark": "59446d1b573a742a"
+   },
+   {
+    "mark": "768732e28a2843b5"
    }
   ]
  }

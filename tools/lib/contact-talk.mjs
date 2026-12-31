@@ -8,7 +8,10 @@
 // the ruling closes nothing. A ruling lifts a judgement only: a missing or
 // dead way, or a button that does not lead to the client's own action, is
 // a fact, and no ruling lets it through.
+import { homed } from './talk-home.mjs';
+import { filedWhole } from './talk-points.mjs';
 import { keptRefused } from './lift-gate.mjs';
+import { asRuling } from './ruling-model.mjs';
 import { TAKE_BACK_SHAPE, tookBack } from './talk-second.mjs';
 import { RULE_FORM } from './judge-talk.mjs';
 import { changeTalk, talkList as store, talksIn }
@@ -78,23 +81,25 @@ export function openSign(file) {
 /** A stopped finding whose row a person released: the manager rules on
  * it again, and each side then says it has the ruling. Only an express
  * take-back lets the work stand (talk-second.mjs). */
-export async function ruleAgain({ file, say }) {
+export async function ruleAgain({ file, say, work }) {
   const asked = talksIn(file).filter((t) => stoppedWork(t)
     && t.turns.some((x) => x.released && x.at >= t.stopped));
   for (const t of asked) {
-    const reply = takeBackOf(await say(t.ruler, 'contact-rule', 'This work '
-      + 'was stopped and a person asks for your ruling on it again. You are '
-      + `the manager above both. ${DATA} ${RULE_ASK}${RULE_FORM}\n\n${
-        turnsOf(t)}\n\n${TAKE_BACK_SHAPE}`));
+    const reply = takeBackOf(await asRuling(() => say(t.ruler,
+      'contact-rule', 'This work was stopped and a person asks for your '
+      + `ruling on it again. You are the manager above both. ${DATA} ${
+        RULE_ASK}${RULE_FORM}\n\n${turnsOf(t)}\n\n${TAKE_BACK_SHAPE}`),
+    work()));
     if (!reply) {
       throw new Unread('rule', t.ruler, `${t.ruler} gave no ruling again`);
     }
     // no manager lifts a hard rule: the talk stays held with its row
     if (reply.takeBack && t.hard?.length) {
       const at = new Date().toISOString();
-      changeTalk(file, t.id, (was) => ({ ...was, stopped: at, turns: [
-        ...was.turns, { by: t.ruler, kind: 'ruling', text: reply.words,
-          at }] }));
+      const ruled = await filedWhole({ ...t, stopped: at, turns: [
+        ...t.turns, { by: t.ruler, kind: 'ruling', text: reply.words,
+          at }] }, homed(t, file));
+      changeTalk(file, t.id, () => ruled);
       answered(file, 'rule');
       continue;
     }
@@ -104,7 +109,8 @@ export async function ruleAgain({ file, say }) {
     const moved = rules.marketingTalkRuledAgain(reply.takeBack
       ? tookBack(was, at) : was, t.ruler, reply.words, at, reply.takeBack);
     if (!moved.ok) throw new Error(`talk ${t.id}: ${moved.why}`);
-    changeTalk(file, t.id, () => moved.talk);
+    const again = await filedWhole(moved.talk, homed(t, file));
+    changeTalk(file, t.id, () => again);
     answered(file, 'rule');
   }
 }
@@ -250,9 +256,9 @@ export async function closeFindings(at, stamp, pages) {
         role: SPECIALIST, step: 'contact-confirm', read: saidOf,
         task: 'You named these faults. Read the mended pages and say '
           + `whether each is put right. ${DATA} Answer one JSON object `
-          + 'only: {"settled":true|false,"words":"what you accept, or what '
-          + `is still open"}. ${holds('approval', 'change')} ${HONEST}\n\n${
-            turnsOf(t)}\n\n${JSON.stringify(pages)}` })),
+          + 'only: {"settled":true|false,"words":"in full: what you '
+          + `accept, or what is still open"}. ${holds('approval', 'change')} `
+          + `${HONEST}\n\n${turnsOf(t)}\n\n${JSON.stringify(pages)}` })),
       // a ruling against is owed until a changed page meets it: the next
       // build is that run, and the rows of the wait are this check's
       nextRun: true, ...above(say, file), act: meetsRuling({ ...at, save }, who,

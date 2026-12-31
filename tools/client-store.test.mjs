@@ -42,7 +42,8 @@ test('4me: once the group is gated the Arabic is shown', () => {
 });
 
 test('4me: the flow tools write no Arabic of their own', () => {
-  for (const f of ['lib/client-questions.mjs', 'lib/watermark.mjs']) {
+  for (const f of ['lib/client-flow-commands.mjs',
+    'lib/watermark.mjs']) {
     const t = fs.readFileSync(new URL(`./${f}`, import.meta.url), 'utf8');
     assert.ok(!AR.test(t), `${f} holds Arabic in code`);
   }

@@ -34,10 +34,10 @@ describe("the payment gate after midnight in the UAE", () => {
     const clock = hand(Date.UTC(2026, 11, 7, 20, 30));
     const s = await signupOf(await host(await freshDb(),
       { now: clock }));
-    await s.book.saveOrder({ id: "o-1", client: CLIENT, tier: "standard",
+    await s.book.saveOrder({ id: "o-1", client: CLIENT,
       lines: [{ kind: "service", description: "Work", quantity: 1,
         unitFils: 100, netFils: 100 }], netFils: 100, grossFils: 100,
-      creditFils: 0, state: "paid", paidAt: "2026-12-07T09:00:00.000Z",
+      state: "paid", paidAt: "2026-12-07T09:00:00.000Z",
       period: { start: "2026-12-08", end: "2026-12-08", days: 1 },
       notices: [], createdAt: "2026-12-07T09:00:00.000Z" });
     expect(await s.spend(CLIENT)).toMatchObject({ ok: true });

@@ -15,6 +15,7 @@ import { due } from './talk-due.mjs';
 import { copied, tagOf } from './chat-kept.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck } from './talk-seat.mjs';
+import { filedWhole } from './talk-points.mjs';
 
 export const CHAT_ROUNDS = 2;
 
@@ -64,8 +65,9 @@ export async function replyTalk(o) {
   // an open talk is taken up; after a settled one, other words are
   // another talk, never the yes given to the earlier ones
   // the chat's own tag: two chats of one order never share a row
+  const got = tagOf(o.reply);
   const id = open ? talks.at(-1).id : `${ctx.job ?? 'chat'}/reply-${
-    String(o.book.tag).slice(0, 8)}-${tagOf(o.reply).slice(0, 8)}`;
+    String(o.book.tag).slice(0, 8)}-${got.slice(0, 8)}`;
   const spec = {
     id, channel: 'chat-reply',
     opener: reviewer, answerer: maker, about: o.points
@@ -155,6 +157,7 @@ export async function coverOlder(talk, ids = [], name, bookOf) {
       if (unsettled(last) && said !== o.reply) {
         last.turns.push({ by: last.to, kind: 'answer', text: o.reply,
           at: new Date().toISOString() });
+        await filedWhole(last, { ...last, turns: last.turns.slice(0, -1) });
         await book.save?.();
       }
       await replyTalk(o);

@@ -19,6 +19,7 @@ import { releaseRow } from './lib/talk-release.mjs';
 import { copyReviewProblems } from './lib/copy-review-talk.mjs';
 import { reviewPages } from './lib/copy-review.mjs';
 import { mediaTalk, reviewTalkFault } from './lib/media-talk.mjs';
+import { withBasis } from './lib/judge-basis-testkit.mjs';
 import { judgeStep } from './lib/picture-judge.mjs';
 import { reading } from './talk-probes/plant.mjs';
 import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
@@ -237,8 +238,9 @@ function pictureRoad() {
     round: 1, files: [png(1)], findings: 0, points: [], returns: 0,
     decidedBy: null, done: true, talks: [], orderFileVersion: 1 };
   fs.mkdirSync(path.join(dir, 'docs'));
-  fs.writeFileSync(file, JSON.stringify({ jobNumber: JOB, client: 'c',
-    orderVersion: 1, records: [made], signed: ['website-concept'] }));
+  fs.writeFileSync(file, JSON.stringify(withBasis(dir, { jobNumber: JOB,
+    client: 'c', orderVersion: 1, records: [made],
+    signed: ['website-concept'] })));
   const hold = path.join(dir, 'hold.json');
   fs.writeFileSync(hold, '{"held":false,"needs":[]}');
   const road = { file, asked: [], made: [], clean: false };

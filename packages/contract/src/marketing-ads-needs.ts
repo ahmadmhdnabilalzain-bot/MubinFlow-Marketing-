@@ -21,11 +21,12 @@ const page = (p: string) => `docs.zernio.com/platforms/${p}`;
 export const ADS_MINIMUMS: Readonly<Record<string,
   { aed: number; source: string }>> = {
   // YouTube is bought as a Demand Gen campaign: USD 5 a day
-  youtube: { aed: 19, source: "skills/ppc-specialist/sources.md#S30" },
+  youtube: { aed: 19, source:
+    "https://support.google.com/google-ads/answer/13695777" },
   meta: { aed: 2, source: "developers.facebook.com/documentation/"
     + "ads-commerce/marketing-api/reference/ad-campaign" },
   tiktok: { aed: 184,
-    source: "skills/ppc-specialist/sources.md#S9136" },
+    source: "https://ads.tiktok.com/help/article/budget-and-bidding-faq" },
   linkedin: { aed: 37, source: page("linkedin-ads/create-ads") },
   snapchat: { aed: 5, source: page("snapchat-ads/create-ads") } };
 

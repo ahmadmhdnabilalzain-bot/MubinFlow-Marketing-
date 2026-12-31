@@ -11,7 +11,7 @@ Run them from the repository root. The browser ones need `pnpm install`.
 - `finish.sh "<message>" [worktree]`: resolves the known conflicts and commits,
   or lists what is left. Put the commit's last lines in `COMMIT_TRAILER`.
   `bash tools/lead/finish.sh "Join w-example"`
-- `resolve.py [--ingests]`: the conflict rules `finish.sh` uses.
+- `resolve.py`: the conflict rules `finish.sh` uses.
   `python3 tools/lead/resolve.py`
 - `regen.sh [worktree]`: regenerates, registers, checks and stages.
   `bash tools/lead/regen.sh`
@@ -41,6 +41,6 @@ Run them from the repository root. The browser ones need `pnpm install`.
   from saved page designs.
   `node --import tsx tools/lead/replay.mjs /tmp/r jobs/my-site
   page-home=page-home-0123.json`
-- `push.sh`: the only way the lead pushes. Runs the pool, line, name and
+- `push.sh`: the only way the lead pushes. Runs the line, name and
   weak-test checks side by side and pushes only when all pass.
   `bash tools/lead/push.sh`

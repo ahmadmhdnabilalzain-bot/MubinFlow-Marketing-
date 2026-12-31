@@ -30,12 +30,6 @@ describe("an unconfirmed money figure holds the release", () => {
     expect(run(have).steps.some((s) => s.artifact === "budget-allocation"
       && s.kind === "release")).toBe(true);
   });
-  it("holds a strategy with a forecast not known", () => {
-    const have = [docOf("marketing-strategy", { ...signed,
-      figures: ["budgetAndForecast.paybackMonths"] } as never)];
-    expect(run(have).blocked.some((x) =>
-      x.artifact === "marketing-strategy")).toBe(true);
-  });
 });
 
 describe("a document built on missing brand guidelines is held", () => {

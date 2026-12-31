@@ -18,8 +18,10 @@ import {
 
 type In = ReturnType<typeof MarketingRenewalIn.parse>;
 
-/** Puts the notice in the owner's inbox once the stated number of
- * days before the period's end has come, and not before. */
+/** Once the stated number of days before a paid period's end has
+ * come, tells the person who paid it that it ends, and on what day, so
+ * they can confirm and pay the next one. It charges nothing, sends
+ * once, and says nothing when the next period is already paid. */
 export async function marketingRenewalNotice(
   e: MarketingBillingEnv, input: unknown,
 ): Promise<MarketingBillingAnswer<{ sent: boolean }>> {
@@ -34,27 +36,44 @@ export async function marketingRenewalNotice(
     daysBefore: i.daysBefore })) return marketingOk({ sent: false });
   const next = await nextOf(e, i);
   if (!next.ok) return marketingBillingRefuse("bad-input", next.message);
-  const userId = await owner(e, i);
+  const paid = await paidOrders(e, i.client);
+  if (!paid) return marketingBillingRefuse("store-failed", "cannot read");
+  const at = (key: string) => paid.find((o) =>
+    marketingPeriodKey(o.period) === key);
+  const now = at(i.period);
+  if (at(next.period)) return marketingOk({ sent: false });
+  const userId = i.ownerUserId ?? now?.briefYes?.by
+    ?? await termsBy(e, i.client);
   if (!userId) return marketingBillingRefuse("no-owner", "no owner to tell");
-  const ref = `renewal-${next.period}`;
-  const had = await e.ports.notify.list(i.client,
-    { kind: "user", userId, role: "client-owner" });
+  return tell(e, i, userId, next.period, now?.service);
+}
+
+async function tell(e: MarketingBillingEnv, i: In, userId: string,
+  next: string, service: string | undefined,
+): Promise<MarketingBillingAnswer<{ sent: boolean }>> {
+  const to = { kind: "user", userId, role: "client-owner" } as const;
+  const ref = `renewal-${next}`;
+  const had = await e.ports.notify.list(i.client, to);
   // an inbox that cannot be read may hold the notice: never send blind
   if (!had.ok) return marketingBillingRefuse("store-failed", had.message);
   if (had.items.some((x) => x.refersTo.includes(ref))) {
     return marketingOk({ sent: false });
   }
-  await marketingTellUser(e.ports, i.client,
-    { userId, role: "client-owner" }, "to-approve", [ref]);
+  const end = marketingPeriodOf(i.period)!.end;
+  await marketingTellUser(e.ports, i.client, to, "to-read",
+    ["month-ends", end, ref, ...(service ? [service] : [])]);
   return marketingOk({ sent: true });
 }
 
-async function owner(e: MarketingBillingEnv, i: In) {
-  if (i.ownerUserId) return i.ownerUserId;
-  const l = await e.ports.store.list(i.client, "plan-approval");
-  const last = l.ok ? l.records.map((r) => r.record)
-    .sort((a, b) => a.approvedAt.localeCompare(b.approvedAt)).pop() : null;
-  return last ? last.approvedBy.userId : null;
+async function paidOrders(e: MarketingBillingEnv, client: string) {
+  const l = await e.ports.store.list(client, "signup-order",
+    (o) => o.state === "paid" && o.replacedBy === undefined);
+  return l.ok ? l.records.map((r) => r.record) : null;
+}
+
+async function termsBy(e: MarketingBillingEnv, client: string) {
+  const t = await e.ports.store.list(client, "terms");
+  return t.ok ? t.records[0]?.record.by.userId : undefined;
 }
 
 const DAY_MS = 86_400_000;

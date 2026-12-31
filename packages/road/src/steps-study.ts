@@ -1,12 +1,21 @@
-// Steps 4 to 7: the client is opened, studied, chooses a tier, pays,
-// and the owner answers what waits until the calendar is released.
+// Steps 4 to 7: the client is opened and studied, orders the social
+// package, says yes once to the whole brief, pays, and the owner answers
+// what waits until the calendar is released.
 import { expect } from "vitest";
-import { marketingScreenOf } from "@payroll/engine/marketing";
-import { marketingFixture } from "@payroll/marketing/marketing";
+import { marketingChatKey } from "@payroll/contract";
+import {
+  marketingBriefHash, marketingFixture, marketingRecordPaidYes,
+} from "@payroll/marketing/marketing";
+import { marketingYesOnOrder }
+  from "../../marketing/src/marketing/services/intake-chat-yes";
+import { socialFormRecords, writeSocialForm }
+  from "../../host-prod/src/social-form";
 import { completeList } from "../../signup/tests/list-kit";
 import { decide } from "./decide";
 import { standInFloor } from "./floor-stand";
 import type { Road } from "./road";
+
+export const SERVICE = "organic-social";
 
 /** The orchestrator again and again until a walk runs nothing. */
 export async function walk(r: Road, rounds = 40) {
@@ -25,41 +34,12 @@ export async function walk(r: Road, rounds = 40) {
 
 const name = (s: any) => `${s.kind} ${s.artifact} v${s.version}`;
 
-/** The plan screen's list for this period: the newest version of every
- * plan document, those approved in an earlier round included (the
- * pilot's helper would take the best of every period). */
-async function planDocuments(r: Road) {
-  const best = new Map<string, number>();
-  const take = (artifact: string, version: number) =>
-    best.set(artifact, Math.max(best.get(artifact) ?? 0, version));
-  const docs: any = await r.w.ports.store.list(r.client, "document",
-    (x: any) => x.period === r.period);
-  for (const { record } of docs.records) {
-    const e = record.envelope;
-    if (marketingScreenOf(e.artifact) !== "plan") continue;
-    if (["signed-off", "released"].includes(e.status)) {
-      take(e.artifact, e.version);
-    }
-  }
-  for (const y of r.waiting.filter((y) => y.screen === "plan")) {
-    take(y.artifact, y.version);
-  }
-  return [...best].map(([artifact, version]) => ({ artifact, version }));
-}
-
-/** What the client's owner decides for each step that waits. The plan
- * screen is approved once, when nothing else is still coming. */
+/** What the client's owner decides for each step that waits. */
 export async function answerOwner(r: Road) {
   const out: string[] = [];
   const d = { client: r.client, period: r.period };
-  const planOnly = r.waiting.every((x) => x.screen === "plan");
-  let planDone = false;
   for (const st of r.waiting) {
-    if (st.screen === "plan" && (!planOnly || planDone)) continue;
-    if (st.screen === "plan") planDone = true;
-    const x = st.screen === "plan" ? { kind: "plan", card: "pm_demo_a1",
-      documents: await planDocuments(r) }
-      : st.kind === "client-approve" ? { kind: "approve-document",
+    const x = st.kind === "client-approve" ? { kind: "approve-document",
         artifact: st.artifact, version: st.version,
         ...(st.key ? { key: st.key } : {}) }
         : st.kind === "release" ? { kind: "release-document",
@@ -111,78 +91,122 @@ export async function openAndStudy(r: Road) {
       platform: "instagram", url: "https://instagram.example/rimal" }] });
   expect(d, JSON.stringify(d)).toMatchObject({ ok: true });
   const ran = await walk(r);
-  expect(ran).toBeGreaterThan(20);
+  expect(ran).toBeGreaterThan(10);
   const names = r.waiting.map(name);
   expect(names).toContain("client-approve client-brief v1");
-  expect(names).toContain("client-approve agency-recommendation v1");
+  // the study's own documents, and nothing more is made before the
+  // money (5dw)
+  const made: any = await r.w.ports.store.list(r.client, "document");
+  expect(made.records.map((x: any) => x.record.envelope).map(
+    (e: any) => `${e.artifact} ${e.status}`).sort()).toEqual([
+    "arabic-brand-sheet", "brand-guidelines", "client-brief",
+    "content-pillars", "marketing-strategy", "research-dossier",
+  ].map((a) => `${a} signed-off`));
   const units = await r.w.h.db.query("select state, count(*)::int as n "
     + "from queue_units where kind = 'agent-run' group by state");
   r.acct.add("Study", `${ran} agent runs, each a unit of the queue, `
-    + "made the brief, the dossier, seven assessments, the "
-    + "recommendation (reviewed) and the win plan.",
+    + "made the brief, the dossier, the guidelines and the "
+    + "strategy; no plan or recommendation waits on the client.",
   { waiting: names, units: units.rows });
 }
 
-export async function chooseTier(r: Road) {
-  const d = { client: r.client, period: r.period };
-  // the client confirms the drafted brief, then releases it
-  for (const kind of ["approve-document", "release-document"]) {
-    const x: any = await decide(r.w, d, r.session, r.waiting,
-      { kind, artifact: "client-brief" });
-    expect(x, JSON.stringify(x)).toMatchObject({ ok: true });
-    await walk(r);
-  }
-  const a: any = await decide(r.w, d, r.session, r.waiting, { kind:
-    "approve-document", artifact: "agency-recommendation",
-  tier: "standard" });
-  expect(a, JSON.stringify(a)).toMatchObject({ ok: true });
-  const b: any = await r.w.ports.store.get(r.client, "period-budget",
-    r.period);
-  expect(b.record.via).toBe("tier-choice");
-  await walk(r);
-  r.acct.add("Tier chosen", "The client approved the recommendation "
-    + "with the standard tier; the budget was rewritten from it.",
-  { budgets: b.record.budgets });
+async function answerLogo(r: Road) {
+  const store = r.w.h.ports.store;
+  const key = marketingChatKey(r.client, SERVICE);
+  const had = await store.get(r.client, "intake-chat", key);
+  if (!had.ok) throw new Error(had.message);
+  const st: any = { ...had.record, floor: { ...had.record.floor,
+    logoFiles: { value: "the logo file is attached",
+      at: r.w.time.iso(), said: "0" } } };
+  st.briefYes = { ...st.briefYes, hash: marketingBriefHash(st) };
+  const kept = await store.replace(r.client, "intake-chat", st,
+    had.version);
+  if (!kept.ok) throw new Error(kept.message);
+  return st;
 }
 
-export async function payOrder(r: Road) {
+/** A month of the social package ordered, with its short form. */
+export async function orderMonth(r: Road, start: string) {
   const { s, w } = r;
-  // the order is for the period the client planned: the spend gate
-  // looks for the order under that period's key
-  const c = await s.flow.choose(r.client, "standard",
-    { start: r.period.slice(0, 10), days: 30 });
+  const c = await s.flow.choose(r.client, { start, month: true }, SERVICE);
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
-  const o = c.order;
-  // the client has answered every line of the services it buys (5dp):
-  // the order's own, and those each plan approval asks for, content and
-  // the boosting budget
-  for (const service of new Set([...o.orderedServices ?? [],
-    "organic-social", "paid-social"])) {
-    await completeList(w.h.ports.store, r.client, o.id, service);
-  }
+  r.order = c.order.id;
+  const form = await writeSocialForm(socialFormRecords(w.h)!, r.client,
+    r.order, { platforms: [{ platform: "instagram", handle: "rimalcafe" }],
+      goal: "enquiries", package: 1 } as never);
+  expect(form, JSON.stringify(form)).toMatchObject({ ok: true });
+  await s.flow.stampPackage(r.client, r.order, 1);
+  return c.order;
+}
+
+/** The one checklist chat of the service and the client's one yes to
+ * the whole brief, both kept on the order. */
+export async function sayYes(r: Road) {
+  const { s, w } = r;
+  await completeList(w.h.ports.store, r.client, r.order, SERVICE);
+  // in that chat: they bring their own logo (4lu)
+  const chat = await answerLogo(r);
+  expect(await marketingYesOnOrder(w.h.ports.store, r.client, r.order, {
+    at: w.time.iso(), by: r.owner!.userId,
+    hash: marketingBriefHash(chat) })).toBe(true);
+  expect(await s.flow.payState(r.client, r.order))
+    .toMatchObject({ ok: true });
+}
+
+export async function orderAndSayYes(r: Road) {
+  await orderMonth(r, r.period.slice(0, 10));
+  // no money is taken while the logo is not answered (4lu, 5dp)
+  expect(await r.s.flow.payState(r.client, r.order))
+    .toMatchObject({ ok: false, code: "order-waits" });
+  await sayYes(r);
+  r.acct.add("Order and yes", "The client picked the social package of 12 "
+    + "posts, answered its one checklist chat and said yes once to the "
+    + "whole brief.", { order: r.order });
+}
+
+/** The hosted page for the order, the provider's call-back through the
+ * queue, and the yes recorded as paid. */
+export async function payOnPage(r: Road, id: string) {
+  const { s, w } = r;
+  const o = (await s.book.order(r.client, r.order))!;
   const p: any = await s.flow.pay(r.client, o.id, {
     success: "https://x.test/ok", cancel: "https://x.test/no" });
   expect(p.ok, JSON.stringify(p)).toBe(true);
   expect((await s.spend(r.client)).ok).toBe(false);
   const placed = await s.book.order(r.client, o.id);
   const ev = r.stripe.event({ session: placed!.session!, client: r.client,
-    period: o.id, amount: o.grossFils, id: "evt_road_1" }, w.time.ms());
+    period: o.id, amount: placed!.grossFils, id }, w.time.ms());
   const u = await w.h.queue.enqueue({ client: r.client, kind:
-    "payment-callback", key: "evt_road_1", payload: ev });
+    "payment-callback", key: id, payload: ev });
   const done = await w.waitUnit(u.unit.id);
   expect(done.state, JSON.stringify(done)).toBe("done");
+  expect(await s.spend(r.client)).toMatchObject({ ok: true });
+  // the order runner's own act at the start (level 1): this road joins
+  // no runner
+  expect(await marketingRecordPaidYes(w.h.ports.store,
+    { client: r.client, order: o.id, at: w.time.iso() }))
+    .toEqual({ ok: true });
+  return { placed: placed!, unit: u.unit, event: ev };
+}
+
+export async function payOrder(r: Road) {
+  const { s, w } = r;
+  const { placed, unit, event } = await payOnPage(r, "evt_road_1");
+  const o = { id: r.order };
   // the same call-back again: the same key, so the same unit
   const again = await w.h.queue.enqueue({ client: r.client, kind:
-    "payment-callback", key: "evt_road_1", payload: ev });
-  expect(again.unit.id).toBe(u.unit.id);
-  expect(await s.spend(r.client)).toMatchObject({ ok: true });
+    "payment-callback", key: "evt_road_1", payload: event });
+  expect(again.unit.id).toBe(unit.id);
   const invs = await s.book.invoices(r.client);
   expect(invs).toHaveLength(1);
-  r.acct.add("Order and payment", "The client chose the standard tier "
-    + "(an order of priced lines, VAT its own line) and paid on the "
-    + "hosted page; the provider's call-back went through the queue "
-    + "once and an invoice was numbered.", { order: o.id,
-    grossFils: o.grossFils, invoice: invs[0]!.number });
+  // the work starts by itself: the payment put the order's start unit
+  const start = await w.h.db.query("select count(*)::int as n from "
+    + "queue_units where unique_key = $1", [`order:${o.id}`]);
+  expect(start.rows[0]!["n"]).toBe(1);
+  r.acct.add("Payment", "The client paid on the hosted page; the "
+    + "provider's call-back went through the queue once, an invoice was "
+    + "numbered and the order's work was queued by itself.",
+  { order: o.id, grossFils: placed.grossFils, invoice: invs[0]!.number });
 }
 
 /** The owner answers, round by round, until nothing waits. */
@@ -200,6 +224,12 @@ export async function answerUntilPlanned(r: Road) {
 
 export async function answerUntilCalendar(r: Road) {
   const rounds: string[][] = [];
+  // the one yes stands on the brief: nothing about it is asked again
+  await walk(r);
+  const asked = () => r.waiting.map(name).filter((n) =>
+    /^release (client-brief|marketing-strategy) /.test(n)
+    || n.includes(" client-brief "));
+  expect(asked()).toEqual([]);
   for (let i = 0; i < 12; i += 1) {
     const said = await answerOwner(r);
     rounds.push(said);
@@ -212,7 +242,10 @@ export async function answerUntilCalendar(r: Road) {
     by.set(x.record.envelope.artifact, x.record.envelope.status);
   }
   expect(by.get("content-calendar")).toBe("released");
-  expect(by.get("marketing-strategy")).toBe("released");
+  // the one yes is the client's: no plan paper is released (5dq)
+  expect(by.get("client-brief")).toBe("signed-off");
+  expect(by.get("marketing-strategy")).toBe("signed-off");
+  expect(asked()).toEqual([]);
   const sw: any = await r.w.ports.store.get(r.client, "switch", r.client);
   expect(sw.record).toMatchObject({ planApproved: true, level: 1 });
   r.acct.add("The plan and the calendar", `${rounds.flat().length} `

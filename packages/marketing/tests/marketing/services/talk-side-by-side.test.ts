@@ -1,6 +1,7 @@
 // Two tasks of one agent running side by side, in each kind of talk
 // besides the hand-over (talk-share-a.test.ts): no talk is lost, left
 // without its document's point, or ended without its own confirmation.
+import { marketingPointWords } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { CLIENT } from "./m2a-kit";
 import {
@@ -12,7 +13,7 @@ import {
 async function matched(r: Awaited<ReturnType<typeof rigB>>,
   channel: string) {
   const points = ((await docOfB(r, 1)).record.envelope.ledger ?? [])
-    .map((p) => `${p.id}: ${p.text}`).sort();
+    .map((p) => `${p.id}: ${marketingPointWords(p)}`).sort();
   const asked = (await talks(r, channel)).map((t) => t.question).sort();
   return { points, asked };
 }

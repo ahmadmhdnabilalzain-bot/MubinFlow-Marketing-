@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { ownerTermsBlock } from './lib/build-role.mjs';
+import { ownerTermsLines } from './lib/build-role.mjs';
 
 // the figures are a frozen table: the real one holds none (5ca)
 process.env.MARKETING_PRICES_FILE = fileURLToPath(new URL(
@@ -39,7 +39,7 @@ test('nothing we sell is called free (5ca)', () => {
 });
 
 test('the owner terms say so, with no lock and one social round', () => {
-  const block = ownerTermsBlock().replace(/\s+/g, ' ');
+  const block = ownerTermsLines().join('\n').replace(/\s+/g, ' ');
   // 5ca: no figure in the standing text, and none told while not set
   assert.match(block, /never a figure, a 0 or "free"/);
   assert.doesNotMatch(block, /AED \d/);

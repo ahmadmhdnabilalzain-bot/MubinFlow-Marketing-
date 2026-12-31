@@ -58,7 +58,7 @@ export function parseArgs(argv) {
 
 export async function main(argv) {
   const a = parseArgs(argv);
-  await ensureReferences({ pack: ['creative-director'] });
+  await ensureReferences({});
   const c = await import('../packages/contract/src/index.ts');
   if (c.marketingCdAspectsOf(a.kind).length === 0) {
     throw new Error(`the rubric does not cover a ${a.kind}`);

@@ -38,8 +38,6 @@ export const MARKETING_FIT_CODES = [
   "record-wrong-platform",
   "record-wrong-item",
   "record-states-nothing",
-  "no-budget-limit",
-  "amount-missing",
   "spend-above-limit",
   "daily-limit",
   "usage-missing",
@@ -85,17 +83,15 @@ const no = (c: MarketingFitCode, m: string): Fit => marketingRefuse(c, m);
 /** The stated words that name platforms. Every word a standing kind
  * must state is in exactly one of the three word lists. */
 export const MARKETING_PLATFORM_WORDS: readonly string[] =
-  ["platforms", "channels"];
+  ["platforms"];
 /** The stated words that name the items a record covers. */
 export const MARKETING_ITEM_WORDS: readonly string[] = ["slots",
-  "campaigns", "reply classes", "moderation classes"];
+  "reply classes", "moderation classes"];
 /** The stated words that are matched against nothing: limits, times,
  * rules, wording. */
 export const MARKETING_OTHER_WORDS: readonly string[] = ["limits", "owner",
-  "end date", "wording",
-  "send times", "named recipients", "budget limits", "bid limits",
-  "test reserve", "step size", "envelope", "documents", "recipients",
-  "frequency",
+  "end date", "wording", "send times", "named recipients", "documents",
+  "recipients", "frequency",
   "named pulls", "sources", "WIP caps",
   "queue rules", "extra checks", "signed wording",
   "templates", "sizes", "languages"];
@@ -131,7 +127,7 @@ export function marketingKindStates(kind: string | null,
 }
 
 /** Each platform word the kind lists must name the platform on its own:
- * a record stating `platforms` and `channels` is matched on both. Any
+ * a kind that lists several is matched on each. Any
  * one of the item words may name the item. */
 function stated(i: MarketingFitInput, r: MarketingFitRecord): Fit {
   const hard = HARD.includes(i.cls.kind);
@@ -186,17 +182,10 @@ function usageFit(i: MarketingFitInput, r: MarketingFitRecord): Fit {
 
 function limitsFit(i: MarketingFitInput, r: MarketingFitRecord): Fit {
   const lim = r.limits;
-  const paid = i.cls.kind === "paid";
-  if (paid && lim?.budgetCap === undefined) {
-    return no("no-budget-limit", "A paid action needs a budget limit.");
-  }
-  if (paid && i.amount === undefined) {
-    return no("amount-missing", "A paid action states its amount.");
-  }
   const bad = i.amount === undefined ? null : amountFit(i, r);
   if (bad) return bad;
   const counted = lim?.budgetCap !== undefined || lim?.perDay !== undefined;
-  return paid || counted ? usageFit(i, r) ?? dayFit(i, r) : null;
+  return counted ? usageFit(i, r) ?? dayFit(i, r) : null;
 }
 
 function amountFit(i: MarketingFitInput, r: MarketingFitRecord): Fit {

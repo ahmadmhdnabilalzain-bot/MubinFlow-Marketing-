@@ -34,6 +34,11 @@ afterAll(() => { server?.close(); });
 const rules = { seat: "performance-lead" };
 
 describe("the seat's answer", () => {
+  it("keeps every note, however many and however long", () => {
+    const notes = ["1", "2", "3", "4", "5", "6", "word ".repeat(200)];
+    expect(verdictOf(JSON.stringify({ verdict: "returned", notes })).notes)
+      .toEqual(notes);
+  });
   it("is taken only as a verdict", () => {
     expect(verdictOf('{"verdict":"approved","notes":[]}'))
       .toEqual({ verdict: "approved", notes: [] });
@@ -41,7 +46,6 @@ describe("the seat's answer", () => {
       .toBe("returned");
     for (const bad of ["fine", '{"verdict":"yes","notes":[]}',
       '{"verdict":"approved"}',
-      '{"verdict":"approved","notes":["1","2","3","4","5","6"]}',
       '{"verdict":"approved","notes":[1]}',
       'I could not see the set. The form is: '
         + '{"verdict":"approved","notes":[]}']) {
@@ -51,6 +55,18 @@ describe("the seat's answer", () => {
 });
 
 describe("the ruler's answer on a change set", () => {
+  it("is asked for a take-back with the whole case", async () => {
+    let task = "";
+    const doors = searchDoors({ ask: async (a: { task: string }) => {
+      task = a.task; return "{}"; }, store: {} as never,
+    out: mkdtempSync(path.join(tmpdir(), "sd9-")) } as never);
+    await doors.takeBack!({ items: [], arabicShown: false } as never,
+      { ruler: "managing-director", turns: [] } as never, "Take it back?",
+      { brief: "THE BRIEF", client: "THE WORDS", work: "THE SET" });
+    for (const part of ["THE BRIEF", "THE WORDS", "THE SET"]) {
+      expect(task).toContain(part);
+    }
+  });
   const set = { items: [], arabicShown: false, site: "s" } as never;
   const talk = { ruler: "managing-director", turns: [] } as never;
   const seen = { brief: "b", client: "c", work: "w" };

@@ -9,7 +9,7 @@
 import type { MarketingPreflightTerm as T } from "./preflight-common";
 
 const G = "S18 Advertising Guide: no exaggeration or exclusiveness";
-const H = "house rule: skills/compliance/comparative-and-endorsements.md s2";
+const H = "house rule: comparative claims and endorsements";
 const META_H = "Meta Health and wellness (local-reads s3)";
 const META_P = "Meta Prohibited commercial practices (local-reads s3)";
 const A33 = "Executive Regulation Art. 33 item 10 (local-reads s8.2)";

@@ -140,19 +140,22 @@ export type Reply = { words: string; drop: string[] };
 
 /** What the machine calls. Each audit gives its findings. */
 export interface SearchPorts {
+  /** What the client called public and filed as private: a change to
+   * their site passes the same door as any output (5dq). */
+  publicOf?(client: string): Promise<string[] & { known?: readonly string[] }>;
   audit(step: string, site: string): Promise<FindingIn[]>;
   /** The pages the AI reading saw; the geo files come only from them. */
   geoRead?(site: string): Promise<GeoRead>;
   /** The senior seat's verdict; `said` is its talk with the maker, so
    * this verdict also settles what it raised. */
-  approve(set: ChangeSet, seat: string, said?: MarketingTalk):
-  Promise<Approval>;
+  approve(set: ChangeSet, seat: string, said?: MarketingTalk,
+    client?: string): Promise<Approval>;
   /** The maker answers the senior's notes, saying which changes it
    * takes out. Absent: a returned set stays held. */
-  answer?(set: ChangeSet, open: string): Promise<Reply>;
+  answer?(set: ChangeSet, open: string, client?: string): Promise<Reply>;
   /** The ruling after three returns, and each side having it. */
-  rule?(set: ChangeSet, talk: MarketingTalk, seen: MarketingSeen):
-    Promise<Reply & { stands: boolean }>;
+  rule?(set: ChangeSet, talk: MarketingTalk, seen: MarketingSeen,
+    client?: string): Promise<Reply & { stands: boolean }>;
   /** Where a first approval that is not answered is told and released;
    * the service passes its own. */
   talkStore?: MarketingStore | undefined;
@@ -160,8 +163,8 @@ export interface SearchPorts {
   seen(order: SearchOrder, work: string): Promise<MarketingSeen>;
   have?(who: string, talk: MarketingTalk): Promise<TalkReceipt>;
   /** The manager's raw reply to the take-back question. */
-  takeBack?(set: ChangeSet, talk: MarketingTalk, question: string):
-    Promise<unknown>;
+  takeBack?(set: ChangeSet, talk: MarketingTalk, question: string,
+    seen: MarketingSeen, client?: string): Promise<unknown>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide where the client can
    * download it, and answers its reference. */
@@ -312,7 +315,7 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     o.pack = inLanguages({ ...packFiles(o.set as ChangeSet, o.geo),
       ...placementFiles(places), ...themeFiles(o.themes, langs) }, langs);
     await p.store(o, o.pack);
-    const z = deliveryZip(o.pack, langs);
+    const z = await deliveryZip(o.pack, langs);
     const ref = await p.storeZip(o, z.name, z.bytes);
     o.zip = { name: z.name, paths: z.paths, ref };
     o.handedAt = at;

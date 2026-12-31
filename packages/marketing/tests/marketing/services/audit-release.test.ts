@@ -1,9 +1,10 @@
 // An action that waits for a person shows nothing to the client, and
 // an action whose flags cannot be read waits for a person.
 import { describe, expect, it } from "vitest";
-import { marketingToolHost } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import {
-  CLIENT, m2aRig, runFor, storeDoc, getDoc,
+  CLIENT, RIG, m2aRig, runFor, storeDoc, getDoc,
 } from "./m2a-kit";
 
 const ASK = (a: unknown) => a as { ok: boolean; message: string;
@@ -29,6 +30,15 @@ const actions = async (r: Awaited<ReturnType<typeof m2aRig>>) => {
 };
 
 describe("release_request and flags", () => {
+  it("queues the action under the task's order", async () => {
+    RIG.job = "C-0001-J001";
+    try {
+      const { r, host } = await rig(async () => ({ ok: true, flags: [] }));
+      await host.call("release_request", UPDATE);
+      expect((await actions(r)).map((a) => a.jobNumber))
+        .toEqual(["C-0001-J001"]);
+    } finally { delete RIG.job; }
+  });
   it("holds a flagged action and shows the client nothing", async () => {
     const { r, host } = await rig(async () => ({ ok: true,
       flags: [{ id: "project-manager-speaks-to-client" }] }));

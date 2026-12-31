@@ -7,6 +7,8 @@ import {
 } from "@payroll/marketing/marketing";
 import { MARKETING_POST_FIGURES } from "@payroll/contract";
 import { uid, fx } from "../../marketing/tests/marketing/kit";
+import { fileCited } from
+  "../../marketing/tests/marketing/services/inputs-kit";
 import { afterPost72 } from "../src/figures-after";
 
 const C = "demo-bakery", AT = "2026-12-10T03:00:00.000Z";
@@ -33,10 +35,11 @@ async function alarmFor(jobNumber: string | undefined) {
   const post = fx("post", C, { id: uid(9) }) as any;
   await made(store.create(C, "post", post));
   const doc = calendar();
-  await made(store.create(C, "document", { client: C,
-    ...(jobNumber ? { jobNumber } : {}), period: "2026-12-01-31d",
-    body: doc.body, envelope: { ...doc.envelope, client: C,
-      version: post.builtFrom[0].version } }));
+  const filed = { client: C, ...(jobNumber ? { jobNumber } : {}),
+    period: "2026-12-01-31d", body: doc.body, envelope: { ...doc.envelope,
+      client: C, version: post.builtFrom[0].version } };
+  await fileCited(store, C, filed);
+  await made(store.create(C, "document", filed));
   for (let n = 9; n <= 15; n += 1) {
     const day = String(n === 9 ? 6 : n - 9).padStart(2, "0");
     await made(store.create(C, "post-reading", { client: C, post: uid(n),

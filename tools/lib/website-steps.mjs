@@ -13,7 +13,6 @@ import path from 'node:path';
 import { orderIsPaid } from './order-wiring.mjs';
 import { payHolds } from './pay-first.mjs';
 import { readBackHolds } from './read-back.mjs';
-import { questionHolds } from './client-questions.mjs';
 import { limitsOf } from './spend-rule.mjs';
 import { config as premakeConfig, premake } from './pre-make.mjs';
 import { stateOf } from './website-state.mjs';
@@ -36,7 +35,7 @@ import { forgetPaid } from './website-paid.mjs';
 import { designRich, writePlan } from './rich-media-record.mjs';
 import { askJudge } from './silent-judge.mjs';
 
-export const BOUND = ['floor-guidelines', 'website-concept-pictures',
+export const BOUND = ['website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
 
 /** The pre-make kind of each step that makes something to look at
@@ -66,9 +65,8 @@ export function allowance(order, step, o = {}) {
   { config: o.premake }) : [];
   if (refused.length > 0) return { ok: false, reason: `premake: ${refused
     .map((r) => `${r.rule}: ${r.why}`).join('; ')}` };
-  // the one list of holds (order-holds): pay-first, read-back, questions
-  const held = [...payHolds(order, step), ...readBackHolds(order, step),
-    ...questionHolds(order, step)];
+  // the one list of holds (order-holds): pay-first, read-back
+  const held = [...payHolds(order, step), ...readBackHolds(order, step)];
   if (held.length > 0) return { ok: false, reason: held.join('; ') };
   return order.spend || orderIsPaid(order) || order.ownSite
     ? { ok: true }
@@ -158,8 +156,6 @@ export async function runBound(step, ctx) {
   const made = asked.got;
   if (made?.ok === false) return made;
   if (made?.waits) return { ok: true, note: made.message };
-  if (step === 'floor-guidelines') return made?.ok === false ? made
-    : { ok: true };
   const r = await fileMade(step, made, ctx);
   if (r.ok) passThrough(file, step);
   return r;

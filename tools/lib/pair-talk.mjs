@@ -20,6 +20,7 @@ import { agentSeat } from './talk-seats.mjs';
 import { keepJson, LATER, readKept, unsettled } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 import { AGAIN } from './strict-answer.mjs';
+import { jobHome } from './job-home.mjs';
 
 
 const COMMENTS = /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g;
@@ -191,7 +192,7 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
 function handInRow(talk, maker, job) {
   const root = process.env.MF_JOBS_ROOT;
   if (!job || !root || !talk) return;
-  const dir = path.join(root, job);
+  const dir = jobHome(root, job);
   if (ruledStop(talk) && !talk.acted) {
     fileHeldIn(dir, { order: job, matter: talk.id, seat: maker,
       why: handInWhy(talk, maker), clock: true });

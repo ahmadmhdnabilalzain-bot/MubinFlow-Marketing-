@@ -1,6 +1,8 @@
 // Share N's channels, each run through its real function the three ways
 // the talk list asks of it: unconfirmed, confirmed, and past the third
 // round. Model seats are scripted; every rule is the real one.
+import { pointedSeats }
+  from "../../../../../tools/lib/points-testkit.mjs";
 import {
   marketingTalkHeld, marketingTalkMemory, type MarketingTalk,
   type MarketingTalkSeats,
@@ -27,17 +29,17 @@ export type Shown = { block: string[]; confirmed?: MarketingTalk;
 // on or after the cut of void verdicts, so a verdict counts
 const AT = "2026-12-26T09:00:00.000Z";
 
-export const RULER: MarketingTalkSeats = {
+export const RULER: MarketingTalkSeats = pointedSeats({
   rule: async () => "Keep it back; mend it next week.",
   have: async (who) => ({ confirmed: true,
     words: `${who} has the ruling and goes on.` }),
-};
+});
 
 // ---- intake-review ----
-export const INTAKE_RULER: MarketingIntakeRuler = {
+export const INTAKE_RULER: MarketingIntakeRuler = pointedSeats({
   rule: async () => ({ enough: true, words: "Go on as it is." }),
   have: RULER.have,
-};
+});
 export async function intakeRound(r: Rig, enough: boolean, n: number,
   ruler?: MarketingIntakeRuler) {
   const c = { client: CLIENT, order: "ord-1", at: AT,
@@ -47,7 +49,9 @@ export async function intakeRound(r: Rig, enough: boolean, n: number,
   const j = await marketingIntakeJudged(r.ports.store, { ...c, enough,
     made: `I named the audience, version ${n}.`,
     words: enough ? "The audience is named now." : "Still no audience.",
-    gaps: enough ? [] : ["no audience is named"] }, ruler);
+    gaps: enough ? [] : ["no audience is named"],
+    draft: "the draft brief", form: ["The client typed: families"] },
+  ruler);
   return { ...j, open };
 }
 export async function intakeTalk(r: Rig) {

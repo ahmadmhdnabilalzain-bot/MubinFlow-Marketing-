@@ -1,2 +1,2 @@
-export { pushChannel, runNotifyWatch, tellerOf, watchClient, answersIn,
+export { pushChannel, runNotifyWatch, tellerOf, watchClient,
   type Tell } from "@payroll/marketing-notify";

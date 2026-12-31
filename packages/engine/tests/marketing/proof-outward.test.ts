@@ -15,7 +15,8 @@ import {
   marketingSpendCheck,
 } from "../../src/marketing/spend";
 import {
-  action, classes, CLIENT, kindOwner, record, release, TODAY, uid, usage,
+  action, classes, CLIENT, kindOwner, publicStanding, record, release,
+  TODAY, uid, usage,
 } from "./outward-kit";
 import type { Class } from "./outward-kit";
 
@@ -83,8 +84,6 @@ function standingHolds(r: MarketingActionRequest, c: Class): boolean {
     && rec.owner === kindOwner(c) && rec.status === "active"
     && TODAY >= rec.start && TODAY <= rec.end && rec.level <= r.level
     && named("platforms", r.platform) && named("slots", r.item)
-    && (c.kind !== "paid" || (lim.budgetCap !== undefined
-      && r.amount !== undefined))
     && (lim.perActionCap === undefined || r.amount === undefined
       || fils(r.amount) <= fils(lim.perActionCap))
     && (lim.budgetCap === undefined || r.amount === undefined
@@ -104,14 +103,14 @@ describe("nothing outward is allowed without a record or a person", () => {
       if (c.kind === "protective") return;
       expect(r.flags.some((f) => noOne.includes(f))).toBe(false);
       expect(r.flags).toEqual([]);
-      if (HARD.includes(c.kind) || c.kind === "paid") {
+      expect(c.kind).not.toBe("paid");
+      if (HARD.includes(c.kind)) {
         expect(d.basis).toBe("standing");
       }
       if (d.basis === "standing") {
         standing += 1;
         expect(r.level).toBeGreaterThan(0);
         expect(standingHolds(r, c)).toBe(true);
-        if (c.kind === "paid") expect(r.totalEnforced).toBe(true);
         if (c.kind === "public") {
           expect(r.holds?.includes(r.platform!)).toBe(false);
         }
@@ -140,8 +139,7 @@ describe("nothing outward is allowed without a record or a person", () => {
 });
 
 describe("never above a limit, however the spend is split", () => {
-  const paid = live.find((c) => c.kind === "paid" && c.level2 === "standing"
-    && c.owner !== "all")!;
+  const c = publicStanding();
   it("a run of requests under one record", () => {
     fc.assert(fc.property(
       fc.array(fc.integer({ min: 0, max: 30_000 }), { maxLength: 60 }),
@@ -149,14 +147,14 @@ describe("never above a limit, however the spend is split", () => {
       fc.integer({ min: 0, max: 30_000 }),
       fc.option(fc.integer({ min: 1, max: 6 }), { nil: undefined }),
       (parts, cap, one, perDay) => {
-        const rec = record(paid, { limits: { budgetCap: marketingMoneyFrom(cap),
+        const rec = record(c, { limits: { budgetCap: marketingMoneyFrom(cap),
           perActionCap: marketingMoneyFrom(one),
           ...(perDay ? { perDay } : {}) } });
         let spent = 0;
         let count = 0;
         for (const p of parts) {
-          const d = marketingDecideAction({ action: paid.id,
-            agent: paid.owner as never, client: CLIENT, level: 2,
+          const d = marketingDecideAction({ action: c.id, arabic: false,
+            holds: [], agent: c.owner as never, client: CLIENT, level: 2,
             today: TODAY, flags: [], amount: marketingMoneyFrom(p),
             platform: "instagram", item: "slot-1", totalEnforced: true,
             record: rec, usage: usage(rec, { amountSpent:

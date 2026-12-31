@@ -53,25 +53,24 @@ test('next walks the chain from what the order records', () => {
   const rec = (artifact) => ({ artifact });
   const base = { brand: { kind: 'existing' }, job: 'agency-only',
     records: [], signed: [] };
-  assert.equal(nextStep(base, true).step, 'council-record');
-  assert.equal(nextStep(base, false).step, 'floor-guidelines');
+  assert.equal(nextStep(base).step, 'council-record');
   const council = { ...base, records: [rec('council-record')] };
-  assert.equal(nextStep(council, false).step, 'website-concept');
+  assert.equal(nextStep(council).step, 'website-concept');
   const doc = (v) => () => ({ body: { conceptReview: v } });
   const made = { ...council, records: [...council.records,
     { artifact: 'website-concept', files: ['d.json'] }] };
-  const wait = nextStep(made, true, doc({ job: 'agency-only' }));
+  const wait = nextStep(made, doc({ job: 'agency-only' }));
   assert.equal(wait.step, 'concept-preview', '4qe: the previews first');
   const shown = { ...made, records: [...made.records,
     { artifact: 'concept-preview' }] };
-  assert.equal(nextStep(shown, true, doc({ job: 'agency-only' })).step,
+  assert.equal(nextStep(shown, doc({ job: 'agency-only' })).step,
     'website-concept', '4qp: the director signs off, no person\'s go');
-  assert.equal(nextStep({ ...made, job: 'client' }, true,
+  assert.equal(nextStep({ ...made, job: 'client' },
     doc({ job: 'client', shownToClient: false })).step, 'website-concept');
   const gone = { ...shown, signed: ['website-concept'] };
-  assert.equal(nextStep(gone, true).step, 'website-concept-pictures');
+  assert.equal(nextStep(gone).step, 'website-concept-pictures');
   assert.equal(nextStep({ ...gone, signed: ['website-concept',
-    'website-concept-pictures'] }, true).step, 'website-visuals');
+    'website-concept-pictures'] }).step, 'website-visuals');
 });
 
 test('the signed brief decides the suite of our own site', () => {
@@ -294,7 +293,7 @@ test('a gate fault is revised once and the document then stands, '
   assert.match(usage, /"step":"concept-bench"/);
   const review = fs.readFileSync(rec.reviewFile, 'utf8');
   assert.match(review, /^Model: claude-opus-5-6$/m);
-  assert.equal(nextStep(order, true, (f) => read(f)).step,
+  assert.equal(nextStep(order, (f) => read(f)).step,
     'concept-preview', '4qe: the previews come before the go');
 });
 

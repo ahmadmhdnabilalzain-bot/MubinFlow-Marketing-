@@ -1,8 +1,11 @@
 // The render tool's rig: a client with a signed-off production plan
 // for the piece `k1`, and the tool host over a fake renderer.
-import { marketingFlagger, marketingScriptedClassifier, marketingToolHost,
+import { dropStandIn, fileInputs } from "./inputs-kit";
+import { marketingFlagger, marketingScriptedClassifier,
   marketingTaskId, marketingTodoOf, type MarketingToolOptions,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { fakeSite, type FakeSiteOptions } from "../site-fake";
 import {
@@ -56,6 +59,10 @@ export async function t9Rig(o: T9Options = {}) {
       state: "running" as const,
       createdAt: now.ok ? now.instant : "2026-12-06T09:00:00.000Z" };
     await ports.store.create(CLIENT, "task", task);
+    if (kind === "start" || kind === "submit") {
+      await dropStandIn(r, artifact, version);
+      await fileInputs(r, artifact);
+    }
     return { host: tools.forRun({ client: CLIENT, agent: agent as never,
       task, step }), task, step };
   }

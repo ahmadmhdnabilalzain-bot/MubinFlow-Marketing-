@@ -1,0 +1,20 @@
+{
+  "name": "micro-starter",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Brand page with purposeful microinteractions",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "motion": "12.23.24"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "8.4.3"
+  }
+}

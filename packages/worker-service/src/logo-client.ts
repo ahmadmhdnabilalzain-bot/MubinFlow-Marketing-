@@ -12,6 +12,7 @@ import {
   MARKETING_REMINDER_HOURS,
 } from "@payroll/engine/marketing";
 import { marketingClientLine } from "@payroll/contract";
+import { marketingLogoApproved } from "@payroll/marketing/marketing";
 import { queueClientMessage } from "./client-messages";
 import { clientTold } from "./client-told";
 import { rulesOf } from "./silence";
@@ -94,6 +95,7 @@ async function watchReview(e: JobEnv, ev: LogoEvents, say: Say,
     r = { ...r, reminded: true };
   } else if (v?.approved) {
     await ev.add(client, order, { kind: "accepted", at });
+    await logoWake(e, client, order, at);
     await say(`silence/${tag}`, "stage", "silence", undefined,
       { hours: MARKETING_FIRST_WINDOW_HOURS });
   } else if (!r.reminded
@@ -145,3 +147,13 @@ export async function logoClientSteps(e: JobEnv, ev: LogoEvents,
 /** The line that tells a client how long a pick can be changed. */
 export const pickLockedLine = () => logoLine("pick-locked",
   { minutes: PICK_CHANGE_MS / 60_000 });
+
+/** Approval wakes what waited for the logo: the chats hold it now and
+ * the client is told once (LEDGER 4lu). */
+export async function logoWake(e: Parameters<typeof queueClientMessage>[0],
+  client: string, order: string, at: string): Promise<void> {
+  const waiting = await marketingLogoApproved(e.host.ports.store, client, at);
+  if (waiting.length === 0) return;
+  await queueClientMessage(e, { client, key: `logo/${order}/wake`,
+    kind: "stage", at, ...logoLine("wake") });
+}

@@ -14,7 +14,7 @@ vi.mock("../src/server/flags", async (real) => ({
 vi.mock("../src/server/data/order-truth", async () => {
   const k = await import("./home-orders-kit");
   return { orderServices: async () => [],
-  answersDue: async () => undefined,
+  answersDue: async () => undefined, heldHref: async () => null,
   truthOf: k.truthOf, heldWhy: async (_c: string, o: string) =>
     k.state.held[o], payableNow: async (_c: string, o: string) =>
     k.state.payable[o] ?? false };
@@ -40,7 +40,7 @@ vi.mock("../src/server/data/mine-money", async () => {
   moneyOf: async () => ({ ok: true, value: { invoices: [],
     orders: (k.state.orders ?? []).map((o) => ({ ...o, lines: [],
       totals: { netFils: 0, vatFils: 0, grossFils: 0 },
-      netFils: 0, vatFils: 0, grossFils: 0, creditFils: 0 })) } }) };
+      netFils: 0, vatFils: 0, grossFils: 0 })) } }) };
 });
 vi.mock("../src/components/client/priced", () => ({
   PricedLines: () => null }));
@@ -49,7 +49,7 @@ vi.mock("../src/server/api-call", async () => {
   const { home } = await import("@payroll/marketing-client-api");
   return { readApi: async (route: unknown) => route === home
     ? { ok: true, value: { firstName: "Noor",
-      waiting: k.state.asks.length, openQuestions: 0,
+      waiting: k.state.asks.length,
       setup: { done: 6, of: 6 }, targets: [] } }
     : k.state.orders === null
       ? { ok: false, code: "unavailable", message: "x" }
@@ -130,7 +130,7 @@ describe("2: the steps of every order", () => {
     state.orders = [row("o1")];
     state.asks = [{ type: "document", id: "client-brief/1",
       artifact: "client-brief", name: "Brief", version: 1,
-      date: "2027-01-01", body: {}, tier: false }];
+      date: "2027-01-01", body: {} }];
     state.steps = { o1: step("brief-confirm", "/client/brief") };
     expect(words(await banner())).not.toContain("things wait");
   });

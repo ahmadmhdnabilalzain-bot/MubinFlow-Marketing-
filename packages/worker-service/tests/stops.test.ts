@@ -166,7 +166,8 @@ describe("a paid step still failing after a week", () => {
   });
 
   it("is still tried weekly when it costs nothing", async () => {
-    const r = counted("floor-guidelines");
+    // no step of the flow is free today: one outside the paid list
+    const r = counted("unpaid-read");
     await r.ticks(40);
     expect(r.ran()).toBeGreaterThan(8);
   });
@@ -184,12 +185,5 @@ describe("after the senior seat's second read (4er)", () => {
     expect(r.mailed.map((m) => (m as { subject?: string }).subject))
       .toEqual(["ALARM, second stop: o1 website-copy"]);
     expect(r.mailed[0]!.text).toContain("Nothing has been sent");
-  });
-  it("a question only the client can answer reaches them", async () => {
-    const q = { en: "Which day are you closed?", ar: "في أي يوم تغلقون؟" };
-    const r = await stop(`make-asks-client: ${JSON.stringify(q)}`);
-    expect((await queuedMessages(r.records)).filter((m) =>
-      m.kind === "question").map((m) => [m.en, m.ar]))
-      .toEqual([[q.en, q.ar]]);
   });
 });

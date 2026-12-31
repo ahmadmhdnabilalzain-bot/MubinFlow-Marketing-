@@ -48,7 +48,7 @@ async function returned(artifact: string) {
 
 describe("a returned document is never left with nobody", () => {
   it("covers every kind the client approves", () => {
-    expect(KINDS.length).toBeGreaterThan(15);
+    expect(KINDS.length).toBeGreaterThan(10);
   });
   it.each(KINDS)("%s: its maker, or one row with the words", async (kind) => {
     const { makers, rows } = await returned(kind);

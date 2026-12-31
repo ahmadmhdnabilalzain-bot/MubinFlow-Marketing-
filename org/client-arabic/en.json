@@ -18,15 +18,6 @@
     "index": "index.html and the pages: your website, ready to upload",
     "assets": "assets/: the pictures, fonts and scripts the pages use",
     "readme": "README.txt: this note",
-    "guide": [
-      "guide/index.html: how to put your website online, step by step, ",
-      "with any domain name provider and host"
-    ],
-    "upload": [
-      "To put it online, upload every file except the guide folder and ",
-      "this note to your host, keeping the folders as they are. Open ",
-      "guide/index.html first: it shows you how."
-    ],
     "delivery": [
       "Your website {name} is finished. Download it from your order ",
       "page. {line}"
@@ -50,11 +41,6 @@
     "zip": [
       "We deliver your finished website as a zip file, with a note ",
       "in English and Arabic."
-    ],
-    "link-up": [
-      "Your zip holds a guide folder: open guide/index.html. You buy ",
-      "your own domain name and hosting from the provider you choose, ",
-      "and the guide takes you through it step by step."
     ]
   },
   "outside": {
@@ -113,7 +99,6 @@
     "step.payment": "pay in full, so the design work can start",
     "step.approve": "check the site and give your final approval",
     "step.launch": "confirm the date you want the site to go live",
-    "auto.floor-guidelines": "the design groundwork",
     "auto.council-record": "the design direction",
     "auto.website-concept": "your website concepts",
     "auto.concept-preview": "the concept previews",
@@ -1247,8 +1232,6 @@
   "notices": {
     "conceptsReadyTitle": "Your concepts are ready",
     "conceptsReadyBody": "Have a look and pick the one you like.",
-    "questionWaitingTitle": "We need one answer from you",
-    "questionWaitingBody": "A question is waiting so your work can go on.",
     "briefToApproveTitle": "Your brief is ready to approve",
     "briefToApproveBody": "Read it and confirm, and we will begin.",
     "roundDoneTitle": "Your round of changes is done",

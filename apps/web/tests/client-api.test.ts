@@ -152,17 +152,6 @@ describe("every endpoint, with a bearer token", () => {
       expect((await call("GET", "/orders/nope", { token:
         body.accessToken })).status).toBe(404);
     });
-  it("keeps answers, and refuses a bad body", async () => {
-    const { body } = await login(OWNER, "10.0.1.3");
-    const ok = await call("POST", "/questions/answers", { token:
-      body.accessToken, body: { answers: { "who.for": "Families" } } });
-    expect(ok.status).toBe(200);
-    const g = await w.kit.ports.store.get(CLIENT, "intake", CLIENT);
-    expect(g.ok && g.record.notesData).toContain("Answer who.for: Families");
-    expect((await call("POST", "/questions/answers", { token:
-      body.accessToken, body: { answers: { "a b": "x" } } })).status)
-      .toBe(400);
-  });
   it("says so where no chat can take a message", async () => {
     const { body } = await login(OWNER, "10.0.1.4");
     for (const [p, why] of [["/messages", "not-open"],

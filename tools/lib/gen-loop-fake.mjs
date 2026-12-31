@@ -3,11 +3,11 @@
 // answers by the loop's step, as the real command would, and keeps a
 // log of every call (model, step). No model is called, no money spent.
 import { ruleAnswer } from "./rule-read-standin.mjs";
-import { standInBar } from "./sector-bar-standin.mjs";
 import { readFileSync } from "node:fs";
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
 import { had, ruled } from './had-testkit.mjs';
+import { pointedReply } from './points-testkit.mjs';
 
 /** The words a task says the prompt must hold, as a writer that does as
  * told appends them to what it wrote. */
@@ -23,7 +23,7 @@ export function withFixed(task, text) {
 export function stepOf(system) {
   if (String(system).includes("Rule read. You did not write")) return "rules";
   // (the sections follow it in the system text, after the stable mark)
-  if (/Review (against the same segments|this reply)/.test(system)) {
+  if (/Review (against the segments above|this reply)/.test(system)) {
     return "review";
   }
   if (/Apply every adjustment/.test(system)) return "adjust";
@@ -86,11 +86,10 @@ export function fakeClaude(log) {
         : args[at + 1] ?? "";
       const step = stepOf(sys);
       log.push({ model, step });
-      // a bar is answered only where one was put: a seat asked for the
-      // object alone sends nothing beside it
-      const sent = `${sys}\n${task}`;
-      const result = obeyed(step, task, ANSWER[step](task))
-        + (sent.includes("The points, by number") ? standInBar(sent) : "");
+      let said = task;
+      try { said = saidIn(task); } catch { /* a plain task */ }
+      const result = pointedReply(said,
+        obeyed(step, task, ANSWER[step](task)));
       const body = { result, total_cost_usd: 0.01, session_id: "fake",
         modelUsage: { [model]: {} }, usage: { input_tokens: 10,
           output_tokens: 10 } };

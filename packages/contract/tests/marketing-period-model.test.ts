@@ -3,9 +3,8 @@ import {
   MarketingPeriodBudget, MarketingExpectation,
 } from "../src/marketing-product-money";
 import {
-  MarketingPlanApproval, MarketingTopUp,
+  MarketingTopUp,
 } from "../src/marketing-product-billing";
-import { MarketingServicePrice } from "../src/marketing-product-records";
 import { MarketingSignupOrder } from "../src/marketing-product-signup";
 import { MarketingTask } from "../src/marketing-product-agent";
 import { product } from "./marketing-product-fixture";
@@ -19,7 +18,6 @@ const ok = (s: { safeParse(v: unknown): { success: boolean } }, v: unknown) =>
   s.safeParse(v).success;
 
 const KEYED = [
-  ["the plan approval", MarketingPlanApproval, "plan-approval"],
   ["the top-up", MarketingTopUp, "top-up"],
   ["the period budget", MarketingPeriodBudget, "period-budget"],
   ["the expectation", MarketingExpectation, "expectation"],
@@ -34,21 +32,6 @@ describe("4nr: a record of the plan is keyed by a period, not a month", () => {
       expect(ok(schema, { ...good, period: MONTH })).toBe(false);
       expect(ok(schema, { ...good, period: "2026-12-20-45d" })).toBe(true);
     });
-  it("the price row of a service takes a period and refuses a month", () => {
-    const row = { client: "sample-cafe", service: "search",
-      priceForPeriod: "1500.00", tier: "growth",
-      writtenAt: "2026-12-06T09:00:00Z" };
-    expect(ok(MarketingServicePrice,
-      { ...row, period: "2026-12-20-45d" })).toBe(true);
-    expect(ok(MarketingServicePrice, { ...row, period: MONTH })).toBe(false);
-  });
-  it("the price row says no month either", () => {
-    const row = { client: "sample-cafe", service: "search",
-      period: "2026-12-20-45d", tier: "growth",
-      writtenAt: "2026-12-06T09:00:00Z" };
-    expect(ok(MarketingServicePrice, { ...row, monthlyPrice: "1500.00" }))
-      .toBe(false);
-  });
   it("an order holds a period of days, and no month", () => {
     const order = product("signup-order");
     expect(ok(MarketingSignupOrder, order)).toBe(true);

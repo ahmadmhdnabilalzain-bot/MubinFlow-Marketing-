@@ -18,6 +18,7 @@ import { FREES } from '../lib/picture-client.mjs';
 import { endsHeld } from './held-end.mjs';
 import { released } from './shelf.mjs';
 import { talkProblems } from '../lib/talks.mjs';
+import { withBasis } from '../lib/judge-basis-testkit.mjs';
 
 const STEP = 'website-visuals';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -42,8 +43,8 @@ function setUp() {
     orderFileVersion: 1 };
   const file = path.join(dir, 'order.json');
   fs.mkdirSync(path.join(dir, 'docs'));
-  fs.writeFileSync(file, JSON.stringify({ client: 'c', orderVersion: 1,
-    records: [made], signed: ['website-concept'] }));
+  fs.writeFileSync(file, JSON.stringify(withBasis(dir, { client: 'c',
+    orderVersion: 1, records: [made], signed: ['website-concept'] })));
   return { dir, file, png, made };
 }
 
@@ -124,7 +125,8 @@ function sendPhoto({ dir, file }, bytes = 'the shop') {
   const photo = path.join(dir, 'shop.png');
   fs.writeFileSync(photo, bytes);
   const intake = path.join(dir, 'intake.json');
-  fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
+  fs.writeFileSync(intake, JSON.stringify({ brief: 'the brief in the '
+    + 'client\'s own words', uploads: [{ name: 'shop.png',
     ref: photo, use: { allowed: true }, look: { own: true, sharp: true,
       privateData: false, shows: 'the shop' } }] }));
   fs.writeFileSync(file, JSON.stringify({ ...read(file),

@@ -10,9 +10,9 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## Counts
 
-- reachable: 399
-- works: 6
+- reachable: 351
 - cannot-reach: 6
+- works: 5
 
 ## Gaps
 
@@ -49,14 +49,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - onboarding-pack sign-off: verdict
   signoff_decide: reachable
-- assessment-social sign-off: read-docs
-  artifact_read: reachable
-- assessment-social sign-off: verdict
-  signoff_decide: reachable
-- agency-recommendation start: read-docs
-  artifact_read: reachable
-- agency-recommendation start: write-doc
-  artifact_submit: reachable
 - research-dossier sign-off: read-docs
   artifact_read: reachable
 - research-dossier sign-off: verdict
@@ -152,14 +144,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - arabic-brand-sheet start: write-doc
   artifact_submit: reachable
-- assessment-arabic start: read-docs
-  artifact_read: reachable
-- assessment-arabic start: write-doc
-  artifact_submit: reachable
-- assessment-arabic start: survey-site
-  site_survey: reachable
-- assessment-arabic start: read-web
-  web_read: reachable
 
 ## client-onboarding
 
@@ -208,14 +192,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## copywriter
 
-- assessment-copy start: read-docs
-  artifact_read: reachable
-- assessment-copy start: write-doc
-  artifact_submit: reachable
-- assessment-copy start: survey-site
-  site_survey: reachable
-- assessment-copy start: read-web
-  web_read: reachable
 - copy-deliverable start: read-docs
   artifact_read: reachable
 - copy-deliverable start: write-doc
@@ -236,18 +212,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - arabic-brand-sheet sign-off: read-docs
   artifact_read: reachable
 - arabic-brand-sheet sign-off: verdict
-  signoff_decide: reachable
-- assessment-copy sign-off: read-docs
-  artifact_read: reachable
-- assessment-copy sign-off: verdict
-  signoff_decide: reachable
-- assessment-design sign-off: read-docs
-  artifact_read: reachable
-- assessment-design sign-off: verdict
-  signoff_decide: reachable
-- assessment-arabic sign-off: read-docs
-  artifact_read: reachable
-- assessment-arabic sign-off: verdict
   signoff_decide: reachable
 - brand-guidelines start: read-docs
   artifact_read: reachable
@@ -279,6 +243,10 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   signoff_decide: reachable
 - design-deliverable sign-off: judge-made
   artifact_read: reachable
+- video-brief sign-off: read-docs
+  artifact_read: reachable
+- video-brief sign-off: verdict
+  signoff_decide: reachable
 - production-plan sign-off: read-docs
   artifact_read: reachable
 - production-plan sign-off: verdict
@@ -299,10 +267,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   signoff_decide: reachable
 - video-deliverable sign-off: see-made
   media_make/site_look/site_check: cannot-reach (gap)
-- video-brief sign-off: read-docs
-  artifact_read: reachable
-- video-brief sign-off: verdict
-  signoff_decide: reachable
 - cro-audit sign-off: read-docs
   artifact_read: reachable
 - cro-audit sign-off: verdict
@@ -470,16 +434,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## graphic-designer
 
-- assessment-design start: read-docs
-  artifact_read: reachable
-- assessment-design start: write-doc
-  artifact_submit: reachable
-- assessment-design start: survey-site
-  site_survey: reachable
-- assessment-design start: see-web
-  web_capture+site_look: reachable
-- assessment-design start: walk-app
-  order_pictures: works
 - design-deliverable start: read-docs
   artifact_read: reachable
 - design-deliverable start: write-doc
@@ -522,14 +476,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## managing-director
 
-- agency-recommendation sign-off: read-docs
-  artifact_read: reachable
-- agency-recommendation sign-off: verdict
-  signoff_decide: reachable
-- win-plan sign-off: read-docs
-  artifact_read: reachable
-- win-plan sign-off: verdict
-  signoff_decide: reachable
 - budget-allocation sign-off: read-docs
   artifact_read: reachable
 - budget-allocation sign-off: verdict
@@ -582,14 +528,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## marketing-strategist
 
-- win-plan start: read-docs
-  artifact_read: reachable
-- win-plan start: write-doc
-  artifact_submit: reachable
-- win-plan start: read-web
-  web_read: reachable
-- win-plan start: see-web
-  web_capture+site_look: reachable
 - research-dossier start: read-docs
   artifact_read: reachable
 - research-dossier start: write-doc
@@ -688,10 +626,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - learning-log sign-off: verdict
   signoff_decide: reachable
-- assessment-paid sign-off: read-docs
-  artifact_read: reachable
-- assessment-paid sign-off: verdict
-  signoff_decide: reachable
 - paid-media-plan sign-off: read-docs
   artifact_read: reachable
 - paid-media-plan sign-off: verdict
@@ -703,10 +637,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - paid-report sign-off: read-docs
   artifact_read: reachable
 - paid-report sign-off: verdict
-  signoff_decide: reachable
-- assessment-search sign-off: read-docs
-  artifact_read: reachable
-- assessment-search sign-off: verdict
   signoff_decide: reachable
 - seo-audit sign-off: read-docs
   artifact_read: reachable
@@ -727,14 +657,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## ppc-specialist
 
-- assessment-paid start: read-docs
-  artifact_read: reachable
-- assessment-paid start: write-doc
-  artifact_submit: reachable
-- assessment-paid start: survey-site
-  site_survey: reachable
-- assessment-paid start: platform-figures
-  platform_read: reachable
 - paid-media-plan start: read-docs
   artifact_read: reachable
 - paid-media-plan start: write-doc
@@ -792,18 +714,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## seo-specialist
 
-- assessment-search start: read-docs
-  artifact_read: reachable
-- assessment-search start: write-doc
-  artifact_submit: reachable
-- assessment-search start: survey-site
-  site_survey: reachable
-- assessment-search start: read-web
-  web_read: reachable
-- assessment-search start: see-web
-  web_capture+site_look: reachable
-- assessment-search start: speed
-  site_speed: reachable
 - seo-audit start: read-docs
   artifact_read: reachable
 - seo-audit start: write-doc
@@ -833,24 +743,16 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## social-media-manager
 
-- assessment-social start: read-docs
+- video-brief start: read-docs
   artifact_read: reachable
-- assessment-social start: write-doc
+- video-brief start: write-doc
   artifact_submit: reachable
-- assessment-social start: survey-site
-  site_survey: reachable
-- assessment-social start: read-web
-  web_read: reachable
 - content-calendar start: read-docs
   artifact_read: reachable
 - content-calendar start: write-doc
   artifact_submit: reachable
 - content-calendar start: best-hour
   hour_to_post: reachable
-- video-brief start: read-docs
-  artifact_read: reachable
-- video-brief start: write-doc
-  artifact_submit: reachable
 - trend-watch start: read-docs
   artifact_read: reachable
 - trend-watch start: write-doc

@@ -55,15 +55,13 @@ import rubric from '../org/cd-rubric.json' with { type: 'json' };
 import { orderAsk } from './lib/order-context.mjs';
 import { signedHeadlines } from './lib/signed-headlines.mjs';
 import { paidPlace } from './lib/bought-place.mjs';
+import { SERVICE_OF_KIND } from './lib/service-of-kind.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:page-layout', 'judge:web-copy'];
 
 const CD_KINDS = Object.keys(rubric.kinds);
-/** The pool service each kind's judge calls name (4vc). */
-export const SERVICE_OF_KIND = { page: 'website',
-  'app-screen': 'website', effect: 'website', post: 'social-content',
-  story: 'social-content', ad: 'social-campaigns' };
+export { SERVICE_OF_KIND };
 // An effect is asked about its picture in tools/effects-beat.mjs; every
 // other kind the rubric covers, an app screen included, is asked here.
 export const FIT_KINDS = CD_KINDS.filter((k) => k !== 'effect');
@@ -168,11 +166,10 @@ export async function main(argv) {
   paidPlace(a.out);
   return floorRow(a, async () => {
     const ev = evidenceNow();
-    await ensureReferences({ pack: ['creative-director'],
-      guidelines: true, evidence: true, pictures: splitRefused(
-        evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
-      ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
-        : {}) });
+    await ensureReferences({ evidence: true, pictures: splitRefused(
+      evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
+    ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
+      : {}) });
     const { claudeAsk } = await import('./lib/claude-ask.mjs');
     return judged(a, ev, claudeAsk);
   });
@@ -225,7 +222,8 @@ async function judged(a, ev, raw) {
       c.MARKETING_LIVE_ASPECTS.includes(x)) });
   const deps = { judge, now: () => new Date().toISOString(),
     talks: talkShelf(path.dirname(path.resolve(a.out))),
-    seats: judgeSeats({ job: a.job }) };
+    seats: judgeSeats({ job: a.job,
+      service: SERVICE_OF_KIND[a.kind] }) };
   const judged = await underOrder(order, () => judgeRuns({ m, c, n:
     Number(a.runs ?? 1), out: a.out,
     deps,

@@ -29,6 +29,16 @@ export type MarketingConsultRef = z.infer<typeof MarketingConsultRef>;
 
 const agent = text(1, 60);
 
+/** A point is its words, or a list of entries with their own points. */
+const Points = z.record(z.string(), z.union([
+  z.string(), z.array(z.record(z.string(), z.string()))]));
+export type MarketingTalkPoints = z.infer<typeof Points>;
+
+/** The points of a call that speaks to another agent, beside its words. */
+const points = Points.optional().describe("Required: each point of this "
+  + "message, beside your words. A call without them files nothing and "
+  + "answers with the list.");
+
 /** `consult`: an open question to one colleague, or to several in one
  * talk. Documents go by reference. */
 export const MarketingConsultInput = z.strictObject({
@@ -40,6 +50,7 @@ export const MarketingConsultInput = z.strictObject({
   options: z.array(said).min(1).optional(),
   ref: z.union([MarketingConsultRef,
     z.array(MarketingConsultRef).min(1)]).optional(),
+  points,
 });
 export type MarketingConsultInput = z.infer<typeof MarketingConsultInput>;
 
@@ -55,6 +66,7 @@ export const MarketingConsultAnswerInput = z.strictObject({
   /** Only on the take-back question, asked of the manager: whether the
    * earlier "does not stand" is taken back. */
   takeBack: z.boolean().optional(),
+  points,
 });
 export type MarketingConsultAnswerInput =
   z.infer<typeof MarketingConsultAnswerInput>;
@@ -67,6 +79,7 @@ export const MarketingTalkCloseInput = z.strictObject({
   talk: text(1, 120),
   settled: z.boolean(),
   words: said,
+  points,
 });
 export type MarketingTalkCloseInput =
   z.infer<typeof MarketingTalkCloseInput>;
@@ -82,9 +95,9 @@ export type MarketingTalkReadInput = z.infer<typeof MarketingTalkReadInput>;
 /** The channels on which the app holds talks between agents. */
 export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "hand-over", "review-point", "override", "return",
-  "meeting-decisions", "meeting-action", "council", "floor-guide",
+  "meeting-decisions", "meeting-action", "council",
   "team-queue", "intake-review", "floor-judge", "arabic-approve",
-  "attempt-judge", "reader-panel", "read-back-page", "search-change-set",
+  "attempt-judge", "reader-panel", "search-change-set",
   "ad-reading", "intake-watch", "lesson", "build-review", "support",
   "contact-check", "click-cap"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
@@ -92,6 +105,7 @@ export { MARKETING_SAY_FULL, MARKETING_SAY_RULING,
   MARKETING_SAY_TAKE_BACK, MARKETING_TALK_ASKS,
   MARKETING_TALK_ROUNDS, MARKETING_TALK_RULING_ASKS }
   from "./marketing-rounds";
+
 
 const Turn = z.strictObject({
   by: MarketingAgentId,
@@ -101,6 +115,9 @@ const Turn = z.strictObject({
     "event"]),
   text: said,
   at: Timestamp,
+  /** What the message holds, point by point (org/talk-content.json),
+   * beside its words. A turn from before the points still reads. */
+  points: Points.optional(),
   /** A seat said no, or nothing: the talk is held until released. */
   refusal: z.boolean().optional(),
   /** A person released the hold here: asks and tries start again. */
@@ -159,6 +176,10 @@ export const MarketingConsult = z.strictObject({
   asker: MarketingAgentId,
   to: MarketingAgentId,
   askerTask: text(1, 120),
+  /** The task that first asked, once a later move has a task of its own. */
+  askedIn: text(1, 120).optional(),
+  /** The ruler has no task yet: what it must be shown cannot be read. */
+  unshown: z.literal(true).optional(),
   consultTask: text(1, 120),
   n: z.number().int().min(1),
   question: said,
@@ -174,7 +195,8 @@ export const MarketingConsult = z.strictObject({
   jobRef: boundedText(1, 120, "id").optional(),
   state: z.enum(["open", "answered", "confirmed"]),
   channel: z.enum(MARKETING_TALK_CHANNELS),
-  turns: z.array(Turn),
+  turns: z.array(Turn).min(1, "a talk with no turn was one-way: it is "
+    + "not read (5dg)"),
   /** A task of the talk was cancelled: who, when, and how many turns had
    * been said. The seat's own reason, if it gave one, is the next turn. */
   cancelled: z.strictObject({ by: MarketingAgentId, at: Timestamp,
@@ -185,6 +207,8 @@ export const MarketingConsult = z.strictObject({
   /** The one piece it is about that is no document: a post, a comment,
    * a reply. Given by whoever opens the talk. */
   piece: text(1, 120).optional(),
+  /** Our own housekeeping: it holds no delivery or closing. */
+  housekeeping: z.literal(true).optional(),
   /** The order an intake chat is for, told before that has a job. */
   order: boundedText(1, 100, "id").optional(),
   /** Which of that order's chats: one order has a chat a service. */
@@ -209,12 +233,6 @@ export const MarketingConsult = z.strictObject({
   choice: z.number().int().min(0).optional(),
   askedAt: Timestamp,
   answeredAt: Timestamp.optional(),
-  /** Of an old record: the seats it named that no roster holds, as they
-   * were stored. A roster seat stands in their place above. */
-  was: z.strictObject({ asker: text(1, 120), to: text(1, 120) })
-    .partial().optional(),
-  /** Of an old record: the confirmed talk that settled it. */
-  settledBy: boundedText(1, 120, "id").optional(),
 }).superRefine((c, ctx) => {
   const done = c.state !== "open";
   const has = c.answer !== undefined && c.answeredAt !== undefined;

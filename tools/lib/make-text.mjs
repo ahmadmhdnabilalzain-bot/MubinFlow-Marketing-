@@ -2,6 +2,7 @@
 // order holds that every agent of it shares, and the one line each
 // artifact adds to its task. The agents decide the content; these words
 // say what is asked and in which shape the code can take it.
+import { pointWords } from './point-words.mjs';
 import { usableUploads } from './client-pictures.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -62,14 +63,19 @@ export function sharedOf(order, read, reviewing = false,
 
 const WORDS = {
   'business-read': 'Write the business read of this client before any '
-    + 'other work (skills/industry-playbooks/know-the-business.md: read '
-    + 'it). Your final message is the read itself and nothing else. Its '
+    + 'other work. Your final message is the read itself and nothing '
+    + 'else. Its '
     + 'first section, before any field, is `Ambition:` (required): the '
     + 'biggest credible picture of what this client is and could become, '
     + 'in the client\'s own words where they gave them. ' + AMBITION_NOTE
     + ' Then one screen, one line a field, from the signed intake in the '
-    + 'shared material; write `Not known:` and who is asked for what the '
-    + 'intake does not say. Then at least five statements for the '
+    + 'shared material. The fields: Category; What is sold; To whom (the '
+    + 'buyer and the user); Revenue event and decision time; How the '
+    + 'category\'s leaders present themselves; What the work must make '
+    + 'true; What would look wrong for the category; Open fields. Write '
+    + '`Not known:` for what the intake does not '
+    + 'say: our team is told, the client is asked nothing. Then at '
+    + 'least five statements for the '
     + 'creative council, each its own paragraph starting S1, S2, S3, S4, '
     + 'S5 in plain letters (no bold, no list mark, no heading before it): '
     + 'what the work must make true, each a vision of the result. Put the '
@@ -89,7 +95,8 @@ const WORDS = {
     + 'nothing else; submit no document.',
   'client-brief': 'Build the client brief from the signed intake and the '
     + 'business read in the shared material (they hold what the client '
-    + 'said; do not invent figures: write not known and who is asked). '
+    + 'said; do not invent figures, and ask nobody anything: a line with '
+    + 'no answer says not known and why). '
     + 'Submit it for review (`as` for-review), not as a draft.',
   'assessment-website': 'Assess the client\'s current website for this '
     + 'order: read the signed client brief with `artifact_read`, look at '
@@ -127,7 +134,8 @@ export function notesOf(order) {
   const rows = [...Object.entries(s.floor ?? {}).map(([k, a]) =>
     `${k}: ${flat(a?.value)}`),
   ...Object.entries(s.brief ?? {}).map(([k, v]) => `${k}: ${flat(v)}`),
-  ...(s.benchmarks ?? []).map((b) => `Reference ${b.url ?? b.handle}: `
+  ...(s.benchmarks ?? []).map((b) =>
+    `Reference ${b.url ?? b.handle ?? b.named}: `
     + `${b.like}`),
   `Deliverables the client confirmed: ${(s.deliverables?.list ?? [])
     .join('; ')}`];
@@ -151,7 +159,7 @@ export function intakeRecordOf(order, at) {
 export function ownOf(envelope, by) {
   const own = (envelope.ledger ?? [])
     .filter((p) => p.state === 'open' && p.by === by)
-    .map((p) => `${p.id}: ${p.text}`);
+    .map((p) => `${p.id}: ${pointWords(p)}`);
   return own.length === 0 ? undefined : { openItems: [], back: {
     status: envelope.status, by: [], notes: [], own } };
 }
@@ -167,5 +175,6 @@ export function returnedOf(envelope, signOff) {
     notes: envelope.reviews.filter((r) => r.verdict !== 'agree')
       .map((r) => `${r.by} said ${r.verdict}`
         + (r.note ? `: ${r.note}` : '')),
-    blocking: open.map((p) => `${p.id} (${p.by}): ${p.text}`) } };
+    blocking: open.map((p) =>
+      `${p.id} (${p.by}): ${pointWords(p)}`) } };
 }

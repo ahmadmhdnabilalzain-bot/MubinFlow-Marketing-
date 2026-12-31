@@ -16,7 +16,7 @@ const OK = { "snapchat-profile": UUID, "linkedin-page": "107655573",
 const form = (platforms: string[], extra: object = {}) => ({
   platforms: platforms.map((platform) => ({ platform, adAccount: null })),
   goal: "visits", emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 9000, tier: null, accounts: OK, ...extra });
+  monthlyAdBudgetAed: 9000, accounts: OK, ...extra });
 const why = (f: unknown) => {
   const r = parseMarketingAdsForm(f);
   return r.ok ? "" : r.why;
@@ -68,10 +68,12 @@ describe("what a platform needs before a client pays", () => {
 describe("the table", () => {
   it("names the page each need and minimum was read from", () => {
     for (const x of [...ADS_NEEDS, ...Object.values(ADS_MINIMUMS)]) {
-      // or the sourced row of the ads specialist, by its number
-      expect(x.source).toMatch(new RegExp("^(docs\\.zernio\\.com/platforms/"
-        + "\\w|developers\\.facebook\\.com/documentation/\\w"
-        + "|skills/ppc-specialist/sources\\.md#S\\d)"));
+      // or the platform's own page, read for that figure
+      expect(x.source.replace("https://", "")).toMatch(new RegExp(
+        "^(docs\\.zernio\\.com/platforms/\\w"
+        + "|developers\\.facebook\\.com/documentation/\\w"
+        + "|support\\.google\\.com/google-ads/"
+        + "|ads\\.tiktok\\.com/help/)"));
     }
   });
   it("asks LinkedIn for either role on the page", () => {

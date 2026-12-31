@@ -8,7 +8,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { judgePresence } from "../src/server/chat-presence";
-import { findLines } from "../src/server/earlier-lines";
 import { underChat } from "../src/server/chat";
 import { runnerChatPeople, runnerSheetAsk }
   from "../src/server/chat-people";
@@ -23,6 +22,8 @@ import { SERVER_UNSET, standInClaude }
 import { ensureJobFolder }
   from "../../../packages/host-prod/src/job-usage";
 import { CLIENT, jobWorld, markPaid } from "./job-world";
+import { createCited }
+  from "../../../packages/marketing/tests/marketing/services/inputs-kit";
 
 const sdk = vi.hoisted(() => {
   const calls: string[] = [];
@@ -82,7 +83,8 @@ afterAll(async () => {
 async function delivered() {
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  const put = await w.kit.ports.store.create(CLIENT, "document", {
+  // what it cites is filed first: nothing builds on an unfiled document
+  const put = await createCited(w.kit.ports.store, CLIENT, {
     client: CLIENT, jobNumber: w.job, envelope: { ...base,
       client: CLIENT, version: 40, status: "signed-off",
       signOff: { by: "operations-manager", date: "2027-07-01" } },
@@ -105,10 +107,6 @@ const reaches = async (count: () => number, road: () => Promise<unknown>) => {
 describe("every road of the web server to a seat", () => {
   it("presence: is the client asking after us", () => reaches(asked,
     () => judgePresence("are you there?", "kestrel-bakery")));
-  it("recall: the old lines a question is about", () => reaches(asked,
-    // the stand-in's answer holds no list: only the call is walked
-    () => findLines("what did I say?", ["we sell bread"],
-      "kestrel-bakery").catch(() => [])));
   it("the document sheet, inside the intake chat", () => reaches(asked,
     () => withUsage({ job: intakeJob("kestrel-bakery"),
       step: "intake-chat", role: "client-onboarding", preBrief: true },
@@ -130,7 +128,8 @@ describe("every road of the web server to a seat", () => {
       "website", brief: {} } as never))
       .catch(() => undefined)));
   it("the intake chat's ruler", () => reaches(() => sdk.calls.length,
-    () => inChat(() => runnerChatPeople().ruler.rule(talk as never))
+    () => inChat(() => runnerChatPeople().ruler.rule(talk as never,
+      { brief: "No order is tied to this.", client: "", work: "Words." }))
       .catch(() => undefined)));
   it("the scope judge of a job page chat", () => reaches(
     () => sdk.calls.length,
@@ -155,6 +154,6 @@ describe("every road of the web server to a seat", () => {
       readFileSync(f, "utf8").replace(/^\s*(\/\/|\*|\/\*\*).*$/gm, "")))
       .map((f) => path.relative(src, f));
     expect(found.sort()).toEqual(["server/chat-people.ts",
-      "server/chat-presence.ts", "server/earlier-lines.ts"]);
+      "server/chat-presence.ts"]);
   });
 });

@@ -1,7 +1,6 @@
 // The switches: the review switch, pause and resume, and the two
 // settings of the client. Each is a change by the person the policy
-// names, kept with an audit entry, in one transaction with the
-// standing releases it moves.
+// names, kept with an audit entry.
 import {
   marketingLevelOf, type MarketingSigner, type MarketingSwitch,
 } from "@payroll/contract";
@@ -11,7 +10,6 @@ import {
   marketingSafely,
 } from "./common";
 import type { MarketingPlanOptions } from "./plan-stated";
-import { marketingLevelChange } from "./switches-level";
 import {
   MarketingPauseIn, MarketingResumeIn, MarketingReviewIn,
 } from "./switches-input";
@@ -67,14 +65,6 @@ async function change(s: MarketingStoreOps, o: MarketingPlanOptions,
     already: true, version: got.version });
   const next = { ...got.record, ...part };
   const level = marketingLevelOf(next);
-  const moved = await marketingLevelChange(s, { client: c.client,
-    from: got.record.level, to: level, today: c.today,
-    planApproved: next.planApproved }, o);
-  // a pause needs no fact it cannot read: the level is 0 whatever the
-  // standing releases are, and they are put right when work resumes
-  if (!moved.ok && !(c.tolerant && moved.code === "facts-missing")) {
-    return moved;
-  }
   const w = await s.replace(c.client, "switch", { ...next, level,
     changedBy: c.signer, changed: c.changed, changedAt: c.now },
   got.version);

@@ -73,7 +73,6 @@ export async function finish(form: FormData) {
   if (!r.ok) return back({ step: "business", email,
     proof: text(form, "proof"), error: r.code, ...keep(form) });
   await dropTyped();
-  await w.flow.startStudy(r.client);
   const owner = { ...r.owner, role: "client-owner" as const };
   // a client is opened for the walk once it has a profile; this is
   // tried now, and again when the business step is saved

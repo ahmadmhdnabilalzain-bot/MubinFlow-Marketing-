@@ -23,17 +23,9 @@
 //     before any step is recorded; the old intake is kept superseded)
 //   node tools/visual-flow.mjs screens <order.json> --dir <folder>
 //     (files the folder's product screens as intake uploads; no call)
-//   node tools/visual-flow.mjs ask <order.json> --question <q.json>
-//     (an agent's question for the client: {question, why, options?,
-//     blocking, needs, by}; one bilingual message is queued; a blocking
-//     one holds only the steps in "needs")
-//   node tools/visual-flow.mjs answer <order.json> --id q1 --by <name>
-//     (--option <key> | --said "<words>")   remind <order.json>
-//     read-questions <order.json> (the read's open fields as questions)
-//     brief-arabic <order.json> (the Arabic seat drafts the brief)
-//     readback <order.json> (a second seat restates the signed brief;
-//     a fact mismatch holds the order)   readback-confirm <order.json>
-//     --typed <word> --by <name>   questions <order.json>
+//   node tools/visual-flow.mjs brief-arabic <order.json> (the Arabic
+//     seat drafts the brief)   readback <order.json> (a second seat
+//     restates the signed brief; a fact mismatch holds the order)
 //   node tools/visual-flow.mjs council <order.json> [--run-dir d]
 //     [--rehearse | --preflight]
 //     [--members <module, for a trial>] [--job-number C-NNNN-JNNN]
@@ -49,6 +41,8 @@
 //     --job-number <n>  (the agents make business-read, client-brief or
 //     assessment-website; run under tsx, LEDGER 4lc) and
 //     signoff <order.json> <artifact> --typed <word> [--by name]
+//     [--client <id of the signed-in seat>; without it only our own
+//     site's order is signed]
 //     [--said "<the sentence the word was in>"]
 //   node --import tsx tools/visual-flow.mjs new-concepts <order.json>
 //     --said "<words>" --by owner  (sets the signed concept round aside)
@@ -67,7 +61,7 @@
 //     [--doc <document.json>]
 //   node tools/visual-flow.mjs pick <order.json> <pick.json>
 //   node tools/visual-flow.mjs motion <order.json> <choice.json>
-//     (LEDGER 4lo: static, 3d or animated, after the pick)
+//     (LEDGER 5bb, 5dq: live 3D, film or made 3D, before payment)
 //   node tools/visual-flow.mjs build <order.json> <record.json>
 //     [--doc <website-build.json>]  (with --doc, run under `--import
 //     tsx`: the build is also filed on the job, so approval and the
@@ -107,8 +101,7 @@
 //     owner before its concept passed the floor gate)
 import { NO_FILE } from './delivery-dispatch.mjs';
 
-export const CLIENT_TALK = ['ask', 'answer', 'remind', 'read-questions',
-  'readback', 'readback-confirm', 'brief-arabic', 'questions'];
+export const CLIENT_TALK = ['readback', 'brief-arabic'];
 
 /** Commands that need no references: they make and judge no picture. */
 export const NO_REFERENCES = ['init', 'paid', 'next', 'reintake', 'make',

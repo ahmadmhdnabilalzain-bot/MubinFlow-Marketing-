@@ -9,6 +9,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import { queuedMessages }
   from "../../worker-service/src/client-messages";
+import { agreedYes } from "./ads-agreed";
 import { adsFormStore } from "../src/ads-form";
 import { pgRecords } from "../src/kv";
 import { writeSearchForm } from "../src/search-form";
@@ -44,7 +45,7 @@ const logoIntake = async (w: Paying) => {
     client: CLIENT, service: "logo-identity", order: w.order,
     status: "handed-over", sector: "food-drink", scenario: null,
     turns: [], brief: {}, briefVersion: 1, uploads: [], study: null,
-    ready: true, startedAt: at(), directionPicked: "refined-wordmark",
+    ready: true, startedAt: at(),
     floor: { names: { value: "Demo Bakery", at: at() },
       feel: { value: "warm", at: at() },
       usages: { value: "Shop sign, boxes", at: at() } } } as never);
@@ -83,11 +84,13 @@ const ads = async (w: Paying) => {
   const saved = await adsFormStore(w.h.db, w.h.time.iso)
     .save(CLIENT, w.order, { platforms: [{ platform: "meta",
       adAccount: null }], goal: "enquiries", emirates: ["dubai"],
-    languages: ["english"], monthlyAdBudgetAed: 3000, tier: null,
+    languages: ["english"], monthlyAdBudgetAed: 3000,
     accounts: { "meta-page": "yes" },
     destination: { kind: "instant-form", pageId: "100200300",
       formId: "400500600", link: "https://demo.example/enquire" } });
   expect(saved).toMatchObject({ ok: true });
+  // the client's yes to the budget, or no payment page is opened
+  await agreedYes(w.h, w.order, 3000);
 };
 
 export const BEFORE: Record<string, (w: Paying) => Promise<unknown>> = {

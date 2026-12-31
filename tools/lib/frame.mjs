@@ -99,9 +99,28 @@ function oldNameProblems(lines, bad) {
   return out;
 }
 
+/** Documents no longer made whose old pool template stays on disk. */
+function goneOf(root) {
+  try {
+    return JSON.parse(fs.readFileSync(
+      path.join(root, 'org/old-pool-templates.json'), 'utf8')).gone;
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+    return [];
+  }
+}
+
 function fileProblems(ctx, f, art, id) {
   const bad = (line, msg) => problem('frame', ctx.show(f.rel), line, msg);
-  if (!art) return [bad(null, `no artifact "${id}" in org/artifacts.json`)];
+  const gone = goneOf(ctx.root).includes(id);
+  if (!art) {
+    return gone ? []
+      : [bad(null, `no artifact "${id}" in org/artifacts.json`)];
+  }
+  if (gone) {
+    return [bad(null, `"${id}" is made: org/old-pool-templates.json `
+      + 'calls it gone')];
+  }
   if (art.producer !== ctx.id) {
     if (handedOver(ctx, art)) return [];
     return [bad(null, `artifact ${id} is produced by ${art.producer}`)];

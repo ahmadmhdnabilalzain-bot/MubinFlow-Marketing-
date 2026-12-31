@@ -31,7 +31,6 @@ export const WINDOWS: Record<string, readonly string[]> = {
   x: ["12:30", "18:30", "21:00"],
   youtube: ["18:00", "20:00", "13:00"],
   snapchat: ["20:00", "21:30", "13:00"],
-  pinterest: ["20:30", "21:30", "12:30"],
   threads: ["12:30", "19:30", "21:00"],
 };
 export const LAST_WINDOW = "21:30";

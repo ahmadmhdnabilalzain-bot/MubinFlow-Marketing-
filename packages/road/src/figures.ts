@@ -85,8 +85,7 @@ export async function enterTargets(w: World, client: string,
     basis: "an estimate from the account's own 28 days",
     readBy: "daily reach" };
   const r = await w.ports.store.create(client, "targets", { client,
-    period, version: 1, startsOn, tiers: [{ tier: "standard", rows: [row],
-      noBasisYet: [] }], chosen: "standard", computedAt: w.time.iso() } as
-    never);
+    period, version: 1, startsOn, rows: [row], noBasisYet: [],
+    computedAt: w.time.iso() } as never);
   if (!r.ok) throw new Error(r.message);
 }

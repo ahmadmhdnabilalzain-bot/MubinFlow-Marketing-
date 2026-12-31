@@ -148,14 +148,6 @@ describe("client-approve", () => {
     expect(code(run(p, "signed-off", move, {}, sOff(p))))
       .toBe("no-client-approval");
   });
-  it("needs the approval first when the strategy is major", () => {
-    const m = withApprover();
-    const f = { major: true };
-    expect(code(run(m, "signed-off", move, f, sOff(m))))
-      .toBe("approval-missing");
-    const have = { ...sOff(m), approval: { by: approver(m), date: D1 } };
-    expect(code(run(m, "signed-off", move, f, have))).toBe("ok");
-  });
   it("refuses a second client approval", () => {
     const have = { ...sOff(e), clientApproval: { name: "F", role: "R",
       date: D1, proof: "P" } };
@@ -175,13 +167,6 @@ describe("release", () => {
     const e = plain();
     expect(code(run(e, "draft", rel()))).toBe("wrong-status");
     expect(code(run(e, "released", rel()))).toBe("wrong-status");
-  });
-  it("needs the approval of a major document", () => {
-    const e = withApprover();
-    expect(code(run(e, "signed-off", rel(), { major: true }, sOff(e))))
-      .toBe("approval-missing");
-    expect(code(run(e, "signed-off", rel(), {}, sOff(e)))).not
-      .toBe("approval-missing");
   });
   it("needs the client approval when the lifecycle says always", () => {
     const e = clientOwned();

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingActsOf, marketingAttemptsOf, marketingPieceCost,
   marketingRecordAct, marketingRecordAttempt, marketingRedoShare,
-  marketingServicePrices, marketingStoreLedger, marketingWriteServicePrice,
+  marketingStoreLedger, 
   type MarketingStore,
 } from "../../../src/marketing";
 import { fx, uid } from "../kit";
@@ -65,7 +65,7 @@ export function recordsContract(make: () => Promise<MarketingStore>) {
         expect(after.mine).toBe(false);
         expect(after.entry.outcome).toMatchObject({ ok: true });
       });
-    it("keeps attempts, acts and prices", async () => {
+    it("keeps attempts, acts and costs", async () => {
       const s = await make();
       await s.create(C, "piece", fx("piece", C, { id: uid(1) }));
       await marketingRecordAttempt(s, at(1));
@@ -77,9 +77,6 @@ export function recordsContract(make: () => Promise<MarketingStore>) {
       expect((await marketingRecordAct(s, act(1))).ok).toBe(true);
       expect((await marketingRecordAct(s, act(1))).ok).toBe(false);
       expect(await marketingActsOf(s, C, uid(1))).toHaveLength(1);
-      await s.transaction(C, (tx) => marketingWriteServicePrice(tx, price));
-      expect(await marketingServicePrices(s, C,
-        "2026-12-01-31d")).toHaveLength(1);
       const c = await marketingPieceCost(s, C, uid(1), { "cpu-a": 500000 });
       expect(c.total).toBe(2_100_000);
     });

@@ -98,7 +98,6 @@ export const MARKETING_WEBSITE_PARTS = ["website", "header", "footer",
   "gallery", "colours", "fonts", "text", "photos", "logo", "forms",
   "buttons", "banner"] as const;
 
-const MAX_REQUEST = 600;
 
 type Route = { route: "revision" | "request-routing"; reason?: string };
 
@@ -118,9 +117,7 @@ function judge(t: MarketingAdjustAgentTurn, pending: string | undefined,
   if (say === "") return "say is empty";
   if (t.request !== undefined) {
     const r = marketingChatClean(t.request);
-    if (r === "" || r.length > MAX_REQUEST) {
-      return `the request is 1 to ${MAX_REQUEST} characters`;
-    }
+    if (r === "") return "the request is empty";
     if (t.confirmed === true) return "one request for each confirmed "
       + "message: say the new one back first, and record it after the "
       + "client confirms it";
@@ -235,10 +232,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
   Promise<Answer> {
     let notice: string | undefined;
     const earlier = await marketingEarlierTalks(d.ports.store,
-      { client: st.client, own: `changes, job ${st.jobNumber}` },
-      st.turns
-        .filter((x) => x.from === "client")
-        .at(-1)?.text);
+      { client: st.client, own: `changes, job ${st.jobNumber}` });
     for (let n = 0; n < (d.tries ?? 3); n++) {
       const t = await d.agent({ ...(earlier ? { earlier } : {}),
         pictures: await marketingPictureNames(d.ports, st.client),

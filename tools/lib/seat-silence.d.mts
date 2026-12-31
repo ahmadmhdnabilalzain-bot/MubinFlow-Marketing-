@@ -9,6 +9,7 @@ export declare const noTry: (error: unknown) => boolean;
 export declare const unlessSilent: <T>(value: T) => (error: unknown) => T;
 export declare const QUIET_MS: number;
 export declare function useQuietLimit(ms?: number): void;
+export declare const quietMs: () => number;
 export declare function heardFrom<T>(q: AsyncIterable<T>,
   abort: AbortController): AsyncGenerator<T>;
 export declare function endFault(end: { silent?: boolean | undefined;

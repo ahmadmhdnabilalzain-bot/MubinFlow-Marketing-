@@ -81,7 +81,7 @@ export type MarketingGuideDraft = z.infer<typeof MarketingGuideDraft>;
 
 /** The second agent's verdict on each step against its cited page. */
 export const MarketingGuideCheck = z.strictObject({
-  round: z.number().int().min(1).max(MARKETING_TALK_ROUNDS), by: text(1, 60),
+  round: z.number().int().min(1), by: text(1, 60),
   passed: z.boolean(),
   steps: z.array(z.strictObject({ id: boundedText(1, 60, "id"), ok: z.boolean(),
     note: said(1, 400) })),
@@ -93,8 +93,8 @@ export const MARKETING_GUIDE_TASK_STATES = ["drafting", "checked",
   "held"] as const;
 
 /** The task of building the guide of one provider for one job. Key:
- * job and provider. `held` means three rounds did not pass: the
- * operator decides. */
+ * job and provider. `held`: three rounds did not pass, the manager has
+ * ruled and the team has a row; building again goes on (5dg). */
 export const MarketingGuideTask = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
@@ -102,9 +102,9 @@ export const MarketingGuideTask = z.strictObject({
     .regex(/^[a-z0-9][a-z0-9-]{0,40}$/),
   domain: boundedText(3, 253, "standard"),
   state: z.enum(MARKETING_GUIDE_TASK_STATES),
-  rounds: z.number().int().min(0).max(MARKETING_TALK_ROUNDS),
+  rounds: z.number().int().min(0),
   draft: MarketingGuideDraft.optional(),
-  // bound: rule: 5dg, one check a round
+  // bound: rule: 5dg, the checks of the last rounds are kept
   checks: z.array(MarketingGuideCheck).max(MARKETING_TALK_ROUNDS),
   openedAt: Timestamp, closedAt: Timestamp.optional(),
   heldBecause: said(1, 600).optional(),

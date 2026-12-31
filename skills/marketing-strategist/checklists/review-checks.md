@@ -38,7 +38,7 @@ for the strategist's own pass before requesting them.
 
 ## A dossier for a client who gave only a website
 - [!] No client figure is invented: every value only the client holds
-      is "Not known:", with who is asked, and a figure with no source
+      is "Not known:", with the seat of ours asked, and a figure with no source
       is a fault.
 - [!] The dossier did not stop or escalate for want of a client answer:
       the signed brief's questions already ask it.

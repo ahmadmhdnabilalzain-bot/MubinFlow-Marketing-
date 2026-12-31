@@ -9,7 +9,7 @@ const NAME = 'gemini-4-carbon';
 const ALLOWED = new Set(['tools/lib/usage-prices.json',
   'packages/media-gen/src/prices-google-text.ts',
   'packages/viewer-av/src/source.ts', 'org/rules-register.json']);
-const SKIP = new Set(['node_modules', '.cache', 'dist', '.git']);
+const SKIP = new Set(['node_modules', '.cache', 'dist', '.git', '.next']);
 
 function walk(dir, out) {
   if (!fs.existsSync(dir)) return out;

@@ -3,6 +3,7 @@
 // nothing readable, or throws, is an unanswered ask: a talk of its own
 // holds it silent, so the one clock wakes it and the one row tells the
 // Account Manager (talk-unfinished.mjs, talk-due.mjs).
+import { filedWhole } from './talk-points.mjs';
 import { isSilence } from './seat-silence.mjs';
 import path from 'node:path';
 import { keptAsk } from './bar-keep.mjs';
@@ -110,8 +111,11 @@ export async function holdAsk({ file, jobNumber }, { kind, seat, message }) {
     event: 'answerer', question: `An answer is asked for: ${kind}.` }, at);
   const silence = { by: seat, kind: 'event', text: message, at,
     refusal: true, silent: true };
+  // the opener's own question, with its points, before the lock is taken
+  const fresh = talksIn(file).some((x) => x.id === id) ? undefined
+    : await filedWhole(open());
   const t = changeTalk(file, id, (was) => {
-    const talk = was ?? open();
+    const talk = was ?? fresh ?? open();
     return { ...talk, turns: [...talk.turns, silence] };
   });
   noteTalk(homed(t, file, jobNumber), { file, order: jobNumber }, id);

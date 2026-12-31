@@ -42,9 +42,8 @@ import type { MarketingBlocked, MarketingStep }
   from "./lifecycle-moves";
 import { marketingSourceReopens } from "./source-reopen";
 import {
-  marketingHoldProvisional,
-  marketingProvisionalReopens,
-} from "./lifecycle-provisional";
+  marketingHoldStock,
+} from "./lifecycle-stock";
 import { marketingHoldFigures } from "./lifecycle-figures";
 import { MARKETING_TRIGGERED, MarketingTrigger } from "./triggers";
 
@@ -70,9 +69,7 @@ export type MarketingHaveDoc = MarketingHave & {
   returns?: number;
   /** The document waits for a source to read the leaders' figures. */
   waitsForSource?: boolean;
-  /** The assumed brief fields the document was written on. */
-  provisional?: readonly string[];
-  /** The assumed or not-known money figures still open in the body. */
+  /** The not-known money figures still open in the body. */
   figures?: readonly string[];
   /** The documents it is built from, as it names them. */
   builtFrom?: readonly { artifact: string; version: number }[];
@@ -92,7 +89,6 @@ const Doc = z.object({
   returns: z.number().int().min(0).optional(),
   /** The document waits for a source to read the leaders' figures. */
   waitsForSource: z.boolean().optional(),
-  provisional: z.array(z.string()).optional(),
   figures: z.array(z.string()).optional(),
   builtFrom: z.array(z.strictObject({ artifact: z.string(),
     version: z.number().int().min(1) })).optional(),
@@ -112,8 +108,8 @@ const Facts = z.object({
   standing: z.array(z.unknown()).optional(),
   triggers: z.array(z.unknown()).optional(),
   briefUnknown: z.array(z.string()).optional(),
-  /** The fields of the signed brief that hold an assumed value. */
-  briefAssumed: z.array(z.string()).optional(),
+  /** Legal musts the client has none of, still with our team. */
+  legalWaits: z.array(z.string()).optional(),
   /** Promoted products held back by the brief's stock record. */
   stockHolds: z.array(z.strictObject({ product: z.string(),
     why: z.enum(["out-of-stock", "not-on-record"]) })).optional(),
@@ -413,14 +409,13 @@ function assemble(have: D[], given: z.output<typeof Facts>):
   const moves = live.map((d) => marketingMovesFor(d, f));
   const t = triggered(index, seenOf(have), f);
   const starts = selfStarts(live, index, f);
-  const again = [...marketingSourceReopens(live, f.sourceReady),
-    ...marketingProvisionalReopens(live, f.briefAssumed ?? [])]
+  const again = marketingSourceReopens(live, f.sourceReady)
     .filter((s) => may(s.artifact, f));
   const held = awaiting([...starts, ...t.steps, ...again],
-    f.briefUnknown ?? []);
-  const mv = marketingHoldProvisional(moves.flatMap((m) => m.steps),
-    live, f);
-  const go = marketingHoldProvisional(held.go, live, f);
+    f.briefUnknown ?? [], f.legalWaits ?? []);
+  const mv = marketingHoldStock(moves.flatMap((m) => m.steps),
+    f.stockHolds ?? []);
+  const go = marketingHoldStock(held.go, f.stockHolds ?? []);
   const fm = marketingHoldFigures(mv.steps, live, have);
   const fg = marketingHoldFigures(go.steps, live, have);
   return { ok: true,
@@ -433,18 +428,21 @@ function assemble(have: D[], given: z.output<typeof Facts>):
 /** Starts split by whether the client's answers are all in: a start
  * that needs a field still "not known" waits and names the fields. */
 function awaiting(starts: readonly MarketingStep[],
-  unknown: readonly string[]):
+  unknown: readonly string[], legal: readonly string[]):
   { go: MarketingStep[]; wait: MarketingBlocked[] } {
   const go: MarketingStep[] = [];
   const wait: MarketingBlocked[] = [];
   for (const s of starts) {
-    const fields = marketingWaitsFor(s.artifact, unknown);
+    // with a legal must missing nothing is made but the brief
+    const held = s.artifact === "client-brief" ? [] : legal;
+    const fields = [...held, ...marketingWaitsFor(s.artifact, unknown)];
     if (fields.length === 0) go.push(s);
     else {
       wait.push({ artifact: s.artifact, version: s.version,
         ...(s.period === undefined ? {} : { period: s.period }),
         ...(s.key === undefined ? {} : { key: s.key }), fields,
-        why: "Waits for the client's answer: " + fields.join(", ") });
+        why: (held.length ? "Waits for our team, a legal must: "
+          : "Waits for the client's answer: ") + fields.join(", ") });
     }
   }
   return { go, wait };

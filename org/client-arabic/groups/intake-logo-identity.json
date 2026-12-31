@@ -6,10 +6,6 @@
    "Who is the one person who approves the logo, and what is ",
    "their name and best contact?"
   ],
-  "q.offer": [
-   "In one plain sentence, what do you sell and who is your ",
-   "ideal buyer?"
-  ],
   "q.goal": [
    "What must the mark do for the business: win trust, look ",
    "premium, stand out on a sign or work small on a phone?"
@@ -19,12 +15,6 @@
    "competitors? Name them if you can."
   ],
   "stage.taste-references": "Taste and references",
-  "q.references": [
-   "Share two or three logos or brands you love, even outside ",
-   "your industry, and tell me in a few words what you like ",
-   "about each. No sites in mind? Say: show me three ",
-   "directions."
-  ],
   "q.feel": [
    "If your brand walked into a room, how would it feel?"
   ],
@@ -50,18 +40,7 @@
    "and how fast do you answer?"
   ],
   "q.launch": "By what date do you need the final logo?",
-  "stage.local-details": "Local details",
-  "dir.refined-wordmark": [
-   "Refined wordmark: the name drawn with care, English and ",
-   "Arabic."
-  ],
-  "dir.symbol-led-mark": [
-   "Symbol-led mark: a simple shape that works very small."
-  ],
-  "dir.arabic-calligraphic": [
-   "Arabic calligraphic: a hand-drawn Arabic letter style, ",
-   "paired with Latin."
-  ]
+  "stage.local-details": "Local details"
  },
  "ar": {
   "name": "الشعار والهوية",
@@ -69,10 +48,6 @@
   "q.contact": [
    "من الشخص الوحيد الذي يعتمد الشعار، وما اسمه وأفضل وسيلة ",
    "للتواصل معه؟"
-  ],
-  "q.offer": [
-   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
-   "لديك؟"
   ],
   "q.goal": [
    "ما الذي يجب أن يحققه الشعار للنشاط: كسب الثقة، إظهار ",
@@ -83,11 +58,6 @@
    "اذكرهما إن أمكن."
   ],
   "stage.taste-references": "الذوق والمراجع",
-  "q.references": [
-   "شاركنا شعارين أو ثلاثة أو علامات تجارية تعجبك، حتى من خارج ",
-   "مجالك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء ",
-   "في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
-  ],
   "q.feel": [
    "لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي ",
    "ستتركه؟"
@@ -114,16 +84,6 @@
    "سرعة ردّك؟"
   ],
   "q.launch": "في أي تاريخ تحتاج إلى الشعار النهائي؟",
-  "stage.local-details": "التفاصيل المحلية",
-  "dir.refined-wordmark": [
-   "علامة نصية راقية: الاسم مرسوم بعناية بالإنجليزية والعربية."
-  ],
-  "dir.symbol-led-mark": [
-   "علامة يقودها الرمز: شكل بسيط يعمل بوضوح حتى بحجم صغير."
-  ],
-  "dir.arabic-calligraphic": [
-   "خط عربي فني: أسلوب حروف عربية مرسومة يُقرن بالحروف ",
-   "اللاتينية."
-  ]
+  "stage.local-details": "التفاصيل المحلية"
  }
 }

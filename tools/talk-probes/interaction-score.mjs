@@ -4,7 +4,6 @@ import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { lifting } from '../lib/had-testkit.mjs';
-import { entries } from '../lib/interaction-index.mjs';
 import { deps, planOf, scratch } from '../lib/interaction-testkit.mjs';
 import { interactionStep } from '../lib/website-interaction.mjs';
 import { talkProblems } from '../lib/talks.mjs';
@@ -28,7 +27,7 @@ const walked = (ask) => async (c) => {
 };
 
 async function run(review, rule, { ctx, dir } = scratch(ends())) {
-  const d = deps(entries(), { review, ...(rule ? { rule } : {}) });
+  const d = deps({ review, ...(rule ? { rule } : {}) });
   const stub = walked(d.ask);
   d.ask = counted(async (q) => {
     const two = lifting(q.task);

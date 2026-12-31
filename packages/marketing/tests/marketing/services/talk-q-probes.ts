@@ -1,10 +1,14 @@
 // The probes of the ad reading and the intake watch: each runs its
 // channel blocked, confirmed and past the third round.
+import { pointsFor }
+  from "../../../../../tools/lib/points-testkit.mjs";
 import {
   marketingIntakeChat, marketingTalkHold,
 } from "../../../src/marketing";
 import { preflightMaker }
   from "../../../../worker-service/src/ads-preflight";
+import { yesSigner }
+  from "../../../../worker-service/tests/ads-sign-kit";
 import { adsPreviewOver }
   from "../../../../worker-service/src/ads-preview";
 import { ADS_TALKS } from "../../../../worker-service/src/ads-talk";
@@ -22,7 +26,7 @@ const BEST = "The best bread, guaranteed.", PLAIN = "Fresh bread daily.";
 /** The preview door of the ads with a reader that stops "best". */
 function adDoor(versions: string[], down = () => false) {
   const a = adsRig();
-  let n = 0;
+  let n = 0, read = 0;
   const preview = adsPreviewOver(a.e as never, preflightMaker(a.e as never,
     async (_c, _o, _p, change) => [{ id: "cr-meta", platform: "meta",
       text: { en: versions[Math.min(change ? ++n : n,
@@ -30,8 +34,10 @@ function adDoor(versions: string[], down = () => false) {
     async (q) => ({ verdict: down() && n > 0 ? "failed"
       // both accept a ruling they are shown; the history says "best"
       : q.question.startsWith("The manager has ruled") ? "clear"
-        : q.material.includes("best") ? "stop" : "clear", why: "read",
-    costMicros: 0 }),
+        : q.material.includes("best") ? "stop" : "clear",
+    why: `read ${read += 1}`, costMicros: 0,
+      points: pointsFor(q.question.startsWith("The manager has ruled")
+        ? "answer" : "decision") }), yesSigner,
     async () => undefined, () => START), () => START);
   const talk = async () => (await a.records.get<{ talks: unknown[] }>(
     ADS_TALKS, `${ADS_CLIENT}/${ORDER}/${PLAN.id}`))!.talks[0];

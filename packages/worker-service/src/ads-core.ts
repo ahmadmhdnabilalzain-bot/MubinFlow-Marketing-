@@ -3,6 +3,7 @@
 // and the small helpers. The collections named here are the contract
 // with the units that read them (the daily run, the month's report, the
 // replies): `ads-order` holds the state, `ads-order-config` the record.
+import { filmAwaited } from "./ads-waits";
 import type { AdWords } from "./ads-words-gate";
 import type { ClaimProof } from "./ads-words-gate";
 import type { MarketingAdsForm } from "@payroll/contract";
@@ -37,6 +38,8 @@ export const ADS_STEPS = ["link", "plan", "creatives", "build", "money",
 export type AdsStep = (typeof ADS_STEPS)[number];
 export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved" | "rewriting";
+  /** It waited for its film's report: its mails are its own. */
+  late?: boolean;
   how?: "client-signed-in" | "silence"; rounds: number;
   /** The mark of the ad as it was approved. */
   approvedMark?: string;
@@ -63,7 +66,10 @@ export type AdsRetired = { platform: AdsPlatform; campaignId: string;
    * has said it is off. */
   stale?: number; off?: true };
 
-export type AdsState = { step: AdsStep; since: string;
+export type AdsState = {
+  /** Platforms whose ad waited when the others started: they catch up
+   * while the order runs. */
+  late?: AdsPlatform[]; step: AdsStep; since: string;
   /** The client's last act, for the scheduler's rules. */
   lastClientAt?: string; lastRoundAt?: string;
   linked: AdsLinked[]; asked: AdsPlatform[];
@@ -208,8 +214,18 @@ function owedByClient(s: AdsState | undefined): boolean {
   }
   if (step === "money") return !!s!.moneyAsked && !s!.money;
   return step === "creatives" && !!s!.link && !s!.asks?.make
-    && Object.values(s!.creatives).some((c) => c.status === "shown");
+    && shownAds(s!).length > 0;
 }
+
+/** Their film file alone is waited for: a wait on the client like any
+ * other, reminded and closed on the same days. */
+const filmOnly = (s: AdsState | undefined) => !!s && !s.asks?.make
+  && filmAwaited(s);
+
+/** The ads put to the client and still open. One that waits for its
+ * film's report was never put to them: that wait is ours. */
+const shownAds = (s: AdsState) => Object.values(s.creatives)
+  .filter((c) => c.status === "shown" && !c.creative?.waiting);
 
 /** When the question the client is asked now was put to them: the 30 days
  * count from it, never from the payment or an earlier step (4rg). */
@@ -217,10 +233,14 @@ function askedAt(s: AdsState): string {
   const put = s.step === "link" ? s.linkAsked && new Date(
       Date.parse(s.linkAsked) + (s.linkAway ?? 0)).toISOString()
     : s.step === "money" ? s.moneyAsked
-    : Object.values(s.creatives).filter((c) => c.status === "shown")
-      .map((c) => c.shownAt).sort().at(-1);
+    : shownAds(s).map((c) => c.shownAt).sort().at(-1);
   return put ?? s.since;
 }
+
+type AdsFact = { order: string; paid: boolean; waiting: boolean;
+  owes?: say.Words; waitingSince: string;
+  lastClientActionAt: string; askedAt?: string; approved: boolean;
+  lastRoundAt?: string; roundsUsed: number };
 
 /** What the scheduler's order rules read of an ads order (the shape of
  * `OrderFacts`): it waits on the client at the link, at ads shown and at
@@ -235,16 +255,20 @@ export function adsOrderWatch(records: ServiceRecords,
     money: adsLine("ads-core.owesMoney") };
   return {
     async facts(client: string) {
-      const out = [];
+      const out: AdsFact[] = [];
       for (const order of await orders(client)) {
         const key = `${client}/${order}`;
         const rec = await records.get<AdsOrderRecord>(ORDERS, key);
         if (!rec || rec.closed) continue;
         const s = await records.get<AdsState>(COLL, key);
-        const step = s?.step ?? "link", waits = owedByClient(s);
+        const step = s?.step ?? "link", film = filmOnly(s);
+        const waits = film || owedByClient(s);
         const since = s ? (waits ? askedAt(s) : s.since) : rec.paidAt;
         out.push({ order, paid: true, waiting: waits,
-          ...(waits ? { owes: OWES[step]! } : {}), waitingSince: since,
+          // the first reminder, a day in, is what asks for the file
+          ...(film ? { owes: adsLine("ads-core.owesFilm"), askedAt:
+            new Date(Date.parse(since) + 24 * HOUR).toISOString() }
+            : waits ? { owes: OWES[step]! } : {}), waitingSince: since,
           lastClientActionAt: s?.lastClientAt ?? since,
           ...(waits && step === "link" && s?.linkAsked
             ? { askedAt: s.linkAsked } : {}),

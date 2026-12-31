@@ -204,8 +204,6 @@ export const NO_WORK: Record<string, string> = {
     "the client's own details and answers",
   "apps/web/src/app/client/setup/page.tsx":
     "the client's own details and answers",
-  "apps/web/src/app/client/questions/page.tsx":
-    "the client's own details and answers",
   "apps/web/src/app/client/brief/page.tsx":
     "the client's own details and answers",
   "apps/web/src/app/client/connect/[id]/go/route.ts":
@@ -219,6 +217,8 @@ export const NO_WORK: Record<string, string> = {
   "apps/web/src/app/client/connect/tiktok-ads-account/go/route.ts":
     "the client's own accounts and settings",
   "apps/web/src/app/client/connect/tiktok-ads-account/page.tsx":
+    "the client's own accounts and settings",
+  "apps/web/src/app/client/connect/posting/return/route.ts":
     "the client's own accounts and settings",
   "apps/web/src/app/client/connect/tiktok-ads-account/return/route.ts":
     "the client's own accounts and settings",
@@ -258,6 +258,8 @@ export const NO_WORK: Record<string, string> = {
     "an answer in a live chat",
   "apps/web/src/app/client/messages/download/[job]/[version]/route.ts":
     "a delivered version stays with the client",
+  "apps/web/src/app/client/job/[job]/guide/route.ts":
+    "set-up instructions of a delivered job, none of the made work (5ei)",
   "apps/web/src/app/api/v1/[...path]/route.ts":
     "the app's road to the same server functions",
 };

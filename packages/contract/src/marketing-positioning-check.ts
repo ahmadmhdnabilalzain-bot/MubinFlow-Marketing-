@@ -2,7 +2,7 @@
 // difference is only a list of features, is what any rival could say
 // word for word, has no source, or claims a superlative no proof holds.
 // Every fault says in words what is missing. Also tells a vague answer
-// of the client, which gets one follow-up and never a second.
+// of the client, which stays open until it says enough (5dv).
 import type {
   MarketingPositioning, MarketingPositioningLine,
   MarketingPositioningResearch,

@@ -12,7 +12,7 @@ const deny = { ok: false as const, code: "not-permitted",
   message: "not your client" };
 
 const data = (c: string) => ({
-  order: { id: `ord-${c}`, tier: "lean", state: "paid",
+  order: { id: `ord-${c}`, service: "website", state: "paid",
     period: { start: "2026-12-01", end: "2026-12-31" } },
   job: { number: `J-${c}`, order: `ord-${c}`, title: "Website",
     openedAt: "2026-12-02T08:00:00Z" } });
@@ -123,11 +123,6 @@ export const fakePorts = (): ClientApiPorts & { said: string[];
       connections: [{ platform: "instagram", state: "linked",
         label: "@shop" }], links: [] })),
     asks: guard(() => [{}, {}]),
-    questions: guard((c) => ({ version: 1, unanswered: 1, groups: [
-      { group: "Brand", questions: [{ field: `f-${c}`, ask: "Who?",
-        why: "to know", answer: "", waits: [] }] }] })),
-    saveAnswers: async (s, c, a) => (said.push(JSON.stringify(a)),
-      mine(s, c) ? ok(true as const) : deny),
     figures: guard(() => ({ today: "2026-12-20", span: 30 as const,
       targets: [], posts: [], alarms: [] })),
     orders: guard((c) => [data(c).order]),

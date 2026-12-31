@@ -11,6 +11,7 @@ import { askedIfStands, holdRuled, piecePrint }
   from './lib/floor-hold.mjs';
 import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { pointedText } from './lib/points-testkit.mjs';
 import { passes } from './lib/talk-state.mjs';
 
 const { marketingTalkJudged } = await import(
@@ -22,7 +23,8 @@ const TIGHT = 'The space under the headline feels tight.';
 async function judged(kind, said = TIGHT, print = 'A') {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fl-'));
   process.env.MF_JOBS_ROOT = root;
-  const out = path.join(root, 'INT-x', 'verdicts', 'verdict.json');
+  const out = path.join(root, 'internal', 'INT-x', 'verdicts',
+    'verdict.json');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   let asked = 0;
   const ask = async (_role, task) => {
@@ -32,8 +34,8 @@ async function judged(kind, said = TIGHT, print = 'A') {
       return mark;
     }
     if (task.includes('"takes"')) return '{"takes":false,"words":"Fine."}';
-    return task.includes('"confirmed"') ? had('I have it.')
-      : ruled('It stands as made.', true);
+    return pointedText(task.includes('"confirmed"') ? had('I have it.')
+      : ruled('It stands as made.', true));
   };
   const seats = judgeSeats({ job: 'INT-x', ask });
   const a = { out, root, job: 'INT-x', kind: 'logo', subject: 'mark' };
@@ -48,7 +50,7 @@ async function judged(kind, said = TIGHT, print = 'A') {
       { talks: talkShelf(path.dirname(out)), seats }, print)).talk;
     await holdRuled(a, talk);
   }
-  const file = path.join(root, 'INT-x', 'people', 'held.json');
+  const file = path.join(root, 'internal', 'INT-x', 'people', 'held.json');
   const rows = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
   talk = talkShelf(path.dirname(out)).get('floor:logo');

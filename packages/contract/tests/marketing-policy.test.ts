@@ -89,21 +89,19 @@ describe("generated policy: people and the product", () => {
       expect(typeof s.inProduct).toBe("boolean");
     }
   });
-  it("level 2 paid plans are standing from the paid media plan", () => {
-    const find = (id: string) =>
-      MARKETING_ACTION_CLASSES.find((c) => c.id === id)!;
-    const wanted: [string, string][] = [
-      ["launch-or-unpause-campaign", "released-paid-plan"],
-      ["run-creative-in-paid", "released-paid-plan"],
-      ["send-boost-brief", "released-paid-plan"],
-    ];
-    for (const [id, st] of wanted) {
-      const c = find(id);
-      expect(cells(c)).toEqual(["person", "person", "standing"]);
-      expect(c.standing).toBe(st);
-      const s = MARKETING_STANDING_RELEASES.find((x) => x.id === st)!;
-      expect(s.basedOn).toBe("paid-media-plan");
-      expect(s.fromLevel).toBe(2);
+  it("asks the client for each paid act, at every level (5dw)", () => {
+    const gone = ["budget-and-bid-limits", "budget-move-limits",
+      "released-paid-plan"];
+    const ids: string[] = MARKETING_STANDING_RELEASES.map((x) => x.id);
+    for (const id of gone) expect(ids).not.toContain(id);
+    for (const id of ["launch-or-unpause-campaign", "run-creative-in-paid",
+      "send-boost-brief", "move-budget-between-channels",
+      "optimise-bids-and-budgets", "run-ab-tests-in-test-reserve",
+      "write-copy-inside-paid-plan"]) {
+      const c = MARKETING_ACTION_CLASSES.find((x) => x.id === id)!;
+      expect(cells(c), id).toEqual(["person", "person", "person"]);
+      expect(c.standing, id).toBeNull();
+      expect(c.person, id).toBe("client");
     }
   });
   it("every never-automatic item names a person", () => {

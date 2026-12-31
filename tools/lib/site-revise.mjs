@@ -1,6 +1,7 @@
 // A returned website document is rebuilt from the repaired facts as the
 // next version (W-SITE-DOCS), answering each open blocking point. The
 // writer states what the new version does about each; it may say none.
+import { pointWords } from './point-words.mjs';
 import { changeTalk } from './contact-talks-file.mjs';
 import { askedBy, askItems, asksOf, talkOf } from './site-remake.mjs';
 import { seatRepaired } from './site-seat.mjs';
@@ -56,7 +57,9 @@ export async function revised(ctx, facts, before, built, notes = []) {
   const ids = all.map((p) => p.id);
   const said = await seatRepaired(ctx, { role: 'copywriter', system: RULES,
     step: `answers-${document.envelope.artifact}-v${before.version + 1}`,
-    facts, task: `Points:\n${all.map((p) => `${p.id}: ${p.text}`)
+    facts, task: `Points:\n${all
+      // an ask carries its words; a ledger point is told by its parts
+      .map((p) => `${p.id}: ${p.text ?? pointWords(p)}`)
       .join('\n')}\n[ENVELOPE]\n${shownOf(document.envelope)}\n`
       + `[END ENVELOPE]\n[NEW DOCUMENT]\n${JSON.stringify(document.body)}\n`
       + '[END NEW DOCUMENT]' }, faultsOf(ids));

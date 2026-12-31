@@ -8,17 +8,15 @@ export type Held = { line: string; in?: MarketingIntakeService[] };
 export type Ours = { ours: string };
 export type Walk = Record<string, Held | Ours>;
 
-const PAID: MarketingIntakeService[] = ["paid", "paid-social",
-  "paid-search"];
-const SEARCH: MarketingIntakeService[] = ["search-optimisation",
-  "search-keywords"];
+const PAID: MarketingIntakeService[] = ["paid-social"];
+const SEARCH: MarketingIntakeService[] = ["search-optimisation"];
 const logo = (line: string): Held => ({ line, in: ["logo-identity"] });
 const social = (line: string): Held =>
   ({ line, in: ["organic-social"] });
 const paid = (line: string): Held => ({ line, in: PAID });
 const seo = (line: string): Held =>
   ({ line, in: ["search-optimisation"] });
-const ads = (line: string): Held => ({ line, in: ["paid"] });
+const ads = (line: string): Held => ({ line, in: ["paid-social"] });
 const line = (l: string): Held => ({ line: l });
 
 /** Answers code reads back from the conversation. */
@@ -28,6 +26,7 @@ export const FLOOR: Walk = {
   feel: line("feel"), legalName: line("legalName"),
   publicAddress: line("publicAddress"), publicPhone: line("publicPhone"),
   publicEmail: line("publicEmail"), services: line("services"),
+  logoFiles: line("logoFiles"), references: line("references"),
   names: logo("names"), website: logo("website"), about: logo("about"),
   aboutAr: logo("aboutAr"), servicesAr: logo("servicesAr"),
   addressAr: logo("addressAr"), authorityAr: logo("authorityAr"),
@@ -36,6 +35,7 @@ export const FLOOR: Walk = {
   site: { line: "site", in: ["website", ...SEARCH] },
   testimonials: { line: "testimonials", in: ["website"] },
   notReady: line("notReady"),
+  action: { line: "action", in: ["website"] },
 };
 
 /** The ad forms' needs, one platform question each. */
@@ -53,7 +53,7 @@ export const ADS_NEED: Walk = {
 export const ADS_FORM: Walk = {
   platforms: ads("channels"), goal: ads("goal"), emirates: ads("emirates"),
   languages: ads("language"), monthlyAdBudgetAed: ads("budget"),
-  tier: ads("tier"), destination: ads("destination"),
+  destination: ads("destination"),
   accounts: ads("adAccounts"),
 };
 
@@ -137,6 +137,7 @@ export const BRIEF: Walk = {
   "positioning.difference": line("whyUs"),
   "positioning.access": line("buyer"), "positioning.proof": line("proof"),
   "positioning.notYet": line("notReady"),
+  orderAnswers: mine("the order's signed lines, put by the code"),
   competitors: line("rivals"),
   "offerAndSalesProcess.pricePoints": paid("promote"),
   "offerAndSalesProcess.marginPercent": paid("promote"),
@@ -166,5 +167,4 @@ export const BRIEF: Walk = {
   "constraintsAndPermits.seasonality": line("launch"),
   "constraintsAndPermits.capacityLimits": paid("capacity"),
   "constraintsAndPermits.blackoutDates": line("launch"),
-  questionsForClient: mine("must end empty: every line is in hand first"),
 };

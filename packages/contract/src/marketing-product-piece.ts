@@ -66,13 +66,12 @@ export const MarketingPiece = z.strictObject({
 });
 export type MarketingPiece = z.infer<typeof MarketingPiece>;
 
-/** A piece's estimate and its price, reserved at plan approval. The
- * piece is named by id. Key: the piece. */
+/** A piece's estimate and its reserved price. The piece is named by id.
+ * Key: the piece. */
 export const MarketingPieceReservation = z.strictObject({
   piece: MarketingId,
   client: MarketingClientId,
   period: MarketingPeriod,
-  planApproval: MarketingId,
   estimate: MarketingUsdMicros,
   reservedPrice: Money,
   actualCost: MarketingUsdMicros,

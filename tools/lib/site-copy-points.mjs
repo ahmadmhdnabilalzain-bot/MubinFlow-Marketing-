@@ -1,6 +1,7 @@
 // Which parts of a returned website copy each open point is about
 // (W-SITE-DOCS). One routing call; every point is placed or says why it
 // cannot be. A part with no point is kept as it was, at no cost.
+import { pointWords } from './point-words.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import { LEGAL } from './site-facts.mjs';
 import { askedBy, askItems, asksOf } from './site-remake.mjs';
@@ -20,7 +21,8 @@ const stands = (p, version) => p.state === 'open' && (p.kind !== 'note'
 /** Every open point of the returned version, and the client's asks. */
 export const pointsOf = (envelope, order) => [
   ...list(envelope.ledger).filter((p) => stands(p, envelope.version))
-    .map((p) => ({ id: p.id, section: p.section, text: p.text })),
+    .map((p) => ({ id: p.id, section: p.section,
+      text: pointWords(p) })),
   ...askPoints(envelope, order)];
 
 /** The asks as points, each under the name of who asked. */
@@ -34,7 +36,7 @@ export const ROUTE_RULES = 'A reviewer returned website copy. For '
   + 'each point, name every '
   + 'part whose words must change to answer it: a point about several pages '
   + 'names each of them. Where no listed part can answer it, name only '
-  + '"none" and say why in one sentence. Code itself makes or adds: a '
+  + '"none" and say why in full. Code itself makes or adds: a '
   + 'product page\'s questions and answers, the home page\'s company, '
   + 'product and closing sections, the footer lines, the contact form\'s '
   + 'words, the legal pages\' names and search text, the claims list and '

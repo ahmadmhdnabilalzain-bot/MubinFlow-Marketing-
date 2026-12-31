@@ -14,9 +14,6 @@ export type MarketingMaterialClaim = {
   consent?: string | undefined;
 };
 
-/** The contract's ceiling of a capture's permission. */
-const PERMISSION_HELD = 400;
-
 type Gone = { why: string; no: { ref: string; address?: string } };
 
 /** The upload a claim names, checked, as material; or why not. `may` is
@@ -48,10 +45,8 @@ function materialOf(st: MarketingIntakeChatState,
   if (!address) {
     return MarketingMaterial.parse({ ...base, source: "client-upload" });
   }
-  const words = v.words ?? "";
-  if (words.length > PERMISSION_HELD) return why("ask for a short yes");
   return MarketingMaterial.parse({ ...base, source: "public-capture",
-    address, permission: words });
+    address, permission: v.words ?? "" });
 }
 
 /** Why one need cannot stand as written. */

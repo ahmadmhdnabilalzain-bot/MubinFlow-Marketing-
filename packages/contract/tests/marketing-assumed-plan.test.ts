@@ -1,7 +1,7 @@
 // Where a plan needs a number the client has not given: the forecast of
 // the strategy, every amount of the budget, a pillar target. Each takes
-// an assumed value (with its basis) or "not known" (with who gives it),
-// never an invented figure; a document that carries one is provisional.
+// "not known" (with who gives it), never a guessed figure (5dq); a
+// document that carries one is provisional.
 import { describe, expect, it } from "vitest";
 import { MarketingBudgetAllocation } from
   "../src/marketing-art-budget-allocation";
@@ -10,17 +10,19 @@ import { MarketingContentPillars } from
   "../src/marketing-art-content-pillars";
 import { MarketingContentCalendar } from
   "../src/marketing-art-content-calendar";
-import { marketingFigureValue } from "../src/marketing-fields";
+import { marketingKnownValue } from "../src/marketing-fields";
 import { marketingUnconfirmedFigures } from
   "../src/marketing-assumed-figures";
 import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 
+/** The old form of a guessed figure: every door refuses it now. */
 const assumed = (v: unknown) => ({ assumed: v,
   basis: "the pack's benchmark for the sector",
   source: "skills/media-planner/benchmarks.md", date: "2027-01-20" });
 const unknown = { notKnown: "the client's last year of sales",
-  askedOf: "the owner" };
-const prov = [{ field: "budget", basis: "assumed until the owner confirms" }];
+  askedOf: "account-manager" };
+const prov = [{ field: "budget", basis: "assumed until the owner confirms",
+  owner: "performance-lead" }];
 
 const budget = loadFixture("budget-allocation");
 const strategy = loadFixture("marketing-strategy");
@@ -35,57 +37,63 @@ function asProvisional(d: unknown) {
   return x;
 }
 
-describe("the budget allocation takes assumed and not known", () => {
+describe("the budget allocation takes not known, never a guess", () => {
   const cases: [string, string, unknown][] = [
     ["a line amount", "body.allocation.channelLines.0.amount",
       assumed("12000.00")],
     ["a ceiling", "body.allocation.channelLines.0.ceiling",
       assumed("2.00")],
-    ["an average order", "body.unitEconomics.averageOrder",
-      assumed("250.00")],
     ["a platform daily budget",
       "body.pacing.platformLimits.0.dailyBudget", assumed("100.00")],
-    ["a forecast figure", "body.allocation.channelLines.0.forecast.low",
-      unknown],
   ];
-  it.each(cases)("reads %s", (_n, p, v) => {
-    const at = firstIssuePath(MarketingBudgetAllocation,
+  it.each(cases)("refuses a guess for %s", (_n, p, v) => {
+    const bad = MarketingBudgetAllocation.safeParse(
       asProvisional(withPath(budget, p, v)));
-    expect(at).not.toBe(p);
+    expect(bad.success ? [] : bad.error.issues.map((i) =>
+      i.path.join("."))).toContain(p);
   });
-  it("keeps the sums when an assumed amount is the same number", () => {
-    const d = asProvisional(withPath(budget,
-      "body.allocation.channelLines.0.amount",
-      assumed(budget.body.allocation.channelLines[0].amount)));
-    const r = MarketingBudgetAllocation.safeParse(d);
-    expect(r.success ? [] : r.error.issues).toEqual([]);
+  it("reads a forecast figure that is not known", () => {
+    const p = "body.allocation.channelLines.0.forecast.low";
+    expect(firstIssuePath(MarketingBudgetAllocation,
+      asProvisional(withPath(budget, p, unknown)))).not.toBe(p);
   });
-  it("still checks the sums over assumed amounts", () => {
-    const d = asProvisional(withPath(budget,
-      "body.allocation.channelLines.0.amount", assumed("13000.00")));
+  it("holds a not-known amount in a document not marked provisional", () => {
+    const d = withPath(budget, "body.allocation.reserve.amount", unknown);
     expect(firstIssuePath(MarketingBudgetAllocation, d))
-      .toBe("body.allocation.envelope");
+      .toBe("envelope.provisional");
   });
-  it("holds a document with an assumed amount that is not provisional",
-    () => {
-      const d = withPath(budget, "body.allocation.reserve.amount",
-        assumed(budget.body.allocation.reserve.amount));
-      expect(firstIssuePath(MarketingBudgetAllocation, d))
-        .toBe("envelope.provisional");
-    });
   it("lists each unconfirmed figure by its path", () => {
     const d = withPath(budget, "body.allocation.channelLines.0.amount",
-      assumed(budget.body.allocation.channelLines[0].amount));
+      unknown);
     expect(marketingUnconfirmedFigures(d.body))
       .toEqual(["allocation.channelLines.0.amount"]);
   });
 });
 
-describe("the strategy forecast takes assumed and not known", () => {
+describe("a client's own fact is stated or not given", () => {
+  const given = { notKnown: "the client does not know",
+    askedOf: "account-manager" };
   it.each([
-    ["a contribution per sale",
-      "body.budgetAndForecast.contributionPerSale", assumed("90.00")],
-    ["a payback", "body.budgetAndForecast.paybackMonths", assumed(4)],
+    [MarketingBudgetAllocation, budget, "body.unitEconomics.averageOrder"],
+    [MarketingBudgetAllocation, budget, "body.unitEconomics.costCeiling"],
+    [MarketingBudgetAllocation, budget, "body.allocation.envelope"],
+    [MarketingStrategy, strategy,
+      "body.budgetAndForecast.contributionPerSale"],
+    [MarketingStrategy, strategy,
+      "body.budgetAndForecast.firstSaleContribution"],
+  ] as const)("refuses an assumed one and names it: %#", (s, d, p) => {
+    const bad = s.safeParse(asProvisional(withPath(d, p,
+      assumed("90.00"))));
+    expect(bad.success ? [] : bad.error.issues.map((i) =>
+      i.path.join("."))).toContain(p);
+    const open = s.safeParse(asProvisional(withPath(d, p, given)));
+    expect(open.success ? [] : open.error.issues.filter((i) =>
+      i.path.join(".") === p)).toEqual([]);
+  });
+});
+
+describe("the strategy forecast takes not known", () => {
+  it.each([
     ["a funnel rate", "body.budgetAndForecast.funnel.0.rate", unknown],
     ["a bridge amount", "body.budgetAndForecast.revenueBridge.0.amount",
       unknown],
@@ -104,13 +112,11 @@ describe("the strategy forecast takes assumed and not known", () => {
     });
 });
 
-describe("a pillar target takes assumed and not known", () => {
-  it("reads an assumed target", () => {
+describe("a pillar target takes not known, never a guess", () => {
+  it("refuses a guessed target", () => {
     const d = asProvisional(withPath(pillars,
       "body.pillars.list.0.target", assumed({ value: 4, unit: "posts" })));
-    const r = MarketingContentPillars.safeParse(d);
-    expect(r.success ? [] : r.error.issues.map((i) => i.path.join(".")))
-      .not.toContain("body.pillars.list.0.target");
+    expect(MarketingContentPillars.safeParse(d).success).toBe(false);
   });
   it("reads a target that is not known", () => {
     const d = asProvisional(withPath(pillars,
@@ -122,10 +128,9 @@ describe("a pillar target takes assumed and not known", () => {
 });
 
 describe("the value of a figure", () => {
-  it("is the number, the assumed number, or nothing", () => {
-    expect(marketingFigureValue("5.00")).toBe("5.00");
-    expect(marketingFigureValue(assumed("5.00"))).toBe("5.00");
-    expect(marketingFigureValue(unknown)).toBeUndefined();
+  it("is the number, or nothing when it is not known", () => {
+    expect(marketingKnownValue("5.00")).toBe("5.00");
+    expect(marketingKnownValue(unknown)).toBeUndefined();
   });
 });
 

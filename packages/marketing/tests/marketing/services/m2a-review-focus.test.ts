@@ -1,8 +1,10 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
-  marketingSeedClient, marketingToolHost,
+  marketingSeedClient,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import {
   CLIENT, m2aRig, runFor, said, scriptOf, storeDoc,
   submission, walkAll,

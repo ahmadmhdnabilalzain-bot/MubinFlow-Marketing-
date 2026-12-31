@@ -13,12 +13,13 @@ import { adsDoorsOf, runnerSteps, runnerTick, searchWiring, wiringOf,
 import { adsFormStore } from "../src/ads-form";
 import { pgRecords } from "../src/kv";
 import { CLIENT, freshDb, hand, host } from "./kit";
+import { agreedYes } from "./ads-agreed";
 
 process.env["MF_JOBS_ROOT"] ??= fs.mkdtempSync(path.join(os.tmpdir(), "j-"));
 const HOUR = 3_600_000, DAY = 24 * HOUR;
 const ADS = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 3000, tier: null,
+  monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
@@ -117,6 +118,7 @@ async function adsShown() {
   await x.records.put("client-rules", CLIENT, { silenceHours: 48 });
   expect(await adsFormStore(x.h.db, x.h.time.iso).save(CLIENT, "o1",
     ADS)).toMatchObject({ ok: true });
+  await agreedYes(x.h, "o1", ADS.monthlyAdBudgetAed);
   await openAdsOrder(ads.env(), { client: CLIENT, order: "o1",
     at: x.h.time.iso(), event: { id: "e1", amountFils: 1 } }, false);
   return x;

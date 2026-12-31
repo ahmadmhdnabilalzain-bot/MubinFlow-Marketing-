@@ -8,6 +8,8 @@ import { marketingTalkRetry, type MarketingTalk }
 import { probeFaults } from "../../../tools/talk-probes/shape.mjs";
 import type { CapAsk } from "../src/ads-ports";
 import { at, C, FORM, ORDER, own, rig } from "./ads-kit";
+import { pointedCap }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const form = { ...FORM, goal: "visits" as const,
   emirates: [...FORM.emirates], platforms: [
@@ -28,10 +30,10 @@ function world(seat: (a: CapAsk, n: number) => Said) {
     return { aed: notes.length, why: `reason ${notes.length}` };
   });
   const asks: CapAsk[] = [];
-  r.ports.capSeat = async (_c, _o, a) => {
+  r.ports.capSeat = pointedCap(async (_c, _o, a) => {
     asks.push(a);
     return seat(a, asks.length);
-  };
+  });
   const run = async (n = 4, from = 0) => {
     for (let i = from; i < from + n; i += 1) await r.tick(at(i));
   };
@@ -166,10 +168,28 @@ describe("the click cap before the plan", () => {
     await w.run();
     const t = (await w.talks())[0]!;
     expect(kinds(t, "again")).toHaveLength(3);
+    // the ruling is never asked without the whole case (5dp)
+    const ruling = w.asks.find((a) => a.flag === "stands")!.material;
+    for (const part of ["sell more bread", "keep it warm", "reason 3",
+      NO.words]) expect(ruling).toContain(part);
     expect(t).toMatchObject({ ruler: "managing-director", stands: true,
       state: "confirmed" });
     expect(w.notes).toHaveLength(3);
     expect(w.r.st.shows).toBeGreaterThan(0);
+  });
+
+  it("asks no ruling while the client's words cannot be read", async () => {
+    const w = world((a) => a.role === "performance-lead" ? NO : YES);
+    const store = w.r.e.host.ports.store;
+    const list = store.list.bind(store);
+    store.list = (async (c: string, of: string, ...rest: never[]) => {
+      if (of === "intake-chat") return { ok: false, message: "down" };
+      return (list as any)(c, of, ...rest);
+    }) as never;
+    await w.r.pay();
+    await w.run();
+    expect(w.asks.filter((a) => a.flag === "stands")).toEqual([]);
+    await nothing(w.r);
   });
 
   it("a cap ruled not to stand is set once more", async () => {

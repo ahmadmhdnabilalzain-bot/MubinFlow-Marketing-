@@ -8,7 +8,6 @@ export type Home = Responses["home"];
 export type Orders = Responses["orders"];
 export type Order = Orders["orders"][number];
 export type OrderDetail = Responses["order"];
-export type Questions = Responses["questions"];
 export type Reports = Responses["reports"];
 export type Accounts = Responses["accounts"];
 export type Thread = Responses["messages"];

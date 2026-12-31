@@ -64,7 +64,7 @@ Business goal, baseline funnel, margin and capacity data, benchmarks
 
 - A figure the client brief marks "Not known:" is no value, never 0
   and never a placeholder: do not compute with it, carry the "Not
-  known:" and who is asked into your own document, and say what the
+  known:" and the seat of ours asked into your own document, and say what the
   work does meanwhile.
 - Goal exceeds what funnel maths allows at the budget: show three
   options (raise budget, lower the target, extend the date) with

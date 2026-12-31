@@ -19,8 +19,8 @@ export const LABELS: Record<FieldId, Bi> = {
 };
 
 export const HINTS: Partial<Record<FieldId, Bi>> = {
-  mobile: { en: "For example 050 123 4567",
-    ar: "مثال: \u2066050 123 4567\u2069" },
+  mobile: { en: "For example 05X XXX XXXX",
+    ar: "مثال: \u206605X XXX XXXX\u2069" },
 };
 
 export const SLOTS: { id: string; label: Bi }[] = [
@@ -41,8 +41,8 @@ export const ERRORS = {
     ar: "أدخل اسمك، حرفان على الأقل.",
   },
   mobile: {
-    en: "Enter a UAE mobile, such as 050 123 4567.",
-    ar: "أدخل جوالاً إماراتياً مثل \u2066050 123 4567\u2069.",
+    en: "Enter a UAE mobile, such as 05X XXX XXXX.",
+    ar: "أدخل جوالاً إماراتياً مثل \u206605X XXX XXXX\u2069.",
   },
   email: {
     en: "That email looks incomplete.",

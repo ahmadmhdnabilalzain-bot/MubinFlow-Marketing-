@@ -137,12 +137,19 @@ export async function runChat(a: ChatAct,
       const k = wanted ? guardedKit(held, wanted) : held;
       const social = (a as { service?: string }).service
         === SOCIAL_SERVICE ? await chatSocialPort(k.prod) : undefined;
+      const forms = k.prod ? (await loadServer<typeof import(
+        "../../../../packages/host-prod/src/chat-forms")>(
+        "../../../../packages/host-prod/src/chat-forms.ts"))
+        .chatFormsPort(k.prod) : undefined;
       const profile = await profileFor(k, p);
       if (a.kind === "start") await profile.sheets(a.client);
       const release = await releaseGate();
       const form = (a as { service?: string }).service === "paid-social"
         ? await adsStated(k.prod) : undefined;
-      return chatAct(k.ports, { profile: profile.port, agent: p.agent
+      // the browser's pictures, listing and search (5dq)
+      const web = await (await loadServer<typeof import("./chat-web")>(
+        "chat-web.ts")).chatWeb(k, a.client);
+      return chatAct(k.ports, { ...web, profile: profile.port, agent: p.agent
         ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
       ...(p.reader ? { reader: p.reader } : {}),
       ...(p.looker ? { looker: p.looker } : {}),
@@ -150,6 +157,7 @@ export async function runChat(a: ChatAct,
       ...(p.watch ? { watch: p.watch } : {}),
       ...(p.ruler ? { ruler: p.ruler } : {}),
       ...(social ? { social } : {}),
+      ...(forms ? { forms } : {}),
       ...(release ? { release } : {}),
       ...(form ? { form } : {}),
       records: await records(), ...(step ? { step } : {}),

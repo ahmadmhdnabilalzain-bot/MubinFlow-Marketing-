@@ -6,10 +6,16 @@ import { marketingSpoken } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkConfirm, marketingTalkDue,
   marketingTalkForced, marketingTalkMended, marketingTalkUnheard,
-  marketingTalkUp, marketingTalkWakeAt, type MarketingTalk,
+  marketingTalkUp, marketingTalkWakeAt, type MarketingSeen,
+  type MarketingTalk,
   type MarketingTalkSeats,
+  marketingTalkPointed, marketingTalkSentBack, marketingTalkSentWhy,
 } from "@payroll/engine/marketing";
-import type { MarketingStore } from "../ports";
+import {
+  marketingHolding, marketingPointsAsk, marketingPointsHoles,
+} from "@payroll/contract/holding";
+import type { MarketingPorts } from "../ports";
+import { marketingGateSeen } from "./gate-seen";
 import {
   marketingTalkHeldAlarm, marketingTalksHeldTold,
 } from "./talks-held";
@@ -32,7 +38,8 @@ function once(seats: MarketingTalkSeats): MarketingTalkSeats {
     return call();
   };
   return { ...seats,
-    rule: marketingRuling((t: MarketingTalk) => only(() => seats.rule(t))),
+    rule: marketingRuling((t: MarketingTalk, seen?: MarketingSeen) =>
+      only(() => seats.rule(t, seen))),
     have: (who, t) => only(() => seats.have(who, t)) };
 }
 
@@ -41,14 +48,21 @@ function once(seats: MarketingTalkSeats): MarketingTalkSeats {
 async function askSide(t: MarketingTalk, who: string,
   seats: MarketingTalkSeats, now: string): Promise<MarketingTalk> {
   if (!seats.word) throw new Error(`no seat can ask ${who}`);
-  const got = await seats.word(who, t);
+  const got = await marketingHolding(marketingPointsAsk("receipt",
+    marketingTalkSentWhy(t, who)), () => seats.word!(who, t));
   const words = got.words;
   if (!marketingSpoken(words)) return marketingTalkUnheard(t, who, now);
-  if (who === t.to) return marketingTalkMended(t, words, now);
+  // a word that lacks a point is sent back, and asked at the next wake
+  const lacks = marketingPointsHoles("receipt", got);
+  if (lacks.length) return marketingTalkSentBack(t, who, lacks, now);
+  if (who === t.to) {
+    return marketingTalkPointed(marketingTalkMended(t, words, now), who, got);
+  }
   const move = (got.confirmed ? marketingTalkConfirm : marketingTalkAgain)(
     t, t.asker, words, now);
   // a move the talk will not take is noted, so the asking is counted
-  return move.ok ? move.talk : marketingTalkUnheard(t, who, now);
+  return move.ok ? marketingTalkPointed(move.talk, who, got)
+    : marketingTalkUnheard(t, who, now);
 }
 
 /** Whose word is owed before the manager may be called: the seat just
@@ -69,7 +83,8 @@ function left(t: MarketingTalk, now: string): boolean {
 }
 
 /** How many were finished. One that fails is asked again next time. */
-export async function marketingGateTalksTakeUp(store: MarketingStore,
+export async function marketingGateTalksTakeUp(
+  store: MarketingPorts["store"],
   client: string, seats: MarketingTalkSeats, now: string,
   under: <T>(t: MarketingTalk, work: () => Promise<T>) => Promise<T>
   = (_, work) => work()): Promise<number> {
@@ -90,13 +105,18 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
       if (t !== held) await shelf.put(t);
       // ruled already: only the writer can act, with a new version
       if (!marketingTalkDue(t)) {
+        // a panel talk is named for its action: `panel:<action>:<reader>`
+        const [kind, action] = record.id.split(":");
+        const shown = seats.seen || kind !== "panel" || !action ? seats
+          : { ...seats,
+            seen: () => marketingGateSeen(store, client, action) };
         const who = owedSide(t, t !== held);
         // a disagreement goes to the manager in one go: each call there
         // is the next step, not the same asking again
         await shelf.put(who !== undefined
-          ? await askSide(t, who, seats, now)
+          ? await askSide(t, who, shown, now)
           : await marketingTalkUp(marketingTalkForced(t),
-            t === held ? seats : once(seats), () => now, shelf.put));
+            t === held ? shown : once(shown), () => now, shelf.put));
         done += 1;
       }
       return true;

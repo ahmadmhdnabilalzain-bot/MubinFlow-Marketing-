@@ -1,3 +1,4 @@
+import { KIT_ORDER, underYes } from "../services/yes-kit";
 import { describe, expect, it } from "vitest";
 import {
   marketingAnswerPoint, marketingClientFolder, marketingClosePoint,
@@ -9,6 +10,7 @@ import {
   type MarketingJobEnv, type MarketingStore,
 } from "../../../src/marketing";
 import { fx, uid } from "../kit";
+import { fileCited } from "../services/inputs-kit";
 
 const OP = "operator-own", C = "rimal-cafe", D = "sample-cafe";
 const by = { kind: "agent", id: "project-manager" } as const;
@@ -117,7 +119,7 @@ export function jobsContract(make: () => Promise<MarketingStore>) {
         const store = await make();
         const w = await world(store);
         const j = await marketingOpenJob(w.env, { client: C,
-          kind: "website", title: "Website", by });
+          kind: "website", title: "Website", order: KIT_ORDER, by });
         const n = j.ok ? j.job.number : "";
         const k = { client: C, job: n, artifact: "creative-brief",
           kind: "review", role: "quality-reviewer", round: 1 } as const;
@@ -138,8 +140,10 @@ export function jobsContract(make: () => Promise<MarketingStore>) {
         await ok(marketingCloseStep(w.env, k, rev, "approved"));
         const doc = fx("stored-document", C);
         doc.envelope = { ...doc.envelope, client: C };
-        await ok(marketingSaveVersion(w.env, by,
-          { ...doc, jobNumber: n }));
+        await fileCited(store, C, { ...doc, jobNumber: n } as never);
+        const saved = { ...doc, jobNumber: n };
+        await ok(underYes(store, C, saved, () =>
+          marketingSaveVersion(w.env, by, saved)));
         const kinds = (await store.list(C, "job-history") as any).records
           .map((x: any) => x.record.kind);
         expect(kinds).toEqual(["opened", "order-file", "step-started",
@@ -183,7 +187,7 @@ const POINT = { id: "P1", text: "The offer is vague.", rule: "brief",
 export async function jobScenario(store: MarketingStore) {
   const w = await world(store);
   const j = await marketingOpenJob(w.env, { client: C, kind: "website",
-    title: "Website", by });
+    title: "Website", order: KIT_ORDER, by });
   const n = j.ok ? j.job.number : "";
   const rev = { kind: "agent", id: "quality-reviewer" } as const;
   const k = { client: C, job: n, artifact: "creative-brief",
@@ -199,7 +203,10 @@ export async function jobScenario(store: MarketingStore) {
   await marketingCloseStep(w.env, k, rev, "approved");
   const doc = fx("stored-document", C);
   doc.envelope = { ...doc.envelope, client: C };
-  await marketingSaveVersion(w.env, by, { ...doc, jobNumber: n });
+  await fileCited(store, C, { ...doc, jobNumber: n } as never);
+  const saved = { ...doc, jobNumber: n };
+  await underYes(store, C, saved, () =>
+    marketingSaveVersion(w.env, by, saved));
   await marketingFileCost(w.env, by, fx("cost-entry", C,
     { id: uid(22), jobNumber: n }));
   const all = await marketingClientFolder(store, C);

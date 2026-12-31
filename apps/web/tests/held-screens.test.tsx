@@ -31,8 +31,8 @@ let w: Awaited<ReturnType<typeof jobWorld>>;
 let id: string;
 beforeAll(async () => {
   w = await jobWorld({ brief: false });
-  const c = await w.w.flow.choose(CLIENT, "lean",
-    { start: uaeDayAt(), days: 45 }, "website");
+  const c = await w.w.flow.choose(CLIENT, { start: uaeDayAt(), days: 45 },
+    "website");
   if (!c.ok) throw new Error(c.message);
   id = c.order.id;
   const at = new Date().toISOString();
@@ -55,7 +55,7 @@ it("checkout says the one sentence, once, and asks nothing", async () => {
 
 it("the other screens are given the same sentence", async () => {
   expect(await heldWhy(CLIENT, id)).toBe(WHY);
-  expect(await payNeed(w.owner, CLIENT, id))
+  expect(await payNeed(CLIENT, id))
     .toMatchObject({ code: "paid-waiting", why: WHY, href: null });
   const o = await w.w.book.order(CLIENT, id);
   const truth = await truthOf(w.owner, CLIENT, [o!]);

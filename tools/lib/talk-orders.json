@@ -50,12 +50,10 @@
   "film-bar": ["video-deliverable"],
   "media-review": ["video-deliverable", "rough-cut"],
   "study-sheet": ["research-dossier"],
-  "search-change-set": ["seo-change-set"],
-  "read-back-page": ["client-brief"]
+  "search-change-set": ["seo-change-set"]
  },
  "onlyFor": {
-  "read-back": ["website"],
-  "read-back-page": ["logo", "social", "search", "paid ads"]
+  "read-back": ["website"]
  },
  "app": {
   "why": "Rows an order also passes when it runs in the app.",

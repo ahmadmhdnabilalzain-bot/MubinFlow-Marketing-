@@ -16,11 +16,12 @@ import { killOnStop, turnBeat } from "./turn-stop.mjs";
 import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
-import { withKnowledge, withPassages } from "./model-door.mjs";
+import { withKnowledge } from "./model-door.mjs";
 import { asDecided } from "./ruling-case.mjs";
 import { accepts, answered, doorIn } from "./paid-answers.mjs";
-import { gatedCommand } from "./usage.mjs";
+import { gatedCommand, usageContext } from "./usage.mjs";
 import { askedIn, openAsk } from "./open-talk.mjs";
+import { pointed } from "./talk-door.mjs";
 import { unnamedProblem } from "./call-name.mjs";
 import { findingsOnly, isBlindRead, isRuleRead } from "./rule-door.mjs";
 import { isWarm } from "./prefix-warmth.mjs";
@@ -156,7 +157,8 @@ export function claudeAsk(o) {
   noteHanded(o.files);
   const why = unnamedProblem(o);
   return why ? Promise.reject(new Error(why))
-    : openAsk(asDecided(o), askOnce);
+    : openAsk(asDecided(o), pointed(askOnce,
+    () => usageContext().role));
 }
 
 /** The one metered call; `invite` tells the seat it may ask. */
@@ -180,7 +182,7 @@ async function askOnce({ model, system = "", task, files = [],
     if (!own) return withKnowledge(told, k, guidesText(guides, k));
     return k.prefix ? `${k.prefix}\n${told}` : told;
   };
-  const passages = (k) => (own ? task : withPassages(task, k));
+  const passages = (k) => (own ? task : task);
   // a run of several pages reads one text for its actions, so each of
   // its calls is given the same guides and passages
   const acted = queries ? queries.join("\n") : task;

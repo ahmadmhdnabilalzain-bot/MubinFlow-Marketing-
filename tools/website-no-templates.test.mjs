@@ -56,7 +56,6 @@ const ctx = { order: ORDER, jobNumber: 'J', file: '/tmp/x/order.json' };
 test('every maker with no filed concept makes nothing', async () => {
   for (const [step, make] of Object.entries(makersFor({ live: true,
     ask: async () => { throw new Error('asked'); } }))) {
-    if (step === 'floor-guidelines') continue;
     const r = await make(ctx);
     assert.equal(r.ok, false, step);
     assert.equal(r.records, undefined, step);

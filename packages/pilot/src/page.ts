@@ -7,13 +7,12 @@ import path from "node:path";
 import { besideSection } from "./page-beside";
 import { accountSection } from "./page-account2";
 import { competitorStudy, pieces, whoDidWhat } from "./page-account";
-import { intakeSection, questionsSection, readsSection }
+import { intakeSection, readsSection }
   from "./page-intake";
 import { clientView, phaseOneSection } from "./page-phase1";
 import { documentsSection } from "./page-docs";
 import { gather } from "./page-data";
 import { esc, STYLE } from "./page-html";
-import { recommendationSection } from "./page-recommend";
 import { rendersSection, stopsSection, totalsSection } from "./page-more";
 import { runsSection } from "./page-runs";
 
@@ -50,15 +49,12 @@ export async function buildPage(folder: string):
     + `it. Technical detail is folded away under each step.</p>`
     + `<nav><a href="#account">In plain words</a>`
     + `<a href="#phase1">Phase 1</a><a href="#intake">Intake</a>`
-    + `<a href="#recommendation">Recommendation</a>`
     + `<a href="#stops">Stops</a><a href="#documents">Documents</a>`
     + `<a href="#runs">Agent runs</a><a href="#beside">Side by side</a>`
     + `<a href="#renders">Renders</a>`
     + `<a href="#totals">Totals</a></nav>${account}${phaseOneSection(d)}`
     + `${intakeSection(d)}`
-    + `${questionsSection(d)}`
     + `${readsSection(d)}`
-    + `${recommendationSection(d)}`
     + `${stopsSection(d)}`
     + `${documentsSection(d)}${runs}${besideSection(d)}`
     + `${rendersSection(d, frames)}`

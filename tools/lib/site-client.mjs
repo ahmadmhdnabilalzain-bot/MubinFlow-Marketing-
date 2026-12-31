@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_APPROVAL, SITE_APPROVED, siteApproval }
   from './site-approval.mjs';
-import { flatten, serial, viaFlow } from './owner-sign.mjs';
+import { serial, viaFlow } from './owner-sign.mjs';
 import { noteOf } from './site-return.mjs';
 import { overName, overNote } from './client-bounds.mjs';
 import { changesPage } from './site-legal-offer.mjs';
@@ -20,15 +20,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
-/** Only what the client is to read: never the envelope, the reviews, the
- * copy's own check notes or its claim list. */
-export function contentOf(artifact, body) {
-  if (artifact !== 'website-copy') {
-    const text = flatten(body).join('\n');
-    // a figure nobody gave shows its reason, never a zero
-    return { text: text.replace(/^( *)Gloss:/gm, '$1Meaning:')
-      .replace(/^( *Not (?:Given|Known): )Not (?:given|known): /gm, '$1') };
-  }
+/** Only what the client is to read of the copy: never the envelope, the
+ * reviews, its own check notes or its claim list. */
+export function contentOf(body) {
   const screen = [
     ...(body.firstScreen ? [screenPage(body.firstScreen)] : []),
     ...(body.turns ? [turnsPage(body.turns)] : []),
@@ -59,7 +53,7 @@ function waitingDoc(file, order, artifact, mark) {
   const token = createHash('sha256').update(`${mark.version ?? 1}|${
     mark.since}|${raw}`).digest('hex').slice(0, 24);
   return { artifact, state: 'waiting', version: mark.version ?? 1, token,
-    ...contentOf(artifact,
+    ...contentOf(
       byLanguage(artifact, JSON.parse(raw).body)) };
 }
 
@@ -76,7 +70,7 @@ function approvedDoc(file, order, artifact) {
     const raw = fs.readFileSync(waitFile(file, order, at), 'utf8');
     const print = createHash('sha256').update(raw).digest('hex');
     if (print !== kept.print) return { approvedFault: true };
-    return { approved: { version: kept.version, ...contentOf(artifact,
+    return { approved: { version: kept.version, ...contentOf(
       byLanguage(artifact, JSON.parse(raw).body)) } };
   } catch { return { approvedFault: true }; }
 }
@@ -132,7 +126,7 @@ const flow = async (args) => {
 
 /** `shown` is the token of each document on the page the client saw. A
  * second press after the first finds them signed: done, not twice. */
-export function approveSiteDocs(file, { typed, by, shown }) {
+export function approveSiteDocs(file, { typed, by, client, shown }) {
   return serial(async () => {
     const long = overName(by) ?? overName(typed, 'the word typed');
     if (long) return { ...no('too-long'), message: long };
@@ -145,7 +139,8 @@ export function approveSiteDocs(file, { typed, by, shown }) {
     const versions = v.docs.filter((d) => d.state === 'waiting')
       .map((d) => `${d.artifact}=${d.version}`).join(',');
     return flow(['signoff', file, SITE_APPROVAL, '--typed', String(typed),
-      '--by', String(by), '--versions', versions]);
+      '--by', String(by), '--versions', versions,
+      ...(client ? ['--client', String(client)] : [])]);
   });
 }
 

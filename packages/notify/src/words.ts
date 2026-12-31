@@ -9,7 +9,7 @@ import { clientLine } from "../../../org/client-arabic/lines";
 
 export type NotifyLang = "en" | "ar";
 
-export const KINDS = ["concepts-ready", "question-waiting",
+export const KINDS = ["concepts-ready",
   "brief-to-approve", "round-done", "site-delivered", "site-live",
   "reminder", "issue-asked", "new-message"] as const;
 export type NotifyKind = (typeof KINDS)[number];
@@ -27,7 +27,7 @@ type Table = Record<NotifyKind, Words>;
 // (org/client-arabic/): the Arabic is shown once the group has its gate
 // record (4me); until then the client reads the English.
 const LINE: Record<NotifyKind, string> = {
-  "concepts-ready": "conceptsReady", "question-waiting": "questionWaiting",
+  "concepts-ready": "conceptsReady",
   "brief-to-approve": "briefToApprove", "round-done": "roundDone",
   "site-delivered": "siteDelivered", "site-live": "siteLive",
   "reminder": "reminder", "issue-asked": "issueAsked",
@@ -35,7 +35,6 @@ const LINE: Record<NotifyKind, string> = {
 const PLACE: Record<NotifyKind, Pick<Words, "path" | "job">> = {
   "concepts-ready": { path: "/client/waiting",
     job: (j) => `/client/job/${j}/concepts` },
-  "question-waiting": { path: "/client/questions" },
   "brief-to-approve": { path: "/client/brief" },
   "round-done": { path: "/client/orders" },
   "site-delivered": { path: "/client/orders" },

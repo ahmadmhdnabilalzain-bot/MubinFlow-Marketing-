@@ -1,0 +1,103 @@
+
+== website (invented client Noor Oven) ==
+client: yes we have one
+  agent records site -> "site" holds a web address, or exactly none: record what the client means in those words, and ask them again only where their meaning is not clear
+client: الاثنين
+  agent records language -> "language" holds only english, arabic: record what the client means in those words (both is `english, arabic`; a dialect goes in `arabicVariety` and the brief), and ask them again only where their meaning is not clear
+old words on file: 9 dependent lines still owed: change, serviceStories, storyStart, steps, onlyPlanned, yearAhead, serviceDetail, oldAddresses, arabicCheck
+client means: site = https://noor-oven.example/
+client means: language = english, arabic
+payment door: shut, 81 owed
+each of 4 dependent lines alone shuts the door; all closed: 0 owed
+
+== organic-social (invented client Noor Oven) ==
+client: yes we have one
+  agent records site -> "site" holds a web address, or exactly none: record what the client means in those words, and ask them again only where their meaning is not clear
+client: the bigger one
+  agent records package -> "package" holds only one of 12, 24: record what the client means in those words (the pieces per platform go in the brief), and ask them again only where their meaning is not clear
+client: الاثنين
+  agent records language -> "language" holds only english, arabic: record what the client means in those words (both is `english, arabic`; a dialect goes in `arabicVariety` and the brief), and ask them again only where their meaning is not clear
+old words on file: 7 dependent lines still owed: storyStart, steps, serviceStories, onlyPlanned, yearAhead, videoSplit, arabicCheck
+client means: site = https://noor-oven.example/
+client means: package = 24
+client means: language = english, arabic
+payment door: shut, 81 owed
+each of 2 dependent lines alone shuts the door; all closed: 0 owed
+
+== paid (invented client Noor Oven) ==
+client: yes we have one
+  agent records site -> "site" holds a web address, or exactly none: record what the client means in those words, and ask them again only where their meaning is not clear
+client: انستغرام وتيك توك
+  agent records channels -> "channels" holds only google, instagram, facebook, meta, tiktok, snapchat, linkedin, youtube, x, reddit: record what the client means in those words (search and display are `google`; where they leave the choice to you, agree the platforms with them first), and ask them again only where their meaning is not clear
+client: الاثنين
+  agent records language -> "language" holds only english, arabic: record what the client means in those words (both is `english, arabic`; a dialect goes in `arabicVariety` and the brief), and ask them again only where their meaning is not clear
+old words on file: 14 dependent lines still owed: storyStart, steps, serviceStories, onlyPlanned, yearAhead, metaPage, tiktokIdentity, snapchatProfile, linkedinPage, youtubeFilm, youtubeFilmSame, xPayment, redditSetup, arabicCheck
+client means: site = https://noor-oven.example/
+client means: channels = instagram, tiktok, snapchat, linkedin, youtube, x, reddit
+client means: language = english, arabic
+payment door: shut, 91 owed
+each of 9 dependent lines alone shuts the door; all closed: 0 owed
+
+== paid-social (invented client Noor Oven) ==
+client: yes we have one
+  agent records site -> "site" holds a web address, or exactly none: record what the client means in those words, and ask them again only where their meaning is not clear
+client: الاثنين
+  agent records language -> "language" holds only english, arabic: record what the client means in those words (both is `english, arabic`; a dialect goes in `arabicVariety` and the brief), and ask them again only where their meaning is not clear
+client: انستغرام وتيك توك
+  agent records channels -> "channels" holds only google, instagram, facebook, meta, tiktok, snapchat, linkedin, youtube, x, reddit: record what the client means in those words (search and display are `google`; where they leave the choice to you, agree the platforms with them first), and ask them again only where their meaning is not clear
+old words on file: 14 dependent lines still owed: storyStart, steps, serviceStories, onlyPlanned, yearAhead, arabicCheck, metaPage, tiktokIdentity, snapchatProfile, linkedinPage, youtubeFilm, youtubeFilmSame, xPayment, redditSetup
+client means: site = https://noor-oven.example/
+client means: language = english, arabic
+client means: channels = instagram, tiktok, snapchat, linkedin, youtube, x, reddit
+payment door: shut, 91 owed
+each of 9 dependent lines alone shuts the door; all closed: 1 owed
+
+== paid-search (invented client Noor Oven) ==
+client: yes we have one
+  agent records site -> "site" holds a web address, or exactly none: record what the client means in those words, and ask them again only where their meaning is not clear
+client: الاثنين
+  agent records language -> "language" holds only english, arabic: record what the client means in those words (both is `english, arabic`; a dialect goes in `arabicVariety` and the brief), and ask them again only where their meaning is not clear
+client: انستغرام وتيك توك
+  agent records channels -> "channels" holds only google, instagram, facebook, meta, tiktok, snapchat, linkedin, youtube, x, reddit: record what the client means in those words (search and display are `google`; where they leave the choice to you, agree the platforms with them first), and ask them again only where their meaning is not clear
+old words on file: 14 dependent lines still owed: storyStart, steps, serviceStories, onlyPlanned, yearAhead, arabicCheck, metaPage, tiktokIdentity, snapchatProfile, linkedinPage, youtubeFilm, youtubeFilmSame, xPayment, redditSetup
+client means: site = https://noor-oven.example/
+client means: language = english, arabic
+client means: channels = instagram, tiktok, snapchat, linkedin, youtube, x, reddit
+payment door: shut, 93 owed
+each of 9 dependent lines alone shuts the door; all closed: 0 owed
+
+== search-keywords (invented client Noor Oven) ==
+client: yes we have one
+  agent records site -> "site" holds a web address, or exactly none: record what the client means in those words, and ask them again only where their meaning is not clear
+client: الاثنين
+  agent records language -> "language" holds only english, arabic: record what the client means in those words (both is `english, arabic`; a dialect goes in `arabicVariety` and the brief), and ask them again only where their meaning is not clear
+old words on file: 6 dependent lines still owed: storyStart, steps, serviceStories, onlyPlanned, yearAhead, arabicCheck
+client means: site = https://noor-oven.example/
+client means: language = english, arabic
+payment door: shut, 76 owed
+each of 1 dependent lines alone shuts the door; all closed: 0 owed
+
+== search-optimisation (invented client Noor Oven) ==
+client: yes we have one
+  agent records site -> "site" holds a web address, or exactly none: record what the client means in those words, and ask them again only where their meaning is not clear
+client: الاثنين
+  agent records language -> "language" holds only english, arabic: record what the client means in those words (both is `english, arabic`; a dialect goes in `arabicVariety` and the brief), and ask them again only where their meaning is not clear
+old words on file: 6 dependent lines still owed: storyStart, steps, serviceStories, onlyPlanned, yearAhead, arabicCheck
+client means: site = https://noor-oven.example/
+client means: language = english, arabic
+payment door: shut, 75 owed
+each of 1 dependent lines alone shuts the door; all closed: 0 owed
+
+== logo-identity (invented client Noor Oven) ==
+client: the usual one
+  agent records website -> "website" holds a web address, or exactly none: record what the client means in those words, and ask them again only where their meaning is not clear
+client: الاثنين
+  agent records language -> "language" holds only english, arabic: record what the client means in those words (both is `english, arabic`; a dialect goes in `arabicVariety` and the brief), and ask them again only where their meaning is not clear
+client: all of them
+  agent records pieces -> "pieces" holds only cards, signature, stamp, letterhead, presentation, or exactly none: record what the client means in those words, and ask them again only where their meaning is not clear
+old words on file: 17 dependent lines still owed: storyStart, steps, serviceStories, onlyPlanned, yearAhead, arabicCheck, licenceNumber, aboutAr, servicesAr, addressAr, authorityAr, stampYes, cards, emailSignature, stamp, letterhead, presentation
+client means: website = www.noor-oven.example
+client means: language = english, arabic
+client means: pieces = cards, signature, stamp, letterhead, presentation
+payment door: shut, 81 owed
+each of 12 dependent lines alone shuts the door; all closed: 0 owed

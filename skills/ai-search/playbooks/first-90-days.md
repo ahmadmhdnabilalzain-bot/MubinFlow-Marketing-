@@ -1,7 +1,7 @@
 # Playbook: the first 90 days
 
-Verified: 2026-12-14. Trigger: the audit is signed off and the client has
-approved the plan. Sequence by what blocks,
+Verified: 2026-12-14. Trigger: the audit is signed off and the order is
+paid. Sequence by what blocks,
 what is Firm, then what is Plausible and testable.
 
 ## Days 1 to 14: remove blockers

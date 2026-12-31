@@ -7,6 +7,8 @@
 //   FAULT <line id>: <what is wrong> | FIX: <the corrected Arabic>
 //   CLEAR <ref>: <why the checker's finding is not a fault>
 //   LINE <line id>: <the corrected Arabic>
+import { marketingPointsIn, marketingWithoutPoints }
+  from "@payroll/contract/holding";
 import type { MarketingArabicFinding, MarketingArabicLine } from "./types";
 
 export type RefFinding = MarketingArabicFinding & { ref: string };
@@ -67,7 +69,7 @@ export function rewriteTask(lines: readonly MarketingArabicLine[],
 
 /** What a side is shown of a ruling, and how it answers. */
 export const receiptTask = (ruling: string): string =>
-  `The ruling on the text is final:\n${ruling}\nAnswer only in two lines: `
+  `The ruling on the text is final:\n${ruling}\nAnswer only with these: `
   + "CONFIRMED: yes if you have it and accept it, else CONFIRMED: no; "
   + "and SAID: <what you now do, or your question about the ruling: each "
   + "point, in full>.";
@@ -111,14 +113,14 @@ function refsOf(id: string, body: string): string[] {
 
 /** The seat's own words in a reply, or null where it gave none. */
 export function seatWords(text: string): string | null {
-  const got = records(text).find((r) => r.key === "SAID")?.body;
-  return got || null;
+  return records(text).find((r) => r.key === "SAID")?.body || null;
 }
 
 /** A side's receipt of a ruling: only a plain yes confirms. */
 export const parseReceipt = (text: string) => ({
   confirmed: /^[\s*>-]*CONFIRMED\s*:\s*yes\b/imu.test(text),
-  words: seatWords(text) ?? "" });
+  words: seatWords(marketingWithoutPoints(text)) ?? "",
+  points: marketingPointsIn(text) });
 
 /** The review a seat gave, or null when it is not in the form. A
  * verdict may be worded pass/ok/approved or fail/faults; a list of

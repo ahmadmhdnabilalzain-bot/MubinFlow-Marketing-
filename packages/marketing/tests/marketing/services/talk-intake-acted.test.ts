@@ -1,15 +1,17 @@
 // Ruled "does not stand", the intake brief goes on only once the maker
 // says so, the brief has changed and the reviewer passes it.
+import { pointedSeats }
+  from "../../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingIntakeAsked, marketingIntakeJudged, type MarketingIntakeRuler,
 } from "../../../src/marketing";
 import { CLIENT, m2aRig } from "./m2a-kit";
 
-const RULER: MarketingIntakeRuler = {
+const RULER: MarketingIntakeRuler = pointedSeats({
   rule: async () => ({ enough: false, words: "Name the audience." }),
   have: async (who) => ({ confirmed: true, words: `${who} has it.` }),
-};
+});
 const OLD = { audience: "" };
 const NEW = { audience: "Office workers near the shop." };
 
@@ -22,7 +24,8 @@ async function ruled() {
     const a = await marketingIntakeAsked(r.ports.store,
       { ...c, words, work: brief });
     if (a.silent) return false;
-    return (await marketingIntakeJudged(r.ports.store, { ...c, enough,
+    return (await marketingIntakeJudged(r.ports.store, { draft: "{}", ...c,
+      enough,
       made: words, work: brief, gaps: enough ? [] : ["no audience"],
       words: enough ? "It names them now." : "No audience." }, RULER))
       .enough;

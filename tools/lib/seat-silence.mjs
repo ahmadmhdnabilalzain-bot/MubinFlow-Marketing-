@@ -52,6 +52,8 @@ export const QUIET_MS = 2 * 1128_000;
 let quiet = QUIET_MS;
 /** For tests; with no value the real limit is back. */
 export function useQuietLimit(ms) { quiet = ms ?? QUIET_MS; }
+/** The limit in force, for a road that keeps its own timer. */
+export const quietMs = () => quiet;
 
 /** The child's whole process group, where it was started as its own. */
 function killGroup(child) {

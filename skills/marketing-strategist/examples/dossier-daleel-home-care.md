@@ -40,7 +40,7 @@ or `[judgment]` are planning values to confirm in week 1.
 - Sales process: one dispatcher, Mariam, answers calls and WhatsApp; no
   response-time record. Not known: median reply time, found from a
   week of logged calls. Hours: Not known: hours not stated, asked of
-  Khalid, owner, by 2026-12-16.
+  `account-manager`, by 2026-12-16.
 - Strengths: 540 reviews at 4.6 in Abu Dhabi; 31% of first-time customers
   rebook within 12 months. Weaknesses: no tracking, one inbox.
 

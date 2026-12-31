@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:notices",
  "textHash": [
-  "921bd475d8c7a4fcc4ce15cac88bedbdd71ef424ee77f0c6a85e",
-  "95a79e97fa59"
+  "1ebabd9473af94f0f50ac0ab0a1216a3fbf85874bb71c60541c2",
+  "317a077ed601"
  ],
  "lines": [
   {
@@ -15,16 +15,6 @@
    "id": "client.notices.conceptsReadyBody",
    "ar": "اطّلع على التصاميم واختر ما يعجبك.",
    "en": "Have a look and pick the one you like."
-  },
-  {
-   "id": "client.notices.questionWaitingTitle",
-   "ar": "نحتاج إجابة واحدة منك",
-   "en": "We need one answer from you"
-  },
-  {
-   "id": "client.notices.questionWaitingBody",
-   "ar": "هناك سؤال ينتظرك حتى يستمر العمل.",
-   "en": "A question is waiting so your work can go on."
   },
   {
    "id": "client.notices.briefToApproveTitle",
@@ -45,19 +35,6 @@
    "id": "client.notices.roundDoneBody",
    "ar": "اطّلع على ما تغيّر وأخبرنا إن كان مناسبًا.",
    "en": "See what changed and tell us if it is right."
-  },
-  {
-   "id": "client.notices.siteDeliveredTitle",
-   "ar": "موقعك جاهز للتحميل",
-   "en": "Your website is ready to download"
-  },
-  {
-   "id": "client.notices.siteDeliveredBody",
-   "ar": "يصلك ملفٌّ مضغوط مع خطوات بسيطة لنشره.",
-   "en": [
-    "It comes as a zip with simple steps to put it ",
-    "online."
-   ]
   },
   {
    "id": "client.notices.siteLiveTitle",
@@ -587,5 +564,25 @@
     }
    ]
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "921bd475d8c7a4fcc4ce15cac88bedbdd71ef424ee77f0c6a85e",
+   "95a79e97fa59"
+  ],
+  "rows": [
+   {
+    "mark": "ac6f53015632ed3b"
+   },
+   {
+    "mark": "356ebd5551567b69"
+   },
+   {
+    "mark": "134cfff8a57e1c69"
+   },
+   {
+    "mark": "d0ec857f86df3313"
+   }
+  ]
+ }
 }

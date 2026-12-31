@@ -4,12 +4,13 @@
 // answer back and the seat goes on. The opener confirms with a line of
 // its own (`SETTLED:`), by talks.mjs; nothing is confirmed for it. The
 // talk is kept in the job folder and holds delivery while it is open.
+import { filedWhole } from './talk-points.mjs';
 import { cleared, newWords } from './talk-maker.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { roleText } from './lean-door.mjs';
+import { roleWords } from './role-words.mjs';
 import { asDecided } from './ruling-case.mjs';
 import { actionContext } from './actions.mjs';
 import { rowGoneIn } from './held-file.mjs';
@@ -129,9 +130,9 @@ async function turn(t, want, named) {
 
 const ownWords = (id) => `You are the ${agents().find((a) => a.id === id)
   .title} (${id}) of a UAE marketing agency.\n\n${
-  roleText(id, null).skill}`;
+  roleWords(id)}`;
 
-/** A colleague's call: its own model, instructions and pool, metered
+/** A colleague's call: its own model and instructions, metered
  * under the same job. It may ask others, unless it is already waiting
  * higher up this chain: then it answers, so no ring of questions locks. */
 async function colleague(t, who, task) {
@@ -253,6 +254,7 @@ async function talkWith(t, ask) {
   // only the seat's own "refuses": false; anything else is marked as usual
   const named = { ...talk, ...workMarks(t),
     ...(ask.refuses === false && { bare: true }) };
+  await filedWhole(named);
   keep(t, named);
   if ((t.talks.size + 1) % MANY_TALKS === 0) {
     console.warn(`MANY TALKS ${talk.id}: talk ${t.talks.size + 1} of this `

@@ -6,12 +6,14 @@
 // through the knowledge door, each by the seat the machine names. Nothing
 // here is scripted: a seat's answer that is not what was asked for is
 // refused and the step is tried again by the next tick.
+import { marketingPointsIn } from "@payroll/contract/holding";
 import { aloneOf, aloneSaid, madeOf, unlabelled }
   from "../../../tools/lib/strict-answer.mjs";
 import { marketingJobSeen } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import path from "node:path";
+import { publicDoor } from "./public-door";
 import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import { audit } from "@payroll/marketing-site-audit";
 import { sectionOf } from "@payroll/marketing-site-audit";
@@ -32,7 +34,10 @@ import type { FixDoors } from "../../worker-service/src/search-fix-step";
 import { proposeForOrder, type PageReader } from "./search-reach";
 
 /** One model call by a seat, through the knowledge door. */
-export type Ask = (a: { role: string; system: string; task: string }) =>
+export type Ask = (a: { role: string; system: string; task: string;
+  /** Pictures and films the seat looks at (tools/lib/claude-ask.mjs). */
+  files?: readonly { name: string; bytes: Uint8Array;
+    note?: unknown }[] }) =>
   Promise<string>;
 
 type Level = "high" | "medium" | "low";
@@ -131,7 +136,7 @@ export function rulingOf(text: string) {
   if (typeof stands !== "boolean") {
     throw new Error("the ruling does not say whether the set stands");
   }
-  return { ...got, stands };
+  return { ...got, stands, points: marketingPointsIn(text) };
 }
 
 const SYSTEM = "You are the senior seat that approves a change set for a "
@@ -140,8 +145,9 @@ const SYSTEM = "You are the senior seat that approves a change set for a "
   + "words. Approve it only if every change is grounded in what the audit "
   + "found, is safe to make, and nothing the client needs is missing for "
   + "its level. Reply with one JSON object only, no other text: "
-  + '{"verdict":"approved"|"returned","notes":["..."]}. At most five '
-  + "notes, each whole; a returned set says why. With "
+  + '{"verdict":"approved"|"returned","notes":["..."]}. Every note '
+  + "in full: what, where, what it must become, none left out; "
+  + "a returned set says why. With "
   + "`said`, this is your talk about a set you returned: approved "
   + "confirms your points are settled, and says so in a note in your own "
   + "words; returned says what is still open. "
@@ -154,8 +160,8 @@ export function verdictOf(text: string): { verdict: "approved" | "returned";
   const j = m ? m as { verdict?: unknown; notes?: unknown }
     : null;
   if (!j || (j.verdict !== "approved" && j.verdict !== "returned")
-    || !Array.isArray(j.notes) || j.notes.length > 5
-    || j.notes.some((n) => typeof n !== "string" || n.length > 300)) {
+    || !Array.isArray(j.notes)
+    || j.notes.some((n) => typeof n !== "string")) {
     throw new Error("the seat's answer is not a verdict");
   }
   return { verdict: j.verdict, notes: j.notes as string[] };
@@ -177,9 +183,12 @@ export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
   wordpress?: (client: string) =>
   Promise<{ wp: FixDoor & PageReader; log?: FixLog } | null>;
   /** The client's profile (4zq) as the block a writer's task carries. */
-  profile?: ProfileOf };
+  profile?: ProfileOf;
+  /** What the client called public: the pack's files pass it (5dq). */
+  publicOf?: (client: string) => Promise<string[]> };
 
-export type ProfileOf = (client: string) => Promise<string>;
+export type ProfileOf = (client: string, order?: string) =>
+  Promise<string>;
 
 /** The fix lane of the order over the client's own WordPress: the
  * changes are worked out by reading it, and written only after their yes
@@ -199,11 +208,19 @@ export function fixesOf(o: DoorOpts): FixDoors | undefined {
 }
 
 /** The ports of the search machine over the real audits and the door. */
+/** What is known of the client, after the task's own facts: their
+ * examples among it, so a judge reads what the writer read (5dv). */
+const knownOf = async (o: DoorOpts, client: string | undefined) => {
+  const known = client ? await o.profile?.(client) : undefined;
+  return known ? `\n${known}` : "";
+};
+
 export function searchDoors(o: DoorOpts): SearchPorts {
   const read = reader(o.out, o);
   const fixes = fixesOf(o);
   return {
     ...(fixes ? { fixes } : {}),
+    ...(o.publicOf ? { publicOf: o.publicOf } : {}),
     audit: async (step, site) => {
       const a = await read(site);
       if (step === "audit-technical") {
@@ -215,28 +232,35 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       }
       return geoFindings(site, a, o);
     },
-    approve: async (set, seat, said) => {
+    approve: async (set, seat, said, client) => {
       const text = await o.ask({ role: seat, system: SYSTEM,
         task: JSON.stringify({ ...shown(set),
-          ...(said ? { said: turnsOf(said) } : {}) }) });
+          ...(said ? { said: turnsOf(said) } : {}) })
+          + await knownOf(o, client) });
       return { seat, ...verdictOf(text), at: "" };
     },
-    answer: async (set, open) => replyOf(await o.ask({
+    answer: async (set, open, client) => replyOf(await o.ask({
       role: "seo-specialist", system: MAKER,
-      task: JSON.stringify({ ...shown(set), open }) })),
+      task: JSON.stringify({ ...shown(set), open })
+        + await knownOf(o, client) })),
     seen: (order, work) =>
       marketingJobSeen(o.store, order.client, order.id, work, order.brief,
         order.brief),
-    rule: marketingRuling(async (set, talk, seen) => rulingOf(await o.ask(
-      { role: talk.ruler!,
-      system: RULING, task: JSON.stringify({ ...shown(set), seen,
-        turns: turnsOf(talk) }) }))),
-    takeBack: marketingRuling(async (set, talk, question) => o.ask({
-      role: talk.ruler!, system: question,
-      task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) }) })),
+    rule: marketingRuling(async (set, talk, seen, client) => rulingOf(
+      await o.ask({ role: talk.ruler!, system: RULING,
+        task: JSON.stringify({ ...shown(set), seen,
+          turns: turnsOf(talk) }) + await knownOf(o, client) }))),
+    takeBack: marketingRuling(async (set, talk, question, seen, client) =>
+      o.ask({ role: talk.ruler!, system: question,
+        task: JSON.stringify({ ...shown(set), seen, turns: turnsOf(talk) })
+          + await knownOf(o, client) })),
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE_FORM, task: talk.answer! })),
-    store: folderStore(path.join(o.out, "pack")),
+    store: async (order: SearchOrder, files) => {
+      publicDoor(Object.values(files), await o.publicOf?.(order.client)
+        ?? []);
+      await folderStore(path.join(o.out, "pack"))(order, files);
+    },
     storeZip: keepSearchZip,
     facts: reportFacts({ ask: o.ask, now: o.now
       ?? (() => new Date().toISOString()),
@@ -246,7 +270,7 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       ?? (() => new Date().toISOString()),
     ...(o.gsc ? { gsc: o.gsc } : {}) }),
     report: async (order) => {
-      const known = await o.profile?.(order.client) ?? "";
+      const known = await o.profile?.(order.client, order.id) ?? "";
       // the client's languages only, never one more (5bf)
       const said = languagesOf(order).map((l) => l === "ar"
         ? "Arabic" : "English").join(" then ");

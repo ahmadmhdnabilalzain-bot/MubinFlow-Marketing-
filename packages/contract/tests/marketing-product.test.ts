@@ -31,11 +31,11 @@ describe("generated services", () => {
 describe("generated screens", () => {
   const classes: string[] = MARKETING_ACTION_CLASSES.map((c) => c.id);
   const standing: string[] = MARKETING_STANDING_RELEASES.map((s) => s.id);
-  it("has the eighteen screens, each with its person", () => {
+  it("has the seventeen screens, each with its person", () => {
     expect(Object.keys(MARKETING_SCREENS).sort()).toEqual(
       ["batch", "campaign", "change", "concepts", "flagged", "grant",
-        "handover", "intake", "library", "link", "order", "plan", "queue",
-        "recommendation", "setup", "strategy", "switch", "terms"]);
+        "handover", "intake", "library", "link", "order", "queue",
+        "setup", "strategy", "switch", "terms"]);
     const named: Record<string, string> = { flagged: "named-on-item",
       queue: "named-on-class", grant: "named-on-grant" };
     for (const [id, s] of Object.entries(MARKETING_SCREENS)) {
@@ -48,16 +48,16 @@ describe("generated screens", () => {
     expect(Object.keys(MARKETING_SCREENS.library)).not.toContain(
       "documents");
   });
-  it("replies has no default and creates a plan release", () => {
+  it("replies has no default and creates a standing release", () => {
     const r = MARKETING_SETTINGS.replies;
     expect(r.default).toBeNull();
-    expect(MARKETING_SCREENS.plan.standing).toContain(r.creates);
+    expect(standing).toContain(r.creates);
   });
   it("every listed document names a known artifact and a when", () => {
     const whens = ["always", "in-scope", "new-or-major", "first-or-changed",
       "new-campaign"];
     const screens = [MARKETING_SCREENS.intake, MARKETING_SCREENS.setup,
-      MARKETING_SCREENS.strategy, MARKETING_SCREENS.plan,
+      MARKETING_SCREENS.strategy,
       MARKETING_SCREENS.batch, MARKETING_SCREENS.campaign,
       MARKETING_SCREENS.change];
     for (const sc of screens) {
@@ -75,12 +75,10 @@ describe("generated screens", () => {
       expect(whole?.artifacts.length).toBeGreaterThan(0);
     }
   });
-  it("the plan names known documents and standing releases", () => {
-    for (const d of MARKETING_SCREENS.plan.documents) {
-      expect(artifactIds).toContain(d.artifact);
-    }
-    for (const s of MARKETING_SCREENS.plan.standing) {
-      expect(standing).toContain(s);
+  it("asks the client to approve no plan of documents (5dw)", () => {
+    expect(Object.keys(MARKETING_SCREENS)).not.toContain("plan");
+    for (const g of MARKETING_SCREENS.grant.grants) {
+      expect(standing).toContain(g.standing);
     }
   });
   it("the batch names known documents and classes", () => {

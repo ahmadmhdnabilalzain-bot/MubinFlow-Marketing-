@@ -6,11 +6,14 @@ import { queuedMessages } from "@payroll/marketing-worker-service";
 import { describe, expect, it } from "vitest";
 import { decideMatters, type DecideDeps } from "../src/team-decide";
 import { AR, EN, rig, say, yes } from "./team-kit";
+import { ALL_POINTS }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const RAISER = "operations-manager";
 const TELL = say("tell-client", { en: EN, ar: AR });
 const HOLD = say("hold");
-const NO = JSON.stringify({ settled: false, words: "not good enough" });
+const NO = JSON.stringify({ settled: false, words: "not good enough",
+  points: ALL_POINTS });
 
 /** The decider answers `first`; the manager rules `ruling`; the raiser
  * refuses until it is ruled on, then says it has the ruling. */

@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:notices",
  "textHash": [
-  "2b21b7ad0a3211de486788393595c2aa00092e7831880c04fea6",
-  "911c396e3f4d"
+  "12dec6751c2f0cba19e409da752d3a3f9ae89d83fdaada666c59",
+  "ca8676c76c19"
  ],
  "lines": [
   {
@@ -16,16 +16,6 @@
    "id": "client.notices.conceptsReadyBody",
    "ar": "اطّلع على التصاميم واختر ما يعجبك.",
    "en": "Have a look and pick the one you like."
-  },
-  {
-   "id": "client.notices.questionWaitingTitle",
-   "ar": "نحتاج إجابة واحدة منك",
-   "en": "We need one answer from you"
-  },
-  {
-   "id": "client.notices.questionWaitingBody",
-   "ar": "هناك سؤال ينتظرك حتى يستمر العمل.",
-   "en": "A question is waiting so your work can go on."
   },
   {
    "id": "client.notices.briefToApproveTitle",
@@ -46,19 +36,6 @@
    "id": "client.notices.roundDoneBody",
    "ar": "اطّلع على ما تغيّر وأخبرنا إن كان مناسبًا.",
    "en": "See what changed and tell us if it is right."
-  },
-  {
-   "id": "client.notices.siteDeliveredTitle",
-   "ar": "موقعك جاهز للتحميل",
-   "en": "Your website is ready to download"
-  },
-  {
-   "id": "client.notices.siteDeliveredBody",
-   "ar": "يصلك ملفًا مضغوطًا مع خطوات بسيطة لنشره.",
-   "en": [
-    "It comes as a zip with simple steps to put it ",
-    "online."
-   ]
   },
   {
    "id": "client.notices.siteLiveTitle",
@@ -223,5 +200,25 @@
    "message": "unknown to the lexicon of Modern Standard Arabic",
    "clearedBecause": "correct form; not in the CAMeL lexicon"
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "2b21b7ad0a3211de486788393595c2aa00092e7831880c04fea6",
+   "911c396e3f4d"
+  ],
+  "rows": [
+   {
+    "mark": "ac6f53015632ed3b"
+   },
+   {
+    "mark": "356ebd5551567b69"
+   },
+   {
+    "mark": "134cfff8a57e1c69"
+   },
+   {
+    "mark": "d0ec857f86df3313"
+   }
+  ]
+ }
 }

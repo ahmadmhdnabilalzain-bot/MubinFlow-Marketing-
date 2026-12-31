@@ -18,20 +18,18 @@ import { askAgain, judgeSeats, plain, talkShelf }
   from './talk-shelf.mjs';
 import { held, reopen, silentHeld } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
-import { goesOn, unasked, unlifted, waits } from './talk-state.mjs';
+import { goesOn, owedYes, unasked, unlifted, waits }
+  from './talk-state.mjs';
 import { refusedWhy } from './lift-words.mjs';
 import { liftFiled } from './talks.mjs';
-import { jobDir } from './usage.mjs';
+import { jobHome } from './job-home.mjs';
+import { SERVICE_OF_KIND } from './service-of-kind.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
 /** The job's people folder: in the job's own folder, where its order's
  * other rows are read, so that one talk never has two. */
-function peopleOf(root, job) {
-  const own = jobDir(root, job);
-  return path.join(own && fs.existsSync(own) ? own : path.join(root, job),
-    'people');
-}
+const peopleOf = (root, job) => path.join(jobHome(root, job), 'people');
 
 /** The held row of the job, filed once a talk. */
 export function standRow(a, t) {
@@ -126,7 +124,9 @@ export function holdRuled(a, talk, seats) {
     return liftFloor(shelfOf(a.out), t, seats)
       .then((now) => holdRuled(a, now));
   }
-  if (held(t) || unlifted(t) || unasked(t)) return standRow(a, t);
+  if (held(t) || unlifted(t) || unasked(t) || owedYes(t)) {
+    return standRow(a, t);
+  }
   // no longer held, so its row goes; a stopped ruling keeps it
   const root = a.root ?? process.env.MF_JOBS_ROOT;
   if (t.stopped === undefined && root && a.job) {
@@ -143,10 +143,11 @@ export function holdRuled(a, talk, seats) {
 
 /** The order a judging is for: the one named, else the job's own. */
 export function orderFileOf(a) {
+  if (a.order) return path.resolve(a.order);
   const root = process.env.MF_JOBS_ROOT;
-  const job = root && a.job ? path.join(root, a.job, 'order.json') : '';
-  const file = a.order ?? (job && fs.existsSync(job) ? job
-    : process.env.MF_ORDER_FILE);
+  const own = root && a.job
+    ? path.join(jobHome(root, a.job), 'order.json') : '';
+  const file = own && fs.existsSync(own) ? own : process.env.MF_ORDER_FILE;
   return file ? path.resolve(file) : undefined;
 }
 
@@ -194,7 +195,12 @@ async function comeBack(v, t, seats, put) {
  * missing is asked, and the maker takes the ruling up. Silence to it all
  * holds the talk again. */
 async function release(v, t, seats, put, words, by) {
-  const freed = plain(reopen(t, words, by));
+  // a side the engine counted silent has nothing to reopen: the words
+  // filed as released start its askings afresh
+  const freed = plain(held(t) || !owedYes(t) || t.turns.at(-1)?.reasked
+    ? reopen(t, words, by) : { ...t, turns: [...t.turns, { by,
+      kind: 'event', text: words, at: new Date().toISOString(),
+      released: true }] });
   put(freed);
   const { marketingTalkEnded, marketingTalkUp } = await import(
     '../../packages/engine/src/marketing/index.ts');
@@ -216,12 +222,24 @@ export async function reopenFloor(out, words, seats, { by, clock } = {}) {
   checkOrderFile(out, v.orderFile);
   if (!seats) await checkOrderNumber(out, v.jobNumber);
   const { put } = shelfOf(out);
-  // a "stands" one seat has not answered: the clock asks the two seats again
-  if (clock && t.liftWaits) await askSeats(v, t, seats, shelfOf(out));
-  else if (clock) await comeBack(v, t, seats, put);
-  else await release(v, t, seats, put, words, who);
-  await lookedAt(out, v, t.id, seats);
+  const ask = async () => {
+    // a "stands" one seat has not answered: the clock asks the two again
+    if (clock && t.liftWaits) await askSeats(v, t, seats, shelfOf(out));
+    else if (clock) await comeBack(v, t, seats, put);
+    else await release(v, t, seats, put, words, who);
+    await lookedAt(out, v, t.id, seats);
+  };
+  await (seats ? ask() : underVerdict(v, ask));
   return t.id;
+}
+
+/** A command line has no usage of its own: the seats are asked on the
+ * verdict's job, for its order's service or else its piece kind's. */
+async function underVerdict(v, fn) {
+  const { withUsage } = await import('./usage.mjs');
+  const order = JSON.parse(fs.readFileSync(v.orderFile, 'utf8'));
+  return withUsage({ job: v.jobNumber, service: order.services
+    ?? order.service ?? SERVICE_OF_KIND[v.kind] }, fn);
 }
 
 /** A "stands" a release or the clock reached: the floor has no next run

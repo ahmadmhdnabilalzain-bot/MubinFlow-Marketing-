@@ -14,6 +14,10 @@ import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingReadView } from "./orchestrator-facts";
+import {
+  marketingOrderAnswers, marketingSignedFor,
+} from "./intake-signed";
+import { marketingBriefLeftOut } from "./toolhost-brief";
 import { marketingDocHash } from "./toolhost-doc-hash";
 import { marketingTermsCheck } from "./toolhost-terms";
 import { marketingCiteSweep } from "./toolhost-cite";
@@ -98,6 +102,21 @@ async function orderOf(env: MarketingToolEnv, tx: MarketingStoreOps,
   return n.success ? { jobNumber: n.data } : {};
 }
 
+/** A brief's body with the order's own answers put beside it by the
+ * code; whatever an agent wrote there goes. */
+async function ofOrder(env: MarketingToolEnv, tx: MarketingStoreOps,
+  body: Record<string, unknown>) {
+  const { jobNumber, artifact } = env.run.task;
+  if (artifact !== "client-brief") return { body };
+  const { orderAnswers: _agents, ...own } = body;
+  if (jobNumber === undefined) return { body: own };
+  const s = await marketingSignedFor({ store: tx, files: env.ports.files },
+    env.run.client, jobNumber);
+  const answers = s ? marketingOrderAnswers(s) : undefined;
+  return { body: { ...own,
+    ...(answers === undefined ? {} : { orderAnswers: answers }) } };
+}
+
 /** What a step's own gates say of a body (the host's code, given to
  * the tool host as `opts.stepGates`); [] when none are given. */
 async function stepFaults(env: MarketingToolEnv, artifact: string,
@@ -147,7 +166,8 @@ export async function marketingSubmitFaults(env: MarketingToolEnv,
   }
   const major = marketingMajorOf(view.view, i.document.envelope.artifact);
   const doc = { client: env.run.client,
-    ...await orderOf(env, tx, i.document.envelope), body: i.document.body,
+    ...await ofOrder(env, tx, i.document.body),
+    ...await orderOf(env, tx, i.document.envelope),
     ...identityOf(env), ...(major === undefined ? {} : { major }),
     envelope: { ...i.document.envelope, status: "draft" as const } };
   const next = await marketingRevision(env, tx, i);
@@ -235,6 +255,10 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
         version: envelope.version, status: envelope.status,
         ...await marketingPackGateNotes(envelope.artifact, doc.body) }) : a;
     });
+  if (r.ok && !await marketingBriefLeftOut(env, i)) {
+    return marketingToolNo("store-failed", "the brief is filed; what it "
+      + "left out could not be told to the team");
+  }
   return r.ok ? marketingOk({ output: r }) : refusal(r.code, r.message);
 }
 

@@ -43,7 +43,7 @@ for (const [i, c] of mk.entries()) {
     period: { start: '2026-12-01', end: '2026-12-30', days: 30 },
     tier: 'website', lines: [{ kind: 'service', description: 'Site',
       quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
-    grossFils: 100, creditFils: 0,
+    grossFils: 100, 
     state: paid ? 'paid' : 'awaiting-payment',
     ...(paid ? { paidAt: now() } : {}), notices: [], createdAt: now() });
   const j = await marketingOpenJob(env, { client: c, kind: 'website',

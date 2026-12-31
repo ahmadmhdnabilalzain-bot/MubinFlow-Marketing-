@@ -148,7 +148,7 @@ export async function jobView(k: HostKit, client: string, job: string) {
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
   // LEDGER 4qy: no new order is shown, priced or paid
   requestRoutings: [] as MarketingJobRequestRouting[],
-  chat: chat.ok ? chat.record.turns.slice(-20) : [],
+  chat: chat.ok ? chat.record.turns : [],
   built, cannotRead: read === "unread" || tasksUnread,
   stage: { rows: timelineOf(facts), now: stageOf(facts),
     progress: clockOf(facts, { now, order }) },
@@ -175,8 +175,13 @@ export async function saveHosting(k: HostKit, seat: Seat, client: string,
   const host = text(f, "host") as MarketingHostChoice;
   const domain = text(f, "domain");
   const registrar = text(f, "registrar");
+  // both may be left unsaid: the guide is then made as it stands (5ei)
+  const hostedWith = text(f, "hostedWith");
+  const site = text(f, "hasWebsite");
   const r = await marketingHostingAnswered(envOf(k), client, job,
     byClient(seat), { host, registrar,
+      ...(hostedWith ? { hostedWith } : {}),
+      ...(site ? { hasWebsite: site === "yes" } : {}),
       ...(domain ? { domain } : {}),
       dnsHolder: host === "cloudflare" ? "cloudflare"
         : host === "godaddy" ? "godaddy"
@@ -187,7 +192,7 @@ export async function saveHosting(k: HostKit, seat: Seat, client: string,
 /** Files a change request for the reading agent, which is paid for:
  * never an empty one, nor one too long to be taken (4za). */
 async function keepWords(client: string, job: string, words: string) {
-  if (!words || tooLong(words, "chat")) return;
+  if (!words || tooLong(words)) return;
   const notes = await loadServer<typeof import("./social-view-node")>(
     "social-view-node.ts");
   await notes.noteComment(client, { id: `site-${job}-${Date.now()}`,

@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { pointedSeats }
+  from "../../../../../tools/lib/points-testkit.mjs";
 import type { SessionRequest } from "@payroll/marketing-runner";
 import {
   marketingGate, GATE_NO_MODEL,
@@ -79,9 +81,9 @@ describe("the release gate", () => {
     it(`takes a ruling that the piece ${stands ? "stands" : "does not"}`,
       async () => {
         const notes: string[][] = [], old: string[][] = [];
-        const ruler = { rule: async () => ({ stands,
+        const ruler = pointedSeats({ rule: async () => ({ stands,
           words: "Say it in plain words." }),
-        have: async () => ({ confirmed: true, words: "I have it." }) };
+        have: async () => ({ confirmed: true, words: "I have it." }) });
         const bad = session({ bad: true });
         const r = await marketingGate(base, { session: bad, ruler,
           rewrite: async (p, back) => {

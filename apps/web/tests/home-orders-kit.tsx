@@ -12,12 +12,12 @@ export const state = {
   job: {} as Record<string, unknown>,
   held: {} as Record<string, string>,
 };
-export type Row = { id: string; tier: string; state: string;
+export type Row = { id: string; state: string;
   stage: string; job: string | null; service?: string;
   period: { start: string; end: string } };
 
 export const row = (id: string, o: Partial<Row> = {}): Row => ({ id,
-  tier: "lean", state: "paid", stage: "in-progress", job: `J-${id}`,
+  state: "paid", stage: "in-progress", job: `J-${id}`,
   period: { start: "2027-01-01", end: "2027-01-30" }, ...o });
 
 export function reset() {

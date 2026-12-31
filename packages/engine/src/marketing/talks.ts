@@ -10,7 +10,7 @@ import {
   MARKETING_TALK_ASKS, MARKETING_TALK_ROUNDS,
   MARKETING_TALK_RULING_ASKS, marketingSeatsAbove, type MarketingConsult,
   type MarketingTalkChannel, type MarketingTalkTurn,
-  marketingSpoken,
+  marketingSpoken, marketingSameWords,
 } from "@payroll/contract";
 
 export type MarketingTalk = MarketingConsult;
@@ -22,11 +22,6 @@ type Agent = MarketingTalk["asker"];
 
 const no = (why: string): MarketingTalkMove => ({ ok: false, why });
 const yes = (talk: MarketingTalk): MarketingTalkMove => ({ ok: true, talk });
-/** A talk from before this rule: no turn was ever filed in it. Nothing
- * waits on it, no move is made in it and it confirms nothing. */
-export const marketingTalkBefore = (t: MarketingTalk) =>
-  t.turns.length === 0;
-const PAST = "a talk from before the talk rule is read, never moved";
 const add = (t: MarketingTalk, by: Agent, kind: MarketingTalkTurn["kind"],
   text: string, at: string): MarketingTalk => ({ ...t,
   turns: [...t.turns, { by, kind, text, at }] });
@@ -105,15 +100,33 @@ export const marketingTalkNoes = (t: MarketingTalk) => {
       .filter((x) => x.kind === "again").map((x) => x.by) : [];
 };
 
-/** A no the manager still owes an answer: each is a round, and after the
- * last round the talk holds as it is. */
-export const marketingTalkNoDue = (t: MarketingTalk) => {
+/** The rulings given since a person last released or retried the talk. */
+export const marketingTalkRulings = (t: MarketingTalk) => {
   const now = since(t);
   const retried = now.map((x) => freed(x)
     || (x.kind === "event" && x.text === RETRY)).lastIndexOf(true);
-  return marketingTalkNoes(t).length > 0 && now.slice(retried + 1)
-    .filter((x) => x.kind === "ruling").length < MARKETING_TALK_ROUNDS;
+  return now.slice(retried + 1).filter((x) => x.kind === "ruling").length;
 };
+
+/** True where the next no is no longer answered at once. */
+export const marketingTalkSlow = (t: MarketingTalk) =>
+  marketingTalkRulings(t) >= MARKETING_TALK_ROUNDS;
+
+/** A no is always owed an answer: no count ends it (LEDGER 5dg). After
+ * MARKETING_TALK_ROUNDS rulings the next is not asked at once: it waits
+ * for the talk to come back, as a silence does. */
+export const marketingTalkPaced = (t: MarketingTalk) => {
+  if (marketingTalkNoes(t).length === 0 || !marketingTalkSlow(t)) {
+    return false;
+  }
+  const now = since(t);
+  return !now.slice(now.map((x) => x.kind).lastIndexOf("again") + 1)
+    .some((x) => x.reasked);
+};
+
+/** A no the manager is to answer now. */
+export const marketingTalkNoDue = (t: MarketingTalk) =>
+  marketingTalkNoes(t).length > 0 && !marketingTalkPaced(t);
 
 /** The sides still to give their word on the ruling in force. */
 export function marketingTalkSides(t: MarketingTalk): Agent[] {
@@ -127,7 +140,7 @@ export function marketingTalkSides(t: MarketingTalk): Agent[] {
  * the manager owes an answer is the manager's move: a side's word on the
  * old ruling is taken, but nobody is waited on for it. */
 export function marketingTalkWaits(t: MarketingTalk): Agent[] {
-  if (t.state === "confirmed" || marketingTalkBefore(t)) return [];
+  if (t.state === "confirmed") return [];
   // nobody confirms past a take-back that is not answered
   if (marketingTalkTakeBackOwed(t)) return [t.ruler!];
   if (t.ruler !== undefined) {
@@ -140,12 +153,11 @@ export function marketingTalkWaits(t: MarketingTalk): Agent[] {
 /** Whether `by` may give its word, a yes or a no, on the talk as it is. */
 const mayReply = (t: MarketingTalk, by: Agent) =>
   (marketingTalkRuled(t) && !marketingTalkTakeBackOwed(t)
-    && t.state !== "confirmed" && !marketingTalkBefore(t)
+    && t.state !== "confirmed"
     ? marketingTalkSides(t) : marketingTalkWaits(t)).includes(by);
 
 export function marketingTalkAnswer(t: MarketingTalk, by: string,
   text: string, at: string): MarketingTalkMove {
-  if (marketingTalkBefore(t)) return no(PAST);
   if (t.state !== "open" || t.ruler !== undefined) {
     return no("this talk does not wait for an answer");
   }
@@ -157,7 +169,7 @@ export function marketingTalkAnswer(t: MarketingTalk, by: string,
 /** A machine fact on the talk, filed under the agent it is about. */
 export function marketingTalkEvent(t: MarketingTalk, about: string,
   fact: string, at: string): MarketingTalk {
-  return t.state === "confirmed" || marketingTalkBefore(t) ? t
+  return t.state === "confirmed" ? t
     : add(t, about as Agent, "event", fact, at);
 }
 
@@ -201,10 +213,18 @@ export function marketingTalkRefused(t: MarketingTalk, by: string,
   return yes(add(t, by as Agent, "again", text, at));
 }
 
+const NOTHING = "a ruling says something: not punctuation, not the question";
+
+/** No words, or the question said back. What a ruling means is judged by
+ * those who must act on it. */
+export const marketingTalkSaysNothing = (t: MarketingTalk, text: string) =>
+  !marketingSpoken(text) || [t.question, ...t.turns
+    .filter((x) => x.kind === "ask" || x.kind === "again").map((x) => x.text)]
+    .some((q) => marketingSameWords(q, text));
+
 /** The opener is not satisfied: the same talk asks again, or goes up. */
 export function marketingTalkAgain(t: MarketingTalk, by: string,
   text: string, at: string): MarketingTalkMove {
-  if (marketingTalkBefore(t)) return no(PAST);
   if (t.state !== "answered" || t.ruler !== undefined) {
     return no("a ruling or an open talk cannot be asked again");
   }
@@ -234,7 +254,7 @@ export function marketingTalkRule(t: MarketingTalk, by: string,
     return no("no ruling is due");
   }
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
-  if (!marketingSpoken(text)) return no("a ruling says something");
+  if (marketingTalkSaysNothing(t, text)) return no(NOTHING);
   // "does not stand" stays in force: a "stands" given to another question
   // is filed as an answer, and the take-back is asked as its own
   if (t.stands === false && stands === true) {
@@ -264,6 +284,8 @@ export function marketingTalkTakeBackOwed(t: MarketingTalk): boolean {
 }
 
 const SILENT = "gave no words when asked";
+/** A reply that lacked a point is not silence: it is marked apart. */
+export const MARKETING_SENT_BACK = "was sent back: ";
 const RETRY = "another try was asked for";
 const UNCLEAR = "ruled without saying whether the work stands";
 
@@ -284,8 +306,11 @@ function sinceAsked(t: MarketingTalk, who: string) {
 function spent(t: MarketingTalk, who: string, fact: string,
   allowed: number): boolean {
   const { turns, woken } = sinceAsked(t, who);
+  // a reply sent back used an asking as a silence does
   return turns.filter((x) => x.kind === "event"
-    && x.text === `${who} ${fact}`).length >= (woken ? 1 : allowed);
+    && (x.text === `${who} ${fact}` || (fact === SILENT
+      && x.text.startsWith(`${who} ${MARKETING_SENT_BACK}`))))
+    .length >= (woken ? 1 : allowed);
 }
 
 /** `who` said nothing as often as allowed: not called again until the
@@ -298,7 +323,8 @@ export const marketingTalkSilent = (t: MarketingTalk, who: string) =>
 export function marketingTalkHeldSince(
   t: MarketingTalk): string | undefined {
   return marketingTalkAfterWord(t).find((x) => x.silent
-    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`))?.at;
+    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`)
+    || x.text.includes(` ${MARKETING_SENT_BACK}`))?.at;
 }
 
 /** The turns since the last answer, ruling, release or try. */
@@ -335,7 +361,8 @@ export const marketingTalkVague = (t: MarketingTalk, by: string,
 export const marketingTalkBookkeeping = (x: MarketingTalkTurn) =>
   x.kind === "event" && (x.text === RETRY || x.reasked === true
     || x.text === TAKE_BACK_ASKED
-    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`));
+    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`)
+    || x.text.includes(` ${MARKETING_SENT_BACK}`));
 
 /** "Try again": every seat may be asked afresh, within the same limits.
  * Words said with it are filed as their speaker's own turn. */
@@ -402,6 +429,7 @@ export function marketingTalkRuleAnswer(t: MarketingTalk, by: string,
     return no("no ruling is being confirmed");
   }
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  if (marketingTalkSaysNothing(t, text)) return no(NOTHING);
   if (t.stands === false && stands && !marketingTalkTookBack(t)) {
     return no(LIFTS);
   }
@@ -416,6 +444,7 @@ export function marketingTalkRuledAgain(t: MarketingTalk, by: string,
   text: string, at: string, stands: boolean): MarketingTalkMove {
   if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  if (marketingTalkSaysNothing(t, text)) return no(NOTHING);
   if (stands && !marketingTalkTookBack(t)) return no(LIFTS);
   return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
     answer: `${t.answer}\n${text}`, answeredAt: at, stands });
@@ -487,7 +516,6 @@ export function marketingTalkUnmet(t: MarketingTalk): number {
 /** The talk goes up before its third round, where the client may not be
  * kept waiting: the same ruler and the same end. */
 export function marketingTalkRaise(t: MarketingTalk): MarketingTalkMove {
-  if (marketingTalkBefore(t)) return no(PAST);
   if (t.state === "confirmed" || t.ruler !== undefined) {
     return no("this talk has ended or has gone up");
   }
@@ -499,7 +527,6 @@ export function marketingTalkRaise(t: MarketingTalk): MarketingTalkMove {
  * it waits for its opener alone. */
 export function marketingTalkCancel(t: MarketingTalk, by: string,
   words: string | undefined, at: string): MarketingTalkMove {
-  if (marketingTalkBefore(t)) return no(PAST);
   if (t.state === "confirmed") return no("this talk has ended");
   // "does not stand" is lifted by the take-back alone: the ruling stays,
   // and the cancellation is a fact on it
@@ -514,4 +541,23 @@ export function marketingTalkCancel(t: MarketingTalk, by: string,
   return yes(words === undefined ? next
     : { ...add(next, by as Agent, "cancel", words, at),
       answer: words, answeredAt: at });
+}
+
+/** A reply of `who` that lacked a point, sent back with `why`; the last
+ * asking says on record who left out what. */
+export function marketingTalkSentBack(t: MarketingTalk, who: string,
+  why: readonly string[], at: string): MarketingTalk {
+  const next = note(t, who,
+    `${who} ${MARKETING_SENT_BACK}${why.join(" ")}`, at);
+  return next === t || !marketingTalkSilent(next, who) ? next
+    : note(next, who, `${who} left out: ${why.join(" ")}`, at);
+}
+
+/** What the last reply of `who` lacked, for the next asking. */
+export function marketingTalkSentWhy(t: MarketingTalk, who: string):
+  string[] {
+  const mark = `${who} ${MARKETING_SENT_BACK}`;
+  const last = sinceAsked(t, who).turns.filter((x) => x.kind === "event"
+    && x.text.startsWith(mark)).at(-1);
+  return last ? [last.text.slice(mark.length)] : [];
 }

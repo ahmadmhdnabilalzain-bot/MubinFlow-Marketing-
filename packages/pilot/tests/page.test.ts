@@ -21,11 +21,9 @@ describe("the page", () => {
     const html = readFileSync(p.file, "utf8");
     for (const part of ["Stops for a person", "Documents",
       "What each agent did", "Renders", "Totals",
-      "Pack files read", "What was sent", "What came back",
+      "What was sent", "What came back",
       "Reviewed by", "Signed off", "Sam Owner", "Attempt 1",
       "Cost of the runs", "Decisions entered",
-      "The agency's recommendation", "The seven assessments",
-      "The reviewers' positions", "The signer's decision",
       "Department position: agreed."]) {
       expect(html, part).toContain(part);
     }

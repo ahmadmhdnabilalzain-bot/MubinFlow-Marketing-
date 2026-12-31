@@ -4,6 +4,8 @@ import { MARKETING_INTAKE_FIELDS } from "@payroll/contract";
 import { marketingMemoryHost } from "@payroll/marketing/marketing";
 import { chatAct, chatView } from "../src/server/chat-run";
 import { chatStandIn } from "../src/server/chat-standin";
+import { STORY } from
+  "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const C = "demo-bakery";
 
@@ -18,8 +20,17 @@ describe("the chat stand-in", () => {
     expect(start).toMatchObject({ ok: true });
     const reply = await chatAct(ports, who, { kind: "reply", client: C, service,
       text: "A home bakery. Yes to all of these. https://example.com/ "
-        + "@walkcafe" } as never);
+        + `@walkcafe ${STORY}` } as never);
     expect(reply.message ?? "").toBe("");
+    // one question a turn: the client says yes to each as it comes
+    for (let n = 0; n < 5; n += 1) {
+      const v = await chatView(ports, C, service as never);
+      expect(v?.turns.at(-1)?.text.match(/[?؟]/g)?.length ?? 0)
+        .toBeLessThan(2);
+      if (v?.ready) break;
+      expect(await chatAct(ports, who, { kind: "reply", client: C,
+        service, text: "Yes." } as never)).toMatchObject({ ok: true });
+    }
     expect((await chatView(ports, C, service as never))?.ready).toBe(true);
     // the client confirms the list they were shown, as their page sends it
     const kept = await ports.store.list(C, "intake-chat");

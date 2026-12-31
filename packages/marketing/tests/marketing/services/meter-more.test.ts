@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addJob, addPiece, rig, uid } from "./kit";
+import { chargeOnFile } from "./paid-kit";
 
 const cost = (r: any, over = {}) => ({ client: r.client,
   source: { type: "job", id: uid(900) }, provider: "higgsfield",
@@ -104,12 +105,7 @@ describe("meter: a dropped piece the client paid for", () => {
   it("is owed to the client, not spent, and left does not fall",
     async () => {
       const r = await rig();
-      const owner = r.owner;
-      const a: any = await r.billing.approvePlan({ session: owner,
-        client: r.client, id: uid(1), period: "2026-12-01-31d",
-        cardRef: await r.card(), standingReleases: [],
-        documents: [{ artifact: "budget-allocation", version: 1 }] });
-      expect(a.ok).toBe(true);
+      await chargeOnFile(r, "1500.00");
       await addPiece(r, 2, { price: "19.84", state: "reserved" });
       await addPiece(r, 3, { price: "30.00", state: "dropped" });
       const p: any = await r.meter.position({ client: r.client,

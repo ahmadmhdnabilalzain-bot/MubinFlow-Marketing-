@@ -215,7 +215,12 @@ test('the work kept on a ruling holds no file bytes', async () => {
   const kept = JSON.stringify(w.talks);
   assert.ok(kept.includes('the page'), 'the text is kept whole');
   assert.ok(kept.includes('p.png'));
-  assert.ok(kept.length < 2000, `kept ${kept.length} characters`);
+  // the bytes in no form, the points' own words included
+  for (const form of ['7,7,7,7', bytes.toString('base64').slice(0, 64),
+    '\\u0007\\u0007']) assert.ok(!kept.includes(form), form);
+  const bare = JSON.stringify(w.talks, (k, v) => (k === 'points'
+    ? undefined : v));
+  assert.ok(bare.length < 2000, `kept ${bare.length} characters`);
 });
 
 test('silence never lifts a "does not stand"', async () => {

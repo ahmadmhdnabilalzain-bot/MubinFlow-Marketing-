@@ -2,6 +2,8 @@
 // an approved plan, the launch, a daily read in dirhams, and a pause
 // after three dear days; no start without the approved plan id; no
 // reach into another order's campaign. No real ad account is touched.
+import { signingMaker } from
+  "../../worker-service/tests/ads-sign-kit";
 import { describe, expect, it, vi } from "vitest";
 import { createZernio, fakeZernio } from "@payroll/marketing-connect-zernio";
 import {
@@ -13,6 +15,7 @@ import { actOver, viewOver } from "../src/ads-doors";
 import { adsFormStore } from "../src/ads-form";
 import { zernioRunDoor } from "../src/ads-run-door";
 import { pgRecords } from "../src/kv";
+import { agreedYes } from "./ads-agreed";
 import { freshDb, host } from "./kit";
 
 const C = "demo-bakery", O = "o1", KEYED = { client: C, name: "Noor" };
@@ -20,7 +23,7 @@ const T0 = Date.parse("2026-12-01T09:00:00.000Z");
 const at = (h: number) => new Date(T0 + h * 3_600_000).toISOString();
 const FIELDS = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 3000, tier: null,
+  monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
@@ -49,13 +52,15 @@ async function world(maySpend = true) {
       username: "bakery", owned: true, adAccountId: "z1" }],
       connectUrl: async () => "u" },
     writers: { meta: writer },
-    creatives: async (_c, _o, plan) => plan.platforms.map((p) => ({
-      id: `cr-${p.platform}`, platform: p.platform,
-      text: { en: "Fresh bread", ar: "خبز" } })),
+    creatives: signingMaker(pgRecords(h.db, h.time.iso),
+      async (_c, _o, plan) => plan.platforms.map((p) => ({
+        id: `cr-${p.platform}`, platform: p.platform,
+        text: { en: "Fresh bread", ar: "خبز" } }))),
     maySpend: async () => maySpend ? { ok: true }
       : { ok: false, reason: "unpaid" } });
   const rec = pgRecords(h.db, h.time.iso);
   await adsFormStore(h.db, h.time.iso).save(C, O, FIELDS);
+  await agreedYes(h, O, FIELDS.monthlyAdBudgetAed, C);
   await openAdsOrder(ads.env(), { client: C, order: O, at: at(0),
     event: { id: "evt-1", amountFils: 1 } }, false);
   const act = (a: object, when: number) => actOver(rec, at(when), KEYED,
@@ -214,6 +219,7 @@ describe("a re-plan retires the old paused campaign, never deletes it",
         // the client raises the budget: a new plan, a new campaign
         await adsFormStore(w.h.db, w.h.time.iso).save(C, O,
           { ...FIELDS, monthlyAdBudgetAed: 6000 });
+        await agreedYes(w.h, O, 6000, C); // a higher figure needs a new yes
         await w.tick(3); await w.tick(4);
         const s = (await w.state())!;
         expect(s.plan!.id).toBe("o1-plan2");

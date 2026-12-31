@@ -16,7 +16,6 @@ import {
 } from "../../packages/host-prod/src";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
-import { marketingChatKey } from "../../packages/contract/src";
 import {
   queuedMessages, runJobs,
 } from "../../packages/worker-service/src";
@@ -26,16 +25,14 @@ import {
   from "../../packages/worker-service/src/search-jobs";
 import type { SearchOrder }
   from "../../packages/worker-service/src/search-order";
-import { chatAct, noChatReviewer }
-  from "../../apps/web/src/server/chat-run";
 import { startSearchFromChat }
   from "../../apps/web/src/server/search-start";
 import { Trail } from "./kit";
 import { signedPaid } from "./kit";
 import {
-  answerList, confirmBrief, fillSearchForm, payAndStart, SECRET, signUp,
-  world, type World,
+  payAndStart, SECRET, signUp, world, type World,
 } from "./world";
+import { saidYes } from "./signed-intake";
 
 // the pack zip is kept where the client can download it
 process.env["MARKETING_ZIPS_DIR"] = mkdtempSync(path.join(
@@ -80,7 +77,7 @@ const recorded = () => {
 
 /** The same client chooses the service again, for the next month. */
 async function orderAgain(w: World, client: string, start: string) {
-  const o = await w.s.flow.choose(client, "standard", { start, days: 30 },
+  const o = await w.s.flow.choose(client, { start, days: 30 },
     "search-optimisation");
   if (!o.ok) return { client, refused: { code: o.code,
     message: o.message } };
@@ -92,7 +89,7 @@ async function orderAgain(w: World, client: string, start: string) {
 async function payAgain(w: World, up: { client: string;
   order: { id: string }; job: string }) {
   const { client, order, job } = up;
-  await confirmBrief(w, client, job);
+  await saidYes(w, client, order);
   const asked = await w.s.flow.pay(client, order.id,
     { success: "/ok", cancel: "/no" });
   if (!asked.ok) throw new Error(asked.message);
@@ -100,7 +97,7 @@ async function payAgain(w: World, up: { client: string;
   const session = `cs_month_${order.id}`;
   await w.s.book.saveOrder({ ...kept, session } as never);
   const ev = signedPaid({ session, client, order: kept.id,
-    amount: kept.grossFils - kept.creditFils, secret: SECRET,
+    amount: kept.grossFils, secret: SECRET,
     nowMs: w.h.time.ms(), id: `j-${order.id}` });
   if (!(await w.s.callback(ev.body, ev.header)).ok) {
     throw new Error("the signed event was refused");
@@ -130,17 +127,10 @@ async function fileOrder(w: World, t: Trail, site: string, month: number,
     t.did(`month-${month}-filed`);
     return { up: up as Required<typeof up>, records };
   }
+  // the real chat, to its one yes: the site and the languages are
+  // the client's own answers
   const ports = w.h.ports as never;
-  await chatAct(ports, { agent: async () => ({ say: "Thank you." }),
-    reviewer: noChatReviewer }, { kind: "start", client, order: order.id,
-    service: "search-optimisation" });
-  const got = await w.h.ports.store.get(client, "intake-chat",
-    marketingChatKey(client, "search-optimisation"));
-  if (!got.ok) throw new Error("no chat");
-  await w.h.ports.store.replace(client, "intake-chat", { ...got.record,
-    status: "handed-over", floor: { ...got.record.floor,
-      site: { value: site, at: w.h.time.iso() },
-      language: { value: "both", at: w.h.time.iso() } } }, got.version);
+  await saidYes(w, client, order, site);
   expect(await startSearchFromChat(ports, records, client))
     .toMatchObject({ started: true });
   t.did(`month-${month}-filed`);
@@ -162,7 +152,6 @@ describe("seo-geo: report, revision, next month", () => {
     const { up, records } = await fileOrder(w, t, site.url, 1);
     const { client } = up;
     const id = up.order.id;
-    await fillSearchForm(w, client, id);
     await payAndStart(w, t, up);
     const get = () => records.get<SearchOrder>("search-order",
       `${client}/${id}`);
@@ -228,8 +217,6 @@ describe("seo-geo: report, revision, next month", () => {
       start: "2027-01-20" });
     const id2 = m2.up.order.id;
     expect(id2).not.toBe(id);
-    await fillSearchForm(w, client, id2);
-    await answerList(w, client, id2);
     await payAgain(w, m2.up);
     const get2 = () => records.get<SearchOrder>("search-order",
       `${client}/${id2}`);

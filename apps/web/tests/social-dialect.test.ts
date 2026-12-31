@@ -14,7 +14,7 @@ describe("a content order that asks for a dialect", () => {
   it("is held before payment, with its own reason", async () => {
     const start = new Date(Date.now() + 90 * 86_400_000).toISOString()
       .slice(0, 10);
-    const c = await w.w.flow.choose(CLIENT, "lean", { start, days: 30 },
+    const c = await w.w.flow.choose(CLIENT, { start, days: 30 },
       "organic-social");
     if (!c.ok) throw new Error(c.message);
     const at = "2026-12-21T08:00:00Z";
@@ -23,7 +23,9 @@ describe("a content order that asks for a dialect", () => {
         service: "organic-social", status: "open", scenario: null,
         turns: [], benchmarks: [], brief: {}, briefVersion: 0, uploads: [],
         study: null, ready: false, startedAt: at, floor: { language: {
-          value: "Arabic, in Emirati dialect", at } } }));
+          value: "Arabic, in Emirati dialect", at },
+          // a logo on file, so only the dialect is held (4lu)
+          logoFiles: { value: "We have our logo", at } } }));
     expect(made.ok).toBe(true);
     const r = await w.w.flow.payState(CLIENT, c.order.id);
     expect(r).toMatchObject({ ok: false, code: "dialect-held" });

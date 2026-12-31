@@ -8,6 +8,7 @@ import { standInRecords } from './guide-gate.mjs';
 import { injectGate, openGate } from './pre-make.mjs';
 import { killAt, real } from './paid-kill-fs.mjs';
 import { fakeFal } from './paid-kill-fal.mjs';
+import { jobHome } from './job-home.mjs';
 
 // stand-ins only: the pre-make gate is opened here by name (4tr)
 injectGate(openGate());
@@ -36,16 +37,10 @@ const image = async () => {
   const { jobDir, withUsage } = await import('./usage.mjs');
   const { PNG } = await import('./preview-testkit.mjs');
   const dir = jobDir(jobs, 'INT-kill');
-  // the plan call a render names, with the guides it opened (4tz)
-  const opened = ['skills/website-guide/owner-guide.md',
-    'skills/website-guide/owner-guide-2.md',
-    'skills/website-guide/minimum-bar.md',
-    'skills/website-guide/concept-lessons.md',
-    'docs/benchmarks/makers/picture-nano-banana-3.md'];
+  // the plan call a render names, carrying the rules (4tz)
   real.appendFileSync(path.join(dir, 'usage.jsonl'), `${JSON.stringify({
     outcome: 'ok', delivered: true, step: 'card-preview-draft',
-    callId: 'call-image', pool: { segments: [{ id: 'x' }],
-      guides: { opened: opened.map((file) => ({ file })) } } })}\n`);
+    callId: 'call-image', rules: { version: 'r1' } })}\n`);
   const { fileStandIn, standInCalls } = await import(
     './prompt-record-testkit.mjs');
   standInCalls(dir);
@@ -67,7 +62,7 @@ const image = async () => {
 if (kind.startsWith('film')) {
   const { fileStandIn, standInCalls } = await import(
     './prompt-record-testkit.mjs');
-  standInCalls(path.join(jobs, 'internal', 'INT-kill'));
+  standInCalls(jobHome(jobs, 'INT-kill'));
   fileStandIn('Flour on a marble counter', 'happy_wan');
 }
 killAt(work, Number(process.env.KILL_AT ?? 0));

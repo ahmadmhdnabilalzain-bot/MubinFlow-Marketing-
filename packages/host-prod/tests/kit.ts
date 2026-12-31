@@ -1,6 +1,8 @@
 // Shared by the tests: an in-process PostgreSQL (one schema for each
 // test), a configuration with every part named, scripted vendors, and
 // made-up clients. Nothing here makes a live call.
+import "../../../tools/lib/points-stand-in.mjs";
+import { BUILD_DONE } from "../src/owner-site";
 import { PGlite } from "@electric-sql/pglite";
 import { afterAll } from "vitest";
 import {
@@ -93,6 +95,8 @@ export async function host(db: SqlRunner,
   // leaves the host's own reader
   const { mailReader, ...rest } = deps;
   const r = await buildHost(config(extra), { db, env: ENV, now: hand(),
+    // the launch lock is open, as after the owner opens it (4cg)
+    site: BUILD_DONE,
     ...(mailReader === null ? {} : { mailReader: mailReader
       ?? (async () => ({ ok: true, reason: "" })) }), ...rest });
   if (!r.ok) throw new Error(r.message);

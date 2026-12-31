@@ -7,6 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { expect } from "vitest";
 import { hostServices } from "../src";
+import { haveLogo } from "./logo-in-hand-kit";
 import { CLIENT, freshDb, host } from "./kit";
 import { readSocialForm, socialFormRecords, writeSocialForm }
   from "../src/social-form";
@@ -19,11 +20,13 @@ fs.copyFileSync(path.join(__dirname, "..", "..", "signup", "tests",
 
 /** A client with a sign-up order for the content package, its brief. */
 export async function world(opts: { brief?: boolean; pay?: boolean;
-  unasked?: boolean; deps?: Parameters<typeof host>[1] } = {}) {
+  unasked?: boolean; noLogo?: boolean;
+  deps?: Parameters<typeof host>[1] } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const h = await host(await freshDb(), opts.deps);
   const s = await hostServices(h).signup();
+  if (!opts.noLogo) await haveLogo(h);
   const store = h.ports.store, at = new Date().toISOString();
   await store.create("operator-own", "client-number", { client:
     "operator-own", n: 12, owner: CLIENT, at });
@@ -32,10 +35,8 @@ export async function world(opts: { brief?: boolean; pay?: boolean;
   await store.create(CLIENT, "signup-account", { client: CLIENT,
     business: "Demo Bakery", email: "o@demo.example",
     mobile: "+971500000000", createdAt: at });
-  const { giveRecommendation } = await import("../../signup/tests/kit");
-  await giveRecommendation({ host: { ports: { store } } } as never, CLIENT);
-  const c = await s.flow.choose(CLIENT, "standard",
-    { start: "2026-12-20", days: 45 }, "organic-social");
+  const c = await s.flow.choose(CLIENT, { start: "2026-12-20", days: 45 },
+    "organic-social");
   if (!c.ok) throw new Error(c.message);
   // the form's package names the price (4vf): package 1 here
   await s.book.saveOrder({ ...c.order, package: 1 });

@@ -300,7 +300,8 @@ export function marketingRaisePoint(env: Env, k: Key, by: By,
     ? { refuse: "that point exists" }
     : { next: { ...r, findings: r.findings + 1,
       points: [...r.points, { ...p, status: "open" as const }] },
-    kind: "point-raised", ref: p.id, what: `${p.id}: ${p.text}` });
+    kind: "point-raised", ref: p.id,
+    what: `${p.id}: ${p.text}` });
 }
 
 /** The maker answers a point with a fix or a reason. */

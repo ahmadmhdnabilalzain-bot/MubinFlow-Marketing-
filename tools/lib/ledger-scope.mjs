@@ -4,6 +4,7 @@
 // door), "all" (binds client work in every service) or a list of
 // service ids. A door carries, per service, one rule card a rule:
 // `- <id>: <imperative rule>`, ambition and quality first.
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { ledgerRows } from "./ledger-digest.mjs";
@@ -185,4 +186,17 @@ export function cardsDigest(root, service) {
 export function digestIds(root, services) {
   return new Map(services.map((s) => [s,
     new Set((cardsFor(root, s) ?? []).map((c) => c.id))]));
+}
+
+export const sha16 = (b) => crypto.createHash("sha256").update(b)
+  .digest("hex").slice(0, 16);
+
+/** The owner's rules of one service as a section a reader is sent: one
+ * line per rule, the only rule text there is (LEDGER 5dt). */
+export function ruleSection(root, service) {
+  const cards = cardsFor(root, service);
+  if (!cards?.length) return null;
+  const text = cards.map((c) => `- ${c.id}: ${c.text}`).join("\n");
+  return { id: `${service}/rules`, sha: sha16(text), text,
+    path: `owner-rules/${service}` };
 }

@@ -93,7 +93,7 @@ describe("discovery files", () => {
   });
   it("the catalogue is in sections, with every item installable", () => {
     const t = marketingLlmsCatalog(open, cat);
-    for (const k of ["effect", "library", "sound", "design"]) {
+    for (const k of ["effect", "design"]) {
       expect(t).toContain(`## ${k}:`);
     }
     expect(t).toContain("Weight tells what an item costs");

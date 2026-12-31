@@ -49,8 +49,8 @@ async function documentStages(c: Ctx) {
   "onboarding pack, client brief and access checklist released");
   const sw = await c.p.ports.store.get(CLIENT, "switch", CLIENT);
   t.stage("strategy", has(d, "marketing-strategy", OK) && sw.ok
-    && sw.record.planApproved === true, "driver", "strategy released, "
-    + "plan approved, tier chosen");
+    && sw.record.planApproved === true, "driver", "strategy signed off, "
+    + "order paid");
   t.stage("calendar", has(d, "content-calendar", ["released"]), "driver",
     "the calendar of two slots released");
   const piece = (k: string) => ["copy-deliverable", "design-deliverable"]
@@ -162,7 +162,7 @@ export async function run() {
   const c: Ctx = { p: o.p, trace: new Trace(), site: site.url,
     decisions: [], heard, clock: o.clock };
   try {
-    // the client has answered every line a plan approval asks (5dp)
+    // the client has answered every line the order asks (5dp)
     for (const service of ["organic-social", "paid-social"]) {
       await completeList(c.p.ports.store, CLIENT, "e2e-o1", service);
     }

@@ -22,9 +22,9 @@ import { closeRows } from "./order-close";
 import { endedByStop, heldAnswered, piecePassed, raiseHeld }
   from "./social-order-held";
 import { waitForYes, yesGiven } from "./social-order-yes";
+import { packageOnFile, type Counted } from "./social-package";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
-import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
 import { clientSaidYes, silenceMay, tellNewDay, timedLine }
@@ -382,10 +382,11 @@ async function one(c: Ctx) {
   if (!f.paid && !(f.ownOrder && isOwnOrder(c.order))) {
     return waitsOnClient(c, "payment");
   }
+  const sized = await packageOnFile(c, f);
+  if (!sized) return save(c);
   // dated only when it happens on this tick, never for the past
   const was = allApproved(c);
   await paidOn(c);
-  if (!await buyerSettled(c, f.away === true)) return save(c);
   if (!await directionSettled(c)) return save(c);
   if (!f.oneByOne) await noteChange(c);
   if (f.oneByOne) {
@@ -393,16 +394,16 @@ async function one(c: Ctx) {
     c.hours = null;
     c.rec.answerHours = null;
     c.oneByOne = true;
-    return oneByOne(c, f, was);
+    return oneByOne(c, sized, was);
   }
-  await startMaking(c, f);
+  await startMaking(c, sized);
   if (!c.rec.made) {
     if (c.rec.talkHeld && !await heldAnswered(c, c.rec, () => save(c))) {
       return save(c);
     }
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:make`,
       `social-order:${c.order}`, c.at, c.zone,
-      () => makeFirstSet(c, f));
+      () => makeFirstSet(c, sized));
     if (ran) c.out.push(ran);
     if (!c.rec.made) return;
   }
@@ -428,7 +429,7 @@ async function one(c: Ctx) {
 
 /** The owner's test order (4wr): one piece, then the owner's word.
  * No month window and no silence; a yes after the slot moves it once. */
-async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
+async function oneByOne(c: Ctx, f: Counted, was: boolean) {
   await releaseHeld(c, { carry: carryAndShow,
     change: async (p) => { await reviseOne(c, p); } });
   await checkMade(c);

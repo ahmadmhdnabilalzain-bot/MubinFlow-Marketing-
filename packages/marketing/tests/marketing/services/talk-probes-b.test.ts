@@ -18,7 +18,8 @@ const close = (r: Rig, t: Talk, who: string, settled: boolean) =>
   say(r, t, who, "talk_close", { talk: t.id, settled, words: "Said." });
 const answer = (r: Rig, t: Talk, who: string, flag = false) =>
   say(r, t, who, "consult_answer", { consult: t.id, answer: "Said.",
-    ...(flag ? { stands: true } : {}) });
+    // a ruling may not say the question back ("Said." is what was asked)
+    ...(flag ? { answer: "Keep it as it is.", stands: true } : {}) });
 const ruled = async (r: Rig, t: Talk, channel: string,
   sides: string[]) => {
   const ruler = (await talks(r, channel))

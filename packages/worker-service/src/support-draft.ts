@@ -15,7 +15,7 @@ import {
 import { ACCOUNT_EXIT, SILENT_EXIT }
   from "../../../tools/lib/claude-run.mjs";
 import { killDescendants } from "../../../tools/lib/kill-tree.mjs";
-import { accountFault, noAnswer }
+import { accountFault, noAnswer, quietMs }
   from "../../../tools/lib/seat-silence.mjs";
 import type {
   MarketingStore, MarketingSupportAsk, MarketingSupportDraft,
@@ -73,30 +73,35 @@ export function readDraft(text: string): MarketingSupportDraft | null {
     ? { ok: true, en: j["en"], ar: j["ar"], settled: j["settled"] } : null;
 }
 
-/** How long one reply may take before its process is ended. */
-export const DRAFT_LIMIT_MS = 180_000;
-
 const run = (root: string, args: string[], env: NodeJS.ProcessEnv,
-  limitMs: number) =>
+  quietFor: number) =>
   new Promise<{ code: number; text: string }>((done) => {
     // its own group, so the limit ends whatever it started too
     const p = spawn("node", [path.join(root, "tools/claude-seat.mjs"),
       ...args], { cwd: root, env, stdio: ["ignore", "pipe", "pipe"],
       detached: true });
     let t = "";
+    let timer: ReturnType<typeof setTimeout>;
     const end = (code: number, text: string) => {
       clearTimeout(timer);
       done({ code, text });
     };
-    const timer = setTimeout(() => {
-      // the seat's Claude command has a group of its own
-      killDescendants(p.pid!);
-      try { process.kill(-p.pid!, "SIGKILL"); } catch { p.kill("SIGKILL"); }
-      // a seat that hangs has given no answer
-      end(SILENT_EXIT, `the reply passed its time limit of ${limitMs} ms`);
-    }, limitMs);
-    p.stdout.on("data", (d) => (t += d));
-    p.stderr.on("data", (d) => (t += d));
+    // how long it takes ends nothing: only a silence that long does
+    const heard = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        // the seat's Claude command has a group of its own
+        killDescendants(p.pid!);
+        try { process.kill(-p.pid!, "SIGKILL"); } catch { p.kill("SIGKILL"); }
+        // a seat that hangs has given no answer
+        end(SILENT_EXIT, "the reply's process gave no sign of life within "
+          + `its quiet time limit of ${quietFor / 1000} seconds`);
+      }, quietFor);
+    };
+    heard();
+    const took = (d: unknown) => { heard(); t += d; };
+    p.stdout.on("data", took);
+    p.stderr.on("data", took);
     p.on("error", (e) => end(1, String(e)));
     p.on("close", (c) => end(c ?? 1, t));
   });
@@ -128,7 +133,7 @@ export async function seatCall(c: SeatCall): Promise<
       ...(c.noOrder ? ["--no-order", "yes"] : [])],
     { ...process.env, MF_JOBS_ROOT: c.jobs, ...(c.orderFile
       ? { MF_ORDER_FILE: c.orderFile } : {}) },
-    c.limitMs ?? DRAFT_LIMIT_MS);
+    c.limitMs ?? quietMs());
     // neither is an answer: thrown on to who keeps the clock
     if (r.code === SILENT_EXIT) throw noAnswer(r.text.slice(-200));
     if (r.code === ACCOUNT_EXIT) throw accountFault(r.text.slice(-200));
@@ -139,17 +144,16 @@ export async function seatCall(c: SeatCall): Promise<
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
-type Order = { id: string; state: string; service?: string;
-  orderedServices?: string[] };
+type Order = { id: string; state: string; service?: string };
 
-/** What a support ask is paid under: the services of its own order, else
+/** What a support ask is paid under: the service of its own order, else
  * all the client has bought, else all five of the agency. */
 async function underOf(store: Pick<MarketingStore, "list">,
   a: MarketingSupportAsk) {
   const l = await store.list(a.client, "signup-order");
   if (!l.ok) throw new Error(l.message);
   const orders = l.records.map((x) => x.record as Order);
-  const of = (o: Order) => [o.service, ...(o.orderedServices ?? [])]
+  const of = (o: Order) => [o.service]
     .filter((s): s is string => !!s);
   const own = orders.filter((o) => o.id === a.order).flatMap(of);
   const bought = orders.filter((o) => o.state === "paid").flatMap(of);
@@ -165,10 +169,10 @@ async function underOf(store: Pick<MarketingStore, "list">,
 /** The drafter over that call. `jobs` is the folder the gateway keeps
  * its usage lines in; `store` says what the client bought. */
 export function claudeSeatDrafter(root: string, jobs: string,
-  store: Pick<MarketingStore, "list">, job = "INT-support",
-  limitMs = DRAFT_LIMIT_MS): MarketingSupportDrafter {
+  store: Pick<MarketingStore, "list">,
+  job = "INT-support"): MarketingSupportDrafter {
   return async (a: MarketingSupportAsk) => {
-    const r = await seatCall({ root, jobs, job, limitMs, role: a.seat,
+    const r = await seatCall({ root, jobs, job, role: a.seat,
       ...await underOf(store, a),
       step: `support-${a.seat}-r${a.round}`,
       system: SUPPORT_SYSTEM(a.seat, a.matter, a.final === true),

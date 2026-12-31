@@ -42,19 +42,24 @@ export async function startChat(f: FormData) {
   back(r.ok ? { ok: true } : { ok: false, code: r.code }, f);
 }
 
+const yes = (seat: { signer: { userId: string } }, f: FormData) => ({
+  by: seat.signer.userId,
+  ...(text(f, "seen") ? { seen: text(f, "seen") } : {}) });
+
 /** The client types the confirming word on the deliverable list. */
 export async function confirmChat(f: FormData) {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "confirm", client: seat.client,
     text: text(f, "text"), shown: text(f, "list") || undefined,
-    ...svc(f) }), f);
+    ...yes(seat, f), ...svc(f) }), f);
 }
 
 /** One click: the client approves the list above. */
 export async function approveChat(f: FormData) {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "approve", client: seat.client,
-    shown: text(f, "list") || undefined, ...svc(f) }), f);
+    shown: text(f, "list") || undefined, ...yes(seat, f),
+    ...svc(f) }), f);
 }
 
 export async function handOverChat(f: FormData) {
@@ -67,8 +72,7 @@ export async function handOverChat(f: FormData) {
 export async function sendThread(f: FormData) {
   const seat = await requireClientPerson();
   const said = text(f, "chat");
-  const chat = said === "adjust" || said === "facts"
-    || said === "readback" || said === "order" ? said : "intake";
+  const chat = said === "adjust" || said === "order" ? said : "intake";
   const job = text(f, "job");
   const r = await threadSay(seat, seat.client, { chat,
     ...(job ? { job } : {}) }, text(f, "text"),

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { conceptDocFaults } from './concept-set.mjs';
 import { signoffProblems } from './make-rules.mjs';
+import { maySign, NOT_YOURS } from './owner-sign.mjs';
 import { returnSiteDoc } from './site-return.mjs';
 import { overName } from './client-bounds.mjs';
 import { approvedBefore, reopenForNewBrief } from './brief-reopen.mjs';
@@ -49,7 +50,16 @@ function signOrder(fileName, order, artifact, who, typed, doc, said) {
     orderFileVersion: order.orderVersion ?? 1 });
   order.awaiting = order.awaiting.filter((a) => a.artifact !== artifact);
   order.signed = [...new Set([...order.signed, artifact])];
+  // the client's yes: who, when and to which version of the brief
+  if (artifact === 'client-brief') {
+    order.briefYes = { by: who.name, at: new Date().toISOString(),
+      version: mark.version ?? 1 };
+  }
 }
+
+/** Signing is by the seat's client id (`--client`), never a name. */
+const seatFaults = (order, opts) =>
+  (maySign(order, opts.client) ? [] : [NOT_YOURS]);
 
 /** `signoff <order> website-documents --typed <word> [--versions v]`:
  * one typed word, on one page that shows them together, approves each
@@ -66,6 +76,7 @@ async function signSiteDocuments(fileName, opts, deps) {
     + `${a} is not waiting for the client's sign-off`));
   if (step.due.length === 0) bad.push('signoff-not-awaiting: nothing waits');
   bad.push(...staleShown(step, opts.versions));
+  bad.push(...seatFaults(order, opts));
   if (bad.length > 0) return refuse([...new Set(bad)]);
   for (const d of step.due) {
     await signOne(fileName, d.artifact, opts, deps);
@@ -96,7 +107,7 @@ export async function signoffCommand(fileName, artifact, opts, deps) {
   const isWord = await confirmWordOf(order);
   const bad = [...signoffProblems(order, artifact, opts.typed, opts.by,
     { isWord, agents: deps.agents, ownSite: order.ownSite === true }),
-  ...cardFaults(fileName, order, artifact)];
+  ...cardFaults(fileName, order, artifact), ...seatFaults(order, opts)];
   if (bad.length > 0) return refuse(bad);
   await signOne(fileName, artifact, opts, deps);
 }

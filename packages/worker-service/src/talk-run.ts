@@ -12,6 +12,7 @@ import { aloneOf }
 import { mute } from "./own-words";
 import type { MarketingSeen } from "@payroll/engine/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
+import { marketingPointsIn } from "@payroll/contract/holding";
 import { MARKETING_SAY_RULING, type MarketingTalkChannel }
   from "@payroll/contract";
 import {
@@ -35,7 +36,8 @@ export function receiptOf(said: string): TalkReceipt {
     const got = aloneOf(said) as
       { confirmed?: unknown; words?: unknown } | null;
     return { confirmed: got?.confirmed === true,
-      words: typeof got?.words === "string" ? got.words : "" };
+      words: typeof got?.words === "string" ? got.words : "",
+      points: marketingPointsIn(said) };
   } catch {
     return { confirmed: false, words: "" };
   }
@@ -54,8 +56,8 @@ export type TalkSeats = {
   /** What the ruler is shown besides the talk. */
   seen(): MarketingSeen | Promise<MarketingSeen>;
   /** The manager's raw reply to the take-back question. */
-  takeBack?: ((t: MarketingTalk, question: string) => Promise<unknown>)
-    | undefined;
+  takeBack?: ((t: MarketingTalk, question: string,
+    seen: MarketingSeen | undefined) => Promise<unknown>) | undefined;
   /** One side, shown the ruling, confirms having it. */
   have(who: string, t: MarketingTalk): Promise<TalkReceipt>;
 };

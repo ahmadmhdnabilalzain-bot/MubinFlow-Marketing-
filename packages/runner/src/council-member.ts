@@ -1,12 +1,13 @@
 // Council members on Claude. Rounds 1 to 3 go through the runner: the
 // member is one of the agency's own agents (`agents/<id>/agent.md`),
-// so its packs are reachable by `read`, and the intake and the notes
+// and the intake and the notes
 // reach it through the one tool a host answers (`artifact_read`), the
 // way work reaches an agent in a client job. Its last message is its
-// answer. The blind bench is a plain question with no packs: a judge
+// answer. The blind bench is a plain question: a judge
 // that holds none of the agency's habits.
 import { keptAnswer } from "./kept-answer";
 import { marketingModelNow } from "@payroll/contract/ruling";
+import { marketingPointsNow } from "@payroll/contract/holding";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -16,7 +17,7 @@ import {
   marketingDayPeriodKey, type MarketingAgentId, type MarketingTask,
 } from "@payroll/contract";
 import {
-  MARKETING_COUNCIL_PREFACE, MARKETING_COUNCIL_TASK_MAX,
+  MARKETING_COUNCIL_PREFACE,
   marketingCouncilQuestionAt, marketingOk, marketingRefuse,
   type MarketingClock,
   type MarketingCouncilAnswer, type MarketingCouncilAsk,
@@ -31,7 +32,7 @@ import { PIN_ENV, pinned, takenFrom }
 import { cleanEnv } from "./env";
 import { heldStart }
   from "../../../tools/lib/no-live-model.mjs";
-import { serviceIds } from "./pack-scope";
+import { serviceIds } from "./services";
 import { createRunner } from "./runner";
 import { sdkSession } from "./sdk-session";
 import type { ModelSession, RunEvent } from "./types";
@@ -170,13 +171,12 @@ async function asked(c: MarketingClaudeMemberConfig,
   let cost = 0;
   let units = claudeUnits({});
   const ctl = abortOn(a.signal);
-  const hang = setTimeout(() => ctl.abort(),
-    askLimits(c, a.phase).maxSeconds * 1000);
+  // no clock over the answer: only a call with no sign of life ends
   try {
     const env = cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
       ...CACHE_ENV, ...PIN_ENV });
     const model = marketingModelNow(c.model);
-    const q = query({ prompt: a.prompt, options: { model,
+    const q = query({ prompt: marketingPointsNow(a.prompt), options: { model,
       systemPrompt: sdkSystem(a.system), tools: [], maxTurns: 1,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,
@@ -195,7 +195,6 @@ async function asked(c: MarketingClaudeMemberConfig,
       }
     }
   } finally {
-    clearTimeout(hang);
     rmSync(home, { recursive: true, force: true });
   }
   if (text === "") throw new Error(`${c.id}: no answer`);
@@ -209,16 +208,10 @@ const abortOn = (s: AbortSignal) => {
 };
 
 export const PREFACE = MARKETING_COUNCIL_PREFACE;
-/** The most a task holds, preface and question together. */
-export const TASK_MAX = MARKETING_COUNCIL_TASK_MAX;
-
-/** The council's question as a task for the agent. A question too long
- * for a task is an error, never cut short. */
+/** The council's question as a task for the agent, whole. */
 function council(c: MarketingClaudeMemberConfig, todo: string,
   a: MarketingCouncilAsk, period: string, at: string): MarketingTask {
   const text = `${PREFACE}\n\n${todo}`;
-  if (text.length > TASK_MAX) throw new Error(`${c.id}: the question is `
-    + `${text.length} characters, a task holds ${TASK_MAX}`);
   return { id: c.ids(), client: c.client, agent: c.agent,
     artifact: "consult", step: "loop-council", todo: text,
     builtFrom: [], period, version: 1, state: "running", createdAt: at };
@@ -228,7 +221,7 @@ function council(c: MarketingClaudeMemberConfig, todo: string,
 export function marketingClaudeCouncilMember(
   c: MarketingClaudeMemberConfig): MarketingCouncilMember {
   return {
-    id: c.id, vendor: "anthropic", model: c.model, readsPacks: true,
+    id: c.id, vendor: "anthropic", model: c.model,
     /** Each ask is its own session: a fresh member is the same seat. */
     renew: () => marketingClaudeCouncilMember(c),
     /** An ask is held to the ceiling measured for its phase. */
@@ -262,7 +255,6 @@ export function marketingClaudeCouncilMember(
         + `ended as ${r.run.state}: ${r.run.errorData ?? "no reason"}`);
       return { text: lastMessage(events),
         costUsd: end?.kind === "end" ? end.costMicros / 1e6 : 0,
-        filesRead: end?.kind === "end" ? end.packFilesRead : [],
         ...(end?.kind === "end" ? { units: runUnits(end.usage) } : {}),
       } as MarketingCouncilAnswer;
     },

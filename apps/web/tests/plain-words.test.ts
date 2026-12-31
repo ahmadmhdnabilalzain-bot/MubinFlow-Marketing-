@@ -5,53 +5,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { askLabel } from "../src/lib/ask-label";
 import { aed } from "../src/lib/format";
-import { lineName } from "../src/lib/line-name";
 import ar from "../src/messages/ar.json";
 import en from "../src/messages/en.json";
 
 const WEB = join(import.meta.dirname, "..");
 const read = (p: string) => readFileSync(join(WEB, p), "utf8");
-
-describe("plan line names", () => {
-  it("reads a piece line into parts", () => {
-    expect(lineName("picture post on instagram")).toEqual({
-      kind: "piece", present: "picture post", platform: "instagram",
-      seconds: null });
-    expect(lineName("reel on tiktok, 15 seconds")).toMatchObject({
-      present: "reel", platform: "tiktok", seconds: 15 });
-  });
-  it("knows boosting and the study, and leaves a service as written", () => {
-    expect(lineName("Boosting of published pieces").kind).toBe("boosting");
-    expect(lineName("Study of your business and its recommendation").kind)
-      .toBe("study");
-    expect(lineName("SEO and GEO").kind).toBe("seo-geo");
-    expect(lineName("Monthly site care").kind).toBe("plain");
-  });
-  it("has every present and platform worded in both languages", () => {
-    for (const m of [en, ar]) {
-      for (const p of ["picture post", "carousel post", "reel",
-        "short film", "story", "creator-style film"]) {
-        expect(m.me.money.line.present).toHaveProperty([p]);
-      }
-    }
-  });
-});
-
-describe("question groups", () => {
-  const src = read("../../packages/contract/src/"
-    + "marketing-art-client-brief.ts");
-  const groups = /group: z\.enum\(\[([^\]]+)\]/.exec(src)?.[1]
-    ?.match(/"([a-z-]+)"/g)?.map((g) => g.slice(1, -1)) ?? [];
-  it("finds the five groups of the brief", () => {
-    expect(groups.length).toBe(5);
-  });
-  it("words every group in both languages", () => {
-    for (const g of groups) {
-      expect(en.me.questions.groups, g).toHaveProperty([g]);
-      expect(ar.me.questions.groups, g).toHaveProperty([g]);
-    }
-  });
-});
 
 describe("waiting entries", () => {
   it("names a document and hides queue words", () => {
@@ -173,8 +131,5 @@ describe("the search service names all five parts (LEDGER 4lg)", () => {
     const arm = ar.me.money as unknown as Record<string, string>;
     expect(`${arm.aioNote} ${arm.aioMore}`).toBe("AIO: الظهور في الملخص "
       + "الذي يعرضه Google أعلى نتائجه.");
-  });
-  it("shows the note for the five-part name as for the old one", () => {
-    expect(lineName("SEO, GEO, AEO, AIO and SXO").kind).toBe("seo-geo");
   });
 });

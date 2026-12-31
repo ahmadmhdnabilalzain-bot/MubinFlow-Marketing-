@@ -1,4 +1,4 @@
-// Who may see and approve the website documents: the seat's own client
+// Who may see and approve the site copy: the seat's own client
 // only; a member reads; only the account owner writes.
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import path from "node:path";
@@ -51,10 +51,10 @@ describe("another client", () => {
 describe("a member of the client", () => {
   it("reads but cannot approve or ask for a change", async () => {
     const before = orderOf(file);
-    expect((await docs.siteDocsOf(member, C))!.docs).toHaveLength(3);
+    expect((await docs.siteDocsOf(member, C))!.docs).toHaveLength(1);
     expect(await docs.mayApprove(member, C)).toBe(false);
     expect((await docs.approveDocs(member, C, WORD, shown)).ok).toBe(false);
-    expect((await docs.askChange(member, C, "website-brief", "x", shown)).ok)
+    expect((await docs.askChange(member, C, "website-copy", "x", shown)).ok)
       .toBe(false);
     expect(orderOf(file)).toEqual(before);
   });
@@ -73,4 +73,14 @@ describe("a document file that cannot be read", () => {
     expect(log).toHaveBeenCalled();
     log.mockRestore();
   });
+});
+
+describe("the account owner", () => {
+  it("approves, signed under their seat's own client id", async () => {
+    expect(await docs.approveDocs(owner, C, WORD, shown))
+      .toEqual({ ok: true });
+    expect((orderOf(file) as unknown as
+      { signed: string[] }).signed)
+      .toContain("website-copy");
+  }, 120_000);
 });

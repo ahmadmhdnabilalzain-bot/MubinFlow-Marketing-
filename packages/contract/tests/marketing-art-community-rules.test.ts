@@ -42,8 +42,11 @@ describe("community-rules", () => {
   ])("takes %s: no limit (4za)", (_n, p, value) => {
     expect(path(p, value)).toBe("");
   });
-  it("rejects machine replies on a release below level 2", () => {
-    expect(path("envelope.release.level", 1))
-      .toBe("envelope.release.level");
-  });
+  it("is released at any level: sending alone is gated on the action",
+    () => {
+      for (const level of [0, 1, 2]) {
+        expect(path("envelope.release.level", level))
+          .not.toBe("envelope.release.level");
+      }
+    });
 });

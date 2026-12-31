@@ -12,6 +12,7 @@ import { holdRuled } from './lib/floor-hold.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { sweepHeld } from './lib/held-sweep.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { pointedText } from './lib/points-testkit.mjs';
 import { passes } from './lib/talk-state.mjs';
 
 const { marketingTalkJudged } = await import(
@@ -19,15 +20,15 @@ const { marketingTalkJudged } = await import(
 
 async function taken() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'taken-'));
-  const dir = path.join(root, 'INT-x');
+  const dir = path.join(root, 'internal', 'INT-x');
   fs.mkdirSync(path.join(dir, 'verdicts'), { recursive: true });
   const out = path.join(dir, 'verdicts', 'verdict.json');
   fs.writeFileSync(out, JSON.stringify({ talk: { id: 'f1' },
     jobNumber: 'INT-x' }));
   const ask = async (role, task) => {
     if (task.includes('"takes"')) return '{"takes":true,"words":"I take it."}';
-    return task.includes('"confirmed"') ? had('I have it.')
-      : ruled('Cut the second panel.', false);
+    return pointedText(task.includes('"confirmed"') ? had('I have it.')
+      : ruled('Cut the second panel.', false));
   };
   const seats = judgeSeats({ job: 'INT-x', ask });
   const about = { out, root, job: 'INT-x', kind: 'page', subject: 'home' };

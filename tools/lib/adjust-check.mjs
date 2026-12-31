@@ -19,6 +19,8 @@ import { objectOf, readSaid } from './strict-answer.mjs';
 import { oneBuild } from './site-build/swap.mjs';
 import { withUsage } from './usage.mjs';
 import { HAVE_ASK, haveOf, ruleOf } from './talks.mjs';
+import { folderWork } from './ruling-case.mjs';
+import { asRuling } from './ruling-model.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 const model = (role) => JSON.parse(fs.readFileSync(new URL(
@@ -110,8 +112,11 @@ async function rule(c) {
   const move = async (who, kind, system, step) => {
     const now = (await talkOf(c)).t;
     const read = kind === 'ruled' ? ruleOf : haveOf;
-    const ask = () => asTalk(() => seat(c, who, step, read, system,
+    const put = () => asTalk(() => seat(c, who, step, read, system,
       { between: [t.asker, t.to], talk: turns(now) }), now);
+    // a ruling reads the pages, the brief and the words (5dp, 5dh)
+    const ask = kind !== 'ruled' ? put : () => asRuling(put,
+      folderWork('The pages as built.', folderOf(c)));
     let ruled = null;
     // two askings for a ruling that says whether the change stands,
     // counted on the record over every run; then the talk is held

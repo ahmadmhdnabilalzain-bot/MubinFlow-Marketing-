@@ -10,7 +10,7 @@ export type View = {
   lang: Lang; dir: "ltr" | "rtl";
   name: string; tradeName?: string;
   address?: string; licence?: string; trn?: string;
-  phones: string[]; whatsapp?: string; email: string; web?: string;
+  phones: string[]; whatsapp?: string; email?: string; web?: string;
   social: { network: string; handle: string }[];
   hours?: string; store?: true; about: string; services: string[];
   people: { name: string; title: string; phone?: string;
@@ -32,8 +32,13 @@ function pick(b: Both, lang: Lang, what: string,
 
 /** A phone number as it must sit in a line of text: in Arabic text its
  * groups would print in reverse order without the two marks. */
-export const phoneRun = (v: Pick<View, "dir">, phone: string): string =>
-  v.dir === "rtl" ? `\u200E${phone}\u200E` : phone;
+export function phoneRun(v: Pick<View, "dir">, phone: string): string;
+export function phoneRun(v: Pick<View, "dir">,
+  phone: string | undefined): string | undefined;
+export function phoneRun(v: Pick<View, "dir">,
+  phone: string | undefined): string | undefined {
+  return phone && v.dir === "rtl" ? `\u200E${phone}\u200E` : phone;
+}
 
 /** The refusals that need no language: signature, wording, contact. */
 export function sheetGaps(s: DataSheet): string[] {
@@ -78,7 +83,7 @@ function heldList(s: DataSheet): string[] {
     if (s.licence.expiry) add("licence expiry", s.licence.expiry.status);
   }
   if (s.trn) add("TRN", s.trn.status);
-  add("registered address", s.address.status);
+  if (s.address) add("registered address", s.address.status);
   if (s.bank) add("bank details", s.bank.iban.status);
   s.people.forEach((p) => add(`person ${called(p.name)}`, p.status));
   s.credentials.forEach((c) => add(`${c.kind} ${called(c.name)}`, c.status));
@@ -98,7 +103,7 @@ export function viewOf(s: DataSheet, lang: Lang): View {
   const p = (b: Both, w: string) => pick(b, lang, w, miss);
   const v: View = { lang, dir: lang === "ar" ? "rtl" : "ltr",
     name: p(s.legalName, "legal name"), phones: s.phones,
-    email: s.email, social: s.social, sector: s.sector,
+    social: s.social, sector: s.sector,
     about: p(s.about, "about text"),
     services: s.services.map((x) => p(x, `service ${called(x)}`)),
     people: s.people.filter((x) => live(x.status))
@@ -106,7 +111,10 @@ export function viewOf(s: DataSheet, lang: Lang): View {
     credentials: creds(s.credentials, lang, miss),
     held: heldList(s) };
   if (s.tradeName) v.tradeName = p(s.tradeName, "trade name");
-  if (live(s.address.status)) v.address = p(s.address, "address");
+  if (s.email) v.email = s.email;
+  if (s.address && live(s.address.status)) {
+    v.address = p(s.address, "address");
+  }
   const lic = licenceLine(s, lang, miss);
   if (lic) v.licence = lic;
   if (s.trn && live(s.trn.status)) v.trn = s.trn.value;

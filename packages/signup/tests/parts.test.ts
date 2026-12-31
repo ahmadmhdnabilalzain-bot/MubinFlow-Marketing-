@@ -1,34 +1,24 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildOrder, piecesIn, scriptedProof, toFils,
-  fromFils,
+  fromFils, scriptedProof, toFils,
 } from "../src";
+import { serviceDraft } from "../src/flow-parts";
 import {
-  BOOSTING_FILS, giveRecommendation, PERIOD, signedUp, standard, world,
+  PERIOD, signedUp, world,
 } from "./kit";
 
 describe("the order", () => {
-  it("a period holds a week's pieces times days/7, floored", () => {
-    expect([1, 2, 3, 7].map((w) => piecesIn(w, 45)))
-      .toEqual([6, 12, 19, 45]);
-    expect([1, 2, 3, 7].map((w) => piecesIn(w, 7))).toEqual([1, 2, 3, 7]);
-    expect(piecesIn(3, 1)).toBe(0);
+  it("is one line at the service's full price, no VAT added", () => {
+    const o = serviceDraft("website", 150_000);
+    expect(o.lines).toEqual([{ kind: "service", quantity: 1,
+      description: "Your website, full price",
+      unitFils: 150_000, netFils: 150_000 }]);
+    expect([o.netFils, o.grossFils, "vat" in o])
+      .toEqual([150_000, 150_000, false]);
   });
-  it("charges no VAT: the total is the price, and no field says VAT", () => {
-    const o = buildOrder(standard, 45)!;
-    expect("vat" in o).toBe(false);
-    expect(o.grossFils).toBe(o.netFils);
-  });
-  it("lines, boosting and services agree, nothing is added", () => {
-    const o = buildOrder(standard, 45)!;
-    expect(o.lines.map((l) => l.kind))
-      .toEqual(["content", "content", "boosting", "service"]);
-    expect(o.lines[0]).toMatchObject({ quantity: 19, unitFils: 803,
-      netFils: 803 * 19 });
-    expect(o.lines[2]!.taxNote).toBe("to-be-confirmed-by-accountant");
-    expect(o.netFils).toBe(803 * 19 + 7547 * 12 + 40_000 + 150_000);
-    expect(o.grossFils).toBe(o.netFils);
-  });
+});
+
+describe("money", () => {
   it("money has no float drift", () => {
     expect(toFils("0.10")).toBe(10);
     expect(toFils("1.5")).toBeNull();
@@ -111,65 +101,20 @@ describe("sign-up refusals", () => {
     });
 });
 
-describe("the tiers of a client", () => {
-  it("come from its recommendation, and prices go to records",
-    async () => {
-      const w = world();
-      const { client, order } = await signedUp(w);
-      expect(await w.flow.tierNames(client))
-        .toEqual(["lean", "standard", "ambitious"]);
-      const prices = await w.host.ports.store.list(client,
-        "service-price");
-      expect(prices.ok && prices.records.map((r) => r.record.service))
-        .toEqual(["search"]);
-      const svc = order.lines.find((l) => l.kind === "service")!;
-      expect(svc.unitFils).toBe(150_000);
-      const boost = order.lines.find((l) => l.kind === "boosting")!;
-      expect(boost.netFils).toBeGreaterThan(0);
-      expect("vat" in order).toBe(false);
-      expect(order.grossFils).toBe(order.netFils);
-    });
-  it("none for a client with no recommendation", async () => {
-    const w = world();
-    const s = await w.flow.start("z@example.test");
-    if (!s.ok) throw new Error();
-    await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
-    const c = await w.flow.complete({
-      mobile: "0500000001",
-      email: "z@example.test", proof: s.proof,
-      business: "Zed Shop", terms: w.texts.terms.version,
-      privacy: w.texts.privacy.version });
-    if (!c.ok) throw new Error();
-    expect(await w.flow.tierNames(c.client)).toEqual([]);
-    expect(await w.flow.choose(c.client, "standard", PERIOD))
-      .toMatchObject({ code: "bad-tier" });
-    await giveRecommendation(w, c.client);
-    expect((await w.flow.choose(c.client, "lean", PERIOD)).ok).toBe(true);
-  });
-});
-
 describe("the service picked at sign-up (LEDGER 4lm step 1)", () => {
   it("records the website service on the order", async () => {
     const w = world();
-    await w.ready;
     const { client } = await signedUp(w);
-    const o = await w.flow.choose(client, "standard", PERIOD, "website");
+    const o = await w.flow.choose(client, PERIOD, "website");
     if (!o.ok) throw new Error(o.message);
     expect(o.order.service).toBe("website");
     expect((await w.book.order(client, o.order.id))?.service)
       .toBe("website");
   });
-  it("records no service when none is picked", async () => {
-    const w = world();
-    await w.ready;
-    const { order } = await signedUp(w);
-    expect(order.service).toBeUndefined();
-  });
   it("refuses a service the agency does not offer", async () => {
     const w = world();
-    await w.ready;
     const { client } = await signedUp(w);
-    const o = await w.flow.choose(client, "standard", PERIOD, "pigeon-post");
+    const o = await w.flow.choose(client, PERIOD, "pigeon-post");
     expect(o).toMatchObject({ ok: false, code: "bad-service" });
   });
 });
@@ -177,9 +122,8 @@ describe("the service picked at sign-up (LEDGER 4lm step 1)", () => {
 describe("the pick opens the job (LEDGER 4lm step 1)", () => {
   it("the pick opens the website job, named by the order", async () => {
     const w = world();
-    await w.ready;
     const { client } = await signedUp(w);
-    const o = await w.flow.choose(client, "standard", PERIOD, "website");
+    const o = await w.flow.choose(client, PERIOD, "website");
     if (!o.ok) throw new Error(o.message);
     expect(o.job).toMatch(/^C-\d{4,}-J\d{3,}$/);
     const j = await w.host.ports.store.get(client, "job", o.job ?? "");
@@ -188,28 +132,19 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
   });
   it("a second pick of the same period opens no second job", async () => {
     const w = world();
-    await w.ready;
     const { client } = await signedUp(w);
-    const a = await w.flow.choose(client, "standard", PERIOD, "website");
-    const b = await w.flow.choose(client, "lean", PERIOD, "website");
+    const a = await w.flow.choose(client, PERIOD, "website");
+    const b = await w.flow.choose(client, PERIOD, "website");
     expect(a.ok && b.ok && a.job === b.job).toBe(true);
     const all = await w.host.ports.store.list(client, "job");
     expect(all.ok && all.records.length).toBe(1);
   });
-  it("no service picked opens no job", async () => {
-    const w = world();
-    await w.ready;
-    const { client } = await signedUp(w);
-    const all = await w.host.ports.store.list(client, "job");
-    expect(all.ok && all.records.length).toBe(0);
-  });
   // 5di: nothing is "coming"; a removed service is no service at all
   it("a removed service is not orderable", async () => {
     const w = world();
-    await w.ready;
     const { client } = await signedUp(w);
     for (const id of ["conversion", "email-and-messaging"]) {
-      expect(await w.flow.choose(client, "standard", PERIOD, id as never))
+      expect(await w.flow.choose(client, PERIOD, id as never))
         .toMatchObject({ ok: false, code: "bad-service" });
     }
   });

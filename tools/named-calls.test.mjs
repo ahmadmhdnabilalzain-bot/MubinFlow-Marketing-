@@ -13,13 +13,11 @@ import { readComment } from './lib/comment-reading.mjs';
 import { metered } from './lib/copy-review-command.mjs';
 import { sheetAsk } from './lib/document-read.mjs';
 import { sheetOf } from './lib/document-sheet.mjs';
-import { entries } from './lib/interaction-index.mjs';
 import { deps, scratch } from './lib/interaction-testkit.mjs';
 import { fakeCommand } from './lib/open-talk-testkit.mjs';
 import { factsOf, readBack } from './lib/read-back.mjs';
 import { pageOf } from './lib/readback-testkit.mjs';
 import { screenChoiceCommand } from './lib/screen-choice-command.mjs';
-import { barFor } from './lib/sector-bar.mjs';
 import { withOrderFile } from './lib/sector-bar-door.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
 import { withUsage } from './lib/usage.mjs';
@@ -129,7 +127,7 @@ test('the screen choice seats are named', async () => {
 
 test('the interaction step seats are named', async (t) => {
   const { ctx } = scratch(t);
-  const kit = deps(entries());
+  const kit = deps();
   const d = door((q) => kit.ask(q));
   const r = await interactionStep(ctx, { ...kit, ask: d.ask });
   assert.equal(r.ok, true, r.message);
@@ -159,13 +157,10 @@ test("the screen choice's own asker names its talk at the real door",
     const file = path.join(dir, 'order.json');
     fs.writeFileSync(file, JSON.stringify(order));
     const seen = [];
-    // a checking seat owes yes or no alone; the chooser gives its view
-    const met = `\n<bar>\n${barFor(order).points.map((p) =>
-      `${p.id}: yes - seen plainly on the screen`).join('\n')}\n</bar>`;
     useSpawn(fakeCommand((call) => (call.system.includes('Confirm or not.')
       // the door wants its bar block beside it, so it says its verdict
-      ? JSON.stringify({ settled: true, words: 'ok', verdict: 'pass' }) + met
-      : JSON.stringify({ views: ['x'], says: 's', verdict: 'right' }) + met),
+      ? JSON.stringify({ settled: true, words: 'ok', verdict: 'pass' }) 
+      : JSON.stringify({ views: ['x'], says: 's', verdict: 'right' }) ),
     seen, 'choice'));
     const was = process.env.MF_JOBS_ROOT;
     process.env.MF_JOBS_ROOT = dir;

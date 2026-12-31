@@ -12,10 +12,10 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(c.opts.ask ?? claudeAsk, c.file)' },
   { file: 'tools/lib/hand-over.mjs', call: 'hand-over confirmation',
     needle: 'orderAsk(claudeAsk, file)' },
+  { file: 'tools/lib/opening-look.mjs', call: 'opening moments',
+    needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/site-used.mjs', call: 'source use and its talk',
     needle: 'orderAsk(claudeAsk, ctx.file)' },
-  { file: 'tools/lib/studies-choice.mjs', call: 'studies chosen',
-    needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/website-interaction.mjs', call: 'interaction plan',
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/make-concept-run.mjs', call: 'review and bench',
@@ -86,6 +86,9 @@ export const NOT_ON_AN_ORDER = [
     why: 'the briefing proof\'s own harness calls: no client order' },
   { file: 'tools/lib/open-talk-testkit.mjs',
     why: 'the stand-in for the model in the talk tests: no real call' },
+  { file: 'tools/lib/talk-points.mjs',
+    why: 'the points of a turn already made: its asker reads only the '
+      + 'talk and writes nothing for the order' },
   { file: 'tools/lib/talk-shelf.mjs',
     why: 'the ruler of a talk reads only what the two sides said; it '
       + 'writes nothing for the order' },
@@ -117,9 +120,7 @@ export const NOT_ON_AN_ORDER = [
     why: 'it reads a client\'s document into their profile, which the '
       + 'order context then carries; it makes nothing for an order' },
   { file: 'tools/lib/usage.mjs',
-    why: 'the meter: its own ask only researches a missing guide' },
-  { file: 'tools/lib/guide-audit.mjs',
-    why: 'it checks a missing guide after the order; it makes no work' },
+    why: 'the meter: it makes no work of its own' },
   { file: 'tools/lib/actions-scan.mjs',
     why: 'it reads call sites for their actions and asks nothing' },
   { file: 'tools/lib/build-match-command.mjs',
@@ -136,8 +137,6 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/study-claude.mjs',
     why: 'the study reads a public profile before any order exists (the '
       + 'form step of 4uk); its input is the profile, not the order' },
-  { file: 'tools/lib/social-seat-guides-cases.mjs',
-    why: 'test cases: the model is stood in and no order is worked on' },
   { file: 'tools/social-film-board.mjs',
     why: 'the script writer is given the order\'s confirmed brief and '
       + 'ideas on file from its records, not the order context' },
@@ -188,17 +187,12 @@ export const NOT_ON_AN_ORDER = [
     why: 'a live proof run for made-up clients; it delivers nothing' },
   { file: 'tools/web-reach-bake-live.mjs',
     why: 'a live proof run for a made-up client; it delivers nothing' },
-  { file: 'tools/lib/door-ab-run.mjs',
-    why: 'the door A/B measurement runs on test answers, not an order (4vh)' },
   { file: 'tools/lib/live-run-exec.mjs',
     why: 'the live harness asks on the owner-held gap rows, not an '
       + 'order (4sm)' },
   { file: 'tools/lib/live-run.mjs',
     why: 'the live harness plan; its calls are in live-run-exec.mjs, '
       + 'off any order' },
-  { file: 'tools/lib/pool-exam-run.mjs',
-    why: 'a pool exam case sits through the knowledge door; no order '
-      + 'exists (4tz)' },
   { file: 'tools/lib/people-door.mjs',
     why: 'the picture writer gets the prompt its caller built for one '
       + 'AI character; it is not given the order itself (4vy)' },

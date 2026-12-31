@@ -23,7 +23,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Round {n} of {total}
   AR: الجولة {n} من {total}
 
-### zip (9 lines, gated)
+### zip (7 lines, gated)
 
 - `zip.line`
   EN: This is your website. The guide folder shows, step by step, how to put
@@ -43,18 +43,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `zip.readme`
   EN: README.txt: this note
   AR: ‏README.txt: هذه الملاحظة
-- `zip.guide`
-  EN: guide/index.html: how to put your website online, step by step, with any
-  domain name provider and host
-  AR: ‏guide/index.html: كيف تنشر موقعك على الإنترنت خطوة بعد خطوة، مع أي
-  مزوّد لأسماء النطاقات والاستضافة
-- `zip.upload`
-  EN: To put it online, upload every file except the guide folder and this
-  note to your host, keeping the folders as they are. Open guide/index.html
-  first: it shows you how.
-  AR: لنشره على الإنترنت، ارفع كل الملفات إلى استضافتك باستثناء المجلد guide
-  وهذه الملاحظة، مع الإبقاء على المجلدات كما هي. افتح guide/index.html أولًا؛
-  فهو يبيّن لك الطريقة.
 - `zip.delivery`
   EN: Your website {name} is finished. Download it from your order page.
   {line}
@@ -79,7 +67,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: ما زلنا ننتظر أن يرتبط {domain} بموقعك. نواصل الفحص وسنخبرك فور أن يصبح
   الموقع متاحًا.
 
-### hosting (3 lines, gated)
+### hosting (2 lines, gated)
 
 - `hosting.access-title`
   EN: Give us access to your hosting
@@ -88,12 +76,6 @@ then add the group to `org/client-arabic/gated.json`.
   EN: We deliver your finished website as a zip file, with a note in English
   and Arabic.
   AR: نسلّم موقعك الجاهز في ملف مضغوط (zip) مع ملاحظة بالعربية والإنجليزية.
-- `hosting.link-up`
-  EN: Your zip holds a guide folder: open guide/index.html. You buy your own
-  domain name and hosting from the provider you choose, and the guide takes
-  you through it step by step.
-  AR: يضم الملف المضغوط مجلد الدليل: افتح guide/index.html. تشتري أنت اسم
-  نطاقك واستضافتك من الجهة التي تختارها، ويرشدك الدليل خطوة بعد خطوة في ذلك.
 
 ### outside (1 line, gated)
 
@@ -166,7 +148,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Only you can approve this.
   AR: الاعتماد منكم أنتم فقط.
 
-### order (26 lines, gated)
+### order (25 lines, gated)
 
 - `order.step.intake`
   EN: tell us about your business in the short chat
@@ -192,9 +174,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `order.step.launch`
   EN: confirm the date you want the site to go live
   AR: يُرجى تأكيد موعد إطلاق الموقع
-- `order.auto.floor-guidelines`
-  EN: the design groundwork
-  AR: أساس التصميم
 - `order.auto.council-record`
   EN: the design direction
   AR: اتجاه التصميم
@@ -2121,7 +2100,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Grid
   AR: شبكة
 
-### notices (26 lines, waiting)
+### notices (24 lines, waiting)
 
 - `notices.conceptsReadyTitle`
   EN: Your concepts are ready
@@ -2129,12 +2108,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `notices.conceptsReadyBody`
   EN: Have a look and pick the one you like.
   AR: اطّلع على التصاميم واختر ما يعجبك.
-- `notices.questionWaitingTitle`
-  EN: We need one answer from you
-  AR: نحتاج إجابة واحدة منك
-- `notices.questionWaitingBody`
-  EN: A question is waiting so your work can go on.
-  AR: هناك سؤال ينتظرك حتى يستمر العمل.
 - `notices.briefToApproveTitle`
   EN: Your brief is ready to approve
   AR: ملخص مشروعك جاهز للاعتماد
@@ -3295,7 +3268,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: What to expect
   AR: ما يمكن توقعه
 
-### app-start-ads (41 lines, gated)
+### app-start-ads (40 lines, gated)
 
 - `app-start-ads.title`
   EN: Manage my paid ads
@@ -3344,9 +3317,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `app-start-ads.tier`
   EN: Package
   AR: الباقة
-- `app-start-ads.tierOpen`
-  EN: Decide later
-  AR: أقرر لاحقًا
 - `app-start-ads.save`
   EN: Save my ads form
   AR: حفظ نموذج إعلاناتي
@@ -3990,27 +3960,6 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Umm Al Quwain
   AR: أم القيوين
 
-### client-questions (6 lines, gated)
-
-- `client-questions.ask`
-  EN: Question about your order: {q}
-  AR: لدينا سؤال عن طلبكم: {q}
-- `client-questions.why`
-  EN: Why we ask: {q}
-  AR: سبب السؤال: {q}
-- `client-questions.blocking`
-  EN: Some of our work waits for your answer.
-  AR: يتوقف جزء من عملنا على إجابتكم.
-- `client-questions.reminder`
-  EN: Gentle reminder, still waiting for you. 
-  AR: تذكير لطيف: لا يزال هذا السؤال بانتظار ردكم. 
-- `client-questions.tapChoice`
-  EN: Tap one answer, or reply in your own words.
-  AR: اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم بكلماتكم.
-- `client-questions.tapFree`
-  EN: Reply in your own words.
-  AR: اكتبوا ردكم بكلماتكم.
-
 ### email-footer (1 line, gated)
 
 - `email-footer.unsubscribe`
@@ -4092,6 +4041,103 @@ then add the group to `org/client-arabic/gated.json`.
   `DNS`, `DNS Management` or `Zone Editor` in the settings of the domain name.
   AR: لكل شركة تسجيل شاشاتها الخاصة. فإن لم تكن شركتك مذكورة هنا فابحث عن
   «DNS» أو «DNS Management» أو «Zone Editor» في إعدادات اسم النطاق.
+
+### guide-any (12 lines, waiting)
+
+- `guide-any.title`
+  EN: Any other host: upload your website
+  AR: أي جهة استضافة أخرى: رفع موقعك
+- `guide-any.intro`
+  EN: Every host lets you upload files, by a file manager on its website or by
+  FTP, a way of sending files from your computer. This works whoever your host
+  is.
+  AR: تتيح لك كل جهة استضافة رفع الملفات، إما بمدير ملفات في موقعها أو عبر
+  FTP، وهي طريقة لإرسال الملفات من حاسوبك. وتصلح هذه الخطوات أيًّا كانت جهة
+  الاستضافة.
+- `guide-any.s1`
+  EN: Sign in to the control panel of your host. The address, user name and
+  password are usually in the welcome email from your host.
+  AR: سجّل الدخول إلى لوحة التحكم لدى جهة الاستضافة. يكون العنوان واسم
+  المستخدم وكلمة المرور عادةً في رسالة الترحيب التي وصلتك منها.
+- `guide-any.s2`
+  EN: Look for a section called `File Manager`, `Files` or `Website files`,
+  and for one called `FTP` or `SFTP`.
+  AR: ابحث عن قسم باسم `File Manager` أو `Files` أو `Website files`، وعن قسم
+  باسم `FTP` أو `SFTP`.
+- `guide-any.s3`
+  EN: With the file manager: open the folder your domain name shows, often
+  called `public_html`, `www` or `htdocs`.
+  AR: باستخدام مدير الملفات: افتح المجلد الذي يعرضه اسم نطاقك، ويُسمى غالبًا
+  `public_html` أو `www` أو `htdocs`.
+- `guide-any.s4`
+  EN: Upload your website files and folders into it, keeping the folders as
+  they are. If it takes only files, upload one zip of them and extract it
+  there.
+  AR: ارفع ملفات موقعك ومجلداته إليه مع الإبقاء على المجلدات كما هي. وإذا كان
+  لا يقبل إلا الملفات فارفع ملف ضغط واحدًا يضمها ثم استخرجه هناك.
+- `guide-any.s5`
+  EN: With FTP instead: install a free FTP program such as FileZilla and enter
+  the host name, user name, password and port your host gives you. Choose SFTP
+  or FTPS if offered.
+  AR: أو باستخدام FTP: ثبّت برنامج FTP مجانيًا مثل FileZilla، وأدخل اسم المضيف
+  واسم المستخدم وكلمة المرور ورقم المنفذ التي تزوّدك بها جهة الاستضافة. واختر
+  SFTP أو FTPS إن توفرا.
+- `guide-any.s6`
+  EN: Leave out the `guide` folder and `README.txt`: they are for you, not for
+  your visitors.
+  AR: استثنِ المجلد `guide` والملف `README.txt`؛ فهما لك لا لزوّارك.
+- `guide-any.s7`
+  EN: Check that `index.html` sits directly in that folder, not inside another
+  folder.
+  AR: تأكد من أن الملف `index.html` موجود في ذلك المجلد مباشرة، وليس داخل مجلد
+  آخر.
+- `guide-any.s8`
+  EN: Open your domain name in a browser and check the pages.
+  AR: افتح اسم نطاقك في المتصفح وتحقق من الصفحات.
+- `guide-any.n1`
+  EN: If you cannot find these, ask your host: where do I upload my website
+  files for my domain name?
+  AR: إذا لم تجد هذه الأقسام فاسأل جهة الاستضافة: أين أرفع ملفات موقعي الخاصة
+  باسم نطاقي؟
+- `guide-any.n2`
+  EN: Keep your host password to yourself. We never ask you for it.
+  AR: احتفظ بكلمة مرور الاستضافة لنفسك؛ فنحن لا نطلبها منك أبدًا.
+
+### guide-back (8 lines, waiting)
+
+- `guide-back.title`
+  EN: How to go back
+  AR: كيف تعود إلى الوضع السابق
+- `guide-back.intro`
+  EN: If something goes wrong you can put things back as they were. Do the
+  first two steps before you change anything.
+  AR: إذا حدث خلل يمكنك إعادة الأمور كما كانت. نفّذ الخطوتين الأوليين قبل أن
+  تغيّر أي شيء.
+- `guide-back.s1`
+  EN: Before you upload, download a copy of every file that is in the folder
+  now, or use the backup tool of your host.
+  AR: قبل الرفع، نزّل نسخة من كل ملف موجود الآن في المجلد، أو استخدم أداة
+  النسخ الاحتياطي لدى جهة الاستضافة.
+- `guide-back.s2`
+  EN: Before you change any DNS record, take a picture of the screen that
+  shows all of them.
+  AR: قبل تغيير أي سجل من سجلات DNS، التقط صورة للشاشة التي تعرضها كلها.
+- `guide-back.s3`
+  EN: To go back on the files: remove the new files and upload your copy
+  again.
+  AR: للعودة في الملفات: أزل الملفات الجديدة ثم ارفع نسختك من جديد.
+- `guide-back.s4`
+  EN: To go back on the domain name: put the old DNS records back exactly as
+  your picture shows them.
+  AR: للعودة في اسم النطاق: أعد سجلات DNS القديمة تمامًا كما تظهر في صورتك.
+- `guide-back.s5`
+  EN: Wait for the change to take effect, then check your domain name again.
+  AR: انتظر حتى يسري التغيير، ثم تحقق من اسم نطاقك مرة أخرى.
+- `guide-back.n1`
+  EN: If your email uses your domain name, do not remove or change the records
+  marked `MX`: your email depends on them.
+  AR: إذا كان بريدك الإلكتروني يستخدم اسم نطاقك فلا تحذف السجلات من نوع `MX`
+  ولا تغيّرها؛ فبريدك يعتمد عليها.
 
 ### guide-check (11 lines, gated)
 
@@ -4607,6 +4653,68 @@ then add the group to `org/client-arabic/gated.json`.
   AR: لا تشترِ شهادة ما لم تطلب منك جهة الاستضافة ذلك؛ فالجهات المذكورة أعلاه
   تصدر شهادات مجانية.
 
+### guide-more (13 lines, waiting)
+
+- `guide-more.yours_h`
+  EN: Your host
+  AR: جهة الاستضافة لديك
+- `guide-more.yours`
+  EN: You told us your website is hosted with {host}. Start with the section
+  "{section}". Every other host is further down.
+  AR: أخبرتنا أن موقعك مستضاف لدى {host}. ابدأ بقسم «{section}». وتجد بقية
+  جهات الاستضافة بعده.
+- `guide-more.yours_unknown`
+  EN: You told us your website is hosted with {host}. This guide has no
+  section of its own for it, so start with "{section}".
+  AR: أخبرتنا أن موقعك مستضاف لدى {host}. لا يتضمن هذا الدليل قسمًا خاصًا بها،
+  فابدأ بقسم «{section}».
+- `guide-more.none_yet`
+  EN: You told us you have no host yet. Choose one below. Each section says
+  how to put your website on it.
+  AR: أخبرتنا أنه ليس لديك استضافة بعد. اختر إحدى الجهات أدناه، ويبيّن كل قسم
+  كيف تضع موقعك عليها.
+- `guide-more.has_site`
+  EN: You have a website now. Before you replace it, read "{section}" and keep
+  a copy of what is there.
+  AR: لديك موقع حاليًا. قبل أن تستبدله، اقرأ قسم «{section}» واحتفظ بنسخة مما
+  هو موجود.
+- `guide-more.no_site`
+  EN: You do not have a website yet, so there is nothing to replace.
+  AR: ليس لديك موقع بعد، فلا يوجد ما تستبدله.
+- `guide-more.contents_h`
+  EN: In this guide
+  AR: محتويات هذا الدليل
+- `guide-more.write_h`
+  EN: Who to write to
+  AR: إلى من تكتب
+- `guide-more.write`
+  EN: Write to us in the chat on your order page. Say which section and step
+  you reached and what you see on the screen.
+  AR: اكتب إلينا في المحادثة على صفحة طلبك. اذكر القسم والخطوة التي وصلت إليها
+  وما تراه على الشاشة.
+- `guide-more.write_safe`
+  EN: You do the connecting yourself: we sign in to no account of yours. Never
+  send us a password.
+  AR: الربط تقوم به أنت بنفسك؛ فنحن لا ندخل إلى أي حساب لك. لا ترسل إلينا أي
+  كلمة مرور أبدًا.
+- `guide-more.readme_guide`
+  EN: guide/: a PDF that shows how to put your website online, step by step,
+  with any host
+  AR: guide/: ملف PDF يبيّن كيف تنشر موقعك خطوة بخطوة لدى أي جهة استضافة
+- `guide-more.readme_upload`
+  EN: To put it online, upload every file except the guide folder and this
+  note to your host, keeping the folders as they are. Open the PDF in the
+  guide folder first: it shows you how.
+  AR: لنشر الموقع ارفع كل الملفات إلى استضافتك، باستثناء المجلد guide وهذه
+  الملاحظة، مع الإبقاء على المجلدات كما هي. وافتح ملف PDF في المجلد guide
+  أولًا؛ فهو يبيّن لك الطريقة.
+- `guide-more.link_up`
+  EN: Your zip holds a PDF guide in the guide folder. You buy your own domain
+  name and hosting from the provider you choose, and the guide takes you
+  through it step by step.
+  AR: يتضمن ملفك المضغوط دليلًا بصيغة PDF في المجلد guide. تشتري أنت اسم نطاقك
+  واستضافتك من الجهة التي تختارها، ويرشدك الدليل خطوة بعد خطوة.
+
 ### guide-namecheap (12 lines, gated)
 
 - `guide-namecheap.title`
@@ -4817,7 +4925,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: يستطيع دعم Squarespace أن يريك أين تضيف السجلات، لكنه لا يقدّم نصائح
   تقنية بشأنها. وتستطيع جهة الاستضافة أن تخبرك بالقيم المناسبة.
 
-### guide-start (31 lines, gated)
+### guide-start (26 lines, gated)
 
 - `guide-start.title`
   EN: Put your website online: start here
@@ -4896,15 +5004,6 @@ then add the group to `org/client-arabic/gated.json`.
   AR: نحن لا نبيع أسماء النطاقات ولا نسجّلها ولا نعيد بيعها، ولا نستضيف
   المواقع. تشتري أنت اسم نطاقك واستضافتك من الجهة التي تختارها، وترشدك هذه
   الصفحات خطوة بعد خطوة.
-- `guide-start.help`
-  EN: Stuck? Tell us which step you reached and we will help you connect it.
-  AR: هل تعثرت؟ أخبرنا بالخطوة التي وصلت إليها وسنساعدك على إتمام الربط.
-- `guide-start.back`
-  EN: Back to start
-  AR: العودة إلى البداية
-- `guide-start.next`
-  EN: Next:
-  AR: التالي:
 - `guide-start.steps_h`
   EN: Steps
   AR: الخطوات
@@ -4914,12 +5013,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `guide-start.sources_h`
   EN: Sources: the provider's own help pages, read on {date}
   AR: المصادر: صفحات المساعدة الخاصة بالجهة، قُرئت بتاريخ {date}
-- `guide-start.other`
-  EN: Arabic version
-  AR: النسخة الإنجليزية
-- `guide-start.lang`
-  EN: English
-  AR: العربية
 - `guide-start.pending`
   EN: The Arabic text of this page is still being checked, so the English is
   shown here.
@@ -4996,7 +5089,7 @@ then add the group to `org/client-arabic/gated.json`.
   added and have spread.
   AR: لا تستطيع Vercel إصدار الشهادة إلا بعد إضافة سجلات DNS وانتشارها.
 
-### intake-logo-identity (23 lines, gated)
+### intake-logo-identity (18 lines, gated)
 
 - `intake-logo-identity.name`
   EN: Logo and identity
@@ -5008,9 +5101,6 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Who is the one person who approves the logo, and what is their name and
   best contact?
   AR: من الشخص الوحيد الذي يعتمد الشعار، وما اسمه وأفضل وسيلة للتواصل معه؟
-- `intake-logo-identity.q.offer`
-  EN: In one plain sentence, what do you sell and who is your ideal buyer?
-  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
 - `intake-logo-identity.q.goal`
   EN: What must the mark do for the business: win trust, look premium, stand
   out on a sign or work small on a phone?
@@ -5023,13 +5113,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-logo-identity.stage.taste-references`
   EN: Taste and references
   AR: الذوق والمراجع
-- `intake-logo-identity.q.references`
-  EN: Share two or three logos or brands you love, even outside your industry,
-  and tell me in a few words what you like about each. No sites in mind? Say:
-  show me three directions.
-  AR: شاركنا شعارين أو ثلاثة أو علامات تجارية تعجبك، حتى من خارج مجالك،
-  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
-  ثلاثة اتجاهات.
 - `intake-logo-identity.q.feel`
   EN: If your brand walked into a room, how would it feel?
   AR: لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي ستتركه؟
@@ -5071,18 +5154,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-logo-identity.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-logo-identity.dir.refined-wordmark`
-  EN: Refined wordmark: the name drawn with care, English and Arabic.
-  AR: علامة نصية راقية: الاسم مرسوم بعناية بالإنجليزية والعربية.
-- `intake-logo-identity.dir.symbol-led-mark`
-  EN: Symbol-led mark: a simple shape that works very small.
-  AR: علامة يقودها الرمز: شكل بسيط يعمل بوضوح حتى بحجم صغير.
-- `intake-logo-identity.dir.arabic-calligraphic`
-  EN: Arabic calligraphic: a hand-drawn Arabic letter style, paired with
-  Latin.
-  AR: خط عربي فني: أسلوب حروف عربية مرسومة يُقرن بالحروف اللاتينية.
 
-### intake-organic-social (22 lines, waiting)
+### intake-organic-social (17 lines, waiting)
 
 - `intake-organic-social.name`
   EN: Organic social
@@ -5093,9 +5166,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-organic-social.q.contact`
   EN: What is your name, and what is the best number or email to reach you on?
   AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
-- `intake-organic-social.q.offer`
-  EN: In one plain sentence, what do you sell and who is your ideal buyer?
-  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
 - `intake-organic-social.q.goal`
   EN: What should your social media do for the business first: enquiries,
   bookings, sales, awareness or trust?
@@ -5112,13 +5182,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-organic-social.stage.taste-references`
   EN: Taste and references
   AR: الذوق والمراجع
-- `intake-organic-social.q.references`
-  EN: Share two or three social accounts you love, even outside your industry,
-  and tell me in a few words what you like about each. No sites in mind? Say:
-  show me three directions.
-  AR: شاركنا حسابين أو ثلاثة على التواصل الاجتماعي تعجبك، حتى من خارج مجالك،
-  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
-  ثلاثة اتجاهات.
 - `intake-organic-social.q.feel`
   EN: If your feed were a person, how would it come across?
   AR: لو كان حسابك شخصًا، فكيف سيبدو للناس؟
@@ -5153,110 +5216,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-organic-social.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-organic-social.dir.polished-premium-feed`
-  EN: Polished premium feed: a calm grid, strong photography, few words.
-  AR: حساب أنيق وراقٍ: شبكة هادئة وتصوير قوي وكلمات قليلة.
-- `intake-organic-social.dir.playful-short-video`
-  EN: Playful short-video first: reels, trends and fast cuts.
-  AR: فيديو قصير مرح أولًا: Reels واتجاهات ومقاطع سريعة.
-- `intake-organic-social.dir.warm-community`
-  EN: Warm community: people, behind the scenes and replies.
-  AR: مجتمع دافئ: وجوه الناس وكواليس العمل والردود.
 
-### intake-paid-search (25 lines, waiting)
-
-- `intake-paid-search.name`
-  EN: Paid search
-  AR: الإعلانات على محركات البحث
-- `intake-paid-search.stage.business-goal`
-  EN: Business and goal
-  AR: النشاط والهدف
-- `intake-paid-search.q.contact`
-  EN: What is your name, and what is the best number or email to reach you on?
-  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
-- `intake-paid-search.q.offer`
-  EN: In one plain sentence, what do you sell and who is your ideal buyer?
-  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
-- `intake-paid-search.q.goal`
-  EN: What should a click on your ad become: a call, a form, a WhatsApp
-  message or a sale, and what is one worth in AED?
-  AR: ماذا يجب أن تصبح النقرة على إعلانك: مكالمة، نموذجًا، رسالة WhatsApp أم
-  عملية بيع، وكم تساوي بالدرهم؟
-- `intake-paid-search.q.whyUs`
-  EN: Why do your best customers choose you over your top two competitors?
-  Name them if you can.
-  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
-- `intake-paid-search.stage.taste-references`
-  EN: Taste and references
-  AR: الذوق والمراجع
-- `intake-paid-search.q.references`
-  EN: Name two or three ads or sites in search results you admire, even
-  outside your industry, and tell me in a few words what you like about each.
-  No sites in mind? Say: show me three directions.
-  AR: اذكر إعلانين أو ثلاثة أو مواقع في نتائج البحث تعجبك، حتى من خارج مجالك،
-  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
-  ثلاثة اتجاهات.
-- `intake-paid-search.q.feel`
-  EN: How should your ad copy sound?
-  AR: كيف تريد أن يبدو نص إعلانك؟
-- `intake-paid-search.q.feel.c0`
-  EN: formal and premium
-  AR: رسمي وراقٍ
-- `intake-paid-search.q.feel.c1`
-  EN: direct, offer-first and urgent
-  AR: مباشر يبدأ بالعرض ويحمل إلحاحًا
-- `intake-paid-search.q.feel.c2`
-  EN: friendly, local and reassuring
-  AR: ودود ومحلي يبعث الطمأنينة
-- `intake-paid-search.stage.scope`
-  EN: Scope
-  AR: النطاق
-- `intake-paid-search.q.services`
-  EN: Which products or services should we advertise first, and which should
-  we never advertise?
-  AR: ما المنتجات أو الخدمات التي نعلن عنها أولًا، وما التي لن نعلن عنها
-  أبدًا؟
-- `intake-paid-search.q.campaigns`
-  EN: Which campaign types do you want: search, shopping, performance max,
-  video? Say I don't know to let us advise.
-  AR: ما أنواع الحملات التي تريدها: بحث، تسوّق، أقصى أداء، فيديو؟ اكتب لا أعرف
-  لنقترح عليك.
-- `intake-paid-search.q.budget`
-  EN: What is your monthly ad budget in AED?
-  AR: كم ميزانيتك الإعلانية الشهرية بالدرهم؟
-- `intake-paid-search.q.deliverables`
-  EN: Here is the exact list of what we will deliver. Please read it, then
-  press Approve or say yes.
-  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
-  أو كتابة: نعم.
-- `intake-paid-search.stage.technical-launch`
-  EN: Technical and launch
-  AR: الجوانب التقنية والإطلاق
-- `intake-paid-search.q.landing`
-  EN: Which page should the ads send people to, and who can edit it?
-  AR: إلى أي صفحة يجب أن تقود الإعلانات الناس، ومن يستطيع تعديلها؟
-- `intake-paid-search.q.tracking`
-  EN: Do you have a Google Ads account, analytics and call or form tracking,
-  and who owns them?
-  AR: هل لديك حساب إعلانات Google وتحليلات وتتبع للمكالمات أو النماذج، ومن
-  يملكها؟
-- `intake-paid-search.q.launch`
-  EN: By what date should the first ads run?
-  AR: في أي تاريخ يجب أن تظهر أولى الإعلانات؟
-- `intake-paid-search.stage.local-details`
-  EN: Local details
-  AR: التفاصيل المحلية
-- `intake-paid-search.dir.offer-first-copy`
-  EN: Offer-first copy: the deal and the action in the first line.
-  AR: نص يبدأ بالعرض: الصفقة والإجراء في السطر الأول.
-- `intake-paid-search.dir.trust-and-proof-copy`
-  EN: Trust and proof copy: years, reviews and clear guarantees.
-  AR: نص الثقة والإثبات: سنوات الخبرة والتقييمات وضمانات واضحة.
-- `intake-paid-search.dir.local-convenience-copy`
-  EN: Local convenience copy: near you, open now, quick to book.
-  AR: نص الراحة المحلية: قريب منك ومفتوح الآن وحجز سريع.
-
-### intake-paid-social (25 lines, waiting)
+### intake-paid-social (19 lines, waiting)
 
 - `intake-paid-social.name`
   EN: Paid social
@@ -5267,9 +5228,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-social.q.contact`
   EN: What is your name, and what is the best number or email to reach you on?
   AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
-- `intake-paid-social.q.offer`
-  EN: In one plain sentence, what do you sell and who is your ideal buyer?
-  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
 - `intake-paid-social.q.goal`
   EN: What should a social ad make people do: message you, fill a form, buy or
   visit, and what is one result worth in AED?
@@ -5282,13 +5240,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-social.stage.taste-references`
   EN: Taste and references
   AR: الذوق والمراجع
-- `intake-paid-social.q.references`
-  EN: Share two or three social ads you love, even outside your industry, and
-  tell me in a few words what you like about each. No sites in mind? Say: show
-  me three directions.
-  AR: شاركنا إعلانين أو ثلاثة على المنصات الاجتماعية تعجبك، حتى من خارج مجالك،
-  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
-  ثلاثة اتجاهات.
 - `intake-paid-social.q.feel`
   EN: How should your ads feel in the feed?
   AR: كيف تريد أن تبدو إعلاناتك في الخلاصة؟
@@ -5304,11 +5255,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-social.stage.scope`
   EN: Scope
   AR: النطاق
-- `intake-paid-social.q.channels`
-  EN: Which platforms should run ads: Instagram, Facebook, TikTok, Snapchat,
-  LinkedIn?
-  AR: على أي المنصات تريد الإعلانات: Instagram، Facebook، TikTok، Snapchat،
-  LinkedIn؟
 - `intake-paid-social.q.budget`
   EN: What is your monthly ad budget in AED?
   AR: كم ميزانيتك الإعلانية الشهرية بالدرهم؟
@@ -5341,17 +5287,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-social.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-paid-social.dir.offer-led-creative`
-  EN: Offer-led creative: the price or deal first, a clear button.
-  AR: إعلانات تقودها العروض: السعر أو الصفقة أولًا وزر واضح.
-- `intake-paid-social.dir.story-led-video`
-  EN: Story-led video: short, human stories before the offer.
-  AR: فيديو تقوده القصة: حكايات قصيرة إنسانية قبل العرض.
-- `intake-paid-social.dir.clean-product-first`
-  EN: Clean product first: the product, plain background, few words.
-  AR: المنتج أولًا بنظافة: المنتج وخلفية بسيطة وكلمات قليلة.
 
-### intake-paid (23 lines, gated)
+### intake-paid (18 lines, gated)
 
 - `intake-paid.name`
   EN: Paid media
@@ -5374,12 +5311,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid.stage.taste-references`
   EN: Taste and references
   AR: الذوق والمراجع
-- `intake-paid.q.references`
-  EN: Share two or three ads or campaigns you love, even outside your
-  industry, and tell me in a few words what you like about each. No sites in
-  mind? Say: show me three directions.
-  AR: شاركنا إعلانين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا بكلمات قليلة
-  ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات.
 - `intake-paid.q.feel`
   EN: How should your ads feel to the people who see them?
   AR: كيف تريد أن تبدو إعلاناتك لمن يشاهدها؟
@@ -5395,11 +5326,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid.stage.scope`
   EN: Scope
   AR: النطاق
-- `intake-paid.q.channels`
-  EN: Which channels do you want considered: search, social, video, display,
-  outdoor?
-  AR: ما القنوات التي تريد دراستها: البحث، التواصل الاجتماعي، الفيديو،
-  الإعلانات المصوّرة، الإعلانات الخارجية؟
 - `intake-paid.q.audience`
   EN: Where are your buyers (which emirates), what languages do they use, and
   who should we leave out?
@@ -5429,107 +5355,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-paid.dir.search-led`
-  EN: Search-led: catch people already looking, then widen.
-  AR: يقوده البحث: نصل إلى من يبحث بالفعل ثم نوسّع.
-- `intake-paid.dir.social-led`
-  EN: Social-led: create demand with strong visuals and video.
-  AR: تقوده المنصات الاجتماعية: نصنع الطلب بصور وفيديو قويين.
-- `intake-paid.dir.balanced-mix`
-  EN: Balanced mix: search and social share the budget.
-  AR: مزيج متوازن: يتقاسم البحث والتواصل الاجتماعي الميزانية.
 
-### intake-search-keywords (24 lines, waiting)
-
-- `intake-search-keywords.name`
-  EN: Search keywords
-  AR: الكلمات المفتاحية للبحث
-- `intake-search-keywords.stage.business-goal`
-  EN: Business and goal
-  AR: النشاط والهدف
-- `intake-search-keywords.q.contact`
-  EN: What is your name, and what is the best number or email to reach you on?
-  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
-- `intake-search-keywords.q.offer`
-  EN: In one plain sentence, what do you sell and who is your ideal buyer?
-  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
-- `intake-search-keywords.q.goal`
-  EN: What should people searching for you do next: call, book, buy or read,
-  and which searches matter most?
-  AR: ماذا يجب أن يفعل من يبحث عنك بعد ذلك: الاتصال، الحجز، الشراء أم القراءة،
-  وما أهم عمليات البحث لديك؟
-- `intake-search-keywords.q.whyUs`
-  EN: Why do your best customers choose you over your top two competitors?
-  Name them if you can.
-  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
-- `intake-search-keywords.stage.taste-references`
-  EN: Taste and references
-  AR: الذوق والمراجع
-- `intake-search-keywords.q.references`
-  EN: Name two or three sites that show up well in search for your field, or
-  that you admire, and tell me what you like about each. No sites in mind?
-  Say: show me three directions.
-  AR: اذكر موقعين أو ثلاثة تظهر جيدًا في البحث في مجالك أو تعجبك، وأخبرنا
-  بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة
-  اتجاهات.
-- `intake-search-keywords.q.feel`
-  EN: Which kind of search should we go after first?
-  AR: أي نوع من عمليات البحث نبدأ به أولًا؟
-- `intake-search-keywords.q.feel.c0`
-  EN: buyers ready to act
-  AR: مشترون مستعدون للشراء
-- `intake-search-keywords.q.feel.c1`
-  EN: questions people ask while they compare
-  AR: أسئلة يطرحها الناس أثناء المقارنة
-- `intake-search-keywords.q.feel.c2`
-  EN: near-me and local searches
-  AR: عمليات البحث القريبة والمحلية
-- `intake-search-keywords.stage.scope`
-  EN: Scope
-  AR: النطاق
-- `intake-search-keywords.q.services`
-  EN: List your main products or services, and any terms or brands we must
-  never target.
-  AR: اذكر منتجاتك أو خدماتك الرئيسية، وأي مصطلحات أو علامات تجارية يجب ألا
-  نستهدفها أبدًا.
-- `intake-search-keywords.q.language`
-  EN: Which language should the work be in: English, Arabic or both? Arabic is
-  written in Modern Standard Arabic.
-  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
-  بالفصحى المعاصرة.
-- `intake-search-keywords.q.deliverables`
-  EN: Here is the exact list of what we will deliver. Please read it, then
-  press Approve or say yes.
-  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
-  أو كتابة: نعم.
-- `intake-search-keywords.stage.technical-launch`
-  EN: Technical and launch
-  AR: الجوانب التقنية والإطلاق
-- `intake-search-keywords.q.tools`
-  EN: Which tools or reports do you already use for keywords?
-  AR: ما الأدوات أو التقارير التي تستخدمها حاليًا للكلمات المفتاحية؟
-- `intake-search-keywords.q.launch`
-  EN: By what date do you need the keyword map?
-  AR: في أي تاريخ تحتاج إلى خريطة الكلمات المفتاحية؟
-- `intake-search-keywords.stage.local-details`
-  EN: Local details
-  AR: التفاصيل المحلية
-- `intake-search-keywords.q.spellings`
-  EN: Do your buyers spell your name or services in several ways in Arabic or
-  English? List the ones you know.
-  AR: هل يكتب مشتروك اسمك أو خدماتك بأكثر من صيغة بالعربية أو الإنجليزية؟ اذكر
-  ما تعرفه منها.
-- `intake-search-keywords.dir.buyer-intent-first`
-  EN: Buyer-intent first: searches that end in a call or a sale.
-  AR: نية الشراء أولًا: عمليات بحث تنتهي بمكالمة أو بيع.
-- `intake-search-keywords.dir.questions-and-topics`
-  EN: Questions and topics: what people ask before they choose.
-  AR: الأسئلة والموضوعات: ما يسأل عنه الناس قبل أن يختاروا.
-- `intake-search-keywords.dir.near-me-local`
-  EN: Near-me and local: area names, opening hours, maps.
-  AR: القريب والمحلي: أسماء المناطق وساعات العمل والخرائط.
-
-### intake-search-optimisation (22 lines, waiting)
+### intake-search-optimisation (17 lines, waiting)
 
 - `intake-search-optimisation.name`
   EN: SEO, GEO, AEO, AIO and SXO
@@ -5540,9 +5367,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-search-optimisation.q.contact`
   EN: What is your name, and what is the best number or email to reach you on?
   AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
-- `intake-search-optimisation.q.offer`
-  EN: In one plain sentence, what do you sell and who is your ideal buyer?
-  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
 - `intake-search-optimisation.q.goal`
   EN: What should better search and smart-answer visibility bring you: calls,
   bookings, sales or trust, and how many per month today?
@@ -5555,13 +5379,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-search-optimisation.stage.taste-references`
   EN: Taste and references
   AR: الذوق والمراجع
-- `intake-search-optimisation.q.references`
-  EN: Name two or three sites that rank or get cited well in your field, or
-  that you admire, and tell me what you like about each. No sites in mind?
-  Say: show me three directions.
-  AR: اذكر موقعين أو ثلاثة تحتل مراتب جيدة أو يُستشهد بها في مجالك أو تعجبك،
-  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
-  ثلاثة اتجاهات.
 - `intake-search-optimisation.q.feel`
   EN: Which route should we lean on first?
   AR: أي مسار نعتمد عليه أولًا؟
@@ -5600,17 +5417,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-search-optimisation.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-search-optimisation.dir.local-visibility-first`
-  EN: Local visibility first: maps, reviews and area pages.
-  AR: الظهور المحلي أولًا: الخرائط والتقييمات وصفحات المناطق.
-- `intake-search-optimisation.dir.authority-and-answers`
-  EN: Authority and answers: guides that search and smart assistants cite.
-  AR: الموثوقية والإجابات: أدلة تستشهد بها محركات البحث والمساعدات الذكية.
-- `intake-search-optimisation.dir.service-pages-first`
-  EN: Service pages first: fix the pages that earn the enquiry.
-  AR: صفحات الخدمات أولًا: نحسّن الصفحات التي تجلب الاستفسارات.
 
-### intake-website (27 lines, waiting)
+### intake-website (20 lines, waiting)
 
 - `intake-website.name`
   EN: Website
@@ -5621,27 +5429,12 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-website.q.contact`
   EN: What is your name, and what is the best number or email to reach you on?
   AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
-- `intake-website.q.offer`
-  EN: In one plain sentence, what do you sell and who is your ideal buyer?
-  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
-- `intake-website.q.action`
-  EN: When someone lands on your site, what is the single most important
-  action you want them to take (book a call, buy, request a quote, WhatsApp
-  you)?
-  AR: عندما يصل أحدهم إلى موقعك، ما الإجراء الأهم الذي تريده أن يتخذه (حجز
-  مكالمة، الشراء، طلب عرض سعر، مراسلتك على WhatsApp)؟
 - `intake-website.q.whyUs`
   EN: Why do your best customers choose you over your top two competitors?
   AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟
 - `intake-website.stage.taste-references`
   EN: Brand vibe and visual taste
   AR: هوية العلامة والذوق البصري
-- `intake-website.q.references`
-  EN: Share two or three websites you love, even outside your industry, and
-  tell me in a few words what you like about each. No sites in mind? Say: show
-  me three directions.
-  AR: شاركنا موقعين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا بكلمات قليلة ما
-  يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات.
 - `intake-website.q.feel`
   EN: If your brand walked into a room, how would it feel?
   AR: لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي ستتركه؟
@@ -5679,9 +5472,6 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Where is your traffic coming from (ads, search, social, word of mouth)?
   AR: من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل الاجتماعي، التوصية
   الشفهية)؟
-- `intake-website.q.maintainer`
-  EN: Who will update text, prices or blog posts after launch?
-  AR: من سيحدّث النصوص أو الأسعار أو المقالات بعد الإطلاق؟
 - `intake-website.q.launch`
   EN: By what date do you need the site live?
   AR: في أي تاريخ تحتاج إلى أن يكون الموقع جاهزًا ومنشورًا؟
@@ -5693,15 +5483,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-website.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-website.dir.dark-editorial-luxury`
-  EN: Dark editorial luxury: deep tones, large type, slow reveals.
-  AR: فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة وانتقالات هادئة.
-- `intake-website.dir.clean-swiss-tech`
-  EN: Clean Swiss tech: crisp grid, plain type, one sharp accent.
-  AR: تقنية سويسرية نظيفة: شبكة دقيقة وخطوط بسيطة ولون مميز واحد.
-- `intake-website.dir.warm-minimalist`
-  EN: Warm minimalist: soft light tones, space and real photography.
-  AR: بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية.
 - `intake-website.q.testimonials`
   EN: Has a customer said something we may show? Send their exact words in
   quotation marks, then their name, then (agreed) if they agreed to it being
@@ -5718,7 +5499,7 @@ then add the group to `org/client-arabic/gated.json`.
   ثم السعر بالدرهم، مثل: الخدمة: 100 درهم. افصل بين الأسعار بفاصلة منقوطة. إذا
   لم ترد عرضها فقل: لا يوجد.
 
-### invoice (16 lines, gated)
+### invoice (13 lines, gated)
 
 - `invoice.invoice`
   EN: Invoice
@@ -5753,18 +5534,9 @@ then add the group to `org/client-arabic/gated.json`.
 - `invoice.total-aed`
   EN: Total (AED)
   AR: الإجمالي بالدرهم
-- `invoice.credit-for-the-study-fee-paid`
-  EN: Credit for the study fee paid (AED)
-  AR: رصيد رسوم الدراسة المدفوعة بالدرهم
 - `invoice.amount-due-aed`
   EN: Amount due (AED)
   AR: المبلغ المستحق بالدرهم
-- `invoice.line-content`
-  EN: Content
-  AR: محتوى
-- `invoice.line-boosting`
-  EN: Boosting
-  AR: ترويج
 - `invoice.line-service`
   EN: Service
   AR: خدمة
@@ -7314,16 +7086,16 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-109 lines sit in gated parts; 1491 lines sit in parts with no gate record at
+82 lines sit in gated parts; 1449 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
-- app: 63
+- app: 69
 - appBrief: 15
 - appConceptChat: 7
 - appConcepts: 28
 - appServiceChat: 1
 - client: 2
-- costs: 38
+- costs: 35
 - decide: 22
 - docKeys: 76
 - firstShot: 24
@@ -7343,21 +7115,20 @@ all and are served as they are. Lines per part:
 - me.kept: 1
 - me.launch: 99
 - me.messages: 32
-- me.money: 24
+- me.money: 11
 - me.orders: 16
 - me.piece: 32
-- me.plan: 13
-- me.questions: 14
+- me.plan: 7
 - me.revise: 20
 - me.setup: 91
 - me.tabs: 9
 - me.talk: 22
 - me.thread: 26
-- me.tier: 9
+- me.tier: 3
 - me.waiting: 11
 - operator: 77
-- orderConfirm: 32
-- payFirst: 9
+- orderConfirm: 22
+- payFirst: 14
 - refusal: 40
 - services: 2
 - shell: 9
@@ -7365,7 +7136,7 @@ all and are served as they are. Lines per part:
 - signup: 72
 - standing: 12
 - states: 9
-- support: 84
+- support: 83
 - titles: 22
 - unsubscribe: 8
 
@@ -7395,57 +7166,6 @@ all and are served as they are. Lines per part:
 - `me.chat.attach`
   EN: Attach photos or files
   AR: أرفق صوراً أو ملفات
-- `me.questions.groups.business`
-  EN: Your business
-  AR: عملك
-- `me.questions.groups.people`
-  EN: People and roles
-  AR: الأشخاص والأدوار
-- `me.questions.groups.money`
-  EN: Money and budget
-  AR: المال والميزانية
-- `me.questions.groups.customers`
-  EN: Your customers
-  AR: عملاؤك
-- `me.questions.groups.access`
-  EN: Access and accounts
-  AR: الوصول والحسابات
-- `me.money.line.present.picture post`
-  EN: Picture post
-  AR: منشور بصورة
-- `me.money.line.present.carousel post`
-  EN: Carousel post
-  AR: منشور متعدد الصور
-- `me.money.line.present.reel`
-  EN: Reel
-  AR: فيديو قصير (Reels)
-- `me.money.line.present.short film`
-  EN: Short film
-  AR: فيلم قصير
-- `me.money.line.present.story`
-  EN: Story
-  AR: ستوري
-- `me.money.line.present.creator-style film`
-  EN: Creator-style film
-  AR: فيلم بأسلوب صنّاع المحتوى
-- `me.money.line.piece`
-  EN: {present} on {platform}
-  AR: {present} على {platform}
-- `me.money.line.pieceSeconds`
-  EN: {present} on {platform}, {n} seconds
-  AR: {present} على {platform}، {n} ثانية
-- `me.money.line.boosting`
-  EN: Boosting of published pieces
-  AR: ترويج المنشورات المنشورة
-- `me.money.line.study`
-  EN: Study of your business and its recommendation
-  AR: دراسة عملك وتوصيتها
-- `me.plan.yours`
-  EN: Your tier
-  AR: باقتك
-- `me.plan.perPackage`
-  EN: for one package
-  AR: للباقة الواحدة
 - `me.jobProgress.title`
   EN: Where your site is
   AR: أين وصل موقعك

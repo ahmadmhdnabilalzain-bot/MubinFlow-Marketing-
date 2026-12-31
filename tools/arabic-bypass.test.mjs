@@ -90,7 +90,7 @@ test('4me: the places moved into the gated store hold no Arabic', () => {
     'packages/marketing/src/marketing/services/support-answer.ts',
     'packages/marketing/src/marketing/services/support-decide.ts',
     'packages/marketing/src/marketing/services/support-entry.ts',
-    'tools/lib/client-questions.mjs', 'tools/lib/watermark.mjs',
+    'tools/lib/watermark.mjs',
     'tools/lib/client-lines.mjs', 'tools/lib/preview-facts.mjs',
     'packages/site-blog/src/render.ts',
     'packages/site-booking/src/confirm.ts',

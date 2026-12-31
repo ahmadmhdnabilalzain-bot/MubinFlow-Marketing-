@@ -122,7 +122,12 @@ export type AdsCreative = { id: string; platform: AdsPlatform;
   /** A creative that names a shape MUST carry a script of that shape. */
   shape?: string;
   /** The link of the client's own film the ad plays. */
-  film?: string };
+  film?: string;
+  /** The client's own file of that film (the reference names its
+   * bytes): what is watched and signed. */
+  filmFile?: string;
+  /** Why the ad is not signed yet: it is not put to the client. */
+  waiting?: string };
 export type AdsShown = { link: string; creatives: AdsCreative[] };
 
 /** What the client did in the app. The act source (signed-in) fills
@@ -148,6 +153,10 @@ export interface AdsPreviewPort {
    * ads already made: they are shown again, never written anew. */
   show(client: string, order: string, plan: AdsPlan,
     keep?: AdsCreative[]): Promise<AdsShown>;
+  /** An ad that waited for its film's report: signed now, or still
+   * waiting with why. */
+  sign?(client: string, order: string, plan: AdsPlan,
+    ad: AdsCreative): Promise<AdsCreative>;
   /** The ad written again with the client's change. Absent: no one is
    * joined to write it, and the ad is held for the team. */
   rewrite?(client: string, order: string, old: AdsCreative,
@@ -277,7 +286,7 @@ export interface AdsPorts {
   /** A seat's answer on a click cap: the lead's, the specialist's or
    * the manager's. `yes` is absent where it said neither. */
   capSeat?(client: string, order: string, ask: CapAsk):
-    Promise<{ yes?: boolean; words: string }>;
+    Promise<{ yes?: boolean; words: string; points?: unknown }>;
   /** Optional: a queue door, for units that enqueue work. */
   enqueue?(u: NewUnit): Promise<void>;
 }

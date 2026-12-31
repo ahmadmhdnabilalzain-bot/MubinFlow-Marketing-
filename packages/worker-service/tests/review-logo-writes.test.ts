@@ -39,6 +39,7 @@ describe("a logo order's writes", () => {
     await pay();
     await pay();
     expect(await kinds(r)).toEqual(
-      ["intake", "brief-confirmed", "paid"]);
+      ["intake", "brief-confirmed", "brief-approved",
+        "paid"]);
   });
 });

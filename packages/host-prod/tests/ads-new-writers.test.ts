@@ -15,7 +15,6 @@ function world(o: { goal?: string; languages?: string[];
   const form = { order: "o1", client: C, goal: o.goal ?? "visits",
     emirates: ["dubai"], languages: o.languages ?? ["english"],
     platforms: [], savedAt: "2026-12-01T00:00:00Z",
-    package: { tier: null, price: null },
     adBudget: { monthlyAed: 3000, paidTo: "platforms" } } as never;
   const job = (result: unknown) => ({ status: 202, body: { id: "j1",
     status: "succeeded", result, errors: [] } });

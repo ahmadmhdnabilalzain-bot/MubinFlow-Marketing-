@@ -37,7 +37,6 @@ import { readHeard, secondRead, secondReader, takeUpRead }
   from './second-read.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
-import { inRuleStep } from './rule-binding.mjs';
 import { supersede, file } from './visual-flow-filing.mjs';
 import { againOf, inputsOf, waitsForClient } from './make-waits.mjs';
 
@@ -235,10 +234,6 @@ export async function makeDoc(w, artifact, first, base, deps) {
         // one remake and one reading by the same signer, at the same bar
         next = read.next;
       } else {
-        // the client is asked: a remake is still owed, nothing is ruled
-        if (read.why.startsWith('make-asks-client:')) {
-          return { runs, why: read.why };
-        }
         // our own rounds are spent: the open talks are ruled, and the
         // ruler of the signer's talk reads one more version, once; never
         // after a second stop, which is final
@@ -320,10 +315,8 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   if (artifact === 'website-concept-pictures' && onCardPath(order)) {
     return makeCardPictures(fileName);
   }
-  // every seat of the step is sent the step's rules (4vc)
-  const asStep = (fn) => inRuleStep(artifact, fn);
   const council = artifact === 'website-concept'
-    ? await asStep(() => councilOf(order, opts)) : undefined;
+    ? await councilOf(order, opts) : undefined;
   const bad = makeProblems(order, artifact, { row: life?.row,
     needs: life?.needs ?? [], jobNumber: opts['job-number'],
     jobFolder: folder, opts, file: fileName, signed: council?.signed
@@ -373,15 +366,15 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     if (artifact === READ) return await makeRead(w, fileName, order,
       base, d);
     if (artifact === 'website-concept') {
-      return await asStep(() => makeConcept(w, fileName, order, life, base,
-        d, council));
+      return await makeConcept(w, fileName, order, life, base,
+        d, council);
     }
     if (artifact === 'concept-preview') {
       return await makePreview(w, fileName, order, life, { ...d, opts });
     }
     if (SITE_DOCS.includes(artifact)) {
-      return await asStep(() => makeSiteDoc(w, fileName, order, { ...life,
-        artifact }, base, d, { makeDoc, file, supersede }));
+      return await makeSiteDoc(w, fileName, order, { ...life,
+        artifact }, base, d, { makeDoc, file, supersede });
     }
     const made = await makeDoc(w, artifact, life, base, d);
     if (!made.doc) return refuse([made.why]);

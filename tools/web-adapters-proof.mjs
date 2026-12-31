@@ -5,6 +5,7 @@
 // and a device clip from the order's own files (stand-in files made
 // here with ffmpeg; no model call, no spend). Run:
 //   node --import tsx tools/web-adapters-proof.mjs <out-dir>
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { emptyDir } from './live/empty-dir.mjs';

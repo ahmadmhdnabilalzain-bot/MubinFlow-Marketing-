@@ -38,7 +38,7 @@ claims compliance or regulator acceptance.
 
 ## Summary of state
 
-Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
+Built: 5 rows. Partly built: 15. Not built: 7. Rows: 27.
 
 ## Rows
 
@@ -46,18 +46,18 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 
 - Mastery: a stranger signs up in one sitting and sees at once what happens
   next; the study's progress shows with no fee.
-- Proof task: sign up as a made-up business with and without a study fee, in
-  English, and read the first screen.
-- Measured by: the browser tests for sign-up and the study fee.
-- Pass line: every step of both journeys passes; the first screen after sign-up
+- Proof task: sign up as a made-up business, in English, and read the first
+  screen.
+- Measured by: the browser tests for sign-up and the study's progress.
+- Pass line: every step of the journey passes; the first screen after sign-up
   names the next action; zero errors on the page.
 - State: built
 - Backed by: apps/web/src/app/sign-up/page.tsx,
   apps/web/src/components/signup/study.tsx, apps/web/tests/e2e/signup.test.ts,
-  apps/web/tests/e2e/signup-fee.test.ts, apps/web/tests/study.test.ts,
+  apps/web/tests/study.test.ts,
   packages/signup/src/flow.ts
 - Gap: None for function. Ran 2026-12-11 (audit 49): apps/web 24 test files, 132
-  tests pass, browser tests among them. Whether the page persuades is row A18.
+  tests pass, browser tests among them. Whether the page persuades is row A17.
 
 ### A02. Sign-in by e-mail link
 
@@ -93,42 +93,22 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   has been linked from the app. Ran 2026-12-11 (audit 49): apps/web 24 test
   files, 132 tests pass, browser tests among them.
 
-### A04. Questions for the client
+### A04. Plan and price lines
 
-- Mastery: the few questions that block work are grouped, worded plainly, kept
-  when answered and shown in the client's language.
-- Proof task: list the questions, answer one, switch language, and paste a card
-  number into an answer.
-- Measured by: the journey and plain-words tests.
-- Pass line: five groups, each worded in both languages; the answer is kept; the
-  card number is refused; zero queue words shown.
-- State: built
-- Backed by: apps/web/src/server/data/mine-questions.ts,
-  apps/web/src/components/client/form.tsx, apps/web/tests/e2e/journeys.test.ts,
-  apps/web/tests/plain-words.test.ts
-- Gap: None for function. Ran 2026-12-11 (audit 49): apps/web 24 test files, 132
-  tests pass, browser tests among them. Wording quality is rows A13 and A19.
-
-### A05. Plan, tiers and price lines
-
-- Mastery: the client sees what each tier buys in plain lines and chooses or
-  declines; a price shows only for the two content packages (4ro, 4vf), with
-  VAT as its own line.
-- Proof task: open the plan and tiers as owner and as member.
+- Mastery: the client reads every line of the order in plain words, in
+  their language, with its price and the total; no VAT is added.
+- Proof task: open the plan as owner and as member.
 - Measured by: the journey, client and plain-words tests.
-- Pass line: the two content packages show price and VAT line, no other
-  price shows; a member is refused the choice and the owner is not; money is
-  AED and a figure.
+- Pass line: every line shows its price and the total; no package but the
+  12 or 24 social posts a month is named; money is AED and a figure.
 - State: partly built
 - Backed by: apps/web/src/app/client/plan/page.tsx,
-  apps/web/src/components/client/tiers.tsx,
   apps/web/src/components/client/priced.tsx, apps/web/src/server/money.ts,
   apps/web/tests/e2e/journeys.test.ts, apps/web/tests/plain-words.test.ts
-- Gap: the pages and tests as run 2026-12-11 (audit 49, 132 tests pass) price
-  every line; only the two content packages may be told. Whether the page sells
-  is row A18.
+- Gap: no real order has been read on the page by a client. Whether the page
+  sells is row A17.
 
-### A06. Payment
+### A05. Payment
 
 - Mastery: a card payment that opens work on success, holds it and says so on
   failure, and refuses a forged call-back.
@@ -147,7 +127,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   payment tests pass (Ran 2026-12-11 (audit 49): apps/web 24 test files, 132
   tests pass, browser tests among them.).
 
-### A07. Work and review
+### A06. Work and review
 
 - Mastery: a piece arrives, the owner approves or sends it back with a comment,
   the new version sits beside the request, a member can only look.
@@ -164,7 +144,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   tests pass, browser tests among them. Opening a video or a long page is not
   tested.
 
-### A08. Figures in plain words
+### A07. Figures in plain words
 
 - Mastery: results shown as what they mean for sales and enquiries, true to the
   source, with the target beside the result.
@@ -181,7 +161,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 - Gap: The plotted numbers are tested; no non-marketer reader has tried the
   page, and a reader model needs the key.
 
-### A09. Orders and invoices
+### A08. Orders and invoices
 
 - Mastery: each client sees its own orders and invoices, the PDF carries the tax
   lines a UAE buyer expects, and the number is stable.
@@ -197,7 +177,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 - Gap: no accountant has read the invoice; the field list is not a claim of
   compliance.
 
-### A10. Operator console
+### A09. Operator console
 
 - Mastery: the operator sees every client, what waits and for whom, documents
   with every version kept, runs and cost, in one place.
@@ -214,9 +194,9 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   A document viewer with every version is not on the owner side yet. Before
   the removal: Ran 2026-12-11 (audit 49): apps/web 24 test files, 132
   tests pass, browser tests among them. Behaviour with a hundred clients is not
-  tested (row A25).
+  tested (row A24).
 
-### A11. Operator health, costs and standing
+### A10. Operator health, costs and standing
 
 - Mastery: the operator sees spend, queue, vendor and grant health, and each
   client's standing, before the client sees a problem.
@@ -234,9 +214,9 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   costs and standing. Order margins and the grant list are not on it yet.
   Before the removal: Ran 2026-12-11 (audit 49): apps/web 24 test files,
   132 tests pass, browser tests among them. Nothing yet sends the operator an
-  alert outside the page (row A22).
+  alert outside the page (row A21).
 
-### A12. Isolation and security
+### A11. Isolation and security
 
 - Mastery: a client reaches only its own pages and files; no page fails with a
   server error on a bad address; scripts carry a nonce.
@@ -253,7 +233,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 - Gap: None for these checks. Ran 2026-12-11 (audit 49): apps/web 24 test files,
   132 tests pass, browser tests among them. No outside penetration test.
 
-### A13. Arabic wording
+### A12. Arabic wording
 
 - Mastery: every client line reads as natural formal Arabic (MSA, 4rh), with
   the
@@ -272,7 +252,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   (4me) (built, run on recorded answers only; live readers need the key, 4eg);
   today nothing says an Arabic line was read as natural Arabic.
 
-### A14. Arabic layout
+### A13. Arabic layout
 
 - Mastery: the screens mirror as a native app would: direction, icons, charts,
   numerals, fonts and spacing, with no broken join.
@@ -292,7 +272,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   Needs a switch the judge can drive, then arabic-check on the capture. Size S
   to M.
 
-### A15. Phone use
+### A14. Phone use
 
 - Mastery: every client journey works with one hand on a 390 px phone: reachable
   actions, no sideways scroll, readable type.
@@ -311,7 +291,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   sideways scroll in all runs. Signed-in client and operator pages and the tap
   targets are not run.
 
-### A16. Speed
+### A15. Speed
 
 - Mastery: every screen paints in under 2.5 s on a mid phone over slow 4G and
   answers a tap in under 200 ms.
@@ -329,7 +309,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   throttled phone LCP 60 to 556 ms. Not run: signed-in pages (the judge has no
   sign-in), three runs, a budget.
 
-### A17. Accessibility
+### A16. Accessibility
 
 - Mastery: built to the WCAG 2.2 AA criteria, reported by criterion:
   contrast, focus, names, keyboard order, reduced motion, Arabic order.
@@ -344,7 +324,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 - Gap: The muted colours are tested for 4.5:1. No axe run, no keyboard walk;
   site-judge does not read the accessibility tree.
 
-### A18. The look against the 4el galleries
+### A17. The look against the 4el galleries
 
 - Mastery: the app is as well designed as the work in the six galleries:
   hierarchy, type, spacing, motion and a clear identity.
@@ -363,7 +343,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   review (a reviewer model, no key) and the design work itself. One accent
   colour and plain cards; client zero waits for the web developer (4em).
 
-### A19. Plain words and honest copy
+### A18. Plain words and honest copy
 
 - Mastery: no jargon or queue words reach the client; money is AED and a figure;
   nothing claims compliance, a ranking or a result.
@@ -380,7 +360,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   Ran 2026-12-11 (audit 49): apps/web 24 test files, 132 tests pass, browser
   tests among them.
 
-### A20. Empty, error and waiting states
+### A19. Empty, error and waiting states
 
 - Mastery: a new client with nothing yet, a failed step and a long wait each
   show what is happening and what to do.
@@ -396,7 +376,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   apps/web/tests/e2e/signup.test.ts
 - Gap: The 404 and the failed payment are tested; the empty run is not.
 
-### A21. Unsubscribe and consent
+### A20. Unsubscribe and consent
 
 - Mastery: one touch ends messages, with no sign-in; a look changes nothing; the
   answer is kept.
@@ -412,7 +392,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 - Gap: None for function. Ran 2026-12-11 (audit 49): apps/web 24 test files, 132
   tests pass, browser tests among them.
 
-### A22. Alerts and notices
+### A21. Alerts and notices
 
 - Mastery: the operator and the client are told what waits for them where they
   already look, before they have to check.
@@ -426,7 +406,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 - Gap: the page shows what waits; nothing is sent outside it (no notification
   code in apps/web/src). Size M.
 
-### A23. A daily results page against targets (4bd)
+### A22. A daily results page against targets (4bd)
 
 - Mastery: the client sees each morning what the spend did for their own
   figures, against the target set in phase 1.
@@ -441,7 +421,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 - Gap: tested on made-up data; no live source (Search Console, GA4, an ad
   account) feeds it from the app. Size M.
 
-### A24. Data rights
+### A23. Data rights
 
 - Mastery: a client can take their data out and ask for it to be deleted; the
   operator can do it and show it was done.
@@ -455,7 +435,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 - Gap: no export or deletion path found in apps/web/src. No claim of compliance
   is made. Size M.
 
-### A25. Fifty new clients a day (4bd)
+### A24. Fifty new clients a day (4bd)
 
 - Mastery: the app and the host carry the target intake without a slow page or a
   lost order.
@@ -468,7 +448,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 - Gap: the Postgres host passes its tests (78 pass, 43 skipped, run 2026-12-11)
   but no load run exists. Size M.
 
-### A26. Backups, restore and uptime of the app
+### A25. Backups, restore and uptime of the app
 
 - Mastery: the host can be restored from a backup in a stated time, and the
   owner is told when it is down.
@@ -480,7 +460,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 - Gap: Ran 2026-12-11: host-prod 75 tests pass, 1 fails on a missing generated
   asset (`npm run assets` makes it); no restore test or uptime alarm found.
 
-### A27. A help route for the client
+### A26. A help route for the client
 
 - Mastery: a stuck client finds who to ask and what it will cost in time, from
   every screen.
@@ -492,7 +472,7 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 - Backed by: apps/web/src/components/shell.tsx
 - Gap: no help or contact route in the messages or pages. Size S.
 
-### A28. Safari, Firefox and a real phone
+### A27. Safari, Firefox and a real phone
 
 - Mastery: every client journey checked in the engines the client uses.
 - Proof task: run the sign-up, review and payment journeys in WebKit and

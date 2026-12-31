@@ -3,6 +3,7 @@
 // metered under the order's job (4me, 4mn). For our own order the signed
 // brand sheet of our site goes before every seat's task, and the brand
 // stays in Latin letters (4pu).
+import { casedSeat } from './ruling-case.mjs';
 import fs from 'node:fs';
 import { liveSay } from './arabic-say.mjs';
 import { OWN } from './social-own-order.mjs';
@@ -43,8 +44,9 @@ const liveGateOf = ({ jobsRoot, jobOf, repo }) => async (lines, { o, id }) => {
     editor: seat('arabic-editor', 'arabic-editor', rt.editor),
     second: seat('arabic-second', 'arabic-editor', rt.second),
     writer: seat('writer', 'copywriter', rt.editor),
-    ruler: seat('ruler', 'creative-director',
-      g.marketingRulerModel(runtime)),
+    ruler: casedSeat(seat('ruler', 'creative-director',
+      g.marketingRulerModel(runtime)), { job: jobOf(o),
+      root: jobsRoot ?? process.env.MF_JOBS_ROOT }),
     talks })).then((r) => ({ approved: r.approved, lines: r.lines,
       record: r.record, heldBecause: r.record.heldBecause }));
 };

@@ -165,11 +165,6 @@
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991
                     },
-                    "openQuestions": {
-                      "type": "integer",
-                      "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
-                    },
                     "setup": {
                       "type": "object",
                       "properties": {
@@ -238,7 +233,6 @@
                   "required": [
                     "firstName",
                     "waiting",
-                    "openQuestions",
                     "setup",
                     "targets"
                   ],
@@ -345,7 +339,7 @@
                           "id": {
                             "type": "string"
                           },
-                          "tier": {
+                          "service": {
                             "type": "string"
                           },
                           "period": {
@@ -392,7 +386,6 @@
                         },
                         "required": [
                           "id",
-                          "tier",
                           "period",
                           "state",
                           "stage",
@@ -513,7 +506,7 @@
                     "id": {
                       "type": "string"
                     },
-                    "tier": {
+                    "service": {
                       "type": "string"
                     },
                     "period": {
@@ -595,7 +588,6 @@
                   },
                   "required": [
                     "id",
-                    "tier",
                     "period",
                     "state",
                     "stage",
@@ -677,347 +669,6 @@
           },
           "404": {
             "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$schema": "https://json-schema.org/draft/2020-12/schema",
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string"
-                        },
-                        "message": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/questions": {
-      "get": {
-        "operationId": "questions",
-        "summary": "The questions only I can answer",
-        "security": [
-          {
-            "bearer": []
-          },
-          {
-            "cookie": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Done",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$schema": "https://json-schema.org/draft/2020-12/schema",
-                  "type": "object",
-                  "properties": {
-                    "brief": {
-                      "anyOf": [
-                        {
-                          "type": "object",
-                          "properties": {
-                            "version": {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991
-                            },
-                            "unanswered": {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991
-                            },
-                            "groups": {
-                              "type": "array",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "group": {
-                                    "type": "string"
-                                  },
-                                  "questions": {
-                                    "type": "array",
-                                    "items": {
-                                      "type": "object",
-                                      "properties": {
-                                        "field": {
-                                          "type": "string"
-                                        },
-                                        "ask": {
-                                          "type": "string"
-                                        },
-                                        "why": {
-                                          "type": "string"
-                                        },
-                                        "answer": {
-                                          "type": "string"
-                                        },
-                                        "waits": {
-                                          "type": "array",
-                                          "items": {
-                                            "type": "string"
-                                          }
-                                        }
-                                      },
-                                      "required": [
-                                        "field",
-                                        "ask",
-                                        "why",
-                                        "answer",
-                                        "waits"
-                                      ],
-                                      "additionalProperties": false
-                                    }
-                                  }
-                                },
-                                "required": [
-                                  "group",
-                                  "questions"
-                                ],
-                                "additionalProperties": false
-                              }
-                            }
-                          },
-                          "required": [
-                            "version",
-                            "unanswered",
-                            "groups"
-                          ],
-                          "additionalProperties": false
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    }
-                  },
-                  "required": [
-                    "brief"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Not signed in",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$schema": "https://json-schema.org/draft/2020-12/schema",
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string"
-                        },
-                        "message": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not allowed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$schema": "https://json-schema.org/draft/2020-12/schema",
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string"
-                        },
-                        "message": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/questions/answers": {
-      "post": {
-        "operationId": "answer",
-        "summary": "Keep my answers",
-        "security": [
-          {
-            "bearer": []
-          },
-          {
-            "cookie": []
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$schema": "https://json-schema.org/draft/2020-12/schema",
-                "type": "object",
-                "properties": {
-                  "answers": {
-                    "type": "object",
-                    "propertyNames": {
-                      "type": "string",
-                      "pattern": "^[a-zA-Z0-9_.-]{1,120}$"
-                    },
-                    "additionalProperties": {
-                      "type": "string",
-                      "maxLength": 400
-                    }
-                  }
-                },
-                "required": [
-                  "answers"
-                ],
-                "additionalProperties": false
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Done",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$schema": "https://json-schema.org/draft/2020-12/schema",
-                  "type": "object",
-                  "properties": {
-                    "ok": {
-                      "type": "boolean",
-                      "const": true
-                    }
-                  },
-                  "required": [
-                    "ok"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$schema": "https://json-schema.org/draft/2020-12/schema",
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string"
-                        },
-                        "message": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Not signed in",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$schema": "https://json-schema.org/draft/2020-12/schema",
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string"
-                        },
-                        "message": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not allowed",
             "content": {
               "application/json": {
                 "schema": {
@@ -1716,7 +1367,6 @@
                               "enum": [
                                 "intake",
                                 "adjust",
-                                "readback",
                                 "order"
                               ]
                             },
@@ -1904,15 +1554,13 @@
                 "properties": {
                   "text": {
                     "type": "string",
-                    "minLength": 1,
-                    "maxLength": 20000
+                    "minLength": 1
                   },
                   "chat": {
                     "type": "string",
                     "enum": [
                       "intake",
                       "adjust",
-                      "readback",
                       "order"
                     ]
                   },
@@ -2226,8 +1874,7 @@
                 "properties": {
                   "text": {
                     "type": "string",
-                    "minLength": 1,
-                    "maxLength": 20000
+                    "minLength": 1
                   },
                   "shown": {
                     "type": "string",
@@ -2689,7 +2336,7 @@
                   },
                   "comments": {
                     "type": "string",
-                    "maxLength": 600
+                    "maxLength": 100000
                   },
                   "print": {
                     "type": "string",
@@ -2926,7 +2573,7 @@
                 "properties": {
                   "why": {
                     "type": "string",
-                    "maxLength": 600
+                    "maxLength": 100000
                   }
                 },
                 "additionalProperties": false
@@ -3341,8 +2988,7 @@
                 "properties": {
                   "text": {
                     "type": "string",
-                    "minLength": 1,
-                    "maxLength": 20000
+                    "minLength": 1
                   }
                 },
                 "required": [
@@ -4086,7 +3732,7 @@
                   "message": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 2000
+                    "maxLength": 100000
                   },
                   "lang": {
                     "type": "string",

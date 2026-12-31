@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost,
+  marketingTodoOf,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { CLIENT, PERIOD, m2aRig, said, submission } from "./m2a-kit";
+import { fileInputs } from "./inputs-kit";
 
 const ask = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
@@ -36,6 +39,7 @@ async function rig(pricing: boolean | "no-owner-price" = true,
       period: PERIOD, state: "running" as const,
       createdAt: now.ok ? now.instant : "2026-12-06T09:00:00.000Z" };
     await r.ports.store.create(CLIENT, "task", task);
+  await fileInputs(r, artifact);
     return tools.forRun({ client: CLIENT, agent: agent as never, task,
       step });
   };

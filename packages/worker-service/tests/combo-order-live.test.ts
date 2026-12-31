@@ -5,15 +5,13 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { holding }
-  from "../../marketing/tests/marketing/services/intake-chat-kit";
 import {
   marketingIntakeChat, marketingMemoryStore, MARKETING_NO_LIST_SHOWN,
 } from "../../marketing/src/marketing";
 import {
   DIFFERENCE, NEEDS, POSITION_ANSWERS, POSITIONING,
 } from "../../marketing/tests/marketing/services/intake-positioning-fixture";
-import { allOf } from
+import { allOf, holding, STORY } from
   "../../marketing/tests/marketing/services/intake-chat-kit";
 import { pgRecords } from "../../host-prod/src/kv";
 import { jobsEnv } from "../../host-prod/src/runner-steps";
@@ -63,12 +61,14 @@ const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
   { field: "feel", value: "warm, friendly, a little playful" },
   { field: "names", value: NAME }, { field: "legalName", value: NAME },
   { field: "usages", value: "Shop sign, boxes, Instagram" },
-  { field: "language", value: "English and Arabic" },
+  { field: "language", value: "English" },
   { field: "approver", value: "Noor approves within a day" },
   { field: "files", value: "SVG and PNG" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "licence", value: "Trade licence 1234567, Dubai" },
   { field: "services", value: "Custom cakes, Cupcakes" },
+  { field: "publicPhone", value: "+971 4 000 0000" },
+  { field: "publicEmail", value: "hello@demo-bakery.example" },
   ...Object.entries({ ...ARABIC, ...POSITION_ANSWERS })
     .map(([field, value]) => ({ field, value }))];
 const FOOD = { id: "food-drink", words: "A home bakery with custom cakes" };
@@ -82,17 +82,18 @@ async function logoForm(w: World, client: string, order: string) {
     brief: [{ heading: "The business", text: "A home bakery in Dubai." }],
     deliverables: LIST, benchmarks: [], sector: FOOD,
     assets: { copy: false, photos: false, logo: false },
-    directionPick: "refined-wordmark", needs: NEEDS, ready: true }];
+    needs: NEEDS, ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     // the form's consent lines stand as ones the client agreed earlier
     agent: holding(async () =>
       turns[Math.min(n++, turns.length - 1)] as never),
-    reviewer: async () => ({ enough: true, gaps: [] }) });
+    reviewer: async (i) => ({ enough: true, gaps: [], lines:
+      (i.lines ?? []).map((l) => ({ field: l.field, whole: true })) }) });
   const ref = `${client}/logo-identity`;
   await chat.start({ client, order, service: "logo-identity" });
   for (const x of ["We bake custom cakes.", "Warm, friendly, playful.",
-    "Shop sign, boxes and Instagram.",
+    `Shop sign, boxes and Instagram. ${STORY}`,
     [NAME, ...Object.values(ARABIC)].join("\n")]) await chat.reply(ref, x);
   // no page here: the test declares that it shows no list
   await chat.confirm(ref, "Confirmed", false, MARKETING_NO_LIST_SHOWN);
@@ -123,8 +124,7 @@ describe("live run: one bakery orders its logo and its website", () => {
       os.tmpdir(), "combo-zips-"));
     const story: string[] = [];
     const tell = (s: string) => story.push(s);
-    const { world, signUp, payAndStart, briefChat,
-      confirmLogoBrief } = await journeys();
+    const { world, signUp, payAndStart, briefChat } = await journeys();
     const w = await world({ freshSessions: true });
     const rec = pgRecords(w.db, w.h.time.iso);
     // 1. sign-up, then the logo order, form and payment (production door)
@@ -136,7 +136,7 @@ describe("live run: one bakery orders its logo and its website", () => {
     await payAndStart(w, { did: () => undefined },
       { client, order: logo, job: up.job! });
     // 2. the website order of the same client, form and payment
-    const more = await w.s.flow.choose(client, "standard",
+    const more = await w.s.flow.choose(client,
       { start: "2026-12-21", days: 45 }, "website");
     if (!more.ok) throw new Error(more.message);
     const site = more.order;
@@ -174,7 +174,6 @@ describe("live run: one bakery orders its logo and its website", () => {
     expect(at0).toMatchObject({ step: "concept" });
     // 4. the logo's five concepts are the ones shown; the client chooses
     // one, once, for both services
-    await confirmLogoBrief(w, client, logo.id);
     const work = await logoWorkOf(rec, client, logo.id);
     const shown = work.sets[0]!.concepts.map((c) => ({ id: c.id,
       headline: c.name, idea: c.note }));

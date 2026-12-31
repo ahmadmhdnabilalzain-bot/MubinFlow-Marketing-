@@ -1,13 +1,16 @@
 // A picture reviewed blind is not reviewed: for every picture document,
 // its signer's `artifact_read` brings the picture itself into the call.
+import { fileCited } from "./inputs-kit";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost,
+  marketingTodoOf,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import {
   marketingCatalogueEntry, type MarketingStep,
 } from "@payroll/engine/marketing";
@@ -40,6 +43,7 @@ async function read(artifact: string, kind = "sign-off",
   const r = await m2aRig();
   const f = loadFixture(artifact);
   const version = f.envelope.version as number;
+  await fileCited(r.ports.store, CLIENT, f as never);
   let made = { ok: false, message: "no shape tried" };
   for (const cadence of CADENCES) {
     made = await r.ports.store.create(CLIENT, "document", { client: CLIENT,

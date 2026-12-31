@@ -4,7 +4,7 @@ export { marketingScoreItem, marketingScoreItems, marketingWords,
   marketingHasCriteria, MARKETING_SCORE } from "./score";
 export { marketingStatus, marketingBrowse, marketingSearch,
   marketingInspect, marketingExport, marketingReadEntry,
-  marketingDesign, marketingPublic,
+  marketingDesign,
   type MarketingExportArgs } from "./handlers";
 export { marketingExportAs, marketingOfferedFormats,
   MARKETING_FORMATS, type MarketingFormat } from "./export";

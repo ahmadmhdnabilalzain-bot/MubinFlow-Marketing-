@@ -1,3 +1,4 @@
+import { pointedReply } from "../../tools/lib/points-testkit.mjs";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -205,7 +206,8 @@ export function websiteSeams(card?: { order(): string;
       unit: r.unit, task: r.task, model: "claude-sonnet-5-6" }) : {
         // a talk asks for its yes or no in words: answered as asked,
         // whatever the material it quotes says
-        text: r.task.includes('{"settled":true|false') ? SETTLED
+        text: r.task.includes('{"settled":true|false')
+          ? pointedReply(r.task, SETTLED)
           : /"routes"/.test(r.task) ? RICH
             : /Web Developer/.test(r.system) ? PAGE : "a prompt",
         costUsd: 0, model: "claude-sonnet-5-6" })),
@@ -281,7 +283,7 @@ export function seats(w: World, c: Ctx) {
     paidEvent: async (): Promise<PaidEvent> => {
       const k = (await w.s.book.order(c.client, c.order.id))!;
       return { client: c.client, order: c.order.id, event: {
-        id: `evt_j-${c.order.id}`, amountFils: k.grossFils - k.creditFils },
+        id: `evt_j-${c.order.id}`, amountFils: k.grossFils },
       at: w.h.time.iso() };
     },
     /** The order file in use; the flow's seats are stood in. */
@@ -326,7 +328,7 @@ export function seats(w: World, c: Ctx) {
       }
       const r = await w.h.ports.store.create(c.client, "document", {
         client: c.client, jobNumber: c.job, envelope: { ...redate(base,
-          w.h.time.iso().slice(0, 10)), client: c.client, version: 40,
+          w.h.time.day()), client: c.client, version: 40,
           status: "signed-off" },
         body: { fingerprint: conceptFingerprint(concepts()), costUsd: 0,
           previews: rows } } as never);

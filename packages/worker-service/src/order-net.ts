@@ -10,7 +10,8 @@ import { closeOwed } from "./order-close";
 import { filed, filer } from "./order-net-row";
 import { CLIENT_STEPS, logoState } from "./logo-order";
 import { logoEvents } from "./logo-store";
-import { noticeLate } from "./delay-late";
+import { filmAwaited, oursHeld } from "./ads-waits";
+import { noticeLate, OUR_AD } from "./delay-late";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingShown,
 } from "@payroll/marketing/marketing";
@@ -136,14 +137,23 @@ const social: Kind = { ...flow, held: (r, now) => {
 } };
 
 /** A running campaign is watched to the end of the days its plan covers. */
-const ads: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
-  const o = r as unknown as AdsState;
+const adsStep = (o: AdsState, now: number): Held => {
   // a step of the client's that failed on our side is ours until it passes
   if (["link", "creatives", "money"].includes(o.step)
     && !o.failures?.[o.step]) return client(o.since);
   return o.step === "running" && o.plan
     && Date.parse(o.plan.startDate) + PLAN_DAYS * DAY > now
     ? clear : stuck(o.step);
+};
+
+/** An ad held on our side is late on us, whatever step the others are at;
+ * a film file awaited from the client raises no row. */
+const ads: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
+  const o = r as unknown as AdsState;
+  const step = filmAwaited(o) && !o.failures?.[o.step] ? clear
+    : adsStep(o, now);
+  return oursHeld(o).length
+    ? { ...step, stuck: [...step.stuck, OUR_AD] } : step;
 } };
 
 const search: Kind = { ...flow,
@@ -333,26 +343,6 @@ export const orderIds = (order: string,
 type Order = { service?: string | undefined; paidAt?: string | undefined;
   planned?: string | undefined; period?: MarketingPlanPeriod | undefined };
 
-/** A task that has moved, or is too young to have had to: filing one is
- * not working it. */
-const worked = (t: MarketingTask, now: string) => t.state === "running"
-  || t.state === "done" || t.state === "waiting-for-person"
-  || (t.state === "blocked" && t.blockedReason === "consult")
-  // one working day to start in
-  || (t.state === "queued" && now < marketingAnswerBy(t.createdAt));
-
-/** A tier order, sold with no service, has no machine of its own: the
- * team's work on its period, filed since it was paid, is its start. Null
- * where the tasks cannot be read. */
-async function teamBegun(e: JobEnv, client: string, o: Order, at: string) {
-  const key = o.planned ?? (o.period && marketingPeriodKey(o.period));
-  if (o.service !== undefined || !key) return false;
-  const got = await e.host.ports.store.list(client, "task");
-  return got.ok ? got.records.some(({ record: t }) => t.period === key
-    && Date.parse(t.createdAt) >= Date.parse(o.paidAt!)
-    && worked(t, at)) : null;
-}
-
 /** The rule below, as the filer of its rows. */
 const BEFORE = "unbegun";
 
@@ -381,9 +371,7 @@ async function unbegun(e: JobEnv, client: string, at: string) {
         begun ||= await e.records.get(c, `${client}/${id}`) !== undefined;
       }
     }
-    const team = begun ? false : await teamBegun(e, client, o, at);
-    if (team === null) continue;
-    if (begun || team) {
+    if (begun) {
       // a row filed before its machine began is over
       if (mine) {
         await marketingHeldOver(store, client, rowOf(o.id),

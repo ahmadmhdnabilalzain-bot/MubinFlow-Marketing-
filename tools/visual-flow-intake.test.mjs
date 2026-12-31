@@ -120,3 +120,14 @@ test('no step on an order that has no intake', () => {
   assert.equal(r.status, 1);
   assert.match(r.stdout, /no intake on the order/);
 });
+
+// LEDGER 5bb, 5dq: the motion is chosen in the talk, before payment
+test('the motion chosen in the talk is the order\'s choice', () => {
+  const s = signedIntake();
+  s.floor.motion = { value: 'Film, one short one', at: s.signedAt };
+  const f = put('motion.json', s);
+  const r = flow('init', path.join(dir, 'm.json'), '--intake', f);
+  assert.equal(r.status, 0, r.stdout);
+  const o = JSON.parse(fs.readFileSync(path.join(dir, 'm.json'), 'utf8'));
+  assert.deepEqual(o.motion, { motion: 'film', by: { role: 'client' } });
+});

@@ -51,8 +51,14 @@ import path from "node:path";
 import { PassThrough, Writable } from "node:stream";
 import { useSpawn } from "./lib/claude-spawn.mjs";
 import { barJudge, seatModel } from "./lib/bar-judge.mjs";
-import { openHoldFile } from "./lib/pool-exam-run.mjs";
 import { jobDir, readUsage } from "./lib/usage.mjs";
+// a hold file that says open: the judge is a stand-in here
+function openHoldFile() {
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'js-hold-')),
+    'hold.json');
+  fs.writeFileSync(f, JSON.stringify({ held: false, needs: [] }));
+  return f;
+}
 
 const fake = (text) => (_c, args) => {
   const p = new EventEmitter();

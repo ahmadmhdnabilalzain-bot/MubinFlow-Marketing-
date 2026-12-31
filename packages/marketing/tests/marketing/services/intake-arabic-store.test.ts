@@ -8,9 +8,10 @@ import { groupsOf } from "./intake-groups";
 
 const LETTERS = /[\u0600-\u06FF]/;
 const ROOT = new URL("../../../../../", import.meta.url);
-const SERVICES = ["website", "organic-social", "paid", "paid-social",
-  "paid-search", "search-keywords", "search-optimisation",
-  "logo-identity"];
+const SERVICES = ["website", "organic-social", "paid-social",
+  "search-optimisation", "logo-identity"];
+/** Every set file and Arabic group: the paid ads lines are shared. */
+const FILES = [...SERVICES, "paid"];
 
 const load = async (gated: string[]) => {
   vi.resetModules();
@@ -21,18 +22,16 @@ const load = async (gated: string[]) => {
 // a held question (4wa) reads English until its Arabic is written
 const texts = (set: { service: string; name: { ar: string };
   stages: { title: { ar: string }; questions: { id: string; ar: string[];
-    choices?: { ar: string }[] }[] }[];
-  guardrails: { directions: { ar: string[] }[] } }) => [
+    choices?: { ar: string }[] }[] }[] }) => [
   set.name.ar,
   ...set.stages.flatMap((s) => [s.title.ar, ...s.questions.filter((q) =>
     !marketingClientLineHeld(
       `intake-${groupsOf(set.service).get(q.id)}.q.${q.id}`)).flatMap(
-    (q) => [q.ar.join(" "), ...(q.choices ?? []).map((c) => c.ar)])]),
-  ...set.guardrails.directions.map((d) => d.ar.join(" "))];
+    (q) => [q.ar.join(" "), ...(q.choices ?? []).map((c) => c.ar)])])];
 
 describe("the intake sets read their Arabic from the gated store", () => {
   it("holds no Arabic letters in the set files", () => {
-    for (const s of SERVICES) {
+    for (const s of FILES) {
       const raw = readFileSync(new URL(`org/intake/${s}.json`, ROOT),
         "utf8");
       expect(LETTERS.test(raw), s).toBe(false);
@@ -51,7 +50,7 @@ describe("the intake sets read their Arabic from the gated store", () => {
     }
   });
   it("shows the stored Arabic once the group has passed", async () => {
-    const m = await load([...SERVICES, "every"].map((s) => `intake-${s}`));
+    const m = await load([...FILES, "every"].map((s) => `intake-${s}`));
     for (const s of SERVICES) {
       const set = m.marketingIntakeSet(s as never);
       for (const t of texts(set as never)) {

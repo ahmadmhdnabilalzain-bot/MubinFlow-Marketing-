@@ -5,10 +5,13 @@ import { expect } from "vitest";
 import {
   asAgent, drain, enterTargets, oneDay, openService,
 } from "./figures";
-import { marketingPeriodKey, marketingPeriodShift } from "@payroll/contract";
+import {
+  marketingOrderPlanKey, marketingPeriodShift,
+} from "@payroll/contract";
 import { enterPiece } from "./pieces";
 import { WORDS, type Road } from "./road";
-import { walk } from "./steps-study";
+import { monthPeriod } from "@payroll/marketing-signup";
+import { orderMonth, payOnPage, sayYes, walk } from "./steps-study";
 
 /** The next period the client can order: thirty days from today in
  * Dubai, since a day that is over is never ordered. */
@@ -168,8 +171,18 @@ export async function learningNote(r: Road) {
       f.posts.length} posts)`) });
 }
 
-export async function nextCalendar(r: Road) {
-  const { w, client } = r;
+const calendars = async (r: Road) => {
+  const l: any = await r.w.ports.store.list(r.client, "document",
+    (d: any) => d.envelope.artifact === "content-calendar"
+      && d.period === r.period);
+  return l.records;
+};
+
+/** The next month: ordered, said yes to and paid before any of its work
+ * is made. Social is sold by the month; the order keeps the period
+ * entered with the budgets as the key of its plan. */
+export async function nextOrder(r: Road) {
+  const { s, w, client } = r;
   const first = r.period;
   r.period = nextPeriod(w.time.iso());
   const start = r.period.slice(0, 10);
@@ -179,9 +192,26 @@ export async function nextCalendar(r: Road) {
     client, contentCreating: "800.00", boostingAndOthers: "400.00",
     start, days: 30 });
   expect(budget, JSON.stringify(budget)).toMatchObject({ ok: true });
-  const before = w.said.length;
+  const order = await orderMonth(r, start);
+  expect(order.period).toEqual(monthPeriod(start));
+  expect(marketingOrderPlanKey(order)).toBe(r.period);
+  await sayYes(r);
   await walk(r);
-  const mine = w.said.slice(before).map((x) => x.text);
+  expect(await calendars(r)).toHaveLength(0);
+  r.mark = w.said.length;
+  await payOnPage(r, "evt_road_2");
+  const invs = await s.book.invoices(r.client);
+  expect(invs.map((i: any) => i.number)).toEqual([
+    "INV-operator-own-2026-00001", "INV-operator-own-2027-00001"]);
+  r.acct.add("The next month is invoiced", "The January order was said yes "
+    + "to and paid, and numbered; the year of the invoice follows its date.",
+  { invoices: invs.map((i: any) => i.number) });
+}
+
+export async function nextCalendar(r: Road) {
+  const { w, client } = r;
+  await walk(r);
+  const mine = w.said.slice(r.mark).map((x) => x.text);
   // the calendar is held for ignoring the signed note; the agent cites
   // it in the header's own field, as the refusal asks, and it is kept
   const held = mine.filter((x) => /learning note of 2026-W51 is not cited/
@@ -190,10 +220,9 @@ export async function nextCalendar(r: Road) {
     .test(x));
   expect(held.length).toBeGreaterThan(0);
   expect(names).toHaveLength(0);
-  const cal: any = await w.ports.store.list(client, "document", (d: any) =>
-    d.envelope.artifact === "content-calendar" && d.period === r.period);
-  expect(cal.records.length).toBeGreaterThan(0);
-  const cited = cal.records[0].record.body.calendarHeader.learningNote;
+  const cal = await calendars(r);
+  expect(cal.length).toBeGreaterThan(0);
+  const cited = cal[0].record.body.calendarHeader.learningNote;
   expect(cited).toMatchObject({ week: "2026-W51", applied: true });
   const tasks: any = await w.ports.store.list(client, "task", (x: any) =>
     x.artifact === "content-calendar" && x.period === r.period);
@@ -204,30 +233,4 @@ export async function nextCalendar(r: Road) {
     + "agent cited the note in the header's own field, with the week and "
     + "what changed because of it, and the calendar was kept.",
   { held: held.length, cited });
-}
-
-export async function nextInvoice(r: Road) {
-  const { s, w } = r;
-  const c = await s.flow.choose(r.client, "standard",
-    { start: r.period.slice(0, 10), days: 30 });
-  if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
-  expect(marketingPeriodKey(c.order.period)).toBe(r.period);
-  const p: any = await s.flow.pay(r.client, c.order.id, {
-    success: "https://x.test/ok", cancel: "https://x.test/no" });
-  expect(p.ok, JSON.stringify(p)).toBe(true);
-  const placed = await s.book.order(r.client, c.order.id);
-  const ev = r.stripe.event({ session: placed!.session!, client: r.client,
-    period: c.order.id, amount: c.order.grossFils, id: "evt_road_2" },
-  w.time.ms());
-  const u = await w.h.queue.enqueue({ client: r.client, kind:
-    "payment-callback", key: "evt_road_2", payload: ev });
-  expect((await w.waitUnit(u.unit.id)).state).toBe("done");
-  const invs = await s.book.invoices(r.client);
-  expect(invs.map((i: any) => i.number)).toEqual([
-    "INV-operator-own-2026-00001", "INV-operator-own-2027-00001"]
-    .slice(0, invs.length));
-  expect(invs).toHaveLength(2);
-  r.acct.add("The next period is invoiced", "The January order was paid and "
-    + "numbered; the year of the invoice follows its date.", {
-    invoices: invs.map((i: any) => i.number) });
 }

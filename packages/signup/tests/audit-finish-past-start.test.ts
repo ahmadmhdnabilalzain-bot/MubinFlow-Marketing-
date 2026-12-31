@@ -6,8 +6,7 @@ import { signedUp, world } from "./kit";
 // day is already over. "Today" is the UAE's day (UTC+4).
 const PRICES = marketingPriceTableOf({ website: "2500.00" });
 const at = (w: ReturnType<typeof world>, client: string,
-  start: string) => w.flow.choose(client, "standard",
-  { start, days: 30 }, "website");
+  start: string) => w.flow.choose(client, { start, days: 30 }, "website");
 
 describe("audit-finish: the day a plan starts", () => {
   it("refuses a start before today, takes today and later", async () => {

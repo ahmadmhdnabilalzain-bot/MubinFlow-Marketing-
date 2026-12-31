@@ -7,8 +7,10 @@ import {
   marketingConsentAsk, marketingReadSaid, marketingFlagger,
   marketingScriptedClassifier,
   marketingTaskId,
-  marketingTodoOf, marketingToolHost,
+  marketingTodoOf,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { CLIENT, PERIOD, m2aRig } from "./m2a-kit";
 

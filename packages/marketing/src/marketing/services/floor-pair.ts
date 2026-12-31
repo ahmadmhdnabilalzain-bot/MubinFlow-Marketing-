@@ -157,7 +157,7 @@ async function ask(d: MarketingEffectPairDeps, task: string,
 /** Judges one pair and returns the filed verdict. */
 export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
   i: MarketingEffectPairInput): Promise<MarketingEffectPairVerdict> {
-  marketingEnsureReferences({ pack: ["creative-director"] });
+  marketingEnsureReferences({});
   // before anything is paid for
   const id = marketingPairTalkId(i.job, i.effect, i.rival.id);
   const order = d.shuffle<"ours" | "rival">(["ours", "rival"]);

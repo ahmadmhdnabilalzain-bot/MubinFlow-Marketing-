@@ -1,15 +1,16 @@
 // Measured narration gate, types. Rules come from the owner's study
 // item B10 (docs/research/media-repos-build.md, read 2026-12-10):
 // measure each take against its script, a soft-window take only after
-// one retry and named in the receipt, speed never changed, three tries
-// per line, a tail of three seconds or less visual-only and silent.
+// one retry and named in the receipt, speed never changed, a tail of
+// three seconds or less visual-only and silent. Two paid takes a line
+// (LEDGER 4k), then the manager decides on those two.
 // The window sizes are ours (stated here, not taken from a vendor).
 import { z } from "zod";
 
 /** Good: within 10 per cent of the script's time. Soft: up to 25. */
 export const GOOD_WINDOW = 0.1;
 export const SOFT_WINDOW = 0.25;
-export const MAX_TRIES = 3;
+export const MAX_TRIES = 2;
 export const TAIL_SECONDS = 3;
 
 export const Line = z.object({
@@ -45,9 +46,11 @@ export type TakeJudgement = { line: string; attempt: number;
 export type LineStatus =
   | { state: "accepted"; take: TakeJudgement; soft: boolean }
   | { state: "retry"; next: number; why: string }
+  | { state: "decide"; takes: TakeJudgement[]; why: string }
   | { state: "stop"; why: string };
 
 export type Receipt = { ok: boolean; lines: LineReceipt[];
   refusals: string[] };
 export type LineReceipt = { id: string; accepted: boolean;
-  attempts: number; seconds: number | null; soft: boolean };
+  attempts: number; seconds: number | null; soft: boolean;
+  chosenByManager?: number };

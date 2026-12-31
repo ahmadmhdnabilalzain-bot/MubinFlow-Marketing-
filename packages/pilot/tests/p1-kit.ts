@@ -2,19 +2,25 @@
 // for Meta, the data provider and Google, five made-up leaders, and
 // tokens made at run time. Nothing here makes a live call.
 import { randomUUID } from "node:crypto";
+import { READ_AT } from "@payroll/marketing-public-provider";
 import type { Http, HttpRequest, HttpResponse } from
   "@payroll/marketing-public-provider";
 import type { Place } from "@payroll/marketing-field-library";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost, type MarketingPorts,
+  marketingTodoOf, type MarketingPorts,
 } from "@payroll/marketing/marketing";
+import { marketingToolHost }
+  from "../../marketing/tests/marketing/services/pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import type { MarketingTask } from "@payroll/contract";
 import { CLIENT } from "./kit";
 import type { MarketingClock } from "@payroll/marketing/marketing";
 
-export const NOW = "2026-12-10T09:00:00.000Z";
+// the day after the price table was read: a clock pinned by whole days
+// stays on or after that day, at any time of day
+export const NOW = new Date(Date.parse(`${READ_AT}T09:00:00.000Z`)
+  + 86_400_000).toISOString();
 
 /** NOW and nothing else: the day does not depend on when the test runs. */
 export const fixedClock: MarketingClock = {

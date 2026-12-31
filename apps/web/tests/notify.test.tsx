@@ -47,7 +47,7 @@ describe("the words, in English and Arabic", () => {
   }
   it("covers the nine things the client is told", () => {
     expect([...KINDS].sort()).toEqual(["brief-to-approve",
-      "concepts-ready", "issue-asked", "new-message", "question-waiting",
+      "concepts-ready", "issue-asked", "new-message",
       "reminder", "round-done", "site-delivered", "site-live"]);
   });
   it("a reference keeps two of a kind apart", () => {
@@ -133,12 +133,12 @@ describe("who is told, and in which language", () => {
       await store.addSub(sub("a", 2, "ar"));
       await store.addSub(sub("b", 3, "en"));
       await notify({ store, port, now: day },
-        { client: "a", kind: "question-waiting" });
+        { client: "a", kind: "issue-asked" });
       expect(port.sent.map((s) => s.to).sort())
         .toEqual(["https://push.test/1", "https://push.test/2"]);
       const ar = port.sent.find((s) => s.to.endsWith("/2"))!.payload;
       expect(LETTERS.test(ar.title)).toBe(SHOWN);
-      expect(ar.kind).toBe("question-waiting");
+      expect(ar.kind).toBe("issue-asked");
       expect(await store.inboxOf("b")).toEqual([]);
     });
   it("drops a device the browser says is gone", async () => {
@@ -297,10 +297,10 @@ describe("the service worker's push handling", () => {
       let closed = false;
       await w.run("notificationclick", { notification: { close: () => {
         closed = true; }, data: { url:
-        "https://mubinflow.ae/marketing/client/questions" } } });
+        "https://mubinflow.ae/marketing/client/chat" } } });
       expect(closed).toBe(true);
       expect(w.opened).toEqual([
-        "https://mubinflow.ae/marketing/client/questions"]);
+        "https://mubinflow.ae/marketing/client/chat"]);
     });
   it("uses a window that is already open", async () => {
     const w = sw();

@@ -1,6 +1,7 @@
 // The ads specialist sets the most a click may cost, for one order, and
 // says why. It is asked through the host's model door; an answer that
 // cannot be read is no cap, and the order waits.
+import { marketingPointsIn } from "@payroll/contract/holding";
 import type { MarketingAdsForm } from "@payroll/contract";
 import type { AdsPorts } from "@payroll/marketing-worker-service";
 import type { Ask } from "./search-doors";
@@ -24,10 +25,11 @@ export function bidderOf(ask: Ask | null,
     // with no door no answer can come: a silence, not a try on the work
     if (!ask) throw noAnswer(NONE);
     if (!f) throw new Error(NONE);
-    const text = await ask({ role: "ppc-specialist", system: SYSTEM,
+    const text = await ask({ system: SYSTEM,
+      role: "ppc-specialist",
       task: `Platform: ${line.platform}\nGoal: ${f.goal}\nPlaces: `
         + `${f.emirates.join(", ")}\nLanguages: ${f.languages.join(", ")}`
-        + `\nDaily budget: AED ${line.dailyAed}\nDays: ${line.days}`
+      + `\nDaily budget: AED ${line.dailyAed}\nDays: ${line.days}`
         + (note ? (line.bid ? `\nYour last cap: AED ${line.bid.aed}, `
           + `because: ${line.bid.why}` : "")
           + `\nSaid against your last cap: ${note}` : "") });
@@ -54,6 +56,7 @@ export function capSeatOf(ask: Ask): NonNullable<AdsPorts["capSeat"]> {
     if (!got) return { words: "" };
     const yes = got[a.flag];
     return { ...(typeof yes === "boolean" ? { yes } : {}),
-      words: typeof got.words === "string" ? got.words : "" };
+      words: typeof got.words === "string" ? got.words : "",
+      points: marketingPointsIn(text) };
   };
 }

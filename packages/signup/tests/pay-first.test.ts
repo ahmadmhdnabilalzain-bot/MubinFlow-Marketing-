@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   createFlow, handleCallback, marketingPayAsk, marketingPriceOf,
   marketingPriceTableOf,
-  MARKETING_PRICE_TABLE, loadPriceTable, storeListMissing, storeTiers,
+  MARKETING_PRICE_TABLE, loadPriceTable, storeListMissing, 
 } from "../src";
 import { PERIOD, payByEvent, signedUp, supplier, world } from "./kit";
 import { giveList } from "./list-kit";
@@ -32,10 +32,10 @@ describe("4re: payment is asked only on a full intake list", () => {
     const { client } = await signedUp(w);
     const flow = createFlow({ book: w.book, proof: w.proof.port,
       pay: w.pay.port, supplier, texts: w.texts, now: w.now,
-      tiers: storeTiers(w.host.ports.store, w.now), prices: PRICES,
-      studyFee: async () => null,
+prices: PRICES,
+
       listMissing: storeListMissing(w.host.ports.store) });
-    const o = await flow.choose(client, "standard",
+    const o = await flow.choose(client,
       { start: "2027-03-01", days: PERIOD.days }, "website");
     if (!o.ok) throw new Error(o.message);
     const give = (yes: boolean) => giveList(w.host.ports.store, client,
@@ -74,7 +74,7 @@ describe("4gg: the revision is on the agency", () => {
   it("an order carries no revision line", async () => {
     const w = world();
     const { order } = await signedUp(w);
-    expect(order.lines.length).toBeGreaterThan(1);
+    expect(order.lines).toHaveLength(1);
     expect(JSON.stringify(order.lines)).not.toMatch(/revision/i);
   });
 });
@@ -104,7 +104,7 @@ describe("4qq 4qs 4vf: only the two social packages have a price",
     }
   });
   it("waits at payment with no price, brief confirmed or not", async () => {
-    const w = world();
+    const w = world({ prices: {} });
     const { client, order } = await signedUp(w, "website");
     w.brief.confirmed = true;
     expect(await pay(w, client, order.id))
@@ -138,7 +138,7 @@ describe("4qx: paid only by the signed event", () => {
       await payByEvent(w, client, order.id);
       const p = await w.book.order(client, order.id);
       expect(p?.state).toBe("paid");
-      expect(p!.grossFils - p!.creditFils).toBe(250_000);
+      expect(p!.grossFils).toBe(250_000);
     });
   it("an event with a wrong signature pays nothing", async () => {
     const w = world({ prices: PRICES });

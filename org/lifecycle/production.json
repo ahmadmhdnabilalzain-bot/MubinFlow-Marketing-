@@ -110,6 +110,9 @@
     "concept-preview": {
       "needs": [{ "artifact": "council-record", "status": "signed-off" }],
       "needsPaid": true,
+      "cites": [
+        { "artifact": "website-concept", "status": "signed-off" }
+      ],
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
@@ -203,6 +206,9 @@
         "when": "the client chose a film or made 3D",
         "whenId": "motion-is-moving", "holdsWhen": "client"
       },
+      "cites": [
+        { "artifact": "website-visuals", "status": "signed-off" }
+      ],
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
@@ -359,9 +365,10 @@
       ],
       "cadence": "monthly",
       "holds": "plan",
-      "clientApproval": "always",
+      "clientApproval": "none",
       "release": true,
-      "releasedBy": "client"
+      "releasedBy": "agent",
+      "releaseSeat": "account-manager"
     },
     "copy-deliverable": {
       "needs": [
@@ -382,8 +389,7 @@
       "perPiece": ["picture", "video"],
       "clientApproval": "unless-standing",
       "waivedBy": [
-        "released-content-calendar",
-        "released-paid-plan"
+        "released-content-calendar"
       ],
       "release": true,
       "releasedBy": "client",
@@ -397,9 +403,7 @@
       "needs": [
         { "artifact": "creative-brief", "status": "draft" },
         { "artifact": "creative-direction", "status": "signed-off" },
-        { "artifact": "brand-guidelines", "status": "signed-off" },
-        { "artifact": "agency-recommendation", "status": "signed-off",
-          "clientApproved": true }
+        { "artifact": "brand-guidelines", "status": "signed-off" }
       ],
       "needsWhen": [
         {
@@ -434,7 +438,7 @@
       "cadence": "per-campaign",
       "perPiece": ["picture"],
       "clientApproval": "unless-standing",
-      "waivedBy": ["released-content-calendar", "released-paid-plan"],
+      "waivedBy": ["released-content-calendar"],
       "release": true,
       "releasedBy": "client",
       "feeds": ["video-brief"]
@@ -456,6 +460,9 @@
           "whenId": "piece-carries-arabic",
           "holdsWhen": "plan"
         }
+      ],
+      "cites": [
+        { "artifact": "brand-guidelines", "status": "signed-off" }
       ],
       "cadence": "per-campaign",
       "perPiece": ["video", "picture"],
@@ -488,9 +495,7 @@
     },
     "rough-cut": {
       "needs": [
-        { "artifact": "production-plan", "status": "signed-off" },
-        { "artifact": "agency-recommendation", "status": "signed-off",
-          "clientApproved": true }
+        { "artifact": "production-plan", "status": "signed-off" }
       ],
       "needsWhen": [
         {
@@ -535,6 +540,7 @@
     },
     "video-deliverable": {
       "needs": [
+        { "artifact": "video-brief", "status": "signed-off" },
         { "artifact": "production-plan", "status": "signed-off" },
         { "artifact": "rough-cut", "status": "signed-off" },
         { "artifact": "grade-pass", "status": "draft" },
@@ -562,6 +568,10 @@
           "whenId": "piece-carries-arabic",
           "holdsWhen": "plan"
         }
+      ],
+      "cites": [
+        { "artifact": "brand-guidelines", "status": "signed-off" },
+        { "artifact": "creative-brief", "status": "signed-off" }
       ],
       "cadence": "per-campaign",
       "perPiece": ["video"],
@@ -610,9 +620,10 @@
       "notLive": true,
       "cadence": "monthly",
       "holds": "plan",
-      "clientApproval": "always",
+      "clientApproval": "none",
       "release": true,
-      "releasedBy": "client",
+      "releasedBy": "agent",
+      "releaseSeat": "account-manager",
       "feeds": ["social-report"]
     },
     "video-brief": {

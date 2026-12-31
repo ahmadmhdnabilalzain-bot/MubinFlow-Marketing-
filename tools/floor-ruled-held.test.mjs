@@ -9,6 +9,7 @@ import path from 'node:path';
 import { finish } from './floor-gate.mjs';
 import { reopenAny } from './talk-reopen.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { pointedText } from './lib/points-testkit.mjs';
 import { passes } from './lib/talk-state.mjs';
 
 const { marketingTalkHeld, marketingTalkJudged } = await import(
@@ -30,8 +31,8 @@ async function ruled(t, takes = false) {
       return JSON.stringify({ takes, words: 'Cutting it.' });
     }
     return task.includes('did not agree')
-      ? '{"stands": false, "words": "Cut the second panel."}'
-      : '{"confirmed": true, "words": "I have it."}';
+      ? pointedText('{"stands": false, "words": "Cut the second panel."}')
+      : pointedText('{"confirmed": true, "words": "I have it."}');
   } });
   const judge = (n, more) => marketingTalkJudged(shelf, { id: 'f1',
     client: 'c', channel: 'floor-judge', opener: 'creative-director',
@@ -97,7 +98,8 @@ test('still bad: held with one row, reopened by a person, tried again',
       if (had === undefined) delete process.env.MF_JOBS_ROOT;
       else process.env.MF_JOBS_ROOT = had;
     });
-    const row = path.join(jobs, 'INT-x', 'people', 'held.json');
+    const row = path.join(jobs, 'internal', 'INT-x', 'people',
+      'held.json');
     const out = path.join(s.dir, 'v.json');
     const a = { out, kind: 'page', subject: 'v1', job: 'INT-x' };
     const orderFile = path.join(s.dir, 'order.json');

@@ -3,7 +3,7 @@ import type { Words } from "./types";
 /** Sample words: English and formal Modern Standard Arabic (4rh). */
 export const W: Words = {
   en: { name: "Full name", nameHint: "As it appears on your Emirates ID.",
-    email: "Work email", emailErr: "Enter an address like name@company.ae.",
+    email: "Work email", emailErr: "Enter an address like name@yourcompany.",
     phone: "Mobile number", phoneHint: "UAE numbers only.",
     code: "Verification code", digit: "Digit", of: "of",
     alerts: "Email me about progress", terms: "I accept the terms",
@@ -16,7 +16,7 @@ export const W: Words = {
     verified: "Number verified." },
   ar: { name: "الاسم الكامل", nameHint: "كما يظهر في الهوية الإماراتية.",
     email: "البريد الإلكتروني للعمل",
-    emailErr: "أدخل عنواناً مثل \u2066name@company.ae\u2069.",
+    emailErr: "أدخل عنواناً مثل \u2066name@yourcompany\u2069.",
     phone: "رقم الجوال", phoneHint: "أرقام الإمارات فقط.",
     code: "رمز التحقق", digit: "الرقم", of: "من",
     alerts: "راسلوني بأخبار التقدم", terms: "أوافق على الشروط",

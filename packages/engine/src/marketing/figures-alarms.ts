@@ -33,6 +33,8 @@ export function marketingAlarmWords(kind: MarketingAlarmKind,
       ? `We are waiting for your answer (${what.slice(0, -13)}).`
       : `A matter of yours is waiting on our team (${what}). Your account `
         + "manager has been told.";
+    case "price-stale": return `We could not read the public figures `
+      + `(${what}). We will ask you for them.`;
   }
 }
 

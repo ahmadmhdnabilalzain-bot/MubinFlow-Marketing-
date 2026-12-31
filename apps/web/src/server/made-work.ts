@@ -29,8 +29,7 @@ export async function websiteHeld(store: MarketingStore, client: string):
 Promise<boolean> {
   if (!paymentsOn()) return false;
   const l = await store.list(client, "signup-order", (o) =>
-    o.service === "website"
-    || !!o.orderedServices?.includes("website" as never));
+    o.service === "website");
   return l.ok && l.records.length > 0
     && l.records.every((o) => awaitsPayment(o.record));
 }

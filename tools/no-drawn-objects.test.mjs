@@ -228,7 +228,7 @@ test('every own piece is on the list, and drawn ones are off it', async () => {
   assert.deepEqual(unlisted(cur.MARKETING_CURSORS.map((c) => c.id),
     set(web.KEPT_CURSORS), set(film.DRAWN_CURSORS)), []);
   const starters = fs.readdirSync(path.join(ROOT,
-    'skills/web-developer/templates'), { withFileTypes: true })
+    'packages/site-workspace/starters'), { withFileTypes: true })
     .filter((e) => e.isDirectory()).map((e) => e.name);
   assert.deepEqual(unlisted(starters, web.STARTER_SHOWS), []);
   assert.deepEqual(unlisted(['a-new-piece'], web.BLOCK_SHOWS),

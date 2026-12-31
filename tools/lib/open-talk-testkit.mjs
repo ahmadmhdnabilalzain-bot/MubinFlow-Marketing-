@@ -9,6 +9,7 @@ import { PassThrough, Writable } from 'node:stream';
 import { claudeAsk } from './claude-ask.mjs';
 import { useSpawn } from './claude-spawn.mjs';
 import { jobDir, readUsage, withUsage } from './usage.mjs';
+import { pointedReply } from './points-testkit.mjs';
 
 const after = (args, flag) => args[args.indexOf(flag) + 1];
 const systemOf = (args) => (args.includes('--system-prompt')
@@ -40,7 +41,7 @@ export function fakeCommand(say, seen, opener) {
           .message.content.at(-1).text;
         const call = { agent: agentIn(system, opener), system, task, model };
         let text;
-        try { text = say(call); } catch (e) {
+        try { text = pointedReply(task, say(call)); } catch (e) {
           done();
           return p.emit('error', e);
         }

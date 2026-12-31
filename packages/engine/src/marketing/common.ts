@@ -1,7 +1,7 @@
 import {
   MARKETING_ARTIFACTS,
   MARKETING_LIFECYCLE,
-  MARKETING_SCREENS,
+  MARKETING_SCREENS, MARKETING_SHOWN,
   MARKETING_SERVICES,
 } from "@payroll/contract";
 import { MarketingAgentId } from "@payroll/contract";
@@ -213,10 +213,11 @@ export function marketingScreenOf(id: MarketingArtifactId):
 
 
 /** The documents that lead to the first plan: every one the
- * recommendation, strategy and plan screens list, and every one those
- * need, through `needs` and
+ * strategy screen lists, every one the product
+ * shows the client, and every one those need, through `needs` and
  * through the conditional needs whose condition holds, counting only
- * what is in scope and in the product (a need out of scope is no gate). */
+ * what is in scope and in the product (a need out of scope is no
+ * gate). */
 export function marketingPlanClosure(f: {
   scope: readonly string[]; conditions: readonly string[];
 }): ReadonlySet<MarketingArtifactId> {
@@ -232,9 +233,8 @@ function closureOf(f: {
 }): ReadonlySet<MarketingArtifactId> {
   const screens = MARKETING_SCREENS as unknown as Record<string,
     { documents?: readonly { artifact: string }[] }>;
-  const todo = ["recommendation", "strategy", "plan"].flatMap((k) =>
-    (screens[k]?.documents ?? []).map((d) => d.artifact)) as
-    MarketingArtifactId[];
+  const todo = (screens["strategy"]?.documents ?? []).map((d) => d.artifact)
+    .concat(MARKETING_SHOWN) as MarketingArtifactId[];
   const seen = new Set<MarketingArtifactId>();
   // With no plan, work starts from the client's request.
   const held = [...f.conditions, "work-from-request"];

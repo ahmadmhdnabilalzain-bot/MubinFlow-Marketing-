@@ -4,6 +4,8 @@
 // sent comes back); everything else is real: the file door, the plans
 // and prices through media-gen, the refusals, the seam's routing and
 // the record. Prints one JSON line.
+import { standInBriefSeats }
+  from './social-video-brief-standin.mjs';
 import { SEAT_YES } from './seat-yes.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import os from 'node:os';
@@ -97,7 +99,8 @@ const reel = (film) => ({ kind: 'reel', platform: 'instagram',
   day: '2026-12-28', picture: 'Dates on a tray', hashtags: ['#dates'],
   caption: { en: 'Fresh dates.', ar: 'تمر طازج.' }, film });
 let repaired = 0;
-const agents = { write: async (_b, _d, _p, cat) => { told.push(cat);
+const agents = { ...standInBriefSeats,
+  write: async (_b, _d, _p, cat) => { told.push(cat);
   return [reel(ask({ from: 'ghost' }))]; },
 repair: async (_b, w, why, cat) => { repaired++; told.push(why[0]);
   return { ...w, film: ask() }; },

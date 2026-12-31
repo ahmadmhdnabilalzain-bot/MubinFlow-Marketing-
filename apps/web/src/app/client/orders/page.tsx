@@ -45,7 +45,6 @@ export default async function Orders() {
   const t = await getTranslations("me.orders");
   const a = await getTranslations("app.orders");
   const s = await getTranslations("me.plan.orderState");
-  const n = await getTranslations("me.tier.name");
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const listed = await readApi<ApiOrders>(ordersRoute, seat);
@@ -64,7 +63,6 @@ export default async function Orders() {
   });
   const truth = await truthOf(seat, seat.client, orders);
   const lang = locale === "ar" ? "ar" : "en";
-  const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   const titles = new Map(await Promise.all(orders.map(async (o) =>
     [o.id, await orderServices(seat.client, o.id)] as const)));
   // files that cannot be read offer no button; the orders still show
@@ -98,7 +96,7 @@ export default async function Orders() {
             <div className="min-w-0">
               <h3 className="app-t-h3">{titles.get(o.id)?.length
                 ? <ServiceNames of={titles.get(o.id)!} lang={lang} />
-                : name(o.tier)}</h3>
+                : t("orders")}</h3>
               {o.state === "paid" ? <p className="app-t-small mt-0.5">
                 <span className="sr-only">{a("period")}: </span>
                 <bdi dir="ltr">
@@ -121,7 +119,8 @@ export default async function Orders() {
             <summary className={"app-focus flex min-h-11 cursor-pointer "
               + "items-center app-t-label"}>{t("open")}</summary>
             <PricedLines s={o} /></details> : null}
-          {k?.held ? <Received why={k.held} /> : null}
+          {k?.held ? <Received why={k.held} href={k.heldHref} />
+            : null}
           {now.code === "answers-due" && k?.answers ? <>
             <p className="app-t-small m-0"><AppHome id="answers-lead"
               lang={lang} vars={{ n: k.answers.count }} /></p>

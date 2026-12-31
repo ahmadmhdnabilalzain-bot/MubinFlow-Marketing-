@@ -35,7 +35,7 @@ export function createIntakeReader(o: ReaderOptions = {}) {
     const rec = blank(i, kindOf(i.extension.toLowerCase()));
     let reply: Reply = { ok: false, reason: "unreadable" };
     let fault: unknown;
-    try { reply = await run(i, rec, o.see, lim, now); }
+    try { reply = await run(i, rec, o.see, lim); }
     catch (e) {
       rec.outcome = "unreadable";
       if (chatNoTry(e)) fault = e;
@@ -58,7 +58,6 @@ function blank(i: In, kind: FileKind): FileRecord {
 
 async function run(
   i: In, rec: FileRecord, see: See | undefined, lim: ReaderLimits,
-  now: () => number,
 ): Promise<Reply> {
   if (rec.kind === "unknown") {
     rec.outcome = "unsupported";
@@ -76,8 +75,7 @@ async function run(
   const kept = await planOf(i.bytes, rec.extension);
   if (!kept) return { ok: false, reason: "unreadable" };
   rec.leftOut.push(...kept.leftOut);
-  const s = await seePages(see, kept.pages, i.purpose, i.client, lim,
-    now);
+  const s = await seePages(see, kept.pages, i.purpose, i.client, lim);
   rec.model = s.model; rec.costMicros = s.costMicros; rec.fields = s.fields;
   rec.leftOut.push(...s.notes);
   if (s.silent) throw s.silent;

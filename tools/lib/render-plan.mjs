@@ -4,7 +4,7 @@
 // render proves it by naming the call: `planId` is the plan call's id in
 // the job's usage file, and the line it points to must have carried the
 // pool. A render with no plan id, or one that points to a call that did
-// not carry the pool, is refused before anything is sent.
+// not carry the rules, is refused before anything is sent.
 
 import { textSha } from './set-marks.mjs';
 
@@ -22,7 +22,7 @@ export function isRender(r) {
 }
 
 /** Why no reading in the job's lines clears this set prompt, or null:
- * one must have carried the pool's rules and passed these very words. */
+ * one must have carried the owner's rules and passed these very words. */
 function pairProblem(prompt, lines) {
   if (typeof prompt !== 'string') return 'a set prompt is paid for with '
     + 'the words it was read with; none were given';
@@ -36,12 +36,12 @@ function pairProblem(prompt, lines) {
     + 'read, or was changed after the reading';
   const pooled = mine.filter((l) => l.rules.length);
   if (!pooled.length) return 'the rule reading of this prompt carried no '
-    + 'pool';
+    + 'rules';
   return pooled.some((l) => l.passed?.includes(mark)) ? null
     : 'the rule reading did not pass this prompt';
 }
 
-/** Why `planId` is not the id of a pool-carrying plan call among the
+/** Why `planId` is not the id of a rules-carrying plan call among the
  * job's usage `lines`, or null when it is. */
 export function planProblem(planId, lines, prompt) {
   if (typeof planId !== "string" || planId === "") return "a render "
@@ -51,10 +51,10 @@ export function planProblem(planId, lines, prompt) {
     && l.outcome === "ok");
   if (!hit) return `plan call ${planId} is not an answered call of this `
     + "job";
-  // a set writer's call carries its own guides: its reading holds the pool
+  // a set writer's call carries no rules: its reading holds them
   if (hit.kind === 'maker-write') return pairProblem(prompt, lines);
-  if (hit.delivered !== true || !hit.pool?.segments?.length) {
-    return `plan call ${planId} did not carry the pool`;
+  if (hit.delivered !== true || !hit.rules?.version) {
+    return `plan call ${planId} did not carry the rules`;
   }
   return null;
 }

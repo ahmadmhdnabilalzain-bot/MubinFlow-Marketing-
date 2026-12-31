@@ -1,7 +1,7 @@
 // The ads order form's record (CAM-03), kept in the host's database
 // area `ads-form`: one record for each order, whatever the number of
 // times the client saves the form before payment. The record holds the
-// client's own ad budget apart from our fee, and no price (4ro).
+// client's own ad budget, and no price of ours (4ro).
 import {
   clearMatter, fileMatter, type JobEnv,
 } from "@payroll/marketing-worker-service";
@@ -15,24 +15,9 @@ import { pgKeyValue, pgRecords } from "./kv";
 export type AdsFormSaved = { ok: true; record: AdsForm }
 | { ok: false; code: string; why: string };
 
-/** Asked before changed answers replace kept ones; a refusal keeps the
- * kept ones. */
-export type AdsBeforeChange = (was: AdsForm, now: AdsForm) =>
-  Promise<{ code: string; why: string } | undefined>;
-
-/** True where `now` lacks an answer that `was` had in hand. */
-export const adsAnswerLost = (was: AdsForm, now: AdsForm): boolean =>
-  (was.destination !== undefined && now.destination === undefined)
-  || Object.keys(was.accounts ?? {})
-    .some((k) => now.accounts?.[k] === undefined);
-
-const answers = (f: AdsForm) =>
-  JSON.stringify({ ...f, savedAt: "", toldArabicLawAt: "" });
-
 export type AdsFormStore = {
   /** Checks the fields and keeps them as the order's one record. */
-  save(client: string, order: string, fields: unknown,
-    beforeChange?: AdsBeforeChange): Promise<AdsFormSaved>;
+  save(client: string, order: string, fields: unknown): Promise<AdsFormSaved>;
   /** The order's record as kept, or `undefined`. */
   read(order: string): Promise<AdsForm | undefined>;
   /** The orders that have a record. */
@@ -45,8 +30,10 @@ AdsFormStore {
   const kv = pgKeyValue(db, "ads-form", now);
   const read = async (order: string) => {
     const v = await kv.get(order);
-    return v === undefined ? undefined
-      : MarketingAdsForm.parse(JSON.parse(v));
+    if (v === undefined) return undefined;
+    // paid ads had packages once (5di): a kept one is not read
+    const { package: _gone, ...kept } = JSON.parse(v);
+    return MarketingAdsForm.parse(kept);
   };
   const team = { records: pgRecords(db, now) } as never as JobEnv;
   /** A lower budget refused leaves the old one running: the team is told. */
@@ -64,7 +51,7 @@ AdsFormStore {
   return {
     read,
     orders: () => kv.keys(""),
-    save: async (client, order, fields, beforeChange) => {
+    save: async (client, order, fields) => {
       const p = parseMarketingAdsForm(fields);
       if (!p.ok) {
         await belowLeast(client, order, await read(order), fields, p.why);
@@ -83,15 +70,8 @@ AdsFormStore {
         goal: i.goal, emirates: i.emirates, languages: i.languages,
         adBudget: { monthlyAed: i.monthlyAdBudgetAed,
           paidTo: "platforms" },
-        package: { tier: i.tier, price: null },
         ...(i.destination ? { destination: i.destination } : {}),
         ...(i.accounts ? { accounts: i.accounts } : {}) });
-      const was = await read(order);
-      if (beforeChange && was?.client === client
-        && answers(was) !== answers(record)) {
-        const no = await beforeChange(was, record);
-        if (no) return { ok: false, ...no };
-      }
       const body = JSON.stringify(record);
       // an order belongs to the client that opened it: the first save
       // claims it in one insert, so two clients cannot both open it

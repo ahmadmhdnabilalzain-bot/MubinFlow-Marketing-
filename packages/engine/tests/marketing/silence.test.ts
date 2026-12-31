@@ -16,7 +16,7 @@ const base = (over: Partial<MarketingSilenceFacts> = {}):
   step: "client-approve", shownAt: at(0), now: at(30), regulated: false,
   ...over });
 const hours = fc.double({ min: 0, max: 2000, noNaN: true });
-const NOT_PIECES = ["agency-recommendation", "period-budget",
+const NOT_PIECES = ["period-budget",
   "budget-allocation", "marketing-strategy", "content-calendar"];
 
 describe("silence approves a piece", () => {
@@ -80,9 +80,12 @@ describe("silence approves a piece", () => {
     }));
   });
 
-  it("never on the plan's own screen", () => {
-    expect(marketingSilenceVerdict(base({ planScreen: true,
-      now: at(500) })).approved).toBe(false);
+  it("never for the documents a client only sees (5dw)", () => {
+    for (const artifact of ["budget-allocation", "creative-direction",
+      "content-calendar", "community-rules", "paid-media-plan"] as const) {
+      expect(marketingSilenceVerdict(base({ artifact, now: at(500) }))
+        .approved, artifact).toBe(false);
+    }
   });
 
   it("is monotone: once approved, a later time approves too", () => {

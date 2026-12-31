@@ -18,6 +18,7 @@ import {
 import { marketingEditorSchema } from "../../../site-editor/src/schema";
 import { MARKETING_ROUNDS_TEXT } from "@payroll/contract";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
+import { createCited } from "./services/inputs-kit";
 
 const OP = "operator-own", C = "rimal-cafe";
 const op = { kind: "agent", id: "operations-manager" } as const;
@@ -40,7 +41,7 @@ async function world() {
   const job = j.ok ? j.job.number : "";
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  await store.create(C, "document", { client: C, jobNumber: job,
+  await createCited(store, C, { client: C, jobNumber: job,
     envelope: { ...base, client: C, version: 40, status: "signed-off",
       signOff: { by: "operations-manager", date: "2027-07-01" } },
     body: f["body"] } as never);
@@ -271,5 +272,21 @@ describe("the chat's state is kept in the job's store (host route)", () => {
     const done = await w.store.get(C, "scene-chat", w.job);
     expect(done.ok && done.record.pending).toBeUndefined();
     expect(done.ok && done.record.turns).toHaveLength(4);
+  });
+
+  // LEDGER 5dp: a chat takes words of any length; the box holds none back
+  it("keeps words past the old 100,000 guard whole, in parts", async () => {
+    const w = await world();
+    const words = `${"word ".repeat(30_000)}END`;
+    const r = await marketingSceneChat({
+      ports: { store: w.store, clock: w.clock }, agent: scripted([ASK]),
+      schema: marketingEditorSchema("beams" as never),
+      state: marketingSceneStateStore(w.store) }).reply(C, w.job, words, me);
+    expect(r.ok).toBe(true);
+    const kept = await w.store.get(C, "scene-chat", w.job);
+    const mine = !kept.ok ? "" : kept.record.turns
+      .filter((t) => t.from === "client")
+      .map((t) => t.text.replace(/^\[[^\]]*\] /, "")).join(" ");
+    expect(mine.replace(/\s+/g, "")).toBe(words.replace(/\s+/g, ""));
   });
 });

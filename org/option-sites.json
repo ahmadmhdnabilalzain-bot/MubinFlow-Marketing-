@@ -57,15 +57,8 @@
    "shows": [
     "every document that shows options: the owner's concepts,",
     "the client's pictures with the pick, the logo routes,",
-    "the motion choice, the recommendation's tiers"
+    "the motion choice"
    ]
-  },
-  {
-   "dir": "packages/marketing/src/marketing/services",
-   "file": "queue-document.ts",
-   "export": "marketingChooseDocument",
-   "keeps": "marketingKeepShownOptions",
-   "shows": "the recommendation's tiers and none; the client's pick"
   },
   {
    "dir": "packages/marketing/src/marketing/services",
@@ -107,6 +100,12 @@
   }
  ],
  "exempt": [
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "toolhost-shown.ts",
+   "export": "marketingShownCheck",
+   "why": "refuses a document that shows what it may not; no option"
+  },
   {
    "dir": "tools/lib",
    "file": "change-answer.mjs",
@@ -183,16 +182,6 @@
     "export": "screenChoiceCommand",
     "why": ["runs the agents' own screen choice and files it; no client ",
      "sees options"]},
-    {
-      "dir": "tools/lib", "file": "meaning-pick.mjs",
-      "export": "pick",
-      "why": "the reader orders an agent's passages; no set is shown to anyone"
-    },
-    {
-      "dir": "tools/lib", "file": "picked-pages.mjs",
-      "export": "pickedPages",
-      "why": "passages chosen for an agent's task; no set is shown to anyone"
-    },
     {
       "dir": "tools/lib", "file": "reader-prompts.mjs",
       "export": "pickSystem",
@@ -411,18 +400,15 @@
   },
   {
    "dir": "packages/marketing/src/marketing/services",
-   "file": "orchestrator-order.ts",
-   "export": "marketingDropUnsoldSteps",
-   "why": "steps the order does not include; not options shown"
+   "file": "intake-chat-brief.ts",
+   "export": "marketingBriefShown",
+   "why": "every answer and the draft as shown back; no set to pick from"
   },
   {
    "dir": "packages/marketing/src/marketing/services",
-   "file": "plan-shown.ts",
-   "export": "MarketingPlanShown",
-   "why": [
-    "the hash of each document the plan screen showed; no set",
-    "to pick from"
-   ]
+   "file": "orchestrator-order.ts",
+   "export": "marketingDropUnsoldSteps",
+   "why": "steps the order does not include; not options shown"
   },
   {
    "dir": "packages/marketing/src/marketing/services",
@@ -495,12 +481,6 @@
    "file": "shown-options.ts",
    "export": "marketingShownByDocument",
    "why": "reads what a document shows"
-  },
-  {
-   "dir": "packages/marketing/src/marketing/services",
-   "file": "shown-options.ts",
-   "export": "marketingTierChoice",
-   "why": "builds the tier showing"
   },
   {
    "dir": "packages/marketing/src/marketing/services",
@@ -702,12 +682,6 @@
    "file": "ads-figures-node.ts",
    "export": "adsShownOf",
    "why": "a yes or no: whether the ads service shows; offers no choice"
-  },
-  {
-   "dir": "tools/lib",
-   "file": "recipe-check.mjs",
-   "export": "optionsOf",
-   "why": "reads option names from a recipe call; no client choice"
   },
   {
    "dir": "tools/lib",

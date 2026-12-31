@@ -19,7 +19,7 @@ const at = { work: {}, client: CLIENT, order: "ord-1", at: AT };
 async function refused() {
   const r = await m2aRig();
   const s = r.ports.store;
-  await marketingIntakeJudged(s, { ...at, enough: false,
+  await marketingIntakeJudged(s, { draft: "{}", ...at, enough: false,
     gaps: ["no audience"] });
   const talk = async () => {
     const all = await s.list(CLIENT, "consult");
@@ -36,7 +36,7 @@ describe("intake-review talk words", () => {
     expect(await marketingIntakeAsked(s, { ...at,
       words: "I added who it is for." })).toEqual(
       { open: ["no audience"], silent: false });
-    const j = await marketingIntakeJudged(s, { ...at, enough: true,
+    const j = await marketingIntakeJudged(s, { draft: "{}", ...at, enough: true,
       gaps: [], words: "The audience is clear now." });
     expect(j.enough).toBe(true);
     expect((await talk()).state).toBe("confirmed");
@@ -51,7 +51,7 @@ describe("intake-review talk words", () => {
   it("holds a pass the reviewer put no words to", async () => {
     const { s, talk } = await refused();
     await marketingIntakeAsked(s, { ...at, words: "I added it." });
-    const j = await marketingIntakeJudged(s, { ...at, enough: true,
+    const j = await marketingIntakeJudged(s, { draft: "{}", ...at, enough: true,
       gaps: [] });
     expect(j.enough).toBe(false);
     expect((await talk()).state).toBe("answered");

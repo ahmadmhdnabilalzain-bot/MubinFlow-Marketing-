@@ -29,13 +29,10 @@ export const MEDIA_LIMITS: Readonly<Record<string, Limit>> = {
     video: VID("mp4", "quicktime", "x-msvideo"), videoMb: 5120 },
   youtube: { image: [], imageMb: 0, video: VID("mp4", "quicktime", "webm",
     "x-msvideo"), videoMb: 5120 },
-  pinterest: { image: IMG("jpeg", "png", "webp", "gif"), imageMb: 32,
-    video: VID("mp4", "quicktime"), videoMb: 2048 },
 };
 /** What a post to a platform must carry (the platform's own rule). */
 export const NEEDS_MEDIA: Readonly<Record<string, "image" | "video"
-  | "any">> = { instagram: "any", tiktok: "any", youtube: "video",
-  pinterest: "any" };
+  | "any">> = { instagram: "any", tiktok: "any", youtube: "video" };
 
 /** A file held in memory (a picture, a small film). */
 export type ByteFile = { name: string; contentType: string;

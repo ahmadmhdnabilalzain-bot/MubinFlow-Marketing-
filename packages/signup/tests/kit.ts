@@ -1,16 +1,14 @@
-import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  marketingFixture, marketingMemoryHost,
+  marketingMemoryHost,
 } from "@payroll/marketing/marketing";
 import {
   marketingPeriodKey, type MarketingPlanPeriod,
 } from "@payroll/contract";
 import {
   createFlow, handleCallback, loadTexts, scriptedPay,
-  scriptedProof, storeBook, storeStudyFee, storeTiers, tierLinesFrom,
-  type PriceTable, type Supplier,
+  scriptedProof, storeBook, type PriceTable, type Supplier,
 } from "../src";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -18,16 +16,6 @@ export const supplier: Supplier = { issuer: "operator-own",
   tradeName: "Example Agency LLC", address: "Dubai, United Arab Emirates",
   contact: "billing@example.test", placeholder: true };
 
-export const standard = tierLinesFrom({
-  tier: "standard", boostingForPeriod: "400.00",
-  plan: [
-    { platform: "instagram", kind: "image", presents: "picture-post",
-      perWeek: 3, priceEach: "8.03" },
-    { platform: "instagram", kind: "short-video", presents: "reel",
-      lengthSeconds: 15, perWeek: 2, priceEach: "75.47" }],
-  services: [{ service: "search", workId: "search-month",
-    name: "SEO, GEO, AEO, AIO and SXO", priceForPeriod: "1500.00" }] })!;
-export const BOOSTING_FILS = 40_000;
 /** The period a client chooses: 45 days from a day it picked. */
 export const PERIOD = { start: "2026-12-20", days: 45 };
 export const PERIOD_KEY = "2026-12-20-45d";
@@ -35,12 +23,19 @@ export const PERIOD_KEY = "2026-12-20-45d";
 export const keyOf = (o: { period: MarketingPlanPeriod }) =>
   marketingPeriodKey(o.period);
 
-export function world(opts: { fee?: string; strict?: boolean;
+/** What the agency sells in these tests, each at its full price. */
+export const SERVICE = "website";
+export const PRICES: PriceTable = { "organic-social-1": 500_000,
+  "organic-social-2": 800_000, website: 400_000,
+  "paid-social": 300_000, "logo-identity": 200_000 };
+export function world(opts: { strict?: boolean;
   /** LEDGER 4re: what a job order's payment waits on. */
   brief?: { confirmed: boolean }; prices?: PriceTable;
   paymentsOn?: boolean;
   /** LEDGER 5ca: a practice client, and who hears of an unset price. */
-  practice?: boolean; unpriced?: (client: string) => void } = {}) {
+  practice?: boolean; unpriced?: (client: string) => void;
+  /** The key of the period the client entered at set-up. */
+  planned?: string } = {}) {
   const host = marketingMemoryHost({ start: "2026-12-07T09:00:00.000Z" });
   const t = Date.parse("2026-12-07T09:00:00Z");
   const now = () => new Date(t);
@@ -49,34 +44,26 @@ export function world(opts: { fee?: string; strict?: boolean;
   const brief = { confirmed: opts.brief?.confirmed ?? true };
   const book = storeBook(host.ports.store, host.capabilities.billing);
   const texts = loadTexts(path.join(here, "..", "texts"));
+  // the owner's table of this world: a test may change a price
+  const prices = (opts.prices ?? { ...PRICES }) as Record<string, number>;
   const flow = createFlow({ book, proof: proof.port, pay: pay.port,
     supplier, texts, now,
-    tiers: storeTiers(host.ports.store, now),
-    studyFee: storeStudyFee(host.ports.store, supplier.issuer),
     ...(opts.strict ? { strictJobs: true } : {}),
+    ...(opts.planned ? { planned: async () => opts.planned } : {}),
     // every order is paid for only on a full intake list and a price
     listMissing: async () => brief.confirmed ? [] : ["your brief"],
-    ...(opts.prices ? { prices: opts.prices } : {}),
+    prices,
     ...(opts.practice ? { practice: async () => true } : {}),
     ...(opts.unpriced
       ? { unpriced: async (c: string) => opts.unpriced!(c) } : {}),
     ...(opts.paymentsOn === undefined ? {}
       : { paymentsOn: () => opts.paymentsOn! }) });
-  /** Sets the study fee the operator's record holds (none: unset). */
-  const setFee = async (fee: string) => {
-    const rec = marketingFixture("operator-settings-record");
-    const r = await host.ports.store.create(supplier.issuer,
-      "operator-settings", { ...rec, settings: {
-        ...(rec.settings as object), studyFee: fee } });
-    if (!r.ok) throw new Error(r.message);
-  };
-  return { flow, book, proof, pay, texts, supplier, now, host, setFee, brief,
-    ready: opts.fee ? setFee(opts.fee) : Promise.resolve() };
+  return { flow, book, proof, pay, texts, supplier, now, host, brief,
+    prices };
 }
 
-/** A new client signed up and holding an order for its period. */
-export async function signedUp(w: ReturnType<typeof world>,
-  service?: string) {
+/** A new client signed up, with nothing else on file. */
+export async function newClient(w: ReturnType<typeof world>) {
   const s = await w.flow.start("Owner@Example.test");
   if (!s.ok) throw new Error(s.message);
   await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
@@ -86,31 +73,17 @@ export async function signedUp(w: ReturnType<typeof world>,
     business: "Rimal Cafe", terms: w.texts.terms.version,
     privacy: w.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
-  await giveRecommendation(w, c.client);
-  const o = await w.flow.choose(c.client, "standard", PERIOD, service);
-  if (!o.ok) throw new Error(o.message);
-  return { client: c.client, order: o.order };
+  return c.client;
 }
 
-const expand = (v: unknown): unknown => Array.isArray(v) ? v.map(expand)
-  : v && typeof v === "object"
-    ? ("$lines" in v ? (v as { $lines: string[] }).$lines.join(" ")
-      : Object.fromEntries(Object.entries(v).map(([k, x]) =>
-        [k, expand(x)])))
-    : v;
-
-/** Stores the contract's agency recommendation for a client, as its
- * own: the tier rows an order is made from. */
-export async function giveRecommendation(w: ReturnType<typeof world>,
-  client: string, edit?: (body: any) => void) {
-  const f = expand(JSON.parse(readFileSync(path.join(here, "..", "..",
-    "contract", "tests", "fixtures", "marketing",
-    "agency-recommendation.json"), "utf8"))) as
-    { envelope: object; body: object };
-  edit?.(f.body);
-  const r = await w.host.ports.store.create(client, "document", { client,
-    envelope: { ...f.envelope, client }, body: f.body });
-  if (!r.ok) throw new Error(r.message);
+/** A new client signed up and holding an order for its period. */
+export async function signedUp(w: ReturnType<typeof world>,
+  service?: string) {
+  const c = { client: await newClient(w) };
+  const o = await w.flow.choose(c.client, PERIOD,
+    service ?? SERVICE);
+  if (!o.ok) throw new Error(o.message);
+  return { client: c.client, order: o.order };
 }
 
 /** Pays an order the way the product does (LEDGER 4qx): a session
@@ -122,17 +95,8 @@ export async function payByEvent(w: ReturnType<typeof world>,
   const p = (await w.book.order(client, id))!;
   const c = w.pay.call({ id: `evt-${id}`, kind: "paid",
     session: p.session!, client, period: p.id,
-    amount: p.grossFils - p.creditFils, currency: "AED" });
+    amount: p.grossFils, currency: "AED" });
   const done = await handleCallback({ book: w.book, pay: w.pay.port,
     supplier: w.supplier, now: w.now }, c.body, c.signature);
   if (!done.ok) throw new Error(done.code);
 }
-
-/** Review helper: every price of the standard tier set to nothing. */
-export const zeroPriced = (body: any) => {
-  for (const t of body.tiers) {
-    t.boostingForPeriod = "0.00";
-    for (const p of t.plan ?? []) p.priceEach = "0.00";
-    for (const s of t.services ?? []) s.priceForPeriod = "0.00";
-  }
-};

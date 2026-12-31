@@ -25,8 +25,7 @@ test('each missing input is named, and settings never by value', () => {
     concept: null, origin: null, env: {}, order: {} });
   const said = found.holds.join('\n');
   for (const part of ['website-design', 'no spend rule', 'review is held',
-    'not approved website-brief', 'not approved website-copy',
-    'not approved arabic-brand-sheet',
+    'the client has not approved website-copy',
     'concept', 'SITE_APP_URL', 'SITE_FORM_INBOX']) {
     assert.ok(said.includes(part), part);
   }

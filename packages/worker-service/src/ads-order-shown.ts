@@ -2,6 +2,7 @@
 // changed ad shown again.
 import { requiredScriptReasons } from "@payroll/engine/marketing";
 import { changedReady } from "./ads-changed";
+import * as say from "./ads-order-texts";
 import { queueClientMessage } from "./client-messages";
 import type { AdsRun, CreativeState } from "./ads-core";
 
@@ -27,7 +28,10 @@ export async function made(r: AdsRun) {
 export async function sayChanged(r: AdsRun, c: CreativeState,
   hours: number | null): Promise<string> {
   const key = `preview/${Date.parse(c.shownAt)}`;
-  const words = changedReady(r.cfg.regulated ? null : hours);
+  const said = r.cfg.regulated ? null : hours;
+  // an ad that waited was never shown: it has not "changed"
+  const words = c.late && c.rounds === 0
+    ? say.lateReady(c.creative.platform, said) : changedReady(said);
   await queueClientMessage(r.e, { client: r.client, kind: "stage",
     key: `ads/${r.order}/${key}`, at: r.at, ...words, link: r.s.link! });
   return `ads/${r.order}/${key}`;

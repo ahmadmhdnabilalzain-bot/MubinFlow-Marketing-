@@ -7,6 +7,7 @@ import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { openAdsOrder } from "@payroll/marketing-worker-service";
 import { adsDoorsOf, runnerSteps, runnerTick, wiringOf } from "../src";
 import { adsFormStore } from "../src/ads-form";
+import { agreedYes } from "./ads-agreed";
 import { pgRecords } from "../src/kv";
 import { CLIENT, freshDb, hand, host } from "./kit";
 
@@ -14,7 +15,7 @@ const ORDER = "o1";
 type Fail = "make" | "link" | "plan";
 const FIELDS = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 3000, tier: null,
+  monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
@@ -44,6 +45,8 @@ async function world(fails: Fail) {
       "youtube-site": "https://bakery.example/", "youtube-film":
         "https://youtu.be/abcdefghijk" } } : FIELDS))
     .toMatchObject({ ok: true });
+  // the budget is the figure the client said yes to
+  await agreedYes(h, ORDER, 3000);
   await openAdsOrder(ads.env(), { client: CLIENT, order: ORDER,
     at: h.time.iso(), event: { id: "evt-1", amountFils: 1 } }, false);
   const w = await wiringOf(h, {});

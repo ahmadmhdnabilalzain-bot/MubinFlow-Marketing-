@@ -9,8 +9,6 @@ import website from "../../../org/intake/website.json";
 import organicSocial from "../../../org/intake/organic-social.json";
 import paid from "../../../org/intake/paid.json";
 import paidSocial from "../../../org/intake/paid-social.json";
-import paidSearch from "../../../org/intake/paid-search.json";
-import searchKeywords from "../../../org/intake/search-keywords.json";
 import searchOptimisation
   from "../../../org/intake/search-optimisation.json";
 import logoIdentity from "../../../org/intake/logo-identity.json";
@@ -20,13 +18,12 @@ export type MarketingIntakeRawQuestion = Record<string, unknown>
 export type MarketingIntakeRawStage = { id: string;
   questions: MarketingIntakeRawQuestion[] } & Record<string, unknown>;
 export type MarketingIntakeFile = { stages: MarketingIntakeRawStage[];
-  with?: string[] } & Record<string, unknown>;
+  with?: string[]; without?: string[] } & Record<string, unknown>;
 
 const FILES: Record<string, unknown> = {
   "every-company": company, "every-order": order, "website": website,
   "organic-social": organicSocial, "paid": paid,
-  "paid-social": paidSocial, "paid-search": paidSearch,
-  "search-keywords": searchKeywords,
+  "paid-social": paidSocial,
   "search-optimisation": searchOptimisation,
   "logo-identity": logoIdentity,
 };
@@ -53,6 +50,7 @@ export function marketingIntakeComposed(service: string,
   for (const f of files) {
     for (const st of f.stages) {
       for (const q of st.questions) {
+        if (own.without?.includes(q.id)) continue;
         if (!home.has(q.id)) home.set(q.id, st.id);
         by.set(q.id, { ...by.get(q.id), ...q });
       }
@@ -65,6 +63,6 @@ export function marketingIntakeComposed(service: string,
   const stages = top.stages.map((st) => ({ ...st, questions:
     [...by.values()].filter((q) => home.get(q.id) === st.id)
       .sort((x, y) => at(x) - at(y)) }));
-  const { with: _with, ...rest } = top;
+  const { with: _with, without: _without, ...rest } = top;
   return { ...rest, stages };
 }

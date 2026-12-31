@@ -28,8 +28,7 @@ ModelSession {
 const cfg = (session: ModelSession) =>
   ({ root: ROOT, limits: LIMITS, session });
 const ASKED = { service: "organic-social" as const, sector: "auto",
-  sectorWords: "car workshop", answers: { offer: "car repair" },
-  siteFacts: [] };
+  sectorWords: "car workshop", answers: { offer: "car repair" } };
 
 describe("the positioning research", () => {
   it("keeps only findings whose page the run saw, dated today",
@@ -74,7 +73,7 @@ describe("the chat agent", () => {
     const state = { service: "organic-social", turns: [], floor: {},
       brief: {}, uploads: [], scenario: null, benchmarks: [] } as never;
     const turn = await agent({ state, floorMissing: [], prefilled: [],
-      open: [], sectors: [], siteFacts: [], turnFiles: [],
+      open: [], sectors: [], turnFiles: [],
       research: [{ kind: "today", say: "Asks friends",
         source: `${SEEN} (read 2026-12-22)` }] });
     expect(turn.positioning).toEqual({ x: 1 });

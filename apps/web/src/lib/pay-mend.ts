@@ -16,3 +16,12 @@ export function payMend(code: string, service: string,
   return form ? `${form}?order=${encodeURIComponent(order)}`
     : chatRouteOf(service) ?? "/client/chat";
 }
+
+/** Under the sentence of held money: the chat that takes what the
+ * client can still bring; none where only our team can move it. */
+export function heldMend(o: { id: string; service?: string | undefined;
+  held?: { missing?: boolean | undefined } | undefined }): string | null {
+  if (!o.held?.missing) return null;
+  return payMend("list-not-complete",
+    o.service ?? "", o.id);
+}

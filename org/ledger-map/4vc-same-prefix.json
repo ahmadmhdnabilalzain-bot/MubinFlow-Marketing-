@@ -4,9 +4,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/judging-service.test.mjs",
-   "tools/pool-exam.test.mjs",
-   "tools/retrieval.test.mjs"
+   "tools/judging-service.test.mjs"
   ],
   "fix": "Reviewer and judge carry the maker same pool prefix hash"
  }

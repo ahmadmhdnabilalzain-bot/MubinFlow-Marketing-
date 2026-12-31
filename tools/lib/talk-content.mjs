@@ -4,7 +4,7 @@
 // imported, not read: the web app bundles this file
 import { aloneOf } from './strict-answer.mjs';
 import DATA from '../../org/talk-content.json' with { type: 'json' };
-import { ASKINGS } from './talk-ruling.mjs';
+import { ASKINGS, hollow } from './talk-hollow.mjs';
 
 export const CONTENT = DATA;
 
@@ -67,17 +67,9 @@ function wrongRoad(kind, { from, to, ruled } = {}) {
     : [`Sent back. A ${from} does not send ${kindOf(kind).is} to a ${to}.`];
 }
 
-const bare = (v) => v.trim().toLowerCase().replace(/[.!]+$/, '');
-const said = (v) => typeof v === 'string'
-  && !CONTENT.empty.words.includes(bare(v));
 const refusal = (kind, p) => CONTENT.refusal
   .replace('{kind}', kindOf(kind).is.replace(/^./, (c) => c.toUpperCase()))
   .replace('{holds}', p.holds);
-
-const WISHES = new Set(CONTENT.wishes.words);
-/** True where a value says nothing to act on: empty, or a wish alone. */
-const hollow = (v) => !said(v)
-  || (bare(v).match(/[\p{L}\p{N}]+/gu) ?? []).every((w) => WISHES.has(w));
 
 /** Every point a message of `kind` may label, its entries' among them. */
 const labels = (kind) => [...pointsOf(kind),
@@ -145,7 +137,7 @@ const parsed = (reply) => {
 function entryHoles(kind, v, none) {
   if (!Array.isArray(v) || !v.length) return [refusal(kind, none)];
   return v.flatMap((entry, i) => entryPoints(kind)
-    .filter((p) => !said(entry?.[p.id]))
+    .filter((p) => hollow(entry?.[p.id] ?? ''))
     .map((p) => `${refusal(kind, p)} (entry ${i + 1})`));
 }
 
@@ -161,7 +153,7 @@ export function holes(kind, message, opts = {}) {
     if (p.as) {
       return noneBecause(m[p.id]) ? [] : entryHoles(p.as, m[p.id], p);
     }
-    return said(m[p.id]) ? [] : [refusal(kind, p)];
+    return hollow(m[p.id] ?? '') ? [refusal(kind, p)] : [];
   });
   if (!each) return own;
   const listed = entryHoles(kind, m[each.field],

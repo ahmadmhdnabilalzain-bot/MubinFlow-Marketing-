@@ -157,17 +157,17 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
       expect(goog.seen[0]!.headers["x-goog-api-key"]).toBe(t.GOOGLE);
     });
 
-  it("targets_project gives two tiers, from the host's own inputs",
+  it("targets_project rows come from the host's own inputs",
     async () => {
       const lead = await toolsFor(state.pilot!.ports, "performance-lead");
-      const plan = (perWeek: number, aed: number, tier: string) => ({
-        client: CLIENT, platform: "instagram", tier, boostingAed: aed,
+      const plan = (perWeek: number, aed: number) => ({
+        client: CLIENT, platform: "instagram", boostingAed: aed,
         postsPerWeek: [{ kind: "reel", perWeek },
           { kind: "image", perWeek: 1 }] });
       const lean = ask(await lead.call("targets_project",
-        plan(2, 500, "lean")));
+        plan(2, 500)));
       const big = ask(await lead.call("targets_project",
-        plan(3, 1500, "standard")));
+        plan(3, 1500)));
       expect(lean.ok, lean.message).toBe(true);
       const row = (a: typeof lean, m: string) => a.output.rows.find(
         (r: any) => r.measure === m);
@@ -182,12 +182,12 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
       expect(lean.output.workings.length).toBeGreaterThan(0);
       const rec: any = await state.pilot!.ports.store.get(CLIENT,
         "targets", "2026-12-01-31d");
-      expect(rec.record.tiers.map((t: any) => t.tier).sort())
-        .toEqual(["lean", "standard"]);
+      // the later plan's rows replace the earlier's for the platform
+      expect(rec.record.rows).toEqual(big.output.rows);
     });
 
   it("the analyst may; no other role may", async () => {
-    const q = { client: CLIENT, platform: "instagram", tier: "lean",
+    const q = { client: CLIENT, platform: "instagram",
       boostingAed: 0, postsPerWeek: [{ kind: "reel", perWeek: 1 }] };
     const analyst = await toolsFor(state.pilot!.ports, "marketing-analyst");
     expect(ask(await analyst.call("targets_project", q)).ok).toBe(true);
@@ -201,7 +201,7 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
     + "marked as theirs", async () => {
     const lead = await toolsFor(state.pilot!.ports, "performance-lead");
     const a = ask(await lead.call("targets_project", { client: CLIENT,
-      platform: "tiktok", tier: "lean", boostingAed: 0,
+      platform: "tiktok", boostingAed: 0,
       postsPerWeek: [{ kind: "video", perWeek: 2 }],
       leaders: LEADERS.map((l) => l.handle) }));
     expect(a.ok, a.message).toBe(true);
@@ -220,7 +220,7 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
           readOn: "2026-01-01", validDays: 30 })) }, g.version);
       const lead = await toolsFor(state.pilot!.ports, "performance-lead");
       const a = ask(await lead.call("targets_project", { client: CLIENT,
-        platform: "instagram", tier: "ambitious", boostingAed: 800,
+        platform: "instagram", boostingAed: 800,
         postsPerWeek: [{ kind: "reel", perWeek: 2 }] }));
       expect(a.ok, a.message).toBe(true);
       const names = (l: any[]) => l.map((x) => x.measure);
@@ -267,7 +267,7 @@ describe("every refusal route, once", () => {
     });
   it("another platform is not offered", async () => {
     const r = await call(await open({ ...keys, provider: { env: "K" } }),
-      read("pinterest"));
+      read("whatsapp-channel"));
     expect(r.ok).toBe(false);
     expect(r.message).toMatch(/not-offered|no source serves/);
   });

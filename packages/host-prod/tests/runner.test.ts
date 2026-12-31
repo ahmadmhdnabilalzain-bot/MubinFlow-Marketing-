@@ -36,9 +36,9 @@ async function world() {
     business: "Demo Bakery", email: OWNER, createdAt: at });
   await s.create(CLIENT, "signup-order", { id: "o1", client: CLIENT,
     period: { start: "2026-12-07", end: "2027-01-05", days: 30 },
-    tier: "website", lines: [{ kind: "service", description: "Site",
+    lines: [{ kind: "service", description: "Site",
       quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
-    grossFils: 100, creditFils: 0,
+    grossFils: 100, 
     state: "awaiting-payment", notices: [], createdAt: at });
   const port = doublePort();
   const sub: WebSub = { id: subId(CLIENT, "https://p.test/1"),

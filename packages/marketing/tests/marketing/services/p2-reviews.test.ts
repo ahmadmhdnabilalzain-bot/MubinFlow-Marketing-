@@ -1,9 +1,10 @@
 // Phase 2 proof: reviews that converge, scripted. The department heads
-// of a paper with several reviewers (the win-plan: the recommendation
-// has the strategist alone) review one document; points are data; a
+// of a paper with several reviewers (the business kit) review one
+// document; points are data; a
 // reviewer answers for its own earlier points; the maker answers every
 // point and note; the signer decides after three returns; reviewers who
 // agreed and whose part is untouched are not asked again.
+import { change, changed } from "../change-parts";
 import { describe, expect, it } from "vitest";
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
 import { marketingReadView } from "../../../src/marketing";
@@ -16,20 +17,22 @@ import {
 import { moveOf } from "./talk-kit";
 import { talks } from "./talk-share-b-kit";
 
-const ART = "win-plan";
+const ART = "business-kit";
 const WHO: string[] = [...MARKETING_ARTIFACTS.find((a) => a.id === ART)!
   .reviewers];
-const OF = ["strengths", "better", "noneDo", "strengths"];
-const SUM = "strengths";
+const OF = ["idea", "items", "proofs", "idea"];
+const SUM = "idea";
 const MAKER = MARKETING_ARTIFACTS.find((a) => a.id === ART)!.producer;
 const ASK = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
 type Rig = Awaited<ReturnType<typeof m2aRig>>;
+const SIGNER = MARKETING_ARTIFACTS.find((a) => a.id === ART)!
+  .signOff!;
 const ref = (v: number) => ({ artifact: ART, version: v });
 
 const point = (id: string, kind: "blocking" | "note", section: string,
   ground?: string) => ({ id, kind, section,
-  text: `${id}: what the reviewer found`, rule: "its checklist line",
+  ...change(`${id}: what the reviewer found`), rule: "its checklist line",
   ...(ground === undefined ? {} : { ground }) });
 
 async function review(r: Rig, agent: string, v: number, input: object) {
@@ -39,15 +42,16 @@ async function review(r: Rig, agent: string, v: number, input: object) {
 }
 async function decide(r: Rig, v: number, decision: string,
   openItems: unknown[] = [], settled: string[] = []) {
-  const x = await runFor(r, "managing-director", "sign-off", ART, v);
+  const x = await runFor(r, SIGNER, "sign-off", ART, v);
   return ASK(await x.host.call("signoff_decide", { client: CLIENT,
-    ref: ref(v), kind: "sign-off", decision, openItems,
+    ref: ref(v), kind: "sign-off", decision, openItems: decision === "return"
+      ? changed(openItems as { item: string }[]) : openItems,
     ...(settled.length === 0 ? {} : { closes: settled.map((point) =>
       ({ point, how: "fixed", words: "Seen in this version." })) }) }));
 }
 /** Rewords the first text of a row, so the section reads as changed. */
 function retext(row: Record<string, unknown>, v: number) {
-  const k = ["what", "leader", "reading"].find(
+  const k = ["what", "leader", "reading", "item"].find(
     (x) => typeof row[x] === "string")!;
   row[k] = `${row[k]} (revised ${v})`;
 }
@@ -62,6 +66,8 @@ async function revise(r: Rig, v: number, change: string[],
     if (typeof b[k] === "string") b[k] = `${b[k]} (revised ${v + 1})`;
     else retext(b[k][0], v + 1);
   }
+  // Arabic in it, so the Arabic editor is asked of this version too
+  b.idea = `${b.idea} دفتر`;
   const a = ASK(await x.host.call("artifact_submit", s));
   if (!a.ok) throw new Error(a.message);
 }
@@ -73,7 +79,9 @@ const env = async (r: Rig, v: number) => {
 async function stepsOf(r: Rig) {
   const v = await marketingReadView(r.ports, r.ports.store, CLIENT, PERIOD);
   if (!v.ok) throw new Error(v.message);
-  const s = marketingStepsOf(v.view, []);
+  // the kit is the logo service's, which the rig's client did not buy
+  const s = marketingStepsOf({ ...v.view,
+    scope: [...v.view.scope, "logo-identity"] }, []);
   if (!s.ok) throw new Error(s.message);
   return s.steps.filter((x) => x.artifact === ART)
     .map((x) => `${x.kind} ${x.by} v${x.version}`).sort();
@@ -83,6 +91,7 @@ const rig = async () => {
   const from = (submission(ART, 1, "draft").document.envelope as
     { builtFrom: { artifact: string }[] }).builtFrom;
   for (const b of from) {
+    if ((await getDoc(r, b.artifact, 1)).ok) continue;
     const by = MARKETING_ARTIFACTS.find((a) => a.id === b.artifact)
       ?.signOff;
     await storeDoc(r, b.artifact, 1, "signed-off",
@@ -100,7 +109,7 @@ describe("three reviewers, one blocking point and two notes each", () => {
         const a = await review(r, w, 1, { touches: [OF[i]],
           points: [point(`p${i}-b`, "blocking", OF[i]!, "fact"),
             point(`p${i}-n1`, "note", OF[i]!),
-            point(`p${i}-n2`, "note", "notCopying")] });
+            point(`p${i}-n2`, "note", "proofs")] });
         expect(said(a)).toBe("");
       }
       const one = await env(r, 1);
@@ -112,7 +121,7 @@ describe("three reviewers, one blocking point and two notes each", () => {
       const bare = await revise(r, 1, [SUM], []).catch((e) => e);
       expect(String(bare.message)).toMatch(/^unanswered-points|answer every/);
       // every point and note is answered, taken or not
-      await revise(r, 1, [SUM, "better", "noneDo"], [...WHO.keys()]
+      await revise(r, 1, [SUM, "items", "proofs"], [...WHO.keys()]
         .flatMap((i) => [`p${i}-b`, `p${i}-n1`, `p${i}-n2`])
         .concat("s1-1"));
       expect(await stepsOf(r)).toEqual(WHO.map((w) =>
@@ -130,10 +139,10 @@ describe("three reviewers, one blocking point and two notes each", () => {
       const two = await env(r, 2);
       expect(two.reviews.every((x) => x.verdict === "agree")).toBe(true);
       const open = (two.ledger ?? []).filter((p) => p.state === "open"
-        && p.by !== "managing-director");
+        && p.by !== SIGNER);
       expect(open.length).toBe(9);
       expect(said(await decide(r, 2, "pass"))).toMatch(/Record each open/);
-      const items = open.map((p) => ({ item: p.text, owner:
+      const items = open.map((p) => ({ item: p.wrong!, owner:
         MAKER, due: "2026-12-20", point: p.id }));
       // the signer's own reason of version 1 is closed in its words
       const got = await decide(r, 2, "pass", items, ["s1-1"]);
@@ -153,7 +162,7 @@ describe("three reviewers, one blocking point and two notes each", () => {
       for (const [i, w] of WHO.entries()) {
         const blocks = i < 1;
         expect((await review(r, w, 1, { touches: blocks ? [SUM]
-          : i === 2 ? undefined : ["better", "notCopying"],
+          : i === 2 ? undefined : ["items", "proofs"],
         points: blocks ? [point(`q${i}`, "blocking", SUM, "rule")]
           : [] })).ok).toBe(true);
       }
@@ -228,10 +237,15 @@ describe("a point kept not fixed twice", () => {
       expect((await decide(r, 3, "return", [{ item: "Fix k1 first",
         owner: MAKER }], ["s2-1"])).ok).toBe(true);
       const l = await r.ports.notify.list(CLIENT, { kind: "operator" });
-      expect(l.ok && l.items.length).toBeGreaterThan(0);
+      // the signer has a lead, so no person is asked for yet
+      expect(l.ok && l.items.length).toBe(0);
       await revise(r, 3, [SUM], ["k1", "s3-1"]);
       expect((await env(r, 4)).returns).toBe(3);
-      expect(await stepsOf(r)).toEqual(["sign-off managing-director v4"]);
+      // the Arabic editor alone is asked of every version with Arabic
+      expect(await stepsOf(r)).toEqual(["review arabic-editor v4"]);
+      ok(await review(r, "arabic-editor", 4, { touches: [SUM],
+        closes: [{ point: "k1", how: "fixed", words: "Seen." }] }));
+      expect(await stepsOf(r)).toEqual([`sign-off ${SIGNER} v4`]);
       await ruled(r, "s3-1");
     }, 120_000);
 });

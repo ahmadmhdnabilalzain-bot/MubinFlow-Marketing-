@@ -27,13 +27,14 @@ import { noteNudge, reminded }
 import { queueClientMessage }
   from "../../packages/worker-service/src/client-messages";
 import { marketingChatKey } from "../../packages/contract/src";
-import { chatAct, noChatReviewer }
+import { noChatReviewer }
   from "../../apps/web/src/server/chat-run";
 import { startSearchFromChat }
   from "../../apps/web/src/server/search-start";
 import { stripePay } from "../../packages/pay-stripe/src";
 import { LANGS, signedPaid, Trail, type Lang } from "./kit";
-import { fillSearchForm, payAndStart, signUp, world } from "./world";
+import { payAndStart, signUp, world } from "./world";
+import { saidYes } from "./signed-intake";
 import { sendMail } from "./mail";
 
 const approvals = JSON.parse(readFileSync(new URL(
@@ -100,21 +101,10 @@ describe.each(LANGS)("seo-geo journey (%s)", (lang: Lang) => {
     }
     t.did("sign-up");
     const { client, order } = up as Required<typeof up>;
-    // the service chat is handed over (the client gave its site): the
-    // chat files the order with its brief and read-back
+    // the chat is handed over before payment, the client's own site in
+    // it: the yes to that brief is what opens the link
+    await saidYes(w, client, order, site.url);
     const chatPorts = w.h.ports as never;
-    await chatAct(chatPorts, { agent: async () => ({ say: "Thank you." }),
-      reviewer: noChatReviewer }, { kind: "start", client, order: order.id,
-      service: "search-optimisation" });
-    const got = await w.h.ports.store.get(client, "intake-chat",
-      marketingChatKey(client, "search-optimisation"));
-    if (!got.ok) throw new Error("no chat");
-    const at = w.h.time.iso();
-    const signed = await w.h.ports.store.replace(client, "intake-chat",
-      { ...got.record, status: "handed-over", floor: { ...got.record.floor,
-        site: { value: site.url, at },
-        language: { value: "English and Arabic", at } } }, got.version);
-    expect(signed.ok).toBe(true);
     const records = pgRecords(w.db, w.h.time.iso);
     const started = await startSearchFromChat(chatPorts, records, client);
     expect(started).toMatchObject({ started: true });
@@ -126,7 +116,6 @@ describe.each(LANGS)("seo-geo journey (%s)", (lang: Lang) => {
       maxPages: 4, gapMs: 0, allowLocal: true }) };
     w.h.useStartOrder(orderStarter(w.h, await machinesOf(w.h, wiring,
       "journey")));
-    await fillSearchForm(w, client, order.id);
     const unit = await payAndStart(w, t, up as Required<typeof up>);
     if (unit.includes("no order machine")) {
       t.stop("making", "SEO-07", `the paid unit ended with no machine: ${

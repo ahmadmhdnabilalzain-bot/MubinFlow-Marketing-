@@ -63,84 +63,6 @@
       "signOff": "creative-director"
     },
     {
-      "id": "assessment-social",
-      "name": "Social assessment of a new client",
-      "stage": "onboarding",
-      "inProduct": true,
-      "producer": "social-media-manager",
-      "consumers": [
-        "account-manager",
-        "marketing-strategist"
-      ],
-      "reviewers": [],
-      "signOff": "account-manager"
-    },
-    {
-      "id": "assessment-copy",
-      "name": "Copy assessment of a new client",
-      "stage": "onboarding",
-      "inProduct": true,
-      "producer": "copywriter",
-      "consumers": [
-        "account-manager",
-        "marketing-strategist"
-      ],
-      "reviewers": [],
-      "signOff": "creative-director"
-    },
-    {
-      "id": "assessment-design",
-      "name": "Design assessment of a new client",
-      "stage": "onboarding",
-      "inProduct": true,
-      "producer": "graphic-designer",
-      "consumers": [
-        "account-manager",
-        "marketing-strategist"
-      ],
-      "reviewers": [],
-      "signOff": "creative-director"
-    },
-    {
-      "id": "assessment-arabic",
-      "name": "Arabic assessment of a new client",
-      "stage": "onboarding",
-      "inProduct": true,
-      "producer": "arabic-editor",
-      "consumers": [
-        "account-manager",
-        "marketing-strategist"
-      ],
-      "reviewers": [],
-      "signOff": "creative-director"
-    },
-    {
-      "id": "assessment-search",
-      "name": "Search assessment of a new client",
-      "stage": "onboarding",
-      "inProduct": true,
-      "producer": "seo-specialist",
-      "consumers": [
-        "account-manager",
-        "marketing-strategist"
-      ],
-      "reviewers": [],
-      "signOff": "performance-lead"
-    },
-    {
-      "id": "assessment-paid",
-      "name": "Paid media assessment of a new client",
-      "stage": "onboarding",
-      "inProduct": true,
-      "producer": "ppc-specialist",
-      "consumers": [
-        "account-manager",
-        "marketing-strategist"
-      ],
-      "reviewers": [],
-      "signOff": "performance-lead"
-    },
-    {
       "id": "assessment-website",
       "name": "Website assessment of a new client",
       "stage": "onboarding",
@@ -153,39 +75,6 @@
       ],
       "reviewers": [],
       "signOff": "operations-manager"
-    },
-    {
-      "id": "win-plan",
-      "name": "How we win: the leaders in figures, and what we do better",
-      "stage": "onboarding",
-      "inProduct": true,
-      "producer": "marketing-strategist",
-      "consumers": [
-        "account-manager",
-        "social-media-manager"
-      ],
-      "reviewers": [
-        "creative-director",
-        "social-media-manager",
-        "performance-lead"
-      ],
-      "signOff": "managing-director",
-      "approval": null
-    },
-    {
-      "id": "agency-recommendation",
-      "name": "The agency's recommendation",
-      "stage": "onboarding",
-      "inProduct": true,
-      "producer": "account-manager",
-      "consumers": [
-        "marketing-strategist"
-      ],
-      "reviewers": [
-        "marketing-strategist"
-      ],
-      "signOff": "managing-director",
-      "approval": null
     },
     {
       "id": "research-dossier",
@@ -442,7 +331,7 @@
     },
     {
       "id": "copy-deliverable",
-      "name": "Written content: captions, ads, articles, emails",
+      "name": "Written content: captions, ads, articles",
       "stage": "production",
       "inProduct": true,
       "producer": "copywriter",

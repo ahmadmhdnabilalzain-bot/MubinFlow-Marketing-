@@ -7,8 +7,10 @@ import {
 import { describe, expect, it } from "vitest";
 import {
   marketingConsultSteps, marketingOpenJob, marketingReadView,
-  marketingTalkHold, marketingToolHost,
+  marketingTalkHold,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { marketingOk } from "../../../src/marketing/ports";
 import {
   marketingActFiled,

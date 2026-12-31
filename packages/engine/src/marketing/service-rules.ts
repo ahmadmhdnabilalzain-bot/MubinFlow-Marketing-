@@ -1,16 +1,13 @@
 // The free check of a revision round (LEDGER 4eb): whether the feedback
 // is specific and within the brief.
 
+import { MARKETING_VAGUE } from "@payroll/contract";
+
 /** One point of revision feedback. */
 export type MarketingRevisionPoint = {
   target: string; change: string; kind?: string | undefined;
 };
 
-const VAGUE = [
-  "make it better", "more pop", "not feeling it", "something else",
-  "i don't like", "i do not like", "improve it", "fresh", "wow",
-  "make it nicer", "redo", "start again", "from scratch",
-];
 const NEW_DIRECTION = ["new direction", "different concept",
   "change the brief", "new idea", "another style", "full rework",
   "rebrand", "start over", "from scratch"];
@@ -41,7 +38,7 @@ export function marketingRevisionCheck(input: {
       || p.kind === "new-direction") {
       outside.push(p.target);
     } else if (!input.delivered.includes(p.target) || words < 4
-      || VAGUE.some((v) => says(t, v))) {
+      || MARKETING_VAGUE.some((v) => says(t, v))) {
       vague.push(p.target || "(no item named)");
     }
   }

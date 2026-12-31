@@ -3,11 +3,14 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost,
+  marketingTodoOf,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { PERIOD, said, submission } from "./m2a-kit";
 import { CLIENT, ask, publicRig, read } from "./p1-public-kit";
+import { fileInputs } from "./inputs-kit";
 
 type Rig = Awaited<ReturnType<typeof publicRig>>;
 
@@ -24,6 +27,7 @@ async function as(r: Rig, agent: string, artifact: string) {
     period: PERIOD, state: "running" as const,
     createdAt: now.ok ? now.instant : "2026-12-06T09:00:00.000Z" };
   await r.ports.store.create(CLIENT, "task", task);
+  await fileInputs(r, artifact);
   return host.forRun({ client: CLIENT, agent: agent as never, task, step });
 }
 
@@ -138,16 +142,5 @@ describe("the leaders in the research dossier", () => {
       { best: [{ address: "https://www.instagram.com/p/nope/",
         what: "a piece that was never read" }] })], tiktok, wait)));
     expect(said(c)).toMatch(/not among the stored posts/);
-  });
-});
-
-describe("the win plan is the agency's own", () => {
-  it("is never released to a client", async () => {
-    const r = await publicRig();
-    const h = await as(r, "marketing-strategist", "research-dossier");
-    const a = ask(await h.call("release_request", { client: CLIENT,
-      action: "send-client-update", summary: "Send the win plan",
-      ref: { artifact: "win-plan", version: 1 } }));
-    expect(said(a)).toMatch(/^action-refused: the win plan is the agency/);
   });
 });

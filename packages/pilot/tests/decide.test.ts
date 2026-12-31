@@ -16,7 +16,8 @@ describe("decisions", () => {
     expect(readEntered(folder).map((e) => e.id)).toEqual(["intake"]);
     const on: Decision[] = [{ kind: "approve-document", id: "d1",
       by: "owner", at: "2026-12-06T09:00:00+04:00",
-      artifact: "client-brief", proof: "Said yes on the call" }];
+      artifact: "brand-guidelines", version: 1,
+      proof: "Said yes on the call" }];
     const next = await drive(p, decisionsOf({ decisions: on }));
     const e = readEntered(folder);
     expect(e.map((x) => x.id)).toEqual(["intake", "d1"]);
@@ -24,12 +25,15 @@ describe("decisions", () => {
     expect(e[1]).toMatchObject({ by: "owner", person: "Sam Owner",
       givenAt: "2026-12-06T09:00:00+04:00" });
     // and the product holds it as theirs, not as the driver's
-    const brief = await p.ports.store.list(CLIENT, "document",
-      (x) => x.envelope.artifact === "client-brief");
-    expect(brief.ok && brief.records.map((x) =>
+    const chosen = await p.ports.store.list(CLIENT, "document",
+      (x) => x.envelope.artifact === "brand-guidelines");
+    expect(chosen.ok && chosen.records.map((x) =>
       x.record.envelope.clientApproval?.name)).toContain("Sam Owner");
-    expect(next.waiting.some((s) => s.artifact === "client-brief"
+    expect(next.waiting.some((s) => s.artifact === "brand-guidelines"
       && s.kind === "client-approve")).toBe(false);
+    // the brief waits for no second yes: the one given at intake stands
+    expect(first.waiting.some((s) => s.artifact === "client-brief"))
+      .toBe(false);
     // the same file again enters nothing twice
     await drive(p, decisionsOf({ decisions: on }));
     expect(readEntered(folder)).toHaveLength(2);

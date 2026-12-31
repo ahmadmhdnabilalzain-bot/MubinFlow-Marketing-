@@ -72,9 +72,9 @@ const HAND_IN: Record<string, () => Promise<[Ans, M2aRig]>> = {
   },
   signoff_decide: async () => {
     const h = await doing("account-manager", "sign-off",
-      "assessment-social", "in-review");
+      "community-rules", "in-review");
     return [await h.call("signoff_decide", { client: CLIENT, used,
-      ref: { artifact: "assessment-social", version: 1 },
+      ref: { artifact: "community-rules", version: 1 },
       kind: "sign-off", decision: "pass", openItems: [] }), h.r];
   },
   release_request: async () => {
@@ -95,7 +95,7 @@ const HAND_IN: Record<string, () => Promise<[Ans, M2aRig]>> = {
       meeting: h.id, text: "Gold and dates." }), h.r];
   },
   meeting_close: async () => {
-    const h = await meeting("creative-director", "meeting-close", 6);
+    const h = await meeting("creative-director", "meeting-close", 7);
     return [await h.call("meeting_close", { client: CLIENT, used,
       meeting: h.id, decisions: ["Go with it"], actions: [] }), h.r];
   },

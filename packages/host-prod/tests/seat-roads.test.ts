@@ -25,7 +25,6 @@ import { hostGate } from "../src/gate";
 import { hostTeamSeat } from "../src/team-decide-step";
 import { gateTalksStep } from "../src/gate-talks-step";
 import { askOf, decideOf, readerOf } from "../src/model-ask";
-import { hostReadBack } from "../src/read-back-wiring";
 import { ENV, freshDb, FULL, hand, host, START } from "./kit";
 import { withUsage } from "../../../tools/lib/usage.mjs";
 import { ensureJobFolder, inOrderFile } from "../src/job-usage";
@@ -331,19 +330,6 @@ const WALKS: Record<string, () => Promise<void>> = {
     }
     expect(asked()).toBeGreaterThan(before);
   },
-  "read-back page, before payment": async () => {
-    const before = asked();
-    lifted.now = true;
-    try {
-      const rb = await hostReadBack(process.env);
-      await rb.page!({ client: "walk-client", facts: {
-        order: { service: "website" }, sector: "restaurant" } } as never)
-        .catch(() => undefined);
-    } finally {
-      lifted.now = false;
-    }
-    expect(asked()).toBeGreaterThan(before);
-  },
   // a picture or film asked for inside an agent run: its prompt is
   // written by a seat before the maker is sent anything
   "media maker, the prompt's writer": async () => {
@@ -381,19 +367,6 @@ const WALKS: Record<string, () => Promise<void>> = {
         pictures: ["p1"], sentences: [] } as never)
       .catch(() => undefined);
     expect(sdk.calls.length + ran).toBeGreaterThan(before);
-  },
-  "read-back of a website order": async () => {
-    const before = asked();
-    lifted.now = true;
-    try {
-      const rb = await hostReadBack(process.env);
-      const seat = rb.orders!.seat("walk-client");
-      await seat!({ seat: "account-manager", system: "Restate.",
-        task: "The order." } as never).catch(() => undefined);
-    } finally {
-      lifted.now = false;
-    }
-    expect(asked()).toBeGreaterThan(before);
   },
   "intake file reader": async () => {
     const before = sdk.calls.length;

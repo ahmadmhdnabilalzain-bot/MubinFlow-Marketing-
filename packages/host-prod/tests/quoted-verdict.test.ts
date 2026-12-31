@@ -6,7 +6,7 @@ import { MARKETING_FLOOR_JUDGED, marketingHoles }
   from "@payroll/contract";
 import { marketingTakeBackRead } from "@payroll/engine/marketing";
 import { rulingOf as arabicRuling } from "../../arabic-gate/src/talks";
-import { marketingFloorMarks, marketingFloorParse }
+import { marketingFloorParse }
   from "../../marketing/src/marketing/services/floor-judge";
 import { marketingMockupParse } from "../../mockup-studio/src/judge";
 import { readVerdict }
@@ -19,10 +19,6 @@ import { COUNCIL_PREFACE }
   from "../../marketing/src/marketing/services/council-repair";
 import { jsonAnswer }
   from "../../marketing/src/marketing/services/talks-c";
-import { readHave, readRulings, readVerdicts as guideVerdicts }
-  from "../../marketing/src/marketing/services/floor-guide-talks";
-import { readFloorVerdicts }
-  from "../../marketing/src/marketing/services/floor-guide-prompts";
 import { buildAnswers } from "../../viewer-av/src/report";
 import { readDraft } from "../../worker-service/src/support-draft";
 import { receiptOf } from "../../worker-service/src/talk-run";
@@ -30,7 +26,6 @@ import { claudeWatchAfter }
   from "../../worker-service/src/watch-after-hook";
 import { capSeatOf } from "../src/ads-bidder";
 import { panelReadOver } from "../src/ads-maker";
-import { ruling } from "../src/read-back-talk";
 import { rulingOf, verdictOf } from "../src/search-doors";
 import { choiceOf } from "../src/team-decide";
 import { confirmationOf } from "../src/team-talk";
@@ -65,7 +60,6 @@ const CASES: [string, object, Read][] = [
       { role: "r", question: "q", material: "m" });
     return got.verdict === "failed" ? null : got.verdict;
   }],
-  ["read-back ruling", { send: true, words: "send it" }, thrown(ruling)],
   ["search verdict", { verdict: "approved", notes: [] }, thrown(verdictOf)],
   ["search ruling", { words: "w", drop: [], stands: true },
     thrown(rulingOf)],
@@ -80,8 +74,6 @@ const CASES: [string, object, Read][] = [
       ({ ok: true, text: t })) as never).watch("chat" as never)
       .catch(() => null)],
   ["floor scores", FLOOR, thrown(marketingFloorParse)],
-  ["floor marks", { guidelines: { g1: { met: true } } },
-    thrown((t) => marketingFloorMarks(t, [{ id: "g1" }]))],
   ["mockup judge", { A: SIDE, B: SIDE, verdict: "A" },
     thrown(marketingMockupParse)],
   ["council bench", { better: "X", why: "bolder" },
@@ -92,14 +84,6 @@ const CASES: [string, object, Read][] = [
     why: "good" }] }, thrown((t) => readVerdicts(t, ["R1"]))],
   ["council backs", { backs: ["D1"], comment: "c" }, thrown(readBacks)],
   ["council talk", { confirm: true, words: "w" }, thrown(jsonAnswer)],
-  ["guide checker", { verdicts: [{ id: "g", ok: true, why: "w" }] },
-    thrown(guideVerdicts(["g"]))],
-  ["guide ruler", { rulings: [{ id: "g", keep: true, why: "w" }] },
-    thrown(readRulings(["g"]))],
-  ["guide have", { have: [{ id: "g", confirmed: true, words: "w" }] },
-    thrown(readHave(["g"]))],
-  ["guide backs", { verdicts: [{ id: "g", ok: true, why: "w" }] },
-    thrown((t) => readFloorVerdicts(t, [{ id: "g" }]))],
   ["film viewer", { answers: [{ question: "motion",
     result: "not-applicable", reason: "none shown" }] },
     (t) => buildAnswers(t, 1000).some((a) =>

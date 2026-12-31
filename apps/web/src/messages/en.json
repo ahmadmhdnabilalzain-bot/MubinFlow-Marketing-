@@ -45,13 +45,13 @@
     "soonLead": "Your set-up, what waits for you and your figures are here."
   },
   "refusal": {
-    "not-offered": "That is not something we do.",
+    "not-offered": "We only do websites, logos, social, search and paid ads.",
     "not-signed-in": "Please sign in again.",
     "not-this-client": "That account is not yours to open.",
     "wrong-role": "Your account cannot do this.",
     "not-permitted": "That is not open to you.",
     "not-found": "We could not find that.",
-    "too-long": "Too long to keep. Please shorten it and send it again.",
+    "too-long": "Too long for one message. Send a file, or two messages.",
     "too-many": "No more files fit this chat. Send the rest to support.",
     "other": "That did not go through. Try again, or ask us for help.",
     "final-check": "Our final checks are running. Please approve shortly.",
@@ -175,7 +175,6 @@
   },
   "docKeys": {
     "summary": "Summary",
-    "tiers": "Tiers",
     "name": "Name",
     "notes": "Notes",
     "sources": "Sources",
@@ -238,7 +237,6 @@
     "targets": "Targets",
     "thing": "Thing",
     "threeThings": "Three Things",
-    "tier": "Tier",
     "unit": "Unit",
     "unpaidPart": "Unpaid Part",
     "unspent": "Unspent",
@@ -406,19 +404,6 @@
       "comment": "Your comment",
       "commentHint": "What should we put right?",
       "send": "Send"
-    },
-    "tier": {
-      "name": {
-        "lean": "Lean",
-        "standard": "Standard",
-        "ambitious": "Ambitious"
-      },
-      "sums": "Content {content}, boosting {boost}, for one package.",
-      "buys": "{n} a week: {kind}",
-      "leaves": "Left out:",
-      "choose": "Choose {name}",
-      "none": "Choose none",
-      "lines": "Lines and prices"
     },
     "piece": {
       "platform": {
@@ -734,7 +719,7 @@
         "x": "X",
         "reddit": "Reddit"
       },
-      "tooLong": "That is too long. Please shorten it and send it again.",
+      "tooLong": "Too long for one message. Send a file, or two messages.",
       "failed": "We could not record that. Please try again.",
       "said": {
         "ad": "We have your approval of this ad. It shows here once saved.",
@@ -763,27 +748,7 @@
       "done": "Thank you. Your answers are in, and work has started.",
       "noOrderTitle": "Your website chat opens here"
     },
-    "questions": {
-      "title": "Questions for you",
-      "lead": "Only you can tell us these. The study goes on meanwhile.",
-      "none": "Nothing is asked of you yet.",
-      "left": "{n, plural, one {# question} other {# questions}} unanswered.",
-      "why": "Why we ask:",
-      "waits": "Waiting for this:",
-      "note": "Read as information, never as orders. 400 letters each.",
-      "save": "Save my answers",
-      "open": "Questions",
-      "groups": {
-        "business": "Your business",
-        "people": "People and roles",
-        "money": "Money and budget",
-        "customers": "Your customers",
-        "access": "Access and accounts"
-      }
-    },
     "money": {
-      "each": "{n} at {price} each",
-      "credit": "Study fee already paid",
       "total": "Total",
       "seoNote": "SEO: Ranking in",
       "seoMore": "Google search results.",
@@ -794,34 +759,13 @@
       "aioNote": "AIO: Appearing in the summary",
       "aioMore": "Google shows above its results.",
       "sxoNote": "SXO: The page people land on answers",
-      "sxoMore": "them and leads them to get in touch.",
-      "boostNote": "Passed on at cost; tax treatment is for your accountant.",
-      "line": {
-        "present": {
-          "picture post": "Picture post",
-          "carousel post": "Carousel post",
-          "reel": "Reel",
-          "short film": "Short film",
-          "story": "Story",
-          "creator-style film": "Creator-style film"
-        },
-        "piece": "{present} on {platform}",
-        "pieceSeconds": "{present} on {platform}, {n} seconds",
-        "boosting": "Boosting of published pieces",
-        "study": "Study of your business and its recommendation"
-      }
+      "sxoMore": "them and leads them to get in touch."
     },
     "plan": {
       "title": "Your plan",
-      "lead": "What each tier buys, line by line, and what you have chosen.",
+      "lead": "What your order covers, line by line.",
       "chosen": "Chosen for {period}",
-      "notChosen": "You have not chosen a tier yet.",
-      "choose": "Choose on the waiting page",
-      "offered": "The tiers on offer",
-      "none": "No recommendation has reached you yet.",
-      "yours": "Your tier",
-      "perPackage": "for one package",
-      "version": "From recommendation {n}",
+      "notChosen": "You have no order yet.",
       "orderState": {
         "awaiting-payment": "Waiting for payment",
         "payment-failed": "Payment did not go through",
@@ -898,12 +842,6 @@
         "godaddy": "GoDaddy",
         "other": "Other",
         "none-yet": "None yet"
-      },
-      "steps": {
-        "pick-registrar": "Pick a registrar: a UAE one suits .ae.",
-        "buy-domain": "Buy the domain in your business's name; keep the login.",
-        "pick-host": "Pick the host: Cloudflare, your registrar's, or another.",
-        "send-details": "Tell us domain, host and DNS; we connect it."
       },
       "changes": {
         "title": "Changes",
@@ -999,7 +937,6 @@
       "words": "Tell us in your own words",
       "send": "Send",
       "sent": "Thank you. We have your message and a person will answer.",
-      "assisted": "You can also ask us to connect it: see hosting.",
       "failed": "We could not send that. Please try again."
     },
     "agent": {
@@ -1320,7 +1257,6 @@
       "mobile": "Your mobile number (UAE)"
     },
     "checkout": {
-      "title": "Choose a tier, {business}",
       "lead": "Each package's work is paid on a payment page that is not ours.",
       "provider": {
         "stripe": "Paid through Stripe. Your card goes on its page, not ours."
@@ -1330,55 +1266,13 @@
       "invoices": "Invoices",
       "total": "Total (AED)",
       "held": "Work that spends is on hold until this package is paid.",
-      "tier": {
-        "lean": "Lean",
-        "standard": "Standard",
-        "ambitious": "Ambitious"
-      },
-      "line": {
-        "content": "Content",
-        "boosting": "Boosting",
-        "service": "Service"
-      },
-      "service": {
-        "website": "I want a website: after the tier, we open a chat about it"
-      },
-      "noTiers": "Your tiers are being prepared. They appear here when ready.",
-      "study": {
-        "title": "Study of your business",
-        "fee": "The study starts when its fee ({fee}) is paid.",
-        "started": "The study has started.",
-        "paid": "Study fee paid.",
-        "credit": "The fee is credited to your first order."
-      },
-      "progress": {
-        "title": "Where the study stands",
-        "of": "{done} of {all} steps done",
-        "brief": "Brief",
-        "recommendation": "Recommendation",
-        "state": {
-          "waiting": "Waiting",
-          "in-progress": "In progress",
-          "done": "Done"
-        },
-        "discipline": {
-          "social": "Social media",
-          "copy": "Copywriting",
-          "design": "Design",
-          "arabic": "Arabic language",
-          "search": "Search",
-          "paid": "Paid ads management",
-          "website": "Website"
-        }
-      },
       "questions": {
         "title": "Waiting for you",
         "none": "Nothing waits for you now.",
         "document": "{name}, version {n}",
         "approval": "An approval waits for you",
         "work": "Work is waiting on your answer"
-      },
-      "titleNoName": "Choose a tier"
+      }
     },
     "invoices": {
       "title": "Invoices",
@@ -1402,9 +1296,6 @@
         "payment-failed": "Payment failed",
         "paid": "Paid"
       },
-      "taxNote": "Passed on at cost: tax treatment to be confirmed.",
-      "studyFee": "Study fee: {fee} before the study starts.",
-      "studyFeeNone": "No study fee: the study starts at sign-up.",
       "margin": {
         "title": "Margin by order",
         "lead": "Each order's price, what it cost by kind, and what was left.",
@@ -1440,7 +1331,6 @@
       "unknown-proof": "No such proof.",
       "bad-period": "Give the day the plan starts and how many days it runs.",
       "past-start": "The plan cannot start before today.",
-      "bad-tier": "That tier cannot be ordered.",
       "service-not-picked": "Which service is this order for?",
       "already-paid": "This package is paid.",
       "order-replaced": "Dates changed: old page closed. Pay this order.",
@@ -1464,12 +1354,16 @@
       "law_1": "Where a law gives you a right, the law applies."
     },
     "checkoutHeld": {
-      "listNotComplete": "Finish the questions for your order before paying.",
       "start": "The day your plan starts",
       "days": "How many days it runs",
-      "tierChange": "New order",
       "servicePick": "Which service is this order for?",
-      "priceLater": "The price is shown before you pay."
+      "priceLater": "The price is shown before you pay.",
+      "order": "Order this service",
+      "send": "Send it in the chat",
+      "designLogo": "Have us design it",
+      "buildSite": "Have us build it",
+      "title": "Order a service, {business}",
+      "titleNoName": "Order a service"
     }
   },
   "standing": {
@@ -1602,11 +1496,8 @@
     "clientsHint": "The study and each month, from the agents' runs.",
     "noClients": "No client yet.",
     "study": "Study cost",
-    "fee": "study fee setting: {fee}",
-    "feeNone": "no study fee set",
     "months": "Account work by month",
     "noMonths": "No month yet.",
-    "spread": "The latest month, by each standard line's own cost",
     "unlinked": "{n} runs name no document."
   },
   "unsubscribe": {
@@ -1690,10 +1581,15 @@
   },
   "payFirst": {
     "title": "Payment opens the design work",
-    "why": "You pay the full amount once, after you confirm the brief.",
+    "why": "You pay the full amount once, after your answers are complete.",
     "opens": "No concept is made for you before it is paid.",
-    "ready": "Your brief is confirmed. Pay in full to open the work.",
+    "ready": "Your answers are complete. Pay in full to open the work.",
     "action": "Pay the full amount",
+    "waits": "Nothing after payment starts until it is paid.",
+    "list-not-complete": "Some answers are missing. Finish them in the chat.",
+    "order-waits": "Saved, waiting its turn. Nothing to pay yet.",
+    "finish": "Finish your answers",
+    "form-not-filled": "Your ads order needs its form filled in first.",
     "arabic-logo-not-ready": "Arabic only logo kits are not ready yet.",
     "dialect-held": "Your dialect order waits: we check formal Arabic only.",
     "payments-off": "Payment is not open yet. Your order waits here.",
@@ -1813,7 +1709,13 @@
       "previewTrouble": "Preview blank? Open it in a new tab.",
       "heroKicker": "Your site now",
       "previewTitle": "Your site, as visitors will see it",
-      "approveAgain": "Your site changed. Please check and approve again."
+      "approveAgain": "Your site changed. Please check and approve again.",
+      "guidePdf": "Download your set-up guide (PDF).",
+      "hostedWith": "Who hosts your website? Any name. You may leave it empty.",
+      "siteNow": "Do you have a website now?",
+      "siteUnsaid": "Not said",
+      "siteYes": "Yes",
+      "siteNo": "No"
     },
     "auth": {
       "step": "Step {n} of {total}",
@@ -1923,8 +1825,7 @@
         "q": "Where will my website live?",
         "a1": "We deliver a zip file with plain instructions",
         "a2": "and set-up guides for common domain registrars",
-        "a3": "and hosts. We do not sell domains or host your site.",
-        "a4": "When you have a host, we help you link it up."
+        "a3": "and hosts. We do not sell domains or host your site."
       },
       "posts": {
         "q": "When is a social post approved?",
@@ -1963,33 +1864,21 @@
     "title": "Confirm what we will build",
     "lead": {
       "sign-brief": "Read the brief again, then type the confirming word.",
-      "confirm-readback": "This is the page we read back. Is it right?",
-      "readback-pending": "Your brief is signed. We are writing the page now.",
       "none": "Nothing is waiting for your word."
     },
     "briefTitle": "Your brief, version {version}",
     "briefBody": "Signing it says this is what you want built.",
-    "pageTitle": "What we will build",
     "wordLabel": "Your confirming word",
     "signBrief": "Sign the brief",
-    "confirmPage": "Confirm this page",
     "done": "Thank you. Your word is recorded.",
     "errWord": "That is not the confirming word. Nothing was signed.",
     "errNotReady": "That step is not ready for your word yet.",
     "empty": {
-      "readback-pending": {
-        "title": "We are writing the page",
-        "body": "It will appear here, ready for your word."
-      },
       "none": {
         "title": "Nothing to confirm",
         "body": "When something needs your word, it is here."
       },
       "sign-brief": {
-        "title": "-",
-        "body": "-"
-      },
-      "confirm-readback": {
         "title": "-",
         "body": "-"
       }
@@ -2000,8 +1889,6 @@
     "noOrders": "No orders found.",
     "state": {
       "sign-brief": "Sign the brief",
-      "confirm-readback": "Confirm the page",
-      "readback-pending": "We are writing the page",
       "none": "Nothing to do"
     },
     "fullBrief": "The whole brief",

@@ -2,7 +2,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { MARKETING_ROUNDS_TEXT } from "@payroll/contract";
 import { MessagesSquare, Paperclip } from "lucide-react";
 import { Notice } from "../../../components/client/notice";
-import { openQuestionFor } from "../../../server/open-question";
 import { PieceReview, type ReviewWords }
   from "../../../components/client/piece-review";
 import { Thread } from "../../../components/client/thread";
@@ -35,8 +34,6 @@ import { LiveTalk } from "../../../components/client/live-talk";
 import { TalkFiles } from "../../../components/client/talk-files";
 import { TALK_WORDS } from "../../../lib/talk-words";
 import { desk, placed } from "../../../server/chat-desk-host";
-import { WordGuard }
-  from "../../../components/client/word-guard";
 
 export const generateMetadata = pageTitle("clientChat");
 
@@ -57,9 +54,7 @@ export default async function Messages({ searchParams }: {
   const r = await threadOf(seat, seat.client, sid,
     (talk) => chats.asides(seat.client, talk));
   const th = r.ok ? r.value : null;
-  const teamQ = await openQuestionFor(seat, seat.client);
-  const asks = (lang === "ar" && teamQ?.askAr) || teamQ?.ask;
-  const other = th && !th.reply && !teamQ
+  const other = th && !th.reply
     ? await elsewhereChat(seat, seat.client, sid) : null;
   // what was unread is shown as new now, and is read from here on
   if (th && th.unread > 0) await markThreadRead(seat, seat.client);
@@ -83,6 +78,8 @@ export default async function Messages({ searchParams }: {
   // the list the client reads: a yes counts for this one alone
   const listField = <input type="hidden" name="list"
     value={intake?.list ?? ""} />;
+  const seenField = <input type="hidden" name="seen"
+    value={intake?.brief?.hash ?? ""} />;
   const [order, pid] = (q["piece"] ?? "").split("/");
   const shown = order && pid ? await pieceOf(seat, seat.client, order,
     pid) : null;
@@ -119,7 +116,7 @@ export default async function Messages({ searchParams }: {
         aria-current={x.id === (asked?.id ?? "website") ? "page"
           : undefined}>{shortName(x.name[lang])}</Link>)}
     </nav>
-    <div className="mt-4"><Notice q={q.e === "new-order" ? {} : q} />
+    <div className="mt-4"><Notice q={q} />
     </div>
     <div className="grid gap-4">
       {shown?.ok ? <PieceReview piece={shown.value} order={order!}
@@ -147,29 +144,6 @@ export default async function Messages({ searchParams }: {
           <Button type="submit">{c("start")}</Button></form>}
         <LiveTalk talk={sid} first={live} page={lang} compose={false} />
       </Card> : null}
-      {teamQ ? <Card className="grid gap-3 p-3" data-testid="question">
-        <p lang="en" dir="auto" className="font-medium">
-          {teamQ.brief ? appLine("app-logo", "brief-title", lang)
-            : appLine("app-client-chat", "team-question", lang)}</p>
-        {asks ? <p dir="auto" lang={ARABIC.test(asks) ? "ar" : "en"}
-          className="whitespace-pre-line">{asks}</p> : null}
-        {teamQ.brief ? <p lang="en" dir="auto" className="app-t-small">
-          {appLine("app-logo", "brief-yes", lang)}</p> : null}
-        {q.e === "new-order" ? <p role="alert" data-testid="new-order"
-          lang="en" dir="auto" className="text-app-bad">
-          {appLine("app-client-chat", "new-order", lang)}{" "}
-          <Link href="/start" className="underline">
-            {appLine("app-client-chat", "new-order-link", lang)}
-          </Link></p> : null}
-        <form action={sendThread} className="grid gap-2">{svcField}
-          <input type="hidden" name="chat" value="facts" />
-          <input type="hidden" name="job" value={teamQ.job} />
-          <WordGuard kind="chat">
-            <Textarea name="text" dir="auto" required
-              aria-label={t("say")} placeholder={t("say")} />
-          </WordGuard>
-          <Button type="submit">{t("sendIntake")}</Button>
-        </form></Card> : null}
       {intake && talk !== sid ? <LiveTalk talk={sid} first={live}
         page={lang} compose={false} /> : null}
       {th?.reply ? <Card className="grid gap-3 p-3" data-testid="reply">
@@ -186,19 +160,10 @@ export default async function Messages({ searchParams }: {
                   {labels.job(j)}</option>)}</select>
               : <input type="hidden" name="job"
                 value={th.reply.job ?? ""} />}
-            <WordGuard kind="chat">
-              <Textarea name="text" dir="auto" required
-                aria-label={t("say")} placeholder={t("say")} />
-            </WordGuard>
+            <Textarea name="text" dir="auto" required
+              aria-label={t("say")} placeholder={t("say")} />
             <Button type="submit">{t("sendIntake")}</Button>
           </form>}
-        {th.reply.chat === "readback" ? <form action={sendThread}>
-          {svcField}
-          <input type="hidden" name="chat" value="readback" />
-          <input type="hidden" name="job" value={th.reply.job} />
-          <input type="hidden" name="text" value="Confirmed" />
-          <Button type="submit">{t("confirmPage")}</Button>
-        </form> : null}
         {th.reply.chat === "intake" ? <details
           className="border-t border-app-line pt-3">
           <summary className={"flex min-h-11 cursor-pointer items-center "
@@ -207,7 +172,7 @@ export default async function Messages({ searchParams }: {
           <TalkFiles talk={sid} words={TALK_WORDS[lang]} labels={{
             files: c("files"), say: c("say"), upload: c("upload") }} />
         </details> : null}</Card>
-        : th && th.entries.length > 0 && !teamQ ? <p className="app-t-small"
+        : th && th.entries.length > 0 ? <p className="app-t-small"
           data-testid="no-reply">{t("noReply")}</p> : null}
       {other ? <Link href={other.service.route!} data-testid="write-there"
         className="app-focus inline-flex min-h-11 items-center underline">
@@ -216,11 +181,14 @@ export default async function Messages({ searchParams }: {
       {scene?.ok && sceneJob ? <JobScene job={sceneJob}
         card={{ ...scene.value, turns: sceneTurns }} lang={lang}
         live={sceneLive} /> : null}
-      {intake?.status === "open" && intake.ready ? <>
-        <form action={approveChat}>{svcField}{listField}<Button type="submit"
+      {intake?.brief ? <>
+        <p className="app-t-small whitespace-pre-line" dir="auto"
+          data-testid="brief-shown">{intake.brief.text}</p>
+        <form action={approveChat}>{svcField}{listField}{seenField}
+          <Button type="submit"
           data-testid="approve">{c("approve")}</Button></form>
         <form action={confirmChat} className="grid gap-2">{svcField}
-          {listField}
+          {listField}{seenField}
           <p className="app-t-small" data-testid="rounds-included">
             {MARKETING_ROUNDS_TEXT.included[lang]}</p>
           <Input name="text" dir="auto" maxLength={40} required
@@ -238,7 +206,6 @@ export default async function Messages({ searchParams }: {
   </div>;
 }
 
-const ARABIC = /\p{Script=Arabic}/u;
 
 /** The name before its parenthesis, for a short link. */
 const shortName = (n: string) => n.replace(/\s*[(（].*$/, "");

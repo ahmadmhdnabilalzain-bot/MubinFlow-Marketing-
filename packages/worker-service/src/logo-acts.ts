@@ -1,17 +1,14 @@
 // What the client does in a logo order, as one door (LEDGER 4rf, 4rl,
 // 4rn, 4ry): pick (changeable for five minutes), one more set, feedback
 // on a concept, a change to a piece (two rounds for each piece,
-// by the engine's decideRevision), a correction of the client's own
-// facts, and acceptance. Each is checked by `mayAsk` and recorded as
-// one event; nothing else adds these events.
-import { marketingClientLine } from "@payroll/contract";
+// by the engine's decideRevision), and acceptance. Each is checked by
+// `mayAsk` and recorded as one event; nothing else adds these events.
+import { logoWake } from "./logo-client";
 import { classifyByRules, decideRevision } from "@payroll/engine/marketing";
-import { marketingIntakeSet, marketingIsConfirmWord }
-  from "@payroll/marketing/marketing";
-import { queueClientMessage, quoted } from "./client-messages";
+import { queueClientMessage } from "./client-messages";
 import type { JobEnv } from "./jobs";
 import { logoLine, pickLockedLine } from "./logo-client";
-import { mayAsk, logoState, openFact } from "./logo-order";
+import { mayAsk, logoState } from "./logo-order";
 import type { LogoEvents } from "./logo-ports";
 import { workOf } from "./logo-standin";
 
@@ -23,8 +20,6 @@ export type LogoAct =
   | { kind: "pick"; concept: string } | { kind: "more" }
   | { kind: "feedback"; text?: string; concept?: string }
   | { kind: "accept" }
-  | { kind: "facts"; text: string }
-  | { kind: "confirm-brief"; text: string }
   | { kind: "change"; piece: (typeof LOGO_PIECES)[number];
     text: string; fact?: boolean };
 export type ActAnswer = { ok: true } | { ok: false; code: string;
@@ -54,32 +49,6 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
     }
     return { ok: true };
   }
-  if (a.kind === "confirm-brief") {
-    if (logoState(list, at).step !== "brief-approval") {
-      return refuse("not-asked", "no brief waits for you now");
-    }
-    // their own typed yes, the words an intake is confirmed with
-    if (!marketingIsConfirmWord(marketingIntakeSet("logo-identity"),
-      a.text)) return refuse("not-a-yes", "type yes to confirm the brief");
-    await ev.add(client, order, { kind: "brief-approved",
-      said: a.text.trim(), at });
-    return { ok: true };
-  }
-  if (a.kind === "facts") {
-    const fact = openFact(list);
-    const text = a.text.trim();
-    if (!fact || !text) return refuse("not-asked", "nothing is asked now");
-    await ev.add(client, order, { kind: "facts-given", fact, text, at });
-    // read back once, so a wrong answer is seen before the files are made
-    const n = list.filter((x) => x.kind === "facts-given").length + 1;
-    await queueClientMessage(e, { client,
-      key: `logo/${order}/facts-noted-${n}`, kind: "stage", at,
-      ...marketingClientLine("order.fact-noted", {
-        fact: marketingClientLine(
-          `order.fact.${fact.toLowerCase().replaceAll(" ", "-")}`).en,
-        value: quoted(text) }) });
-    return { ok: true };
-  }
   if (a.kind === "more") {
     const m = mayAsk(list, at, "more");
     if (!m.ok) return refuse(m.code, m.message);
@@ -99,6 +68,7 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
       return refuse("not-waiting", "nothing waits for approval");
     }
     await ev.add(client, order, { kind: "accepted", at });
+    await logoWake(e, client, order, at);
     return { ok: true };
   }
   const matter = a.fact ? "fact" : "taste";

@@ -67,23 +67,16 @@ vi.mock("../src/app/client/actions", () => Object.fromEntries(
     "decideDocument", "sayNo",
     "askRevision", "approvePiece", "disconnectPlatform", "sendHelp"].map((n) =>
     [n, async () => undefined])));
-vi.mock("../src/lib/line-text", () => ({
-  lineNamer: async () => (d: string) => d,
-}));
 
 const piece = { id: "P-1", platform: "instagram", kind: "image",
   words: "Fresh bread every morning.", media: [], dueAt: "2026-12-20",
   state: "waiting", version: 1, returned: [] };
 const line = (description: string, kind = "content") => ({ kind,
-  description, quantity: 12, unitFils: 4_000, netFils: 48_000,
-  taxNote: false });
-const order = { id: "o-1", tier: "standard",
+  description, quantity: 12, unitFils: 4_000, netFils: 48_000 });
+const order = { id: "o-1",
   period: { start: "2026-12-20", end: "2027-02-02", days: 45 },
   state: "paid", lines: [line("picture post on instagram")],
-  netFils: 48_000, grossFils: 48_000, creditFils: 0 };
-const tier = { tier: "standard", lines: [line("reel on tiktok, 15 seconds"),
-  line("SEO and GEO", "service")], netFils: 96_000,
-grossFils: 96_000 };
+  netFils: 48_000, grossFils: 48_000 };
 const ok = <T,>(value: T) => ({ ok: true as const, value });
 
 // what each order can do now is its own module's business
@@ -104,25 +97,16 @@ vi.mock("../src/server/data/mine-money", () => ({
   moneyOf: async () => ok({ orders: [order],
     invoices: [{ number: "INV-2026-0001", issuedOn: "2026-12-01",
       grossFils: 48_000, order: "o-1" }] }),
-  offeredTiers: async () => ok({ version: 1, tiers: [tier] }),
-  priced: async () => [tier],
 }));
 vi.mock("../src/server/data/mine-ask", () => ({
   asksOf: async () => ok([
     { type: "piece", action: "a-1", hash: "h", why: "", post: piece },
     { type: "other", action: "a-2", hash: "h", what: "x", why: "" },
-    { type: "document", id: "d-1", artifact: "agency-recommendation",
-      name: "Recommendation", version: 1, move: "approve", tier: true,
-      date: "2026-12-10", why: "", body: { summary: "Three options.",
-        tiers: [{ tier: "standard", contentForPeriod: "960.00",
-          boostingForPeriod: "0.00", plan: [], leavesOut: [] }] } },
+    { type: "document", id: "d-1", artifact: "brand-guidelines",
+      name: "Recommendation", version: 1, move: "approve",
+      date: "2026-12-10", why: "", body: { summary: "Three options." } },
   ]),
   pieceShown: async () => ok({ post: piece, paid: true }),
-}));
-vi.mock("../src/server/data/mine-questions", () => ({
-  questionsOf: async () => ok({ version: 1, unanswered: 1,
-    groups: [{ group: "business", questions: [{ field: "f", ask: "What do"
-      + " you sell?", why: "So the plan fits.", waits: [], answer: "" }] }] }),
 }));
 vi.mock("../src/server/data/mine-figures", () => ({
   figuresOf: async () => ok({ targets: [] }),
@@ -151,9 +135,9 @@ import {
 } from "@payroll/marketing-client-api";
 vi.mock("../src/server/api-call", () => ({
   readApi: async (run: unknown) => run === homeRoute
-    ? ok({ firstName: "نور", waiting: 1, openQuestions: 1,
+    ? ok({ firstName: "نور", waiting: 1,
       setup: { done: 2, of: 6 }, targets: [] })
-    : run === ordersRoute ? ok({ orders: [{ id: "o-1", tier: "standard",
+    : run === ordersRoute ? ok({ orders: [{ id: "o-1",
       period: { start: "2026-12-20", end: "2027-02-02" },
       state: "paid", stage: "in-progress", job: "C-0042-J001" }] })
       : { ok: false, code: "refused", message: "x" } }));
@@ -213,7 +197,7 @@ const screens: Record<string, () => Promise<unknown>> = {
 };
 // brand names, money codes and the sample data the mocks hold
 const DATA = ["MubinFlow", "Cloudflare", "GoDaddy", "WhatsApp", "Instagram",
-  "TikTok", "YouTube", "Facebook", "LinkedIn", "Snapchat", "Pinterest",
+  "TikTok", "YouTube", "Facebook", "LinkedIn", "Snapchat",
   "Reddit",
   "Google", "WordPress", "Shopify", "Threads", "Zernio", "AED", "SEO",
   "GEO", "PDF", "Recommendation", "Three options.", "What do you sell?",

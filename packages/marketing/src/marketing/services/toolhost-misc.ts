@@ -6,15 +6,19 @@ import type {
   MarketingEscalateInput, MarketingPlatformReadInput, MarketingTask,
   MarketingTaskUpdateInput,
 } from "@payroll/contract";
-import { marketingTalkDue, marketingTalkOpen } from "@payroll/engine/marketing";
-import { marketingBriefAsks } from "@payroll/engine/marketing";
+import { marketingTalkOpen } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
 } from "../ports";
 import { marketingAskBlocked, marketingAskPerson } from "./asked-person";
-import { marketingAuditNow, marketingKeyedId } from "./common";
+import { marketingLegalHolds, marketingMissing } from "./toolhost-missing";
+import { marketingAuditNow } from "./common";
+import { marketingMatterKey } from "./toolhost-matter";
 import { marketingPlatformsOf } from "./toolhost-leaders";
-import { marketingEscalationTodo } from "./orchestrator-todo";
+import {
+  marketingHandUpTodo, marketingOnlyPointer, marketingOtherSides,
+  marketingPiece,
+} from "./hand-up";
 import { refusal } from "./toolhost-refusal";
 import { marketingEffortBook } from "./effort";
 import { marketingTalksLeftBy } from "./talks-take-up";
@@ -22,7 +26,6 @@ import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 import { marketingTalkCancelled } from "./talks";
-import { marketingKeptAll } from "./talks-read";
 
 const STATE = { started: "running", blocked: "waiting-for-person",
   done: "done" } as const;
@@ -73,7 +76,14 @@ async function setOwn(env: MarketingToolEnv, tx: Tx,
   let state: MarketingTask["state"] =
     STATE[i.status as keyof typeof STATE];
   let next = t.record;
-  if (state === "waiting-for-person") {
+  // a legal must still missing: the step is not done, the team has it
+  if (state === "done") {
+    const held = await marketingLegalHolds(tx, t.record);
+    if (!held.ok) return held;
+    if ((held as unknown as { holds: boolean }).holds) {
+      state = "waiting-for-person";
+    }
+  } else if (state === "waiting-for-person") {
     const now = await env.ports.clock.now();
     if (!now.ok) return marketingRefuse("store-failed", "no clock");
     const b = await marketingAskBlocked(tx, t.record, i.note ?? "",
@@ -140,22 +150,26 @@ async function tellOperator(env: MarketingToolEnv, ref: string) {
 
 // engine: missing. Which agent a reason goes to, and which kind of
 // person, is the protocol's; no engine function says.
-async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
-  key: string) {
+export async function marketingToAgent(env: MarketingToolEnv,
+  i: MarketingEscalateInput, key: string) {
   const { run, ports } = env;
   const now = await ports.clock.now();
   if (i.to === "person" || !now.ok) {
     return marketingToolNo("store-failed", "no clock");
   }
-  // Only a reference and a reason from the closed list: the escalating
-  // agent's own words are never put where another agent reads its task.
-  const todo = marketingEscalationTodo(i.reason) + ` Answer with a `
-    + `\`consult_answer\` (consult "${key}"): your decision.`;
+  const said = [{ by: run.agent, words: i.summary },
+    ...await marketingOtherSides(ports.store, run.client, run.task.id,
+      i.ref)];
+  const todo = marketingHandUpTodo({ said, talk: key,
+    happened: `Reason: ${i.reason}.`,
+    piece: marketingPiece(env.run.task, i.ref),
+    way: `Answer with a \`consult_answer\` (consult "${key}"), then `
+      + "close this task with `task_update`." });
   const talk = marketingTalkOpen({ id: key, client: run.client,
     channel: "escalation", opener: run.agent, to: i.to,
-    // a fact from the closed list of reasons, not the agent's speech
+    // someone takes the word, and the whole matter goes up with it
     event: "answerer",
-    question: `Escalated: ${i.reason}.`, askerTask: run.task.id,
+    question: `Escalated: ${i.reason}. ${i.summary}`, askerTask: run.task.id,
     consultTask: key, jobNumber: run.task.jobNumber }, now.instant);
   const r = await ports.store.transaction(run.client, async (tx) => {
     const job = run.task.jobNumber;
@@ -178,7 +192,6 @@ async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
     replay: r.replay } }) : marketingToolNo("store-failed", r.message);
 }
 
-const SIGNED = ["signed-off", "released"];
 const SOURCE_WORDS = /source|reading|figure|post|connected|not read|leader/i;
 
 /** A missing source is a state, not a fault: where a platform of the
@@ -195,51 +208,6 @@ async function lacksSource(env: MarketingToolEnv,
   return can.some((c) => !c);
 }
 
-/** The field of the signed brief's questions that the summary names as
- * missing, or null: a field already asked of the client is no reason
- * to escalate. The summary names a field by its path or its last word. */
-async function askedField(env: MarketingToolEnv, i: MarketingEscalateInput):
-  Promise<string | null> {
-  return i.reason !== "missing-input" ? null
-    : marketingBriefFieldIn(env, i.summary);
-}
-
-/** The field of the signed brief's questions that `said` names, or
- * null: `escalate` and `consult` both refuse what is already asked. */
-export async function marketingBriefFieldIn(env: MarketingToolEnv,
-  said: string): Promise<string | null> {
-  const { run, ports } = env;
-  const l = await marketingKeptAll(ports.store, run.client, "document",
-    (d) => d.envelope.artifact === "client-brief"
-    && SIGNED.includes(d.envelope.status));
-  // what the brief already asks is not known: nothing is raised
-  if (l.is === "unread") throw new Error(l.why);
-  const top = l.records.map((r) => r.record).sort((a, b) =>
-    b.envelope.version - a.envelope.version)[0];
-  if (top === undefined) return null;
-  const low = said.toLowerCase();
-  const hit = marketingBriefAsks(top.body).find((a) => {
-    const last = a.field.split(".").filter((x) => !/^\d+$/.test(x))
-      .at(-1) ?? a.field;
-    return low.includes(a.field.toLowerCase())
-      || low.includes(last.toLowerCase());
-  });
-  return hit?.field ?? null;
-}
-
-/** The id the matter is under now: the first of its line whose talk has
- * not ended. An ended talk is kept, never taken for a new escalation. */
-async function matterKey(env: MarketingToolEnv, matter: string[]) {
-  const { run, ports } = env;
-  for (let n = 1; ; n += 1) {
-    const key = marketingKeyedId("escalation", run.client, ...matter,
-      ...(n === 1 ? [] : [String(n)]));
-    const t = await ports.store.get(run.client, "consult", key);
-    if (!t.ok || t.record.state !== "confirmed"
-      || marketingTalkDue(t.record)) return key;
-  }
-}
-
 /** `escalate`: a task to an agent, or an inbox item to a person; never
  * both, and never for another client. */
 export async function marketingToolEscalate(env: MarketingToolEnv,
@@ -250,12 +218,9 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
   if (i.to === env.run.agent) {
     return marketingToolNo("bad-input", "you cannot escalate to yourself");
   }
-  const asked = await askedField(env, i);
-  if (asked !== null) {
-    return marketingToolNo("not-ready", `${asked} is already asked of the `
-      + "client in the signed brief's questions: a missing answer is a "
-      + 'state, not a fault. Write "not known" with who is asked, and go '
-      + "on with the rest of your document");
+  if (marketingOnlyPointer(i.summary)) {
+    return marketingToolNo("bad-input", "say what happened, on which piece "
+      + "and what you ask: a pointer to a document alone is not a matter");
   }
   if (await lacksSource(env, i)) {
     return marketingToolNo("not-ready", "a source that is not connected "
@@ -264,10 +229,10 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
       + '"figures not read: no source connected", add the open item, and '
       + "go on with the document");
   }
-  const key = await matterKey(env, [env.run.task.id, String(i.to), i.reason,
-    i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-"]);
+  const key = await marketingMatterKey(env, i);
+  if (i.reason === "missing-input") return marketingMissing(env, i);
   return i.to === "person" ? marketingAskPerson(env, i)
-    : toAgent(env, i, key);
+    : marketingToAgent(env, i, key);
 }
 
 /** `platform_read`: one read-only question to a linked platform, for the

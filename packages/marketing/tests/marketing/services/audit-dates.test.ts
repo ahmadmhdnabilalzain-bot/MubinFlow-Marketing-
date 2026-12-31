@@ -22,7 +22,7 @@ const WHO = ["copywriter", "graphic-designer", "social-media-manager"];
 
 async function spoken() {
   const r = await meetingRig();
-  const { id, a } = await callIdeas(r, { rounds: 1 });
+  const { id, a } = await callIdeas(r);
   expect(a.ok, a.message).toBe(true);
   for (const agent of WHO) {
     const h = await actAs(r, agent, "meeting-r1");

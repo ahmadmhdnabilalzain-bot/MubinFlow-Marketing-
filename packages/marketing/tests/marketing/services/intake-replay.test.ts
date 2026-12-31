@@ -13,12 +13,17 @@ type Line = { en?: string[]; inHand?: string;
 const SETS = {
   website: ["website"], logo: ["logo-identity"],
   social: ["organic-social"], search: ["search-optimisation"],
-  ads: ["paid", "paid-social", "paid-search"],
+  ads: ["paid-social"],
 } as const;
 
-/** An ad question only some ad sets must hold. */
-const ONLY: Record<string, string[]> = { P2: ["paid", "paid-social"],
-  P5: ["paid", "paid-social"], P9: ["paid-search"] };
+/** Term and monthly calendar: one-off work has neither. */
+const MONTHLY = ["organic-social", "search-optimisation",
+  "paid-social"];
+
+/** A question only some sets must hold. */
+const ONLY: Record<string, string[]> = { A13: MONTHLY, A14: MONTHLY,
+  P2: ["paid-social"],
+  P5: ["paid-social"], P9: ["paid-social"] };
 
 /** Id: the patterns one line must all match. */
 const ASKS: Record<string, RegExp[]> = {

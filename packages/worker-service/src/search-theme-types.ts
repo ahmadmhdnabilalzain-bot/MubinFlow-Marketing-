@@ -36,8 +36,6 @@ export const SECTOR_TYPES: Record<string, string[]> = {
 export type ThemeType = { id: string; kin: string[]; url?: string;
   pages: string[] };
 
-const MAX_THEMES = 3;
-const MAX_KIN = 3;
 const decode = (s: string) => {
   try { return decodeURIComponent(s); } catch { return s; }
 };
@@ -71,18 +69,17 @@ function named(id: string, text: string): boolean {
 }
 
 /** The themes' types for a sector: the narrow types the client's pages
- * name (up to three), else the sector's two likeliest. */
+ * name, all of them, else the sector's two likeliest. */
 export function themeTypes(sector: string, findings: FindingIn[],
   site: string): ThemeType[] {
   const list = SECTOR_TYPES[sector] ?? [];
   const pages = pagesRead(findings, site);
   const hit = list.filter((id) => pages.some((p) => named(id, p.text)));
-  const chosen = (hit.length > 0 ? hit : list.slice(0, 2))
-    .slice(0, MAX_THEMES);
+  const chosen = hit.length > 0 ? hit : list.slice(0, 2);
   return chosen.map((id) => {
     const mine = pages.filter((p) => named(id, p.text));
-    return { id, kin: list.filter((k) => k !== id && !chosen.includes(k))
-      .slice(0, MAX_KIN), ...(mine[0] ? { url: mine[0].url } : {}),
+    return { id, kin: list.filter((k) => k !== id && !chosen.includes(k)),
+      ...(mine[0] ? { url: mine[0].url } : {}),
     pages: mine.map((p) => p.url) };
   });
 }

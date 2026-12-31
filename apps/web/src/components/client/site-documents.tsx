@@ -1,6 +1,5 @@
-// One website document as the client reads it: the site copy page by
-// page, English beside Arabic (stacked on a phone), the others as text;
-// and the form to ask for a change to it.
+// The site copy as the client reads it: page by page, English beside
+// Arabic (stacked on a phone); and the form to ask for a change to it.
 import { Button, Card, CardHeader, Field, Textarea } from "../app";
 import type { SiteDoc } from "../../server/client-docs";
 import { docLine, DocWords } from "./doc-words";
@@ -8,8 +7,6 @@ import { Finishing } from "./finishing";
 import { WordGuard }
   from "./word-guard";
 
-const NAME = { "website-brief": "brief", "arabic-brand-sheet": "sheet",
-  "website-copy": "copy" } as const;
 type Locale = "en" | "ar";
 
 /** Paragraphs, with the copy's own `#` lines as headings. */
@@ -44,7 +41,7 @@ function Change({ doc, locale, action }: { doc: SiteDoc; locale: Locale;
     <form action={action} className="mt-2 grid gap-3">
       <input type="hidden" name={`token:${doc.artifact}`}
         value={doc.token} />
-      <WordGuard kind="docNote">
+      <WordGuard>
         <Field id={`note-${doc.artifact}`} label={note.text}>
           <Textarea name="note" required dir="auto" /></Field>
       </WordGuard>
@@ -57,7 +54,7 @@ function Change({ doc, locale, action }: { doc: SiteDoc; locale: Locale;
 
 export function SiteDocument({ doc, locale, action }: { doc: SiteDoc;
   locale: Locale; action?: (form: FormData) => Promise<void> }) {
-  const title = docLine(NAME[doc.artifact], locale).text;
+  const title = docLine("copy", locale).text;
   return <Card data-testid={`doc-${doc.artifact}`}
     data-state={doc.state}>
     <CardHeader title={title} level={2} />
@@ -65,8 +62,6 @@ export function SiteDocument({ doc, locale, action }: { doc: SiteDoc;
       <DocWords id={`state-${doc.state}`} locale={locale} /></p> : null}
     {doc.newer ? <Finishing line="finishingNew" /> : null}
     {doc.checking ? <Finishing line="checkingNew" /> : null}
-    {doc.text ? <div lang="en" dir="ltr"
-      className="app-t-small whitespace-pre-wrap">{doc.text}</div> : null}
     {doc.pages ? <Pages pages={doc.pages} locale={locale} /> : null}
     {doc.state === "waiting" && action
       ? <Change doc={doc} locale={locale} action={action} /> : null}

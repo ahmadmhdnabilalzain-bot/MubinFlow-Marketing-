@@ -2,26 +2,6 @@
 
 Part 4 of 7.
 
-#### `message-customers-or-rivals`
-Message customers or rivals unreleased
-Person: client.
-
-#### `move-a-target-silently`
-Move a target silently
-Person: client.
-
-#### `publish-load-or-send-copy`
-Publish, load or send copy
-Person: client.
-
-#### `edit-a-live-site-itself`
-Edit a live site itself
-Person: client.
-
-#### `alter-a-post-after-sign-off`
-Alter a signed-off post in place, with no new signed version
-Person: client.
-
 #### `engage-strangers-or-argue`
 Like, follow, message strangers or argue
 Person: client.
@@ -91,7 +71,7 @@ Person: client.
 #### `replies`
 Options: client, agents. Default: none chosen.
 Until chosen at set-up, no reply is sent.
-Creates reply-rules on the plan screen only when the setting is "agents".
+Creates reply-rules only when the setting is "agents".
 
 #### `arabicCheck`
 Options: on, off. Default: on.
@@ -106,12 +86,6 @@ Gesture: confirm.
 Confirm the brief the agents drafted.
 Documents: client-brief.
 
-#### `recommendation`
-Performed by: the client.
-Gesture: choose.
-Choose a package; it approves the plan behind it.
-Documents: agency-recommendation.
-
 #### `setup`
 Performed by: the client.
 Gesture: confirm.
@@ -125,23 +99,8 @@ Accept the terms of service.
 #### `strategy`
 Performed by: the client.
 Gesture: approve.
-Approve the strategy, first time or on a major change.
-Documents: marketing-strategy (new-or-major), brand-guidelines
-(first-or-changed), arabic-brand-sheet.
-
-#### `plan`
-Performed by: the client.
-Gesture: approve.
-Once a period. Approve and release each document; create each release.
-Documents: budget-allocation, creative-direction (new-campaign),
-content-calendar (in-scope), community-rules (in-scope), paid-media-plan
-(in-scope).
-Standing releases: released-content-calendar, reply-rules,
-budget-and-bid-limits, budget-move-limits, released-paid-plan.
-Charges: content-creating-budget.
-Renews: A released, unchanged document continues; its release renews.
-A release is created only when its base document is on the screen for that
-client.
+Approve the brand guidelines, first time or on a change.
+Documents: brand-guidelines (first-or-changed).
 
 #### `batch`
 Performed by: the client.
@@ -166,9 +125,9 @@ People: client, operator.
 
 #### `grant`
 Performed by: the person who makes the grant.
-Make a standing release no plan document creates.
-Grants: research-pull-rules (client), template-reexport-rules (client),
-ops-queue-rules (operator).
+Make a standing release.
+Grants: released-content-calendar (client), research-pull-rules (client),
+template-reexport-rules (client), ops-queue-rules (operator).
 
 #### `change`
 Performed by: the client.
@@ -195,7 +154,7 @@ Link a platform; stores the consents the platform asks.
 #### `switch`
 Performed by: the client.
 On is level 1, off is level 2; default on.
-Level 0: No approved plan, or paused by the client or the company.
+Level 0: No paid order, or paused by the client or the company.
 
 #### `order`
 Performed by: the client.
@@ -221,27 +180,25 @@ Actions: hand-over-logo-files, re-export-signed-off-logo.
 #### `always`
 Always in scope: available.
 Documents: client-brief, access-checklist, onboarding-pack, arabic-brand-sheet,
-assessment-social, assessment-copy, assessment-design, assessment-arabic,
-agency-recommendation, win-plan, research-dossier, competitor-watch,
-marketing-strategy, roadmap-90d, content-pillars, measurement-plan,
-budget-allocation, project-plan, status-report, task-log, work-request,
-request-routing, brand-guidelines, creative-direction, creative-brief,
-review-decision, disclosure-record, copy-deliverable, design-deliverable,
-production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
-composite-pass, video-deliverable, optimisation-plan, learning-log,
-performance-dashboard, performance-report, client-report, client-update,
-escalation, sop, usage-report, meeting-notes.
+research-dossier, competitor-watch, marketing-strategy, roadmap-90d,
+content-pillars, measurement-plan, budget-allocation, project-plan,
+status-report, task-log, work-request, request-routing, brand-guidelines,
+creative-direction, creative-brief, review-decision, disclosure-record,
+copy-deliverable, design-deliverable, video-brief, production-plan,
+generation-plan, rough-cut, grade-pass, sound-pass, composite-pass,
+video-deliverable, optimisation-plan, learning-log, performance-dashboard,
+performance-report, client-report, client-update, escalation, sop, usage-report,
+meeting-notes.
 
 #### `organic-social`
 Social media content creation: available.
-Documents: content-calendar, video-brief, trend-watch, publishing-log,
-social-report.
+Documents: content-calendar, trend-watch, publishing-log, social-report.
 
 #### `paid`
 Paid ads management: available.
 In scope when any part is: paid-social, paid-search.
-Documents: assessment-paid, paid-media-plan, campaign-build, paid-report,
-community-rules, engagement-log.
+Documents: paid-media-plan, campaign-build, paid-report, community-rules,
+engagement-log.
 
 #### `paid-social`
 Paid social: available.
@@ -255,7 +212,7 @@ Documents: none.
 
 #### `search-optimisation`
 SEO, GEO and related services: available.
-Documents: assessment-search, seo-audit, seo-change-set, ranking-report.
+Documents: seo-audit, seo-change-set, ranking-report.
 
 #### `search-keywords`
 Search keywords: available.
@@ -284,3 +241,48 @@ Holds when in scope: the client's profile says so.
 Row: community-rules needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
+
+#### `campaign-is-search`
+Row: paid-media-plan needs keyword-map (signed-off).
+When: the campaign is a search campaign.
+Holds when in scope: paid-search.
+
+#### `campaign-uses-media`
+Row: campaign-build needs design-deliverable (signed-off).
+When: the campaign uses image or video assets.
+Holds when in scope: the released plan says so.
+
+#### `campaign-is-search`
+Row: campaign-build needs keyword-map (signed-off).
+When: the campaign is a search campaign.
+Holds when in scope: paid-search.
+
+#### `channel-runs-paid`
+Row: performance-report needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-organic-social`
+Row: performance-report needs social-report (draft).
+When: the client runs that channel.
+Holds when in scope: organic-social.
+
+#### `channel-runs-organic-search`
+Row: performance-report needs ranking-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: search-optimisation.
+
+#### `channel-runs-paid`
+Row: optimisation-plan needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-organic-search`
+Row: optimisation-plan needs ranking-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: search-optimisation.
+
+#### `channel-runs-paid`
+Row: learning-log needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.

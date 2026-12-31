@@ -1,7 +1,7 @@
-// The ads and search forms close an open payment page only for a save
-// that loses an answer or could no longer be paid for; an unchanged or
-// refused save closes nothing. A page that will not close stops the
-// change.
+// A changed ads form voids the client's yes, so before payment it closes
+// the open payment page (LEDGER 4gr, 4hn); an unchanged or refused save
+// closes nothing, and a page that will not close stops the change. The
+// search form closes no page.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { adsFormStore } from "../../../packages/host-prod/src/ads-form";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
@@ -21,6 +21,13 @@ vi.mock("../src/server/data/common", async (real) => ({
     value: { prod: s.prod } }) }));
 vi.mock("../src/server/host", () => ({
   kit: async () => ({ prod: s.prod }) }));
+vi.mock("../src/server/signup", () => ({ clientWorld: async () => ({
+  closePage: async (_c: string, order: string) => {
+    if (s.stuck) return { ok: false, code: "payment-page-open",
+      message: "the page will not close" };
+    s.closed.push(order);
+    return { ok: true };
+  } }) }));
 vi.mock("../src/server/pay-page", () => ({
   closeOpenPage: async (_c: string, service: string) => {
     if (s.stuck) return { ok: false, code: "payment-page-open",
@@ -31,7 +38,7 @@ vi.mock("../src/server/pay-page", () => ({
 
 const BASE: Record<string, string | string[]> = { order: "bak-1",
   platform: "meta", "meta-page": "yes", goal: "bookings",
-  emirate: "dubai", language: "english", budget: "6000", tier: "",
+  emirate: "dubai", language: "english", budget: "6000",
   "lead-page": "100200300", "lead-form": "400500600",
   "lead-link": "https://bakery.example/enquire" };
 
@@ -64,12 +71,18 @@ async function paying() {
 
 describe("an ads save while a payment page is open", () => {
   beforeEach(() => { s.closed = []; });
-  it.each([["unchanged", {}], ["a larger budget", { budget: "9000" }],
-    ["one more emirate", { emirate: ["dubai", "sharjah"] }]])(
-    "keeps the page: %s", async (_n, change) => {
+  it("keeps the page for an unchanged save", async () => {
+    await paying();
+    expect(await save()).toContain("saved=1");
+    expect(s.closed).toEqual([]);
+  });
+  it.each([["a larger budget", { budget: "9000" }],
+    ["one more emirate", { emirate: ["dubai", "sharjah"] }],
+    ["one more platform", { platform: ["meta", "google"] }]])(
+    "closes the page: %s", async (_n, change) => {
       await paying();
       expect(await save(change)).toContain("saved=1");
-      expect(s.closed).toEqual([]);
+      expect(s.closed).toEqual(["bak-1"]);
     });
   it("closes nothing for a refused save", async () => {
     const forms = await paying();
@@ -82,14 +95,7 @@ describe("an ads save while a payment page is open", () => {
   it("closes the page when an answer goes missing", async () => {
     await paying();
     expect(await save(LOSES)).toContain("saved=1");
-    expect(s.closed).toEqual(["paid-social"]);
-  });
-  it("closes the page when the change could not be paid for", async () => {
-    await paying();
-    // Google Search has no writer here: the till would now name it too
-    expect(await save({ platform: ["meta", "google"] }))
-      .toContain("saved=1");
-    expect(s.closed).toEqual(["paid-social"]);
+    expect(s.closed).toEqual(["bak-1"]);
   });
   it("is not taken while the page will not close", async () => {
     const forms = await paying();

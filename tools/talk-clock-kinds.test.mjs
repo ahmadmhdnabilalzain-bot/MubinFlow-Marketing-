@@ -18,8 +18,6 @@ const { marketingMemoryStore, marketingTalkHold } = await import(
   '../packages/marketing/src/marketing/index.ts');
 const { marketingTalkOpen } = await import(
   '../packages/engine/src/marketing/index.ts');
-const { FLOOR_TALKS_FILE, floorFiledTalks, floorResumed } = await import(
-  '../packages/marketing/src/marketing/services/floor-guide-resume.ts');
 const { channels } = JSON.parse(fs.readFileSync(new URL(
   '../org/talk-channels.json', import.meta.url), 'utf8'));
 
@@ -29,7 +27,6 @@ const ALSO_IN_FOLDERS = {
   'floor-judge': { only: false, test: 'tools/floor-release.test.mjs' },
 };
 const NOT_CLOCKED = {
-  'floor-guide': 'its run files a held row; a next run resumes the talk',
   'read-back': 'not clocked, deleted in merge 3',
 };
 
@@ -54,7 +51,7 @@ test('each kind has a home and its one clock, or is named', () => {
 
 test('the register itself names what no clock takes up', () => {
   assert.deepEqual(channels.filter((c) => c.notClocked).map((c) => c.id),
-    ['floor-guide']);
+    []);
 });
 
 test('each name here is a kind, and each folder kind has its test', () => {
@@ -105,17 +102,4 @@ test('a talk of one home is never taken up by the other clock', async () => {
   assert.match(await marketingTalkHold(store, 'demo-bakery'), /1 talk/);
   assert.match(fs.readFileSync(path.join(dir, 'held.json'), 'utf8'),
     /floor-judge:1/);
-});
-
-// no talk clock takes it up: its held row brings the next run
-// (floor-guide-held.test.mjs), which goes on from the talk as filed
-test('a floor-guide talk held by silence is resumed by a re-run', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-'));
-  const held = silent('floor-guide');
-  fs.writeFileSync(path.join(dir, FLOOR_TALKS_FILE), JSON.stringify([held]));
-  const [ask] = held.turns;
-  const again = { ...held, turns: [{ ...ask, at: '2026-12-26T09:00:00Z' }] };
-  const resumed = floorResumed(floorFiledTalks(dir).get(held.id), again);
-  // the first asking keeps its time and the silence stays on the talk
-  assert.deepEqual(resumed.turns, held.turns);
 });

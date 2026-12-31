@@ -37,9 +37,7 @@ const TOLD = {
   'copy-review-talk.mjs': ['copy-review-talk.mjs', 'atHome'],
   'document-sheet-talk.mjs': ['talk-say.mjs', 'atHome'],
   'film-bar-talk.mjs': ['film-bar-talk.mjs', 'atHome'],
-  'gap-handover.mjs': ['usage.mjs', 'fileTalks'],
   'gen-loop-talk.mjs': ['gen-loop.mjs', 'atHome'],
-  'guide-audit.mjs': ['guide-audit.mjs', 'fileTalks'],
   'hand-over.mjs': ['hand-over.mjs', 'atHome'],
   'interaction-ruling.mjs': ['website-interaction.mjs', 'atHome'],
   'interaction-trial.mjs': ['interaction-trial.mjs', 'atHome'],
@@ -136,7 +134,7 @@ test('by source: every talk kind of the tools road has a told place', () => {
 
 /** The writers that can file a row with no job known. A new one is a
  * row nobody can tie to an order. */
-const NO_ORDER = ['held-list.mjs', 'talk-row.mjs'];
+const NO_ORDER = ['held-list.mjs', 'talk-row.mjs',];
 
 test('by source: who files a row with no job known is named', () => {
   const taken = /from '\.\/job-name\.mjs'/;

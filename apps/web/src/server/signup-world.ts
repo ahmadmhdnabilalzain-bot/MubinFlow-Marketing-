@@ -7,12 +7,11 @@
 import { loadServer } from "./load";
 import path from "node:path";
 import {
-  buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
+  buildPdf, closePayPage, createFlow, ensureInvoice, fromFils, handleCallback,
   invoiceRows, loadTexts, marketingPriceOf, marketingPriceShown, maySpendOn,
-  mayStudy, priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
-  showAed, storeBook, storeListMissing, storeStudyFee, storeTiers,
-  studyProgress,
-  tierLinesFrom, uaeDay, type Supplier, type Tiers,
+  priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
+  showAed, storeBook, storeListMissing,
+  uaeDay, type Supplier,
 } from "@payroll/marketing-signup";
 import { choosePay, livePayOnly } from "@payroll/marketing-pay-stripe";
 import { supplierOf } from "./issuer";
@@ -20,40 +19,6 @@ import { paymentsOn } from "./flags";
 import { paySecret } from "./pay-secret";
 import { priceTable } from "./price-table";
 import type { HostKit } from "./kit";
-
-/** Demonstration tiers, in the shape of the recommendation's tier
- * rows. They stand in only when MARKETING_SIGNUP_DEMO_TIERS=1 and a
- * client has no recommendation yet; a real recommendation wins. */
-const row = (platform: string, presents: string, kind: string,
-  perWeek: number, priceEach: string, lengthSeconds?: number) =>
-  ({ platform, presents, kind, perWeek, priceEach,
-    ...(lengthSeconds ? { lengthSeconds } : {}) });
-const SEARCH = { service: "search", workId: "search-month",
-  name: "SEO, GEO and related services", priceForPeriod: "137.72" };
-const DEMO: unknown[] = [
-  { tier: "lean", boostingForPeriod: "0.00",
-    plan: [row("instagram", "picture-post", "image", 2, "8.03")],
-    services: [] },
-  { tier: "standard", boostingForPeriod: "400.00",
-    plan: [row("instagram", "picture-post", "image", 3, "8.03"),
-      row("instagram", "reel", "short-video", 2, "75.47", 15)],
-    services: [SEARCH] },
-  { tier: "ambitious", boostingForPeriod: "900.00",
-    plan: [row("instagram", "picture-post", "image", 4, "8.03"),
-      row("instagram", "reel", "short-video", 3, "75.47", 15),
-      row("tiktok", "creator-film", "short-video", 1, "210.00", 30)],
-    services: [SEARCH] },
-];
-const demoLines = () => DEMO.flatMap((t) => tierLinesFrom(t) ?? []);
-
-function tiersOf(k: HostKit, now: () => Date): Tiers {
-  const real = storeTiers(k.ports.store, now);
-  if (process.env.MARKETING_SIGNUP_DEMO_TIERS !== "1") return real;
-  return { prices: real.prices, async of(client) {
-    const own = await real.of(client);
-    return own.length > 0 ? own : demoLines();
-  } };
-}
 
 /** Where the payment secrets are: the production host's vault by the
  * names its configuration gives (and only when Stripe is switched
@@ -94,19 +59,18 @@ async function open(k: HostKit) {
   scripted.port), env);
   const SUPPLIER = supplierOf(env);
   const book = storeBook(k.ports.store, k.capabilities.billing);
-  const studyFee = storeStudyFee(k.ports.store, SUPPLIER.issuer);
   const texts = loadTexts(path.join(process.cwd(), "..", "..",
     "packages", "signup", "texts"));
   const now = () => new Date();
   // the owner's price table: a 0 is not set yet (LEDGER 4qq, 5ca)
   const prices = priceTable();
   // the holds and the carry-forward are the host's own (5bf, 4un)
-  const holds = (await loadServer<Holds>(
-    "../../../../packages/host-prod/src/checkout-holds.ts"))
-    .checkoutHolds(k.ports.store, k.prod);
+  const hooks = await loadServer<Holds>(
+    "../../../../packages/host-prod/src/checkout-holds.ts");
+  const holds = hooks.checkoutHolds(k.ports.store, k.prod);
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now,
-    tiers: tiersOf(k, now), studyFee, prices,
+    prices,
     listMissing: storeListMissing(k.ports.store),
     paymentsOn: () => paymentsOn(),
     ...holds });
@@ -132,21 +96,18 @@ async function open(k: HostKit) {
       marketingPriceShown(prices, o),
     /** Which provider takes the payment: said on the page. */
     provider: chosen.name, pending: scripted.pending,
+    closePage: (client: string, id: string) =>
+      closePayPage({ book, pay: chosen.port }, client, id),
     callPending: scripted.call,
     /** May this client's spending work start today: its period of the
      * day (its plan, budget or order) must be paid. */
     spend: (client: string) => maySpendOn(book, k.ports.store, client,
       uaeDay(now())),
-    /** The study fee in fils (null: none) and whether the study of
-     * a client may start. */
-    studyFee,
-    study: async (client: string) =>
-      mayStudy(book, client, await studyFee()),
-    progress: (client: string) => studyProgress(k.ports.store, client),
     /** The provider's call-back, verified and acted on once. */
     callback: (body: string, sig: string) => handleCallback({ book,
       pay: chosen.port, supplier: SUPPLIER, now, onPaid,
-      owed: flow.owed, onHeld: holds.onHeld }, body, sig),
+      owed: flow.owed, onHeld: holds.onHeld,
+      onThirdFailure: hooks.cardFailedOf(k.prod) }, body, sig),
     /** An invoice as a PDF: asked of the book, never from the URL. */
     async pdf(client: string, number: string) {
       const v = await book.invoice(client, number);

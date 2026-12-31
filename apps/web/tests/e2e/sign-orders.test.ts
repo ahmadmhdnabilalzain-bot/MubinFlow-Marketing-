@@ -1,13 +1,14 @@
-// The owner's signing page in a browser (LEDGER 4te, 4tm): brief v7 of
-// the mubinflow.ae order shown to the signed-in owner; a stranger meets
-// a 404; a wrong word is refused in words; the typed word signs (on a
-// COPY of the order, never the live one). Screenshots:
+// The owner's signing page in a browser (LEDGER 4te, 4tm): the brief of
+// a made-up order shown to the signed-in owner; a stranger meets
+// a 404; a wrong word is refused in words; the typed word signs.
+// Screenshots:
 // docs/screens/order-confirm.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, makeRun, startApp, type Server } from "./kit";
+import { MADE_ID as ID, madeBrief } from "../made-brief";
 
 type Page = import("playwright").Page;
 const REPO = path.resolve(import.meta.dirname, "../../../..");
@@ -15,7 +16,6 @@ const REPO = path.resolve(import.meta.dirname, "../../../..");
 const OUT = process.env["SIGN_SHOTS"] === "1"
   ? path.join(REPO, "docs/screens/order-confirm")
   : fs.mkdtempSync(path.join(os.tmpdir(), "sign-orders-"));
-const ID = "mubinflow-ae-site";
 const OWNER = "boss@example.test";
 const PORT = 3193;
 let app: Server;
@@ -23,16 +23,14 @@ let browser: Awaited<ReturnType<typeof chromium.launch>>;
 
 beforeAll(async () => {
   const folder = makeRun();
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "soe-"));
-  const home = path.join(root, ID);
-  // a frozen copy of the order awaiting its brief, not the live order
-  fs.cpSync(path.join(REPO, "jobs/fixtures/site-order-awaiting-brief"), home,
-    { recursive: true });
-  const f = path.join(home, "order.json");
-  const o = JSON.parse(fs.readFileSync(f, "utf8"));
-  o.awaiting = o.awaiting.map((a: { doc: string }) => ({ ...a,
-    doc: a.doc.replace(/^jobs\/mubinflow-ae-site\//, `${home}/`) }));
-  fs.writeFileSync(f, JSON.stringify(o, null, 2));
+  const { root } = madeBrief(REPO, "soe-");
+  // a second order that is a client's own
+  const theirs = path.join(root, "their-order");
+  fs.cpSync(path.join(root, ID), theirs, { recursive: true });
+  const f = path.join(theirs, "order.json");
+  const o = JSON.parse(fs.readFileSync(f, "utf8")) as object;
+  fs.writeFileSync(f, JSON.stringify({ ...o, orderId: "their-order",
+    client: "their-order", ownSite: false }));
   fs.mkdirSync(OUT, { recursive: true });
   app = await startApp(folder, PORT, { MARKETING_AUTH: "scripted",
     MARKETING_OWNER_EMAILS: OWNER, MF_JOBS_ROOT: root,
@@ -62,9 +60,25 @@ describe("the owner's page for signing", () => {
     expect(r?.status()).toBe(404);
     await ctx.close();
   }, 120_000);
+  it("a client's order is refused aloud and is not listed", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390,
+      height: 700 } });
+    ctx.setDefaultTimeout(90_000);
+    const p = await ctx.newPage();
+    await signIn(p, OWNER);
+    await p.goto(`${app.url}/sign/orders/their-order`);
+    expect(await p.locator('[data-testid="not-yours"]').innerText())
+      .toMatch(/only that client can sign it/);
+    expect(await p.locator('[data-testid="word"]').count()).toBe(0);
+    await p.screenshot({ path: `${OUT}/client-order-phone.png` });
+    await p.goto(`${app.url}/sign/orders`);
+    await p.waitForSelector(`a[href$="/sign/orders/${ID}"]`);
+    expect(await p.locator('a[href$="their-order"]').count()).toBe(0);
+    await ctx.close();
+  }, 240_000);
   for (const [name, w, h] of [["phone", 390, 900],
     ["desktop", 1280, 900]] as const) {
-    it(`shows brief v7, refuses a wrong word, signs, ${name}`, async () => {
+    it(`shows the brief, refuses a wrong word, signs, ${name}`, async () => {
       const ctx = await browser.newContext({ viewport: { width: w,
         height: h } });
       ctx.setDefaultTimeout(90_000);
@@ -76,7 +90,7 @@ describe("the owner's page for signing", () => {
         await p.screenshot({ path: `${OUT}/failed-${name}.png` });
         throw new Error(`${e}\n${(await p.innerText("body")).slice(0, 400)}`);
       });
-      expect(await p.innerText("body")).toContain("version 8");
+      expect(await p.innerText("body")).toContain("version 1");
       await p.screenshot({ path: `${OUT}/brief-${name}.png`,
         fullPage: true });
       await p.fill('[data-testid="word"]', "banana");
@@ -88,7 +102,7 @@ describe("the owner's page for signing", () => {
         await p.fill('[data-testid="word"]', "Confirmed");
         await p.click('[data-testid="sign"]');
         await p.waitForURL(/[?]r=ok/, { timeout: 120_000 });
-        expect(await p.innerText("body")).toContain("writing the page");
+        expect(await p.innerText("body")).toContain("Nothing to confirm");
         await p.screenshot({ path: `${OUT}/signed-copy-${name}.png` });
       }
       await ctx.close();

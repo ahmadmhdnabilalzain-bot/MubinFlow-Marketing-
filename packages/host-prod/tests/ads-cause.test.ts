@@ -8,13 +8,15 @@ import {
 } from "@payroll/marketing-worker-service";
 import { adsCauseView, adsDoorsOf, adsFormStore, fileAdsCause, liftAds }
   from "../src";
+import { CLIENT_WORDS_MAX } from "../../client-api/src/limits";
 import { pgRecords } from "../src/kv";
+import { agreedYes } from "./ads-agreed";
 import { CLIENT, freshDb, host } from "./kit";
 
 const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "awareness", emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 3000, tier: null,
+  monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" } };
 const me = { client: CLIENT, name: "Noor" };
 
@@ -25,6 +27,7 @@ async function world() {
     at: h.time.iso(), event: { id: "evt-1" } }, false);
   expect(await adsFormStore(h.db, h.time.iso).save(CLIENT, ORDER, FORM))
     .toMatchObject({ ok: true });
+  await agreedYes(h, ORDER, FORM.monthlyAdBudgetAed);
   const said: AdsInbound[] = Array.from({ length: 5 }, (_, i) => ({
     id: `m${i}`, platform: "meta", kind: "comment", from: `u${i}`,
     text: "boycott them", at: h.time.iso() }));
@@ -101,7 +104,7 @@ describe("a cause the client files", () => {
   it("is refused empty, too long, or under another's order", async () => {
     const w = await world();
     for (const [seat, a] of [[me, { about: "all", words: " " }],
-      [me, { about: "all", words: "x".repeat(501) }],
+      [me, { about: "all", words: "x".repeat(CLIENT_WORDS_MAX + 1) }],
       [me, { about: "radio", words: "late" }],
       [{ client: "another", name: "X" }, { about: "all", words: "late" }],
     ] as const) {

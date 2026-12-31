@@ -14,7 +14,7 @@ import {
 import type { ProdHost } from "./build";
 import { adsDoorsOf } from "./ads-doors";
 import { clientAssets } from "./ads-assets";
-import { adsAnswerLost, adsFormStore } from "./ads-form";
+import { adsFormStore } from "./ads-form";
 
 export const ADS_SERVICE = "paid-social";
 
@@ -24,10 +24,11 @@ export const FILL_THE_FORM = "Your ads order needs its form first: the "
   + "your own monthly ad budget. Fill it in, then pay.";
 
 /** A saved form as the fields that would save it again. */
-/** The form as its client filled it. */
-export const fieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
+/** The form as its client filled it: the fields that would save it
+ * again. */
+export const adsFieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
   goal: f.goal, emirates: f.emirates, languages: f.languages,
-  monthlyAdBudgetAed: f.adBudget.monthlyAed, tier: f.package.tier,
+  monthlyAdBudgetAed: f.adBudget.monthlyAed,
   destination: f.destination ?? null,
   ...(f.accounts ? { accounts: f.accounts } : {}) });
 
@@ -54,16 +55,6 @@ export async function adsPayFault(h: ProdHost, client: string,
     ?? adsMediaRefusal(on, await clientAssets(h).files(client));
 }
 
-/** True where saving `now` over `was` must close an open payment page:
- * an answer goes missing, or the change stops the form being payable. */
-export async function adsPageMustClose(h: ProdHost, client: string,
-  was: MarketingAdsForm, now: MarketingAdsForm): Promise<boolean> {
-  if (adsAnswerLost(was, now)) return true;
-  const fault = await adsPayFault(h, client, now);
-  return fault !== undefined
-    && fault !== await adsPayFault(h, client, was);
-}
-
 /** The sign-up flow's two hooks for the ads service. */
 export function adsFormGate(h: ProdHost) {
   const forms = adsFormStore(h.db, h.time.iso);
@@ -86,7 +77,7 @@ export function adsFormGate(h: ProdHost) {
         const f = await forms.read(x.id);
         if (f?.client !== client) continue;
         // an earlier form that no longer fits is left: the client fills
-        await forms.save(client, o.id, fieldsOf(f));
+        await forms.save(client, o.id, adsFieldsOf(f));
         return;
       }
     },

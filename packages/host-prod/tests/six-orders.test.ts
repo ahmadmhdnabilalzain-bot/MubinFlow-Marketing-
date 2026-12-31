@@ -18,13 +18,10 @@ import { world } from "./order-world";
 import { giveAdFiles } from "./ads-files-kit";
 import { BEFORE, folders, seen, tmp } from "./six-orders-world";
 import "../../../tools/lib/gate-testkit.mjs";
-import { pageOf } from "../../../tools/lib/readback-testkit.mjs";
-import { factsOf } from "../../../tools/lib/read-back.mjs";
-import { answerReadBack } from "@payroll/marketing-worker-service";
-import { pgRecords } from "../src/kv";
 import { marketingTalkHold } from "@payroll/marketing/marketing";
 import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
+import { pointedReply } from "../../../tools/lib/points-testkit.mjs";
 
 const HOUR = 3_600_000;
 /** The agents' model too is a stand-in: asked to research it finds
@@ -37,13 +34,11 @@ const SESSION = { run: async (r: any) => {
     usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 } };
 } };
 const RECEIVED = "We have your order. Next we send you";
-const READ_BACK = "Here is what we understood";
 /** A claim that made work is there to be seen. */
 const MADE_READY = new RegExp("ready (to look|to see|for you)|"
   + "(month|concept|video|post)s? (is|are) ready", "i");
 let asked = 0;
 /** Whether the account manager takes the read-back page. */
-let taken = true;
 const reached: string[] = [];
 const LINES: string[] = [];
 
@@ -83,7 +78,7 @@ beforeAll(() => {
   // to work from, as a seat does, and refuses to make anything
   useSpawn(fakeSeat((m: string) => { asked += 1;
     return m.includes("Say whether you received it")
-      ? '{"settled":true,"words":"I work from it."}'
+      ? pointedReply(m, '{"settled":true,"words":"I work from it."}')
       : "I cannot do this in this run."; }));
   vi.stubGlobal("fetch", async (u: unknown) => {
     reached.push(String(u));
@@ -99,23 +94,6 @@ afterAll(() => {
       + `network tries, all refused: ${reached.length}`].join("\n") + "\n");
   }
 });
-
-/** Stand-in writers: the review is held, so no real page is made. */
-function standInPages(wiring: Awaited<ReturnType<typeof wiringOf>>,
-  file: string) {
-  wiring.readBack!.page = async () => ({ en: "A stand-in page.",
-    ar: "صفحة تجريبية." });
-  wiring.readBack!.orders!.seat = () => async (a) => {
-    // withheld: the confirmation is asked for and never comes
-    if (!taken && a.system.includes("Confirm or not")) return { text: "" };
-    // the account manager takes the page written for them, or does not
-    if (a.system.includes("Confirm or not")) {
-      return { text: '{"settled":true,"words":"I take the page."}' };
-    }
-    const f = factsOf(JSON.parse(fs.readFileSync(file, "utf8")));
-    return { text: JSON.stringify({ summary: pageOf(f), facts: f }) };
-  };
-}
 
 /** One order from sign-up to where three days of the runner leave it. */
 async function drive(service: string) {
@@ -137,8 +115,6 @@ async function drive(service: string) {
   });
   expect(await w.s.callback(w.ev.body, w.ev.signature))
     .toMatchObject({ ok: true });
-  standInPages(w.wiring, path.join(dirs.MARKETING_ORDERS_DIR, CLIENT,
-    "order.json"));
   const steps = runnerSteps(w.h, w.wiring, "weekly");
   const failed = new Set<string>();
   const run = async (turns: number) => {
@@ -152,19 +128,7 @@ async function drive(service: string) {
   };
   await w.round();
   await run(12);
-  const first = await seen(w);
-  const answer = () => answerReadBack(pgRecords(w.h.db, w.h.time.iso),
-    CLIENT, w.order, { text: "confirm", by: "u1", at: w.h.time.iso(),
-      isWord: () => true });
-  // with no confirmation there is no page for the client to confirm
-  if (!taken) {
-    expect(await answer()).toBeNull();
-    return { w, first, last: first, failed: [...failed], dirs };
-  }
-  // the client confirms the page on their thread
-  expect(await answer()).toBe("confirmed");
-  await run(4);
-  return { w, first, last: await seen(w), failed: [...failed], dirs };
+  return { w, last: await seen(w), failed: [...failed], dirs };
 }
 
 describe("one stand-in order of each service", () => {
@@ -174,7 +138,7 @@ describe("one stand-in order of each service", () => {
     const logged = vi.spyOn(console, "error").mockImplementation((...a) => {
       errors.push(a.join(" ").slice(0, 300));
     });
-    const { w, first, last, failed, dirs } = await drive(service);
+    const { w, last, failed, dirs } = await drive(service);
     LINES.push(`== ${service}`,
       wrap(`documents: ${last.made.join(", ") || "none"}`),
       wrap(`client told: ${[...new Set(last.told)].join(" | ")
@@ -183,11 +147,9 @@ describe("one stand-in order of each service", () => {
       wrap(`runner failures: ${failed.join(" | ") || "none"}; logged `
         + `errors: ${errors.join(" | ") || "none"}`));
     logged.mockRestore();
-    // the start at payment and the one the confirmation queued
+    // one start, at payment: nothing waits for the client after it
     expect(last.units.filter((u) => u["kind"] === "website-order-start")
-      .map((u) => u["state"])).toEqual(["done", "done"]);
-    expect(first.told.filter((t) => t.startsWith(READ_BACK)))
-      .toHaveLength(1);
+      .map((u) => u["state"])).toEqual(["done"]);
     expect(failed).toEqual([]);
     expect(errors).toEqual([]);
     // every talk, in the store and on the order's files, is confirmed
@@ -196,7 +158,7 @@ describe("one stand-in order of each service", () => {
     expect(talks.filter((t) => !t.endsWith(" confirmed"))).toEqual([]);
     LINES.push(wrap(`talks on files: ${talks.join(", ") || "none"}`));
     // no order stops with neither the client nor the team told
-    expect(first.told.length + first.team.length).toBeGreaterThan(0);
+    expect(last.told.length + last.team.length).toBeGreaterThan(0);
     // one plain message at payment, and nothing is called ready while
     // only stand-ins could have made it
     expect(last.told.filter((t) => t.startsWith(RECEIVED))).toHaveLength(1);
@@ -206,26 +168,6 @@ describe("one stand-in order of each service", () => {
     if (service === "logo-identity") {
       expect(last.team).toContain("maker-paused (open)");
     }
-    if (service === "website") {
-      expect(first.team).toContain("read-back-waiting (open)");
-      expect(last.team).toContain("read-back-waiting (cleared)");
-      expect(last.told.length).toBeGreaterThan(0);
-    }
-    await w.h.close();
-  }, 200_000);
-
-  it("website: a confirmation withheld stops the order", async () => {
-    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
-    taken = false;
-    const { w, first, failed, dirs } = await drive("website")
-      .finally(() => { taken = true; });
-    logged.mockRestore();
-    // no page reaches the client; the team is told, and why
-    expect(first.told.filter((t) => t.startsWith(READ_BACK))).toEqual([]);
-    expect(first.team).toContain("client-not-told (open)");
-    expect(Object.values(dirs).flatMap(talksIn))
-      .toContain("read-back answered");
-    expect(failed).toContainEqual(expect.stringContaining("talk: "));
     await w.h.close();
   }, 200_000);
 });

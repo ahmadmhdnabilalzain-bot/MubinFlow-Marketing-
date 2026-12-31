@@ -7,6 +7,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { checkRound } from './lib/adjust-check.mjs';
+import { fileSources } from './lib/made-order.mjs';
+
+const FIXTURE = new URL('../packages/contract/tests/marketing-fixture.ts',
+  import.meta.url).href;
 
 /** One round checked with a reviewer that answers `text`; answers what was
  * filed on the round, undefined where nothing was. */
@@ -41,6 +45,7 @@ async function checkedWith(t, text) {
 }
 
 const YES = JSON.stringify({ pass: true, words: 'The headline reads well.' });
+import { deciding, workDecided } from './lib/ruling-model.mjs';
 
 test('a pass hands on the reviewer\'s own words', async (t) => {
   for (const text of [YES, `\`\`\`json\n${YES}\n\`\`\``]) {
@@ -81,6 +86,15 @@ test('a ruler that never says whether it stands is asked twice', async (t) => {
   await store.create(C, 'job', { client: C, number: job, n: 1,
     kind: 'website', title: 'Site', order: 'o1', openedAt: now,
     openedBy: { kind: 'agent', id: 'account-manager' } });
+  // the ruler reads the change against the order's signed brief
+  const { loadFixture } = await import(FIXTURE);
+  const signed = loadFixture('client-brief');
+  // the sample is signed and confirmed; its release is of another day
+  const { release: _r, ...own } = signed.envelope;
+  const brief = await store.create(C, 'document', { client: C,
+    jobNumber: job, body: signed.body,
+    envelope: { ...own, client: C, status: 'signed-off' } });
+  assert.ok(brief.ok, brief.message);
   const i = { client: C, job, round: 1, maker: 'web-developer',
     reviewer: 'quality-reviewer', now };
   await s.marketingBuildTalk(store, i, 'asked', 'The price is missing.');
@@ -90,11 +104,13 @@ test('a ruler that never says whether it stands is asked twice', async (t) => {
   }
   let rulings = 0;
   const marks = [];
+  const ruled = [];
   const reply = (step) => (step === 'adjust-rule'
     ? (rulings += 1, JSON.stringify({ words: 'Add the price.' }))
     : JSON.stringify({ pass: false, words: 'No price on the page.' }));
   const ask = async ({ step }) => {
     marks.push([step, inTalk()]);
+    if (step === 'adjust-rule') ruled.push([deciding(), workDecided()?.text]);
     return { text: reply(step) };
   };
   const w = { client: C, job, env: { now: () => now }, store,
@@ -115,6 +131,9 @@ test('a ruler that never says whether it stands is asked twice', async (t) => {
   await run();
   await run();
   assert.equal(rulings, 2);
+  // each asking is a ruling, with the pages in front of it (5dp, 5dh)
+  assert.deepEqual(ruled, [[true, 'The pages as built.'],
+    [true, 'The pages as built.']]);
   // the manager's question is a talk's: never answered from the store
   assert.deepEqual(marks.filter(([step, marked]) => step === 'adjust-rule'
     && !marked), []);
@@ -140,9 +159,7 @@ test('after a ruling, only a changed folder passes', async (t) => {
     import.meta.url).href;
   const m = await import(at('index.ts'));
   const { marketingMemoryStore } = await import(at('memory/store.ts'));
-  const { loadFixture } = await import(new URL(
-    '../packages/contract/tests/marketing-fixture.ts',
-    import.meta.url).href);
+  const { loadFixture } = await import(FIXTURE);
   const store = marketingMemoryStore();
   const C = 'mubinflow-ae-site';
   let tick = 0;
@@ -152,16 +169,20 @@ test('after a ruling, only a changed folder passes', async (t) => {
     strict: false, createdAt: env.now() });
   const boss = { kind: 'agent', id: 'operations-manager' };
   const j = await m.marketingOpenJob(env, { client: C, kind: 'website',
-    title: 'Site', by: boss });
+    title: 'Site', order: 'o1', by: boss });
   const job = j.job.number;
   const f = loadFixture('website-build');
   const { release: _r, ...base } = f.envelope;
-  await store.create(C, 'document', { client: C, jobNumber: job,
+  await fileSources({ store, client: C, job }, base.builtFrom);
+  const built = await store.create(C, 'document', { client: C,
+    jobNumber: job,
     envelope: { ...base, client: C, version: 40, status: 'signed-off',
       signOff: { by: 'operations-manager', date: '2027-07-01' } },
     body: f.body });
+  assert.ok(built.ok, built.message);
   const asked = await m.marketingAdjustmentAsked(env, C, job, boss,
     'Show the price.');
+  assert.ok(asked.ok, asked.message);
   let pass = false;
   let taken = false;
   const ask = async (a) => ({ text: JSON.stringify(

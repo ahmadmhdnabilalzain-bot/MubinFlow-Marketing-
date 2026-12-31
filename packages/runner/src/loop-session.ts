@@ -21,7 +21,7 @@ export type ChatSessionOptions = LoopSessionOptions & {
   gate?: (text: string) => string[];
   onRecord?: (record: unknown) => void };
 
-/** `inner`, with each client chat reply on the loop: pool segments in
+/** `inner`, with each client chat reply on the loop: the owner's rules in
  * the first message, Sonnet drafts live, the Opus review wired but off
  * while the owner's hold (4ua) stands. `gate` is the owner-terms gate. */
 export const chatSession = (inner: ModelSession,

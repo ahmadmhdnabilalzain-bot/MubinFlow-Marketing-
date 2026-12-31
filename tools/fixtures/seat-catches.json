@@ -57,10 +57,6 @@
    1,
    "a talk seat: no words is an unanswered ask, held on the clock"
   ],
-  "tools/lib/make-read.mjs": [
-   1,
-   "queueing client questions after the read: never a failed step"
-  ],
   "tools/lib/open-talk.mjs": [
    1,
    "parsing an answer that came, no seat is asked"
@@ -84,10 +80,6 @@
   "tools/lib/preview-preflight.mjs": [
    1,
    "reads the judging hold, no seat is asked"
-  ],
-  "tools/lib/talk-ask.mjs": [
-   1,
-   "the talk counts an unanswered ask and holds it on the clock"
   ],
   "tools/prompt-pair-scenario.mjs": [
    1,

@@ -143,7 +143,7 @@ describe("marketingArtifact: the catalogue rules", () => {
   });
   it("keeps points, a ledger, answers, returns and changed sections",
     () => {
-      const point = { id: "pl-1", text: "Budget", rule: "a figure has a "
+      const point = { id: "pl-1", wrong: "Budget", rule: "a figure has a "
         + "basis", kind: "blocking", ground: "figure", section: "budget" };
       const ok = issues(Strategy, doc({ returns: 1, changed: ["budget"],
         answers: [{ point: "pl-1", done: "Basis added." }],
@@ -160,7 +160,7 @@ describe("marketingArtifact: the catalogue rules", () => {
     () => {
       const bad = issues(Strategy, doc({ reviews: [{ by:
         "performance-lead", verdict: "change", date: "2026-12-07",
-      points: [{ id: "x", text: "t", rule: "r", kind: "maybe" }],
+      points: [{ id: "x", wrong: "t", rule: "r", kind: "maybe" }],
       extra: 1 }] }));
       expect(bad.length).toBeGreaterThan(0);
     });
@@ -338,7 +338,8 @@ describe("handOff.to all", () => {
 
 describe("a provisional document", () => {
   const rest = [{ field: "budget.mediaMonthly",
-    basis: "Benchmark of the pack, dated 2026-12-01" }];
+    basis: "Benchmark of the pack, dated 2026-12-01",
+    owner: "performance-lead" }];
   it("carries the assumptions it rests on", () => {
     expect(issues(Strategy, doc({ provisional: rest }))).toEqual([]);
     expect(issues(Strategy, doc({ provisional: [{ field: "x" }] })))

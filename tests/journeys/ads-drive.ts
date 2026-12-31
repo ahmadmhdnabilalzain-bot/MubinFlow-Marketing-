@@ -3,7 +3,6 @@
 // ad account), the client's form, and the client's moves through the
 // production door: the form record, the signed-in acts, the jobs table
 // at later instants and the reply step. Nothing here is a real platform.
-import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { actAds, adsViewOf, type AdsSeams } from "../../packages/host-prod/src";
 import { adsFormStore } from "../../packages/host-prod/src/ads-form";
 import { handInAdFiles } from "./ad-files";
@@ -19,7 +18,7 @@ import { payAndStart, signUp, type World } from "./world";
 
 export const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english",
-    "emirati-arabic"], monthlyAdBudgetAed: 3000, tier: null,
+    "emirati-arabic"], monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
@@ -56,23 +55,6 @@ export function recordedPlatform() {
   return { seams, log, spend, inbox, sent };
 }
 
-/** The client's approved plan for the order's period, its charge paid:
- * the lifecycle's own step before anything that spends (the spend rule
- * reads it; nothing here makes the rule weaker). */
-async function approvePlan(w: World, client: string, order: string) {
-  const period = /\d{4}-\d{2}-\d{2}-\d+d$/.exec(order)![0];
-  const store = w.h.ports.store;
-  const charge = "00000000-0000-4000-8000-00000000d002";
-  const made = await store.create(client, "charge", {
-    ...marketingFixture("charge"), client, id: charge,
-    state: "succeeded" } as never);
-  const plan = await store.create(client, "plan-approval", {
-    ...marketingFixture("plan-approval"), client,
-    id: "00000000-0000-4000-8000-00000000d001", period, charge,
-    packageSize: 1 } as never);
-  if (!made.ok || !plan.ok) throw new Error("the plan could not be kept");
-}
-
 /** One ads client: signed up, form saved, paid, with the production
  * door's first step taken. `at(min)` moves the host clock. */
 export async function paidAdsClient(w: World, t: { did(s: string): void }) {
@@ -87,8 +69,8 @@ export async function paidAdsClient(w: World, t: { did(s: string): void }) {
   await saveProfile(w, up.client);
   // paid on the 20th: the plan begins on the 21st, when the client acts
   w.clock.set(Date.UTC(2026, 11, 20, 9));
-  const unit = await payAndStart(w, t, up as Required<typeof up>);
-  await approvePlan(w, up.client, up.order.id);
+  const unit = await payAndStart(w, t,
+    up as Required<typeof up> & { job: string });
   const env = jobsEnv(w.h, w.wiring, "journey") as unknown as JobEnv;
   const records = pgRecords(w.h.db, w.h.time.iso);
   const t0 = Date.UTC(2026, 11, 21, 6);

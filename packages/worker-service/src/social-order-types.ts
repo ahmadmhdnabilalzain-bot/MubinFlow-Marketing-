@@ -205,7 +205,6 @@ export type SocialRecord = { step: string; since: string;
     /** The earliest day a video may be placed (4xa). */
     videoFrom: string };
   /** When the client was asked who buys (4zd). */
-  buyerAsked?: string;
   closed?: boolean; made?: boolean; delivered?: boolean; done?: boolean;
   /** Pieces a manager closed off unmade, and the row of an order that
    * waits undelivered with no other. */
@@ -225,8 +224,8 @@ export type SocialFacts = {
   ownOrder?: boolean;
   /** A person must release this client's public pieces. */
   regulated: boolean;
-  /** Pieces in the package. */
-  count: number; business: string;
+  /** Pieces in the package, 12 or 24; absent where none is on file. */
+  count?: number; business: string;
   /** The first publishing day the client chose (4wm), Gulf date. */
   firstDay?: string;
   /** The owner's test order (4wr): one piece at a time. */
@@ -273,7 +272,6 @@ export interface SocialOrderPorts {
   | { ok: false; reasons: string[] }>;
   facts(client: string, order: string): Promise<SocialFacts>;
   /** The parts of who buys that nobody has said yet. */
-  buyerGaps?(client: string, order: string): Promise<string[]>;
   /** Writes the first set: all text in both languages, the pictures. */
   makeSet(client: string, order: string, count: number, at: string,
     firstDay?: string, mix?: Mix):

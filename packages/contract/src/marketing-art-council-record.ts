@@ -10,10 +10,9 @@ import { requireBuiltFrom } from "./marketing-attention-case";
 import { MarketingStepId } from "./marketing-product-ids";
 import { MARKETING_CONCEPT_COUNT } from "./marketing-landing-concepts";
 
-/** The council's own clock (LEDGER 4lm step 4): about two minutes, five
- * at most. A council that ran longer is refused as a record. */
+/** What a council is expected to take (LEDGER 4lm step 4): about two
+ * minutes. An expectation only: no record is refused for its time. */
 export const MARKETING_COUNCIL_TARGET_SECONDS = 120;
-export const MARKETING_COUNCIL_LIMIT_SECONDS = 300;
 /** At least three members, on at least two models (one vendor may do). */
 export const MARKETING_COUNCIL_MIN_MEMBERS = 3;
 export const MARKETING_COUNCIL_MIN_MODELS = 2;
@@ -44,9 +43,9 @@ const Draft = z.strictObject({
 });
 
 const Timing = marketingSection({
-  seconds: z.number().min(1).max(MARKETING_COUNCIL_LIMIT_SECONDS),
+  // no time limit on a council (5dp): a longer run is recorded as it was
+  seconds: z.number().min(1),
   targetSeconds: z.literal(MARKETING_COUNCIL_TARGET_SECONDS),
-  limitSeconds: z.literal(MARKETING_COUNCIL_LIMIT_SECONDS),
   thirdVendor: z.enum(["different-vendor", "another-model-same-vendor"]),
 });
 

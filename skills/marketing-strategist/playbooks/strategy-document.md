@@ -17,7 +17,7 @@ v1 only where it is already signed.
 `client-brief` and `research-dossier`; all earlier playbook outputs. For a
 social-media client the strategy is made after payment and intake,
 before any `measurement-plan` exists: state the measures you need and leave the
-events to the analyst. `measurement-plan` follows plan approval.
+events to the analyst. `measurement-plan` follows the released strategy.
 
 ## Steps
 

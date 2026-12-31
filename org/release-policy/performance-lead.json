@@ -24,9 +24,9 @@
       "owner": "performance-lead",
       "kind": "paid",
       "level0": "person",
-      "level1": "standing",
-      "level2": "standing",
-      "standing": "budget-move-limits",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
       "person": "client",
       "inProduct": true,
       "from": ["skills/performance-lead/SKILL.md"]

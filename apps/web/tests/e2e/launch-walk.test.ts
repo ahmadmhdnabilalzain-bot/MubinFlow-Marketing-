@@ -29,7 +29,7 @@ beforeAll(async () => {
   if (SHOTS) mkdirSync(SHOTS, { recursive: true });
   app = await startApp(makeRun(), PORT, { MARKETING_AUTH: "scripted",
     MARKETING_CONNECT: "scripted", MARKETING_SIGNUP: "scripted",
-    MARKETING_SIGNUP_DEMO_TIERS: "1", MARKETING_CHAT_STANDIN: "1",
+ MARKETING_CHAT_STANDIN: "1",
     APP_ORIGIN: `http://localhost:${PORT}` });
   browser = await chromium.launch();
 }, 240_000);
@@ -71,6 +71,31 @@ async function progressView(p: Page) {
   expect(await fits(p)).toBe(true);
 }
 
+/** One message that tells the story: a story line closes only on enough
+ * of the client's own words (LEDGER 5dq, 5dv). */
+const STORY = "We are a home bakery in Dubai. I started baking for my "
+  + "neighbours after work, then orders grew, so I left my job. A "
+  + "customer messages us, we agree the cake and the day, bake it that "
+  + "morning and deliver it ourselves. We make birthday cakes and weekly "
+  + "boxes for families. I like https://example.com/ and @walkcafe";
+
+/** One question a turn: yes to each consent as it is asked, until the
+ * list to confirm is shown. */
+async function yesToEach(p: Page) {
+  const approve = p.locator('[data-testid="approve"]');
+  const reply = p.locator('[data-testid="reply"]');
+  for (let n = 0; n < 5; n += 1) {
+    await approve.or(reply).first().waitFor({ timeout: 60_000 });
+    if (await approve.count()) return;
+    const said = await p.locator("main").innerText();
+    await p.fill("textarea[name=text]", "Yes.");
+    await reply.locator("form button").first().click();
+    await p.waitForFunction((was: string) => document.querySelector("main")
+      ?.innerText !== was, said, { timeout: 60_000 });
+  }
+  await approve.waitFor({ timeout: 60_000 });
+}
+
 /** Sign-up, the service picked at checkout, the chat to its end. */
 async function walk(s: typeof SERVICES[number]) {
   const ctx = await browser.newContext({ viewport: { width: 390,
@@ -80,7 +105,7 @@ async function walk(s: typeof SERVICES[number]) {
   await shot(p, `${s.id}-1-checkout`);
   await p.fill("input[name=days]", "30");
   await p.check(`input[name=service][value=${s.intake}]`);
-  await p.locator("button[name=tier]").first().click();
+  await p.locator("[data-testid=order-service]").click();
   if (s.intake === "organic-social") await fileSocialForm(p, shot);
   await p.waitForURL(/\/client\/chat/, { timeout: 90_000 });
   await mainText(p);
@@ -92,20 +117,20 @@ async function walk(s: typeof SERVICES[number]) {
   await p.locator('[data-testid="chat-none"] button').click();
   await p.waitForSelector('[data-testid="reply"]', { timeout: 60_000 });
   await shot(p, `${s.id}-3-first-question`);
-  await p.fill("textarea[name=text]", "We are a home bakery in Dubai. "
-    + "Yes to all of these. I like https://example.com/ and @walkcafe");
+  await p.fill("textarea[name=text]", STORY + " Yes to all of these. "
+    + "I like https://example.com/ and @walkcafe");
   await p.locator('[data-testid="reply"] form button').first().click();
-  await p.waitForSelector('[data-testid="approve"]', { timeout: 60_000 });
+  await yesToEach(p);
   // the brief read back: the list of what will be delivered
   expect(await p.locator("main").innerText()).toContain("We deliver");
   await shot(p, `${s.id}-4-read-back`);
-  await p.click('[data-testid="approve"]');
-  await p.waitForSelector('[data-testid="confirm"]', { timeout: 60_000 });
-  await p.fill("input[name=text]", "yes");
-  await p.click('[data-testid="confirm"]');
-  await p.waitForSelector('[data-testid="hand-over"]', { timeout: 60_000 });
-  await shot(p, `${s.id}-5-confirmed`);
-  await p.click('[data-testid="hand-over"]');
+  // either the button or the typed yes confirms; both are walked
+  if (s.n % 2 === 1) await p.click('[data-testid="approve"]');
+  else {
+    await p.fill("input[name=text]", "yes");
+    await p.click('[data-testid="confirm"]');
+  }
+  // the one yes files the brief and hands it over at once
   await p.waitForSelector('[data-testid="chat-done"]', { timeout: 60_000 });
   await shot(p, `${s.id}-6-handed-over`);
   expect(await fits(p)).toBe(true);

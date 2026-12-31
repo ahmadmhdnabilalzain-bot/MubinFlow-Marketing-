@@ -1,5 +1,6 @@
 // One walk over a client: the lease, then read, plan and take a step
 // until nothing is left for an agent.
+import { marketingBriefSteps } from "./orchestrator-brief-jobs";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingAnswer } from "../ports";
 import { marketingKeyedId } from "./common";
@@ -15,9 +16,11 @@ import { marketingTakeBatch } from "./orchestrator-batch";
 import { marketingTakeUp } from "./orchestrator-run";
 import { marketingMeetingTurn } from "./orchestrator-meeting";
 import { marketingExpertApprovals } from "./queue-expert";
+import { marketingPaidGate } from "./orchestrator-paid-gate";
 import {
   marketingIsSeatRelease, marketingSeatReleases,
 } from "./orchestrator-seat-release";
+import { marketingBriefYesGiven } from "./orchestrator-brief-yes";
 import { marketingConsultSteps } from "./orchestrator-consult";
 import { marketingAlarmTask, marketingFigureSteps }
   from "./orchestrator-figures";
@@ -120,20 +123,31 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       }
       s.steps.push(...await marketingConsultSteps(ports.store, client,
         period, talksOnly));
+      s.steps = await marketingBriefSteps(ports.store, v.view, s.steps);
+      // before the paid gate: a step held for payment is not unmade
       if (at.ok) {
         await marketingUnmadeTold(ports.store, client, s.steps, at.instant);
       }
+      const paid = await marketingPaidGate(ports.store, client, period,
+        s.steps);
+      s.steps = paid.steps;
       const only = options.only;
       const inside = (x: { artifact: string }) =>
         only === undefined || only.includes(x.artifact);
       if (only !== undefined) w.left = s.steps.filter((x) => !inside(x));
       w.waiting = s.steps.filter((x) => !isAgent(x)
         && !marketingIsSeatRelease(x) && inside(x));
+      // the client's yes in the chat stands on the brief: nothing more
+      // of theirs is waited for
+      if (await marketingBriefYesGiven(ports, v.view) > 0) continue;
       // a release the document's own seat makes is made by the walk
       const sr = await marketingSeatReleases(ports,
         v.view, s.steps.filter(marketingIsSeatRelease));
       if (sr.released > 0) continue;
       for (const x of sr.refused) w.stopped.push(x);
+      // told once, however often the walk reads the steps again
+      w.stopped.push(...paid.waits.filter((x) =>
+        !w.stopped.some((y) => y.task === x.task)));
       // the client's own choice to let the expert decide, asked first
       const ex = await marketingExpertApprovals(ports, v.view, w.waiting);
       w.held = marketingHeldAfter(w.held, ex.held);

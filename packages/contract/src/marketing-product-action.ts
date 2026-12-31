@@ -1,8 +1,11 @@
 // Every outward action, the queue of what waits for a person, the
 // release a person makes of the exact action, and a batch.
 import { z } from "zod";
-import { IsoDate, Money, Timestamp, text } from "./primitives";
+import {
+  IsoDate, MARKETING_RUNAWAY_CHARS, Money, Timestamp, text,
+} from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { MarketingJobNumber } from "./marketing-product-job";
 import { MarketingPeriod } from "./marketing-fields";
 import { MarketingRef } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
@@ -75,8 +78,10 @@ export const MarketingActionItem = z.discriminatedUnion("type", [
 
 const NEEDS_PLATFORM = ["public", "paid", "sent-to-people", "live-change"];
 
-/** The most an answer stored with an action may hold, serialised. */
-const ANSWER_MAX = 16 * 1024;
+/** The most an answer stored with an action may hold, serialised: it may
+ * carry a person's words whole, so it holds what the runaway guard lets
+ * through (twice over, for escapes) and the program's own fields. */
+const ANSWER_MAX = 2 * MARKETING_RUNAWAY_CHARS + 16 * 1024;
 
 type Allowed = z.infer<typeof MarketingAllowedBy>;
 type Ctx = z.RefinementCtx;
@@ -138,6 +143,9 @@ function checkTarget(a: Target, ctx: Ctx) {
 export const MarketingAction = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
+  /** The order's job number, from the road that queued it; absent only
+   * where the action belongs to no order. */
+  jobNumber: MarketingJobNumber.optional(),
   classId: MarketingActionClassId,
   agent: MarketingAgentId,
   payload: MarketingActionPayload,
@@ -162,7 +170,7 @@ export const MarketingAction = z.strictObject({
   notAfter: Timestamp.optional(),
   answerData: z.json().refine(
     (v) => JSON.stringify(v).length <= ANSWER_MAX,
-    { message: "an answer is at most 16 KB" }).optional(),
+    { message: "an answer is past the runaway guard" }).optional(),
 }).superRefine((a, ctx) => {
   checkAllowed(a.classId, a.allowedBy, ctx);
   checkTarget(a, ctx);

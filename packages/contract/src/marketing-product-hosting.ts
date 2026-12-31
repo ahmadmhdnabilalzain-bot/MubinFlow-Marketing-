@@ -38,6 +38,11 @@ export const MarketingJobHosting = z.strictObject({
   jobNumber: MarketingJobNumber,
   host: MarketingHostAnswer,
   registrar: text(1, 120),
+  /** Who hosts the site, in the client's words (5ei): puts that host
+   * first in their guide. Absent: they did not say. */
+  hostedWith: text(1, 120).optional(),
+  /** Whether they have a website now; absent: they did not say. */
+  hasWebsite: z.boolean().optional(),
   /** The client's domain; absent while the host is `none-yet`. */
   domain: boundedText(3, 253, "standard").optional(),
   dnsHolder: MarketingDnsHolder,

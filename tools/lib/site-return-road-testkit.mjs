@@ -68,7 +68,11 @@ const raised = path.join(jobsRoot, 'raised');
 const END = { reason: 'finished', turns: 1, costMicros: 0,
   usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 } };
 const BLOCK = { id: 'g1', kind: 'blocking', ground: 'rule',
-  rule: 'Plain words.', text: 'The first line reads as translated.' };
+  rule: 'Plain words.', where: 'The first line of the first page.',
+  wrong: 'It reads as translated, against the plain words rule.',
+  becomes: 'The line reads as a person here would say it.',
+  how: 'Say the same thing in everyday words.',
+  stays: 'Every other line stays as it is.' };
 const review = (r, version, said) => r.dispatch('review_record', {
   client: order.client, ref: { artifact: 'website-copy', version },
   ...said });

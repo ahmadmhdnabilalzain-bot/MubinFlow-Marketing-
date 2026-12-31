@@ -163,17 +163,11 @@ describe("limits", () => {
     expect(r.ok && r.text).toContain("three");
     expect(r.ok && r.truncated).toBeFalsy();
   });
-  it("stops on time and on size", async () => {
-    const slow = { see: () => new Promise<never>(() => undefined) };
+  it("stops on size", async () => {
     const { got, sink } = sinkOf();
-    const a = createIntakeReader({ see: slow.see, sink,
-      limits: { maxSeconds: 0.05 } });
-    expect(await a.reader({ client: "demo", bytes: pngOf(), extension: "png",
-      purpose: "other" })).toEqual({ ok: false, reason: "image-only" });
-    expect(got[0]?.leftOut.join()).toContain("time limit");
     const b = createIntakeReader({ limits: { maxBytes: 10 }, sink });
     expect(await b.reader({ client: "demo", bytes: pngOf(), extension: "png",
       purpose: "other" })).toEqual({ ok: false, reason: "too-large" });
-    expect(got[1]?.leftOut[0]).toContain("size limit");
+    expect(got[0]?.leftOut[0]).toContain("size limit");
   });
 });

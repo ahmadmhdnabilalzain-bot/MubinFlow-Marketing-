@@ -16,14 +16,14 @@
       "from": ["skills/copywriter/SKILL.md"]
     },
     {
-      "id": "write-copy-inside-released-paid-plan",
-      "what": "Release finished advert copy that the released plan names",
+      "id": "write-copy-inside-paid-plan",
+      "what": "Release finished advert copy that the paid media plan names",
       "owner": "copywriter",
       "kind": "internal",
       "level0": "person",
       "level1": "person",
-      "level2": "standing",
-      "standing": "released-paid-plan",
+      "level2": "person",
+      "standing": null,
       "person": "client",
       "inProduct": true,
       "from": ["skills/copywriter/SKILL.md"]

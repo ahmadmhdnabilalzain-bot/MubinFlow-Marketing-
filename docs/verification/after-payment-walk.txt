@@ -1,0 +1,10 @@
+== agent escalates a missing fact, invented client ==
+escalate to account-manager, field openingHours: goes to operator
+escalate to person, field none: refused: bad-input: a missing input names its `field`, so that our team can add it to the checklist
+team row: fault of our checklist: openingHours. No opening hours are on file.
+matters on the account manager's desk: 0
+
+== business read with open fields, invented order ==
+team row read-gap:delivery-areas -> account-manager: Fault of our checklist: Not known: delivery areas (the account manager asks the client).
+client questions on the order: none
+messages queued for the client: none

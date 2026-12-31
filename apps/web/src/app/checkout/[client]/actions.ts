@@ -6,9 +6,9 @@ import { chatRouteOf } from "../../../lib/service-chats";
 
 const changedOf = (v: string) => v === "" || v === "new" ? undefined : v;
 
-/** Chooses a tier for the period the client names (the day it starts
- * and its days) and goes to its order. */
-export async function chooseTier(form: FormData) {
+/** Orders the service picked for the period the client names (the day it
+ * starts and its days) and goes to its chat or order. */
+export async function orderService(form: FormData) {
   const client = String(form.get("client") ?? "");
   await seatForClient(client);
   const w = await clientWorld();
@@ -17,7 +17,7 @@ export async function chooseTier(form: FormData) {
   if (!service) {
     redirect(`/checkout/${client}?error=service-not-picked`);
   }
-  const r = await w.flow.choose(client, String(form.get("tier") ?? ""),
+  const r = await w.flow.choose(client,
     { start: String(form.get("start") ?? ""),
       days: Number(form.get("days")) }, service,
     // only a client that says it is changing that order's dates closes it

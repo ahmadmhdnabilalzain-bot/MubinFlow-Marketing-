@@ -14,6 +14,8 @@
   "me.figures.compare.estimate",
   "me.piece.withTeam",
   "me.piece.stateLabel.with-team",
+  "me.plan.lead",
+  "me.plan.notChosen",
   "me.thread.confirmPage",
   "me.talk.say",
   "me.talk.send",
@@ -58,6 +60,20 @@
   "me.figures.alarms.by.account-manager",
   "me.figures.alarms.by.operations-manager",
   "states.away.line",
-  "me.messages.download"
+  "me.messages.download",
+  "refusal.too-long",
+  "me.adsPreview.tooLong",
+  "payFirst.why",
+  "payFirst.ready",
+  "payFirst.list-not-complete",
+  "payFirst.order-waits",
+  "payFirst.finish",
+  "payFirst.form-not-filled",
+  "app.job.guidePdf",
+  "app.job.hostedWith",
+  "app.job.siteNow",
+  "app.job.siteUnsaid",
+  "app.job.siteYes",
+  "app.job.siteNo"
  ]
 }

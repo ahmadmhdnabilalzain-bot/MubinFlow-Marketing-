@@ -3,8 +3,8 @@ import {
   buildPdf, handleCallback, invoiceRows, maySpend, type PayEvent,
 } from "../src";
 import {
-  giveRecommendation, keyOf, payByEvent, PERIOD, PERIOD_KEY, signedUp,
-  world,
+  keyOf, payByEvent, PERIOD, PERIOD_KEY, signedUp,
+  world, SERVICE
 } from "./kit";
 
 async function toPayPage(w: ReturnType<typeof world>) {
@@ -39,7 +39,8 @@ describe("sign-up to open work, on the scripted provider", () => {
     expect(inv!.title).toBe("Invoice");
     expect("vat" in inv!).toBe(false);
     expect(inv!.grossFils).toBe(inv!.netFils);
-    expect(inv!.lines.some((l) => l.taxNote)).toBe(true);
+    expect(inv!.lines.map((l) => l.description))
+      .toEqual(["Your website, full price"]);
     const pdf = buildPdf(invoiceRows(inv!));
     expect(new TextDecoder().decode(pdf.slice(0, 8))).toBe("%PDF-1.4");
     const paid = await w.book.order(client, p.id);
@@ -102,8 +103,7 @@ describe("sign-up to open work, on the scripted provider", () => {
       business: "Dune Studio", terms: w.texts.terms.version,
       privacy: w.texts.privacy.version });
     if (!c.ok) throw new Error();
-    await giveRecommendation(w, c.client);
-    const o = await w.flow.choose(c.client, "standard", PERIOD);
+    const o = await w.flow.choose(c.client, PERIOD, SERVICE);
     if (!o.ok) throw new Error();
     await payByEvent(w, c.client, o.order.id);
     const paid = await w.book.order(c.client, o.order.id);
@@ -121,12 +121,11 @@ describe("nothing but the verified event opens the gate", () => {
   it("offers no flow call that marks an order paid", () => {
     expect("markPaid" in world().flow).toBe(false);
   });
-  it("stays shut for credit, notices, a session or a failed payment",
+  it("stays shut for notices, a session or a failed payment",
     async () => {
       const w = world();
       const { client } = await signedUp(w);
-      for (const flag of [{ creditFils: 100 }, { session: "cs_trial" },
-        { creditedTo: "x" }, { invoice: "INV-1" },
+      for (const flag of [{ session: "cs_trial" }, { invoice: "INV-1" },
         { state: "payment-failed" }]) {
         const r = await spendFor(w, client, flag);
         expect(r.ok, JSON.stringify(flag)).toBe(false);

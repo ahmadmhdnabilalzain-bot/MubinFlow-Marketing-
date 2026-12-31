@@ -54,17 +54,11 @@ test('the agent door carries the standard to site and content agents',
       assert.ok(k.text.includes('100 THINGS TOP BRANDS NEVER DO IN SEO'),
         `${role} does not carry the list`);
     }
-    assert.ok(assemble('quality-reviewer').rules.modules
-      .some((m) => m.id === 'seo-geo-rubric'));
   });
 
-test('both modules go to every role, in the stable registry order', () => {
-  const m = registry().modules;
-  const ids = m.map((x) => x.id);
-  for (const id of ['seo-geo-bans', 'seo-geo-rubric']) {
-    assert.equal(m.find((x) => x.id === id).roles, '*', id);
-  }
-  assert.ok(ids.indexOf('seo-geo-bans') < ids.indexOf('seo-geo-rubric'));
+test('the ban list goes to every role', () => {
+  const m = registry().modules.find((x) => x.id === 'seo-geo-bans');
+  assert.equal(m.roles, '*');
   assert.equal(assemble('seo-specialist').prefix,
     assemble('copywriter').prefix);
 });

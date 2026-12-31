@@ -119,8 +119,9 @@ describe("4. with no plan, the client steps open for the closure", () => {
   };
   it("the brief is approved by the client, the checklist released", () => {
     expect(kinds("client-brief", "signed-off")).toEqual(["client-approve"]);
+    // its one approval: nothing releases it after
     expect(kinds("client-brief", "signed-off", { clientApproved: true }))
-      .toEqual(["release"]);
+      .toEqual([]);
     expect(kinds("access-checklist", "signed-off")).toEqual(["release"]);
   });
   it("not so a document outside the closure", () => {

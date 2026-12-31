@@ -4,7 +4,14 @@
 // with who closed it and how.
 import { z } from "zod";
 import { text } from "./primitives";
+import { marketingWhole } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
+import { marketingSameWords, marketingSpoken }
+  from "./marketing-empty-words";
+import list from "../../../org/talk-content.json";
+import { hollow } from "../../../tools/lib/talk-hollow.mjs";
+
+const WISH = list.wish;
 
 /** A point's id: unique within one document's history. */
 export const MarketingPointId = z.string()
@@ -28,15 +35,63 @@ export type MarketingPointGround = z.infer<typeof MarketingPointGround>;
 export const MarketingSection = z.string()
   .regex(/^[A-Za-z][A-Za-z0-9_]{0,59}$/);
 
+const part = (holds: string) => marketingWhole().describe(holds);
+
+/** A change asked, in the parts of org/talk-content.json, kind
+ * "change": whoever gets it needs to ask nothing more. */
+const changeParts = z.strictObject({
+  where: part("exactly where on the piece"),
+  wrong: part("what is wrong there, and against what"),
+  becomes: marketingWhole()
+    .refine((s) => marketingSpoken(s), "say what it becomes")
+    .describe("what it must become, so it can be seen or checked"),
+  how: part("how to do it"),
+  stays: part("what stays as it is"),
+});
+
+/** A change as it is written now. A point already filed is read by its
+ * parts alone. */
+export const MarketingChange = changeParts.superRefine(marketingSaidBack);
+export type MarketingChange = z.infer<typeof MarketingChange>;
+
+/** A `becomes` that only says what is wrong, or where, says nothing; nor
+ * does a wish of taste as what it becomes, or how. */
+export function marketingSaidBack(c: { where?: string | undefined;
+  wrong?: string | undefined; becomes?: string | undefined;
+  how?: string | undefined }, ctx: z.RefinementCtx): void {
+  const { becomes } = c;
+  for (const path of ["becomes", "how"] as const) {
+    const v = c[path];
+    if (v !== undefined && hollow(v)) {
+      ctx.addIssue({ code: "custom", path: [path], message: WISH });
+    }
+  }
+  if (becomes !== undefined && [c.where, c.wrong].some((q) =>
+    q !== undefined && marketingSameWords(q, becomes))) {
+    ctx.addIssue({ code: "custom", path: ["becomes"],
+      message: "say what it becomes, not what is there now" });
+  }
+}
+
+/** A point's words: its parts; where only what is wrong was said, that. */
+export function marketingPointWords(p: { [K in keyof MarketingChange]?:
+  string | undefined }): string {
+  if (p.wrong === undefined) return "";
+  if (p.where === undefined) return p.wrong;
+  return `${p.wrong.replace(/[.\s]+$/, "")}. Where: ${p.where}. It must `
+    + `become: ${p.becomes}. How: ${p.how}. Keep: ${p.stays}.`;
+}
+
 /** A point as a reviewer raises it. */
 export const MarketingPoint = z.strictObject({
   id: MarketingPointId,
-  text: text(1, 300),
-  rule: text(1, 160),
+  ...changeParts.shape,
+  rule: marketingWhole(),
   kind: MarketingPointKind,
   ground: MarketingPointGround.optional(),
   section: MarketingSection.optional(),
 }).superRefine((p, ctx) => {
+  marketingSaidBack(p, ctx);
   if (p.kind === "blocking" && p.ground === undefined) {
     ctx.addIssue({ code: "custom", path: ["ground"],
       message: "a blocking point names its ground" });
@@ -47,6 +102,14 @@ export const MarketingPoint = z.strictObject({
   }
 });
 export type MarketingPoint = z.infer<typeof MarketingPoint>;
+
+/** The parts a kept point may hold: it says at least what is wrong. */
+const keptParts = { ...changeParts.partial().shape,
+  wrong: changeParts.shape.wrong };
+
+/** A point as a filed review holds it. */
+export const MarketingFiledPoint = z.strictObject({
+  ...MarketingPoint.shape, ...keptParts });
 
 /** How a reviewer closes an earlier blocking point of its own. */
 export const MarketingPointClose = z.strictObject({
@@ -70,8 +133,8 @@ export const MarketingLedgerPoint = z.strictObject({
   id: MarketingPointId,
   by: MarketingAgentId,
   version: z.number().int().min(1),
-  text: text(1, 300),
-  rule: text(1, 160),
+  ...keptParts,
+  rule: marketingWhole(),
   kind: MarketingPointKind,
   ground: MarketingPointGround.optional(),
   section: MarketingSection.optional(),

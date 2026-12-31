@@ -3,11 +3,11 @@
 import type { z } from "zod";
 import * as h from "./handlers";
 import {
-  Accounts, AnswerBody, ApproveBody, Brief, CodeBody, CodeSent,
+  Accounts, ApproveBody, Brief, CodeBody, CodeSent,
   ConceptChat,
   ConceptSaid, ConfirmBody, Concepts, Devices, Done,
   Home, Marked, Me, MessageBody, Messages, MoreBody, Notes, Notifications,
-  OrderDetail, Orders, PickBody, PushBody, PushKey, PushSaved, Questions,
+  OrderDetail, Orders, PickBody, PushBody, PushKey, PushSaved, 
   RefreshBody, ReplyBody, Reports, SupportBody, SupportFiled, SupportForm,
   TokenBody, Tokens,
 } from "./schemas";
@@ -37,12 +37,6 @@ export const ROUTES: Route[] = [
   seat({ id: "order", method: "GET", path: "/orders/{id}",
     summary: "One order with its timeline", response: OrderDetail,
     statuses: [200, 401, 403, 404], run: h.orderDetail }),
-  seat({ id: "questions", method: "GET", path: "/questions",
-    summary: "The questions only I can answer", response: Questions,
-    run: h.questions }),
-  seat({ id: "answer", method: "POST", path: "/questions/answers",
-    summary: "Keep my answers", body: AnswerBody, response: Done,
-    statuses: [200, 400, 401, 403], run: h.answer }),
   seat({ id: "reports", method: "GET", path: "/reports",
     summary: "My figures against my targets", response: Reports,
     query: ["span"], run: h.reports }),

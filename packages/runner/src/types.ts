@@ -4,13 +4,18 @@
 /** One thing the sink is told, in order. Nothing carries a secret. */
 export type RunEvent =
   | { kind: "start"; at: string; system: string; task: string;
-    model: string; tools: string[]; skills: string[];
+    model: string; tools: string[];
     limits: RunLimits }
   | { kind: "message"; at: string; role: "assistant" | "system";
     text: string }
+  /** The money spent so far, written while the run goes on. */
+  | { kind: "turn"; at: string; turns: number; usage: RunUsage;
+    costMicros: number; client: string; task: string;
+    /** When this attempt at the task began: its own key. */
+    began: string }
   | { kind: "tool"; at: string; id: number; name: string; input: unknown;
     answer: string; accepted: boolean; refusal?: string; ms: number;
-    images: string[]; packFile?: string }
+    images: string[] }
   | { kind: "end"; at: string; state: "done" | "failed" | "cancelled";
     reason: string; turns: number; usage: RunUsage; costMicros: number;
     /** Tokens read from the prompt cache, and written to it, over the
@@ -20,15 +25,11 @@ export type RunEvent =
     /** What the run was expected to cost, and, when it cost over half
      * more, why (LEDGER 4ui): nothing stops the run on its cost. */
     expectedCostMicros?: number; costFlag?: string;
+    /** The expected turns or seconds the run went past. */
+    long?: string;
     /** The run went through the batch endpoint, at its half price
      * (LEDGER 4ma): the cost line says so. */
     batch?: true;
-    packFilesRead: string[]; knowledgeHits: string[];
-    /** The sections the run's searches returned (4vc). */
-    knowledgeSections?: { id: string; sha: string }[];
-    /** Whether the searches were reranked; the warning when not. */
-    knowledgeRerank?: { used: boolean; warning?: string };
-    knowledgeDense?: { used: boolean; warning?: string };
     seconds: number };
 
 /** Where a run is recorded. The runner writes no file itself. */
@@ -91,7 +92,7 @@ export type SessionRequest = {
 
 /** How a session ended. */
 export type SessionEnd = {
-  reason: "finished" | "max-turns" | "aborted" | "error";
+  reason: "finished" | "aborted" | "error";
   turns: number; usage: RunUsage; costMicros: number; error?: string;
   /** The seat gave nothing (tools/lib/seat-silence.mjs): no failed try. */
   silent?: true;

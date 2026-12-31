@@ -8,7 +8,7 @@ import fs from 'node:fs';
 const PORTS = ['social-order-script', 'social-order-next',
   'social-approved-seams', 'social-order-senior', 'social-order-seams',
   'website-order-port', 'change-round',
-  'website-interaction', 'studies-choice'];
+  'website-interaction'];
 const FAILS = /ok: false|code: 'failed'|failed = \{|status: 'refused'/;
 const ASKS = /noTry\(|isSilence\(|notMade\(|\.unread\b/;
 

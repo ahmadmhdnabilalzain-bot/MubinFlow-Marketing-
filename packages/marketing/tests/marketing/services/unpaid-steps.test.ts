@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingOrchestrator, marketingPeriodPayment, marketingSpendGate,
+  marketingStepGate,
 } from "../../../src/marketing";
-import {
-  MARKETING_PRE_PAYMENT,
-} from "../../../src/marketing/services/pre-payment";
 import { CLIENT, PERIOD, m2aRig } from "./m2a-kit";
 import { callIdeas, meetingRig } from "./mt1-kit";
 
@@ -20,12 +18,12 @@ const runsOf = async (r: Awaited<ReturnType<typeof m2aRig>>) => {
   return l.ok ? l.records.length : -1;
 };
 
-const studyOrder = (state: "paid" | "awaiting-payment") => ({
-  id: `${CLIENT}-study`, client: CLIENT, tier: "study",
+const signupOrder = (state: "paid") => ({
+  client: CLIENT,
   period: { start: "2026-12-06", end: "2026-12-06", days: 1 },
-  lines: [{ kind: "study", quantity: 1, description: "Study",
+  lines: [{ kind: "service", quantity: 1, description: "Work",
     unitFils: 100, netFils: 100 }], netFils: 100, grossFils: 100,
-  creditFils: 0, state, notices: [],
+  state, notices: [],
   createdAt: "2026-12-06T08:00:00.000Z" });
 
 async function order(r: Awaited<ReturnType<typeof m2aRig>>,
@@ -34,35 +32,35 @@ async function order(r: Awaited<ReturnType<typeof m2aRig>>,
   if (!w.ok) throw new Error(w.message);
 }
 
-describe("no agent step runs for an unpaid period", () => {
-  it("holds plans and reports, but not the free study", async () => {
-    const r = await m2aRig();
-    const w = await gated(r, false);
-    expect(w.ok).toBe(true);
-    if (!w.ok) return;
-    for (const x of w.walk.ran) {
-      expect(MARKETING_PRE_PAYMENT.has(x.artifact)
-        || x.artifact === "competitor-watch").toBe(true);
-    }
-    expect(w.walk.stopped.some((s) => /payment/.test(s.why))
-      || w.walk.ran.length > 0).toBe(true);
-  });
+describe("no agent step runs for an unpaid period but the brief", () => {
+  it("holds every step, then goes on from the same one once paid",
+    async () => {
+      const r = await m2aRig({ paid: false });
+      const first = await gated(r, false);
+      expect(first.ok && first.walk.ran).toEqual([]);
+      expect(await runsOf(r)).toBe(0);
+      const tasks = await r.ports.store.list(CLIENT, "task");
+      const held = tasks.ok ? tasks.records.filter((t) =>
+        t.record.blockedReason === "payment") : [];
+      expect(held.length).toBeGreaterThan(0);
+      const second = await gated(r, true);
+      expect(second.ok && second.walk.ran.map((x) => x.task))
+        .toContain(held[0]!.record.id);
+    });
 
-  it("holds the study while its fee is unpaid, and goes on from the "
-    + "same step once paid", async () => {
-    const r = await m2aRig();
-    await order(r, studyOrder("awaiting-payment"));
-    const first = await gated(r, false);
-    expect(first.ok && first.walk.ran).toEqual([]);
-    expect(await runsOf(r)).toBe(0);
-    const tasks = await r.ports.store.list(CLIENT, "task");
-    const held = tasks.ok ? tasks.records.filter((t) =>
-      t.record.blockedReason === "payment") : [];
-    expect(held.length).toBeGreaterThan(0);
-    const second = await gated(r, true);
-    expect(second.ok && second.walk.ran.map((x) => x.task))
-      .toContain(held[0]!.record.id);
-  });
+  it("lets the brief be written: the client confirms it before paying",
+    async () => {
+      const r = await m2aRig({ paid: false });
+      const gate = (artifact: string) => marketingStepGate(
+        r.ports.store as never, async () => ({ ok: false as const,
+          reason: "payment: not paid" }),
+        { client: CLIENT, period: PERIOD, artifact });
+      expect((await gate("client-brief")).ok).toBe(true);
+      for (const other of ["agency-recommendation", "win-plan",
+        "competitor-watch", "content-pieces"]) {
+        expect((await gate(other)).ok, other).toBe(false);
+      }
+    });
 
   it("holds a meeting for an unpaid period, then runs it", async () => {
     const r = await meetingRig();
@@ -76,10 +74,10 @@ describe("no agent step runs for an unpaid period", () => {
   });
 
   it("counts a paid order of the period as paid", async () => {
-    const r = await m2aRig();
+    const r = await m2aRig({ paid: false });
     const gate = marketingSpendGate(r.ports.store as never);
     expect((await gate(CLIENT, PERIOD)).ok).toBe(false);
-    await order(r, { ...studyOrder("paid"), id: "o1", tier: "standard",
+    await order(r, { ...signupOrder("paid"), id: "o1",
       period: { start: "2026-12-01", end: "2026-12-31", days: 31 } });
     expect((await marketingPeriodPayment(r.ports.store as never, CLIENT,
       PERIOD)).paid).toBe(true);

@@ -21,7 +21,7 @@ import {
   MarketingExpectation, MarketingMediaAsset,
   MarketingMediaJob, MarketingPeriodBudget, MarketingPiece,
   MarketingPieceReservation, MarketingPieceSettlement,
-  MarketingPlanApproval, MarketingPostAnswer, MarketingRevisionOrder,
+  MarketingPostAnswer, MarketingRevisionOrder,
   MarketingPlatformCampaign, MarketingPost,
   MarketingProcessedEvent, MarketingProviderFunding, MarketingQueueItem,
   MarketingRelease,
@@ -44,7 +44,7 @@ import {
   MarketingExpertChoice, MarketingExpertUse,
   MarketingConnectorLedger, MarketingMediaAttempt,
   MarketingFirstShotRecord,
-  MarketingFinishingAct, MarketingServicePrice, MarketingServiceOrder,
+  MarketingFinishingAct, MarketingServiceOrder,
   MarketingPaidRequest,
   MarketingConsult,
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
@@ -80,7 +80,6 @@ import {
   MarketingFollowUp, MarketingAssetRecord, marketingAssetKey,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
-import { MarketingPlanShown } from "../services/plan-shown";
 import { MarketingHeldPayment } from "../services/billing-held";
 import {
   MarketingShownOptions, marketingShownOptionsKey,
@@ -111,7 +110,6 @@ export const MARKETING_COLLECTIONS = {
   "cost-table": def(MarketingCostTable, (r) => String(r.version)),
   "default-mix": def(MarketingDefaultMix, (r) => String(r.version)),
   expectation: def(MarketingExpectation, (r) => r.period),
-  "plan-approval": def(MarketingPlanApproval, (r) => r.id),
   "top-up": def(MarketingTopUp, (r) => r.id),
   charge: def(MarketingCharge, (r) => r.id),
   "held-payment": def(MarketingHeldPayment, (r) => r.id),
@@ -126,7 +124,6 @@ export const MARKETING_COLLECTIONS = {
   "queue-item": def(MarketingQueueItem, (r) => r.id),
   flag: def(MarketingFlag, (r) => r.id, true),
   classification: def(MarketingClassification, (r) => r.event, true),
-  "plan-shown": def(MarketingPlanShown, (r) => r.approval, true),
   "client-request": def(MarketingClientRequest, (r) => r.id, true),
   "client-change": def(MarketingClientChange, (r) => r.id, true),
   "revision-order": def(MarketingRevisionOrder, (r) => r.id),
@@ -214,15 +211,13 @@ export const MARKETING_COLLECTIONS = {
   // A standalone service paid in advance (LEDGER 4dw, 4ea).
   "service-order": def(MarketingServiceOrder, (r) => r.id),
   "paid-request": def(MarketingPaidRequest, (r) => r.order, true),
-  "service-price": def(MarketingServicePrice,
-    (r) => `${r.period}/${r.service}`),
   // A reading of a public account for a day, a reading of a public
   // post for a day, and what each task has read (its limits).
   "public-account": def(MarketingPublicAccount,
     marketingPublicAccountKey),
   "public-post": def(MarketingPublicPost, marketingPublicPostKey),
   "public-use": def(MarketingPublicUse, (r) => r.task),
-  // The machine's targets for a period: the plan and the tiers show
+  // The machine's targets for a period: the measurement plan shows
   // these rows. Published figures: operator data, like the cost table.
   targets: def(MarketingGrowthTargets, (r) => r.period),
   "published-figures": def(MarketingPublishedFigures,

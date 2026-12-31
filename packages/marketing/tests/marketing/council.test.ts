@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  MarketingCouncilRecord, MarketingCouncilRun, MARKETING_COUNCIL_LIMIT_MS,
+  MarketingCouncilRecord, MarketingCouncilRun,
   type MarketingCouncilDraft,
 } from "@payroll/contract";
 import {
@@ -19,7 +19,7 @@ import {
   brandProblems, conceptProblems, councilConcepts,
 } from "../../src/marketing/services/council-concepts";
 import {
-  BRAND, core, draftOf, FILES, input, member, REF_MARK, resetJudge, three,
+  BRAND, core, draftOf, CARDS, input, member, REF_MARK, resetJudge, three,
 } from "./council-kit";
 import { marketingBuildCouncilCore } from "../../src/marketing";
 
@@ -62,6 +62,7 @@ describe("the council's happy path", () => {
     async () => {
       const m = three();
       await run(m);
+      expect(m).toHaveLength(3);
       for (const seat of m) {
         const [one, two, three3] = ["brainstorm", "draft", "review"]
           .map((ph) => seat.calls.find((c) => c.phase === ph)!.prompt);
@@ -83,42 +84,14 @@ describe("the council's happy path", () => {
   });
 });
 
-describe("the time limit", () => {
-  it("refuses, as a record, a run past five minutes", async () => {
+describe("the time a council takes", () => {
+  it("never refuses it: past five minutes it still agrees", async () => {
     let t = 0;
     const m = three({ tick: () => { t += 200_000; } });
     const r = await run(m, { now: () => t });
-    expect(r.status).toBe("refused");
-    expect(r.refusedWhy).toMatch(/limit/);
-    expect(r.elapsedMs).toBeGreaterThan(MARKETING_COUNCIL_LIMIT_MS);
+    expect(r.elapsedMs).toBeGreaterThan(300_000);
+    expect(r.status).toBe("accepted");
     expect(r.withinTarget).toBe(false);
-  });
-  it("cannot be set above five minutes", async () => {
-    const r = await run(three(), { limitMs: 10 * 60_000 });
-    expect(r.limitMs).toBe(MARKETING_COUNCIL_LIMIT_MS);
-  });
-  it("stops a member that never answers", async () => {
-    const m = [member("a", { hang: true }), member("b"), member("c")];
-    const t0 = Date.now();
-    const r = await run(m, { limitMs: 60 });
-    expect(Date.now() - t0).toBeLessThan(2000);
-    expect(r.status).toBe("refused");
-    expect(m[0]!.calls[0]!.signal.aborted).toBe(true);
-  });
-  it("is never accepted by the record's own rule", () => {
-    const base = { job: "x", status: "accepted", coreHash: core.hash,
-      seats: [], notes: [],
-      drafts: [], dropped: [], reviews: [], picks: [], elapsedMs: 300_001,
-      targetMs: 120_000, limitMs: 300_000, withinTarget: false,
-      phaseMs: { brainstorm: 0, draft: 0, review: 0, distinct: 0,
-        bench: 0 },
-      costUsd: 0, talks: [] };
-    const e = MarketingCouncilRun.safeParse(base);
-    expect(e.success).toBe(false);
-    expect(JSON.stringify(e.error?.issues)).toMatch(/past the limit/);
-  });
-  it("marks a run inside two minutes as within the target", async () => {
-    expect((await run()).withinTarget).toBe(true);
   });
 });
 
@@ -256,39 +229,23 @@ describe("the concept contract on the five", () => {
   });
 });
 
-describe("the website knowledge core", () => {
-  it("holds the never list and the bar whole, always", () => {
-    const c = marketingBuildCouncilCore(FILES, { sector: "x",
-      stage: "build" });
-    expect(c.files).toEqual(["skills/website-guide/anti-patterns-2.md",
-      "skills/website-guide/anti-patterns.md",
-      "skills/website-guide/minimum-bar.md"].sort());
-    expect(c.ruleIds).toEqual(expect.arrayContaining(["L1", "M1", "T1"]));
+describe("the owner's rules as the core", () => {
+  it("is one line a card, with the ids and a stable hash", () => {
+    const c = marketingBuildCouncilCore(CARDS);
+    expect(c.text).toContain("- 4t: Owner rule 4t for websites.");
+    expect(c.ruleIds).toEqual(["4t", "4u", "4fq", "4mg"]);
+    expect(c.hash).toBe(core.hash);
+    expect(c.hash).toMatch(/^[a-f0-9]{64}$/);
   });
-  it("chooses sections by stage and sector, with a stable hash", () => {
-    const heads = (sector: string, stage: "concept" | "build") =>
-      marketingBuildCouncilCore(FILES, { sector, stage }).sections
-        .map((s) => s.heading);
-    expect(heads("x", "concept")).toEqual(["Colour", "Typography",
-      "Concept"]);
-    expect(heads("x", "build")).toEqual(["Performance gates"]);
-    expect(marketingBuildCouncilCore(FILES, { sector: "software",
-      stage: "concept" }).hash).toBe(core.hash);
-    expect(core.hash).toMatch(/^[a-f0-9]{64}$/);
-    // Spacing is not a chosen section: its ids may not be cited
-    expect(core.ruleIds).not.toContain("G11");
-    expect(core.ruleIds).toContain("G1");
-  });
-  it("refuses a root without the never list", () => {
-    expect(() => marketingBuildCouncilCore(FILES.slice(0, 2),
-      { sector: "x", stage: "concept" })).toThrow(/not all there/);
+  it("refuses a set with no rule", () => {
+    expect(() => marketingBuildCouncilCore([])).toThrow();
   });
   it("records the core hash of every member, and what each cited", async () => {
     const r = await run();
     expect(r.coreHash).toBe(core.hash);
     for (const s of r.seats) {
       expect(s.core?.hash).toBe(core.hash);
-      expect(s.cited).toEqual(["L1", "G1"]);
+      expect(s.cited).toEqual(["4t", "4u"]);
     }
   });
   it("sends every member the core in its prompt", async () => {
@@ -297,11 +254,8 @@ describe("the website knowledge core", () => {
     for (const x of m) {
       for (const c of x.calls.filter(NOT_BENCH)) {
         expect(c.prompt).toContain(core.hash.slice(0, 16));
-        expect(c.prompt).toContain("### L1. Item L1");
+        expect(c.prompt).toContain("- 4t: Owner rule 4t for websites.");
       }
-      const rv = x.calls.find((k) => k.phase === "review")!.prompt;
-      expect(rv).toContain("### G1. Balance");
-      expect(rv).not.toContain("### G11.");
     }
   });
   it("refuses a member that does not carry the core hash", async () => {
@@ -311,47 +265,6 @@ describe("the website knowledge core", () => {
     expect(r.status).toBe("refused");
     expect(r.seats[1]!.failures[0]!.why).toMatch(/does not carry/);
   });
-  it("refuses a pack-reading member that read no website guide", async () => {
-    const m = three();
-    m[0] = member("alpha", { reads: true, files: ["taste/SKILL.md"] });
-    const r = await run(m);
-    expect(r.status).toBe("refused");
-    expect(r.seats[0]!.failures[0]!.why).toMatch(/read no file of the web/);
-  });
-  const wholeFiles = core.files.map((f) => f.replace(/^skills\//, ""));
-  it("accepts a pack-reading member that read every whole file of the "
-    + "core", async () => {
-    const m = three();
-    m[0] = member("alpha", { vendor: "anthropic", reads: true,
-      files: wholeFiles });
-    const r = await run(m);
-    expect(r.status).toBe("accepted");
-    expect(r.seats[0]!.core?.filesRead).toEqual(wholeFiles);
-  });
-  it("refuses a pack-reading member that read only part of the core",
-    async () => {
-      const m = three();
-      m[0] = member("alpha", { vendor: "anthropic", reads: true,
-        files: wholeFiles.slice(0, 1) });
-      const r = await run(m);
-      expect(r.status).toBe("refused");
-      expect(r.seats[0]!.failures[0]!.why).toMatch(/whole files.*minimum-bar/);
-    });
-  it("tells a pack-reading member where to read the core, not the text",
-    async () => {
-      const m = three();
-      m[0] = member("alpha", { vendor: "anthropic", reads: true,
-        files: wholeFiles });
-      await run(m);
-      for (const c of m[0]!.calls.filter(NOT_BENCH)) {
-        expect(c.prompt).toContain("Read these files of your pack");
-        expect(c.prompt).toContain("- website-guide/anti-patterns.md".replace(
-          "website-guide", "skills/website-guide"));
-        expect(c.prompt).not.toContain("### L1. Item L1");
-      }
-      const other = m[1]!.calls.find((k) => k.phase === "draft")!.prompt;
-      expect(other).toContain("### L1. Item L1");
-    });
   it("refuses a core whose hash is not the hash of its text", async () => {
     const bad = { ...input, core: { ...core, text: `${core.text} x` } };
     const r = await marketingRunCouncil(bad, three());
@@ -360,23 +273,18 @@ describe("the website knowledge core", () => {
   });
   it("drops a draft that cites an item the core does not hold", async () => {
     const m = three();
-    m[0] = member("alpha", { cites: ["Z99"] });
+    m[0] = member("alpha", { cites: ["9z"] });
     const r = await run(m);
     expect(r.dropped.filter((d) => d.drafter === "alpha")).toHaveLength(2);
-    expect(r.dropped[0]!.why).toMatch(/Z99 is not an item/);
+    expect(r.dropped[0]!.why).toMatch(/9z is not an item/);
   });
   it("is never accepted by the record when a seat lacks the core", async () => {
     const r = await run();
     const bad = { ...r, seats: r.seats.map((s, i) => i === 0 ? { ...s,
-      core: { hash: "", readsPacks: false, filesRead: [] } } : s) };
+      core: { hash: "" } } : s) };
     const e = MarketingCouncilRun.safeParse(bad);
     expect(e.success).toBe(false);
     expect(JSON.stringify(e.error?.issues)).toMatch(/does not carry/);
-    const bare = { ...r, seats: r.seats.map((s, i) => i === 0 ? { ...s,
-      core: { hash: core.hash, readsPacks: true, filesRead: ["taste/x.md"] }
-    } : s) };
-    expect(JSON.stringify(MarketingCouncilRun.safeParse(bare).error
-      ?.issues)).toMatch(/read no file of the website-guide/);
   });
 });
 
@@ -548,12 +456,23 @@ describe("the judge of distinctness", () => {
       expect(second!.picks).not.toContain(b);
       expect(r.picks.map((p) => p.draft.id)).not.toContain(b);
     });
-  it("refuses a five where the judge still names a pair", async () => {
-    resetJudge();
-    const r = await run(three({ same: () => [[1, 2]] }));
-    expect(r.status).toBe("refused");
-    expect(r.refusedWhy).toMatch(/still names a pair|totally different/);
-  });
+  it("calls the managing director in after three rounds, never fails",
+    async () => {
+      resetJudge();
+      const m = three({ same: () => [[1, 2]] });
+      const r = await run(m);
+      expect(r.refusedWhy).toBeUndefined();
+      expect(r.distinct?.rounds).toHaveLength(3);
+      const d = r.distinct?.decided!;
+      expect(d.by).toBe("managing-director");
+      expect(r.picks.map((p) => p.draft.id)).toEqual(d.picks);
+      const asked = m[0]!.calls.find((c) =>
+        c.system.includes("managing director"))!;
+      for (const x of r.distinct!.rounds) {
+        expect(asked.prompt).toContain(x.why);
+      }
+      expect(MarketingCouncilRun.safeParse(r).success).toBe(true);
+    });
   it("refuses when the judge gives no verdict", async () => {
     const m = three();
     m[0] = member("alpha", { vendor: "anthropic", text: (p) =>

@@ -20,12 +20,12 @@
         { "artifact": "marketing-strategy", "status": "signed-off" }
       ],
       "cadence": "once",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
+      "clientApproval": "none",
+      "release": false
     },
     "measurement-plan": {
       "needs": [
+        { "artifact": "marketing-strategy", "status": "signed-off" },
         {
           "artifact": "client-brief",
           "status": "signed-off"
@@ -33,18 +33,12 @@
         {
           "artifact": "access-checklist",
           "status": "signed-off"
-        },
-        {
-          "artifact": "agency-recommendation",
-          "status": "signed-off",
-          "clientApproved": true
         }
       ],
       "needsV2": [
         {
           "artifact": "marketing-strategy",
-          "status": "signed-off",
-          "clientApproved": true
+          "status": "signed-off"
         },
         {
           "artifact": "budget-allocation",
@@ -78,6 +72,7 @@
     },
     "competitor-watch": {
       "needs": [
+        { "artifact": "research-dossier", "status": "signed-off" },
         {
           "artifact": "client-brief",
           "status": "signed-off"
@@ -105,9 +100,8 @@
         "goalTargetCeilingLeadDefinition.targetDate"
       ],
       "cadence": "once",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
+      "clientApproval": "none",
+      "release": false
     },
     "arabic-brand-sheet": {
       "needs": [
@@ -134,32 +128,30 @@
         }
       ],
       "cadence": "once",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
+      "clientApproval": "none",
+      "release": false
     },
     "budget-allocation": {
       "needs": [
         {
           "artifact": "marketing-strategy",
-          "status": "signed-off",
-          "clientApproved": true
+          "status": "signed-off"
         }
       ],
       "needsFields": ["budget.mediaMonthly"],
       "cadence": "monthly",
       "holds": "plan",
-      "clientApproval": "always",
+      "clientApproval": "none",
       "release": true,
-      "releasedBy": "client",
+      "releasedBy": "agent",
+      "releaseSeat": "managing-director",
       "feeds": ["performance-report"]
     },
     "roadmap-90d": {
       "needs": [
         {
           "artifact": "marketing-strategy",
-          "status": "signed-off",
-          "clientApproved": true
+          "status": "signed-off"
         },
         {
           "artifact": "measurement-plan",
@@ -173,6 +165,7 @@
     },
     "content-pillars": {
       "needs": [
+        { "artifact": "marketing-strategy", "status": "signed-off" },
         {
           "artifact": "client-brief",
           "status": "signed-off"

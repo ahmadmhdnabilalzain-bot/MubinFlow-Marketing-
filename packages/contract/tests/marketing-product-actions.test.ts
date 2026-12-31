@@ -105,10 +105,12 @@ describe("action (rule 4)", () => {
     expect(issuePath(MarketingAction, as({ state: "done", attempts: 1 })))
       .toBe(null);
   });
-  it("accepts an answer under 16 KB and rejects one over it", () => {
+  it("holds a person's words whole and rejects past the guard", () => {
     const small = as({ answerData: { id: "p1" } });
     expect(issuePath(MarketingAction, small)).toBe(null);
-    const big = as({ answerData: { text: "x".repeat(17000) } });
+    const long = as({ answerData: { text: "x".repeat(90_000) } });
+    expect(issuePath(MarketingAction, long)).toBe(null);
+    const big = as({ answerData: { text: "x".repeat(220_000) } });
     expect(issuePath(MarketingAction, big)).toBe("answerData");
   });
   it("accepts an action allowed by a person, with the release", () => {

@@ -16,7 +16,6 @@ import { marketingRequestRevision } from
   "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { composeNotes, parseNotes } from "../../server/data/mine-notes";
-import { saveAnswersOf } from "../../server/data/mine-answers";
 import { heldIntake } from "../../server/data/held-intake";
 import { helpRaise } from "../../server/data/help";
 import { kit } from "../../server/host";
@@ -82,7 +81,7 @@ export async function saveFiles(f: FormData) {
     if (!g.ok) back(to, { ok: false, code: "store-failed" });
     const held = parseNotes(g.record?.notesData ?? "");
     const composed = composeNotes({ ...held, notes });
-    if (tooLong(composed, "setupNotes")) back(to, TOO_LONG);
+    if (tooLong(composed)) back(to, TOO_LONG);
     const d = await s.intake.saveDetails({ ...base,
       ...(website ? { website } : {}),
       ...(notes || held.where || Object.keys(held.answers).length > 0
@@ -104,17 +103,6 @@ export async function saveFiles(f: FormData) {
   if (files.length === 0) back(to, { ok: true });
   const a = await s.intake.attach({ ...base, files });
   back(to, a);
-}
-
-/** The answers to the questions for the client, kept in the intake. */
-export async function saveAnswers(f: FormData) {
-  const { seat } = await seatOf();
-  const changes: Record<string, string> = {};
-  for (const [k, v] of f.entries()) {
-    if (k.startsWith("q:") && typeof v === "string") changes[k.slice(2)] = v;
-  }
-  back("/client/questions",
-    await saveAnswersOf(seat, seat.client, changes));
 }
 
 /** Step 3: the platforms ticked, each with the account's address. */
@@ -179,16 +167,13 @@ export async function saveChoices(f: FormData) {
     considerArabic: text(f, "considerArabic") === "yes" }));
 }
 
-/** Approves or releases a document as shown (a tier for the
- * recommendation). */
+/** Approves or releases a document as shown. */
 export async function decideDocument(f: FormData) {
   const { s, base } = await seatOf();
   const releasing = text(f, "move") === "release";
-  const tier = text(f, "tier");
   const input = { ...base, artifact: text(f, "artifact"),
     version: Number(text(f, "version")),
-    ...(text(f, "period") ? { period: text(f, "period") } : {}),
-    ...(tier ? { tier } : {}) };
+    ...(text(f, "period") ? { period: text(f, "period") } : {}) };
   back("/client/waiting", await (releasing ? s.queue.releaseDocument(input)
     : s.queue.approveDocument(input)));
 }
@@ -201,7 +186,7 @@ export async function sayNo(f: FormData) {
   const to = text(f, "to") || "/client/waiting";
   if (!words) back(to, { ok: false, code: "bad-input",
     message: "say what to put right" });
-  if (tooLong(words, "change")) back(to, TOO_LONG);
+  if (tooLong(words)) back(to, TOO_LONG);
   const about = text(f, "type") === "piece"
     ? { type: "piece", action: text(f, "action") }
     : { type: "document", artifact: text(f, "artifact"),
@@ -229,7 +214,7 @@ export async function askRevision(f: FormData) {
   const words = [quick, text(f, "comment")].filter(Boolean).join(" ");
   if (!words) back(to, { ok: false, code: "bad-input",
     message: "say what to change" });
-  if (tooLong(words, "change")) back(to, TOO_LONG);
+  if (tooLong(words)) back(to, TOO_LONG);
   await heard(seat.client, "revision", words);
   const k = await kit();
   const r = await marketingRequestRevision({ store: k.ports.store,

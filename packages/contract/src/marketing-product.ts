@@ -28,12 +28,6 @@ export const MARKETING_SERVICES = [
       "access-checklist",
       "onboarding-pack",
       "arabic-brand-sheet",
-      "assessment-social",
-      "assessment-copy",
-      "assessment-design",
-      "assessment-arabic",
-      "agency-recommendation",
-      "win-plan",
       "research-dossier",
       "competitor-watch",
       "marketing-strategy",
@@ -53,6 +47,7 @@ export const MARKETING_SERVICES = [
       "disclosure-record",
       "copy-deliverable",
       "design-deliverable",
+      "video-brief",
       "production-plan",
       "generation-plan",
       "rough-cut",
@@ -78,7 +73,6 @@ export const MARKETING_SERVICES = [
     available: true,
     artifacts: [
       "content-calendar",
-      "video-brief",
       "trend-watch",
       "publishing-log",
       "social-report",
@@ -89,7 +83,6 @@ export const MARKETING_SERVICES = [
     name: "Paid ads management",
     available: true,
     artifacts: [
-      "assessment-paid",
       "paid-media-plan",
       "campaign-build",
       "paid-report",
@@ -125,12 +118,7 @@ export const MARKETING_SERVICES = [
         "leads them to get in touch.",
       ],
     ],
-    artifacts: [
-      "assessment-search",
-      "seo-audit",
-      "seo-change-set",
-      "ranking-report",
-    ],
+    artifacts: ["seo-audit", "seo-change-set", "ranking-report"],
   },
   {
     id: "search-keywords",
@@ -204,10 +192,6 @@ export const MARKETING_ROUTES = [
     skips: [
       "access-checklist",
       "onboarding-pack",
-      "assessment-social",
-      "assessment-copy",
-      "agency-recommendation",
-      "win-plan",
       "research-dossier",
       "competitor-watch",
       "marketing-strategy",
@@ -235,8 +219,6 @@ export const MARKETING_ROUTES = [
     ],
     conditional: [
       "arabic-brand-sheet",
-      "assessment-design",
-      "assessment-arabic",
       "creative-brief",
       "disclosure-record",
       "production-plan",
@@ -260,12 +242,6 @@ export const MARKETING_ROUTES = [
     services: ["always"],
     skips: [
       "onboarding-pack",
-      "assessment-social",
-      "assessment-copy",
-      "assessment-design",
-      "assessment-arabic",
-      "agency-recommendation",
-      "win-plan",
       "research-dossier",
       "competitor-watch",
       "marketing-strategy",
@@ -309,12 +285,6 @@ export const MARKETING_SCREENS = {
     gesture: "Confirm the brief the agents drafted.",
     documents: [{ artifact: "client-brief", when: "always" }],
   },
-  recommendation: {
-    person: "client",
-    verb: "choose",
-    gesture: "Choose a package; it approves the plan behind it.",
-    documents: [{ artifact: "agency-recommendation", when: "always" }],
-  },
   setup: {
     person: "client",
     verb: "confirm",
@@ -328,35 +298,8 @@ export const MARKETING_SCREENS = {
   strategy: {
     person: "client",
     verb: "approve",
-    gesture: "Approve the strategy, first time or on a major change.",
-    documents: [
-      { artifact: "marketing-strategy", when: "new-or-major" },
-      { artifact: "brand-guidelines", when: "first-or-changed" },
-      { artifact: "arabic-brand-sheet", when: "always" },
-    ],
-  },
-  plan: {
-    person: "client",
-    verb: "approve",
-    period: "once a period",
-    charges: "content-creating-budget",
-    renews: true,
-    note: "A released, unchanged document continues; its release renews.",
-    gesture: "Approve and release each document; create each release.",
-    documents: [
-      { artifact: "budget-allocation", when: "always" },
-      { artifact: "creative-direction", when: "new-campaign" },
-      { artifact: "content-calendar", when: "in-scope" },
-      { artifact: "community-rules", when: "in-scope" },
-      { artifact: "paid-media-plan", when: "in-scope" },
-    ],
-    standing: [
-      "released-content-calendar",
-      "reply-rules",
-      "budget-and-bid-limits",
-      "budget-move-limits",
-      "released-paid-plan",
-    ],
+    gesture: "Approve the brand guidelines, first time or on a change.",
+    documents: [{ artifact: "brand-guidelines", when: "first-or-changed" }],
   },
   batch: {
     person: "client",
@@ -389,8 +332,9 @@ export const MARKETING_SCREENS = {
   },
   grant: {
     person: "named-on-grant",
-    gesture: "Make a standing release no plan document creates.",
+    gesture: "Make a standing release.",
     grants: [
+      { standing: "released-content-calendar", person: "client" },
       { standing: "research-pull-rules", person: "client" },
       { standing: "template-reexport-rules", person: "client" },
       { standing: "ops-queue-rules", person: "operator" },
@@ -424,7 +368,7 @@ export const MARKETING_SCREENS = {
     on: 1,
     off: 2,
     default: "on",
-    level0: "No approved plan, or paused by the client or the company.",
+    level0: "No paid order, or paused by the client or the company.",
   },
   order: {
     person: "client",
@@ -450,6 +394,17 @@ export const MARKETING_SCREENS = {
     actions: ["hand-over-logo-files", "re-export-signed-off-logo"],
   },
 } as const;
+
+/** Documents a client may see that no screen asks about. */
+export const MARKETING_SHOWN = [
+  "budget-allocation",
+  "creative-direction",
+  "content-calendar",
+  "community-rules",
+  "paid-media-plan",
+  "marketing-strategy",
+  "arabic-brand-sheet",
+] as const;
 
 /** Settings the client chooses; replies has no default, Arabic is on. */
 export const MARKETING_SETTINGS = {

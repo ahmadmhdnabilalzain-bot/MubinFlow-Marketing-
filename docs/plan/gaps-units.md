@@ -129,7 +129,7 @@ built yet.
 
 Platforms follow the proposal in
 `docs/plan/ads-management-service.md` (Meta, TikTok, Google and
-YouTube, Snapchat, LinkedIn, X, Pinterest). That plan is still a
+YouTube, Snapchat, LinkedIn, X). That plan is still a
 proposal; the lead confirms the list and the
 order of opening before the platform units start.
 
@@ -227,9 +227,7 @@ ads-campaign.ts`. Each needs nothing from another unit.
 - **gu-ads-x-pinterest** (about 3 h) closes CAM-28. Creates
   `packages/connect-x/src/ads-write.ts`,
   `packages/connect-x/tests/ads-write.test.ts`,
-  `packages/connect-pinterest/src/ads-write.ts`,
-  `packages/connect-pinterest/tests/ads-write.test.ts`; changes both
-  `src/index.ts`. Lowest priority (the proposal puts X last).
+  changes `src/index.ts`. Lowest priority (the proposal puts X last).
 
 Live proof for each: the writer against its recorded HTTP door (the
 way `connect-meta/tests/ads.test.ts` runs), with the planted breaks

@@ -24,12 +24,10 @@ describe("one invented client through the whole agency", () => {
     + "out (4gd)", async () => {
     const store = ev.c.p.ports.store;
     const queue = await store.list(CLIENT, "queue-item");
-    const plans = await store.list(CLIENT, "plan-approval");
-    expect(queue.ok && plans.ok).toBe(true);
+    expect(queue.ok).toBe(true);
     const items = queue.ok ? queue.records.map((r) => r.record) : [];
     expect(items.map((i) => i.state), "queue items").toEqual(
       items.map(() => "released"));
-    expect(plans.ok && plans.records.length).toBeGreaterThan(0);
     const open = ["stored", "held", "leased", "awaiting-holder"];
     const waiting = ev.actions.filter((a) => open.includes(a.state));
     expect(waiting.map((a) => `${a.classId} ${a.state}`)).toEqual([]);
@@ -50,6 +48,10 @@ describe("one invented client through the whole agency", () => {
     const posts = ev.actions.filter((a) => a.payload?.type === "post");
     expect(posts.length).toBe(2);
     expect(posts.every((a) => a.carriesArabic === true)).toBe(true);
+    // what is shown to the client is done by its release, never refused
+    expect(ev.sent.acts.length).toBeGreaterThan(0);
+    expect(ev.sent.acts.filter((a) => a.state !== "done")
+      .map((a) => `${a.classId} ${a.state}`)).toEqual([]);
     expect(ev.posts.every((p) => /[\u0600-\u06FF]/.test(p.words ?? "")
       && /[A-Za-z]/.test(p.words ?? ""))).toBe(true);
   });

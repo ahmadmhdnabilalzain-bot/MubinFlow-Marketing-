@@ -6,7 +6,7 @@
 import { handInWhy } from './hand-in.mjs';
 import { atHome } from './talk-home.mjs';
 import { heldRow } from './held-row.mjs';
-import { asksClient, freshRead, roadLine } from './second-read.mjs';
+import { freshRead, roadLine } from './second-read.mjs';
 import { nextSeat, seatFor } from './approvals.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
@@ -107,12 +107,7 @@ async function afterHold(run, seat, opts) {
   const { choice, second } = await freshRead({ artifact: run.artifact,
     seat, body: opts.body, brief: opts.brief,
     reasons: why, root: opts.root, job: opts.job, ask: opts.secondRead });
-  const end = (status, more) => ({ status, by: seat,
-    records: run.records, ...more });
   if (second) return secondStop(run, seat);
-  if (choice.road === 'ask-client') {
-    return end('ask-client', { why: asksClient(choice) });
-  }
   const talk = await raise(run, 'second-read', seat, run.maker,
     roadLine(seat, choice));
   await run.rework(run.artifact, [roadLine(seat, choice), ...why], seat);

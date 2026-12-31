@@ -9,8 +9,8 @@ vi.mock("next-intl/server", () => ({ getLocale: async () => "en",
   getTranslations: async (ns: string) => Object.assign(
     (k: string) => `${ns}.${k}`, { has: () => true }) }));
 vi.mock("../src/components/client/word-guard", () => ({
-  WordGuard: (p: { kind: string; children: React.ReactNode }) =>
-    <div data-guard={p.kind}>{p.children}</div> }));
+  WordGuard: (p: { children: React.ReactNode }) =>
+    <div data-guard="words">{p.children}</div> }));
 vi.mock("../src/app/client/job/[job]/actions", () => ({
   askChange: async () => undefined, saveHosting: async () => undefined,
   checkConnected: async () => undefined, sceneSay: async () => undefined,
@@ -25,8 +25,8 @@ vi.mock("../src/server/host", () => ({ kit: async () => ({ prod: {
   ports: { store: { get: async () => ({ ok: true,
     record: {} }) } } } }) }));
 vi.mock("../src/server/load", () => ({ loadServer: async () => ({
-  adsFormStore: () => ({ save: async () =>
-    ({ ok: false, code: "bad-input", why: "budget" }) }) }) }));
+  adsFormSaved: async () =>
+    ({ ok: false, code: "bad-input", why: "budget" }) }) }));
 
 describe("where the site lives", () => {
   it("opens with what was recorded", async () => {
@@ -62,15 +62,17 @@ describe("words for the team", () => {
     const v = { rounds: [] };
     const out = await html(await JobChanges({ v: v as never, job: "J",
       client: "c" } as never));
-    expect(out).toContain('data-guard="chat"');
+    // the one guard is the 100,000 abuse guard (5dp)
+    expect(out).toContain('data-guard="words"');
   });
-  it("guards a scene request too", async () => {
+  it("holds no scene message back: a chat takes any length", async () => {
     const { JobScene } = await import(
       "../src/components/client/job-scene");
     const out = await html(<JobScene job="J" lang="en"
       card={{ open: true, canSay: true, left: 1,
         turns: [] } as never} />);
-    expect(out).toContain('data-guard="chat"');
+    expect(out).toContain('id="scene-words"');
+    expect(out).not.toContain('data-guard="words"');
   });
 });
 
@@ -80,7 +82,7 @@ describe("the ads order form", () => {
     const to = await went(saveAdsForm(form({ order: "o1",
       platform: ["meta", "tiktok"], "account-meta": "act-99",
       goal: "sales", emirate: ["dubai"], language: ["english"],
-      budget: "lots", "lead-page": "700", tier: "grow" })));
+      budget: "lots", "lead-page": "700" })));
     expect(to).toContain("error=bad-input");
     const q: Record<string, string | string[]> = {};
     for (const [k, v] of new URL(to!, "http://x").searchParams) {
@@ -97,7 +99,6 @@ describe("the ads order form", () => {
         + `value="${v}" checked=""`));
     }
     expect(out).toMatch(/<option value="sales" selected/);
-    expect(out).toMatch(/<option value="grow" selected/);
   });
 
   it("never gives a long address back cut", async () => {

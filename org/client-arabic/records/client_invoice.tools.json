@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:invoice",
  "textHash": [
-  "b6f896053fa85e6051821f5558b323430e095e9ae9997c7965ee",
-  "fc4afa47643c"
+  "a5775050610e958d6d6ffc749c573a86a63630f7d3c09d802451",
+  "6b65379f93a3"
  ],
  "lines": [
   {
@@ -63,24 +63,9 @@
    "en": "Total (AED)"
   },
   {
-   "id": "client.invoice.credit-for-the-study-fee-paid",
-   "ar": "رصيد رسوم الدراسة المدفوعة بالدرهم",
-   "en": "Credit for the study fee paid (AED)"
-  },
-  {
    "id": "client.invoice.amount-due-aed",
    "ar": "المبلغ المستحق بالدرهم",
    "en": "Amount due (AED)"
-  },
-  {
-   "id": "client.invoice.line-content",
-   "ar": "محتوى",
-   "en": "Content"
-  },
-  {
-   "id": "client.invoice.line-boosting",
-   "ar": "ترويج",
-   "en": "Boosting"
   },
   {
    "id": "client.invoice.line-service",
@@ -166,5 +151,22 @@
    "fix": "المستحِقّ",
    "clearedBecause": "correct: the amount due; passive sense as meant"
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "b6f896053fa85e6051821f5558b323430e095e9ae9997c7965ee",
+   "fc4afa47643c"
+  ],
+  "rows": [
+   {
+    "mark": "0d1c900cc6cfd166"
+   },
+   {
+    "mark": "b4b867bc972e864e"
+   },
+   {
+    "mark": "31909e99787ac279"
+   }
+  ]
+ }
 }

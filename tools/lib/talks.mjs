@@ -35,18 +35,21 @@ import { printOf } from './ask-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { fileSaid, onFile } from './work-print.mjs';
 import { readAs, writeRead } from './file-lock.mjs';
+import { FULL } from './talk-hollow.mjs';
+import { Unpointed } from './talk-door.mjs';
+import { copyOf, leftOut, onRecord, onRoster, pointTurns, unfiled }
+  from './talk-points.mjs';
 import { leaseTalk } from './talk-lease.mjs';
 import { parseJson } from './own-record.mjs';
 import { spokenOf, unsaid } from './said-words.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
+import { rulerAsks } from './talk-manager.mjs';
 import { ruledText, unasked, unlifted, unsettled, waits, replaced,
   stillHolds } from './talk-state.mjs';
 
-const ORG = new URL('../../org/org.json', import.meta.url);
-export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
-  .agents.some((a) => a.id === id);
+export { onRoster };
 
 let loaded;
 export const talkRules = () => (loaded ??= Promise.all([
@@ -70,11 +73,14 @@ export function whole(text, who) {
   return text;
 }
 
-/** What every ask of a seat's words says. */
-export const FULL = 'Give everything the other needs to do the work: each '
-  + 'point, in full.';
+export { FULL };
 
 export { unsettled };
+
+/** Who was asked to rule and gave none, where that is what holds it. */
+const noRuling = (t) => (t.ruler && rulerAsks(t) > 0
+  && !t.turns.some((x) => x.kind === 'ruling')
+  ? ` (${t.ruler} was asked to rule and gave none)` : '');
 
 const heldBy = (t) => {
   // another build is on its way through: that is what is waited for
@@ -83,7 +89,7 @@ const heldBy = (t) => {
   if (unasked(t)) return 'ruled "stands", not yet looked at';
   if (!waits(t)) {
     const why = silentHeld(t) ? ` (${t.turns.findLast((x) => x.refusal)
-      .text})` : '';
+      .text})` : noRuling(t);
     return `${t.state}, not confirmed${why}`;
   }
   if (onFile(t)) return `held: ${fileSaid(t)}`;
@@ -127,10 +133,12 @@ export function talksAt(file) {
 
 /** What every seat shown a ruling is asked, after the ruling. */
 export const HAVE_ASK = 'Reply with one JSON object only: {"confirmed": '
-  + 'true or false, "words": "what you now do, or your question about the '
-  + 'ruling"}. The ruling stands; you do not refuse it. "confirmed": false '
-  + 'means it is not clear to you yet: put your question in "words", and the '
-  + `manager answers it. ${FULL}`;
+  + 'true or false, "words": "exactly what you will change and how, in your '
+  + 'own words, or your question about the ruling"}. Ask yourself: can you '
+  + 'do this without guessing? The ruling stands; you do not refuse it. '
+  + '"confirmed": true only if you can. "confirmed": false means the ruling '
+  + 'does not tell you: put your question in "words", and the manager '
+  + `answers it in full. ${FULL}`;
 /** What the manager above both is asked, after what was said. */
 export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'false, "words": "your ruling; where it does not stand, what the maker '
@@ -289,8 +297,6 @@ async function opened(r, talks, spec, at) {
   if (spec.fact) {
     talks[i] = r.marketingTalkEvent(talks[i], spec.answerer, spec.fact, at());
   }
-  // opening is a move too: a run that fails here finds the talk filed
-  await kept(talks, i, spec);
   return i;
 }
 
@@ -302,8 +308,18 @@ function handedOn(r, t, spec, at) {
     : r.marketingTalkEvent(t, t.to, fact, at());
 }
 
+/** Each talk as last filed, to go back to where a turn is not pointed. */
+const lastGood = new WeakMap();
+const good = (talks, i) => lastGood.set(talks,
+  { ...lastGood.get(talks), [i]: copyOf(talks[i]) });
+
 async function kept(talks, i, spec) {
+  // the points call needs the job the talk is filed for
+  fromList(talks, talks[i]);
+  await pointTurns(talks[i]);
+  onRecord(talks[i]);
   if (spec.work) talks[i] = { ...talks[i], work: spec.work() };
+  good(talks, i);
   await spec.save?.();
 }
 
@@ -311,6 +327,7 @@ async function kept(talks, i, spec) {
  * the seats by the one function that sets a lift. `put` files the talk. */
 export async function liftFiled(t, { lift, work, put }) {
   const talks = [t];
+  onRecord(t);
   await liftOn(talks, 0, { lift, material: () => work,
     save: () => put(talks[0]) }, true);
   return talks[0];
@@ -385,7 +402,13 @@ const sameTalk = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 async function settled(talks, spec, at) {
   const r = await talkRules();
+  const before0 = talks.length;
   const i = await opened(r, talks, spec, at);
+  const fresh = talks.length > before0;
+  if (!fresh) {
+    onRecord(talks[i]);
+    good(talks, i);
+  }
   // a talk confirmed before this run is not held anew by a missing seat
   const before = talks[i].state === 'confirmed';
   // a talk held by silence whose time has come is asked before anything;
@@ -404,7 +427,15 @@ async function settled(talks, spec, at) {
     await kept(talks, i, spec);
   };
   try {
-    await moves();
+    try {
+      // opening is a move too: a run that fails here finds the talk filed
+      if (fresh) await kept(talks, i, spec);
+      await moves();
+    } catch (e) {
+      if (!(e instanceof Unpointed)) throw e;
+      const held = unfiled(talks[i], lastGood.get(talks)?.[i]);
+      await file(leftOut(held, e, at()));
+    }
     // before the row is looked at: what a "stands" did not lift has one
     await liftOn(talks, i, spec, !before);
   } finally {

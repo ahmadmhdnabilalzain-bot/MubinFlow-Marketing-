@@ -59,7 +59,9 @@ export const bakeryVideos = (n: number, from = 0) => Array.from(
       play_count: 4000, share_count: 7, collect_count: 3 } }));
 export async function rig(over: { token?: boolean; bounds?: Bounds;
   maxPriceAgeDays?: number; now?: string; routes?: Route[];
-  cache?: "1d" | "7d" } = {}) {
+  cache?: "1d" | "7d";
+  overTotal?: (client: string | undefined, spent: number) => unknown }
+  = {}) {
   const host = marketingMemoryHost();
   const token = randomUUID();
   const sealed: any = over.token === false ? undefined
@@ -71,6 +73,7 @@ export async function rig(over: { token?: boolean; bounds?: Bounds;
     now: async () => ({ ok: true as const, instant: over.now ?? NOW }) };
   const provider = createPublicProvider({ clock, http: s.http,
     ...(over.bounds ? { bounds: over.bounds } : {}),
+    ...(over.overTotal ? { overTotal: over.overTotal } : {}),
     ...(over.cache ? { cacheMaxAge: over.cache } : {}),
     ...(over.maxPriceAgeDays ? { maxPriceAgeDays: over.maxPriceAgeDays }
       : {}),

@@ -11,8 +11,8 @@ beforeAll(async () => {
   const w = await jobWorld();
   const start = new Date(Date.now() + 90 * 864e5).toISOString()
     .slice(0, 10);
-  const got = await w.w.flow.choose(CLIENT, "lean",
-    { start, days: 30 }, "organic-social");
+  const got = await w.w.flow.choose(CLIENT, { start, days: 30 },
+    "organic-social");
   if (!got.ok) throw new Error("no social order");
   await markPaid(w.kit, got.order.id);
   const folder = process.env["MARKETING_RUN_FOLDER"]!;

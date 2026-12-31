@@ -3,7 +3,6 @@
 // tools/rules-u08b.test.mjs; the record shape is in intakeProblems.
 // 4so: we shoot nothing, so a shoot is never a media source
 export const SOURCES = ['client-own', 'ai-made'];
-export const MAX_QUESTIONS = 8;
 const FORMATS = new RegExp('\\b(reels?|carousels?|stills?|statics?'
   + '|motion graphics|stories|videos?|pictures?|posts?)\\b', 'gi');
 const JARGON = new RegExp('\\b(cpm|cpc|ctr|roas|kpi|funnel|retargeting'
@@ -18,7 +17,6 @@ export function formatsNamed(q) {
 
 function questionProblems(qs) {
   const out = [];
-  if (qs.length > MAX_QUESTIONS) out.push(`${qs.length} questions sent`);
   for (const q of qs) {
     if (formatsNamed(q) >= 2) out.push(`asks a format choice: ${q}`);
     if (JARGON.test(q)) out.push(`uses marketing jargon: ${q}`);
@@ -26,12 +24,19 @@ function questionProblems(qs) {
   return out;
 }
 
+// 5dp, 5dv: "I don't know" is never filled in by us
+export const NOT_GIVEN = 'the client did not give this';
+const OPEN = ['asked-deeper', 'saved-for-later'];
+
 function unknownProblems(list = []) {
   const out = [];
   for (const u of list) {
-    if (!u.recommended) out.push(`${u.field}: no recommended answer`);
-    if (u.assumed !== true) out.push(`${u.field}: not marked assumed`);
-    if (u.reAsked) out.push(`${u.field}: asked again`);
+    if (u.must && !OPEN.includes(u.state)) {
+      out.push(`${u.field}: a must left without asking deeper or saving`);
+    }
+    if (!u.must && u.record !== NOT_GIVEN) {
+      out.push(`${u.field}: does not read "${NOT_GIVEN}"`);
+    }
   }
   return out;
 }
@@ -73,14 +78,4 @@ export function intakeProblems(rec) {
   return [...questionProblems(rec.questions || []),
     ...unknownProblems(rec.unknowns), ...lineProblems(rec.line, rec.request),
     ...pieceProblems(rec.pieces)];
-}
-
-/** The standing example must keep each marker of the rule. */
-export const EXAMPLE_MARKERS = [/assumed/, /Line sent:/, /because/,
-  /Source per piece/, /made by smart tools/,
-  /reshoot is never in the two revision rounds/, /clear request/,
-  /leaves out/];
-export function exampleMissing(text) {
-  const flat = text.replace(/\s+/g, ' ');
-  return EXAMPLE_MARKERS.filter((m) => !m.test(flat)).map(String);
 }

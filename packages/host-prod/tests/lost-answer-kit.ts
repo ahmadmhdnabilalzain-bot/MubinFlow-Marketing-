@@ -1,6 +1,8 @@
 // A website card order on the production runner's own tick, with the real
 // picture maker and paid door over a fake paid server: it takes every
 // send, and drops the answers it is told to. Nothing reaches a vendor.
+import { briefOnFile, KIT_ORDER, orderOnFile }
+  from "./brief-on-file";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -54,9 +56,12 @@ export async function cardWorld(lose: number[]) {
   const h = await host(await freshDb(), { now: clock });
   await h.ports.store.create(CLIENT, "client-file", { client: CLIENT,
     number: "C-0012", strict: false, createdAt: h.time.iso() });
+  await orderOnFile(h.ports.store as never, CLIENT);
   await h.ports.store.create(CLIENT, "job", { client: CLIENT, number: JOB,
     n: 1, kind: "website", title: "Website", revisionRounds: 2,
+    order: KIT_ORDER,
     openedBy: { kind: "client", id: "noor" }, openedAt: h.time.iso() });
+  await briefOnFile(h.ports.store as never, CLIENT, JOB);
   const order: OrderDeps = {
     files: (c): Record<string, string> => c === CLIENT ? { [ORDER]: file }
       : {},
