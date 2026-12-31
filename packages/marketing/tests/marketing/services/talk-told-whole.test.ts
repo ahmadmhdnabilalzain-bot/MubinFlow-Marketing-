@@ -2,7 +2,8 @@
 // of what Operations answers: no length shortens either.
 import { expect, it } from "vitest";
 import {
-  marketingTalkOpen, marketingTalkUnheard, marketingTalkNeedsPerson, marketingTalkWakeAt,
+  marketingTalkOpen, marketingTalkUnheard, marketingTalkNeedsPerson,
+  marketingTalkWakeAt,
 } from "@payroll/engine/marketing";
 import { marketingTeamTalkRun }
   from "./pointed-host";

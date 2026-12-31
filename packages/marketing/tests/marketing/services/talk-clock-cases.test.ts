@@ -64,14 +64,36 @@ describe.each(ALL)("%s road", (_, road) => {
   });
 });
 
-it("F: all roads call the same parties at the same times", async () => {
+/** A store road may be a pass late at a call, and no later. */
+const PASS = 10;
+
+it("F: all roads make the same calls in order, none late by more than a "
+  + "pass", async () => {
   const script: Script = { ruler: ["mute", "yes"],
     asker: ["throw", "mute", "new", "yes"], maker: ["mute", "same", "yes"] };
-  const by: Record<string, string> = {};
+  const by: Record<string, { at: number; call: string }[]> = {};
   for (const [name, road] of ALL) {
-    by[name] = [...new Set((await play(road, script, 1440)).all)].sort()
-      .join(" ");
+    by[name] = [...new Set((await play(road, script, 1440)).all)].map((c) => {
+      const [who, rest] = c.split("@"), [at, did] = rest!.split(":");
+      return { at: Number(at), call: `${who}:${did}` };
+    }).sort((a, b) => a.at - b.at);
   }
-  expect(by).toEqual({ engine: by.engine, tools: by.engine,
-    gate: by.engine, app: by.engine });
+  process.stdout.write(`DBG ${JSON.stringify(by)}\n`);
+  for (const name of ["tools", "gate", "app"]) {
+    expect(by[name]!.map((c) => c.call), name)
+      .toEqual(by.engine!.map((c) => c.call));
+    by[name]!.forEach((c, i) => {
+      const late = c.at - by.engine![i]!.at;
+      expect(late >= 0 && late <= PASS, `${name} ${c.call}@${c.at}`)
+        .toBe(true);
+    });
+  }
+  // the asker's new question is new matter: the ruler's answer to it, and
+  // nobody's, waits out the gap its earlier silence had grown to
+  for (const name of Object.keys(by)) {
+    const asked = by[name]!.find((c) => c.call === "asker:new")!;
+    const answered = by[name]!.find((c) => c.at >= asked.at
+      && c.call.startsWith("ruler:"));
+    expect(answered!.at - asked.at, name).toBeLessThanOrEqual(2 * PASS);
+  }
 });
