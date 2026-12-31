@@ -6,6 +6,7 @@ import {
   marketingTalkSides, marketingTalkSlow, marketingTalkTakeBackOwed,
   marketingTalkRulings, marketingTalkDue, marketingTalkFiled,
   marketingTalkSilent, marketingTalkWaits, marketingTalkAskedAgain,
+  marketingTalkSameAgain,
   type MarketingTalk,
 } from "./talks";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
@@ -114,11 +115,8 @@ export function marketingTalkDueAt(t: MarketingTalk, who: Agent):
     news = later(news, GAPS[Math.min(past, GAPS.length - 1)]!);
   }
   if (last === undefined) return news;
-  // a side still saying the same is given nothing new by another's ruling
-  const answered = last.end === "answered"
-    && !(who !== t.ruler && marketingTalkRepeats(t, who));
   // something new for a party that speaks: at once
-  if (answered && !calls.some((c) => c.seen > from)) return news;
+  if (last.end === "answered" && !calls.some((c) => c.seen > from)) return news;
   const wait = later(last.at, GAPS[Math.min(last.n, GAPS.length) - 1]!);
   return wait > news ? wait : news;
 }
@@ -155,10 +153,11 @@ export function marketingTalkCalled(t: MarketingTalk, who: Agent,
   }
   const from = given(t, who) ?? -1;
   const last = mine(t, who).at(-1);
-  // a silent or failing seat's waits grow through whatever comes new
+  // a silent or failing seat's waits grow through whatever comes new, and
+  // so do a side's that says the very same words again
   const same = last !== undefined && (last.seen > from
     || last.end !== "answered"
-    || (who !== t.ruler && marketingTalkRepeats(t, who)));
+    || (who !== t.ruler && marketingTalkSameAgain(t, who)));
   const n = !same ? 1 : last.at === at ? last.n : last.n + 1;
   // a call left open by a run that died is read as failed
   return { ...read, calls: [...calls.map((c) => c.by === who

@@ -151,6 +151,17 @@ export const marketingTalkPaced = (t: MarketingTalk) =>
 export const marketingTalkRepeats = (t: MarketingTalk, side: string) =>
   open(t).some((x) => x.by === side && answeredOnce(t, x));
 
+/** True where `side` last asked what it had asked before: the very same
+ * words again are not new matter, woken since or not. */
+export const marketingTalkSameAgain = (t: MarketingTalk, side: string) => {
+  // across rulings: a new ruling answers it, the words stay the same
+  const said = since(t).filter((x) => x.by === side
+    && (x.kind === "again" || x.kind === "confirm"));
+  const last = said.at(-1);
+  return last?.kind === "again" && said.slice(0, -1)
+    .some((x) => x.kind === "again" && x.text === last.text);
+};
+
 /** True where each open no is the very same question the manager already
  * answered: the manager owes nothing, and the side is asked by the clock. */
 export const marketingTalkAskedAgain = (t: MarketingTalk) => {
