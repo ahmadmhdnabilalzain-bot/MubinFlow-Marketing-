@@ -7,7 +7,8 @@ import {
 import { marketingLogoLacks } from "./logo-lacks";
 import type { MarketingStore } from "../ports";
 import { marketingReadLines } from "./intake-chat-read";
-import { marketingIntakeLine, marketingIntakeOpen } from "./intake-lines";
+import { marketingIntakeLine, marketingIntakeOpen,
+  marketingLicenceUnheld } from "./intake-lines";
 import { marketingMustRuled } from "./must-rulings";
 import { marketingOrderAsk } from "./service-order";
 
@@ -37,7 +38,10 @@ export async function marketingListMissing(
     return [`the ${name} questions, not yet answered`];
   }
   const record = await marketingMustRuled(s, r.record);
-  const out = marketingIntakeOpen(record).map((f) => {
+  // before money: a needed licence shuts a confirmed chat's door too
+  const open = [...marketingIntakeOpen(record),
+    ...(marketingLicenceUnheld(record) ? ["licence"] : [])];
+  const out = open.map((f) => {
     const q = marketingIntakeLine(service, f);
     const what = RECORD[f] ?? q?.what ?? f;
     // a line that waits for a logo says the way there, told at once

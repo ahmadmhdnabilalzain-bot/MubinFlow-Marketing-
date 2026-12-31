@@ -11,22 +11,28 @@ import { marketingKeyedId } from "./common";
 import { MARKETING_PENDING } from "./intake-guards";
 import { marketingIntakeLine, marketingLinesMissing }
   from "./intake-lines";
-import { marketingPromised } from "./intake-words";
+import { marketingPromised, marketingSaidBare, marketingSaidPlain }
+  from "./intake-words";
 
 // a bare no is not here: it may only be turning the question down
-const NO_LICENCE = [/^(none|nothing|nil)\b/,
+const NONE = [/^(none|nothing|nil)\b/,
   /^(no,? )?(we )?(have (none|no )|do not have|don't have|haven't )/,
+  /^(no,? )?we've (none|no )/,
   /^no (trade )?licen[cs]e\b/,
   /^(لا يوجد|لا توجد|ما عند|ليس لدي|لا نملك|ما في)/u];
 
+/** "We have none", however it is typed; "I" speaks for "we". */
+const saysNone = (value: string) => {
+  const v = marketingSaidPlain(value)
+    .replace(/^((?:no,? )?)i(?='ve | )/, "$1we");
+  return !/\p{Nd}/u.test(v) && !MARKETING_PENDING.test(v)
+    && !marketingPromised(v) && NONE.some((p) => p.test(v));
+};
+
 /** A plain "we have none" to the licence: not one still coming. It is
  * an answer and not the thing, so our team has it at once. */
-export const marketingPlainNone = (field: string, value: string) => {
-  const v = value.normalize("NFC").trim().toLowerCase();
-  return field === "licence" && !/\p{Nd}/u.test(v)
-    && !MARKETING_PENDING.test(v) && !marketingPromised(v)
-    && NO_LICENCE.some((p) => p.test(v));
-};
+export const marketingPlainNone = (field: string, value: string) =>
+  field === "licence" && saysNone(value);
 
 /** One row for each order, line and opening of the line. */
 export const marketingLegalRowId = (client: string, order: string,
@@ -82,14 +88,80 @@ const asked = (st: MarketingIntakeChatState, line: string) =>
     : ' Answer "settled: <the value or file it stands on>" or "not '
       + 'settled": anything else leaves the line open.';
 
+/** The thing itself, with its number, not a word about it. */
+const given = (st: MarketingIntakeChatState, line: string) => {
+  const at = st.floor[line];
+  return at?.said !== undefined && !at.toRead && /\p{Nd}/u.test(at.value)
+    && !MARKETING_PENDING.test(marketingSaidPlain(at.value))
+    && !marketingLinesMissing(st).includes(line);
+};
+
+const permitRowId = (client: string, order: string) =>
+  marketingKeyedId("legal-lack", client, order, "permits", "none");
+
+/** "We have none" to the permit question is an answer (4gk): the line
+ * closes, and our team is asked at once whether one is needed. Nothing
+ * waits on the row. */
+async function permitRow(store: MarketingStore,
+  st: MarketingIntakeChatState, at: string): Promise<boolean> {
+  const { client, order } = st;
+  const held = st.floor["permits"];
+  if (held?.said === undefined || !(saysNone(held.value)
+    || /^(no|لا)$/u.test(marketingSaidBare(held.value)))) return true;
+  const words = held.said.split(",")
+    .map((n) => st.turns[Number(n)]?.text ?? "").join("\n").trim();
+  const r = await store.transaction(client, async (tx) => {
+    const id = permitRowId(client, order);
+    const was = await tx.get(client, "task", id);
+    if (was.ok) return was;
+    if (was.code !== "not-found") {
+      return marketingRefuse("store-failed", was.message);
+    }
+    const jobs = await tx.list(client, "job", (j) => j.order === order);
+    if (!jobs.ok) return marketingRefuse("store-failed", jobs.message);
+    return tx.create(client, "task", rowOf(client, id, at,
+      `Permit question (order ${order}): the client says they have no `
+      + `permit. Their words: ${quoted(words || held.value)} Check `
+      + "whether this order's subject needs one. Nothing waits on this "
+      + "row.", jobs.records[0]?.record.number));
+  });
+  return r.ok;
+}
+
+/** Once the licence or permit is in hand, the rows that asked for it by
+ * client alone, and the permit question, are done. */
+async function givenRows(store: MarketingStore,
+  st: MarketingIntakeChatState): Promise<boolean> {
+  const { client, order } = st;
+  const ids = ["licence", "permits"].filter((line) => given(st, line))
+    .flatMap((line) => [marketingKeyedId("legal-lack", client, line),
+      ...(line === "permits" ? [permitRowId(client, order)] : [])]);
+  for (const id of ids) {
+    const r = await store.transaction(client, async (tx) => {
+      const was = await tx.get(client, "task", id);
+      if (!was.ok) {
+        return was.code === "not-found" ? marketingOk({})
+          : marketingRefuse("store-failed", was.message);
+      }
+      return was.record.state !== "waiting-for-person" ? was
+        : tx.replace(client, "task", { ...was.record,
+          state: "done" as const }, was.version);
+    });
+    if (!r.ok) return false;
+  }
+  return true;
+}
+
 /** One row for each must a chat could not close, with their words and
  * our question; done once they give the thing. */
 export async function marketingMustRows(store: MarketingStore,
   st: MarketingIntakeChatState, at: string): Promise<boolean> {
+  if (!await permitRow(store, st, at)
+    || !await givenRows(store, st)) return false;
   const { client, order } = st;
   for (const [line, m] of Object.entries(st.musts ?? {})) {
     if (m.ruling) continue;
-    const given = st.floor[line] !== undefined
+    const met = st.floor[line] !== undefined
       && !marketingLinesMissing(st).includes(line);
     const r = await store.transaction(client, async (tx) => {
       const id = marketingLegalRowId(client, order, line,
@@ -99,11 +171,11 @@ export async function marketingMustRows(store: MarketingStore,
         return marketingRefuse("store-failed", was.message);
       }
       if (was.ok) {
-        return !given || was.record.state !== "waiting-for-person" ? was
+        return !met || was.record.state !== "waiting-for-person" ? was
           : tx.replace(client, "task", { ...was.record,
             state: "done" as const }, was.version);
       }
-      if (given || m.closed) return marketingOk({});
+      if (met || m.closed) return marketingOk({});
       const jobs = await tx.list(client, "job", (j) => j.order === order);
       if (!jobs.ok) return marketingRefuse("store-failed", jobs.message);
       const row = rowOf(client, id, at,

@@ -31,13 +31,15 @@ const words = (st: State, said: string | undefined) => (said ?? "")
   .split(",").filter(Boolean).map((n) => st.turns[Number(n)])
   .filter((t) => t?.from === "client").map((t) => t!.text);
 
+/** Our "is this your logo?", where this line holds that very file. */
+const askedLogo = (st: State, field: string) => field === "logoFiles"
+  && st.floor[field]?.file !== undefined
+  && st.floor[field].file === st.askedLogo?.ref ? st.askedLogo : undefined;
+
 const readBoth = (st: State, field: string) => askedLogo(st, field)
   ? " Whole only if their reply says that this very file is their logo."
   : " Say which stands, the saved answer or what they said after, in "
     + "`value`; not whole where you cannot tell.";
-
-const askedLogo = (st: State, field: string) => field === "logoFiles"
-  && st.floor[field]?.file === st.askedLogo?.ref;
 
 /** A held line the reader did not find whole. An answer that had passed
  * stays; other held words are dropped, and where the line opens with
@@ -50,14 +52,14 @@ function undecided(st: State, next: State, field: string): string {
       + `said since, "${reply}"`;
   }
   delete next.floor[field];
-  if (askedLogo(st, field) && !st.askedLogo!.again) {
-    next.askedLogo = { ref: st.askedLogo!.ref, turn: st.turns.length,
-      again: true };
+  const logo = askedLogo(st, field);
+  if (logo && !logo.again) {
+    next.askedLogo = { ref: logo.ref, turn: st.turns.length, again: true };
     return "; ask once more, in other words, whether that file is their "
       + "logo";
   }
   const q = marketingIntakeLine(st.service, field)!;
-  if (!askedLogo(st, field)
+  if (!logo
     && !marketingListed(q, marketingSaidBare(at.value), at.value)) return "";
   const was = next.musts?.[field];
   if (!was || was.closed) {

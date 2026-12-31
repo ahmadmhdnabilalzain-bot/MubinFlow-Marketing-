@@ -2,7 +2,9 @@
 // hand. "We have none" is an answer, not the thing: the line stays open,
 // our team gets one row before payment, the client is told once, and the
 // licence itself or the team's "settled: ..." closes it.
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { marketingChatKey } from "@payroll/contract";
 import {
   marketingAskAnswer, marketingAsks, marketingMemoryHost,
   MARKETING_NO_LIST_SHOWN, type MarketingIntakeAgent,
@@ -92,6 +94,24 @@ async function real(licence: string) {
   return { ...t, w, lines, rows, pay, told };
 }
 
+/** The chat as the earlier road left it: confirmed, the licence closed
+ * on "none" and read whole. */
+async function leftOnNone(t: Awaited<ReturnType<typeof real>>) {
+  const store = t.w.kit.ports.store;
+  const key = marketingChatKey(CLIENT, "website");
+  const had = await store.get(CLIENT, "intake-chat", key);
+  if (!had.ok) throw new Error(had.message);
+  const st = had.record;
+  const line = { ...st.floor["licence"]!, value: "We have none." };
+  const mark = `licence:${createHash("sha256").update(JSON.stringify(
+    [line.value, line.said ?? ""])).digest("hex")}`;
+  const w = await store.replace(CLIENT, "intake-chat", { ...st,
+    floor: { ...st.floor, licence: line },
+    review: { ...st.review!, whole: [...st.review!.whole!, mark] } },
+  had.version);
+  expect(w).toMatchObject({ ok: true });
+}
+
 /** Shut, one row before payment under the order, told once. */
 async function held(t: Awaited<ReturnType<typeof real>>) {
   expect(await t.ready()).toBeFalsy();
@@ -140,6 +160,23 @@ describe("a legal must of the order", () => {
     expect(await t.pay()).toBe(true);
     expect(await t.told()).toBe(1);
   }, 240_000);
+
+  it("confirmed on \"none\" and not paid: the pay call is shut",
+    async () => {
+      const t = await real(GIVEN);
+      expect(await t.confirm()).toMatchObject({ ok: true });
+      await leftOnNone(t);
+      expect(await t.w.w.flow.pay(CLIENT, t.w.orderId,
+        { success: "/ok", cancel: "/no" })).toMatchObject({ ok: false,
+        message: expect.stringMatching(/trade licence/i) });
+      // the way out: they open their answers again and give it
+      await chatAct(t.w.kit.ports, people(t.lines), { kind: "reopen",
+        client: CLIENT, service: "website", text: "our licence" });
+      await t.say(`Here it is: ${GIVEN}`);
+      await t.agree();
+      expect(await t.confirm()).toMatchObject({ ok: true });
+      expect(await t.pay()).toBe(true);
+    }, 240_000);
 
   it.each(["No. 4432, issued by DED, none expired",
     "DED 4432, expires 2027"])("%s is a licence: no row", async (value) => {

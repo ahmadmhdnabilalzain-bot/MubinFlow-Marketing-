@@ -4,12 +4,15 @@ import { MARKETING_PUT_OFF } from "@payroll/contract";
 // whole answers are matched, so a fact that holds one of these words
 // stands; what a list cannot tell the closing read judges.
 
+/** Every mark a phone puts where an apostrophe goes. */
+export const MARKETING_APOSTROPHES = /[\u2018\u2019\u02bc\u2032\u00b4`]/g;
+
 /** One way of writing: no marks, tatweel or hamza, plain quotes. */
 export const marketingSaidPlain = (s: string): string => s.normalize("NFC")
   .toLowerCase().replace(/[\u064b-\u065f\u0670\u0640]/g, "")
   .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
   .replace(/\u0624/g, "\u0648").replace(/[\u0626\u0649]/g, "\u064a")
-  .replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim();
+  .replace(MARKETING_APOSTROPHES, "'").replace(/\s+/g, " ").trim();
 
 const ending = /[\s.!,?:;\u060c\u061b\u061f\-]+$/;
 export const marketingSaidBare = (s: string) =>

@@ -142,6 +142,12 @@ function marketingUnmet(st: MarketingIntakeChatState, field: string) {
       marketingMustFacts(st)) !== undefined;
 }
 
+/** A confirmed chat whose licence, needed by its sector, is not the
+ * thing: an earlier road let it close on "none". */
+export const marketingLicenceUnheld = (st: MarketingIntakeChatState) =>
+  st.confirmedAt !== undefined && needed(st).includes("licence")
+    && marketingUnmet(st, "licence");
+
 /** The lines with no answer and no rule that leaves them out. */
 export function marketingLinesMissing(st: MarketingIntakeChatState):
 string[] {

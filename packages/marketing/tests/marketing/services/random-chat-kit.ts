@@ -23,7 +23,7 @@ type St = MarketingIntakeChatState;
 const PUT = ["true", "true", "true", "true", "true", "true", "bad",
   "bad", "yes", "no", "question",
   "refuse", "correct", "repeat", "takeback", "retry", "restart",
-  "second", "change", "upload", "unsettled"] as const;
+  "second", "change", "upload", "unsettled", "later"] as const;
 
 /** A small seeded generator. */
 const rng = (seed: number) => {
