@@ -7,6 +7,8 @@ import {
   marketingTalkUp, marketingTalkWake, marketingTalkWakeAt,
   marketingTalkNeedsPerson, type MarketingTalk,
 } from "../../src/marketing";
+import { pointedSeats }
+  from "../../../../tools/lib/points-testkit.mjs";
 
 const AT = "2026-12-26T09:00:00.000Z";
 const later = (hours: number) => new Date(Date.parse(AT)
@@ -21,7 +23,7 @@ function rig(questions: number) {
   let t: MarketingTalk = marketingTalkForced(marketingTalkOpen(
     { ...start, question: "The light is cold." }, AT));
   const run = async (at: string) => {
-    t = await marketingTalkUp(t, {
+    t = await marketingTalkUp(t, pointedSeats({
       rule: async () => `Ruling ${calls.rule += 1}: warm the key light.`,
       have: async (who) => {
         calls.have += 1;
@@ -30,7 +32,7 @@ function rig(questions: number) {
         }
         return { confirmed: false, words: `Question ${asked += 1}?` };
       },
-    }, () => at, marketingTalkMemory().put);
+    }), () => at, marketingTalkMemory().put);
     return t;
   };
   /** The sweep: wakes a talk that is due, then runs it. */

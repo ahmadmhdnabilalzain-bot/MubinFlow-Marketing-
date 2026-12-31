@@ -103,11 +103,11 @@ export function createFlow(d: FlowDeps) {
   /** The plan the client filed for this start or an earlier one (a
    * month from a day is not always its 30 days), unless it is the
    * order's own period or has been paid for already. */
-  async function movedPlan(client: string, period: Order["period"],
-    id: string) {
+  async function movedPlan(client: string, id: string,
+    period: { start: string; end: string; days: number }) {
     const key = await d.planned?.(client);
     if (!key || key.slice(0, 10) > period.start
-      || key === marketingOrderPlanKey({ period })) return {};
+      || key === marketingPeriodKey(period)) return {};
     const paid = (await d.book.orders(client)).some((o) => o.id !== id
       && o.state === "paid"
       && marketingOrderPlanKey(o) === key);
@@ -239,7 +239,7 @@ export function createFlow(d: FlowDeps) {
         ...(closed.length ? { closedPages: closed } : {}),
         ...carried, ...(made?.pages ? { pages: made.pages } : {}),
         ...(had?.differs ? { differs: had.differs } : {}),
-        ...await movedPlan(client, period, id),
+        ...await movedPlan(client, id, period),
         state: "awaiting-payment", notices: had?.notices ?? [],
         createdAt: d.now().toISOString() };
       // chosen elsewhere meanwhile: its page must not be written over

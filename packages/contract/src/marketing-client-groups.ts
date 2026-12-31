@@ -80,8 +80,6 @@ import gLogoReadme from
   "../../../org/client-arabic/groups/logo-readme.json";
 import gSocialReportRoi from
   "../../../org/client-arabic/groups/social-report-roi.json";
-import gClientQuestions from
-  "../../../org/client-arabic/groups/client-questions.json";
 import gWatermark from
   "../../../org/client-arabic/groups/watermark.json";
 import gSupportAnswer from
@@ -189,7 +187,6 @@ const FILES: Readonly<Record<string, File>> = {
   "scene-chat-ui": gSceneChatUi,
   "logo-readme": gLogoReadme,
   "social-report-roi": gSocialReportRoi,
-  "client-questions": gClientQuestions,
   "watermark": gWatermark,
   "support-answer": gSupportAnswer,
   "support-decide": gSupportDecide,

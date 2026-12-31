@@ -146,6 +146,11 @@ const asks = (text) => /^\s*(```(json)?\s*)?\{\s*"ask"/.test(text);
 
 /** `text` read as the reply to the turn `how` asked for. */
 export function readTurn(how, text) {
+  // no verdict where one was asked: no turn is made of it, and the talk's
+  // own asking again takes it from here
+  if (how.json && !how.kind && !verdicts(objectOf(text).value).length) {
+    return { text, why: [], turns: [] };
+  }
   if (how.json) return readJson(text, how.kind, how.field);
   return readPlain(text, asks(text) ? 'question' : how.kind);
 }

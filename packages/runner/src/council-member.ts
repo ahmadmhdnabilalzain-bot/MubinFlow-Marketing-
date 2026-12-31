@@ -7,6 +7,7 @@
 // that holds none of the agency's habits.
 import { keptAnswer } from "./kept-answer";
 import { marketingModelNow } from "@payroll/contract/ruling";
+import { marketingPointsNow } from "@payroll/contract/holding";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -175,7 +176,7 @@ async function asked(c: MarketingClaudeMemberConfig,
     const env = cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
       ...CACHE_ENV, ...PIN_ENV });
     const model = marketingModelNow(c.model);
-    const q = query({ prompt: a.prompt, options: { model,
+    const q = query({ prompt: marketingPointsNow(a.prompt), options: { model,
       systemPrompt: sdkSystem(a.system), tools: [], maxTurns: 1,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,

@@ -69,7 +69,7 @@ const NATURAL: [Service, string, string[]][] = [
   ["website", "site", ["yes we have one", "لا يوجد", "not yet", "no",
     "our old one is down"]],
   ["logo-identity", "website", ["the usual one", "same as before",
-    "لا يوجد", "info@zaytoon.ae"]],
+    "لا يوجد", "info@zaytoon.example"]],
 ];
 
 describe("a natural answer is refused with the names", () => {
@@ -106,8 +106,8 @@ const CANON: [Service, string, string[]][] = [
     "English and Arabic", "arabic, english"]],
   ["paid-social", "channels", ["instagram, tiktok", "google", "x", "Meta"]],
   ["organic-social", "package", ["12", "24"]],
-  ["website", "site", ["none", "https://zaytoon.ae/"]],
-  ["logo-identity", "website", ["www.zaytoon.ae", "none"]],
+  ["website", "site", ["none", "https://zaytoon.example/"]],
+  ["logo-identity", "website", ["www.zaytoon.example", "none"]],
 ];
 
 it.each(CANON.flatMap(([s, f, says]) => says.map((v) => [s, f, v] as

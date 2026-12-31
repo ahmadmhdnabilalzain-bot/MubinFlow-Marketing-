@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ownSite } from './own-site.mjs';
-import { pointedReply } from './points-testkit.mjs';
+import { bare, pointedReply } from './points-testkit.mjs';
 
 const YES = '{"confirmed":true,"settled":true,"words":"I accept it."}';
 
@@ -70,7 +70,7 @@ async function standIn(dir, lose) {
   const followed = () => JSON.parse(standInReading(
     { draft: '', maker: 'nano_banana_3' }).text).followed;
   useSpawn(fakeSeat((m) => pointedReply(m,
-    seatSays(String(m), { withFixed, followed }))));
+    seatSays(bare(m), { withFixed, followed }))));
   return sent;
 }
 

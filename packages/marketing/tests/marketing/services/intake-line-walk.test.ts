@@ -38,8 +38,8 @@ const MEANT: Record<string, string> = {
   pieces: "cards, signature, stamp, letterhead, presentation",
   language: "english, arabic",
   channels: "instagram, tiktok, snapchat, linkedin, youtube, x, reddit",
-  package: "24", site: "https://noor-oven.ae/",
-  website: "www.noor-oven.ae" };
+  package: "24", site: "https://noor-oven.example/",
+  website: "www.noor-oven.example" };
 /** Lines an own, live site answers: left out of its story questions. */
 const FROM_SITE = ["storyStart", "steps", "serviceStories", "onlyPlanned",
   "yearAhead"];

@@ -14,7 +14,7 @@ const AT = "2026-12-30T09:00:00.000Z";
 const HASH = "b".repeat(64);
 const SAID: Record<string, string> = { names: "Noor Oven",
   language: "english", pieces: "cards", publicPhone: "+971 4 555 0182",
-  publicEmail: "hello@noor-oven.ae", publicAddress: "Al Quoz 3, Dubai",
+  publicEmail: "hello@noor-oven.example", publicAddress: "Al Quoz 3, Dubai",
   about: "Slow bread.", services: "Bread, Catering" };
 
 async function door(more: Record<string, string>) {

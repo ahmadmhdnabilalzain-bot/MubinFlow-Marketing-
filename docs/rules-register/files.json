@@ -18038,12 +18038,11 @@
   },
   {
    "id": "packages/arabic-gate/src/approve.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// English source, is approved only when the engine's ",
-    "checks and the ⏎ // what a ruling says the writer must now ",
-    "do with the text"
+    "checks and the ⏎ * must become. */"
    ],
    "check": "code",
    "evidence": [
@@ -21370,6 +21369,20 @@
     "// half dirhams), never minor units. A count the platform ",
     "did not give ⏎ // is `null`, never 0: the watcher must ",
     "tell \"no conversions\" from"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/contract/src/holding.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// words and text for a client never come this way."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26334,10 +26347,10 @@
   },
   {
    "id": "packages/engine/src/marketing/talk-asked.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* no never is. */"
+    "* no never is. */ ⏎ * words, never in them. */"
    ],
    "check": "code",
    "evidence": [
@@ -29725,6 +29738,21 @@
     "// and the script is never given to the Media or Viewer ",
     "port. ⏎ // Only the client and the file's name go out; ",
     "never the script."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/asked-person.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* payment a missing fact is one our checklist never asked ",
+    "for (5dq). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33256,10 +33284,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-held.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* day and its deadline, or it would never fall overdue. */"
+    "* day and its deadline, or it would never fall overdue. */ ",
+    "⏎ // a seat that never gave every point: the row says who ",
+    "left out what"
    ],
    "check": "code",
    "evidence": [
@@ -45124,21 +45154,6 @@
    "evidence": [
     "packages/worker-service/tests/combo-order-live.test.ts",
     "packages/worker-service/tests/combo-order.test.ts"
-   ]
-  },
-  {
-   "id": "packages/worker-service/src/delay-asks.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// side is never silenced. An unread store says there is ",
-    "none."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

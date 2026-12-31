@@ -11,6 +11,8 @@ import { newSearchOrder, tickSearchOrder, type SearchOrder }
 import { describe, expect, it } from "vitest";
 import { searchDoors, type Ask } from "../src/search-doors";
 import { signed } from "./signed-store";
+import { pointedText }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const AT = () => "2026-12-25T08:00:00.000Z";
 const NO = '{"confirmed":false,"words":"I cannot work by this."}';
@@ -20,7 +22,7 @@ const YES = '{"confirmed":true,"words":"I have it."}';
  * `rules` are the manager's; `calls` counts every call of a seat. */
 const seats = (had: string[], rules: boolean[] = []) => {
   const calls = { all: 0 };
-  const ask: Ask = async (a) => {
+  const answer: Ask = async (a) => {
     calls.all += 1;
     if (a.system === HAVE_FORM) return had.shift() ?? YES;
     if (a.system.includes("Rule on") || a.system.includes("Rule: your")) {
@@ -32,6 +34,7 @@ const seats = (had: string[], rules: boolean[] = []) => {
     if (a.role === "account-manager") return "Still wrong.";
     return '{"verdict":"returned","notes":["Still wrong."]}';
   };
+  const ask: Ask = async (a) => pointedText(await answer(a));
   return { ask, calls };
 };
 /** A seat that never accepts a ruling. */
