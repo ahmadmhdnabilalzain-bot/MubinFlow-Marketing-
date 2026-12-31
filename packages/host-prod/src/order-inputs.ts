@@ -72,7 +72,8 @@ async function approvedBrief(h: ProdHost, client: string, job: string) {
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
 }
 
-/** Puts the approved brief on the order's records, once. */
+/** Puts the approved brief on the order's records, once, with the
+ * client's yes to that version: the order's own store asks for both. */
 export async function briefOnOrder(h: ProdHost, client: string,
   job: string, orderFile: string): Promise<void> {
   type Kept = { records?: { artifact: string }[] };
@@ -87,8 +88,11 @@ export async function briefOnOrder(h: ProdHost, client: string,
   const file = path.join(path.dirname(orderFile), "docs", `${BRIEF}.json`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
-  writeAtomic(orderFile, `${JSON.stringify({ ...order, records:
-    [...records, { artifact: BRIEF, files: [file] }] }, null, 2)}\n`);
+  const { name, date } = doc.envelope.clientApproval!;
+  writeAtomic(orderFile, `${JSON.stringify({ ...order,
+    briefYes: { by: name, at: date, version: doc.envelope.version },
+    records: [...records, { artifact: BRIEF, files: [file] }] },
+  null, 2)}\n`);
 }
 
 /** The client's trade name as they wrote it at sign-up. With no Arabic

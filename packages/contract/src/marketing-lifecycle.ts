@@ -233,8 +233,7 @@ export const MARKETING_LIFECYCLE = {
     needsWhen: [],
     cadence: "once",
     clientApproval: "always",
-    release: true,
-    releasedBy: "client",
+    release: false,
     feeds: [],
   },
   "access-checklist": {
