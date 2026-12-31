@@ -19,7 +19,7 @@ export const UNMEASURED = 60;
  * parts (vitest's own `--shard`), so every file still runs once. */
 export const PARTS = { "@payroll/marketing-web": 28,
   "@payroll/marketing-host-prod": 6,
-  "@payroll/marketing-worker-service": 4 };
+  "@payroll/marketing-worker-service": 6 };
 /** Minutes one unit (a package, or a part of one) may take. */
 export const MINUTES = 15;
 
