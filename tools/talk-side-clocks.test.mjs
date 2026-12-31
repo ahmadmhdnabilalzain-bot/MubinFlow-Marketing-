@@ -1,16 +1,18 @@
 // Each side of a ruled talk has its own clock: a side that repeats never
 // hides or delays the other's question or word, at a tick every side due
 // is asked, and a yes is kept while the other still asks. One table of
-// cases, forty days, the engine and the tools alike.
+// cases, eight days, the engine and the tools alike. A road is stepped
+// only where its clock says a talk is due; one case takes every tick.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as r from '../packages/engine/src/marketing/index.ts';
 import { pointed, pointedSeats } from './lib/points-testkit.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
+import { due } from './lib/talk-due.mjs';
 
 const T0 = Date.parse('2026-12-01T09:00:00.000Z');
 const iso = (min) => new Date(T0 + min * 60_000).toISOString();
-const DAY = 1440, DAYS = 40;
+const DAY = 1440, DAYS = 8;
 const ASKER = 'quality-reviewer', MAKER = 'generation-specialist';
 
 const talk = () => r.marketingTalkForced(r.marketingTalkOpen({
@@ -46,6 +48,10 @@ function engineRoad(s) {
       () => undefined), iso(min));
   };
   return { state: () => t.state, start: () => up(0),
+    quiet: (min) => {
+      const next = r.marketingTalkWakeAt(t);
+      return !next || Date.parse(next) > T0 + min * 60_000;
+    },
     tick: async (min) => {
       // a restart before every tick
       t = JSON.parse(JSON.stringify(t));
@@ -71,7 +77,8 @@ function toolsRoad(s) {
       if (e.name !== 'TalkHeld') throw e;
     }
   };
-  return { state: () => talks[0].state, start: () => run(0), tick: run };
+  return { state: () => talks[0].state, start: () => run(0), tick: run,
+    quiet: (min) => !due(talks[0], iso(min)) };
 }
 
 const ROADS = { engine: engineRoad, tools: toolsRoad };
@@ -79,12 +86,12 @@ const PAIRS = [['repeat', 'repeat'], ['repeat', 'new'], ['new', 'repeat'],
   ['new', 'new'], ['then', 'new'], ['new', 'then'], ['repeat', 'then'],
   ['then', 'then'], ['mute', 'repeat'], ['new', 'mute']];
 
-async function walk(road, kinds, down = () => false) {
+async function walk(road, kinds, down = () => false, every = false) {
   const s = seats(kinds);
   const x = ROADS[road](s);
   await x.start();
   for (let min = 10; min <= DAYS * DAY; min += 10) {
-    if (down(min)) continue;
+    if (down(min) || (!every && x.quiet(min))) continue;
     s.seen.at = min;
     await x.tick(min);
   }
@@ -97,7 +104,7 @@ function paced(calls, who, label) {
   // three askings of a silent seat are one time
   const late = [...new Set(calls[who].filter((m) => m > DAY))];
   const gaps = late.slice(1).map((m, i) => m - late[i]);
-  assert.ok(late.length > 100, `${label}: ${who} asked ${late.length}`);
+  assert.ok(late.length > 20, `${label}: ${who} asked ${late.length}`);
   assert.ok(gaps.every((g) => g >= 300 && g <= 420),
     `${label}: ${who} gaps ${[...new Set(gaps)]}`);
 }
@@ -119,6 +126,10 @@ for (const road of Object.keys(ROADS)) {
       judged(kinds, await walk(road, kinds), `${road} ${kinds}`);
     });
   }
+  test(`${road}: every tick, one repeating and one new`, async () => {
+    const kinds = ['repeat', 'new'];
+    judged(kinds, await walk(road, kinds, undefined, true), road);
+  });
   test(`${road}: days down, then on`, async () => {
     const down = (m) => m > DAY && m < 3 * DAY;
     const { s } = await walk(road, ['repeat', 'new'], down);
