@@ -27967,6 +27967,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/order-words-kinds.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Kinds with a client's words that name no order: never ",
+    "shown, since"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/order-words-kinds.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/outside-tools.ts",
    "rules": 1,
    "kinds": "all",

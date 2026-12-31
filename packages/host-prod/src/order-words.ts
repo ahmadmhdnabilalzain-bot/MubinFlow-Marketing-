@@ -103,7 +103,7 @@ export function carried<P extends object>(h: Host, ports: P,
             () => v.apply(ports, a));
         }
         // a new shape is found by the tests, not passed by in silence
-        if (process.env["VITEST"]) {
+        if (process.env["NODE_ENV"] === "test") {
           throw new Error(`port ${name}: the call names no client and order`);
         }
         return v.apply(ports, a);
