@@ -72,10 +72,16 @@ export function marketingTalkWakeSlot(held: string,
   return new Date(Date.parse(held) + after * 60_000).toISOString();
 }
 
+/** Held for a maker's question over the ruled work. */
+const askedOnWork = (t: MarketingTalk) => marketingTalkSince(t)
+  .some((x) => x.refusal && x.text!.startsWith(`${t.to} still asks: `));
+
 /** When the talk is next due; undefined while silence holds nobody. */
 export function marketingTalkWakeAt(t: MarketingTalk): string | undefined {
+  // a maker's new question past the rounds is paced as a side's is
   const slow = marketingTalkAskedAgain(t) ? marketingTalkRepeatSince(t)
-    : marketingTalkPaced(t) ? marketingTalkSlowSince(t) : undefined;
+    : marketingTalkPaced(t) || askedOnWork(t) ? marketingTalkSlowSince(t)
+      : undefined;
   const held = slow ?? marketingTalkHeldSince(t);
   if (held === undefined || silent(t).length === 0) return undefined;
   // a slow talk's clock runs on through the rulings it is woken for

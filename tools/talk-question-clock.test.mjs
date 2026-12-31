@@ -203,3 +203,33 @@ test('work: the tools\' clock comes back to a repeated question',
     assert.equal(due(held, iso(9)), false);
     assert.equal(due(held, iso(10)), true);
   });
+
+test('work: a new question at every asking is paced wider, not re-ruled '
+  + 'every ten minutes', async () => {
+  let t = toMake(), min = 0, n = 0;
+  const asked = [], ruled = [];
+  const eng = pointedSeats({ rule: async () => 'Keep it warm.',
+    have: async () => ({ confirmed: true, words: 'Kept.' }) });
+  eng.rule = async () => {
+    ruled.push(min);
+    return pointed('ruling', { stands: false, words: `Warmer ${min}.` });
+  };
+  eng.take = async () => {
+    asked.push(min);
+    return { takes: false, words: `Question ${n += 1}?` };
+  };
+  const up = async () => {
+    t = r.marketingTalkEnded(await r.marketingTalkUp(t, eng,
+      () => iso(min), () => undefined), iso(min));
+  };
+  await up();
+  for (min = 10; min <= 5 * DAY; min += 10) {
+    const at = marketingTalkWakeAt(t);
+    if (!at || Date.parse(at) > T0 + min * 60_000) continue;
+    t = marketingTalkWake(t, iso(min)).talk;
+    await up();
+  }
+  const gaps = ruled.slice(1).map((m, i) => m - ruled[i]);
+  assert.ok(gaps.slice(-5).every((g) => g === 360), `gaps ${gaps}`);
+  assert.ok(ruled.length < 30, `${ruled.length} rulings in five days`);
+});
