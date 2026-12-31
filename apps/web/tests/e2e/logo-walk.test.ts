@@ -46,7 +46,7 @@ beforeAll(async () => {
   const w = await jobWorld();
   const start = new Date(Date.now() + 90 * 86_400_000).toISOString()
     .slice(0, 10);
-  const c = await w.w.flow.choose(CLIENT, "lean", { start, days: 30 },
+  const c = await w.w.flow.choose(CLIENT, { start, days: 30 },
     "logo-identity");
   if (!c.ok) throw new Error(c.message);
   order = c.order.id;

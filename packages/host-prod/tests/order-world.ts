@@ -42,11 +42,8 @@ RunnerWiring | Promise<RunnerWiring>, deps: HostDeps = {},
   await store.create(CLIENT, "signup-account", { client: CLIENT,
     business: "Demo Bakery", email: "o@demo.example",
     mobile: "+971500000000", createdAt: at });
-  const { giveRecommendation } = await import("../../signup/tests/kit");
-  await giveRecommendation({ host: { ports: { store } } } as never,
-    CLIENT);
-  const c = await s.flow.choose(CLIENT, "standard",
-    { start: "2026-12-20", days: 45 }, service);
+  const c = await s.flow.choose(CLIENT, { start: "2026-12-20", days: 45 },
+    service);
   if (!c.ok) throw new Error(c.message);
   const { loadFixture } = await import(
     "../../contract/tests/marketing-fixture");

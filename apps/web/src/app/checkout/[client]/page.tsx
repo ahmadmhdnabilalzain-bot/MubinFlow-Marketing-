@@ -57,10 +57,10 @@ export default async function Checkout({ params, searchParams }: {
   const asked = newestOf(every, q.order);
   // a job asks for payment of its own order by id (LEDGER 4lt)
   const order = all.find((o) => o.id === asked)
-    ?? all.filter((o) => o.tier !== "change").at(-1);
+    ?? all.at(-1);
   // no service on record: no price and no name until the chat asks (4tz)
   const unnamed = !!order && order.state !== "paid" && !order.held
-    && !(order.service ?? order.orderedServices?.[0]);
+    && !order.service;
   const progress = await w.progress(client);
   const asks = await waitingFor(seat, client);
   const gate = await w.spend(client);
@@ -124,8 +124,7 @@ export default async function Checkout({ params, searchParams }: {
         mend={payMend("list-not-complete", "", order!.id)} />
     </Card> : order ? <Card data-testid="order">
       <h2 className="text-lg font-semibold">
-        {order.tier === "change" ? held("tierChange")
-          : serviceChat(order.service ?? order.orderedServices?.[0] ?? "")
+        {serviceChat(order.service ?? "")
             ?.name[locale]}{DOT}
         <span>{range(locale, order.period.start, order.period.end)}</span>
         </h2>
@@ -150,12 +149,12 @@ export default async function Checkout({ params, searchParams }: {
         : <PayStep client={client} order={order.id} action={startPayment}
           received={order.held?.why}
           waiting={paying.ok ? null : paying.code}
-          service={order.service ?? order.orderedServices?.[0]}
+          service={order.service}
           missing={paying.ok ? undefined
             : (paying as { message?: string }).message}
           mend={order.held ? heldMend(order) : paying.ok ? null
             : payMend(paying.code, order.service
-              ?? order.orderedServices?.[0] ?? "", order.id)} />}
+              ?? "", order.id)} />}
       {!gate.ok && !order.held ? <p className="mt-2 text-xs text-ink-3"
         data-testid="gate">{t("held")}</p> : null}
     </Card> : null}

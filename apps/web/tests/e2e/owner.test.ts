@@ -28,7 +28,7 @@ beforeAll(async () => {
   if (SHOTS) mkdirSync(SHOTS, { recursive: true });
   app = await startApp(folder, PORT, { MARKETING_AUTH: "scripted",
     MARKETING_CONNECT: "scripted", MARKETING_SIGNUP: "scripted",
-    MARKETING_SIGNUP_DEMO_TIERS: "1", MARKETING_HEALTH: "scripted-day",
+ MARKETING_HEALTH: "scripted-day",
     MARKETING_OPERATOR_EMAILS: OPS, MARKETING_OWNER_EMAILS: OWNER,
     MARKETING_OWNER_JOBS: path.join(folder, "owner-jobs.json"),
     APP_ORIGIN: `http://localhost:${PORT}` });

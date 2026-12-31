@@ -43,8 +43,8 @@ export type OrderView = { unpriced?: boolean; id: string;
   period: MarketingPlanPeriod;
   /** The service the order is for (sign-up's service id), where it
    * names one: the content order is `organic-social`. */
-  service?: string; tier: string;
-  /** What it covers: that service, or those of its tier. */
+  service?: string;
+  /** What it covers: that service. */
   services: readonly string[];
   state: string; lines: PricedLine[]; netFils: number;
   grossFils: number; invoice?: string;
@@ -61,7 +61,7 @@ Promise<{ orders: OrderView[]; invoices: InvoiceView[] }> {
     book.invoices(client)]);
   return {
     orders: orders.filter((o) => !o.replacedBy).map((o) => ({ id: o.id,
-      period: o.period, tier: o.tier,
+      period: o.period,
       ...(o.service ? { service: o.service } : {}), state: o.state,
       services: servicesOf(o),
       netFils: o.netFils,

@@ -34,8 +34,8 @@ async function orderServices(client: string, job: string) {
   if (!j.ok || !j.record.order) return undefined;
   const o = await store.get(client, "signup-order", j.record.order);
   if (!o.ok) return undefined;
-  const { service, orderedServices } = o.record;
-  return service ? [service] : orderedServices;
+  const { service } = o.record;
+  return service ? [service] : undefined;
 }
 
 export async function asJobCall<T>(client: string, job: string,

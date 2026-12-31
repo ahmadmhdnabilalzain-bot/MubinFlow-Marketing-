@@ -1,6 +1,6 @@
-// Adds to a demo run folder an open order (the standard tier, paid by
-// choice not yet), the job it opened, a plan with three tiers and a
-// website chat with turns, so the screens are judged full, not empty.
+// Adds to a demo run folder an open website order (not paid yet), the
+// job it opened, a plan and a website chat with turns, so the screens
+// are judged full, not empty.
 // Usage: MARKETING_RUN_FOLDER=<folder> tsx scripts/add-plan-chat.ts
 import { marketingPeriodFrom, marketingPeriodOrderId } from "@payroll/contract";
 import { marketingIntakeChat } from "@payroll/marketing/marketing";
@@ -21,7 +21,6 @@ const TALK = [
 ];
 
 async function main() {
-  process.env["MARKETING_SIGNUP_DEMO_TIERS"] = "1";
   const kit = await hostKit();
   const s = kit.ports.store;
   const at = new Date().toISOString();
@@ -44,7 +43,7 @@ async function main() {
   }
   const w = await world(kit);
   const start = uaeDayAt(); // the order gate counts days in the UAE
-  const c = await w.flow.choose(CLIENT, "standard", { start, days: 45 },
+  const c = await w.flow.choose(CLIENT, { start, days: 45 },
     "website");
   if (!c.ok) throw new Error(c.message);
   const orderId = marketingPeriodOrderId(CLIENT,

@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { MARKETING_SIGNUP_SERVICES } from "@payroll/contract";
 import {
   createFlow, finishPaid, handleCallback, priceKeyOf, storeListMissing,
-  storeTiers, type Order,
+  type Order,
 } from "../src";
 import { PERIOD, signedUp, supplier, world } from "./kit";
 import { giveList } from "./list-kit";
@@ -22,10 +22,10 @@ describe.each([...MARKETING_SIGNUP_SERVICES])("%s", (service) => {
     const deps = { book: w.book, pay: w.pay.port, supplier, now: w.now,
       onPaid: async (o: Order) => { started.push(o); } };
     const flow = createFlow({ ...deps, proof: w.proof.port,
-      texts: w.texts, tiers: storeTiers(w.host.ports.store, w.now),
+      texts: w.texts,
  prices: PRICES,
       listMissing: storeListMissing(w.host.ports.store) });
-    const chosen = await flow.choose(client, "standard",
+    const chosen = await flow.choose(client,
       { start: "2027-03-01", days: PERIOD.days }, service);
     if (!chosen.ok) throw new Error(chosen.message);
     const id = chosen.order.id;

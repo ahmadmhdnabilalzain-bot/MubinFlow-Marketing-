@@ -13,7 +13,7 @@ async function changed() {
   const old = (await w.book.order(client, order.id))!;
   // the owner's price changed: the same order is now another sum
   w.prices[SERVICE] = 600_000;
-  const next = await w.flow.choose(client, "", PERIOD, SERVICE);
+  const next = await w.flow.choose(client, PERIOD, SERVICE);
   const send = (session: string, amount: number,
     kind: PayEvent["kind"] = "paid", id = `evt-${session}-${kind}`) => {
     const c = w.pay.call({ id, kind, session, client, period: order.id,
@@ -37,7 +37,7 @@ describe("changing the plan after leaving the payment page", () => {
     const t = await changed();
     await t.w.flow.pay(t.client, t.order.id, URLS);
     t.w.prices[SERVICE] = 400_000;
-    await t.w.flow.choose(t.client, "", PERIOD, SERVICE);
+    await t.w.flow.choose(t.client, PERIOD, SERVICE);
     await t.w.flow.pay(t.client, t.order.id, URLS);
     expect((await t.get()).session).not.toBe(t.old.session);
   });
@@ -66,7 +66,7 @@ describe("changing the plan after leaving the payment page", () => {
     w.pay.port.expire = async () => ({ ok: false, code: "timeout",
       message: "no answer" });
     w.prices[SERVICE] = 600_000;
-    expect(await w.flow.choose(client, "", PERIOD, SERVICE))
+    expect(await w.flow.choose(client, PERIOD, SERVICE))
       .toMatchObject({ ok: false, code: "payment-page-open" });
   });
 });

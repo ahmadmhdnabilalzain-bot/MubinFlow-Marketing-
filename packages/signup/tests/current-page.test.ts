@@ -7,8 +7,8 @@ import { PERIOD } from "./kit";
 import { ordered, URLS } from "./page-kit";
 
 type P = Awaited<ReturnType<typeof ordered>>;
-const to = async (p: P, tier: "lean" | "standard", service: string) => {
-  expect((await p.w.flow.choose(p.client, tier, PERIOD, service)).ok)
+const to = async (p: P, service: string) => {
+  expect((await p.w.flow.choose(p.client, PERIOD, service)).ok)
     .toBe(true);
 };
 const priced = (p: P) => {
@@ -17,11 +17,10 @@ const priced = (p: P) => {
 };
 
 const LEFT_BEHIND: [string, (p: P) => Promise<unknown>][] = [
-  ["the tier changed", (p) => to(p, "lean", "website")],
-  ["the service changed", (p) => to(p, "standard", "logo-identity")],
+  ["the service changed", (p) => to(p, "logo-identity")],
   ["the service changed and changed back", async (p) => {
-    await to(p, "standard", "logo-identity");
-    await to(p, "standard", "website");
+    await to(p, "logo-identity");
+    await to(p, "website");
   }],
   ["the page was closed", async (p) => {
     expect((await p.w.flow.closePage(p.client, "website")).ok).toBe(true);

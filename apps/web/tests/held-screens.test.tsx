@@ -31,8 +31,8 @@ let w: Awaited<ReturnType<typeof jobWorld>>;
 let id: string;
 beforeAll(async () => {
   w = await jobWorld({ brief: false });
-  const c = await w.w.flow.choose(CLIENT, "lean",
-    { start: uaeDayAt(), days: 45 }, "website");
+  const c = await w.w.flow.choose(CLIENT, { start: uaeDayAt(), days: 45 },
+    "website");
   if (!c.ok) throw new Error(c.message);
   id = c.order.id;
   const at = new Date().toISOString();

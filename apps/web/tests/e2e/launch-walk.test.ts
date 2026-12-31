@@ -29,7 +29,7 @@ beforeAll(async () => {
   if (SHOTS) mkdirSync(SHOTS, { recursive: true });
   app = await startApp(makeRun(), PORT, { MARKETING_AUTH: "scripted",
     MARKETING_CONNECT: "scripted", MARKETING_SIGNUP: "scripted",
-    MARKETING_SIGNUP_DEMO_TIERS: "1", MARKETING_CHAT_STANDIN: "1",
+ MARKETING_CHAT_STANDIN: "1",
     APP_ORIGIN: `http://localhost:${PORT}` });
   browser = await chromium.launch();
 }, 240_000);

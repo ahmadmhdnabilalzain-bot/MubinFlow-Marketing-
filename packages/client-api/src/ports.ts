@@ -16,7 +16,7 @@ export type Res<T> =
 
 type Rd<T> = Promise<Res<T>>;
 
-export type OrderRow = { id: string; tier: string; state: string;
+export type OrderRow = { id: string; service?: string; state: string;
   period: { start: string; end: string };
   /** What the app knows: payments on, the checkout's own answer, and
    * how the order ended, from the service's records. */

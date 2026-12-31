@@ -38680,12 +38680,12 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
-    "finish must ⏎ /** LEDGER 4re, 5dp: a job order is asked ",
-    "for only when nothing is"
+    "finish must ⏎ /** LEDGER 4re, 5dp: an order is asked for ",
+    "only when nothing is"
    ],
    "check": "code",
    "evidence": [
@@ -38710,8 +38710,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* tier, package, sum) never changes again. A package not ",
-    "yet named may"
+    "* package, sum) never changes again. A package not yet ",
+    "named may"
    ],
    "check": "code",
    "evidence": [

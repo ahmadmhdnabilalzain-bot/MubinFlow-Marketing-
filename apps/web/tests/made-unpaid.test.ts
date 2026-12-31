@@ -96,8 +96,8 @@ beforeAll(async () => {
   // one month of posts, made by the real job
   const rec = fileRecords(path.join(folder, "service"));
   await w.kit.ports.store.create(CLIENT, "signup-order", {
-    ...(await order(w.orderId)), id: SOCIAL, service: "organic-social",
-    orderedServices: ["organic-social"] } as never);
+    ...(await order(w.orderId)), id: SOCIAL,
+      service: "organic-social" } as never);
   await openSocialOrder(rec, { client: CLIENT, order: SOCIAL,
     business: "Kestrel Bakery", count: 1, regulated: false });
   await confirmSocialBrief(rec, CLIENT, SOCIAL, { business: "K",
@@ -155,8 +155,7 @@ async function seed() {
       status: "signed-off", signOff: { by: "operations-manager",
         date: "2027-07-01" } }, body: f["body"] } as never);
   await s.create(CLIENT, "signup-order", { ...(await order(w.orderId)),
-    id: LOGO, service: "logo-identity",
-    orderedServices: ["logo-identity"] } as never);
+    id: LOGO, service: "logo-identity" } as never);
   const r = serviceRecords()!;
   await r.put("logo-work", `${CLIENT}/${LOGO}`, { adjusted: 0, sets: [
     { set: 1, concepts: [{ id: "c1-1", name: "One",

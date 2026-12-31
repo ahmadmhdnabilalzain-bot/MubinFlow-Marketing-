@@ -78,12 +78,8 @@ describe("4rp: a verified payment starts the order at once", () => {
   it("the call-back of a paid service order puts the start unit, "
     + "and a forged one does not", async () => {
     const w = await world();
-    const { giveRecommendation } = await import(
-      "../../signup/tests/kit");
-    await giveRecommendation({ host: { ports: { store: w.store } } } as
-      never, CLIENT);
-    const c = await w.s.flow.choose(CLIENT, "standard",
-      { start: "2026-12-20", days: 45 }, "website");
+    const c = await w.s.flow.choose(CLIENT, { start: "2026-12-20", days: 45 },
+      "website");
     if (!c.ok) throw new Error(c.message);
     // the client confirms the brief (the signed brief, approved)
     const { loadFixture } = await import(

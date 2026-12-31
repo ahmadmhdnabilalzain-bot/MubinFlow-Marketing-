@@ -52,7 +52,7 @@ let logo = "";
 async function seedLogo(w: Awaited<ReturnType<typeof jobWorld>>,
   folder: string): Promise<string> {
   const start = new Date(Date.now() + 2 * 86_400_000).toISOString();
-  const c = await w.w.flow.choose(CLIENT, "lean",
+  const c = await w.w.flow.choose(CLIENT,
     { start: start.slice(0, 10), days: 30 }, "logo-identity");
   if (!c.ok) throw new Error(c.message);
   const order = c.order.id, at = new Date().toISOString();
@@ -102,7 +102,7 @@ beforeAll(async () => {
       client: CLIENT, version: 60 }, body: build["body"] } as never);
   // the study screen is for a content order: the client has one too
   const later = new Date(Date.now() + 90 * 86_400_000).toISOString();
-  const social = await w.w.flow.choose(CLIENT, "standard",
+  const social = await w.w.flow.choose(CLIENT,
     { start: later.slice(0, 10), days: 45 }, "organic-social");
   if (!social.ok) throw new Error(social.message);
   ids = { "[job]": w.job, "[order]": w.orderId, "[id]": "instagram" };
