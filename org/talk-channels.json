@@ -1132,6 +1132,10 @@
  ],
  "noTalk": [
   {
+   "why": "a turn another road wrote is filled by its own author",
+   "files": ["tools/lib/talk-points.mjs"]
+  },
+  {
    "why": "names the points a turn's ask carries; the model doors send it",
    "files": ["packages/contract/src/holding.ts"]
   },
@@ -1197,8 +1201,7 @@
   },
   {
     "why": "what a message must hold; its caller's channel does the asking",
-    "files": ["packages/contract/src/marketing-talk-content.ts",
-      "tools/lib/talk-points.mjs", "tools/lib/unread-ask.mjs"]
+    "files": ["packages/contract/src/marketing-talk-content.ts", "tools/lib/unread-ask.mjs"]
   },
   {
    "why": "reads a seat's verdict into the engine's moves for the channels",
