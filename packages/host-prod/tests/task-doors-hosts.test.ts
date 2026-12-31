@@ -14,14 +14,16 @@ import { serveWorker } from "../src/worker";
 import {
   C, doorsHost, drive, openRows, rowOf, unitStates, type H,
 } from "./doors-kit";
+import type { Hand } from "./kit";
 
+const clock = (h: H) => h.time.ms as Hand;
 const sleep = (ms: number) => new Promise((f) => setTimeout(f, ms));
 
 /** The loop, its clock moved on by less than a lease at each turn. */
 async function until(h: H, holds: () => Promise<boolean>) {
   for (let i = 0; i < 300; i++) {
     if (await holds()) return;
-    h.time.ms.set(h.time.ms() + 30_000);
+    clock(h).set(h.time.ms() + 30_000);
     await sleep(100);
   }
   throw new Error("it never came to hold");
@@ -80,7 +82,7 @@ describe("a pass that cannot read the actions", () => {
     expect(await openRows(h)).toEqual(["due-action"]);
     h.ports.store.list = list;
     // with nothing due, a client is asked in an hour's first minute
-    h.time.ms.set((Math.floor(h.time.ms() / 3_600_000) + 2) * 3_600_000);
+    clock(h).set((Math.floor(h.time.ms() / 3_600_000) + 2) * 3_600_000);
     await drive(h, pass);
     expect(await openRows(h)).toEqual([]);
   });
@@ -108,7 +110,7 @@ describe("a half of the background", () => {
         const stop = new AbortController();
         const run = serveBackground(h, stop.signal, { id: "x",
           wiring: { env: {} }, env: { MARKETING_RUNNER: "off" },
-          ...(watch ? { seats: { watch } } : {}) });
+          ...(watch ? { seats: { watch } as never } : {}) });
         await sleep(400);
         stop.abort();
         await run;

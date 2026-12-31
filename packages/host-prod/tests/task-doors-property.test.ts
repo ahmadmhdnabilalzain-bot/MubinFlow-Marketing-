@@ -7,12 +7,12 @@ import {
   claim, stopped, workRound, type Handler, type Outcome, type Unit,
 } from "@payroll/marketing-queue";
 import { describe, expect, it } from "vitest";
-import { rosterOf } from "../../../tools/lib/every-task.mjs";
+import { MarketingAgentId } from "@payroll/contract";
 import { pgRecords } from "../src/kv";
 import { unitRan, unitStopped } from "../src/stopped";
 import { rowNameOf, WORK } from "../src/work-names";
 import { doorsHost, type H, type Row } from "./doors-kit";
-import path from "node:path";
+import type { Hand } from "./kit";
 
 type Work = { kind: string; payload: (n: number) => unknown };
 
@@ -129,7 +129,7 @@ async function sequence(h: H, seed: number, seen: Seen) {
       if (end === "held-lease") {
         expect(await workRound(make("other"))).toBe(0);
       }
-      h.time.ms.set(h.time.ms() + h.queue.settings.leaseMs + 1);
+      (h.time.ms as Hand).set(h.time.ms() + h.queue.settings.leaseMs + 1);
       // the next worker, after a restart, takes back what lapsed
       const o = make(`after-${step}`);
       await claim(h.db, h.time.ms, o.id, 0, o.settings,
@@ -155,8 +155,7 @@ async function sequence(h: H, seed: number, seen: Seen) {
   }
 }
 
-const ROSTER = new Set<string>(rosterOf(path.resolve(__dirname,
-  "../../..")));
+const ROSTER = new Set<string>(MarketingAgentId.options);
 
 describe("rows and work, over 200 seeded sequences", () => {
   it("is open exactly while the work is stopped and not done",

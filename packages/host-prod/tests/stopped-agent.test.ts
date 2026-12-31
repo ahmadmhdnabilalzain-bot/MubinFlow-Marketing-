@@ -38,7 +38,8 @@ describe("a broken clock step reaches its declared agent", () => {
     for (const k of agentKinds) {
       const payload = { platform: "x", order: "O-1", post: "P", mark: "72h",
         day: "2026-12-07", body: '{"id":"evt"}', piece: "p", task: { id: "T" },
-        job: { piece: "p", act: "export" } };
+        job: { piece: "p", act: "export" },
+        run: { task: { period: "2026-12" } } };
       await unitStopped(h)({ client: "walk-bakery", kind: k.kind, payload },
         "boom");
       expect(await row(h, `walk-bakery/stopped/${rowNameOf({ ...k,

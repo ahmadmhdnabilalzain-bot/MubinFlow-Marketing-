@@ -27591,6 +27591,22 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/day-reads.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// were missed, and the row closes only when none is ",
+    "missing. A day the ⏎ * queued: an old unit run again must ",
+    "not hide a later day. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/deliver-due.ts",
    "rules": 3,
    "kinds": "all",
@@ -28404,7 +28420,7 @@
   },
   {
    "id": "packages/host-prod/src/stopped.ts",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// for the work reads that we are on it, never that it ",
@@ -28584,6 +28600,20 @@
    "evidence": [
     "packages/host-prod/tests/audit-open.test.ts",
     "packages/host-prod/tests/order-second.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/work-names.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// payload that lacks a named field is refused at enqueue, ",
+    "never given a"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/stopped-agent.test.ts",
+    "packages/host-prod/tests/task-doors-actions.test.ts"
    ]
   },
   {
@@ -34320,11 +34350,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/worker-clients.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* A schedule that cannot be read is the fallback, never ",
-    "none. */"
+    "* is thrown to the caller, never an empty run. */ ⏎ * A ",
+    "schedule that cannot be read is the fallback, never none. ",
+    "*/"
    ],
    "check": "code",
    "evidence": [

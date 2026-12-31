@@ -16,6 +16,7 @@ import { WORK, rowNameOf, type Payloads, type UnitKind }
   from "../src/work-names";
 import { BUILD_DONE } from "../src/owner-site";
 import { C, doorsHost, rowOf, type H } from "./doors-kit";
+import type { Hand } from "./kit";
 
 const SAMPLE: { [K in UnitKind]: Payloads[K] } = {
   "agent-run": { task: { id: "t-1", agent: "copywriter" } as never },
@@ -33,6 +34,7 @@ const SAMPLE: { [K in UnitKind]: Payloads[K] } = {
   "social-post": { order: "O-1", piece: "p-1", platform: "x" } as never,
 };
 
+const clock = (h: H) => h.time.ms as Hand;
 type Case = { name: string; client?: string;
   file: (h: H) => Promise<unknown>; close: (h: H) => Promise<unknown> };
 
@@ -53,7 +55,7 @@ async function waited(h: H, block: () => Promise<unknown>) {
   if (!w.ok) throw new Error(w.message);
   for (let i = 0; i < 3; i++) {
     await block();
-    h.time.ms.set(h.time.ms() + 20 * 60_000);
+    clock(h).set(h.time.ms() + 20 * 60_000);
   }
   await block();
 }
@@ -95,7 +97,7 @@ const OTHERS: Case[] = [
   close: (h) => readBlocked(h, C, null) },
   { name: "set-up", file: async (h) => {
     await setUpAt(h, true);
-    h.time.ms.set(h.time.ms() + 40 * 86_400_000);
+    clock(h).set(h.time.ms() + 40 * 86_400_000);
     await setUpAt(h, true);
   }, close: (h) => setUpAt(h, false) },
   { name: `unwritten-${stuck.id}`,
