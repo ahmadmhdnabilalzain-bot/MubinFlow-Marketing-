@@ -1,11 +1,22 @@
-node docs/proof/w-task-doors-run.mjs, PostgreSQL 16, the real worker loop.
+node docs/proof/w-task-doors-run.mjs on e484dff514, PostgreSQL 16, the real
+worker loop.
 
-P1 (post:P1): unit failed
-  demo-bakery/stopped/social-post-P1 [social-media-manager] open
-P2 (post:P2): unit done
-  demo-bakery/stopped/social-post-P1 [social-media-manager] open
-P1 (post:P1:r1): unit done
-  demo-bakery/stopped/social-post-P1 [social-media-manager] cleared
-alert [social-media-manager] Work of the kind social-post for demo-bakery stopped after its last try: the platform refused
-after a planted stranger: demo-bakery/planted [account-manager] open
-after a planted stranger: demo-bakery/stopped/social-post-P1 [social-media-manager] cleared
+[model] no jobs folder is named: a run that dies would be asked again
+the order made 2 posts on instagram, instagram
+first run: the second post is refused
+  unit post:o1:s1:ig1:0: done
+  unit post:o1:s2:ig1:0: failed (post refused: not-approved)
+  row demo-bakery/stopped/social-post-o1.s2.instagram [social-media-manager] open
+the first post sent again, under a new key
+  unit post:o1:s1:ig1:0: done
+  unit post:o1:s2:ig1:0: failed (post refused: not-approved)
+  unit post:o1:s1:ig1:1: done
+  row demo-bakery/stopped/social-post-o1.s2.instagram [social-media-manager] open
+the second post sent again, under a new key
+  unit post:o1:s1:ig1:0: done
+  unit post:o1:s2:ig1:0: failed (post refused: not-approved)
+  unit post:o1:s1:ig1:1: done
+  unit post:o1:s2:ig1:1: done
+  row demo-bakery/stopped/social-post-o1.s2.instagram [social-media-manager] cleared
+posts the fake connector holds: 2
+alert [social-media-manager] Work of the kind social-post for demo-bakery stopped after its last try: post refused: not-approved
