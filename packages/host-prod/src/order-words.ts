@@ -3,47 +3,21 @@
 // records right before each ruling, for all five services.
 import {
   marketingBriefOnFile, marketingHeldAlarm, marketingHeldOver,
+  marketingOrderWords, marketingSaidLine,
 } from "@payroll/marketing/marketing";
 import {
   requireOrderWords, withOrderWords,
 } from "../../../tools/lib/ruling-case.mjs";
 import type { ProdHost } from "./build";
-import { WORDS, type Kind } from "./order-words-kinds";
 
 requireOrderWords();
 
 type Host = Pick<ProdHost, "ports" | "time">;
-async function listed<T>(h: Host, client: string, kind: string):
-Promise<T[]> {
-  const got = await h.ports.store.list(client, kind as never);
-  if (!got.ok) throw new Error(`the client's words: ${got.message}`);
-  return got.records.map((r) => r.record as T);
-}
-
 /** The brief and words of one order; `of` is its id or one of its job
  * numbers. With no word of the client there is nothing to rule on. */
 async function read(h: Host, client: string, of: string) {
-  const jobs = await listed<
-    { number: string; order?: string; kind?: string }>(h, client, "job");
-  const order = jobs.find((j) => j.number === of)?.order ?? of;
-  const mine = new Set(jobs.filter((j) => j.order === order)
-    .map((j) => j.number));
-  const kept: Kind[] = [];
-  const floors: unknown[] = [];
-  for (const [kind, readKind] of Object.entries(WORDS)) {
-    for (const r of await listed<Parameters<typeof readKind>[0]>(h, client,
-      kind)) {
-      const got = readKind(r);
-      if (got.order !== order && !mine.has(got.job ?? "")) continue;
-      kept.push(got);
-      if (r["floor"]) floors.push(r["floor"]);
-    }
-  }
-  // a job's chat says its service by the job
-  const serviceOf = new Map(jobs.map((j) => [j.number, j.kind]));
-  const turns = kept.flatMap((k) => k.said.map((t) => ({ ...t,
-    service: t.service ?? serviceOf.get(k.job ?? "") })))
-    .sort((a, b) => a.at.localeCompare(b.at));
+  const { order = of, said: turns, floors } =
+    await marketingOrderWords(h.ports.store, client, of);
   const subject = `no words for order ${order}`;
   if (!turns.some((t) => t.from === "client")) {
     await marketingHeldAlarm(h.ports.store, client, subject, "a ruling",
@@ -57,9 +31,7 @@ async function read(h: Host, client: string, of: string) {
   const brief = await marketingBriefOnFile(h.ports.store, client, order)
     ?? "No signed brief is on file yet. The answers so far: "
     + JSON.stringify(floors);
-  return { brief, words: turns.map((t) =>
-    `${t.from === "client" ? "Client" : "Agency"}`
-    + `${t.service ? ` (${t.service})` : ""}: ${t.text}`) };
+  return { brief, words: turns.map(marketingSaidLine) };
 }
 
 /** `work()` with this order in hand. */

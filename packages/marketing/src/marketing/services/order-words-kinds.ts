@@ -1,27 +1,43 @@
 // Every kind of record, judged for a client's own words (LEDGER 5dp). A
 // kind added to the store fails the test until it stands in one list.
+// The one choice of what stands for an order: the host's rulings and the
+// gate's read it.
 
 type Rec = Record<string, unknown> & {
   turns?: { from: string; text: string; at: string }[];
   text?: { en?: string }; };
 /** One thing said on an order; `service` where the record names one. */
-export type Said = { from: string; text: string; at: string;
-  service?: string | undefined };
+export type MarketingSaid = { from: string; text: string; at: string;
+  service?: string | undefined; order?: string | undefined };
 /** What ties a record to an order, and what was said in it. */
-export type Kind = { order?: string | undefined;
-  job?: string | undefined; said: Said[] };
+export type MarketingKind = { order?: string | undefined;
+  job?: string | undefined; said: MarketingSaid[] };
 
 const s = (v: unknown) => typeof v === "string" ? v : undefined;
-const one = (text: unknown, at: unknown): Said[] => s(text)
+const one = (text: unknown, at: unknown): MarketingSaid[] => s(text)
   ? [{ from: "client", text: s(text)!, at: s(at) ?? "" }] : [];
-const chat = (r: Rec): Kind => ({ order: s(r["order"]),
-  job: s(r["jobNumber"]), said: (r.turns ?? []).map((t) => ({ ...t,
-    service: s(r["service"]) })) });
-const onJob = (text: string, at = "at") => (r: Rec): Kind => ({
+// a rebought service keeps its chat: each mark ends an earlier order's
+// turns. An earlier order with no id on file is nobody's to be shown.
+const MARK = "[the client ordered this service again]";
+const chat = (r: Rec): MarketingKind => {
+  const turns = r.turns ?? [];
+  const marks = turns.filter((t) => t.text === MARK).length;
+  const earlier = (r["earlier"] ?? []) as string[];
+  let seen = 0;
+  return { order: s(r["order"]), job: s(r["jobNumber"]),
+    said: turns.map((t) => {
+      if (t.text === MARK) seen += 1;
+      const of = seen === marks ? s(r["order"])
+        : earlier[earlier.length - marks + seen] ?? "";
+      return { ...t, service: s(r["service"]),
+        ...(marks ? { order: of } : {}) };
+    }) };
+};
+const onJob = (text: string, at = "at") => (r: Rec): MarketingKind => ({
   job: s(r["jobNumber"]), said: one(r[text], r[at]) });
 
 /** Kinds that keep a client's words on an order, and how to read them. */
-export const WORDS: Record<string, (r: Rec) => Kind> = {
+export const MARKETING_WORD_KINDS: Record<string, (r: Rec) => MarketingKind> = {
   "intake-chat": chat, "adjust-chat": chat, "concept-chat": chat,
   "scene-chat": chat,
   "concept-pick": onJob("comments"),
@@ -39,7 +55,7 @@ export const WORDS: Record<string, (r: Rec) => Kind> = {
 
 /** Kinds with a client's words that name no order: never shown, since
  * they cannot be told apart between two orders. */
-export const NO_ORDER: Record<string, string> = {
+export const MARKETING_NO_ORDER_KINDS: Record<string, string> = {
   "client-request": "a request of the client, tied to no order",
   "client-change": "names a monthly piece or document, not an order",
   "revision-order": "names a monthly piece, not an order",
@@ -49,7 +65,7 @@ export const NO_ORDER: Record<string, string> = {
 
 /** Kinds that keep no words of the client, or only a copy of words read
  * above (paid-request, owner-decision). */
-export const NO_WORDS = `profile brand-sheet settings terms
+export const MARKETING_NO_WORD_KINDS = `profile brand-sheet settings terms
 content-choice scope switch period-budget cost-table default-mix
 expectation top-up charge held-payment processed-event provider-funding
 piece piece-reservation piece-settlement attempt-decision task agent-run

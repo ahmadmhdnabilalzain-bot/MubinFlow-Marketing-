@@ -6,41 +6,24 @@ import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingPorts } from "../ports";
 import { marketingHeldAlarm } from "./talks-held";
 import { MarketingUnread } from "./talks-read";
+import {
+  marketingOrderWords, marketingSaidLine,
+} from "./order-words";
 
 type Store = MarketingPorts["store"];
 type Said = { from: string; text: string; at: string };
-const CHATS = ["intake-chat", "adjust-chat", "concept-chat",
-  "scene-chat"] as const;
 
-const WHO = { client: "Client", agent: "Agency" } as const;
-
-/** Every turn of every chat of the client, oldest first: a bare "yes"
- * says nothing without the question before it. */
-async function chatted(store: Store, client: string,
-  live: readonly Said[]): Promise<Said[]> {
-  const said: Said[] = [];
-  for (const kind of CHATS) {
-    const got = await store.list(client, kind);
-    if (!got.ok) throw new Error(`the client's words: ${got.message}`);
-    for (const r of got.records) {
-      const x = r.record as { client: string; turns: Said[] };
-      if (x.client === client) said.push(...x.turns);
-    }
-  }
-  for (const t of live) {
-    if (!said.some((s) => s.at === t.at && s.text === t.text)) said.push(t);
-  }
-  return said.sort((a, b) => a.at.localeCompare(b.at));
-}
-
-/** The chat as a ruler reads it, each turn with who said it; [] where
- * the client wrote nothing in it. */
+/** What was said on the order `of`, as a ruler reads it, each turn with
+ * who said it; [] where the client wrote nothing on it. `live`: the
+ * turns of the chat in hand. */
 export async function marketingChatted(store: Store, client: string,
-  live: readonly Said[] = []): Promise<string[]> {
-  const all = await chatted(store, client, live);
-  if (!all.some((t) => t.from === "client")) return [];
-  return all.map((t) =>
-    `${t.from === "client" ? WHO.client : WHO.agent}: ${t.text}`);
+  of: string | undefined, live: readonly Said[] = []): Promise<string[]> {
+  const { said } = await marketingOrderWords(store, client, of);
+  const all = [...said, ...live.filter((t) =>
+    !said.some((s) => s.at === t.at && s.text === t.text))]
+    .sort((a, b) => a.at.localeCompare(b.at));
+  return all.some((t) => t.from === "client")
+    ? all.map(marketingSaidLine) : [];
 }
 
 /** One row for the client's missing words: answered with them still
@@ -87,13 +70,14 @@ export const MARKETING_NO_WORDS = "The client has written nothing in "
 /** The client's own words, whole: what they typed in a form, question
  * beside answer, and the chat, oldest first; null where the client
  * wrote nothing. `live`: the turns of a chat in hand. */
-async function words(store: Store, client: string, form: object,
-  live: readonly Said[]): Promise<string | null> {
+async function words(store: Store, client: string,
+  of: string | undefined, form: object, live: readonly Said[]):
+  Promise<string | null> {
   const filled = Array.isArray(form) ? form.map(String)
     : Object.entries(form).map(([q, a]) =>
       `${q}: ${typeof a === "string" ? a : JSON.stringify(a)}`);
   const said = await told(store, client, `words of ${client} unread`,
-    () => marketingChatted(store, client, live));
+    () => marketingChatted(store, client, of, live));
   if (!filled.length && !said.length) return null;
   return [...filled.length
     ? ["The form, as the client filled it:", ...filled] : [],
@@ -105,16 +89,18 @@ async function words(store: Store, client: string, form: object,
 /** The words as a manager's ruling task holds them: a client who wrote
  * nothing is said to have, so no talk waits on words that never come. */
 export async function marketingRulerWords(store: Store, client: string,
-  form: object = {}, live: readonly Said[] = []): Promise<string> {
-  return await words(store, client, form, live) ?? MARKETING_NO_WORDS;
+  of: string | undefined, form: object = {},
+  live: readonly Said[] = []): Promise<string> {
+  return await words(store, client, of, form, live) ?? MARKETING_NO_WORDS;
 }
 
 /** The words where a search, ads or read-back ruling needs them. Where
  * the store holds none this refuses aloud, with one alarm: nothing
  * stands in for the client. */
 export async function marketingClientWords(store: Store, client: string,
-  form: object = {}, live: readonly Said[] = []): Promise<string> {
-  const got = await words(store, client, form, live);
+  of: string | undefined, form: object = {},
+  live: readonly Said[] = []): Promise<string> {
+  const got = await words(store, client, of, form, live);
   if (got !== null) return got;
   const { subject, note } = await noWords(store, client);
   const why = `client ${client} has no form answers and no chat message `
@@ -177,7 +163,7 @@ export async function marketingMatterSeen(store: Store, client: string,
   of: string | undefined, work: string) {
   return { brief: of === undefined ? MARKETING_NO_ORDER
     : await marketingSignedBrief(store, client, of),
-  client: await marketingRulerWords(store, client), work };
+  client: await marketingRulerWords(store, client, of), work };
 }
 
 /** The ruler's view of a job whose work is `work` (with its versions).
@@ -186,5 +172,5 @@ export async function marketingJobSeen(store: Store, client: string,
   job: string, work: string, held?: object, form?: object) {
   return { brief: held ? JSON.stringify(held)
     : await marketingSignedBrief(store, client, job),
-    client: await marketingClientWords(store, client, form), work };
+    client: await marketingClientWords(store, client, job, form), work };
 }

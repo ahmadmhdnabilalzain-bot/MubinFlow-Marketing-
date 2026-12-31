@@ -1,9 +1,12 @@
 // LEDGER 5dp: every kind of record is judged for a client's own words,
 // and each order shows its own, service by service.
 import { expect, it } from "vitest";
-import { MARKETING_COLLECTIONS } from "@payroll/marketing/marketing";
+import {
+  MARKETING_COLLECTIONS, MARKETING_NO_ORDER_KINDS as NO_ORDER,
+  MARKETING_NO_WORD_KINDS as NO_WORDS, MARKETING_WORD_KINDS as WORDS,
+  marketingRulerWords,
+} from "@payroll/marketing/marketing";
 import { forOrder } from "../src/order-words";
-import { NO_ORDER, NO_WORDS, WORDS } from "../src/order-words-kinds";
 import { asRuling } from "../../../tools/lib/ruling-model.mjs";
 import { chatFirst, ruledTask } from "../../../tools/lib/ruling-case.mjs";
 
@@ -60,4 +63,34 @@ it("each order shows its own words, each service under its name",
       "FIRST ASK"]) expect(two).toContain(w);
     for (const w of ["SITE CHAT", "LOGO CHAT", "PICK REASON", "MAIL OUT"])
       expect(two).not.toContain(w);
+  });
+
+// two website orders of one client, in the one chat the service keeps
+const turn = (text: string, n: number) =>
+  ({ from: "client", text, at: `2026-12-0${n}T09:00:00.000Z` });
+const TWICE: Record<string, object[]> = {
+  job: [{ number: "J1", order: "w1" }, { number: "J2", order: "w2" }],
+  "intake-chat": [{ order: "w2", service: "website", earlier: ["w1"],
+    turns: [turn("FIRST SITE", 1),
+      turn("[the client ordered this service again]", 2),
+      turn("SECOND SITE", 3)] }],
+};
+const store = { list: async (_c: string, k: string) => ({ ok: true,
+  records: (TWICE[k] ?? []).map((record) => ({ record })) }),
+get: async () => ({ ok: false, code: "not-found", message: "none" }) };
+
+it("a second order of the same service never shows the first's words",
+  async () => {
+    const two = { ...h as object, ports: { store } } as never;
+    const ask = (of: string) => forOrder(two, "c1", of, "website", () =>
+      asRuling(() => chatFirst(async () => ruledTask("q"))));
+    for (const [of, own, other] of [["w1", "FIRST SITE", "SECOND SITE"],
+      ["J2", "SECOND SITE", "FIRST SITE"]] as const) {
+      // the host's ruling and the gate's read the one reader
+      for (const got of [await ask(of),
+        await marketingRulerWords(store as never, "c1", of)]) {
+        expect(got).toContain(own);
+        expect(got).not.toContain(other);
+      }
+    }
   });

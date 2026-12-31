@@ -142,6 +142,10 @@ export const MarketingIntakeChatState = z.strictObject({
   /** The Arabic the client asked for (LEDGER 4rh); absent: formal. */
   arabicVariety: MarketingArabicVariety.optional(),
   order: marketingData(100),
+  /** The orders this chat served before, oldest first: one for each
+   * mark in its turns (LEDGER 5dp). */
+  // bound: rule: one each time the client buys the service again
+  earlier: z.array(marketingData(100)).optional(),
   service: MarketingIntakeService,
   status: z.enum(["open", "confirmed", "handed-over"]),
   /** Set when the site fact is known: an address is `upgrade`. */

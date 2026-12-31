@@ -105,10 +105,13 @@ export async function orderAnswers(h: ProdHost, client: string,
     null, 1)}\n`);
 }
 
-/** Every chat of the client on the order file, as the ruler of the
+/** The order's own chats on the order file, as the ruler of the
  * engine road reads it: the tools road's ruler reads it there (5dp). */
 async function orderChat(h: ProdHost, client: string, file: string) {
-  const said = await marketingChatted(h.ports.store, client);
+  const of = JSON.parse(fs.readFileSync(file, "utf8")) as
+    { orderId?: string; jobNumber?: string };
+  const said = await marketingChatted(h.ports.store, client,
+    of.orderId ?? of.jobNumber);
   // read after the store: a payment may have been put on the file
   const order = JSON.parse(fs.readFileSync(file, "utf8")) as
     { chatSaid?: string[] };

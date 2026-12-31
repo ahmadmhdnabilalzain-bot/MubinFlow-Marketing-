@@ -25,8 +25,12 @@ async function briefOf(store: MarketingStore, t: MarketingTalk) {
   }
   const signed = await marketingBriefOnFile(store, t.client, t.jobNumber);
   if (signed !== null) return signed;
+  const jobs = await store.list(t.client, "job");
+  if (!jobs.ok) throw new Error(`the list so far: ${jobs.message}`);
+  const of = jobs.records.find((j) => j.record.number === t.jobNumber)
+    ?.record.order ?? t.jobNumber;
   const chats = await store.list(t.client, "intake-chat", (c) =>
-    c.client === t.client);
+    c.client === t.client && c.order === of);
   if (!chats.ok) throw new Error(`the list so far: ${chats.message}`);
   return `${MARKETING_NO_BRIEF_YET} The list as filled so far: `
     + JSON.stringify(chats.records.map((r) => r.record.brief));
@@ -81,7 +85,7 @@ export async function marketingRulerTodo(tx: MarketingStoreOps,
   const store = tx as unknown as MarketingStore;
   const view = marketingSeenText({
     brief: await briefOf(store, t),
-    client: await marketingRulerWords(store, t.client),
+    client: await marketingRulerWords(store, t.client, t.jobNumber),
     work: await workOf(tx, t),
   });
   const all = `${view}\n\n${todo}`;
