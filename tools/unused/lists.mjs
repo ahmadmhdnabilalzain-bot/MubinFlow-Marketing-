@@ -5,6 +5,7 @@ import { makeGraph, makeReader } from './graph.mjs';
 import { programRoots, testRoots } from './roots.mjs';
 import { scriptsOf, unusedDeps } from './deps.mjs';
 import { unusedNames } from './names.mjs';
+import { loadedByName } from './by-name.mjs';
 import { webLists } from './web.mjs';
 import { chartRows, ledgerRows, listedSettings, staleRows, unreadSettings }
   from './maps.mjs';
@@ -102,7 +103,8 @@ export function listUnused(root) {
         'written for tests: goes only when its tests go'),
       'tests-of-those-files': rowsOf(theirs,
         'every file it tests is on one of the two lists'),
-      'names': unusedNames(read, program, all).filter(gone),
+      'names': unusedNames(read, program, all, loadedByName(tree))
+        .filter(gone),
       'dependencies': unusedDeps(tree, read, resolver, packages),
       'package-scripts': scripts.filter((s) => !s.used).map((s) => ({
         path: `${s.file}#${s.name}`, size: '1 line',

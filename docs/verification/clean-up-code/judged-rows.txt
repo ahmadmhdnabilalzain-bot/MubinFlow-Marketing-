@@ -1,0 +1,46 @@
+# Every row the finder still printed on 31 December, judged.
+# GO rows are deleted in this work; the diff is their list.
+
+## names (nobody uses, or declared and never used)
+GO: all rows but those below.
+Left to another worker: business-kit, edit, copy-lint, feed-opt.
+Kept, now seen by the finder (tools/unused/by-name.mjs):
+- runner settings' default exports: the test runner calls them
+- web-runtime markup and core: the registry and the bundler name them
+- site-runtime web-b/ar/plain: the bundler puts them in three's place
+- asset-3d models: element-library counts every list
+- ads-fixture: the ads preview loads it by an environment value
+- fetchFaceModels: a person runs it to fetch face hold's models
+- starter helpers an optional example imports; WEB_BLOCKS listed
+
+## dependencies
+GO: unused ones, outside the four packages left to another worker.
+Kept: @webgpu/types (tsconfig types), a starter's typescript.
+
+## package scripts
+GO: ready, journeys, demo, proof-cafe, proof-clinic, proof-scroll judge,
+site-runtime build:demo and build:shaders (their files stay, run direct).
+Kept, now seen by the finder: a package's own command line, generators
+and checks, lifecycle hooks, `preview`.
+Listed and kept (hand tools, each the only door): cache:live (paid live
+check), handover:fresh (a check), journeys:run, pick-host, proof-law
+judge, the spatial starter's fps and shots.
+
+## messages
+GO: 65 keys, English and Arabic together.
+Kept: 15 docKeys, the field labels of the agency recommendation shape.
+
+## styles
+GO: brand-panel, btn--dark, sr-legend, st-live (LEDGER 5bk), st-act,
+st-under-1, st-under-2, sty-detail.
+Kept: classes put together at run time (tools/unused/web.mjs).
+
+## routes
+Kept: pay callback and the OAuth return (called from outside), shared and
+v1 (address built at run time), gallery (the app's screen shots open it),
+client preview (LEDGER 4kv; no page links it yet).
+LEFT for a ruling: client finish (no page links it; it guards paid work).
+
+## settings
+GO: MARKETING_SITE_HOST_IP and _CNAME (told to the operator, never read).
+Kept: OBJECT_KEY_ID and OBJECT_SECRET (deploy example-config names them).

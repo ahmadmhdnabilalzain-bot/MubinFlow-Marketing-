@@ -12,7 +12,7 @@ function inside(js, e) {
   return (js.ids.get(e.local) ?? 0) - (bySpecifier && !e.declared ? 1 : 1);
 }
 
-function exportsOf(file, js, program, all) {
+function exportsOf(file, js, program, all, taken) {
   const out = [];
   const asked = all.get(file);
   if (asked.has('*')) return out;
@@ -20,6 +20,7 @@ function exportsOf(file, js, program, all) {
   for (const e of js.exports) {
     const here = inside(js, e) > 0;
     let why = null;
+    if (!here && taken(file, e.name)) continue;
     if (!asked.has(e.name)) {
       why = here ? 'export nobody imports; used inside its own file'
         : 'nobody uses it, not even its own file';
@@ -42,12 +43,13 @@ function localsOf(file, js) {
     searched: 'every name in the file' }));
 }
 
-export function unusedNames(read, program, all) {
+export function unusedNames(read, program, all, taken = () => false) {
   const out = [];
   for (const file of [...all.keys()].sort()) {
     if (!JS.test(file) || framework(file)) continue;
     const { js } = read(file);
-    out.push(...exportsOf(file, js, program, all), ...localsOf(file, js));
+    out.push(...exportsOf(file, js, program, all, taken),
+      ...localsOf(file, js));
   }
   return out;
 }

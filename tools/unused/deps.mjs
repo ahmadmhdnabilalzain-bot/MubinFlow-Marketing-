@@ -1,10 +1,22 @@
 // package.json: scripts nobody runs, and dependencies nobody imports.
+import path from 'node:path';
 import { commandFiles } from './roots.mjs';
 import { CODE } from './tree.mjs';
 
 const STANDARD = /^(test|typecheck|check|build|dev|start)$/;
 // a script that runs tests; a check is a command like any other
 const TESTING = /vitest|--test\b|test-(ts|core|leg)\.mjs/;
+
+// a package's own command line, and a program that makes tracked files or
+// checks them: a person types these
+const OWN_DOOR = new RegExp('^tsx src/(cli|bin|http-bin)\\.ts\\b|'
+  + '(scripts|live)/(gen|fetch)-|--check$');
+// npm runs these itself, and `preview` is the builder's own command
+function standard(s, all) {
+  const hooked = s.name.replace(/^(pre|post)/, '');
+  return s.name === 'preview' || (hooked !== s.name
+    && all.some((o) => o.file === s.file && o.name === hooked));
+}
 
 const calls = (name) => new RegExp('(npm run|pnpm( run)?|yarn|'
   + `--filter[= ]\\S+) +(-s +)?${name.replace(/[.:]/g, '\\$&')}(?![\\w:-])`);
@@ -18,7 +30,10 @@ export function scriptsOf(tree, packages) {
     CODE.test(f) && !/^(lab|jobs|docs|skills)\//.test(f))];
   const text = papers.map((f) => tree.read(f)).join('\n');
   const quoted = (n) => n.includes(':') && text.includes(`'${n}'`);
-  for (const s of all) s.used ||= calls(s.name).test(text) || quoted(s.name);
+  for (const s of all) {
+    s.used ||= calls(s.name).test(text) || quoted(s.name)
+      || standard(s, all) || OWN_DOOR.test(s.command);
+  }
   // a script is used when a used script calls it
   for (let again = true; again;) {
     again = false;
@@ -65,6 +80,13 @@ const needed = (name, p, specs, words) => specs.has(name)
   || (name === 'typescript' && /tsc /.test(JSON.stringify(p.json.scripts)))
   || (name === 'react-dom' && specs.has('next'));
 
+// a compiler setting loads types by name; a TypeScript project keeps its
+// compiler beside it
+const bySettings = (tree, p, name) => ['tsconfig.json',
+  'tsconfig.node.json'].map((f) => path.posix.join(p.dir, f))
+  .filter((f) => tree.set.has(f)).some((f) => name === 'typescript'
+    || tree.read(f).includes(`"${name}"`));
+
 export function unusedDeps(tree, read, resolver, packages) {
   const code = tree.files.filter((f) => CODE.test(f)
     && !/^(lab|jobs|docs|skills)\//.test(f));
@@ -78,7 +100,7 @@ export function unusedDeps(tree, read, resolver, packages) {
     const own = code.filter((f) => serves(resolver.owner(f)));
     const { specs, words } = namedIn(tree, read, own);
     for (const name of Object.keys(deps)) {
-      if (!needed(name, p, specs, words)) {
+      if (!needed(name, p, specs, words) && !bySettings(tree, p, name)) {
         out.push({ path: `${p.file}#${name}`, size: 1,
           why: 'dependency that no file of this package imports',
           searched: 'imports, loads and strings of the package, its scripts'
