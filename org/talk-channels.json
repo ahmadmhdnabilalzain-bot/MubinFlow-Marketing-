@@ -1132,6 +1132,10 @@
  ],
  "noTalk": [
   {
+   "why": "a turn another road wrote is filled by its own author",
+   "files": ["tools/lib/talk-points.mjs"]
+  },
+  {
    "why": "names the points a turn's ask carries; the model doors send it",
    "files": ["packages/contract/src/holding.ts"]
   },
