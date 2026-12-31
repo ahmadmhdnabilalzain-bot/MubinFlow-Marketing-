@@ -31,7 +31,9 @@ type Metered = Omit<AskOpts, "service">;
 /** A reader judges (a read). `channel`: the talk the reading belongs
  * to (talk-channels.json). The door opens the pool of the service it
  * reads for, so it too names one. */
-export type ReadOpts = AskOpts & { channel: string };
+export type ReadOpts = Metered & { channel: string;
+  service: string | readonly string[];
+  order?: string | undefined; preBrief?: boolean | undefined };
 
 type Usage = { withUsage: Function;
   jobDir: (r: string, j: string) => string | null;
@@ -119,7 +121,8 @@ Promise<Ask | null> {
     const notesRoot = await notesRootOf(files ?? []);
     try {
       return (await u.withUsage({ job, step: role, role, root,
-        service: o.service }, () => c.claudeAsk({ channel: o.channel,
+        service: o.service, order: o.order,
+        preBrief: o.preBrief }, () => c.claudeAsk({ channel: o.channel,
         model: marketingModelNow(seatModel(role)), system,
         task: marketingPointsNow(task),
         ...(files?.length ? { files } : {}),
