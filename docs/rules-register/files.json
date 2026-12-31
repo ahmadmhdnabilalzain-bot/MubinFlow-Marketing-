@@ -28386,7 +28386,7 @@
   },
   {
    "id": "packages/host-prod/src/social-ports.ts",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// verified payment event) and the client-brief document, ",
