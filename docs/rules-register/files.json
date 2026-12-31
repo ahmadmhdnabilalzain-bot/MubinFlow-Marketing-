@@ -17752,12 +17752,11 @@
   },
   {
    "id": "packages/ad-report/src/schema.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// `null`, never 0, so \"no conversions\" differs from \"not ",
-    "reported\". ⏎ /** A row that could not be made, and why ",
-    "(never shown as 0). */"
+    "reported\"."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18282,12 +18281,11 @@
   },
   {
    "id": "packages/brand-kit/src/guide-misuse.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
     "/** True when the artwork lies inside the view box (a cell ",
-    "never clips). */ ⏎ /** The plain lockup, for a \"do\" beside ",
-    "the \"do not\" examples. */"
+    "never clips). */"
    ],
    "check": "code",
    "evidence": [
@@ -24304,21 +24302,6 @@
    "evidence": [
     "packages/engine/tests/marketing/arabic-compare-work.test.ts",
     "packages/engine/tests/marketing/arabic-fuzz.test.ts"
-   ]
-  },
-  {
-   "id": "packages/engine/src/marketing/arabic-copy-direction.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* 202E), which the contract refuses in stored text. (3) An ",
-    "isolate"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -32969,21 +32952,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/toolhost-stills.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** Closed to every agent (LEDGER 4ox): `order_pictures` ",
-    "refuses `sheet`"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/toolhost-store.ts",
    "rules": 1,
    "kinds": "all",
@@ -35504,12 +35472,11 @@
   },
   {
    "id": "packages/page-templates/src/site-data.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
     "// passes the client's own data, or the block refuses to ",
-    "render (4tj). ⏎ /** What the client's brief says the site ",
-    "must do. */"
+    "render (4tj)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -38670,20 +38637,6 @@
    "words": [
     "/** No WebGL: the page must still render, with no uncaught ",
     "error. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/site-look/src/audit-crawl.ts",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "* at most `cap` pages, on `hosts` only. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
