@@ -5,6 +5,7 @@
 // team matter.
 import type { JobEnv, JobState } from "./jobs";
 import { jobAgent } from "./jobs-table";
+import { seatSaid } from "./step-seats";
 import { clearMatter, fileMatter } from "./team-matter";
 
 const KINDS = new Set(["read-day", "read-post", "trend-watch",
@@ -45,8 +46,10 @@ export async function watchReading(e: JobEnv, now: JobState,
   const since = had?.since ?? was?.failingSince ?? now.failingSince;
   await e.records.put("reading-missed", key, { since });
   if (Date.parse(at) - Date.parse(since) < DAY_MS) return;
+  const to = seatSaid(now.job, now.slot, jobAgent(now.job));
   await fileMatter(e, key, { client: now.client, kind: "reading-missed",
-    at: since, seat: jobAgent(now.job)!,
+    at: since, seat: to.seat,
     reasons: [`${kindOf(now.job)} has not been read for a day: `
-      + `${now.lastError}. It is still being tried; mend the cause.`] });
+      + `${now.lastError}. It is still being tried; mend the cause.`,
+    ...to.why] });
 }

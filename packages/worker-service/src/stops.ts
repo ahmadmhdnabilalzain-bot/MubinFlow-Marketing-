@@ -4,7 +4,7 @@
 // to be answered: the job tries again on its own after a pause.
 import { logError } from "./error-log";
 import { rowsOfOrder } from "./row-order";
-import { seatOfSlot } from "./step-seats";
+import { seatOfSlot, seatSaid } from "./step-seats";
 import { clearMatter, stoppedMatter } from "./team-matter";
 import type { JobEnv, JobRan } from "./jobs";
 
@@ -102,11 +102,10 @@ async function stepMatter(e: JobEnv, client: string, r: JobRan,
   if (!OWN_LOOP.test(r.job)) return;
   const prefix = `${client}/step/${r.job}`;
   if (r.state !== "gave-up") return clearMatter(e, prefix);
-  const seat = seatOfSlot(r.job, r.slot);
-  if (!seat) return;
-  await stoppedMatter(e, prefix, { client, kind: "triage", at, seat,
-    order: r.job.split(":")[1]!, reasons: [`${r.job} gave up at `
-      + `${r.slot}: ${r.why ?? "no reason given"}`] });
+  const to = seatSaid(r.job, r.slot, seatOfSlot(r.job, r.slot));
+  await stoppedMatter(e, prefix, { client, kind: "triage", at,
+    seat: to.seat, order: r.job.split(":")[1]!, reasons: [`${r.job} gave `
+      + `up at ${r.slot}: ${r.why ?? "no reason given"}`, ...to.why] });
 }
 
 /** Records every job of a pass that gave up. */

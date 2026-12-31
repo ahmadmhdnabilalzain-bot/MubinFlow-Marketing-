@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import {
   everyTask, faultOf, faults, rosterOf, runtimeOf,
 } from './lib/every-task.mjs';
-import { filedIn, inventory, unlisted } from './lib/every-task-list.mjs';
+import { filedIn, inventory, stale, unlisted } from './lib/every-task-list.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
@@ -101,7 +101,17 @@ test('the filed list of openings holds what the code opens', () => {
   const run = 'run: node tools/every-task.mjs --write';
   assert.deepEqual(unlisted(filed(), tasks), [], run);
   // and nothing filed that the code no longer opens
+  assert.deepEqual(stale(filed(), tasks), [], run);
   assert.deepEqual(filed(), inventory(tasks), run);
+});
+
+test('planted: a filed task the code no longer opens is found', () => {
+  const tasks = everyTask(root, runtime);
+  const old = filed();
+  old['clock-job'] = [...old['clock-job'], 'gone-job'];
+  old['gone-kind'] = ['gone'];
+  assert.deepEqual(stale(old, tasks), ['clock-job gone-job',
+    'gone-kind gone']);
 });
 
 test('a comma inside a quoted line does not move the alarm\'s owner', () => {

@@ -26,6 +26,13 @@ export function unlisted(filed, tasks) {
     .map((t) => `${t.kind} ${t.name}`);
 }
 
+/** The names filed that the code no longer opens: junk (LEDGER 5cx). */
+export function stale(filed, tasks) {
+  const open = inventory(tasks);
+  return Object.entries(filed).flatMap(([kind, names]) => names
+    .filter((n) => !open[kind]?.includes(n)).map((n) => `${kind} ${n}`));
+}
+
 /** A long name is filed as pieces, to be joined with nothing. */
 const cut = (s) => (s.length > 72 ? s.match(/.{1,68}/g) : s);
 
