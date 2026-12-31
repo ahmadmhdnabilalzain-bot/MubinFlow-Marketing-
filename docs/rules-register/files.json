@@ -19190,6 +19190,21 @@
    ]
   },
   {
+   "id": "packages/connect-google/src/ga4-standard.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// refuses a name it does not know, and says so in its own ",
+    "words."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/connect-google/src/gads-auth.ts",
    "rules": 1,
    "kinds": "all",
@@ -19239,6 +19254,21 @@
    "words": [
     "// a caller passes numbers and days, never query text, so ",
     "what goes to"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/connect-google/src/gads-waste.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// changes nothing. A term that converted is never ",
+    "proposed."
    ],
    "check": "review",
    "reasonKey": "guidance",

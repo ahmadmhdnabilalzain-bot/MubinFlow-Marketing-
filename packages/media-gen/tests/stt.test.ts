@@ -301,7 +301,7 @@ describe("a Scribe answer as caption cues", () => {
   });
   it("gives Arabic cues, right to left, in order", async () => {
     const cues = await cuesOf(AR_ANSWER, "ar");
-    expect(cues.every((c) => c.direction === "rtl")).toBe(true);
+    expect(cues.map((c) => c.direction)).toEqual(cues.map(() => "rtl"));
     expect(cues.map((c) => c.lines.join(" ")).join(" ")).toBe(AR_TEXT);
     expect(cues[0]?.start).toBe(0.2);
   });
