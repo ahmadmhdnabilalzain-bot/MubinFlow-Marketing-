@@ -19,9 +19,10 @@ import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
   from './talk-manager.mjs';
 import { watch } from './usage-watch.mjs';
-import { broken, BY_OUTCOME, holding, LOST, noted, Refused, unmet }
+import { Asked, broken, BY_OUTCOME, holding, LOST, noted, Refused, unmet }
   from './talk-by-outcome.mjs';
-export { broken, Refused };
+import { answeredBefore, askedBack } from './talk-question.mjs';
+export { Asked, broken, Refused };
 import { haveOf, LATER, ruleOf, takeBackOf, words }
   from './talks.mjs';
 import { acted, isOutcome, later, sameWork }
@@ -108,11 +109,12 @@ const cameBack = (t) => {
 };
 
 /** One side's word on the ruling. A side does not refuse it: where it does
- * not confirm, its words are a question, the manager answers in full and
- * the side is asked again. The answer is the ruling as it now is, "stands"
- * and all. No count of questions ends the talk (LEDGER 5dg): a second
- * question, and any after the third ruling, waits for the talk to come
- * back, and the manager answers it then. `file` keeps each asking. */
+ * not confirm, its words are a question, the manager answers each new one
+ * in full and the side is asked again. The answer is the ruling as it now
+ * is, "stands" and all. No count of questions ends the talk (LEDGER 5dg):
+ * the very same question, already answered, rests on one row, and after
+ * the third ruling the next waits for the talk to come back. `file` keeps
+ * each asking. */
 export async function confirmHad(r, t, spec, at, file) {
   if (silentHeld(t)) return LATER;
   // whose confirmation, not whose move: a no may be the manager's to answer
@@ -143,7 +145,6 @@ export async function confirmHad(r, t, spec, at, file) {
     now = again.talk;
     shown = now;
   }
-  // one question answered a run; the next waits for the talk to come back
   for (let n = 0; ; n += 1) {
     const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
       () => file(now));
@@ -155,7 +156,8 @@ export async function confirmHad(r, t, spec, at, file) {
     const no = r.marketingTalkRefused(now, who, said, at());
     if (!no.ok) return no;
     now = no.talk;
-    if (n || (!back && r.marketingTalkSlow(now))) {
+    if (answeredBefore(now, who, said)
+      || (!(back && !n) && r.marketingTalkSlow(now))) {
       // no refusal and no confirmation: the clock asks again (4rd)
       return holding(now, at, who, `${who} still asks: ${said}`,
         { silent: true });
@@ -329,6 +331,11 @@ export async function carryOut(r, t, spec, at, file) {
     if (said === LATER) {
       if (now !== t) await file(t);
       return LATER;
+    }
+    if (said?.outcome === 'question') {
+      return askedBack({ r, now, at, words: said.words, later: LATER,
+        ask: (shown) => answered(now, spec, shown, file),
+        hold: (talk, who, why, o) => holding(talk, at, who, why, o) });
     }
     if (isOutcome(said) && !said.made && said.outcome !== 'same-work') {
       return BY_OUTCOME[said.outcome]({ r, t, now, at, said, file });

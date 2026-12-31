@@ -1,5 +1,6 @@
 // When a ruled talk is held and by whose silence, what releases it, and
 // how many tries the ruled work has had.
+import { ASKS } from './talk-question.mjs';
 import { onFile, TRIED } from './work-print.mjs';
 import { askerOwes } from './talk-asker.mjs';
 import { askManagerAgain, managerOwes, sinceRelease }
@@ -46,8 +47,12 @@ export function spent(t) {
   // work returned after a "stands" lifted nothing: one version a release
   if (t.back && sinceRelease(t).some(isTry)) return true;
   const freed = t.turns.length - sinceRelease(t).length;
-  const starts = t.turns.filter(isTry);
-  const before = t.turns.slice(0, freed).filter(isTry).length;
+  // a try that ended in a question made nothing and is none
+  const tried = (x, i) => isTry(x) && !t.turns.slice(i + 1)
+    .find((y) => isTry(y) || y.kind === 'ruling'
+      || y.text.startsWith(ASKS))?.text.startsWith(ASKS);
+  const starts = t.turns.filter(tried);
+  const before = t.turns.slice(0, freed).filter(tried).length;
   const more = !freed && starts.at(-1)?.text === FREE_TRIED
     && t.turns.filter((x) => askerNo(t, x)).length >= 2;
   return refusals(t).length > 0

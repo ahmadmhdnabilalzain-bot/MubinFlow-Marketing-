@@ -1,0 +1,44 @@
+// A side does not refuse a ruling: it asks about it, the manager answers
+// each new question in full, and the side is asked again (LEDGER 5df).
+// Only the very same question, already answered, rests on one row.
+import { NO_ANSWER } from './talk-manager.mjs';
+
+/** Heads the event of a maker's question over the ruled work. */
+export const ASKS = 'Asks about the ruling: ';
+
+const lastRuling = (t) => t.turns.findLastIndex((x) => x.kind === 'ruling');
+
+/** True where `by` said this very thing before the ruling in force, so
+ * the manager has answered it. */
+export const answeredBefore = (t, by, text) => t.turns
+  .slice(0, Math.max(lastRuling(t), 0))
+  .some((x) => x.by === by && x.text === text);
+
+/** Whether the talk has come back since the ruling in force. */
+const cameBack = (t) => t.turns.slice(lastRuling(t) + 1)
+  .some((x) => x.reasked);
+
+/** The maker asked `words` over the work: the manager's answer is the
+ * ruling as it now is. `ask(shown)` asks the manager, `hold` files why
+ * the talk rests. After three rulings the next waits for the talk to
+ * come back, as a silence does. */
+export async function askedBack({ r, now, at, words, ask, hold, later }) {
+  const who = now.to;
+  const text = `${ASKS}${words}`;
+  const still = `${who} still asks: ${words}`;
+  if (answeredBefore(now, who, text)) return hold(now, who, still);
+  if (r.marketingTalkSlow(now) && !cameBack(now)) {
+    return hold(now, who, still, { silent: true });
+  }
+  const asked = { ...now,
+    turns: [...now.turns, { by: who, kind: 'event', at: at(), text }] };
+  const got = await ask({ ...asked,
+    answer: `${asked.answer}\n\n${who} ${text}` });
+  if (got === later) return later;
+  if (!got) {
+    return hold(asked, who, `${NO_ANSWER}${who}: ${words}`,
+      { silent: true });
+  }
+  return r.marketingTalkRuledAgain(asked, asked.ruler, got.words, at(),
+    false);
+}

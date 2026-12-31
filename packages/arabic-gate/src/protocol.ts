@@ -9,6 +9,7 @@
 //   LINE <line id>: <the corrected Arabic>
 import { marketingPointsIn, marketingWithoutPoints }
   from "@payroll/contract/holding";
+import { MARKETING_RULING_STANDS } from "@payroll/contract";
 import type { MarketingArabicFinding, MarketingArabicLine } from "./types";
 
 export type RefFinding = MarketingArabicFinding & { ref: string };
@@ -69,10 +70,10 @@ export function rewriteTask(lines: readonly MarketingArabicLine[],
 
 /** What a side is shown of a ruling, and how it answers. */
 export const receiptTask = (ruling: string): string =>
-  `The ruling on the text is final:\n${ruling}\nAnswer only with these: `
-  + "CONFIRMED: yes if you have it and accept it, else CONFIRMED: no; "
-  + "and SAID: <what you now do, or your question about the ruling: each "
-  + "point, in full>.";
+  `The ruling on the text is final:\n${ruling}\n`
+  + `${MARKETING_RULING_STANDS} Answer only with these: CONFIRMED: yes, or `
+  + "CONFIRMED: no where one thing is unclear; and SAID: <what you now do, "
+  + "or that one question: each point, in full>.";
 
 type Rec = { key: string; id: string; body: string };
 

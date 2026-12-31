@@ -86,12 +86,25 @@ test('a question about the ruling goes to the manager, who answers in full',
     assert.match(shown[1], /baked or sold\?[\s\S]*left the oven/);
   });
 
-test('a second question holds the talk; the manager is not asked a third',
+const asks = (words) => JSON.stringify({ confirmed: false, words });
+
+test('each new question on a ruling is answered, the second too',
+  async () => {
+    let rules = 0;
+    const said = [asks('Which hour: baked or sold?'),
+      asks('Which day is that hour for?')];
+    const w = run({ rule: async () => { rules += 1; return ruled('Do it.'); },
+      have: async () => said.shift() ?? had('I have it.') });
+    const talk = await w.done();
+    assert.equal(talk.state, 'confirmed');
+    assert.equal(rules, 3);
+  });
+
+test('the very same question, already answered, rests on one row',
   async () => {
     let rules = 0;
     const w = run({ rule: async () => { rules += 1; return ruled('Do it.'); },
       have: async () => UNCLEAR });
-    await w.done();
     await w.done();
     assert.equal(rules, 2);
     assert.match(talkProblems(w.talks)[0], /baked or sold\?/);

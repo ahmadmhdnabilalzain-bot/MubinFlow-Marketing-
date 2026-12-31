@@ -5,13 +5,14 @@
 import { aloneOf }
   from './strict-answer.mjs';
 import { askerCheck, TalkHeld } from './talk-seat.mjs';
-import { onNewWork, Refused } from './talk-ruling.mjs';
+import { Asked, onNewWork } from './talk-ruling.mjs';
 import { changed, markOf } from './really-changed.mjs';
 import { HAVE_ASK, haveOf, LATER, talkProblems, unsettled }
   from './talks.mjs';
 
 const RULED = 'Do what the manager ruled and give the new work as your '
-  + 'words; answer confirmed false if you will not.';
+  + 'words. The ruling stands; where one thing is unclear, answer '
+  + 'confirmed false and put that one question in your words.';
 
 // a pure question has no record to compare: the asker judges by meaning,
 // point by point (the lead's ruling), and code reads no words
@@ -51,11 +52,9 @@ export function newWords({ first, ask, check, save, work }) {
   const answer = async (order, t) => {
     const h = haveOf(await ask(`${RULED}\nThe ruling: ${order}\n${HAVE_ASK}`,
       t));
-    // unreadable or empty is no answer; a readable no is one
+    // unreadable or empty is no answer; a readable no is a question
     if (h.unread || !h.words) throw new Error(`${t.to} gave no answer`);
-    if (!h.confirmed) {
-      throw new Refused(`${t.to} does not confirm: ${h.words}`);
-    }
+    if (!h.confirmed) throw new Asked(h.words);
     return h.words;
   };
   if (work) return realWork(work, answer, check, save);

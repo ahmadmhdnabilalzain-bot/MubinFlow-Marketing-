@@ -23,6 +23,9 @@ export const MARKETING_ARABIC_RULER_ASKS = 13;
 /** No seat is asked to be short (5dp). The same words as in tools/. */
 export const MARKETING_SAY_FULL =
   "Give everything the other needs to do the work: each point, in full.";
+/** What every ask of a side shown a ruling says of it (LEDGER 5df). */
+export const MARKETING_RULING_STANDS = "The ruling stands: say what you "
+  + "now do by it, or the one thing that is unclear to you.";
 export const MARKETING_SAY_RULING = "Reply with one JSON object only: "
   + '{"confirmed": true or false, "words": "what you now do, or your '
   + 'question about the ruling"}. The ruling stands; you do not refuse '

@@ -5,7 +5,8 @@
 // new cap; after three rounds the manager above rules. A silent seat is
 // asked at the talk's wake times, without end. Code writes no seat's words.
 import { createHash } from "node:crypto";
-import { marketingSpoken } from "@payroll/contract";
+import { marketingSpoken, MARKETING_RULING_STANDS as STANDS }
+  from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
@@ -149,8 +150,8 @@ async function ruled(o: Run) {
         await o.save();
       }
       const got = await seat(o, { role: who, flag: "confirmed",
-        question: "The manager has ruled on the click cap. Do you accept "
-          + "the ruling and work by it?",
+        question: `The manager has ruled on the click cap. ${STANDS} `
+          + "Answer yes with what you now do; no only to ask that thing.",
         material: `${history(t)}\n${shown(o)}` });
       return { confirmed: got.yes, words: got.words, points: got.points };
     },
@@ -160,14 +161,9 @@ async function ruled(o: Run) {
   });
   if (next.state !== "confirmed") {
     const who = marketingTalkSides(next).join(" and ");
-    // silence is no refusal: the clock asks again
-    if (!marketingTalkNoes(next).length) {
-      throw held(`${who} gave no answer on the ruling`);
-    }
-    // a refusal of the ruling is final: no seat is called on it again
-    const no = held(`${who} did not accept the ruling`);
-    o.kept.held = no.message;
-    throw no;
+    // a question, as silence, waits: the clock asks again
+    throw held(`${who} ${marketingTalkNoes(next).length
+      ? "still asks about" : "gave no answer on"} the ruling`);
   }
 }
 

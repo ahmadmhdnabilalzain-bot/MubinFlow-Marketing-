@@ -12,7 +12,7 @@ import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { createHash } from 'node:crypto';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, SAME_WORK, upSeats }
   from './judge-talk.mjs';
-import { onNewWork, Refused } from './talk-ruling.mjs';
+import { Asked, onNewWork, Refused } from './talk-ruling.mjs';
 import { atHome } from './talk-home.mjs';
 import { jobDir } from './usage.mjs';
 import { askerCheck } from './talk-seat.mjs';
@@ -51,16 +51,14 @@ function onNewPiece({ rec, base, version, maker, say, check, save,
         task: `${TAKE_ASK}\n\n${order}${pictures.length ? '\n\nThe '
           + `refused piece is attached: ${pictures.map((p) => p.name)
             .join(', ')}` : ''}${why}` }));
-      // a refusal or silence is filed and holds the talk until reopened
-      if (!got.takes || !got.words) {
+      // silence is filed and asked again; a "no" is a question
+      if (!got.words) {
         t.turns.push({ by: maker, kind: 'event', refusal: true,
-          text: got.words || `${maker} gave no answer on the ruling.`,
-          ...(got.words ? {} : { silent: true }),
+          silent: true, text: `${maker} gave no answer on the ruling.`,
           at: new Date().toISOString() });
-        // words are the maker's "I cannot"; silence is asked again
-        const No = got.words ? Refused : Error;
-        throw new No(t.turns.at(-1).text);
+        throw new Error(t.turns.at(-1).text);
       }
+      if (!got.takes) throw new Asked(got.words);
       had = { talk: t.id, version: first ? version : had.version,
         said: got.words, freed };
       rec.ruledOn = { ...rec.ruledOn, [base]: had };

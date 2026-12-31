@@ -10,7 +10,8 @@ const CHAT =
 const chats: Record<string, unknown[]> = {
   "intake-chat": [{ record: { client: "c1", turns: [
     { from: "client", text: long, at: "2026-12-01T00:00:00Z" },
-    { from: "agent", text: "ours, shall we?", at: "2026-12-01T00:00:01Z" }] } }],
+    { from: "agent", text: "ours, shall we?",
+      at: "2026-12-01T00:00:01Z" }] } }],
   "adjust-chat": [{ record: { client: "c1", turns: [
     { from: "client", text: "later: no red",
       at: "2026-12-02T00:00:00Z" }] } }],

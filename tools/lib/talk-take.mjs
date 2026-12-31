@@ -1,9 +1,10 @@
 // The ask that puts a ruling to the maker as work. The maker confirmed it
 // has the ruling in the talk itself: this is for the work.
-export const TAKE_ASK = 'The manager ruled on your piece, and you follow '
-  + 'the ruling: work on it once more now. Reply with one JSON object only: '
-  + '{"takes": true or false, "words": "what you are changing, or why you '
-  + 'will not"}.';
+export const TAKE_ASK = 'The manager ruled on your piece. The ruling '
+  + 'stands: work on it once more now. Reply with one JSON object only: '
+  + '{"takes": true or false, "words": "what you are changing, or the one '
+  + 'thing that is unclear to you"}. false asks it, and the manager '
+  + 'answers in full.';
 
 import { AGAIN, aloneOf } from './strict-answer.mjs';
 import { sinceRelease } from './talk-manager.mjs';

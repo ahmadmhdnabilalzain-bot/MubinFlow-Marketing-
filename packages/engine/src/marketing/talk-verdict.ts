@@ -37,6 +37,7 @@ import {
   marketingTalkNote as note, marketingTalkSince as sinceRelease,
   marketingTalkStuck as stuck,
 } from "./talk-asked";
+import { marketingTalkQuestioned } from "./talk-question";
 
 /** Where a talk is kept between runs. */
 export type MarketingTalkShelf = {
@@ -202,9 +203,21 @@ export async function marketingTalkTake(t: MarketingTalk,
   if (got?.takes) {
     return note(asked.t, t.to, TAKES + marketingSaid(got.words, t.to), at);
   }
-  return hold(asked.t, t.to, `${t.to} did not take the ruling: ${
-    got?.words ?? "asked three times, it said nothing"}`, at,
-  { silent: got === null });
+  if (got === null) {
+    return hold(asked.t, t.to, `${t.to} did not take the ruling: asked `
+      + "three times, it said nothing", at, { silent: true });
+  }
+  // a "no" is a question, and the manager answers it
+  return marketingTalkQuestioned(asked.t, got.words, at,
+    seats.rule && (async (shown) => {
+      const seen = await shownTo(seats);
+      const a = await marketingTalkAsk(shown, t.ruler!,
+        (u) => seats.rule(u, seen), (r) => spoke(said(r)), () => at, keep,
+        "ruling");
+      return { talk: a.talk,
+        words: a.got === null ? null : marketingSaid(
+          said(a.got as MarketingTalkRuling), t.ruler!) };
+    }));
 }
 
 /** The judge's reading of the piece the maker worked on again: its yes
@@ -381,7 +394,13 @@ export async function marketingTalkUp(was: MarketingTalk,
   let t = was;
   const by = t.ruler;
   if (by === undefined) return t;
-  if (t.state === "confirmed") return marketingTalkTake(t, seats, now(), keep);
+  if (t.state === "confirmed") {
+    t = await marketingTalkTake(t, seats, now(), keep);
+    // an answered question is a new ruling: both sides are asked on it
+    if (t.state === "confirmed" || !marketingTalkRuled(t)) return t;
+    await keep(t);
+    return marketingTalkUp(t, seats, now, keep);
+  }
   for (let due = !marketingTalkRuled(t); ; due = true) {
     if (due && !marketingTalkTakeBackOwed(t)) {
       t = await rule(t, by, seats, now, keep);
@@ -404,7 +423,12 @@ export async function marketingTalkUp(was: MarketingTalk,
       await keep(t);
     }
     if (!marketingTalkNoDue(t)) {
-      return marketingTalkTake(t, seats, now(), keep);
+      const done = await marketingTalkTake(t, seats, now(), keep);
+      if (done.state === "confirmed") return done;
+      // still waiting on a side: the talk rests as it is
+      if (done === t || !marketingTalkRuled(done)) return done;
+      await keep(done);
+      return marketingTalkUp(done, seats, now, keep);
     }
   }
 }

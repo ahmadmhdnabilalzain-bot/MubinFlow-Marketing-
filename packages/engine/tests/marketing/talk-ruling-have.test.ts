@@ -134,13 +134,25 @@ describe("a no opens a round", () => {
         "confirm", "again", "ruling", "confirm", "confirm"]);
       expect(calls).toEqual({ rule: 2, have: 4 });
     });
-  it("holds after three rounds, and ten runs on ask nobody", async () => {
+  it("rests on the same question, once it is answered", async () => {
     const { calls, run } = rig(99);
     expect((await run()).state).not.toBe("confirmed");
     const spent = { ...calls };
-    expect(spent.rule).toBe(3);
+    expect(spent.rule).toBe(2);
     for (let n = 0; n < 10; n += 1) await run();
     expect(calls).toEqual(spent);
+  });
+  it("answers new questions, then rests after three rounds", async () => {
+    let t = ask(), rules = 0, asked = 0;
+    const run = async () => { t = await marketingTalkUp(t, pointedSeats({
+      rule: async () => `Ruling ${rules += 1}.`,
+      have: async (who) => who === start.to
+        ? { confirmed: false, words: `Question ${asked += 1}?` }
+        : { confirmed: true, words: "Kept." },
+    }), () => AT, (x) => { t = x; }); };
+    for (let n = 0; n < 10; n += 1) await run();
+    expect(t.state).not.toBe("confirmed");
+    expect(rules).toBe(3);
   });
   it("answers a no left by a stopped run before asking again", async () => {
     let t = ask(), stop = true;

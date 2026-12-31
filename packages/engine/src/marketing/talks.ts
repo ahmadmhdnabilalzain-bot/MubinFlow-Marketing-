@@ -116,12 +116,22 @@ export const marketingTalkSlow = (t: MarketingTalk) =>
  * MARKETING_TALK_ROUNDS rulings the next is not asked at once: it waits
  * for the talk to come back, as a silence does. */
 export const marketingTalkPaced = (t: MarketingTalk) => {
-  if (marketingTalkNoes(t).length === 0 || !marketingTalkSlow(t)) {
+  if (marketingTalkNoes(t).length === 0
+    || !(marketingTalkSlow(t) || askedAgain(t))) {
     return false;
   }
   const now = since(t);
   return !now.slice(now.map((x) => x.kind).lastIndexOf("again") + 1)
     .some((x) => x.reasked);
+};
+
+/** The very same question after the manager's answer to it. */
+const askedAgain = (t: MarketingTalk) => {
+  const now = since(t);
+  const at = now.map((x) => x.kind).lastIndexOf("ruling");
+  return now.slice(at + 1).some((x) => x.kind === "again"
+    && now.slice(0, Math.max(at, 0)).some((y) => y.kind === "again"
+      && y.by === x.by && y.text === x.text));
 };
 
 /** A no the manager is to answer now. */
