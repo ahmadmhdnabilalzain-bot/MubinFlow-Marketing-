@@ -1,6 +1,7 @@
 // The growth targets of a client: the machine's record, the rows the
-// measurement plan shows, and the published figures a projection may lean on. A target is a range with
-// its basis, stated as a target; a guarantee is never written.
+// measurement plan shows, and the published figures a projection may lean
+// on. A target is a range with its basis, stated as a target; a guarantee
+// is never written.
 import { z } from "zod";
 import { IsoDate, Timestamp, text } from "./primitives";
 import { MarketingPeriod, MarketingUnit, marketingProse } from

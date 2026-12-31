@@ -5,8 +5,8 @@
 import {
   marketingBriefYesRule, marketingBuiltFromNew, marketingBuiltFromRule,
   marketingJobNamed,
-  marketingCopy, marketingOk, marketingReadStored,
-  marketingUnreadWhy, marketingTalkNamed,
+  marketingCopy, marketingOk, marketingReadStored, marketingUnreadWhy,
+  marketingTalkNamed,
   MARKETING_TALK_UNHELD,
   marketingTalkDropped, MARKETING_TALK_KEPT,
   marketingUpgradeStored,

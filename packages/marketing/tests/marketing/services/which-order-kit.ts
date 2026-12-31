@@ -24,7 +24,8 @@ export async function walking() {
       artifact: DOC } };
     return { ...all, calls: [read, ...t.jobNumber === undefined ? []
       : all.calls.map((c) => c.tool !== "artifact_submit" ? c : { ...c,
-        input: { ...c.input as object, used: [{ ref: { artifact: DOC, version: 1 },
+        input: { ...c.input as object, used: [{
+          ref: { artifact: DOC, version: 1 },
           words: "Kept to the rule it states." }] } })] as typeof all.calls };
   } });
   for (const [i, job] of J.entries()) {

@@ -12,6 +12,7 @@ import { judgeSeats, onGateShelf, talkShelf } from './lib/talk-shelf.mjs';
 import { held } from './lib/talk-ruling.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
 import { had, lifting, ruled } from './lib/had-testkit.mjs';
+import { pointedText } from './lib/points-testkit.mjs';
 
 const { marketingTalkJudged } = await import(
   '../packages/engine/src/marketing/talk-verdict.ts');
@@ -24,7 +25,7 @@ async function ruledShelf(dir = fs.mkdtempSync(path.join(os.tmpdir(),
   'ruled-kept-')), shelf = talkShelf(dir)) {
   const side = { agrees: true };
   const seats = judgeSeats({ job: 'INT-x', ask: async (_role, task) =>
-    lifting(task) ?? (task.includes('"confirmed"')
+    lifting(task) ?? pointedText(task.includes('"confirmed"')
       ? (side.agrees ? had('I have it.')
       : JSON.stringify({ confirmed: false, words: 'I will not.' }))
       : ruled('Cut the second panel.')) });

@@ -94,8 +94,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   watched and shared, not just a picture of the business.
 - 4as: The bar for film is a studio's trailer (owner, 2026-12-06) | Set the bar
   for film at a studio's trailer.
-- 4at: The whole agency recommends, before any content (owner, 2026-12-06) |
-  Have the whole agency recommend before any content is made.
 - 4au: Film is edited, not only generated (owner, 2026-12-06) | Edit film; never
   ship raw generated footage alone.
 - 4aw: A client's papers; a study of rivals (owner and lead, 2026-12-06) |
@@ -127,7 +125,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   owner's words: "The part where it says how many agents worked and the cost
   definitely shouldnt be mentioned to the client".
 - 4bo: Where a price may be told, show every option with its total; otherwise
-  tell no price. (Replaced in part by 4ro, 4vf.)
+  tell no price. (Replaced in part by 4ro, 4vf, 5di.)
 - 4bp: Never ask the client what can be found: read their website and linked
   social pages first. (Replaced in part by 4bq.)
 - 4bq: The interview is an open talk the agent leads (5by), with no list of
