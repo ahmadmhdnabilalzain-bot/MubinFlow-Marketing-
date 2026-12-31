@@ -138,18 +138,32 @@ export async function confirmHad(r, t, spec, at, file) {
       : sideHad(r, t, spec, at, file, r.marketingTalkWaits(t)[0]);
   }
   // one side held never keeps the other from being asked
-  let out = LATER;
+  let out = LATER, broke, filed = t;
+  // what one side's asking put on record stays, however it ended
+  const keep = async (x) => {
+    filed = x;
+    await file(x);
+  };
   for (const who of owing) {
-    const now = out === LATER ? t : out.talk;
+    const now = out === LATER ? filed : out.talk;
     if (sideHeld(now, who).length
       || !r.marketingTalkSides(now).includes(who)) continue;
-    const move = await sideHad(r, now, spec, at, file, who);
+    let move;
+    try { move = await sideHad(r, now, spec, at, keep, who); } catch (e) {
+      broke ??= e;
+      continue;
+    }
     if (move === LATER) return out;
     if (!move.ok) return move;
     out = out?.held ? { ...move, held: true } : move;
-    if (!out.held) return out;
+    if (!out.held) break;
   }
-  return out;
+  // thrown only where nobody moved: a move made is filed first
+  if (broke && out === LATER) throw broke;
+  // a call made after the last move stays on record with it
+  return out !== LATER && out.talk && (filed.calls?.length ?? 0)
+    > (out.talk.calls?.length ?? 0)
+    ? { ...out, talk: { ...out.talk, calls: filed.calls } } : out;
 }
 
 /** The word of the one side `who`. */
