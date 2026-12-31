@@ -84,11 +84,6 @@
   },
   {
    "file": "tools/lib/limits-allow.mjs",
-   "find": "    ['logo-pair.mjs', 'w.slice(0, n)'],\n",
-   "replace": ""
-  },
-  {
-   "file": "tools/lib/limits-allow.mjs",
    "find": "    ['client-docs.mjs', 'wordsOf(l).length > 2'],\n",
    "replace": ""
   },
