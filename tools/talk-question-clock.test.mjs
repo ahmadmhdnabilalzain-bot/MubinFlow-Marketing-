@@ -230,6 +230,7 @@ test('work: a new question at every asking is paced wider, not re-ruled '
     await up();
   }
   const gaps = ruled.slice(1).map((m, i) => m - ruled[i]);
+  assert.ok(gaps.length >= 5, `gaps ${gaps}`);
   assert.ok(gaps.slice(-5).every((g) => g === 360), `gaps ${gaps}`);
   assert.ok(ruled.length < 30, `${ruled.length} rulings in five days`);
 });
