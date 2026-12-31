@@ -128,7 +128,7 @@ packages/worker-service/tests/support-hosts.test.ts
 tools/approval-wiring.test.mjs
   cases 9>8, expects 28>23: drove removed: tools/approvals-live.mjs
 tools/arabic-writer-gate.test.mjs
-  cases 11>10, expects 24>23: drove removed: tools/site-field-repair.mjs
+  cases 11>10, expects 24>23: UNNAMED
 tools/asset-3d.test.mjs
   cases 11>5, expects 34>10: drove removed: css/tokens.css,
     tools/asset-3d.mjs

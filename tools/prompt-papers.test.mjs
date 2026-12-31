@@ -30,6 +30,8 @@ const GONE = new RegExp('creative bar|same segments|pack files to|'
 
 /** file -> [the words, where the paper is] */
 const CARRIED = {
+  'packages/logo-library/src/pack-docs.ts': ['by the pack test',
+    'a README for a developer'],
   'tools/lib/gen-loop.mjs': ['against the segments', 'in the task, above'],
   'tools/lib/gen-loop-chat.mjs': ['against the segments', 'loop segments'],
   'tools/lib/gen-loop-make.mjs': ['against the segments', 'in the task'],

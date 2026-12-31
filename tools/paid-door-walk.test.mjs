@@ -35,7 +35,7 @@ const NAMED = {
   'lib/host-smoke-world.mjs': 'local',
   'lib/languagetool-server.mjs': 'local',
   // reads, or takes a free file
-  'lib/scheduler-wiring.mjs': 'reads',
+  'usage-report.mjs': 'reads',
   'lib/voice-cast.mjs': 'reads',
   'lib/visit/money.mjs': 'reads',
   'lib/spend-fal.mjs': 'reads',
@@ -43,6 +43,7 @@ const NAMED = {
   // experiments: by hand, never by the program
   'social-briefing-ask.mjs': 'by hand',
   // pictures for our own screens, made by hand into the repository
+  'template-art.mjs': 'by hand',
 };
 
 function files(dir, out = []) {
@@ -112,7 +113,7 @@ test('local: every address asked is this machine', () => {
 });
 
 /** The only calls of a reader that are not a plain GET: a free query. */
-const FREE_POSTS = {  };
+const FREE_POSTS = { 'usage-report.mjs': 'query: "{ myself { clientBalance' };
 
 /** What is wrong with a reader's calls, if anything. */
 function notReading(name) {

@@ -15,6 +15,8 @@ export const NOT_POOL_SERVICE = {
   "packages/media-gen/src/stt-gemini.ts": "the speech vendor's name",
   "tools/lib/fal-scribe.mjs": "the speech vendor's name",
   "tools/cost-report.mjs": "a report row label",
+  "packages/connect-google/src/ga4-report.ts": "a Google API name",
+  "packages/connect-google/src/gtm-read.ts": "a Google API name",
   "packages/connect-google/src/gsc-inspect.ts": "a Google API name",
   "packages/connect-google/src/gsc-query.ts": "a Google API name",
   "packages/marketing/src/marketing/services/survey-map.ts":
@@ -62,9 +64,11 @@ export function unknownServices(root, check) {
  * their environment's default: file -> [service, why]. Any other file
  * that defaults a service is a fault. */
 const WEB = "the website design library: website work only";
-const WEBSITE_ONLY = ["cd-judge", "effects-beat", "floor-gate",
-  "media-review", "concept-bench", "floor-all", "effects-imagery-judge"];
+const WEBSITE_ONLY = ["template-art", "cd-judge", "mockup-beat",
+  "pack-beat", "effects-beat", "floor-gate", "media-review",
+  "concept-bench", "floor-all", "effects-imagery-judge"];
 const ONE = { "floor-social": "social-content",
+  "logo-beat": "logo-and-identity",
   "logo-live-run": "logo-and-identity" };
 export const SERVICE_BY_PATH = {
   ...Object.fromEntries(WEBSITE_ONLY.map((n) => [`tools/${n}.mjs`,
