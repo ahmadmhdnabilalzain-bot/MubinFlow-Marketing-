@@ -22,7 +22,6 @@ export const generateMetadata = pageTitle("clientPlan");
 export default async function Plan() {
   const seat = await requireClientPerson();
   const t = await getTranslations("me.plan");
-  const n = await getTranslations("me.tier.name");
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const money = await moneyOf(seat, seat.client);
@@ -42,7 +41,6 @@ export default async function Plan() {
   const held = order && await heldWhy(seat.client, order.id);
   const mend = held ? await heldHref(seat.client, order.id) : null;
   const lang = locale === "ar" ? "ar" : "en";
-  const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="rise">
     <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
     <p className="mt-1 text-ink-2">{t("lead")}</p>

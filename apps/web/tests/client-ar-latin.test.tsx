@@ -73,7 +73,7 @@ const piece = { id: "P-1", platform: "instagram", kind: "image",
   state: "waiting", version: 1, returned: [] };
 const line = (description: string, kind = "content") => ({ kind,
   description, quantity: 12, unitFils: 4_000, netFils: 48_000 });
-const order = { id: "o-1", tier: "standard",
+const order = { id: "o-1",
   period: { start: "2026-12-20", end: "2027-02-02", days: 45 },
   state: "paid", lines: [line("picture post on instagram")],
   netFils: 48_000, grossFils: 48_000 };
@@ -137,7 +137,7 @@ vi.mock("../src/server/api-call", () => ({
   readApi: async (run: unknown) => run === homeRoute
     ? ok({ firstName: "نور", waiting: 1,
       setup: { done: 2, of: 6 }, targets: [] })
-    : run === ordersRoute ? ok({ orders: [{ id: "o-1", tier: "standard",
+    : run === ordersRoute ? ok({ orders: [{ id: "o-1",
       period: { start: "2026-12-20", end: "2027-02-02" },
       state: "paid", stage: "in-progress", job: "C-0042-J001" }] })
       : { ok: false, code: "refused", message: "x" } }));

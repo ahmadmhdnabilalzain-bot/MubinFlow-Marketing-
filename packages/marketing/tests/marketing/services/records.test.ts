@@ -3,7 +3,7 @@ import {
   marketingActsOf, marketingAttemptsOf, marketingCostShown,
   marketingMarkLooked, marketingObservedCost, marketingPieceCost,
   marketingRecordAct, marketingRecordAttempt, marketingRedoShare,
-  marketingServicePrices, marketingStoreLedger, marketingWriteServicePrice,
+  marketingStoreLedger, 
 } from "../../../src/marketing";
 import { addPiece, fx, rig, uid } from "./kit";
 import { recordsContract } from "../contracts/records";
@@ -92,22 +92,6 @@ describe("finishing acts and service prices", () => {
     expect(d.ok).toBe(false);
     expect(await marketingActsOf(store(r), r.client, uid(1)))
       .toHaveLength(1);
-  });
-  it("writes a price inside a transaction, once", async () => {
-    const r = await rig();
-    const p = { client: r.client, period: "2026-12-01-31d", service: "content",
-      priceForPeriod: "1500.00", tier: "growth",
-      writtenAt: "2026-12-07T09:00:00Z" };
-    const w: any = await store(r).transaction(r.client,
-      (tx: any) => marketingWriteServicePrice(tx, p));
-    expect(w).toMatchObject({ ok: true, changed: true });
-    const s: any = await marketingWriteServicePrice(store(r), p);
-    expect(s.changed).toBe(false);
-    await marketingWriteServicePrice(store(r), { ...p, tier: "scale",
-      priceForPeriod: "2500.00" });
-    const l = await marketingServicePrices(store(r), r.client,
-      "2026-12-01-31d");
-    expect(l).toMatchObject([{ tier: "scale", priceForPeriod: "2500.00" }]);
   });
 });
 
