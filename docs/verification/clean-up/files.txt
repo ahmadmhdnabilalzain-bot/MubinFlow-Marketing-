@@ -11749,3 +11749,4 @@ docs/briefs/costing.md | before 25 Dec and nothing reads it | paths in code, dat
 docs/briefs/course-upgrade.md | before 25 Dec and nothing reads it | paths in code, data, checks, guides | 5486 | debe3731bbfbc5f5
 docs/briefs/gulf-reader.md | before 25 Dec and nothing reads it | paths in code, data, checks, guides | 4222 | bf7faf7b187cf4d0
 docs/briefs/s2-d2-policy-corrections.md | before 25 Dec and nothing reads it | paths in code, data, checks, guides | 4651 | 1517d2be888443d8
+lab/w-site-mubinflow/readback-run.txt | website order files nothing reads | path,name,folder in code, tests, data, kept papers (26 Dec, again today); still named in old records only | 3408 | 45e85337e2ad6187
