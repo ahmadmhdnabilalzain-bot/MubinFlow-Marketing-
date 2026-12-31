@@ -3,8 +3,9 @@
 // handed the first order's film or picture.
 import { describe, expect, it } from "vitest";
 import {
-  marketingFlagger, marketingKeyedId, marketingMemoryFinishJobs, marketingScriptedClassifier,
-  marketingTaskId, marketingTodoOf, type FinishRunner,
+  marketingFlagger, marketingKeyedId, marketingMemoryFinishJobs,
+  marketingScriptedClassifier, marketingTaskId, marketingTodoOf,
+  type FinishRunner,
 } from "../../../src/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { marketingToolHost } from "./pointed-host";

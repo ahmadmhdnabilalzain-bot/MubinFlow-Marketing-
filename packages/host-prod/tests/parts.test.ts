@@ -97,7 +97,8 @@ describe("the jobs of finishing", () => {
     await a.start(job, async (j) => j, { job,
       run: { task: { period: "2026-12" } } as never,
       input: { piece: "p1", timeline: "t" } });
-    expect((await b.byKey(CLIENT, "p1", "k1", "2026-12"))!.state).toBe("running");
+    expect((await b.byKey(CLIENT, "p1", "k1", "2026-12"))!.state)
+      .toBe("running");
     expect((await b.byId(CLIENT, "j1"))!.id).toBe("j1");
     const done = workRound({ db, now, id: "w", slots: 1,
       handlers: { [FINISH_KIND]: finishHandler(async (p) => ({ ...p.job,

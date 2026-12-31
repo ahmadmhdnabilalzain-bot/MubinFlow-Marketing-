@@ -88,8 +88,9 @@ async function start(env: MarketingToolEnv, i: Input):
   const engine = marketingFinishEngine(act, i.draft === true,
     env.opts.finish);
   const scope = marketingWorkScope(env.run.task);
-  const job: FinishJob = { id: marketingKeyedId("finish", env.run.client,
-    scope, i.piece, i.key!), scope, client: env.run.client, piece: i.piece, key: i.key!,
+  const job: FinishJob = { id: marketingKeyedId("finish",
+    env.run.client, scope, i.piece, i.key!), scope,
+    client: env.run.client, piece: i.piece, key: i.key!,
   act, engine, state: "running", at: at.instant };
   const again: FinishPayload = { job, run: env.run, input: {
     piece: i.piece, timeline: i.timeline!,

@@ -75,7 +75,7 @@ export function marketingMemoryMakeAttempts(): MakeAttempts {
 }
 
 /** The key an attempt is kept under: the agent's word within its work. */
-export const marketingAttemptKey = (task: { jobNumber?: string;
+export const marketingAttemptKey = (task: { jobNumber?: string | undefined;
   period: string }, key: string) =>
   marketingKeyedId("attempt", marketingWorkScope(task), key);
 
@@ -83,7 +83,7 @@ export const marketingAttemptKey = (task: { jobNumber?: string;
  * kept under the bare key names no work: it is this task's only where
  * it was made after the task was. */
 export async function marketingAttemptByKey(attempts: MakeAttempts,
-  task: { jobNumber?: string; period: string; createdAt: string },
+  task: { jobNumber?: string | undefined; period: string; createdAt: string },
   client: string, piece: string, key: string) {
   const own = await attempts.byKey(client, piece,
     marketingAttemptKey(task, key));

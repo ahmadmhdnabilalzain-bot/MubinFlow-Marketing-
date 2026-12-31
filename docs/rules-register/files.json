@@ -27599,11 +27599,9 @@
     "missing. A day the ⏎ * queued: an old unit run again must ",
     "not hide a later day. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/day-reads-old.test.ts"
    ]
   },
   {
@@ -28429,8 +28427,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-join-scope.test.ts",
-    "packages/host-prod/tests/review-stopped.test.ts"
+    "packages/host-prod/tests/due-action-row.test.ts",
+    "packages/host-prod/tests/review-join-scope.test.ts"
    ]
   },
   {
