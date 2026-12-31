@@ -43,6 +43,7 @@ export function causeFor(i: DigestItem): Cause {
   const t = i.task;
   const late = i.kind === "overdue";
   return { rule: late ? "task-overdue" : "task-at-risk",
+    agent: "project-manager",
     severity: late ? "critical" : "warn",
     key: `task/${t.id}/${i.reason}/${t.dueAt}`,
     subject: t.id, client: t.client,

@@ -2,6 +2,7 @@
 // 48 hours unless they chose longer, or never. Also when the client was
 // really told of something, and the team's note when the setting cannot
 // be read for long.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { changeTeamRow, openTeamRow } from "@payroll/contract";
 import { MARKETING_SILENCE_DEFAULT_HOURS } from "@payroll/engine/marketing";
 import type { ServiceRecords } from "./records";
@@ -39,7 +40,7 @@ export async function watchUnsent(records: ServiceRecords,
     && !gone.has(x.key) && Date.parse(now) - Date.parse(x.value.at)
       >= UNSENT_TELL_HOURS * 3_600_000).map((x) => x.value.at).sort();
   const key = `${client}/client-not-told`;
-  const was = await records.get<{ status: string }>("senior-queue", key);
+  const was = await records.get<{ status: string }>(TEAM_QUEUE, key);
   if (late.length === 0) {
     if (was?.status === "open") await changeTeamRow(records, key,
       { status: "closed" });

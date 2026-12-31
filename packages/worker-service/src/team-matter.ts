@@ -6,8 +6,6 @@ import {
 } from "@payroll/contract";
 import type { JobEnv, JobState } from "./jobs";
 
-export const TEAM_MATTERS = TEAM_QUEUE;
-
 export type Matter = { client: string; order?: string; kind: string;
   at: string; reasons: string[];
   /** Who is told. No row has a default owner (LEDGER, task 4). */
@@ -34,7 +32,7 @@ async function back(e: JobEnv, key: string, of: string, m: Matter) {
  * the fault still standing, is open again. */
 export async function fileMatter(e: JobEnv, key: string, m: Matter):
   Promise<void> {
-  const had = await e.records.get<Filed>(TEAM_MATTERS, key);
+  const had = await e.records.get<Filed>(TEAM_QUEUE, key);
   if (had?.status === "open" && !await back(e, key, had.at, m)) {
     const worse = m.grave === true && !had.grave;
     if (!worse && had.seat === m.seat
@@ -66,7 +64,7 @@ export async function readBackMatter(e: JobEnv, now: JobState,
 /** The cause is gone: the matter is no longer waiting. */
 export async function clearMatter(e: JobEnv, key: string):
   Promise<void> {
-  const had = await e.records.get<Filed>(TEAM_MATTERS, key);
+  const had = await e.records.get<Filed>(TEAM_QUEUE, key);
   if (had?.status === "open") {
     await changeTeamRow(e.records, key, { status: "cleared" });
   }
@@ -78,7 +76,7 @@ export const FREES = "Mark this done when the cause is gone; the work then "
 
 /** The time a person marked this filing of the matter done, if so. */
 async function doneAt(e: JobEnv, key: string) {
-  const had = await e.records.get<Filed>(TEAM_MATTERS, key);
+  const had = await e.records.get<Filed>(TEAM_QUEUE, key);
   const w = await e.records.get<{ of?: string; done?: { at: string } }>(
     "senior-queue-work", key);
   return had?.status === "open" && w?.of === had.at ? w.done?.at

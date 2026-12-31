@@ -1,5 +1,6 @@
 // A piece whose asked change was ended is never approved by silence: the
 // client is reminded, then our team is told, until the client says yes.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { changeTeamRow, openTeamRow } from "@payroll/contract";
 import { MARKETING_REMINDER_HOURS } from "@payroll/engine/marketing";
 import { lineFor, slots, tell, type Ctx } from "./social-order-ctx";
@@ -21,7 +22,7 @@ export async function waitForYes(c: Ctx, p: PieceState) {
   }
   if (!p.reminded || hoursSince(p.shownAt, c.at)
     < 2 * MARKETING_REMINDER_HOURS) return;
-  if (await c.e.records.get("senior-queue", waitsKey(c, p))) return;
+  if (await c.e.records.get(TEAM_QUEUE, waitsKey(c, p))) return;
   await openTeamRow(c.e.records, waitsKey(c, p), {
     client: c.client, order: c.order, piece: p.id, seat: "account-manager",
     kind: "waits-for-yes", status: "open", at: c.at,

@@ -1,13 +1,13 @@
 // The live scenario of the stop rules over the real order code, with
 // stand-in platforms that keep state and remember keys. Its printed text
 // is filed in docs/verification/fix-ads-stop.txt.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { expect, it } from "vitest";
 import { adsCloseJobs } from "../src/ads-close";
 import { ORDERS } from "../src/ads-core";
 import { adsReportJobs, REPORT, reportWords, type MonthReport }
   from "../src/ads-report";
 import { adsRunJobs } from "../src/ads-run";
-import { TEAM_MATTERS } from "../src/team-matter";
 import { at, C, ORDER } from "./ads-kit";
 import { approved, world, type World } from "./ads-switch-kit";
 
@@ -26,7 +26,7 @@ async function news(w: World, what: string) {
 }
 const team = async (w: World) => {
   for (const m of await w.records.list<{ reasons: string[];
-    status: string }>(TEAM_MATTERS)) {
+    status: string }>(TEAM_QUEUE)) {
     say(`   team (${m.value.status}): ${m.value.reasons.join(" ")}`);
   }
 };

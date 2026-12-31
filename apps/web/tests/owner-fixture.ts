@@ -117,7 +117,8 @@ export function seeded(): Facts {
       day: { used: 1000, limit: 5000 }, refusedUntil: null,
       loweredTo: null, limitsSource: "docs", limitsReadAt: AT }],
     costByClient: [], costByVendor: [], grants: [], reads: [] },
-    alerts: [{ id: "a1", rule: "vendor-refusing", severity: "warn",
+    alerts: [{ id: "a1", rule: "vendor-refusing", agent: "operations-manager",
+      severity: "warn",
       subject: "anthropic", client: "c-bakery", message: "Refused for "
         + "two minutes", raisedAt: "2026-12-20T07:30:00.000Z", sends: {} }] },
     entries: [], decisions: [], inbox: [],

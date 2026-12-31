@@ -10,7 +10,6 @@ import {
 import type { JobEnv } from "./jobs";
 
 const OPEN = ["stored", "held", "awaiting-holder"];
-const QUEUE = TEAM_QUEUE;
 type Item = { status: string; again?: string };
 const DAY = 86_400_000;
 type Act = Parameters<typeof marketingFilmLapsed>[0];
@@ -25,9 +24,9 @@ async function filmOf(s: MarketingStoreOps, client: string, a: Act) {
 
 /** Closes each open item of the action but those that still stand. */
 export async function closeFilms(e: JobEnv, prefix: string, keep: Set<string>) {
-  for (const { key } of await e.records.list(QUEUE, prefix)) {
+  for (const { key } of await e.records.list(TEAM_QUEUE, prefix)) {
     if (keep.has(key)) continue;
-    const was = await e.records.get<Item>(QUEUE, key);
+    const was = await e.records.get<Item>(TEAM_QUEUE, key);
     if (was?.status === "open") {
       await changeTeamRow(e.records, key, { status: "released" });
     }
@@ -43,7 +42,7 @@ export async function filmStands(e: JobEnv, key: string,
   const { due, ...what } = item;
   const near = due !== undefined && Date.parse(at) >= Date.parse(due) - DAY
     ? { again: at } : {};
-  const was = await e.records.get<Item>(QUEUE, key);
+  const was = await e.records.get<Item>(TEAM_QUEUE, key);
   if (!was) {
     await openTeamRow(e.records, key, { ...what,
       seat: "account-manager", kind: "film-unwatched", status: "open", at,

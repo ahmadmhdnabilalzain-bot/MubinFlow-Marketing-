@@ -101,7 +101,7 @@ const vendorBudget = (r: R<"vendor-budget">, { s }: Ctx): Cause[] =>
 
 const refusing = (r: R<"vendor-refusing">, { s, now }: Ctx): Cause[] =>
   s.vendors.filter((v) => v.refusedUntil !== null
-    && T(v.refusedUntil) > now).map((v) => ({ rule: r.id,
+    && T(v.refusedUntil) > now).map((v) => ({ rule: r.id, agent: r.agent,
     severity: r.severity,
     key: `${r.id}:${v.vendor}:${v.key}:${v.refusedUntil}`,
     subject: v.vendor, client: null,

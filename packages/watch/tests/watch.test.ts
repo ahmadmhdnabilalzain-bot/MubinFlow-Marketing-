@@ -28,7 +28,8 @@ describe("the rules", () => {
     expect(new Set(c.map((x) => x.key)).size).toBe(c.length);
   });
   it("are data: a changed rule changes the answer", () => {
-    const c = evaluate(scriptedDay(NOW), [{ id: "g", kind: "grant-lapse",
+    const c = evaluate(scriptedDay(NOW), [{ id: "g",
+      kind: "grant-lapse", agent: "client-onboarding",
       severity: "info", days: 90 }]);
     expect(c).toHaveLength(3);
   });
@@ -78,7 +79,8 @@ describe("a pass", () => {
 });
 
 describe("the webhook", () => {
-  const alert = { id: "a", rule: "r", severity: "warn" as const,
+  const alert = { id: "a", rule: "r", agent: "operations-manager" as const,
+    severity: "warn" as const,
     subject: "s", client: null, message: "m", raisedAt: NOW, sends: {} };
   it("refuses not-connected and names the missing secret", async () => {
     const w = webhookNotifier({ secrets: async () => null,

@@ -2,6 +2,7 @@
 // the paid-boost part of the order. Parked with the ads service (4un):
 // scheduling and publishing belong to the content service, and ads
 // management is a service of its own, not yet designed.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { openTeamRow } from "@payroll/contract";
 import { deliveryHold } from "./talk-hold";
 import {
@@ -82,7 +83,7 @@ async function start(r: Run, plan: Plan, a: Approval,
 
 async function unconfirmed(r: Run, id: string): Promise<"wait"> {
   const key = `${r.client}/${r.order}/${id}/campaign-unconfirmed`;
-  if (!await r.e.records.get("senior-queue", key)) {
+  if (!await r.e.records.get(TEAM_QUEUE, key)) {
     await openTeamRow(r.e.records, key, { client: r.client,
       order: r.order, piece: id, seat: "account-manager",
       kind: "campaign-unconfirmed", status: "open", at: r.at,

@@ -1,8 +1,9 @@
 // The ads order's campaigns: each built paused, what only the client
 // can mend, days that pass, and a regulated business's release.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { createHash } from "node:crypto";
 import { endedTeamWords, mendWords } from "./ads-mend-words";
-import { clearMatter, fileMatter, TEAM_MATTERS } from "./team-matter";
+import { clearMatter, fileMatter } from "./team-matter";
 import {
   addDays, COLL, gulfDate, makePlan, MAX_TRIES, tell, type AdsRetired,
   type AdsRun,
@@ -199,7 +200,7 @@ async function released(r: AdsRun): Promise<boolean> {
   const key = `${r.client}/${r.order}/ads-release/${createHash("sha256")
     .update(JSON.stringify(words)).digest("hex").slice(0, 16)}`;
   const [filed, work] = await Promise.all([
-    r.e.records.get<{ at: string }>(TEAM_MATTERS, key),
+    r.e.records.get<{ at: string }>(TEAM_QUEUE, key),
     r.e.records.get<{ of: string; done?: unknown }>(
       "senior-queue-work", key)]);
   if (filed && work?.done && work.of === filed.at) {

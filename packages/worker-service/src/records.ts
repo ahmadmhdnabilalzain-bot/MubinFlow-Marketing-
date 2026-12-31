@@ -2,6 +2,7 @@
 // small JSON value under a collection and a key. A plain interface, so
 // that the application's store can stand in for the files. Each record
 // has one writer at a time (its holder's lease), so no version is kept.
+import { seatedWrite } from "@payroll/contract";
 import { marketingPointedRecords } from "@payroll/marketing/marketing";
 import {
   mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync,
@@ -107,10 +108,12 @@ export function fileRecords(folder: string): ServiceRecords {
       } catch { return undefined; }
     },
     put: async (c, k, v) => {
+      // the store is the last door: a team row is checked whoever wrote it
+      const row = await seatedWrite(c, k, v, async () => records.get(c, k));
       const to = file(c, k);
       mkdirSync(path.dirname(to), { recursive: true });
       const tmp = `${to}.${process.pid}.${Date.now()}.tmp`;
-      writeFileSync(tmp, JSON.stringify({ key: k, value: v }));
+      writeFileSync(tmp, JSON.stringify({ key: k, value: row }));
       renameSync(tmp, to);
     },
     list: async <T>(c: string, prefix = "") => {

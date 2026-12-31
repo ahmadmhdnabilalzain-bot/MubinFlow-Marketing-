@@ -1,6 +1,7 @@
 // Silence approves only what our team has let go (LEDGER 4ry): a film
 // the posting gate would hold as unwatched is left out of it, stands on
 // the team's page, and the client reads once that it follows.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { changeTeamRow } from "@payroll/contract";
 import { marketingUnpassedSent } from "@payroll/marketing/marketing";
 import { closeFilms, filmStands } from "./film-watch-job";
@@ -24,7 +25,7 @@ export async function letGo(c: Ctx, p: PieceState): Promise<boolean> {
     [sha]);
   if (left.length === 0) return true;
   // one item a film: a scheduling order may have filed it already
-  const items = await c.e.records.list("senior-queue",
+  const items = await c.e.records.list(TEAM_QUEUE,
     `${c.client}/film/order/`);
   if (items.some((x) => x.key.endsWith(`/${p.id}/${sha}`)
     && !x.key.startsWith(itemsOf(c, p)))) return false;
@@ -76,7 +77,7 @@ export async function tellNewDay(c: Ctx, p: PieceState, was: string) {
 export async function clientSaidYes(c: Ctx, p: PieceState) {
   if (!isVideo(p)) return;
   for (const { key, value } of await c.e.records.list<{ order?: string;
-    piece?: string; status: string }>("senior-queue",
+    piece?: string; status: string }>(TEAM_QUEUE,
     `${c.client}/film/order/`)) {
     if (value.order !== c.order || value.piece !== p.id
       || value.status !== "open") continue;

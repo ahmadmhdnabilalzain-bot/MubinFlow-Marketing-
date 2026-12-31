@@ -1,8 +1,9 @@
 // The click-cap talk at the one door over held talks, through the real
 // host: a seat that stays down raises the order's own alarm, an answer
 // releases it, and every held row says the order's real number.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
-import { answerAlarm, TEAM_MATTERS } from "@payroll/marketing-worker-service";
+import { answerAlarm } from "@payroll/marketing-worker-service";
 import { confirmCaps } from "../../worker-service/src/ads-cap-talk";
 import { adsDoorsOf } from "../src";
 import { CLIENT, freshDb, host } from "./kit";
@@ -61,7 +62,7 @@ describe("a held click-cap talk on the real host", () => {
       expect(alarms[0]!.figures).toContain("asked 4 times");
       expect(alarms[0]!.history![0]!.figures)
         .toBe(`order ${r.number}, the click cap: ${why} (asked 3 times)`);
-      expect(await r.e.records.get(TEAM_MATTERS,
+      expect(await r.e.records.get(TEAM_QUEUE,
         `${CLIENT}/${ORDER}/ads-click-cap/held`)).toBeUndefined();
       r.seat.down = false;
       expect(await answerAlarm({ store: r.h.ports.store,

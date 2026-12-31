@@ -19,7 +19,7 @@ const until = async (ok: () => boolean) => {
   return ok();
 };
 const step = (id: string, run: () => Promise<unknown>): RunnerStep =>
-  ({ id, everyMs: 20, run });
+  ({ id, agent: "operations-manager", everyMs: 20, run });
 
 async function start(steps: RunnerStep[]) {
   const now = hand();

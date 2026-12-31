@@ -1,6 +1,7 @@
 // What a talk holds that no door files a row for (releases, delivery
 // messages, worker notes, charges): read at each clock step, one row to
 // the Account Manager while it is held, closed once it is not.
+import { TEAM_QUEUE } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import {
   marketingAboutDocument, marketingAboutMessage, marketingAboutNote,
@@ -20,7 +21,7 @@ async function syncRows(records: ServiceRecords, client: string,
   for (const [id, why] of held) {
     await talkHoldRow(records, client, `${kind}/${id}`, why, now);
   }
-  for (const { key } of await records.list("senior-queue", prefix)) {
+  for (const { key } of await records.list(TEAM_QUEUE, prefix)) {
     const id = key.slice(prefix.length);
     if (!held.has(id)) {
       await talkHoldRow(records, client, `${kind}/${id}`, null, now);
@@ -102,7 +103,7 @@ async function owed(ports: ServicePorts, records: ServiceRecords,
   if (!l.ok) return;
   for (const { record: h } of l.records) {
     const key = `${client}/talk-holds/money/${h.id}`;
-    if (await records.get("senior-queue", key)) continue;
+    if (await records.get(TEAM_QUEUE, key)) continue;
     await talkHoldRow(records, client, `money/${h.id}`, "the money was "
       + "taken for a plan that has changed since: settle it with the "
       + "client", now);

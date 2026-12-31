@@ -1,11 +1,11 @@
 // No order waits undelivered without an open row, whatever held it up:
 // one check at the end of every tick, for kinds nobody thought of too.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { closeRows } from "./order-close";
 import { raiseHeld } from "./social-order-held";
 import type { Ctx } from "./social-order-ctx";
 import type { PieceState } from "./social-order-types";
 
-const QUEUE = "senior-queue";
 
 /** Still on its way by itself, or waiting on the client. */
 const moving = (p: PieceState) => p.status !== "approved"
@@ -14,7 +14,7 @@ const moving = (p: PieceState) => p.status !== "approved"
 
 async function hasRow(c: Ctx, p: PieceState) {
   if (p.talkHeld?.length) return true;
-  const q = await c.e.records.get<{ status: string }>(QUEUE,
+  const q = await c.e.records.get<{ status: string }>(TEAM_QUEUE,
     `${c.client}/${c.order}/${p.id}/held`);
   return q?.status === "open";
 }

@@ -3,6 +3,7 @@
 // with a chat talk still open is run when its seat is due, and its row
 // reaches the Account Manager's list. The settling and the sweep are the
 // tools' own: no second one.
+import type { RunnerStep } from "./runner-steps";
 import { HELD_TO } from "../../../tools/lib/held-to.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -61,7 +62,7 @@ async function run(h: ProdHost, client: string, dir: string,
 
 export function chatTalkStep(h: ProdHost,
   env: Record<string, string | undefined>, chat: ChatSeats | undefined,
-  clients: () => Promise<string[]>) {
+  clients: () => Promise<string[]>): RunnerStep {
   return { id: "chat-talks", agent: "account-manager",
     everyMs: 60_000, run: async () => {
     const root = env["MF_JOBS_ROOT"];

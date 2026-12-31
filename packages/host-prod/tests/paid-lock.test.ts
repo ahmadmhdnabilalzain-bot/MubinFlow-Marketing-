@@ -1,8 +1,9 @@
 // LEDGER 4cg, 5dw: the launch lock holds a paid client's walk until the
 // owner opens it, and says so: the client once, the Operations Manager
 // once. An unpaid client is told nothing.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
-import { queuedMessages, TEAM_MATTERS }
+import { queuedMessages }
   from "@payroll/marketing-worker-service";
 import { pgRecords } from "../src/kv";
 import { machinesOf, orderStarter } from "../src/order-machines";
@@ -14,7 +15,7 @@ async function read(w: Awaited<ReturnType<typeof unpaid>>) {
   const r = pgRecords(w.h.db, w.h.time.iso);
   return { told: (await queuedMessages(r, CLIENT)).filter((m) =>
     m.key.startsWith("lock/")).length,
-  matter: await r.get<{ seat: string; kind: string }>(TEAM_MATTERS,
+  matter: await r.get<{ seat: string; kind: string }>(TEAM_QUEUE,
     `${CLIENT}/launch-lock`) };
 }
 

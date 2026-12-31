@@ -6,6 +6,7 @@
 // client is left three days. In every other state, known or not, it has one
 // row for the account manager: the same row again, never a second, closed
 // once cared for.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { HELD_TO } from "../../../tools/lib/held-to.mjs";
 import { closeOwed } from "./order-close";
 import { filed, filer } from "./order-net-row";
@@ -220,7 +221,7 @@ async function asked(e: JobEnv, client: string, order: string, now: number) {
     && (!a.closedAt && !a.answer || fresh(a.answer?.at)));
   let matter = false;
   for (const { key, value: m } of await e.records.list<Matter>(
-    "senior-queue", `${client}/`)) {
+    TEAM_QUEUE, `${client}/`)) {
     if (CLOSES_ITSELF.has(m.kind ?? "")) continue;
     if (m.status !== "open" || m.order !== order
       && !names(`${key} ${m.reasons?.join(" ")}`, order)) continue;

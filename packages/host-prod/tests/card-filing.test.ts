@@ -1,10 +1,11 @@
 // The card path's records reach the client's store once each, with the
 // pictures in the client's file store (LEDGER 4yg, 4yh, 4lc).
+import { TEAM_QUEUE } from "@payroll/contract";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { TEAM_MATTERS } from "@payroll/marketing-worker-service";
+
 import { marketingSaveVersion } from "@payroll/marketing/marketing";
 import { fileCardDocs } from "../src/card-filing";
 import { pgRecords } from "../src/kv";
@@ -139,7 +140,7 @@ describe("card records in the store", () => {
       .rejects.toThrow(/stray/);
     const rows = await pgRecords(h.db, h.time.iso)
       .list<{ kind: string; status: string; reasons: string[] }>(
-        TEAM_MATTERS);
+        TEAM_QUEUE);
     expect(rows.map((r) => [r.value.kind, r.value.status]))
       .toEqual([["card-record-refused", "open"]]);
     expect(rows[0]!.value.reasons[0]).toMatch(/stray/);

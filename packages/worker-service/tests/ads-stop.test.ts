@@ -2,6 +2,7 @@
 // days are over, a pause the platform did not take, a plan changed after
 // the money was approved, a change that cannot be written, and figures
 // that were not read. Over stand-ins that keep state and remember keys.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { adsReportJobs, REPORT, reportWords, type MonthReport }
   from "../src/ads-report";
@@ -10,7 +11,7 @@ import { settle, SWITCH, switchBuilt, want, type Switch }
   from "../src/ads-switch";
 import { AnswerLost, StartRefused, type AdsBuilt }
   from "../src/ads-ports";
-import { TEAM_MATTERS } from "../src/team-matter";
+
 import { at, C, FORM, ORDER } from "./ads-kit";
 import { approved, world, type World } from "./ads-switch-kit";
 
@@ -44,7 +45,7 @@ describe("a campaign paused in the client's own account", () => {
     expect(w.state.get("meta-c1")).toBe("paused");
     expect(await said(w, PAUSED_THERE)).toBe(1);
     const matters = await w.records.list<{ reasons: string[] }>(
-      TEAM_MATTERS);
+      TEAM_QUEUE);
     expect(JSON.stringify(matters)).toContain("Start it only if");
   });
 
@@ -188,7 +189,7 @@ describe("a change that cannot be written", () => {
     w.act({ kind: "revise", creative: "cr-meta", note: "shorter" });
     for (let h = 1; h < 9; h += 1) await w.tick(at(h));
     expect(calls).toBe(3);
-    const matters = await w.records.list(TEAM_MATTERS);
+    const matters = await w.records.list(TEAM_QUEUE);
     expect(JSON.stringify(matters)).toContain("not tried again");
   });
 });
