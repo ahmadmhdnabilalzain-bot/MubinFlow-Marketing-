@@ -27,3 +27,8 @@ search service page checks (case study, proof wall, site basics): run them in
 4wn, 4fx  package cost from the sheet: call spec-cost from the proposal step.
 tools/social-film-board.mjs: our social order, a board before a film.
   Carried out by: a step of the social flow that runs it.
+
+# kept, only its command calls it (lead: our own site rework, 4ih,
+# 4is, 4lc)
+tools/lib/strategy-statements.mjs
+tools/strategy-statements.mjs
