@@ -5,7 +5,10 @@
     "creative-direction",
     "content-calendar",
     "community-rules",
-    "paid-media-plan"
+    "paid-media-plan",
+    "marketing-strategy",
+    "arabic-brand-sheet",
+    "request-routing"
   ],
   "settings": {
     "replies": {
@@ -62,19 +65,11 @@
     "strategy": {
       "person": "client",
       "verb": "approve",
-      "gesture": "Approve the strategy, first time or on a major change.",
+      "gesture": "Approve the brand guidelines, first time or on a change.",
       "documents": [
-        {
-          "artifact": "marketing-strategy",
-          "when": "new-or-major"
-        },
         {
           "artifact": "brand-guidelines",
           "when": "first-or-changed"
-        },
-        {
-          "artifact": "arabic-brand-sheet",
-          "when": "always"
         }
       ]
     },
@@ -150,14 +145,7 @@
     },
     "change": {
       "person": "client",
-      "verb": "confirm",
-      "gesture": "See work outside the order; add it as a new order.",
-      "documents": [
-        {
-          "artifact": "request-routing",
-          "when": "always"
-        }
-      ]
+      "gesture": "See work outside the order; add it as a new order."
     },
     "library": {
       "person": "client",

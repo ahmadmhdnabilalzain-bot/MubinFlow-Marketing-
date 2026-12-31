@@ -1,8 +1,9 @@
 // Checks of org/product.json: the screens the client sees, what one
 // gesture on each performs, and the settings. It names only known rows.
 import { OUTWARD } from './release.mjs';
+import { APPROVED_BY_YES } from './release-flag.mjs';
 
-export const SCREEN_IDS = ['intake', 'recommendation', 'setup', 'terms',
+export const SCREEN_IDS = ['intake', 'setup', 'terms',
   'strategy', 'batch', 'campaign', 'queue', 'grant', 'change',
   'library', 'flagged', 'link', 'switch', 'order', 'concepts', 'handover'];
 // A read-only screen shows things; it asks for and creates nothing.
@@ -11,8 +12,8 @@ const ACTS = ['documents', 'actions', 'standing', 'grants', 'verb',
 export const WHENS = ['always', 'in-scope', 'new-or-major',
   'first-or-changed', 'new-campaign'];
 export const VERBS = ['confirm', 'approve', 'release', 'choose'];
-const DOC_SCREENS = ['intake', 'recommendation', 'setup', 'strategy',
-  'batch', 'campaign', 'change', 'concepts', 'handover'];
+const DOC_SCREENS = ['intake', 'setup', 'strategy', 'batch', 'campaign',
+  'concepts', 'handover'];
 const ACTION_SCREENS = ['batch', 'campaign', 'handover'];
 const WHO = { flagged: 'named-on-item', queue: 'named-on-class',
   grant: 'named-on-grant' };
@@ -37,7 +38,10 @@ function docRow(screen, s, d, ctx) {
     }
   }
   const row = ctx.life.artifacts?.[d.artifact];
-  if (row && row.release !== true) out.push(`${at} is not released`);
+  if (row && row.release !== true
+    && !APPROVED_BY_YES.includes(d.artifact)) {
+    out.push(`${at} is not released`);
+  }
   if (row && ['approve', 'choose'].includes(s.verb)
     && row.clientApproval === 'none') {
     out.push(`${at} is approved on the screen but needs no approval`);
