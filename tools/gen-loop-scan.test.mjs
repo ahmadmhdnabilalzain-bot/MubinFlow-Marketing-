@@ -73,7 +73,7 @@ test("planted: only test kits open the loop in code (4ua)", () => {
   const bad = [];
   const walk = (d) => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      if (["node_modules", ".git", "jobs", "dist"].includes(e.name)) {
+      if (["node_modules", ".git", ".next", "jobs", "dist"].includes(e.name)) {
         continue;
       }
       const p = path.join(d, e.name);
