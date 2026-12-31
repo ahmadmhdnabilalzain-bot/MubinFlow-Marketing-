@@ -342,7 +342,9 @@ export const MARKETING_SCREENS = {
   },
   change: {
     person: "client",
+    verb: "confirm",
     gesture: "See work outside the order; add it as a new order.",
+    documents: [{ artifact: "request-routing", when: "always" }],
   },
   library: {
     person: "client",
@@ -402,7 +404,6 @@ export const MARKETING_SHOWN = [
   "paid-media-plan",
   "marketing-strategy",
   "arabic-brand-sheet",
-  "request-routing",
 ] as const;
 
 /** Settings the client chooses; replies has no default, Arabic is on. */

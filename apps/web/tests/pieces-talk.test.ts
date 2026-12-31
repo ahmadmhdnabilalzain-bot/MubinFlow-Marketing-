@@ -53,15 +53,19 @@ describe("the ads preview", () => {
 });
 
 describe("a held document", () => {
+  const copy = "website-copy" as const;
+  const page = (english: string) => [{ path: "/", heading: "Home",
+    english, arabic: "" }];
   it("keeps the signed copy readable, shows no other words", () => {
-    const docs = heldDocs([
-      { artifact: "website-brief", state: "waiting", text: "new",
-        approved: { version: 1, text: "old" } },
-      { artifact: "website-copy", state: "waiting", text: "draft" }],
-    new Set(["website-brief", "website-copy"]));
-    expect(docs).toEqual([{ artifact: "website-brief",
-      state: "approved", newer: true, text: "old" },
-    { artifact: "website-copy", state: "preparing", checking: true }]);
+    const signed = heldDocs([{ artifact: copy, state: "waiting",
+      pages: page("new"), approved: { version: 1, pages: page("old") } }],
+    new Set([copy]));
+    expect(signed).toEqual([{ artifact: copy, state: "approved",
+      newer: true, pages: page("old") }]);
+    const none = heldDocs([{ artifact: copy, state: "waiting",
+      pages: page("draft") }], new Set([copy]));
+    expect(none).toEqual([{ artifact: copy, state: "preparing",
+      checking: true }]);
   });
 });
 
@@ -71,11 +75,10 @@ describe("a signed copy that cannot be read", () => {
     const records = { get: async (_c: string, k: string) => rows.get(k),
       put: async (_c: string, k: string, v: unknown) => {
         rows.set(k, v); } } as never;
-    const docs = [{ artifact: "website-brief" as const,
-      state: "waiting" as const, approvedFault: true as const },
-    { artifact: "website-copy" as const, state: "approved" as const }];
+    const docs = [{ artifact: "website-copy" as const,
+      state: "waiting" as const, approvedFault: true as const }];
     await fileFaults("c1", docs, records);
     await fileFaults("c1", docs, records);
-    expect([...rows.keys()]).toEqual(["c1/approved-copy/website-brief"]);
+    expect([...rows.keys()]).toEqual(["c1/approved-copy/website-copy"]);
   });
 });
