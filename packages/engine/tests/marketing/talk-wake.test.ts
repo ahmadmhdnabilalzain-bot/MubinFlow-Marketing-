@@ -80,7 +80,7 @@ describe("a talk held by silence", () => {
       consultTask: "b" }).success).toBe(true);
     expect(marketingTalkWaits(woke)).toEqual([to]);
   });
-  it("wakes one seat a slot, both silent sides in turn, and names it",
+  it("wakes both silent sides at their slot, and names them",
     () => {
       let t = ok(marketingTalkAnswer(open(), to, "warm", at(0)));
       t = marketingTalkForced(t);
@@ -88,11 +88,10 @@ describe("a talk held by silence", () => {
       t = hushed(hushed(t, to, 0), "copywriter", 0);
       const order = marketingTalkWaits(t);
       const first = wake(t, at(10));
-      expect(first.who).toBe(order[0]);
-      expect(marketingTalkSilent(first.talk, order[1]!)).toBe(true);
+      expect([...first.all].sort()).toEqual([...order].sort());
       expect(marketingTalkWakeAt(first.talk)).toBe(at(60));
-      expect(wake(first.talk, at(60)).who).toBe(order[1]);
-      expect(wake(open(), at(10))).toEqual({ talk: open(), who: undefined });
+      expect(wake(open(), at(10)))
+        .toEqual({ talk: open(), who: undefined, all: [] });
     });
   it("wakes the maker who says nothing on a ruling not yet acted on", () => {
     let t = marketingTalkForced(open());

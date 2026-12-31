@@ -401,7 +401,8 @@ export async function marketingTalkUp(was: MarketingTalk,
     await keep(t);
     return marketingTalkUp(t, seats, now, keep);
   }
-  for (let due = !marketingTalkRuled(t); ; due = true) {
+  for (let due = !marketingTalkRuled(t) || marketingTalkNoDue(t); ;
+    due = true) {
     if (due && !marketingTalkTakeBackOwed(t)) {
       t = await rule(t, by, seats, now, keep);
     }

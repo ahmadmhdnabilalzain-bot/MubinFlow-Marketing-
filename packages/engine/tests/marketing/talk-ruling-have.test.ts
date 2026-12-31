@@ -130,9 +130,10 @@ describe("a no opens a round", () => {
       const { calls, run } = rig(1);
       const t = await run();
       expect(t.state).toBe("confirmed");
+      // the first side's yes is kept: only the one who asked says again
       expect(t.turns.map((x) => x.kind).slice(1)).toEqual(["ruling",
-        "confirm", "again", "ruling", "confirm", "confirm"]);
-      expect(calls).toEqual({ rule: 2, have: 4 });
+        "confirm", "again", "ruling", "confirm"]);
+      expect(calls).toEqual({ rule: 2, have: 3 });
     });
   it("rests on the same question, once it is answered", async () => {
     const { calls, run } = rig(99);

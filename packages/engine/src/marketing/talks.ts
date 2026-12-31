@@ -125,17 +125,28 @@ export const marketingTalkRulings = (t: MarketingTalk) => {
 export const marketingTalkSlow = (t: MarketingTalk) =>
   marketingTalkRulings(t) >= MARKETING_TALK_ROUNDS;
 
-/** A no is always owed an answer: no count ends it (LEDGER 5dg). After
- * MARKETING_TALK_ROUNDS rulings the next is not asked at once: it waits
- * for the talk to come back, as a silence does. */
-export const marketingTalkPaced = (t: MarketingTalk) => {
-  if (marketingTalkNoes(t).length === 0) return false;
-  if (marketingTalkAskedAgain(t)) return true;
-  if (!marketingTalkSlow(t)) return false;
+/** True where `y` is a wake of `side`: of the seat itself, or of the
+ * manager for that side's question. */
+export const marketingTalkWokeFor = (y: MarketingTalkTurn, side: string) =>
+  y.reasked === true && (y.by === side || y.text!.endsWith(` for ${side}`));
+
+/** A new question the manager is to answer now: at once up to
+ * MARKETING_TALK_ROUNDS rulings, then at that side's next time. No count
+ * ends it (LEDGER 5dg), and the other side's asking never delays it. */
+export const marketingTalkNoDue = (t: MarketingTalk) => {
   const now = since(t);
-  return !now.slice(now.map((x) => x.kind).lastIndexOf("again") + 1)
-    .some((x) => x.reasked);
+  return open(t).some((x) => !answeredOnce(t, x) && (!marketingTalkSlow(t)
+    || now.slice(now.indexOf(x) + 1)
+      .some((y) => marketingTalkWokeFor(y, x.by))));
 };
+
+/** Every open question waits for the clock. */
+export const marketingTalkPaced = (t: MarketingTalk) =>
+  marketingTalkNoes(t).length > 0 && !marketingTalkNoDue(t);
+
+/** True where `side`'s open question is one already answered. */
+export const marketingTalkRepeats = (t: MarketingTalk, side: string) =>
+  open(t).some((x) => x.by === side && answeredOnce(t, x));
 
 /** True where each open no is the very same question the manager already
  * answered: the manager owes nothing, and the side is asked by the clock. */
@@ -174,13 +185,34 @@ export const marketingTalkSlowSince = (t: MarketingTalk) => {
     [MARKETING_TALK_ROUNDS - 1]?.at;
 };
 
-/** A no the manager is to answer now. */
-export const marketingTalkNoDue = (t: MarketingTalk) =>
-  marketingTalkNoes(t).length > 0 && !marketingTalkPaced(t);
+/** A side's yes is kept while the other still asks: every ruling since it
+ * only answered the other side's question. */
+function keptYes(t: MarketingTalk, side: string): boolean {
+  const now = since(t);
+  const all = now.slice(now.map(freed).lastIndexOf(true) + 1);
+  const at = all.map((x) => x.by === side
+    && (x.kind === "confirm" || x.kind === "again")).lastIndexOf(true);
+  if (all[at]?.kind !== "confirm") return false;
+  const after = all.slice(at + 1);
+  if (after.some((x) => x.kind === "event"
+    && x.text === TAKE_BACK_ASKED)) return false;
+  const before = all.slice(0, at);
+  let asked = before
+    .slice(before.map((x) => x.kind).lastIndexOf("ruling") + 1)
+    .some((x) => x.kind === "again");
+  return after.every((x) => {
+    if (x.kind === "again") asked = true;
+    if (x.kind !== "ruling") return true;
+    const answered = asked;
+    asked = false;
+    return answered;
+  });
+}
 
 /** The sides still to give their word on the ruling in force. */
 export function marketingTalkSides(t: MarketingTalk): Agent[] {
-  const have = said(t, "confirm");
+  const have = [...said(t, "confirm"),
+    ...[t.asker, t.to].filter((a) => keptYes(t, a))];
   // one who opened the talk and decided it confirms nothing of their own
   return [...new Set([t.asker, t.to])].filter((a) => !have.includes(a)
     && !(a === t.asker && a === t.ruler));
@@ -336,6 +368,11 @@ export function marketingTalkTakeBackOwed(t: MarketingTalk): boolean {
 const SILENT = "gave no words when asked";
 /** A reply that lacked a point is not silence: it is marked apart. */
 export const MARKETING_SENT_BACK = "was sent back: ";
+
+/** True where `x` records that `who` gave nothing that counts. */
+export const marketingTalkNothing = (x: MarketingTalkTurn, who: string) =>
+  x.kind === "event" && (x.text === `${who} ${SILENT}`
+    || x.text!.startsWith(`${who} ${MARKETING_SENT_BACK}`));
 const UNCLEAR = "ruled without saying whether the work stands";
 
 /** The turns since the last answer, ruling, try again or wake of
