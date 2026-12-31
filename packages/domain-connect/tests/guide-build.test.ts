@@ -226,7 +226,7 @@ describe("only a checked guide is served", () => {
   });
 });
 
-describe("three rounds at most, then held for the operator", () => {
+describe("three rounds, then the manager and a team row", () => {
   it("a failed check goes back to the drafter with its findings",
     async () => {
       const w = await world();
@@ -239,7 +239,7 @@ describe("three rounds at most, then held for the operator", () => {
         .toContain("not on the page");
       expect((await taskOf(w)).rounds).toBe(2);
     });
-  it("three failed rounds hold the task, and a fourth is refused",
+  it("three failed rounds raise a row, and building again goes on (5dg)",
     async () => {
       const w = await world();
       const d = drafting([draft(), draft(), draft(), draft()]);
@@ -249,12 +249,25 @@ describe("three rounds at most, then held for the operator", () => {
       expect(d.calls).toHaveLength(3);
       const t = await taskOf(w);
       expect(t.heldBecause).toContain("not on the page");
-      const again = await run(w, d, c);
-      expect(again.ok).toBe(false);
-      expect(d.calls).toHaveLength(3);
+      const row = async () => {
+        const l = await w.store.get(C, "alarm",
+          `talk-held/guide ${w.job}/zedhosting`);
+        return l.ok ? l.record : undefined;
+      };
+      expect((await row())?.closedAt).toBeUndefined();
+      expect((await row())?.figures).toContain("Build it again");
       const sentence = await marketingNeedGuide(w.env, OP, C, w.job,
         "Zed Hosting", D);
       expect(sentence.ok && sentence.state).toBe("held");
+      const next = drafting([draft()]);
+      const again = await run(w, next, checking([true]));
+      expect(again.ok && again.task.state).toBe("checked");
+      expect(next.calls[0]).toMatchObject({ round: 4 });
+      expect((next.calls[0] as { findings: string[] }).findings.join(" "))
+        .toContain("not on the page");
+      expect((await row())?.closedAt).toBeDefined();
+      // a checked guide is done: nothing is built again
+      expect((await run(w, next, checking([true]))).ok).toBe(false);
     });
 });
 
