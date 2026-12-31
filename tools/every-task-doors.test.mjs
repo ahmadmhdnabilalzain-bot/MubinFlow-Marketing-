@@ -144,6 +144,14 @@ const ROUND = [
   "order.approvals.push(heldRow(more));",
   "const h = await import('./held-list.mjs');\nh.writeList(f, rows);",
   "const q = await import('@payroll/marketing-queue');\nq.enqueue(u);",
+  "export const DESK = TEAM_MATTERS;",
+  "export { TEAM_MATTERS as DESK } from '@payroll/contract';",
+  "import * as q from '@payroll/marketing-queue';\nawait q.enqueue(u);",
+  "import * as q from '../../packages/queue/src/index';\nq.enqueue(u);",
+  "import { writeList } from './held-list';\nwriteList(f, rows);",
+  "const h = await import('./held-list');\nh.writeList(f, rows);",
+  "order.approvals.push(row);",
+  "(order.approvals ?? []).push(row);",
 ];
 test('every way round a door is named', () => {
   for (const code of ROUND) {

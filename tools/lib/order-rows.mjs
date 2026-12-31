@@ -164,7 +164,7 @@ function put(order, key, next) {
     if (next.length) order[key] = next;
     return;
   }
-  const pairs = key === 'approvals' ? (x) => match(list, x)
+  const pairs = key === 'approvals' ? (x) => match(list.filter(Boolean), x)
     : (x) => list.find((t) => t.id === x.id);
   list.splice(0, list.length, ...next.map((x) => [pairs(x), x])
     .map(([old, x]) => taken(old, x)));
@@ -174,7 +174,7 @@ function put(order, key, next) {
 function holdLost(order, talk, words) {
   const why = `Talk ${talk.id} is held: another writer changed it first. `
     + `Not written: ${words}`;
-  const rows = order.approvals ?? [];
+  const rows = (order.approvals ?? []).filter(Boolean);
   const had = rows.find((r) => r.kind === 'held' && r.matter === talk.id);
   if (had?.why === why) return;
   const row = heldRow({ order: order.jobNumber ?? order.orderId,
@@ -191,8 +191,10 @@ export const wasRead = (order) => Boolean(order[READ]);
 /** Lays `order`'s lists on the file's (`disk`, as parsed now), in place. */
 export function reconcile(order, disk) {
   const base = JSON.parse(order[READ]);
-  put(order, 'approvals', rowsNow(base.approvals, order.approvals ?? [],
-    disk.approvals ?? []));
+  // an entry that is no row is dropped, never a reason to stop a writer
+  const rows = (list) => (list ?? []).filter(Boolean);
+  put(order, 'approvals', rowsNow(rows(base.approvals),
+    rows(order.approvals), rows(disk.approvals)));
   const losses = [];
   const lost = (t, words) => losses.push([t, words]);
   for (const key of ['talks', 'contactTalks']) {

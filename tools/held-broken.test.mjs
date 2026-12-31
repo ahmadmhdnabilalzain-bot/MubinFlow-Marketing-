@@ -8,7 +8,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileHeldIn } from './lib/held-file.mjs';
-import { openRows } from './lib/held-rows.mjs';
+import { heldList, writeList } from './lib/held-list.mjs';
+import { changeRows, openRows } from './lib/held-rows.mjs';
 import { heldRoad, releaseLogo } from './lib/logo-held.mjs';
 import { withOutcome } from './lib/run-outcome.mjs';
 import { heldMake, releasePiece } from './lib/social-held.mjs';
@@ -101,3 +102,27 @@ for (const [road, release] of Object.entries({ logo: releaseLogo,
       assert.deepEqual(kept(dir), [BAD.broken]);
     });
 }
+
+test('a null in a held list loses no row and stops no road', () => {
+  const row = { kind: 'held', order: 'J9', matter: 'm', why: 'w',
+    at: 'a', seat: 'account-manager' };
+  const dir = orderDir('J9', JSON.stringify([null, row, null]));
+  const file = path.join(dir, 'order.json');
+  const list = path.join(dir, 'held.json');
+  assert.deepEqual(heldList(list, 'J9'), [row]);
+  assert.deepEqual(openRows(file, 'J9').map((r) => r.matter), ['m']);
+  changeRows(file, 'J9', 'm', (r) => ({ ...r, why: 'seen' }));
+  assert.deepEqual(openRows(file, 'J9').map((r) => r.why), ['seen']);
+  // a list written with a null in it is written without it
+  fs.writeFileSync(list, JSON.stringify([null, row]));
+  writeList(list, [null, row]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(list, 'utf8')), [row]);
+  assert.deepEqual(kept(dir), []);
+  // the order's own approvals may hold one too
+  fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J9',
+    approvals: [null, { ...row, matter: 'own' }] }));
+  assert.deepEqual(openRows(file, 'J9').map((r) => r.matter),
+    ['own', 'm']);
+  changeRows(file, 'J9', 'own', () => null);
+  assert.deepEqual(openRows(file, 'J9').map((r) => r.matter), ['m']);
+});
