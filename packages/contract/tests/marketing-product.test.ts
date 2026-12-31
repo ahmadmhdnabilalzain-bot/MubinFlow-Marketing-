@@ -58,7 +58,8 @@ describe("generated screens", () => {
       "new-campaign"];
     const screens = [MARKETING_SCREENS.intake, MARKETING_SCREENS.setup,
       MARKETING_SCREENS.strategy,
-      MARKETING_SCREENS.batch, MARKETING_SCREENS.campaign];
+      MARKETING_SCREENS.batch, MARKETING_SCREENS.campaign,
+      MARKETING_SCREENS.change];
     for (const sc of screens) {
       for (const d of sc.documents) {
         expect(artifactIds).toContain(d.artifact);
