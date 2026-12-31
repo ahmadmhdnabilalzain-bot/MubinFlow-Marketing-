@@ -38,18 +38,21 @@ function silence(t, rerun) {
   // a hold only a release lifts: no clock and no rerun wakes it
   if (now.some((x) => x.stays)) return undefined;
   // ruled on and not acted on: the maker's try comes back the same way
-  if (t.state === 'confirmed') return makerOwes(t);
   const open = now.slice(now.findLastIndex((x) => x.reasked) + 1)
     .filter((x) => x.refusal);
+  if (t.state === 'confirmed') {
+    return makerOwes(t) ?? (open.every((x) => x.silent)
+      ? open.at(-1) : undefined);
+  }
   return rerun || open.every((x) => x.silent) ? open.at(-1) : undefined;
 }
 
-/** The last turn that ends a silence: a seat confirmed or answered, or
+/** The last turn that ends a silence: that seat confirmed, one answered, or
  * the manager first ruled. A silence after it is counted from itself. A
  * question asked again is none, so it never restarts the rhythm. */
-const spokeAt = (turns) => {
+const spokeAt = (turns, who) => {
   const ruled = turns.findIndex((x) => x.kind === 'ruling');
-  return turns.findLastIndex((x, i) => x.kind === 'confirm'
+  return turns.findLastIndex((x, i) => (x.kind === 'confirm' && x.by === who)
     || x.kind === 'answer' || i === ruled);
 };
 
@@ -61,7 +64,7 @@ export function due(t, at, rerun = false) {
   const now = sinceRelease(t);
   if (now.slice(now.lastIndexOf(held) + 1)
     .some((x) => x.kind === 'answer')) return true;
-  const fresh = now.slice(spokeAt(now) + 1);
+  const fresh = now.slice(spokeAt(now, held.by) + 1);
   const first = fresh.find((x) => quiet(x) || (rerun && x.refusal)) ?? held;
   const woken = fresh.findLast((x) => x.reasked);
   let n = 0;

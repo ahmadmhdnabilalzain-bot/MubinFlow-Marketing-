@@ -26,7 +26,12 @@ export async function askedBack({ r, now, at, words, ask, hold, later }) {
   const who = now.to;
   const text = `${ASKS}${words}`;
   const still = `${who} still asks: ${words}`;
-  if (answeredBefore(now, who, text)) return hold(now, who, still);
+  // the clock asks the maker again; its question stays on the talk
+  if (answeredBefore(now, who, text)) {
+    return hold({ ...now, turns: [...now.turns,
+      { by: who, kind: 'event', at: at(), text }] }, who, still,
+    { silent: true });
+  }
   if (r.marketingTalkSlow(now) && !cameBack(now)) {
     return hold(now, who, still, { silent: true });
   }

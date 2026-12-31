@@ -14,7 +14,7 @@ import {
   marketingTalkConfirm,
   marketingTalkActStuck,
   marketingTalkDue, marketingTalkEvent, marketingTalkNoDue,
-  marketingTalkAskedAgain, marketingTalkPaced,
+  marketingTalkPaced,
   marketingTalkNoes, marketingTalkOpen, marketingTalkRefused,
   marketingTalkRule, marketingTalkRuled, marketingTalkSides, marketingTalkRuler,
   marketingTalkTakeBackOwed, marketingTalkSaysNothing,
@@ -480,7 +480,7 @@ export function marketingTalkEnded(t: MarketingTalk,
   return who === undefined ? t
     : hold(t, who, `${who} did not confirm the ruling`, at,
       { silent: marketingTalkNoes(t).length === 0
-        || (marketingTalkPaced(t) && !marketingTalkAskedAgain(t)) });
+        || marketingTalkPaced(t) });
 }
 
 /** A manager that said nothing in every asking: held by silence, so the

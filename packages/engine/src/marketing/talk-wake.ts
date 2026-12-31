@@ -12,7 +12,9 @@ import {
   marketingTalkDue,
   marketingTalkHeldSince,
   marketingTalkNoDue,
+  marketingTalkNoes,
   marketingTalkPaced,
+  marketingTalkRepeatSince,
   marketingTalkRuled,
   marketingTalkSilent,
   marketingTalkSlowSince,
@@ -34,11 +36,11 @@ const MANAGER_WAKES = 3;
 function silent(t: MarketingTalk): Agent[] {
   const held = marketingTalkSince(t).filter((x) => x.refusal);
   if (held.some((x) => !x.silent)) return [];
+  // the very same question again is the asking side's, by the clock
+  if (marketingTalkAskedAgain(t)) return marketingTalkNoes(t) as Agent[];
   if (marketingTalkStuck(t)) return [...new Set(held.map((x) => x.by))];
   // a ruling not yet acted on waits for its maker
-  // a no waiting for its coming back: the manager's to answer; the very
-  // same question again waits for a person
-  if (marketingTalkAskedAgain(t)) return [];
+  // a no waiting for its coming back: the manager's to answer
   if (marketingTalkPaced(t)) return [t.ruler!];
   const waits = marketingTalkNoDue(t) ? [t.ruler!]
     : marketingTalkDue(t) ? [t.to] : marketingTalkWaits(t);
@@ -72,8 +74,8 @@ export function marketingTalkWakeSlot(held: string,
 
 /** When the talk is next due; undefined while silence holds nobody. */
 export function marketingTalkWakeAt(t: MarketingTalk): string | undefined {
-  const slow = marketingTalkPaced(t) ? marketingTalkSlowSince(t)
-    : undefined;
+  const slow = marketingTalkAskedAgain(t) ? marketingTalkRepeatSince(t)
+    : marketingTalkPaced(t) ? marketingTalkSlowSince(t) : undefined;
   const held = slow ?? marketingTalkHeldSince(t);
   if (held === undefined || silent(t).length === 0) return undefined;
   // a slow talk's clock runs on through the rulings it is woken for

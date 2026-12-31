@@ -63,7 +63,7 @@ const answered = { asked: true, ruled: true, kept: true, rests: null };
 const CASES = [
   ['a new question', {}, 'Navy.', answered],
   ['the same one, already answered', { before: [Q] }, 'Navy.',
-    { asked: false, ruled: false, kept: true, rests: 'person' }],
+    { asked: false, ruled: false, kept: true, rests: 'clock' }],
   ['one the manager never answered', { after: [Q] }, 'Navy.', answered],
   ['a new one past three rulings', { rounds: 3 }, 'Navy.',
     { asked: false, ruled: false, kept: false, rests: 'clock' }],

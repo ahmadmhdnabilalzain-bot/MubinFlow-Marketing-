@@ -92,13 +92,25 @@ const freed = (x: MarketingTalkTurn) =>
   (x as { released?: boolean }).released === true;
 
 /** The sides that said no to the ruling in force: none of them is asked
- * again until there is a new one, or a person releases the talk. */
-export const marketingTalkNoes = (t: MarketingTalk) => {
+ * again until there is a new one, the clock wakes it, or a person releases
+ * the talk. */
+export const marketingTalkNoes = (t: MarketingTalk) =>
+  open(t).map((x) => x.by);
+
+/** Those noes, as turns. */
+function open(t: MarketingTalk) {
   const now = replies(t);
   return marketingTalkRuled(t)
     ? now.slice(now.map(freed).lastIndexOf(true) + 1)
-      .filter((x) => x.kind === "again").map((x) => x.by) : [];
-};
+      .filter((x, i, all) => x.kind === "again"
+        && !all.slice(i + 1).some((y) => freesNo(t, x, y))) : [];
+}
+
+/** The very same question is freed by a wake of its side or a person's try
+ * again; a new one stays the manager's to answer. */
+const freesNo = (t: MarketingTalk, x: MarketingTalkTurn,
+  y: MarketingTalkTurn) => ((y.reasked === true && y.by === x.by)
+  || (y.kind === "event" && y.text === RETRY)) && answeredOnce(t, x);
 
 /** The rulings given since a person last released or retried the talk. */
 export const marketingTalkRulings = (t: MarketingTalk) => {
@@ -124,19 +136,29 @@ export const marketingTalkPaced = (t: MarketingTalk) => {
     .some((x) => x.reasked);
 };
 
-/** The very same question on a ruling, asked again after the manager's
- * answer to it: it rests until a person frees the talk; no clock asks. */
+/** True where each open no is the very same question the manager already
+ * answered: the manager owes nothing, and the side is asked by the clock. */
 export const marketingTalkAskedAgain = (t: MarketingTalk) => {
-  const all = since(t);
-  const freedAt = all.map((x) => freed(x)
-    || (x.kind === "event" && x.text === RETRY)).lastIndexOf(true);
-  const now = all.slice(freedAt + 1);
-  const first = now.findIndex((x) => x.kind === "ruling");
-  const last = now.map((x) => x.kind).lastIndexOf("ruling");
-  return first >= 0 && now.slice(last + 1).some((x) => x.kind === "again"
-    && now.slice(first, last).some((y) => y.kind === "again"
-      && y.by === x.by && y.text === x.text));
+  const noes = open(t);
+  return noes.length > 0 && noes.every((x) => answeredOnce(t, x));
 };
+
+/** Whether `x`'s words were said before a ruling that followed them. */
+function answeredOnce(t: MarketingTalk, x: MarketingTalkTurn) {
+  const now = since(t);
+  const last = now.map((y) => y.kind).lastIndexOf("ruling");
+  return now.slice(0, Math.max(last, 0)).some((y) => y.kind === "again"
+    && y.by === x.by && y.text === x.text);
+}
+
+/** When the same question first came back on the ruling in force: every
+ * wake for it is counted from then, as a silence's wakes are. */
+export const marketingTalkRepeatSince = (t: MarketingTalk) =>
+  replies(t).find((x) => x.kind === "again" && answeredOnce(t, x))?.at;
+
+/** Who last asked about the ruling in force, woken since or not. */
+export const marketingTalkStillAsks = (t: MarketingTalk) =>
+  replies(t).filter((x) => x.kind === "again").at(-1)?.by;
 
 /** When the talk turned slow: the ruling that used up the rounds. A
  * paced talk's wakes are all counted from it, so each wait is longer. */

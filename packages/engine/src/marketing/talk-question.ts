@@ -25,7 +25,9 @@ export async function marketingTalkQuestioned(t: MarketingTalk,
   const last = t.turns!.map((x) => x.kind).lastIndexOf("ruling");
   const answered = t.turns!.slice(0, Math.max(last, 0))
     .some((x) => x.by === t.to && x.text === text);
-  if (!answer || answered) return rests(false);
+  if (!answer) return rests(false);
+  // the same question rests for the clock, which asks the maker again
+  if (answered) return rests(true, note(t, t.to, text, at));
   // after three rulings the next waits for the talk to come back
   const since = t.turns!.slice(last + 1);
   if (marketingTalkSlow(t) && !since.some((x) => x.reasked)) {
