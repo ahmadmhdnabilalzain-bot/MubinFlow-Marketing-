@@ -71,12 +71,10 @@ test('b: the client\'s own legal text is carried word for word',
 test('c: the port\'s approval command names the versions', async () => {
   const file = path.join(tmp(), 'order.json');
   fs.writeFileSync(file, JSON.stringify({ signed: ['measurement-plan'],
-    awaiting: ['website-brief', 'arabic-brand-sheet', 'website-copy']
-      .map((artifact) => ({ artifact, version: 2 })) }));
+    awaiting: [{ artifact: 'website-copy', version: 2 }] }));
   const out = await makePre({ main: async () => {} }, file,
     'website-design', 'INT-demo');
-  assert.match(out.message, new RegExp('--versions website-brief=2,'
-    + 'arabic-brand-sheet=2,website-copy=2'));
+  assert.match(out.message, /--versions website-copy=2/);
   assert.match(staleShown({ due: [{ artifact: 'website-copy',
     version: 2 }] }, 'website-copy=1').join(), /signoff-stale/);
 });

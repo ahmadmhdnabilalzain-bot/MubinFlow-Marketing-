@@ -5,7 +5,6 @@
 // agency's own (data), shown as written.
 import { getLocale, getTranslations } from "next-intl/server";
 import { aed } from "../../lib/format";
-import { lineNamer } from "../../lib/line-text";
 import { paymentsOn } from "../../server/flags";
 import { SeoGeoNote } from "./seo-geo-note";
 import { isLocale } from "../../i18n/config";
@@ -23,7 +22,6 @@ export async function PricedLines({ s }: { s: Sums }) {
       {held("priceLater")}</p>;
   }
   const t = await getTranslations("me.money");
-  const name = await lineNamer();
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const m = (fils: number) => aed(locale, fils / 100);
@@ -34,16 +32,12 @@ export async function PricedLines({ s }: { s: Sums }) {
         data-testid="priced-line">
         <div className="flex items-start justify-between gap-3">
           <span dir="auto" className="text-app-ink">
-            {name(l.description)}</span>
+            {l.description}</span>
           <span dir="ltr" className={"figure shrink-0 font-medium "
             + "text-app-ink"}>
             {m(l.netFils)}</span>
         </div>
-        {l.kind === "content" ? <p className="app-t-caption">
-          {t("each", { n: l.quantity, price: m(l.unitFils) })}</p> : null}
         <SeoGeoNote description={l.description} />
-        {l.taxNote ? <p className="text-xs text-ink-3"
-          data-testid="tax-note">{t("boostNote")}</p> : null}
       </li>)}
     </ul>
     <dl className="app-t-small mt-2 grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">

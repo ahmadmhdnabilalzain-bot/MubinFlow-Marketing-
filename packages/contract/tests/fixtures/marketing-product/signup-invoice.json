@@ -8,8 +8,8 @@
     "contact": "billing@example.test", "placeholder": true },
   "customer": { "name": "Sample Cafe" },
   "lines": [
-    { "kind": "content", "description": "picture post on instagram",
-      "quantity": 12, "unitFils": 803, "netFils": 9636 }
+    { "kind": "service", "description": "Your website, full price",
+      "quantity": 1, "unitFils": 9636, "netFils": 9636 }
   ],
   "netFils": 9636,
   "grossFils": 9636,

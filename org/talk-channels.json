@@ -1132,12 +1132,20 @@
  ],
  "noTalk": [
   {
+   "why": "a turn another road wrote is filled by its own author",
+   "files": ["tools/lib/talk-points.mjs"]
+  },
+  {
    "why": "names the points a turn's ask carries; the model doors send it",
    "files": ["packages/contract/src/holding.ts"]
   },
   {
    "why": "an agent asks a person; the answer goes to its own work",
    "files": ["packages/marketing/src/marketing/services/asked-person.ts"]
+  },
+  {
+   "why": "files one row to the team for a missed line; it asks nobody",
+   "files": ["packages/marketing/src/marketing/services/asked-gap.ts"]
   },
   {
    "why": "one reading of a client's change against a closed list of pictures",

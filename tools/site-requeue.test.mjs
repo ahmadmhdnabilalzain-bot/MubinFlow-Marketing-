@@ -1,4 +1,4 @@
-// A website document that only our seats signed goes back to waiting for
+// A site copy that only our seats signed goes back to waiting for
 // the client, or is made again, so no build is left refused with nobody
 // to fix it.
 import assert from 'node:assert/strict';
@@ -9,20 +9,21 @@ import { test } from 'node:test';
 import { requeueUnapproved } from './lib/site-requeue.mjs';
 import { siteApproval } from './lib/site-approval.mjs';
 
-const BRIEF = 'website-brief';
+const COPY = 'website-copy';
 function orderOf(records, more = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'requeue-'));
-  const doc = path.join(dir, 'brief.json');
+  const doc = path.join(dir, 'copy.json');
   fs.writeFileSync(doc, JSON.stringify({ envelope: { version: 3 },
     body: {} }));
   const file = path.join(dir, 'order.json');
-  fs.writeFileSync(file, JSON.stringify({ signed: [BRIEF, 'other'],
+  fs.writeFileSync(file, JSON.stringify({ signed: [COPY, 'other'],
     awaiting: [], records: records(doc), ...more }));
   return { file, doc, read: () => JSON.parse(fs.readFileSync(file)) };
 }
-const make = (doc) => ({ artifact: BRIEF, kind: 'make', files: [doc] });
-const seat = { artifact: BRIEF, kind: 'sign-off', role: 'account-manager' };
-const client = { artifact: BRIEF, kind: 'sign-off', role: 'client',
+const make = (doc) => ({ artifact: COPY, kind: 'make', files: [doc] });
+const seat = { artifact: COPY, kind: 'sign-off',
+  role: 'creative-director' };
+const client = { artifact: COPY, kind: 'sign-off', role: 'client',
   typed: 'yes', at: '2026-12-22T10:00:00+04:00' };
 
 test('seat-signed and not waiting: it waits for the client again', () => {
@@ -32,7 +33,7 @@ test('seat-signed and not waiting: it waits for the client again', () => {
   assert.deepEqual(order.signed, ['other']);
   assert.equal(order.awaiting[0].version, 3);
   assert.equal(path.resolve(order.awaiting[0].doc), o.doc);
-  assert.ok(siteApproval(order).due.some((d) => d.artifact === BRIEF));
+  assert.ok(siteApproval(order).due.some((d) => d.artifact === COPY));
 });
 
 test('with no filed document it is taken off, to be made again', () => {
@@ -42,14 +43,14 @@ test('with no filed document it is taken off, to be made again', () => {
 });
 
 test('a hand edit is made again, never put to the client', () => {
-  const o = orderOf((doc) => [{ ...make(doc), handEdited: ['brief.json'] },
+  const o = orderOf((doc) => [{ ...make(doc), handEdited: ['copy.json'] },
     seat]);
   requeueUnapproved(o.file);
   assert.deepEqual([o.read().signed, o.read().awaiting], [['other'], []]);
 });
 
 test('what the client approved, or what waits, is left alone', () => {
-  for (const more of [{}, { awaiting: [{ artifact: BRIEF, version: 1 }] }]) {
+  for (const more of [{}, { awaiting: [{ artifact: COPY, version: 1 }] }]) {
     const o = orderOf((doc) => [make(doc), client], more);
     const before = fs.readFileSync(o.file, 'utf8');
     requeueUnapproved(o.file);

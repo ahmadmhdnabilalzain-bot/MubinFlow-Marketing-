@@ -5,6 +5,7 @@
 // finds the yes it asks of every later document. One yes covers one
 // brief: a brief written anew asks the client again. A read that fails
 // is thrown, never taken for "no yes"; a refused approval files a row.
+import type { MarketingSignupOrder } from "@payroll/contract";
 import type { MarketingView } from "./orchestrator-facts";
 import { marketingApproveDocument } from "./queue-document";
 import { marketingTx } from "./queue-seat";
@@ -24,19 +25,21 @@ function read<T extends Read>(r: T, what: string):
     r.message}`);
 }
 
-/** The yes on the brief's order: the order of its job, or, for a brief
- * with no job, one of the client's own orders. */
+/** The yes on the brief's order, with that order: the order of its job,
+ * or, for a brief with no job, one of the client's own orders. */
 async function orderYes(p: Pick<Ports, "store">, client: string, job?: string) {
+  const given = (o?: MarketingSignupOrder) =>
+    o?.briefYes && { ...o.briefYes, order: o.id };
   if (job === undefined) {
     const all = read(await p.store.list(client, "signup-order",
       (o) => o.briefYes !== undefined), "the orders");
-    return all?.records[0]?.record.briefYes;
+    return given(all?.records[0]?.record);
   }
   const got = read(await p.store.get(client, "job", job), "the job");
   const id = got?.record.order;
   if (id === undefined) return undefined;
-  return read(await p.store.get(client, "signup-order", id), "the order")
-    ?.record.briefYes;
+  return given(read(await p.store.get(client, "signup-order", id),
+    "the order")?.record);
 }
 
 /** The client's briefs, or those of one version and job. */
@@ -81,7 +84,8 @@ async function approve(p: Ports, v: MarketingView, d: Brief, yes: Yes) {
     if (!now.ok) throw new Error("the yes to the brief: no clock");
     const filed = await marketingStandingRow(p.store, v.client, { subject,
       what: "The client said yes to the brief and it is not approved",
-      head: "The yes on the brief is refused:", why: r.message }, now.instant);
+      head: "The yes on the brief is refused:", why: r.message,
+      order: yes.order }, now.instant);
     if (filed === "failed") {
       throw new Error(`the yes to the brief: no row filed: ${r.message}`);
     }

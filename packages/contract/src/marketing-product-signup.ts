@@ -12,16 +12,13 @@ import { MARKETING_URL_CHARS, boundedText } from "./marketing-bounds";
 
 const Fils = z.number().int().min(0).max(99_999_999_999);
 
-/** One line of an order or an invoice. A boosting line is money the
- * product passes to a platform: its tax treatment is not decided by
- * the product, and the line says so (`taxNote`). */
+/** One line of an order or an invoice: a service at its price. */
 export const MarketingSignupLine = z.strictObject({
-  kind: z.enum(["content", "boosting", "service"]),
+  kind: z.literal("service"),
   description: text(1, 250),
   quantity: z.number().int().min(1).max(100_000),
   unitFils: Fils,
   netFils: Fils,
-  taxNote: z.literal("to-be-confirmed-by-accountant").optional(),
 }).refine((l) => l.unitFils * l.quantity === l.netFils,
   { message: "the line is the unit price times the quantity",
     path: ["netFils"] });

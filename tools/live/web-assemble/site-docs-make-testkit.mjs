@@ -118,8 +118,8 @@ async function makeSiteDocs(file, jobsRoot, jobNumber, wanted) {
   const asked = wanted?.split(',') ?? DOCS;
   const due = asked.filter((a) => !signedOn(file).includes(a));
   for (const a of due) await site(a);
-  // one client approval covers the four; fewer are approved each alone,
-  // for those that wait for the client
+  // the client's approval covers what waits for them: the copy; a
+  // shorter list approves each of its own that waits
   const alone = asked.length < DOCS.length;
   for (const a of alone ? asked : ['website-documents']) {
     if (signedOn(file).includes(a)) continue;

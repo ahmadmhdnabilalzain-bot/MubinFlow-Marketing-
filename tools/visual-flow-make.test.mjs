@@ -63,7 +63,7 @@ test('the rules: an artifact the command does not make is refused '
   const order = read(openOrder(workdir('rules').dir));
   assert.match(artifactProblems('no-such-artifact', undefined).join(),
     /^make-unknown: no-such-artifact /);
-  for (const a of ['council-record', 'win-plan']) {
+  for (const a of ['council-record', 'website-build']) {
     const row = needsOf(a, order).row;
     assert.match(artifactProblems(a, row).join(),
       new RegExp(`^make-unsupported: ${a} `));

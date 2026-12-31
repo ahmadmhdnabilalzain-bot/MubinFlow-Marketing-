@@ -76,7 +76,8 @@ describe("what waits for the answer and what does not", () => {
     return r;
   };
   const later = [
-    docOf("access-checklist", { status: "signed-off" })];
+    docOf("access-checklist", { status: "signed-off" }),
+    docOf("marketing-strategy", { status: "signed-off" })];
 
   it("opens the access checklist and the website assessment", () => {
     const starts = next([], unknown).steps.filter((s) =>

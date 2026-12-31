@@ -29523,9 +29523,9 @@
    ]
   },
   {
-   "id": "docs/standards/product-policy-4.md:145",
+   "id": "docs/standards/product-policy-4.md:147",
    "file": "docs/standards/product-policy-4.md",
-   "line": 145,
+   "line": 147,
    "words": [
     "Release or refuse one held item, as the named person."
    ],
@@ -29538,9 +29538,9 @@
    ]
   },
   {
-   "id": "docs/standards/product-policy-4.md:146",
+   "id": "docs/standards/product-policy-4.md:148",
    "file": "docs/standards/product-policy-4.md",
-   "line": 146,
+   "line": 148,
    "words": [
     "Held by: never-automatic, platform-rule."
    ],
@@ -39880,9 +39880,23 @@
    ]
   },
   {
-   "id": "org/option-sites.json:171",
+   "id": "org/option-sites.json:107",
    "file": "org/option-sites.json",
-   "line": 171,
+   "line": 107,
+   "words": [
+    "\"why\": \"refuses a document that shows what it may not; no ",
+    "option\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:177",
+   "file": "org/option-sites.json",
+   "line": 177,
    "words": [
     "\"why\": \"says why the filed screen choices do not stand; no ",
     "option set\"},"
@@ -39894,9 +39908,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:228",
+   "id": "org/option-sites.json:234",
    "file": "org/option-sites.json",
-   "line": 228,
+   "line": 234,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -39908,9 +39922,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:261",
+   "id": "org/option-sites.json:267",
    "file": "org/option-sites.json",
-   "line": 261,
+   "line": 267,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -39922,9 +39936,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:303",
+   "id": "org/option-sites.json:309",
    "file": "org/option-sites.json",
-   "line": 303,
+   "line": 309,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -39935,9 +39949,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:342",
+   "id": "org/option-sites.json:348",
    "file": "org/option-sites.json",
-   "line": 342,
+   "line": 348,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -39949,9 +39963,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:354",
+   "id": "org/option-sites.json:360",
    "file": "org/option-sites.json",
-   "line": 354,
+   "line": 360,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
@@ -40284,9 +40298,9 @@
    ]
   },
   {
-   "id": "org/product.json:118",
+   "id": "org/product.json:117",
    "file": "org/product.json",
-   "line": 118,
+   "line": 117,
    "words": [
     "\"gesture\": \"Release or refuse prepared actions, one by one ",
     "or all.\","
@@ -40299,9 +40313,9 @@
    ]
   },
   {
-   "id": "org/product.json:168",
+   "id": "org/product.json:174",
    "file": "org/product.json",
-   "line": 168,
+   "line": 174,
    "words": [
     "\"gesture\": \"Release or refuse one held item, as the named ",
     "person.\","
@@ -40314,9 +40328,9 @@
    ]
   },
   {
-   "id": "org/product.json:170",
+   "id": "org/product.json:176",
    "file": "org/product.json",
-   "line": 170,
+   "line": 176,
    "words": [
     "\"never-automatic\","
    ],
@@ -40737,9 +40751,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1168",
+   "id": "org/talk-channels.json:1176",
    "file": "org/talk-channels.json",
-   "line": 1168,
+   "line": 1176,
    "words": [
     "\"why\": \"the walk's planted kind that never ends; the walk ",
     "goes red\","
@@ -40755,9 +40769,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1182",
+   "id": "org/talk-channels.json:1190",
    "file": "org/talk-channels.json",
-   "line": 1182,
+   "line": 1190,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -40773,9 +40787,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1195",
+   "id": "org/talk-channels.json:1203",
    "file": "org/talk-channels.json",
-   "line": 1195,
+   "line": 1203,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
