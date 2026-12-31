@@ -1,12 +1,12 @@
 # Handover
 
-Updated: 2026-12-31T04:10Z
+Updated: 2026-12-31T06:04Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
-is on main since 19:49Z and proven there. This file is renewed every 2 hours
-(5en). The owner is awake since 02:51Z. Their order of 17:45Z stands (5eo):
-finish all five tasks, each tested, green, merged and proven on main; then
-save this file and wait for their next word.
+is on main since 19:49Z; it is NOT fully done (see NOW). This file is
+renewed every 2 hours (5en). The owner is awake since 02:51Z. Their order of
+17:45Z stands (5eo): finish all five tasks, each tested, green, merged and
+proven on main; then save this file and wait for their next word.
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
 holds every earlier lead's branch whole, main, and task 3 joined: THIS branch
@@ -35,11 +35,14 @@ in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 31 DECEMBER, 04:10Z
+## NOW, 31 DECEMBER, 06:04Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
-- STEP 2 IS DONE: 97cef1d343 on main, its own check green in every part
+- STEP 2 IS NOT FULLY DONE, as the owner was told at 03:25Z: gaps against
+  the closed-loop order are mended only in task 3's version. It is done when
+  that is on main and proven there, the 40-day website walk included.
+  What is on main: 97cef1d343, its own check green in every part
   (run 52827317121; one midnight test was run again once), A, C and D green
   again on main (`docs/verification/step2-proof/` main-A, -C, -D).
 - Owed to the owner: main before step 2 had the same website refusal (read
@@ -49,10 +52,9 @@ in the files below.
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
 - Task 3, NOT merged: draft pull request 72, from this branch to main. Its
-  second whole check (run 52870697923) ended: 33 parts red, 44 green; the
-  causes are read and most are mended on `claude/w-closed-loop`, the shared
-  trunk of the workers and the newest version. Push here only when no check
-  runs, last commit WITHOUT [skip ci].
+  fourth whole check (run 52909661160, on aeaa4cef49) is running. The newest
+  version is `claude/w-closed-loop`, the shared trunk of the workers. Push
+  HERE only when no check runs, last commit WITHOUT [skip ci].
 - FOUND AND MENDED TONIGHT, on the trunk: (a) after the client's one yes
   the brief was also "released", so the website and social orders read it
   as not signed and stopped after payment; there is no release any more.
@@ -73,16 +75,19 @@ in the files below.
   only, never the brief or the brand sheet; a signed brief asks nobody
   anything (page, notice and API gone); the last order tiers are out; a turn
   written by code on the tools road is asked for its points of its author.
-- Still being built, joined as they come: `claude/w-points-3` (a social order
-  counts 12 or 24 and nothing else; the five search parts on a new order),
-  `claude/w-road-new-way` (ads package question, tier words, whole web),
-  `claude/w-holds-app` (points on code-made turns of the app, the guard),
-  `claude/w-host-guide-pdf` (talk-floor-clock, 6 red; then the long tools
-  runs), `claude/w-line-skips` (web suites after its join).
+- Joined since 04:10Z: a turn the app's own code writes is filed only with
+  its points, its author asked; the live Arabic gate asks for them too (its
+  rulings would have been refused); the ads package question and the last
+  tier words are gone; a search order shows its five parts; the website
+  build waits for the client's yes to the words of the site (4jq).
+- Still being built, each holds the merge: `claude/w-points-3` (a social
+  order with no package makes nothing), `claude/w-road-new-way` (a client
+  update is done once released; whole web and host-prod runs),
+  `claude/w-holds-app` (points paid in the client's own job; calendar walk),
+  `claude/w-host-guide-pdf` (floor tests, long tools runs),
+  `claude/w-line-skips` (audit and chat tests of the web).
 - Tools tests run ONLY through `node tools/tmp.mjs --tsx node --test ...`:
   a plain start has no stand-in for the points and is red for nothing.
-- The owner was told at 03:25Z: step 2 is on main, but gaps against the
-  closed-loop order were found since; their mends are in task 3's version.
 - Settled by the lead: a check that reads once and answers nobody is no
   talk; a reviewer's "later" holds only what no step needs, all else is a
   gap that stops payment.

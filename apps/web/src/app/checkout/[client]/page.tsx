@@ -69,8 +69,8 @@ export default async function Checkout({ params, searchParams }: {
   const chosen = serviceChat(q["service"] ?? "website")?.intake
     ?? "website";
   const locale = isLocale(raw) ? raw : "en";
-  return <Frame title={a?.business ? t("title", { business: a.business })
-      : t("titleNoName")}
+  return <Frame title={a?.business
+      ? held("title", { business: a.business }) : held("titleNoName")}
     lead={t("lead")}>
     {q.error ? <Problem code={q.error} /> : null}
     {asked !== undefined && asked !== q.order

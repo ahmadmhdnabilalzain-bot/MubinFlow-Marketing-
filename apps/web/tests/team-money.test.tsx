@@ -24,7 +24,7 @@ let h: Awaited<ReturnType<typeof host>>;
 beforeAll(async () => {
   h = await host(await freshDb());
   state.records = pgRecords(h.db, h.time.iso);
-  const order = { client: "kestrel-bakery", id: "o-1", tier: "standard",
+  const order = { client: "kestrel-bakery", id: "o-1",
     service: "website", grossFils: 90000, pages: {},
     held: { session: "cs_1", amountFils: 50000, at: h.time.iso(),
       why: "We have your payment." },

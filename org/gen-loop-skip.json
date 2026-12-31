@@ -521,6 +521,12 @@
    ]
   },
   {
+   "why": "a talk turn's author gives its points; metered; makes nothing",
+   "files": [
+    "tools/lib/talk-points.mjs"
+   ]
+  },
+  {
    "why": "the film bar: the judge seat and its talk; it makes nothing",
    "files": [
     "tools/lib/film-bar-door.mjs"

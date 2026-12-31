@@ -29,7 +29,7 @@ async function main() {
   const browser = await chromium.launch();
   const screens = [
     ["job", `/client/job/${job}`, ar.me.job.hosting?.title],
-    ["checkout", `/checkout/${CLIENT}`, ar.signup.checkout.title],
+    ["checkout", `/checkout/${CLIENT}`, ar.signup.checkout.lead],
   ] as const;
   try {
     for (const [name, url, approved] of screens) {
