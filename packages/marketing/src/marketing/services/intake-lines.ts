@@ -42,8 +42,10 @@ export function marketingIntakeLine(service: MarketingIntakeService,
 
 /** A bare yes is never the fact; on a line that holds a name, "تمام"
  * may be the name itself. */
-function bareYes(q: MarketingIntakeAsked, v: string) {
+function bareYes(q: MarketingIntakeAsked, v: string, kept: boolean) {
+  // a business may be called "Yes" or "Sure": said again, it is its name
   return q.answer !== "consent" && marketingBareYes(v)
+    && !(q.field === "tradeName" && kept)
     && !(q.named === true && v === "تمام")
     ? `"${q.field}" needs ${String(q.inHand)}; a yes or no alone is `
       + "not it" : undefined;
@@ -68,7 +70,7 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
   }
   if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
   if (q.takesAll === true && marketingSaysAll(v)) return undefined;
-  return bareYes(q, v) ?? marketingMust(q, v, value, facts)
+  return bareYes(q, v, kept) ?? marketingMust(q, v, value, facts)
     ?? (kept ? undefined : marketingGuarded(q, v, value, chat));
 }
 

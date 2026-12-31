@@ -2,7 +2,9 @@
 // each against its line of the list, closed only with what counts as in
 // hand, and what a changed line touches opened again.
 import { marketingSaidBare } from "./intake-words";
-import { marketingMust, type MarketingMustFacts } from "./intake-guards";
+import {
+  marketingLegalNameDodged, marketingMust, type MarketingMustFacts,
+} from "./intake-guards";
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -145,6 +147,11 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
           if (may === true) floor[f.field] = { value: "no", at, said };
         }
       }
+    } else if (kept && marketingLegalNameDodged(f.field,
+      marketingSaidBare(v))) {
+      const x = marketingExchange(st, f.field)!;
+      floor[f.field] = { value: v, at, said,
+        toRead: { question: x.question, reply: x.reply } };
     } else if (again && "read" in again && !unmet(st, f.field, v, facts)) {
       floor[f.field] = { value: v, at, said, toRead: again.read };
     } else if (unmet(st, f.field, v, facts)

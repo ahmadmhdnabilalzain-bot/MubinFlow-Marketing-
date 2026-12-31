@@ -99,3 +99,23 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s name lines", (service) => {
       }
     });
 });
+
+// who signs and who is named are facts; a shop may be called "Yes"
+describe("names that are words", () => {
+  const st = () => chat("website");
+  it.each(["legalName", "approver"].flatMap((f) =>
+    ["you decide", "we will not say"].map((v) => [f, v])))(
+    "leaves %s said twice as %s to the closing read", (field, v) => {
+      const first = says(st(), field!, v!);
+      expect(first.floor[field!]).toBeUndefined();
+      const again = says(first, field!, v!);
+      expect(again.floor[field!]?.toRead?.reply).toBe(v);
+    });
+  it.each(["Sure", "Okay", "أكيد", "Yes"])(
+    "sends the trade name %s back once, then keeps it", (name) => {
+      const first = says(st(), "tradeName", name);
+      expect(first.floor["tradeName"]).toBeUndefined();
+      expect(says(first, "tradeName", name).floor["tradeName"]?.value)
+        .toBe(name);
+    });
+});

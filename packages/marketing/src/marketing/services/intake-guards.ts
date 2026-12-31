@@ -93,12 +93,13 @@ export const MARKETING_GUARDS: readonly Guard[] = [
     refuses: (q, v) => q.answer !== "consent"
     && !q.ruled && marketingSaysNothing(v) ? `"${q.field}" is not `
       + "answered yet: say what is missing and ask again" : undefined },
-  { name: "you-decide", kind: "wording",
+  { name: "you-decide", kind: "wording", onNames: true,
     refuses: (q, v) => !DECIDE.test(v) ? undefined
     : q.answer === "taste" ? `"${q.field}": make the choice, tell the `
       + "client, and record the choice they confirm"
       : `"${q.field}": "you decide" never settles this; ask for it` },
-  { name: "refusal", kind: "wording", refuses: (q, v) => REFUSE.test(v)
+  { name: "refusal", kind: "wording", onNames: true,
+    refuses: (q, v) => REFUSE.test(v)
     ? `"${q.field}": the client has not agreed: it stays open; say why `
       + "it is needed" : undefined },
   { name: "one-of", kind: "wording", refuses: (q, v) => {
@@ -124,6 +125,12 @@ export function marketingMust(q: MarketingIntakeAsked, v: string,
   }
   return undefined;
 }
+
+/** A name that is a legal fact: "you decide" or a refusal is never kept
+ * by repeating it; the closing read decides what it was. */
+export const marketingLegalNameDodged = (field: string, v: string) =>
+  (field === "legalName" || field === "approver")
+  && (DECIDE.test(v) || REFUSE.test(v));
 
 /** The first wording guard that sends this answer back, if any. */
 export function marketingGuarded(q: MarketingIntakeAsked,

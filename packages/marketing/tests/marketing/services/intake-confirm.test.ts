@@ -135,3 +135,27 @@ describe("it counts for the line last asked, and one only", () => {
     expect(say.notices()).toMatch(/another way/);
   });
 });
+
+describe("a story held and agreed to", () => {
+  it.each([["I started it at home", "yes"], ["A second shop", "ok"],
+    ["I started it at home", "تمام"]])("closes as %s after %s",
+    async (story, yes) => {
+      // the story alone: nothing else in the turn to be refused
+      const one = (value: string) => ({ say: "Thank you.",
+        floor: [{ field: "storyStart", value }] } as
+          ReturnType<typeof only>);
+      const script = [talks("Tell me your story."), one(story),
+        { say: "Is that your story?", asksBack: "storyStart" } as
+          ReturnType<typeof only>,
+        one("yes"), talks("Thank you.")];
+      const h = await chatRig(script.map((t) => () => t), []);
+      await h.chat.start({ client: "demo-bakery", order: "o-1",
+        service: "website" });
+      // only their own short words: no long story rides along
+      const first = await h.chat.plain("demo-bakery", story);
+      expect(first.ok && first.state.floor["storyStart"]).toBeFalsy();
+      const then = await h.chat.plain("demo-bakery", yes);
+      expect(then.ok && then.state.floor["storyStart"]?.value)
+        .toBe(story);
+    });
+});
