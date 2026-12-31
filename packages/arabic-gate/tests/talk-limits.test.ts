@@ -74,7 +74,7 @@ it("keeps the working limits and the calls of one text", {
     // no ruling lifts a reader, so no lifted text is read again
     expect(await most(false)).toEqual({ total: 32, editor: 5, second: 5,
       writer: 4, ruler: 9, receipts: 12, rewrites: 4 });
-    // a writer that repeats itself takes the same calls, one rewrite more
-    expect(await most(true)).toEqual({ total: 32, editor: 5, second: 5,
+    // a writer that repeats itself takes one rewrite more, one call more
+    expect(await most(true)).toEqual({ total: 33, editor: 5, second: 5,
       writer: 5, ruler: 9, receipts: 12, rewrites: 5 });
 });

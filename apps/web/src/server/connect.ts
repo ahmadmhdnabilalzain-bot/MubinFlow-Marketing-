@@ -172,7 +172,7 @@ export function connectDriver(o: { signIns: Partial<Record<string,
         message: "this sign-in was not started in this session" };
       const ads = a.platform === ADS_ACCOUNT;
       const r = await si.complete(o.cap, a.client, { state,
-        accountLabelData: (a.typed ?? a.platform).slice(0, 200),
+        accountLabelData: a.typed ?? a.platform,
         consents: [{ wording: ads ? ADS_CONSENT : CONSENT,
           givenAt: o.now() }],
         ...(ads ? adsGiven(a) : {
@@ -260,7 +260,7 @@ export function scriptedConnect(o: { link: Link;
       }
       const r = await o.link(o.cap, a.client, { platform: a.platform,
         wayIn: "operator-app", credential: "scripted-token-0001",
-        accountLabelData: (a.typed ?? a.platform).slice(0, 200),
+        accountLabelData: a.typed ?? a.platform,
         consents: [{ wording: CONSENT, givenAt: o.now() }] });
       return r.ok ? { ok: true } : fail(r);
     },
