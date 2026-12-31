@@ -134,7 +134,7 @@ describe("live run: one bakery orders its logo and its website", () => {
     await payAndStart(w, { did: () => undefined },
       { client, order: logo, job: up.job! });
     // 2. the website order of the same client, form and payment
-    const more = await w.s.flow.choose(client, "standard",
+    const more = await w.s.flow.choose(client,
       { start: "2026-12-21", days: 45 }, "website");
     if (!more.ok) throw new Error(more.message);
     const site = more.order;

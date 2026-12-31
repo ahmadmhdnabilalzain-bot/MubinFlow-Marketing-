@@ -79,7 +79,7 @@ describe("the brief the agents write is found, and payment is asked", () => {
     async () => {
       const one = await orderedBy("organic-social");
       const { w, client } = one;
-      const two = await w.s.flow.choose(client, "standard",
+      const two = await w.s.flow.choose(client,
         { start: "2026-12-20", days: 45 }, "search-optimisation");
       if (!two.ok) throw new Error(two.message);
       await signedChat(w, client, two.order.id, "search-optimisation");
@@ -102,7 +102,7 @@ describe("the brief the agents write is found, and payment is asked", () => {
       await walkBrief(w, client);
       await approveWaiting(w, client);
       expect((await askPay(w, client, order)).ok).toBe(true);
-      const two = await w.s.flow.choose(client, "standard",
+      const two = await w.s.flow.choose(client,
         { start: "2027-02-01", days: 30 }, "organic-social");
       if (!two.ok) throw new Error(two.message);
       await w.s.book.saveOrder({ ...two.order, package: 1 });

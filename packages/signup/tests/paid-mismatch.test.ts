@@ -30,7 +30,7 @@ async function paying() {
   };
   const read = async () => (await w.book.order(client, order.id))!;
   const choose = (service: string) =>
-    w.flow.choose(client, "standard", PERIOD, service);
+    w.flow.choose(client, PERIOD, service);
   return { w, client, id: order.id, key: keyOf(order), session, deps,
     started, told, event, read, choose };
 }

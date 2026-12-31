@@ -40,7 +40,7 @@ export const OrderStage = z.enum(["received", "in-progress", "delivered",
 export const OrderState = z.enum(["awaiting-payment", "payment-failed",
   "paid"]);
 export const Order = z.strictObject({
-  id: z.string(), tier: z.string(),
+  id: z.string(), service: z.string().optional(),
   period: z.strictObject({ start: Day, end: Day }),
   state: OrderState, stage: OrderStage, job: z.string().nullable(),
 });

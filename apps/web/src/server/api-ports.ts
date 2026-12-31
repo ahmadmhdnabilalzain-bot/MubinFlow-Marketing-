@@ -35,7 +35,8 @@ const orderRows = async (s: Seat, c: string) => {
   if (!r.ok) return r;
   const truth = await truthOf(s, c, r.value.orders);
   return { ok: true as const, value: r.value.orders.map((o) => ({
-    id: o.id, tier: o.tier, state: o.state, period: o.period,
+    id: o.id, state: o.state, period: o.period,
+    ...(o.service ? { service: o.service } : {}),
     paymentsOn: paymentsOn(), payable: truth.get(o.id)?.payable,
     ended: truth.get(o.id)?.ended })) };
 };

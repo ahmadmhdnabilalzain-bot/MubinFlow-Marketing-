@@ -16,7 +16,7 @@ import {
 } from "@payroll/marketing/marketing";
 import {
   createFlow, loadTexts, scriptedPay, scriptedProof,
-  storeBook, storeTiers,
+  storeBook,
 } from "../../signup/src";
 import { openFileHost, writeClientFolder } from "../src";
 
@@ -44,8 +44,7 @@ async function signUp(host: Awaited<ReturnType<typeof openHost>>) {
     book: storeBook(host.ports.store, host.capabilities.billing),
     proof: proof.port, pay: scriptedPay().port, supplier,
     texts: loadTexts(join(import.meta.dirname, "../../signup/texts")),
-    now: clock, strictJobs: true,
-    tiers: storeTiers(host.ports.store, clock) });
+    now: clock, strictJobs: true });
   const email = "owner@example.test";
   const s = await flow.start(email);
   if (!s.ok) throw new Error(s.message);

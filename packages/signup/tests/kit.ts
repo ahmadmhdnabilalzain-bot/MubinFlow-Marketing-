@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -9,27 +8,14 @@ import {
 } from "@payroll/contract";
 import {
   createFlow, handleCallback, loadTexts, scriptedPay,
-  scriptedProof, storeBook, storeTiers, tierLinesFrom,
-  type PriceTable, type Supplier,
+  scriptedProof, storeBook, type PriceTable, type Supplier,
 } from "../src";
-import { createCited }
-  from "../../marketing/tests/marketing/services/inputs-kit";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const supplier: Supplier = { issuer: "operator-own",
   tradeName: "Example Agency LLC", address: "Dubai, United Arab Emirates",
   contact: "billing@example.test", placeholder: true };
 
-export const standard = tierLinesFrom({
-  tier: "standard", boostingForPeriod: "400.00",
-  plan: [
-    { platform: "instagram", kind: "image", presents: "picture-post",
-      perWeek: 3, priceEach: "8.03" },
-    { platform: "instagram", kind: "short-video", presents: "reel",
-      lengthSeconds: 15, perWeek: 2, priceEach: "75.47" }],
-  services: [{ service: "search", workId: "search-month",
-    name: "SEO, GEO, AEO, AIO and SXO", priceForPeriod: "1500.00" }] })!;
-export const BOOSTING_FILS = 40_000;
 /** The period a client chooses: 45 days from a day it picked. */
 export const PERIOD = { start: "2026-12-20", days: 45 };
 export const PERIOD_KEY = "2026-12-20-45d";
@@ -62,7 +48,6 @@ export function world(opts: { strict?: boolean;
   const prices = (opts.prices ?? { ...PRICES }) as Record<string, number>;
   const flow = createFlow({ book, proof: proof.port, pay: pay.port,
     supplier, texts, now,
-    tiers: storeTiers(host.ports.store, now),
     ...(opts.strict ? { strictJobs: true } : {}),
     ...(opts.planned ? { planned: async () => opts.planned } : {}),
     // every order is paid for only on a full intake list and a price
@@ -95,37 +80,10 @@ export async function newClient(w: ReturnType<typeof world>) {
 export async function signedUp(w: ReturnType<typeof world>,
   service?: string) {
   const c = { client: await newClient(w) };
-  const o = await w.flow.choose(c.client, "", PERIOD,
+  const o = await w.flow.choose(c.client, PERIOD,
     service ?? SERVICE);
   if (!o.ok) throw new Error(o.message);
   return { client: c.client, order: o.order };
-}
-
-const expand = (v: unknown): unknown => Array.isArray(v) ? v.map(expand)
-  : v && typeof v === "object"
-    ? ("$lines" in v ? (v as { $lines: string[] }).$lines.join(" ")
-      : Object.fromEntries(Object.entries(v).map(([k, x]) =>
-        [k, expand(x)])))
-    : v;
-
-/** Stores the contract's agency recommendation for a client, as its
- * own: the tier rows an order is made from. */
-export async function giveRecommendation(w: ReturnType<typeof world>,
-  client: string, edit?: (body: any) => void) {
-  const f = expand(JSON.parse(readFileSync(path.join(here, "..", "..",
-    "contract", "tests", "fixtures", "marketing",
-    "agency-recommendation.json"), "utf8"))) as
-    { envelope: object; body: object };
-  edit?.(f.body);
-  // what it cites is on file first, as after a real study. A study is
-  // free and runs before any brief: no stray brief stands in for the one
-  // the paid job writes, which the client then says yes to.
-  const env = f.envelope as { builtFrom?: { artifact: string }[] };
-  env.builtFrom = (env.builtFrom ?? []).filter((x) =>
-    x.artifact !== "client-brief");
-  const r = await createCited(w.host.ports.store, client, { client,
-    envelope: { ...f.envelope, client }, body: f.body } as never);
-  if (!r.ok) throw new Error(r.message);
 }
 
 /** Pays an order the way the product does (LEDGER 4qx): a session
@@ -142,12 +100,3 @@ export async function payByEvent(w: ReturnType<typeof world>,
     supplier: w.supplier, now: w.now }, c.body, c.signature);
   if (!done.ok) throw new Error(done.code);
 }
-
-/** Review helper: every price of the standard tier set to nothing. */
-export const zeroPriced = (body: any) => {
-  for (const t of body.tiers) {
-    t.boostingForPeriod = "0.00";
-    for (const p of t.plan ?? []) p.priceEach = "0.00";
-    for (const s of t.services ?? []) s.priceForPeriod = "0.00";
-  }
-};

@@ -87,8 +87,8 @@ async function paying() {
       currency: "AED" });
     return w.callback(c.body, c.signature);
   };
-  const tier = () => w.flow.choose(client, "lean", PERIOD, "website");
-  return { act, page, open, read, chatOpen, paid, tier };
+  const other = () => w.flow.choose(client, PERIOD, "logo-identity");
+  return { act, page, open, read, chatOpen, paid, other };
 }
 
 /** An agent whose turn changes nothing on the record. */
@@ -134,7 +134,7 @@ describe("a chat change while a payment page is open", () => {
   it("closes the page when what it was made for changes", async () => {
     const t = await paying();
     await t.page();
-    expect(await t.tier()).toMatchObject({ ok: true });
+    expect(await t.other()).toMatchObject({ ok: true });
     expect(await t.open()).toBeUndefined();
   });
   it("closes the page when an answer in hand goes missing", async () => {

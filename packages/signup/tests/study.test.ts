@@ -1,8 +1,13 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { createCited }
+  from "../../marketing/tests/marketing/services/inputs-kit";
 import {
   progressOf, studyProgress,
 } from "../src";
-import { giveRecommendation, world } from "./kit";
+import { world } from "./kit";
 
 type W = ReturnType<typeof world>;
 
@@ -17,6 +22,29 @@ async function newClient(w: W, name = "Rimal Cafe") {
     privacy: w.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
   return c.client;
+}
+
+const expand = (v: unknown): unknown => Array.isArray(v) ? v.map(expand)
+  : v && typeof v === "object"
+    ? ("$lines" in v ? (v as { $lines: string[] }).$lines.join(" ")
+      : Object.fromEntries(Object.entries(v).map(([k, x]) =>
+        [k, expand(x)])))
+    : v;
+
+/** Stores the contract's agency recommendation for a client, with what
+ * it cites. */
+async function giveRecommendation(w: W, client: string) {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const f = expand(JSON.parse(readFileSync(path.join(here, "..", "..",
+    "contract", "tests", "fixtures", "marketing",
+    "agency-recommendation.json"), "utf8"))) as
+    { envelope: object; body: object };
+  const env = f.envelope as { builtFrom?: { artifact: string }[] };
+  env.builtFrom = (env.builtFrom ?? []).filter((x) =>
+    x.artifact !== "client-brief");
+  const r = await createCited(w.host.ports.store, client, { client,
+    envelope: { ...f.envelope, client }, body: f.body } as never);
+  if (!r.ok) throw new Error(r.message);
 }
 
 describe("the study's progress", () => {
