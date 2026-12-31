@@ -443,7 +443,12 @@ const note = (t: MarketingTalk, about: string, fact: string, at: string) =>
 
 /** One asking that brought no words, on record. */
 export const marketingTalkUnheard = (t: MarketingTalk, who: string,
-  at: string) => note(t, who, `${who} ${SILENT}`, at);
+  at: string) => silentEnd(note(t, who, `${who} ${SILENT}`, at), who);
+
+/** The call of `who` still open, if any, ended in silence. */
+const silentEnd = (t: MarketingTalk, who: string): MarketingTalk =>
+  !t.calls ? t : { ...t, calls: t.calls.map((c) => c.by === who
+    && c.end === undefined ? { ...c, end: "silent" as const } : c) };
 
 /** One ruling that did not say whether the work stands, on record. */
 export const marketingTalkVague = (t: MarketingTalk, by: string,

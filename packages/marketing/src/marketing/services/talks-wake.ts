@@ -86,7 +86,8 @@ async function filed(store: MarketingStore, client: string, id: string,
   const got = await store.get(client, "consult", id);
   if (!got.ok) return;
   const t = got.record as MarketingTalk;
-  if (marketingTalkCalls(t).some((c) => c.by === seat && c.at === at)) return;
+  if (marketingTalkCalls(t).some((c) => c.by === seat && c.at === at
+    && c.end !== undefined)) return;
   const woke = t.turns.map((x) => x.reasked === true && x.by === seat
     && x.at === at).lastIndexOf(true);
   const spoke = t.turns.slice(woke + 1)

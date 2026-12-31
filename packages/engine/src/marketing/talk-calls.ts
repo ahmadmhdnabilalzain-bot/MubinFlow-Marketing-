@@ -17,7 +17,6 @@ type End = NonNullable<MarketingTalkCall["end"]>;
 /** Minutes a party waits after its first, second, third and later calls
  * on the same matter: due 10, 60, 360, 720, ... after the first. */
 const GAPS = [10, 50, 300, 360];
-const SLOTS = [10, 60, 360];
 /** Silent times the ruler is allowed before the one above is asked. */
 export const MARKETING_RULER_SILENCES = 4;
 
@@ -70,7 +69,7 @@ export function marketingTalkDueAt(t: MarketingTalk, who: Agent):
   // past the rounds a new question waits, longer after each ruling
   if (who === t.ruler && marketingTalkSlow(t)) {
     const past = marketingTalkRulings(t) - MARKETING_TALK_ROUNDS;
-    news = later(news, SLOTS[Math.min(past, SLOTS.length - 1)]!);
+    news = later(news, GAPS[Math.min(past, GAPS.length - 1)]!);
   }
   if (last === undefined) return news;
   // a side still saying the same is given nothing new by another's ruling
@@ -103,9 +102,14 @@ export function marketingTalkNotYet(t: MarketingTalk, who: Agent,
   return due !== undefined && due > at;
 }
 
-/** The record of a call, filed before it is made. */
+/** The record of a call, filed before it is made: the wake that opened
+ * one for this instant has filed it already. */
 export function marketingTalkCalled(t: MarketingTalk, who: Agent,
   what: What, at: string): MarketingTalk {
+  const calls = marketingTalkCalls(t);
+  if (calls.some((c) => c.by === who && c.at === at && c.end === undefined)) {
+    return { ...t, calls };
+  }
   const from = given(t, who) ?? -1;
   const last = mine(t, who).at(-1);
   // a silent or failing seat's waits grow through whatever comes new
@@ -113,16 +117,15 @@ export function marketingTalkCalled(t: MarketingTalk, who: Agent,
     || last.end !== "answered"
     || (who !== t.ruler && marketingTalkRepeats(t, who)));
   const n = !same ? 1 : last.at === at ? last.n : last.n + 1;
-  return { ...t, calls: [...marketingTalkCalls(t),
+  return { ...t, calls: [...calls,
     { by: who, at, what, seen: t.turns.length, n }] };
 }
 
-/** How the last open call of `who` ended. */
+/** How the last call of `who` ended. */
 export function marketingTalkCallEnded(t: MarketingTalk, who: Agent,
   end: End): MarketingTalk {
   const calls = marketingTalkCalls(t);
-  const i = calls.map((c) => c.by === who && c.end === undefined)
-    .lastIndexOf(true);
+  const i = calls.map((c) => c.by === who).lastIndexOf(true);
   return i < 0 ? t : { ...t,
     calls: calls.map((c, j) => (j === i ? { ...c, end } : c)) };
 }

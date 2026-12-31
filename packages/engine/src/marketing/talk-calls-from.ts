@@ -5,7 +5,8 @@ import type { MarketingTalk } from "./talks";
 
 type Call = NonNullable<MarketingTalk["calls"]>[number];
 
-const SILENT = / gave no words when asked$| was sent back: /u;
+const SILENT = new RegExp(" gave no words when asked$| was sent back: "
+  + "| ruled without saying whether the work stands$", "u");
 const SPOKEN = ["ruling", "confirm", "again", "answer"];
 
 export function marketingTalkCallsFrom(t: MarketingTalk): Call[] {

@@ -21,7 +21,8 @@ import {
   type MarketingTalk,
 } from "./talks";
 import {
-  marketingTalkParties, marketingTalkRulerMute,
+  marketingTalkCalled, marketingTalkCalls, marketingTalkParties,
+  marketingTalkRulerMute,
 } from "./talk-calls";
 import {
   marketingTalkSince, marketingTalkStuck,
@@ -46,8 +47,12 @@ function silent(t: MarketingTalk): Agent[] {
   const waits = marketingTalkNoDue(t) ? [t.ruler!]
     : marketingTalkDue(t) ? [t.to] : marketingTalkWaits(t);
   return waits.filter((who) => marketingTalkSilent(t, who)
-    || (who === t.ruler && marketingTalkUnclear(t, who)));
+    || (who === t.ruler && marketingTalkUnclear(t, who)) || lost(t, who));
 }
+
+/** Woken, and nothing of the asking was ever filed: the run stopped. */
+const lost = (t: MarketingTalk, who: string) =>
+  t.turns.filter((x) => x.by === who).at(-1)?.reasked === true;
 
 const minute = (iso: string) => Date.parse(iso) / 60_000;
 
@@ -117,7 +122,9 @@ export function marketingTalkWake(t: MarketingTalk, at: string):
   const clocks = marketingTalkClocks(t)
     .sort((a, b) => a.due.localeCompare(b.due));
   const due = clocks.filter((c) => c.due <= at);
-  let talk = t;
+  if (!clocks.length) return { talk: t, who: undefined, all: [] };
+  // what was on file before this wake is read before its turns are added
+  let talk: MarketingTalk = { ...t, calls: marketingTalkCalls(t) };
   const all: Agent[] = [];
   for (const c of due.length ? due : clocks.slice(0, 1)) {
     // a ruler silent as often as allowed: the one above owes it now
@@ -131,6 +138,8 @@ export function marketingTalkWake(t: MarketingTalk, at: string):
       turns: [...talk.turns, ...(sides.length ? sides : [undefined])
         .map((side) => ({ by, kind: "event" as const, at, reasked: true,
           text: `${by} is asked again${side ? ` for ${side}` : ""}` }))] };
+    talk = marketingTalkCalled(talk, by,
+      by === talk.ruler ? "ruling" : "yes", at);
     if (!all.includes(by)) all.push(by);
   }
   return { talk, who: all[0], all };

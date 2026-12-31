@@ -368,7 +368,8 @@ async function rule(was: MarketingTalk, by: string,
       await keep(next);
       return next;
     }
-    talk = marketingTalkVague(talk, by, now());
+    talk = marketingTalkCallEnded(marketingTalkVague(talk, by, now()),
+      by as MarketingTalk["asker"], "silent");
     await keep(talk);
   }
   throw new Error(`talk ${was.id}: ${by} did not say the work `
