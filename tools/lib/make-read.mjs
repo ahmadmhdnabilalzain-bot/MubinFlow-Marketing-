@@ -20,6 +20,7 @@ import {
 } from './make-util.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
+import { tellReadGaps } from './read-gaps.mjs';
 
 const rowOf = (file) => ({ file, matter: 'make-read/business-read' });
 
@@ -240,25 +241,6 @@ export async function makeRead(w, fileName, order, base, deps) {
   deps.write(fileName, order);
   console.log(`RECORDED business-read by ${READ_WRITER}, signed by `
     + `${READ_SIGNER} (USD ${costUsd.toFixed(4)})`);
-  await askOpenFields(fileName, base, deps);
-}
-
-/** The read's open fields that wait on the client become client
- * questions at once (never fatal: the read stands either way). A
- * scripted session (a trial) makes no live translation call. */
-async function askOpenFields(fileName, base, deps) {
-  if (!deps.ask && !deps.translate && deps.session) return;
-  try {
-    const m = await import('./client-flow-commands.mjs');
-    const ask = deps.ask ?? m.liveAsk(base.job);
-    const r = await m.questionsFromOrderRead(fileName, { read: deps.read,
-      write: deps.write, translate: deps.translate ?? m.translatorOf(ask) });
-    console.log(r.problems ? `NOTE client questions not queued: ${
-      r.problems.join('; ')}` : `QUESTIONS ${r.filed.length} open field(s) `
-      + 'of the read queued for the client');
-  } catch (e) {
-    console.log(`NOTE client questions not queued: ${
-      String(e.message)}`);
-  }
+  tellReadGaps(order, fs.readFileSync(target, 'utf8'), READ_WRITER);
 }
 

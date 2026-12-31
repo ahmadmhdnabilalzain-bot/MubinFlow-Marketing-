@@ -1,10 +1,6 @@
-// The questions agents ask a person, at each clock step. The team's are
-// on the team's queue, and the note a person ends the row with is the
-// answer (on work that failed on an answer, a go-on). The client is told
-// once the account manager's words wait for them, reminded after a day,
-// and the team sees an unanswered one after two.
-import { MARKETING_REMINDER_HOURS, MARKETING_FIRST_WINDOW_HOURS }
-  from "@payroll/engine/marketing";
+// The questions agents ask, at each clock step: each is on the team's
+// queue, and the note a person ends the row with is the answer (on work
+// that failed on an answer, a go-on). None reaches the client (5dq).
 import { marketingAskAnswer, marketingAskClose, marketingAskGoOn,
   marketingAsks, type MarketingAsk }
   from "@payroll/marketing/marketing";
@@ -12,34 +8,12 @@ import type { ServiceRecords } from "./records";
 import type { ServicePorts } from "./types";
 
 type Row = { status: string; at: string; reasons: string[] };
-const HOUR = 3_600_000;
 
 /** Null where the tasks cannot be read: the walk holds the client and
  * tells of it, and nothing here is opened or closed on the strength of
  * it. */
 const asksOf = (ports: ServicePorts, client: string) =>
   marketingAsks(ports.store, client).catch(() => null);
-
-/** One inbox line to the client owner, made once for each `key`. */
-async function tell(ports: ServicePorts, client: string,
-  question: MarketingAsk, key: string): Promise<void> {
-  const sw = await ports.store.get(client, "switch", client);
-  if (!sw.ok) return;
-  await ports.notify.put(client, { to: { kind: "user",
-    userId: sw.record.changedBy.userId, role: "client-owner" },
-  kind: "to-read", refersTo: [question.id], idempotencyKey: key });
-}
-
-/** Nothing is told before the account manager's words are there. */
-async function remind(ports: ServicePorts, client: string,
-  question: MarketingAsk, now: string): Promise<void> {
-  if (!question.say) return;
-  await tell(ports, client, question, `asked-${question.id}`);
-  const hours = (Date.parse(now) - Date.parse(question.say.at)) / HOUR;
-  if (hours >= MARKETING_REMINDER_HOURS) {
-    await tell(ports, client, question, `remind-${question.id}`);
-  }
-}
 
 /** The team's row of one question, and the answer a person ended it
  * with. */
@@ -83,11 +57,7 @@ export async function askedRows(ports: ServicePorts,
   // an unread store closes nothing
   await marketingAskClose(ports.store, client).catch(() => false);
   for (const question of await asksOf(ports, client) ?? []) {
-    const hours = (Date.parse(now) - Date.parse(question.at)) / HOUR;
-    if (question.to === "client") await remind(ports, client, question, now);
-    if (question.to === "team" || hours >= MARKETING_FIRST_WINDOW_HOURS) {
-      await file(ports, records, client, question, now);
-    }
+    await file(ports, records, client, question, now);
   }
   await closeAnswered(ports, records, client);
 }

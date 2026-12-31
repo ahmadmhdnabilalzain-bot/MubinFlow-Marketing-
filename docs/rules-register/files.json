@@ -29898,6 +29898,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/asked-person.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* payment a missing fact is one our checklist never asked ",
+    "for (5dq). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/asset-derived.ts",
    "rules": 1,
    "kinds": "all",
@@ -45315,21 +45330,6 @@
    "evidence": [
     "packages/worker-service/tests/combo-order-live.test.ts",
     "packages/worker-service/tests/combo-order.test.ts"
-   ]
-  },
-  {
-   "id": "packages/worker-service/src/delay-asks.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// side is never silenced. An unread store says there is ",
-    "none."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
