@@ -78,7 +78,7 @@ const BRAND = { kind: "existing", confirmedByClient: true,
   colours: [{ hex: "0E3A53", from: "client-upload" }],
   fonts: [], tone: [] };
 
-function turnsOf(s: MarketingIntakeService, site: string) {
+export function turnsOf(s: MarketingIntakeService, site: string) {
   const list = ["a short list"];
   return [{ say: "What do you do?" },
     { say: "Anything more?", sector: SECTOR, social: { material: ["shop"],

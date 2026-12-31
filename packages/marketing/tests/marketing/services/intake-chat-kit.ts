@@ -6,6 +6,7 @@ import {
 } from "@payroll/contract";
 import {
   marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
+  MARKETING_UNDERSTOOD,
   type MarketingShownList, type MarketingIntakeAgent,
   type MarketingIntakeAgentInput, type MarketingIntakeAgentTurn,
   type MarketingIntakeReviewer, type MarketingIntakeReviewerInput,
@@ -67,6 +68,18 @@ export const ACTIONS = [{ action: "Order a cake",
   target: "WhatsApp 0501234567" }];
 
 /** As `scripted`; with `first` false the scripts are given as they are. */
+/** A ready turn over a site that was read says what it showed (5dq). */
+function studied<T extends { ready?: boolean | undefined;
+  brief?: { heading: string; text: string }[] | undefined }>(
+  i: MarketingIntakeAgentInput, t: T): T {
+  const site = i.state.study?.read ? i.state.study.address : undefined;
+  if (!t.ready || !site || t.brief?.some((b) =>
+    b.heading === MARKETING_UNDERSTOOD)) return t;
+  return { ...t, brief: [...(t.brief ?? []), {
+    heading: MARKETING_UNDERSTOOD, text: `${site}: a plain site on a phone `
+      + "and a computer, last dated this year, custom cakes, food." }] };
+}
+
 export function scriptedWith(first: boolean, ...steps: Script[]) {
   const seen: MarketingIntakeAgentInput[] = [];
   let n = 0;
@@ -82,8 +95,8 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
       ? { ...t, needs: NEEDS } : t);
     const said = { consent: [{ picture: "*",
       says: "not_mentioned" as const }], ...n2 };
-    const out = said.floor
-      ? { ...said, floor: heldAlready(i, said.floor) } : said;
+    const out = studied(i, said.floor
+      ? { ...said, floor: heldAlready(i, said.floor) } : said);
     return first && spoke && i.state.sector === undefined
       && out.sector === undefined ? { ...out, sector: SECTOR } : out;
   };
