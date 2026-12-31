@@ -39,15 +39,26 @@ const ALONE = rx(`^(${joined(MARKETING_PUT_OFF.alone)})$`);
 const RETRACTS = rx(`(${joined(MARKETING_PUT_OFF.retracts)})`);
 
 const NONES = rx(`^(${joined(MARKETING_PUT_OFF.nones)})$`);
-const CONFIRMS = rx(`^(${joined(MARKETING_PUT_OFF.confirms)})`);
+const YESES = joined(MARKETING_PUT_OFF.confirms);
+const POLITE = joined(MARKETING_PUT_OFF.politeness);
+const CONFIRMS = rx(`^((${POLITE}) )*(${YESES})( (${YESES}|${POLITE}))*$`);
+const AROUND = rx(`^((${POLITE}) )+|( (${POLITE}))+$`);
 
 /** They know of none, said as not knowing any. */
 export const marketingKnowsNone = (value: string) =>
   NONES.test(unfilled(marketingSaidBare(value)));
 
-/** The client says it is so. */
+/** The words alone: no punctuation between them. */
+export const marketingSaidWords = (text: string) => marketingSaidPlain(text)
+  .replace(/[.,!?:;…"“”«»()،؛؟-]+/gu, " ").replace(/\s+/g, " ").trim();
+
+/** The words with a please or thanks around them left off. */
+export const marketingUnpolite = (text: string) =>
+  marketingSaidWords(text).replace(new RegExp(AROUND, "gu"), "");
+
+/** The whole message says it is so, and nothing else. */
 export const marketingConfirms = (text: string) =>
-  CONFIRMS.test(unfilled(marketingSaidPlain(text)));
+  CONFIRMS.test(marketingSaidWords(text));
 
 /** What they say takes back the answer they gave. */
 export const marketingRetracts = (value: string) =>

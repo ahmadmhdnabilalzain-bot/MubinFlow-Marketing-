@@ -134,10 +134,15 @@
   "لا أعرف (أحدا|أحد)"
  ],
  "confirms": [
-  "(yes|yeah|yep|correct|right|exactly|confirmed)( |,|$)",
-  "(that|this|it)('s| is) (right|correct|it|our name|my answer)",
-  "(نعم|أيوه|أيوا|إي|اي|صح|صحيح|بالضبط)( |،|$)",
-  "هذا (اسمنا|هو|جوابي)"
+  "yes|yeah|yep|yup|correct|right|exactly|confirmed|sure|indeed",
+  "akeed|aywa|eh|ah|na3am|sah",
+  "(that|this|it)('s| is) (right|correct|it|(my|our|the) [a-z]+)",
+  "نعم|أيوه|أيوا|إي|اي|ايه|صح|صحيح|بالضبط|أكيد",
+  "هذا (اسمنا|عرضنا|عرضي|هو|جوابي|الصحيح)"
+ ],
+ "politeness": [
+  "please|pls|thanks|thank you|shukran|yeslamo",
+  "من فضلك|لو سمحت|شكرا|يسلمو"
  ],
  "retracts": [
   "any ?more",

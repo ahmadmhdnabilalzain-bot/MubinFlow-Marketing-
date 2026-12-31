@@ -208,8 +208,11 @@ describe("in the chat", () => {
       floor: NEW_FLOOR.map((f) => f.field === "offer"
         ? { field: f.field, value: offer } : f) });
     const fine = turn("fine");
-    const yes = turn("yes");
-    const ask = { say: "You said fine: is that your offer?" };
+    const yes = { ...ready, ready: false,
+      floor: [{ field: "offer", value: "yes" }] };
+    const ask = { ...ready, ready: false,
+      say: "You said fine: is that your offer?",
+      floor: NEW_FLOOR.filter((f) => f.field !== "offer") };
     const h = await chatRig([() => ({ say: "What is the offer?" }),
       () => fine, () => ask, () => yes, () => ask, () => ask], []);
     await h.chat.start({ client: "demo-bakery", order: "o-1",
@@ -217,7 +220,7 @@ describe("in the chat", () => {
     const a = await h.chat.reply("demo-bakery", "fine");
     expect(a.ok && a.state.floor["offer"]).toBeUndefined();
     expect(a.ok && a.state.sentBack?.["offer"]?.value).toBe("fine");
-    const b = await h.chat.reply("demo-bakery", "yes, that is right");
+    const b = await h.chat.plain("demo-bakery", "yes, that is right");
     expect(b.ok && b.state.floor["offer"]?.value).toBe("fine");
   });
 });

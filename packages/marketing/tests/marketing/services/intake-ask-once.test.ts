@@ -24,6 +24,10 @@ type Service = typeof MARKETING_INTAKE_SERVICES[number];
 type State = MarketingIntakeChatState;
 const chat = (service: Service) => ({ service, floor: {}, turns: [] }) as
   unknown as State;
+/** We ask back, quoting the words held for this line. */
+const asked = (st: State, field: string): State => ({ ...st, turns:
+  [...st.turns, { from: "agent" as const, at: "2026-12-31",
+    text: `You said "${st.sentBack?.[field]?.value}": is that it?` }] });
 /** The client says `text` and the agent records `value`. */
 function says(st: State, field: string, text: string, value = text) {
   const turns = [...st.turns, { from: "client" as const, text,
@@ -57,8 +61,8 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
   it("asks once at most on any other line, then keeps it", () => {
     for (const v of [...NAMES, ...OTHERS]) {
       const first = says(chat(service), "offer", v);
-      const done = first.floor["offer"] ? first
-        : says(first, "offer", "yes, that is right", v);
+      const done = first.floor["offer"] ? first : says(
+        asked(first, "offer"), "offer", "yes, that is right", v);
       expect(done.floor["offer"]?.value, v).toBe(v);
     }
   });
@@ -68,8 +72,8 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     expect(first.problems.join()).toMatch(/ask if that is their answer/);
     expect(says(first, "offer", "fine").floor["offer"]?.value)
       .toBe("fine");
-    expect(says(first, "offer", "نعم صح", "yes").floor["offer"]?.value)
-      .toBe("fine");
+    expect(says(asked(first, "offer"), "offer", "نعم صح", "yes")
+      .floor["offer"]?.value).toBe("fine");
   });
   it("does not keep it without a word from the client", () => {
     const first = says(chat(service), "offer", "later");

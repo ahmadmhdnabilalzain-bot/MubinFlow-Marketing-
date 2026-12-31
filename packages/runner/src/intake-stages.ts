@@ -121,9 +121,11 @@ export function stagedChatRules(
     + "\"look at my page\" is never saved as an answer: save nothing, "
     + "say what is missing and ask again. Judge by meaning: a name that "
     + "holds such a word is an answer, and what they say again or "
-    + "confirm when asked is recorded in their words. When the client "
-    + "changes an "
-    + "answer, the lines it touches open again.",
+    + "confirm when asked is recorded in their words. To ask whether "
+    + "words sent back are their answer, ask about it alone, "
+    + "quoting their words exactly, one line to a message; their yes "
+    + "counts for that line only. When the client changes an answer, "
+    + "the lines it touches open again.",
     "There is no fixed order and no scripted question: ask whichever "
     + "open line of `questionSet` fits what the client has just said, "
     + "one after another, in your own words and the client's language "

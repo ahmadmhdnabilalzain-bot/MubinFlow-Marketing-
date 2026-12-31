@@ -142,8 +142,9 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       if (lists) sentBack = marketingSent(sentBack, st, f.field, v);
       problems.push(closeRefusal(st, f.field, v, own)!
         + (lists ? " Tell them plainly what you understood and ask if "
-          + "that is their answer; if they say it again or confirm it, "
-          + "record it." : ""));
+          + "that is their answer, about this one line, quoting their "
+          + "words exactly; if they say it again or confirm it, record "
+          + "it." : ""));
       // taken back: the earlier words stay shown, to confirm or change
       const had = floor[f.field];
       if (had && marketingRetracts(own || v)) {

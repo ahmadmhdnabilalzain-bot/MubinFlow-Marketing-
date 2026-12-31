@@ -278,7 +278,9 @@ Partial<MarketingIntakeChatState> {
     floor[k] = f.floor[k]!;
     prefilled[k] = "read";
   }
-  return { ...(f.sentBack ? { sentBack: f.sentBack } : {}),
+  // a line confirmed in a refused turn is not recorded: it stays held
+  return { ...(f.sentBack ? { sentBack: { ...st.sentBack, ...f.sentBack } }
+    : {}),
     ...(f.withdrawn.length ? { floor, prefilled } : {}) };
 }
 

@@ -34,6 +34,8 @@ it.each(MARKETING_INTAKE_SERVICES)(
     expect(stagedChatRules(service)).toContain("A put-off, a non-answer "
       + "or \"look at my page\" is never saved as an answer: save "
       + "nothing, say what is missing and ask again.");
+    expect(stagedChatRules(service)).toContain("ask about it alone, "
+      + "quoting their words exactly, one line to a message");
   });
 
 it.each([/for a page, open it and propose what you read for their yes/,
