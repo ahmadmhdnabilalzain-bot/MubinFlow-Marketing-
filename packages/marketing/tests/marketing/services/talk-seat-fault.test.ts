@@ -31,8 +31,8 @@ const fine: MarketingTeamSeats = {
     ...t.ruler ? { stands: true } : {} }),
   confirm: async () => ({ settled: true, words: "as I see it" }) };
 
-const run = async (s: Store, of: MarketingTeamSeats, n = 1) => {
-  for (let i = 0; i < n; i++) await marketingTeamTalkRun(s, CLIENT, of, AT);
+const run = async (s: Store, of: MarketingTeamSeats, n = 1, at = AT) => {
+  for (let i = 0; i < n; i++) await marketingTeamTalkRun(s, CLIENT, of, at);
 };
 const turns = async (s: Store) => {
   const r = await s.get(CLIENT, "consult", ID);
@@ -61,7 +61,9 @@ describe("a team talk's seat that cannot be asked", () => {
       await run(s, failing(accountFault("refused")), 2);
       expect(await turns(s)).toBe(had);
       expect(await open(s)).toHaveLength(1);
-      await run(s, fine);
+      // the failed call's seat is due again 10 minutes on
+      await run(s, fine, 1,
+        new Date(Date.parse(AT) + 10 * 60_000).toISOString());
       expect(await open(s)).toHaveLength(0);
     });
 });

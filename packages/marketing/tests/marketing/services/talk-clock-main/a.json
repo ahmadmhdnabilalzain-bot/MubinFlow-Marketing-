@@ -1,0 +1,60 @@
+{
+ "id": "talk-1",
+ "client": "demo-bakery",
+ "channel": "consult",
+ "asker": "copywriter",
+ "to": "creative-director",
+ "askerTask": "talk-1",
+ "consultTask": "talk-1",
+ "n": 1,
+ "question": "Which offer?",
+ "state": "answered",
+ "askedAt": "2026-12-07T08:59:00.000Z",
+ "turns": [
+  {
+   "by": "copywriter",
+   "kind": "ask",
+   "text": "Which offer?",
+   "at": "2026-12-07T08:59:00.000Z"
+  },
+  {
+   "by": "creative-director",
+   "kind": "answer",
+   "text": "The spring offer.",
+   "at": "2026-12-07T08:59:00.000Z"
+  },
+  {
+   "by": "copywriter",
+   "kind": "event",
+   "text": "copywriter gave no words when asked",
+   "at": "2026-12-07T08:59:00.000Z"
+  },
+  {
+   "by": "copywriter",
+   "kind": "event",
+   "text": "copywriter gave no words when asked",
+   "at": "2026-12-07T08:59:00.000Z"
+  },
+  {
+   "by": "copywriter",
+   "kind": "event",
+   "text": "copywriter gave no words when asked",
+   "at": "2026-12-07T08:59:00.000Z"
+  },
+  {
+   "by": "copywriter",
+   "kind": "event",
+   "text": "copywriter is asked again",
+   "at": "2026-12-07T09:09:00.000Z",
+   "reasked": true
+  },
+  {
+   "by": "copywriter",
+   "kind": "event",
+   "text": "copywriter gave no words when asked",
+   "at": "2026-12-07T09:09:00.000Z"
+  }
+ ],
+ "answer": "The spring offer.",
+ "answeredAt": "2026-12-07T08:59:00.000Z"
+}

@@ -65,7 +65,9 @@ describe("intake-review", () => {
     await expect(intakeRound(r, false, 4, lost)).rejects.toThrow();
     expect((await intakeTalk(r)).state).not.toBe("confirmed");
     expect(await marketingTalkHold(r.ports.store, CLIENT)).not.toBeNull();
-    await intakeRound(r, false, 5, INTAKE_RULER);
+    // the failed seat is due again ten minutes on
+    await intakeRound(r, false, 5, INTAKE_RULER,
+      "2026-12-26T09:10:00.000Z");
     expect((await intakeTalk(r)).state).toBe("confirmed");
   });
 });

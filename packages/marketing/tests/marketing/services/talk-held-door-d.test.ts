@@ -6,12 +6,13 @@ import {
   marketingTeamTalkId, marketingTeamTalkOpen,
   type MarketingTeamSeats,
 } from "../../../src/marketing";
-import { marketingTeamTalkRun }
+import { marketingTeamTalkRun, dueTimes }
   from "./pointed-host";
 
 const CLIENT = "cafe", KEY = "cafe/launch/J1";
 const NOW = () => "2026-12-20T09:00:00Z";
 const ID = marketingTeamTalkId(CLIENT, KEY, NOW());
+let tick = dueTimes(NOW());
 const RAISER = "operations-manager", DECIDER = "account-manager";
 const ABOVE = "managing-director";
 const WORDS = "The agent is back on; ask it again.";
@@ -40,9 +41,10 @@ function seats(how: { silent?: string; no?: boolean } = {}) {
     } };
   return { of, asked };
 }
-const run = async (s: Store, of: MarketingTeamSeats, n = 1) => {
+const run = async (s: Store, of: MarketingTeamSeats, n = 1,
+  when: (s: Store) => string = (x) => tick(x)) => {
   for (let i = 0; i < n; i++) {
-    await marketingTeamTalkRun(s, CLIENT, of, NOW());
+    await marketingTeamTalkRun(s, CLIENT, of, when(s));
   }
 };
 const talk = async (s: Store) => {
@@ -54,9 +56,13 @@ const alarms = async (s: Store) => {
   const l = await s.list(CLIENT, "alarm", () => true);
   return l.ok ? l.records.map((x) => x.record) : [];
 };
-const answer = (s: Store, subject: string) => marketingAnswerAlarm(s,
-  CLIENT, "talk-held", subject, NOW(), "account-manager",
-  { kind: "action", words: WORDS });
+const answer = async (s: Store, subject: string) => {
+  const got = await marketingAnswerAlarm(s, CLIENT, "talk-held", subject,
+    NOW(), "account-manager", { kind: "action", words: WORDS });
+  // released: the seats' times are counted anew
+  if (got.ok) tick = dueTimes("2026-12-24T09:00:00Z");
+  return got;
+};
 
 async function held() {
   const s = await opened();
@@ -94,7 +100,7 @@ describe("answering the talk-held alarm", () => {
     await answer(s, first);
     const x = seats({ silent: RAISER });
     for (let i = 0; i < 4; i += 1) {
-      await marketingTeamTalkRun(s, CLIENT, x.of, "2026-12-24T09:00:00Z");
+      await marketingTeamTalkRun(s, CLIENT, x.of, tick(s));
     }
     const [old, now] = await alarms(s);
     // the answer stays on its own row; the new hold is told
@@ -105,10 +111,10 @@ describe("answering the talk-held alarm", () => {
   });
   it("gives the manager its rulings afresh after three", async () => {
     const s = await opened();
-    await run(s, seats({ no: true }).of, 5);
+    await run(s, seats({ no: true }).of, 5, NOW);
     await answer(s, (await alarms(s))[0]!.subject);
     const x = seats({ no: true });
-    await run(s, x.of, 10);
+    await run(s, x.of, 10, NOW);
     expect(x.asked.filter((a) => a === ABOVE)).toHaveLength(3);
     expect(await alarms(s)).toHaveLength(2);
   });

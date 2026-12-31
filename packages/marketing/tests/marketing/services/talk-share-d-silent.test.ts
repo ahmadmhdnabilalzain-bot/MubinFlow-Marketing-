@@ -7,11 +7,12 @@ import {
   marketingTeamTalkOpen, MarketingTeamActFailed,
   type MarketingTeamSeats,
 } from "../../../src/marketing";
-import { marketingTeamTalkRun }
+import { marketingTeamTalkRun, dueTimes }
   from "./pointed-host";
 
 const CLIENT = "cafe", NOW = "2026-12-25T08:00:00Z";
 const KEY = "cafe/launch/J1", ID = marketingTeamTalkId(CLIENT, KEY, NOW);
+const tick = dueTimes(NOW);
 const RAISER = "operations-manager", DECIDER = "account-manager";
 type Store = ReturnType<typeof marketingMemoryStore>;
 
@@ -51,7 +52,7 @@ function seats(silent: string[], settled = true) {
 }
 const turns = async (s: Store, x: MarketingTeamSeats, n: number) => {
   for (let i = 0; i < n; i += 1) {
-    await marketingTeamTalkRun(s, CLIENT, x, NOW);
+    await marketingTeamTalkRun(s, CLIENT, x, tick(s));
   }
 };
 

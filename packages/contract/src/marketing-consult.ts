@@ -122,6 +122,8 @@ const Turn = z.strictObject({
   refusal: z.boolean().optional(),
   /** A person released the hold here: asks and tries start again. */
   released: z.boolean().optional(),
+  /** A person asked for another try: every seat starts afresh. */
+  tried: z.boolean().optional(),
   /** A missing confirmation is asked again: askings new, tries kept. */
   reasked: z.boolean().optional(),
   /** A hold for saying nothing: waking the seat lifts it. */

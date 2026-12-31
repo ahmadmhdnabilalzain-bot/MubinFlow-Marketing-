@@ -1,0 +1,37 @@
+{
+ "id": "talk-1",
+ "client": "demo-bakery",
+ "channel": "consult",
+ "asker": "copywriter",
+ "to": "creative-director",
+ "askerTask": "talk-1",
+ "consultTask": "talk-1",
+ "n": 1,
+ "question": "Which offer?",
+ "state": "answered",
+ "askedAt": "2026-12-07T08:59:00.000Z",
+ "turns": [
+  {
+   "by": "copywriter",
+   "kind": "ask",
+   "text": "Which offer?",
+   "at": "2026-12-07T08:59:00.000Z"
+  },
+  {
+   "by": "managing-director",
+   "kind": "ruling",
+   "text": "The spring one.",
+   "at": "2026-12-07T08:59:00.000Z"
+  },
+  {
+   "by": "creative-director",
+   "kind": "again",
+   "text": "Spring is sold out.",
+   "at": "2026-12-07T08:59:00.000Z"
+  }
+ ],
+ "ruler": "managing-director",
+ "answer": "The spring one.",
+ "answeredAt": "2026-12-07T08:59:00.000Z",
+ "stands": true
+}
