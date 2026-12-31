@@ -311,7 +311,6 @@ packages/pilot/src/page-index.ts
 packages/pilot/src/page-intake.ts
 packages/pilot/src/page-more.ts
 packages/pilot/src/page-phase1.ts
-packages/pilot/src/page-recommend.ts
 packages/pilot/src/page-runs.ts
 packages/pilot/src/page.ts
 packages/proof-gpu/checks/run.mjs

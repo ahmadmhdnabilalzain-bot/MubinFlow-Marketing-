@@ -1,4 +1,4 @@
-# dependencies: 41
+# dependencies: 40
 # path | why it is useless | what was searched | size
 ## apps/web
 apps/web/package.json#@payroll/marketing-domain-connect | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
@@ -6,8 +6,6 @@ apps/web/package.json#@types/web-push | dependency that no file of this package 
 apps/web/package.json#zod | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 ## packages/connect-gbp
 packages/connect-gbp/package.json#zod | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
-## packages/connect-pinterest
-packages/connect-pinterest/package.json#zod | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 ## packages/connect-threads
 packages/connect-threads/package.json#zod | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 ## packages/connect-youtube
@@ -32,6 +30,8 @@ packages/intake-reader/package.json#tsx | dependency that no file of this packag
 ## packages/logo-library
 packages/logo-library/package.json#@payroll/marketing-brand-kit | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 packages/logo-library/package.json#playwright-core | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/notify
+packages/notify/package.json#@payroll/engine | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 ## packages/piece-make
 packages/piece-make/package.json#@payroll/marketing-media-gen | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 ## packages/proof-gpu
@@ -41,7 +41,6 @@ packages/proof-law/package.json#@payroll/marketing-site-judge | dependency that 
 ## packages/road
 packages/road/package.json#@electric-sql/pglite | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 packages/road/package.json#@payroll/marketing-pay-stripe | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
-packages/road/package.json#@payroll/marketing-signup | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 packages/road/package.json#@payroll/marketing-watch | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 packages/road/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 packages/road/package.json#zod | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1

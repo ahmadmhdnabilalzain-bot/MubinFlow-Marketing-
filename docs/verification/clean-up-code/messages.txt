@@ -1,4 +1,4 @@
-# messages: 67
+# messages: 79
 # path | why it is useless | what was searched | size
 ## apps/web/src
 apps/web/src/messages/en.json#app.auth.goSignUp | message whose key no code holds | key, last word and templates in all code | 1 line each lang
@@ -9,6 +9,21 @@ apps/web/src/messages/en.json#costs.noClients | message whose key no code holds 
 apps/web/src/messages/en.json#costs.noMonths | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#costs.noTable | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#costs.tableHint | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.advisedAgainst | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.boostingForPeriod | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.claimsWeWillNotMake | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.contentForPeriod | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.dossierFindings | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.leavesOut | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.measuredBy | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.needsFromClient | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.notDoing | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.openQuestions | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.productToday | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.sumBuys | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.threeThings | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.whatWeSaw | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#docKeys.workId | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#firstShot.agentHint | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#firstShot.byCause | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#firstShot.causeHint | message whose key no code holds | key, last word and templates in all code | 1 line each lang
@@ -32,10 +47,6 @@ apps/web/src/messages/en.json#me.figures.saysAhead | message whose key no code h
 apps/web/src/messages/en.json#me.figures.saysBehind | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#me.figures.saysEarly | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#me.figures.saysOn | message whose key no code holds | key, last word and templates in all code | 1 line each lang
-apps/web/src/messages/en.json#me.help.assisted | message whose key no code holds | key, last word and templates in all code | 1 line each lang
-apps/web/src/messages/en.json#me.job.steps.buy-domain | message whose key no code holds | key, last word and templates in all code | 1 line each lang
-apps/web/src/messages/en.json#me.job.steps.pick-host | message whose key no code holds | key, last word and templates in all code | 1 line each lang
-apps/web/src/messages/en.json#me.job.steps.pick-registrar | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#me.launch.access.accountIdHint | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#me.launch.access.givenOn | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#me.launch.access.guideTitle | message whose key no code holds | key, last word and templates in all code | 1 line each lang
@@ -68,3 +79,4 @@ apps/web/src/messages/en.json#operator.waitingClient | message whose key no code
 apps/web/src/messages/en.json#operator.waitingHint | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#operator.waitingNow | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#operator.waitingOperator | message whose key no code holds | key, last word and templates in all code | 1 line each lang
+apps/web/src/messages/en.json#titles.clientQuestions | message whose key no code holds | key, last word and templates in all code | 1 line each lang
