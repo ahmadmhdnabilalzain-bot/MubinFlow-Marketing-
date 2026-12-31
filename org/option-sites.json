@@ -71,13 +71,6 @@
    ]
   },
   {
-   "dir": "tools",
-   "file": "drop-concepts.mjs",
-   "export": "dropConcepts",
-   "keeps": "marketingShownOptions",
-   "shows": "the concepts the owner is shown; filed as a showing"
-  },
-  {
    "dir": "tools/lib",
    "file": "visual-flow-moves.mjs",
    "export": "pick",
@@ -592,15 +585,6 @@
    "file": "checks.ts",
    "export": "palettePng",
    "why": "draws a palette check sheet; no pick"
-  },
-  {
-   "dir": "packages/brand-kit/src",
-   "file": "letterforms.ts",
-   "export": "drawnOptions",
-   "why": [
-    "draws the marks; what is shown is kept at logo-routes",
-    "submit"
-   ]
   },
   {
    "dir": "packages/brand-kit/src",

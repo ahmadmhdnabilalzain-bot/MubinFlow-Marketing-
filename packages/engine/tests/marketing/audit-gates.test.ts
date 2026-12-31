@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { marketingPreflightTermsCheck }
   from "../../src/marketing/preflight-terms";
-import { marketingPreflightRun } from "../../src/marketing/preflight";
 import { marketingPreflightText }
   from "../../src/marketing/preflight-common";
 import { marketingBriefReview } from "../../src/marketing/brief-review";
@@ -22,15 +21,6 @@ describe("a delivery range is read by its slowest and fastest", () => {
   });
 });
 
-describe("the pre-flight run", () => {
-  it.each(["claims", "policy"])(
-    "reads the piece's own words whatever %s says", (gate) => {
-      const text = gate === "claims" ? "The best coffee" : "Vodka night";
-      const r = marketingPreflightRun({ kind: "post", text, today,
-        [gate]: { text: "New beans" } });
-      expect(r.ok && r.outcome).toBe("hold");
-    });
-});
 
 describe("a budget the client wrote figure first", () => {
   const read = (stated: string, value: unknown) => marketingBriefReview({

@@ -188,15 +188,6 @@ test("the visual-flow make step refuses a visual artifact while paused",
     assert.match(said.join(" "), /REFUSED 4tr/);
   });
 
-test("the library mode no longer builds procedural models", () => {
-  let err = "";
-  try {
-    execFileSync("node", ["tools/asset-3d.mjs", "build"], { stdio:
-      "pipe" });
-  } catch (e) { err = String(e.stderr); }
-  assert.match(err, /premake refused/);
-  assert.match(err, /banned|approved|procedural/);
-});
 
 test("assertPremake names every refusal", () => {
   try {

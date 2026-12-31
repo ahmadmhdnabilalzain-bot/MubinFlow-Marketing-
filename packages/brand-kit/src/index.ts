@@ -11,15 +11,10 @@ export { shape, fontRecord, fontFile, webFace, type Shaped, type WebFace }
   from "./fonts";
 export { place, type Cmd } from "./geometry";
 export { pathOps } from "./pdf";
-export { checkFrame, checkPiece, type SafeReport } from "./safe-check";
-export { zoneFor, zoneRect } from "./safe-zone";
-export type { Element, PieceInput } from "./safe-types";
 export { makePrintPdf, toPdfX } from "./print-pdfx";
 export { bundledProfile, loadProfile } from "./print-profile";
 export type { PrintProfile } from "./print-profile";
 export { buildPage, geometry, type PrintJob } from "./print-page";
-export { preflight } from "./print-preflight";
-export { convertHex } from "./print-cmyk";
 export { buildKitFull, type FullKit, type Pending } from "./kit-extra";
 export { MATRIX, matrixPaths } from "./file-matrix";
 export { toPdfX4 } from "./print-x4";

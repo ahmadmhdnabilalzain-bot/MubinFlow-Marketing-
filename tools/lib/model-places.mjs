@@ -25,8 +25,6 @@ const table = 'the two names as a list or a price row';
 /** Files that may take SONNET, OPUS or PAIR from claude-pair.mjs. */
 export const USES_THE_PAIR = {
   'apps/web/src/server/chat-presence.ts': reader,
-  'apps/web/scripts/live-chat-player.ts': exam,
-  'apps/web/scripts/measure-picture-tokens.ts': tool,
   'packages/runner/src/intake-watch.ts': 'the watcher and mail reader: '
     + 'no agent file',
   'packages/runner/src/sorter.ts': reader,
@@ -41,11 +39,8 @@ export const USES_THE_PAIR = {
   'packages/e2e-agency/src/practice/planted.ts': exam,
   'packages/e2e-agency/src/practice/rejudge.ts': exam,
   'packages/e2e-agency/src/practice/round.ts': exam,
-  'tools/fal-proof.mjs': tool,
-  'tools/seat-sees-website-live.mjs': exam,
   'tools/lib/arabic-headlines.mjs': table,
   'tools/lib/capacity-inputs.mjs': table,
-  'tools/lib/load-engine.mjs': table,
   'tools/lib/no-gemini-arabic.mjs': 'the second Arabic read: no agent',
   'tools/lib/people-read.mjs': reader,
   'tools/lib/reader-prompts.mjs': reader,
@@ -63,5 +58,4 @@ export const USES_THE_PAIR = {
 export const BILLED_NOT_SPOKEN = {
   'apps/web/src/server/chat-presence.ts': 'judges whether the client asks '
     + 'if we are there; billed to client onboarding',
-  'apps/web/scripts/live-chat-player.ts': 'plays the client in a live run',
 };

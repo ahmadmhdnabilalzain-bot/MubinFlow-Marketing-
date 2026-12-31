@@ -16,7 +16,6 @@
     "@payroll/marketing-ig-study": "workspace:*",
     "@payroll/marketing-package-plan": "workspace:*",
     "@payroll/marketing-rival-find": "workspace:*",
-    "@payroll/marketing-shop-read": "workspace:*",
     "@payroll/marketing-social-templates": "workspace:*",
     "@payroll/marketing-spec-cost": "workspace:*"
   },

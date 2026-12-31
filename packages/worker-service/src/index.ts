@@ -23,7 +23,6 @@ export {
   decideLesson, exportMonthly, lessonsNote, resultLessonsStep,
 } from "./result-lessons-job";
 export { answerAlarm, escalateAlarms, raiseAlarm } from "./figures-alarm";
-export { writeLearningNote, hourToPost } from "./figures-learn";
 export type { FigureDeps } from "./figures-deps";
 export { gulfDay, spendGates, type SpendAnswer, type UnitGate,
   type WalkGate } from "./spend-gate";

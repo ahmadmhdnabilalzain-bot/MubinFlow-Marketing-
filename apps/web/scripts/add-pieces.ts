@@ -45,7 +45,7 @@ const id = (n: number) =>
 
 const ART = new URL("../../../lab/w-app-visual-2/art/", import.meta.url);
 
-/** Our own sample picture n (tools/app-art.mjs), or a plain colour
+/** Our own sample picture n, or a plain colour
  * when it has not been made. */
 export function picture(n: number, fallback: [number, number, number]) {
   const f = new URL(`0${n}.jpg`, ART);

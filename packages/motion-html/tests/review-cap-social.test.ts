@@ -5,7 +5,7 @@ import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { makeGif, makeLoopMp4, postLoop } from "../src";
+import { postLoop } from "../src";
 import { brand } from "./fixtures";
 
 const dir = mkdtempSync(join(tmpdir(), "review-loop-"));
@@ -14,19 +14,6 @@ const clip = join(dir, "clip.mp4");
 execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i",
   "testsrc=s=160x160:d=1:r=10", "-pix_fmt", "yuv420p", clip]);
 
-describe("a file over the cap is not left behind", () => {
-  it("the GIF", () => {
-    const out = join(dir, "big.gif");
-    expect(() => makeGif(clip, out, { maxBytes: 100 })).toThrow(RangeError);
-    expect(existsSync(out)).toBe(false);
-  });
-  it("the loop MP4", () => {
-    const out = join(dir, "big.mp4");
-    expect(() => makeLoopMp4(clip, out, { maxBytes: 100 }))
-      .toThrow(RangeError);
-    expect(existsSync(out)).toBe(false);
-  });
-});
 
 describe("the background picture's name is a safe URL", () => {
   const url = (image: string): string => {

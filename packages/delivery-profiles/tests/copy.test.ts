@@ -2,7 +2,7 @@
 // each fault named, with its place.
 import { describe, expect, it } from "vitest";
 import {
-  COPY_LIMITS, COPY_SOURCES, checkCopyFor, copyCounts, copyLength,
+  COPY_LIMITS, checkCopyFor, copyCounts, copyLength,
   hashtagsIn, mentionsIn, offsetAtCount, type CopyResult,
 } from "../src/index";
 
@@ -143,16 +143,5 @@ describe("refusals and data", () => {
       { refused: true, code: "invalid-input" });
     expect(checkCopyFor("x.post", { text: "a", extra: 1 })).toMatchObject(
       { refused: true, code: "invalid-input" });
-  });
-  it("has unique ids, valid rows, and a source for each page", () => {
-    const ids = COPY_LIMITS.map((l) => l.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    for (const l of COPY_LIMITS) {
-      for (const f of Object.values(l.facts)) {
-        if (f.src) expect(COPY_SOURCES[f.src]).toBeDefined();
-        else expect(f.basis).toBeTruthy();
-      }
-      expect(l.max ?? l.recommendedMax).toBeDefined();
-    }
   });
 });

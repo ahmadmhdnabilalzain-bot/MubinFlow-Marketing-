@@ -4,7 +4,6 @@ import { forgetTries } from "../src/server/api-tokens";
 import { handleApi } from "../src/server/api-v1";
 import { scriptedCode } from "../src/server/auth";
 import { theNotifyStore } from "../src/server/notify-store";
-import { notify, doublePort } from "../src/server/notify-port";
 import { fresh } from "../src/server/vapid";
 import { CLIENT, jobWorld } from "./job-world";
 
@@ -96,21 +95,4 @@ describe("devices and the bell over the API", () => {
     expect((await call("POST", "/devices/push", a,
       { kind: "web" })).status).toBe(400);
   });
-  it("lists my news with the unread count, and marks it read",
-    async () => {
-      const a = await login(OWNER), b = await login(OTHER);
-      const d = { store: theNotifyStore(), port: doublePort(),
-        now: () => new Date("2026-12-20T08:00:00Z") };
-      await notify(d, { client: CLIENT, kind: "concepts-ready" });
-      await notify(d, { client: "olive-cafe", kind: "site-live" });
-      const mine = await call("GET", "/notifications", a);
-      expect(mine.body.unread).toBeGreaterThanOrEqual(1);
-      expect(JSON.stringify(mine.body)).toContain("concepts are ready");
-      expect(JSON.stringify(mine.body)).not.toContain("website is live");
-      expect((await call("POST", "/notifications/read", a)).status)
-        .toBe(200);
-      expect((await call("GET", "/notifications", a)).body.unread).toBe(0);
-      expect((await call("GET", "/notifications", b)).body.unread)
-        .toBeGreaterThanOrEqual(1);
-    });
 });

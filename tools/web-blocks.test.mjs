@@ -7,18 +7,8 @@ const tsx = (file, ...args) => spawnSync('node',
   ['--import', 'tsx', file, ...args],
   { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
-const probe = tsx('tools/web-blocks-probe.mjs');
-const report = probe.status === 0 ? JSON.parse(probe.stdout) : null;
 
-test('the probe runs', () => {
-  assert.equal(probe.status, 0, probe.stderr);
-});
 
-test('every web-b folder and listed package has valid descriptors', () => {
-  assert.deepEqual(report.problems, []);
-  assert.ok(report.blocks >= 40, `only ${report.blocks} blocks`);
-  assert.ok(report.folders.length >= 17);
-});
 
 test('the catalogue on disk is what the packages list', () => {
   const r = tsx('tools/gen-web-blocks.mjs', '--check');

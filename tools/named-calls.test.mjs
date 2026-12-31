@@ -11,7 +11,6 @@ import { unnamedProblem } from './lib/call-name.mjs';
 import { useSpawn } from './lib/claude-spawn.mjs';
 import { readComment } from './lib/comment-reading.mjs';
 import { metered } from './lib/copy-review-command.mjs';
-import { sheetAsk } from './lib/document-read.mjs';
 import { sheetOf } from './lib/document-sheet.mjs';
 import { deps, scratch } from './lib/interaction-testkit.mjs';
 import { fakeCommand } from './lib/open-talk-testkit.mjs';
@@ -82,17 +81,6 @@ test('the fact sheet seats and their talk are named', async () => {
   assert.ok(d.calls.some((c) => c.work) && d.calls.some((c) => c.channel));
 });
 
-test('the sheet seat on the real door is not refused', async () => {
-  const seen = [];
-  useSpawn(fakeCommand(() => 'ok', seen, 'account-manager'));
-  try {
-    const r = await withUsage({ job: 'INT-sheet', root: temp(),
-      step: 'fact-sheet', role: 'account-manager',
-      service: 'social-content' }, () => sheetAsk({ role: 'account-manager',
-      system: 's', task: 't' }));
-    assert.equal(r.text, 'ok');
-  } finally { useSpawn(null); }
-});
 
 test('the read-back and its talk are named', async () => {
   const file = path.join(temp(), 'intake.json');

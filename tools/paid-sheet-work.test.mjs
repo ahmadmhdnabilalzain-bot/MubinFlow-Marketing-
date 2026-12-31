@@ -4,7 +4,6 @@ import 'tsx';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sheetOf } from './lib/document-sheet.mjs';
-import { sheetAsk } from './lib/document-read.mjs';
 import { had } from './lib/had-testkit.mjs';
 
 const LINE = { area: 'product', say: 'It sorts post', page: '1' };
@@ -40,13 +39,3 @@ test('the writer and the mend declare work; the reader is asked by its '
     .map(([, w, c]) => `${w} ${c}`))], ['undefined document-sheet']);
 });
 
-test('the sheet\'s own door hands the work on, not the channel', async () => {
-  const got = [];
-  const call = async (q) => got.push([q.work, q.channel]);
-  await sheetAsk({ role: 'client-onboarding', system: 's', task: 't',
-    model: 'm', work: 'client-brief' }, call);
-  await sheetAsk({ role: 'account-manager', system: 's', task: 't',
-    model: 'm' }, call);
-  assert.deepEqual(got, [['client-brief', undefined],
-    [undefined, 'document-sheet']]);
-});

@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 import { guideHtml } from "../src/guide";
 import { type Cell, clipFree, misuseCells } from "../src/guide-misuse";
 import { layout, lockupNames } from "../src/lockups";
-import { drawnOptions } from "../src/letterforms";
 import { contrast } from "../src/colour";
 import { sidra } from "./brands";
 import held from "../../../org/client-arabic/held.json";
@@ -26,16 +25,6 @@ describe("brand guide", () => {
     expect(html).toContain('font-family:"inter-bold"');
   });
 
-  it("never lets a misuse example clip", () => {
-    const wide = { ...sidra, wordmark: { ...sidra.wordmark,
-      latin: drawnOptions("Sidra Tea House", "green")[2]!.line } };
-    for (const id of [sidra, wide]) {
-      const lk = layout(id, "horizontal");
-      const cells = misuseCells(id, lk);
-      expect(cells).toHaveLength(8);
-      for (const c of cells) expect(clipFree(c), c.label).toBe(true);
-    }
-  });
 
   it("measures the transformed artwork, not the original", () => {
     const lk = layout(sidra, "horizontal");

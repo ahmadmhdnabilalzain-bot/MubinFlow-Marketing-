@@ -30,7 +30,6 @@ const PLACES: Record<string, Place> = {
   [`${E}silence.ts`]: [1, null, "the rule itself"],
   [`${E}silence-action.ts`]: [1, null, "the rule itself"],
   ["apps/web/src/app/client/actions.ts"]: [1, null, "a form's field"],
-  ["tools/contra-live.mjs"]: [1, null, "a proof; approves nothing"],
 };
 
 const sources = (): string[] => [...readdirSync(path.join(ROOT,

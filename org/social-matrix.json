@@ -32,7 +32,6 @@
    ],
    "ours": [
     "packages/package-plan/src/mix.ts",
-    "packages/social-chain/src/make.ts",
     "packages/spec-cost/src/index.ts"
    ]
   },
@@ -356,7 +355,6 @@
    ],
    "ours": [
     "packages/ig-study/src/index.ts",
-    "packages/rival-find/src/index.ts",
     "skills/social-media-manager/playbooks/competitor-and-benchmark-watch.md"
    ]
   },

@@ -7,7 +7,6 @@ import { picturePromptFaults } from './lib/plan-picture.mjs';
 import { coverage } from './lib/plan-words.mjs';
 import { sheetOf, sheetReasons } from './lib/plan-sheet.mjs';
 import { planFaults } from './lib/plan-trace.mjs';
-import { checkScript } from './ad-script-check.mjs';
 import { GOOD } from './lib/ad-script-fixtures.mjs';
 
 const BEATS = ['hook', 'problem', 'solution', 'proof', 'cta'];
@@ -81,11 +80,3 @@ test('sheet: a planned shot the film never made is reported', () => {
     JSON.stringify(sheetReasons(sheet)));
 });
 
-test('script: a line of many words in zero seconds is too fast', () => {
-  const s = structuredClone(GOOD.EXPLAINER);
-  const l = s.body.find((x) => x.beat === 'proof') ?? s.body[0];
-  l.say = 'one two three four five six seven eight nine ten';
-  l.t1 = l.t0;
-  const f = checkScript(s).filter((x) => x.rule === 'words-per-second');
-  assert.ok(f.length > 0, JSON.stringify(checkScript(s)));
-});

@@ -38,17 +38,6 @@ test('the writer is told the colours, the offer and the rules', async () => {
     'mubinflow-social-1', brief)).brandColours.accent, '#F7C948');
 });
 
-test('the order runs from intake to delivery on stand-ins', () => {
-  const r = spawnSync(process.execPath, ['--import', 'tsx',
-    'tools/social-order-rehearsal.mjs'], { cwd: root, encoding: 'utf8',
-    timeout: 280_000 });
-  assert.equal(r.status, 0, r.stdout + r.stderr);
-  // our own brief names no language: English alone (4yz)
-  assert.match(r.stdout, /p1 carousel approved, 4 file/);
-  assert.doesNotMatch(r.stdout, /-ar[.-]/);
-  assert.match(r.stdout, /voice line now: One team, and you approve it/);
-  assert.match(r.stdout, /stops with "review held \(4ts\)"/);
-});
 
 test('planted: a second real run at the same time spends nothing', () => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'run-'));

@@ -45,8 +45,6 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(call, order)' },
   { file: 'tools/lib/social-pictures.mjs', call: 'picture prompt writer',
     needle: 'orderAsk(claudeAsk, d.order)' },
-  { file: 'tools/social-order-live.mjs', call: 'social copywriter (loop)',
-    needle: 'orderAsk(claudeAsk, orderFile)' },
   { file: 'tools/lib/logo-ports-order.mjs', call: 'logo order agents',
     needle: 'orderAsk(raw, orderFile)' },
   { file: 'tools/lib/logo-symbol-ports.mjs', call: 'logo symbol seats',
@@ -116,9 +114,6 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/voice-cast-seat.mjs',
     why: 'it picks one voice row for the character the prepared list, '
       + 'written from the order, names; it writes nothing of the order' },
-  { file: 'tools/lib/document-read.mjs',
-    why: 'it reads a client\'s document into their profile, which the '
-      + 'order context then carries; it makes nothing for an order' },
   { file: 'tools/lib/usage.mjs',
     why: 'the meter: it makes no work of its own' },
   { file: 'tools/lib/actions-scan.mjs',
@@ -180,13 +175,6 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/bar-judge.mjs',
     why: 'the blind bar comparison: sets are shuffled and stripped of '
       + 'every mark of their maker, so no order context may reach it' },
-  { file: 'tools/seat-sees-website-live.mjs',
-    why: 'a live proof run of one page for a made-up client; it '
-      + 'delivers nothing and its asks are the recording seat\'s' },
-  { file: 'tools/web-orders-live.mjs',
-    why: 'a live proof run for made-up clients; it delivers nothing' },
-  { file: 'tools/web-reach-bake-live.mjs',
-    why: 'a live proof run for a made-up client; it delivers nothing' },
   { file: 'tools/lib/live-run-exec.mjs',
     why: 'the live harness asks on the owner-held gap rows, not an '
       + 'order (4sm)' },
@@ -200,8 +188,7 @@ export const NOT_ON_AN_ORDER = [
     why: 'the film prompt writer is given the prompt its caller built '
       + 'from the confirmed brief and the one character; the order is '
       + 'only an id here, never the order itself (4vy)' },
-  ...['cursors-beat', 'effects-beat', 'interface-beat', 'logo-beat',
-    'mockup-beat', 'pack-beat', 'shaders-beat', 'templates-beat',
-    'props-judge', 'scenes-judge', 'effects-imagery-judge'].map((n) => ({
+  ...['effects-beat',
+    'effects-imagery-judge'].map((n) => ({
     file: `tools/${n}.mjs`, why: LIB })),
 ];

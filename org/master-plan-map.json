@@ -228,7 +228,6 @@
     "packages/engine/src/marketing/release.ts",
     "packages/engine/src/marketing/carry-out.ts",
     "packages/host-prod/src/gate.ts", "org/release-policy/never.json",
-    "packages/engine/src/marketing/preflight.ts",
     "packages/engine/src/marketing/spend-watch.ts"
    ],
    "gap": [
@@ -255,8 +254,7 @@
    "status": "partial",
    "where": [
     "packages/contract/src/marketing-art-client-brief.ts",
-    "packages/contract/src/marketing-art-access-checklist.ts",
-    "packages/engine/src/marketing/preflight-claims.ts"
+    "packages/contract/src/marketing-art-access-checklist.ts"
    ],
    "gap": [
     "No versioned fact with source, time, confidence, owner and",
@@ -344,9 +342,8 @@
    "title": "Social quality gates",
    "status": "partial",
    "where": [
-    "packages/engine/src/marketing/preflight.ts",
-    "packages/engine/src/marketing/rights-gate.ts", "packages/arabic-gate",
-    "packages/copy-lint", "packages/image-score", "packages/audio-check"
+    "packages/arabic-gate",
+    "packages/copy-lint", "packages/audio-check"
    ],
    "gap": [
     "Claims, rights, Arabic and format gates run. Sound is",
@@ -405,7 +402,7 @@
     "packages/brand-kit/src/file-matrix.ts",
     "packages/business-kit/src/qr.ts",
     "packages/business-kit/src/signature.ts",
-    "packages/business-kit/src/idml", "packages/vector-kit"
+    "packages/vector-kit"
    ],
    "gap": [
     "Variants, exports, cards, signatures, print files held.",
@@ -419,7 +416,6 @@
    "title": "Brand quality engine",
    "status": "partial",
    "where": [
-    "packages/brand-kit/src/safe-contrast.ts",
     "packages/brand-kit/src/legible.ts", "packages/brand-kit/src/checks.ts",
     "packages/vector-kit"
    ],
@@ -522,8 +518,7 @@
    "status": "partial",
    "where": [
     "packages/site-check", "packages/site-audit", "packages/arabic-check",
-    "packages/stranger-test", "packages/site-judge",
-    "packages/connect-wordpress/src/rollback.ts"
+    "packages/stranger-test", "packages/site-judge"
    ],
    "gap": [
     "Browser, contrast, Arabic and re-skin gates run. No WCAG 2.2",
@@ -576,9 +571,7 @@
    "status": "partial",
    "where": [
     "packages/ai-visibility/src/prompts.ts",
-    "packages/ai-visibility/src/track.ts",
-    "packages/engine/src/marketing/ai-answer-run.ts",
-    "packages/engine/src/marketing/ai-answer-trend.ts"
+    "packages/ai-visibility/src/track.ts"
    ],
    "gap": [
     "Query set, dated runs and trend exist. Panel size, fixed",
@@ -591,7 +584,7 @@
    "title": "SEO/GEO quality rules",
    "status": "partial",
    "where": [
-    "skills/seo-specialist", "packages/engine/src/marketing/preflight.ts"
+    "skills/seo-specialist" 
    ],
    "gap": [
     "Rules live in packs and preflight. No test that blocks",
@@ -828,8 +821,6 @@
    "title": "Permission and action boundaries",
    "status": "partial",
    "where": [
-    "packages/engine/src/marketing/preflight-consent.ts",
-    "packages/engine/src/marketing/rights-check.ts",
     "packages/host-prod/src/capabilities.ts"
    ],
    "gap": [
@@ -858,7 +849,6 @@
    "title": "Content and reputational guardrails",
    "status": "partial",
    "where": [
-    "packages/engine/src/marketing/preflight-claims.ts",
     "packages/engine/src/marketing/regulated.ts",
     "packages/engine/src/marketing/spike-detect.ts"
    ],
@@ -968,7 +958,7 @@
    "title": "Business KPIs",
    "status": "partial",
    "where": [
-    "tools/run-costs.mjs", "tools/usage-report.mjs",
+    
     "packages/engine/src/marketing/health-score.ts",
     "apps/web/src/app/owner/health"
    ],

@@ -44,9 +44,6 @@ const CARRIED = {
     'a duty naming the project plan\'s own pack'],
   'packages/domain-connect/src/plain.ts': ['from the guide',
     'told to the client, who holds the guide'],
-  'packages/logo-library/src/pack-docs.ts': ['by the pack test',
-    'a README for a developer'],
-  'tools/client-memory-dry-run.mjs': ['against the bar', 'a printed head'],
   'tools/lib/film-bar.mjs': ['against the bar', 'a refusal message'],
 };
 

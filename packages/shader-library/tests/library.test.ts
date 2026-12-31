@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { MARKETING_SHADERS, marketingShaderById,
   marketingShaderSchema, marketingShaderDefaults,
   marketingShaderNormalise, marketingLoopAngle, marketingFragment,
-  marketingShaderCatalogue, MarketingShader, LOOP_SECONDS }
+  marketingShaderCatalogue, LOOP_SECONDS }
   from "../src/index";
 
 const FAMILIES = ["sky", "aurora", "water", "fabric", "vortex", "light",
@@ -115,17 +115,3 @@ describe("loop and catalogue", () => {
   });
 });
 
-describe("the React component", () => {
-  it("renders a labelled canvas that a reader can name", () => {
-    const html = renderToString(createElement(MarketingShader,
-      { id: "dawn-sky" }));
-    expect(html).toContain("<canvas");
-    expect(html).toContain('role="img"');
-    expect(html).toContain(marketingShaderById("dawn-sky").about);
-  });
-  it("takes a custom label", () => {
-    const html = renderToString(createElement(MarketingShader,
-      { id: "dawn-sky", label: "Morning sky" }));
-    expect(html).toContain('aria-label="Morning sky"');
-  });
-});

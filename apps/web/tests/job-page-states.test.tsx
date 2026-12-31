@@ -16,10 +16,6 @@ vi.mock("../src/server/data/mine-motion", () => ({
   motionCard: async () => ({ ok: false }) }));
 vi.mock("../src/server/data/mine-scene", () => ({
   sceneCard: async () => ({ ok: false }) }));
-vi.mock("../src/server/data/mine-backup", () => ({
-  backupCard: async () => ({ ok: false }),
-  launchWaits: async () => null, launchCopy: async () => null,
-  launchPaused: async () => false }));
 import { JobApproval, JobChanges, JobPay } from
   "../src/components/client/job-cards";
 import { JobHosting } from "../src/components/client/job-hosting";

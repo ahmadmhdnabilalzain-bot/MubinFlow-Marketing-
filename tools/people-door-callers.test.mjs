@@ -32,7 +32,6 @@ const KNOWN = {
   'packages/host-prod/tests/lost-answer-social-world.ts':
     'a test kit: a stand-in maker behind the picture road',
   'tools/social-film-board.mjs': 'a reel\'s storyboard shots',
-  'tools/social-order-scenario.mjs': 'pictures with nobody asked for',
   'tools/fixtures/gen-loop-scenario.mjs': 'pictures with nobody asked for',
   'tools/lib/paid-kill-roads.mjs': 'the paid tests\' own take',
   'tools/lib/preview-image.mjs': 'the table of models only',

@@ -6,8 +6,7 @@
   "exports": { ".": "./src/index.ts" },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
-    "prove": "tsx scripts/prove.ts"
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@payroll/marketing-motion-html": "workspace:*",

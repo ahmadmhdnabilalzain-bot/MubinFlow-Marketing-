@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  gulfDay, gulfKeyDates, gulfMovingDates, gulfNextWorkingDay,
+  gulfDay, gulfMovingDates, gulfNextWorkingDay,
   gulfWorkingDays,
 } from "../../src/marketing";
 import type { GulfAnnouncement } from "../../src/marketing";
@@ -218,16 +218,3 @@ describe("the next working day", () => {
   });
 });
 
-describe("key dates", () => {
-  it("lists the UAE National Day span with the content moments", () => {
-    const r = gulfKeyDates({ country: "ae", from: "2026-11-01",
-      to: "2026-12-31" });
-    if (!r.ok) throw new Error(r.message);
-    expect(r.dates.map((d) => [d.id, d.date, d.holiday])).toEqual([
-      ["flag-day", "2026-11-03", false],
-      ["commemoration-day", "2026-11-30", false],
-      ["national-day", "2026-12-02", true]]);
-    expect(r.dates[2]).toMatchObject({ days: 2, status: "fixed",
-      nameAr: "اليوم الوطني (عيد الاتحاد)" });
-  });
-});

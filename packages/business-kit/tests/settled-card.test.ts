@@ -3,7 +3,6 @@
 import { describe, expect, it } from "vitest";
 import { viewOf } from "../src/gate";
 import { printCheck } from "../src/file-checks";
-import { template } from "../src/idml/index";
 import { cardFace, printPdf } from "../src/print";
 import { mm, rect } from "../src/page";
 import { encode } from "../src/qr";
@@ -41,16 +40,5 @@ describe("card rules as settled", () => {
     const pc = cardFace(identity, en, 0,
       { qr: encode("https://kuthban.example"), qrSideMm: 16 });
     expect(await refusal(pc)).toMatch(/QR over 14 mm/);
-  });
-  it("lays the editable card inside the same rules", () => {
-    for (const id of ["card-band", "card-type"] as const) {
-      const t = template(id, "ar");
-      expect(t.safe).toBe(6);
-      const small = t.styles.find((s) => s.name === "Small")!;
-      expect(small.size).toBeGreaterThanOrEqual(7.5);
-      for (const f of t.pages.flatMap((p) => p.frames)) {
-        if (f.kind === "text") expect(f.y).toBeGreaterThanOrEqual(6);
-      }
-    }
   });
 });

@@ -3,8 +3,8 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkVoiceFree, duck, duckFilter, judgeVoice, measureLoudness,
-  separate } from "../src";
+import { duck, duckFilter, measureLoudness,
+   } from "../src";
 
 const dir = mkdtempSync(join(tmpdir(), "sep-"));
 function tones(name: string, hz: number[], secs = 2) {
@@ -21,34 +21,7 @@ function tones(name: string, hz: number[], secs = 2) {
   return f;
 }
 
-describe("separate (stub backend, offline)", () => {
-  it("puts the high tone in the voice stem", async () => {
-    const mix = tones("mix.wav", [200, 2000]);
-    const s = await separate(mix, join(dir, "o1"), { backend: "stub" });
-    const v = await measureLoudness(s.vocals);
-    const m = await measureLoudness(s.instrumental);
-    // K-weighting favours 2 kHz, so compare presence, not equality.
-    expect(v.lufs).toBeGreaterThan(m.lufs);
-    expect(m.lufs).toBeGreaterThan(-40);
-  });
-});
 
-describe("voice-free check", () => {
-  it("passes a music-only track", async () => {
-    const r = await checkVoiceFree(tones("music.wav", [200]),
-      join(dir, "o2"), { backend: "stub" });
-    expect(r.voiceFree).toBe(true);
-  });
-  it("fails a track with voice-band content", async () => {
-    const r = await checkVoiceFree(tones("talk.wav", [200, 2000]),
-      join(dir, "o3"), { backend: "stub" });
-    expect(r.voiceFree).toBe(false);
-  });
-  it("treats a silent voice stem as free", () => {
-    expect(judgeVoice(-Infinity, -20).voiceFree).toBe(true);
-    expect(judgeVoice(-30, -20).voiceFree).toBe(false);
-  });
-});
 
 describe("duck", () => {
   it("lowers music while the voice speaks", async () => {

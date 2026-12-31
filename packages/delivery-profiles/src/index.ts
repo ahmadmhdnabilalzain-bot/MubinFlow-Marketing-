@@ -14,7 +14,6 @@ import type { DeliveryProfile } from "./types";
 
 export * from "./types";
 export { SOURCES } from "./sources";
-export { NOT_FOUND } from "./not-found";
 export {
   checkFile, checkMeasured, factFor, readOn, staleness,
   type CheckOptions, type CheckResult, type Staleness,
@@ -44,7 +43,6 @@ export const profilesFor = (platform: string, placement?: string) =>
     && (placement === undefined || p.placement === placement));
 
 export { COPY_LIMITS } from "./copy-data";
-export { COPY_SOURCES } from "./copy-sources";
 export * from "./copy-types";
 export {
   copyCounts, copyLength, hasArabic, hashtagsIn, mentionsIn,
@@ -58,8 +56,4 @@ export * from "./captions-types";
 export { captionLimits, LIMITS_TALL, LIMITS_WIDE } from "./captions-limits";
 export { directionOf, readLength, splitLines } from "./captions-text";
 export { buildCues, groupWords } from "./captions-build";
-export { assertCaptions, checkCues } from "./captions-check";
-export { stamp, toSrt, toVtt } from "./captions-write";
-export { burnInPlan, type BurnPlan, type PlanItem } from "./captions-plan";
 
-export * from "./market-index";

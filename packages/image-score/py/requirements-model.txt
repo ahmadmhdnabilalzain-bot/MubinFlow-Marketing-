@@ -1,2 +1,0 @@
-# Optional: only for the ImageReward prompt-fit scorer.
-image-reward==1.5

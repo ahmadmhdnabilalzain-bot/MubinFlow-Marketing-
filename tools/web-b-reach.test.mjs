@@ -2,8 +2,7 @@
 // (W-GAP-WEB-REACH, LEDGER 4vy): each has an adapter, a build step that
 // makes the files it needs (a font atlas and shaping table; a plain
 // model checked for AR; sound files and a manifest), and refusals in
-// words. The assembler is the real one; the proof in Chromium is
-// tools/live/web-b-reach/prove.mjs.
+// words. The assembler is the real one.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

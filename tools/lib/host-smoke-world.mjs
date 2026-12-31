@@ -1,4 +1,4 @@
-// The world of the host smoke run (tools/host-smoke.mjs): a PostgreSQL in
+// The world of the host smoke run: a PostgreSQL in
 // a temporary folder, the settings of a production host with no key in
 // them, made-up paid orders and the host processes, started by start.sh.
 import { execFileSync, spawn } from 'node:child_process';

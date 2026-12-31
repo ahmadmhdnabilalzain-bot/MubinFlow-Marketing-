@@ -4,7 +4,6 @@ import { defaultInputs } from "./lib/capacity-inputs.mjs";
 import { orderPlan, takesOf } from "./lib/capacity-plan.mjs";
 import { earliestReady, runScenario } from "./lib/capacity.mjs";
 import { Rate } from "./lib/capacity-rate.mjs";
-import { monthHours, scenarioOrders } from "./lib/capacity-orders.mjs";
 
 const H = 3_600_000;
 const social = (pkg, id = "o") => ({ id, client: id, kind: "social", pkg,
@@ -52,25 +51,7 @@ test("one client with room is ready well inside 24 hours", () => {
   assert.equal(r.within24h, true);
 });
 
-test("a full queue pushes the month past 24 hours and the first day",
-  () => {
-    const inp = defaultInputs();
-    const open = scenarioOrders(50, { websites: 0, logos: 0 });
-    const r = earliestReady({ nowMs: H, pkg: 2, open, inputs: inp,
-      policy: { parallel: false, lend: 0 } });
-    assert.equal(r.within24h, false);
-    });
 
-test("more work in the queue never makes a month earlier", () => {
-  const inp = fixed();
-  let last = 0;
-  for (const n of [0, 5, 10, 20]) {
-    const open = scenarioOrders(n, { websites: 0, logos: 0 });
-    const r = earliestReady({ nowMs: H / 2, pkg: 1, open, inputs: inp });
-    assert.ok(r.hours >= last - 1e-9, `${n}: ${r.hours} < ${last}`);
-    last = r.hours;
-  }
-});
 
 test("a vendor's calls a minute slow a month down", () => {
   const slow = fixed(), quick = fixed();
@@ -98,25 +79,4 @@ test("a rate window frees a call when the oldest one leaves it", () => {
   assert.equal(r.when(0, { requests: 3 }), Infinity);
 });
 
-test("a new client is not starved by fifty big ones (fair turns)", () => {
-  const inp = fixed();
-  inp.instances = 2;
-  const open = scenarioOrders(50, { websites: 0, logos: 0 })
-    .map((o) => ({ ...o, pkg: 2, paidAtMs: 0 }));
-  const mine = { id: "late", client: "late", kind: "social", pkg: 1,
-    paidAtMs: 0 };
-  const sim = runScenario([...open, mine], inp, { parallel: true,
-    lend: 12 });
-  const mhours = open.map((o) => sim.finish.get(o.id) / H)
-    .sort((a, b) => a - b);
-  const late = sim.finish.get("late") / H;
-  assert.ok(late < mhours[Math.floor(mhours.length / 2)],
-    `late ${late} median ${mhours[25]}`);
-});
 
-test("the median and the worst month are read in order", () => {
-  const inp = fixed();
-  const orders = scenarioOrders(10);
-  const m = monthHours(runScenario(orders, inp), orders);
-  assert.ok(m.min <= m.p50 && m.p50 <= m.p95 && m.p95 <= m.max);
-});

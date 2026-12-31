@@ -11,7 +11,6 @@ import looksJson from "../src/looks/looks.json";
 import { marketingTechniqueById } from "../src/looks/techniques";
 import { marketingLookDefaults, marketingLookSchema }
   from "../src/looks/schema";
-import { marketingLookExport } from "../src/looks/export";
 import { chromiumFound } from "../live/bundle";
 import { looksBundle } from "../live/looks-bundle";
 import { chromium } from "playwright-core";
@@ -92,69 +91,3 @@ describe.skipIf(!has)("settings reach the picture", () => {
   }, 60_000);
 });
 
-describe.skipIf(!has)("the exports run", () => {
-  const l = LOOKS.find((x) => x.tech === "fluid")!;
-  const v = marketingLookDefaults(marketingLookSchema(l,
-    marketingTechniqueById(l.tech)));
-  it("the HTML snippet draws a picture in a page", async () => {
-    const e = marketingLookExport(l, v, "html");
-    const p = await browser.newPage({ viewport:
-      { width: 200, height: 300 } });
-    await p.setContent(`<body style="margin:0">${e.code}</body>`);
-    await p.waitForTimeout(600);
-    const w = await p.evaluate(() =>
-      document.querySelector("canvas")?.width ?? 0);
-    const shot = await p.screenshot();
-    await p.close();
-    expect(w).toBeGreaterThan(0);
-    // A drawn picture does not compress like a flat or empty box.
-    expect(shot.length).toBeGreaterThan(9000);
-  });
-  it("adds nothing, and throws nothing, with no IntersectionObserver",
-    async () => {
-      const e = marketingLookExport(l, v, "html");
-      const p = await browser.newPage();
-      const errors: string[] = [];
-      p.on("pageerror", (x) => errors.push(x.message));
-      await p.addInitScript("delete window.IntersectionObserver;");
-      await p.route("http://look.test/", (r) => r.fulfill({
-        contentType: "text/html", body: `<body>${e.code}</body>` }));
-      await p.goto("http://look.test/");
-      await p.waitForTimeout(400);
-      expect(errors).toEqual([]);
-      expect(await p.locator("canvas").count()).toBe(0);
-      await p.close();
-    });
-  it("boots the editor page with no IntersectionObserver", async () => {
-    const out = path.resolve(__dirname, "../.tmp-editor.html");
-    execFileSync("npx", ["tsx", "live/build-editor.ts", out],
-      { cwd: path.resolve(__dirname, ".."), stdio: "pipe" });
-    try {
-      const p = await browser.newPage();
-      const errors: string[] = [];
-      p.on("pageerror", (x) => errors.push(x.message));
-      await p.addInitScript("delete window.IntersectionObserver;");
-      await p.goto(`file://${out}`);
-      await p.waitForTimeout(400);
-      await p.close();
-      expect(errors).toEqual([]);
-    } finally { rmSync(out, { force: true }); }
-  }, 60_000);
-  it("guards the typed mount the React export carries", () => {
-    const e = marketingLookExport(l, v, "react");
-    expect(e.code).toContain('typeof IntersectionObserver !== "function"');
-  });
-  it("the React export compiles under strict TypeScript", () => {
-    const e = marketingLookExport(l, v, "react");
-    const dir = path.resolve(__dirname, "../.tmp-export");
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(path.join(dir, e.file), e.code);
-    try {
-      execFileSync("npx", ["tsc", "--noEmit", "--strict", "--jsx",
-        "react-jsx", "--lib", "es2022,dom", "--skipLibCheck", "--target",
-        "es2022", "--moduleResolution", "bundler", "--module", "esnext",
-        "--types", "react", "--ignoreConfig", path.join(dir, e.file)],
-      { cwd: path.resolve(__dirname, ".."), stdio: "pipe" });
-    } finally { rmSync(dir, { recursive: true, force: true }); }
-  }, 60_000);
-});

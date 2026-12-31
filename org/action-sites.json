@@ -90,8 +90,6 @@
   "tools/floor-all.mjs": ["judge:page-layout", "judge:web-copy"],
   "tools/floor-social.mjs": ["judge:caption", "judge:carousel"],
   "tools/media-review.mjs": ["judge:picture-person", "judge:film-shot"],
-  "tools/props-judge.mjs": ["judge:picture-product"],
-  "tools/scenes-judge.mjs": ["judge:picture-place"],
   "tools/effects-imagery-judge.mjs": ["judge:picture-place"],
   "apps/web/src/server/chat-people.ts": ["client-message", "client-question"],
   "packages/e2e-agency/src/practice/sessions.ts": ["client-message",
@@ -136,7 +134,6 @@
   "a read or a sort of the client's own files: it makes nothing": [
    "packages/intake-reader/src/sdk-see.ts",
    "packages/runner/src/sorter.ts",
-   "tools/lib/document-read.mjs",
    "tools/intake-refile.mjs"
   ],
   "a dry run, paid services stood in: makes nothing for an order": [

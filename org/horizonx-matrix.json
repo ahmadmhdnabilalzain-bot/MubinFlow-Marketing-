@@ -14,7 +14,7 @@
       "packages/site-shaders/src/effects.ts",
       "packages/library-mcp/src/server.ts",
       "lab/w-library-mcp/transcript-2026-12-17.txt",
-      "tools/asset-3d.mjs", "lab/w-3d-assets/catalogue.json"] },
+      "lab/w-3d-assets/catalogue.json"] },
   { "id": "natural-language-retrieval",
     "what": "Context-aware search of the library",
     "ours": ["packages/library-mcp/src/score.ts",
@@ -53,11 +53,11 @@
       "packages/marketing/src/marketing/services/council-run.ts"] },
   { "id": "existing-project-safety",
     "what": "Project inspection, safe diffs, tests, rollback",
-    "ours": ["packages/site-workspace/src/confine.ts",
-      "packages/connect-wordpress/src/rollback.ts"] },
+    "ours": ["packages/site-workspace/src/confine.ts"
+      ] },
   { "id": "functional-integrations",
     "what": "Real CMS, forms, booking, CRM, commerce adapters",
-    "ours": ["packages/connect-wordpress/src/index.ts",
+    "ours": [
       "packages/connect-crm/src/index.ts",
       "packages/connect-shopify/src/index.ts"] },
   { "id": "visual-qa",

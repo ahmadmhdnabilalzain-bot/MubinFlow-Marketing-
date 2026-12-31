@@ -87,7 +87,6 @@
   "you have to make sure the wiring in the app ..",
   "-",
   17,
-  "apps/web/scripts/u5-chat-run.ts",
   "test"
  ],
  [
@@ -213,7 +212,6 @@
   "make sure the workflow has no gaps cause i a..",
   "-",
   9,
-  "apps/web/scripts/search-judge-run.ts",
   "none"
  ],
  [
@@ -258,7 +256,6 @@
   "yes allow them to draft",
   "-",
   11,
-  "apps/web/scripts/decide-live-run.ts",
   "test"
  ],
  [

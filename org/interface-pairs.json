@@ -5,8 +5,8 @@
  ],
  "note": [
   "Each pair: the rival's piece (held captures, claim quotes,",
-  "excerpts) beside ours made by the real server. tools/interface-beat.mjs",
-  "judges two rounds, one in each order; a row moves to ours only when",
+  "excerpts) beside ours made by the real server.",
+  "A check judges two rounds, one in each order; a row moves to ours only when",
   "both rounds name ours."
  ],
  "pairs": [

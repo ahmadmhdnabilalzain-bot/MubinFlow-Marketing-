@@ -1,9 +1,5 @@
 [
   {
-    "file": "tools/approvals-live.mjs",
-    "line": "return { settled: true, words: 'I take the decision.' };",
-    "reason": "Scripted stand-in seats (file header): no agent is called." },
-  {
     "file": "tools/lib/hand-over.mjs",
     "line": "again: (words, x) => (hold ? null : heard(c, x, h.maker,",
     "reason":
@@ -26,11 +22,6 @@
     "line":
       "points: [], talks: [], returns: 0, decidedBy: null, done: true,",
     "reason": "a new make record; the motion maker runs no talk" },
-  {
-    "file": "tools/w-makers-live.mjs",
-    "line": "points: [], talks: [], returns: 0,",
-    "reason":
-      "a scratch record the live run writes itself; it never held a talk" },
   {
     "file": "tools/lib/site-approval.mjs",
     "line": "done: true, talks: [], at: approval.at, files: [a.doc] }))],",
@@ -59,10 +50,6 @@
     "file": "tools/lib/brief-arabic-talk.mjs",
     "line": "again: (_, t) => answered(run, t),",
     "reason": "The turn is the Arabic seat's lines, as it gave them." },
-  {
-    "file": "tools/site-field-repair.mjs",
-    "line": "words: mine.map((v) => v.words).join(' ') };",
-    "reason": "The asker's own words on each finding, none added." },
   {
     "file": "packages/worker-service/src/ads-talk.ts",
     "line":
@@ -94,10 +81,6 @@
     "line": "again: (_, t) => answered(run, t),",
     "reason": "The turn is the Arabic seat's lines, as it gave them." },
   {
-    "file": "tools/site-field-repair.mjs",
-    "line": "words: mine.map((v) => v.words).join(' ') };",
-    "reason": "The asker's own words on each finding, none added." },
- {
   "file": "tools/lib/site-return-talk.mjs",
   "line": "about: pointWords(p), answer, handed, read: async () => null,",
   "reason": "The reviewer's own five parts of the point, in one line."

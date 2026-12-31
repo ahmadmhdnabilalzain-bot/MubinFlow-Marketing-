@@ -150,7 +150,7 @@ const UNPAID = ['agent/cdp', 'agent/copier', 'agent/end', 'agent/push',
 const WRAPS = ['tools/lib/sector-bar-ab-testkit.mjs'];
 
 // a scenario that puts a stand-in behind fetch before anything runs
-const STOOD_IN = ['tools/prompt-door-make-scenario.mjs'];
+const STOOD_IN = [];
 
 // test runs of a paid road in their own process, a fake fal behind fetch
 const FAKE_FAL = ['fixtures/preview-kill-door', 'lib/paid-kill-run',

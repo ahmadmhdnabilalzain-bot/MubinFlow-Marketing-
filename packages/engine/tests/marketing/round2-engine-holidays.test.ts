@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  marketingAddWorkingDays, marketingAnswerBy, marketingBackSchedule,
+  marketingAddWorkingDays, marketingAnswerBy, 
   marketingIsWorkingDay, marketingPublicHoliday,
   marketingWorkingDaysBetween, MARKETING_GULF_CALENDAR,
 } from "../../src/marketing";
@@ -25,15 +25,6 @@ describe("round 2: UAE public holidays are not working days", () => {
     const cal = { ...MARKETING_GULF_CALENDAR, opens: ["2026-12-02"] };
     expect(marketingIsWorkingDay("2026-12-02", cal)).toBe(true);
     expect(marketingIsWorkingDay("2026-12-03", cal)).toBe(false);
-  });
-  it("leaves the holidays out of a back schedule and names them", () => {
-    const r = marketingBackSchedule({ due: "2026-12-04",
-      tasks: [{ id: "a", days: 2, after: [] }] });
-    if (!r.ok) throw new Error(r.message);
-    expect(r.placed[0]).toMatchObject({ start: "2026-12-01",
-      end: "2026-12-04" });
-    expect(r.publicHolidays.map((h) => h.date))
-      .toEqual(["2026-12-02", "2026-12-03"]);
   });
   it("does not run an alarm over a holiday", () => {
     expect(marketingAnswerBy("2026-12-01T06:00:00.000Z"))

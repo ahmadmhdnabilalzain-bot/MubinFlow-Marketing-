@@ -4,8 +4,4 @@
 export const BY_HAND = {
   'social-briefing-ask.mjs': ['tools/social-briefing-run.mjs', '--only',
     's01'],
-  'app-art.mjs': ['tools/app-art.mjs'],
-  'card-art.mjs': ['tools/card-art.mjs'],
-  'effects-imagery.mjs': ['tools/effects-imagery.mjs'],
-  'template-art.mjs': ['tools/template-art.mjs'],
 };

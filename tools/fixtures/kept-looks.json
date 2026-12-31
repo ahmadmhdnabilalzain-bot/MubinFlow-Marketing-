@@ -6,7 +6,6 @@
  ],
  "files": {
   "actions.mjs": 1,
-  "arabic-apply-record.mjs": 1,
   "build-folder.mjs": 1,
   "card-fidelity.mjs": 2,
   "card-pictures.mjs": 1,

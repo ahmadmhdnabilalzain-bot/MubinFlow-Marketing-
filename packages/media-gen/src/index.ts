@@ -277,7 +277,6 @@ export type {
   ModeRule, ModelRules, RuleBreak, RulesFields, RulesMedia,
   RulesRequest, RulesVerdict,
 } from "./rules-types";
-export * from "./retain-index";
 export { gateNarration } from "./narration-gate";
 export type {
   GateOptions as NarrationGateOptions, GateOut as NarrationGateOut,

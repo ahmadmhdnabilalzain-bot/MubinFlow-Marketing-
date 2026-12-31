@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import {
   adsRead, buildPlan, createAdsReader, createReader, planWhy,
-  wasteReport, type Plan,
+  type Plan,
 } from "../src";
 import { json, scripted } from "./kit";
 import { oauthRig } from "./oauth-kit";
@@ -62,19 +62,6 @@ const row = (term: string, cost: number, clicks: number, conv: number) =>
   ({ term, cost, clicks, conversions: conv, campaignId: "1",
     adGroupId: "9", currency: "AED" });
 
-describe("search-term waste never blocks a search that converted", () => {
-  it("does not propose a phrase negative a converting term holds",
-    async () => {
-      const r = wasteReport([row("free cake delivery", 30, 9, 0),
-        row("free tasting booking", 40, 10, 3)],
-      { brand: [], brandCampaigns: [], minCost: 20 });
-      const phrase = r.proposals.filter((p) => p.match === "PHRASE");
-      expect(phrase).toEqual([]);
-      // the term that did nothing can still be stopped on its own
-      expect(r.proposals.map((p) => p.text)).toEqual(
-        ["free cake delivery"]);
-    });
-});
 
 describe("a failure at Google's token address is not a lapsed grant", () => {
   const TOKEN = "https://oauth2.googleapis.com/token";

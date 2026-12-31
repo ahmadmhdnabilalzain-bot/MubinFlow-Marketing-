@@ -8,8 +8,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
-    "test": "vitest run --passWithNoTests",
-    "library": "tsx src/cli.ts"
+    "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

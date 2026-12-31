@@ -12,13 +12,12 @@ export const ALLOWED = Object.fromEntries([
     lib/frontmatter lib/links
     lib/mistakes-of-agents lib/names lib/no-gemini-arabic lib/org
     lib/practice-gate lib/release-flag lib/settled-lines lib/structure
-    lib/socpack-4un lib/socpack-4un-rules no-hosting-scan pages-gone
-    period-model-allow period-model-scan rule-hunt-words-find rule-net
+    lib/socpack-4un lib/socpack-4un-rules no-hosting-scan
+    period-model-allow period-model-scan
     validate-pack lib/held-packs lib/testkit`),
   ...group('writes pool pages from data; no seat is given them',
     `lib/deliverable-rubrics lib/review-bar lib/senior-bar
-    lib/result-trait-export lessons-export
-    craft-cgi-vfx-dry-run`),
+    lib/result-trait-export lessons-export`),
   ...group('names the pool to keep it out or to audit it',
     `lib/old-pool-cut lib/rule-sections lib/arabic-scope lib/five-services
     lib/line-audit-data converge-replay lib/gen-loop-record

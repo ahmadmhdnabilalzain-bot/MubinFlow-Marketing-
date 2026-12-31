@@ -5,8 +5,6 @@ export { MARKETING_BLOCKS, marketingBlockById, marketingTemplateById,
   marketingTemplateControls } from "./registry";
 export type { SiteBookingData, SiteBlogData, SiteData, SiteNeeds,
   SiteShopData } from "./site-data";
-export { SITE_BLOCK_IDS, marketingLayoutFor,
-  marketingSiteBlocksFor } from "./needs";
 export { MARKETING_TEMPLATES } from "./templates";
 export { MARKETING_TEMPLATE_CSS, marketingTemplateParts,
   marketingTemplateRender, type MarketingRenderOptions,

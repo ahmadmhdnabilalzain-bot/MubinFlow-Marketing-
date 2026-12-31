@@ -8,8 +8,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
-    "lint": "tsx src/cli.ts"
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@textlint/kernel": "16.1.4",

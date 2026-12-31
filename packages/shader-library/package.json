@@ -12,9 +12,7 @@
     "live": "tsx live/run.ts",
     "catalogue": "tsx live/catalogue.ts",
     "looks": "tsx live/gen-looks.ts",
-    "looks:check": "tsx live/gen-looks.ts --check",
-    "editor": "tsx live/build-editor.ts",
-    "video": "tsx live/looks-video.ts"
+    "looks:check": "tsx live/gen-looks.ts --check"
   },
   "dependencies": {
     "@payroll/marketing-site-shaders": "workspace:*"

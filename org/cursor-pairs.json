@@ -5,7 +5,7 @@
   "4nd"
  ],
  "note": [
-  "The cursor beat check (tools/cursors-beat.mjs): one of our cursors",
+  "The cursor beat check: one of our cursors",
   "against the HorizonX cursor of the same name, both driven by the same",
   "pointer route in a real browser (tools/lib/cursor-shoot.mjs). At",
   "least one pair per family of the library. `content` is the page",

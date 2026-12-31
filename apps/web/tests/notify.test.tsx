@@ -8,8 +8,6 @@ import { Bell } from "../src/components/client/bell";
 import { NotifyOptIn } from "../src/components/client/notify-optin";
 import { KINDS, kindOfReason, notificationFor, uiWords }
   from "../src/lib/notify-words";
-import { doublePort, gulfHour, notify, offPort, quietAt, releaseHeld }
-  from "../src/server/notify-port";
 import { notifyStore, subId, type WebSub }
   from "../src/server/notify-store";
 import { notifyApiPorts } from "../src/server/notify-api";
@@ -72,109 +70,7 @@ describe("the words, in English and Arabic", () => {
   });
 });
 
-describe("quiet hours, 22:00 to 08:00 Gulf time", () => {
-  it("reads the Gulf hour: four ahead of UTC", () => {
-    expect(gulfHour(at("2026-12-20T18:00:00Z"))).toBe(22);
-    expect(gulfHour(at("2026-12-20T20:30:00Z"))).toBe(0);
-  });
-  it("is quiet from 22:00 up to 08:00, and not otherwise", () => {
-    const q = (z: string) => quietAt(at(z));
-    expect(q("2026-12-20T17:59:00Z")).toBe(false); // 21:59
-    expect(q("2026-12-20T18:00:00Z")).toBe(true); // 22:00
-    expect(q("2026-12-20T23:00:00Z")).toBe(true); // 03:00
-    expect(q("2026-12-21T03:59:00Z")).toBe(true); // 07:59
-    expect(q("2026-12-21T04:00:00Z")).toBe(false); // 08:00
-    expect(q("2026-12-21T08:00:00Z")).toBe(false); // noon
-  });
-  const world = (now: string) => {
-    const store = notifyStore();
-    const port = doublePort();
-    let clock = at(now);
-    return { store, port, set: (z: string) => { clock = at(z); },
-      d: { store, port, now: () => clock } };
-  };
-  it("holds a push at night, shows it in the bell, sends at 08:00",
-    async () => {
-      const w = world("2026-12-20T20:00:00Z"); // 00:00 Gulf
-      await w.store.addSub(sub("a", 1));
-      const o = await notify(w.d, { client: "a", kind: "concepts-ready" });
-      expect(o).toMatchObject({ held: true, pushed: 0 });
-      expect(w.port.sent).toHaveLength(0);
-      expect((await w.store.inboxOf("a"))).toHaveLength(1);
-      w.set("2026-12-21T03:00:00Z"); // 07:00: still quiet
-      expect(await releaseHeld(w.d)).toBe(0);
-      w.set("2026-12-21T04:00:00Z"); // 08:00
-      expect(await releaseHeld(w.d)).toBe(1);
-      expect(w.port.sent).toHaveLength(1);
-      expect(await releaseHeld(w.d)).toBe(0); // sent once only
-    });
-  it("lets the urgent one through at night", async () => {
-    const w = world("2026-12-20T20:00:00Z");
-    await w.store.addSub(sub("a", 1));
-    const o = await notify(w.d, { client: "a", kind: "site-live" });
-    expect(o).toMatchObject({ held: false, pushed: 1 });
-  });
-  it("sends everything by day", async () => {
-    const w = world("2026-12-20T08:00:00Z");
-    await w.store.addSub(sub("a", 1));
-    for (const kind of KINDS) {
-      expect((await notify(w.d, { client: "a", kind })).held).toBe(false);
-    }
-    expect(w.port.sent).toHaveLength(KINDS.length);
-  });
-});
 
-describe("who is told, and in which language", () => {
-  const day = () => at("2026-12-20T08:00:00Z");
-  it("tells only the client's own devices, each in its language",
-    async () => {
-      const store = notifyStore(), port = doublePort();
-      await store.addSub(sub("a", 1, "en"));
-      await store.addSub(sub("a", 2, "ar"));
-      await store.addSub(sub("b", 3, "en"));
-      await notify({ store, port, now: day },
-        { client: "a", kind: "issue-asked" });
-      expect(port.sent.map((s) => s.to).sort())
-        .toEqual(["https://push.test/1", "https://push.test/2"]);
-      const ar = port.sent.find((s) => s.to.endsWith("/2"))!.payload;
-      expect(LETTERS.test(ar.title)).toBe(SHOWN);
-      expect(ar.kind).toBe("issue-asked");
-      expect(await store.inboxOf("b")).toEqual([]);
-    });
-  it("drops a device the browser says is gone", async () => {
-    const store = notifyStore(), port = doublePort(["https://push.test/1"]);
-    await store.addSub(sub("a", 1)); await store.addSub(sub("a", 2));
-    const o = await notify({ store, port, now: day },
-      { client: "a", kind: "reminder" });
-    expect(o.pushed).toBe(1);
-    expect((await store.subsOf("a")).map((s) => s.id))
-      .toEqual([subId("a", "https://push.test/2")]);
-  });
-  it("counts unread, and marks them read for that client only",
-    async () => {
-      const store = notifyStore(), port = doublePort();
-      await notify({ store, port, now: day },
-        { client: "a", kind: "round-done", ref: "J-1" });
-      await notify({ store, port, now: day },
-        { client: "b", kind: "site-live" });
-      expect(await store.markRead("a")).toBe(1);
-      expect((await store.inboxOf("a"))[0]!.read).toBe(true);
-      expect((await store.inboxOf("b"))[0]!.read).toBe(false);
-    });
-  it("keeps a phone's token for later and pushes nothing to it",
-    async () => {
-      const store = notifyStore(), port = doublePort();
-      const ports = notifyApiPorts(() => store);
-      const seat = { session: "s", signer: { userId: "u", name: "N",
-        role: "client-owner" }, client: "a", reader: "client" as const };
-      await ports.pushSave(seat, "a", { kind: "mobile", lang: "en",
-        platform: "ios", token: "t".repeat(30) });
-      await notify({ store, port, now: day },
-        { client: "a", kind: "reminder" });
-      expect(port.sent).toEqual([]);
-      expect(await store.subsOf("a")).toHaveLength(1);
-    });
-});
 
 describe("a device is kept only for the seat's own client", () => {
   const seat = (client: string) => ({ session: "s", signer: { userId:
@@ -227,16 +123,6 @@ describe("the signing keys", () => {
     expect(vapidOf({ NODE_ENV: "development" })).toBeNull();
     expect(vapidOf({ VAPID_PUBLIC_KEY: "a", VAPID_PRIVATE_KEY: "b" }))
       .toBeNull();
-  });
-  it("with push off the bell still fills and nothing is sent", async () => {
-    const store = notifyStore();
-    await store.addSub(sub("a", 1));
-    const o = await notify({ store, port: offPort,
-      now: () => at("2026-12-20T08:00:00Z") },
-    { client: "a", kind: "reminder" });
-    expect(o.pushed).toBe(0);
-    expect(await store.inboxOf("a")).toHaveLength(1);
-    expect(await store.subsOf("a")).toHaveLength(1);
   });
 });
 

@@ -13,10 +13,6 @@
    1,
    "thrown after its tries as SeatDown, the error kept as cause"
   ],
-  "packages/edit-remote/src/gateway.ts": [
-   1,
-   "storage, no seat is asked"
-  ],
   "packages/intake-reader/src/session.ts": [
    1,
    "a client chat turn: the client is told, no step counts a try"
@@ -80,14 +76,6 @@
   "tools/lib/preview-preflight.mjs": [
    1,
    "reads the judging hold, no seat is asked"
-  ],
-  "tools/prompt-pair-scenario.mjs": [
-   1,
-   "a scenario script run by hand"
-  ],
-  "tools/social-people-live.mjs": [
-   1,
-   "a live script run by hand"
   ],
   "tools/visual-flow.mjs": [
    1,

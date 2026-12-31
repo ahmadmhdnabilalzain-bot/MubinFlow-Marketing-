@@ -1,4 +1,4 @@
-// Seeds the made-up client of the no-scope run (tools/scope-alert-run.mjs):
+// Seeds the made-up client of the no-scope run:
 // a budget, a content choice and a profile, and no scope stored. A second
 // argument names a record to leave out.
 // Needs MARKETING_HOST_CONFIG and DATABASE_URL; migrations have run.

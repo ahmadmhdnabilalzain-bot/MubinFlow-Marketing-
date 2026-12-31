@@ -5,8 +5,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { after, before, test } from 'node:test';
 import { chromium } from 'playwright';
-import { marketingLookExport } from
-  '../packages/shader-library/src/looks/export.ts';
 import looks from '../packages/shader-library/src/looks/looks.json'
   with { type: 'json' };
 import { marketingExportEffect } from
@@ -71,11 +69,6 @@ test('the governor', async () => {
     + 'nextFrame(f)</script>', 'n'), 'nextFrame');
 });
 
-test('an exported look', async () => {
-  const row = looks[0];
-  holds(await rate(box('') + marketingLookExport(row, {}, 'html').code),
-    'the look snippet');
-});
 
 test('an exported background effect', async () => {
   const { html } = marketingExportEffect('mesh',

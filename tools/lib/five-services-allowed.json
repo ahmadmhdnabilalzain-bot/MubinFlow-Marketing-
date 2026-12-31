@@ -774,11 +774,6 @@
     "- A statement fills letter by letter; six services, words left and",
     " photo"]
   ],
-  "apps/web/scripts/u5-services-run.ts": [
-   ["subset",
-    "// four services' hooks run on their own jobs. Nothing real is tou",
-    "ched."]
-  ],
   "packages/marketing/tests/stored-upgrade.test.ts": [
    ["guard","for (const cameBy of [\"self-serve\", \"proposal\"]) {"],
    ["guard","for (const cameBy of [\"self-serve\", \"proposal\"]) {"]
@@ -2002,24 +1997,10 @@
     "[\"a kind that does not exist\", \"weights.",
     "0.kind\", \"podcast\"],"]
   ],
-  "packages/delivery-profiles/src/display-data.ts": [
-   ["sense",
-    "[970, 90, \"large-leaderboard\"], [970, 25",
-    "0, \"billboard\"],"]
-  ],
-  "packages/engine/src/marketing/taste-entries-ar.ts": [
-   ["sense",
-    "const R = \"Brochure phrase from a transl",
-    "ated pitch; \";"]
-  ],
   "packages/engine/tests/marketing/proposal.test.ts": [
    ["guard",
     "for (const id of [\"newsletter\", \"message",
     "-campaign\", \"paid-ads\"]) {"]
-  ],
-  "packages/engine/tests/marketing/taste-lint.test.ts": [
-   ["sense",
-    "it(\"finds a brochure phrase\", () => {"]
   ],
   "packages/engine/tests/marketing/utm-build.test.ts": [
    ["clientown",

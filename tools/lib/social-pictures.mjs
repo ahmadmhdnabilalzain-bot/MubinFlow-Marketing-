@@ -5,8 +5,7 @@
 // or does not answer (no key, no network, the cap), the order
 // does not stop: a labelled stand-in takes the picture's place, the
 // piece says so (`standIn`), the zip names the file `-standin`, and
-// the refusal is returned so the run can file it. `--pictures` of
-// tools/social-order-scenario.mjs runs this step again on its own.
+// the refusal is returned so the run can file it.
 import { isSilence } from './seat-silence.mjs';
 import { neverSent } from './paid-pictures.mjs';
 import { asPiece, pieceAt } from './paid-piece.mjs';

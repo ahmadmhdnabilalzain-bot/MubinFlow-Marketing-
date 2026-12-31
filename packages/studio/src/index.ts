@@ -11,7 +11,6 @@ export { renderFile as marketingStudioRender } from './render';
 export { renderStill as marketingStudioStill } from './still';
 export { measureComposition } from './measure';
 export { measureFile as marketingStudioMeasure } from './measure-file';
-export { MARKETING_STUDIO_FONT_PAIR } from './fonts';
 export type { MarketingStudioRenderer } from './renderer';
 export type { ComponentDef as MarketingStudioComponent } from './component';
 export { JOINS as MARKETING_STUDIO_JOINS, MOVES as MARKETING_STUDIO_MOVES,
@@ -32,9 +31,6 @@ export {
 export { pathMorph as marketingStudioPathMorph } from './families/path-morph';
 export { family as MARKETING_STUDIO_TEXT_WARP } from './families/text-warp';
 export * as marketingStudioAlpha from './alpha-encode';
-export { makeTitle as marketingStudioTitle,
-  LETTER_STYLES as MARKETING_STUDIO_LETTER_STYLES } from './titles';
-export type { TitleOrder as MarketingStudioTitleOrder } from './titles';
 export { family as MARKETING_STUDIO_STYLISE } from './families/stylise';
 export {
   geoGlobe as marketingStudioGeoGlobe,

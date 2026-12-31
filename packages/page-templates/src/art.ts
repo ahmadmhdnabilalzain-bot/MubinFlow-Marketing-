@@ -1,4 +1,4 @@
-// Our own pictures (made by tools/template-art.mjs, listed with the
+// Our own pictures (listed with the
 // sample business each shows in org/template-art.json). Page templates
 // have their own; sections and the rest wear their sample's.
 import fs from "node:fs";

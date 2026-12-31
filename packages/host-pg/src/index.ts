@@ -13,4 +13,3 @@ export * from "./store";
 export * from "./sigv4";
 export * from "./scope";
 export * from "./stmts";
-export * from "./folders";

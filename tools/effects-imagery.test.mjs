@@ -7,44 +7,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CAP_USD, ENVS, SETS, parseArgs, promptOf, ART }
-  from './effects-imagery.mjs';
 import { ahead, holds, median, medians, JUDGE_CAP_USD, parseArgs as judgeArgs }
   from './effects-imagery-judge.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 
-test('4ns: each set is twelve pictures held to one palette', () => {
-  for (const [name, set] of Object.entries(SETS)) {
-    assert.equal(set.subjects.length, 12, name);
-    for (let i = 0; i < 12; i++) {
-      assert.match(promptOf(name, i), /Strict palette/, `${name} ${i}`);
-    }
-  }
-});
 
-test('4na: no picture asks for text, people, a logo or an interface', () => {
-  for (const name of Object.keys(SETS)) {
-    const p = promptOf(name, 0);
-    for (const w of ['no text', 'no logos', 'no people', 'no watermark',
-      'no screenshots or interfaces']) assert.ok(p.includes(w), w);
-  }
-  for (const e of Object.values(ENVS)) assert.match(e, /no objects/);
-});
 
-test('4na: the picture cap is USD 5 and the judge cap USD 10', () => {
-  assert.equal(CAP_USD, 5);
-  assert.equal(JUDGE_CAP_USD, 10);
-});
 
-test('4na: arguments are checked, a wrong set or flag throws', () => {
-  assert.throws(() => parseArgs(['--set', 'nope']));
-  assert.throws(() => parseArgs(['--env', 'nope']));
-  assert.throws(() => parseArgs(['--wat']));
-  assert.throws(() => judgeArgs(['--wat']));
-  assert.equal(judgeArgs(['--runs', '3']).runs, 3);
-});
 
 const run = (outcome, ours, rival, at = '2026-12-18T09:00:00.000Z') => ({
   outcome, at, ours: { colour: ours }, rivalScores: { colour: rival },
@@ -101,13 +72,3 @@ test('4nt: the lost pairs are the ten that lost round five', () => {
     lose5);
 });
 
-test('4ns: the picture folders hold what the demos name', () => {
-  for (const [name, n] of [['cobalt', 12], ['iris', 12]]) {
-    const dir = path.join(ART, `art-${name}`);
-    const got = fs.readdirSync(dir).filter((f) => f.endsWith('.jpg'));
-    assert.equal(got.length, n, name);
-  }
-  for (const e of Object.keys(ENVS)) {
-    assert.ok(fs.existsSync(path.join(ART, `env-${e}.jpg`)), e);
-  }
-});

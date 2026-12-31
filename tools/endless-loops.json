@@ -26,15 +26,10 @@
   ["if (n > max) { await reader?.cancel()"],
  "packages/connect-tiktok/src/http.ts":
   ["if (n > max) { await reader?.cancel()"],
- "packages/connect-wordpress/src/http.ts":
-  ["if (n > max) { await reader?.cancel()"],
  "packages/connect-x/src/http.ts": ["if (n > max) { await reader?.cancel()"],
  "packages/connect-youtube/src/http.ts":
   ["if (n > max) { await reader?.cancel()"],
  "packages/connect-youtube/src/upload.ts": ["if (from >= n) return"],
- "packages/edit-remote/src/collect.ts": ["if (now() - t0 > limit)"],
- "packages/edit-remote/src/results.ts": ["if (i >= 3) throw e"],
- "packages/edit-remote/src/runpod.ts": ["if (!cursor) return null"],
  "packages/edit/src/resolve.ts": ["if (Date.now() > end)"],
  "packages/finish/src/picture-encode.ts": ["q >= 31"],
  "packages/host-file/src/folder.ts": ["if (up === dir) return null"],
@@ -80,7 +75,6 @@
  "packages/worker-service/src/records.ts": ["Date.now() - statSync(lock)"],
  "tools/app-judge/run.mjs": ["if (i >= tries ||"],
  "tools/clean-pool-pictures.mjs": ["if (clock() >= end)"],
- "tools/interface-beat.mjs": ["if (i === 1) throw e"],
  "tools/lib/app-look/checks.mjs": ["if (round >= ROUNDS)"],
  "tools/lib/app-look/directions.mjs": ["!wasRuled(talks.get(x))"],
  "tools/lib/approval-review.mjs": ["return { stuck: true }"],
@@ -89,7 +83,6 @@
  "tools/lib/chat-final.mjs": ["if (round === ROUNDS) await hold("],
  "tools/lib/fal-scribe.mjs": ["if (t >= waitMs) throw"],
  "tools/lib/gen-loop-answer.mjs": ["n === ANSWER_REPAIRS"],
- "tools/lib/load-engine.mjs": ["if (to === null) return this"],
  "tools/lib/open-talk.mjs": ["else if (reminded++)", "if (refused++) throw"],
  "tools/lib/people-store.mjs": ["n >= TRIES"],
  "tools/lib/document-sheet-talk.mjs": ["n === ASKINGS"],

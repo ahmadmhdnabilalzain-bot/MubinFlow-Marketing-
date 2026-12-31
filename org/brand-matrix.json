@@ -575,8 +575,7 @@
     "skills/business-kit"
    ],
    "code": [
-    "packages/brand-kit/src/arcs.ts",
-    "packages/business-kit/src/kashida.ts"
+    "packages/brand-kit/src/arcs.ts"
    ],
    "gap": null
   },

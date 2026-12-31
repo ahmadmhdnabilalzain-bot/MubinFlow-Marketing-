@@ -85,15 +85,12 @@ test('the browser stands where the suites look for it', () => {
 });
 
 test('the job installs the Python a package test runs', () => {
-  assert.match(job, /case "\$units" in \*marketing-image-score\*\)/);
-  assert.match(job, /steps\.python\.outputs\.needed == 'yes'/);
-  assert.ok(job.includes('-r packages/image-score/py/requirements.txt'));
   const python = uncovered().filter((name) => {
     const dir = `packages/${name.replace('@payroll/marketing-', '')}`;
     return fs.existsSync(`${dir}/package.json`) && /test:py/.test(JSON
       .parse(fs.readFileSync(`${dir}/package.json`, 'utf8')).scripts.test);
   });
-  assert.deepEqual(python, ['@payroll/marketing-image-score']);
+  assert.deepEqual(python, []);
 });
 
 test('a slow package mirror is tried again, never given more time', () => {

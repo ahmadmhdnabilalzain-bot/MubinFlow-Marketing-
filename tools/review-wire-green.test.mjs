@@ -6,14 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { timeJob } from "./order-timing.mjs";
 
-test("a deliverable with no stamp is said, never a NaN time", () => {
-  const r = timeJob({ job: "J1", kind: "website", paidAt:
-    "2026-12-20T10:00:00+04:00", events: [{ kind: "delivered" }] });
-  assert.equal(r.minutes, null);
-  assert.equal(r.status, "bad-deliverable-stamp");
-});
 
 test("a form field's placeholder attribute is no placeholder text",
   async () => {

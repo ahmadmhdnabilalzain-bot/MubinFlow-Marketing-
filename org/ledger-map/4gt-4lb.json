@@ -937,7 +937,6 @@
     "grade": "enforced",
     "evidence": [
       "packages/host-file/tests/folders.test.ts",
-      "packages/host-pg/tests/folders.test.ts",
       "packages/contract/src/marketing-product-job.ts",
       "packages/signup/tests/folder.test.ts"
     ],

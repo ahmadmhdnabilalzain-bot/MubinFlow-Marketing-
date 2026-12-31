@@ -2,7 +2,6 @@
 // wears the chosen colours behind it; a look renderer can be let go.
 import { describe, expect, it } from "vitest";
 import looksJson from "../src/looks/looks.json";
-import { marketingLookExport } from "../src/looks/export";
 import { marketingLookRenderer } from "../src/looks/render";
 import { marketingLookDefaults, marketingLookSchema }
   from "../src/looks/schema";
@@ -38,12 +37,6 @@ describe("mounting with a GPU that will not build", () => {
 });
 
 describe("a look", () => {
-  it("exports a fallback in the chosen colours", () => {
-    const v = { ...marketingLookDefaults(schema), colour0: "#123456" };
-    for (const f of ["html", "react", "svelte"] as const)
-      expect(marketingLookExport(row, v, f).code)
-        .toMatch(/linear-gradient\(160deg, #123456/);
-  });
   it("frees its program, shaders and buffer", () => {
     const calls: string[] = [];
     marketingLookRenderer(fakeGl(true, calls), row, tech, schema).dispose();
@@ -52,10 +45,3 @@ describe("a look", () => {
   });
 });
 
-describe("an exported look", () => {
-  it("lets its WebGL context go when unmounted", () => {
-    for (const f of ["html", "react", "svelte"] as const)
-      expect(marketingLookExport(row, marketingLookDefaults(schema), f)
-        .code).toContain("WEBGL_lose_context\")?.loseContext()");
-  });
-});

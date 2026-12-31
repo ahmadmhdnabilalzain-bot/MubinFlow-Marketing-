@@ -442,12 +442,6 @@
           "becomes": "Stays"
         },
         {
-          "file": "packages/captions/src/cues.ts",
-          "line": 42,
-          "says": "Arabic 34, else 42",
-          "becomes": "Read the profile limits"
-        },
-        {
           "file": "packages/media-gen/src/captions.ts",
           "line": 21,
           "says": "42",
@@ -473,12 +467,6 @@
           "line": 23,
           "says": "7 s wide",
           "becomes": "Stays"
-        },
-        {
-          "file": "packages/captions/src/cues.ts",
-          "line": 43,
-          "says": "4.5 s",
-          "becomes": "Read the profile limits"
         },
         {
           "file": "packages/media-gen/src/captions.ts",
@@ -567,12 +555,6 @@
       "arabicChangeNone": false,
       "places": [
         {
-          "file": "packages/engine/src/marketing/taste-entries-en.ts",
-          "line": 29,
-          "says": "writing lint list",
-          "becomes": "One shared list"
-        },
-        {
           "file": "packages/contract/src/marketing-cd-count.ts",
           "line": 25,
           "says": "judge's list",
@@ -585,22 +567,10 @@
           "becomes": "One shared list"
         },
         {
-          "file": "packages/copy-lint/src/data/tells-a.ts",
-          "line": 7,
-          "says": "copy lint list",
-          "becomes": "One shared list"
-        },
-        {
           "file": "tools/lib/ui-bans-words.mjs",
           "line": 5,
           "says": "site text bans its own list of stock words",
           "becomes": "one shared list with copy-lint"
-        },
-        {
-          "file": "packages/copy-lint/src/data/tells-a.ts",
-          "line": 8,
-          "says": "copy-lint list; no unlock, elevate or empower",
-          "becomes": "one shared list with ui-bans"
         }
       ]
     },
@@ -636,34 +606,16 @@
           "becomes": "Stays"
         },
         {
-          "file": "packages/copy-lint/src/data/claims-trust.ts",
-          "line": 34,
-          "says": "refused unless proven",
-          "becomes": "Stays"
-        },
-        {
           "file": "packages/worker-service/src/ads-words-gate.ts",
           "line": 19,
           "says": "refused always, 'first' in any sense",
           "becomes": "Read the claims log; match 'first' only as a rank"
         },
         {
-          "file": "packages/copy-lint/src/data/claims-trust.ts",
-          "line": 37,
-          "says": "error unless the claims log proves it",
-          "becomes": "stands"
-        },
-        {
           "file": "packages/worker-service/src/ads-words-gate.ts",
           "line": 19,
           "says": "ads refuse best, first, guaranteed even with proof",
           "becomes": "read the claims log, as copy-lint does"
-        },
-        {
-          "file": "packages/engine/src/marketing/preflight-words.ts",
-          "line": 25,
-          "says": "a claim needing a substantiation record",
-          "becomes": "stands"
         },
         {
           "file": "skills/compliance/comparative-and-endorsements.md",
@@ -700,15 +652,6 @@
           "line": 124,
           "says": "never",
           "becomes": "Stays"
-        },
-        {
-          "file": "packages/copy-lint/src/lint.ts",
-          "line": 85,
-          "says": [
-            "a proven phrase clears any claim rule, compliance",
-            "included"
-          ],
-          "becomes": "Compliance rule is not clearable"
         }
       ]
     },
@@ -792,18 +735,6 @@
       "arabicChangeNone": false,
       "places": [
         {
-          "file": "packages/copy-lint/src/rules/doc-checks.ts",
-          "line": 12,
-          "says": "none under 150 words",
-          "becomes": "Stays"
-        },
-        {
-          "file": "packages/engine/src/marketing/taste-lint-structure.ts",
-          "line": 48,
-          "says": "one per 1800 characters",
-          "becomes": "Same threshold"
-        },
-        {
           "file": "skills/copywriter/frameworks/british-house-style.md",
           "line": 48,
           "says": "one a paragraph",
@@ -814,12 +745,6 @@
           "line": 55,
           "says": "one a paragraph",
           "becomes": "Same threshold"
-        },
-        {
-          "file": "packages/copy-lint/src/rules/doc-checks.ts",
-          "line": 16,
-          "says": "copy of 150 words or more may keep a few dashes",
-          "becomes": "say so in the writing rule"
         }
       ]
     },
@@ -850,12 +775,6 @@
           "line": 28,
           "says": "one",
           "becomes": "Stays"
-        },
-        {
-          "file": "packages/engine/src/marketing/taste-lint-structure.ts",
-          "line": 69,
-          "says": "flags from four",
-          "becomes": "Flag from two"
         }
       ]
     },

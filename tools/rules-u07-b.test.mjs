@@ -86,23 +86,6 @@ export const wiresChain = (pkgDir) => tracked(`${pkgDir}/src`)
   .some((f) => /\.(ts|mjs)$/.test(f)
     && /marketing-social-chain/.test(read(f)));
 
-test('4ez: the chain, the pay gate and the revisions have their tests',
-  () => {
-    const want = {
-      'packages/social-chain/tests/ez.test.ts': /4ez: runs shop, rivals/,
-      'packages/engine/tests/marketing/ez-gate-revisions.test.ts':
-        /4ez: a full rework is for at most 25%/,
-      'packages/social-chain/tests/chain.test.ts': /4ez step 9/,
-    };
-    for (const [f, re] of Object.entries(want)) {
-      assert.match(read(f), re, f);
-    }
-    const chain = read('packages/social-chain/src/chain.ts');
-    for (const s of ['shop', 'rivals', 'study', 'bars', 'plan', 'spec',
-      'cost', 'price']) assert.match(chain, new RegExp(`"${s}"`), s);
-    assert.match(read('packages/engine/src/marketing/revisions.ts'),
-      /Math\.floor\(Math\.max\(0, pieces\) \/ 4\)/);
-  });
 
 test('4ez: the host does not yet call the chain; when it does, '
   + 'empty NOT_WIRED_INTO_HOST', () => {

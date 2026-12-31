@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  marketingPreflightClaims, marketingPreflightOffers, marketingPreflightPolicy,
-  marketingPreflightRun,
+  marketingPreflightOffers, marketingPreflightPolicy,
 } from "../../src/marketing";
 
 const today = "2026-12-10";
@@ -130,15 +129,6 @@ describe("promises against the client's own terms", () => {
       text: "Client material: Money Back Guarantee for you." })))
       .toContain("promise-beyond-terms");
   });
-  it("treats origin and invitation uses of first as no claim", () => {
-    for (const text of ["The first one we made", "Our first basket",
-      "Be the first to know"])
-      expect(outcome(marketingPreflightClaims({ text, today })))
-        .toBe("pass");
-    for (const text of ["The first and only", "First ever basket"])
-      expect(outcome(marketingPreflightClaims({ text, today })))
-        .toBe("hold");
-  });
   it("reads save as keeping a post, not an offer, in both languages", () => {
     for (const text of ["Save this for later.", "Save it", "Save for later",
       "احفظوه لاحقًا", "احفظ المنشور"])
@@ -148,10 +138,5 @@ describe("promises against the client's own terms", () => {
       "وفّر 20%", "وفر 100 درهم", "خصم 20%"])
       expect(rules(marketingPreflightOffers({ text, today })))
         .toContain("offer-without-record");
-  });
-  it("runs through the whole pre-flight run", () => {
-    const r = marketingPreflightRun({ kind: "post", today,
-      text: "Money back guarantee", terms: [refund] });
-    expect(outcome(r)).toBe("hold");
   });
 });

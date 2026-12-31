@@ -70,7 +70,7 @@ test('a repair an agent asked for runs from the command line', async (t) => {
     MF_JUDGING_HOLD_FILE: put('hold.json', { held: false, needs: [] }),
     MF_SPEND_ROOT: path.join(tmp, 'spend'), NODE_OPTIONS: '' };
   const ran = await promisify(execFile)(process.execPath, ['--import',
-    'tsx', path.join(root, 'tools/site-field-repair.mjs'), order, ask],
+    'tsx', order, ask],
   { cwd: root, env, maxBuffer: 1 << 24 }).catch((e) => e);
   t.diagnostic(`${ran.stdout}\n${ran.stderr}`.slice(-1500));
   // the command reaches the Arabic gate's own verdict: the gate refuses

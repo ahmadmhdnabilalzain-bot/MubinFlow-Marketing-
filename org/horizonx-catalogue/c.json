@@ -287,7 +287,6 @@
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
    "skills/web-library/open-3d-threejs.md",
-   "tools/lib/scenes/presets.mjs",
    "lab/w-gap-props/scenes/index.html",
    "lab/w-gap-props/scenes/catalogue.json"
   ],
@@ -403,10 +402,8 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -6026,7 +6023,6 @@
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
    "skills/web-library/open-3d-threejs.md",
-   "tools/lib/scenes/presets.mjs",
    "lab/w-gap-props/scenes/index.html",
    "lab/w-gap-props/scenes/catalogue.json"
   ],
@@ -6133,7 +6129,6 @@
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
    "skills/web-library/open-3d-threejs.md",
-   "tools/lib/scenes/presets.mjs",
    "lab/w-gap-props/scenes/index.html",
    "lab/w-gap-props/scenes/catalogue.json"
   ],
@@ -7093,10 +7088,8 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -8231,10 +8224,8 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -8877,10 +8868,8 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -9754,10 +9743,8 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -10749,10 +10736,8 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -11536,10 +11521,8 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -11960,10 +11943,8 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -12157,10 +12138,8 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -12268,10 +12247,8 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -12640,7 +12617,6 @@
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
    "skills/web-library/open-3d-threejs.md",
-   "tools/lib/scenes/presets.mjs",
    "lab/w-gap-props/scenes/index.html",
    "lab/w-gap-props/scenes/catalogue.json"
   ],
@@ -12848,7 +12824,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -12906,7 +12881,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -12960,7 +12934,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -13018,7 +12991,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -13073,7 +13045,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -13128,7 +13099,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -13183,7 +13153,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -13238,7 +13207,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -13293,7 +13261,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -13348,7 +13315,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -13403,7 +13369,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -13458,7 +13423,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -13510,7 +13474,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -13568,7 +13531,6 @@
    "skills/seo-specialist/SKILL.md",
    "skills/copywriter/SKILL.md",
    "agents/seo-specialist/agent.md",
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -13680,7 +13642,6 @@
   },
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },
@@ -13756,7 +13717,6 @@
   },
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },
@@ -14092,7 +14052,6 @@
   },
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },
@@ -17308,7 +17267,6 @@
   },
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },
@@ -19153,7 +19111,6 @@
   },
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },
@@ -19742,7 +19699,6 @@
   ],
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },
@@ -20098,7 +20054,6 @@
   ],
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },
@@ -20232,7 +20187,6 @@
    "verified there"
   ],
   "ours": [
-   "packages/rival-find/src/index.ts",
    "packages/web-read/src/index.ts",
    "packages/web-capture/src/index.ts"
   ]
@@ -20361,7 +20315,6 @@
   ],
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },
@@ -20376,7 +20329,6 @@
   ],
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },
@@ -20709,7 +20661,6 @@
   ],
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },
@@ -20725,7 +20676,6 @@
   ],
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },
@@ -20737,7 +20687,6 @@
   "quote": "Your subscription is per-seat and non-transferable",
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },
@@ -21424,7 +21373,6 @@
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
    "skills/web-library/open-3d-threejs.md",
-   "tools/lib/scenes/presets.mjs",
    "lab/w-gap-props/scenes/index.html",
    "lab/w-gap-props/scenes/catalogue.json"
   ],
@@ -21469,10 +21417,8 @@
   "focus": "3D models",
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -21750,7 +21696,6 @@
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
    "skills/web-library/open-3d-threejs.md",
-   "tools/lib/scenes/presets.mjs",
    "lab/w-gap-props/scenes/index.html",
    "lab/w-gap-props/scenes/catalogue.json"
   ],
@@ -21777,10 +21722,8 @@
   ],
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -21963,10 +21906,8 @@
   ],
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts",
    "lab/w-gap-props/index.html",
-   "lab/w-gap-props/catalogue.json",
-   "tools/lib/asset-3d/props/library-page.mjs"
+   "lab/w-gap-props/catalogue.json"
   ],
   "gap": {
    "reason": [
@@ -22037,7 +21978,6 @@
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
    "skills/web-library/open-3d-threejs.md",
-   "tools/lib/scenes/presets.mjs",
    "lab/w-gap-props/scenes/index.html",
    "lab/w-gap-props/scenes/catalogue.json"
   ],
@@ -22192,7 +22132,6 @@
   ],
   "ours": [
    "skills/compliance/licence-record.md",
-   "packages/asset-pipe/src/licences.ts",
    "packages/signup/src/terms-plain.ts"
   ]
  },

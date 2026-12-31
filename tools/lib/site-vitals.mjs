@@ -14,7 +14,7 @@ import { fileFor } from './site-qa-serve.mjs';
 import { optimiseSite } from './site-optimise.mjs';
 
 const run = promisify(execFile);
-// Same bands as packages/site-look/src/vitals.ts (good thresholds);
+// The bands are Google's good thresholds;
 // total blocking time stands in for INP, which a lab run cannot read.
 export const BUDGET = { 'largest-contentful-paint': 2500,
   'cumulative-layout-shift': 0.1, 'total-blocking-time': 200,

@@ -83,17 +83,3 @@ test('a stuck request reaches the team once a day, mail or not', async () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test('the whole run: staging, live, a second version and back', () => {
-  const r = spawnSync(process.execPath, ['--import', 'tsx',
-    'tools/site-launch-scenario.mjs'], { encoding: 'utf8',
-    cwd: new URL('..', import.meta.url), timeout: 90_000 });
-  assert.strictEqual(r.status, 0, r.stderr);
-  const said = r.stdout.replace(/\n {8}/g, ' ');
-  for (const line of [/5 hourly job has run: site-live -> live/,
-    /writes made by the repeat: 0/,
-    /8 [^\n]*answered 500\n {4}live address: 200 First words/,
-    /9 [^\n]*-> live[^]*?live address: 200 Second words/,
-    /10 [^\n]*rolled back[^\n]*\n {4}live address: 200 First words/,
-    /mail sent by the launch checks: 0/,
-    /a token on the order file: false/]) assert.match(said, line);
-});

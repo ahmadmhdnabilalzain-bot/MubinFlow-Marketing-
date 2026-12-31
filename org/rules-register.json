@@ -15574,7 +15574,6 @@
    ],
    "also": [
     "packages/contract/tests/marketing-product-kept.test.ts",
-    "packages/media-gen/tests/retain.test.ts",
     "packages/contract/tests/marketing-product-ids.test.ts"
    ],
    "kinds": "all"
@@ -16606,7 +16605,6 @@
    ],
    "also": [
     "packages/edit/tests/blender.test.ts",
-    "packages/edit-remote/tests/remote.test.ts",
     "packages/media-studio/tests/shot-runpod.test.ts"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
@@ -18188,9 +18186,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/social-chain/tests/chain.test.ts",
-    "packages/social-chain/tests/stops.test.ts",
-    "packages/social-chain/tests/ez.test.ts",
     "packages/e2e-agency/tests/agency.test.ts",
     "tools/rules-u07-b.test.mjs"
    ],
@@ -18212,8 +18207,7 @@
    "check": "code",
    "evidence": [
     "packages/ig-fetch/tests/source.test.ts",
-    "packages/ig-study/tests/list.test.ts",
-    "packages/social-chain/tests/chain.test.ts"
+    "packages/ig-study/tests/list.test.ts"
    ],
    "kinds": "all"
   },
@@ -20877,7 +20871,6 @@
    "check": "code",
    "evidence": [
     "packages/host-file/tests/folders.test.ts",
-    "packages/host-pg/tests/folders.test.ts",
     "packages/signup/tests/folder.test.ts"
    ],
    "kinds": "all"
@@ -27824,8 +27817,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/web-fix-site.test.mjs",
-    "tools/web-rebuild.test.mjs"
+    "tools/web-fix-site.test.mjs"
    ],
    "kinds": "seo-geo"
   },
@@ -29275,8 +29267,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/image-effects/tests/round2-spend.test.ts",
-    "packages/scene-kit/tests/round2-spend.test.ts"
+    "tools/spend-rule.test.mjs",
+    "packages/media-gen/tests/routed.test.ts"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
   },

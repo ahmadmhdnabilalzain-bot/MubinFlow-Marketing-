@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkHreflang } from "../src/audit-hreflang";
 import { checkJsonLd } from "../src/audit-jsonld";
-import { parseLlms } from "../src/audit-llms";
 import {
   allowed, crawlerReport, matches, parseRobots, readStatus,
 } from "../src/audit-robots";
@@ -119,18 +118,3 @@ describe("JSON-LD", () => {
   });
 });
 
-describe("llms.txt", () => {
-  it("reads the parts the proposal lists", () => {
-    const l = parseLlms(`﻿# Cafe\n\n> Coffee.\n\nBase URL: https://x.test/\n
-## Docs\n- [A](a.md): about\n- [B](https://y.test/b.md)\n`);
-    expect(l).toMatchObject({ title: "Cafe", summary: "Coffee.",
-      baseUrl: "https://x.test/", problems: [] });
-    expect(l.sections[0]!.links[0]).toEqual({ name: "A",
-      address: "a.md", notes: "about" });
-  });
-  it("names what is missing or malformed", () => {
-    const l = parseLlms("Just words\n## S\n- not a link\n");
-    expect(l.problems.join("|")).toMatch(/no H1/);
-    expect(l.problems.join("|")).toMatch(/not \[name\]\(url\)/);
-  });
-});

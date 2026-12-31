@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { spikeWordHits } from "../../src/marketing/spike-words";
-import { marketingPreflightClaims }
-  from "../../src/marketing/preflight-claims";
-import { marketingArabicNumerals }
-  from "../../src/marketing/arabic-copy-numerals";
 import { marketingPlanTriggers }
   from "../../src/marketing/plan-triggers";
 
@@ -24,23 +20,7 @@ describe("Arabic crisis words with attached particles", () => {
   });
 });
 
-describe("Arabic figures in a claim", () => {
-  it.each(["أكثر من ٥٠٠٠ عميل", "خبرة ١٥ سنة", "1000 طلب كل يوم"])(
-    "holds %s with no evidence", (text) => {
-      const r = marketingPreflightClaims({ text, today: "2026-12-20" });
-      expect(r.ok && r.findings.map((f) => f.rule))
-        .toContain("number-without-evidence");
-    });
-});
 
-describe("a price after a currency code in Arabic copy", () => {
-  it("is held to the digits asked for", () => {
-    const f = marketingArabicNumerals("السعر AED 150 فقط", "arabic-indic");
-    expect(f.map((x) => x.fix)).toEqual(["١٥٠"]);
-    expect(marketingArabicNumerals("هاتف iPhone 15 الجديد",
-      "arabic-indic")).toEqual([]);
-  });
-});
 
 describe("campaigns named in Arabic", () => {
   const docs = (names: string[]) => [{ artifact: "paid-media-plan",

@@ -8,8 +8,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { lifting } from './lib/had-testkit.mjs';
 import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
-import { rowAfter, verdictProblems } from './lib/interface-beat.mjs';
-import { held2 } from './lib/logo-rows.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { reopenHeld } from './talk-reopen.mjs';
 
@@ -68,28 +66,6 @@ async function ruled(t, quiet) {
 
 const WIN = { outcome: 'win', at: '2026-12-26T00:00:00Z' };
 
-for (const silent of ['creative-director', 'logo-designer']) {
-  test(`${silent} withholds: no win, one held row`, async (t) => {
-    const s = await ruled(t, silent);
-    assert.notEqual(s.talk.state, 'confirmed');
-    assert.equal(s.code, 1);
-    assert.equal(s.rows.length, 1);
-    assert.deepEqual([s.rows[0].kind, s.rows[0].to, s.rows[0].matter,
-      s.rows[0].order],
-    ['held', 'account-manager', s.talk.id, 'INT-logo-beat']);
-    // the row tools read the talk, not the outcome alone
-    assert.equal(held2({ ...s.rec, rounds: [WIN, WIN] }), false);
-    assert.equal(held2({ rounds: [WIN, WIN] }), true);
-    const v = { ...s.rec, outcome: 'ours', date: WIN.at, rounds: [
-      { outcome: 'ours', ours: 8, rival: 7, oursLacks: [], reason: 'r' },
-      { outcome: 'ours', ours: 8, rival: 7, oursLacks: [], reason: 'r' }] };
-    const pair = { id: 'p', files: ['a.mjs'] };
-    assert.ok(rowAfter({ id: 'x', gap: {} }, pair, v).gap);
-    fs.writeFileSync(path.join(s.dir, 'v.json'), JSON.stringify(v));
-    assert.ok(verdictProblems(s.dir, 'v.json')
-      .some((p) => /not settled/.test(p)));
-  });
-}
 
 test('a pair beat that names no job fails aloud once held', async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nojob-'));

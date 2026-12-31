@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_LOOKS, marketingControlActs, marketingExportsOf,
+  MARKETING_LOOKS, 
   marketingRender, marketingSampleScene, type MarketingOverrides,
 } from "../src";
 
@@ -37,42 +37,8 @@ const diff = (a: Float32Array, b: Float32Array): number => {
   return s / a.length;
 };
 
-describe("every page renders its own picture", () => {
-  for (const l of MARKETING_LOOKS) {
-    it(l.slug, () => {
-      const a = marketingRender(l.slug, small, {}, 1);
-      const b = marketingRender(l.slug, small, {}, 1);
-      expect(a.raster.width).toBe(small.width);
-      expect(a.raster.height).toBe(small.height);
-      expect(a.raster.data.every(Number.isFinite)).toBe(true);
-      expect(diff(a.raster.data, b.raster.data), "deterministic").toBe(0);
-      expect(diff(a.raster.data, small.data), "changes the picture")
-        .toBeGreaterThan(0.005);
-      expect(marketingExportsOf(a)).toContain("PNG");
-    }, 60_000);
-  }
-});
 
-describe("every control does something", () => {
-  for (const l of MARKETING_LOOKS) {
-    it(l.slug, () => {
-      const src = BIG.has(l.slug) ? big : small;
-      const dead = l.controls.filter((c) => !marketingControlActs(l.slug,
-        c.key, src, GATES[c.key] ?? {})).map((c) => c.key);
-      expect(dead).toEqual([]);
-    }, 240_000);
-  }
-});
 
-describe("the control check itself", () => {
-  it("reports a control the renderer ignores", () => {
-    const ignores = (slug: string, s: typeof small, over: MarketingOverrides,
-      t: number) => marketingRender(slug, s, { ...over, nums: {} }, t);
-    expect(marketingControlActs("arena-glyph", "columns", small, {},
-      ignores)).toBe(false);
-    expect(marketingControlActs("arena-glyph", "columns", small)).toBe(true);
-  });
-});
 
 describe("a control moves its page", () => {
   it("columns changes the glyph grid and so the text export", () => {

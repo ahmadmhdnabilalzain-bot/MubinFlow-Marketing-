@@ -15,8 +15,7 @@
   "packages/worker-service/src/order-read-back.ts": [1, "s"],
     "packages/worker-service/src/ads-order-films.ts": [1, "d"],
     "packages/host-prod/src/ads-film-report.ts": [1, "d"],
-  "apps/web/src/server/host-backup-node.ts": [1, "i"],
-    "packages/marketing/src/marketing/services/intake-chat-apply.ts": [1, "s"],
+  "packages/marketing/src/marketing/services/intake-chat-apply.ts": [1, "s"],
     "packages/signup/src/flow-parts.ts": [1, "i"],
     "packages/marketing/src/marketing/services/toolhost-docs-pictures.ts":
      [1, "t"],
@@ -118,8 +117,6 @@
   "packages/media-gen/src/retain-run.ts": [2, "d"],
   "packages/media-gen/src/runpod-studio-film.ts": [1, "d"],
   "packages/media-gen/src/storyboard-script.ts": [1, "i"],
-  "packages/pilot/src/page-account.ts": [1, "v"],
-  "packages/pilot/src/page-account2.ts": [3, "v"],
   "packages/queue/src/lease.ts": [4, "d"],
   "packages/queue/src/metered-session.ts": [1, "d"],
   "packages/queue/src/post-units.ts": [1, "i"],

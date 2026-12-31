@@ -9,7 +9,6 @@ export { captions } from "./templates/captions";
 export type { Cue } from "./templates/captions";
 export { endCard } from "./templates/end-card";
 export { renderPiece, writeProject } from "./render";
-export { probe, sample, diff, saveFrame } from "./probe";
 export {
   walkthrough as marketingWalkthrough,
   walkthroughPlan as marketingWalkthroughPlan,
@@ -33,7 +32,3 @@ export {
   type NoteCheck as MarketingNoteCheck,
 } from "./walkthrough/notes";
 export { postLoop, type PostLoopInput } from "./templates/post-loop";
-export {
-  makeGif, makeLoopMp4, LOOP_CAP_BYTES,
-  type GifOptions, type GifResult, type LoopMp4Options, type LoopMp4Result,
-} from "./gif";

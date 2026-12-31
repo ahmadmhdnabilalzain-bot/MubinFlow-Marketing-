@@ -48,7 +48,7 @@ test('no agent, config or default names a 5.5 Sonnet or Opus (4yr)', () => {
   for (const f of ['agents/copywriter/agent.md', 'org/runtime.json',
     'packages/viewer-av/src/claude.ts', 'tools/lib/claude-ask.mjs',
     'engines/blender-image/runner.py', 'tools/audit-allow.json',
-    'packages/brand-kit/scripts/mockups-proof.ts']) {
+    ]) {
     assert.ok(list.includes(f), `${f} is not being read`);
   }
   assert.deepEqual(list.flatMap((f) =>

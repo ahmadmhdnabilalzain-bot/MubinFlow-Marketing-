@@ -3669,8 +3669,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-c.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-c.ts"
   ],
   "gap": {
    "reason": [
@@ -3775,8 +3774,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "slate-fluid-004",
   "gap": {
@@ -3877,8 +3875,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -3968,8 +3965,7 @@
   "ours": [
    "packages/site-shaders/src/fx-tunnel.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "gap": {
    "reason": [
@@ -4063,8 +4059,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "saffron-arms-013",
   "gap": {
@@ -4137,8 +4132,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-d.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-d.ts"
   ],
   "gap": {
    "reason": [
@@ -4243,8 +4237,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "meadow-shafts-019",
   "gap": {
@@ -4332,8 +4325,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -4436,8 +4428,7 @@
   "ours": [
    "packages/site-shaders/src/fx-tunnel.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "lagoon-rays-025",
   "gap": {
@@ -4536,8 +4527,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "orchid-fluid-028",
   "gap": {
@@ -4636,8 +4626,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "gap": {
    "reason": [
@@ -4739,8 +4728,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "gap": {
    "reason": [
@@ -4844,8 +4832,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "jade-fluid-037",
   "gap": {
@@ -4946,8 +4933,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/ripple.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "slate-rays-040",
   "gap": {
@@ -5048,8 +5034,7 @@
    "packages/site-runtime/src/shaders/distortion.ts",
    "packages/site-runtime/src/shaders/iridescent.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "glacier-horizon-043",
   "gap": {
@@ -5150,8 +5135,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "orchid-fluid-046",
   "gap": {
@@ -5237,8 +5221,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "jade-flutes-049",
   "gap": {
@@ -5337,8 +5320,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -5427,8 +5409,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "rose-pleat-055",
   "gap": {
@@ -5528,8 +5509,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/flow-field.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -5633,8 +5613,7 @@
    "packages/site-runtime/src/shaders/ripple.ts",
    "packages/site-shaders/src/fx-tunnel.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "copper-rays-061",
   "gap": {
@@ -5733,8 +5712,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "saffron-arms-064",
   "gap": {
@@ -5820,8 +5798,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "rose-horizon-067",
   "gap": {
@@ -5922,8 +5899,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "copper-rays-070",
   "gap": {
@@ -6023,8 +5999,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/ripple.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -6126,8 +6101,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "lagoon-halftone-076",
   "gap": {
@@ -6200,8 +6174,7 @@
   "ours": [
    "packages/site-shaders/src/fx-sphere.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-d.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-d.ts"
   ],
   "gap": {
    "reason": [
@@ -6292,8 +6265,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "glacier-rays-082",
   "gap": {
@@ -6376,8 +6348,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "gap": {
    "reason": [
@@ -6479,8 +6450,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "jade-rays-088",
   "gap": {
@@ -6581,8 +6551,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "cobalt-shafts-091",
   "gap": {
@@ -6682,8 +6651,7 @@
   "ours": [
    "packages/site-shaders/src/fx-beams.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -6785,8 +6753,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "orchid-horizon-097",
   "gap": {
@@ -6887,8 +6854,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "meadow-fluid-100",
   "gap": {
@@ -6989,8 +6955,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "meadow-horizon-103",
   "gap": {
@@ -7079,8 +7044,7 @@
    "packages/site-runtime/src/shaders/flow-field.ts",
    "packages/site-runtime/src/shaders/iridescent.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-d.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-d.ts"
   ],
   "gap": {
    "reason": [
@@ -7184,8 +7148,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "gap": {
    "reason": [
@@ -7291,8 +7254,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -7381,8 +7343,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "gap": {
    "reason": [
@@ -7474,8 +7435,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/flow-field.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "saffron-flutes-118",
   "gap": {
@@ -7575,8 +7535,7 @@
   "ours": [
    "packages/site-shaders/src/fx-beams.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -7678,8 +7637,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "meadow-pleat-124",
   "gap": {
@@ -7778,8 +7736,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "gap": {
    "reason": [
@@ -7870,8 +7827,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "dusk-halftone-130",
   "gap": {
@@ -7970,8 +7926,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "gap": {
    "reason": [
@@ -8076,8 +8031,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -8180,8 +8134,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/ripple.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "gap": {
    "reason": [
@@ -8272,8 +8225,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/flow-field.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-e.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-e.ts"
   ],
   "gap": {
    "reason": [
@@ -8376,8 +8328,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/ripple.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "meadow-horizon-145",
   "gap": {
@@ -8478,8 +8429,7 @@
    "packages/site-runtime/src/shaders/distortion.ts",
    "packages/site-runtime/src/shaders/iridescent.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "rose-fluid-148",
   "gap": {
@@ -8578,8 +8528,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "cobalt-pleat-151",
   "gap": {
@@ -8680,8 +8629,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "cobalt-fluid-154",
   "gap": {
@@ -8769,8 +8717,7 @@
    "packages/site-runtime/src/gpu/sim.ts",
    "packages/site-runtime/src/scenes/particles.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-e.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-e.ts"
   ],
   "gap": {
    "reason": [
@@ -8876,8 +8823,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/film.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -8980,8 +8926,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/flow-field.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -9084,8 +9029,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/film.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "cobalt-fluid-166",
   "gap": {
@@ -9271,8 +9215,7 @@
    "packages/site-runtime/src/shaders/distortion.ts",
    "packages/site-runtime/src/shaders/iridescent.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "orchid-shafts-172",
   "gap": {
@@ -9374,8 +9317,7 @@
    "packages/site-runtime/src/shaders/iridescent.ts",
    "packages/site-shaders/src/fx-tunnel.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "meadow-fluid-175",
   "gap": {
@@ -9478,8 +9420,7 @@
    "packages/site-runtime/src/shaders/iridescent.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "copper-shafts-178",
   "gap": {
@@ -9565,8 +9506,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-f.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-f.ts"
   ],
   "gap": {
    "reason": [
@@ -9658,8 +9598,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/film.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "jade-halftone-184",
   "gap": {
@@ -9758,8 +9697,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -9861,8 +9799,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "glacier-shafts-190",
   "gap": {
@@ -9963,8 +9900,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -10051,8 +9987,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-f.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-f.ts"
   ],
   "gap": {
    "reason": [
@@ -10159,8 +10094,7 @@
    "packages/site-shaders/src/fx-tunnel.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "rose-pleat-199",
   "gap": {
@@ -10247,8 +10181,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-f.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-f.ts"
   ],
   "gap": {
    "reason": [
@@ -10354,8 +10287,7 @@
   "ours": [
    "packages/site-shaders/src/fx-beams.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "gap": {
    "reason": [
@@ -10457,8 +10389,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "saffron-rays-208",
   "gap": {
@@ -10559,8 +10490,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "gap": {
    "reason": [
@@ -10663,8 +10593,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/ripple.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "copper-foil-214",
   "gap": {
@@ -10751,8 +10680,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/ripple.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "lagoon-rays-217",
   "gap": {
@@ -10851,8 +10779,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "slate-pleat-220",
   "gap": {
@@ -10953,8 +10880,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "saffron-fluid-223",
   "gap": {
@@ -11055,8 +10981,7 @@
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/presets.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "ember-fluid-226",
   "gap": {
@@ -11155,8 +11080,7 @@
    "packages/site-shaders/src/fx-orb.ts",
    "packages/site-shaders/src/fx-sphere.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "orchid-drip-229",
   "gap": {
@@ -11253,8 +11177,7 @@
   "status": "seen",
   "ours": [
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-b.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-b.ts"
   ],
   "look": "copper-drip-232",
   "gap": {
@@ -11355,8 +11278,7 @@
    "packages/site-runtime/src/shaders/distortion.ts",
    "packages/site-runtime/src/shaders/iridescent.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "saffron-shafts-235",
   "gap": {
@@ -11456,8 +11378,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/flow-field.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "ember-pleat-238",
   "gap": {
@@ -11557,8 +11478,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/ripple.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "lagoon-pleat-241",
   "gap": {
@@ -11658,8 +11578,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/flow-field.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "jade-fluid-244",
   "gap": {
@@ -11748,8 +11667,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/ripple.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-c.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-c.ts"
   ],
   "gap": {
    "reason": [
@@ -11852,8 +11770,7 @@
   "ours": [
    "packages/site-runtime/src/shaders/flow-field.ts",
    "packages/shader-library/src/looks/looks.json",
-   "packages/shader-library/src/looks/engine-a.ts",
-   "packages/shader-library/src/looks/export.ts"
+   "packages/shader-library/src/looks/engine-a.ts"
   ],
   "look": "glacier-arms-250",
   "gap": {

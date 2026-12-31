@@ -177,16 +177,6 @@ test("no model call defaults its service; path-only ones are listed", () => {
   }
 });
 
-test("planted: a defaulted service is named", () => {
-  assert.equal(serviceDefaultProblems("tools/claude-seat.mjs",
-    "process.env.MF_USAGE_SERVICE ??= 'website';").length, 1);
-  assert.equal(serviceDefaultProblems("tools/lib/x.mjs",
-    "{ service: spec.service ?? 'website' }").length, 1);
-  assert.equal(serviceDefaultProblems("tools/cursors-beat.mjs",
-    "process.env.MF_USAGE_SERVICE ??= 'website';").length, 0);
-  assert.equal(serviceDefaultProblems("tools/cursors-beat.mjs",
-    "process.env.MF_USAGE_SERVICE ??= 'logo';").length, 1);
-});
 
 test("a seat call with no service is refused, never defaulted",
   async () => {

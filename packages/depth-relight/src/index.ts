@@ -10,8 +10,6 @@ export {
 } from "./shade";
 export { parallaxUv, renderParallax } from "./parallax";
 export { renderScene } from "./scene";
-export { lightFlatLayer } from "./flat";
-export type { FlatOptions } from "./flat";
 export { mountRelight, trackPointer } from "./mount";
 export type { Relight } from "./mount";
 export { MAX_LIGHTS, packLights } from "./shader";

@@ -160,34 +160,7 @@
  ],
  "open": [
   {
-   "needs": "one-off art script, paused by 4tr: route on resume",
-   "files": [
-    "packages/image-effects/live/sources.mjs"
-   ]
-  },
-  {
-   "needs": "one-off art script, paused by 4tr: route on resume",
-   "files": [
-    "tools/app-art.mjs"
-   ]
-  },
-  {
-   "needs": "one-off art script, paused by 4tr: route on resume",
-   "files": [
-    "tools/card-art.mjs"
-   ]
-  },
-  {
-   "needs": "one-off art script, paused by 4tr: route on resume",
-   "files": [
-    "tools/template-art.mjs"
-   ]
-  },
-  {
-   "needs": "one-off art script, paused by 4tr: route on resume",
-   "files": [
-    "tools/effects-imagery.mjs"
-   ]
+   "needs": "one-off art script, paused by 4tr: route on resume"
   }
  ]
 }
