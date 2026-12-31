@@ -85,7 +85,7 @@ test('a direction mark is not a word of the headline', () => {
   assert.deepEqual(headlineFaults(h, `# ‏${h}`), []);
 });
 
-const second = { ...POINT, id: 'p2', text: 'Contact: shorten it.' };
+const second = { ...POINT, id: 'p2', wrong: 'Contact: shorten it.' };
 const notChanged = (doc, id) => doc.envelope.openItems
   .find((o) => o.item.startsWith(`Not changed for ${id}:`));
 
