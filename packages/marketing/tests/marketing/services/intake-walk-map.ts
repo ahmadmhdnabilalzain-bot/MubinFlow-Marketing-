@@ -53,7 +53,7 @@ export const ADS_NEED: Walk = {
 export const ADS_FORM: Walk = {
   platforms: ads("channels"), goal: ads("goal"), emirates: ads("emirates"),
   languages: ads("language"), monthlyAdBudgetAed: ads("budget"),
-  tier: ads("tier"), destination: ads("destination"),
+  destination: ads("destination"),
   accounts: ads("adAccounts"),
 };
 
