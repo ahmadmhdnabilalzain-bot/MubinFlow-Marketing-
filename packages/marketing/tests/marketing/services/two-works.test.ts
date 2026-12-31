@@ -74,8 +74,28 @@ describe("two works that share a piece id and a key", () => {
       const a = ask(await h(J1).call("media_make", still));
       const again = ask(await h(J1).call("media_make", still));
       expect(again.output).toMatchObject({ replayed: true });
+      // order 2's piece key is its own once order 1 has named it
+      await r.ports.store.create(CLIENT, "client-file", { client: CLIENT,
+        number: "C-0001", strict: false,
+        createdAt: "2026-12-01T09:00:00Z" } as never);
+      for (const [n, number] of [[1, J1], [2, J2]] as const) {
+        await r.ports.store.create(CLIENT, "job", { client: CLIENT, number,
+          n, kind: "website", title: "Website",
+          openedBy: { kind: "client", id: "u1" },
+          openedAt: "2026-12-01T09:00:00Z" } as never);
+      }
+      const plans = await r.ports.store.list(CLIENT, "document",
+        (d) => d.envelope.artifact === "generation-plan");
+      if (!plans.ok) throw new Error(plans.message);
+      for (const jobNumber of [J1, J2]) {
+        const w = await r.ports.store.create(CLIENT, "document",
+          { ...plans.records[0]!.record, jobNumber });
+        expect(w.ok ? "" : w.message).toBe("");
+      }
       const b = ask(await h(J2).call("media_make", still));
-      expect(b.output?.replayed).not.toBe(true);
+      expect(b).toMatchObject({ ok: true,
+        output: { replayed: false } });
+      expect(b.output.file).not.toBe(a.output.file);
       expect(a.output.replayed).toBe(false);
     });
 

@@ -4,6 +4,7 @@
 import type { MarketingArtifactSubmitInput } from "@payroll/contract";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import { marketingCalendarCheck } from "./toolhost-calendar";
+import { marketingIdsCheck } from "./toolhost-ids";
 import { marketingSizeCheck } from "./toolhost-size";
 import { marketingShownCheck } from "./toolhost-shown";
 import { marketingLeadersCheck } from "./toolhost-leaders";
@@ -36,6 +37,7 @@ export const MARKETING_SUBMIT_CHECKS: readonly { name: string;
   { name: "plan-ratio", code: "not-ready", run: marketingPlanRatioCheck },
   { name: "size", code: "over-size", run: marketingSizeCheck },
   { name: "calendar", code: "not-ready", run: marketingCalendarCheck },
+  { name: "ids", code: "not-ready", run: marketingIdsCheck },
   { name: "shown", code: "not-ready", run: marketingShownCheck },
   { name: "brief", code: "not-ready", run: marketingBriefCheck },
   { name: "coverage", code: "not-ready", run: marketingCoverageCheck },

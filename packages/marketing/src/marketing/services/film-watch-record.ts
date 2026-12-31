@@ -1,6 +1,7 @@
 // What our team said of one film: who, when, for exactly this file and
 // this version of the piece. Written once, so of two answers one stands;
 // a new version or other bytes have no record and are unwatched.
+import { marketingSameWork, type MarketingWork } from "./piece-work";
 import {
   MarketingClientId, marketingProse, Timestamp,
 } from "@payroll/contract";
@@ -38,12 +39,14 @@ type Reads = Pick<MarketingStoreOps, "get" | "list">;
 
 /** The newest released version of the piece's film, if any. */
 export async function marketingFilmVersion(r: Reads, client: string,
-  piece: string): Promise<number | "unread" | undefined> {
+  piece: string, work: MarketingWork = {}):
+  Promise<number | "unread" | undefined> {
   const key = marketingSlotKey(piece);
   const l = await r.list(client, "document", (d) =>
     d.envelope.artifact === "video-deliverable"
     && d.envelope.status === "released"
-    && d.key !== undefined && marketingSlotKey(d.key) === key);
+    && d.key !== undefined && marketingSlotKey(d.key) === key
+    && marketingSameWork(d, work));
   if (!l.ok) return "unread";
   const all = l.records.map((x) => x.record.envelope.version);
   return all.length === 0 ? undefined : Math.max(...all);
@@ -57,8 +60,8 @@ export const marketingIsFile = (ref: string, meant: string) => ref === meant
 /** True where our team, or the client's own yes, passed exactly this
  * file of the version that stands now. Anything unread is unwatched. */
 export async function marketingFilmWatched(r: Reads, client: string,
-  piece: string, file: string): Promise<boolean> {
-  const version = await marketingFilmVersion(r, client, piece);
+  piece: string, file: string, work?: MarketingWork): Promise<boolean> {
+  const version = await marketingFilmVersion(r, client, piece, work);
   if (version === undefined || version === "unread") return false;
   const key = marketingSlotKey(piece);
   const l = await r.list(client, "film-watch", (w) => w.piece === key

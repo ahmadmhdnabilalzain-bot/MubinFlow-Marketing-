@@ -3,6 +3,7 @@
 // unsent. "Not good" takes the post off the client's screen and sends
 // the film back to its maker, once, with the team's words. The record,
 // the action and the document move in one transaction.
+import { marketingSameWork, type MarketingWork } from "./piece-work";
 import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingAction } from "@payroll/contract";
 import {
@@ -45,8 +46,9 @@ async function standing(tx: MarketingStoreOps, client: string,
   if (!post.ok || film?.version !== p.version
     || !post.record.media.includes(p.file)) return null;
   const piece = marketingSlotKey(a.record.item.id);
-  return await marketingFilmVersion(tx, client, piece) === p.version
-    ? { action: a.record, at: a.version, piece } : null;
+  const work = { jobNumber: a.record.jobNumber };
+  return await marketingFilmVersion(tx, client, piece, work) === p.version
+    ? { action: a.record, at: a.version, piece, work } : null;
 }
 
 type Stood = NonNullable<Awaited<ReturnType<typeof standing>>>;
@@ -62,23 +64,38 @@ async function cancel(tx: MarketingStoreOps, client: string, s: Stood,
 
 /** True where this film has already had its one round. */
 async function hadRound(tx: MarketingStoreOps, client: string,
-  piece: string) {
+  piece: string, work: MarketingWork) {
   const l = await tx.list(client, "film-watch", (w) =>
     w.piece === piece && w.sentBack === true);
-  return !l.ok || l.records.length > 0;
+  if (!l.ok) return true;
+  for (const w of l.records) {
+    const job = await workOf(tx, client, w.record.action);
+    if (marketingSameWork(job, work)) return true;
+  }
+  return false;
+}
+
+/** The order a watched film's post was of. */
+async function workOf(tx: MarketingStoreOps, client: string,
+  action: string): Promise<MarketingWork> {
+  const a = await tx.get(client, "action", action);
+  return { jobNumber: a.ok ? a.record.jobNumber : undefined };
 }
 
 async function toMaker(tx: MarketingStoreOps, client: string,
-  p: MarketingFilmAnswer, piece: string, today: string) {
+  p: MarketingFilmAnswer, piece: string, today: string,
+  work: MarketingWork) {
   const l = await tx.list(client, "document", (d) =>
     d.envelope.artifact === "video-deliverable"
     && d.envelope.version === p.version
-    && marketingSlotKey(d.key ?? "") === piece);
+    && marketingSlotKey(d.key ?? "") === piece
+    && marketingSameWork(d, work));
   const key = l.ok ? l.records[0]?.record.key : undefined;
   if (key === undefined) return false;
   const r = await marketingReturnPostDocument(tx, { client, today,
     signer: { ...p.by, role: "operator" }, artifact: "video-deliverable",
-    version: p.version, key, proof: "watched by our team" });
+    version: p.version, key, proof: "watched by our team",
+    jobNumber: work.jobNumber });
   return r.ok;
 }
 
@@ -87,7 +104,7 @@ async function record(tx: MarketingStoreOps, client: string,
   const s = await standing(tx, client, p);
   if (!s) return marketingRefuse("moved", "it moved on");
   const bad = p.verdict === "not-good";
-  const sentBack = bad && !await hadRound(tx, client, s.piece);
+  const sentBack = bad && !await hadRound(tx, client, s.piece, s.work);
   const gone = marketingFilmLapsed(s.action);
   const late = !bad && (gone
     || Date.parse(now) > Date.parse(s.action.dueAt));
@@ -106,7 +123,7 @@ async function record(tx: MarketingStoreOps, client: string,
     ? await cancel(tx, client, s, now, "refused", "film-not-good")
     : !late || await cancel(tx, client, s, now, "expired", "expired"));
   const back = !bad ? true : sentBack
-    ? await toMaker(tx, client, p, s.piece, today)
+    ? await toMaker(tx, client, p, s.piece, today, s.work)
     : await marketingFilmRow(tx, client, w, rowSubject(w), now);
   return off && back ? marketingOk({ piece: s.piece })
     : marketingRefuse("failed", "a write was refused");
@@ -156,12 +173,13 @@ export async function marketingFilmRounds(ports: Ports, client: string):
         return marketingOk();
       }
       // already with its maker: the row only has to close
-      const there = await marketingFilmVersion(tx, client, w.piece);
+      const work = await workOf(tx, client, w.action);
+      const there = await marketingFilmVersion(tx, client, w.piece, work);
       if (there === "unread") {
         return marketingRefuse("failed", "the film cannot be read");
       }
       if (there === w.version && !await toMaker(tx, client,
-        { ...w, words: w.words! }, w.piece, day.date)) {
+        { ...w, words: w.words! }, w.piece, day.date, work)) {
         return marketingRefuse("failed", "it could not be sent back");
       }
       const put = await tx.replace(client, "alarm", { ...got.record,

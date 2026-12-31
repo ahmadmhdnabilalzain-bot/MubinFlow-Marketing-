@@ -81,7 +81,8 @@ async function heldOf(store: MarketingStore,
   const out: Record<string, boolean> = {};
   for (const a of actions) {
     out[a.id] = await marketingAttentionHoldOf(store, a.client, a.item,
-      a.payload.type === "post" ? a.payload.ref : undefined);
+      a.payload.type === "post" ? a.payload.ref : undefined,
+      { jobNumber: a.jobNumber });
   }
   return out;
 }

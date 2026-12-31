@@ -4,6 +4,7 @@
 // the hash is that of the latest final of the piece, the analysis
 // stored for that file holds a viewer report, `none` is refused when a
 // final exists, and the platform expert read is by the right person.
+import { marketingSameWork, type MarketingWork } from "./piece-work";
 import {
   MARKETING_ATTENTION_QUESTIONS, type MarketingArtifactSubmitInput,
 } from "@payroll/contract";
@@ -112,13 +113,14 @@ type Seen = { file: string; answers: readonly Said[] | undefined };
 /** The latest final of the piece an item names, and what the viewer
  * said of it: null when the piece has no final, or the item is no
  * piece; `unreadable` when the store would not say. */
-async function seenOf(r: Reads, client: string, item: Item):
+async function seenOf(r: Reads, client: string, item: Item,
+  work?: MarketingWork):
   Promise<Seen | null | "unreadable"> {
   if (item === undefined) return null;
   const id = item.type === "piece" ? item.id
     : item.type === "calendar-slot"
       ? await marketingPieceIdFor(r as MarketingStoreOps, client, item.id,
-        "content-calendar") : undefined;
+        "content-calendar", work) : undefined;
   if (id === undefined) return null;
   const jobs = await r.list(client, "media-job", (j) => j.piece === id
     && j.stepId.startsWith("render-final-") && j.state === "succeeded");
@@ -155,12 +157,12 @@ function doubted(answers: readonly Said[] | undefined, floor: number) {
 /** Of the films meant, those nothing has passed: no clean viewer report
  * of those bytes and no watch of them. Both roads that send use it. */
 async function unpassed(r: Reads, client: string, piece: string,
-  films: readonly string[]) {
+  films: readonly string[], work: MarketingWork) {
   const floor = await marketingViewerFloorOf(r, client);
   const out: string[] = [];
   for (const file of films) {
     if (await marketingFilmRefused(r, client, file)
-      || !await marketingFilmWatched(r, client, piece, file)
+      || !await marketingFilmWatched(r, client, piece, file, work)
       && doubted(await answersOf(r, client, file), floor)) out.push(file);
   }
   return out;
@@ -191,7 +193,8 @@ export async function marketingUnpassedFilms(r: Reads, client: string,
   const films = got.record.media.filter((f) => FILM.test(f));
   if (films.length === 0 || !got.record.builtFrom.some((b) =>
     b.artifact === "video-deliverable")) return null;
-  return unpassed(r, client, piece, films);
+  return unpassed(r, client, piece, films,
+    { jobNumber: got.record.jobNumber });
 }
 
 /** Whether the viewer's report on the latest final of the piece an
@@ -205,7 +208,8 @@ export async function marketingUnpassedFilms(r: Reads, client: string,
  * film's post, or the SHA-256 of each film sent from elsewhere), those
  * exact files are judged instead: a newer render answers for neither. */
 export async function marketingAttentionHoldOf(r: Reads, client: string,
-  item: Item, sent?: string | readonly string[]): Promise<boolean> {
+  item: Item, sent?: string | readonly string[],
+  work?: MarketingWork): Promise<boolean> {
   const slot = item?.type === "calendar-slot" ? item.id : undefined;
   if (typeof sent === "string" && slot !== undefined) {
     const left = await marketingUnpassedFilms(r, client, sent, slot);
@@ -215,11 +219,11 @@ export async function marketingAttentionHoldOf(r: Reads, client: string,
   if (Array.isArray(sent) && sent.length > 0) {
     return (await marketingUnpassedSent(r, client, sent)).length > 0;
   }
-  const seen = await seenOf(r, client, item);
+  const seen = await seenOf(r, client, item, work);
   if (seen === null) return false;
   if (seen === "unreadable") return true;
   if (slot !== undefined
-    && await marketingFilmWatched(r, client, slot, seen.file)) {
+    && await marketingFilmWatched(r, client, slot, seen.file, work)) {
     return false;
   }
   return doubted(seen.answers,
@@ -230,15 +234,16 @@ export async function marketingAttentionHoldOf(r: Reads, client: string,
  * attention question on the latest final, and the signer's stance and
  * reason on each, from the latest review decision of the piece. */
 export async function marketingAttentionShown(r: Reads, client: string,
-  item: Item) {
-  const seen = await seenOf(r, client, item);
+  item: Item, work?: MarketingWork) {
+  const seen = await seenOf(r, client, item, work);
   if (seen === null || seen === "unreadable") return null;
   const mine = (q: string) => MARKETING_ATTENTION_QUESTIONS
     .includes(q as never);
   const key = item?.type === "calendar-slot"
     ? marketingSlotKey(item.id) : item?.id;
   const docs = await r.list(client, "document", (d) =>
-    d.envelope.artifact === "review-decision" && d.key === key);
+    d.envelope.artifact === "review-decision" && d.key === key
+    && marketingSameWork(d, work ?? {}));
   const top = docs.ok ? docs.records.map((x) => x.record).sort((a, b) =>
     b.envelope.version - a.envelope.version)[0] : undefined;
   const rows = (top?.body as { attentionReview?: { onViewer?: unknown } })

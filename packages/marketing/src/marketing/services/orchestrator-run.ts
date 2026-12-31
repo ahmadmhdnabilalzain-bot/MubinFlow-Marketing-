@@ -46,7 +46,8 @@ export { marketingPieceIdOf };
 async function budgetOk(p: Ports, d: Deps, client: string,
   s: MarketingStep): Promise<"free" | "paid" | "no"> {
   if (s.key === undefined) return "free";
-  const id = await marketingPieceIdFor(p.store, client, s.key, s.artifact);
+  const id = await marketingPieceIdFor(p.store, client, s.key, s.artifact,
+    s.period === undefined ? undefined : { period: s.period });
   const piece = await p.store.get(client, "piece", id);
   if (!piece.ok) return piece.code === "not-found" ? "free" : "no";
   const jobs = await p.store.list(client, "media-job",

@@ -162,16 +162,20 @@ const pieceIds = (client: string, key: string) => [key,
   marketingPieceIdOf(client, key, "slot"),
   marketingPieceIdOf(client, key, "campaign")];
 
-async function revisedPieces(ports: ServicePorts, client: string):
-  Promise<Revised> {
+async function revisedPieces(ports: ServicePorts, client: string,
+  job: string | undefined): Promise<Revised> {
   const out: Revised = { posts: new Set(), built: new Map() };
   const l = await ports.store.list(client, "client-change");
   if (!l.ok) return out;
   for (const r of l.records) {
     const c = r.record;
     if (c.revision === undefined || c.about.type !== "piece") continue;
-    out.posts.add(c.about.post);
     const p = await ports.store.get(client, "post", c.about.post);
+    // another order's revision says nothing of this piece
+    if (p.ok && job && p.record.jobNumber && p.record.jobNumber !== job) {
+      continue;
+    }
+    out.posts.add(c.about.post);
     for (const b of p.ok ? p.record.builtFrom : []) {
       out.built.set(b.artifact, Math.min(b.version,
         out.built.get(b.artifact) ?? b.version));
@@ -191,13 +195,16 @@ export async function approveBySilence(ports: ServicePorts,
   const answer = w.view.regulated ? null : chosenHours(rules.silenceHours);
   const done: SilenceDone[] = [];
   const docs = await ports.store.list(w.client, "document");
-  const revised = await revisedPieces(ports, w.client);
   for (const s of w.waiting.filter((x) => PIECE_STEPS.includes(x.kind)
     && x.key !== undefined)) {
     const d = docs.ok ? docs.records.find((r) => r.record.key === s.key
       && r.record.envelope.artifact === s.artifact
-      && r.record.envelope.version === s.version) : undefined;
+      && r.record.envelope.version === s.version
+      && (!s.period || !r.record.period || r.record.period === s.period))
+      : undefined;
     if (!d) continue;
+    const revised = await revisedPieces(ports, w.client,
+      d.record.jobNumber);
     let since = await shownAt(records, idOf(w.client, s), now);
     let window = rules.silenceHours;
     // every document silence can approve is mailed to the client

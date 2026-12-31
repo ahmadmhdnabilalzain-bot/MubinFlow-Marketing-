@@ -5,16 +5,14 @@ import { marketingSlotKindOf } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingKeptAll } from "./talks-read";
+import { marketingPieceKeyIn, marketingSlotKey, type MarketingWork }
+  from "./piece-work";
+
+export { marketingSlotKey };
 
 /** Where a piece's work came from: a client's request, a slot of a
  * released calendar, or a campaign of a released paid plan. */
 export type MarketingPieceOrigin = "request" | "slot" | "campaign";
-
-/** The one spelling of a calendar slot's key: with hyphens, as its
- * documents and piece are filed. A calendar writes underscores, and so do
- * actions already stored, so every reader passes through here too. */
-export const marketingSlotKey = (id: string): string =>
-  id.replace(/_/g, "-");
 
 /** The id of the piece's record: a request's own id; for a slot the id
  * made from the client and the slot's key; for a campaign the same with
@@ -39,11 +37,17 @@ export async function marketingPieceOriginOf(ops: MarketingStoreOps,
     .includes(artifact) ? "campaign" : "slot";
 }
 
-/** The id of the piece's record for a step on `artifact` with `key`. */
+/** The id of the piece's record for a step on `artifact` with `key`,
+ * of one order: a calendar slot or campaign id that another order named
+ * first gets this order a piece of its own (piece-work.ts). */
 export async function marketingPieceIdFor(ops: MarketingStoreOps,
-  client: string, key: string, artifact: string): Promise<string> {
-  return marketingPieceIdOf(client, key,
-    await marketingPieceOriginOf(ops, client, key, artifact));
+  client: string, key: string, artifact: string,
+  work?: MarketingWork): Promise<string> {
+  const origin = await marketingPieceOriginOf(ops, client, key, artifact);
+  const own = origin === "request" || !work ? key
+    : await marketingPieceKeyIn(ops, client,
+      origin === "slot" ? marketingSlotKey(key) : key, work);
+  return marketingPieceIdOf(client, own, origin);
 }
 
 /** The kind (`video` or `picture`) of the slot `key` in a released

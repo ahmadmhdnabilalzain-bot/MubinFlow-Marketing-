@@ -23,6 +23,7 @@ export type MarketingDocumentArgs = {
   client: string; signer: MarketingSigner; today: string;
   artifact: string; version: number; proof: string;
   period?: string | undefined; key?: string | undefined;
+  jobNumber?: string | undefined;
   /** The pictures filed per floor reference (LEDGER 4nt). */
   visualEvidence?: MarketingVisualEvidence | undefined;
 };

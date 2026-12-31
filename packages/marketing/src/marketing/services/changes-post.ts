@@ -17,10 +17,12 @@ type Part = typeof PARTS[number][number];
 /** The signed version that stands now, where the post's own has been
  * replaced since. */
 async function current(s: MarketingStoreOps, client: string,
-  kinds: readonly string[], key: string | undefined) {
+  kinds: readonly string[], key: string | undefined,
+  job: string | undefined) {
   const l = await s.list(client, "document", (d) =>
     kinds.includes(d.envelope.artifact) && d.key === key
-    && ["signed-off", "released"].includes(d.envelope.status));
+    && ["signed-off", "released"].includes(d.envelope.status)
+    && (!job || !d.jobNumber || d.jobNumber === job));
   if (!l.ok) return "unread" as const;
   return l.records.map((r) => r.record.envelope)
     .sort((a, b) => b.version - a.version)[0];
@@ -30,10 +32,12 @@ async function current(s: MarketingStoreOps, client: string,
  * maker, `unread` where its signed version could not be read. */
 export async function marketingPostToMaker(s: MarketingStoreOps,
   client: string, signer: MarketingSigner, today: string,
-  post: { builtFrom: readonly { artifact: string; version: number }[] },
+  post: { builtFrom: readonly { artifact: string; version: number }[];
+    jobNumber?: string | undefined },
   key: string | undefined) {
   const back = async (artifact: Part, version: number) => {
-    const of = { artifact, version, ...(key ? { key } : {}) };
+    const of = { artifact, version, ...(key ? { key } : {}),
+      ...(post.jobNumber ? { jobNumber: post.jobNumber } : {}) };
     const had = await marketingFindDocument(s, client, of);
     const was = had.ok ? had.found.record.envelope : undefined;
     const released = was?.status === "released";
@@ -46,7 +50,9 @@ export async function marketingPostToMaker(s: MarketingStoreOps,
       ...(was.release ? { release: was.release } : {}),
       ...(was.clientApproval
         ? { clientApproval: was.clientApproval } : {}) } : undefined;
-    return { ...of, ...(was?.signOff ? { signOff: was.signOff } : {}),
+    // the stored ref names the document, not its order
+    const { jobNumber: _job, ...ref } = of;
+    return { ...ref, ...(was?.signOff ? { signOff: was.signOff } : {}),
       ...(stood ? { stood } : {}) };
   };
   const returned = [];
@@ -58,7 +64,8 @@ export async function marketingPostToMaker(s: MarketingStoreOps,
     if (!ref) continue;
     let went = await back(ref.artifact as Part, ref.version);
     if (!went) {
-      const now = await current(s, client, kinds, key);
+      const now = await current(s, client, kinds, key,
+        post.jobNumber);
       if (now === "unread") {
         unread = true;
         continue;

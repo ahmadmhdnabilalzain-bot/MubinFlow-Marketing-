@@ -164,7 +164,8 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
       why: { code: ans.code, message: ans.message, flags:
         g.facts.items.get(a.id)!.flags },
       ...(item.facts.attentionHold === true ? { attention:
-        await marketingAttentionShown(r, client, a.item) } : {}),
+        await marketingAttentionShown(r, client, a.item,
+          { jobNumber: a.jobNumber }) } : {}),
       silence: marketingHeldFilmNote(item.facts.attentionHold === true)
         ?? marketingSilenceNote(a, { ...sil,
           persons: ans.persons ?? [] }) }));

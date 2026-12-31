@@ -83,6 +83,7 @@ export { marketingGateActions, type MarketingGateConfig }
   from "./gate-queue";
 export { marketingKeptApprovals } from "./gate-kept";
 export { marketingPieceIdOf, marketingSlotKey } from "./piece-id";
+export { marketingSameWork } from "./piece-work";
 export * from "./machine-rates";
 export * from "./records-cost";
 export * from "./records-account";

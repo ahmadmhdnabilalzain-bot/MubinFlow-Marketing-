@@ -2,6 +2,7 @@
 // finishing engine. Each act is a job: the tool answers at once and
 // `wait` has the result. The engine is the host's choice, not the
 // agent's; an export goes through its delivery profile and the viewer.
+import { marketingWorkTag } from "./piece-work";
 import {
   MARKETING_FINISH_CALLERS, MARKETING_FINISH_PASS,
   type MarketingFilmFinishInput,
@@ -147,7 +148,7 @@ function madeFrom(env: MarketingToolEnv): { docVersion?: number } {
 async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   const { client } = env.run;
   const id = await marketingPieceIdFor(env.ports.store, client, i.piece,
-    env.run.task.artifact);
+    env.run.task.artifact, env.run.task);
   const pass = MARKETING_FINISH_PASS[j.act];
   const had = (await marketingActsOf(env.ports.store, client, id))
     .filter((a) => a.pass === pass);
@@ -157,7 +158,7 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   const n = had.length + 1;
   if (j.act === "export-picture") {
     return marketingKeepPictures(env, j, id, n, marketingRecordAct,
-      madeFrom(env));
+      { ...madeFrom(env), work: marketingWorkTag(env.run.task) });
   }
   const bad = j.state !== "done" || j.looked === "problem";
   const file = j.out?.file ?? j.out?.frames[0]?.ref;
@@ -165,6 +166,7 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
     n, act: j.act, engine: j.engine, device: j.out?.device ?? "none",
     machineMs: j.out?.machineMs ?? 0, key: once,
     ...(file && !bad ? { file } : {}), ...madeFrom(env),
+    work: marketingWorkTag(env.run.task),
     ...(j.act === "export" && j.out?.delivered
       ? { profile: j.out.delivered } : {}),
     ...(j.act === "export" && i.rateClass ? { rateClass: i.rateClass } : {}),

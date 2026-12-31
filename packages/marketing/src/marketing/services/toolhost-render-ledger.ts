@@ -26,7 +26,7 @@ const KIND: Record<string, "short-video" | "image"> = {
  * rule of `marketingPieceIdFor`, shared with the orchestrator. */
 const pieceIdOf = (env: MarketingToolEnv, ops: MarketingStoreOps,
   key: string) => marketingPieceIdFor(ops, env.run.client, key,
-  env.run.task.artifact);
+  env.run.task.artifact, env.run.task);
 
 /** The step id of the nth render of a mode. Each render is a step of
  * its own, at attempt one, so 4k's attempts never count it and the

@@ -88,7 +88,8 @@ async function oneItem(r: Reads, client: string, a: MarketingAction,
   const total = kindOf(a)?.kind === "paid"
     ? { totalEnforced: await totalEnforced(r, client, a) } : {};
   const held = await marketingAttentionHoldOf(r, client, a.item,
-    a.payload.type === "post" ? a.payload.ref : undefined);
+    a.payload.type === "post" ? a.payload.ref : undefined,
+    { jobNumber: a.jobNumber });
   return { facts: { ...base, ...total, ...(record ? { record } : {}),
     ...(held ? { attentionHold: true } : {}) },
     flags: f.records.map((x) => ({ id: x.record.never,

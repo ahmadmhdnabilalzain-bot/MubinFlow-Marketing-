@@ -12,7 +12,7 @@ import {
 } from "@payroll/contract";
 import { marketingPlanSlots } from "@payroll/engine/marketing";
 import {
-  marketingSlotKey, type MarketingStoreOps,
+  marketingSameWork, marketingSlotKey, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
 import { filesOf, type Job } from "./approved-files";
 import { tooLong, wordsOf } from "./approved-words";
@@ -51,7 +51,8 @@ const idOf = (...parts: string[]) => {
 function newest(docs: Doc[], keep: (d: Doc) => boolean) {
   const out = new Map<string, Doc>();
   for (const d of docs.filter(keep)) {
-    const k = `${d.envelope.artifact}|${d.key ?? d.period}`;
+    const k = `${d.envelope.artifact}|${d.key ?? d.period}`
+      + `|${d.jobNumber ?? ""}`;
     if ((out.get(k)?.envelope.version ?? 0) < d.envelope.version) {
       out.set(k, d);
     }
@@ -96,7 +97,10 @@ type Made = { slot: Slot; media: string[]; words: string;
 /** What the post of a released piece holds now, or why it cannot. */
 function madeOf(c: Ctx, d: Doc): Made | { why: string } {
   const released = newest(c.docs, (x) => x.envelope.status === "released");
-  const calendar = released.get(`content-calendar|${d.period}`);
+  // of this piece's own order, never another's (piece-work.ts)
+  const calendar = [...released.values()].find((x) =>
+    x.envelope.artifact === "content-calendar" && x.period === d.period
+    && marketingSameWork(x, d));
   const slot = slotOf(calendar, d.key!);
   if (!slot) return { why: "no released calendar slot" };
   const type = String(slot.content.contentType);
@@ -104,8 +108,9 @@ function madeOf(c: Ctx, d: Doc): Made | { why: string } {
   const files = filesOf(d.body.files ?? d.body.assets?.files ?? [],
     c.jobs, type, String(slot.message.language));
   if ("why" in files) return files;
-  const copy = newest(c.docs, () => true)
-    .get(`copy-deliverable|${d.key}`);
+  const copy = [...newest(c.docs, (x) => marketingSameWork(x, d)).values()]
+    .find((x) => x.envelope.artifact === "copy-deliverable"
+      && x.key === d.key);
   const said = wordsOf(copy, planned(calendar!, d.key!), slot.message);
   if ("why" in said) return said;
   const long = tooLong(slot.slot.platform, said.words, c.rows);
@@ -214,8 +219,14 @@ async function unfit(c: Ctx, m: Made): Promise<string | null> {
 }
 
 async function one(c: Ctx, d: Doc): Promise<ApprovedPost | null> {
-  const id = idOf("post", c.client, d.period ?? "", d.key!);
-  const had = await c.s.get(c.client, "post", id);
+  let id = idOf("post", c.client, d.period ?? "", d.key!);
+  let had = await c.s.get(c.client, "post", id);
+  const theirs = had.ok ? (had.record as Body).jobNumber : undefined;
+  if (theirs && d.jobNumber && theirs !== d.jobNumber) {
+    // two orders of one month share the slot's number
+    id = idOf("post", c.client, d.period ?? "", d.key!, d.jobNumber);
+    had = await c.s.get(c.client, "post", id);
+  }
   const m = madeOf(c, d);
   if ("why" in m) return left(d, m.why);
   if (had.ok) return follow(c, d, m, had.record as Body);
