@@ -64,7 +64,7 @@ export function sourceViolations(rel, text) {
   return out;
 }
 
-const SKIP = new RegExp('node_modules|no-person-waits\\.mjs|/dist/|'
+const SKIP = new RegExp('node_modules|/\\.next/|no-person-waits\\.mjs|/dist/|'
   + '\\.test\\.|/tests?/|^lab/');
 
 function* walk(root, rel) {
