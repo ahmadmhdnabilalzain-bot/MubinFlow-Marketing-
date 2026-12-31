@@ -277,7 +277,10 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
   }
   const key = await matterKey(env, [env.run.task.id, String(i.to), i.reason,
     i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-"]);
-  return i.to === "person" ? marketingAskPerson(env, i)
+  // a missing fact is our team's, whoever it was sent to: no agent may
+  // carry it on to the client (5dq)
+  return i.to === "person" || i.reason === "missing-input"
+    ? marketingAskPerson(env, i)
     : toAgent(env, i, key);
 }
 

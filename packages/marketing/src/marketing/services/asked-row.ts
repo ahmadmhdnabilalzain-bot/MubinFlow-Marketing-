@@ -1,22 +1,18 @@
-// The row of a question for a person: a task that waits for a person, one
+// The row of a question for our team: a task that waits for a person, one
 // for each question of a task, naming it. The answer is kept on the row
 // and goes to that task; where the work on it then fails for good, the same
-// row waits again, for the team. The key says who is to answer.
+// row waits again.
 import type { MarketingTask } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingStore,
   type MarketingStoreOps } from "../ports";
-import { marketingAskedDesk, marketingAskedSay,
-  type MarketingAskedSay } from "./asked-client";
 
 export type MarketingAsk = { id: string; agent: string; job?: string;
-  words: string; to: "client" | "team"; at: string;
-  /** The account manager's words, the only ones a client is shown. */
-  say?: MarketingAskedSay;
+  words: string; at: string;
   /** The answer came and the work on it failed: a go-on is asked. */
   failed?: true };
 
-/** The row's kind, a code in its key: who answers, or how it was made. */
-const KINDS = ["client", "team", "failed", "blocked"];
+/** The row's kind, a code in its key: how it was made. */
+const KINDS = ["team", "failed", "blocked"];
 const kindOf = (key = "") => key.startsWith("ask-")
   ? key.split("-")[1]! : "";
 const ANSWERED = "\nThe answer ";
@@ -47,17 +43,12 @@ export const marketingAskWords = (t: MarketingTask) =>
 export const marketingAskers = (t: MarketingTask) =>
   /^Asked a person for task ([^(]+) \(/.exec(t.todo)?.[1]?.split(" ") ?? [];
 
-async function askOf(store: MarketingStoreOps, t: MarketingTask):
-  Promise<MarketingAsk> {
-  const kind = marketingAskKind(t);
-  const base = { id: t.id, agent: t.agent, at: t.createdAt,
-    words: (kind === "failed" ? FAILED : "") + marketingAskWords(t),
-    ...(t.jobNumber === undefined ? {} : { job: t.jobNumber }) };
-  if (kind === "failed") return { ...base, to: "team", failed: true };
-  if (kind !== "client") return { ...base, to: "team" };
-  const say = await marketingAskedSay(store, t.client, t.id);
-  return say === "kept-back" ? { ...base, to: "team" }
-    : { ...base, to: "client", ...(say ? { say } : {}) };
+function askOf(t: MarketingTask): MarketingAsk {
+  const failed = marketingAskKind(t) === "failed";
+  return { id: t.id, agent: t.agent, at: t.createdAt,
+    words: (failed ? FAILED : "") + marketingAskWords(t),
+    ...(t.jobNumber === undefined ? {} : { job: t.jobNumber }),
+    ...(failed ? { failed: true as const } : {}) };
 }
 
 /** The questions still waiting for a person, oldest first. */
@@ -66,9 +57,8 @@ export async function marketingAsks(store: MarketingStoreOps,
   const l = await store.list(client, "task", (t) => marketingAskTask(t)
     && t.state === "waiting-for-person");
   if (!l.ok) throw new Error(l.message);
-  const all = await Promise.all(l.records.map((r) =>
-    askOf(store, r.record)));
-  return all.sort((a, b) => a.at.localeCompare(b.at));
+  return l.records.map((r) => askOf(r.record))
+    .sort((a, b) => a.at.localeCompare(b.at));
 }
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
