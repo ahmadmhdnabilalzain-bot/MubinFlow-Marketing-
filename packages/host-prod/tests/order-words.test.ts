@@ -7,7 +7,7 @@ import { ruledTask } from "../../../tools/lib/ruling-case.mjs";
 import { chatFirst } from "../../../tools/lib/ruling-case.mjs";
 import { withUsage } from "../../../tools/lib/usage.mjs";
 import type { ProdHost } from "../src/build";
-import { carried, forOrder } from "../src/order-words";
+import { carried, forOrder, watchLostRulings } from "../src/order-words";
 import { freshDb, host as kitHost } from "./kit";
 
 const at = "2026-12-20T10:00:00.000Z";
@@ -109,3 +109,21 @@ it("a call is read in every shape, and a bare one is found", async () => {
   expect(() => ports.bare("c1")).toThrow(/names no client and order/);
   expect(ports.orders("c1")).toBe("listed");
 });
+
+it("a ruling stopped for want of an order files one row to operations",
+  async () => {
+    const w = await world();
+    watchLostRulings(w.h, "ops");
+    const lost = () => withUsage({ role: "quality-reviewer",
+      step: "release-gate", service: "website" }, rule);
+    for (let i = 0; i < 2; i += 1) {
+      await expect(lost()).rejects.toThrow(/no order in hand/);
+    }
+    await new Promise((r) => setTimeout(r, 300));
+    const got = await w.h.ports.store.list("ops", "alarm");
+    const rows = got.ok ? got.records.map((r) => r.record as
+      { subject: string; owner?: string; figures: string }) : [];
+    expect(rows.map((r) => [r.subject, r.owner])).toEqual([[
+      "ruling with no order: quality-reviewer at release-gate",
+      "operations-manager"]]);
+  });

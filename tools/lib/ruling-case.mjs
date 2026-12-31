@@ -42,6 +42,9 @@ export const withOrderWords = (of, read, work) =>
 /** The app's switch: a ruling with no order in hand stops. */
 export const requireOrderWords = () => { held.strict = true; };
 
+/** Who is told of a ruling stopped for want of an order. */
+export const onLostRuling = (tell) => { held.lost = tell; };
+
 /** `ask()`, after the order's words are read where an order is in hand. */
 export const chatFirst = (ask) => {
   const of = held.order.getStore();
@@ -58,6 +61,7 @@ function caseInHand(at) {
   }
   if (held.order.getStore() || (held.strict && !ours(at.job)
     && at.step !== 'chat-talk')) {
+    if (!held.order.getStore()) held.lost?.(at);
     throw new Error(`no ruling: no order in hand, or no words of the client `
       + `on it (job ${at.job ?? 'none'})`);
   }

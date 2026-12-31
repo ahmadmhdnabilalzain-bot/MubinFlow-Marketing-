@@ -24,7 +24,7 @@ import { registerSchedule } from "./schedule-doors";
 import { adsDoorsOf } from "./ads-doors";
 import { adsMachine } from "./order-machines";
 import { askOf, REPO } from "./model-ask";
-import { carried } from "./order-words";
+import { carried, watchLostRulings } from "./order-words";
 import { websiteMakers } from "./website-makers";
 import { siteLaunchDoors } from "./site-launch";
 import { barPorts, type BarPorts } from "./site-bar-step";
@@ -167,6 +167,7 @@ export type WiringSeams = { website?: object; bar?: BarPorts;
 
 export async function wiringOf(h: ProdHost, env: Env = process.env,
   seams: WiringSeams = {}): Promise<RunnerWiring> {
+  watchLostRulings(h, env.MARKETING_OPERATOR_CLIENT);
   const orders = await ordersOf(h, env).catch(() => undefined);
   const tools = env.MARKETING_ORDERS_DIR ? await loadTools()
     .catch(() => null) : null;

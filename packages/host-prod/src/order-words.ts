@@ -6,7 +6,7 @@ import {
   marketingOrderWords, marketingSaidLine,
 } from "@payroll/marketing/marketing";
 import {
-  requireOrderWords, withOrderWords,
+  onLostRuling, requireOrderWords, withOrderWords,
 } from "../../../tools/lib/ruling-case.mjs";
 import type { ProdHost } from "./build";
 
@@ -32,6 +32,21 @@ async function read(h: Host, client: string, of: string) {
     ?? "No signed brief is on file yet. The answers so far: "
     + JSON.stringify(floors);
   return { brief, words: turns.map(marketingSaidLine) };
+}
+
+/** A ruling with no order is our fault, not the client's: one row for
+ * the seat and step, to operations, on the operator's own file. */
+export function watchLostRulings(h: Host, operator: string | undefined) {
+  onLostRuling((at) => {
+    const seat = `${at.role ?? "a seat"} at ${at.step ?? "no step"}`;
+    const why = `The ruling of ${seat} (job ${at.job ?? "none"}) had no `
+      + "order in hand, so it was not made. The work waits.";
+    if (!operator) return console.error(`[rulings] ${why}`);
+    void marketingHeldAlarm(h.ports.store, operator,
+      `ruling with no order: ${seat}`, "a ruling", why, h.time.iso(),
+      "run", "operations-manager").catch((e: unknown) =>
+      console.error(`[rulings] no row: ${String(e)}: ${why}`));
+  });
 }
 
 /** `work()` with this order in hand. */
