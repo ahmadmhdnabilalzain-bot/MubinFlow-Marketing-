@@ -55,9 +55,12 @@ test('a hard stands: asked once more, the row says who, a make closes',
     const before = asked.length;
     got = await run('returned');
     assert.equal(got.talk.state, 'confirmed');
-    // each side that still owes its yes is asked once, nobody else
+    // only the side that still owes its yes is asked: the maker's yes was
+    // taken while the other was held, and is kept
     assert.deepEqual(asked.slice(before).map((x) => x.split(':')[0]),
-      ['creative-director', 'film-editor']);
+      ['creative-director']);
+    assert.ok(got.talk.turns.some((x) => x.kind === 'confirm'
+      && x.by === 'film-editor'));
     assert.equal(rows().length, 1);
     assert.match(rows()[0].why, /film-editor makes/);
     assert.match(rows()[0].why, /Hand it in with: /);
