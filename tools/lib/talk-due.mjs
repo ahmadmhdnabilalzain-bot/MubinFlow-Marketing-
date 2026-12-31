@@ -47,12 +47,14 @@ function silence(t, rerun) {
   return rerun || open.every((x) => x.silent) ? open.at(-1) : undefined;
 }
 
-/** The last turn that ends a silence: that seat confirmed, one answered, or
+/** The last turn that ends a silence: a seat confirmed or answered, or
  * the manager first ruled. A silence after it is counted from itself. A
  * question asked again is none, so it never restarts the rhythm. */
-const spokeAt = (turns, who) => {
+const spokeAt = (turns, held) => {
   const ruled = turns.findIndex((x) => x.kind === 'ruling');
-  return turns.findLastIndex((x, i) => (x.kind === 'confirm' && x.by === who)
+  // a repeated question keeps its own clock while the other side answers
+  const asking = held.text.includes(' still asks: ');
+  return turns.findLastIndex((x, i) => (x.kind === 'confirm' && !asking)
     || x.kind === 'answer' || i === ruled);
 };
 
@@ -64,7 +66,7 @@ export function due(t, at, rerun = false) {
   const now = sinceRelease(t);
   if (now.slice(now.lastIndexOf(held) + 1)
     .some((x) => x.kind === 'answer')) return true;
-  const fresh = now.slice(spokeAt(now, held.by) + 1);
+  const fresh = now.slice(spokeAt(now, held) + 1);
   const first = fresh.find((x) => quiet(x) || (rerun && x.refusal)) ?? held;
   const woken = fresh.findLast((x) => x.reasked);
   let n = 0;

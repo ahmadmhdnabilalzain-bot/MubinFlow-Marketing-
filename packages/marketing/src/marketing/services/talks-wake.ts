@@ -44,11 +44,11 @@ async function alarmed(store: MarketingStore, client: string,
   const asks = marketingTalkStillAsks(t);
   const owed = asks !== undefined && (who === asks
     || (who === t.ruler && marketingTalkNoes(t).length > 0));
+  const why = owed
+    ? `${asks} still asks about the ruling, and ${who} is asked again`
+    : `${who} said nothing and is asked again`;
   if (!await marketingHeldAlarm(store, client, { talk: t, subject },
-    subject,
-    `talk ${t.id} (${t.channel}): ${owed
-      ? `${asks} still asks about the ruling, and ${who} is asked again`
-      : `${who} said nothing and is asked again`}`,
+    subject, `talk ${t.id} (${t.channel}): ${why}`,
     at, undefined, "account-manager", "talk-open")) {
     throw new Error(`talk ${t.id}: no alarm could be raised`);
   }
