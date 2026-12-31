@@ -12,6 +12,7 @@ import { claudeAsk } from './lib/claude-ask.mjs';
 import { judgingHeld } from './lib/judging-hold.mjs';
 import { commentPorts } from './lib/social-comment-ports.mjs';
 import { CAP_FILE, jobDir } from './lib/usage.mjs';
+import { ALL_POINTS } from './lib/points-testkit.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'comments-hold-'));
 const answerOf = (text) => `{"type":"result","result":${
@@ -21,7 +22,8 @@ const answerOf = (text) => `{"type":"result","result":${
 /** A `claude` that answers as the asked model: `text`, or, asked to
  * confirm the reading it was handed, the maker's yes. */
 function standIn(text) {
-  const yes = answerOf('{"settled":true,"words":"I have it and use it."}');
+  const yes = answerOf(JSON.stringify({ settled: true,
+    words: 'I have it and use it.', points: ALL_POINTS }));
   fs.writeFileSync(path.join(dir, 'claude'), `#!/usr/bin/env node
 const at = process.argv.indexOf('--model');
 const fs = require('fs');

@@ -25,10 +25,11 @@ export function pointedReply(task, reply) {
   if (String(task).includes('End with one last line, after all else')) {
     return `${reply}\nPOINTS: ${JSON.stringify(ALL_POINTS)}`;
   }
-  if (!String(task).includes('Add a field "points"')) return reply;
+  const name = /Add a field named (\w+) to the JSON/.exec(String(task))?.[1];
+  if (!name) return reply;
   let value;
   try { value = JSON.parse(reply); } catch { return reply; }
   const found = verdicts(value);
-  for (const v of found.length ? found : [value]) v.points = ALL_POINTS;
+  for (const v of found.length ? found : [value]) v[name] = ALL_POINTS;
   return JSON.stringify(value);
 }

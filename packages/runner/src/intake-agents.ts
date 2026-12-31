@@ -96,6 +96,7 @@ const Turn = z.object({
   consent: MarketingDeclared.optional(),
   asks: z.object({ kind: z.enum(["page", "picture", "list"]),
     of: z.string() }).optional(),
+  asking: z.array(z.string()).optional(),
   secretSeen: z.boolean().optional(),
   social: z.record(z.string(), z.unknown()).optional(),
   orderForm: z.record(z.string(), z.unknown()).optional(),
@@ -148,7 +149,8 @@ const replyTool = (st: MarketingIntakeChatState,
   + "reads, the answers the client just gave, changes to your draft "
   + "brief, and whether the brief is ready for review. Call it once.",
   // `remember` is asked for every turn: left out, what they said is lost
-  inputSchema: { type: "object", required: ["say", "remember"], properties: {
+  inputSchema: { type: "object", required: ["say", "remember", "asking"],
+    properties: {
     say: str, words: { type: "string", description: "Only when the "
       + "reviewer's points are open: to the reviewer, all "
       + "you changed for them. Never shown to the client." },

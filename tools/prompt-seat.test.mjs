@@ -81,7 +81,7 @@ const FILLED = {
   [`packages/arabic-gate/src/protocol.ts role === "editor" ? `
     + `"Arabic editor" : "second " + "reviewer, on a stronger model,"`]:
     ['packages/arabic-gate/src/judge.ts', 'reviewTask(role,'],
-  [`${S}/talks-c.ts by`]: [`${S}/talks-c.ts`, 'return say(by,'],
+  [`${S}/talks-c.ts by`]: [`${S}/talks-c.ts`, 'await say(by,'],
   'packages/worker-service/src/support-draft.ts seat':
     ['packages/worker-service/src/support-draft.ts',
       'SUPPORT_SYSTEM(a.seat,'],

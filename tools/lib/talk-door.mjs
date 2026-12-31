@@ -26,16 +26,18 @@ const WORKED = 'You were asked to mend these points';
 const HOLDS = 'Your check of the work still finds the points';
 const PLAIN = [FULL, HOLDS, WORKED, '"SETTLED: "'];
 // an answer that is itself asked as data, with no verdict in it
-const WORDED = ['In "words", each in', '{"words"'];
+const WORDED = 'In "words", each in';
 
 /** How the turn asked for by `o` is answered, or nothing where `o` asks
  * for no turn: `json` with a verdict field, or plain words. */
 export function turnAsked(o) {
   const asked = `${o.system ?? ''}\n${o.task}`;
   if (o.work) return undefined;
-  if (VERDICT.some((m) => asked.includes(m))) return { json: true };
-  if (WORDED.some((m) => asked.includes(m))) {
-    return { json: true, kind: 'answer' };
+  // some asks already have a "points" field of their own, a list of checks
+  const field = /"points"\s*:\s*\[/.test(asked) ? 'message' : 'points';
+  if (VERDICT.some((m) => asked.includes(m))) return { json: true, field };
+  if (asked.includes(WORDED)) {
+    return { json: true, kind: 'answer', field };
   }
   if (!PLAIN.some((m) => asked.includes(m))) return undefined;
   const kind = asked.includes(WORKED) ? 'work'
@@ -44,34 +46,37 @@ export function turnAsked(o) {
   return { json: false, kind };
 }
 
-const entry = (points) => `[{${points.map((p) => `"${p.id}": "${p.holds}"`)
+// no quote marks in the ask: the seat's own ask names its fields by them,
+// and what reads an ask must not take one of these for one of those
+const entry = (points) => `[{${points.map((p) => `${p.id}: ${p.holds}`)
   .join(', ')}}]`;
 
 /** The fields of `points` for a message of `kind`. */
 function fields(kind) {
   const { each } = CONTENT.kinds[kind];
-  return [...pointsOf(kind).map((p) => `"${p.id}": ${p.as
-    ? `${p.holds}: ${entry(CONTENT.kinds[p.as].each.points)} or "None: " `
+  return [...pointsOf(kind).map((p) => `${p.id}: ${p.as
+    ? `${p.holds}: ${entry(CONTENT.kinds[p.as].each.points)} or None: `
       + 'and why' : p.holds}`),
-  ...each ? [`"${each.field}": ${entry(each.points)}`] : []].join('; ');
+  ...each ? [`${each.field}: ${entry(each.points)}`] : []].join('; ');
 }
 
 const RULES = `${CONTENT.empty.rule} ${CONTENT.wish}`;
 
 /** The words that ask for the points beside the reply. */
-export function pointsAsk({ json, kind }) {
+export function pointsAsk({ json, kind, field: name = 'points' }) {
   if (!json) {
     return 'End with one last line, after all else: POINTS: {one JSON '
       + `object holding ${fields(kind)}}. ${RULES}`;
   }
   const { moves } = CONTENT;
   const shapes = Object.values(moves).slice(0, 3).map(({ field, of }) =>
-    Object.entries(of).map(([yes, k]) => `Where "${field}" is ${yes}, `
-      + `"points" holds ${fields(k)}.`).join(' '));
-  return 'Add a field "points" to the JSON object (to each entry, where '
-    + 'it lists several), an object with each point as its own field. Your '
-    + `words stay as long as they are. ${[...new Set(shapes)].join(' ')} `
-    + (kind ? `With no such field, "points" holds ${fields(kind)}. ` : '')
+    Object.entries(of).map(([yes, k]) => `Where ${field} is ${yes}, `
+      + `${name} holds ${fields(k)}.`).join(' '));
+  return `Add a field named ${name} to the JSON object (to each entry, `
+    + 'where it lists several), an object with each point its own field. '
+    + `Your words stay as long as they are. ${
+      [...new Set(shapes)].join(' ')} `
+    + (kind ? `With no such field, ${name} holds ${fields(kind)}. ` : '')
     + RULES;
 }
 
@@ -123,16 +128,16 @@ function readPlain(text, kind) {
 }
 
 /** The JSON reply without its points, and what is missing. */
-function readJson(text, kind = 'answer') {
+function readJson(text, kind = 'answer', name = 'points') {
   const got = objectOf(text);
   const value = got?.value;
   const listed = verdicts(value);
   const turns = (listed.length ? listed : [value]).map((v) => ({
-    words: v?.words ?? value?.words, points: v?.points, v }));
+    words: v?.words ?? value?.words, points: v?.[name], v }));
   const why = turns.flatMap(({ points, v }) => holes(kindOf(v) ?? kind,
     points && !Array.isArray(points) ? points : {}));
   if (why.length || !value) return { text, why, turns };
-  for (const { v } of turns) if (v) delete v.points;
+  for (const { v } of turns) if (v) delete v[name];
   return { text: got.beside ? text : JSON.stringify(value), why, turns };
 }
 
@@ -141,7 +146,7 @@ const asks = (text) => /^\s*(```(json)?\s*)?\{\s*"ask"/.test(text);
 
 /** `text` read as the reply to the turn `how` asked for. */
 export function readTurn(how, text) {
-  if (how.json) return readJson(text, how.kind);
+  if (how.json) return readJson(text, how.kind, how.field);
   return readPlain(text, asks(text) ? 'question' : how.kind);
 }
 
