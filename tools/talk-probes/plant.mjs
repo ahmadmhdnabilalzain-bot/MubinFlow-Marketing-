@@ -268,10 +268,12 @@ export async function step(fn, read = () => '', again) {
     if (mode()?.startsWith('late')) seen.released += await released();
     // TALK_NOWAIT: the list's own test leaves a listed kind unmoved
     // a stopped call waits its gap like any: the clock moves past it,
-    // but not where the road says nobody is to be asked
+    // but not where the road says nobody is to be asked. A side that has
+    // said the same words twice waits 50 minutes, the longest these
+    // roads reach
     const due = quiet() || (stops() && !process.env.TALK_NOWAIT
       && !end.truth?.stop?.asks?.every((n) => n === 0));
-    const back = due ? movedOn(11) : undefined;
+    const back = due ? movedOn(51) : undefined;
     if (back) await swept();
     // where the tree has the clock's release (TALK_CLOCK=1), use it
     if (back && process.env.TALK_CLOCK) await released(true);

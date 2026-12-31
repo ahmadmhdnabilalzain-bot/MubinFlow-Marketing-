@@ -42,7 +42,8 @@ export async function stillWaits(t, who) {
   const r = await records();
   const due = r.marketingTalkDueAt(t, who);
   if (due === undefined) return Boolean(t.ruler);
-  return Boolean(t.calls?.some((c) => c.by === who))
+  // a talk filed before calls were kept has them read from its turns
+  return r.marketingTalkCalls(t).some((c) => c.by === who)
     && r.marketingTalkNotYet(t, who, now());
 }
 

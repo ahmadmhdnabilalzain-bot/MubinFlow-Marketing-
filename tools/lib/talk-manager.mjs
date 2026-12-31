@@ -47,7 +47,6 @@ export function rulerAsks(t) {
 export const handUps = (t) => (t.turns ?? [])
   .filter((x) => marked(x) && x.text.endsWith(HANDED)).length;
 
-export const askLimit = (t) => (sinceRelease(t).some(marked) ? 1 : 2);
 
 /** The question on the ruling the manager still owes an answer to. */
 export function openQuestion(t) {
@@ -60,7 +59,7 @@ export function managerOwes(t) {
   if (t.ruler === undefined) return false;
   if (last(t, (x) => unanswered(x) || marked(x))?.refusal) return true;
   return !t.turns.some((x) => x.kind === 'ruling')
-    && rulerAsks(t) >= askLimit(t);
+    && rulerAsks(t) > 0;
 }
 
 /** The talk woken for its silent manager; silent as often as the engine
