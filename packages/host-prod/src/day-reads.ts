@@ -1,15 +1,17 @@
 // The days of a platform's figures that are still to be had. One row
 // stands for a platform, not for a day: a good pass reads the days that
 // were missed, and the row closes only when none is missing. A day the
-// platform cannot give any more is written on the row once, and is not
-// asked for again.
-import { changeTeamRow, TEAM_QUEUE } from "@payroll/contract";
+// platform cannot give any more is written once, on the open row or on
+// one filed for it, is not asked for again, and only a person closes a
+// row that carries it.
+import { changeTeamRow, rowSeat, TEAM_QUEUE } from "@payroll/contract";
 import { marketingIsTotalsOnly } from "@payroll/engine/marketing";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import type { Outcome } from "@payroll/marketing-queue";
-import type {
-  FigureDeps, JobResult, ServiceRecords,
+import {
+  fileMatter, type FigureDeps, type JobResult, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
+import { agentOfUnit } from "./config";
 
 /** What the host keeps of the days asked for and given up. */
 export type DayBook = {
@@ -18,8 +20,8 @@ export type DayBook = {
   span(client: string, platform: string):
   Promise<{ first?: string; last?: string }>;
   given(client: string, platform: string): Promise<string[]>;
-  /** Writes the days, in one line, on the platform's open row, and
-   * keeps each. */
+  /** Writes the days, in one line, on the platform's row (filing one
+   * where none is open), and keeps each. */
   giveUp(client: string, platform: string, days: string[],
     why: string): Promise<void>;
 };
@@ -32,6 +34,9 @@ const PER_PASS = 30;
 const LATE_DAYS = 3;
 /** How a line for a day given up ends; the row keeps such lines. */
 export const GIVEN_UP = "it is not asked again.";
+/** Said on a row that carries a lost day: no later read closes it. */
+export const CLOSES = "A person closes this row: a lost day does not "
+  + "come back.";
 /** Codes that say the day itself is not there to be had. */
 const GONE = ["no-row", "no-totals", "operation-not-offered",
   "invalid-input"];
@@ -41,7 +46,8 @@ const AREA = "days-given-up";
 const named = (days: string[]) => days.length === 1 ? days[0]!
   : `${days.length} days from ${days[0]} to ${days.at(-1)}`;
 
-export function dayBook(db: SqlRunner, records: ServiceRecords): DayBook {
+export function dayBook(db: SqlRunner, records: ServiceRecords,
+  at: () => string): DayBook {
   const given = async (client: string, platform: string) =>
     await records.get<string[]>(AREA, `${client}/${platform}`) ?? [];
   return { given,
@@ -58,10 +64,18 @@ export function dayBook(db: SqlRunner, records: ServiceRecords): DayBook {
       const key = `${client}/stopped/daily-read-${platform}`;
       const row = await records.get<{ status: string; reasons: string[] }>(
         TEAM_QUEUE, key);
+      const line = `${platform} cannot give ${named(days)} (${why}); `
+        + GIVEN_UP;
+      // told always: on the open row, else on a row of its own
       if (row?.status === "open") {
-        await changeTeamRow(records, key, { reasons: [...row.reasons,
-          `${platform} cannot give ${named(days)} (${why}); ${GIVEN_UP}`],
-        });
+        const said = row.reasons.includes(CLOSES) ? [] : [CLOSES];
+        await changeTeamRow(records, key,
+          { reasons: [...row.reasons, ...said, line] });
+      } else {
+        await fileMatter({ records } as never, key, { client,
+          kind: "triage", at: at(), seat: rowSeat(agentOfUnit(
+            { kind: "daily-read" }), "the days lost"),
+          reasons: [CLOSES, line] });
       }
       await records.put(AREA, `${client}/${platform}`,
         [...await given(client, platform), ...days]);

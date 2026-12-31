@@ -61,14 +61,15 @@ describe("daily figures and their row", () => {
       expect(await openRows(h)).toEqual([]);
     });
 
-  it("a day the platform cannot give is written once and closes",
+  it("a day the platform cannot give is written once and stays open",
     async () => {
       const { h, p, read } = await platform();
       await read(1);
       p.down = false;
       p.lost.add(day(1));
       await read(5);
-      expect(await openRows(h)).toEqual([]);
+      // a lost day is a person's to close
+      expect(await openRows(h)).toEqual([ROW]);
       const why = (await rowOf(h, ROW))!.reasons;
       expect(why.filter((r) => r.includes(day(1))
         && r.includes("cannot give"))).toHaveLength(1);
@@ -93,7 +94,7 @@ describe("daily figures and their row", () => {
     expect(p.asked).toEqual([day(3)]);
     expect((await rowOf(h, "daily-read-tiktok"))!.reasons.join(" "))
       .toContain("today's totals");
-    expect(await openRows(h)).toEqual([]);
+    expect(await openRows(h)).toEqual(["daily-read-tiktok"]);
   });
 
   it("an old totals day retried leaves the latest day's row", async () => {

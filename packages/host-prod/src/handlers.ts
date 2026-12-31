@@ -83,8 +83,11 @@ export function finishHandler(act?: (p: FinishPayload) =>
     const why = "no finishing runner on this host";
     const made = act ? await act(p)
       : { ...p.job, state: "not-connected" as const, message: why };
-    return made.state === "done" ? done({ job: made })
-      : { ok: true, done: false, why: made.message ?? made.state,
+    // a film the viewer found a problem in is not a deliverable
+    const bad = made.looked === "problem"
+      ? "the viewer found a problem" : undefined;
+    return made.state === "done" && !bad ? done({ job: made })
+      : { ok: true, done: false, why: made.message ?? bad ?? made.state,
         result: { job: made } };
   });
 }

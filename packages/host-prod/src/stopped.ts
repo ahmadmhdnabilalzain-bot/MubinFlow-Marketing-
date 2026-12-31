@@ -14,7 +14,7 @@ import {
 import type { Unit } from "@payroll/marketing-queue";
 import type { ProdHost } from "./build";
 import { agentOfUnit } from "./config";
-import { GIVEN_UP } from "./day-reads";
+import { CLOSES, GIVEN_UP } from "./day-reads";
 import { rowNameOf } from "./work-names";
 import { pgRecords } from "./kv";
 import { serviceHost } from "./service-host";
@@ -181,8 +181,11 @@ async function toAgent(h: ProdHost, key: string, client: string,
   const records = pgRecords(h.db, h.time.iso);
   const at = `${client}/stopped/${key}`;
   // the days a platform was given up on stay written on its row
-  const had = await records.get<{ reasons: string[] }>(TEAM_QUEUE, at);
-  const given = had?.reasons.filter((r) => r.endsWith(GIVEN_UP)) ?? [];
+  const had = await records.get<{ status: string; reasons: string[] }>(
+    TEAM_QUEUE, at);
+  // a person who closed the row has seen its lost days
+  const given = had?.status === "open" ? had.reasons.filter((r) =>
+    r === CLOSES || r.endsWith(GIVEN_UP)) : [];
   await fileMatter({ records } as never, at, { client, kind: "triage",
     at: h.time.iso(), seat: rowSeat(seat, `the stopped ${key}`),
     reasons: [why, ...given.slice(-30)] });
@@ -204,10 +207,19 @@ export const unitRan = (h: ProdHost) =>
     if (!["done", "not-done", "failed"].includes(how)) return;
     return (async () => {
       await over(h, `unwritten-${u.id}`, client);
-      if (how === "done") await over(h, rowNameOf(u), client);
+      if (how === "done" && !await lostDay(h, client, rowNameOf(u))) {
+        await over(h, rowNameOf(u), client);
+      }
     })().catch((e) =>
       console.error(`the row of ${kind} was not cleared: ${String(e)}`));
   };
+
+/** A row that carries a lost day is a person's to close. */
+async function lostDay(h: ProdHost, client: string, name: string) {
+  const row = await pgRecords(h.db, h.time.iso).get<{ reasons: string[] }>(
+    TEAM_QUEUE, `${client}/stopped/${name}`);
+  return !!row?.reasons.includes(CLOSES);
+}
 
 /** Said on the row where the work may end without a unit that says so. */
 const CLOSED_BY: Record<string, string> = {

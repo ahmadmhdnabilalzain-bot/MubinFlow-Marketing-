@@ -16,7 +16,7 @@ describe("days too far back to read", () => {
     await fileMatter({ records } as never, AT, { client: C,
       kind: "triage", at: h.time.iso(), seat: "operations-manager" as never,
       reasons: ["stopped"] });
-    const book = dayBook(h.db, records);
+    const book = dayBook(h.db, records, h.time.iso);
     const store = { list: async () => ({ ok: true, records: [{ record: {
       platform: "instagram", day: "2026-01-01", state: "unread" } }] }) };
     const asked: string[] = [];

@@ -238,7 +238,7 @@ export function buildQueue(d: QueueDeps) {
     (await d.ports.store.get(c, "agent-run", run)).ok;
   const records = pgRecords(d.db, iso);
   const handlers: Record<string, Handler> = loggedAll(kindHandlers({
-    days: dayBook(d.db, records),
+    days: dayBook(d.db, records, iso),
     actions: actionRows(d.ports.store, { records } as never, iso),
     ports: d.ports, cap: d.cap, now: iso, alerts: d.alerts,
     agent: oneBuy(agentOf(d, inner), d.db, kept),

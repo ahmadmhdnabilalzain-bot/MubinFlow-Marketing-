@@ -155,11 +155,12 @@ describe("every row has its closer", () => {
     expect(sites).toEqual({
       "action-rows.ts": 1, // action-<id>
       "background.ts": 1, // <half>-stopped
-      "day-reads.ts": 1, // a note on daily-read-<platform>
+      "day-reads.ts": 1, // daily-read-<platform>: the lost days
       "service-host.ts": 1, // set-up
-      // no-scope, unreadable, unwritten-, a unit's, a step's; and the
-      // two paths the filing and clearing functions build
-      "stopped.ts": 8,
+      // no-scope, unreadable, unwritten-, a unit's, a step's; the two
+      // paths the filing and clearing functions build; and the one read
+      // for a lost day, which keeps a row from being cleared
+      "stopped.ts": 9,
       "website-order.ts": 1, // closes website-order-start-<order>
     });
   });
