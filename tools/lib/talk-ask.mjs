@@ -57,9 +57,8 @@ export async function askUntil(t, who, ask, read, save) {
   await save?.();
   let reply;
   try { reply = await asTalk(ask, t); } catch (e) {
-    // a reply turned back for its points was never taken
-    end(e instanceof Unpointed ? undefined
-      : isSilence(e) ? 'silent' : 'failed');
+    // a reply turned back for its points is a call that gave nothing
+    end(e instanceof Unpointed || isSilence(e) ? 'silent' : 'failed');
     await save?.();
     throw e;
   }
