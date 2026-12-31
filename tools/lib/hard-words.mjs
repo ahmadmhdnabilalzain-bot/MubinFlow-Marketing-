@@ -57,3 +57,36 @@ export const hardSaid = (text) => {
   return Object.values(HARD_WORDS)
     .some((list) => list.some((re) => re.test(said)));
 };
+
+/** The Arabic of a wish of taste, which names nothing to act on: the
+ * words, the bare names of a whole piece, the phrases, the articles. */
+export const WISH_ARABIC = {
+  words: [
+   'أكثر', 'اكثر', 'أقل', 'اجعل', 'خلي', 'فخم', 'فخامة', 'أفخم', 'راقي',
+   'أرقى', 'رقي', 'أنيق', 'أناقة', 'حديث', 'عصري', 'بسيط', 'أبسط', 'نظيف',
+   'أنظف', 'أجمل', 'جميل', 'أحلى', 'أحسن', 'أفضل', 'قليلا', 'شوي', 'شوية',
+   'جدا', 'من', 'فضلك', 'رجاء', 'لو', 'سمحت', 'بشكل', 'يبدو', 'شكل', 'مظهر',
+   'إحساس', 'هذا', 'هذه', 'أن', 'يكون', 'تكون', 'و', 'عدله', 'عدلها', 'غيره',
+   'غيرها', 'ضبطه', 'ضبطها', 'سوه', 'سويه', 'محتاج', 'تعديل',
+  ],
+  wholes: [
+   'التصميم', 'تصميم', 'الصفحة', 'صفحة', 'المنشور', 'منشور', 'الموقع', 'موقع',
+   'العمل',
+  ],
+  phrases: [
+   'كما ناقشنا', 'كما اتفقنا', 'مو عاجبني', 'مش عاجبني', 'حاول مرة ثانية',
+   'حاول مرة أخرى',
+  ],
+  articles: ['هذا', 'هذه'],
+};
+
+/** A word as wishes compare it: levelled, one hamza and hah seat. */
+export const plainWord = (w) => levelled(w).replace(/ة/g, 'ه')
+  .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+
+/** The same word with or without its article or a pronoun on its end. */
+export const wordForms = (w) => {
+  const bases = [w, w.replace(/^(وال|بال|ال|و)/, '')];
+  return [...bases,
+    ...bases.map((b) => b.replace(/(ها|هم|هن|كم|ه|ك)$/, ''))];
+};
