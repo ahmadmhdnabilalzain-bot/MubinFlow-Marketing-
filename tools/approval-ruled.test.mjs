@@ -183,7 +183,8 @@ test('4rd: a rerun on an unconfirmed ruling asks the confirmation only: '
     const kinds = u.since(at);
     assert.ok(kinds.includes('have'), kinds.join());
     assert.ok(kinds.every((k) => k === 'have' || k === 'rule'), kinds.join());
-    assert.ok(kinds.length <= 3, kinds.join());
+    // at a coming back a side still asking is answered (LEDGER 5dg)
+    assert.ok(kinds.length <= 4, kinds.join());
   }
   assert.equal(u.m.sent.length, made);
 });

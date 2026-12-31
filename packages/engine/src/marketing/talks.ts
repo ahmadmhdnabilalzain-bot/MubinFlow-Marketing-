@@ -105,15 +105,33 @@ export const marketingTalkNoes = (t: MarketingTalk) => {
       .filter((x) => x.kind === "again").map((x) => x.by) : [];
 };
 
-/** A no the manager still owes an answer: each is a round, and after the
- * last round the talk holds as it is. */
-export const marketingTalkNoDue = (t: MarketingTalk) => {
+/** The rulings given since a person last released or retried the talk. */
+export const marketingTalkRulings = (t: MarketingTalk) => {
   const now = since(t);
   const retried = now.map((x) => freed(x)
     || (x.kind === "event" && x.text === RETRY)).lastIndexOf(true);
-  return marketingTalkNoes(t).length > 0 && now.slice(retried + 1)
-    .filter((x) => x.kind === "ruling").length < MARKETING_TALK_ROUNDS;
+  return now.slice(retried + 1).filter((x) => x.kind === "ruling").length;
 };
+
+/** True where the next no is no longer answered at once. */
+export const marketingTalkSlow = (t: MarketingTalk) =>
+  marketingTalkRulings(t) >= MARKETING_TALK_ROUNDS;
+
+/** A no is always owed an answer: no count ends it (LEDGER 5dg). After
+ * MARKETING_TALK_ROUNDS rulings the next is not asked at once: it waits
+ * for the talk to come back, as a silence does. */
+export const marketingTalkPaced = (t: MarketingTalk) => {
+  if (marketingTalkNoes(t).length === 0 || !marketingTalkSlow(t)) {
+    return false;
+  }
+  const now = since(t);
+  return !now.slice(now.map((x) => x.kind).lastIndexOf("again") + 1)
+    .some((x) => x.reasked);
+};
+
+/** A no the manager is to answer now. */
+export const marketingTalkNoDue = (t: MarketingTalk) =>
+  marketingTalkNoes(t).length > 0 && !marketingTalkPaced(t);
 
 /** The sides still to give their word on the ruling in force. */
 export function marketingTalkSides(t: MarketingTalk): Agent[] {
