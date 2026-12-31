@@ -96,6 +96,9 @@ export function parseAnswer(text) {
 
 // a consult's moves are its own talk; the rest return to the maker
 const CONSULTING = ['consult', 'answer', 'confirm'];
+/** A consult and its answer are turns with no mark of their own. */
+const turnOf = (i) => (i.kind === 'consult'
+  || (i.kind === 'answer' && !i.ruling) ? { turn: 'answer' } : {});
 const channelOf = (i) => (CONSULTING.includes(i.kind) ? 'approval-consult'
   : 'approval-return');
 
@@ -116,7 +119,7 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
     // the print of these very bytes is what an approval is filed for
     const doc = docOf(i.artifact);
     const call = () => ask({ channel: channelOf(i), actions: ACTIONS,
-      model, system: `You are the ${i.seat} of a `
+      ...turnOf(i), model, system: `You are the ${i.seat} of a `
       + 'UAE marketing agency.', task: taskOf(i, doc),
     ...(files.length ? { files } : {}) });
     const r = await call();

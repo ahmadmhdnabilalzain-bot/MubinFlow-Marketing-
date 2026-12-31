@@ -35,6 +35,8 @@ export function turnAsked(o) {
   if (o.work || o.pointsOnly) return undefined;
   // some asks already have a "points" field of their own, a list of checks
   const field = /"points"\s*:\s*\[/.test(asked) ? 'message' : 'points';
+  // a channel says itself where its ask has no mark of a turn
+  if (o.turn) return { json: true, kind: o.turn, field };
   if (VERDICT.some((m) => asked.includes(m))) return { json: true, field };
   if (asked.includes(WORDED)) {
     return { json: true, kind: 'answer', field };
@@ -132,8 +134,11 @@ function readJson(text, kind = 'answer', name = 'points') {
   const got = objectOf(text);
   const value = got?.value;
   const listed = verdicts(value);
+  // an answer in "reasons" is filed as they read, joined
+  const spoken = (v) => v?.words ?? value?.words
+    ?? (Array.isArray(v?.reasons) ? v.reasons.join('; ').trim() : undefined);
   const turns = (listed.length ? listed : [value]).map((v) => ({
-    words: v?.words ?? value?.words, points: v?.[name], v }));
+    words: spoken(v), points: v?.[name], v }));
   const why = turns.flatMap(({ points, v }) => holes(kindOf(v) ?? kind,
     points && !Array.isArray(points) ? points : {}));
   if (why.length || !value) return { text, why, turns };
