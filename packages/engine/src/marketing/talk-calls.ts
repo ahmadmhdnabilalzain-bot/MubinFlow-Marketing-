@@ -96,8 +96,7 @@ export function marketingTalkNotYet(t: MarketingTalk, who: Agent,
   at: string): boolean {
   const last = mine(t, who).at(-1);
   // the askings of one instant are one time, and a wake opens its own
-  if (!last || last.at === at || t.turns.some((x) => x.reasked
-    && x.at === at && x.by === who)) return false;
+  if (!last || last.at === at) return false;
   const due = marketingTalkDueAt(t, who);
   return due !== undefined && due > at;
 }
