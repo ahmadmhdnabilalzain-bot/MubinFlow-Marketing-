@@ -11,6 +11,7 @@ import { AR, FACTS, ORDER, ctxOf } from './lib/site-testkit.mjs';
 import { arabicSheet } from './lib/site-sheet-doc.mjs';
 import { keepingDoors } from './lib/social-order-keep.mjs';
 import { scriptPiece } from './lib/social-order-script.mjs';
+import { repairField } from './site-field-repair.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'gate-talk-'));
 const changes = (l) => ({ ...l, ar: `${l.ar} ${AR}` });
@@ -135,6 +136,15 @@ test('client wording: nothing is filed', async () => {
   notFiled(file);
 });
 
+test('field repair asked by the writer: nothing is filed', async () => {
+  const file = wordingOrder();
+  const passage = { en: `## A\n\n${'word '.repeat(25).trim()}`,
+    ar: `## ${AR}\n\n${AR} ${AR}.` };
+  const ctx = { cacheDir: tmp(), seat: async () => JSON.stringify(passage) };
+  await assert.rejects(repairField(file, { name: 'x', why: 'say it', from,
+    by: 'copywriter', said: 'mend' }, { ctx, gate: gateOf() }), STOPPED);
+  notFiled(file);
+});
 
 test('a refusal the writer accepted is not replayed to a later run',
   async () => {

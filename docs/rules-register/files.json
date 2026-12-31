@@ -35682,11 +35682,12 @@
   },
   {
    "id": "packages/page-templates/src/site-data.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// passes the client's own data, or the block refuses to ",
-    "render (4tj)."
+    "render (4tj). ⏎ /** What the client's brief says the site ",
+    "must do. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -39032,6 +39033,21 @@
    "check": "code",
    "evidence": [
     "packages/site-look/tests/wall.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/consent/focus.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// after the library's own attempt, never before it ⏎ // ",
+    "only when the close would leave the visitor nowhere"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
