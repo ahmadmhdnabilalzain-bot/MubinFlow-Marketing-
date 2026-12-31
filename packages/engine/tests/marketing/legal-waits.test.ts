@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { marketingNextSteps } from "../../src/marketing";
 import { docOf, facts } from "./e4-kit";
 
-const have = [docOf("client-brief", "signed-off", { version: 1 })];
+const have = [docOf("client-brief", "signed-off")];
 const next = (over: Record<string, unknown>) => {
   const r = marketingNextSteps(have, facts(over));
   if (!r.ok) throw new Error("refused");
