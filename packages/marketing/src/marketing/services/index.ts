@@ -231,7 +231,7 @@ export * from "./consent-job";
 export { marketingClientRow } from "./consent-row";
 export { marketingHeldOver } from "./talks-held";
 export { marketingAskAnswer, marketingAskClose, marketingAskGoOn,
-  marketingAsks,
+  marketingAsks, marketingAskKind, marketingAskTask,
   type MarketingAsk }
   from "./asked-row";
 export { marketingMessageKey } from "./consent-state";
