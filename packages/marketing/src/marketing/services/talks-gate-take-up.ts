@@ -1,7 +1,6 @@
 // The release gate's talks that a stopped run or a failed ruling left
 // open: after a while with no move, each goes up, is ruled and both
 // sides say they have it, so none holds a client's delivery for good.
-import { marketingRuling } from "@payroll/contract/ruling";
 import { marketingSpoken } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkConfirm, marketingTalkDue,
@@ -26,23 +25,6 @@ import { marketingTalkWoken } from "./talks-wake";
 const GATE = ["reader-panel", "arabic-approve"];
 /** A talk this long without a move has no run working on it. */
 export const MARKETING_GATE_TALK_LEFT_MS = 30 * 60_000;
-
-/** A wake is one asking of each seat woken: the walk stops before any
- * other call, and what was said is kept, so a later pass goes on. */
-class Asked extends Error {}
-
-function once(seats: MarketingTalkSeats, woke: string[]):
-  MarketingTalkSeats {
-  const left = new Set(woke);
-  const only = <T>(who: string, call: () => Promise<T>) => {
-    if (!left.delete(who)) throw new Asked("one asking a wake");
-    return call();
-  };
-  return { ...seats,
-    rule: marketingRuling((t: MarketingTalk, seen?: MarketingSeen) =>
-      only(t.ruler!, () => seats.rule(t, seen))),
-    have: (who, t) => only(who, () => seats.have(who, t)) };
-}
 
 /** Held by silence: the silent side is asked first, not the manager. Its
  * words are one turn of the talk; nothing else follows from them here. */
@@ -135,9 +117,9 @@ export async function marketingGateTalksTakeUp(
           await calledSide(t, who as MarketingTalk["asker"], shown, now,
             shelf.put);
         } else {
+          // each seat is asked where due: no other limit is kept
           await shelf.put(await marketingTalkUp(marketingTalkForced(t),
-            t === held ? shown : once(shown, t.turns.slice(held.turns.length)
-              .filter((x) => x.reasked).map((x) => x.by)),
+            shown,
             () => now, shelf.put));
         }
         done += 1;
@@ -147,7 +129,7 @@ export async function marketingGateTalksTakeUp(
     try {
       if (!await under(record as MarketingTalk, takeUp)) continue;
     } catch (x) {
-      if (!(x instanceof Asked)) failed = `${record.id}: ${String(x)}`;
+      failed = `${record.id}: ${String(x)}`;
     }
     // unread here too: the other talks are still finished
     let after: MarketingTalk | undefined;
