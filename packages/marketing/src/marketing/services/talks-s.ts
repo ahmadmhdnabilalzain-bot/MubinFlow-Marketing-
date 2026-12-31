@@ -85,7 +85,7 @@ const next = (t: MarketingTalk, i: MarketingBuildCheck,
   }
   // a ruling that does not say whether the work stands, counted
   if (move === "unclear") {
-    return { ok: true as const, talk: marketingTalkVague(t, by, i.now) };
+    return { ok: true as const, talk: marketingTalkVague(t, by, i.now, words) };
   }
   if (move === "asked") {
     return marketingTalkAgain(t, i.reviewer, words, i.now);

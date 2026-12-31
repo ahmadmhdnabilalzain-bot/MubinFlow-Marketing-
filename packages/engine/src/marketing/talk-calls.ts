@@ -6,7 +6,7 @@ import {
   marketingTalkSides, marketingTalkSlow, marketingTalkTakeBackOwed,
   marketingTalkRulings, marketingTalkDue, marketingTalkFiled,
   marketingTalkSilent, marketingTalkWaits, marketingTalkAskedAgain,
-  marketingTalkSameAgain,
+  marketingTalkSameAgain, TAKE_BACK_ASKED,
   type MarketingTalk,
 } from "./talks";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
@@ -52,8 +52,14 @@ const freed = (t: MarketingTalk) => t.turns.map((x) => x.released === true
  * to read, and the maker who was silent about acting on it. */
 function afterEnd(t: MarketingTalk, who: Agent): number | undefined {
   if (!marketingTalkDue(t)) return undefined;
+  // the maker asked to act who gave nothing owes it still
+  const last = mine(t, who).at(-1);
+  const acted = t.turns.map((x) => x.by === who && x.kind !== "event")
+    .lastIndexOf(true);
   const owes = who === t.asker ? marketingTalkFiled(t)
-    : who === t.to && marketingTalkSilent(t, who);
+    : who === t.to && (marketingTalkSilent(t, who)
+      || (last !== undefined && last.seen > acted
+        && last.end !== "answered"));
   return owes ? t.turns.map((x) => x.by !== who).lastIndexOf(true)
     : undefined;
 }
@@ -73,7 +79,9 @@ function given(t: MarketingTalk, who: Agent): number | undefined {
   if (t.state === "confirmed") return afterEnd(t, who);
   if (t.turns.some((x) => x.refusal && !x.silent)) return undefined;
   // held by a seat's silence on a judge's shelf: that seat alone
-  if (marketingTalkStuck(t) && !marketingTalkAskedAgain(t)) {
+  // a ruled talk has each party reckoned alone
+  if (t.ruler === undefined && marketingTalkStuck(t)
+    && !marketingTalkAskedAgain(t)) {
     const i = marketingTalkSince(t).some((x) => x.refusal && x.by === who);
     return i ? t.turns.map((x) => x.refusal === true && x.by === who)
       .lastIndexOf(true) : undefined;
@@ -83,7 +91,11 @@ function given(t: MarketingTalk, who: Agent): number | undefined {
   const ruled = kinds.lastIndexOf("ruling");
   const ruling = Math.max(ruled, freed(t));
   if (who === t.ruler) {
-    if (!marketingTalkRuled(t) || marketingTalkTakeBackOwed(t)) {
+    // the take-back question is matter of its own: asked at once
+    if (marketingTalkTakeBackOwed(t)) {
+      return t.turns.map((x) => x.text).lastIndexOf(TAKE_BACK_ASKED);
+    }
+    if (!marketingTalkRuled(t)) {
       return Math.max(ruling, 0);
     }
     const open = marketingTalkNoes(t)

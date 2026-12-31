@@ -350,7 +350,10 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
     }
     lack = marketingToolLacks(back ? "takeback" : rules ? "ruling"
       : "answering", { takeBack: i.takeBack, stands: i.stands }, i.points);
-    if (lack !== null) return marketingRefuse("bad-input", "points missing");
+    if (lack !== null) {
+      lack = { ...lack, reply: i.answer };
+      return marketingRefuse("bad-input", "points missing");
+    }
     return apply(tx, env, i.consult, now, [i.consult], (t) => back
         ? marketingTalkTakeBack(t, run.agent,
           { takeBack: i.takeBack!, words: i.answer }, now)
@@ -415,7 +418,10 @@ export async function marketingToolTalkClose(env: MarketingToolEnv,
     // ruling or an answer, and a no to either is a question
     lack = marketingToolLacks(marketingTalkFiled(got.record) ? "read"
       : "reply", { settled: i.settled }, i.points);
-    if (lack !== null) return marketingRefuse("bad-input", "points missing");
+    if (lack !== null) {
+      lack = { ...lack, reply: i.words };
+      return marketingRefuse("bad-input", "points missing");
+    }
     const parts = await partsOf(tx, got.record);
     if (parts.length > 1 && got.record.asker === run.agent
       && !marketingTalkFiled(got.record)) {

@@ -6,6 +6,7 @@ import {
   marketingTalkForced, marketingTalkMemory, marketingTalkOpen,
   marketingTalkRule, marketingTalkUp, type MarketingTalk,
 } from "../../src/marketing";
+import { passes } from "./talk-pass-kit";
 import { ALL_POINTS, pointedSeats }
   from "../../../../tools/lib/points-testkit.mjs";
 
@@ -36,10 +37,15 @@ describe("the take-back holds the points", () => {
   it("sends a bare one back and files the whole one", async () => {
     let asked = 0;
     const seats = pointedSeats({ rule: async () => "none", have });
-    const t = await marketingTalkUp(owed(), { ...seats,
+    let t = owed();
+    const clock = passes(AT), all = { ...seats,
       takeBack: async () => (asked += 1) === 1 ? BARE
-        : { ...BARE, points: ALL_POINTS } }, () => AT,
-    marketingTalkMemory().put);
+        : { ...BARE, points: ALL_POINTS } };
+    const run = () => marketingTalkUp(t, all, clock.now, (u) => { t = u; });
+    // one asking a pass: the whole one comes at the next
+    await expect(run()).rejects.toThrow("gave no words");
+    clock.next();
+    t = await run();
     expect(asked).toBe(2);
     const said = t.turns.map((x) => x.text).join("\n");
     expect(said).toContain(`${t.ruler} was sent back: `);
@@ -50,11 +56,15 @@ describe("the take-back holds the points", () => {
   it("files nothing where it is never whole", async () => {
     const shelf = marketingTalkMemory();
     let last = owed();
-    await expect(marketingTalkUp(last, { rule: async () => "none", have,
-      takeBack: async () => BARE }, () => AT, (t) => {
-      last = t;
-      return shelf.put(t);
-    })).rejects.toThrow("gave no words");
+    const clock = passes(AT);
+    for (let n = 0; n < 3; n += 1) {
+      await expect(marketingTalkUp(last, { rule: async () => "none", have,
+        takeBack: async () => BARE }, clock.now, (t) => {
+        last = t;
+        return shelf.put(t);
+      })).rejects.toThrow("gave no words");
+      clock.next();
+    }
     const said = last.turns.map((x) => x.text).join("\n");
     expect(said).toContain(`${last.ruler} left out: `);
     expect(said).not.toContain("It may go on.");
@@ -65,7 +75,9 @@ describe("the take-back holds the points", () => {
       const shelf = marketingTalkMemory();
       let asked = 0;
       // a road that notes each asking on the talk before it is made
-      const t = await marketingTalkUp(owed(), { rule: async () => "none",
+      let t = owed();
+      const clock = passes(AT);
+      const run = () => marketingTalkUp(t, { rule: async () => "none",
         have: pointedSeats({ have }).have!,
         takeBack: async (u) => {
           asked += 1;
@@ -73,7 +85,10 @@ describe("the take-back holds the points", () => {
             text: `asking ${asked}`, at: AT });
           await shelf.put(u);
           return asked === 1 ? BARE : { ...BARE, points: ALL_POINTS };
-        } }, () => AT, shelf.put);
+        } }, clock.now, (u) => { t = u; return shelf.put(u); });
+      await expect(run()).rejects.toThrow("gave no words");
+      clock.next();
+      t = await run();
       const said = t.turns.map((x) => x.text).join("\n");
       expect(said).toMatch(/asking 1[\s\S]*was sent back[\s\S]*asking 2/);
     });
