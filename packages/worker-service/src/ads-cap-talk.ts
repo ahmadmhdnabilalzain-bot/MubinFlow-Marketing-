@@ -10,6 +10,7 @@ import { marketingSpoken, MARKETING_RULING_STANDS as STANDS }
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkCalled, marketingTalkCallEnded,
   marketingTalkEvent, marketingTalkNeedsPerson, marketingTalkNoes,
   marketingTalkOpen, marketingTalkSilent, marketingTalkUnheard,
   marketingTalkSides, marketingTalkUp, marketingTalkWaits, type MarketingTalk,
@@ -60,6 +61,14 @@ function due(o: Run, who: string) {
   }
 }
 
+type Role = MarketingTalk["asker"];
+/** The talk with the call of `who` on its record, as the one way files it,
+ * and with that call answered. */
+const called = (o: Run, who: string) => marketingTalkCalled(o.kept.talk,
+  who as Role, who === o.kept.talk.ruler ? "ruling" : "yes", o.r.at);
+const answered = (t: MarketingTalk, who: string) =>
+  marketingTalkCallEnded(t, who as Role, "answered");
+
 /** One seat's words and yes or no. The asking goes on the talk as
  * unanswered before the call; it comes off only as the talk takes the
  * answer, the move being made on the talk as it stood before. */
@@ -74,13 +83,15 @@ async function seat(o: Run, ask: CapAsk) {
       .message);
   }
   asked[ask.role] = o.r.at;
-  o.kept.talk = marketingTalkUnheard(o.kept.talk, ask.role, o.r.at);
+  const rung = called(o, ask.role);
+  o.kept.talk = marketingTalkUnheard(rung, ask.role, o.r.at);
   await o.save();
   const got = await call(o.r.client, o.r.order, ask);
   if (typeof got.yes !== "boolean" || !marketingSpoken(got.words)) {
     throw held(`${ask.role} gave no answer`);
   }
   delete asked[ask.role];
+  o.kept.talk = answered(rung, ask.role);
   return { yes: got.yes, words: whole(got.words), points: got.points };
 }
 
@@ -101,8 +112,10 @@ function hushed(o: Run) {
  * wake time, and a lost or unusable answer counts. */
 async function remake(o: Run, note: string) {
   due(o, SPECIALIST);
+  o.kept.talk = called(o, SPECIALIST);
   try {
     await again(o, note);
+    o.kept.talk = answered(o.kept.talk, SPECIALIST);
   } catch (e) {
     o.kept.talk = marketingTalkUnheard(o.kept.talk, SPECIALIST, o.r.at);
     hushed(o);
@@ -181,10 +194,10 @@ async function settle(o: Run) {
           + "you confirm the click cap and its reason?",
         material: shown(o) });
       o.kept.talk = took((got.yes ? marketingTalkConfirm
-        : marketingTalkAgain)(t, LEAD, got.words, o.r.at));
+        : marketingTalkAgain)(o.kept.talk, LEAD, got.words, o.r.at));
     } else {
       await remake(o, t.turns.filter((x) => x.kind === "again").at(-1)!.text);
-      o.kept.talk = took(marketingTalkAnswer(marketingTalkEvent(t,
+      o.kept.talk = took(marketingTalkAnswer(marketingTalkEvent(o.kept.talk,
         SPECIALIST, whole(shown(o)), o.r.at), SPECIALIST,
       whole(o.lines.map((l) => o.kept.caps[l.platform]!.why).join("; ")),
       o.r.at));

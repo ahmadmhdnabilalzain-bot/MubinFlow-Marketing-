@@ -35,7 +35,8 @@ import {
   changeSetOf, inLanguages, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
 } from "./search-set";
-import { quietDue, quieted, refused, heldDraft, unanswered, type Quiet }
+import { quietDue, quieted, refused, heldDraft, talkOwed, unanswered,
+  type Quiet }
   from "./search-quiet";
 
 export type Who = "client" | "agent";
@@ -371,7 +372,11 @@ export async function tick(o: SearchOrder, p: SearchPorts, at: string,
     if (s.who === "client") return { ran, waitingFor: s.id };
     const held = delivers(s.id) ? await p.held?.(o.client) : null;
     if (held) return { ran, waitingFor: null, held };
-    if (o.quiet?.step === s.id && !quietDue(o.quiet, at, woken)) break;
+    // a talk's seat has its own due time: the order's rest never holds it
+    if (o.quiet?.step === s.id && !quietDue(o.quiet, at, woken)
+      && ![o.asking, ...o.talks ?? []].some((t) => t && talkOwed(t, at))) {
+      break;
+    }
     try {
       await run(o, s, p, at, r);
       o.done.push(s.id);

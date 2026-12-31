@@ -81,7 +81,10 @@ export async function marketingTeamTalkOpen(store: MarketingStore, i: {
 }
 
 /** A seat's reply that lacked a point: `why` goes back to it. */
-type Lacks = { lacks: string[] };
+type Lacks = { lacks: string[]; reply?: string };
+type Vague = { vague: string };
+const vague = (x: unknown): x is Vague => typeof x === "object"
+  && x !== null && "vague" in x;
 
 /** `call` asked for the points of `move`, with what its last reply
  * lacked; the reply only where it holds them all. */
@@ -91,7 +94,9 @@ async function pointedReply<T>(t: MarketingTalk, who: string,
   const got = await marketingHolding(
     marketingPointsAsk(move, marketingTalkSentWhy(t, who)), call);
   const lacks = got === null ? [] : marketingPointsHoles(move, got);
-  return lacks.length ? { lacks } : got;
+  if (!lacks.length) return got;
+  const words = (got as { words?: unknown }).words;
+  return { lacks, ...(typeof words === "string" ? { reply: words } : {}) };
 }
 const lacking = (x: unknown): x is Lacks => typeof x === "object"
   && x !== null && "lacks" in x;
@@ -99,13 +104,13 @@ const lacking = (x: unknown): x is Lacks => typeof x === "object"
 /** A decision as the answer or the ruling, what was done beside it. */
 async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
-  Promise<MarketingTalkMove | Lacks | "vague" | null> {
+  Promise<MarketingTalkMove | Lacks | Vague | null> {
   const rules = !(t.state === "open" && t.ruler === undefined);
   const said = await pointedReply(t, who, rules ? "ruling" : "answering",
     () => seats.decide(t, who));
   if (lacking(said)) return said;
   if (said === null || !marketingSpoken(said.words)) return null;
-  if (rules && typeof said.stands !== "boolean") return "vague";
+  if (rules && typeof said.stands !== "boolean") return { vague: said.words };
   const m = rules
     ? marketingTalkRule(t, who, marketingSaid(said.words, who), now,
       said.stands)
@@ -120,7 +125,7 @@ async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
  * could not be asked, "undone" when its decision failed to be done. */
 async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
-  Promise<MarketingTalkMove | Lacks | "undone" | "vague" | "held" | "key"
+  Promise<MarketingTalkMove | Lacks | Vague | "undone" | "held" | "key"
     | "failed" | null> {
   try {
     if (marketingTalkTakeBackOwed(t) && who === t.ruler) {
@@ -238,12 +243,13 @@ export async function marketingTeamTalkRun(store: MarketingStore,
         if (!await failed() || m === "undone") break;
         continue;
       }
-      if (m === null || m === "vague" || lacking(m) || !m.ok) {
-        if (m && m !== "vague" && !lacking(m)) {
+      if (m === null || vague(m) || lacking(m) || !m.ok) {
+        if (m && !vague(m) && !lacking(m)) {
           console.error(`talk ${t.id}: ${seat}'s move was refused: ${m.why}`);
         }
-        const noted = m === "vague" ? marketingTalkVague(t, seat, now)
-          : m && lacking(m) ? marketingTalkSentBack(t, seat, m.lacks, now)
+        const noted = vague(m) ? marketingTalkVague(t, seat, now, m.vague)
+          : m && lacking(m)
+            ? marketingTalkSentBack(t, seat, m.lacks, now, m.reply)
           : marketingTalkUnheard(t, seat, now);
         if (!await keep(marketingTalkCallEnded(noted, seat, "silent"))) break;
         continue;

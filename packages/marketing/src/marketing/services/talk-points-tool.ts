@@ -12,7 +12,8 @@ import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 
-export type MarketingLack = { move: MarketingMove; why: string[] };
+export type MarketingLack = { move: MarketingMove; why: string[];
+  reply?: string };
 
 /** What the call of `move` lacks, or null. `said`: the flag it gave. */
 export function marketingToolLacks(move: MarketingMove,
@@ -31,7 +32,7 @@ export async function marketingToolSentBack(env: MarketingToolEnv,
       const got = await tx.get(run.client, "consult", talk);
       if (!got.ok) return marketingOk({});
       const next = marketingTalkSentBack(got.record, run.agent, lack.why,
-        now.instant);
+        now.instant, lack.reply);
       const w = await tx.replace(run.client, "consult", next, got.version);
       return w.ok ? marketingOk({}) : w;
     });

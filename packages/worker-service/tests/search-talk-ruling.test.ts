@@ -6,6 +6,7 @@ import {
 } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import { seniorApproval } from "../src/search-talk";
+import { passClock } from "./pass-clock-kit";
 import { pointedSeats }
   from "../../../tools/lib/points-testkit.mjs";
 
@@ -49,8 +50,8 @@ function ports(stands: boolean, acts = "Taken out as ruled.",
       return { words: "Ruled.", stands, drop: [] }; },
     have: async () => ({ confirmed: true, words: "Accepted." }) });
 }
-const run = (o: object, p: object) => seniorApproval(o as never,
-  p as never, AT, { seat: "senior-seat" } as never);
+const run = (o: object, p: object, at = AT) => seniorApproval(o as never,
+  p as never, at, { seat: "senior-seat" } as never);
 
 describe("a ruling on the search change set", () => {
   it("is put as a take-back with the whole case", async () => {
@@ -117,9 +118,11 @@ describe("a ruling on the search change set", () => {
     expect(marketingTalkNeedsPerson(o.talks![0] as never)).toBe(false);
   });
   it("holds, and calls a silent maker three times in all", async () => {
-    const o = order(), p = ports(false, " ");
+    const o = order(), p = ports(false, " "), clock = passClock(AT);
     for (let n = 0; n < 10; n += 1) {
-      await expect(run(o, p)).rejects.toThrow(/held|not acted/);
+      await expect(run(o, p, clock.now())).rejects
+        .toThrow(/held|not acted|not confirmed/);
+      clock.next();
     }
     expect(p.count.acted).toBe(3);
     expect(o.set.approval?.verdict).not.toBe("approved");

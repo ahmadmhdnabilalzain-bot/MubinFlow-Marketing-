@@ -120,10 +120,11 @@ describe("team-queue: whether the ruled work stands", () => {
     } }, 4, tick);
     return { s, x, first };
   };
-  it("is not filed without the flag, and asked twice only", async () => {
+  it("is not filed without the flag, asked once a pass", async () => {
     const { s, x } = await ruled({ stands: null });
     expect(await by(s, "ruling")).toEqual([]);
-    expect(count(x.asked, `decide:${ABOVE}`)).toBe(2);
+    // at 0, 10 and 60 minutes, and by no pass in between
+    expect(count(x.asked, `decide:${ABOVE}`)).toBe(3);
     expect(await alarms(s)).toEqual(["talk-held"]);
   });
   it("is acted where the ruling carried the act out", async () => {
