@@ -6,7 +6,6 @@ import {
 } from "@payroll/contract";
 import { marketingLogoLacks } from "./logo-lacks";
 import type { MarketingStore } from "../ports";
-import { marketingYesStands } from "./intake-chat-brief";
 import { marketingReadLines } from "./intake-chat-read";
 import { marketingIntakeLine, marketingIntakeOpen } from "./intake-lines";
 import { marketingOrderAsk } from "./service-order";
@@ -45,12 +44,12 @@ export async function marketingListMissing(
         marketingOrderAsk(service, { logo: false, site: false })})`;
   });
   if (service === "logo-identity") out.push(...marketingLogoLacks(r.record));
-  // the one yes: to the whole brief as it is now, and for this order
+  // the one yes, for this order, as they gave it: a confirmed record
+  // takes no more answers, and a change of theirs reopens it
   const yes = r.record.briefYes;
   if (!r.record.confirmedAt) {
     out.push(`your confirmation of the ${name} answers`);
-  } else if (out.length === 0 && (yes?.order !== r.record.order
-    || !marketingYesStands(r.record, yes))) {
+  } else if (out.length === 0 && yes?.order !== r.record.order) {
     out.push(`your yes to the whole ${name} brief as it is now`);
   } else if (out.length === 0 && service === "paid-social"
     && order !== undefined && !await budgetAgreed(s, client, order)) {

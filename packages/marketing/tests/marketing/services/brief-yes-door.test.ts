@@ -4,7 +4,8 @@
 import { marketingChatKey } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
-  marketingBriefHash, marketingListMissing, marketingOwnHash,
+  marketingBriefHash, marketingFormChanged, marketingListMissing,
+  marketingLogoApproved,
 } from "../../../src/marketing";
 import { giveList, readWhole } from "./list-kit";
 
@@ -20,6 +21,12 @@ async function world(service: (typeof SERVICES)[number]) {
     create: async (_c: string, _k: string, r: any) => {
       rec = r; return { ok: true };
     },
+    replace: async (_c: string, n: string, _k: string, r: any) => {
+      if (n === "intake-chat") rec = r;
+      return { ok: true };
+    },
+    transaction: async (_c: string, run: (tx: any) => unknown) =>
+      run(store),
   } as never;
   await giveList(store, "c", "o-1", service);
   delete rec.briefYes;
@@ -31,7 +38,7 @@ async function world(service: (typeof SERVICES)[number]) {
     rec.briefYes = { order, at: rec.confirmedAt, by: "c",
       hash: marketingBriefHash(rec) };
   };
-  return { rec: () => rec, missing, yes,
+  return { rec: () => rec, missing, yes, store,
     key: marketingChatKey("c", service) };
 }
 
@@ -46,12 +53,8 @@ describe("the yes to the whole brief, asked at the door", () => {
     expect(await w.missing()).toEqual([]);
     const [field] = Object.keys(w.rec().floor);
     w.rec().floor[field!].value = "Changed after the yes";
-    expect(await w.missing()).toEqual(shut);
-    // their yes alone does not stand for the reader's
-    w.yes();
     expect(await w.missing()).toEqual(["our check of your latest answers"]);
     readWhole(w.rec());
-    w.yes();
     expect(await w.missing()).toEqual([]);
   });
   it("does not take a yes given for another order", async () => {
@@ -77,18 +80,30 @@ describe("a record confirmed before a line was added", () => {
   });
 });
 
-describe("a yes is to the client's own answers", () => {
-  const PRINTED_AGAIN = "f".repeat(64);
-  it("stands when only our lines print otherwise", async () => {
+describe("a confirmed record's yes stands as it was given", () => {
+  it("is not recounted when our lines print otherwise", async () => {
     const w = await world("website");
     w.yes();
-    w.rec().briefYes.own = marketingOwnHash(w.rec());
-    // our question reworded, moved or taken out: other printed text
-    w.rec().briefYes.hash = PRINTED_AGAIN;
+    w.rec().briefYes.hash = "f".repeat(64);
     expect(await w.missing()).toEqual([]);
-    const [field] = Object.keys(w.rec().floor);
-    w.rec().floor[field!].value = "Changed after the yes";
-    readWhole(w.rec());
-    expect((await w.missing()).join()).toContain("your yes to the whole");
+  });
+  // no road writes an answer to a confirmed record without reopening
+  it("takes no logo answer when our logo is approved", async () => {
+    const w = await world("website");
+    w.yes();
+    delete w.rec().floor["logoFiles"];
+    const before = JSON.stringify(w.rec());
+    expect(await marketingLogoApproved(w.store, "c", "2026-12-31"))
+      .toEqual([]);
+    expect(JSON.stringify(w.rec())).toBe(before);
+  });
+  it("is taken back when they change the ads form", async () => {
+    const w = await world("paid-social");
+    w.yes();
+    await marketingFormChanged(w.store, { client: "c", order: "o-1",
+      fields: { monthlyAdBudgetAed: 4000 }, at: "2026-12-31" });
+    expect(w.rec().confirmedAt).toBeUndefined();
+    expect(w.rec().briefYes).toBeUndefined();
+    expect(await w.missing()).not.toEqual([]);
   });
 });

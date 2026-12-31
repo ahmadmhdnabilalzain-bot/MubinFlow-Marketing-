@@ -4,8 +4,7 @@
 // A store may hand an object's keys back in another order: the client
 // reads the rows in a kept order, and the hash sorts them.
 import { createHash } from "node:crypto";
-import { MARKETING_RETIRED_LINES, type MarketingIntakeChatState }
-  from "@payroll/contract";
+import type { MarketingIntakeChatState } from "@payroll/contract";
 import { marketingIntakeSet } from "./intake-chat-sets";
 import { marketingIntakeLine } from "./intake-lines";
 
@@ -40,12 +39,8 @@ MarketingIntakeChatState {
 function floorRows(st: MarketingIntakeChatState) {
   const asked = marketingIntakeSet(st.service).stages
     .flatMap((s) => s.questions.map((q) => q.field));
-  // a retired line stays where it was approved
-  const place = (k: string): number => {
-    const gone = MARKETING_RETIRED_LINES[k];
-    if (gone) return place(gone.after) + 0.5;
-    return asked.includes(k) ? asked.indexOf(k) : asked.length;
-  };
+  const place = (k: string) =>
+    asked.includes(k) ? asked.indexOf(k) : asked.length;
   return Object.keys(st.floor).sort()
     .sort((a, b) => place(a) - place(b))
     .map((k) => [k, st.floor[k]!] as const);
@@ -61,7 +56,7 @@ const said = (v: unknown): string => Array.isArray(v)
 function text(st: MarketingIntakeChatState, keys: Keys): string {
   const answers = floorRows(st).map(([field, v]) =>
     `${marketingIntakeLine(st.service, field)?.what
-      ?? MARKETING_RETIRED_LINES[field]?.what ?? field}: ${v.value}`);
+      ?? field}: ${v.value}`);
   const form = keys.form.map((k) => `${k}: ${said(st.orderForm![k])}`);
   const draft = keys.brief.map((h) => `${h}: ${st.brief[h]}`);
   const liked = st.benchmarks.map((b) =>
@@ -80,18 +75,3 @@ export const marketingBriefHash = (st: MarketingIntakeChatState) =>
   createHash("sha256").update(text(st, {
     brief: Object.keys(st.brief).sort(),
     form: Object.keys(st.orderForm ?? {}).sort() })).digest("hex");
-
-/** The client's own answers alone: how our lines are worded, ordered or
- * numbered is no part of it, so a yes outlives our changes to them. */
-export const marketingOwnHash = (st: MarketingIntakeChatState) =>
-  createHash("sha256").update(JSON.stringify([
-    Object.keys(st.floor).sort().map((k) => [k, st.floor[k]!.value]),
-    Object.keys(st.brief).sort().map((k) => [k, st.brief[k]]),
-    said(st.orderForm ?? {}), said(st.benchmarks),
-    st.deliverables?.list ?? []])).digest("hex");
-
-/** Whether their yes still stands for the record as it is. */
-export const marketingYesStands = (st: MarketingIntakeChatState,
-  yes: { hash: string; own?: string | undefined }) =>
-  yes.hash === marketingBriefHash(st)
-  || yes.own === marketingOwnHash(st);

@@ -105,10 +105,13 @@ export async function marketingLogoApproved(store: Stored, client: string,
     const key = marketingChatKey(client, service);
     // read first: no write is opened where no chat waits for a logo
     const seen = await store.get(client, "intake-chat", key);
-    if (!seen.ok || seen.record.floor["logoFiles"] !== undefined) continue;
+    // a confirmed chat takes no answer: it goes on as it was agreed
+    if (!seen.ok || seen.record.confirmedAt !== undefined
+      || seen.record.floor["logoFiles"] !== undefined) continue;
     await store.transaction(client, async (tx) => {
       const r = await tx.get(client, "intake-chat", key);
       if (!r.ok || r.record.service !== service
+        || r.record.confirmedAt !== undefined
         || r.record.floor["logoFiles"] !== undefined) return r;
       const w = await tx.replace(client, "intake-chat", { ...r.record,
         floor: { ...r.record.floor, logoFiles: { value: OURS, at } } },

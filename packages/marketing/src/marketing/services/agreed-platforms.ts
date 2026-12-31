@@ -9,7 +9,6 @@
 // the order and the filed form stand for it.
 import { marketingChatKey } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
-import { marketingYesStands } from "./intake-chat-brief";
 import { marketingFormPlatforms } from "./intake-chat-yes";
 
 export type MarketingAgreedForm = { platforms?: { platform: string }[] };
@@ -36,7 +35,7 @@ export async function marketingAgreedPlatforms(
   const chat = r.record;
   const yes = chat.briefYes;
   if (chat.order !== order || yes?.order !== order
-    || !marketingYesStands(chat, yes)) return [];
+    || !chat.confirmedAt) return [];
   return marketingFormPlatforms(chat.orderForm ?? await filed(yes.at))
     ?? [];
 }
