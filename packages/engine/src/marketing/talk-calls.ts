@@ -2,7 +2,7 @@
 // talk, and one function says from those records who owes what and when
 // each is due: asker, maker and ruler, each alone. No clock reads a text.
 import {
-  marketingTalkNoes, marketingTalkRepeats, marketingTalkRuled,
+  marketingTalkNoes, marketingTalkFirstNew, marketingTalkRepeats, marketingTalkRuled,
   marketingTalkSides, marketingTalkSlow, marketingTalkTakeBackOwed,
   marketingTalkRulings, marketingTalkDue, marketingTalkFiled,
   marketingTalkSilent, marketingTalkWaits, marketingTalkAskedAgain,
@@ -98,10 +98,8 @@ function given(t: MarketingTalk, who: Agent): number | undefined {
     if (!marketingTalkRuled(t)) {
       return Math.max(ruling, 0);
     }
-    const open = marketingTalkNoes(t)
-      .filter((s) => !marketingTalkRepeats(t, s));
-    const asked = t.turns.findIndex((x, i) => i > ruled
-      && x.kind === "again" && open.includes(x.by));
+    // from the first question not yet answered, not from a repeat
+    const asked = marketingTalkFirstNew(t);
     return asked < 0 ? undefined : asked;
   }
   const waits = marketingTalkRuled(t) && marketingTalkSides(t).includes(who)

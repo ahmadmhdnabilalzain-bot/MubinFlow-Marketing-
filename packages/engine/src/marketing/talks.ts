@@ -147,9 +147,18 @@ export const marketingTalkNoDue = (t: MarketingTalk) => {
 export const marketingTalkPaced = (t: MarketingTalk) =>
   marketingTalkNoes(t).length > 0 && !marketingTalkNoDue(t);
 
-/** True where `side`'s open question is one already answered. */
-export const marketingTalkRepeats = (t: MarketingTalk, side: string) =>
-  open(t).some((x) => x.by === side && answeredOnce(t, x));
+/** True where `side` has open questions and every one of them is already
+ * answered: one new question among them is the manager's to answer. */
+export const marketingTalkRepeats = (t: MarketingTalk, side: string) => {
+  const mine = open(t).filter((x) => x.by === side);
+  return mine.length > 0 && mine.every((x) => answeredOnce(t, x));
+};
+
+/** The place of the first open question not yet answered; -1 where none. */
+export const marketingTalkFirstNew = (t: MarketingTalk) => {
+  const x = open(t).find((y) => !answeredOnce(t, y));
+  return x ? t.turns.lastIndexOf(x) : -1;
+};
 
 /** True where `side` last asked what it had asked before: the very same
  * words again are not new matter, woken since or not. */

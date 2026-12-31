@@ -38,6 +38,8 @@ const NAMED: Record<string, string> = {
   "effort.ts c:consult": "the job a cost is booked to; nothing waits on it",
   "support-row.ts tasks:task": "null is its own answer: not counted yet",
   "talks-held.ts got:task": "unread, the row is filed: one more word",
+  "talk-dial.ts got:consult":
+    "unread, the call stays open on file and the seat is called again",
   "talks-alarm.ts docs:document": "with no job the talk holds every order",
   "toolhost-calendar.ts l:document": SHOWN,
   "toolhost-moves.ts l:document": STRICTER,

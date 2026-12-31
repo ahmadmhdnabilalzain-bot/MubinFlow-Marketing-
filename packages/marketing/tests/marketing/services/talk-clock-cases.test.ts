@@ -1,13 +1,17 @@
 // Named cases of a ruled talk's clock, each on every road: the engine's,
 // the tools', the release gate's and the app's wake.
+import { marketingTalkDueAt, type MarketingTalk }
+  from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import {
-  drive, world, type Road, type Role, type World,
+  drive, iso, world, type Road, type Role, type World,
 } from "../../../../../tools/lib/talk-clock-kit.mjs";
 import { appRoad, gateRoad } from "./talk-clock-roads";
 import { engineRoad, toolsRoad } from "./talk-clock-roads-pure";
+import { asksNewThenRepeats } from "./talk-clock-history";
 
-const ALL: [string, (w: World) => Promise<Road>][] = [
+const ALL: [string,
+  (w: World, start?: MarketingTalk) => Promise<Road>][] = [
   ["engine", engineRoad], ["tools", toolsRoad], ["gate", gateRoad],
   ["app", appRoad]];
 
@@ -48,6 +52,15 @@ describe.each(ALL)("%s road", (_, road) => {
     expect(got.at("maker").length).toBeGreaterThanOrEqual(4);
     expect(got.bad.filter((x) => x.startsWith("maker"))).toEqual([]);
   });
+  it("G: a repeat then a new question is answered", async () => {
+    const got = await play(road, {
+      asker: ["same", "same", "new", "yes"] }, 1440);
+    const asked = got.w.seen.calls.find((c) => c.did === "new")!.at;
+    const next = got.at("ruler").find((m) => m > asked);
+    expect(next).toBeLessThanOrEqual(asked + 10);
+    expect(got.talk.state).toBe("confirmed");
+    expect(got.bad).toEqual([]);
+  });
   it("D: a failing asker is called by the gaps", async () => {
     const got = await play(road, { asker: ["throw"] }, 1440);
     expect(got.at("asker").length).toBeLessThanOrEqual(7);
@@ -64,29 +77,72 @@ describe.each(ALL)("%s road", (_, road) => {
   });
 });
 
-/** A store road may be a pass late at a call, and no later. */
+// the other order of G: the roads the engine's flow runs
+describe.each(ALL.filter(([name]) => name !== "tools"))("%s road",
+  (_, road) => {
+  it("H: a new question then a repeat is answered", async () => {
+    const w = world(1, { asker: ["yes"], maker: ["yes"], ruler: ["yes"] });
+    const x = await road(w, asksNewThenRepeats(await (await road(w))
+      .talk()));
+    const got = await drive(w, x, 100);
+    expect(w.seen.calls.filter((c) => c.at === 0).map((c) => c.who))
+      .toContain("ruler");
+    expect((await x.talk()).state).toBe("confirmed");
+    expect(got.bad).toEqual([]);
+  });
+  });
+
+/** A call is made by the first pass at or after its own due time. */
 const PASS = 10;
 
-it("F: all roads make the same calls in order, none late by more than a "
-  + "pass", async () => {
+/** `road`, with each call a pass filed held against the time its seat was
+ * due on the turns the call saw. The next gap is counted from the call
+ * made, so lateness never adds up. */
+const timed = (road: (w: World) => Promise<Road>, out: string[]) =>
+  async (w: World): Promise<Road> => {
+    const x = await road(w);
+    return { talk: x.talk, tick: async (min) => {
+      const was = await x.talk(), from = was.calls?.length ?? 0;
+      await x.tick(min);
+      const t = await x.talk();
+      (t.calls ?? []).slice(from).forEach((c, i) => {
+        // as the talk stood: a pass that ends it changes what is owed
+        const due = marketingTalkDueAt({ ...was,
+          turns: t.turns.slice(0, c.seen),
+          calls: t.calls!.slice(0, from + i) }, c.by);
+        const late = due === undefined ? NaN
+          : (Date.parse(iso(min)) - Date.parse(due)) / 60_000;
+        // the clock stands still within a pass, so what one pass files
+        // is answered exactly one pass on; a gap is never a pass late
+        const filed = late === PASS
+          && was.turns.some((y) => Date.parse(y.at) === Date.parse(due!));
+        if (!(late >= 0 && late < PASS) && !filed) {
+          out.push(`${c.by}@${min}: ${late}`);
+        }
+      });
+    } };
+  };
+
+it("F: all roads make the same calls in order, each by the first pass "
+  + "at or after its own due time", async () => {
   const script: Script = { ruler: ["mute", "yes"],
     asker: ["throw", "mute", "new", "yes"], maker: ["mute", "same", "yes"] };
   const by: Record<string, { at: number; call: string }[]> = {};
   for (const [name, road] of ALL) {
-    by[name] = [...new Set((await play(road, script, 1440)).all)].map((c) => {
-      const [who, rest] = c.split("@"), [at, did] = rest!.split(":");
-      return { at: Number(at), call: `${who}:${did}` };
-    }).sort((a, b) => a.at - b.at);
+    const off: string[] = [];
+    by[name] = [...new Set((await play(timed(road, off), script, 1440)).all)]
+      .map((c) => {
+        const [who, rest] = c.split("@"), [at, did] = rest!.split(":");
+        return { at: Number(at), call: `${who}:${did}` };
+      }).sort((a, b) => a.at - b.at);
+    expect(off, name).toEqual([]);
   }
-  process.stdout.write(`DBG ${JSON.stringify(by)}\n`);
+  // the engine's flow asks a side again within the pass that ruled, so
+  // one script instant there can bring two rulings in a row for one call
+  const order = (name: string) => by[name]!.map((c) => c.call)
+    .filter((c, i, all) => c !== all[i - 1]);
   for (const name of ["tools", "gate", "app"]) {
-    expect(by[name]!.map((c) => c.call), name)
-      .toEqual(by.engine!.map((c) => c.call));
-    by[name]!.forEach((c, i) => {
-      const late = c.at - by.engine![i]!.at;
-      expect(late >= 0 && late <= PASS, `${name} ${c.call}@${c.at}`)
-        .toBe(true);
-    });
+    expect(order(name), name).toEqual(order("engine"));
   }
   // the asker's new question is new matter: the ruler's answer to it, and
   // nobody's, waits out the gap its earlier silence had grown to
