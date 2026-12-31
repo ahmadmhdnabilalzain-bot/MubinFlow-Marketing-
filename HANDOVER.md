@@ -54,8 +54,9 @@ in the files below.
 - Task 3, NOT merged: draft pull request 72, from this branch to main. Its
   fourth whole check (run 52909661160, on aeaa4cef49) ended red: 60 parts
   green, 17 red, each read to its cause. No check runs now; the fifth starts
-  when the pieces below are in. The newest version is `claude/w-closed-loop`, the shared trunk of the workers. Push
-  HERE only when no check runs, last commit WITHOUT [skip ci].
+  when the pieces below are in. The newest version is `claude/w-closed-loop`,
+  the shared trunk of the workers. Push HERE only when no check runs, last
+  commit WITHOUT [skip ci].
 - FOUND AND MENDED TONIGHT, on the trunk: (a) after the client's one yes
   the brief was also "released", so the website and social orders read it
   as not signed and stopped after payment; there is no release any more.
@@ -100,10 +101,10 @@ in the files below.
 - Task 4: `claude/w-every-task-2`: 953 tasks, each with one agent (its own
   report, not yet checked by the lead); it takes task 3's last version in,
   then has its own pull request.
-- Task 5: `claude/w-clean-code` e99beaa81e (code) and `claude/w-clean-own-order` 352bbdb125 (files:
-  45,635 to 35,128). Joined last, after task 4. UNWIRED goes only with no
-  live caller, no sold line and no order of the owner; nothing is deleted
-  on main.
+- Task 5: `claude/w-clean-code` e99beaa81e (code) and `claude/w-clean-own-
+  order` 352bbdb125 (files: 45,635 to 35,128). Joined last, after task 4.
+  UNWIRED goes only with no live caller, no sold line and no order of the
+  owner; nothing is deleted on main.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 
