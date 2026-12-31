@@ -39699,9 +39699,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:532",
+   "id": "org/old-ways.json:547",
    "file": "org/old-ways.json",
-   "line": 532,
+   "line": 547,
    "words": [
     "\"do not hold the order\","
    ],
@@ -39714,9 +39714,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:548",
+   "id": "org/old-ways.json:563",
    "file": "org/old-ways.json",
-   "line": 548,
+   "line": 563,
    "words": [
     "\"text\": \"Do not hold the order on it.\""
    ],
@@ -39729,9 +39729,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:559",
+   "id": "org/old-ways.json:574",
    "file": "org/old-ways.json",
-   "line": 559,
+   "line": 574,
    "words": [
     "\"text\": \"I don't know gets your recommended choice\""
    ],
@@ -39744,9 +39744,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:584",
+   "id": "org/old-ways.json:599",
    "file": "org/old-ways.json",
-   "line": 584,
+   "line": 599,
    "words": [
     "\"id\": \"5dp-refuse\","
    ],
@@ -39759,9 +39759,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:589",
+   "id": "org/old-ways.json:604",
    "file": "org/old-ways.json",
-   "line": 589,
+   "line": 604,
    "words": [
     "\"(may|can) (refuse|reject|overrule) (the )?(manager|\","
    ],
@@ -39774,9 +39774,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:605",
+   "id": "org/old-ways.json:620",
    "file": "org/old-ways.json",
-   "line": 605,
+   "line": 620,
    "words": [
     "\"text\": \"A maker may refuse the manager's decision.\""
    ],
@@ -39789,42 +39789,12 @@
    ]
   },
   {
-   "id": "org/old-ways.json:667",
+   "id": "org/old-ways.json:682",
    "file": "org/old-ways.json",
-   "line": 667,
+   "line": 682,
    "words": [
     "\"old\": \"a must the order goes on without, to be settled ",
     "later\","
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/old-ways.json:669",
-   "file": "org/old-ways.json",
-   "line": 669,
-   "words": [
-    "\"a detail of the later build[^.]{0,80}is not such a must\","
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/old-ways.json:670",
-   "file": "org/old-ways.json",
-   "line": 670,
-   "words": [
-    "\"must stays `?open`? only when no concept\""
    ],
    "kinds": "all",
    "check": "review",
@@ -39839,6 +39809,36 @@
    "file": "org/old-ways.json",
    "line": 684,
    "words": [
+    "\"a detail of the later build[^.]{0,80}is not such a must\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:685",
+   "file": "org/old-ways.json",
+   "line": 685,
+   "words": [
+    "\"must stays `?open`? only when no concept\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:699",
+   "file": "org/old-ways.json",
+   "line": 699,
+   "words": [
     "\"A must stays `open` only when no concept co\","
    ],
    "kinds": "all",
@@ -39850,9 +39850,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:809",
+   "id": "org/old-ways.json:824",
    "file": "org/old-ways.json",
-   "line": 809,
+   "line": 824,
    "words": [
     "\"old\": \"an intake that never asks for examples, or drops ",
     "one\","
@@ -40751,9 +40751,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1176",
+   "id": "org/talk-channels.json:1181",
    "file": "org/talk-channels.json",
-   "line": 1176,
+   "line": 1181,
    "words": [
     "\"why\": \"the walk's planted kind that never ends; the walk ",
     "goes red\","
@@ -40769,9 +40769,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1190",
+   "id": "org/talk-channels.json:1195",
    "file": "org/talk-channels.json",
-   "line": 1190,
+   "line": 1195,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -40787,9 +40787,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1203",
+   "id": "org/talk-channels.json:1208",
    "file": "org/talk-channels.json",
-   "line": 1203,
+   "line": 1208,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
