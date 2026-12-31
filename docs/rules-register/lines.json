@@ -29531,9 +29531,9 @@
    ]
   },
   {
-   "id": "docs/standards/product-policy-4.md:124",
+   "id": "docs/standards/product-policy-4.md:123",
    "file": "docs/standards/product-policy-4.md",
-   "line": 124,
+   "line": 123,
    "words": [
     "Release or refuse prepared actions, one by one or all."
    ],
@@ -29546,9 +29546,9 @@
    ]
   },
   {
-   "id": "docs/standards/product-policy-4.md:148",
+   "id": "docs/standards/product-policy-4.md:145",
    "file": "docs/standards/product-policy-4.md",
-   "line": 148,
+   "line": 145,
    "words": [
     "Release or refuse one held item, as the named person."
    ],
@@ -29561,9 +29561,9 @@
    ]
   },
   {
-   "id": "docs/standards/product-policy-4.md:149",
+   "id": "docs/standards/product-policy-4.md:146",
    "file": "docs/standards/product-policy-4.md",
-   "line": 149,
+   "line": 146,
    "words": [
     "Held by: never-automatic, platform-rule."
    ],
@@ -39722,9 +39722,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:510",
+   "id": "org/old-ways.json:532",
    "file": "org/old-ways.json",
-   "line": 510,
+   "line": 532,
    "words": [
     "\"do not hold the order\","
    ],
@@ -39737,9 +39737,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:526",
+   "id": "org/old-ways.json:548",
    "file": "org/old-ways.json",
-   "line": 526,
+   "line": 548,
    "words": [
     "\"text\": \"Do not hold the order on it.\""
    ],
@@ -39752,9 +39752,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:537",
+   "id": "org/old-ways.json:559",
    "file": "org/old-ways.json",
-   "line": 537,
+   "line": 559,
    "words": [
     "\"text\": \"I don't know gets your recommended choice\""
    ],
@@ -39767,9 +39767,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:562",
+   "id": "org/old-ways.json:584",
    "file": "org/old-ways.json",
-   "line": 562,
+   "line": 584,
    "words": [
     "\"id\": \"5dp-refuse\","
    ],
@@ -39782,9 +39782,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:567",
+   "id": "org/old-ways.json:589",
    "file": "org/old-ways.json",
-   "line": 567,
+   "line": 589,
    "words": [
     "\"(may|can) (refuse|reject|overrule) (the )?(manager|\","
    ],
@@ -39797,9 +39797,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:583",
+   "id": "org/old-ways.json:605",
    "file": "org/old-ways.json",
-   "line": 583,
+   "line": 605,
    "words": [
     "\"text\": \"A maker may refuse the manager's decision.\""
    ],
@@ -39812,9 +39812,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:645",
+   "id": "org/old-ways.json:667",
    "file": "org/old-ways.json",
-   "line": 645,
+   "line": 667,
    "words": [
     "\"old\": \"a must the order goes on without, to be settled ",
     "later\","
@@ -39828,9 +39828,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:647",
+   "id": "org/old-ways.json:669",
    "file": "org/old-ways.json",
-   "line": 647,
+   "line": 669,
    "words": [
     "\"a detail of the later build[^.]{0,80}is not such a must\","
    ],
@@ -39843,9 +39843,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:648",
+   "id": "org/old-ways.json:670",
    "file": "org/old-ways.json",
-   "line": 648,
+   "line": 670,
    "words": [
     "\"must stays `?open`? only when no concept\""
    ],
@@ -39858,9 +39858,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:662",
+   "id": "org/old-ways.json:684",
    "file": "org/old-ways.json",
-   "line": 662,
+   "line": 684,
    "words": [
     "\"A must stays `open` only when no concept co\","
    ],
@@ -39873,9 +39873,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:787",
+   "id": "org/old-ways.json:809",
    "file": "org/old-ways.json",
-   "line": 787,
+   "line": 809,
    "words": [
     "\"old\": \"an intake that never asks for examples, or drops ",
     "one\","
@@ -40307,9 +40307,9 @@
    ]
   },
   {
-   "id": "org/product.json:123",
+   "id": "org/product.json:118",
    "file": "org/product.json",
-   "line": 123,
+   "line": 118,
    "words": [
     "\"gesture\": \"Release or refuse prepared actions, one by one ",
     "or all.\","
@@ -40322,9 +40322,9 @@
    ]
   },
   {
-   "id": "org/product.json:180",
+   "id": "org/product.json:168",
    "file": "org/product.json",
-   "line": 180,
+   "line": 168,
    "words": [
     "\"gesture\": \"Release or refuse one held item, as the named ",
     "person.\","
@@ -40337,9 +40337,9 @@
    ]
   },
   {
-   "id": "org/product.json:182",
+   "id": "org/product.json:170",
    "file": "org/product.json",
-   "line": 182,
+   "line": 170,
    "words": [
     "\"never-automatic\","
    ],

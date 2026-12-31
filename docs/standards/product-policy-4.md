@@ -99,9 +99,8 @@ Accept the terms of service.
 #### `strategy`
 Performed by: the client.
 Gesture: approve.
-Approve the strategy, first time or on a major change.
-Documents: marketing-strategy (new-or-major), brand-guidelines
-(first-or-changed), arabic-brand-sheet.
+Approve the brand guidelines, first time or on a change.
+Documents: brand-guidelines (first-or-changed).
 
 #### `batch`
 Performed by: the client.
@@ -132,9 +131,7 @@ template-reexport-rules (client), ops-queue-rules (operator).
 
 #### `change`
 Performed by: the client.
-Gesture: confirm.
 See work outside the order; add it as a new order.
-Documents: request-routing.
 
 #### `library`
 Performed by: the client.

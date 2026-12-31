@@ -30894,6 +30894,26 @@
    ]
   },
   {
+   "id": [
+    "packages/marketing/src/marketing/services/intake-chat-co",
+    "lleague.ts"
+   ],
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// the queue if the client is silent, confirms or refuses. ",
+    "Until then ⏎ /** True where the agent confirms or refuses ",
+    "it in this reply. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-chat-",
+     "colleague.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
    "rules": 4,
    "kinds": "all",
@@ -33197,19 +33217,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/talks-before.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// a confirmation. The old \"answered\" was never confirmed ",
-    "by its asker, so"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/services/hand-up.test.ts"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/talks-c.ts",
    "rules": 3,
    "kinds": "all",
@@ -33345,12 +33352,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-take-up.ts",
-   "rules": 7,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// an ended, cancelled or finished task never ends or ",
-    "strands a talk. ⏎ /** A question from before the talk ",
-    "rule, never confirmed, asked anew"
+    "strands a talk. ⏎ * none renames it: one row for the ",
+    "account manager, never silence. */"
    ],
    "check": "code",
    "evidence": [

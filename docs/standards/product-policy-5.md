@@ -233,7 +233,7 @@ Needs: client-brief, access-checklist.
 #### `arabic-brand-sheet`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
-Screen: strategy.
+Screen: none; the client sees it.
 Needs: client-brief, marketing-strategy (logo-not-sold-alone).
 
 #### `research-dossier`
@@ -251,7 +251,7 @@ Needs: client-brief.
 #### `marketing-strategy`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
-Screen: strategy.
+Screen: none; the client sees it.
 Needs: client-brief, research-dossier.
 
 #### `roadmap-90d`

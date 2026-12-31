@@ -22,9 +22,6 @@ rules only: it holds no copy of any piece.
   rewrites <0 to 2>
 - Sign-off: `creative-director`, <YYYY-MM-DD>, after the gate passed
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
-- Release: the client releases (release level, LEDGER 4a): <name>,
-  <YYYY-MM-DD>, level <n> |
-  standing release <name>
 
 ## Register
 One block per channel the client uses (site, social, paid, comment
