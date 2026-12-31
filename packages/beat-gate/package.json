@@ -11,8 +11,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@payroll/marketing-delivery-profiles": "workspace:*",
-    "@payroll/marketing-viewer-av": "workspace:*"
+    "@payroll/marketing-delivery-profiles": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "22.20.7"

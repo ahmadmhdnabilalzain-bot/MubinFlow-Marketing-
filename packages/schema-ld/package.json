@@ -8,9 +8,6 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests"
   },
-  "dependencies": {
-    "schema-dts": "2.1.0"
-  },
   "devDependencies": {
     "@types/node": "22.20.7"
   }

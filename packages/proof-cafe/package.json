@@ -6,8 +6,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run --passWithNoTests",
-    "build": "tsx scripts/build.ts",
-    "judge": "pnpm --filter ./packages/site-judge judge"
+    "build": "tsx scripts/build.ts"
   },
   "dependencies": {
     "@payroll/marketing-site-runtime": "workspace:*",
