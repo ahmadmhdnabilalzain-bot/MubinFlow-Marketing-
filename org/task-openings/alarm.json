@@ -5,7 +5,6 @@
  "host-prod/job-usage.ts unheardRow",
  "host-prod/plan-held.ts planHeld",
  "host-prod/services-held.ts servicesOrRow",
- "marketing/marketing/services/asked-client.ts marketingAskedDesk",
  "marketing/marketing/services/chat-silence.ts marketingChatSilent",
  "marketing/marketing/services/consent-row.ts marketingClientRow",
  "marketing/marketing/services/film-watch.ts marketingFilmRow",

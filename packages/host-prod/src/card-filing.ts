@@ -153,7 +153,7 @@ async function fileOne(h: ProdHost, client: string, job: string,
   if (!r.ok) {
     const refused = `card records: ${name}: ${r.message}: ${why(doc)}`;
     await fileMatter(team, row, { client, kind: "card-record-refused",
-      at: h.time.iso(), reasons: [refused] });
+      seat: "operations-manager", at: h.time.iso(), reasons: [refused] });
     throw new Error(refused);
   }
   await clearMatter(team, row);
