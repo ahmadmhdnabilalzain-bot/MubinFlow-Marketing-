@@ -153,7 +153,8 @@ export async function confirmHad(r, t, spec, at, file) {
       broke ??= e;
       continue;
     }
-    if (move === LATER) return whole(out, filed);
+    // one side not yet due never keeps the other from being asked
+    if (move === LATER) continue;
     if (!move.ok) return move;
     out = out?.held ? { ...move, held: true } : move;
     if (!out.held) break;

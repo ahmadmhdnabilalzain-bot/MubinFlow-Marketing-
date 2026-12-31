@@ -73,7 +73,8 @@ function given(t: MarketingTalk, who: Agent): number | undefined {
   if (t.state === "confirmed") return afterEnd(t, who);
   if (t.turns.some((x) => x.refusal && !x.silent)) return undefined;
   // held by a seat's silence on a judge's shelf: that seat alone
-  if (marketingTalkStuck(t) && !marketingTalkAskedAgain(t)) {
+  if (t.ruler === undefined && marketingTalkStuck(t)
+    && !marketingTalkAskedAgain(t)) {
     const i = marketingTalkSince(t).some((x) => x.refusal && x.by === who);
     return i ? t.turns.map((x) => x.refusal === true && x.by === who)
       .lastIndexOf(true) : undefined;

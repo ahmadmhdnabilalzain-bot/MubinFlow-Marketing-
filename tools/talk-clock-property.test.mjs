@@ -19,6 +19,11 @@ function road(w, said) {
   let filed = JSON.stringify([opened()]);
   const order = { approvals: [] };
   const seat = (who) => (who === ASKER ? 'asker' : 'maker');
+  // a dead process asks nobody
+  const call = (who) => {
+    if (w.seen.dead) throw new Error('the process died');
+    return w.call(who);
+  };
   const tick = async (min) => {
     const talks = JSON.parse(filed);
     // nothing is written once the process is dead
@@ -29,9 +34,9 @@ function road(w, said) {
       await unfinished({ talks, save, on: order, order: 'o1',
         matter: 'film', at: () => iso(min), material: () => 'The film.',
         rule: async () => pointed('ruling',
-          { stands: true, words: w.call('ruler').words }),
+          { stands: true, words: call('ruler').words }),
         have: async (who) => {
-          const got = w.call(seat(who));
+          const got = call(seat(who));
           if (got.words && !got.yes) said.push(got.words);
           return pointed('receipt',
             { confirmed: got.yes, words: got.words });
