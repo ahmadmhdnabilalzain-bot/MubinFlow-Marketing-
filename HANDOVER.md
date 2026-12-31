@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-31T21:13Z
+Updated: 2026-12-31T23:09Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 and task 3 are on main, nine proofs there passed; two mends are open. File
@@ -35,7 +35,7 @@ stands here or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 31 DECEMBER, 21:13Z
+## NOW, 31 DECEMBER, 23:09Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, its
   tree equal to the version checked (4165e32c28, 77 parts of 77 green) and
@@ -45,27 +45,26 @@ stands here or in the files below.
   52976420617, second start: 77 of 77 green at 16:36Z.
 - THREE MENDS go in before they are done, all from task 4's 920c6363e8. None
   is ready; the independent looks sent each back:
-  1. First chat, `claude/w-chat-gates` d3716d1aba (2gk4rTo8o345jBYriQ).
+  1. First chat, `claude/w-chat-gates` 1155da9411 (2gk4rTo8o345jBYriQ).
   Ruled: a must (licence, logo file, consent, a listed name) is never closed
   by repeating; code never judges meaning: what is no exact listed form goes
   to the closing reader with the client's newest words; a consent is only
   the client's; a given answer is never lost; "we have no licence" keeps
-  payment SHUT, one row to the team before payment. The third look: all
-  lines right in 200 of 200 random chats, four rare faults (F1 to F4, sent
-  20:42Z). Owed: those four, a short look, the long suites.
+  payment SHUT, one row to the team before payment. All of it is in; a last
+  independent look runs. Owed: that look, 4 reds of worker-service to
+  explain, the web tests, host-prod, journeys.
   2. Talks. A seat is called in ONE way only: due by the engine's function,
-  its record written, asked once, the record ended. Cut in two by folder:
-  packages/ on `claude/w-talk-tests` 4432a6edd7 (an agent inside the lead's
-  session), tools/ on `claude/w-talk-whole` 8351e35ab5 (2fPSbuzpABQ3phnLpj),
-  which merges the first. Random talks: tools 197 of 200; before the mend
-  the gate had 190 and the app's own wake 27 of 200. The early check, run
-  53018261924 on 8bbb693be1: 64 of 77 parts green; the talk reds are the
-  list of 19 sent to that worker.
-  3. A ruler's words, `claude/w-talk-asks` 0e35126888 (2ejoSGLxYuHDmuktdC):
-  the host's rulings in all five services read that order's own brief and
-  words at the ruling, or wait. Owed: change requests shown under their
-  order, the gate's ruler and the chat desk the same way, two orders of one
-  service, one forced dispute filed for each service.
+  its record written, asked ONCE a run (the first too), the record ended; an
+  unread reply goes back with its why at the next due call (10, 60, 360, 720
+  minutes). packages/ on `claude/w-talk-tests` d303469438 (an agent inside
+  the lead's session; 61 older tests are judged one by one: the clock may
+  change by the rule, the meaning never), tools/ on `claude/w-talk-whole`
+  d6dfebd8e9 (2fPSbuzpABQ3phnLpj), which merges the first. Random talks:
+  tools 300 of 300, gate and app 200 of 200 each. Then one independent look.
+  3. A ruler's words, `claude/w-talk-asks` bac142075f (2ejoSGLxYuHDmuktdC):
+  rulings of all five services read that order's own brief and words. Owed:
+  change requests shown (first), the chat desk, a ruling without an order
+  held and not failed again, a run of every step table.
 - The check now has 81 parts: package suites over 24 shards, 50f4702169.
 - The limit of running sessions of the account is shared with their jewelry
   project (never touched). A worker that gets no machine is asked again by a
@@ -77,19 +76,21 @@ stands here or in the files below.
   date, not the product: a stand-in seat gives its points, a silent one
   carries the mark `noAnswer`, an order is placed without the old tiers.
 - Task 4: `claude/w-every-task-2` 6afa8cf88d: 960 tasks listed. An
-  independent look asked for more; `claude/w-task-doors` 9a42b522d5 (an
-  agent inside the lead's session, tree rev4) has one door for each kind of
-  task, which refuses a task without one of the 23. Two looks sent it back:
-  a stopped work's row could close by another work. Rebuilt: each kind of
-  work names itself (`work-names.ts`), each run says done or not done. Owed:
-  its tests, 200 random sequences, the proof on real payloads, a third look.
-  Then the three mends and the doors join into w-every-task-2: quick doors,
-  proof on that head, one pull request, check, merge, proof on main. Tell
-  the owner of the duties no step does (private notes).
-- Task 5: `claude/w-clean-code` d5349a4e56 (2dqaQxp1hYZsZcdyPA) holds
+  independent look asked for more; `claude/w-task-doors` aff2d70fcc (an
+  agent inside the lead's session, tree rev4): one door for each kind of
+  task, rows that close only with their own work, proof in
+  `docs/proof/w-task-doors-run.txt`. The third look: safe to join after one
+  line. It found a fault that MAIN has too: a second order or month of one
+  client can repeat a calendar slot's id, and then the first order's file is
+  posted for it. Being mended there: an id is given once per client, and
+  every lookup checks the order. Then the three mends and the doors join
+  into w-every-task-2: quick doors, proof on that head, one pull request,
+  check, merge, proof on main. Tell the owner of the duties no step does
+  (private notes).
+- Task 5: `claude/w-clean-code` e3ad506c23 (2dqaQxp1hYZsZcdyPA) holds
   w-clean-own-order and w-clean-names. A look (2dZBSRezTd2M5ezsYT) sent it
-  back; what it named is brought back, a run of all packages goes on (two
-  reds to explain), then its second look. Joined
+  back; what it named is brought back, its reds are being read, then its
+  second look. Joined
   last, after task 4: own check, merge, proof. UNWIRED goes only with no
   live caller, no sold line and no order; skills/ is not touched; nothing is
   deleted on main yet.
