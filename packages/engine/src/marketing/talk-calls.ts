@@ -10,7 +10,8 @@ import {
   marketingTalkSameAgain, TAKE_BACK_ASKED,
   type MarketingTalk,
 } from "./talks";
-import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
+import { marketingSameWords, MARKETING_TALK_ROUNDS }
+  from "@payroll/contract";
 import { marketingTalkCallsFrom } from "./talk-calls-from";
 import {
   MARKETING_TALK_RETRY, marketingTalkSince, marketingTalkStuck,
@@ -74,6 +75,13 @@ function asked(t: MarketingTalk, who: Agent): number | undefined {
     .lastIndexOf(true));
 }
 
+/** The last word of a side: no event, no silence, none of the ruler's,
+ * and not the same words it had said before. -1 where there is none. */
+const sentUp = (t: MarketingTalk) => t.turns.map((x, i) =>
+  x.kind !== "event" && !x.silent && x.by !== t.ruler
+  && !t.turns.slice(0, i).some((y) => y.by === x.by
+    && marketingSameWords(y.text, x.text))).lastIndexOf(true);
+
 /** The turn that gave `who` something new to answer; undefined where it
  * owes nothing. */
 function given(t: MarketingTalk, who: Agent): number | undefined {
@@ -96,8 +104,9 @@ function given(t: MarketingTalk, who: Agent): number | undefined {
     if (marketingTalkTakeBackOwed(t)) {
       return t.turns.map((x) => x.text).lastIndexOf(TAKE_BACK_ASKED);
     }
+    // going up is new matter: due from the word that sent it up
     if (!marketingTalkRuled(t)) {
-      return Math.max(ruling, 0);
+      return Math.max(ruling, sentUp(t), 0);
     }
     // from the first question not yet answered, not from a repeat
     const asked = marketingTalkFirstNew(t);
@@ -111,7 +120,9 @@ function given(t: MarketingTalk, who: Agent): number | undefined {
 
 /** The calls of `who` since a person last freed the talk. */
 const mine = (t: MarketingTalk, who: Agent) => marketingTalkCalls(t)
-  .filter((c) => c.by === who && c.seen > freed(t));
+  .filter((c) => c.by === who && c.seen > freed(t)
+    // what the ruler answered as a reader is no asking for its ruling
+    && !(who === t.ruler && c.what !== "ruling" && c.end === "answered"));
 
 /** When `who` is next to be called; undefined where it owes nothing. */
 export function marketingTalkDueAt(t: MarketingTalk, who: Agent):

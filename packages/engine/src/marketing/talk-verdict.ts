@@ -90,8 +90,10 @@ export type MarketingTalkSeats = {
   /** The opener's yes, where it passed a piece and said nothing. */
   confirm?: (t: MarketingTalk) => Promise<MarketingTalkHave>;
   /** A held talk asked again where its time has come (10 minutes, an
-   * hour, then every six); the talk as it now is. */
-  back?: (t: MarketingTalk, at: string) => Promise<MarketingTalk>;
+   * hour, then every six); the talk as it now is. Every call is filed
+   * with `keep` before it is made. */
+  back?: (t: MarketingTalk, at: string,
+    keep: MarketingTalkShelf["put"]) => Promise<MarketingTalk>;
   /** A side that was silent before any ruling, asked for its word. */
   word?: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
 };
@@ -564,7 +566,7 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   let read: MarketingTalkVerdict | null = over
     ? { ...v, id: `${v.id}:${line.length + 1}` } : v;
   if (was !== undefined && seats?.back && stuck(was)) {
-    was = await seats.back(was, v.at);
+    was = await seats.back(was, v.at, shelf.put);
     await shelf.put(was);
   }
   if (was !== undefined && seats !== undefined) {

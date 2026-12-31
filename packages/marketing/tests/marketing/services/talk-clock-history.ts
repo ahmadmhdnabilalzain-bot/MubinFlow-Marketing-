@@ -27,3 +27,15 @@ export function asksNewThenRepeats(base: MarketingTalk): MarketingTalk {
   ask("How warm?");
   return t;
 }
+
+/** `base` answered, read by the seat above, and then gone up to it: its
+ * reading is on file as a call it has answered. */
+export function readerBecomesRuler(base: MarketingTalk): MarketingTalk {
+  const up = marketingTalkForced(base);
+  const turns: MarketingTalk["turns"] = [...up.turns!, { by: up.to,
+    kind: "answer", text: "Warmed already.", at: iso(-5) }];
+  return { ...up, state: "answered", answer: "Warmed already.",
+    answeredAt: iso(-5), turns,
+    calls: [{ by: up.ruler!, at: iso(-4), what: "yes",
+      seen: turns.length, n: 1, end: "answered" }] };
+}
