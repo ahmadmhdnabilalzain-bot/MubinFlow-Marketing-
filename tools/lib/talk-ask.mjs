@@ -2,11 +2,11 @@
 // counted on the talk before it is made.
 import { asTalk } from './paid-held.mjs';
 import { LATER } from './talks.mjs';
+import { ASKINGS } from './talk-hollow.mjs';
 import { isSilence } from './seat-silence.mjs';
+import { Unpointed } from './talk-door.mjs';
 
-/** How often a seat that answers nothing readable is asked, in all. H's
- * ASKS in the contract takes this constant's place once it is joined. */
-export const ASKINGS = 3;
+export { ASKINGS };
 
 const askedOf = (t, who) => t.asks?.[who] ?? 0;
 const count = (t, who, n) => {
@@ -29,7 +29,7 @@ export async function askUntil(t, who, ask, read, save) {
     let reply;
     try { reply = await asTalk(ask, t); } catch (e) {
       // silence is no try: the count is as it was; a failure keeps it
-      if (isSilence(e)) {
+      if (isSilence(e) || e instanceof Unpointed) {
         count(t, who, was);
         await save?.();
       }
@@ -56,7 +56,10 @@ export async function askUntil(t, who, ask, read, save) {
  * asks it again. */
 export async function askOrSilent(t, who, ask, read, save) {
   const got = await askUntil(t, who, async () => {
-    try { return await ask(); } catch { return ''; }
+    try { return await ask(); } catch (e) {
+      if (e instanceof Unpointed) throw e;
+      return '';
+    }
   }, read, save);
   return got !== undefined ? got : heldSilent(t, who, save);
 }

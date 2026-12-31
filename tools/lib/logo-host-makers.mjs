@@ -73,8 +73,8 @@ export function hostMakers({ records, root, events, sheetOf, ports,
     if (st.get('sheet.json', null)) return { ok: true };
     const made = await sheetOf(c, o);
     if (!made.ok) {
-      return { ok: false, code: 'failed', message: 'ask the client for: '
-        + made.missing.join(', ') };
+      return { ok: false, code: 'failed', message: 'fault of our checklist, '
+        + 'the intake lacks: ' + made.missing.join(', ') };
     }
     for (const r of made.rivals ?? []) {
       st.save(`rivals/${fileName(r.name)}`, r.bytes);

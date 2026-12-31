@@ -107,6 +107,8 @@ describe("an opened order keeps its signed records", () => {
       "client-brief",
     ]);
     expect(slotTable(on).products.length).toBeGreaterThan(1);
+    // the order's own store asks who said yes to which version
+    expect(on.briefYes).toEqual({ by: "Noor", at: "2026-12-20", version: 1 });
   });
 
   it("leaves a brief the client has not approved off", async () => {

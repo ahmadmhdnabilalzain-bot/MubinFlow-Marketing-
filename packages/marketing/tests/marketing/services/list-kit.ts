@@ -7,6 +7,10 @@ import {
 const AT = "2026-12-07T09:00:00.000Z";
 const RECORDS = ["assets", "deliverables"];
 const HASH = "a".repeat(64);
+/** The lines a maker reads by their shape; the rest are words. */
+export const SHAPED: Readonly<Record<string, string>> = {
+  names: "Noor Oven", language: "english",
+  publicPhone: "+971 4 555 0182", publicEmail: "hello@noor-oven.ae" };
 
 export async function giveList(store: MarketingStore, client: string,
   order: string, service: string, without: string[] = [],
@@ -20,7 +24,7 @@ export async function giveList(store: MarketingStore, client: string,
     startedAt: AT };
   for (const f of marketingIntakeOpen(st)) {
     if (!RECORDS.includes(f) && !without.includes(f)) {
-      st.floor[f] = { value: "Said by the client", at: AT,
+      st.floor[f] = { value: SHAPED[f] ?? "Said by the client", at: AT,
         ...(unsaid.includes(f) ? {} : { said: "0" }) };
     }
   }

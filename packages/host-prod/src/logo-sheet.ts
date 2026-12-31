@@ -1,8 +1,10 @@
 // The logo kit's fact sheet from the client's own intake answers (5be).
-// A fact not given is named so it can be asked: none is invented, and
-// nothing is translated. Only the languages the client chose are kept.
-import { marketingHealthStated, marketingLogoItems,
-  marketingLogoLicence,
+// Payment is shut while one is missing (marketingLogoMissing); none is
+// invented and nothing is translated. Only the languages the client chose
+// are kept.
+import { marketingFactNone, marketingHealthStated, marketingKitSector,
+  marketingLogoItems, marketingLogoLicence, marketingLogoMissing,
+  marketingPublicEmail, marketingPublicPhones,
   marketingLogoNameParts, marketingStampCleared, marketingStampWords }
   from "@payroll/contract";
 
@@ -18,15 +20,9 @@ export type LogoSheetMade =
       licence?: { number: { value: string } }; web?: string };
     brief: Record<string, string>; languages: ("en" | "ar")[] };
 
-const SECTORS = ["trade", "contracting", "professional-services",
-  "hospitality", "health"];
-
 /** Reads a language answer (tools/lib/social-languages.mjs). */
 export type Asked = (text: string) => ("en" | "ar")[] | undefined;
 
-const phones = (say: string) => (say.match(/\+?\d[\d ()-]{6,}\d/g) ?? [])
-  .map((p) => p.trim());
-const emailOf = (say: string) => /[\w.+-]+@[\w-]+(\.[\w-]+)+/.exec(say)?.[0];
 const webOf = (say: string) => /https?:\/\/[^\s,]+/i.exec(say)?.[0];
 function licenceOf(say: string, ar: string) {
   const m = marketingLogoLicence(say);
@@ -54,35 +50,28 @@ export function logoSheet({ floor, sector, confirmedAt, approved = [] }:
   const say = (k: string) => (floor[k] ?? "").trim();
   const languages = asked(say("language")) ?? [];
   const names = marketingLogoNameParts(say("names"));
-  const email = emailOf(say("publicEmail"));
-  const tel = phones(say("publicPhone"));
+  const email = marketingPublicEmail(say("publicEmail"));
+  const tel = marketingPublicPhones(say("publicPhone"));
+  const address = marketingFactNone(say("publicAddress"))
+    ? "" : say("publicAddress");
   const services = marketingLogoItems(say("services"));
   // the client's own Arabic lines, only when Arabic is chosen
   const ar = (k: string) => (languages.includes("ar") ? say(k) : "");
   const arabic = (k: string) => (ar(k) ? { ar: ar(k) } : {});
   const servicesAr = marketingLogoItems(ar("servicesAr"));
-  const missing = [
-    ...(sector && SECTORS.includes(sector) ? [] : ["sector"]),
-    ...(languages.length ? [] : ["language"]),
-    ...(names.en ? [] : ["English name"]),
-    ...(languages.includes("ar") && !names.ar ? ["Arabic name"] : []),
-    ...(say("publicAddress") ? [] : ["public address"]),
-    ...(tel.length ? [] : ["public phone"]),
-    ...(email ? [] : ["public email"]),
-    ...(say("about") ? [] : ["about the business"]),
-    ...(services.length ? [] : ["services"]),
-  ];
+  const missing = marketingLogoMissing(floor, sector, languages);
   if (missing.length) return { ok: false, missing };
   const trade: Both = { en: names.en,
     ...(languages.includes("ar") ? { ar: names.ar } : {}) };
   const legal = marketingLogoNameParts(say("legalName"));
   const web = webOf(say("website"));
-  const sheet = { sector: sector!, tradeName: trade, languages,
+  const sheet = { sector: marketingKitSector(sector!), tradeName: trade,
+    languages,
     legalName: legal.en ? { en: legal.en,
       ...(trade.ar && legal.ar ? { ar: legal.ar } : {}) } : trade,
-    address: { en: say("publicAddress"), ...arabic("addressAr"),
-      status: "confirmed" },
-    phones: tel, email: email!,
+    ...(address ? { address: { en: address, ...arabic("addressAr"),
+      status: "confirmed" } } : {}),
+    phones: tel, ...(email ? { email } : {}),
     about: { en: say("about"), ...arabic("aboutAr") },
     services: services.map((en, i) => ({ en,
       ...(servicesAr[i] ? { ar: servicesAr[i] } : {}) })),

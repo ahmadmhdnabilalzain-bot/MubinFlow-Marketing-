@@ -81,6 +81,8 @@ for (const [name, spoil, said] of [
 
 /** A stand-in for the model command, found first on the path. */
 const STAND_IN = `#!${process.execPath}
+const KIT = ${JSON.stringify(new URL('./lib/points-testkit.mjs',
+  import.meta.url).pathname)};
 ${String.raw`let got = '';
 process.stdin.on('data', (d) => { got += d; });
 process.stdin.on('end', () => {
@@ -94,8 +96,12 @@ process.stdin.on('end', () => {
     : 'Judged.\nVerdict: pass';
   // the sector bar: one line for every point it was asked about
   const ids = [...new Set(asked.match(/(any|tech-ai-saas)-[0-9]+/g) ?? [])];
-  const result = ids.length ? word + '\n<bar>\n' + ids
-    .map((i) => i + ': yes - seen on the file').join('\n') + '\n</bar>' : word;
+  const task = JSON.parse(got.split('\n')[0]).message.content.at(-1).text;
+  const { pointedReply } = require(KIT);
+  const given = pointedReply(task, word);
+  const result = ids.length ? given + '\n<bar>\n' + ids
+    .map((i) => i + ': yes - seen on the file').join('\n') + '\n</bar>'
+    : given;
   console.log(JSON.stringify({ type: 'result', subtype: 'success',
     is_error: false, result, total_cost_usd: 0, modelUsage: {
       [model]: { inputTokens: 1, outputTokens: 1 } },
