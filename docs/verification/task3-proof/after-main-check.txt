@@ -1,4 +1,5 @@
 Main's own whole check on 34e8e7c494fc3bc2b127b6a1c116cf419ab99712
-(main, after the merge of task 3): GitHub run 52976420617, second start,
-completed with success on 31 December 2026: 77 parts of 77 green, no part
-skipped, none started again on its own. Read by the lead on GitHub.
+(main, after the merge of task 3): GitHub run 52976420617, completed
+with success on 31 December 2026: 77 parts of 77 green. It is the run's
+second start: the lead stopped the first by mistake, before any red.
+Read by the lead on GitHub.
