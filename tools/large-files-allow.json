@@ -5,7 +5,7 @@
   ],
   "limitBytes": 5000000,
   "folders": [
-    { "dir": ["tools/fixtures/website-order/",
+    { "dir": ["jobs/fixtures/website-order/",
       "live/docs/"],
       "why": "a card picture shown to the owner, kept as shown",
       "files": ["card-preview/card-b-1/preview.png"] },

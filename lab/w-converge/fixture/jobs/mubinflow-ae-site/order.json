@@ -829,7 +829,7 @@
   },
   "productFeatures": {
     "file":
-      "tools/fixtures/website-order/live/docs/product-features.json"
+      "jobs/fixtures/website-order/live/docs/product-features.json"
   },
   "sectorPatterns": {
     "names": [

@@ -15,7 +15,7 @@ export const ROOTS = ['engines', 'skills', 'evals', 'org', 'tools', 'agents',
 // they were written.
 export const OWNER_WORDS = 'docs/history/chat-owner-';
 export const SKIP_PATHS = ['packages/studio/assets',
-  'tools/fixtures/website-order',
+  'jobs/fixtures/website-order',
   'docs/briefs/site-v3-client/screens/insurance-brokers/demo'];
 // Skills copied from public sources keep their own text; a folder that
 // starts with "_" there is ours and is checked.

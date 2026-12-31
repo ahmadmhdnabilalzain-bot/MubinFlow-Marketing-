@@ -91,11 +91,11 @@
     ],
     "later: a test or a program reads it": [
      [
-      "tools/fixtures/website-order/frozen/docs/card-preview/card-s",
+      "jobs/fixtures/website-order/frozen/docs/card-preview/card-s",
       "-3/preview.png"
      ],
      [
-      "tools/fixtures/website-order/live/docs/card-preview/card-b-1",
+      "jobs/fixtures/website-order/live/docs/card-preview/card-b-1",
       "/preview.png"
      ],
      "jobs/mubinflow-ae-site/docs/field-repairs/about-founder-2.json",
@@ -970,15 +970,15 @@
    ],
    "kept": {
     "later: a test, pack or program still uses the name": [
-     "tools/fixtures/website-order/frozen/docs/website-brief.json",
-     "tools/fixtures/website-order/frozen/order.json",
+     "jobs/fixtures/website-order/frozen/docs/website-brief.json",
+     "jobs/fixtures/website-order/frozen/order.json",
      [
-      "tools/fixtures/website-order/frozen/order.json.store/store/m",
+      "jobs/fixtures/website-order/frozen/order.json.store/store/m",
       "ubinflow-ae-site.jsonl"
      ],
-     "tools/fixtures/website-order/live/order.json",
+     "jobs/fixtures/website-order/live/order.json",
      [
-      "tools/fixtures/website-order/live/order.json.store/store/mub",
+      "jobs/fixtures/website-order/live/order.json.store/store/mub",
       "inflow-ae-site.jsonl"
      ],
      "docs/briefs/w-marketing-showcase.md",
