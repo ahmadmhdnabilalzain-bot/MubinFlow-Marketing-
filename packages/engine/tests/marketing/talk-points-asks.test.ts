@@ -59,4 +59,22 @@ describe("the take-back holds the points", () => {
     expect(said).toContain(`${last.ruler} left out: `);
     expect(said).not.toContain("It may go on.");
   });
+
+  it("asks again on the talk as it stands, not on an older one",
+    async () => {
+      const shelf = marketingTalkMemory();
+      let asked = 0;
+      // a road that notes each asking on the talk before it is made
+      const t = await marketingTalkUp(owed(), { rule: async () => "none",
+        have: pointedSeats({ have }).have!,
+        takeBack: async (u) => {
+          asked += 1;
+          u.turns.push({ by: u.ruler!, kind: "event",
+            text: `asking ${asked}`, at: AT });
+          await shelf.put(u);
+          return asked === 1 ? BARE : { ...BARE, points: ALL_POINTS };
+        } }, () => AT, shelf.put);
+      const said = t.turns.map((x) => x.text).join("\n");
+      expect(said).toMatch(/asking 1[\s\S]*was sent back[\s\S]*asking 2/);
+    });
 });
