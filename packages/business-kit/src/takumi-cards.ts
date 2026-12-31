@@ -3,8 +3,9 @@
 // card is also rendered to PNG for a screen proof.
 import { CARD } from "./card-size";
 import type { Identity } from "@payroll/marketing-brand-kit";
-import { contrast } from "@payroll/marketing-brand-kit";
-import { onGround, tokensOf } from "./design";
+import { type CardQr, cardParts, type Face, type Parts,
+  type TextPart } from "./card-parts";
+import { tokensOf } from "./design";
 import type { View } from "./gate";
 import { phoneRun } from "./gate";
 import { label } from "./labels";
@@ -19,6 +20,7 @@ const dirOf = (s: string): string =>
 
 export const CARD_MM = CARD;
 export const A4_MM: [number, number] = [210, 297];
+export type { CardQr, Face } from "./card-parts";
 
 function mark(id: Identity, v: View, hPx: number,
   reversed?: string): string {
@@ -26,47 +28,42 @@ function mark(id: Identity, v: View, hPx: number,
   return svgOf(k.items, k.width, hPx);
 }
 
-export type CardQr = { svg: string; sideMm: number };
-
 /** The QR as an inline SVG sized in CSS px, in the corner opposite
  *  the text. */
-function qrBox(v: View, q: CardQr): string {
-  const px = Math.round(pxOfMm(q.sideMm)), at = pxOfMm(5);
-  const side = v.dir === "rtl" ? "left" : "right";
+function qrBox(q: NonNullable<Parts["qr"]>): string {
   const svg = q.svg.replace(/ width="[\d.]+" height="[\d.]+"/,
-    ` width="${px}" height="${px}"`);
-  return `<div style="position:absolute;bottom:${at}px;${side}:${at}px;` +
-    `width:${px}px;height:${px}px;display:flex">${svg}</div>`;
+    ` width="${q.px}" height="${q.px}"`);
+  return `<div style="position:absolute;bottom:${q.at}px;` +
+    `${q.side}:${q.at}px;width:${q.px}px;height:${q.px}px;` +
+    `display:flex">${svg}</div>`;
 }
 
-export type Face = "front" | "back";
+const nameHtml = (x: TextPart): string =>
+  `<div style="font-size:${x.sizePx}px;color:${x.hex};` +
+  `${x.top ? `margin-top:${x.top}px` : `margin-bottom:${x.bottom}px`}">` +
+  `${esc(x.text)}</div>`;
+
+const rowHtml = (x: TextPart): string =>
+  `<div dir="${x.rtl ? "rtl" : "ltr"}" style="font-size:${x.sizePx}px;` +
+  `line-height:${x.line};text-align:${x.align};color:${x.hex}">` +
+  `${esc(x.text)}</div>`;
 
 /** The front is the main colour with the reversed lockup; the back is
  *  paper. No arc, device, background image or ruled band (4tb card
  *  bans 12, 20, 86): the card is ground, lockup and text. */
 export function cardHtml(id: Identity, v: View, i: number, qr?: CardQr,
-  face: Face = qr ? "back" : "front"): string {
-  const t = tokensOf(id), p = v.people[i]!, dark = face === "front";
-  const side = v.dir === "rtl" ? "right" : "left";
+  face?: Face): string {
+  const c = cardParts(id, v, i, qr, face);
   const [w, h] = CARD_MM.map(pxOfMm) as [number, number];
-  const light = onGround(t, t.primary), fg = dark ? light : t.ink;
-  const rows = [p.phone ?? v.phones[0]!, p.email ?? v.email, v.web ?? ""]
-    .filter((x): x is string => !!x).map((r) => `<div dir="${dirOf(r)}" ` +
-      `style="font-size:9px;line-height:1.5;text-align:${side};` +
-      `color:${fg}">${esc(r)}</div>`).join("");
-  const ground = dark ? t.primary : t.paper;
-  const nameC = dark ? light : t.primary;
-  const titleC = dark && contrast(t.accent, t.primary) >= 3 ? t.accent : fg;
-  return `<div dir="${v.dir}" lang="${v.lang}" style="display:flex;` +
+  return `<div dir="${c.dir}" lang="${c.lang}" style="display:flex;` +
     `flex-direction:column;width:${w}px;height:${h}px;` +
-    `background-color:${ground};color:${fg};` +
+    `background-color:${c.ground};color:${c.ink};` +
     `padding:${pxOfMm(7)}px ${pxOfMm(7)}px ${pxOfMm(3.5)}px;` +
     `align-items:stretch">` +
-    `<div style="display:flex">${mark(id, v, 34, dark ? light : undefined)}` +
-    `</div><div style="font-size:15px;color:${nameC};margin-top:14px">` +
-    `${esc(p.name)}</div><div style="font-size:10px;color:${titleC};` +
-    `margin-bottom:8px">${esc(p.title)}</div>` +
-    `${rows}${qr ? qrBox(v, qr) : ""}</div>`;
+    `<div style="display:flex">${svgOf(c.mark.items, c.mark.w, c.mark.h)}` +
+    `</div>${c.texts.map((x) =>
+      x.role === "detail" ? rowHtml(x) : nameHtml(x)).join("")}` +
+    `${c.qr ? qrBox(c.qr) : ""}</div>`;
 }
 
 export function letterheadHtml(id: Identity, v: View): string {

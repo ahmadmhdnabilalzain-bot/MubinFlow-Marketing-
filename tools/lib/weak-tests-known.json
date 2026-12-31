@@ -1315,5 +1315,8 @@
  ],
  "tools/workflow-gaps.test.mjs": [
   "loop-only:d4ba40c50c"
+ ],
+ "tools/rules-u03c.test.mjs": [
+  "source-search:942e4aae56"
  ]
 }

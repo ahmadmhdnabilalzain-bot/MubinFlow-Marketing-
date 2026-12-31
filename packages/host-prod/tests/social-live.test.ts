@@ -68,11 +68,14 @@ describe.skipIf(!LIVE)("W-SOCPROD live: sign-up to the zip", () => {
       env as never, job, CLIENT, iso(h), "Asia/Dubai");
     say(`+${h}h tick -> ${JSON.stringify(r)}`); return r; };
     await tick(0);
+    const rec = pgRecords(w.h.db, w.h.time.iso);
+    const delivered = () => rec.get("social-delivery",
+      `${CLIENT}/${w.order}`);
+    expect(await delivered()).toBeFalsy();
     say("before payment: nothing made (4re)");
     await pay(w.h, w.s, w.order);
     say("verified payment event settled through the call-back");
     await tick(1);
-    const rec = pgRecords(w.h.db, w.h.time.iso);
     const sent = async () => (await queuedMessages(rec, CLIENT))
       .map((m) => `${m.kind}: ${m.en}`);
     say(`client messages:\n  ${(await sent()).join("\n  ")}`);
@@ -85,6 +88,9 @@ describe.skipIf(!LIVE)("W-SOCPROD live: sign-up to the zip", () => {
     say("acts filed by the app's source: p1 approve, p2 comment");
     await tick(3);
     await act("p2", "approve", 4);
+    // two of the order's posts are approved, not all: no zip goes out
+    expect(await delivered()).toBeFalsy();
     say("the live run stops here: the spend cap is reached");
+    await w.h.close();
   }, 900_000);
 });

@@ -18520,8 +18520,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/kit.test.ts",
-    "packages/business-kit/tests/look.test.ts"
+    "packages/business-kit/tests/card-reading.ts",
+    "packages/business-kit/tests/kit.test.ts"
    ]
   },
   {
@@ -18604,8 +18604,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/look.test.ts",
-    "packages/business-kit/tests/outputs.test.ts"
+    "packages/business-kit/tests/card-reading.ts",
+    "packages/business-kit/tests/look.test.ts"
    ]
   },
   {
@@ -18644,11 +18644,10 @@
     "// are the registry's own files, never system fonts. Print ",
     "marks and"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/business-kit/tests/card-reading.ts",
+    "packages/business-kit/tests/editable-card-match.test.ts"
    ]
   },
   {

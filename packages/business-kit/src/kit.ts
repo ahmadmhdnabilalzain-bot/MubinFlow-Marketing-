@@ -17,8 +17,9 @@ import { type Logo, letterheadDocx } from "./docx-out";
 import { docxCheck, pptxCheck, signatureCheck } from "./file-checks";
 import type { SurfRec } from "./surface-rec";
 import { type View, viewOf } from "./gate";
-import { type Made, cardFaces, cardQr, cardRecs, cards, letterheads }
+import { type Made, cardQr, cardRecs, cards, letterheads }
   from "./kit-print";
+import { classicEditFaces, htmlEditFaces } from "./card-faces";
 import { editableCard, editableCheck } from "./editable-card";
 import type { Rec } from "./print";
 import { installGuide, sigRecs, signature } from "./signature";
@@ -114,11 +115,14 @@ async function cardFiles(id: Identity, vs: View[], inp: Input,
   return [...(plan ? [plan.svg] : []), ...made];
 }
 
-/** The same faces as live text (LEDGER 4hy). */
-function editable(id: Identity, vs: View[], inp: Input): Made[] {
+/** The same faces as live text (LEDGER 4hy), as the writer that made
+ *  the print files drew them. */
+async function editable(id: Identity, vs: View[], inp: Input,
+  html: boolean): Promise<Made[]> {
   const front = vs.find((v) => v.lang === inp.front) ?? vs[0]!;
   const back = vs.find((v) => v !== front);
-  return editableCard(id, cardFaces(id, front, back, cardQr(front)));
+  const make = html ? htmlEditFaces : classicEditFaces;
+  return editableCard(id, await make(id, front, back, cardQr(front)));
 }
 
 /** Every finished card back carries a code that reads as the address. */
@@ -172,7 +176,7 @@ async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
   if (main) files.push(...contactFiles(id, main, other, sheet, held),
     ...await cardFiles(id, vs, inp, notes,
       useHtml ? { held, date } : undefined));
-  if (main?.people.length) files.push(...editable(id, vs, inp));
+  if (main?.people.length) files.push(...await editable(id, vs, inp, useHtml));
   return files;
 }
 

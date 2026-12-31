@@ -5,23 +5,22 @@
 // (org/settled/RULINGS.md), and its line to the client says so.
 import { type Check, type Identity, loadRegistry }
   from "@payroll/marketing-brand-kit";
+import type { EditFace, EditLine } from "./card-faces";
 import { done } from "./checks";
 import { type Tokens, tokensOf } from "./design";
 import type { Font, Frame, PageSpec, ParaStyle, Template }
   from "./idml/model";
 import { writeIdml } from "./idml/writer";
 import type { Made } from "./kit-print";
-import { MM } from "./page";
-import { BLEED, CARD, CARD_SAFE, cmykOf, type Piece, type RecLine,
-  type Rec } from "./print";
+import { BLEED, CARD, CARD_SAFE } from "./card-size";
+import { cmykOf } from "./print";
 import { readZip } from "./zip";
 
 export const EDITABLE = "print/card-editable.idml";
 const HOW = "print/card-editable-how-to.txt";
-const PT_MM = 1 / MM;
 const AR = /\p{Script=Arabic}/u;
 
-function fontOf(t: Tokens, line: RecLine): Font {
+function fontOf(t: Tokens, line: EditLine): Font {
   const face = t[line.font];
   const id = AR.test(line.text) ? face.arabic ?? face.latin : face.latin;
   const f = loadRegistry().fonts.find((x) => x.id === id)!;
@@ -32,43 +31,27 @@ function fontOf(t: Tokens, line: RecLine): Font {
 const swatchOf = (t: Tokens, hex: string): string =>
   hex === t.paper ? "CardPaper" : `CardInk${hex.slice(1)}`;
 
-/** Where a line's frame runs to: the safe edge, or short of the QR. */
-function textBox(rec: Rec, l: RecLine): { x: number; w: number } {
-  const qr = l.role === "detail"
-    ? rec.boxes.find((b) => b.role === "qr") : undefined;
-  if (l.anchor === "right") {
-    const stop = qr ? qr.xMm + qr.wMm + 3 : CARD_SAFE;
-    return { x: stop, w: l.xMm - stop };
-  }
-  const stop = qr ? qr.xMm - 3 : CARD[0] - CARD_SAFE;
-  return { x: l.xMm, w: stop - l.xMm };
-}
-
-function page(t: Tokens, name: string, pc: Piece,
+function page(t: Tokens, face: EditFace,
   styles: Map<string, ParaStyle>): PageSpec {
-  const rec = pc.rec!;
-  const frames: Frame[] = pc.marks!.map((m, i) => ({ kind: "shape",
+  const frames: Frame[] = face.marks.map((m, i) => ({ kind: "shape",
     paths: m.cmds, fill: swatchOf(t, m.hex), label: `Mark ${i + 1}` }));
-  for (const l of rec.lines) {
-    const font = fontOf(t, l), rtl = AR.test(l.text);
-    const align = l.anchor === "right" ? "right" : "left";
-    const style = `${l.role} ${font.ps} ${l.sizePt} ${align} `
-      + swatchOf(t, l.hex);
-    styles.set(style, { name: style, font, size: l.sizePt, align, rtl,
-      leading: l.sizePt * 1.2, colour: swatchOf(t, l.hex) });
-    const high = l.sizePt * PT_MM;
-    frames.push({ kind: "text", ...textBox(rec, l),
-      y: l.baselineMm - high * 0.93, h: high * 1.4, style, text: l.text,
-      label: l.role });
+  for (const l of face.lines) {
+    const font = fontOf(t, l);
+    const style = `${l.role} ${font.ps} ${l.sizePt} ${l.align} `
+      + `${l.rtl ? "rtl " : ""}${swatchOf(t, l.hex)}`;
+    styles.set(style, { name: style, font, size: l.sizePt, align: l.align,
+      rtl: l.rtl, leading: l.leadingPt, colour: swatchOf(t, l.hex) });
+    frames.push({ kind: "text", x: l.x, y: l.y, w: l.w, h: l.h, style,
+      text: l.text, label: l.role });
   }
-  return { name, w: CARD[0], h: CARD[1], frames };
+  return { name: face.name, w: CARD[0], h: CARD[1], frames };
 }
 
-function template(id: Identity, faces: [string, Piece][]): Template {
+function template(id: Identity, faces: EditFace[]): Template {
   const t = tokensOf(id), styles = new Map<string, ParaStyle>();
-  const pages = faces.map(([name, pc]) => page(t, name, pc, styles));
-  const hexes = new Set(faces.flatMap(([, pc]) =>
-    [...pc.marks!, ...pc.rec!.lines].map((m) => m.hex)));
+  const pages = faces.map((f) => page(t, f, styles));
+  const hexes = new Set(faces.flatMap((f) =>
+    [...f.marks, ...f.lines].map((m) => m.hex)));
   return { title: `${id.name}: editable card`, rtl: false, trim: CARD,
     bleed: BLEED, safe: CARD_SAFE, facing: false,
     swatches: [...hexes].map((h) => ({ name: swatchOf(t, h),
@@ -98,11 +81,11 @@ const howTo = (t: Template, langs: Lang[]): string => {
 };
 
 /** The template and its line to the client. */
-export function editableCard(id: Identity, faces: [string, Piece][]):
+export function editableCard(id: Identity, faces: EditFace[]):
   Made[] {
   const t = template(id, faces);
   const langs = (["en", "ar"] as const).filter((l) =>
-    faces.some(([, pc]) => pc.rec!.lang === l));
+    faces.some((f) => f.lang === l));
   return [{ path: EDITABLE, bytes: writeIdml(t), checks: [] },
     { path: HOW, bytes: Buffer.from(howTo(t, langs)), checks: [] }];
 }
