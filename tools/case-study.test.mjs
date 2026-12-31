@@ -7,6 +7,8 @@ import path from 'node:path';
 import os from 'node:os';
 import { checkCaseStudy } from './lib/case-study.mjs';
 import { checkProofWall } from './lib/proof-wall.mjs';
+import { main as caseMain } from './case-study.mjs';
+import { main as wallMain } from './proof-wall.mjs';
 
 const GOOD = fs.readFileSync(new URL(
   './fixtures/seo/case-study-good.md', import.meta.url), 'utf8');
@@ -79,3 +81,19 @@ test('an incomplete or stale proof record fails', () => {
     rechecked: '2026-12-01' }], NOW), []);
 });
 
+test('the command lines exit 0, 1 and 2', () => {
+  const log = console.log; const err = console.error;
+  console.log = () => {}; console.error = () => {};
+  try {
+    const f = new URL('./fixtures/seo/case-study-good.md',
+      import.meta.url).pathname;
+    assert.equal(caseMain([f]), 0);
+    assert.equal(caseMain([]), 2);
+    assert.equal(wallMain([]), 2);
+    const j = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'proof-')),
+      'proof-bad.json');
+    fs.writeFileSync(j, JSON.stringify([{ kind: 'review' }]));
+    assert.equal(wallMain([j]), 1);
+    fs.rmSync(j);
+  } finally { console.log = log; console.error = err; }
+});
