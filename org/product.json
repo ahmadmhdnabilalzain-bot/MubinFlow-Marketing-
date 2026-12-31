@@ -40,17 +40,6 @@
         }
       ]
     },
-    "recommendation": {
-      "person": "client",
-      "verb": "choose",
-      "gesture": "Choose a package.",
-      "documents": [
-        {
-          "artifact": "agency-recommendation",
-          "when": "always"
-        }
-      ]
-    },
     "setup": {
       "person": "client",
       "verb": "confirm",

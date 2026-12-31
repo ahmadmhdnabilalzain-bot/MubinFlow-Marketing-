@@ -11,7 +11,7 @@ import {
   fromFils, handleCallback,
   closePayPage, invoiceRows, loadPriceTable, loadTexts, maySpendOn, scriptedPay,
   scriptedProof, showAed, storeBook, storeListMissing,
-  studyProgress, supplierOf, uaeDay,
+  supplierOf, uaeDay,
   type PayEvent, type Supplier,
 } from "@payroll/marketing-signup";
 import { livePayOnly } from "@payroll/marketing-pay-stripe";
@@ -83,7 +83,6 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
       finishPaid(paidWorld, client, id),
     spend: (client: string) => maySpendOn(book, h.ports.store, client,
       uaeDay(now())),
-    progress: (client: string) => studyProgress(h.ports.store, client),
     async pdf(client: string, number: string) {
       const v = await book.invoice(client, number);
       return v ? buildPdf(invoiceRows(v)) : null;

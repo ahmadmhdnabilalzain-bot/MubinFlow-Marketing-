@@ -78,7 +78,7 @@ For:  `copy-deliverable`, `website-copy`.
 
 ## proposal
 
-For:  `agency-recommendation`.
+For:  .
 
 - Their problem (30): starts from what this client said.
 - Scope (30): what is delivered, how many, when, what is not.
@@ -89,7 +89,7 @@ Return at once if it holds a price of ours while none is set (5ca).
 
 ## plan
 
-For:  `win-plan`, `marketing-strategy`, `roadmap-90d`, `content-pillars`,
+For:  `marketing-strategy`, `roadmap-90d`, `content-pillars`,
 `content-calendar`, `measurement-plan`, `budget-allocation`, `paid-media-plan`,
 `optimisation-plan`, `project-plan`, `keyword-map`, `trend-watch`,
 `competitor-watch`, `research-dossier`.
@@ -101,9 +101,7 @@ For:  `win-plan`, `marketing-strategy`, `roadmap-90d`, `content-pillars`,
 
 ## audit
 
-For:  `assessment-social`, `assessment-copy`, `assessment-design`,
-`assessment-arabic`, `assessment-search`, `assessment-paid`,
-`assessment-website`, `seo-audit`, `cro-audit`, `qa-report`.
+For:  `assessment-website`, `seo-audit`, `cro-audit`, `qa-report`.
 
 - Seen (35): each finding cites what was read and when.
 - Ranked (30): ordered by what it costs the client.

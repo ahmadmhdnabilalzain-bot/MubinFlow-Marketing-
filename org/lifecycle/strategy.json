@@ -20,9 +20,8 @@
         { "artifact": "marketing-strategy", "status": "signed-off" }
       ],
       "cadence": "once",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
+      "clientApproval": "none",
+      "release": false
     },
     "measurement-plan": {
       "needs": [
@@ -38,8 +37,7 @@
       "needsV2": [
         {
           "artifact": "marketing-strategy",
-          "status": "signed-off",
-          "clientApproved": true
+          "status": "signed-off"
         },
         {
           "artifact": "budget-allocation",
@@ -100,9 +98,8 @@
         "goalTargetCeilingLeadDefinition.targetDate"
       ],
       "cadence": "once",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
+      "clientApproval": "none",
+      "release": false
     },
     "arabic-brand-sheet": {
       "needs": [
@@ -129,16 +126,14 @@
         }
       ],
       "cadence": "once",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
+      "clientApproval": "none",
+      "release": false
     },
     "budget-allocation": {
       "needs": [
         {
           "artifact": "marketing-strategy",
-          "status": "signed-off",
-          "clientApproved": true
+          "status": "signed-off"
         }
       ],
       "needsFields": ["budget.mediaMonthly"],
@@ -154,8 +149,7 @@
       "needs": [
         {
           "artifact": "marketing-strategy",
-          "status": "signed-off",
-          "clientApproved": true
+          "status": "signed-off"
         },
         {
           "artifact": "measurement-plan",

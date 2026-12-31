@@ -279,7 +279,6 @@
       }
     ],
     "growthTargets": {
-      "tier": "standard",
       "rows": [
         {
           "measure": "unpaid reach",

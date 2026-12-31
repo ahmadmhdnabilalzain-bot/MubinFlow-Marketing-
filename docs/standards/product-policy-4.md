@@ -86,12 +86,6 @@ Gesture: confirm.
 Confirm the brief the agents drafted.
 Documents: client-brief.
 
-#### `recommendation`
-Performed by: the client.
-Gesture: choose.
-Choose a package.
-Documents: agency-recommendation.
-
 #### `setup`
 Performed by: the client.
 Gesture: confirm.
@@ -187,16 +181,15 @@ Actions: hand-over-logo-files, re-export-signed-off-logo.
 #### `always`
 Always in scope: available.
 Documents: client-brief, access-checklist, onboarding-pack, arabic-brand-sheet,
-assessment-social, assessment-copy, assessment-design, assessment-arabic,
-agency-recommendation, win-plan, research-dossier, competitor-watch,
-marketing-strategy, roadmap-90d, content-pillars, measurement-plan,
-budget-allocation, project-plan, status-report, task-log, work-request,
-request-routing, brand-guidelines, creative-direction, creative-brief,
-review-decision, disclosure-record, copy-deliverable, design-deliverable,
-video-brief, production-plan, generation-plan, rough-cut, grade-pass,
-sound-pass, composite-pass, video-deliverable, optimisation-plan, learning-log,
-performance-dashboard, performance-report, client-report, client-update,
-escalation, sop, usage-report, meeting-notes.
+research-dossier, competitor-watch, marketing-strategy, roadmap-90d,
+content-pillars, measurement-plan, budget-allocation, project-plan,
+status-report, task-log, work-request, request-routing, brand-guidelines,
+creative-direction, creative-brief, review-decision, disclosure-record,
+copy-deliverable, design-deliverable, video-brief, production-plan,
+generation-plan, rough-cut, grade-pass, sound-pass, composite-pass,
+video-deliverable, optimisation-plan, learning-log, performance-dashboard,
+performance-report, client-report, client-update, escalation, sop, usage-report,
+meeting-notes.
 
 #### `organic-social`
 Social media content creation: available.
@@ -205,8 +198,8 @@ Documents: content-calendar, trend-watch, publishing-log, social-report.
 #### `paid`
 Paid ads management: available.
 In scope when any part is: paid-social, paid-search.
-Documents: assessment-paid, paid-media-plan, campaign-build, paid-report,
-community-rules, engagement-log.
+Documents: paid-media-plan, campaign-build, paid-report, community-rules,
+engagement-log.
 
 #### `paid-social`
 Paid social: available.
@@ -220,7 +213,7 @@ Documents: none.
 
 #### `search-optimisation`
 SEO, GEO and related services: available.
-Documents: assessment-search, seo-audit, seo-change-set, ranking-report.
+Documents: seo-audit, seo-change-set, ranking-report.
 
 #### `search-keywords`
 Search keywords: available.
@@ -265,23 +258,32 @@ Row: campaign-build needs keyword-map (signed-off).
 When: the campaign is a search campaign.
 Holds when in scope: paid-search.
 
-#### `win-plan-needed`
-Row: agency-recommendation needs win-plan (signed-off).
-When: the client bought more than social media.
-Holds when in scope: paid, paid-social, paid-search, search-optimisation,
-search-keywords, website.
+#### `channel-runs-paid`
+Row: performance-report needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
 
-#### `assessment-search-sold`
-Row: agency-recommendation needs assessment-search (signed-off).
-When: the client bought search-optimisation.
+#### `channel-runs-organic-social`
+Row: performance-report needs social-report (draft).
+When: the client runs that channel.
+Holds when in scope: organic-social.
+
+#### `channel-runs-organic-search`
+Row: performance-report needs ranking-report (signed-off).
+When: the client runs that channel.
 Holds when in scope: search-optimisation.
 
-#### `assessment-paid-sold`
-Row: agency-recommendation needs assessment-paid (signed-off).
-When: the client bought paid.
-Holds when in scope: paid, paid-social, paid-search.
+#### `channel-runs-paid`
+Row: optimisation-plan needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
 
-#### `assessment-website-sold`
-Row: agency-recommendation needs assessment-website (signed-off).
-When: the client bought website.
-Holds when in scope: website.
+#### `channel-runs-organic-search`
+Row: optimisation-plan needs ranking-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: search-optimisation.
+
+#### `channel-runs-paid`
+Row: learning-log needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.

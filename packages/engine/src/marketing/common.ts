@@ -213,7 +213,7 @@ export function marketingScreenOf(id: MarketingArtifactId):
 
 
 /** The documents that lead to the first plan: every one the
- * recommendation and strategy screens list, every one the product
+ * strategy screen lists, every one the product
  * shows the client, and every one those need, through `needs` and
  * through the conditional needs whose condition holds, counting only
  * what is in scope and in the product (a need out of scope is no
@@ -233,8 +233,7 @@ function closureOf(f: {
 }): ReadonlySet<MarketingArtifactId> {
   const screens = MARKETING_SCREENS as unknown as Record<string,
     { documents?: readonly { artifact: string }[] }>;
-  const todo = ["recommendation", "strategy"].flatMap((k) =>
-    (screens[k]?.documents ?? []).map((d) => d.artifact))
+  const todo = (screens["strategy"]?.documents ?? []).map((d) => d.artifact)
     .concat(MARKETING_SHOWN) as MarketingArtifactId[];
   const seen = new Set<MarketingArtifactId>();
   // With no plan, work starts from the client's request.

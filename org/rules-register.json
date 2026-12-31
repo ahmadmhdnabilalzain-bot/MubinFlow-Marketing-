@@ -16017,8 +16017,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-assessments.test.ts",
-    "packages/marketing/tests/marketing/services/as1-recommendation.test.ts"
+    "packages/contract/tests/marketing-assessments.test.ts"
    ],
    "kinds": "all"
   },

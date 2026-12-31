@@ -179,16 +179,13 @@ export async function saveChoices(f: FormData) {
     considerArabic: text(f, "considerArabic") === "yes" }));
 }
 
-/** Approves or releases a document as shown (a tier for the
- * recommendation). */
+/** Approves or releases a document as shown. */
 export async function decideDocument(f: FormData) {
   const { s, base } = await seatOf();
   const releasing = text(f, "move") === "release";
-  const tier = text(f, "tier");
   const input = { ...base, artifact: text(f, "artifact"),
     version: Number(text(f, "version")),
-    ...(text(f, "period") ? { period: text(f, "period") } : {}),
-    ...(tier ? { tier } : {}) };
+    ...(text(f, "period") ? { period: text(f, "period") } : {}) };
   back("/client/waiting", await (releasing ? s.queue.releaseDocument(input)
     : s.queue.approveDocument(input)));
 }
