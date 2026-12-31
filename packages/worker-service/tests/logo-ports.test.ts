@@ -155,40 +155,6 @@ describe("what the scheduler reads of a logo order", () => {
   });
 });
 
-describe("a fact the intake does not hold", () => {
-  const asked: LogoEvent = { kind: "facts-asked", fact: "public phone",
-    at: iso(T0) };
-  const reply = (r: ReturnType<typeof rig>, text: string) => logoAct(
-    { records: r.records, host: { ports: { store: { get: async () =>
-      ({ ok: false }) }, notify: { put: async () =>
-      ({ ok: true }) } } } } as never, r.ev, "cafe", "L1",
-    { kind: "facts", text }, iso(T0));
-
-  it("waits on the client, and the reply sends the order on", async () => {
-    const r = rig([...paid, asked]);
-    expect(logoState(r.events, iso(T0)).step).toBe("facts");
-    await r.tick();
-    expect(r.ran).toEqual([]);
-    expect(await reply(r, "+971 4 555 0182")).toEqual({ ok: true });
-    expect(r.events.at(-1)).toMatchObject({ kind: "facts-given",
-      fact: "public phone", text: "+971 4 555 0182" });
-    const said = await queuedMessages(r.records, "cafe");
-    const noted = said.filter((m) => m.key.includes("facts-noted"));
-    expect(noted).toHaveLength(1);
-    expect(noted[0]!.en).toContain(
-      "your public phone number: “+971 4 555 0182”");
-    expect(logoState(r.events, iso(T0)).step).toBe("brief");
-    await r.tick();
-    expect(r.ran[0]).toBe("brief");
-  });
-
-  it("takes no reply when nothing was asked", async () => {
-    const r = rig(paid);
-    expect(await reply(r, "hello")).toMatchObject({ ok: false,
-      code: "not-asked" });
-  });
-});
-
 describe("the signed brief comes before any design call", () => {
   it("writes it, then designs with nothing asked of the client",
     async () => {

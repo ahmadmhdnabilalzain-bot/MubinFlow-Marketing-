@@ -1,8 +1,8 @@
 // LEDGER 4er, 4qp: after the last return, nothing waits for a person. The
 // senior seat that returned the document reads the whole case fresh, on
 // Opus, and picks one road: another way to the same end, or a smaller
-// scope true to the brief. The client is never asked after payment (5dq):
-// a fact they never gave is left out, and our team is told the checklist
+// scope true to the brief. Once they paid, the client is asked nothing
+// (5dq): a fact they never gave is left out, and our team is told the list
 // missed it. The same signer then reads the result at the same bar. It happens
 // once for each document of an order; a second stop is told to the owner.
 import { judgingObject } from './judging-object.mjs';

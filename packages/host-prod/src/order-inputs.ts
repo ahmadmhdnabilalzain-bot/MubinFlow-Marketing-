@@ -72,8 +72,8 @@ async function approvedBrief(h: ProdHost, client: string, job: string) {
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
 }
 
-/** Puts the approved brief on the order's records, once, with the
- * client's yes to that version: the order's own store asks for both. */
+/** Puts the approved brief on the order's records, once, and with it who
+ * said yes to which version, when: the order's own store asks for it. */
 export async function briefOnOrder(h: ProdHost, client: string,
   job: string, orderFile: string): Promise<void> {
   type Kept = { records?: { artifact: string }[] };
@@ -88,9 +88,9 @@ export async function briefOnOrder(h: ProdHost, client: string,
   const file = path.join(path.dirname(orderFile), "docs", `${BRIEF}.json`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
-  const { name, date } = doc.envelope.clientApproval!;
+  const { clientApproval, version } = doc.envelope;
   writeAtomic(orderFile, `${JSON.stringify({ ...order,
-    briefYes: { by: name, at: date, version: doc.envelope.version },
+    briefYes: { by: clientApproval!.name, at: clientApproval!.date, version },
     records: [...records, { artifact: BRIEF, files: [file] }] },
   null, 2)}\n`);
 }

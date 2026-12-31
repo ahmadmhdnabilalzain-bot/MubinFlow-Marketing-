@@ -93,6 +93,11 @@ export { MARKETING_SAY_FULL, MARKETING_SAY_RULING,
   MARKETING_TALK_ROUNDS, MARKETING_TALK_RULING_ASKS }
   from "./marketing-rounds";
 
+/** A point is its words, or a list of entries with their own points. */
+export const MarketingTalkPoints = z.record(z.string(), z.union([
+  z.string(), z.array(z.record(z.string(), z.string()))]));
+export type MarketingTalkPoints = z.infer<typeof MarketingTalkPoints>;
+
 const Turn = z.strictObject({
   by: MarketingAgentId,
   // `event` is a machine fact (a piece was made): it is nobody's speech
@@ -101,6 +106,9 @@ const Turn = z.strictObject({
     "event"]),
   text: said,
   at: Timestamp,
+  /** What the message holds, point by point (org/talk-content.json),
+   * beside its words. A turn from before the points still reads. */
+  points: MarketingTalkPoints.optional(),
   /** A seat said no, or nothing: the talk is held until released. */
   refusal: z.boolean().optional(),
   /** A person released the hold here: asks and tries start again. */
@@ -178,7 +186,7 @@ export const MarketingConsult = z.strictObject({
   jobRef: boundedText(1, 120, "id").optional(),
   state: z.enum(["open", "answered", "confirmed"]),
   channel: z.enum(MARKETING_TALK_CHANNELS),
-  turns: z.array(Turn),
+  turns: z.array(Turn).min(1),
   /** A task of the talk was cancelled: who, when, and how many turns had
    * been said. The seat's own reason, if it gave one, is the next turn. */
   cancelled: z.strictObject({ by: MarketingAgentId, at: Timestamp,
@@ -215,12 +223,6 @@ export const MarketingConsult = z.strictObject({
   choice: z.number().int().min(0).optional(),
   askedAt: Timestamp,
   answeredAt: Timestamp.optional(),
-  /** Of an old record: the seats it named that no roster holds, as they
-   * were stored. A roster seat stands in their place above. */
-  was: z.strictObject({ asker: text(1, 120), to: text(1, 120) })
-    .partial().optional(),
-  /** Of an old record: the confirmed talk that settled it. */
-  settledBy: boundedText(1, 120, "id").optional(),
 }).superRefine((c, ctx) => {
   const done = c.state !== "open";
   const has = c.answer !== undefined && c.answeredAt !== undefined;

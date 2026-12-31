@@ -51,6 +51,26 @@ describe("the intake agent over the runner", () => {
     expect(seen[0]!.system).not.toMatch(/knowledge_search|skills\//);
     expect(seen[0]!.first).toMatch(/DATA from chat/);
   });
+  it("carries a question to a colleague and its answer's verdict "
+    + "through (5dp)", async () => {
+    const seen: SessionRequest[] = [];
+    const colleague = { seat: "marketing-strategist", question: "Which?",
+      points: ["cakes"] };
+    const talk = { id: "chat-ask-o1-1", confirm: true, why: "Settled." };
+    const agent = runnerIntakeAgent({ root: ROOT,
+      limits: LIMITS, session: session(async (r) => {
+        await r.dispatch("reply", { say: "I am checking.", remember: [],
+          colleague, talk });
+      }, seen) });
+    const t = await agent({ ...input, colleagues: [{ id: "chat-ask-o1-1",
+      seat: "marketing-strategist", asked: "Which?", answer: "Cakes.",
+      confirmed: false, yours: true }] });
+    expect(t).toMatchObject({ colleague, talk });
+    expect(seen[0]!.first).toMatch(/"colleagues"[\s\S]*Cakes\./);
+    const reply = seen[0]!.tools.find((x) => x.name === "reply")!;
+    expect(Object.keys((reply.inputSchema as { properties: object })
+      .properties)).toEqual(expect.arrayContaining(["colleague", "talk"]));
+  });
   it("am-1: is given the exact files of the turn with their read "
     + "status", async () => {
     const seen: SessionRequest[] = [];

@@ -42,6 +42,9 @@ import { marketingMarkUploads } from "./consent-mark";
 import { marketingFormFiled } from "./intake-chat-order-form";
 import { marketingBriefHash } from "./intake-chat-brief";
 import { marketingSiteKept } from "./intake-chat-study";
+import {
+  MARKETING_COLLEAGUE_OPEN, marketingColleagueOpen,
+} from "./intake-chat-colleague";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
 import { marketingReopenedState } from "./intake-chat-reopened";
@@ -241,6 +244,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("not-ready", [MARKETING_NOT_YET,
           ...marketingLogoHoldsOf(st), ...owed].join(" "));
       }
+      if (await marketingColleagueOpen(d.ports.store, st)) {
+        return marketingRefuse("not-ready", MARKETING_COLLEAGUE_OPEN);
+      }
       // a page left open shows an older brief: its yes is not for this
       const hash = marketingBriefHash(st);
       if (who.seen && who.seen !== hash) {
@@ -302,6 +308,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
       const s = marketingSignIntake(held.record, at);
       if (!s.ok) return marketingRefuse("not-ready", s.problems.join("; "));
+      if (await marketingColleagueOpen(d.ports.store, held.record)) {
+        return marketingRefuse("not-ready", MARKETING_COLLEAGUE_OPEN);
+      }
       const signed = { ...s.signed,
         uploads: await marketingMarkUploads(d, s.signed, at,
           held.record.reopenings?.some((r) => r.supersededRef)

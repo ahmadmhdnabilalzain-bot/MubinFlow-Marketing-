@@ -22474,6 +22474,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-logo-facts.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// could not be made from is never paid. An e-mail, a ",
+    "phone or an address"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-logo-stamp.ts",
    "rules": 4,
    "kinds": "logo-and-identity",
@@ -31703,6 +31718,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/logo-lacks.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// the sector is a must before the confirmation, so it is ",
+    "not named here"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/make-routes.ts",
    "rules": 1,
    "kinds": "all",
@@ -33287,8 +33317,8 @@
      "ld.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/talk-kept-n.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/talk-gate-wo",
+     "ken.test.ts"
     ]
    ]
   },

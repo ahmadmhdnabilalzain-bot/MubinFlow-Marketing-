@@ -19,8 +19,9 @@ import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge } from "./model-door.mjs";
 import { asDecided } from "./ruling-case.mjs";
 import { accepts, answered, doorIn } from "./paid-answers.mjs";
-import { gatedCommand } from "./usage.mjs";
+import { gatedCommand, usageContext } from "./usage.mjs";
 import { askedIn, openAsk } from "./open-talk.mjs";
+import { pointed } from "./talk-door.mjs";
 import { unnamedProblem } from "./call-name.mjs";
 import { findingsOnly, isBlindRead, isRuleRead } from "./rule-door.mjs";
 import { isWarm } from "./prefix-warmth.mjs";
@@ -156,7 +157,8 @@ export function claudeAsk(o) {
   noteHanded(o.files);
   const why = unnamedProblem(o);
   return why ? Promise.reject(new Error(why))
-    : openAsk(asDecided(o), askOnce);
+    : openAsk(asDecided(o), pointed(askOnce,
+    () => usageContext().role));
 }
 
 /** The one metered call; `invite` tells the seat it may ask. */

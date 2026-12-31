@@ -1,5 +1,5 @@
 // The team's open question a client can answer on the message thread
-// once the intake is signed: a logo order's missing fact, what our work
+// once the intake is signed: what our work
 // needs from them (in the account manager's words, never an agent's),
 // then the signed brief's unanswered questions. A brief answer is kept
 // with the business facts and its date; more work is a new order, not an
@@ -14,14 +14,13 @@ import { saveAnswersOf } from "./data/mine-answers";
 import { questionsOf } from "./data/mine-questions";
 import { seatFor } from "./data/common";
 import { kit } from "./host";
-import { logoDo, orderAskingFact } from "./logo-view";
 import { profileStoreForSeat } from "./profile-view";
 import { remember } from "../../../../tools/lib/client-dossier.mjs";
 import type { Seat } from "./seat";
 
 export type OpenQuestion = { job: string;
-  /** The words of the question; a logo fact is asked in the thread. */
-  ask: string | null;
+  /** The words of the question. */
+  ask: string;
   /** The account manager's words for a question of our own work, and
    * their Arabic: the answer goes back to the work that waits. */
   asked?: true; askAr?: string };
@@ -30,8 +29,6 @@ export async function openQuestionFor(seat: Seat, client: string):
 Promise<OpenQuestion | null> {
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return null;
-  const order = await orderAskingFact(seat, client);
-  if (order) return { job: order, ask: null };
   const mine = (await marketingAsks((await kit()).ports.store, client))
     .find((a) => a.say !== undefined);
   if (mine) {
@@ -74,12 +71,10 @@ async function keepAnswer(seat: Seat, client: string, q: OpenQuestion,
   if (asksUnsold(text)) return "not-offered";
   if (asksNewWork(text)) return "new-order";
   // the profile keeps the words whole or not at all (4za)
-  const say = `${q.ask ?? "Asked for this order"}: ${text}`;
+  const say = `${q.ask}: ${text}`;
   if (tooLong(say)) return "too-long";
-  const kept = q.ask === null
-    ? await logoDo(seat, client, job, { kind: "facts", text })
-    : await saveAnswersOf(seat, client, { [job]: text })
-      .then((r) => (r.ok ? "ok" : r.code ?? "refused"));
+  const kept = await saveAnswersOf(seat, client, { [job]: text })
+    .then((r) => (r.ok ? "ok" : r.code ?? "refused"));
   if (kept !== "ok") return kept;
   await remember(await profileStoreForSeat(), client, [{
     area: "answer", key: job.slice(0, 60),

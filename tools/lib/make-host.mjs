@@ -25,6 +25,7 @@ import { byLanguage } from './site-page-text.mjs';
 import { unrepeated } from './rule-binding.mjs';
 import { orderPictures } from './order-pictures.mjs';
 import { briefYesOf } from './file-order-yes.mjs';
+import { fileOrderBrief } from './order-brief-filed.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
@@ -57,25 +58,6 @@ async function openJob(m, env, order, at) {
   return o.job.number;
 }
 
-/** The brief the order's records carry is put on file in its store,
- * once: what is built on it cites a document the store holds. */
-async function fileBrief(store, order) {
-  const client = order.client;
-  const file = (order.records ?? []).find((r) =>
-    r.artifact === 'client-brief')?.files?.[0];
-  if (!file || !fs.existsSync(file)) return;
-  const had = await store.list(client, 'document', (d) =>
-    d.envelope.artifact === 'client-brief');
-  if (!had.ok) throw new Error(`the brief: ${had.message}`);
-  if (had.records.length > 0) return;
-  const { jobNumber: _job, ...doc } = JSON.parse(
-    fs.readFileSync(file, 'utf8'));
-  if (!doc.envelope?.clientApproval) return;
-  const made = await store.create(client, 'document',
-    { ...doc, client });
-  if (!made.ok) throw new Error(`the brief: ${made.message}`);
-}
-
 /** Opens the order's product store and the host over it; opens the
  * order's job in it (once). `file`: the order file path. */
 export async function openMakeHost(file, order) {
@@ -97,7 +79,7 @@ export async function openMakeHost(file, order) {
   // what the client said: the tool host judges a brief against it
   await env.store.create(client, 'intake', intakeRecordOf(order, at));
   await seedAccount(m, env.store, order, at);
-  await fileBrief(env.store, order);
+  await fileOrderBrief(env.store, order);
   // the agents look at the client's own site through the site port
   const sl = await import(pkg('site-look/src/index.ts'));
   const ports = { ...host.ports,
