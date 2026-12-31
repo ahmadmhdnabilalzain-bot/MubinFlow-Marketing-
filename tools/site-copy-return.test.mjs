@@ -16,7 +16,7 @@ import { ARABIC_SETTLED, FACTS, ORDER, ctxOf, valid }
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ret-'));
 const POINT = { id: 'p1', by: 'gulf-reader', kind: 'blocking',
-  state: 'open', text: 'Contact: say "welcome" in the first line.' };
+  state: 'open', wrong: 'Contact: say "welcome" in the first line.' };
 const ADDED = 'أهلًا بكم.';
 
 const first = async () => (await websiteCopy(ORDER, FACTS,

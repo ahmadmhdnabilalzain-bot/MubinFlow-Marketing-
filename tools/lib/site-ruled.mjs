@@ -76,7 +76,7 @@ export async function rewritten({ ctx, facts, order, record, words }) {
   const { artifact, version } = record.envelope;
   if (artifact === 'website-copy') {
     const point = { id: 'ruled', by: 'manager', kind: 'blocking',
-      state: 'open', text: words };
+      state: 'open', wrong: words };
     const built = await returnedCopy(order, facts, { body: record.body,
       envelope: { ...record.envelope, ledger: [point] } }, ctx);
     return built.document.body;

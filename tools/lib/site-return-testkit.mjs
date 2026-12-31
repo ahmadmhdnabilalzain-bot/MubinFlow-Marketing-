@@ -4,7 +4,7 @@ import { ruled } from './had-testkit.mjs';
 import { AR } from './site-testkit.mjs';
 
 const POINT = { id: 'p1', by: 'gulf-reader', kind: 'blocking',
-  state: 'open', text: 'Contact: say it in the first line.' };
+  state: 'open', wrong: 'Contact: say it in the first line.' };
 
 export const returnedOf = (doc) => ({ body: doc.body,
   envelope: { ...doc.envelope, ledger: [POINT] } });
