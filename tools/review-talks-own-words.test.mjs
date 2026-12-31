@@ -28,7 +28,7 @@ for (const file of ['approval-run', 'approval-talks', 'picture-judge',
 test('site-return: a closed point is confirmed in the reviewer\'s words',
   async () => {
     const point = { id: 'g1', by: 'gulf-reader', kind: 'blocking',
-      state: 'open', version: 1, text: 'It reads as translated.' };
+      state: 'open', version: 1, wrong: 'It reads as translated.' };
     const asked = [];
     const ctx = { order: {}, cacheDir: fs.mkdtempSync(path.join(os.tmpdir(),
       'own-')), seat: async ({ step, task }) => {
