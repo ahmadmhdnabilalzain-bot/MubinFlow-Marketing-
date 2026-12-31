@@ -1752,16 +1752,10 @@
   },
   "documents": {
    "title": [
-    "Approve your website documents"
+    "Approve your website text"
    ],
    "lead": [
-    "Read the three documents, then approve them with your confirming word."
-   ],
-   "brief": [
-    "Website brief"
-   ],
-   "sheet": [
-    "Arabic brand sheet"
+    "Read the site copy, then approve it with your confirming word."
    ],
    "copy": [
     "Site copy"
@@ -1779,7 +1773,7 @@
     "Your confirming word"
    ],
    "approve": [
-    "Approve all three"
+    "Approve the copy"
    ],
    "change": [
     "Ask for a change to this document"
@@ -1800,7 +1794,7 @@
     "This document is being prepared."
    ],
    "wait-all": [
-    "One approval opens when all three are with you."
+    "You can approve when the copy is with you."
    ],
    "err-wrong-word": [
     "That is not the confirming word. Nothing was approved."
@@ -1827,10 +1821,10 @@
     "Nothing to approve yet"
    ],
    "none": [
-    "Your website documents appear here when they are ready."
+    "Your website text appears here when it is ready."
    ],
    "banner": [
-    "Your website documents wait for your approval"
+    "Your website text waits for your approval"
    ],
    "banner-action": [
     "Read and approve"

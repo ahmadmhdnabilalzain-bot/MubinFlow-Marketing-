@@ -1,6 +1,6 @@
-// The client's one approval of the three website documents: the version
-// shown is the version signed, a second press records once, a change
-// sends back that one document alone, and nothing internal is shown.
+// The client's one approval of the site copy: the version shown is the
+// version signed, a second press records once, a change sends it back,
+// and nothing internal is shown. The brief and the sheet are ours.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,6 +11,8 @@ import { file as filing } from './lib/visual-flow-filing.mjs';
 import { approveSiteDocs, askDocChange, siteDocsView }
   from './lib/site-client.mjs';
 
+// signed by our seats before the client is asked anything
+const OURS = ['measurement-plan', 'website-brief', 'arabic-brand-sheet'];
 const by = 'Sara';
 const client = 'demo-bakery'; // the signed-in seat's id
 const shownOf = (view) => Object.fromEntries(view.docs
@@ -21,13 +23,12 @@ const statusOf = async (file, artifact) => {
   finally { await w.close(); }
 };
 
-test('the page holds the three, and nothing internal', async () => {
+test('the page holds the copy, and nothing internal', async () => {
   const { file } = await approvalOrder();
   const v = siteDocsView(file);
   assert.equal(v.canApprove, true);
-  assert.deepEqual(v.docs.map((d) => d.artifact), ['website-brief',
-    'arabic-brand-sheet', 'website-copy']);
-  assert.deepEqual(v.docs[2].pages.map((p) => p.path), ['/', '/contact']);
+  assert.deepEqual(v.docs.map((d) => d.artifact), ['website-copy']);
+  assert.deepEqual(v.docs[0].pages.map((p) => p.path), ['/', '/contact']);
   assert.doesNotMatch(JSON.stringify(v),
     /reviews|selfCheck|creative-director|costUsd|openItems|claude/);
   assert.equal(v.facts[0].step, 'documents-ready');
@@ -38,21 +39,21 @@ test('a wrong word signs nothing', async () => {
   const shown = shownOf(siteDocsView(file));
   const r = await approveSiteDocs(file, { typed: 'banana', by, shown });
   assert.deepEqual(r, { ok: false, code: 'wrong-word' });
-  assert.deepEqual(orderOf(file).signed, ['measurement-plan']);
+  assert.deepEqual(orderOf(file).signed, OURS);
 });
 
 test('a version changed since the page was opened is refused', async () => {
   const { file, order } = await approvalOrder();
   const shown = shownOf(siteDocsView(file));
-  const doc = JSON.parse(fs.readFileSync(order.awaiting[2].doc, 'utf8'));
+  const doc = JSON.parse(fs.readFileSync(order.awaiting[0].doc, 'utf8'));
   doc.body.pages[0].english += ' More.';
-  fs.writeFileSync(order.awaiting[2].doc, JSON.stringify(doc));
+  fs.writeFileSync(order.awaiting[0].doc, JSON.stringify(doc));
   const r = await approveSiteDocs(file, { typed: WORD, by, client, shown });
   assert.deepEqual(r, { ok: false, code: 'changed' });
-  assert.deepEqual(orderOf(file).signed, ['measurement-plan']);
+  assert.deepEqual(orderOf(file).signed, OURS);
 });
 
-test('one word approves the three; a double press records once',
+test('one word approves the copy; a double press records once',
   async () => {
     const { file } = await approvalOrder();
     const act = { typed: WORD, by, client, shown: shownOf(siteDocsView(file)) };
@@ -62,14 +63,14 @@ test('one word approves the three; a double press records once',
     const o = orderOf(file);
     assert.equal(o.signed.length, 4);
     assert.equal(o.awaiting.length, 0);
-    assert.equal(o.records.filter((r) => r.kind === 'sign-off').length, 3);
+    assert.equal(o.records.filter((r) => r.kind === 'sign-off').length, 1);
     assert.equal(siteDocsView(file).facts.at(-1).step,
       'documents-approved');
     assert.equal((await statusOf(file, 'website-copy')).clientApproval
       .name, by);
   });
 
-test('a change sends back that one document, with the note', async () => {
+test('a change sends the copy back, with the note', async () => {
   const { file } = await approvalOrder();
   const shown = shownOf(siteDocsView(file));
   const ask = { note: 'Say we deliver on Sundays.', by, shown };
@@ -79,14 +80,14 @@ test('a change sends back that one document, with the note', async () => {
     { ok: true });
   const o = orderOf(file);
   assert.equal(o.docChanges.length, 1);
-  assert.deepEqual(o.awaiting.map((x) => x.artifact),
-    ['website-brief', 'arabic-brand-sheet']);
+  assert.deepEqual(o.awaiting, []);
+  assert.deepEqual(o.signed, OURS);
   const e = await statusOf(file, 'website-copy');
   assert.equal(e.status, 'changes-requested');
   assert.match(e.openItems[0].item, /Sundays/);
   const v = siteDocsView(file);
   assert.equal(v.canApprove, false);
-  assert.equal(v.docs[2].state, 'change-asked');
+  assert.equal(v.docs[0].state, 'change-asked');
   const r = await approveSiteDocs(file, { typed: WORD, by, client,
     shown: shownOf(v) });
   assert.deepEqual(r, { ok: false, code: 'not-ready' });
@@ -113,19 +114,21 @@ test('under a new version the client reads what they signed, filed by '
     writtenBy: 'marketing-strategist', signedBy: 'account-manager' };
   const w = await openMakeHost(file, order);
   try {
-    const old = (await docOf(w, 'website-brief')).record;
+    const old = (await docOf(w, 'website-copy')).record;
+    const [first, ...rest] = old.body.pages;
     const doc = { record: { envelope: { ...old.envelope, version: 2 },
-      body: { ...old.body, objective: 'NEW UNSEEN WORDS' } } };
-    const runs = [{ role: 'marketing-strategist', kind: 'make' },
-      { role: 'account-manager', kind: 'sign-off', status: 'signed-off' }];
-    await filing(w, file, order, 'website-brief', { doc, runs },
+      body: { ...old.body, pages: [{ ...first, text: { ...first.text,
+        en: { ...first.text.en, body: 'NEW UNSEEN WORDS' } } },
+      ...rest] } } };
+    const runs = [{ role: 'copywriter', kind: 'make' },
+      { role: 'creative-director', kind: 'sign-off', status: 'signed-off' }];
+    await filing(w, file, order, 'website-copy', { doc, runs },
       { row: { clientApproval: 'typed' } }, { agents: null,
         write: (f, o) => fs.writeFileSync(f, JSON.stringify(o)) });
   } finally { await w.close(); }
-  const d = siteDocsView(file).docs.find((x) =>
-    x.artifact === 'website-brief');
+  const [d] = siteDocsView(file).docs;
   assert.equal(d.state, 'waiting');
-  assert.match(d.text, /NEW UNSEEN WORDS/);
+  assert.match(JSON.stringify(d.pages), /NEW UNSEEN WORDS/);
   assert.equal(d.approved.version, 1);
-  assert.doesNotMatch(d.approved.text, /NEW UNSEEN WORDS/);
+  assert.doesNotMatch(JSON.stringify(d.approved.pages), /NEW UNSEEN/);
 });
