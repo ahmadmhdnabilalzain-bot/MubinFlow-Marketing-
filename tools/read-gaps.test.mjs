@@ -40,8 +40,8 @@ test('open fields of the read go to the team, none to the client',
       assert.ok(order.businessRead);
       assert.equal(order.clientQuestions, undefined);
       // the read-back page to confirm is the only thing queued
-      assert.ok((order.clientQueue ?? []).every((m) =>
-        m.kind === 'read-back'));
+      assert.deepEqual(order.clientQueue.map((m) => m.kind),
+        ['read-back']);
       const rows = read(path.join(w.jobs, 'held.json'))
         .filter((r) => r.matter.startsWith('read-gap:'));
       assert.deepEqual(rows.map((r) => r.matter), ['read-gap:price-band']);
