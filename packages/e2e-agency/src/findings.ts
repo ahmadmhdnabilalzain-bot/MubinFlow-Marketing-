@@ -9,7 +9,6 @@ const CHECKS: Check[] = [
   ["E2E-05", (e) => e.gates.length === 0],
   ["E2E-06", (e) => e.jobs.some((j) => has(JSON.stringify(j),
     "no figures"))],
-  ["E2E-07", (e) => e.sent.acts.every((a) => a.state === "refused")],
   ["E2E-08", (e) => !e.local.profile && has(e.local.intake, "website")
     && has(e.said("web"), "private or local")],
   ["E2E-09", (e) => e.jobs.some((j) => has(JSON.stringify(j),

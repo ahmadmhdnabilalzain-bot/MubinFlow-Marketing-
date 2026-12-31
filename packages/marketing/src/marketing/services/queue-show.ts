@@ -23,7 +23,7 @@ export async function marketingShowReleased(p: MarketingActPorts,
   for (const { record } of l.records) {
     for (const x of record.actions) {
       const a = await p.store.get(client, "action", x.action);
-      if (a.ok && a.record.state === "stored") {
+      if (a.ok && a.record.state === "done") {
         await show(p, client, a.record);
       }
     }

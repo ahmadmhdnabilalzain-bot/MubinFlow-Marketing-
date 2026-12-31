@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { answerAndReturn } from "./answer-kit";
-import { chromium, pickTierForOrder, signInAs, startApp, type Server }
+import { chromium, orderAdsAtCheckout, signInAs, startApp, type Server }
   from "./kit";
 import { orderService, testPrices } from "./order-kit";
 
@@ -59,7 +59,7 @@ async function pay(p: Page, result: "paid" | "failed") {
   await p.click(`button[value=${result}]`);
 }
 
-describe("sign-up, tier, payment, invoice", () => {
+describe("sign-up, order, payment, invoice", () => {
   it("opens work after a paid order; no VAT line; invoice PDF",
     async () => {
       const ctx = await browser.newContext({ viewport: { width: 390,
@@ -201,7 +201,7 @@ describe("with no price set", () => {
     const ctx = await browser.newContext();
     const p = await ctx.newPage();
     await signUp(p, "unpriced@example.test", "Rimal Cafe");
-    await pickTierForOrder(p, "standard");
+    await orderAdsAtCheckout(p);
     await p.waitForSelector("[data-testid=order]");
     expect(await p.locator("form:has(input[name=order]) button").count())
       .toBe(0);

@@ -30,8 +30,9 @@ describe("tool host: release_request", () => {
       expect(a.output.shown).toBe(true);
       const g = await r.ports.store.get(CLIENT, "action", a.output.action);
       if (!g.ok) throw new Error(g.message);
-      expect(g.record.state).toBe("stored");
-      expect(g.record.attempts).toBe(0);
+      // shown to the client: the release is the act
+      expect(g.record.state).toBe("done");
+      expect(g.record.attempts).toBe(1);
       expect(g.record.payload.hash).toBe(marketingPayloadHash("report",
         { type: "report", client: CLIENT, artifact: "client-update",
           version: 1 }));

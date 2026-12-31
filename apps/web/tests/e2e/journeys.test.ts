@@ -204,24 +204,19 @@ describe("the agency's working list is not the client's form", () => {
   }, 120_000);
 });
 
-describe("the plan and the tiers", () => {
+describe("the plan", () => {
   it("show priced lines in plain AED, with no VAT line", async () => {
     const { p, ctx } = await as("owner");
     await p.goto(`${app.url}/client/plan`);
-    const tier = p.locator("[data-testid^=tier-]").first();
-    expect(await tier.locator("[data-testid=priced-line]").count())
+    const order = p.locator("[data-testid=chosen]");
+    expect(await order.locator("[data-testid=priced-line]").count())
       .toBeGreaterThan(0);
-    const text = await tier.innerText();
+    const text = await order.innerText();
     expect(text).toMatch(/AED|د\.إ/);
     expect(text).not.toContain("VAT");
-    expect(await tier.locator("[data-testid=vat]").count()).toBe(0);
+    expect(await order.locator("[data-testid=vat]").count()).toBe(0);
     expect(text).toContain("Total");
     await shot(p, "plan-en");
-    await p.goto(`${app.url}/client/waiting`);
-    expect(await p.locator("[data-testid^=lines-]").count())
-      .toBeGreaterThan(0);
-    await shot(p, "waiting-tiers-en");
-    await p.goto(`${app.url}/client/plan`);
     await arabic(p);
     expect(await main(p)).toContain("خطتك");
     expect(await p.locator("main").innerText()).not.toContain("ضريبة");

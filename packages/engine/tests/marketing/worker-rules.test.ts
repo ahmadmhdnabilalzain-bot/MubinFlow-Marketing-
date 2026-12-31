@@ -7,7 +7,8 @@ import {
 import * as rules from "../../src/marketing/worker-rules";
 import {
   marketingAmountMatches, marketingClassMayCarry, marketingHoldCanChange,
-  marketingChangedOnly, marketingLevelStops, marketingQuotaCount,
+  marketingAllowedState, marketingChangedOnly, marketingLevelStops,
+  marketingQuotaCount,
   marketingQuotaWindowStart, marketingRateLimitWait, marketingRetryWait,
 } from "../../src/marketing";
 
@@ -129,5 +130,13 @@ describe("what a change may touch", () => {
     expect(marketingChangedOnly(spec, { ...spec, id: "b" },
       ["placements"])).toBe(false);
     expect(marketingChangedOnly(null, spec, [])).toBe(false);
+  });
+});
+
+describe("the state an allowed action takes", () => {
+  it("is done for what is shown to the client, else the worker's", () => {
+    expect(marketingAllowedState("send-client-update")).toBe("done");
+    expect(marketingAllowedState("publish-post")).toBe("stored");
+    expect(marketingAllowedState("no-such-class")).toBe("stored");
   });
 });
