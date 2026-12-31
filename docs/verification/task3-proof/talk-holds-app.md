@@ -118,3 +118,17 @@ points filed: piece, why, facts, keep, done, result, material, decided,
     stops, needs
 piece, filled by code: client cafe, talk walk3 of channel consult
 ```
+
+## The live host seat through the real door (31 December)
+
+`packages/host-prod/tests/points-seat.test.ts`: a test host, the pointed
+store, the real knowledge door and usage log; only the model command is
+stood in. Order, then job and service on the usage line:
+
+- no order: INT-intake-cafe,
+  website, logo-and-identity, social-content
+  and seo-geo, social-campaigns
+- web1: C-0001-J001,
+  website
+- find1: C-0001-J002,
+  seo-geo

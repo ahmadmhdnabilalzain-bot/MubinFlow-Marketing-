@@ -6,6 +6,8 @@
 import { MarketingAgentId } from "@payroll/contract";
 import { MARKETING_COLLECTIONS, type MarketingCollection }
   from "./collections";
+import { marketingAllowedThen, marketingRemovedSince }
+  from "./stored-since";
 
 const words = (s: string) => new Set(s.split(" "));
 
@@ -76,6 +78,39 @@ function takeOut(root: unknown, path: Path): boolean {
   return false;
 }
 
+/** Whether all the check still fails is who a departed author may be
+ * or hand to: the record is read as it names them. */
+function authorLeft(record: unknown, issues:
+  readonly { path: PropertyKey[] }[]): boolean {
+  const by = isHeld(record)
+    ? (record["envelope"] as Held | undefined)?.["author"] : undefined;
+  return typeof by === "string" && SEATS.has(by) && issues.every((i) =>
+    /^envelope\.(author|handOff\.\d+\.to)$/.test(i.path.join(".")));
+}
+
+/** The two tables of a document that have one row each for the same
+ * thing: the section, the two lists and the key that pairs their rows. */
+const PAIRED: Record<string, [string, string, string, string]> = {
+  "task-log": ["rows", "moves", "times", "n"],
+  "project-plan": ["deliverables", "list", "parties", "id"],
+};
+
+/** A row left out of one paired table is left out of the other. */
+function matched(record: unknown): void {
+  if (!isHeld(record)) return;
+  const kind = (record["envelope"] as Held | undefined)?.["artifact"];
+  const pair = PAIRED[String(kind)];
+  if (!pair) return;
+  const [section, a, b, key] = pair;
+  const at = (record["body"] as Held | undefined)?.[section];
+  if (!isHeld(at) || !Array.isArray(at[a]) || !Array.isArray(at[b])) return;
+  const keys = (rows: unknown) => new Set((rows as Held[])
+    .map((r) => r?.[key]));
+  const [inA, inB] = [keys(at[a]), keys(at[b])];
+  at[a] = (at[a] as Held[]).filter((r) => inB.has(r?.[key]));
+  at[b] = (at[b] as Held[]).filter((r) => inA.has(r?.[key]));
+}
+
 /** A brief that marked a competitor or its customer claims "assumed";
  * the guess read leaves them out or asks. */
 function assumedBrief(record: unknown): boolean {
@@ -89,8 +124,12 @@ function assumedBrief(record: unknown): boolean {
 }
 
 /** Whether a record holds anything that has been removed. */
-export function marketingHoldsRemoved(record: unknown): boolean {
-  return removed(record, []) !== null
+export function marketingHoldsRemoved(record: unknown,
+  collection = ""): boolean {
+  return marketingRemovedSince(collection, record)
+    || marketingAllowedThen(collection, record)
+    || oneWay(collection, record)
+    || removed(record, []) !== null
     || assumedChain("document", record) || assumedBrief(record)
     || JSON.stringify(seated(record)) !== JSON.stringify(record);
 }
@@ -144,7 +183,8 @@ function oneWay(collection: string, record: unknown): boolean {
 export function marketingReadRetired(collection: string,
   stored: unknown): MarketingRetiredRead {
   if (GONE.has(collection) || assumedChain(collection, stored)
-    || oneWay(collection, stored)) {
+    || oneWay(collection, stored)
+    || marketingRemovedSince(collection, stored)) {
     return { hidden: true };
   }
   const record = without(collection, stored);
@@ -158,13 +198,23 @@ export function marketingReadRetired(collection: string,
   const now = structuredClone(record);
   for (let turn = 0; turn < 100; turn++) {
     const r = schema.safeParse(seated(now));
-    if (r.success) return { record: now };
+    if (r.success || authorLeft(now, r.error.issues)) {
+      return { record: now };
+    }
     const hit = r.error.issues.map((i) => {
       const at = i.path as Path;
       return removed(at.reduce<unknown>(
         (v, k) => (v as Held | undefined)?.[k], now), at);
     }).find((p) => p !== null);
     if (!hit || !takeOut(now, hit)) break;
+    matched(now);
   }
   return { hidden: true };
 }
+
+/** Whether a kind of document, or a collection, that has left the
+ * contract is named here, so that a store holding it still opens. */
+export const marketingKindRetired = (kind: string): boolean =>
+  VALUES.has(kind);
+export const marketingCollectionRetired = (name: string): boolean =>
+  GONE.has(name);

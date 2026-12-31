@@ -4,10 +4,14 @@
 // that has left. The store
 // runs it on every read. A record not of an old shape is untouched.
 import { marketingNoteUnplaced } from "./stored-money";
-import { MarketingPaidMediaPlanBody } from "@payroll/contract";
+import {
+  MarketingMeasurementPlanBody, MarketingOptimisationPlanBody,
+  MarketingPaidMediaPlanBody,
+} from "@payroll/contract";
 import { z } from "zod";
 import { marketingReadGuesses } from "./stored-guess";
 import { marketingReadRetired } from "./stored-retired";
+import { marketingReadSince } from "./stored-since";
 
 const Order = z.looseObject({
   estimate: z.looseObject({ roundsSold: z.literal(1) }) });
@@ -41,6 +45,8 @@ const held = (r: unknown) => (r !== null && typeof r === "object"
   ? r as Record<string, unknown> : {});
 
 const Plan = MarketingPaidMediaPlanBody.shape.audiences;
+const Targets = MarketingMeasurementPlanBody.shape.growthTargets;
+const Actions = MarketingOptimisationPlanBody.shape.actionsBySpecialist;
 
 /** Sections a later order took a key out of: by artifact, the section
  * and the keys it reads today. */
@@ -50,6 +56,11 @@ const READ: Record<string, [section: string, keys: () => string[]]> = {
     ["seconds", "targetSeconds", "thirdVendor"]],
   // a media plan's audiences are those its schema names, no others
   "paid-media-plan": ["audiences", () => Object.keys(Plan.shape)],
+  // a weekly plan instructs the specialists its schema names
+  "optimisation-plan": ["actionsBySpecialist",
+    () => Object.keys(Actions.shape)],
+  // there are no tiers
+  "measurement-plan": ["growthTargets", () => Object.keys(Targets.shape)],
 };
 
 /** A document written before its key left is read without it. */
@@ -70,8 +81,11 @@ const STEPS: Record<string, (r: unknown) => unknown> = {
   document: (r) => keyLeft(marketingReadGuesses(r)),
 };
 
-export const marketingUpgradeStored = (collection: string,
-  record: unknown): unknown => STEPS[collection]?.(record) ?? record;
+export function marketingUpgradeStored(collection: string,
+  record: unknown): unknown {
+  const now = marketingReadSince(collection, record);
+  return STEPS[collection]?.(now) ?? now;
+}
 
 /** A stored record as a read answers it, or `undefined` when it is
  * work that is no longer done and is not read. */

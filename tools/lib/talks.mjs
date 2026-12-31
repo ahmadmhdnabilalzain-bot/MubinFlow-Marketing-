@@ -314,6 +314,8 @@ const good = (talks, i) => lastGood.set(talks,
   { ...lastGood.get(talks), [i]: copyOf(talks[i]) });
 
 async function kept(talks, i, spec) {
+  // the points call needs the job the talk is filed for
+  fromList(talks, talks[i]);
   await pointTurns(talks[i]);
   onRecord(talks[i]);
   if (spec.work) talks[i] = { ...talks[i], work: spec.work() };
