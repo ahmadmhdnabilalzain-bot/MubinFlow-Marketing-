@@ -1118,6 +1118,16 @@
     "fdee20f8878d7031 ff8cce52cfc6ab31 ff91de01a43b2bfc fff883a01e9431f0"
    ],
    "kept": {
+     "the owner keeps the app screens of the two products (5do)": [
+      ["docs/verification/walk-in/folder/screens/",
+       "broker-home-phone.webp"],
+      ["docs/verification/walk-in/folder/screens/",
+       "broker-home.webp"],
+      ["docs/verification/walk-in/folder/screens/",
+       "projects-project-home-phone.webp"],
+      ["docs/verification/walk-in/folder/screens/",
+       "projects-project-home.webp"]
+     ]
 
    }
   },

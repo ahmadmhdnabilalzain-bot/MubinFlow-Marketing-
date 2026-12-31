@@ -222,5 +222,21 @@
  "tools/lib/site-fonts/Inter-OFL.txt",
  "jobs/fixtures/made-order-awaiting-brief/order.json.store/format.json",
  "jobs/fixtures/made-order-awaiting-brief/order.json.store/ids.jsonl",
- "lab/w-make-facts/order.json.store/format.json"
+ "lab/w-make-facts/order.json.store/format.json",
+ [
+  "docs/verification/walk-in/folder/screens/",
+  "broker-home-phone.webp"
+ ],
+ [
+  "docs/verification/walk-in/folder/screens/",
+  "broker-home.webp"
+ ],
+ [
+  "docs/verification/walk-in/folder/screens/",
+  "projects-project-home-phone.webp"
+ ],
+ [
+  "docs/verification/walk-in/folder/screens/",
+  "projects-project-home.webp"
+ ]
 ]

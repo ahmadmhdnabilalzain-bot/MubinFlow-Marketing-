@@ -2164,13 +2164,9 @@ docs/verification/walk-in/folder/index.html | unused files of docs/verification 
 docs/verification/walk-in/folder/rich-media.json | the walk-in folder, read and named by nothing, goes | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 110 | 3d77a36d85701c79
 docs/verification/walk-in/folder/walk-in.js | the walk-in folder, read and named by nothing, goes | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 638747 | 1f29d8a6e6448104
 
-## docs/verification/walk-in/folder/screens (6)
-docs/verification/walk-in/folder/screens/broker-home-phone.webp | the four walk-in copies go, the originals are kept | path,name,folder in code, tests, data, kept papers (26 Dec, again today); still named in old records only | 49038 | 0d2f7790d2796705
-docs/verification/walk-in/folder/screens/broker-home.webp | the four walk-in copies go, the originals are kept | path,name,folder in code, tests, data, kept papers (26 Dec, again today); still named in old records only | 140320 | 19dd4e4138b93d16
+## docs/verification/walk-in/folder/screens (2)
 docs/verification/walk-in/folder/screens/marketing-concepts-phone.webp | the Marketing app's screenshots leave docs | path,name,folder in code, tests, data, kept papers (26 Dec, again today); still named in old records only | 91522 | f174da9eb1eebd39
 docs/verification/walk-in/folder/screens/marketing-concepts.webp | the Marketing app's screenshots leave docs | path,name,folder in code, tests, data, kept papers (26 Dec, again today); still named in old records only | 98134 | ba816a89c7baa458
-docs/verification/walk-in/folder/screens/projects-project-home-phone.webp | the four walk-in copies go, the originals are kept | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 64016 | 3f7c58b211e585db
-docs/verification/walk-in/folder/screens/projects-project-home.webp | the four walk-in copies go, the originals are kept | path,name,folder in code, tests, data, kept papers (26 Dec, again today); still named in old records only | 164316 | fcd672b62a983575
 
 ## jobs/fixtures-own-site/internal/INT-mubinflow-ae-site (1)
 jobs/fixtures-own-site/internal/INT-mubinflow-ae-site/usage.jsonl | trial usage files gone, unsummed calls kept in spend/ | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 251595 | 1723a3eb841bd287
