@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-31T19:37Z
+Updated: 2026-12-31T21:13Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 and task 3 are on main, nine proofs there passed; two mends are open. File
@@ -35,7 +35,7 @@ stands here or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 31 DECEMBER, 19:37Z
+## NOW, 31 DECEMBER, 21:13Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, its
   tree equal to the version checked (4165e32c28, 77 parts of 77 green) and
@@ -45,21 +45,28 @@ stands here or in the files below.
   52976420617, second start: 77 of 77 green at 16:36Z.
 - THREE MENDS go in before they are done, all from task 4's 920c6363e8. None
   is ready; the independent looks sent each back:
-  1. First chat, `claude/w-chat-gates` df18eaf7c1 (2gk4rTo8o345jBYriQ).
-  Ruled: a guard on wording asks once and keeps; a must (licence, logo file,
-  consent, a listed name) is never closed by repeating; a reply that is no
-  plain yes goes to the closing reader and payment waits; a consent is only
-  the client's; a given answer is never replaced by a weaker one; a row is
-  one per order, line and opening. Owed: a property test of 300 random
-  chats, one last look, the long suites.
-  2. Talks, `claude/w-talk-whole` 24bb91dc07 (2fPSbuzpABQ3phnLpj): every
-  call to a seat leaves a record and ONE function (engine `talk-calls.ts`)
-  says who is due; no clock reads a text. Owed: the last old clocks moved,
-  the app's roads in the property test, one more look.
-  3. A ruler's words, `claude/w-talk-asks` ffd8fc3f36 (2ejoSGLxYuHDmuktdC):
-  only the website gives its manager the order's brief and chat; social,
-  logo, search and ads do not (true on main too). Being built: every ruling
-  in all five shows that order's own words, or it waits with one row.
+  1. First chat, `claude/w-chat-gates` d3716d1aba (2gk4rTo8o345jBYriQ).
+  Ruled: a must (licence, logo file, consent, a listed name) is never closed
+  by repeating; code never judges meaning: what is no exact listed form goes
+  to the closing reader with the client's newest words; a consent is only
+  the client's; a given answer is never lost; "we have no licence" keeps
+  payment SHUT, one row to the team before payment. The third look: all
+  lines right in 200 of 200 random chats, four rare faults (F1 to F4, sent
+  20:42Z). Owed: those four, a short look, the long suites.
+  2. Talks. A seat is called in ONE way only: due by the engine's function,
+  its record written, asked once, the record ended. Cut in two by folder:
+  packages/ on `claude/w-talk-tests` 4432a6edd7 (an agent inside the lead's
+  session), tools/ on `claude/w-talk-whole` 8351e35ab5 (2fPSbuzpABQ3phnLpj),
+  which merges the first. Random talks: tools 197 of 200; before the mend
+  the gate had 190 and the app's own wake 27 of 200. The early check, run
+  53018261924 on 8bbb693be1: 64 of 77 parts green; the talk reds are the
+  list of 19 sent to that worker.
+  3. A ruler's words, `claude/w-talk-asks` 0e35126888 (2ejoSGLxYuHDmuktdC):
+  the host's rulings in all five services read that order's own brief and
+  words at the ruling, or wait. Owed: change requests shown under their
+  order, the gate's ruler and the chat desk the same way, two orders of one
+  service, one forced dispute filed for each service.
+- The check now has 81 parts: package suites over 24 shards, 50f4702169.
 - The limit of running sessions of the account is shared with their jewelry
   project (never touched). A worker that gets no machine is asked again by a
   short message; a finished worker's machine takes the next unit.
@@ -70,17 +77,19 @@ stands here or in the files below.
   date, not the product: a stand-in seat gives its points, a silent one
   carries the mark `noAnswer`, an order is placed without the old tiers.
 - Task 4: `claude/w-every-task-2` 6afa8cf88d: 960 tasks listed. An
-  independent look asked for more; `claude/w-task-doors` 3c5cf236bc (a
-  worker inside the lead's session) builds one door for each kind of task,
-  which refuses a task without one of the 23 and files it for the account
-  manager. A look sent it back: a stopped work's row closes only with that
-  same work, every alert names an agent, the store itself checks. Then the
-  three mends and the doors join into w-every-task-2: quick doors, proof on
-  that head, one pull request, check, merge, proof on main. Tell the owner
-  of the duties no step does (private notes).
-- Task 5: `claude/w-clean-code` 20befe2175 (2dqaQxp1hYZsZcdyPA) holds
+  independent look asked for more; `claude/w-task-doors` 9a42b522d5 (an
+  agent inside the lead's session, tree rev4) has one door for each kind of
+  task, which refuses a task without one of the 23. Two looks sent it back:
+  a stopped work's row could close by another work. Rebuilt: each kind of
+  work names itself (`work-names.ts`), each run says done or not done. Owed:
+  its tests, 200 random sequences, the proof on real payloads, a third look.
+  Then the three mends and the doors join into w-every-task-2: quick doors,
+  proof on that head, one pull request, check, merge, proof on main. Tell
+  the owner of the duties no step does (private notes).
+- Task 5: `claude/w-clean-code` d5349a4e56 (2dqaQxp1hYZsZcdyPA) holds
   w-clean-own-order and w-clean-names. A look (2dZBSRezTd2M5ezsYT) sent it
-  back: tests of live code, stored orders and some checkers return. Joined
+  back; what it named is brought back, a run of all packages goes on (two
+  reds to explain), then its second look. Joined
   last, after task 4: own check, merge, proof. UNWIRED goes only with no
   live caller, no sold line and no order; skills/ is not touched; nothing is
   deleted on main yet.
@@ -106,7 +115,7 @@ stands here or in the files below.
   of the work stays theirs: the website's copy, not the brief or the brand
   sheet. The client's one yes stands on the signed brief. After payment a
   missing fact goes to our team, never to the client. A licence left out
-  keeps payment shut; "we have none" gives our team one row. A check that
+  or "we have none" keeps payment shut, with one row to our team. A check that
   reads once and answers nobody is no talk; a reviewer's "later" holds only
   what no step needs, all else is a gap that stops payment.
 

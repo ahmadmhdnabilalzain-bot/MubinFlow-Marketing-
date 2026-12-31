@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 23,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "to main next, from its own branch. The owner is \"they\". ",
