@@ -7,10 +7,13 @@ import { marketingClientLine } from "@payroll/contract";
 
 export async function fileStop(records: ServiceRecords, ports: unknown,
   o: { client: string; id: string; words: string; seat: string;
-    at: string }): Promise<void> {
+    at: string; ids?: readonly string[] | undefined }): Promise<void> {
   const { client, id, at } = o;
   const key = `${client}/stop-request/${id}`;
-  if (await records.get("senior-queue", key)) return;
+  for (const one of new Set([id, ...o.ids ?? []])) {
+    if (await records.get("senior-queue",
+      `${client}/stop-request/${one}`)) return;
+  }
   await fileMatter({ records } as never, key, { client,
     kind: "client-asks-to-stop", at, seat: o.seat, reasons: [o.words] });
   await queueClientMessage({ host: { ports }, records } as never, { client,

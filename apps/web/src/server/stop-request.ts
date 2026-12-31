@@ -12,34 +12,25 @@ export const TOLD = "account-manager";
 export const asksToStop = (words: string): boolean =>
   STOP_WORDS.some((w) => w.test(words));
 
-/** Rows not yet filed. Held by this process: the message itself is
- * already in the talk. */
-const owed = new Map<string, { client: string; id: string;
-  words: string; at: string }>();
-
-async function file(w: { client: string; id: string; words: string;
-  at: string }) {
-  const { records, ports } = await kit();
-  if (!records) throw new Error("no records");
-  const node = await loadServer<typeof Node>("stop-request-node.ts");
-  await node.fileStop(records, ports, { ...w, seat: TOLD });
-}
-
-/** `id` names the message, so a second send of it is the same row. A
- * row that cannot be filed is logged and tried again on this client's
- * next message; the message and its turn go on. */
-export async function passStop(client: string, id: string, words: string,
+/** A row for each message that asks to stop and has none: `id` names
+ * the message, so it is one row however often the talk is read. One that
+ * cannot be filed is logged and tried when the next turn starts; the
+ * message and its turn go on. */
+export async function passStops(client: string,
+  said: readonly { id: string; text: string;
+    /** Every message a turn of the record holds. */
+    ids?: readonly string[] | undefined }[],
   now: () => string = () => new Date().toISOString()): Promise<void> {
-  if (asksToStop(words)) {
-    owed.set(`${client}/${id}`, { client, id, words, at: now() });
-  }
-  for (const [key, w] of owed) {
-    if (w.client !== client) continue;
+  for (const m of said.filter((x) => asksToStop(x.text))) {
     try {
-      await file(w);
-      owed.delete(key);
+      const { records, ports } = await kit();
+      if (!records) throw new Error("no records");
+      const node = await loadServer<typeof Node>("stop-request-node.ts");
+      await node.fileStop(records, ports,
+        { client, id: m.id,
+        ids: m.ids, words: m.text, seat: TOLD, at: now() });
     } catch (e) {
-      console.error(`stop request ${w.id} of ${client} not filed: ${
+      console.error(`stop request ${m.id} of ${client} not filed: ${
         String(e)}`);
     }
   }
