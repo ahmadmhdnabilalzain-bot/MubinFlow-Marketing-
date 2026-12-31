@@ -22,8 +22,10 @@ describe("rows holding removed values", () => {
     expect(got.ok && (got.record as { kinds: string[] }).kinds)
       .toEqual(["image"]);
     const rows = await store.list(C, "service-price");
-    expect(rows.ok && rows.records).toEqual([]);
-    const many = await store.many!(C, ["content-choice", "service-price"]);
-    expect(many.ok && many.byCollection["service-price"]).toEqual([]);
+    // the price rows went with the tiers: the kind is not read at all
+    expect(rows.ok).toBe(false);
+    const many = await store.many!(C, ["content-choice"]);
+    expect(many.ok && many.byCollection["content-choice"])
+      .toHaveLength(1);
   });
 });

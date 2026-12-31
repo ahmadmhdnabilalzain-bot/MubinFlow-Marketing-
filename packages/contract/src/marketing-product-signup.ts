@@ -79,7 +79,7 @@ const SignupOrderBase = z.strictObject({
   /** Payment pages closed with the provider when the client changed the
    * plan: money that lands on one opens nothing. */
   closedPages: z.array(text(1, 200)).optional(),
-  /** What each payment page was made for: service, tier and package. */
+  /** What each payment page was made for: service and package. */
   pages: z.record(text(1, 200), text(1, 300)).optional(),
   /** Money taken for a page that no longer matches the order: kept, and
    * no work starts. `missing`: it starts by itself once nothing is. */

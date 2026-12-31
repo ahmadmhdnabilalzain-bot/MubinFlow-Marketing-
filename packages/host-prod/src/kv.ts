@@ -1,5 +1,6 @@
 // The host's small key-value area in the database: the alert book's
 // storage and the worker service's records, for every process.
+import { marketingPointedRecords } from "@payroll/marketing/marketing";
 import type { KeyValue } from "@payroll/marketing-watch";
 import {
   profileStore, type ServiceRecords,
@@ -73,5 +74,7 @@ ServiceRecords & { putIfAbsent(c: string, k: string, v: unknown):
     },
   };
   // an approval a service writes is on the client's profile at once
-  return filingApprovals(plain, profileStore(env, () => plain));
+  // a talk kept in a record is held to the points like one of the store
+  return marketingPointedRecords(
+    filingApprovals(plain, profileStore(env, () => plain)));
 }

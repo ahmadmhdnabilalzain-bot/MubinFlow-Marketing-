@@ -2,7 +2,7 @@
 // we manage their paid ads. One record for each order. Two amounts of
 // money stay apart: the monthly ad budget is the client's own, paid to
 // the platforms on their own ad account; our fee is a different amount
-// and is not held here (prices are held, so its slot is unpriced).
+// and is not held here.
 import { z } from "zod";
 import { MARKETING_RUNAWAY_CHARS } from "./primitives";
 import { MARKETING_URL_CHARS } from "./marketing-bounds";
@@ -35,10 +35,6 @@ export const ADS_EMIRATES = ["abu-dhabi", "dubai", "sharjah", "ajman",
   "umm-al-quwain", "ras-al-khaimah", "fujairah"] as const;
 export const ADS_LANGUAGES = ["english", "modern-standard-arabic",
   "emirati-arabic"] as const;
-/** The package tiers. A form may be saved without one; it is not
- * paid for until one is chosen. */
-export const ADS_TIERS = ["start", "grow", "everywhere"] as const;
-
 const MetaId = z.string().trim().regex(/^\d{5,30}$/,
   "a number of 5 to 30 digits, as Meta shows it");
 const Https = z.string().trim()
@@ -80,8 +76,6 @@ export const MarketingAdsFormInput = z.strictObject({
   /** Whole dirhams a month, typed by the client, paid by them to the
    * platforms. Never added to our fee, never taken by us. */
   monthlyAdBudgetAed: z.number().int().positive().max(10_000_000),
-  /** The tier asked for, or `null` while none is chosen. */
-  tier: z.enum(ADS_TIERS).nullable(),
   /** Where Meta sends people: needed when Meta is ticked and the goal
    * is enquiries or bookings; else left out. */
   destination: MarketingAdsDestination.nullable().optional(),
@@ -131,11 +125,6 @@ export const MarketingAdsForm = z.strictObject({
     monthlyAed: z.number().int().positive(),
     paidTo: z.literal("platforms"),
   }),
-  /** Our fee: a different amount, held unpriced (4ro). */
-  package: z.strictObject({
-    tier: z.enum(ADS_TIERS).nullable(),
-    price: z.null(),
-  }),
   /** Where Meta sends people, when the goal needs one. */
   destination: MarketingAdsDestination.optional(),
   /** What the ticked platforms needed to know (`ADS_NEEDS`). */
@@ -179,7 +168,6 @@ export function marketingAdsFormFields(f: {
     emirates: f.getAll("emirate").map(String),
     languages: f.getAll("language").map(String),
     monthlyAdBudgetAed: /^\d+$/.test(budget) ? Number(budget) : NaN,
-    tier: s("tier") || null,
     accounts,
     ...(destinationOf(s) ? { destination: destinationOf(s) } : {}),
   };

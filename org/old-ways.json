@@ -275,6 +275,21 @@
                    ]
           },
           {
+           "id": "5di-tiers",
+           "order": "5di",
+           "old": "a tier or package asked for, kept or priced by tier",
+           "words": ["\\bADS_TIERS\\b", "CHOOSE_PACKAGE",
+                     "bad-tier", "noTiers", "choose a tier",
+                     "(checkout|me)\\.tier\\b",
+                     "ServicePrice\\b"],
+           "only": ["^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/(?!messages/arabic-records/)",
+                    "^apps/web/scripts/", "^tools/(?!.*test)", "^agents/",
+                    "^org/client-arabic/groups/"],
+           "plant": {"file": "apps/web/src/a.ts",
+                     "text": "error: \"bad-tier\""}
+          },
+          {
            "id": "5dj",
            "order": "5dj",
            "old": "packages of other than 12 and 24 pieces",

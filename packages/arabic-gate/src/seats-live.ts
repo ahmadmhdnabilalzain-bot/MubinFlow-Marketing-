@@ -8,6 +8,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { marketingPointsNow } from "@payroll/contract/holding";
 import type { MarketingSeat } from "./approve";
 import { SILENT_EXIT } from "../../../tools/lib/claude-run.mjs";
 import { noAnswer } from "../../../tools/lib/seat-silence.mjs";
@@ -67,7 +68,8 @@ export function marketingClaudeSeat(name: string, o: SeatOptions,
   return { seat: name, model, ask: async (task) => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "arabic-seat-"));
     const [t, out] = [path.join(dir, "task.md"), path.join(dir, "out.md")];
-    fs.writeFileSync(t, task);
+    // the points a talk's move asks for, which its process cannot see
+    fs.writeFileSync(t, marketingPointsNow(task));
     await run(["tools/claude-seat.mjs", "--model", model, "--system",
       path.join(o.repo, "agents", o.role, "agent.md"), "--task", t, "--out",
       out, "--job", o.job, "--step", `${o.step}-${++n}`, "--role", o.role,
