@@ -116,11 +116,12 @@ export function createFlow(d: FlowDeps) {
     return refuse("no-price",
       "The price is not set yet. Your order waits at payment.");
   }
-  /** The plan the client filed for an earlier start, unless it has been
+  /** The plan the client filed for this start or an earlier one (a
+   * month from a day is not always its 30 days), unless it has been
    * paid for already. */
   async function movedPlan(client: string, start: string, id: string) {
     const key = await d.planned?.(client);
-    if (!key || key.slice(0, 10) >= start) return {};
+    if (!key || key.slice(0, 10) > start) return {};
     const paid = (await d.book.orders(client)).some((o) => o.id !== id
       && o.state === "paid"
       && marketingOrderPlanKey(o) === key);

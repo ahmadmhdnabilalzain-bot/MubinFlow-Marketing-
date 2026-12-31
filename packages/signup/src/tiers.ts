@@ -1,16 +1,15 @@
-// The tiers of a client are the rows of its latest agency
-// recommendation. Choosing one writes the period's price of each
-// service of the tier through the records unit (one record for each
-// client, period and service); the order's service lines are read back
-// from those records, so the order and the records cannot differ.
+// No tier is on offer: the owner sells services by the price table.
+// What is left writes a tier's service prices for a period through the
+// records unit (one record for each client, period and service); the
+// order's service lines are read back from those records.
 import {
   marketingServicePrices, marketingWriteServicePrice,
   type MarketingStore,
 } from "@payroll/marketing/marketing";
-import { tierLinesFrom, type TierLines, type TierService } from "./order";
+import type { TierLines, TierService } from "./order";
 
 export interface Tiers {
-  /** The tiers on offer to a client, in the recommendation's order. */
+  /** The tiers on offer to a client: none. */
   of(client: string): Promise<TierLines[]>;
   /** Writes the tier's service prices for the period (its key) and
    * answers the service lines as the records hold them. */
@@ -18,21 +17,10 @@ export interface Tiers {
   Promise<TierService[] | null>;
 }
 
-const RECOMMENDATION = "agency-recommendation";
-
 export function storeTiers(store: MarketingStore, now: () => Date):
 Tiers {
   return {
-    async of(client) {
-      const l = await store.list(client, "document");
-      if (!l.ok) return [];
-      const docs = l.records.map((r) => r.record)
-        .filter((d) => d.envelope.artifact === RECOMMENDATION)
-        .sort((a, b) => b.envelope.version - a.envelope.version);
-      const rows = (docs[0]?.body as { tiers?: unknown[] } | undefined)
-        ?.tiers ?? [];
-      return rows.flatMap((r) => tierLinesFrom(r) ?? []);
-    },
+    of: async () => [],
     async prices(client, period, t) {
       for (const s of t.services) {
         const w = await marketingWriteServicePrice(store, { client,

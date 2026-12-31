@@ -377,3 +377,14 @@ export async function getDoc(r: M2aRig, artifact: string, version: number,
   return d ? { ok: true as const, record: d.record, version: d.version }
     : { ok: false as const, message: "no such document" };
 }
+
+/** The task that asked a talk: the work a manager who rules it reads. */
+export const ASKING = "0a0a0a0a-0000-4000-8000-000000000001";
+export async function askingTask(store: M2aRig["ports"]["store"],
+  id: string = ASKING, agent = "copywriter") {
+  const made = await store.create(CLIENT, "task", { id, client: CLIENT,
+    agent: agent as never, artifact: "client-brief" as never, version: 1,
+    step: "start", todo: "Write the first offer.", builtFrom: [],
+    period: PERIOD, state: "done", createdAt: "2026-12-01T00:00:00Z" });
+  if (!made.ok) throw new Error(made.message);
+}

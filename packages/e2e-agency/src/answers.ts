@@ -7,13 +7,13 @@ import type { DecisionList } from "./decisions";
 export function answerAll(waiting: readonly MarketingStep[],
   have: DecisionList): DecisionList {
   const out = [...have];
+  // the one yes is given with the order, so the owner pays at once:
+  // no document is waited for before the money (5dq, 5dw)
+  if (!out.some((d) => d.kind === "pay")) {
+    out.push({ kind: "pay", id: "pay-1", by: "owner",
+      at: new Date().toISOString() });
+  }
   for (const s of waiting) {
-    // the owner pays once the brief is approved: the one yes (5dr)
-    if (s.artifact === "client-brief"
-      && !out.some((d) => d.kind === "pay")) {
-      out.push({ kind: "pay", id: "pay-1", by: "owner",
-        at: new Date().toISOString() });
-    }
     const kind = s.kind === "release" ? "release-document"
       : s.kind === "client-approve" ? "approve-document" : undefined;
     if (!kind) continue;

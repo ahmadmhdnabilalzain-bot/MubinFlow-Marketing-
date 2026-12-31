@@ -99,14 +99,14 @@ export async function openAndStudy(r: Road) {
   const made: any = await r.w.ports.store.list(r.client, "document");
   expect(made.records.map((x: any) => x.record.envelope).map(
     (e: any) => `${e.artifact} ${e.status}`).sort()).toEqual([
-    "arabic-brand-sheet", "brand-guidelines",
-    "client-brief", "content-pillars", "marketing-strategy",
-    "research-dossier"].map((a) => `${a} signed-off`));
+    "arabic-brand-sheet", "brand-guidelines", "client-brief",
+    "content-pillars", "marketing-strategy", "research-dossier",
+  ].map((a) => `${a} signed-off`));
   const units = await r.w.h.db.query("select state, count(*)::int as n "
     + "from queue_units where kind = 'agent-run' group by state");
   r.acct.add("Study", `${ran} agent runs, each a unit of the queue, `
-    + "made the brief, the dossier and the strategy; nothing "
-    + "waits on the client but the brief.",
+    + "made the brief, the dossier, the guidelines and the "
+    + "strategy; no plan or recommendation waits on the client.",
   { waiting: names, units: units.rows });
 }
 
@@ -138,15 +138,17 @@ export async function orderAndSayYes(r: Road) {
       goal: "enquiries", package: 1 } as never);
   expect(form, JSON.stringify(form)).toMatchObject({ ok: true });
   await s.flow.stampPackage(r.client, r.order, 1);
-  // before the list and the yes, no money is taken (5dp)
+  // no money is taken while the logo is not answered (4lu, 5dp)
   expect(await s.flow.payState(r.client, r.order))
-    .toMatchObject({ ok: false, code: "list-not-complete" });
+    .toMatchObject({ ok: false, code: "order-waits" });
   await completeList(w.h.ports.store, r.client, r.order, SERVICE);
   // in that chat: they bring their own logo (4lu)
   const chat = await answerLogo(r);
   expect(await marketingYesOnOrder(w.h.ports.store, r.client, r.order, {
     at: w.time.iso(), by: r.owner!.userId,
     hash: marketingBriefHash(chat) })).toBe(true);
+  expect(await s.flow.payState(r.client, r.order))
+    .toMatchObject({ ok: true });
   r.acct.add("Order and yes", "The client picked the social package of 12 "
     + "posts, answered its one checklist chat and said yes once to the "
     + "whole brief.", { order: r.order });
@@ -199,6 +201,12 @@ export async function answerUntilPlanned(r: Road) {
 
 export async function answerUntilCalendar(r: Road) {
   const rounds: string[][] = [];
+  // the one yes stands on the brief: nothing about it is asked again
+  await walk(r);
+  const asked = () => r.waiting.map(name).filter((n) =>
+    /^release (client-brief|marketing-strategy) /.test(n)
+    || n.includes(" client-brief "));
+  expect(asked()).toEqual([]);
   for (let i = 0; i < 12; i += 1) {
     const said = await answerOwner(r);
     rounds.push(said);
@@ -211,7 +219,10 @@ export async function answerUntilCalendar(r: Road) {
     by.set(x.record.envelope.artifact, x.record.envelope.status);
   }
   expect(by.get("content-calendar")).toBe("released");
+  // the one yes is the client's: no plan paper is released (5dq)
+  expect(by.get("client-brief")).toBe("signed-off");
   expect(by.get("marketing-strategy")).toBe("signed-off");
+  expect(asked()).toEqual([]);
   const sw: any = await r.w.ports.store.get(r.client, "switch", r.client);
   expect(sw.record).toMatchObject({ planApproved: true, level: 1 });
   r.acct.add("The plan and the calendar", `${rounds.flat().length} `

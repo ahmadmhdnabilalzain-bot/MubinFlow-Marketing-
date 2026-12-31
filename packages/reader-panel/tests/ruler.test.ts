@@ -30,6 +30,21 @@ describe("a side's receipt of the panel's ruling", () => {
     await expect(answering({ words: "So." }).rule(TALK)).rejects
       .toThrow(/not shown the work/);
   });
+  it("puts no take-back without the case, and shows it whole", async () => {
+    await expect(answering({ takeBack: true, words: "So." })
+      .takeBack!(TALK, "Take it back?", undefined))
+      .rejects.toThrow(/not shown/);
+    let task = "";
+    const seats = panelRuler({ run: async (r: { task?: string;
+      dispatch: (n: string, i: unknown) => Promise<unknown> }) => {
+      task = JSON.stringify(r);
+      await r.dispatch("submit_words", { takeBack: true, words: "So." });
+      return { reason: "finished", turns: 1, costMicros: 1, usage: {
+        inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
+    } } as never, "m");
+    await seats.takeBack!(TALK, "Take it back?", SEEN);
+    for (const part of Object.values(SEEN)) expect(task).toContain(part);
+  });
   it("says nothing of stands where the ruler does not", async () => {
     expect(await answering({ words: "So." }).rule(TALK, SEEN))
       .not.toHaveProperty("stands", expect.any(Boolean));

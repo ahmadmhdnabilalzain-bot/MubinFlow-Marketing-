@@ -31,7 +31,7 @@ export async function ordered(service = "website") {
     return (await read()).session!;
   };
   const choose = (s: string) =>
-    w.flow.choose(client, "standard", PERIOD, s);
+    w.flow.choose(client, "", PERIOD, s);
   return { w, prices, client, id: order.id, started, told, deps, read,
     paid, page, choose };
 }

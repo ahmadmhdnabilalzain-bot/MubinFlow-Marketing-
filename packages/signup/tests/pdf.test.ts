@@ -13,7 +13,8 @@ describe("the invoice PDF", () => {
     const rows = invoiceRows(inv);
     expect(rows.some((r) => r.en.startsWith("VAT"))).toBe(false);
     expect(rows.some((r) => r.ar.length > 0)).toBe(true);
-    expect(rows.some((r) => r.en.startsWith("Boosting"))).toBe(true);
+    expect(rows.some((r) => r.en.includes("Your website, full price")))
+      .toBe(true);
     expect(rows.some((r) => r.en.includes("accountant"))).toBe(false);
     const bytes = buildPdf(rows);
     const text = Buffer.from(bytes).toString("latin1");

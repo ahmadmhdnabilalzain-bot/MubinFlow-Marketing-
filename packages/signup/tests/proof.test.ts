@@ -3,7 +3,7 @@ import {
   buildPdf, handleCallback, invoiceRows, maySpend, type PayEvent,
 } from "../src";
 import {
-  giveRecommendation, keyOf, payByEvent, PERIOD, PERIOD_KEY, signedUp,
+  keyOf, payByEvent, PERIOD, PERIOD_KEY, SERVICE, signedUp,
   world,
 } from "./kit";
 
@@ -39,7 +39,8 @@ describe("sign-up to open work, on the scripted provider", () => {
     expect(inv!.title).toBe("Invoice");
     expect("vat" in inv!).toBe(false);
     expect(inv!.grossFils).toBe(inv!.netFils);
-    expect(inv!.lines.some((l) => l.taxNote)).toBe(true);
+    expect(inv!.lines.map((l) => l.description))
+      .toEqual(["Your website, full price"]);
     const pdf = buildPdf(invoiceRows(inv!));
     expect(new TextDecoder().decode(pdf.slice(0, 8))).toBe("%PDF-1.4");
     const paid = await w.book.order(client, p.id);
@@ -102,9 +103,8 @@ describe("sign-up to open work, on the scripted provider", () => {
       business: "Dune Studio", terms: w.texts.terms.version,
       privacy: w.texts.privacy.version });
     if (!c.ok) throw new Error();
-    await giveRecommendation(w, c.client);
-    const o = await w.flow.choose(c.client, "standard", PERIOD);
-    if (!o.ok) throw new Error();
+    const o = await w.flow.choose(c.client, "", PERIOD, SERVICE);
+    if (!o.ok) throw new Error(o.message);
     await payByEvent(w, c.client, o.order.id);
     const paid = await w.book.order(c.client, o.order.id);
     expect(paid?.invoice).toBe("INV-operator-own-2026-00002");

@@ -11,9 +11,10 @@ import {
   marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
-  marketingTalkWaits,
+  marketingTalkWaits, marketingSeenText, type MarketingSeen,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
+import { marketingRuling } from "@payroll/contract/ruling";
 import {
   MARKETING_SAY_FULL, MARKETING_TALK_RULING_ASKS } from "@payroll/contract";
 import {
@@ -189,26 +190,33 @@ const must = (m: MarketingTalkMove) => {
 const ruled = (t: MarketingTalk) =>
   t.turns.some((x) => x.kind === "ruling");
 
+/** The director's ruling, the whole case ahead of the talk. */
+const directorRules = marketingRuling(async (t: MarketingTalk,
+  by: MarketingTalk["asker"], say: MarketingCouncilSay,
+  seen: MarketingSeen): Promise<MarketingTalk | null> => {
+  // the director's own seat is asked: the chair is a party
+  const r = await say(by, `${SYSTEM} You are the ${by}.`,
+    "Rule on the ruling the two cannot agree. Answer "
+    + '{"ruling": words, "stands": true or false}: false says the '
+    + "ruling of the chair does not stand. " + MARKETING_SAY_FULL
+    + `\n\n${marketingSeenText(seen)}\n\n${talkText(t)}`, (o) => {
+      if (typeof o["stands"] !== "boolean") {
+        throw new Error("no stands true or false");
+      }
+      return { words: words(o, "ruling"), stands: o["stands"] };
+    });
+  return r === null ? null
+    : must(marketingTalkRule(t, by, r.words, AT, r.stands));
+});
+
 /** One move of the talk by whoever it waits for; null when lost. */
 async function councilMove(t: MarketingTalk, who: string,
-  chair: string, say: MarketingCouncilSay):
+  chair: string, say: MarketingCouncilSay, seen?: MarketingSeen):
   Promise<MarketingTalk | null> {
   const body = `\n\n${talkText(t)}`;
   if (t.ruler !== undefined && !ruled(t)) {
-    const by = t.ruler;
-    // the director's own seat is asked: the chair is a party
-    return say(by, `${SYSTEM} You are the ${by}.`,
-      "Rule on the ruling the two cannot agree. Answer "
-      + '{"ruling": words, "stands": true or false}: false says the '
-      + "ruling of the chair does not stand. " + MARKETING_SAY_FULL
-      + body, (o) => {
-        if (typeof o["stands"] !== "boolean") {
-          throw new Error("no stands true or false");
-        }
-        return { words: words(o, "ruling"),
-          stands: o["stands"] };
-      }).then((r) => r === null ? null
-        : must(marketingTalkRule(t, by, r.words, AT, r.stands)));
+    // with no case to read nothing is asked: the talk is held
+    return seen ? directorRules(t, t.ruler, say, seen) : null;
   }
   if (t.state === "open") {
     return say(chair, SYSTEM, "A seat objects to the ruling. "
@@ -236,8 +244,8 @@ async function councilMove(t: MarketingTalk, who: string,
 /** The talk of one seat with the chair, run to its end or until a
  * member is lost. Only the seat's own answer confirms it. */
 export async function marketingCouncilTalk(job: string, seat: string,
-  chair: string, ruling: string, say: MarketingCouncilSay):
-  Promise<MarketingCouncilTalk> {
+  chair: string, ruling: string, say: MarketingCouncilSay,
+  seen?: MarketingSeen): Promise<MarketingCouncilTalk> {
   let t = marketingTalkOpen({ id: `council-${seat}`, client: job,
     channel: "council", opener: seat, to: chair, event: "opener",
     question: "The chair ruled on this seat's points.",
@@ -245,7 +253,7 @@ export async function marketingCouncilTalk(job: string, seat: string,
   let lost = 0;
   while (t.state !== "confirmed") {
     const who = marketingTalkWaits(t)[0] ?? t.to;
-    const next = await councilMove(t, who, chair, say);
+    const next = await councilMove(t, who, chair, say, seen);
     // nothing usable is asked once more, then the talk is held
     if (next === null) {
       if (++lost >= MARKETING_TALK_RULING_ASKS) break;
@@ -282,8 +290,8 @@ function rulingFor(seat: string, w: Ruled): string {
 
 /** Each sitting seat but the chair confirms the ruling with the chair. */
 export async function marketingCouncilConfirm(r: CouncilRun, job: string,
-  w: Ruled, judge?: string, director?: MarketingCouncilMember):
-  Promise<MarketingCouncilTalk[]> {
+  w: Ruled, judge?: string, director?: MarketingCouncilMember,
+  seen?: MarketingSeen): Promise<MarketingCouncilTalk[]> {
   const sitting = r.members.filter((m) =>
     r.seats.get(m.id)?.failures.length === 0);
   const chair = judgeOf(sitting, judge)!.id;
@@ -305,5 +313,5 @@ export async function marketingCouncilConfirm(r: CouncilRun, job: string,
   };
   const sat = sitting.filter((m) => m.id !== chair);
   return Promise.all(sat.map((m) => marketingCouncilTalk(job, m.id, chair,
-    rulingFor(m.id, w), say)));
+    rulingFor(m.id, w), say, seen)));
 }
