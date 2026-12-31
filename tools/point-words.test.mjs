@@ -1,5 +1,5 @@
-// A point written in the five parts of a change has no `text`: whoever
-// is told of it gets its words, never "undefined".
+// Whoever is told of a point gets its words, never "undefined": all five
+// parts, or what is wrong where only that was said.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ownOf, returnedOf } from './lib/make-text.mjs';
@@ -28,8 +28,8 @@ test('a point in five parts is told in full', () => {
   }
 });
 
-test('a point stored before the parts keeps its text', () => {
-  const lines = told(envelope({ text: 'Too long.' }));
+test('a point that says only what is wrong is told as that', () => {
+  const lines = told(envelope({ wrong: 'Too long.' }));
   assert.equal(lines.length, 3);
   for (const line of lines) {
     assert.match(line, /g1-1.*Too long\./);
@@ -38,7 +38,7 @@ test('a point stored before the parts keeps its text', () => {
 
 test('plain node says what the contract says', () => {
   for (const p of [PARTS, { ...PARTS, wrong: 'Stiff. ' },
-    { text: 'Too long.' }, {}]) {
+    { wrong: 'Too long.' }, {}]) {
     assert.equal(pointWords(p), marketingPointWords(p));
   }
 });

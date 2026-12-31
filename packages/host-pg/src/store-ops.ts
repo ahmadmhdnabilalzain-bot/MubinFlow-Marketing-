@@ -5,7 +5,7 @@
 import {
   marketingBriefYesRule, marketingBuiltFromNew, marketingBuiltFromRule,
   marketingJobNamed,
-  marketingCopy, marketingOk, marketingReadStored, marketingTalkNamed,
+  marketingCopy, marketingOk, marketingReadStored, marketingUnreadWhy, marketingTalkNamed,
   MARKETING_TALK_UNHELD,
   marketingTalkDropped, MARKETING_TALK_KEPT,
   marketingUpgradeStored,
@@ -52,7 +52,8 @@ export function pgStoreOps(reach: Reach, only?: string,
       const row = (await reach.read(client, (db) =>
         db.run(S.recGet, c, key))).rows[0];
       const read = row && marketingReadStored(c, asRecord(row.record));
-      return read === undefined ? no("not-found", "no such record")
+      return read === undefined ? no("not-found", marketingUnreadWhy(c,
+        row && asRecord(row.record)))
         : marketingOk({ record: marketingCopy(read) as never,
           version: Number(row!.version) });
     },
