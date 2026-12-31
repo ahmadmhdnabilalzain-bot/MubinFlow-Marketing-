@@ -28,6 +28,8 @@ const hashes = (file: string): string => execFileSync("ffmpeg",
   .split("\n").filter((l) => l && !l.startsWith("#"))
   .map((l) => l.split(",").pop()!.trim()).join("\n");
 
+const WALK_FORMATS: Format[] = ["16:9", "9:16", "1:1"];
+
 describe("a six-second walkthrough in each format", () => {
   it.each(WALK_FORMATS)("%s has 180 frames, 6 s and its size", async (f) => {
     const info = probe(await render(`wt-${f.replace(":", "x")}`, f));
