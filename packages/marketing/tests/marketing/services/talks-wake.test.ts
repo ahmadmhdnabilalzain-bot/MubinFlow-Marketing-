@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkOpen, marketingTalkUnheard,
-  marketingTalkWakeAt,
+  marketingTalkNeedsPerson, marketingTalkWakeAt,
 } from "@payroll/engine/marketing";
 import { marketingSeatsAbove } from "@payroll/contract";
 import { marketingTalksWake } from
@@ -20,7 +20,7 @@ const silent = () => {
   let t = open();
   do {
     t = marketingTalkUnheard(t, t.to, AT);
-  } while (!marketingTalkWakeAt(t));
+  } while (!marketingTalkNeedsPerson(t));
   return t;
 };
 
@@ -84,7 +84,7 @@ describe("the due-talks reader", () => {
     t = { ...t, to: "graphic-designer", ruler: first };
     do {
       t = marketingTalkUnheard(t, first, AT);
-    } while (!marketingTalkWakeAt(t));
+    } while (!marketingTalkNeedsPerson(t));
     await r.ports.store.create(CLIENT, "consult", t);
     const asked: string[] = [];
     let when = "";

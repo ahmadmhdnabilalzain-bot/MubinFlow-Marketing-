@@ -14,6 +14,9 @@ import {
   marketingWakeClient,
 } from "../../../src/marketing/services/talks-ask";
 import {
+  marketingTalkDial,
+} from "../../../src/marketing/services/talk-dial";
+import {
   marketingExecuteStep,
 } from "../../../src/marketing/services/orchestrator-run";
 import {
@@ -74,6 +77,7 @@ async function world(channel: MarketingTalk["channel"],
       instant: new Date(now).toISOString() }) } },
   deps: { run: r.host.capabilities.run, tools: r.tools, meter: r.meter } };
   const at = new Date(now).toISOString();
+  r.host.test.clock.set(at);
   const taskOf = (by: string) => marketingTaskId(CLIENT, { kind: "start",
     artifact: "consult" as never, version: 1, period: PERIOD,
     by: by as never, key: "talk-1" });
@@ -88,8 +92,11 @@ async function world(channel: MarketingTalk["channel"],
   await r.ports.store.create(CLIENT, "consult",
     side === "manager" ? { ...open, ruler: boss } : open);
   // the first asking, by the product's own asker
-  await marketingTalkTaskAsker(env)(CLIENT, open,
-    side === "manager" ? boss : SEAT);
+  const first = side === "manager" ? boss : SEAT;
+  const call = await marketingTalkDial(r.ports.store, CLIENT, ["talk-1"],
+    first as never, at);
+  if (call === "wait") throw new Error("the first asking is due at once");
+  await marketingTalkTaskAsker(env)(CLIENT, open, first, call);
   const list = async <
     K extends "consult" | "document" | "alarm" | "task">(k: K) => {
     const l = await r.ports.store.list(CLIENT, k);
@@ -110,7 +117,11 @@ async function world(channel: MarketingTalk["channel"],
       if (!made.ok) throw new Error(made.message);
     }
     const task = async () => (await list("task")).find((t) => t.id === id)!;
-    for (let n = 0; n < 6 && (await task()).state === "queued"; n += 1) {
+    // run at each time it is due: the first asking's, then 10 and 60
+    for (const gap of [0, 10, 50]) {
+      if ((await task()).state !== "queued") break;
+      now += gap * 60_000;
+      r.host.test.clock.set(new Date(now).toISOString());
       const t = await task();
       await marketingExecuteStep(env.ports as never, env.deps as never,
         { task: t, paid: false, step: { kind: "start",
@@ -126,6 +137,7 @@ async function world(channel: MarketingTalk["channel"],
     /** A timer pass `min` later; how many seats it ran. */
     pass: async (min: number) => {
       now += min * 60_000;
+      r.host.test.clock.set(new Date(now).toISOString());
       const had = seats.said.length;
       const got = await marketingWakeClient(env, CLIENT);
       expect(got?.failed ?? []).toEqual([]);
@@ -133,21 +145,32 @@ async function world(channel: MarketingTalk["channel"],
     } };
 }
 
+/** Passes at each time the mute seat is next due, 10 and then 60 minutes
+ * after its first asking, and none a minute sooner. */
+async function untilHeld(w: Awaited<ReturnType<typeof world>>) {
+  // a seat not yet asked is given its turn by the very next pass
+  if (!(await w.talk()).calls?.some((c) => c.by === w.mute)) {
+    expect(await w.pass(0)).toBe(1);
+  }
+  for (const gap of [10, 50]) {
+    expect(marketingTalkNeedsPerson(await w.talk())).toBe(false);
+    expect(await w.pass(gap - 1)).toBe(0);
+    expect(await w.pass(1)).toBe(1);
+  }
+}
+
 describe.each(CHANNELS)("%s, live", (channel) => {
   it.each(SIDES)("a silent %s is marked, woken and closes on the yes",
     async (side) => {
       const w = await world(channel, side);
       const before = (await w.list("document")).length;
-      let talk = await w.talk();
-      for (let n = 0; n < 8 && !marketingTalkNeedsPerson(talk); n += 1) {
-        expect(await w.pass(1)).toBeLessThanOrEqual(1);
-        talk = await w.talk();
-      }
-      expect(marketingTalkWakeAt(talk)).toBeDefined();
-      expect(await w.pass(1)).toBe(0);
+      await untilHeld(w);
+      expect(marketingTalkNeedsPerson(await w.talk())).toBe(true);
       w.seats.quiet = false;
       const at = w.seats.said.length;
-      expect(await w.pass(15)).toBe(1);
+      // the fourth call: 360 minutes after the first
+      expect(await w.pass(299)).toBe(0);
+      expect(await w.pass(1)).toBe(1);
       expect(w.seats.said[at]).toBe(w.mute);
       for (let n = 0; n < 4; n += 1) await w.pass(1);
       expect((await w.talk()).state).toBe("confirmed");
@@ -162,9 +185,7 @@ describe.each(CHANNELS)("%s, its row", (channel) => {
   it.each(SIDES)("a silent %s: one row, and its release opens the talk",
     async (side) => {
       const w = await world(channel, side);
-      for (let n = 0; n < 8
-        && !marketingTalkNeedsPerson(await w.talk()); n += 1) await w.pass(1);
-      await w.pass(15);
+      await untilHeld(w);
       const held = await w.talk();
       expect(marketingTalkNeedsPerson(held)).toBe(true);
       const rows = await w.list("alarm");
@@ -191,9 +212,9 @@ describe.each(CHANNELS)("%s, gone up", (channel) => {
   it("keeps one row, and notes on it that Operations was told", async () => {
     // a manager with one above: the top has nowhere to go up to
     const w = await world(channel, "manager", "account-manager");
-    for (let n = 0; n < 8
-      && !marketingTalkNeedsPerson(await w.talk()); n += 1) await w.pass(1);
-    for (const min of [10, 50, 300]) await w.pass(min);
+    await untilHeld(w);
+    // the fourth silence hands it up: 360 minutes after the first
+    expect(await w.pass(300)).toBe(1);
     expect((await w.list("alarm"))[0]!.toldUp).toBeUndefined();
     await w.pass(360);
     const rows = await w.list("alarm");
@@ -217,7 +238,9 @@ describe.each(CHANNELS)("%s, carried by a task", (channel) => {
         .toEqual([["account-manager", "talk talk-1"]]);
       expect(marketingTalkWakeAt(await w.talk())).toBeDefined();
       w.seats.quiet = false;
-      await w.pass(15);
+      // the runs were at 0, 10 and 60: the fourth is due at 360
+      expect(await w.pass(299)).toBe(0);
+      expect(await w.pass(1)).toBe(1);
       for (let n = 0; n < 4; n += 1) await w.pass(1);
       expect((await w.talk()).state).toBe("confirmed");
       expect((await task()).state).toBe("done");
@@ -231,9 +254,8 @@ describe.each(CHANNELS)("%s, Operations told", (channel) => {
   async function gone(deaf: boolean) {
     const w = await world(channel, "manager", "account-manager");
     w.seats.deaf = deaf;
-    for (let n = 0; n < 8
-      && !marketingTalkNeedsPerson(await w.talk()); n += 1) await w.pass(1);
-    for (const min of [10, 50, 300, 360]) await w.pass(min);
+    await untilHeld(w);
+    for (const min of [300, 360]) await w.pass(min);
     for (let n = 0; n < 4; n += 1) await w.pass(1);
     const told = async () => (await w.list("alarm"))
       .flatMap((a) => a.toldUp ?? []);
@@ -310,9 +332,8 @@ describe.each(NOTHING)("a yes of %j", (words) => {
   it("confirms no hand-up to Operations", async () => {
     const w = await world("consult", "manager", "account-manager");
     w.seats.yes = words;
-    for (let n = 0; n < 8
-      && !marketingTalkNeedsPerson(await w.talk()); n += 1) await w.pass(1);
-    for (const min of [10, 50, 300, 360, 1, 15, 1]) await w.pass(min);
+    await untilHeld(w);
+    for (const min of [300, 360, 1, 15, 1]) await w.pass(min);
     const rows = await w.list("alarm");
     const told = rows.flatMap((a) => a.toldUp ?? []);
     expect(told.length).toBeGreaterThan(0);

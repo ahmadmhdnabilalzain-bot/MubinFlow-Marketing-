@@ -7,7 +7,7 @@ import {
   marketingTeamTalkId, marketingTeamTalkOpen,
   type MarketingTeamSeats,
 } from "../../../src/marketing";
-import { marketingTeamTalkRun }
+import { marketingTeamTalkRun, dueTimes }
   from "./pointed-host";
 
 const NOW = () => "2026-12-25T08:00:00Z";
@@ -37,8 +37,9 @@ const seats = (settled: boolean | null, asked: string[] = []):
     asked.push(`confirm:${seat}`);
     return settled === null ? null : { settled, words: "as I see it" };
   } });
+const tick = dueTimes(NOW());
 const run = (s: ReturnType<typeof marketingMemoryStore>,
-  t: MarketingTeamSeats) => marketingTeamTalkRun(s, CLIENT, t, NOW());
+  t: MarketingTeamSeats) => marketingTeamTalkRun(s, CLIENT, t, tick(s));
 
 describe("team-queue: the raiser confirms the decision", () => {
   it("holds delivery until the raiser's own confirmation", async () => {
@@ -73,6 +74,9 @@ describe("team-queue: the raiser confirms the decision", () => {
     expect(t.ruler).toBe("managing-director");
     // ruled: the matter is not reopened, and silence confirms nothing
     expect(t.state).toBe("answered");
+    // the silent side is woken at the first look; the other's word is
+    // taken at the next
+    await run(s, seats(true));
     await run(s, seats(true));
     t = await talk(s);
     expect(t.state).toBe("confirmed");

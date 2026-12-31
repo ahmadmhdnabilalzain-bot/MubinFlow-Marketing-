@@ -3,7 +3,6 @@
 // question, and that one task is run. It is never the seat's work task,
 // so nothing is made again; an unpaid step stays held.
 import {
-  marketingTalkCalled, marketingTalkNoes, marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingTalkTodo } from "./orchestrator-todo";
@@ -19,8 +18,8 @@ import { marketingTalkHeldAlarm } from "./talks-held";
 import { MarketingUnread } from "./talks-read";
 import {
   marketingTalksWake, type MarketingTalkAsker, type MarketingTalkAskers,
-  type MarketingTalkWoken,
 } from "./talks-wake";
+import type { MarketingTalkCall } from "./talk-dial";
 
 /** The channels whose sides answer in a task: one asker serves them all.
  * A channel after its yes is followed by consult_confirm, as always. An
@@ -52,9 +51,13 @@ async function place(store: Store, client: string, id: string,
   const got = await store.get(client, "consult", id);
   if (!got.ok) throw new Error(got.message);
   const seat = who as MarketingTalk["asker"];
-  // the call is on record before the seat is asked
-  const t = { ...marketingTalkCalled(got.record as MarketingTalk, seat,
-    seat === got.record.ruler ? "ruling" : "yes", now) };
+  const t = { ...got.record as MarketingTalk };
+  // a turn placed by the move that owes it, not yet run, is this one
+  const placed = await store.get(client, "task",
+    seat === t.asker ? t.askerTask : t.consultTask);
+  if (placed.ok && placed.record.agent === seat
+    && placed.record.state === "queued" && placed.record.key === t.id
+    && placed.record.artifact === "consult") return placed.record.id;
   const task = await marketingTalkMoveTask(store, t, seat,
     { now, period: await periodOf(store, client, t, now) },
     marketingTalkTodo(t, seat), t.refs ?? (t.ref ? [t.ref] : []))
@@ -77,9 +80,11 @@ async function place(store: Store, client: string, id: string,
   return task;
 }
 
-/** Runs one talk task, once; an unpaid step stays held. */
-async function runTurn(e: MarketingWalkEnv, client: string, id: string,
-  now: string): Promise<void> {
+/** Runs the one talk turn a filed call is for; an unpaid step stays
+ * held. */
+async function runTurn(e: MarketingWalkEnv, call: MarketingTalkCall,
+  id: string): Promise<void> {
+  const { client, at: now } = call;
   const store = e.ports.store;
   const got = await store.get(client, "task", id);
   if (!got.ok) throw new Error(got.message);
@@ -92,42 +97,15 @@ async function runTurn(e: MarketingWalkEnv, client: string, id: string,
   await marketingExecuteStep(e.ports, e.deps, { task: t, paid: !free,
     step: { kind: "start", artifact: "consult" as never,
       version: t.version, period, by: t.agent,
-      ...(t.key === undefined ? {} : { key: t.key }) } }, w);
+      ...(t.key === undefined ? {} : { key: t.key }) } }, w, 1, call);
 }
 
 export function marketingTalkTaskAsker(e: MarketingWalkEnv):
   MarketingTalkAsker {
-  return async (client, talk, who) => {
-    const clock = await e.ports.clock.now();
-    if (!clock.ok) throw new Error("no time to ask at");
-    const id = await place(e.ports.store, client, talk.id, who,
-      clock.instant);
-    await runTurn(e, client, id, clock.instant);
+  return async (client, talk, who, call) => {
+    const id = await place(e.ports.store, client, talk.id, who, call.at);
+    await runTurn(e, call, id);
   };
-}
-
-/** A turn already placed and never run (the reply to a woken side, with
- * no order to walk the client): one a talk a pass. */
-async function owed(e: MarketingWalkEnv, client: string, now: string,
-  asked: ReadonlySet<string>): Promise<MarketingTalkWoken[]> {
-  const store = e.ports.store, ran: MarketingTalkWoken[] = [];
-  const l = await store.list(client, "consult", (c) =>
-    c.state !== "confirmed" && !asked.has(c.id));
-  if (!l.ok) throw new Error(l.message);
-  for (const { record: c } of l.records) {
-    const noes = marketingTalkNoes(c);
-    for (const who of marketingTalkWaits(c)) {
-      if (noes.includes(who)) continue;
-      const id = who === c.asker ? c.askerTask : c.consultTask;
-      const t = await store.get(client, "task", id);
-      if (!t.ok || t.record.agent !== who || t.record.state !== "queued"
-        || t.record.artifact !== "consult") continue;
-      await runTurn(e, client, id, now);
-      ran.push({ id: c.id, who });
-      break;
-    }
-  }
-  return ran;
 }
 
 export const marketingTalkAskers = (e: MarketingWalkEnv):
@@ -152,11 +130,8 @@ export async function marketingWakeClient(e: MarketingWalkEnv,
     throw new Error(lease.message);
   }
   try {
-    const got = await marketingTalksWake(e.ports.store, client,
+    return await marketingTalksWake(e.ports.store, client,
       clock.instant, marketingTalkAskers(e), clientAt);
-    const asked = new Set(got.woken.map((w) => w.id));
-    return { ...got,
-      ran: await owed(e, client, clock.instant, asked) };
   } finally {
     await e.ports.store.releaseRunLease(e.deps.run, client,
       { owner, purpose });

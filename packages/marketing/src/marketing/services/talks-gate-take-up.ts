@@ -1,7 +1,6 @@
 // The release gate's talks that a stopped run or a failed ruling left
 // open: after a while with no move, each goes up, is ruled and both
 // sides say they have it, so none holds a client's delivery for good.
-import { marketingRuling } from "@payroll/contract/ruling";
 import { marketingSpoken } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkConfirm, marketingTalkDue,
@@ -10,6 +9,7 @@ import {
   type MarketingTalk,
   type MarketingTalkSeats,
   marketingTalkPointed, marketingTalkSentBack, marketingTalkSentWhy,
+  marketingTalkCalled, marketingTalkCallEnded, marketingTalkNotYet,
 } from "@payroll/engine/marketing";
 import {
   marketingHolding, marketingPointsAsk, marketingPointsHoles,
@@ -25,23 +25,6 @@ import { marketingTalkWoken } from "./talks-wake";
 const GATE = ["reader-panel", "arabic-approve"];
 /** A talk this long without a move has no run working on it. */
 export const MARKETING_GATE_TALK_LEFT_MS = 30 * 60_000;
-
-/** A wake is one asking of each seat woken: the walk stops before any
- * other call, and what was said is kept, so a later pass goes on. */
-class Asked extends Error {}
-
-function once(seats: MarketingTalkSeats, woke: string[]):
-  MarketingTalkSeats {
-  const left = new Set(woke);
-  const only = <T>(who: string, call: () => Promise<T>) => {
-    if (!left.delete(who)) throw new Asked("one asking a wake");
-    return call();
-  };
-  return { ...seats,
-    rule: marketingRuling((t: MarketingTalk, seen?: MarketingSeen) =>
-      only(t.ruler!, () => seats.rule(t, seen))),
-    have: (who, t) => only(who, () => seats.have(who, t)) };
-}
 
 /** Held by silence: the silent side is asked first, not the manager. Its
  * words are one turn of the talk; nothing else follows from them here. */
@@ -63,6 +46,23 @@ async function askSide(t: MarketingTalk, who: string,
   // a move the talk will not take is noted, so the asking is counted
   return move.ok ? marketingTalkPointed(move.talk, who, got)
     : marketingTalkUnheard(t, who, now);
+}
+
+/** The silent side asked once, its call on file before it. */
+async function calledSide(t: MarketingTalk, who: MarketingTalk["asker"],
+  seats: MarketingTalkSeats, now: string,
+  put: (t: MarketingTalk) => void | Promise<void>) {
+  if (marketingTalkNotYet(t, who, now)) return;
+  const called = marketingTalkCalled(t, who, "yes", now);
+  await put(called);
+  try {
+    const got = await askSide(called, who, seats, now);
+    await put(marketingTalkCallEnded(got, who, got.turns.slice(t.turns.length)
+      .some((x) => x.kind !== "event") ? "answered" : "silent"));
+  } catch (e) {
+    await put(marketingTalkCallEnded(called, who, "failed"));
+    throw e;
+  }
 }
 
 /** Whose word is owed before the manager may be called: the seat just
@@ -113,12 +113,15 @@ export async function marketingGateTalksTakeUp(
         const who = owedSide(t, t !== held);
         // a disagreement goes to the manager in one go: each call there
         // is the next step, not the same asking again
-        await shelf.put(who !== undefined
-          ? await askSide(t, who, shown, now)
-          : await marketingTalkUp(marketingTalkForced(t),
-            t === held ? shown : once(shown, t.turns.slice(held.turns.length)
-              .filter((x) => x.reasked).map((x) => x.by)),
+        if (who !== undefined) {
+          await calledSide(t, who as MarketingTalk["asker"], shown, now,
+            shelf.put);
+        } else {
+          // each seat is asked where due: no other limit is kept
+          await shelf.put(await marketingTalkUp(marketingTalkForced(t),
+            shown,
             () => now, shelf.put));
+        }
         done += 1;
       }
       return true;
@@ -126,7 +129,7 @@ export async function marketingGateTalksTakeUp(
     try {
       if (!await under(record as MarketingTalk, takeUp)) continue;
     } catch (x) {
-      if (!(x instanceof Asked)) failed = `${record.id}: ${String(x)}`;
+      failed = `${record.id}: ${String(x)}`;
     }
     // unread here too: the other talks are still finished
     let after: MarketingTalk | undefined;

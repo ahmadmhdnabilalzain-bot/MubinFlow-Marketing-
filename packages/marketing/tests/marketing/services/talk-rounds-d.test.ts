@@ -7,11 +7,12 @@ import {
   marketingMemoryStore, marketingTalkHold, marketingTeamTalkId,
   marketingTeamTalkOpen, type MarketingTeamSeats,
 } from "../../../src/marketing";
-import { marketingTeamTalkRun }
+import { marketingTeamTalkRun, dueTimes }
   from "./pointed-host";
 
 const CLIENT = "cafe", NOW = "2026-12-25T08:00:00Z";
 const KEY = "cafe/launch/J1", ID = marketingTeamTalkId(CLIENT, KEY, NOW);
+const tick = dueTimes(NOW);
 const RAISER = "operations-manager", DECIDER = "account-manager";
 const ABOVE = "managing-director";
 type Store = ReturnType<typeof marketingMemoryStore>;
@@ -60,9 +61,11 @@ function seats(how: How = {}) {
     } };
   return { of, asked };
 }
-const turns = async (s: Store, x: MarketingTeamSeats, n: number) => {
+/** `when`: the time of each look; a silent seat's need it to pass. */
+const turns = async (s: Store, x: MarketingTeamSeats, n: number,
+  when: (s: Store) => string = () => NOW) => {
   for (let i = 0; i < n; i += 1) {
-    await marketingTeamTalkRun(s, CLIENT, x, NOW);
+    await marketingTeamTalkRun(s, CLIENT, x, when(s));
   }
 };
 const count = (a: string[], one: string) => a.filter((x) => x === one).length;
@@ -71,7 +74,7 @@ describe("team-queue: a silent seat", () => {
   it("is asked three times in all, then held; told once", async () => {
     const s = await opened();
     const x = seats({ silent: [RAISER] });
-    await turns(s, x.of, 10);
+    await turns(s, x.of, 10, tick);
     expect(x.asked).toEqual(Array<string>(3).fill(`confirm:${RAISER}`));
     expect((await talk(s)).state).toBe("answered");
     expect(await marketingTalkHold(s, CLIENT)).toContain(ID);
@@ -81,7 +84,7 @@ describe("team-queue: a silent seat", () => {
     async () => {
       const s = await opened();
       const x = seats({ silent: [DECIDER], no: [RAISER] });
-      await turns(s, x.of, 10);
+      await turns(s, x.of, 10, tick);
       expect(count(x.asked, `decide:${DECIDER}`)).toBe(3);
       expect((await talk(s)).ruler).toBeUndefined();
       expect(await alarms(s)).toEqual(["talk-held"]);
@@ -114,7 +117,7 @@ describe("team-queue: whether the ruled work stands", () => {
       if (t.ruler === undefined) return { settled: false, words: "Open." };
       first = false;
       return x.of.confirm(t, seat);
-    } }, 4);
+    } }, 4, tick);
     return { s, x, first };
   };
   it("is not filed without the flag, and asked twice only", async () => {
@@ -152,7 +155,7 @@ describe("team-queue: a \"stands\" after \"does not stand\"", () => {
           asked.push(q);
           return { takeBack: back, words: "Said." };
         } };
-      await turns(s, of, 12);
+      await turns(s, of, 12, tick);
       expect(asked).toHaveLength(1);
       expect(await talk(s)).toMatchObject({ stands, state: "confirmed" });
     });
@@ -165,7 +168,7 @@ describe("team-queue: words that are none", () => {
       const of: MarketingTeamSeats = {
         decide: async () => ({ words }),
         confirm: async () => ({ settled: true, words }) };
-      await turns(s, of, 10);
+      await turns(s, of, 10, tick);
       expect((await talk(s)).state).toBe("answered");
       expect(await by(s, "confirm")).toEqual([]);
       expect(await alarms(s)).toEqual(["talk-held"]);
