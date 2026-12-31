@@ -33,3 +33,15 @@ export interface SiteData {
   blog?: SiteBlogData;
   shop?: SiteShopData;
 }
+
+/** What the client's brief says the site must do. */
+export interface SiteNeeds {
+  /** Visitors send an enquiry. */
+  enquiries?: boolean;
+  /** Visitors book a time. */
+  appointments?: boolean;
+  /** The client publishes articles. */
+  articles?: boolean;
+  /** The client sells goods on the site. */
+  selling?: boolean;
+}

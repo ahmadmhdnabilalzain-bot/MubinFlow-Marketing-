@@ -7,9 +7,11 @@ import {
 } from "../../connect-wordpress/tests/kit";
 import { memoryFixLog, applyFix, approveFix }
   from "../../worker-service/src/search-fixes";
+import { changeSetOf, type FindingIn }
+  from "../../worker-service/src/search-set";
 import { newOrder } from "../../worker-service/src/search-order";
 import {
-  fixDoor, proposeForOrder, shownLines, wishesOf, wordsOf,
+  fixDoor, proposeForOrder, shownLines, wishesOf, wordsOf, type Ask,
 } from "../src";
 
 const SITE = "https://demo.example/";

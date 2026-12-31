@@ -22,6 +22,8 @@ packages/business-kit/tests/settled-card.test.ts
 packages/captions/tests/captions.test.ts
   cases 13>4, expects 21>6: tested removed code: SRT/VTT writers, cue
     joining, cuts
+packages/connect-snapchat/tests/audit-switch.test.ts
+  cases 1>1, expects 4>3: UNNAMED
 packages/connect-youtube/tests/quota.test.ts
   cases 3>1, expects 8>4: tested removed code: the publish estimate
 packages/conversions/tests/conversions.test.ts
@@ -75,9 +77,6 @@ packages/host-prod/tests/wiring-scan.test.ts
   cases 3>3, expects 7>6: its sample was the removed worker-service cli.ts
 packages/image-effects/tests/render.test.ts
   cases 4>1, expects 11>2: tested removed code: control acts and exports
-packages/logo-library/tests/library.test.ts
-  cases 15>12, expects 53>40: tested removed code: logo normalise, schema
-    and layouts
 packages/media-gen/tests/stt.test.ts
   cases 22>22, expects 80>76: SRT/VTT writer removed; the cue assertions
     stay
@@ -120,7 +119,7 @@ packages/shader-library/tests/looks.test.ts
 packages/site-look/tests/audit-parse.test.ts
   cases 12>10, expects 36>32: tested removed code: the llms.txt parser
 packages/ui-library/tests/style-systems.test.ts
-  cases 15>14, expects 49>46: drove removed: tools/lib/texture/recipes.mjs
+  cases 15>14, expects 49>46: UNNAMED
 packages/vectorise/tests/vectorise.test.ts
   cases 12>11, expects 28>26: drove removed: kit.ts
 packages/watch/tests/watch.test.ts
@@ -137,14 +136,11 @@ tools/arabic-writer-gate.test.mjs
   cases 11>10, expects 24>23: drove removed: tools/site-field-repair.mjs
 tools/asset-3d.test.mjs
   cases 11>5, expects 34>10: drove removed: css/tokens.css,
-    tools/asset-3d.mjs, tools/lib/asset-3d/pipeline.mjs
+    tools/asset-3d.mjs
 tools/audit-spend.test.mjs
-  cases 9>7, expects 13>11: drove removed: tools/usage-report.mjs
+  cases 9>7, expects 13>11: UNNAMED
 tools/capacity.test.mjs
   cases 12>8, expects 17>13: drove removed: tools/lib/capacity-orders.mjs
-tools/case-study.test.mjs
-  cases 10>9, expects 10>6: drove removed: tools/case-study.mjs,
-    tools/proof-wall.mjs
 tools/client-docs.test.mjs
   cases 4>1, expects 10>4: drove removed: tools/lib/client-docs.mjs
 tools/client-profile-order.test.mjs
@@ -152,14 +148,15 @@ tools/client-profile-order.test.mjs
     profile.json, jobs/mubinflow-ae-site/order.json
 tools/cursor-library.test.mjs
   cases 12>1, expects 41>4: drove removed: tools/cursors-beat.mjs,
-    tools/cursors-rows.mjs, tools/lib/cursor-rows.mjs, tools/lib/cursor-
-    shoot.mjs
+    tools/cursors-rows.mjs, tools/lib/cursor-rows.mjs
 tools/effects-imagery.test.mjs
   cases 11>6, expects 26>13: drove removed: tools/effects-imagery.mjs
 tools/floors.test.mjs
   cases 4>3, expects 8>7: drove removed: tools/pages-gone.mjs
 tools/frame-cap.test.mjs
   cases 5>4, expects 3>3: drove removed: looks/export.ts
+tools/landed-marketing-analyst.test.mjs
+  cases 18>18, expects 47>45: UNNAMED
 tools/makers-own.test.mjs
   cases 4>3, expects 11>10: drove removed: tools/rule-reach.mjs
 tools/named-calls.test.mjs
@@ -179,8 +176,6 @@ tools/pair-unhad.test.mjs
     tools/lib/logo-rows.mjs
 tools/pre-make.test.mjs
   cases 20>19, expects 52>50: drove removed: tools/asset-3d.mjs
-tools/price-truth.test.mjs
-  cases 8>7, expects 12>10: drove removed: fonts.ts
 tools/review-arabic-gate.test.mjs
   cases 11>4, expects 28>10: drove removed: tools/arabic-extract-groups.mjs,
     tools/lib/arabic-apply-record.mjs, tools/lib/arabic-apply-source.mjs
@@ -208,7 +203,7 @@ tools/seo-geo-all.test.mjs
   cases 6>6, expects 13>10: held mubinflow.ae's shipped gaps file (owner: it
     goes)
 tools/site-basics.test.mjs
-  cases 12>11, expects 10>7: drove removed: tools/site-basics.mjs
+  cases 12>11, expects 10>7: UNNAMED
 tools/site-launch.test.mjs
   cases 6>5, expects 16>14: drove removed: tools/site-launch-scenario.mjs
 tools/site-provenance.test.mjs
@@ -222,10 +217,12 @@ tools/talk-count.test.mjs
 tools/talk-ruled-rows.test.mjs
   cases 4>2, expects 7>2: drove removed: tools/lib/interface-beat.mjs,
     tools/lib/logo-rows.mjs, tools/templates-beat.mjs
+tools/texture-pack.test.mjs
+  cases 15>14, expects 45>43: drove removed: css/tokens.css
 tools/verdict-void.test.mjs
   cases 17>16, expects 72>67: drove removed: packages/image-
     effects/live/rows.mjs, tools/props-rows.mjs
 tools/video-paths.test.mjs
-  cases 8>7, expects 13>11: drove removed: tools/pack-beat.mjs
+  cases 8>7, expects 13>11: UNNAMED
 tools/w-door-batch.test.mjs
   cases 22>21, expects 61>57: drove removed: tools/cursors-beat.mjs

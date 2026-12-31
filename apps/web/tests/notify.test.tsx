@@ -19,6 +19,11 @@ import { fresh, vapidOf } from "../src/server/vapid";
 // needs them or is ready. Nothing here reaches a real device.
 const PUBLIC = path.resolve(import.meta.dirname, "../public");
 const at = (iso: string) => new Date(iso);
+const sub = (client: string, n: number, lang: "en" | "ar" = "en"):
+WebSub => ({ id: subId(client, `https://push.test/${n}`), client,
+  user: `u-${client}`, lang, createdAt: "2026-12-20T00:00:00Z",
+  kind: "web", endpoint: `https://push.test/${n}`,
+  keys: { p256dh: "p".repeat(20), auth: "a".repeat(20) } });
 
 // 4me: the Arabic of the notices is shown once its group has its gate
 // record; until then the client reads the English in its place.
