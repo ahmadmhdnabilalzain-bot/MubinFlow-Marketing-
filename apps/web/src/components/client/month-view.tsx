@@ -39,7 +39,7 @@ function Media({ p, order, l }: { p: PieceState; order: string; l: L }) {
   const img = (_f: string, i: number) =>
     // eslint-disable-next-line @next/next/no-img-element
     <img key={i} src={url(order, p.id, i)} width={720} height={900}
-      alt={(p.caption.en ?? p.caption.ar ?? "").slice(0, 80)}
+      alt={p.caption.en ?? p.caption.ar ?? ""}
       className={"aspect-[4/5] w-full "
         + "shrink-0 snap-center rounded-app-card bg-app-sunken "
         + "object-cover"} />;

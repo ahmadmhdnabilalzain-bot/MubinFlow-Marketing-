@@ -136,19 +136,17 @@
   "outside": [
     {"why": "a title or label on a screen; the record keeps the whole",
       "files": [
-        "apps/web/src/components/client/month-view.tsx",
         "apps/web/src/components/client/profile-line.tsx",
-        "apps/web/src/owner/records.ts",
         "apps/web/src/server/data/figures-load.ts"]},
     {"why": "an id, a key, a slug or an account name, not words",
       "files": [
+        "apps/web/src/server/connect.ts",
         "apps/web/src/server/directory.ts",
         "apps/web/src/server/host-backup-node.ts",
         "tools/lib/client-pictures.mjs", "tools/lib/order-profile.mjs",
         "tools/lib/talk-shelf.mjs"]},
     {"why": "a provider's own refusal words, no client's or seat's",
-      "files": [
-        "apps/web/src/server/connect.ts", "apps/web/src/server/supabase.ts"]},
+      "files": ["apps/web/src/server/supabase.ts"]},
     {"why": "a quote that points at a line; the reader holds the whole",
       "files": [
         "tools/lib/ai-word.mjs", "tools/lib/briefing-gate.mjs",
@@ -173,8 +171,9 @@
         "tools/lib/website-motion-maker.mjs", "tools/lib/social-safe.mjs"]},
     {"why": "a public page or product's answer set before a lab judge",
       "files": [
-        "tools/interface-beat.mjs", "tools/lib/interface-beat.mjs",
-        "tools/lib/site-layer-spec.mjs"]},
+        "tools/interface-beat.mjs", "tools/lib/interface-beat.mjs"]},
+    {"why": "a page's meta description, kept to what a search shows",
+      "files": ["tools/lib/site-layer-spec.mjs"]},
     {"why": "our own records for the lead: a ledger card or a rule sweep",
       "files": [
         "tools/lib/ledger-digest.mjs", "tools/lib/rules-sweep.mjs",
