@@ -71,7 +71,7 @@ describe("a journal holding what 5di removed", () => {
       + at(3, "profile", PROFILE));
     const r = await open(dir);
     if (!r.ok) throw new Error(r.message);
-    const rows = await r.host.ports.store.list(A, "service-price");
+    const rows = await r.host.ports.store.list(A, "service-price" as never);
     // the price rows went with the tiers: the kind is not read at all
     expect(rows.ok).toBe(false);
     expect((await r.host.ports.store.get(A, "profile", A)).ok).toBe(true);
