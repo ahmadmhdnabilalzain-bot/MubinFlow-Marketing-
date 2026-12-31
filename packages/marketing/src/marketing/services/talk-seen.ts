@@ -12,23 +12,35 @@ type Said = { from: string; text: string; at: string };
 const CHATS = ["intake-chat", "adjust-chat", "concept-chat",
   "scene-chat"] as const;
 
-/** Every message the client wrote, in every chat. */
-export async function marketingChatted(store: Store, client: string,
-  live: readonly Said[] = []): Promise<string[]> {
+const WHO = { client: "Client", agent: "Agency" } as const;
+
+/** Every turn of every chat of the client, oldest first: a bare "yes"
+ * says nothing without the question before it. */
+async function chatted(store: Store, client: string,
+  live: readonly Said[]): Promise<Said[]> {
   const said: Said[] = [];
   for (const kind of CHATS) {
     const got = await store.list(client, kind);
     if (!got.ok) throw new Error(`the client's words: ${got.message}`);
     for (const r of got.records) {
       const x = r.record as { client: string; turns: Said[] };
-      if (x.client !== client) continue;
-      said.push(...x.turns.filter((t) => t.from === "client"));
+      if (x.client === client) said.push(...x.turns);
     }
   }
-  for (const t of live.filter((x) => x.from === "client")) {
+  for (const t of live) {
     if (!said.some((s) => s.at === t.at && s.text === t.text)) said.push(t);
   }
-  return said.sort((a, b) => a.at.localeCompare(b.at)).map((t) => t.text);
+  return said.sort((a, b) => a.at.localeCompare(b.at));
+}
+
+/** The chat as a ruler reads it, each turn with who said it; [] where
+ * the client wrote nothing in it. */
+export async function marketingChatted(store: Store, client: string,
+  live: readonly Said[] = []): Promise<string[]> {
+  const all = await chatted(store, client, live);
+  if (!all.some((t) => t.from === "client")) return [];
+  return all.map((t) =>
+    `${t.from === "client" ? WHO.client : WHO.agent}: ${t.text}`);
 }
 
 /** One row for the client's missing words: answered with them still
@@ -73,8 +85,8 @@ export const MARKETING_NO_WORDS = "The client has written nothing in "
   + "the chat; their answers stand in the brief.";
 
 /** The client's own words, whole: what they typed in a form, question
- * beside answer, and every chat message, oldest first; null where there
- * are none. `live`: the turns of a chat in hand. */
+ * beside answer, and the chat, oldest first; null where the client
+ * wrote nothing. `live`: the turns of a chat in hand. */
 async function words(store: Store, client: string, form: object,
   live: readonly Said[]): Promise<string | null> {
   const filled = Array.isArray(form) ? form.map(String)
@@ -85,7 +97,9 @@ async function words(store: Store, client: string, form: object,
   if (!filled.length && !said.length) return null;
   return [...filled.length
     ? ["The form, as the client filled it:", ...filled] : [],
-  ...said.length ? ["The client's messages:", ...said] : []].join("\n");
+  ...said.length
+    ? ["The chat, whole, in order, each turn with who said it:", ...said]
+    : []].join("\n");
 }
 
 /** The words as a manager's ruling task holds them: a client who wrote

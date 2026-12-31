@@ -1,0 +1,27 @@
+// LEDGER 5dp: the manager who rules reads the whole chat in order, each
+// turn with who said it and no line swapped for a number.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { rulingCase } from './lib/ruling-case.mjs';
+
+const ASKED = '**Agency**: shall the header stay dark green on every page?';
+const SAID = 'no, make the header white and keep the green for buttons only';
+
+test('the ruler on an order reads the chat as it was held', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ruler-chat-'));
+  const dir = path.join(root, 'internal', 'J1');
+  fs.mkdirSync(dir, { recursive: true });
+  const transcript = [ASKED, `**Client**: ${SAID}`, '**Agency**: and the '
+    + 'footer too?', '**Client**: yes'].join('\n');
+  const intake = path.join(dir, 'intake.json');
+  fs.writeFileSync(intake, JSON.stringify({ brief: {}, transcript }));
+  fs.writeFileSync(path.join(dir, 'order.json'), JSON.stringify({
+    jobNumber: 'J1', intake: { file: intake },
+    amendments: [{ said: SAID, by: 'client', changes: [] }] }));
+  const got = rulingCase({ job: 'J1', root });
+  assert.ok(got.includes(transcript), got);
+  fs.rmSync(root, { recursive: true, force: true });
+});

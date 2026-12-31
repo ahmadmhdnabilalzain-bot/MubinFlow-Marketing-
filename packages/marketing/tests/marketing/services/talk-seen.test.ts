@@ -5,10 +5,11 @@ import { marketingClientWords, marketingRulerWords, marketingSignedBrief }
   from "../../../src/marketing/services/talk-seen";
 
 const long = `${"w".repeat(4000)} last word`;
+const CHAT = "The chat, whole, in order, each turn with who said it:";
 const chats: Record<string, unknown[]> = {
   "intake-chat": [{ record: { client: "c1", turns: [
     { from: "client", text: long, at: "2026-12-01T00:00:00Z" },
-    { from: "agent", text: "ours", at: "2026-12-01T00:00:01Z" }] } }],
+    { from: "agent", text: "ours, shall we?", at: "2026-12-01T00:00:01Z" }] } }],
   "adjust-chat": [{ record: { client: "c1", turns: [
     { from: "client", text: "later: no red",
       at: "2026-12-02T00:00:00Z" }] } }],
@@ -26,9 +27,10 @@ const store = { get: async () => ({ ok: false }),
     || keep((r as { record: never }).record)) }) } as never;
 
 describe("what the ruler reads of the client", () => {
-  it("is every client message, whole, oldest first", async () => {
+  it("is the whole chat, each turn with who said it", async () => {
     const got = await marketingClientWords(store, "c1");
-    expect(got).toBe(`The client's messages:\n${long}\nlater: no red`);
+    expect(got).toBe(`${CHAT}\nClient: ${long}\n`
+      + "Agency: ours, shall we?\nClient: later: no red");
     await expect(marketingClientWords(store, "other")).rejects
       .toThrow(/no chat message/);
   });
@@ -37,7 +39,8 @@ describe("what the ruler reads of the client", () => {
     const both = await marketingClientWords(store, "c1", form);
     expect(both).toBe("The form, as the client filled it:\n"
       + `goal: more walk-ins\nareas: ["Deira","Al Quoz"]\n`
-      + `The client's messages:\n${long}\nlater: no red`);
+      + `${CHAT}\nClient: ${long}\nAgency: ours, shall we?\n`
+      + "Client: later: no red");
     expect(await marketingClientWords(store, "other", form))
       .toContain("goal: more walk-ins");
     await expect(marketingClientWords(store, "other", {})).rejects

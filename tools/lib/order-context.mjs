@@ -96,6 +96,11 @@ export function talkNamed(talk, said, changes) {
   }).join('\n');
 }
 
+/** The order's conversation as it was held, no line named by number:
+ * what a manager who rules reads. */
+export const chatOf = (order) => talkOf(intakeOf(order),
+  order?.intake?.file);
+
 export function contextParts(order, { rework = false } = {}) {
   const i = intakeOf(order);
   const read = order?.businessRead?.file

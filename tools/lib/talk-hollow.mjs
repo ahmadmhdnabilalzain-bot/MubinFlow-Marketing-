@@ -17,7 +17,31 @@ const bare = (v) => v.trim().toLowerCase().replace(/[.!]+$/, '');
 export const said = (v) => typeof v === 'string'
   && !DATA.empty.words.includes(bare(v));
 
-const WISHES = new Set(DATA.wishes.words);
-/** True where a value says nothing to act on: empty, or a wish alone. */
-export const hollow = (v) => !said(v)
-  || (bare(v).match(/[\p{L}\p{N}]+/gu) ?? []).every((w) => WISHES.has(w));
+// Arabic as it is compared: no marks or tatweel, one hamza seat, the
+// same word with or without its article or a pronoun on its end
+const plain = (w) => w.replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+  .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+const HEAD = /^(وال|بال|ال|و)/;
+const TAIL = /(ها|هم|هن|كم|ه|ك)$/;
+const forms = (w) => {
+  const bases = [w, w.replace(HEAD, '')];
+  return [...bases, ...bases.map((b) => b.replace(TAIL, ''))];
+};
+
+const words = (text) => plain(text.toLowerCase())
+  .match(/[\p{L}\p{N}]+/gu) ?? [];
+const { wishes } = DATA;
+const EMPTY = new Set([...wishes.words, ...wishes.arabic, ...wishes.wholes]
+  .flatMap(words));
+const PHRASES = wishes.phrases.map((p) => words(p).join(' '));
+
+/** True where a value says nothing to act on: empty, or nothing left
+ * once wish and filler words and the bare name of the whole piece are
+ * taken out, so no part, value, place or act is named. */
+export const hollow = (v) => {
+  if (!said(v)) return true;
+  const rest = PHRASES.reduce((s, p) => s.replaceAll(` ${p} `, ' '),
+    ` ${words(v).join(' ')} `);
+  return words(rest).every((w) => forms(w).some((f) => EMPTY.has(f)));
+};

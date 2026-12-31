@@ -1,0 +1,61 @@
+// LEDGER 5df, 5dp: "make it more luxurious" is no change, however it is
+// padded; a true instruction never goes back.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { hollow, said } from './lib/talk-hollow.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+
+const VAGUE = ['make it more luxurious', 'make the design more luxurious',
+  'make it look more high-end', 'give it a richer feel',
+  'make it feel expensive', 'needs more wow', 'tbd', 'fix it',
+  'as discussed', 'Make the page look more premium, please.',
+  'the design', 'أكثر فخامة', 'اجعله أفخم', 'اجعل التصميم أكثر فخامة',
+  'أكثرُ فخـامةً', 'اجعلها اكثر اناقه', 'خليه أرقى'];
+const TRUE = ['make the header blue', 'move the price above the button',
+  'the second line of the headline', 'at the end', 'the whole page',
+  'write "Open daily" under the map', '48px', 'remove the logo',
+  'from 10px to 16px', 'the footer', 'fix the broken phone link',
+  'اجعل العنوان باللون الأزرق', 'احذف السطر الثاني', 'تحت الخريطة'];
+
+test('a vague wish says nothing, however it is padded', () => {
+  assert.deepEqual(VAGUE.filter((v) => !hollow(v)), []);
+});
+
+test('a true instruction never goes back', () => {
+  assert.deepEqual(TRUE.filter((v) => hollow(v)), []);
+});
+
+const KEY = /["']?\b(where|wrong|becomes|how)["']?\s*:\s*/.source;
+const POINT = new RegExp(`${KEY}(["'\`])((?:(?!\\2)[^\\\\\\n]|\\\\.)+)\\2`,
+  'g');
+// these tests hand in vague words on purpose
+const PLANTS = /tools\/talk-vague\.test|wish|vague|hollow/i;
+
+test('no change point in the repository is refused as a wish', () => {
+  const files = execFileSync('git', ['ls-files', '-z', 'packages', 'apps',
+    'tools', 'org'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 })
+    .split('\0').filter((f) => /\.(m?js|tsx?|jsonl?)$/.test(f)
+      && !PLANTS.test(f));
+  const bad = [];
+  let n = 0;
+  for (const f of files) {
+    if (!fs.existsSync(path.join(ROOT, f))) continue;
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    for (const m of text.matchAll(POINT)) {
+      // a change point: what it becomes is written beside it
+      const near = text.slice(Math.max(0, m.index - 600), m.index + 600);
+      if (!/\bbecomes["']?\s*:/.test(near)) continue;
+      // the empty stand-ins were never a point
+      if (!said(m[3]) || !/[\p{L}\p{N}]/u.test(m[3])) continue;
+      n += 1;
+      if (hollow(m[3])) bad.push(`${f}: ${m[1]}: ${m[3]}`);
+    }
+  }
+  console.log(`read ${n} change points`);
+  assert.ok(n > 200, `only ${n} change points read`);
+  assert.deepEqual(bad, []);
+});

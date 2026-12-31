@@ -34,7 +34,8 @@ describe("the manager who rules on a draft brief", () => {
     expect(shown).toEqual([{ brief: "No brief stands yet: the client's "
       + "chat is the source. The list as filled so far: THE DRAFT",
       client: "The form, as the client filled it:\nThey typed: families\n"
-        + "The client's messages:\nwe sell to families",
+        + "The chat, whole, in order, each turn with who said it:\n"
+        + "Client: we sell to families",
       work: "THE DRAFT" }]);
   });
 });

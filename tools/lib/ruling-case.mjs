@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { briefOf, DoorRefusal } from './model-door.mjs';
-import { contextParts } from './order-context.mjs';
+import { chatOf, contextParts } from './order-context.mjs';
 import { deciding, modelNow, questionDecided, workDecided }
   from './ruling-model.mjs';
 import { workOf } from './work-read.mjs';
@@ -27,7 +27,8 @@ function wordsSaid(dir) {
       + 'order.json yet.';
   }
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const { talk, amendments } = contextParts(order);
+  const { amendments } = contextParts(order);
+  const talk = chatOf(order);
   const said = [talk, amendments].filter((x) => x && x !== 'none recorded');
   return said.join('\n\n') || 'The client\'s own words are not attached: '
     + 'the order records no conversation and no later change.';
