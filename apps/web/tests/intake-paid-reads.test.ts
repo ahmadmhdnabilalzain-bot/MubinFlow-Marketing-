@@ -32,7 +32,7 @@ vi.mock("../../../packages/web-read/src/index", async (real) => ({
   ...await real<object>(),
   read: async (url: string) => {
     opened.push(url);
-    return { status: 200, title: "Leaflet", markdown: "We bake bread.",
+    return { status: 200, title: "Menu", markdown: "We bake bread.",
       notes: [] };
   } }));
 
@@ -98,7 +98,7 @@ const SENT: [string, string, Send][] = [
     files: [{ name: "menu.txt",
       bytes: new TextEncoder().encode("We bake bread.") }] }],
   ["a link", "demo-florist", { kind: "reply",
-    text: "Our page: https://example.com/leaflet" }],
+    text: "Our page: https://example.com/menu" }],
 ];
 
 describe("a paid read before any order's job", () => {
@@ -117,6 +117,6 @@ describe("a paid read before any order's job", () => {
     expect(t.profile.facts[0]!.source.kind)
       .toBe(kind === "a link" ? "link" : "document");
     expect(opened).toEqual(kind === "a link"
-      ? ["https://example.com/leaflet"] : []);
+      ? ["https://example.com/menu"] : []);
   }, 120_000);
 });
