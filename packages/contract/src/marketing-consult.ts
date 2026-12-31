@@ -197,6 +197,13 @@ export const MarketingConsult = z.strictObject({
   channel: z.enum(MARKETING_TALK_CHANNELS),
   turns: z.array(Turn).min(1, "a talk with no turn was one-way: it is "
     + "not read (5dg)"),
+  /** One record a call to a seat, which the clock alone reads: written
+   * before the call, `end` after it. `seen` counts the turns there were,
+   * `n` the times this seat has been called on the same matter. */
+  calls: z.array(z.strictObject({ by: MarketingAgentId, at: Timestamp,
+    what: z.enum(["ruling", "yes", "answer"]), seen: z.number().int().min(0),
+    n: z.number().int().min(1),
+    end: z.enum(["answered", "silent", "failed"]).optional() })).optional(),
   /** A task of the talk was cancelled: who, when, and how many turns had
    * been said. The seat's own reason, if it gave one, is the next turn. */
   cancelled: z.strictObject({ by: MarketingAgentId, at: Timestamp,

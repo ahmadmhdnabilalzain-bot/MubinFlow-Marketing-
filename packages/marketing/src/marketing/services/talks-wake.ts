@@ -2,7 +2,8 @@
 // talk held by silence is due at its own time; then each seat due is
 // asked once. It makes nothing and pays for nothing, and no count ends a talk.
 import {
-  marketingTalkNoes, marketingTalkStillAsks, marketingTalkUnreached,
+  marketingTalkCallEnded, marketingTalkCalled, marketingTalkCalls,
+  marketingTalkNoes, marketingTalkStillAsks,
   marketingTalkWake,
   marketingTalkWakeAt,
   type MarketingTalk,
@@ -77,19 +78,22 @@ export async function marketingTalkWoken(store: MarketingStore,
   return talk;
 }
 
-/** An asking that threw with nothing of it on record is noted as not
- * made, so that side is due at the next pass. */
-async function unreached(store: MarketingStore, client: string, id: string,
-  seat: MarketingTalk["asker"], at: string) {
+/** The record of an asking whose channel filed none of its own: answered
+ * where the seat has a turn after its wake, else silent; failed where the
+ * asking threw. */
+async function filed(store: MarketingStore, client: string, id: string,
+  seat: MarketingTalk["asker"], at: string, failed: boolean) {
   const got = await store.get(client, "consult", id);
   if (!got.ok) return;
-  const turns = got.record.turns!;
-  const i = turns.findLastIndex((x) => x.reasked && x.by === seat
-    && x.at === at);
-  if (i < 0 || turns.slice(i + 1).some((x) => x.by === seat)) return;
-  const w = await store.replace(client, "consult",
-    marketingTalkUnreached(got.record as MarketingTalk, seat, at),
-    got.version);
+  const t = got.record as MarketingTalk;
+  if (marketingTalkCalls(t).some((c) => c.by === seat && c.at === at)) return;
+  const woke = t.turns.map((x) => x.reasked === true && x.by === seat
+    && x.at === at).lastIndexOf(true);
+  const spoke = t.turns.slice(woke + 1)
+    .some((x) => x.by === seat && x.kind !== "event");
+  const w = await store.replace(client, "consult", marketingTalkCallEnded(
+    marketingTalkCalled(t, seat, seat === t.ruler ? "ruling" : "yes", at),
+    seat, failed ? "failed" : spoke ? "answered" : "silent"), got.version);
   if (!w.ok) console.error(`talk ${id}: ${w.message}`);
 }
 
@@ -127,9 +131,10 @@ export async function marketingTalksWake(store: MarketingStore,
       try {
         await ask(client, talk, seat);
         woken.push({ id: talk.id, who: seat });
+        await filed(store, client, talk.id, seat, at, false);
       } catch (e) {
         fail(e);
-        await unreached(store, client, talk.id, seat, at);
+        await filed(store, client, talk.id, seat, at, true);
       }
     }
   }

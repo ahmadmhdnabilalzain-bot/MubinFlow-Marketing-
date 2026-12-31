@@ -25,6 +25,9 @@ import {
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
 import {
+  marketingTalkCalled, marketingTalkCallEnded, marketingTalkNotYet,
+} from "./talk-calls";
+import {
   marketingTakeBackRead, marketingTalkTakeBack,
   marketingTalkTakeBackQuestion,
 } from "./talk-take-back";
@@ -299,8 +302,15 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
   move?: MarketingMove):
   Promise<{ talk: MarketingTalk; got: T | null }> {
   let talk = was;
-  while (!marketingTalkSilent(talk, who)) {
+  const seat = who as MarketingTalk["asker"];
+  const what = move === "ruling" || move === "takeback" ? "ruling" : "yes";
+  while (!marketingTalkSilent(talk, who)
+    && !marketingTalkNotYet(talk, seat, now())) {
     const why = marketingTalkSentWhy(talk, who);
+    talk = marketingTalkCalled(talk, seat, what, now());
+    await keep(talk);
+    const ended = (t: MarketingTalk, end: "answered" | "silent" | "failed") =>
+      marketingTalkCallEnded(t, seat, end);
     let got: T;
     try {
       // the talk as it stands: an asking may have noted itself on it
@@ -309,18 +319,23 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
     } catch (e) {
       // a broken answer is an unanswered ask: counted, not bought again
       // in this pass
-      const counted = marketingTalkUnheard(talk, who, now());
-      if (counted !== talk) await keep(counted);
+      await keep(ended(marketingTalkUnheard(talk, who, now()), "failed"));
       throw e;
     }
     const said = spoken(got);
     const lacks = said && move ? marketingPointsHoles(move, got) : [];
-    if (said && !lacks.length) return { talk, got };
+    if (said && !lacks.length) {
+      return { talk: ended(talk, "answered"), got };
+    }
+    talk = ended(talk, "silent");
     const next = lacks.length
       ? marketingTalkSentBack(talk, who, lacks, now())
       : marketingTalkUnheard(talk, who, now());
     // a talk that takes no note cannot count: no second call on it
-    if (next === talk) break;
+    if (next === talk) {
+      await keep(talk);
+      break;
+    }
     talk = next;
     await keep(talk);
   }
@@ -423,9 +438,17 @@ export async function marketingTalkUp(was: MarketingTalk,
     const noes = marketingTalkNoes(t);
     for (const who of marketingTalkSides(t)) {
       if (noes.includes(who)) continue;
-      const { talk, got } = await marketingTalkAsk(t, who,
-        (u) => seats.have(who, u), (x) => spoke(x.words), now, keep,
-        "receipt");
+      // each asking stands alone: one that throws stops no other
+      let asked: { talk: MarketingTalk; got: MarketingTalkHave | null };
+      try {
+        asked = await marketingTalkAsk(t, who, (u) => seats.have(who, u),
+          (x) => spoke(x.words), now, async (u) => { t = u; await keep(u); },
+          "receipt");
+      } catch (e) {
+        failed ??= e;
+        continue;
+      }
+      const { talk, got } = asked;
       t = talk;
       if (got === null) continue;
       const move = got.confirmed === true ? marketingTalkConfirm

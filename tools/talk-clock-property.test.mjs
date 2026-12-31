@@ -35,15 +35,19 @@ function world(seed) {
   const seen = { at: 0, calls: [], asked: 0, rulings: 0 };
   const act = (who) => (habit[who] === 'mixed'
     ? HABITS[roll(5)] : habit[who]);
+  const note = (who) => {
+    const a = act(who);
+    seen.calls.push({ who, at: seen.at,
+      failed: a === 'mute' || a === 'throw' });
+    return a;
+  };
   const rule = async () => {
-    seen.calls.push({ who: 'ruler', at: seen.at });
-    const a = act('ruler');
+    const a = note('ruler');
     if (a === 'throw') throw new Error('the ruler broke');
     return a === 'mute' ? '' : `Keep it warm, ${seen.rulings += 1}.`;
   };
   const have = async (who) => {
-    seen.calls.push({ who, at: seen.at });
-    const a = act(who);
+    const a = note(who);
     if (a === 'throw') throw new Error(`${who} broke`);
     if (a === 'mute') return { confirmed: false, words: '' };
     if (a === 'yes') return { confirmed: true, words: 'Kept.' };
@@ -96,9 +100,9 @@ const ROADS = { engine: engineRoad, tools: toolsRoad };
 /** Who owes something on `t`. */
 function owing(t) {
   if (t.state === 'confirmed') return [];
-  if (!r.marketingTalkRuled(t) || r.marketingTalkNoes(t).length) {
-    return ['ruler'];
-  }
+  // the very same question again is the asking side's, not the ruler's
+  if (!r.marketingTalkRuled(t) || r.marketingTalkNoes(t)
+    .some((s) => !r.marketingTalkRepeats(t, s))) return ['ruler'];
   return r.marketingTalkSides(t);
 }
 
@@ -107,11 +111,10 @@ function check(road, seed, w, owed) {
   for (const who of [ASKER, MAKER, 'ruler']) {
     const at = w.seen.calls.filter((c) => c.who === who).map((c) => c.at);
     const times = [...new Set(at)];
-    // never a storm: at most the first hours' wakes and four a day
-    assert.ok(times.length <= 8 + 4 * DAYS,
+    // never a storm
+    assert.ok(times.length <= 12 + 12 * DAYS,
       `${label}: ${who} called at ${times.length} times`);
-    assert.ok(at.length <= 3 * times.length,
-      `${label}: ${who} called ${at.length} times in ${times.length}`);
+    soon(w.seen.calls.filter((c) => c.who === who), `${label}: ${who}`);
     // whoever owes is not left waiting past the longest gap
     let last = 0;
     for (const s of owed) {
@@ -120,6 +123,24 @@ function check(road, seed, w, owed) {
         `${label}: ${who} owes and was last called at ${last}, ${s.min}`);
     }
   }
+}
+
+/** After a time that ended in silence or failure the next waits 10, then
+ * 50, then 300 minutes; an answer starts the count again. */
+function soon(calls, label) {
+  const times = [...new Set(calls.map((c) => c.at))].map((at) => {
+    const of = calls.filter((c) => c.at === at);
+    return { at, failed: of.at(-1).failed, spoke: of.some((c) => !c.failed) };
+  });
+  let n = 0;
+  times.forEach((now, i) => {
+    const was = times[i - 1];
+    if (!was) return;
+    n = was.failed ? (was.spoke ? 1 : n + 1) : 0;
+    const gap = n ? [10, 50, 300][Math.min(n, 3) - 1] : 0;
+    assert.ok(now.at - was.at >= gap,
+      `${label} called again at ${now.at} after ${was.at}, ${n} unanswered`);
+  });
 }
 
 async function run(road, seed) {
