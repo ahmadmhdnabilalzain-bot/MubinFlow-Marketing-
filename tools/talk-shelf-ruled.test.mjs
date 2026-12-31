@@ -7,13 +7,15 @@ import os from 'node:os';
 import path from 'node:path';
 import 'tsx';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { pointedText } from './lib/points-testkit.mjs';
 import { held, reopen } from './lib/talk-ruling.mjs';
 import { marketingTalkHeld, marketingTalkJudged }
   from '../packages/engine/src/marketing/talk-verdict.ts';
 
-const ruled = JSON.stringify({ stands: false,
-  words: 'Cut the second panel.' });
-const had = JSON.stringify({ confirmed: true, words: 'I have it.' });
+const ruled = pointedText(JSON.stringify({ stands: false,
+  words: 'Cut the second panel.' }));
+const had = pointedText(JSON.stringify({ confirmed: true,
+  words: 'I have it.' }));
 const takes = JSON.stringify({ takes: true, words: 'I will cut it.' });
 
 test('a ruling that the piece does not stand holds it', async () => {
