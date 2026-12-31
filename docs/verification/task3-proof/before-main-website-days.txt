@@ -1,0 +1,26 @@
+Proof of c6014f32ebb1879db5e1663af38a061e403e2c6f
+No model, no paid call: ANTHROPIC_BASE_URL=http://127.0.0.1:9,
+NO_PROXY=127.0.0.1,localhost. One website order walked 40 days, one
+case a run, nobody at the team (CLOSES=none). "rows" counts team rows
+raised; "twice" counts a row raised a second time; d0 means none.
+
+END case=none close=none delivered=3 alarms=2 told=0 at=hosting
+ROWS raised=2 twice=0 firstRow=d1 firstDelay=d0
+END case=judge close=none delivered=0 alarms=3 told=2 at=build-match
+ROWS raised=3 twice=0 firstRow=d1 firstDelay=d2
+END case=maker close=none delivered=0 alarms=3 told=3 at=website-visuals
+ROWS raised=3 twice=0 firstRow=d1 firstDelay=d2
+END case=builder close=none delivered=0 alarms=3 told=2 at=website-build
+ROWS raised=3 twice=0 firstRow=d1 firstDelay=d2
+END case=client4 close=none delivered=8 alarms=2 told=0 at=hosting
+ROWS raised=3 twice=0 firstRow=d1 firstDelay=d0
+END case=client close=none delivered=0 alarms=3 told=0 at=pick
+ROWS raised=3 twice=0 firstRow=d1 firstDelay=d0
+
+As in step 2, with nobody answering, a silent side may stay held on a
+row with the client told. A client silent for four days is delivered
+on day 8; a client who never answers stays at the pick step.
+
+From the prove work tree, with runner-mends.patch:
+CASES="none judge maker builder client4 client" CLOSES=none \
+  bash tools/lead/proof/rigs/website.sh <clean tree of the hash>

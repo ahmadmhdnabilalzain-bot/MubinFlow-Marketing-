@@ -1,0 +1,15 @@
+Proof of c6014f32ebb1879db5e1663af38a061e403e2c6f
+No model, no paid call: ANTHROPIC_BASE_URL=http://127.0.0.1:9,
+NO_PROXY=127.0.0.1,localhost. Rig: tools/forty-day of f421deaf6b,
+kept outside the tree, with forty-day-mend.patch applied.
+
+MONTH=1 (33 s): PASS
+  three posts approved and posted on their days; delivered=1; no team
+  row.
+MONTH=1 SILENTAFTER=1 (27 s): PASS
+  only the first post goes out; each later video date has one
+  video-late line; delivered=0.
+
+OUT=<dir> MONTH=1 bash <rig>/tools/forty-day/rig.sh <clean tree> month
+OUT=<dir> MONTH=1 SILENTAFTER=1 \
+  bash <rig>/tools/forty-day/rig.sh <clean tree> silent
