@@ -10,7 +10,6 @@ const ROWS = [
   { type: "MX", name: "@", data: "mx.mail.example", ttl: 3600,
     priority: 10 },
 ];
-const URL_ = "https://api.godaddy.com/v1/domains/demobakery.example/records";
 
 describe("GoDaddy DNS, against a scripted API", () => {
   it("lists with full names and the sso-key header", async () => {

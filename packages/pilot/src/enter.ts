@@ -20,13 +20,6 @@ const fail = (message: string): Out => ({ ok: false, message });
 const said = (a: { ok: boolean; message?: unknown; code?: unknown }) =>
   `${String(a.code ?? "refused")}: ${String(a.message ?? "")}`;
 
-/** A uuid made from a decision's id, so entering twice is one act. */
-export function uuidOf(id: string): string {
-  const h = createHash("sha256").update(`pilot:${id}`).digest("hex");
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${
-    h.slice(17, 20)}-${h.slice(20, 32)}`;
-}
-
 /** The signed-in sessions of a pilot, one for each person. */
 export function sessions(p: Pilot, d: Decisions) {
   const held = new Map<string, string>();

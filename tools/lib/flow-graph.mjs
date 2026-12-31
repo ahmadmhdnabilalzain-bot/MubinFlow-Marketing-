@@ -114,17 +114,3 @@ export function buildGraph(root, ctx0) {
   });
   return { nodes, edges };
 }
-
-/** Every element drawn red: what the graph reports as missing. */
-export function graphGaps(g) {
-  const out = [];
-  for (const el of [...g.nodes.map((x) => ({ ...x, what: x.kind })),
-    ...g.edges.map((x) => ({ ...x, id: `${x.from} to ${x.to}`,
-      what: x.kind }))]) {
-    for (const p of el.proof.filter((q) => !q.proven)) {
-      out.push({ element: el.id, kind: el.what, requirement: p.id,
-        gap: p.gap });
-    }
-  }
-  return out;
-}

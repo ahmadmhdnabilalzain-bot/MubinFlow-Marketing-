@@ -381,17 +381,6 @@ export async function rollbackStep({ file, jobNumber, deps }) {
     : failed({ file, deps, order, jobNumber }, BACK, r);
 }
 
-/** The dry run: names only, never a value. */
-export async function planStep({ file, jobNumber, env = process.env }) {
-  const order = readJson(file);
-  const at = await siteOf(order, file, jobNumber);
-  if (!at) return ['the order has no built site on disk'];
-  const { planLaunch } = await pkg('launch/index.ts');
-  return planLaunch({ job: jobNumber, env, hasForm: at.site.config !== null,
-    domain: order.hosting?.domain, access: Boolean(order.hostAccess?.ref),
-    inbox: Boolean(inboxOf(order, env)) });
-}
-
 /** For a release recorded without its form address. */
 async function builtAction(order, file, jobNumber) {
   const at = await siteOf(order, file, jobNumber);

@@ -44,7 +44,3 @@ export const MARKETING_NATURALS = Object.freeze({
   coral: oklchHex(0.66, 0.14, 35),
   cream: oklchHex(0.93, 0.03, 85),
 });
-
-export const MARKETING_BASE_COLOURS = Object.freeze(
-  Object.values({ ...MARKETING_PALETTE, ...MARKETING_NATURALS }),
-);

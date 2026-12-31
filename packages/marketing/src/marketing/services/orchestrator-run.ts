@@ -85,8 +85,6 @@ async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,
   }
 }
 
-type Asked = Awaited<ReturnType<typeof ask>>;
-
 async function run(p: Ports, d: Deps, s: MarketingStep,
   task: MarketingTask): Promise<string> {
   const client = task.client;
@@ -310,15 +308,4 @@ export async function marketingExecuteStep(p: Ports, d: Deps,
     ...(from.ok ? { startedAt: from.instant } : {}),
     ...(to.ok ? { endedAt: to.instant } : {}) });
   return state;
-}
-
-/** Takes one step if it may be taken: "ran", "stopped" (nothing run), or
- * "bound" when the number of runs for the period has been reached. */
-export async function marketingRunStep(p: Ports, d: Deps, v: MarketingView,
-  s: MarketingStep, w: MarketingWalk, limit: number, retries = 1):
-  Promise<"ran" | "stopped" | "bound"> {
-  const r = await marketingPrepareStep(p, d, v, s, w, limit, retries);
-  if (typeof r === "string") return r;
-  await marketingExecuteStep(p, d, r, w);
-  return "ran";
 }

@@ -8,9 +8,6 @@ import { MARKETING_BLOCKS, MARKETING_TEMPLATES,
 import { site } from "./site-kit";
 import { clientLine } from "../../../org/client-arabic/lines";
 
-const ALL = { enquiries: true, appointments: true, articles: true,
-  selling: true };
-
 
 
 describe("no sample, no ready-made site", () => {

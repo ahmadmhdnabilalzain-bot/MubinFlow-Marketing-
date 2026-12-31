@@ -18,11 +18,6 @@ export function canon(v: unknown): string {
   return JSON.stringify(sortedKeys(v));
 }
 
-/** The checksum of a value's canonical text. */
-export function sum(v: unknown): string {
-  return createHash("sha256").update(canon(v)).digest("hex").slice(0, 32);
-}
-
 /** One line of JSON with the top-level keys sorted and what is inside
  * them left as it is. The audit chain's hash depends on the order of
  * the keys inside an entry, so an entry must not be re-ordered. */

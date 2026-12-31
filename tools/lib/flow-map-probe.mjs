@@ -17,11 +17,6 @@ const read = (root, f) => {
   return texts.get(p);
 };
 
-/** Forget what was read (a test that changes files under a root). */
-export const forgetFiles = () => {
-  texts.clear(); cache.clear(); consumedMemo.clear(); codeOf.clear();
-};
-
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** Does the file text export this name (function, const, class, type,
@@ -148,7 +143,6 @@ export function probeLabel(p) {
     : `${p.file} ${p.fn}`;
 }
 
-const named = (t, n) => new RegExp(`\\b${esc(n)}\\b`).test(t);
 const called = (t, n) => new RegExp(`\\b${esc(n)}\\s*[(.]`).test(t);
 const importsName = (t, n) => new RegExp('import\\s[^;]*?\\b'
   + `${esc(n)}\\b[^;]*?from`).test(t);

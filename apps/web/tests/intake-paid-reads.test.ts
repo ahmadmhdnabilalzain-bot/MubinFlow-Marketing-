@@ -36,7 +36,6 @@ vi.mock("../../../packages/web-read/src/index", async (real) => ({
       notes: [] };
   } }));
 
-const C = "demo-bakery";
 const FACT = "The bakery delivers in Dubai every morning.";
 const root = mkdtempSync(path.join(tmpdir(), "paid-reads-"));
 const seen: { agent: string; task: string }[] = [];

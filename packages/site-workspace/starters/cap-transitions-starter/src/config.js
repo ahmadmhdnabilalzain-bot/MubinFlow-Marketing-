@@ -2,8 +2,6 @@
 // model stands at which station of the world.
 import { Vector3 } from 'three';
 
-export const BRAND = 'Studio Name';
-
 export const ROUTES = [
   { key: 'home', slug: '', title: 'Home', label: 'Studio', bg: '#d8ccb5',
     station: 0 },

@@ -4,7 +4,7 @@
 // to the client before Approve.
 import { marketingNoTry } from "./chat-silence";
 import {
-  MARKETING_POSITIONING_FIELDS, MarketingPositioning,
+  MarketingPositioning,
   marketingAnswerVague, marketingPositioningFaults,
   MarketingPositioningResearch, marketingWebSource,
   type MarketingIntakeChatState, type MarketingPositioningFinding,
@@ -63,8 +63,6 @@ export async function marketingResearched(
 export const marketingResearchShown = (st: State) =>
   (st.research?.findings ?? []).map((f: MarketingPositioningFinding) =>
     ({ kind: f.kind, say: f.say, source: marketingWebSource(f) }));
-
-const ASKED = new Set<string>(MARKETING_POSITIONING_FIELDS);
 
 // names the question a line came from: matches "client:buyer", rejects
 // "client: we are new"

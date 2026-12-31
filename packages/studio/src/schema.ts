@@ -119,11 +119,5 @@ export const compositionSchema = z.strictObject({
 });
 
 export type Composition = z.infer<typeof compositionSchema>;
-export type Clip = z.infer<typeof clipSchema>;
-export type Join = z.infer<typeof joinSchema>;
-export type Move = z.infer<typeof moveSchema>;
-export type FinishStep = z.infer<typeof finishStepSchema>;
 export type Cue = z.infer<typeof cueSchema>;
 export type Source = z.infer<typeof sourceSchema>;
-export type RenderSettings = z.infer<typeof renderSchema>;
-export type FontEntry = z.infer<typeof fontSchema>;

@@ -63,7 +63,6 @@ export function isFast(frame: number, hits: readonly number[]): boolean {
 export const SHUTTER = 0.5;
 
 export const WHITE_MAX = 0xed;
-export const WHITE = '#EDEDED';
 
 const hex = (v: number): string => Math.round(v).toString(16)
   .padStart(2, '0').toUpperCase();

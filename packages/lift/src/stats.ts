@@ -7,27 +7,10 @@ export function mean(xs: readonly number[]): number {
   return s / xs.length;
 }
 
-export function sd(xs: readonly number[]): number {
-  if (xs.length < 2) return 0;
-  const m = mean(xs);
-  let s = 0;
-  for (const x of xs) s += (x - m) ** 2;
-  return Math.sqrt(s / (xs.length - 1));
-}
-
 export function sum(xs: readonly number[]): number {
   let s = 0;
   for (const x of xs) s += x;
   return s;
-}
-
-export function quantile(xs: readonly number[], q: number): number {
-  if (xs.length === 0) return NaN;
-  const a = [...xs].sort((x, y) => x - y);
-  const pos = Math.min(Math.max(q, 0), 1) * (a.length - 1);
-  const lo = Math.floor(pos);
-  const hi = Math.ceil(pos);
-  return (a[lo] ?? 0) + ((a[hi] ?? 0) - (a[lo] ?? 0)) * (pos - lo);
 }
 
 export function correlation(a: readonly number[],
@@ -76,15 +59,6 @@ export function normalInv(p: number): number {
   const q = p - 0.5;
   const r = q * q;
   return (poly(A, r) * q) / poly([...B, 1], r);
-}
-
-/** Standard normal cdf (Abramowitz and Stegun 26.2.17). */
-export function normalCdf(x: number): number {
-  const t = 1 / (1 + 0.2316419 * Math.abs(x));
-  const d = 0.3989423 * Math.exp((-x * x) / 2);
-  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478
-    + t * (-1.821256 + t * 1.330274))));
-  return x >= 0 ? 1 - p : p;
 }
 
 /** Root mean square: spread that also counts a steady bias. */

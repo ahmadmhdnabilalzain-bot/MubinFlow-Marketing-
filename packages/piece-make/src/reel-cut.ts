@@ -2,8 +2,6 @@ import { renderFilm, timelineOf, type Film } from "./film";
 import type { Ctx } from "./run";
 import { Stop } from "./run";
 
-export const filmOf = renderFilm;
-
 /** The cut of dressed shots and sound; a failure is a render stop. */
 export async function film(c: Ctx, files: string[], secs: number[],
   sound: string): Promise<Film> {

@@ -39,6 +39,3 @@ export function posterSvg(o: PosterOptions = {}): string {
     `y2="${h}" stroke="#bfefff" stroke-opacity="0.35" stroke-width="2"/>` +
     `${dots.join("")}</g></svg>`;
 }
-
-export const posterDataUri = (o?: PosterOptions): string =>
-  "data:image/svg+xml;charset=utf-8," + encodeURIComponent(posterSvg(o));

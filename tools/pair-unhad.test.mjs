@@ -64,8 +64,6 @@ async function ruled(t, quiet) {
   return { talk, code, rec, dir, later, heldNow, rows: heldNow() };
 }
 
-const WIN = { outcome: 'win', at: '2026-12-26T00:00:00Z' };
-
 
 test('a pair beat that names no job fails aloud once held', async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nojob-'));

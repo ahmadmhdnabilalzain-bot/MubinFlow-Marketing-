@@ -5,9 +5,7 @@
 export const q = new URLSearchParams(location.search);
 export const reduced =
   matchMedia('(prefers-reduced-motion: reduce)').matches || q.has('reduce');
-export const coarse = matchMedia('(pointer: coarse)').matches;
 export const still = q.has('still');
-export const pinned = q.has('p') ? Number(q.get('p')) : null;
 
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;

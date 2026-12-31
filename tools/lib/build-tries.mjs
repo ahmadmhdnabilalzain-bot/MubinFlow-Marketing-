@@ -14,9 +14,6 @@ export function noteTry(file, key, kind) {
     { kind, record: buildRecordOf(order).stamp, at: uae(Date.now()) }] });
 }
 
-export const triedCount = (order, key, kind, stamp) => list(order[key])
-  .filter((t) => t.kind === kind && (!stamp || t.record === stamp)).length;
-
 /** A release (marked 'round') gives the repairs anew: only those since. */
 export function repairsSince(file, key, most) {
   const all = list(readOrder(file)[key]);

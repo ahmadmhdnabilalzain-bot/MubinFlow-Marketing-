@@ -30,8 +30,6 @@ const list = (v) => (Array.isArray(v) ? v : []);
 export const CARD_ART = 'concept-card';
 const FIELDS = ['idea', 'firstScreen', 'headline', 'lead', 'look', 'motion',
   'sectorPattern'];
-const words = (c) => FIELDS.map((f) => String(c[f] ?? '')).join(' ')
-  .split(/\s+/).filter(Boolean).length;
 const cardsOf = (body) => list(body?.cards);
 const idOf = (c, i) => c.id ?? `#${i + 1}`;
 const patternOf = (c) => String(c.sectorPattern ?? '').split(':')[0].trim();

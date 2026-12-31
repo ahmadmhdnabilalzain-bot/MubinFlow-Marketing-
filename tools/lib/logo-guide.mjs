@@ -16,7 +16,6 @@ const K = await import(new URL(
   '../../packages/business-kit/src/card-size.ts', import.meta.url).href);
 const CARD_FIGURES = { w: K.CARD[0], h: K.CARD[1], bleed: K.BLEED,
   safe: K.CARD_SAFE };
-export const GUIDE_PATHS = ['guide/index.html', 'guide/ar/index.html'];
 
 // The Arabic of the guide is read from the client store (group
 // `logo-guide`, LEDGER 4me): English until its gate record passes.

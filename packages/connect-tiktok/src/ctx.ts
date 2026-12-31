@@ -70,8 +70,6 @@ export type TtCtx = {
 };
 
 export const API = "https://open.tiktokapis.com";
-/** The purpose the application's key and secret are sealed under. */
-export const APP_PURPOSE = "platform-app";
 /** The purpose a token is sealed under. */
 export const TOKEN_PURPOSE = "platform-token";
 /** The sliding window the rate-limit page counts over, in minutes. */

@@ -9,9 +9,3 @@ import { payHolds } from './pay-first.mjs';
 export const holdProblems = (order, step) => [
   ...readBackHolds(order, step),
   ...payHolds(order, step)];
-
-/** Every step id held right now, for the `next` report. */
-export function heldNow(order, steps) {
-  return steps.map((s) => ({ step: s, why: holdProblems(order, s) }))
-    .filter((h) => h.why.length > 0);
-}

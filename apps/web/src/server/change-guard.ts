@@ -31,9 +31,6 @@ async function pickLeft(k: HostKit, client: string, job: string) {
 
 const says = (w: { en: string; ar: string }) => `${w.en} / ${w.ar}`;
 
-const TOO_LONG: Guarded = { ok: false, code: "too-long",
-  message: "shorten the words and send them again" };
-
 /** Files a fact correction as the client's request; it is free. */
 async function fact(k: HostKit, seat: Seat, client: string, job: string,
   words: string): Promise<Guarded> {

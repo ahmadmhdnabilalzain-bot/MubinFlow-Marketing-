@@ -2,21 +2,9 @@
 // strokes fill as one piece), unknown letters are refused by name, and
 // a drawn option goes through the whole kit and passes every check.
 import { describe, expect, it } from "vitest";
-import { flatten, parsePath } from "../src/geometry";
 import { buildKit } from "../src/kit";
 import { coverage } from "../src/raster";
 import { sidra } from "./brands";
-
-const area = (pts: [number, number][]): number => {
-  let s = 0;
-  for (let i = 0; i < pts.length; i++) {
-    const a = pts[i]!, b = pts[(i + 1) % pts.length]!;
-    s += a[0] * b[1] - b[0] * a[1];
-  }
-  return s / 2;
-};
-const signs = (d: string) => flatten(parsePath(d), 24)
-  .map((p) => Math.sign(area(p.pts)));
 
 
 describe("the Arabic check on words with letters that do not join on", () => {

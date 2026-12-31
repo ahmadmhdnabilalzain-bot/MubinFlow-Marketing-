@@ -4,7 +4,7 @@
 // order: the order opens, a piece is handed over, results are read, and
 // the month's report is made. A thin port: no rule lives here.
 import {
-  addDelivered, attachRows, barFaultsOf, type ClientRecord, type Print,
+  addDelivered, attachRows, type ClientRecord, type Print,
 } from "../../../tools/lib/client-memory-hooks.mjs";
 import { setChannelFigures } from "../../../tools/lib/client-record.mjs";
 import { historyOf } from "../../../tools/lib/client-history.mjs";
@@ -48,12 +48,6 @@ export async function fileChannelFigures(r: ServiceRecords, client: string,
   const rec = await readClientRecord(r, client);
   await r.put(MEMORY, client, setChannelFigures(rec, period, channel,
     metrics));
-}
-
-/** What the month's report lacks of the bar ([] when it states it). */
-export async function monthlyBarFaults(r: ServiceRecords, client: string,
-  text: string, period: string): Promise<string[]> {
-  return barFaultsOf(await readClientRecord(r, client), text, period);
 }
 
 /** The bar lines for a period, to put in a report the code writes. */

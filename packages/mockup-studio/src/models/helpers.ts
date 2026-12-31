@@ -14,7 +14,6 @@ export const BLACK = mat("#111214", 0.5, 0.2);
 export const CARD = mat("#f4f2ec", 0.55, 0, { clearcoat: 0.25 });
 export const PAPER = mat("#efe9dc", 0.85, 0);
 export const KRAFT = mat("#b98f5e", 0.9, 0);
-export const FOIL = mat("#d9d6cf", 0.28, 0.9);
 
 /** The face that holds the design. */
 export function face(id: string, w: number, h: number, at:

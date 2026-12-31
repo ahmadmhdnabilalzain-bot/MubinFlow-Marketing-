@@ -51,7 +51,6 @@ const master = z.object({
   // May also draw the SVG favicon and the icon SVG layers.
   vector: z.boolean().optional(),
 }).strict();
-export type Master = z.infer<typeof master>;
 
 const typeFamily = z.object({ heading: id, body: id }).strict();
 

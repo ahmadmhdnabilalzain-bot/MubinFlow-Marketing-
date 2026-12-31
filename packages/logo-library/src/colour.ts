@@ -45,10 +45,3 @@ export function shift(hex: string, dl: number, ds = 0): string {
   return hslToHex(h, Math.max(0, Math.min(1, s + ds)),
     Math.max(0, Math.min(1, l + dl)));
 }
-
-/** True when white lettering reads better on this colour than black. */
-export function isDark(hex: string): boolean {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as
-    [number, number, number];
-  return (0.299 * r + 0.587 * g + 0.114 * b) < 150;
-}

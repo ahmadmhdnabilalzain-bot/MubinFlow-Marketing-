@@ -17,9 +17,6 @@ const act = (n: number, more = {}) => ({ client: C, piece: uid(1),
   pass: "grade-pass", n, act: "grade", engine: "blender", device: "cpu-a",
   machineMs: 3_600_000, file: "files/a/graded.mp4", outcome: "done",
   at: "2026-12-07T10:00:00Z", ...more });
-const price = { client: C, period: "2026-12-01-31d", service: "content",
-  priceForPeriod: "1500.00", tier: "growth",
-  writtenAt: "2026-12-07T09:00:00Z" };
 
 /** The records of the generated film path, on any Store. */
 export function recordsContract(make: () => Promise<MarketingStore>) {

@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import type { Candidates, City, Leaf, Place, Source, Study,
   StudyReader } from "./types";
 
@@ -20,26 +19,10 @@ export function scriptedSource(
        note: `${kind} source (scripted)` }) };
 }
 
-/**
- * Reads candidates a person gathered with the web tools into a file
- * outside the repository: { "<leaf>|<city>": Place[] }.
- */
-export function fileSource(kind: Kind, path: string): Source {
-  const table = JSON.parse(readFileSync(path, "utf8")) as
-    Record<string, Place[]>;
-  return { kind, gather: async (leaf: Leaf, city: City) =>
-    ({ places: table[key(leaf.id, city.id)] ?? [],
-       note: `${kind} source (file)` }) };
-}
-
 export const offReader: StudyReader = { read: async () => null };
 
 export function scriptedReader(table: Record<string, Study>): StudyReader {
   return { read: async (place: Place) => table[place.id] ?? null };
-}
-
-export function fileReader(path: string): StudyReader {
-  return scriptedReader(JSON.parse(readFileSync(path, "utf8")));
 }
 
 /** Merge what several sources found of the same place. */

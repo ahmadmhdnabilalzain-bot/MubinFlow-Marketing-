@@ -36,7 +36,6 @@ async function post(store: any, n: number, platform: string, id: string,
   return uid(n);
 }
 
-const given = (v: unknown) => typeof v === "number";
 const notGiven = (v: unknown) => typeof v === "object" && v !== null
   && typeof (v as any).notGiven === "string"
   && (v as any).notGiven.length > 5;

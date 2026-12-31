@@ -1,9 +1,7 @@
 // `order_pictures` through the tool host, with planted faults: who may
 // call it, hosts, the client's yes, what is filed and what is refused.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { marketingChatAddress, marketingPrint }
   from "../../../src/marketing";
@@ -16,7 +14,6 @@ import {
 let app: Awaited<ReturnType<typeof startApp>>;
 beforeAll(async () => { app = await startApp(); });
 afterAll(async () => { await app.close(); });
-const dir = mkdtempSync(join(tmpdir(), "op-film-"));
 
 describe("walking through the host", () => {
   it("files a screen with source, date, permission and what it shows",

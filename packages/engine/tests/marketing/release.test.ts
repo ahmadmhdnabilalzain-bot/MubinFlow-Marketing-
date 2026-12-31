@@ -30,8 +30,6 @@ const lacking = (c: Class) => (c.kind === "public" || c.kind === "paid")
 const cls = (pred: (c: Class) => boolean) => classes.find(pred)!;
 const TODAY = "2026-12-20";
 const CLIENT = "test-client";
-const kindOwner = (c: Class) => MARKETING_STANDING_RELEASES
-  .find((k) => k.id === c.standing)?.owner;
 const ag = (c: Class) => (c.owner === "all" ? "copywriter" : c.owner) as
   MarketingAgentId;
 const stranger = (c: Class) =>

@@ -48,8 +48,6 @@ export type StripeOptions = {
 };
 
 export const API = "https://api.stripe.com";
-/** The one address a session is made at (the legal name rule, 4mf). */
-export const SESSION_URL = `${API}/v1/checkout/sessions`;
 /** Names of the secrets a host must store. */
 export const KEY_NAME = "stripe-api-key";
 export const WEBHOOK_NAME = "stripe-webhook-secret";

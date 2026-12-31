@@ -5,7 +5,6 @@ import {
 } from './rules-gate-kit.mjs';
 
 const css = (b) => `<style>\n${b}\n</style>`;
-const CLS = 'class="';
 const secs = (v) => (/ms$/.test(v) ? parseFloat(v) / 1000 : parseFloat(v));
 
 const easing = ({ text }) => [

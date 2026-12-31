@@ -88,10 +88,6 @@ export async function fileSources(w, builtFrom) {
     { jobNumber: w.job, envelope: { builtFrom } });
 }
 
-/** The made order as an agency's own site: its screens are a family and
- * it shows no readiness mark. */
-export const madeOwnSite = () => ({ ...madeOrder().order, ownSite: true });
-
 /** Files a document in the order's store as the client first sees it. */
 async function fileUnapproved(file, order, doc) {
   const { openMakeHost } = await import('./make-util.mjs');

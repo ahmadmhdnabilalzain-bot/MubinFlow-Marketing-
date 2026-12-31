@@ -101,8 +101,6 @@ async function ready(o: Opts = {}, phase: number | null = 4,
     { idempotencyKey: KEY(key), spec: s });
   return { r, h, w, c, make };
 }
-const writes = (h: ReturnType<typeof adsApi>) => h.calls.map((c) =>
-  `${c.method} ${c.path}`);
 
 describe("a campaign X made live, whose pause fails", () => {
   it("is not said to be paused", async () => {

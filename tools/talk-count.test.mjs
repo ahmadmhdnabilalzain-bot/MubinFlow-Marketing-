@@ -9,13 +9,6 @@ import { counted } from './talk-probes/calls.mjs';
 const turn = (kind, n) => ({ by: 'a', kind, at: `t${n}`, text: `w${n}` });
 const talk = (...kinds) => ({ id: 'k', turns: kinds.map(turn) });
 const call = { call: 1 };
-const moveOf = (t, n, open) => ({ ...(open ? { open: true } : {}), id: t.id,
-  turns: t.turns.slice(0, n).map((x) => [x.by, x.kind, x.at, x.text]) });
-
-/** `after[i]`: the calls made before turn i + 1 of `t` is recorded. */
-const stream = (t, after) => [call, moveOf(t, 1, true),
-  ...after.flatMap((calls, i) => [...Array(calls).fill(call),
-    moveOf(t, i + 2)])];
 
 
 

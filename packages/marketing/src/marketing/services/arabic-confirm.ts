@@ -13,10 +13,6 @@ import { marketingArabicFacts } from "./arabic-facts";
 const Confirm = z.strictObject({ session: z.string().min(1).max(200),
   client: MarketingClientId, piece: MarketingId });
 
-/** Why a confirmation was refused. */
-export type MarketingArabicConfirmCode = "bad-input" | "card-number-refused"
-  | "not-permitted" | "not-found" | "no-file" | "no-clock" | "store-failed";
-
 type Ports = Pick<MarketingPorts, "store" | "identity" | "audit" | "clock">;
 
 /** Confirms the current file of a piece for its client. */

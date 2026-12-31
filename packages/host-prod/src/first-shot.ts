@@ -4,7 +4,7 @@
 // best route of each kind (4db). Every paid call passes it, in the
 // tools and in the media adapters, because both take the one gate.
 import {
-  checkRules, createFirstShot, latest, RULES_TABLE,
+  createFirstShot, latest, RULES_TABLE,
   type FirstShotDeps, type FirstShotGate, type Registry,
   type RulesRequest,
 } from "@payroll/marketing-media-gen";
@@ -112,14 +112,6 @@ function locksOf(book: LockBook, client: string, s: ShotSpec) {
   const place = of("place")[0];
   return { registry, shots: [{ ...shot, ...(place ? { place } : {}) }] };
 }
-
-/** The rule check, in words, that a spec would meet: free. */
-export const ruleWords = (s: ShotSpec): string[] => {
-  const q = rulesOf(s);
-  const v = q ? checkRules(q) : undefined;
-  return v && !v.ok ? v.breaks.map((b) => `rule ${b.rule}: ${b.said}`)
-    : [];
-};
 
 /** The host's gate: the media package's, with the host's checks, and
  * the client's locks and signed brief read before each admission. The

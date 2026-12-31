@@ -17,19 +17,6 @@ const row = (subject: string) => ({ client: C, kind: "talk-held", subject,
 type Loose = (...a: unknown[]) => Promise<boolean>;
 const writer = marketingHeldAlarm as unknown as Loose;
 
-// never run: the typecheck itself is the test
-export const planted = async () => {
-  const store = marketingMemoryStore();
-  // @ts-expect-error no shelf, and not a talk's own subject
-  await marketingHeldAlarm(store, C, "order 1", "o", "f", AT);
-  const run = "order 2";
-  // @ts-expect-error the word "run" elsewhere names no shelf
-  await marketingHeldAlarm(store, C, run, "run", "run", AT);
-  // @ts-expect-error a neighbour's shelf is not this row's
-  await Promise.all([marketingHeldAlarm(store, C, "a", "a", "f", AT),
-    marketingHeldAlarm(store, C, "b", "b", "f", AT, "run")]);
-};
-
 const PLANTED: [string, (s: ReturnType<typeof marketingMemoryStore>)
   => Promise<unknown>][] = [
   ["straight to the store", (s) => s.create(C, "alarm", row("order 1"))],

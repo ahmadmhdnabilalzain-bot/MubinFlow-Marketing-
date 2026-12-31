@@ -4,7 +4,6 @@ import {
 } from './ui-bans-color.mjs';
 import { balanced, declarations, lineIndex } from './ui-bans-css.mjs';
 
-const BG = new Set(['background', 'background-color', 'background-image']);
 const SHADOW = new Set(['box-shadow', 'text-shadow', 'filter']);
 const SVG_TAG = /<svg\b[^>]*>/gi;
 const attr = (tag, name) =>

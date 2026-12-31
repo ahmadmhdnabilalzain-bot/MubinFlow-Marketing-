@@ -5,12 +5,6 @@ import {
 } from "../src";
 import { freshQueue, hand } from "./kit";
 
-const plan = { vendor: "model", keyId: "k", requests: 2, inputTokens: 100,
-  outputTokens: 50, costCeilingMicros: 1000 };
-const runOf = (state: string) => ({ ok: true, run: { id: "run-1", state,
-  actualCost: 400, usage: { inputTokens: 80, outputTokens: 20,
-    cachedTokens: 0 }, errorData: state === "failed" ? "bad" : undefined } });
-
 
 
 describe("taking more in the middle of a run", () => {

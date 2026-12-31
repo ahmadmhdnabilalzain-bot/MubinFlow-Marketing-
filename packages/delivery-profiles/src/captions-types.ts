@@ -33,13 +33,3 @@ export type Cue = {
   index: number; start: number; end: number; lines: string[];
   direction: "ltr" | "rtl"; words: CaptionWord[]; speaker?: string;
 };
-
-/** A limit a caption broke. */
-export type Breach = {
-  index: number; rule: "reading-speed" | "line-length" | "lines"
-    | "too-short" | "too-long" | "overlap" | "order" | "empty";
-  detail: string;
-};
-
-/** The answer of a check: captions pass or are refused with why. */
-export type CaptionCheck = { ok: true } | { ok: false; breaches: Breach[] };

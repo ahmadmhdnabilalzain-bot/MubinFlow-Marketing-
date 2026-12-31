@@ -43,9 +43,6 @@ MarketingConceptAgent & { seen: number; inputs: unknown[] } => {
   }, { seen: 0, inputs: [] as unknown[] });
   return a;
 };
-const chat = (w: W, agent: MarketingConceptAgent) =>
-  marketingConceptChat({ ports: { store: w.store, clock: w.clock },
-    agent });
 const ctx = { concepts: CONCEPTS, setsMade: 2 };
 const CHANGE = "keep the ledger idea but make the headline warmer";
 const ASK: MarketingConceptAgentTurn = { say: `Concept "Approved." is `

@@ -6,8 +6,6 @@
 import { declarations, lineIndex, ruleBlocks } from './ui-bans-css.mjs';
 import { parseColors } from './ui-bans-color.mjs';
 
-export const MARKUP = ['.html', '.css', '.tsx', '.svg', '.ts', '.mjs', '.js'];
-export const PAGE = ['.html', '.css', '.tsx', '.js', '.ts'];
 export const STYLE = ['.html', '.css', '.tsx'];
 
 /** A gate record; `where` is the ext of both samples unless they say. */

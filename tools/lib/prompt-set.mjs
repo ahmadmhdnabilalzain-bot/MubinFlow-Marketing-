@@ -206,9 +206,3 @@ async function filed({ ask, maker, system, made, hold, costs, ids, held }) {
   return { prompts, faults, rulesHeld: held,
     costUsd: costs.reduce((a, b) => a + b, 0) };
 }
-
-/** Files a written set's records for payment, in the process that pays
- * (the gateway still holds each to the job's answered calls). */
-export function fileSet(prompts) {
-  for (const { record } of Object.values(prompts)) fileRecord(record);
-}

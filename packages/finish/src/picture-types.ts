@@ -2,7 +2,7 @@
 // design deliverable's master through each platform's delivery
 // profile; the plan says which ratios the piece was designed for.
 import type {
-  CheckResult, DeliveryProfile, RatioText,
+  CheckResult, RatioText,
 } from "@payroll/marketing-delivery-profiles";
 
 /** The master: lossless (a PNG), and the ratio it was made at. */
@@ -71,5 +71,3 @@ export type PictureRefusal = { profile?: string; slide?: number;
 export type PictureAnswer =
   | { ok: true; files: PictureFile[] }
   | { ok: false; refusals: PictureRefusal[]; files: PictureFile[] };
-
-export type Profile = DeliveryProfile;

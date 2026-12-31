@@ -20,8 +20,6 @@ import type { AdSpendInput, createTikTokAdSpend } from "./ads-read";
 // under second-level ID 44 (Consolidated Report), child of 4.
 /** Scope IDs that say a link holds ad reporting: 4, or 44. */
 export const ADS_GRANTS: readonly string[] = ["4", "44"];
-/** First-level Reporting, the grant the docs list first. */
-export const ADS_GRANT = ADS_GRANTS[0];
 export const NO_ADS = "this link does not include ad reporting; "
   + "reconnect with ad access";
 

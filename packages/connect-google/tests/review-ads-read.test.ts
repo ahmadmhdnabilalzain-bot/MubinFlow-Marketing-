@@ -58,10 +58,6 @@ describe("a plan's other text is checked before anything is written",
     });
   });
 
-const row = (term: string, cost: number, clicks: number, conv: number) =>
-  ({ term, cost, clicks, conversions: conv, campaignId: "1",
-    adGroupId: "9", currency: "AED" });
-
 
 describe("a failure at Google's token address is not a lapsed grant", () => {
   const TOKEN = "https://oauth2.googleapis.com/token";

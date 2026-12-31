@@ -96,8 +96,6 @@ export function checkRefs(f: Family, mode: FilmMode, refs: Ref[],
     "above 8 subject pictures, stability falls: select by scene"));
 }
 
-const KIND_ORDER = { image: 0, video: 1, audio: 2 } as const;
-
 /** One binding sentence for a reference. */
 export function bind(x: Ref): string {
   if (x.role === "first-frame") return `${x.tag} is the first frame.`;
@@ -106,10 +104,4 @@ export function bind(x: Ref): string {
   const no = x.ignore ?? IGNORE[x.role] ?? "everything else";
   return `${x.tag} defines ${TAKES[x.role]} ${x.use}. Ignore ${no} `
     + "from it.";
-}
-
-/** The binding sentences, images then films then audio. */
-export function bindAll(refs: Ref[]): string[] {
-  return refs.slice().sort((a, b) => KIND_ORDER[a.kind]
-    - KIND_ORDER[b.kind]).map(bind);
 }

@@ -76,12 +76,6 @@ describe("an escalation hands the whole matter up", () => {
 const AT = "2026-12-06T09:00:00.000Z";
 const LONG = "reach 30 of a median 100 on the reel of Tuesday; ".repeat(12);
 
-async function omTodo(r: Awaited<ReturnType<typeof m2aRig>>) {
-  const t = await r.ports.store.list(CLIENT, "task",
-    (x) => x.agent === OM);
-  return t.ok ? t.records.map((x) => x.record.todo).join("\n") : "";
-}
-
 describe("the other matters handed to a manager", () => {
   it("an alarm sent up carries its figures and what the client sees, "
     + "uncut, and how to answer it", async () => {

@@ -141,7 +141,5 @@ export const platformWho = (client: string): Who =>
  * Anything else from an answer is never put in a request. */
 export const isId = (v: unknown): v is string =>
   typeof v === "string" && /^\d{1,40}$/.test(v);
-export const isLeaf = (v: unknown): v is string =>
-  typeof v === "string" && /^[A-Za-z0-9_-]{1,200}$/.test(v);
 export const isCursor = (v: unknown): v is string =>
   typeof v === "string" && /^[A-Za-z0-9_=./+-]{1,2000}$/.test(v);

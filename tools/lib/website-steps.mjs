@@ -46,9 +46,6 @@ export const VISUAL_KIND = { 'website-concept': 'website-concept',
   'website-design': 'website',
   'website-motion': 'film', 'website-build': 'website' };
 
-const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
-  '..', '..');
-
 // the guideline files the gate names (4tn) and their text: one copy
 export { guidelinesOf };
 

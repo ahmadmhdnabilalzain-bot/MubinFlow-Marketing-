@@ -5,8 +5,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { addPiece, attachResults, writeRecord } from './client-record.mjs';
 
-export const FIXTURE = 'FIXTURE (invented, not a client)';
-
 export const piece = (o) => ({ id: 'p1', date: '2026-09-10',
   channel: 'instagram', format: 'reel-15s',
   idea: 'the first date of the harvest, shown as a countdown',

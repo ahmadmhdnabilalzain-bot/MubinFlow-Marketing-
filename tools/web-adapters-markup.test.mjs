@@ -14,9 +14,6 @@ import { createRequire } from 'node:module';
 import { assemble, summaryOf } from './lib/web-assemble.mjs';
 import { fillFaults } from './lib/web-fill.mjs';
 
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'wam-'));
-const mount = (id, props, inner) => `<div data-mf-block="${id}"${props
-  ? ` data-mf-props='${JSON.stringify(props)}'` : ''}>${inner}</div>`;
 const OK = {
   'ui-micro-switch': '<label><input type="checkbox"> Email me</label>',
   'ui-micro-checkbox': '<label><input type="checkbox"> I accept</label>',
@@ -67,10 +64,3 @@ test('a Q and A of the accordion block is told as FAQPage by the layer',
       { origin: 'https://x.example' });
     assert.deepEqual(spec.pages[0].faq, [['Q', 'A']]);
   });
-
-const chromeOf = async () => {
-  const { findChromium } = await import(
-    '../packages/site-look/src/chromium.ts');
-  try { return await findChromium(); } catch { return null; }
-};
-

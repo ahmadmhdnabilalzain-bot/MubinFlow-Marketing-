@@ -19,9 +19,6 @@ export function cameraPhrase(c: Canon, degrees?: number): string {
   return `${sp}${deg}${c.move}`;
 }
 
-const stop = (t: string) => /[.!?]$/.test(t.trim()) ? t.trim()
-  : `${t.trim()}.`;
-
 /** Spoken lines, in the braced form. */
 const lines = (s: Shot, _family: string): string => (s.lines ?? [])
   .map((l) => ` {${l.speaker}: "${l.text}"}`).join("");

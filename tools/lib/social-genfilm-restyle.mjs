@@ -49,16 +49,6 @@ export function restyleFaults(film, files) {
   return out;
 }
 
-/** Micros a second of clip costs at most, from the planned prices of
- * the two models at 720p (read 2026-12-21 with planFalOp): Muse bills
- * the source clip's seconds as well as the new ones, Happy Wan the new
- * seconds only. The real port checks the planned operation again. */
-export const MICROS_A_SECOND = { restyle: 160_000, motion: 100_000 };
-
-/** The price asked at most, in micros. */
-export const estimateMicros = (mode, seconds) => Math.ceil(seconds)
-  * MICROS_A_SECOND[mode];
-
 /** The words sent with the clip. They state what to keep and what to
  * change; none states a result. */
 export function promptOf({ mode, scene }) {

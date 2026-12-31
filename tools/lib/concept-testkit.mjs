@@ -271,6 +271,3 @@ export function makerSession(call) {
     r.emit({ kind: 'message', text: 'Submitted for review.' });
   });
 }
-
-export const fileText = (p) => fs.readFileSync(p, 'utf8');
-export const rel = (p) => path.relative(process.cwd(), p);

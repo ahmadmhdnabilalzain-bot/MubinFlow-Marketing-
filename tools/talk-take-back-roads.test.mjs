@@ -62,10 +62,6 @@ const READ = { myBusiness: true, clearInThree: true, coverShows: true,
   drama: false, standIns: [], repeats: [], silly: [], offered: 'bread',
   differs: 'it is at the door' };
 
-// by default the buyer takes only the script made on the ruling
-const onRuled = (task) => (task.includes('Loaves at 6.') ? READ
-  : { ...READ, offerClear: false });
-
 
 const ROADS = {
   documents: (say) => received([], { prefix: 'doc/x', channel: 'direction',

@@ -12,8 +12,6 @@ import { councilOf } from './lib/make-concept-council.mjs';
 import { CARDS } from './lib/card-deps.mjs';
 import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 
-const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-
 test('the port runs the card steps and returns the document', async () => {
   const file = cardOrder({ jobNumber: 'job-1' });
   const { deps } = standInDeps(file);

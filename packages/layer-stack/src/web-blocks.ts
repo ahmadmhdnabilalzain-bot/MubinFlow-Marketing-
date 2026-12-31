@@ -8,8 +8,6 @@ const str = (d: string, description: string,
 const num = (d: number, minimum: number, maximum: number,
   description: string): JsonSchema =>
   ({ type: "number", default: d, minimum, maximum, description });
-const bool = (d: boolean, description: string): JsonSchema =>
-  ({ type: "boolean", default: d, description });
 const pick = (d: string, values: readonly string[],
   description: string): JsonSchema =>
   ({ type: "string", default: d, enum: values, description });

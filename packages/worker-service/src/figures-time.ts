@@ -7,10 +7,6 @@ const DAY_MS = 86_400_000;
 export const gulfDay = (iso: string): string =>
   new Date(Date.parse(iso) + GULF_MS).toISOString().slice(0, 10);
 
-/** The Gulf hour (0 to 23) of an instant. */
-export const gulfHour = (iso: string): number =>
-  new Date(Date.parse(iso) + GULF_MS).getUTCHours();
-
 /** The date `n` days after a date. */
 export const dayPlus = (day: string, n: number): string =>
   new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS)

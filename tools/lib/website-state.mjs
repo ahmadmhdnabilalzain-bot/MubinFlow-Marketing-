@@ -25,7 +25,6 @@ export const SEQUENCE = ['brief-confirm', 'payment',
   'build-match', 'bar-compare', 'approve', 'hosting', 'launch'];
 
 const list = (v) => (Array.isArray(v) ? v : []);
-const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
 /** A build made again is a step of its own on the clock, which never
  * runs a done step twice. */

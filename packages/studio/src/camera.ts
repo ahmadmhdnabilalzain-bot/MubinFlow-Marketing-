@@ -3,7 +3,7 @@
 // track are moved by their track's depth: far tracks move less.
 import type { Canvas, Safe } from './node';
 import type { BoxEffect } from './box';
-import { type PropSpec, propsSchema, withDefaults } from './props';
+import { type PropSpec, withDefaults } from './props';
 
 export interface CameraState {
   /** Pixels at depth 1; the picture shifts by -x / depth. */
@@ -56,9 +56,6 @@ export interface MoveDef<P = Record<string, unknown>> {
 export function defineMove<P>(def: MoveDef<P>): MoveDef {
   return def as unknown as MoveDef;
 }
-
-export const moveSchemaOf = (def: MoveDef): ReturnType<typeof propsSchema> =>
-  propsSchema(def.props);
 
 export const resolveMoveProps = (
   def: MoveDef, given: Record<string, unknown>,

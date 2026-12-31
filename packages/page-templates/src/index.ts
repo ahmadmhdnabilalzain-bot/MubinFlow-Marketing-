@@ -3,7 +3,7 @@ export * from "./schema";
 export { MARKETING_SAMPLES } from "./copy";
 export { MARKETING_BLOCKS, marketingBlockById, marketingTemplateById,
   marketingTemplateControls } from "./registry";
-export type { SiteBookingData, SiteBlogData, SiteData, SiteNeeds,
+export type { SiteBookingData, SiteBlogData, SiteData,
   SiteShopData } from "./site-data";
 export { MARKETING_TEMPLATES } from "./templates";
 export { MARKETING_TEMPLATE_CSS, marketingTemplateParts,

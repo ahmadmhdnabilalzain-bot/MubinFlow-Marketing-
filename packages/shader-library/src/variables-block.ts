@@ -8,8 +8,6 @@ export type BlockVariable = { name: string; kind: string; min: number;
 export type BlockVariant = { name: string;
   set: { variable: string; value: string }[] };
 export type BlockMap = { variable: string; setting: string };
-export const SETTINGS = ["speed", "scale", "intensity", "colour0",
-  "colour1", "colour2", "colour3", "colour4"] as const;
 const HEX = /^#[0-9a-f]{6}$/i;
 
 export function defsFromBlock(vs: BlockVariable[]): SceneVariableDef[] {

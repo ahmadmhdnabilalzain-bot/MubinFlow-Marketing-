@@ -4,24 +4,13 @@ import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { marketingDossierAdd }
-  from '../packages/contract/src/marketing-dossier-ops.ts';
 import { marketingDossierFor }
   from '../packages/contract/src/marketing-dossier-read.ts';
-import { marketingEmptyDossier }
-  from '../packages/contract/src/marketing-dossier.ts';
 import { briefWithProfile, readDossier }
   from './lib/client-dossier.mjs';
 import { OWN, ownProfile } from './lib/social-own-order.mjs';
 import { claimFaults } from './lib/social-positioning.mjs';
 import { pageFacts, SETS } from './lib/social-own-products.mjs';
-
-const AT = '2026-12-22T10:00:00.000Z';
-const held = () => marketingDossierAdd(marketingEmptyDossier('a'), [
-  { area: 'product', say: 'Payroll with producer commission.',
-    product: 'Desk', source: { kind: 'document', ref: 'doc-1' } },
-  { area: 'product', say: 'Trays for weddings.', product: 'Catering',
-    source: { kind: 'document', ref: 'doc-2' } }], AT).dossier;
 
 
 

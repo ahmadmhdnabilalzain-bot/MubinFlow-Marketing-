@@ -11,8 +11,6 @@
 import { parseHook, type Finished } from "./hook-parse";
 import { verifyHook, type HookHeaders } from "./hook-verify";
 
-export type Settled = { jobId: string; via: "hook" | "poll" };
-
 /** The one place a finished job is recorded, shared with polling. */
 export type Settle = (f: Finished) => Promise<void>;
 

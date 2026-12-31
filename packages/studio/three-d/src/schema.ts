@@ -285,4 +285,3 @@ export type Light = z.infer<typeof lightSchema>;
 export type Model = z.infer<typeof proceduralModel>;
 export type GlbModel = z.infer<typeof glbSchema>;
 export type TextModel = z.infer<typeof textSchema>;
-export type AnyModel = z.infer<typeof modelSchema>;

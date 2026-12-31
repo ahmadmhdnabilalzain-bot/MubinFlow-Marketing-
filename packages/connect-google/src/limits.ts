@@ -71,17 +71,6 @@ export const YOUTUBE_LIMITS = {
   storeReadOn: "2026-12-10",
 };
 
-/** PageSpeed Insights. */
-export const PAGESPEED_LIMITS = {
-  address: "https://developers.google.com/speed/docs/insights/v5/"
-    + "get-started",
-  readOn: "2026-12-06",
-  /** The page says it works with or without a key. */
-  keyOptional: true,
-  /** The page plans to stop giving real-visitor data in this API. */
-  fieldDataPlannedToStop: true,
-};
-
 /** Days between two ISO dates (UTC). */
 export function ageDays(readOn: string, today: string): number {
   return Math.floor((Date.parse(today) - Date.parse(readOn)) / 864e5);

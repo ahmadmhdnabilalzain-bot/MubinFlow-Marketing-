@@ -121,7 +121,6 @@ export async function peopleRig(more: object = {}, stated?: any) {
     role: "client-owner" }, "other-shop");
   return { ...r, queue, switches, other };
 }
-export type PeopleRig = Awaited<ReturnType<typeof peopleRig>>;
 
 /** A client who paid the period, so is at level 1 by their yes, with
  * the plan's documents released by their managers. */

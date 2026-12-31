@@ -113,5 +113,3 @@ describe("orders that are not a change of dates, and two tabs", () => {
     expect(both.filter((r) => r.ok)).toHaveLength(1);
   });
 });
-
-const PERIODISH = { start: "2026-12-20", days: 45 };

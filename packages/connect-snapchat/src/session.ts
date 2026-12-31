@@ -18,12 +18,6 @@ export type Session = {
 };
 const SOON_MS = 60_000;
 
-export async function nowMs(ctx: SnapCtx): Promise<number> {
-  const t = await ctx.o.clock.now();
-  const ms = t.ok ? Date.parse(t.instant) : NaN;
-  return Number.isNaN(ms) ? 0 : ms;
-}
-
 /** The time, or nothing when the clock gives none. */
 export async function clockMs(ctx: SnapCtx): Promise<number | undefined> {
   const t = await ctx.o.clock.now();

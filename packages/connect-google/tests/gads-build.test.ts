@@ -47,9 +47,3 @@ describe("dry run", () => {
     expect(d.ready).toBe(true);
   });
 });
-
-const row = (term: string, cost: number, clicks: number, conv = 0,
-  campaignId = "1") => ({ term, cost, clicks, conversions: conv,
-  campaignId, adGroupId: "9", currency: "AED" });
-const ctx = { brand: ["acme"], brandCampaigns: ["2"], minCost: 20 };
-

@@ -18,7 +18,6 @@ type Out<T> = { ok: true; value: T } | { ok: false; code: string;
 const no = (code: string, message: string) =>
   ({ ok: false as const, code, message });
 export const WORDS = ["approve", "decline", "reply"] as const;
-export type Word = (typeof WORDS)[number];
 
 /** Every decision, open ones first, newest first. */
 export async function pendingDecisions(seat: Seat):

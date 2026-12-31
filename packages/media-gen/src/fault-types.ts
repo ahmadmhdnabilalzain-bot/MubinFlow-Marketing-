@@ -6,14 +6,12 @@ import { z } from "zod";
 /** The seven causes a provider call can fail for. */
 export const FAULT_KINDS = ["refused", "rate", "quota", "timeout",
   "content", "bad_input", "server"] as const;
-export type FaultKind = typeof FAULT_KINDS[number];
 
 /** What the caller does next. `check_job` means the outcome is
  * unknown: look the job up, never submit again. */
 export const FAULT_ACTIONS = ["stop_batch", "wait", "switch_model",
   "check_job", "fix_input", "change_prompt", "ask_owner",
   "retry_read"] as const;
-export type FaultAction = typeof FAULT_ACTIONS[number];
 
 /** One classified fault. `waitMs` is a floor the provider asked for. */
 export const faultSchema = z.object({

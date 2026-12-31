@@ -1,7 +1,4 @@
 // Frame loop that sleeps when the canvas is off screen or the tab is
-// hidden. ?still=1 skips the loop: tools drive `window.__api.step(n)`.
-export const isStill = () => new URLSearchParams(location.search)
-  .has('still');
 
 export function startLoop(canvas, frame) {
   let visible = true;
@@ -26,13 +23,4 @@ export function startLoop(canvas, frame) {
   document.addEventListener('visibilitychange', sync);
   sync();
   return { get running() { return raf !== 0; } };
-}
-
-// Fixed-step runner for stills: n steps of 1/60 s, then one render.
-export function stepper(update, render) {
-  let t = 0;
-  return (n = 1) => {
-    for (let i = 0; i < n; i += 1) { t += 1 / 60; update(1 / 60, t); }
-    render();
-  };
 }

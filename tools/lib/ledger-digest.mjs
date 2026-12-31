@@ -7,7 +7,6 @@ import path from "node:path";
 import { RULE_ORDER } from "./rule-order.mjs";
 
 export const DIGEST_FILE = "docs/ledger/rules-in-force.md";
-export const LEDGER_MAX = 120 * 1024;
 const ENTRY = /^- \*\*([0-9][a-z0-9]{1,3}(?:-[a-z])?)\*\*/;
 const HEAD = /^### ([0-9][a-z]{1,3}(?:-[a-z])?)\.\s*(.*)$/;
 
@@ -85,12 +84,6 @@ export function ledgerRows(text) {
       rule: body ? rulingOf(body) : title, ruleLine: ruleLineOf(body) };
   });
 }
-
-/** What a digest line says after the id: the title and the ruling; the
- * ruling alone when the title was cut from it, the title alone when
- * the entry has nothing else. */
-export const lineText = (r) => r.derived || r.rule === r.title ? r.rule
-  : `${r.title} | ${r.rule}`;
 
 const POINTER = /The owner's words are in `[^`]*`( and `[^`]*`)?\.?/g;
 /** A last sentence that only leads into a list the ledger has dropped. */

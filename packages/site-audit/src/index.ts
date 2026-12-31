@@ -6,7 +6,7 @@ export type { Audit, AuditOptions, Finding, Owner, Level, Evidence,
 export { mapMove, toRules } from "./mapper";
 export type { Mapping, Profile, Band } from "./mapper";
 export { planMove, toTsv } from "./move";
-export { checkRules, rulesOf } from "./redirects";
+export { checkRules } from "./redirects";
 export { checkPairs, codeProblem } from "./hreflang-pairs";
 export { soft404 } from "./soft404";
 export { SECTIONS, sectionOf } from "./sections";

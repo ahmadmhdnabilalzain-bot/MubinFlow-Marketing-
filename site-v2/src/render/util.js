@@ -16,7 +16,3 @@ export function words(text) {
 export const isolate = (text) =>
   esc(text).replace(/(MubinFlow|QuotesDone Technologies|SEO|GEO)/g,
     '<bdi lang="en">$1</bdi>');
-
-export const attr = (o) => Object.entries(o)
-  .filter(([, v]) => v !== false && v != null)
-  .map(([k, v]) => (v === true ? k : `${k}="${esc(v)}"`)).join(" ");

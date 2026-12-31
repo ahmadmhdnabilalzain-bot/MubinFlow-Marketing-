@@ -16,10 +16,3 @@ export function startLoop(tick) {
   requestAnimationFrame(frame);
   return null;
 }
-
-/** Scroll progress (0..1) of `el` while it is pinned/scrolled through. */
-export function sectionProgress(el) {
-  const r = el.getBoundingClientRect();
-  const span = r.height - innerHeight;
-  return span <= 0 ? 0 : Math.min(1, Math.max(0, -r.top / span));
-}

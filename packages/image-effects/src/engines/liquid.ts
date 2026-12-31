@@ -5,11 +5,7 @@ import {
   blurPlane, clamp, hash2, luma, lumaMap, noise2, type Rgb, sample, smooth,
   sobel, tone,
 } from '../raster';
-import type { MarketingParams } from '../params';
 import type { MarketingEngine } from './types';
-
-const subjectMask = (lum: Float32Array, thr: number): Float32Array =>
-  lum.map((v) => smooth(thr, thr + 0.15, v));
 
 export const meltEngine: MarketingEngine = (src, p, t) => {
   const zx = p.num('zoneAcross', 0.5) * src.width;
@@ -214,6 +210,4 @@ export const traceEngine: MarketingEngine = (src, p, t) => {
   }) };
 };
 
-export function liquidSubject(p: MarketingParams, lum: Float32Array):
-  Float32Array { return subjectMask(lum, p.num('subjectThreshold', 0.12)); }
 void saturate;

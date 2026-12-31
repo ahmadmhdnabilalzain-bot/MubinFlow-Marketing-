@@ -51,18 +51,3 @@ function bars(x: CanvasRenderingContext2D, px: number, py: number,
     x.fillRect(px + i * bw + bw * 0.15, py - h * k, bw * 0.7, h * k);
   }
 }
-
-/** A picture handed over (a data URL or an address) as a canvas. */
-export function marketingLoadDesign(src: string): Promise<HTMLCanvasElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement("canvas");
-      c.width = img.naturalWidth; c.height = img.naturalHeight;
-      c.getContext("2d")!.drawImage(img, 0, 0);
-      resolve(c);
-    };
-    img.onerror = () => reject(new Error("mockup-studio: design unreadable"));
-    img.src = src;
-  });
-}

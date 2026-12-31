@@ -34,13 +34,6 @@ function routerLine(word) {
   return hit;
 }
 
-function inOrder(line, first, second) {
-  const a = line.indexOf(first);
-  const b = line.indexOf(second);
-  assert.ok(a >= 0, `Router line lacks ${first}: ${line}`);
-  assert.ok(b > a, `Router line must name ${second} after ${first}`);
-}
-
 function example(rel, phrases) {
   assert.ok(fs.existsSync(path.join(PACK, rel)), `example ${rel} is missing`);
   wants(rel, phrases);

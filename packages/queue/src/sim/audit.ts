@@ -7,8 +7,6 @@ const q = (xs: number[], p: number) => {
   return s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))]! : 0;
 };
 
-export type Report = ReturnType<typeof report>;
-
 /** The sliding minute: the most taken in any 60 seconds, by dimension,
  * from the log of what each unit took at its start. */
 export function peakWindow(takes: SimRun["takes"], pick:

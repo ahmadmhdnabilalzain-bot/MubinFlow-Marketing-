@@ -79,11 +79,6 @@ export const keepLine = (s: PictureSpec, label = "Keep unchanged"):
 string => (s.keep ?? []).length === 0 ? ""
   : `${label}: ${s.keep!.join("; ")}.`;
 
-/** Light, framing, detail and style, joined, for a details section. */
-export const detailText = (s: PictureSpec): string =>
-  [s.details, s.light, s.framing, s.style]
-    .filter((x) => x !== undefined && x !== "").join("; ");
-
 /** The binding sentences of the references, one clause each. */
 export const refParts = (s: PictureSpec): Clause[] =>
   (s.refs ?? []).map((x, i) => clause(bind(x), 1, `ref ${i}`));

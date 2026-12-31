@@ -18,11 +18,8 @@ import { handPlacedProblems, staticProblems }
 import { preflight } from './lib/cards-run.mjs';
 import { MODELS, ownOrder } from './lib/cards-test-kit.mjs';
 
-const order = JSON.parse(fs.readFileSync(new URL(
-  '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));
 const call = () => assemble('creative-director', undefined,
   { service: 'website', step: 'concept-cards' });
-const staticPart = (s) => s.slice(0, s.indexOf(CACHE_BOUNDARY));
 
 test('two calls of one step send the same cached text, rules then the '
   + 'role', () => {

@@ -12,15 +12,6 @@ const EID = { country: "ae" as const, event: "eid-al-fitr" as const,
   hijriYear: 1448, date: "2027-03-09",
   holidayDates: ["2027-03-09", "2027-03-10", "2027-03-11"],
   source: "Official announcement (test)", announcedOn: "2027-03-08" };
-const WRONG = [
-  { ...EID, date: "2027-05-09", holidayDates: ["2027-05-09"],
-    announcedOn: "2027-05-08" },
-  { ...EID, holidayDates: ["2027-06-01"] },
-  { ...EID, announcedOn: "2027-03-20" },
-];
-const calendar = (over: Record<string, unknown> = {}) => ({
-  weekendRule: ["saturday", "sunday"], holidays: [], daysRemoved: [],
-  ...over });
 
 
 

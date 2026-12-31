@@ -240,8 +240,3 @@ describe("no price (LEDGER 4ro)", () => {
 // recorded stand-ins (4tr, 4ts) and the agents' words are scripted
 // (4sm); no picture is made and nobody is contacted. COMBO_OUT keeps
 // the printed story.
-
-// the journeys' production wiring is loaded by a computed path: it is
-// test wiring of the repository's root, not part of this package's types
-/* eslint-disable @typescript-eslint/no-explicit-any */
-type World = any;

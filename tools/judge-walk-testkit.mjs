@@ -8,7 +8,6 @@ import { CUT_GOOD, CUT_READ } from './judge-walk-cut-testkit.mjs';
 const thrown = (read) => async (text) => {
   try { return await read(text); } catch { return false; }
 };
-const json = (text) => JSON.parse(/\{[\s\S]*\}/.exec(text)[0]);
 const lib = (name) => import(`./lib/${name}.mjs`);
 /** Taken where the reader returns at all: it throws on what it refuses. */
 const floor = (name) => import(new URL('../packages/marketing/src/'

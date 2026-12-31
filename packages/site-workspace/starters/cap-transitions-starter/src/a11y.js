@@ -20,13 +20,6 @@ export function announce(title) {
   requestAnimationFrame(() => { el.textContent = `${title}, page loaded`; });
 }
 
-/** Move focus to the main landmark so keyboard users start at the top. */
-export function resetFocus() {
-  const main = document.getElementById('main');
-  if (!main) return;
-  main.focus({ preventScroll: true });
-}
-
 /** Reflect the current page in the nav for sighted and AT users. */
 export function markCurrent(pathname, routeForPath) {
   const key = routeForPath(pathname).key;

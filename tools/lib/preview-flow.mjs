@@ -18,8 +18,6 @@ import { writeAtomic } from './atomic-write.mjs';
 
 export const PREVIEW = 'concept-preview';
 const list = (v) => (Array.isArray(v) ? v : []);
-const approved = (body) => list(body?.landingConcepts).filter((c) =>
-  c.status === 'approved');
 
 /** The latest concept-preview record of the order with its document
  * (`{ rec, file, doc }`), or null. */

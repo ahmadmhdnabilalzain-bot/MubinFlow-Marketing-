@@ -39,13 +39,6 @@ export const ADS_SEARCH: Cited & { pageRows: number } = {
   pageRows: 10000,
 };
 
-export const ADS_HEADERS_ADDRESS = "https://developers.google.com/"
-  + "google-ads/api/rest/auth";
-
-/** The base of every call. */
-export const adsBase = (version = ADS_VERSION.version) =>
-  `${ADS_HOST}/${version}`;
-
 /** The oldest version allowed to be asked for, and the newest. */
 export const ADS_VERSIONS_OK = /^v(2[3-9]|[3-9]\d)$/;
 

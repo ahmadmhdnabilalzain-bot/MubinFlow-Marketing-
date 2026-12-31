@@ -21,8 +21,6 @@ async function setReplies(k: Kit, replies: "client" | "agents" | null) {
 }
 const text = (k: Kit, id: string, t: string) =>
   k.flagger.flagText({ event: comment(k.client, id, t) }) as Promise<any>;
-const kindId = (kind: string) =>
-  MARKETING_ACTION_CLASSES.find((c) => c.kind === kind)!.id;
 
 describe("1. a replayed event", () => {
   it("gets no task while a flag stands, whatever it now says", async () => {

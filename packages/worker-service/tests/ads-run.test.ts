@@ -52,7 +52,6 @@ async function running(platforms: AdsPlatform[] = ["meta", "tiktok"]) {
   return { ...r, calls, t, run, paused, rs, total: s.plan.totalAed };
 }
 const day = (n: number) => at(24 * n);
-const only = (...xs: AdsPlatform[]) => (x: AdsPlatform) => xs.includes(x);
 
 describe("the daily read", () => {
   it("reads what each started campaign spent, for each Gulf day", async () => {
