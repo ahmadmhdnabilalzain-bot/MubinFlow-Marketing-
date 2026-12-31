@@ -1,6 +1,6 @@
 # Written by tools/clean-up-lists.mjs
-GO: 764 files, 60793 lines
-KEEP: 1010 files, 88206 lines
+GO: 763 files, 60725 lines
+KEEP: 1011 files, 88274 lines
 LATER: 103 files, 8067 lines
 LIBRARY: 178 files, 21761 lines
 UNWIRED: 75 files, 6605 lines

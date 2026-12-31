@@ -45,3 +45,6 @@ KEEP live tools/lead/
 KEEP live tools/talk-probes/pair-judge.mjs
 KEEP live tools/lib/logo-pair.mjs
 KEEP live tools/lib/pair-talk.mjs
+
+# the only command of an unwired module, and where its held talk is told
+KEEP unwired tools/strategy-statements.mjs

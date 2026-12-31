@@ -850,6 +850,52 @@
     "ts-imagery-judge\"];\nconst ONE = { \"floor-social\": \"social-con",
     "tent\",\n  \"logo-live-run\": \"logo-and-identity\" };\n"
    ]
+  },
+  {
+   "file": "org/talk-channels.json",
+   "find": [
+    "  {\n   \"id\": \"templates-beat\",\n   \"road\": \"tools\",\n   ",
+    "\"gate\": \"tools\",\n   \"built\": true,\n   \"opener\": \"creati",
+    "ve-director\",\n   \"answerer\": \"web-developer\",\n   \"confirm",
+    "\": \"the judge sees the mended template: settled or open\",\n   ",
+    "\"sites\": [\n    \"tools/templates-beat.mjs\",\n    \"tools/lib/p",
+    "air-talk.mjs\"\n   ]\n  },\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "org/talk-channels.json",
+   "find": [
+    "  {\n   \"id\": \"interface-beat\",\n   \"road\": \"tools\",\n   ",
+    "\"gate\": \"tools\",\n   \"built\": true,\n   \"opener\": \"creati",
+    "ve-director\",\n   \"answerer\": \"web-developer\",\n   \"confirm",
+    "\": \"the next blind verdict: settled or open\",\n   \"sites\": [",
+    "\n    \"tools/interface-beat.mjs\",\n    \"tools/lib/pair-talk.mjs",
+    "\"\n   ]\n  },\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "org/talk-lifts.json",
+   "find": [
+    "  \"templates-beat\": [\"two-marks\"],\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "org/talk-lifts.json",
+   "find": [
+    "  \"interface-beat\": [\"two-marks\"],\n"
+   ],
+   "replace": [
+    ""
+   ]
   }
  ],
  "rowFiles": [

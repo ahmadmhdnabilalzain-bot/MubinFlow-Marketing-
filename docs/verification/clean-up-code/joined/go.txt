@@ -739,7 +739,6 @@ tools/social-order-scenario.mjs
 tools/social-people-live.mjs
 tools/social-seat-live.mjs
 tools/social-video-live.mjs
-tools/strategy-statements.mjs
 tools/talk-probes/interface-beat.mjs
 tools/talk-probes/ruled-field-repair.mjs
 tools/talk-probes/templates-beat.mjs
