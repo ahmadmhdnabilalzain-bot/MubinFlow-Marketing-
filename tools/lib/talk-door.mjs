@@ -5,16 +5,18 @@
 // The client's roads (chat and support replies, notices) ask for no turn
 // of a talk, so they pass as they are.
 import { CONTENT, holes, pointsOf } from './talk-content.mjs';
-import { ASKINGS, FULL } from './talk-hollow.mjs';
+import { FULL } from './talk-hollow.mjs';
+import { carried } from './paid-held.mjs';
 import { objectOf } from './strict-answer.mjs';
 
 /** A seat that never held the points: nothing of it is filed. */
 export class Unpointed extends Error {
-  constructor(seat, why) {
+  constructor(seat, why, reply) {
     super(`${seat} left out: ${why.join(' ')}`);
     this.name = 'Unpointed';
     this.seat = seat;
     this.why = why;
+    this.reply = reply;
   }
 }
 
@@ -161,28 +163,24 @@ export function readTurn(how, text) {
 }
 
 /** `send` behind the door: `send(o)` is one call giving { text };
- * `seat()` names who is being asked. */
+ * `seat()` names who is being asked. Asked once: a reply that lacks a
+ * point is thrown back with its why, for the seat's next due call. */
 export const pointed = (send, seat = () => undefined) => async (o) => {
   const how = turnAsked(o);
   if (!how) return send(o);
-  let why = [];
-  let spent = 0;
-  for (let n = 0; n < ASKINGS; n += 1) {
-    const task = [o.task, pointsAsk(how), ...why].join('\n');
-    // an answer that lacks a point is never kept as paid for
-    const read = (text) => {
-      const got = readTurn(how, text);
-      return !got.why.length && (o.read ? o.read(got.text) : true);
-    };
-    const r = await send({ ...o, task, read });
-    spent += r.costUsd ?? 0;
-    const got = readTurn(how, r.text);
-    why = got.why;
-    if (why.length) continue;
-    for (const { words, points } of got.turns) {
-      if (isText(words) && points) heard.set(words.trim(), clean(points));
-    }
-    return { ...r, text: got.text, ...(n && { costUsd: spent }) };
+  const task = [o.task, pointsAsk(how), ...carried(seat())].join('\n');
+  // an answer that lacks a point is never kept as paid for
+  const read = (text) => {
+    const got = readTurn(how, text);
+    return !got.why.length && (o.read ? o.read(got.text) : true);
+  };
+  const r = await send({ ...o, task, read });
+  const got = readTurn(how, r.text);
+  if (got.why.length) {
+    throw new Unpointed(seat() ?? o.channel ?? 'the seat', got.why, r.text);
   }
-  throw new Unpointed(seat() ?? o.channel ?? 'the seat', why);
+  for (const { words, points } of got.turns) {
+    if (isText(words) && points) heard.set(words.trim(), clean(points));
+  }
+  return { ...r, text: got.text };
 };

@@ -101,20 +101,21 @@ describe("the ad reader or writer whose answer throws", () => {
           (a) => a.kind === "talk-held");
         return l.ok ? l.records.length : -1;
       };
-      for (const m of [0, 1]) expect(await run(m)).toBe("held");
+      // a broken call waits its gap: due at 0, 10, 60, 360, then 720
+      for (const m of [0, 10]) expect(await run(m)).toBe("held");
       expect(await rows()).toBe(0);
-      expect(await run(2)).toBe("held");
+      expect(await run(60)).toBe("held");
       expect(await rows()).toBe(1);
       const after = bought();
-      for (const m of [3, 5, 9]) expect(await run(m)).toBe("held");
+      for (const m of [61, 65, 359]) expect(await run(m)).toBe("held");
       expect(bought()).toBe(after);
-      expect(await run(13)).toBe("held");
+      expect(await run(360)).toBe("held");
       expect(bought()).toBeGreaterThan(after);
       const next = bought();
-      expect(await run(14)).toBe("held");
+      expect(await run(361)).toBe("held");
       expect(bought()).toBe(next);
       expect(await rows()).toBe(1);
       broken = false;
-      expect(await run(75)).toBe("shown");
+      expect(await run(720)).toBe("shown");
     });
 });

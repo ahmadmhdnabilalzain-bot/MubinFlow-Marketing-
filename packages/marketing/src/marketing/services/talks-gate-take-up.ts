@@ -37,7 +37,9 @@ async function askSide(t: MarketingTalk, who: string,
   if (!marketingSpoken(words)) return marketingTalkUnheard(t, who, now);
   // a word that lacks a point is sent back, and asked at the next wake
   const lacks = marketingPointsHoles("receipt", got);
-  if (lacks.length) return marketingTalkSentBack(t, who, lacks, now);
+  if (lacks.length) {
+    return marketingTalkSentBack(t, who, lacks, now, words);
+  }
   if (who === t.to) {
     return marketingTalkPointed(marketingTalkMended(t, words, now), who, got);
   }

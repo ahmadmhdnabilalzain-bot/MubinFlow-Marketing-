@@ -2,6 +2,8 @@
 // is counted and nothing gives up. The order's clock asks again 10 minutes,
 // one hour and six hours after the first silence, then every six hours,
 // for as long as the order is open.
+import { marketingTalkDueAt, marketingTalkWaits, type MarketingTalk }
+  from "@payroll/engine/marketing";
 import { isSilence } from "../../../tools/lib/seat-silence.mjs";
 import { dueAfter } from "./order-held";
 
@@ -49,3 +51,14 @@ export function quieted(was: Quiet | undefined, step: string,
 export const quietDue = (q: Quiet, at: string, woken: boolean): boolean =>
   Date.parse(at) >= Date.parse(q.next)
   || (woken && Date.parse(at) - Date.parse(q.last) >= SAME_MS);
+
+/** True where a seat that gave nothing on the talk is due again, as the
+ * engine reckons it. */
+export const talkOwed = (t: MarketingTalk, at: string): boolean => {
+  const end = t.calls?.at(-1)?.end;
+  return end !== undefined && end !== "answered"
+    && marketingTalkWaits(t).some((who) => {
+      const due = marketingTalkDueAt(t, who);
+      return due !== undefined && Date.parse(due) <= Date.parse(at);
+    });
+};

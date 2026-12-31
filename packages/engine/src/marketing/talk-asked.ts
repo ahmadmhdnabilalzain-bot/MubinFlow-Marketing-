@@ -63,12 +63,12 @@ export const marketingTalkHold = (t: MarketingTalk, by: string,
   more: { silent?: boolean } = {}): MarketingTalk =>
   marketingTalkNote(t, by, words, at, { refusal: true, ...more });
 
-/** `by` asked for `what` until `ok`; `got` is null once its asks are
- * used up. */
+/** `by` asked once for `what`; `got` is null where `ok` had nothing, and
+ * `used` is true where no asking is left. */
 export async function marketingTalkAsked<T>(was: MarketingTalk,
   by: string, what: string, at: string, keep: Keep,
   ask: (t: MarketingTalk) => Promise<T>, ok: (got: T) => boolean):
-  Promise<{ t: MarketingTalk; got: T | null }> {
+  Promise<{ t: MarketingTalk; got: T | null; used: boolean }> {
   const mark = `Asked for ${what}.`;
   let t = was;
   const who = by as MarketingTalk["asker"];
@@ -86,9 +86,9 @@ export async function marketingTalkAsked<T>(was: MarketingTalk,
     }
     t = marketingTalkCallEnded(t, who, ok(got) ? "answered" : "silent");
     await keep(t);
-    if (ok(got)) return { t, got };
+    if (ok(got)) return { t, got, used: false };
   }
-  return { t, got: null };
+  return { t, got: null, used: !open(t, by, mark) };
 }
 
 /** `t` with the points of `got` on the last turn `by` spoke: beside the

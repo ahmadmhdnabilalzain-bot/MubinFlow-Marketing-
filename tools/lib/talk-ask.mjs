@@ -42,7 +42,8 @@ export async function stillWaits(t, who) {
   const r = await records();
   const due = r.marketingTalkDueAt(t, who);
   if (due === undefined) return Boolean(t.ruler);
-  return Boolean(t.calls?.some((c) => c.by === who))
+  // a talk filed before calls were kept has them read from its turns
+  return r.marketingTalkCalls(t).some((c) => c.by === who)
     && r.marketingTalkNotYet(t, who, now());
 }
 
@@ -56,9 +57,8 @@ export async function askUntil(t, who, ask, read, save) {
   await save?.();
   let reply;
   try { reply = await asTalk(ask, t); } catch (e) {
-    // a reply turned back for its points was never taken
-    end(e instanceof Unpointed ? undefined
-      : isSilence(e) ? 'silent' : 'failed');
+    // a reply turned back for its points is a call that gave nothing
+    end(e instanceof Unpointed || isSilence(e) ? 'silent' : 'failed');
     await save?.();
     throw e;
   }

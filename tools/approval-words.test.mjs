@@ -1,5 +1,5 @@
 // An approval's talks hold only a seat's own words: a review or a consult
-// with none is asked for once more, then the matter is held.
+// with none holds the matter, and the next run asks it once more.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -35,14 +35,16 @@ test('a send-back and a pass with no words are refused', async () => {
   const got = await run([r('return'), r('return'), r('approve')], talks,
     asked);
   held(got, /creative-director gave no words of its own/);
-  assert.equal(asked.length, 2);
+  assert.equal(asked.length, 1);
   assert.deepEqual(talks, []);
 });
 
-test('a pass with no words is asked for once more, then filed', async () => {
+test('a pass with no words is asked for next run, then filed', async () => {
   const talks = [];
-  const got = await run([r('return', 'Say it plainly.'), r('approve'),
-    r('approve', 'It reads plainly now.')], talks);
+  const queue = [r('return', 'Say it plainly.'), r('approve'),
+    r('approve', 'It reads plainly now.')];
+  held(await run(queue, talks), /gave no words of its own/);
+  const got = await run(queue, talks);
   assert.equal(got.status, 'signed-off');
   assert.deepEqual(got.records.at(-1).reasons, ['It reads plainly now.']);
   assert.ok(texts(talks).includes('It reads plainly now.'));

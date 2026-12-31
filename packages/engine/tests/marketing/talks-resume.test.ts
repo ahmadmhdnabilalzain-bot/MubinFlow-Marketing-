@@ -10,6 +10,7 @@ import {
 import type { MarketingTalk } from "../../src/marketing/talks";
 
 const AT = "2026-12-25T10:00:00Z";
+const LATER = "2026-12-25T10:10:00Z";
 /** A shelf as a store keeps it: a copy, never the live object. */
 function shelf() {
   const kept = new Map<string, string>();
@@ -54,7 +55,8 @@ describe("a talk goes on from its last turn", () => {
     await gone(s, "rule", log);
     const was = s.read();
     expect(was.ruler).toBeDefined();
-    await marketingTalkJudged(s.at, verdict, seats(log));
+    // the call that broke waits its ten minutes
+    await marketingTalkJudged(s.at, { ...verdict, at: LATER }, seats(log));
     const t = s.read();
     expect(t.state).toBe("confirmed");
     expect(t.turns.slice(0, was.turns.length)).toEqual(was.turns);
@@ -67,7 +69,8 @@ describe("a talk goes on from its last turn", () => {
       await gone(s, who, log);
       const was = s.read();
       expect(was.turns.some((x) => x.kind === "ruling")).toBe(true);
-      await marketingTalkJudged(s.at, verdict, seats(log));
+      // the call that broke waits its ten minutes
+    await marketingTalkJudged(s.at, { ...verdict, at: LATER }, seats(log));
       const t = s.read();
       expect(t.state).toBe("confirmed");
       expect(t.turns.slice(0, was.turns.length)).toEqual(was.turns);

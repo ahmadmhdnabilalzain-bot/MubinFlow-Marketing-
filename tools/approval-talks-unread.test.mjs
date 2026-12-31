@@ -60,7 +60,8 @@ for (const bad of ['answer', 'rule', 'have']) {
         out.push(await run().then((r) => r.status, (e) => e.message));
       }
       const open = openRows(file, 'J1');
-      // one row for each talk that stopped
+      // one row for each talk that stopped; a ruling that stops leaves the
+      // later talk behind its row
       const held = order.talks.filter(unsettled)
         .filter((t) => bad !== 'rule' || t.ruler).map((t) => t.id);
       assert.deepEqual(open.map((x) => x.talk).sort(), held.sort(), `${out}`);
@@ -68,7 +69,7 @@ for (const bad of ['answer', 'rule', 'have']) {
       // the runs are 400 minutes apart, past every gap of the rule (10,
       // 60, 360): each seat that owes is asked once a run, told why after
       // the first, and no count of askings ends the talk
-      const seats = { answer: 2, rule: 2, have: 3 }[bad];
+      const seats = { answer: 2, rule: 1, have: 3 }[bad];
       assert.deepEqual(asked, [...Array(seats).fill(false),
         ...Array(seats * 3).fill(true)], `${out}`);
       assert.equal(out.at(-1), 'held', `${out}`);

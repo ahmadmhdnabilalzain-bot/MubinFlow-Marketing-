@@ -15,14 +15,17 @@ const opened = () => r.marketingTalkForced(r.marketingTalkOpen({
   id: 'o1:film', client: 'demo', channel: 'consult', opener: ASKER,
   to: MAKER, question: 'The light is cold.' }, iso(0)));
 
-function road(w, said) {
+function road(w, said, plant = false) {
   let filed = JSON.stringify([opened()]);
   const order = { approvals: [] };
   const seat = (who) => (who === ASKER ? 'asker' : 'maker');
   // a dead process asks nobody
   const call = (who) => {
     if (w.seen.dead) throw new Error('the process died');
-    return w.call(who);
+    const got = w.call(who);
+    // the planted fault: a seat that gave nothing is asked again at once
+    if (plant && !got.words) w.call(who);
+    return got;
   };
   const tick = async (min) => {
     const talks = JSON.parse(filed);
@@ -63,4 +66,12 @@ test('tools road: two hundred random runs keep every clock', async () => {
 test('tools road: a process that dies in a call keeps every clock',
   async () => {
     assert.equal(await runs(201, 300, one(true)), 'no run fails');
+  });
+
+test('a planted second asking breaks a rule, the first round too',
+  async () => {
+    const w = world(1, { maker: 'mute', asker: 'mute' });
+    const { bad } = await drive(w, road(w, [], true), 0);
+    assert.ok(bad.some((x) => / asked 2 times in one pass at 0$/.test(x)),
+      bad.join('; '));
   });
