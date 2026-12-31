@@ -77,6 +77,19 @@ describe("a talk the pointed store files", () => {
     expect((await filed(mem, "t3")).turns![0]!.points).toBeDefined();
   });
 
+  it("asks no more for a talk that is another at every run", async () => {
+    const s = marketingPointedStore(marketingMemoryStore());
+    marketingPointsSeat(async (a) => {
+      asked.push(a.agent);
+      return whole;
+    });
+    let n = 0;
+    await expect(s.transaction("cafe", async (tx) =>
+      tx.create("cafe", "consult", open(`new-${n += 1}`))))
+      .rejects.toThrow("its points are asked no more");
+    expect(asked).toHaveLength(3);
+  });
+
   it("holds a talk kept inside a record the same way", async () => {
     const kept = new Map<string, string>();
     const records = marketingPointedRecords({

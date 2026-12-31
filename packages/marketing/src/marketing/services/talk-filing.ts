@@ -12,11 +12,15 @@ export { marketingPointsSeat, type MarketingPointsSeat }
 
 const OWED = Symbol("points owed");
 type Write = { t: MarketingTalk; before: MarketingTalk | undefined };
+/** What one run of a step met: writes stopped, and turns it had whole. */
+type Run = { owes: Write[]; whole: number };
+/** Runs in a row that may get no further: every one asks a paid seat. */
+const NO_FURTHER = 3;
 
 /** A transaction's handle: a turn still owed its points stops the write,
- * and `owes` names it. */
+ * and `run` names it. */
 function handle(tx: MarketingStoreOps, got: Map<string, MarketingPointsGot>,
-  owes: Write[]): MarketingStoreOps {
+  run: Run): MarketingStoreOps {
   const write = async (name: "create" | "replace", client: string,
     of: string, t: MarketingTalk, rest: unknown[]) => {
     const fn = tx[name] as (...a: unknown[]) => Promise<never>;
@@ -27,9 +31,10 @@ function handle(tx: MarketingStoreOps, got: Map<string, MarketingPointsGot>,
     const due = marketingTalkOwed(t, before)
       .map(({ x }) => got.get(marketingTalkPointKey(t, x)));
     if (due.some((g) => !g) && !due.some((g) => g && "why" in g)) {
-      owes.push({ t, before });
+      run.owes.push({ t, before });
       throw OWED;
     }
+    run.whole += due.length;
     marketingTalkOnto(t, marketingTalkWholeOf(t, before, got));
     return fn(client, of, t, ...rest);
   };
@@ -49,23 +54,30 @@ export function marketingPointedStore(store: MarketingStore):
   const transaction = async (client: string,
     step: (tx: MarketingStoreOps) => Promise<unknown>) => {
     const got = new Map<string, MarketingPointsGot>();
-    for (;;) {
-      const owes: Write[] = [];
+    for (let most = -1, still = 0; ;) {
+      const run: Run = { owes: [], whole: 0 };
       let out: unknown;
       try {
         out = await store.transaction(client, (async (tx: MarketingStoreOps) =>
         {
           const r = await step(marketingPointsSeated()
-            ? handle(tx, got, owes) : tx);
+            ? handle(tx, got, run) : tx);
           // a caller that caught the stop commits nothing all the same
-          if (owes.length) throw OWED;
+          if (run.owes.length) throw OWED;
           return r;
         }) as never);
       } catch (e) {
         if (e !== OWED) throw e;
       }
-      if (!owes.length) return out;
-      for (const w of owes) await marketingTalkPointsAsked(w.t, w.before, got);
+      if (!run.owes.length) return out;
+      // a step that names its talk anew at each run would be asked for ever
+      still = run.whole > most ? 0 : still + 1;
+      most = Math.max(most, run.whole);
+      if (still === NO_FURTHER) {
+        throw new Error(`the talk ${run.owes[0]!.t.id} is another at every `
+          + "run of its step: its points are asked no more");
+      }
+      for (const w of run.owes) await marketingTalkPointsAsked(w.t, w.before, got);
     }
   };
   const one = (name: "create" | "replace") => (client: string, of: string,
