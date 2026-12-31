@@ -185,7 +185,8 @@ async function sideHad(r, t, spec, at, file, who) {
     } else {
       const got = await ask({ ...now, answer: `${now.answer}\n\n${open}` });
       if (got === LATER) return LATER;
-      if (!got) return holding(now, at, who, open);
+      // nothing came: silence, woken by the clock like any other
+      if (!got) return holding(now, at, who, open, { silent: true });
       again = await ruledOnQuestion(r, now, open, got, at, ask);
     }
     if (again.later) return LATER;
