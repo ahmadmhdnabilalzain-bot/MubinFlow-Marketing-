@@ -344,8 +344,33 @@
   },
   {
    "file": "tools/lib/flow-map-reqs.mjs",
-   "find": "`${MK}job-launch.ts`, 'marketingAskAdjustment',",
-   "replace": "`${MK}job-launch.ts`, 'marketingAskAdjustmentIn',"
+   "find": "`${MK}job-launch.ts`, 'marketingAskAdjustment',\n      `${MT}job-launch.test.ts`)",
+   "replace": "'apps/web/src/server/' +\n      'job-delivery.ts', 'askChange',\n      'apps/web/tests/review-comment-filing.test.ts')"
+  },
+  {
+   "file": "tools/lib/order-call-sites.mjs",
+   "find": "...['effects-beat', 'templates-beat',\n    'effects-imagery-judge']",
+   "replace": "...['effects-beat',\n    'effects-imagery-judge']"
+  },
+  {
+   "file": "org/talk-roads.json",
+   "find": "  \"templates-beat\": {\n   \"startedBy\": \"the tech lead, by tools/templates-beat.mjs\",\n   \"why\": \"a library check of our own templates\",\n   \"servesClient\": false\n  },\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/lib/talk-returned-rows.mjs",
+   "find": "  'templates-beat': road(TAKE, 'weak type', 'ours-desktop.png'),\n",
+   "replace": ""
+  },
+  {
+   "file": "org/talk-roads.json",
+   "find": "  \"interface-beat\": {\n   \"startedBy\": \"the tech lead, by tools/interface-beat.mjs\",\n   \"why\": \"a check of our own agent interface\",\n   \"servesClient\": false\n  },\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/lib/talk-returned-rows.mjs",
+   "find": "  'interface-beat': road(TAKE,\n    'Our piece, as published.'),\n",
+   "replace": ""
   }
  ],
  "rowFiles": [
@@ -363,6 +388,17 @@
   "org/talk-channels.json templates-beat"
  ],
  "after": [
-  "tools/flow-map.mjs"
+  "tools/flow-map.mjs",
+  "tools/flow-map-html.mjs"
+ ],
+ "registers": [
+  "tools/fixtures/browser-starts.json",
+  "tools/fixtures/rows-without-clock.json",
+  "tools/fixtures/seat-catches.json",
+  "tools/fixtures/word-checks.json",
+  "tools/flag-loops.json",
+  "tools/org-23-software.json",
+  "tools/talk-guard-allowed.json",
+  "packages/marketing/tests/limits/allowed-cuts.json"
  ]
 }

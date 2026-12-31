@@ -10,6 +10,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { plan } from './clean-up/plan.mjs';
+import { dropEntries } from './clean-up/registers.mjs';
 
 const JOINED = 'docs/verification/clean-up-code/joined';
 const arg = (name, fallback) => {
@@ -31,6 +32,17 @@ export function apply(root, result) {
   }
 }
 
+// hand registers lose the entries of the files that go
+function registers(root, result, files) {
+  const gone = new Set(result.gone);
+  for (const f of files) {
+    const was = result.edits.get(f)
+      ?? fs.readFileSync(path.join(root, f), 'utf8');
+    const now = dropEntries(was, gone);
+    if (now !== was) result.edits.set(f, now);
+  }
+}
+
 const report = (r) => [
   `listed to go ${r.listed.length}; gone already ${r.missing.length}`,
   `deleted in all ${r.gone.length} (tests, helpers, packages included)`,
@@ -48,6 +60,7 @@ export function main(root) {
     arg('--mends', `${JOINED}/mends.json`)), 'utf8'));
   const result = plan({ root, ...conf,
     go: lines(arg('--list', `${JOINED}/go.txt`)) });
+  registers(root, result, conf.registers ?? []);
   const out = arg('--report');
   if (out) fs.writeFileSync(out, `${report(result).join('\n')}\n`);
   for (const l of report(result).slice(0, 5)) console.log(l);

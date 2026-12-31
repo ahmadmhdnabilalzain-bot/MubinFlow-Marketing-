@@ -1,0 +1,24 @@
+// tools/clean-up/registers.mjs: entries of removed files leave a register.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { dropEntries } from './clean-up/registers.mjs';
+
+const gone = new Set(['a/x.ts', 'a/y.ts']);
+const run = (value) => JSON.parse(dropEntries(
+  JSON.stringify(value, null, 1), gone));
+
+test('a path in a list, a key and a record each leave', () => {
+  assert.deepEqual(run({ files: ['a/x.ts', 'b.ts', 'a/y.ts'] }),
+    { files: ['b.ts'] });
+  assert.deepEqual(run({ 'a/x.ts': [1, 'why'], 'b.ts': [2] }),
+    { 'b.ts': [2] });
+  assert.deepEqual(run([{ file: 'b.ts' }, { file: 'a/y.ts', n: 1 }]),
+    [{ file: 'b.ts' }]);
+});
+
+test('a list or object may be left empty, and the rest is as it was', () => {
+  assert.deepEqual(run({ g: [{ files: ['a/x.ts', 'a/y.ts'] }] }),
+    { g: [{ files: [] }] });
+  const text = '{\n "keep": [1, 2],\n "a/x.ts": {"n": ["}"]}\n}\n';
+  assert.equal(dropEntries(text, gone), '{\n "keep": [1, 2]\n}\n');
+});
