@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-31T17:45Z
+Updated: 2026-12-31T19:37Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 and task 3 are on main, nine proofs there passed; two mends are open. File
@@ -35,7 +35,7 @@ stands here or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 31 DECEMBER, 17:45Z
+## NOW, 31 DECEMBER, 19:37Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, its
   tree equal to the version checked (4165e32c28, 77 parts of 77 green) and
@@ -43,41 +43,47 @@ stands here or in the files below.
 - STEP 2 AND TASK 3 ARE NOT "DONE". All nine proofs on main PASS
   (`docs/verification/task3-proof/after-main-*`). Main's own check: run
   52976420617, second start: 77 of 77 green at 16:36Z.
-- TWO MENDS go in before they are done, both from task 4's 920c6363e8:
-  1. First chat, `claude/w-chat-gates` de60c34e6 (2gk4rTo8o345jBYriQ): the
-  lead's rulings are built: payment opens only when the closing reader has
-  passed each line's present value; a guard asks once and keeps what the
-  client says again; a yes is the whole message and for the one line asked;
-  a confirmed brief stays confirmed when only our lines change. Whole suites
-  run on that head, and a last independent look. "Ready" is still owed.
-  2. Talks, `claude/w-talk-whole` 1fe8f53363 (2fPSbuzpABQ3phnLpj): each
-  side and the manager have a clock of their own. An independent look gave
-  six points, ruled and with the builder. Beside it `claude/w-talk-asks`
-  33f12558a9 (2ejoSGLxYuHDmuktdC): every ask is marked, and a ruler reads the
-  client's whole chat, written at each ruling; it joins w-talk-whole.
+- THREE MENDS go in before they are done, all from task 4's 920c6363e8. None
+  is ready; the independent looks sent each back:
+  1. First chat, `claude/w-chat-gates` df18eaf7c1 (2gk4rTo8o345jBYriQ).
+  Ruled: a guard on wording asks once and keeps; a must (licence, logo file,
+  consent, a listed name) is never closed by repeating; a reply that is no
+  plain yes goes to the closing reader and payment waits; a consent is only
+  the client's; a given answer is never replaced by a weaker one; a row is
+  one per order, line and opening. Owed: a property test of 300 random
+  chats, one last look, the long suites.
+  2. Talks, `claude/w-talk-whole` 24bb91dc07 (2fPSbuzpABQ3phnLpj): every
+  call to a seat leaves a record and ONE function (engine `talk-calls.ts`)
+  says who is due; no clock reads a text. Owed: the last old clocks moved,
+  the app's roads in the property test, one more look.
+  3. A ruler's words, `claude/w-talk-asks` ffd8fc3f36 (2ejoSGLxYuHDmuktdC):
+  only the website gives its manager the order's brief and chat; social,
+  logo, search and ads do not (true on main too). Being built: every ruling
+  in all five shows that order's own words, or it waits with one row.
 - The limit of running sessions of the account is shared with their jewelry
   project (never touched). A worker that gets no machine is asked again by a
   short message; a finished worker's machine takes the next unit.
 - How to run them: `docs/briefs/next-lead/2-proof.md`, with
   `claude/w-prove` a15e6052e4, then step 2's `proof-tools.patch`, then
-  `docs/verification/task3-proof/runner-mends.patch`. The rigs were out of
+  `docs/verification/task3-proof/runner-mends.patch` (after the clean-up
+  read both patches from commit 783e564d98). The rigs were out of
   date, not the product: a stand-in seat gives its points, a silent one
   carries the mark `noAnswer`, an order is placed without the old tiers.
 - Task 4: `claude/w-every-task-2` 6afa8cf88d: 960 tasks listed. An
-  independent look asked for more; `claude/w-task-doors` (a worker inside the
-  lead's session) builds one door for each kind of task, which refuses a
-  task without one of the 23 and files it for the account manager. Then both
-  mends and the doors join into w-every-task-2: quick doors, proof on that
-  head, one pull request, check, merge, proof on main. Tell the owner of the
-  duties no step does (private notes).
-- Task 5: `claude/w-clean-code` 2b8ff7bb12 (2dqaQxp1hYZsZcdyPA) takes in
-  `claude/w-clean-own-order` 33efd0ec04 and the lead's six rulings:
-  edit-remote comes back (the owner's order 4bv), every other deletion is
-  held against the orders again, the editable card equals the printed one,
-  leftovers go. `claude/w-clean-names` (inside the lead's session) judges the
-  finder's lists of names, settings and dependencies. Joined last, after task
-  4: own check, merge, proof. UNWIRED goes only with no live caller, no sold
-  line and no order; skills/ is not touched; nothing is deleted on main yet.
+  independent look asked for more; `claude/w-task-doors` 3c5cf236bc (a
+  worker inside the lead's session) builds one door for each kind of task,
+  which refuses a task without one of the 23 and files it for the account
+  manager. A look sent it back: a stopped work's row closes only with that
+  same work, every alert names an agent, the store itself checks. Then the
+  three mends and the doors join into w-every-task-2: quick doors, proof on
+  that head, one pull request, check, merge, proof on main. Tell the owner
+  of the duties no step does (private notes).
+- Task 5: `claude/w-clean-code` 20befe2175 (2dqaQxp1hYZsZcdyPA) holds
+  w-clean-own-order and w-clean-names. A look (2dZBSRezTd2M5ezsYT) sent it
+  back: tests of live code, stored orders and some checkers return. Joined
+  last, after task 4: own check, merge, proof. UNWIRED goes only with no
+  live caller, no sold line and no order; skills/ is not touched; nothing is
+  deleted on main yet.
 - Then: the merged branches are deleted after a re-check that each is in
   main (never the 233 old ones); the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker; save this file, tell the owner,
@@ -114,7 +120,7 @@ their word only. Nothing else is worked on, no service is tested, and
 nothing old is touched.
 
 - 1: DONE, on main, proven before and after.
-- 2 and 3: on main, proven before the merge; the proof on main is running.
+- 2 and 3: on main, proven before and after; not done till the mends are in.
 - 4: on its branch, not on main. 5: prepared, nothing deleted on main.
 
 Merges: first 75bd4e8a (23 agents), second 030b8e90 (step 1, pull request
