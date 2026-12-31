@@ -23207,12 +23207,12 @@
   },
   {
    "id": "packages/contract/src/marketing-rounds.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* text is held: it never approves one. It is the most one ",
-    "text needed. */ ⏎ * a \"stands\" can never be read as one. ",
-    "*/"
+    "text needed. */ ⏎ /** A vague point is asked about, never ",
+    "guessed at (LEDGER 5df). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26281,7 +26281,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "* no never is. */ ⏎ * words, never in them. */"
+    "* try again, a no never is. */ ⏎ * words, never in them. ",
+    "*/"
    ],
    "check": "code",
    "evidence": [
@@ -26323,7 +26324,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// no is never woken."
+    "// a note, not a try a person asked for. A hold for a no ",
+    "is never woken."
    ],
    "check": "code",
    "evidence": [
@@ -26333,7 +26335,7 @@
   },
   {
    "id": "packages/engine/src/marketing/talks.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "// refuse. Silence, time or a finished task is never a ",
