@@ -8,11 +8,15 @@ import {
 } from "@payroll/contract";
 import { marketingLineNames, marketingNamesRefusal } from "./intake-canon";
 import {
-  MARKETING_YES_WORDS, marketingIntakeFieldsFor, marketingIntakeSet,
+  marketingIntakeFieldsFor, marketingIntakeSet,
 } from "./intake-chat-sets";
 import {
   marketingOrderAsk, marketingSaysNone, marketingServiceWaits,
 } from "./service-order";
+import {
+  marketingBareNo, marketingBareNone, marketingBareYes, marketingPutOff,
+  marketingSaidBare, marketingSaysNothing,
+} from "./intake-words";
 
 /** A line that a "none" cannot close: the service needs the thing; and
  * one a skip rule reads, which holds only canonical names. */
@@ -35,20 +39,6 @@ export function marketingIntakeLine(service: MarketingIntakeService,
     ...(waits ? { waitsFor: service } : {}) };
 }
 
-const bare = (s: string) => s.normalize("NFC").toLowerCase()
-  .replace(/[\s.!,?\u061b\u060c]+$/g, "").trim();
-const NO = ["no", "nope", "no thanks", "\u0644\u0627"];
-const YES = new RegExp("^(yes|no|sure|ok|okay|yeah|yep)([ ,]+(we|they|i|it|"
-  + "do|does|is|are|have|has|sure|of course|please|thanks?))*$");
-/** Words that put the answer off or say they have none to give yet. */
-const LATER = new RegExp("^((later|maybe|perhaps|tbd|not yet|not sure|"
-  + "not now|don't know|do not know|i don't know|i do not know|i'm not "
-  + "sure|to be (decided|confirmed))\\b.*|(i|we)('ll| will) (send|tell|"
-  + "share|give|check|let)\\b.*|\u0644\u0627\u062d\u0642\u0627.*|"
-  + "\u0644\u0627 \u0623\u0639\u0631\u0641.*)$");
-/** A whole answer that says nothing never closes a line. */
-const THIN = new RegExp("^(we(('|\u2019)?ll| will) see|good|as usual|"
-  + "the usual|as before|normal|whatever|you know( .{0,20})?)$");
 const PENDING = new RegExp("\\b(in (the )?process|applied|pending|not "
   + "(yet )?(issued|received)|being (issued|processed))\\b");
 const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
@@ -56,26 +46,36 @@ const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
   + "wish))\\b");
 const REFUSE = /^((i|we) )?(refuse|won't|will not)\b/;
 
-/** Why this answer does not close the line; nothing when it does. */
-export function marketingLineRefusal(q: MarketingIntakeAsked,
-  value: string): string | undefined {
-  const v = bare(value);
-  if (q.waitsFor !== undefined && marketingSaysNone("logo", v)) {
-    return `"${q.field}" stays open. ${marketingOrderAsk(q.waitsFor,
-      NOTHING)} Tell the client this in plain words, keep every answer `
-      + "they have given, and start the logo questions now";
-  }
-  if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
-  if (q.free === true) return undefined;
-  if (LATER.test(v)) {
+/** Lines where having none is a real answer. */
+const noneFits = (q: MarketingIntakeAsked) => q.free === true
+  || q.field === "assets" || q.records === "assets"
+  || /\bnone\b/i.test(String(q.inHand));
+
+/** A bare yes or no where the line asks for more. */
+function bareRefusal(q: MarketingIntakeAsked, v: string) {
+  if (q.answer === "consent") return undefined;
+  const no = marketingBareNo(v);
+  const none = no || marketingBareNone(v);
+  const short = marketingBareYes(v) || (q.answer === "fact"
+    ? no || (q.oneAtLeast === true && none) : none && !noneFits(q));
+  return short ? `"${q.field}" needs ${String(q.inHand)}; a `
+    + "yes or no alone is not it" : undefined;
+}
+
+/** A put-off, a pending licence, a word that says nothing, or the
+ * choice handed to us. */
+function emptyRefusal(q: MarketingIntakeAsked, v: string) {
+  if (marketingPutOff(v)) {
     return `"${q.field}" stays open: the client will say later, and the `
       + "order waits for it; say what to come back with";
   }
+  // asking for examples is the must: any other answer closes it
+  if (q.free === true) return undefined;
   if (q.field === "licence" && PENDING.test(v)) {
     return `"licence" stays open: the order waits for the licence; tell the `
       + "client to come back with it";
   }
-  if (THIN.test(v)) {
+  if (q.answer !== "consent" && !q.ruled && marketingSaysNothing(v)) {
     return `"${q.field}" is not answered yet: say what is missing and ask `
       + "again";
   }
@@ -84,12 +84,26 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
       + "client, and record the choice they confirm"
       : `"${q.field}": "you decide" never settles this; ask for it`;
   }
-  if (REFUSE.test(v) || (q.answer === "consent" && NO.includes(v)
+  return undefined;
+}
+
+/** Why this answer does not close the line; nothing when it does. */
+export function marketingLineRefusal(q: MarketingIntakeAsked,
+  value: string): string | undefined {
+  const v = marketingSaidBare(value);
+  if (q.waitsFor !== undefined && marketingSaysNone("logo", v)) {
+    return `"${q.field}" stays open. ${marketingOrderAsk(q.waitsFor,
+      NOTHING)} Tell the client this in plain words, keep every answer `
+      + "they have given, and start the logo questions now";
+  }
+  if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
+  const empty = emptyRefusal(q, v) ?? bareRefusal(q, v);
+  if (empty || q.free === true) return empty;
+  if (REFUSE.test(v) || (q.answer === "consent" && marketingBareNo(v)
     && q.mayRefuse !== true)) {
     return `"${q.field}": the client has not agreed: it stays open; say `
       + "why it is needed";
   }
-  const yes = MARKETING_YES_WORDS.map(bare).includes(v) || YES.test(v);
   const dashed = v.replace(/\s+/g, "-");
   if (q.oneOf && q.oneOf.filter((c) => dashed.includes(c)).length !== 1) {
     return `"${q.field}" is one of ${q.oneOf.join(", ")}: say which you `
@@ -98,10 +112,6 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
   if (v.split(/\s+/).length < (q.minWords ?? 0)) {
     return `"${q.field}" needs the whole story: ask deeper until a `
       + "stranger could write that page from it";
-  }
-  if (q.answer === "fact" && (yes || NO.includes(v)
-    || (q.oneAtLeast === true && /^(none|nothing)$/.test(v)))) {
-    return `"${q.field}" needs ${q.inHand}; a yes or no alone is not it`;
   }
   return q.ruled ? marketingNamesRefusal(q.field!, value) : undefined;
 }
