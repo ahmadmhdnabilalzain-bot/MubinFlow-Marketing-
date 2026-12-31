@@ -198,6 +198,28 @@
                     }
           },
           {
+           "id": "5dg-one-way",
+           "order": "5dg",
+           "old": "consults with no turns let through or settled by code",
+           "words": [
+                     "marketingTalk(Before|Old|Settle|Empty)",
+                     [
+                      "a talk from before the ",
+                      "talk rule"
+                     ]
+                    ],
+           "paths": ["talks-before\\.ts$", "old-consult[^/]*\\.mjs$"],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/"
+                   ],
+           "plant": {
+                     "file": "packages/marketing/src/x.ts",
+                     "text": "if (marketingTalkBefore(t)) return true;"
+                    }
+          },
+          {
            "id": "5dg",
            "order": "5dg",
            "old": [

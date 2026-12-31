@@ -178,7 +178,7 @@ export const MarketingConsult = z.strictObject({
   jobRef: boundedText(1, 120, "id").optional(),
   state: z.enum(["open", "answered", "confirmed"]),
   channel: z.enum(MARKETING_TALK_CHANNELS),
-  turns: z.array(Turn),
+  turns: z.array(Turn).min(1),
   /** A task of the talk was cancelled: who, when, and how many turns had
    * been said. The seat's own reason, if it gave one, is the next turn. */
   cancelled: z.strictObject({ by: MarketingAgentId, at: Timestamp,
@@ -215,12 +215,6 @@ export const MarketingConsult = z.strictObject({
   choice: z.number().int().min(0).optional(),
   askedAt: Timestamp,
   answeredAt: Timestamp.optional(),
-  /** Of an old record: the seats it named that no roster holds, as they
-   * were stored. A roster seat stands in their place above. */
-  was: z.strictObject({ asker: text(1, 120), to: text(1, 120) })
-    .partial().optional(),
-  /** Of an old record: the confirmed talk that settled it. */
-  settledBy: boundedText(1, 120, "id").optional(),
 }).superRefine((c, ctx) => {
   const done = c.state !== "open";
   const has = c.answer !== undefined && c.answeredAt !== undefined;

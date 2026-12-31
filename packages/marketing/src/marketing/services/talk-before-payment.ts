@@ -1,7 +1,8 @@
-// The one talk turn that runs while the client is unpaid (LEDGER 4ez's
-// exception): the ruling and each side's confirmation of a talk inside
-// the intake chat, which itself runs before payment. The channels and the
-// two seats are written here, in code: no record or list widens them.
+// The talk turns that run while the client is unpaid (LEDGER 4ez's
+// exception), for talks of the intake chat, which itself runs before
+// payment: the ruling and confirmations of the watch's and reviewer's
+// talks, and every turn of a question the chat agent asked a colleague
+// (5dp). Channels and seats are written here: no record widens them.
 // Such a task is shown the talk tools only (the loop below).
 import { marketingTalkRuler, marketingTalkWaits }
   from "@payroll/engine/marketing";
@@ -12,10 +13,18 @@ export const MARKETING_TALK_TURN_STEP = "loop-talk-turn";
 const CHANNELS = ["intake-watch", "intake-review"];
 const OPENER = "account-manager", ANSWERER = "client-onboarding";
 
-export const marketingIntakeTalk = (t: { channel?: string | undefined;
-  asker: string; to: string }): boolean =>
-  CHANNELS.includes(t.channel ?? "") && t.asker === OPENER
-    && t.to === ANSWERER;
+/** The seat that holds the chat, and the mark its questions carry. */
+export const MARKETING_CHAT_SEAT = ANSWERER;
+export const MARKETING_CHAT_ASK = "chat-ask-";
+
+type Of = { id?: string | undefined; channel?: string | undefined;
+  asker: string; to: string };
+const asked = (t: Of) => t.channel === "consult" && t.asker === ANSWERER
+  && t.id?.startsWith(MARKETING_CHAT_ASK) === true;
+
+export const marketingIntakeTalk = (t: Of): boolean => asked(t)
+  || (CHANNELS.includes(t.channel ?? "") && t.asker === OPENER
+    && t.to === ANSWERER);
 
 /** May this task run although its period is not paid? Only the stored
  * task of a turn the talk waits for, after the talk has gone up. */
@@ -27,7 +36,8 @@ export async function marketingFreeTalkTurn(store: MarketingStore,
   const l = await store.list(client, "consult", (c) => c.id === t.key);
   const c = l.ok ? l.records[0]?.record : undefined;
   if (!c || !marketingIntakeTalk(c) || c.state === "confirmed"
-    || c.ruler !== marketingTalkRuler(OPENER, ANSWERER)) return false;
+    || (!asked(c)
+      && c.ruler !== marketingTalkRuler(OPENER, ANSWERER))) return false;
   const who = marketingTalkWaits(c as never) as readonly string[];
   // the one task the talk records for that side; a stale one stays held
   return who.includes(t.agent)

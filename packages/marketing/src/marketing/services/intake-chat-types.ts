@@ -9,6 +9,7 @@ import type {
   MarketingBrowser, MarketingBrowserConfig,
 } from "./intake-chat-browse";
 import type { MarketingIntakeRuler } from "./talks-n";
+import type { MarketingChatColleague } from "./intake-chat-colleague";
 import type {
   MarketingIntakeChatState, MarketingIntakeService, MarketingNeed,
   MarketingUploadLook,
@@ -74,6 +75,8 @@ export type MarketingIntakeAgentInput = {
   profile?: string;
   /** The order of work for this client (LEDGER 4lu). */
   orderOfWork?: string;
+  /** What it asked colleagues about this order (5dp). */
+  colleagues?: MarketingChatColleague[];
   /** The agent's own browser over public pages (5dq). */
   browse?: MarketingBrowser;
 };

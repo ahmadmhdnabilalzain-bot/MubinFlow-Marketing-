@@ -6,7 +6,7 @@ import {
   marketingBriefYesRule, marketingBuiltFromNew, marketingBuiltFromRule,
   marketingJobNamed,
   marketingCopy, marketingOk, marketingReadStored, marketingTalkNamed,
-  MARKETING_TALK_UNHELD, marketingTalkEmpty, MARKETING_TALK_EMPTY,
+  MARKETING_TALK_UNHELD,
   marketingTalkDropped, MARKETING_TALK_KEPT,
   marketingUpgradeStored,
   type MarketingCollection,
@@ -85,9 +85,6 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
       return row ? asRecord(row.record) : null;
     });
     if (bad2) return bad2;
-    if (marketingTalkEmpty(c, k.record, version !== null)) {
-      return no("invalid-record", MARKETING_TALK_EMPTY);
-    }
     const talk = version === null
       ? marketingTalkNamed(c, k.record) : undefined;
     if (talk !== undefined
