@@ -75,7 +75,31 @@ describe("a strand field on a surface", () => {
   });
 
   it("pointer motion moves the strands and two frames differ", async () => {
+    // no wind, and settled: only the pointer can move them now
+    await call("mount", {}, { wind: { strength: 0 } });
+    await page.waitForFunction(() => {
+      const w = window as never as { __st: { frames: () => number;
+        tipSum: () => number }; __still?: [number, number] };
+      const [f, sum] = [w.__st.frames(), w.__st.tipSum()];
+      const had = w.__still;
+      if (had && f < had[0] + 10) return false;
+      w.__still = [f, sum];
+      return had !== undefined && Math.abs(sum - had[1]) < 0.0001;
+    }, undefined, { polling: "raf" });
     const before = await call<number>("tipSum");
+    // the strands swing and come back to rest: the largest move counts,
+    // for a slow machine has them at rest again before it is asked
+    await page.evaluate((rest) => {
+      const w = window as never as { __st: { tipSum: () => number };
+        __moved: number };
+      w.__moved = 0;
+      const look = () => {
+        if (!Number.isFinite(w.__moved)) return;
+        w.__moved = Math.max(w.__moved, Math.abs(w.__st.tipSum() - rest));
+        requestAnimationFrame(look);
+      };
+      look();
+    }, before);
     const b0 = (await page.locator("#stage").boundingBox())!;
     await page.mouse.move(b0.x + 140, b0.y + 230);
     await page.mouse.move(b0.x + 330, b0.y + 190, { steps: 16 });
@@ -87,10 +111,15 @@ describe("a strand field on a surface", () => {
     await page.waitForFunction((n) =>
       (window as never as { __st: { frames: () => number } }).__st.frames()
         > n, drawn + 20);
-    const after = await call<number>("tipSum");
-    proof["pointer"] = { before, after, aBytes: a.length, bBytes: b.length,
+    const moved = await page.evaluate(() => {
+      const w = window as never as { __moved: number };
+      const most = w.__moved;
+      w.__moved = NaN;
+      return most;
+    });
+    proof["pointer"] = { before, moved, aBytes: a.length, bBytes: b.length,
       differ: !a.equals(b), frames: await frames() };
-    expect(Math.abs(after - before)).toBeGreaterThan(0.001);
+    expect(moved).toBeGreaterThan(0.001);
     expect(a.equals(b)).toBe(false);
   });
 

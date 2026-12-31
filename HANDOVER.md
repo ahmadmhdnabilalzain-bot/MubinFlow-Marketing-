@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-31T09:58Z
+Updated: 2026-12-31T12:33Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 is on main since 19:49Z; it is NOT fully done (see NOW). This file is
@@ -35,7 +35,7 @@ in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 31 DECEMBER, 09:58Z
+## NOW, 31 DECEMBER, 12:33Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
@@ -51,12 +51,17 @@ in the files below.
 - After all builds are merged and green the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
-- Task 3, NOT merged: draft pull request 72, from this branch to main. The
-  whole check run 52933978904 (on 036eeac1d0) has 71 parts green, 4 red,
-  each mended since, 2 still running at 09:56Z. Every worker's piece is in
-  this branch; the next whole check is on the final version: push HERE only
-  when no check runs, last commit WITHOUT [skip ci]. Green: proof, merge,
-  proof on main.
+- Task 3, NOT merged: draft pull request 72, from this branch to main. Its
+  check on 4165e32c28 (run 52956485104) had 73 parts green, 3 running and
+  1 red: the strands test measured too late on a slow machine, and wind
+  alone passed it. The test is mended on `claude/w-closed-loop` (wind off,
+  the largest move counts); the product was right. That one job is run once
+  more on 4165e32c28; green, and the website proof in, that version merges
+  and the mended test travels with task 4.
+- The proof before the merge (`docs/verification/task3-proof/before-main-*`,
+  on `claude/w-closed-loop`): 40 days of social and website orders and the
+  real server passed; the website order and its rig are running on
+  4165e32c28. After the merge the same commands are run on main.
 - FOUND AND MENDED TONIGHT, on the trunk: (a) after the client's one yes
   the brief was also "released", so the website and social orders read it
   as not signed and stopped after payment; there is no release any more.

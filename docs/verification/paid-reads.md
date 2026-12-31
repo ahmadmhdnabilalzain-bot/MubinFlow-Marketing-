@@ -21,7 +21,7 @@ USAGE a link INT-intake-demo-florist fact-sheet client-onboarding ok
 USAGE a link INT-intake-demo-florist fact-sheet account-manager ok
 USAGE a link INT-intake-demo-florist talk-points account-manager ok
 BRIEF a link The bakery delivers in Dubai every morning. from link; opened
-  https://example.com/leaflet
+  https://example.com/menu
 ```
 
 Without the mend, the file's run (the link's is refused the same way):
