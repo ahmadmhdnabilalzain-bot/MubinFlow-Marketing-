@@ -90,11 +90,16 @@ describe("a store written by main", () => {
   it("gives sign-up its orders and invoices, lines whole", async () => {
     const sold = mainRows().filter((r) =>
       /^signup-(order|invoice)$/.test(r.collection));
-    for (const rows of mainBatches(sold)) await signupReads(rows);
+    let read = 0;
+    for (const rows of mainBatches(sold)) read += await signupReads(rows);
+    expect(sold.length).toBeGreaterThan(0);
+    expect(read).toBe(sold.filter((r) => r.read).length);
   }, 120_000);
 });
 
+/** How many of `rows` sign-up reads, each held to what was written. */
 async function signupReads(rows: MainRow[]) {
+  let read = 0;
   const { host } = await written(rows);
   const book = storeBook(host.ports.store, host.capabilities.billing);
   for (const r of rows) {
@@ -104,6 +109,7 @@ async function signupReads(rows: MainRow[]) {
     expect(got.length, r.client).toBe(r.read ? 1 : 0);
     const now = got[0];
     if (!now) continue;
+    read += 1;
     expect(now.netFils).toBe(r.record.netFils);
     expect(now.lines.map((x) => x.netFils))
       .toEqual(r.record.lines.map((x: any) => x.netFils));
@@ -114,4 +120,5 @@ async function signupReads(rows: MainRow[]) {
     }
   }
   await host.close();
+  return read;
 }
