@@ -103,6 +103,11 @@ export function due(t, at, rerun = false) {
   return held ? ripe(t, held, undefined, at, rerun) : false;
 }
 
+const unmet = (t, who) => {
+  const last = t.calls?.findLast((c) => c.by === who);
+  return Boolean(last) && last.end !== 'answered';
+};
+
 /** `t` woken at `at`: each seat that holds it and is due has exactly one
  * asking. */
 export function woken(t, at, rerun = false) {
@@ -115,8 +120,9 @@ export function woken(t, at, rerun = false) {
   const asked = parties?.includes(t.ruler)
     ? [...new Set([...parties, ...marketingTalkNoes(t)])] : parties;
   return { ...reasked(t, at, asked?.length ? asked : undefined),
-    // one asking for a seat that holds it; a first asking has all its tries
+    // one asking for a seat that holds it or gave nothing to its last call;
+    // a first asking has all its tries
     asks: Object.fromEntries(who.filter((by) => by === t.ruler
-      || sideHeld(t, by).length)
+      || sideHeld(t, by).length || unmet(t, by))
       .map((by) => [by, ASKINGS - 1])) };
 }
