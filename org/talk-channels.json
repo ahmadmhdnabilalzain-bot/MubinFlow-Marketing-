@@ -1149,6 +1149,10 @@
     "packages/host-prod/src/points-seat.ts"]
   },
   {
+   "why": "files one row to the team for a legal must; it asks no agent",
+   "files": ["packages/marketing/src/marketing/services/legal-must-rows.ts"]
+  },
+  {
    "why": "files one row to the team for a missed line; it asks nobody",
    "files": ["packages/marketing/src/marketing/services/asked-gap.ts"]
   },
