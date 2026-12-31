@@ -32,7 +32,7 @@ function world(seed) {
   const roll = dice(seed);
   const habit = { [ASKER]: HABITS[roll(6)], [MAKER]: HABITS[roll(6)],
     ruler: ['yes', 'yes', 'mute', 'throw', 'mixed'][roll(5)] };
-  const seen = { at: 0, calls: [], asked: 0, rulings: 0 };
+  const seen = { at: 0, calls: [], asked: 0, rulings: 0, said: [] };
   const act = (who) => (habit[who] === 'mixed'
     ? HABITS[roll(5)] : habit[who]);
   const note = (who) => {
@@ -51,8 +51,9 @@ function world(seed) {
     if (a === 'throw') throw new Error(`${who} broke`);
     if (a === 'mute') return { confirmed: false, words: '' };
     if (a === 'yes') return { confirmed: true, words: 'Kept.' };
-    return { confirmed: false, words: a === 'same'
-      ? 'How warm?' : `Question ${seen.asked += 1}?` };
+    const words = a === 'same' ? 'How warm?' : `Question ${seen.asked += 1}?`;
+    seen.said.push(words);
+    return { confirmed: false, words };
   };
   return { habit, seen, rule, have, roll };
 }
@@ -151,6 +152,10 @@ async function run(road, seed) {
     w.seen.at = min;
     await x.tick(min);
     const t = x.talk();
+    // words are never cut: all a side asked is on the talk
+    const held = new Set(t.turns.map((y) => y.text));
+    const lost = w.seen.said.filter((q) => !held.has(q));
+    assert.deepEqual(lost, [], `${road} seed ${seed}: words lost at ${min}`);
     owed.push({ min, who: owing(t) });
     if (t.state === 'confirmed') {
       const yes = t.turns.filter((y) => y.kind === 'confirm').map((y) => y.by);
