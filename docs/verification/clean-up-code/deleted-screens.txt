@@ -1,0 +1,473 @@
+Deleted app pictures of Insurance Brokers and Projects (5do).
+Each path, then the kept capture it shows (indented). None comes back.
+"=" matched by image; "~" a close cut of the same-named capture (one
+picture per screen checked by eye). A long path runs onto a new line.
+
+jobs/mubinflow-ae-site/build/assets/broker-home-detail-in.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp
+jobs/mubinflow-ae-site/build/assets/broker-home-detail-in.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp
+jobs/mubinflow-ae-site/build/assets/broker-home-detail.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp
+jobs/mubinflow-ae-site/build/assets/broker-home-detail.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp
+jobs/mubinflow-ae-site/build/assets/broker-home-focus.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp
+jobs/mubinflow-ae-site/build/assets/broker-home-focus.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp
+jobs/mubinflow-ae-site/build/assets/broker-home-full.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp
+jobs/mubinflow-ae-site/build/assets/broker-home-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp
+jobs/mubinflow-ae-site/build/assets/broker-home-phone-in-half.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-home-phone.webp
+jobs/mubinflow-ae-site/build/assets/broker-home-phone-in.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-home-phone.webp
+jobs/mubinflow-ae-site/build/assets/broker-home-phone-in.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-home-phone.webp
+jobs/mubinflow-ae-site/build/assets/broker-home-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-home-phone.webp
+jobs/mubinflow-ae-site/build/assets/broker-home.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp
+jobs/mubinflow-ae-site/build/assets/broker-quotes-focus.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes.webp
+jobs/mubinflow-ae-site/build/assets/broker-quotes-focus.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes.webp
+jobs/mubinflow-ae-site/build/assets/broker-quotes-full.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes.webp
+jobs/mubinflow-ae-site/build/assets/broker-quotes-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes.webp
+jobs/mubinflow-ae-site/build/assets/broker-quotes-phone-in-half.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/broker-quotes-phone-in.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/broker-quotes-phone-in.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/broker-quotes-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/broker-quotes.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes.webp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-detail-in.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-detail-in.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-detail.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-detail.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-focus.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-focus.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-full.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-phone-cut.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals-phone.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-phone-in-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals-phone.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-phone-in.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals-phone.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-phone-in.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals-phone.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/broker-renewals-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals-phone.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/broker-renewals.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-cut-full.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-cut-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-cut.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-detail-in.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-detail-in.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/social/client-claims.pn
+  g
+jobs/mubinflow-ae-site/build/assets/client-claims-detail.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-detail.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-focus.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-focus.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-phone-in-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/social/client-claims.pn
+  g
+jobs/mubinflow-ae-site/build/assets/client-claims-phone-in.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/client-claims-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/client-claims-phone-in.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/client-claims-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/client-claims-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/client-claims-rows-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-rows.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-rows.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-tall-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-tall.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims-tall.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/client-claims.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-cut-full.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-cut-half.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-cut.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-detail-in.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-detail-in.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-detail.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-detail.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-focus.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-focus.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-phone-in-half.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/company-fleet-phone-in.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/company-fleet-phone-in.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/company-fleet-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/company-fleet-rows-half.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-rows.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-rows.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-tall-half.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-tall.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet-tall.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-fleet.webp
+jobs/mubinflow-ae-site/build/assets/company-fleet.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-cut-full.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-cut-half.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-cut.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-detail-in.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/social/company-medical.
+  png
+jobs/mubinflow-ae-site/build/assets/company-medical-detail-in.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-detail.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-detail.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-focus.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-focus.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-phone-in-half.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical-phone.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/company-medical-phone-in.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical-phone.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/company-medical-phone-in.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical-phone.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/company-medical-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/company-medical-phone.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/company-medical-rows-half.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-rows.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/social/company-medical.
+  png
+jobs/mubinflow-ae-site/build/assets/company-medical-rows.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-tall-half.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-tall.png
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical-tall.webp
+  ~ docs/briefs/site-v3-client/screens/insurance-brokers/company-medical.webp
+jobs/mubinflow-ae-site/build/assets/company-medical.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/client-claims.webp
+jobs/mubinflow-ae-site/build/assets/sty-broker-home-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp
+jobs/mubinflow-ae-site/build/assets/sty-broker-home.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp
+jobs/mubinflow-ae-site/build/assets/sty-broker-insurance-ar-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-insurance-ar.web
+  p
+jobs/mubinflow-ae-site/build/assets/sty-broker-insurance-ar.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-insurance-ar.web
+  p
+jobs/mubinflow-ae-site/build/assets/sty-broker-insurance-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-insurance.webp
+jobs/mubinflow-ae-site/build/assets/sty-broker-insurance.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-insurance.webp
+jobs/mubinflow-ae-site/build/assets/sty-broker-quotes-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes.webp
+jobs/mubinflow-ae-site/build/assets/sty-broker-quotes-phone-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/sty-broker-quotes-phone.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes-phone.web
+  p
+jobs/mubinflow-ae-site/build/assets/sty-broker-quotes.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes.webp
+jobs/mubinflow-ae-site/build/assets/sty-broker-renewals-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp
+jobs/mubinflow-ae-site/build/assets/sty-broker-renewals-phone-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals-phone.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/sty-broker-renewals-phone.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals-phone.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/sty-broker-renewals.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/broker-renewals.webp
+jobs/mubinflow-ae-site/build/assets/sty-home-company-pay-ar-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/home-company-pay-ar.web
+  p
+jobs/mubinflow-ae-site/build/assets/sty-home-company-pay-ar.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/home-company-pay-ar.web
+  p
+jobs/mubinflow-ae-site/build/assets/sty-home-company-pay-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/home-company-pay.webp
+jobs/mubinflow-ae-site/build/assets/sty-home-company-pay.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/home-company-pay.webp
+jobs/mubinflow-ae-site/build/assets/sty-home-pay-ar-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/home-pay-ar.webp
+jobs/mubinflow-ae-site/build/assets/sty-home-pay-ar.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/home-pay-ar.webp
+jobs/mubinflow-ae-site/build/assets/sty-home-pay-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/home-pay.webp
+jobs/mubinflow-ae-site/build/assets/sty-home-pay.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/home-pay.webp
+jobs/mubinflow-ae-site/build/assets/sty-side-cards-ar-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/shelf-cards-ar.webp
+jobs/mubinflow-ae-site/build/assets/sty-side-cards-ar.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/shelf-cards-ar.webp
+jobs/mubinflow-ae-site/build/assets/sty-side-cards-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/shelf-cards.webp
+jobs/mubinflow-ae-site/build/assets/sty-side-cards.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/shelf-cards.webp
+jobs/mubinflow-ae-site/build/assets/sty-side-cover-ar-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/shelf-cover-ar.webp
+jobs/mubinflow-ae-site/build/assets/sty-side-cover-ar.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/shelf-cover-ar.webp
+jobs/mubinflow-ae-site/build/assets/sty-side-cover-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/shelf-cover.webp
+jobs/mubinflow-ae-site/build/assets/sty-side-cover.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/shelf-cover.webp
+jobs/mubinflow-ae-site/build/assets/sty-side-members-ar-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/shelf-members-ar.webp
+jobs/mubinflow-ae-site/build/assets/sty-side-members-ar.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/shelf-members-ar.webp
+jobs/mubinflow-ae-site/build/assets/sty-side-members-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/shelf-members.webp
+jobs/mubinflow-ae-site/build/assets/sty-side-members.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/shelf-members.webp
+jobs/mubinflow-ae-site/build/assets/sty-view-claim-broker-ar-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-broker-ar.we
+  bp
+jobs/mubinflow-ae-site/build/assets/sty-view-claim-broker-ar.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-broker-ar.we
+  bp
+jobs/mubinflow-ae-site/build/assets/sty-view-claim-broker-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-broker.webp
+jobs/mubinflow-ae-site/build/assets/sty-view-claim-broker.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-broker.webp
+jobs/mubinflow-ae-site/build/assets/sty-view-claim-client-ar-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-client-ar.we
+  bp
+jobs/mubinflow-ae-site/build/assets/sty-view-claim-client-ar.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-client-ar.we
+  bp
+jobs/mubinflow-ae-site/build/assets/sty-view-claim-client-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-client.webp
+jobs/mubinflow-ae-site/build/assets/sty-view-claim-client.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-client.webp
+jobs/mubinflow-ae-site/build/assets/sty-view-company-broker-ar-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-company-broker-ar.
+  webp
+jobs/mubinflow-ae-site/build/assets/sty-view-company-broker-ar.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-company-broker-ar.
+  webp
+jobs/mubinflow-ae-site/build/assets/sty-view-company-broker-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-company-broker.web
+  p
+jobs/mubinflow-ae-site/build/assets/sty-view-company-broker.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-company-broker.web
+  p
+jobs/mubinflow-ae-site/build/assets/sty-view-company-portal-ar-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-company-portal-ar.
+  webp
+jobs/mubinflow-ae-site/build/assets/sty-view-company-portal-ar.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-company-portal-ar.
+  webp
+jobs/mubinflow-ae-site/build/assets/sty-view-company-portal-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-company-portal.web
+  p
+jobs/mubinflow-ae-site/build/assets/sty-view-company-portal.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-company-portal.web
+  p
+jobs/mubinflow-ae-site/build/assets/sty-view-person-broker-ar-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-person-broker-ar.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/sty-view-person-broker-ar.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-person-broker-ar.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/sty-view-person-broker-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-person-broker.webp
+jobs/mubinflow-ae-site/build/assets/sty-view-person-broker.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-person-broker.webp
+jobs/mubinflow-ae-site/build/assets/sty-view-person-client-ar-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-person-client-ar.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/sty-view-person-client-ar.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-person-client-ar.w
+  ebp
+jobs/mubinflow-ae-site/build/assets/sty-view-person-client-half.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-person-client.webp
+jobs/mubinflow-ae-site/build/assets/sty-view-person-client.webp
+  = docs/briefs/site-v3-client/screens/insurance-brokers/view-person-client.webp
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-claims-desk-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-claims-desk
+  -desktop.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-claims-desk-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-claims-desk
+  -phone.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-client-360-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-client-360-
+  desktop.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-client-360-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-client-360-
+  phone.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-clients-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-clients-des
+  ktop.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-clients-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-clients-pho
+  ne.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-commission-statements-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-commission-
+  statements-desktop.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-commission-statements-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-commission-
+  statements-phone.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-home-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-home-deskto
+  p.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-home-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-home-phone.
+  png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-motor-claim-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-motor-claim
+  -desktop.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-motor-claim-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-motor-claim
+  -phone.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-overdue-premiums-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-commission-
+  statements-desktop.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-overdue-premiums-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-overdue-pre
+  miums-phone.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-policy-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-policy-desk
+  top.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-policy-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-policy-phon
+  e.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-quote-compare-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-quote-compa
+  re-desktop.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-quote-compare-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-quote-compa
+  re-phone.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-quote-new-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-quote-new-d
+  esktop.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-quote-new-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-quote-new-p
+  hone.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-quotes-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-quotes-desk
+  top.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-quotes-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-quotes-phon
+  e.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-renewals-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-renewals-de
+  sktop.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-renewals-list-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-renewals-li
+  st-desktop.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-renewals-list-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-renewals-li
+  st-phone.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-renewals-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-renewals-ph
+  one.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-tasks-desktop.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-tasks-deskt
+  op.png
+lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-scree
+ns-broker/broker-tasks-phone.png
+  = docs/briefs/site-v3-client/screens/insurance-brokers/demo/broker-tasks-phone
+  .png
