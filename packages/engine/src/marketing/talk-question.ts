@@ -22,8 +22,9 @@ export async function marketingTalkQuestioned(t: MarketingTalk,
   const rests = (silent: boolean, on = t) =>
     hold(on, t.to, still, at, { silent });
   // said before the ruling in force, so the manager has answered it
-  const last = t.turns!.map((x) => x.kind).lastIndexOf("ruling");
-  const answered = t.turns!.slice(0, Math.max(last, 0))
+  const kinds = t.turns!.map((x) => x.kind);
+  const last = kinds.lastIndexOf("ruling");
+  const answered = last >= 0 && t.turns!.slice(kinds.indexOf("ruling"), last)
     .some((x) => x.by === t.to && x.text === text);
   if (!answer) return rests(false);
   // the same question rests for the clock, which asks the maker again

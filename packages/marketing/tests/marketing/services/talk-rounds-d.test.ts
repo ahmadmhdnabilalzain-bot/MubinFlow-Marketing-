@@ -54,7 +54,9 @@ function seats(how: How = {}) {
     },
     async confirm(_t, seat) {
       if (mute("confirm", seat)) return null;
-      return { settled: !how.no?.includes(seat), words: "As I see it." };
+      // a new question each time: the same one again rests (5df)
+      return { settled: !how.no?.includes(seat),
+        words: `As I see it, point ${asked.length}.` };
     } };
   return { of, asked };
 }

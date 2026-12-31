@@ -146,8 +146,11 @@ export const marketingTalkAskedAgain = (t: MarketingTalk) => {
 /** Whether `x`'s words were said before a ruling that followed them. */
 function answeredOnce(t: MarketingTalk, x: MarketingTalkTurn) {
   const now = since(t);
-  const last = now.map((y) => y.kind).lastIndexOf("ruling");
-  return now.slice(0, Math.max(last, 0)).some((y) => y.kind === "again"
+  const kinds = now.map((y) => y.kind);
+  // what was said before the first ruling was no question on one
+  const first = kinds.indexOf("ruling");
+  const last = kinds.lastIndexOf("ruling");
+  return first >= 0 && now.slice(first, last).some((y) => y.kind === "again"
     && y.by === x.by && y.text === x.text);
 }
 

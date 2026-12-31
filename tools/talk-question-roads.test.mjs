@@ -12,7 +12,7 @@ const Q = 'Which blue?';
 
 /** A ruled talk the maker is to act on, after `rounds` rulings, with
  * `before` on it ahead of the last and `after` behind it. */
-function ruled({ rounds = 1, before = [], after = [] }) {
+function ruled({ rounds = 1, before = [], after = [], raised = [] }) {
   const t = r.marketingTalkForced(r.marketingTalkOpen({ id: 't1',
     client: 'demo', channel: 'consult', opener: 'quality-reviewer',
     to: 'generation-specialist', question: 'The light is cold.' }, AT));
@@ -22,7 +22,8 @@ function ruled({ rounds = 1, before = [], after = [] }) {
   const said = (x) => turn(t.to, 'event', `${ASKS}${x}`);
   const woken = turn(t.ruler, 'event', 'asked again', { reasked: true });
   return { ...t, state: 'confirmed', stands: false, answer: 'Make it blue.',
-    turns: [...t.turns, ...Array(rounds - 1).fill(rule),
+    turns: [...t.turns, ...raised.map(said),
+      ...Array(Math.max(rounds - 1, before.length)).fill(rule),
       ...before.map(said), rule,
       ...after.map((x) => x === 'woken' ? woken : said(x))] };
 }
@@ -69,6 +70,8 @@ const CASES = [
     { asked: false, ruled: false, kept: false, rests: 'clock' }],
   ['the same, once the talk came back', { rounds: 3, after: ['woken'] },
     'Navy.', answered],
+  ['the same words, said before any ruling', { raised: [Q] }, 'Navy.',
+    answered],
   ['a manager that says nothing', {}, null,
     { asked: true, ruled: false, kept: true, rests: 'clock' }],
 ];

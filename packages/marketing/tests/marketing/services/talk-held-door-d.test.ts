@@ -36,7 +36,7 @@ function seats(how: { silent?: string; no?: boolean } = {}) {
     async confirm(_t, seat) {
       asked.push(seat);
       return seat === how.silent ? null
-        : { settled: !how.no, words: "as I see it" };
+        : { settled: !how.no, words: `as I see it, point ${asked.length}` };
     } };
   return { of, asked };
 }

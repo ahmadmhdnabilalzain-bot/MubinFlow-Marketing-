@@ -10,9 +10,12 @@ const lastRuling = (t) => t.turns.findLastIndex((x) => x.kind === 'ruling');
 
 /** True where `by` said this very thing before the ruling in force, so
  * the manager has answered it. */
-export const answeredBefore = (t, by, text) => t.turns
-  .slice(0, Math.max(lastRuling(t), 0))
-  .some((x) => x.by === by && x.text === text);
+export const answeredBefore = (t, by, text) => {
+  // what was said before the first ruling was no question on one
+  const first = t.turns.findIndex((x) => x.kind === 'ruling');
+  return first >= 0 && t.turns.slice(first, lastRuling(t))
+    .some((x) => x.by === by && x.text === text);
+};
 
 /** Whether the talk has come back since the ruling in force. */
 const cameBack = (t) => t.turns.slice(lastRuling(t) + 1)

@@ -194,7 +194,7 @@ test('work: the tools\' clock comes back to a repeated question',
     const said = { by: MAKER, kind: 'event', at: iso(0),
       text: 'Asks about the ruling: How warm?' };
     const now = { ...before,
-      turns: [said, ...before.turns.slice(-1), ...before.turns] };
+      turns: [...before.turns, said, before.turns.at(-1)] };
     let held;
     await askedBack({ r, now, at: () => iso(0), words: 'How warm?',
       later: Symbol(), ask: async () => assert.fail('no manager is asked'),
