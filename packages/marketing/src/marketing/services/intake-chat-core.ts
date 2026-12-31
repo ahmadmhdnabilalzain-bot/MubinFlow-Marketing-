@@ -79,6 +79,10 @@ import {
 } from "./chat-silence";
 import { marketingWaitingRead } from "./intake-chat-file";
 import { marketingWatched } from "./intake-watch-talk";
+import {
+  marketingChatColleagues, marketingColleagueAsked,
+  marketingColleagueFault,
+} from "./intake-chat-colleague";
 
 type State = MarketingIntakeChatState;
 type Turn = Awaited<ReturnType<MarketingIntakeChatDeps["agent"]>>;
@@ -343,6 +347,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const said = [...marketingWordTurns("agent" as const, told2, at),
       ...marketingWordTurns("agent" as const, back, at)]
       .map((x) => (answers?.length ? { ...x, answers } : x));
+    const unasked = await marketingColleagueAsked(d.ports.store, r.cur, t,
+      at);
+    if (unasked) return marketingRefuse("store-failed", unasked);
     const next = { ...r.cur, turns: [...kept, ...said] };
     delete (next as { notice?: string }).notice;
     delete (next as { silences?: number }).silences;
@@ -486,6 +493,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         browse: marketingChatBrowser(d, r.cur) };
       const form = await marketingFormGuide(d.forms, r.cur);
       if (form) input.orderForm = form;
+      const theirs = await marketingChatColleagues(d.ports.store, r.cur);
+      if (theirs.length) input.colleagues = theirs;
       const path = await marketingOrderNote(d.ports.store, r.cur);
       if (path) input.orderOfWork = path;
       d.step?.("studying");
@@ -521,6 +530,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     files: MarketingTurnFile[]): Promise<Go> {
     const f = faults(r, t, files);
     if (f !== "on") return f;
+    const odd = await marketingColleagueFault(d.ports.store, r.cur, t);
+    if (odd) { r.notice = odd; return "again"; }
     const unseen = await marketingTurnFault(d, r.cur, t);
     if (unseen) { r.notice = unseen; return "again"; }
     const k = await taken(r, t, at);

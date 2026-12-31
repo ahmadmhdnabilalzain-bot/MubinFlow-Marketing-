@@ -101,6 +101,10 @@ const Turn = z.object({
   social: z.record(z.string(), z.unknown()).optional(),
   orderForm: z.record(z.string(), z.unknown()).optional(),
   actions: z.unknown().optional(),
+  colleague: z.object({ seat: z.string(), question: z.string(),
+    points: z.array(z.string()).optional() }).optional(),
+  talk: z.object({ id: z.string(), confirm: z.boolean(),
+    why: z.string() }).optional(),
 });
 const Verdict = z.object({ enough: z.boolean(),
   words: z.string().optional(),
@@ -127,6 +131,18 @@ const extraProps = (i: MarketingIntakeAgentInput) => ({
     + "never a guess." } } : {}),
 });
 
+const colleagueProps = {
+  colleague: { type: "object", required: ["seat", "question"],
+    description: "Ask a colleague what you do not know: `seat` is their "
+    + "agent id. They answer while the chat goes on; the client never "
+    + "waits. Until you have confirmed the answer, tell the client only "
+    + "what you know, or that you are checking.", properties: {
+      seat: str, question: str, points: { type: "array", items: str } } },
+  talk: { type: "object", required: ["id", "confirm", "why"],
+    description: "For an entry of `colleagues` with `yours` true: "
+    + "confirm its answer, or refuse it, and say why.", properties: {
+      id: str, confirm: { type: "boolean" }, why: str } } };
+
 const replyTool = (st: MarketingIntakeChatState,
   extra: Record<string, unknown> = {}): SessionTool => ({
   name: "reply", description: "Your turn in the chat: what the client "
@@ -139,6 +155,7 @@ const replyTool = (st: MarketingIntakeChatState,
       + "reviewer's points are open: to the reviewer, all "
       + "you changed for them. Never shown to the client." },
     ...stagedReplyProps(st.service),
+    ...colleagueProps,
     ...extra,
     checked: { type: "array", items: str, description: "Each address "
       + "`say` states you looked at. Empty when none." },
@@ -300,6 +317,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       benchmarks: s.benchmarks,
       assetsMissing: s.assetsMissing, deliverables: s.deliverables?.list,
       requiredStillMissing: i.floorMissing, open: i.open,
+      ...(i.colleagues ? { colleagues: i.colleagues } : {}),
       toConfirmWithClient: i.prefilled,
       draftBrief: s.brief,
       research: i.research, positioning: i.positioning,
