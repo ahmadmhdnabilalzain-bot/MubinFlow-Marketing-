@@ -29,7 +29,8 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
   it("sends each line with what it must hold and the words", async () => {
     const { r } = await stored(service as never);
     const st = { ...r.record, review: undefined, turns: [{
-      from: "client" as const, text: "I said it all here", at: r.record.startedAt }] };
+      from: "client" as const, text: "I said it all here",
+      at: r.record.startedAt }] };
     const lines = marketingReadLines(st);
     expect(lines.length).toBeGreaterThan(5);
     for (const l of lines) {
