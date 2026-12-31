@@ -60,11 +60,17 @@ const OLD_SAID = [...SAID, "later", "maybe next week", "perhaps in June",
   "we will tell you", "I will let you know", "we will check", "لاحقاً",
   "لاحقا إن شاء الله", "لا أعرف", "we'll see", "good", "as usual",
   "the usual", "as before", "normal", "whatever", "you know the usual"];
-it("refuses all that was refused before", () => {
-  const was = OLD_SAID.filter((v) => OLD.some((r) =>
+/** True answers the earlier rule refused: the only differences. */
+const ALLOWED = ["later this year we open in Sharjah",
+  "we will give a 10% discount all December",
+  "we will send a WhatsApp reminder the day before"];
+it("refuses all that was refused before, but three true answers", () => {
+  const was = [...OLD_SAID, ...ALLOWED].filter((v) => OLD.some((r) =>
     r.test(v.toLowerCase().replace(/[.!?]+$/, ""))));
+  expect(was).toEqual(expect.arrayContaining(ALLOWED));
   expect(was.length).toBeGreaterThan(20);
-  expect(was.filter((v) => refused("offer", v) === undefined)).toEqual([]);
+  expect(was.filter((v) => refused("offer", v) === undefined))
+    .toEqual(ALLOWED);
 });
 
 const later = (field: string, held: string, v: string) =>
