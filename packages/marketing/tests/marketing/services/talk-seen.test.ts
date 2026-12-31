@@ -5,7 +5,8 @@ import { marketingClientWords, marketingRulerWords, marketingSignedBrief }
   from "../../../src/marketing/services/talk-seen";
 
 const long = `${"w".repeat(4000)} last word`;
-const CHAT = "The chat, whole, in order, each turn with who said it:";
+const CHAT =
+  "The chat, whole, in order, each turn with who said it:";
 const chats: Record<string, unknown[]> = {
   "intake-chat": [{ record: { client: "c1", turns: [
     { from: "client", text: long, at: "2026-12-01T00:00:00Z" },
