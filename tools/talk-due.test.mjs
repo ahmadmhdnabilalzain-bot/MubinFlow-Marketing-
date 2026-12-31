@@ -1,6 +1,6 @@
-// A talk held by silence asks itself again in settle(): one asking a wake,
-// 10 and 60 minutes after it was held, then every 360, for ever. A no is
-// never woken. The order's clock keeps the same minutes.
+// A talk held by silence asks itself again in settle(): each silent side
+// has one asking a wake, 10 and 60 minutes after it was held, then every
+// 360, for ever, on its own count. The order's clock keeps the same minutes.
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -45,18 +45,19 @@ test('both clocks have the same minutes', () => {
 test('silent: one asking a wake, and no count ends it', async () => {
   const s = talk({ words: '' });
   await s.run(0);
-  assert.equal(s.asked, 3);
+  // three tries for each side: one held side never stops the other
+  assert.equal(s.asked, 6);
   const minutes = [1, 5, 9, 11, 30, 61, 200, 361, 700, 721, 1081, 1441,
     1801, 2161, 2521, 2881, 3241];
   assert.deepEqual(await asksAt(s, minutes), [11, 61, 361, 721, 1081,
-    1441, 1801, 2161, 2521, 2881, 3241].map((m) => [m, 1]));
+    1441, 1801, 2161, 2521, 2881, 3241].map((m) => [m, 2]));
 });
 
 test('a long gap is one wake, not the missed ones', async () => {
   const s = talk({ words: '' });
   await s.run(0);
   assert.deepEqual(await asksAt(s, [1000, 1001, 1002, 1081]),
-    [[1000, 1], [1081, 1]]);
+    [[1000, 2], [1081, 2]]);
 });
 
 test('the answer at a wake confirms the side, and it goes on', async () => {
@@ -71,7 +72,8 @@ test('a side that still asks has not confirmed: asked again (4rd)',
   async () => {
     const s = talk({ confirmed: false, words: 'Which line?' });
     await s.run(0);
-    assert.deepEqual((await asksAt(s, [5, 11])).map(([m]) => m), [11]);
+    // at 5 the side the last ruling is new to, at 11 the other's own wait
+    assert.deepEqual(await asksAt(s, [5, 11]), [[5, 1], [11, 1]]);
   });
 
 test('two takes made and refused: used-up work is never woken',
@@ -83,8 +85,8 @@ test('two takes made and refused: used-up work is never woken',
     assert.deepEqual(await asksAt(s, [11, 61, 361]), []);
   });
 
-test('a seat that answered and goes silent again is counted from the new '
-  + 'silence', async () => {
+test('a side that stays silent keeps its own wait when the other answers',
+  async () => {
   const s = talk({ words: '' });
   await s.run(0);
   await asksAt(s, [10, 60]);
@@ -104,5 +106,5 @@ test('a seat that answered and goes silent again is counted from the new '
     await s.run(m);
     if (who.length > before) got.push(m);
   }
-  assert.deepEqual(got, [370, 420, 720]);
+  assert.deepEqual(got, [720]);
 });

@@ -42,11 +42,13 @@ export async function recorded(t, who) {
   };
 }
 
-/** True where `who`'s wait since its last call is still running. A call
- * opened and never ended is a dead run's: it waits its gap like any. */
+/** True where `who` is not to be asked now: it owes nothing, or its
+ * wait since its last call is still running. A call opened and never ended
+ * is a dead run's: it waits its gap like any. */
 export async function stillWaits(t, who) {
   if (!t.ruler) return false;
   const r = await records();
+  if (r.marketingTalkDueAt(t, who) === undefined) return true;
   const last = t.calls?.findLast((c) => c.by === who);
   if (!last) return false;
   // this run's own askings are one time; an open call never ends the wait
