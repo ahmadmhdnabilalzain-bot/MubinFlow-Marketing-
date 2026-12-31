@@ -3,6 +3,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 
 const talk = new AsyncLocalStorage();
+const asked = new AsyncLocalStorage();
 const scope = new AsyncLocalStorage();
 const process0 = { held: false };
 
@@ -11,8 +12,16 @@ const process0 = { held: false };
  * given back and a new turn is asked; with none, nothing is kept. A call
  * that declares work is no question and is kept like any other. The talk
  * road declares it; no word of a task or a step name says so. */
-export const asTalk = (fn, t) => talk.run(
-  t?.id ? `${t.id}@${t.turns?.length ?? 0}` : '', fn);
+export const asTalk = (fn, t) => asked.run(t, () => talk.run(
+  t?.id ? `${t.id}@${t.turns?.length ?? 0}` : '', fn));
+/** What `seat` was last refused on the talk it is asked in, for its next
+ * prompt: why, and the reply itself. */
+export function carried(seat) {
+  const x = (asked.getStore()?.turns ?? []).findLast((y) => y.by === seat
+    && (y.reply !== undefined || y.kind !== 'event'));
+  return x?.reply === undefined ? []
+    : [x.text, `Your reply was: "${x.reply}"`];
+}
 export const inTalk = () => talk.getStore() !== undefined;
 /** The talk and turn a question is asked in, or null. */
 export const talkTurn = () => talk.getStore() || null;

@@ -8,9 +8,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { holes, pointsOf } from './talk-content.mjs';
 import { Unpointed, withPoints } from './talk-door.mjs';
-import { ASKINGS, FULL } from './talk-hollow.mjs';
+import { FULL } from './talk-hollow.mjs';
 import { objectOf } from './strict-answer.mjs';
-import { asTalk } from './paid-held.mjs';
+import { carried, asTalk } from './paid-held.mjs';
 import { homeOf } from './talk-home.mjs';
 
 const RUNTIME = new URL('../../org/runtime.json', import.meta.url);
@@ -117,23 +117,21 @@ function taskOf(t, x, i, wanted, why) {
 const textsOf = (v) => Object.fromEntries(Object.entries(v ?? {})
   .filter(([, p]) => typeof p === 'string' || Array.isArray(p)));
 
-/** The points of turn `i`, asked until whole. */
+/** The points of turn `i`, asked once: a seat that leaves one out is
+ * told at its next due call. */
 async function pointsOfTurn(t, x, i, home) {
   const kind = kindOf(t, x, i);
   const held = known(t);
   const wanted = pointsOf(kind).filter((p) => !held[p.id]);
-  let why = [];
-  for (let n = 0; n < ASKINGS; n += 1) {
-    const ask = seat ?? globalThis[POINTS_SEAT] ?? live;
-    const r = await asTalk(() => ask({ agent: x.by, kind,
-      task: taskOf(t, x, i, wanted, why), channel: t.channel,
-      client: t.client, id: t.id, talk: t, home }), t);
-    const value = objectOf(String(r?.text ?? '')).value;
-    const got = { ...textsOf(value?.points ?? value), ...held };
-    why = holes(kind, got);
-    if (!why.length) return got;
-  }
-  throw new Unpointed(x.by, why);
+  const ask = seat ?? globalThis[POINTS_SEAT] ?? live;
+  const r = await asTalk(() => ask({ agent: x.by, kind,
+    task: taskOf(t, x, i, wanted, carried(x.by)), channel: t.channel,
+    client: t.client, id: t.id, talk: t, home }), t);
+  const value = objectOf(String(r?.text ?? '')).value;
+  const got = { ...textsOf(value?.points ?? value), ...held };
+  const why = holes(kind, got);
+  if (!why.length) return got;
+  throw new Unpointed(x.by, why, String(r?.text ?? ''));
 }
 
 const ORG = new URL('../../org/org.json', import.meta.url);
@@ -169,14 +167,17 @@ export function unfiled(t, good) {
   const had = new Set(good?.turns);
   const events = t.turns.filter((x) => x.kind === 'event' && !had.has(x));
   const base = good ?? { ...t, state: 'open', turns: [] };
-  return { ...base, turns: [...base.turns, ...events] };
+  // the calls made stand, whatever of their words is not filed
+  return { ...base, ...t.calls && { calls: t.calls },
+    turns: [...base.turns, ...events] };
 }
 
 /** The talk as it stands, with who left what out: held as for a silent
  * seat. No round is spent and nothing closes. */
 export const leftOut = (t, e, at) => ({ ...t, turns: [...t.turns, {
   by: onRoster(e.seat) ? e.seat : t.asker, kind: 'event', text: e.message,
-  at, refusal: true, silent: true }] });
+  at, refusal: true, silent: true,
+  ...e.reply && { reply: e.reply } }] });
 
 /** For a road that writes a turn outside `settle`: `t` with its points,
  * in place; where its seat never gives them, `t` goes back to `before`
