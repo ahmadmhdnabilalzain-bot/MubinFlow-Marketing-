@@ -86,11 +86,6 @@ Gesture: confirm.
 Confirm the brief the agents drafted.
 Documents: client-brief.
 
-#### `recommendation`
-Performed by: the client.
-Gesture: choose.
-Choose a package.
-
 #### `setup`
 Performed by: the client.
 Gesture: confirm.
@@ -287,3 +282,8 @@ Holds when in scope: paid-social, paid-search.
 Row: optimisation-plan needs ranking-report (signed-off).
 When: the client runs that channel.
 Holds when in scope: search-optimisation.
+
+#### `channel-runs-paid`
+Row: learning-log needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.

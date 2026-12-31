@@ -2,13 +2,6 @@
 
 Part 6 of 7.
 
-#### `project-plan`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: roadmap-90d, marketing-strategy, client-brief, onboarding-pack,
-content-pillars.
-
 #### `status-report`
 Service: always. Cadence: weekly.
 Client approval: none. Release: no.
@@ -283,3 +276,9 @@ Service: search-keywords. Cadence: quarterly.
 Client approval: none. Release: no.
 Screen: none.
 Needs: research-dossier, marketing-strategy.
+
+#### `assessment-website`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.

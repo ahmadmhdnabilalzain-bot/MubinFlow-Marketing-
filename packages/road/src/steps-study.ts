@@ -4,7 +4,7 @@
 import { expect } from "vitest";
 import { marketingChatKey } from "@payroll/contract";
 import {
-  marketingBriefHash, marketingFixture,
+  marketingBriefHash, marketingFixture, marketingRecordPaidYes,
 } from "@payroll/marketing/marketing";
 import { marketingYesOnOrder }
   from "../../marketing/src/marketing/services/intake-chat-yes";
@@ -91,7 +91,7 @@ export async function openAndStudy(r: Road) {
       platform: "instagram", url: "https://instagram.example/rimal" }] });
   expect(d, JSON.stringify(d)).toMatchObject({ ok: true });
   const ran = await walk(r);
-  expect(ran).toBeGreaterThan(15);
+  expect(ran).toBeGreaterThan(10);
   const names = r.waiting.map(name);
   expect(names).toContain("client-approve client-brief v1");
   // the study's own documents, and nothing more is made before the
@@ -174,6 +174,11 @@ export async function payOrder(r: Road) {
     "payment-callback", key: "evt_road_1", payload: ev });
   expect(again.unit.id).toBe(u.unit.id);
   expect(await s.spend(r.client)).toMatchObject({ ok: true });
+  // the order runner's own act at the start (level 1): this road joins
+  // no runner
+  expect(await marketingRecordPaidYes(w.h.ports.store,
+    { client: r.client, order: o.id, at: w.time.iso() }))
+    .toEqual({ ok: true });
   const invs = await s.book.invoices(r.client);
   expect(invs).toHaveLength(1);
   // the work starts by itself: the payment put the order's start unit

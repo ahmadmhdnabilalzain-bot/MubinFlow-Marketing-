@@ -2,11 +2,6 @@
 
 Part 5 of 7.
 
-#### `channel-runs-paid`
-Row: learning-log needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
 #### `site-is-upgrade`
 Row: council-record needs assessment-website (signed-off).
 When: the job upgrades an existing website.
@@ -282,3 +277,10 @@ Service: always. Cadence: monthly.
 Client approval: none. Release: yes, by agent (managing-director).
 Screen: none; the client sees it.
 Needs: marketing-strategy.
+
+#### `project-plan`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: roadmap-90d, marketing-strategy, client-brief, onboarding-pack,
+content-pillars.

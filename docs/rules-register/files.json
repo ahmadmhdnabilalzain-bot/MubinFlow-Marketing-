@@ -16625,22 +16625,6 @@
    ]
   },
   {
-   "id": "org/shapes/agency-recommendation.json",
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"what it must become, so it can be seen ",
-    "or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/shapes/arabic-brand-sheet.json",
    "rules": 5,
    "kinds": "all",
@@ -16648,96 +16632,6 @@
     "\"description\": \"in full: what, where, what it must become\" ",
     "⏎ \"description\": \"what it must become, so it can be seen ",
     "or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/assessment-arabic.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/assessment-copy.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/assessment-design.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/assessment-paid.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/assessment-search.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/assessment-social.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17864,22 +17758,6 @@
    "id": "org/shapes/website-visuals.json",
    "rules": 5,
    "kinds": "website",
-   "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"what it must become, so it can be seen ",
-    "or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/win-plan.json",
-   "rules": 5,
-   "kinds": "all",
    "words": [
     "\"description\": \"in full: what, where, what it must become\" ",
     "⏎ \"description\": \"what it must become, so it can be seen ",
@@ -21586,20 +21464,6 @@
    ]
   },
   {
-   "id": "packages/contract/src/marketing-art-agency-recommendation.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** The price of one piece in AED, the owner's (4ml): ",
-    "never its cost ⏎ // Each service apart from content, as a ",
-    "line of its own: never"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/held-service-line.test.ts"
-   ]
-  },
-  {
    "id": "packages/contract/src/marketing-art-arabic-brand-sheet.ts",
    "rules": 1,
    "kinds": "all",
@@ -21814,8 +21678,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-art-research-dossier.test.ts",
-    "packages/contract/tests/marketing-win-plan.test.ts"
+    "packages/contract/tests/marketing-art-research-dossier.test.ts"
    ]
   },
   {
@@ -21939,19 +21802,6 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-art-website-visuals.test.ts"
-   ]
-  },
-  {
-   "id": "packages/contract/src/marketing-art-win-plan.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "* where and when: never on a figure that was not read. */ ",
-    "⏎ * paper: never shown to a client (LEDGER 4ba). */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-win-plan.test.ts"
    ]
   },
   {
@@ -25220,19 +25070,6 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/cost-spread.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// shown to the operator and never to the client. Whole ",
-    "units only."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/cost-spread.test.ts"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/due.ts",
    "rules": 2,
    "kinds": "all",
@@ -25663,6 +25500,18 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/lifecycle-moves.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// approved and never released: the client's brief"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/fuzz-e4.test.ts"
    ]
   },
   {
@@ -26450,7 +26299,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/arabic-review.test.ts",
-    "packages/engine/tests/marketing/audit-status.test.ts"
+    "packages/engine/tests/marketing/client-return.test.ts"
    ]
   },
   {
@@ -31968,6 +31817,25 @@
   },
   {
    "id": [
+    "packages/marketing/src/marketing/services/orchestrator-b",
+    "rief-yes.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// is thrown, never taken for \"no yes\"; a refused approval ",
+    "files a row."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/brief-yes-wa",
+     "lk.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": [
     "packages/marketing/src/marketing/services/orchestrator-f",
     "acts.ts"
    ],
@@ -32075,11 +31943,8 @@
    ],
    "check": "code",
    "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/as1-recommen",
-     "dation.test.ts"
-    ],
-    "packages/marketing/tests/marketing/services/lo1-order.test.ts"
+    "packages/marketing/tests/marketing/services/lo1-order.test.ts",
+    "packages/marketing/tests/marketing/services/m2a-proof.test.ts"
    ]
   },
   {
@@ -33915,24 +33780,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/toolhost-prices.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// A recommendation's prices are the owner's (4ml), never ",
-    "the cost of ⏎ // tier that cannot be priced is refused, ",
-    "never shown with prices to"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/services/held-price.test.ts",
-    [
-     "packages/marketing/tests/marketing/services/review-held.",
-     "test.ts"
-    ]
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/toolhost-public.ts",
    "rules": 1,
    "kinds": "all",
@@ -33960,24 +33807,6 @@
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
     "packages/marketing/tests/marketing/services/p2-parts.test.ts"
-   ]
-  },
-  {
-   "id": [
-    "packages/marketing/src/marketing/services/toolhost-recom",
-    "mend.ts"
-   ],
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// Platforms and tools the product works with are never a ",
-    "rival here. ⏎ * regard to case; a platform or tool of the ",
-    "product is never a rival. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json",
-    "packages/marketing/tests/marketing/services/as1-host.test.ts"
    ]
   },
   {
@@ -34064,6 +33893,20 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/toolhost-shown.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// Platforms and tools the product works with are never a ",
+    "rival here. ⏎ * regard to case; a platform or tool of the ",
+    "product is never a rival. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/as1-host.test.ts"
    ]
   },
   {

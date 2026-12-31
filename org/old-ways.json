@@ -789,6 +789,22 @@
     "tools/client-examples-steps.test.mjs",
     "packages/marketing/tests/marketing/services/intake-every-line.test.ts"]},
   {
+   "id": "5dw-recommendation",
+   "order": "5dw",
+   "old": "a tier chosen in an agency recommendation",
+   "words": [["agency[-_]", "recommendation"], "AgencyRecommendation"],
+   "only": ["^packages/[^/]+/src/", "^apps/[^/]+/src/",
+            "^apps/web/scripts/", "^tools/(?!.*test)", "^agents/",
+            "^org/lifecycle/", "^org/shapes/", "^org/product\\.json$"],
+   "keep": [["tools/lib/client-ai-word.mjs",
+             "names a template file of the old pool",
+             "templates/agency-recommendation.md"],
+          ["tools/lib/five-services-allowed.json",
+           "quotes lines of a plan record", "agency-recommendation"]],
+   "plant": {"file": "org/lifecycle/a.json",
+             "text": "\"agency-recommendation\": {}"}
+  },
+  {
    "id": "5dw",
    "order": "5dw",
    "old": "work that starts before the order is paid",

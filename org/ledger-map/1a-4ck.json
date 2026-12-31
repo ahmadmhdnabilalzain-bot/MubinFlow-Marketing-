@@ -945,7 +945,6 @@
    "grade": "enforced",
    "evidence": [
     "packages/contract/tests/marketing-assessments.test.ts",
-    "packages/marketing/tests/marketing/services/as1-recommendation.test.ts",
     "org/lifecycle/onboarding.json"
    ],
    "fix": []
@@ -1036,7 +1035,7 @@
    "class": "rule",
    "grade": "enforced",
    "evidence": [
-    "packages/marketing/src/marketing/services/toolhost-recommend.ts",
+    "packages/marketing/src/marketing/services/toolhost-shown.ts",
     "packages/engine/src/marketing/preflight-offers.ts",
     "packages/marketing/tests/marketing/services/as1-host.test.ts",
     "apps/web/tests/client.test.ts",
@@ -1129,7 +1128,7 @@
     "packages/engine/tests/marketing/proposal.test.ts",
     "packages/contract/tests/marketing-product-ids.test.ts",
     "packages/contract/tests/marketing-hidden-names.test.ts",
-    "packages/marketing/src/marketing/services/toolhost-prices.ts",
+    "packages/marketing/src/marketing/services/toolhost-client-words.ts",
     "apps/web/tests/client-words.test.ts"
    ],
    "fix": [],
@@ -1227,7 +1226,7 @@
    "class": "rule",
    "grade": "enforced",
    "evidence": [
-    "packages/contract/src/marketing-art-agency-recommendation.ts",
+    "packages/signup/src/order.ts",
     "packages/contract/tests/marketing-assessments.test.ts",
     "packages/marketing/tests/marketing/services/as1-host.test.ts"
    ],
