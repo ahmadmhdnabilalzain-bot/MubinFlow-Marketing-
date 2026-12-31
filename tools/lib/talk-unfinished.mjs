@@ -47,7 +47,7 @@ const reading = (confirm, save, at) => !confirm ? later : async (t) => {
   const got = await askUntil(t, t.asker, () => confirm(t), (reply) => {
     const h = haveOf(reply);
     return h.unread || !h.words ? undefined : h;
-  }, save);
+  }, save, at);
   if (got === undefined) {
     t.turns.push({ by: t.asker, kind: 'event',
       text: `${t.asker} gave no confirmation.`, at: at(), refusal: true,
@@ -67,7 +67,7 @@ const specOf = (t, o, save, at) => ({ id: t.id, channel: t.channel,
   opener: t.asker, answerer: t.to, about: t.question, rule: o.rule,
   have: o.have, lift: o.lift, material: o.material ?? (() => filed(t)),
   read: reading(o.confirm, save, at), nextRun: o.nextRun,
-  again: later, act: later, save });
+  again: later, act: later, save, at });
 
 /** One pending talk taken as far as its confirmations; the talk after. */
 async function close(talks, id, o, save, at) {

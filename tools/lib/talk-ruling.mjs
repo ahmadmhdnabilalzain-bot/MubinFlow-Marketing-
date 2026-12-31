@@ -2,7 +2,8 @@
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
 import { asTalk } from './paid-held.mjs';
 import { asRuling } from './ruling-model.mjs';
-import { ASKINGS, askUntil } from './talk-ask.mjs';
+import { ASKINGS, askUntil, recorded, stillWaits }
+  from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
 import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
@@ -43,7 +44,7 @@ export { PERSON_ASKS } from './talk-manager.mjs';
 /** The manager's ruling, asked once more where it does not say whether
  * the work stands. Each such answer is filed: two in all, over every run,
  * and after them nothing more is bought until a person asks again. */
-export async function ruling(r, t, spec, at) {
+export async function ruling(r, t, spec, at, file) {
   const limit = askLimit(t);
   const stop = `talk ${spec.id}: ${t.ruler} gave no ruling of stands or `
     + 'not';
@@ -51,14 +52,28 @@ export async function ruling(r, t, spec, at) {
     throw new Error(`${stop}; the talk is kept for the clock or a person`);
   }
   // a call that only opens a talk has no one to ask
-  if (!spec.rule) return LATER;
+  if (!spec.rule || await stillWaits(t, t.ruler, at)) return LATER;
   // one ask a move: the mark is saved before the next is bought
   const work = await workNow(spec);
   // taken before the manager is asked: what they are shown
   const prints = printsOf(await inHand(spec));
-  const reply = await asTalk(() => asRuling(() => spec.rule(t), work), t);
-  if (reply === LATER) return LATER;
+  const end = await recorded(t, t.ruler, at);
+  await file?.(t);
+  let reply;
+  try {
+    reply = await asTalk(() => asRuling(() => spec.rule(t), work), t);
+  } catch (e) {
+    end('failed');
+    await file?.(t);
+    throw e;
+  }
+  if (reply === LATER) {
+    end(undefined);
+    await file?.(t);
+    return LATER;
+  }
   const v = ruleOf(reply);
+  end(v ? 'answered' : 'silent');
   if (v) {
     const m = r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
     // words that say nothing are no ruling: asked again, and counted
@@ -92,11 +107,12 @@ const haveRead = (reply) => {
 };
 
 /** The manager's answer to `who`'s question on the ruling, or LATER. */
-const answered = (now, spec, shown, file, read = ruleOf, asked) => askUntil(
+const answered = (now, spec, shown, file, read = ruleOf, asked,
+  at = spec.at) => askUntil(
   now, now.ruler,
   async () => asRuling(() => spec.rule(shown), await workNow(spec), asked),
   (x) => read(x) ?? undefined,
-  () => file(now));
+  () => file(now), at);
 
 /** True where `who`'s time has come since its last question: asked again
  * and still asking, it is answered now. */
@@ -198,7 +214,7 @@ async function sideHad(r, t, spec, at, file, who) {
   }
   for (let n = 0; ; n += 1) {
     const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
-      () => file(now));
+      () => file(now), at);
     if (h === LATER) return LATER;
     if (!h) return holding(now, at, who, `${who} gave no confirmation.`,
       { silent: true });
