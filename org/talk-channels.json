@@ -1132,6 +1132,10 @@
  ],
  "noTalk": [
   {
+   "why": "names the points a turn's ask carries; the model doors send it",
+   "files": ["packages/contract/src/holding.ts"]
+  },
+  {
    "why": "an agent asks a person; the answer goes to its own work",
    "files": ["packages/marketing/src/marketing/services/asked-person.ts"]
   },
