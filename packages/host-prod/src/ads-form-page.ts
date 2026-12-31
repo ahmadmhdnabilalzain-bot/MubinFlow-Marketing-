@@ -63,12 +63,11 @@ export type ClosePage = (client: string, order: string) =>
 function formOfFields(was: MarketingAdsForm, fields: unknown) {
   const p = parseMarketingAdsForm(fields);
   if (!p.ok) return undefined;
-  const { monthlyAdBudgetAed: monthlyAed, tier, ...i } = p.input;
+  const { monthlyAdBudgetAed: monthlyAed, ...i } = p.input;
   const { destination: _d, accounts: _a, ...kept } = was;
   return { ...kept, platforms: i.platforms, goal: i.goal,
     emirates: i.emirates, languages: i.languages,
     adBudget: { ...was.adBudget, monthlyAed },
-    package: { ...was.package, tier },
     ...(i.destination ? { destination: i.destination } : {}),
     ...(i.accounts ? { accounts: i.accounts } : {}) } as MarketingAdsForm;
 }

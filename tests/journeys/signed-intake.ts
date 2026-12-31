@@ -68,7 +68,7 @@ const formsOf = (): Partial<Record<MarketingIntakeService,
     languages: ["en"] },
   "search-optimisation": { site: SITE, sector: "food", areas: ["dubai"],
     goals: ["calls"], languages: ["en"] },
-  "paid-social": { ...FORM, tier: "start" },
+  "paid-social": { ...FORM },
 });
 const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };

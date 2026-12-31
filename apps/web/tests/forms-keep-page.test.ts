@@ -38,7 +38,7 @@ vi.mock("../src/server/pay-page", () => ({
 
 const BASE: Record<string, string | string[]> = { order: "bak-1",
   platform: "meta", "meta-page": "yes", goal: "bookings",
-  emirate: "dubai", language: "english", budget: "6000", tier: "",
+  emirate: "dubai", language: "english", budget: "6000",
   "lead-page": "100200300", "lead-form": "400500600",
   "lead-link": "https://bakery.example/enquire" };
 
