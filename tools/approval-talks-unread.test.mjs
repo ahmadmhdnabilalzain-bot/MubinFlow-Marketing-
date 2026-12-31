@@ -23,11 +23,11 @@ const GOOD = {
   rule: { stands: true, words: 'It stands.' },
 };
 
-/** Each run comes `minutes` after the one before. */
-const later = (minutes = 400) => {
-  let n = 0;
-  return () => new Date(Date.parse('2026-12-01T09:00:00.000Z')
-    + (n += 1) * minutes * 60_000).toISOString();
+/** A run's clock, still while it runs; `next` puts it past every gap. */
+const clock = () => {
+  let at = Date.parse('2026-12-01T09:00:00.000Z');
+  return { now: () => new Date(at).toISOString(),
+    next: () => { at += 400 * 60_000; } };
 };
 
 /** Every answer of kind `bad` is unreadable; `asked` keeps its askings. */
@@ -48,25 +48,29 @@ for (const bad of ['answer', 'rule', 'have']) {
       const order = { jobNumber: 'J1' };
       let version = 0;
       const asked = [];
-      const run = () => decideOnOrder(order, A, { matrix,
+      const { now, next } = clock();
+      // each run comes after every gap: one asking of a side a run
+      const run = () => decideOnOrder(order, A, { matrix, now,
         ask: side(bad, asked), work: () => version,
         rework: async () => { version += 1; },
         save: () => fs.writeFileSync(file, JSON.stringify(order)) });
       const out = [];
       for (let n = 0; n < 4; n += 1) {
+        next();
         out.push(await run().then((r) => r.status, (e) => e.message));
       }
       const open = openRows(file, 'J1');
-      // one row for each talk that stopped, and no seat asked past its
-      // tries; a ruling that stops leaves the later talk behind its row
+      // one row for each talk that stopped
       const held = order.talks.filter(unsettled)
         .filter((t) => bad !== 'rule' || t.ruler).map((t) => t.id);
       assert.deepEqual(open.map((x) => x.talk).sort(), held.sort(), `${out}`);
-      const tries = [false, true, true].slice(0, bad === 'rule' ? 2 : 3);
       assert.ok(held.length > 0, `${out}`);
-      // each side asked has its own tries, whether or not another failed
-      const sides = { answer: 2, rule: 1, have: 3 }[bad];
-      assert.deepEqual(asked, Array(sides).fill(tries).flat(), `${out}`);
+      // the runs are 400 minutes apart, past every gap of the rule (10,
+      // 60, 360): each seat that owes is asked once a run, told why after
+      // the first, and no count of askings ends the talk
+      const seats = { answer: 2, rule: 2, have: 3 }[bad];
+      assert.deepEqual(asked, [...Array(seats).fill(false),
+        ...Array(seats * 3).fill(true)], `${out}`);
       assert.equal(out.at(-1), 'held', `${out}`);
     });
 }
@@ -83,7 +87,7 @@ for (const bad of ['answer', 'have']) {
       let version = 0;
       let asked = 0;
       const ok = side('none', []);
-      const now = later();
+      const { now, next } = clock();
       const run = () => decideOnOrder(order, A, { matrix, now,
         ask: async (i) => {
           if (i.kind !== bad) return ok(i);
@@ -92,6 +96,7 @@ for (const bad of ['answer', 'have']) {
         }, work: () => version,
         rework: async () => { version += 1; }, save: () => {} });
       for (let n = 0; n < 4; n += 1) {
+        next();
         await assert.rejects(run(), /529|no JSON object/);
       }
       // each side is asked in every run, whether or not the other failed
