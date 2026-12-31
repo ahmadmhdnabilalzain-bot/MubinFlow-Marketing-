@@ -179,7 +179,9 @@ describe("what every client screen says", () => {
     });
   it("shows an order as counts and its prices only", async () => {
     const t = await shown("plan");
-    expect(t).toMatch(/960\.00/);
+    // one line of AED 480, and the total is that line
+    expect(t.match(/480\.00/g)).toHaveLength(2);
+    expect(t).not.toMatch(/960\.00/);
     expect(marketingClientWordIn(t)).toBeNull();
   });
   it("catches a screen that does say it", async () => {
