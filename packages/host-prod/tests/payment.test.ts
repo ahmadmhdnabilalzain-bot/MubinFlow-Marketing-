@@ -21,7 +21,7 @@ describe("a unit held for payment", () => {
         id: "w", slots: 6, settings: h.queue.settings, maySpend: gate,
         budgetFallback: h.config.queue.dailyBudgetMicros });
       const u = (await h.queue.enqueue({ client: CLIENT, kind: "agent-run",
-        key: "run:x", payload: { task: {} } })).unit;
+        key: "run:x", payload: { task: { agent: "copywriter" } } })).unit;
       await round();
       const held = (await getUnit(db, u.id))!;
       expect(held.state).toBe("held");

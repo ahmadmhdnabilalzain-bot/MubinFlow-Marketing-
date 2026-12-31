@@ -304,7 +304,8 @@ const ownerOf = (o: SearchOrder): string => (o.stuck || !o.quiet ? undefined
 const matterOf = (e: JobEnv, o: SearchOrder, at: string) => {
   const why = standing(o);
   return why ? stoppedMatter(e, matterKey(o), { client: o.client,
-    order: o.id, kind: "triage", at, reasons: [why, FREES], seat: rowSeat(ownerOf(o), `the search order ${o.id}`) })
+    order: o.id, kind: "triage", at, reasons: [why, FREES],
+    seat: rowSeat(ownerOf(o), `the search order ${o.id}`) })
     : clearMatter(e, matterKey(o));
 };
 

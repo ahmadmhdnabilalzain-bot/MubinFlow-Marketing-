@@ -45,9 +45,11 @@ describe("the vendor limits bind the queue", () => {
         dim: "requests", perMin: 1, perDay: null, sourceUrl:
         "https://example.test/limits (made up)", readOn: "2026-12-07" }]);
       const a = await h.queue.enqueue({ client: "demo-bakery",
-        kind: "agent-run", key: "run:a", payload: { task: {} } });
+        kind: "agent-run", key: "run:a", payload: { task:
+          { agent: "copywriter" } } });
       const b = await h.queue.enqueue({ client: "demo-bakery",
-        kind: "agent-run", key: "run:b", payload: { task: {} } });
+        kind: "agent-run", key: "run:b", payload: { task:
+          { agent: "copywriter" } } });
       await work("w1");
       expect(ran).toHaveLength(1);
       const states = [await getUnit(h.db, a.unit.id),
@@ -63,7 +65,7 @@ describe("the vendor limits bind the queue", () => {
   it("lets two workers take one unit once", async () => {
     const { h, ran, work } = await rig();
     await h.queue.enqueue({ client: "demo-bakery", kind: "agent-run",
-      key: "run:only", payload: { task: {} } });
+      key: "run:only", payload: { task: { agent: "copywriter" } } });
     await Promise.all([work("w1"), work("w2")]);
     expect(ran).toHaveLength(1);
   });

@@ -60,11 +60,13 @@ export function seatOfSlot(job: string, slot: string): string | undefined {
 /** Whose the matter of a job is. Where no agent is declared for it that is
  * said, never left out: the operations manager's, with why. */
 export function seatSaid(job: string, slot: string,
-  declared: string | undefined): { seat: MarketingAgentId; why: string[] } {
+  declared: string | undefined):
+  { seat: MarketingAgentId; why: string[] } {
   if (declared) return { seat: rowSeat(declared, job), why: [] };
   const [name, order] = job.split(":");
   const parts = slot.split(":");
-  return { seat: "operations-manager" as const, why: ["no agent is declared for "
+  return { seat: "operations-manager" as const, why: [
+    "no agent is declared for "
     + `${name!.replace(/-order$/, "")}/`
     + (parts[0] === order ? parts[1] : parts[0])] };
 }

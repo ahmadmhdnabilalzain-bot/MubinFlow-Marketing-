@@ -74,12 +74,13 @@ describe("work that is out of tries", () => {
   });
   it("tells the team of a clock step that fails at every slot", async () => {
     const h = await host(await freshDb());
-    for (let i = 0; i < 5; i++) await stepRan(h, "delivery", "no disk");
+    for (let i = 0; i < 5; i++) await stepRan(h, "delivery", "no disk",
+      "operations-manager");
     expect(await alerts(h, "work-stopped")).toHaveLength(1);
-    await stepRan(h, "lessons", "boom");
+    await stepRan(h, "lessons", "boom", "operations-manager");
     await stepRan(h, "lessons");
-    await stepRan(h, "lessons", "boom");
-    await stepRan(h, "lessons", "boom");
+    await stepRan(h, "lessons", "boom", "operations-manager");
+    await stepRan(h, "lessons", "boom", "operations-manager");
     expect(await alerts(h, "work-stopped")).toHaveLength(1);
     await h.close();
   });

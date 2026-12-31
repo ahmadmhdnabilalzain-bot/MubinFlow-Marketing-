@@ -80,7 +80,8 @@ test('4k: a held picture leaves the same record and throws its sentence',
     assert.deepEqual(e.held, rows[0]);
   });
 
-const row = heldRow({ order: 'J1', matter: 'm', seat: 's', why: 'it is held',
+const row = heldRow({ order: 'J1', matter: 'm', seat: 'copywriter',
+  why: 'it is held',
   at: '2026-12-25T00:00:00.000Z' });
 
 test('4k: a held person or frame is never a stand-in', async () => {
@@ -123,7 +124,7 @@ test('4k: a shot stopped by an earlier ruling is a held run too', async () => {
   const take = async () => assert.fail('a take was bought');
   await assert.rejects(shootJudged({ first: take, fresh: take, change: take,
     faceless: take, judge: take, gate, files: { filed: () => false },
-    held: (why) => heldRow({ order: 'J1', matter: 'm', seat: 's', why,
+    held: (why) => heldRow({ order: 'J1', matter: 'm', seat: 'copywriter', why,
       at: 'a' }) }),
   (e) => !!e.held && /Ruled: Hands only\./.test(e.message));
 });

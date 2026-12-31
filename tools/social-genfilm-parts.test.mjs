@@ -39,7 +39,8 @@ async function make({ film = FILM, dir = tmp(), doors = {}, budget,
 
 test('4k: a part held past its takes ends the run, not the film only',
   async () => {
-    const held = heldError(heldRow({ order: 'J-9', matter: 'm', seat: 's',
+    const held = heldError(heldRow({ order: 'J-9', matter: 'm',
+      seat: 'copywriter',
       why: 'the cast is held', at: '2026-12-25T00:00:00.000Z' }));
     await assert.rejects(make({ doors: { picture: () => {
       throw held;

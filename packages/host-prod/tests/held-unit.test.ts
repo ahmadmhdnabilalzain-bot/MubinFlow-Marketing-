@@ -22,7 +22,8 @@ async function rig() {
     slots: 2, settings: h.queue.settings });
   const runner = queue.queuedRunner(db, h.queue.enqueue, h.time.ms,
     { pollMs: 10, waitMs: 50, kept });
-  const run = () => runner.run(CLIENT, { task: { id: "t1" } as never,
+  const run = () => runner.run(CLIENT, { task: { id: "t1",
+    agent: "copywriter" } as never,
     tools: undefined as never });
   const units = async () => (await db.query("select id, unique_key, "
     + "state from queue_units order by seq")).rows as
@@ -31,7 +32,8 @@ async function rig() {
     + "queue_units set state = 'held', held_reason = $2 where "
     + "unique_key = $1", [key, why]);
   const put = (key: string) => h.queue.enqueue({ client: CLIENT,
-    kind: "agent-run", key, payload: { task: { id: "t1" } } });
+    kind: "agent-run", key, payload: { task: { id: "t1",
+      agent: "copywriter" } } });
   const release = async () => {
     for (const u of await units()) {
       if (u.state === "held") await releaseHeld(db, h.time.ms, u.id);

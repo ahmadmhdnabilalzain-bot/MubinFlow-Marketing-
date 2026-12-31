@@ -32,7 +32,7 @@ describe("the day's budget", () => {
       const { db, h, ran, round } = await rig();
       for (const k of ["a", "b", "c"]) {
         await h.queue.enqueue({ client: CLIENT, kind: "agent-run",
-          key: `run:${k}`, payload: { task: {} } });
+          key: `run:${k}`, payload: { task: { agent: "copywriter" } } });
         await round("w");
       }
       expect(ran).toHaveLength(3);

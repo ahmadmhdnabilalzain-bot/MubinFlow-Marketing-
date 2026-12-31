@@ -43,7 +43,7 @@ describe("every agent run is a unit", () => {
       })();
       const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
         { pollMs: 20, waitMs: 20_000 });
-      const task = { id: "task-1", client: CLIENT };
+      const task = { id: "task-1", agent: "copywriter", client: CLIENT };
       const r: any = await runner.run(CLIENT, { task: task as never,
         tools: undefined as never });
       expect(r.ok).toBe(true);
@@ -55,12 +55,14 @@ describe("every agent run is a unit", () => {
     const db = await freshDb();
     const h = await host(db, { now: hand(undefined, 50) });
     const first = await h.queue.enqueue({ client: CLIENT, kind:
-      "agent-run", key: "run:t2", payload: { task: { id: "t2" } } });
+      "agent-run", key: "run:t2", payload: { task: { id: "t2",
+        agent: "copywriter" } } });
     await db.query("update queue_units set state = 'failed', "
       + "last_cause = 'x' where id = $1", [first.unit.id]);
     const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
       { pollMs: 10, waitMs: 100 });
-    const r: any = await runner.run(CLIENT, { task: { id: "t2" } as never,
+    const r: any = await runner.run(CLIENT, { task: { id: "t2",
+      agent: "copywriter" } as never,
       tools: undefined as never });
     expect(r.ok).toBe(false);
     expect((await getUnit(db, first.unit.id))!.state).toBe("failed");
@@ -78,14 +80,15 @@ describe("a unit whose run is on record", () => {
     const db = await freshDb();
     const h = await host(db, { now: hand(undefined, 50) });
     const first = await h.queue.enqueue({ client: CLIENT, kind:
-      "agent-run", key: "run:t3", payload: { task: { id: "t3" } } });
+      "agent-run", key: "run:t3", payload: { task: { id: "t3",
+        agent: "copywriter" } } });
     await db.query("update queue_units set state = 'done', result = $2 "
       + "where id = $1", [first.unit.id,
       JSON.stringify({ run: { id: "run-9", task: "t3" } })]);
     const booked = new Set<string>();
     const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
       { kept: async (_c, id) => booked.has(id) });
-    const task = { id: "t3" } as never;
+    const task = { id: "t3", agent: "copywriter" } as never;
     const since = new Date(h.time.ms()).toISOString();
     expect(await runner.collect!(CLIENT, task, since))
       .toMatchObject({ ok: true });
@@ -102,10 +105,11 @@ describe("a run that never left the queue", () => {
       const db = await freshDb();
       const h = await host(db, { now: hand(undefined, 50) });
       const q = await h.queue.enqueue({ client: CLIENT, kind: "agent-run",
-        key: "run:t3", payload: { task: { id: "t3" } } });
+        key: "run:t3", payload: { task: { id: "t3", agent: "copywriter" } } });
       const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
         { pollMs: 10, waitMs: 100 });
-      const go = () => runner.run(CLIENT, { task: { id: "t3" } as never,
+      const go = () => runner.run(CLIENT, { task: { id: "t3",
+        agent: "copywriter" } as never,
         tools: undefined as never }) as Promise<any>;
       const r = await go();
       expect(r.ok === false && r.code).toBe("not-started");
@@ -125,7 +129,7 @@ describe("a run placed in the background", () => {
       const h = await host(db, { now: hand(undefined, 50) });
       const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
         { pollMs: 10, waitMs: 100, background: true });
-      const task = { id: "t4", client: CLIENT };
+      const task = { id: "t4", agent: "copywriter", client: CLIENT };
       const ask = () => runner.run(CLIENT, { task: task as never,
         tools: undefined as never }) as Promise<any>;
       const first = await ask();
@@ -184,7 +188,7 @@ describe("units set aside for an earlier one", () => {
     for (const [i, cause] of causes.entries()) {
       const { unit } = await h.queue.enqueue({ client: CLIENT,
         kind: "agent-run", key: i ? `run:t9:r${i}` : "run:t9",
-        payload: { task: { id: "t9" } } });
+        payload: { task: { id: "t9", agent: "copywriter" } } });
       await db.query("update queue_units set state = 'failed', "
         + "last_cause = $2 where id = $1", [unit.id, cause]);
     }
@@ -193,7 +197,8 @@ describe("units set aside for an earlier one", () => {
       passes += 1;
       return h.queue.enqueue(w);
     }, h.time.ms, { pollMs: 10, waitMs: 100 });
-    const got: any = await runner.run(CLIENT, { task: { id: "t9" } as never,
+    const got: any = await runner.run(CLIENT, { task: { id: "t9",
+      agent: "copywriter" } as never,
       tools: undefined as never });
     const n = await db.query("select count(*)::int as n from queue_units");
     await h.close();

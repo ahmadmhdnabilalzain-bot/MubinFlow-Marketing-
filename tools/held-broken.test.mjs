@@ -81,7 +81,8 @@ test('a row filed in a folder with a broken list keeps both', () => {
   const dir = path.join(root, 'bare-1');
   fs.mkdirSync(dir);
   fs.writeFileSync(path.join(dir, 'held.json'), BAD.broken);
-  fileHeldIn(dir, { order: 'bare-1', matter: 'm', seat: 's', why: 'w' });
+  fileHeldIn(dir, { order: 'bare-1', matter: 'm', seat: 'copywriter',
+    why: 'w' });
   assert.deepEqual(openRows(path.join(dir, 'order.json'), 'bare-1')
     .map((r) => r.matter), ['held.json', 'm']);
   assert.deepEqual(kept(dir), [BAD.broken]);

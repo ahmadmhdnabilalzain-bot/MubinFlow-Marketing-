@@ -30,7 +30,7 @@ describe("the doors of what was given up", () => {
   it("a held unit: one row, and the answer lets it go", async () => {
     const r = await rig();
     await r.h.queue.enqueue({ client: CLIENT, kind: "agent-run",
-      key: "k1", payload: {} });
+      key: "k1", payload: { task: { agent: "copywriter" } } });
     await r.db.query("update queue_units set state = 'held', "
       + "held_reason = 'no seat is left' where unique_key = 'k1'");
     await heldDoors(r.h);
@@ -46,7 +46,7 @@ describe("the doors of what was given up", () => {
   it("a payment hold has no row here", async () => {
     const r = await rig();
     await r.h.queue.enqueue({ client: CLIENT, kind: "agent-run",
-      key: "k2", payload: {} });
+      key: "k2", payload: { task: { agent: "copywriter" } } });
     await r.db.query("update queue_units set state = 'held', "
       + "held_reason = 'payment: not paid' where unique_key = 'k2'");
     await heldDoors(r.h);
@@ -72,7 +72,7 @@ describe("the doors of what was given up", () => {
     async () => {
       const r = await rig();
       await r.h.queue.enqueue({ client: CLIENT, kind: "agent-run",
-        key: "k3", payload: {} });
+        key: "k3", payload: { task: { agent: "copywriter" } } });
       await r.db.query("update queue_units set state = 'held', "
         + "held_reason = 'no seat is left' where unique_key = 'k3'");
       const state = async () => (await r.db.query("select state from "
@@ -93,7 +93,7 @@ describe("the doors of what was given up", () => {
     async () => {
       const r = await rig();
       await r.h.queue.enqueue({ client: CLIENT, kind: "agent-run",
-        key: "k4", payload: {} });
+        key: "k4", payload: { task: { agent: "copywriter" } } });
       const hold = () => r.db.query("update queue_units set state = "
         + "'held', held_reason = 'no seat' where unique_key = 'k4'");
       const state = async () => (await r.db.query("select state from "

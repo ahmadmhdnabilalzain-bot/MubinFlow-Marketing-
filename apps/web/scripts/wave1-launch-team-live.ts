@@ -83,7 +83,8 @@ async function main() {
     siteLaunch: { failed: { n: 3 } } }));
   const held = "demo-cafe/DEMO-5/launch";
   await openTeamRow(records, held, { client: "demo-cafe",
-    order: "DEMO-5", seat: "account-manager", kind: "launch-stuck", status: "open", at: AT,
+    order: "DEMO-5", seat: "account-manager", kind: "launch-stuck",
+    status: "open", at: AT,
     reasons: ["your host does not follow the rewrite rules we need"] });
   const sent: string[] = [];
   const notify = { put: async (c: string, n: { refersTo: string[] }) => {
