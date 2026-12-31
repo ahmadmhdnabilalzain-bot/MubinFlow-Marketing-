@@ -8,6 +8,8 @@
 // the ruling closes nothing. A ruling lifts a judgement only: a missing or
 // dead way, or a button that does not lead to the client's own action, is
 // a fact, and no ruling lets it through.
+import { homed } from './talk-home.mjs';
+import { filedWhole } from './talk-points.mjs';
 import { keptRefused } from './lift-gate.mjs';
 import { asRuling } from './ruling-model.mjs';
 import { TAKE_BACK_SHAPE, tookBack } from './talk-second.mjs';
@@ -94,9 +96,10 @@ export async function ruleAgain({ file, say, work }) {
     // no manager lifts a hard rule: the talk stays held with its row
     if (reply.takeBack && t.hard?.length) {
       const at = new Date().toISOString();
-      changeTalk(file, t.id, (was) => ({ ...was, stopped: at, turns: [
-        ...was.turns, { by: t.ruler, kind: 'ruling', text: reply.words,
-          at }] }));
+      const ruled = await filedWhole({ ...t, stopped: at, turns: [
+        ...t.turns, { by: t.ruler, kind: 'ruling', text: reply.words,
+          at }] }, homed(t, file));
+      changeTalk(file, t.id, () => ruled);
       answered(file, 'rule');
       continue;
     }
@@ -106,7 +109,8 @@ export async function ruleAgain({ file, say, work }) {
     const moved = rules.marketingTalkRuledAgain(reply.takeBack
       ? tookBack(was, at) : was, t.ruler, reply.words, at, reply.takeBack);
     if (!moved.ok) throw new Error(`talk ${t.id}: ${moved.why}`);
-    changeTalk(file, t.id, () => moved.talk);
+    const again = await filedWhole(moved.talk, homed(t, file));
+    changeTalk(file, t.id, () => again);
     answered(file, 'rule');
   }
 }

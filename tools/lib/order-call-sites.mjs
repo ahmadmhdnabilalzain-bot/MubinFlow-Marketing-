@@ -86,6 +86,9 @@ export const NOT_ON_AN_ORDER = [
     why: 'the briefing proof\'s own harness calls: no client order' },
   { file: 'tools/lib/open-talk-testkit.mjs',
     why: 'the stand-in for the model in the talk tests: no real call' },
+  { file: 'tools/lib/talk-points.mjs',
+    why: 'the points of a turn already made: its asker reads only the '
+      + 'talk and writes nothing for the order' },
   { file: 'tools/lib/talk-shelf.mjs',
     why: 'the ruler of a talk reads only what the two sides said; it '
       + 'writes nothing for the order' },

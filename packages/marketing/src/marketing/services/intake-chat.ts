@@ -8,6 +8,7 @@ const UPLOADS_HELD = 40;
 // own site for an upgrade, a second agent's recorded yes on the brief
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
+import { marketingLegalRows } from "./legal-must-rows";
 import { marketingHolding } from "./chat-once";
 import { marketingLogoHoldsOf } from "./intake-logo";
 import { marketingCardRefusal } from "./card-words";
@@ -263,6 +264,10 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
         yes, st.orderForm, agreed)) return marketingRefuse("store-failed",
         "your yes was not kept: say yes again");
+      if (!await marketingLegalRows(d.ports.store, st, at)) {
+        return marketingRefuse("store-failed",
+          "your yes was not kept: say yes again");
+      }
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         briefYes: { order: st.order, ...yes },
         deliverables: { ...list, confirmedAt: at,

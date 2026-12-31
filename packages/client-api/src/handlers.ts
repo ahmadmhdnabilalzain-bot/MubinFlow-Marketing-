@@ -4,11 +4,11 @@
 import type { z } from "zod";
 import { orderNow } from "./order-state";
 import {
-  Accounts, AnswerBody, ApproveBody, Brief, ConceptChat, ConceptSaid,
+  Accounts, ApproveBody, Brief, ConceptChat, ConceptSaid,
   Concepts, ConfirmBody,
   Done, Home, Marked, Me, MessageBody,
   Messages, MoreBody, Notes, Notifications, OrderDetail, Orders, PickBody,
-  PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports, SupportBody,
+  PushBody, PushKey, PushSaved, ReplyBody, Reports, SupportBody,
   SupportFiled, SupportForm, SupportTopic,
 } from "./schemas";
 import type { ApiSeat, ClientApiPorts, HistoryRow, OrderRow, Res }
@@ -65,14 +65,13 @@ export const me: H = (p, seat) => asClient(p, seat, async (s, c) => {
 });
 
 export const home: H = (p, seat) => asClient(p, seat, async (s, c) => {
-  const [setup, asks, qs, fig] = await Promise.all([p.setup(s, c),
-    p.asks(s, c), p.questions(s, c), p.figures(s, c, 30)]);
+  const [setup, asks, fig] = await Promise.all([p.setup(s, c),
+    p.asks(s, c), p.figures(s, c, 30)]);
   if (!setup.ok) return refuse(setup);
   const steps = Object.values(setup.value.steps);
   return give(Home, {
     firstName: s.signer.name.split(" ")[0] ?? s.signer.name,
     waiting: asks.ok ? asks.value.length : 0,
-    openQuestions: qs.ok && qs.value ? qs.value.unanswered : 0,
     setup: { done: steps.filter(Boolean).length, of: steps.length },
     targets: fig.ok ? fig.value.targets.map((t) => ({ key: t.key,
       measure: t.measure, standing: t.standing, actual: t.actual,
@@ -130,21 +129,6 @@ export const orderDetail: H =
       openedAt: job?.openedAt ?? null,
       timeline: rows.filter((r) => r.kind in LABEL).map((r) => ({
         at: r.at, kind: r.kind, label: LABEL[r.kind]! })) });
-  });
-
-export const questions: H = (p, seat) => asClient(p, seat,
-  async (s, c) => {
-    const r = await p.questions(s, c);
-    if (!r.ok) return refuse(r);
-    return give(Questions, { brief: r.value });
-  });
-
-export const answer: H = (p, seat, input) =>
-  asClient(p, seat, async (s, c) => {
-    const b = AnswerBody.safeParse(input.body);
-    if (!b.success) return fail(400, "bad-input", "answers are wrong");
-    const r = await p.saveAnswers(s, c, b.data.answers);
-    return r.ok ? give(Done, { ok: true }) : refuse(r);
   });
 
 export const reports: H =

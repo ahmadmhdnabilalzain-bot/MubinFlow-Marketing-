@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import { ALL_POINTS } from './lib/points-testkit.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'gate-shelf-'));
 const AR = 'سجّل الدخول إلى حسابك.';
@@ -23,9 +24,15 @@ function standInRepo() {
 import fs from 'node:fs';
 const a = (f) => process.argv[process.argv.indexOf(f) + 1];
 const role = a('--role'), task = fs.readFileSync(a('--task'), 'utf8');
+// points only where the call asks for them, as a real seat does
+const points = task.includes('"points"') ? ${JSON.stringify(ALL_POINTS)}
+  : undefined;
+const last = points ? '\\nPOINTS: ' + JSON.stringify(points) : '';
 fs.writeFileSync(a('--out'), /The ruling on the text/.test(task)
-  ? 'CONFIRMED: yes\\nSAID: I have it.' : /did not agree/.test(task)
-  ? '{"stands": false, "words": "It stays held."}' : role === 'copywriter'
+  ? 'CONFIRMED: yes\\nSAID: I have it.' + last
+  : /did not agree/.test(task)
+  ? JSON.stringify({ stands: false, words: 'It stays held.', points })
+  : role === 'copywriter'
     ? 'LINE a: ${AR}\\n'
       + 'SAID: I kept the wording.'
     : 'VERDICT: faults\\nSAID: The wording must change.\\n'

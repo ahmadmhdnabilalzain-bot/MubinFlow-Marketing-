@@ -166,3 +166,5 @@ export * from "./talk-acts";
 export * from "./talk-take-back";
 export * from "./talk-mark";
 export * from "./talk-verdict";
+export { marketingTalkPointed } from "./talk-asked";
+export * from "./talk-filing";

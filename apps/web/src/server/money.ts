@@ -1,8 +1,7 @@
 // What a client is shown of money: its own orders and invoices, with
 // their priced lines. Loaded by file address (it reads the
 // sign-up package), and given plain data back. The price is plain AED
-// with no tax line (LEDGER 4ru); a boosting line is passed on at cost
-// and carries a note that its tax treatment is for the accountant.
+// with no tax line (LEDGER 4ru).
 // Nothing here says that anything is compliant with a tax rule.
 import { marketingPriceShown, storeBook, servicesOf }
   from "@payroll/marketing-signup";
@@ -11,8 +10,7 @@ import type { HostKit } from "./kit";
 import { priceTable } from "./price-table";
 
 export type PricedLine = { kind: string; description: string;
-  quantity: number; unitFils: number; netFils: number;
-  taxNote: boolean };
+  quantity: number; unitFils: number; netFils: number };
 export type OrderView = { unpriced?: boolean; id: string;
   period: MarketingPlanPeriod;
   /** The service the order is for (sign-up's service id), where it
@@ -47,8 +45,7 @@ Promise<{ orders: OrderView[]; invoices: InvoiceView[] }> {
         ? { cardInvoiceUrl: o.providerInvoice.url } : {}),
       lines: o.lines.map((l) => ({ kind: l.kind,
         description: l.description, quantity: l.quantity,
-        unitFils: l.unitFils, netFils: l.netFils,
-        taxNote: l.taxNote !== undefined })) }))
+        unitFils: l.unitFils, netFils: l.netFils })) }))
       .sort((a, b) => b.period.start.localeCompare(a.period.start)),
     invoices: invoices.map((i) => ({ number: i.number,
       issuedOn: i.issuedOn, grossFils: i.grossFils, order: i.order }))

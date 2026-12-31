@@ -68,7 +68,7 @@ const formsOf = (): Partial<Record<MarketingIntakeService,
     languages: ["en"] },
   "search-optimisation": { site: SITE, sector: "food", areas: ["dubai"],
     goals: ["calls"], languages: ["en"] },
-  "paid-social": { ...FORM, tier: "start" },
+  "paid-social": { ...FORM },
 });
 const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
@@ -163,15 +163,10 @@ async function agentStep(task: Task, tools: Tools,
   const f = loadFixture("client-brief") as any;
   const { release: _r, signOff: _s, approval: _a, clientApproval: _c,
     ledger: _l, returns: _t, changed: _h, ...envelope } = f.envelope;
-  // the client never wrote the fixture's sum and a guess is refused: it
-  // is not given, and who is asked stands beside it
+  // the client never wrote the fixture's sum and a guess is refused:
+  // the line is left out
   const body = { ...f.body, budget: { ...f.body.budget, mediaMonthly: {
-    notKnown: "The client has not given it.", askedOf: "the client" } },
-    questionsForClient: { ...f.body.questionsForClient, questions: [
-      ...f.body.questionsForClient.questions, {
-        field: "budget.mediaMonthly", group: "money",
-        ask: "What can you spend on advertising in a month?",
-        why: "The plan is sized to it." }] } };
+    notKnown: "The client has not given it." } } };
   const version = task.step === "start" ? task.version : task.version + 1;
   const submit = (b: unknown) => tools.call("artifact_submit", {
     as: "for-review", document: { envelope: { ...envelope,
@@ -194,13 +189,9 @@ async function agentStep(task: Task, tools: Tools,
 function answered(body: any, fields: string[], spend?: string) {
   const told = Object.fromEntries(fields.map((f) =>
     [f, "As the client gave it in the intake."]));
-  const asked = body.questionsForClient.questions.filter((q: any) =>
-    !fields.includes(q.field.replace("snapshot.", ""))
-    && !(spend && q.field === "budget.mediaMonthly"));
   return { ...body, snapshot: { ...body.snapshot, ...told },
     budget: spend ? { ...body.budget, mediaMonthly: `${spend}.00` }
-      : body.budget,
-    questionsForClient: { ...body.questionsForClient, questions: asked } };
+      : body.budget };
 }
 
 /** One walk of the orchestrator over the client's brief steps. */

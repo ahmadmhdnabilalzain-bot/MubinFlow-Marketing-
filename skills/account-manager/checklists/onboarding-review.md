@@ -17,7 +17,7 @@ honest "Not known:" is never a ground to block.
 - [!] Goal, target, timeframe and budget match what the
   client accepted with the order; a "Not known:" there returns the brief.
 - [!] Baseline figures have a source and a date; gaps are listed. A gap
-  is an honest "Not known:" with who is asked, never a fault.
+  is an honest "Not known:", never a fault.
 - [ ] Audience, offer, margins and capacity limits are stated.
 - [ ] Stakeholders are mapped: economic buyer, day-to-day contact, approver,
   blocker, with channels, languages and working week.

@@ -32,7 +32,7 @@ const WORDED = 'In "words", each in';
  * for no turn: `json` with a verdict field, or plain words. */
 export function turnAsked(o) {
   const asked = `${o.system ?? ''}\n${o.task}`;
-  if (o.work) return undefined;
+  if (o.work || o.pointsOnly) return undefined;
   // some asks already have a "points" field of their own, a list of checks
   const field = /"points"\s*:\s*\[/.test(asked) ? 'message' : 'points';
   if (VERDICT.some((m) => asked.includes(m))) return { json: true, field };

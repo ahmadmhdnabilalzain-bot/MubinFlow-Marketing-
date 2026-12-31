@@ -18,10 +18,12 @@ import {
 import {
   marketingFixture, marketingFlagger, marketingMemoryHost, marketingMeter,
   marketingReadView, marketingTaskId, marketingTodoOf,
-  marketingOrchestrator, marketingScriptedClassifier, marketingSeedClient,
-  marketingToolHost, type MarketingOrchestratorOptions,
+marketingOrchestrator, marketingScriptedClassifier, marketingSeedClient, type
+  MarketingOrchestratorOptions,
   type MarketingScript,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { withUsed } from "./used-kit";
 
 export const DATE = "2026-12-06";
@@ -80,16 +82,13 @@ function settle(artifact: string, body: any) {
     body.customers.sourceOfClaims = seen(body.customers.sourceOfClaims);
     for (const c of body.competitors) c.evidence = seen(c.evidence);
     body.budget.mediaMonthly = { notKnown: "The owner enters the sums "
-      + "at set-up", askedOf: "the owner" };
-    const q = body.questionsForClient?.questions ?? [];
-    body.questionsForClient = { questions: [...q, { field:
-      "budget.mediaMonthly", group: "money", ask: "How much a month can "
-      + "go on advertising?", why: "It sets the size of every plan." }] };
+      + "at set-up" };
   }
   if (artifact === "research-dossier" && body.summary) unsaid(body);
 }
 
-const NK = (what: string) => ({ notKnown: what, askedOf: "the owner" });
+const NK = (what: string) =>
+  ({ notKnown: what, askedOf: "account-manager" });
 
 /** A dossier of a client who gave a website only: what only the client
  * knows is not known, and the public research stands. */

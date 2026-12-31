@@ -134,9 +134,7 @@ test('by source: every talk kind of the tools road has a told place', () => {
 
 /** The writers that can file a row with no job known. A new one is a
  * row nobody can tie to an order. */
-const NO_ORDER = ['held-list.mjs', 'talk-row.mjs',
-  // a gap of our checklist, told to the team: it holds no order
-  'team-gap.mjs'];
+const NO_ORDER = ['held-list.mjs', 'talk-row.mjs',];
 
 test('by source: who files a row with no job known is named', () => {
   const taken = /from '\.\/job-name\.mjs'/;

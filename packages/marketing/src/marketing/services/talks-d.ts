@@ -8,7 +8,8 @@
 import { marketingSpoken } from "@payroll/contract";
 import { marketingTalkWoken } from "./talks-wake";
 import {
-  marketingSaid,
+  marketingSaid, marketingTalkPointed, marketingTalkSentBack,
+  marketingTalkSentWhy,
   marketingTakeBackRead, marketingTalkTakeBack, marketingTalkTakeBackOwed,
   marketingTalkTakeBackQuestion,
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
@@ -21,6 +22,10 @@ import {
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStore } from "../ports";
+import {
+  marketingHolding, marketingPointsAsk, marketingPointsHoles,
+  type MarketingMove,
+} from "@payroll/contract/holding";
 import { marketingKeyedId } from "./common";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingTalkHeldAlarm,
@@ -33,9 +38,10 @@ export type MarketingTeamSeats = {
   /** The senior seat answers again, or the ruler rules; a ruling says
    * too whether the decision it rules on stands. */
   decide(t: MarketingTalk, seat: string):
-    Promise<{ words: string; fact?: string; stands?: boolean } | null>;
+    Promise<{ words: string; fact?: string; stands?: boolean;
+      points?: unknown } | null>;
   confirm(t: MarketingTalk, seat: string):
-    Promise<{ settled: boolean; words: string } | null>;
+    Promise<{ settled: boolean; words: string; points?: unknown } | null>;
   /** The manager's raw reply to the take-back question. */
   takeBack?: (t: MarketingTalk, question: string) => Promise<unknown>;
 };
@@ -54,14 +60,15 @@ export const marketingTeamTalkId = (client: string, key: string,
 export async function marketingTeamTalkOpen(store: MarketingStore, i: {
   client: string; key: string; filed: string; raiser: string;
   decider: string; matter: string; words?: string | undefined;
-  fact: string; now: string }):
+  fact: string; now: string; points?: unknown }):
   Promise<boolean> {
   const id = marketingTeamTalkId(i.client, i.key, i.filed);
-  const t = marketingTalkEvent(marketingTalkOpen({ id, client: i.client,
+  const t = marketingTalkEvent(marketingTalkPointed(marketingTalkOpen({
+    id, client: i.client,
     channel: "team-queue", opener: i.raiser, to: i.decider,
     event: "answerer", question: marketingSaid(i.matter, i.decider),
     ...i.words === undefined ? {} : { answered: marketingSaid(i.words,
-      i.decider) } }, i.now),
+      i.decider) } }, i.now), i.decider, i),
   i.decider, marketingSaid(i.fact, i.decider), i.now);
   const r = await store.transaction(i.client, async (tx) => {
     const had = await tx.get(i.client, "consult", id);
@@ -72,46 +79,72 @@ export async function marketingTeamTalkOpen(store: MarketingStore, i: {
   return r.ok;
 }
 
+/** A seat's reply that lacked a point: `why` goes back to it. */
+type Lacks = { lacks: string[] };
+
+/** `call` asked for the points of `move`, with what its last reply
+ * lacked; the reply only where it holds them all. */
+async function pointedReply<T>(t: MarketingTalk, who: string,
+  move: MarketingMove,
+  call: () => Promise<T>): Promise<T | Lacks> {
+  const got = await marketingHolding(
+    marketingPointsAsk(move, marketingTalkSentWhy(t, who)), call);
+  const lacks = got === null ? [] : marketingPointsHoles(move, got);
+  return lacks.length ? { lacks } : got;
+}
+const lacking = (x: unknown): x is Lacks => typeof x === "object"
+  && x !== null && "lacks" in x;
+
 /** A decision as the answer or the ruling, what was done beside it. */
 async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
-  Promise<MarketingTalkMove | "vague" | null> {
-  const said = await seats.decide(t, who);
-  if (said === null || !marketingSpoken(said.words)) return null;
+  Promise<MarketingTalkMove | Lacks | "vague" | null> {
   const rules = !(t.state === "open" && t.ruler === undefined);
+  const said = await pointedReply(t, who, rules ? "ruling" : "answering",
+    () => seats.decide(t, who));
+  if (lacking(said)) return said;
+  if (said === null || !marketingSpoken(said.words)) return null;
   if (rules && typeof said.stands !== "boolean") return "vague";
   const m = rules
     ? marketingTalkRule(t, who, marketingSaid(said.words, who), now,
       said.stands)
     : marketingTalkAnswer(t, who, marketingSaid(said.words, who), now);
-  return !m.ok || said.fact === undefined ? m : { ok: true,
-    talk: marketingTalkEvent(m.talk, who, marketingSaid(said.fact, who), now) };
+  if (!m.ok) return m;
+  const talk = marketingTalkPointed(m.talk, who, said);
+  return { ok: true, talk: said.fact === undefined ? talk
+    : marketingTalkEvent(talk, who, marketingSaid(said.fact, who), now) };
 }
 
 /** The next move of `t` by `who`; null when the seat gave nothing or
  * could not be asked, "undone" when its decision failed to be done. */
 async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
-  Promise<MarketingTalkMove | "undone" | "vague" | "held" | "key" | null> {
+  Promise<MarketingTalkMove | Lacks | "undone" | "vague" | "held" | "key"
+    | null> {
   try {
     if (marketingTalkTakeBackOwed(t) && who === t.ruler) {
-      const back = marketingTakeBackRead(await seats.takeBack?.(t,
-        marketingTalkTakeBackQuestion(t)));
-      return back && marketingTalkTakeBack(t, who, back, now);
+      const back = await pointedReply(t, who, "takeback",
+        async () => marketingTakeBackRead(await seats.takeBack?.(t,
+          marketingTalkTakeBackQuestion(t))));
+      if (back === null || lacking(back)) return back;
+      const m = marketingTalkTakeBack(t, who, back, now);
+      return m.ok
+        ? { ok: true, talk: marketingTalkPointed(m.talk, who, back) } : m;
     }
     if ((t.state === "open" && t.ruler === undefined)
       || (who === t.ruler
         && (!marketingTalkRuled(t) || marketingTalkNoDue(t)))) {
       return await decided(t, who, seats, now);
     }
-    const c = await seats.confirm(t, who);
+    const c = await pointedReply(t, who, "reply", () => seats.confirm(t, who));
+    if (lacking(c)) return c;
     if (c === null || !marketingSpoken(c.words)) return null;
-    if (c.settled) {
-      return marketingTalkConfirm(t, who, marketingSaid(c.words, who), now);
-    }
     // after a ruling a "no" is kept, and the manager owes a new ruling
-    return (t.ruler === undefined ? marketingTalkAgain
-      : marketingTalkRefused)(t, who, marketingSaid(c.words, who), now);
+    const m = (c.settled ? marketingTalkConfirm : t.ruler === undefined
+      ? marketingTalkAgain : marketingTalkRefused)(t, who,
+      marketingSaid(c.words, who), now);
+    return !m.ok ? m
+      : { ok: true, talk: marketingTalkPointed(m.talk, who, c) };
   } catch (x) {
     console.error(`talk ${t.id}: ${who} was not moved: ${String(x)}`);
     // a held call is no try; a refused key is ours, told at once
@@ -202,6 +235,12 @@ export async function marketingTeamTalkRun(store: MarketingStore,
         asked.add(seat);
         const note = m === null ? marketingTalkUnheard : marketingTalkVague;
         if (!await keep(note(t, seat, now))) break;
+        continue;
+      }
+      if (lacking(m)) {
+        // asked again at once, until the askings are used
+        const next = marketingTalkSentBack(t, seat, m.lacks, now);
+        if (next === t || !await keep(next)) break;
         continue;
       }
       if (!m.ok) {

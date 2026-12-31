@@ -47,25 +47,11 @@ describe("the client's side", () => {
       expect(await p.locator("figure img").first().evaluate(
         (i: HTMLImageElement) => i.complete && i.naturalWidth > 0))
         .toBe(true);
-      expect(await main(p)).toContain("The agency's recommendation");
+      // no recommendation is put to the client, and nothing to choose
+      expect(await main(p)).not.toContain("recommendation");
+      expect(await p.locator("main button:has-text('Choose')").count())
+        .toBe(0);
       await ctx.close();
-    }, 120_000);
-
-  it("refuses a member the choice of a tier, then lets the owner",
-    async () => {
-      const m = await as("member");
-      await m.p.goto(`${app.url}/client/waiting`);
-      await m.p.click("button:has-text('Choose Standard')");
-      await m.p.waitForSelector("main [role=alert]");
-      expect(await m.p.locator("main [role=alert]").innerText())
-        .toContain("Your account cannot do this.");
-      await m.ctx.close();
-      const o = await as("owner");
-      await o.p.goto(`${app.url}/client/waiting`);
-      await o.p.click("button:has-text('Choose Standard')");
-      await o.p.waitForSelector("main [role=status]");
-      expect(await main(o.p)).not.toContain("Choose Lean");
-      await o.ctx.close();
     }, 120_000);
 
   it("sends a piece back with a comment, and the operator sees it",

@@ -10,6 +10,7 @@ import {
   marketingAskers, marketingAskGiven, marketingAskHand, marketingAskKind,
   marketingAskRowKey, marketingAskSaid, marketingAskTask,
 } from "./asked-row";
+import { gapsOf } from "./asked-gap";
 import { marketingKeyedId } from "./common";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -31,7 +32,7 @@ const rowOf = (task: MarketingTask, id: string, kind: string, why: string,
 /** The row of one task's question: asked again by the same task it is
  * the same row. No row serves another task, so a yes is one task's. */
 async function stored(env: MarketingToolEnv, i: MarketingEscalateInput,
-  said: string, now: string): Promise<Stored | null> {
+  said: string, now: string, kind = "team"): Promise<Stored | null> {
   const { run, ports } = env;
   const words = said.replace(/\s+/g, " ").toLowerCase();
   const had = await ports.store.list(run.client, "task", (t) =>
@@ -50,7 +51,7 @@ async function stored(env: MarketingToolEnv, i: MarketingEscalateInput,
         return marketingRefuse("store-failed", was.message);
       }
       const w = await tx.create(run.client, "task", rowOf(run.task, id,
-        "team", i.reason, said, now, i.ref ? [i.ref] : []));
+        kind, i.reason, said, now, i.ref ? [i.ref] : []));
       return w.ok || w.code === "exists" ? marketingOk({ full: false })
         : marketingRefuse("store-failed", w.message);
     });
@@ -96,6 +97,12 @@ export async function marketingAskBlocked(tx: Tx, task: MarketingTask,
     const said = marketingAskSaid(row, given);
     if (!task.todo.includes(said)) return marketingOk({ goesOn: said });
   }
+  const left = await gapsOf(tx, task);
+  if (!left.ok) return left;
+  const out = (left as unknown as { fields: string[] }).fields
+    .map((f) => `Leave ${f} out of the work: nobody has it. Go on.`)
+    .find((line) => !task.todo.includes(line));
+  if (out) return marketingOk({ goesOn: out });
   // every id already taken is one of `rows`: one more is always free
   for (let n = 1; n <= rows.length + 1; n += 1) {
     const id = marketingKeyedId("asked-blocked", task.client, task.id,
@@ -111,21 +118,19 @@ export async function marketingAskBlocked(tx: Tx, task: MarketingTask,
 }
 
 /** `escalate` to a person: the row, then the notice to our team, then
- * the answer to the agent. No agent's question goes to a client: after
- * payment a missing fact is one our checklist never asked for (5dq). */
+ * the answer to the agent. No agent's question goes to a client (5dq). A
+ * missing fact comes here only where it is a legal must. */
 export async function marketingAskPerson(env: MarketingToolEnv,
   i: MarketingEscalateInput): Promise<MarketingToolAnswer> {
   const { run, ports } = env;
-  const missing = i.reason === "missing-input";
-  if (missing && !i.field) {
-    return marketingToolNo("bad-input", "a missing input names its "
-      + "`field`, so that our team can add it to the checklist");
-  }
+  const legal = i.reason === "missing-input";
   const now = await ports.clock.now();
   if (!now.ok) return marketingToolNo("store-failed", "no clock");
-  const said = missing ? `fault of our checklist: ${i.field}. ${
-    i.summary.trim()}` : i.summary.trim();
-  const row = await stored(env, i, said, now.instant);
+  const said = legal ? `fault of our checklist: ${i.field}. LEGAL MUST, `
+    + `nothing is made without it: the step waits. ${i.summary.trim()}`
+    : i.summary.trim();
+  const row = await stored(env, i, said, now.instant,
+    legal ? "legal" : "team");
   if (row?.answer !== undefined) {
     return marketingOk({ output: { to: "answered", answer: row.answer } });
   }
@@ -133,8 +138,11 @@ export async function marketingAskPerson(env: MarketingToolEnv,
     return marketingToolNo("store-failed", "your question was not saved: "
       + "nobody was told");
   }
-  const r = await ports.notify.put(run.client, { to: { kind: "operator" },
-    kind: "operator-advice", refersTo: [row.id], idempotencyKey: row.id });
+  const r = await tellTeam(env, row.id);
   return r.ok ? marketingOk({ output: { to: "operator", item: r.item.id } })
     : marketingToolNo("store-failed", r.message);
 }
+
+const tellTeam = (env: MarketingToolEnv, id: string) =>
+  env.ports.notify.put(env.run.client, { to: { kind: "operator" },
+    kind: "operator-advice", refersTo: [id], idempotencyKey: id });

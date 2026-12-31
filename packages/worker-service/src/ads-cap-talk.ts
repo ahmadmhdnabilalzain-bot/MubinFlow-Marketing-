@@ -139,7 +139,7 @@ async function ruled(o: Run) {
       seen?: MarketingSeen) => {
       const got = await seat(o, { role: t.ruler!, flag: "takeBack",
         question: q, material: cased(t, seen) });
-      return { takeBack: got.yes, words: got.words };
+      return { takeBack: got.yes, words: got.words, points: got.points };
     }),
     have: async (who, t) => {
       if (t.stands === false && !o.kept.redone) {

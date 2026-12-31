@@ -68,7 +68,9 @@ async function madePost() {
  * theirs stays, or (the copy's maker) end without handing anything in. */
 export type Makers = { does: "submit" | "unchanged" | "silent";
   /** Whose maker stays silent. */
-  of?: string; };
+  of?: string;
+  /** A document left for the client to answer, beside the calendar. */
+  keep?: string; };
 
 export async function month(makers: Makers = { does: "submit" }) {
   const prompts: string[] = [];
@@ -112,7 +114,8 @@ export async function month(makers: Makers = { does: "submit" }) {
     // the calendar is left for the client to answer
     const more = answerAll(stop.waiting.filter((x) =>
       !marketingIsPieceDocument(x.artifact)
-      && x.artifact !== "content-calendar"), have);
+      && x.artifact !== "content-calendar"
+      && x.artifact !== makers.keep), have);
     if (more.length === have.length) break;
     have = more;
   }

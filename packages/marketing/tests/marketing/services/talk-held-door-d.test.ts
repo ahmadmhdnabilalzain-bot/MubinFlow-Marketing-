@@ -3,9 +3,11 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingAnswerAlarm, marketingMemoryStore, marketingTalkHold,
-  marketingTeamTalkId, marketingTeamTalkOpen, marketingTeamTalkRun,
+  marketingTeamTalkId, marketingTeamTalkOpen,
   type MarketingTeamSeats,
 } from "../../../src/marketing";
+import { marketingTeamTalkRun }
+  from "./pointed-host";
 
 const CLIENT = "cafe", KEY = "cafe/launch/J1";
 const NOW = () => "2026-12-20T09:00:00Z";

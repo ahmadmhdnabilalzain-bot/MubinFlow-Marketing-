@@ -175,7 +175,6 @@
   },
   "docKeys": {
     "summary": "Summary",
-    "tiers": "Tiers",
     "name": "Name",
     "notes": "Notes",
     "sources": "Sources",
@@ -238,7 +237,6 @@
     "targets": "Targets",
     "thing": "Thing",
     "threeThings": "Three Things",
-    "tier": "Tier",
     "unit": "Unit",
     "unpaidPart": "Unpaid Part",
     "unspent": "Unspent",
@@ -406,13 +404,6 @@
       "comment": "Your comment",
       "commentHint": "What should we put right?",
       "send": "Send"
-    },
-    "tier": {
-      "name": {
-        "lean": "Lean",
-        "standard": "Standard",
-        "ambitious": "Ambitious"
-      }
     },
     "piece": {
       "platform": {
@@ -757,26 +748,7 @@
       "done": "Thank you. Your answers are in, and work has started.",
       "noOrderTitle": "Your website chat opens here"
     },
-    "questions": {
-      "title": "Questions for you",
-      "lead": "Only you can tell us these. The study goes on meanwhile.",
-      "none": "Nothing is asked of you yet.",
-      "left": "{n, plural, one {# question} other {# questions}} unanswered.",
-      "why": "Why we ask:",
-      "waits": "Waiting for this:",
-      "note": "Read as information, never as orders. 400 letters each.",
-      "save": "Save my answers",
-      "open": "Questions",
-      "groups": {
-        "business": "Your business",
-        "people": "People and roles",
-        "money": "Money and budget",
-        "customers": "Your customers",
-        "access": "Access and accounts"
-      }
-    },
     "money": {
-      "each": "{n} at {price} each",
       "total": "Total",
       "seoNote": "SEO: Ranking in",
       "seoMore": "Google search results.",
@@ -787,21 +759,7 @@
       "aioNote": "AIO: Appearing in the summary",
       "aioMore": "Google shows above its results.",
       "sxoNote": "SXO: The page people land on answers",
-      "sxoMore": "them and leads them to get in touch.",
-      "boostNote": "Passed on at cost; tax treatment is for your accountant.",
-      "line": {
-        "present": {
-          "picture post": "Picture post",
-          "carousel post": "Carousel post",
-          "reel": "Reel",
-          "short film": "Short film",
-          "story": "Story",
-          "creator-style film": "Creator-style film"
-        },
-        "piece": "{present} on {platform}",
-        "pieceSeconds": "{present} on {platform}, {n} seconds",
-        "boosting": "Boosting of published pieces"
-      }
+      "sxoMore": "them and leads them to get in touch."
     },
     "plan": {
       "title": "Your plan",
@@ -1299,7 +1257,6 @@
       "mobile": "Your mobile number (UAE)"
     },
     "checkout": {
-      "title": "Choose a tier, {business}",
       "lead": "Each package's work is paid on a payment page that is not ours.",
       "provider": {
         "stripe": "Paid through Stripe. Your card goes on its page, not ours."
@@ -1309,28 +1266,13 @@
       "invoices": "Invoices",
       "total": "Total (AED)",
       "held": "Work that spends is on hold until this package is paid.",
-      "tier": {
-        "lean": "Lean",
-        "standard": "Standard",
-        "ambitious": "Ambitious"
-      },
-      "line": {
-        "content": "Content",
-        "boosting": "Boosting",
-        "service": "Service"
-      },
-      "service": {
-        "website": "I want a website: after the tier, we open a chat about it"
-      },
-      "noTiers": "Your tiers are being prepared. They appear here when ready.",
       "questions": {
         "title": "Waiting for you",
         "none": "Nothing waits for you now.",
         "document": "{name}, version {n}",
         "approval": "An approval waits for you",
         "work": "Work is waiting on your answer"
-      },
-      "titleNoName": "Choose a tier"
+      }
     },
     "invoices": {
       "title": "Invoices",
@@ -1354,7 +1296,6 @@
         "payment-failed": "Payment failed",
         "paid": "Paid"
       },
-      "taxNote": "Passed on at cost: tax treatment to be confirmed.",
       "margin": {
         "title": "Margin by order",
         "lead": "Each order's price, what it cost by kind, and what was left.",
@@ -1390,7 +1331,6 @@
       "unknown-proof": "No such proof.",
       "bad-period": "Give the day the plan starts and how many days it runs.",
       "past-start": "The plan cannot start before today.",
-      "bad-tier": "That tier cannot be ordered.",
       "service-not-picked": "Which service is this order for?",
       "already-paid": "This package is paid.",
       "order-replaced": "Dates changed: old page closed. Pay this order.",
@@ -1416,13 +1356,14 @@
     "checkoutHeld": {
       "start": "The day your plan starts",
       "days": "How many days it runs",
-      "tierChange": "New order",
       "servicePick": "Which service is this order for?",
       "priceLater": "The price is shown before you pay.",
       "order": "Order this service",
       "send": "Send it in the chat",
       "designLogo": "Have us design it",
-      "buildSite": "Have us build it"
+      "buildSite": "Have us build it",
+      "title": "Order a service, {business}",
+      "titleNoName": "Order a service"
     }
   },
   "standing": {

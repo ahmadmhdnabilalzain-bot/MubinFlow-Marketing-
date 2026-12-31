@@ -23,16 +23,12 @@ export const FILL_THE_FORM = "Your ads order needs its form first: the "
   + "platforms you want, your goal, where in the UAE, the languages and "
   + "your own monthly ad budget. Fill it in, then pay.";
 
-/** The package is chosen before payment. */
-export const CHOOSE_PACKAGE = "Choose your package on your ads form, "
-  + "save it, then pay.";
-
 /** A saved form as the fields that would save it again. */
 /** The form as its client filled it: the fields that would save it
  * again. */
 export const adsFieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
   goal: f.goal, emirates: f.emirates, languages: f.languages,
-  monthlyAdBudgetAed: f.adBudget.monthlyAed, tier: f.package.tier,
+  monthlyAdBudgetAed: f.adBudget.monthlyAed,
   destination: f.destination ?? null,
   ...(f.accounts ? { accounts: f.accounts } : {}) });
 
@@ -56,8 +52,7 @@ export async function adsPayFault(h: ProdHost, client: string,
     ?? adsOffRefusal(on, await adsBuildable(h))
     ?? adsSiteRefusal(on, f.goal, own.site)
     ?? adsNameRefusal(on, own.name)
-    ?? adsMediaRefusal(on, await clientAssets(h).files(client))
-    ?? (f.package.tier === null ? CHOOSE_PACKAGE : undefined);
+    ?? adsMediaRefusal(on, await clientAssets(h).files(client));
 }
 
 /** The sign-up flow's two hooks for the ads service. */

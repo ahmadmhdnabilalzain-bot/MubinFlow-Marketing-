@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 17,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "goes to main next. The owner is \"they\". Never ask again ",
@@ -16736,11 +16736,9 @@
     "\"description\": \"what it must become, so it can be seen or ",
     "checked\""
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/no-question-after-pay.test.mjs"
    ]
   },
   {
@@ -21443,12 +21441,10 @@
   },
   {
    "id": "packages/contract/src/marketing-art-client-brief.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "// It is the agency's working list, never shown to the ",
-    "client as a form ⏎ * the code at submit, never written by ",
-    "an agent. */"
+    "* the code at submit, never written by an agent. */"
    ],
    "check": "code",
    "evidence": [
@@ -21623,7 +21619,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-art-research-dossier.test.ts"
+    "packages/contract/tests/marketing-art-research-dossier.test.ts",
+    "packages/contract/tests/marketing-asked-of-ours.test.ts"
    ]
   },
   {
@@ -22176,7 +22173,7 @@
   },
   {
    "id": "packages/contract/src/marketing-fields.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "// `<id>.patches.json`; the schema stays tight. A section ",
@@ -23042,9 +23039,11 @@
    "words": [
     "* `piece/pass/n`. A draft is never a deliverable. */"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-period-model.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -24946,16 +24945,17 @@
   },
   {
    "id": "packages/engine/src/marketing/brief-standing.ts",
-   "rules": 4,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "// never written by an agent: `complete`, or ",
-    "`awaiting-client` with the ⏎ /** The standing of a brief ",
-    "body: computed, never written. */"
+    "// A left-out line is a state, never a question to anyone ",
+    "(5dq)."
    ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/brief-routes.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -25474,11 +25474,12 @@
   },
   {
    "id": "packages/engine/src/marketing/lifecycle.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "* `marketingCarriesArabic`): the Arabic editor reviews it ",
-    "only if its"
+    "only if its ⏎ // with a legal must missing nothing is made ",
+    "but the brief"
    ],
    "check": "code",
    "evidence": [
@@ -26288,6 +26289,21 @@
    ]
   },
   {
+   "id": "packages/engine/src/marketing/talk-filing.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// point left out goes back to the same seat, and a seat ",
+    "that never gives"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/engine/src/marketing/talk-verdict.ts",
    "rules": 4,
    "kinds": "all",
@@ -26998,8 +27014,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-file/tests/money-not-placed.test.ts",
-    "packages/host-file/tests/old-guess-fields.test.ts"
+    "packages/host-file/tests/main-store.test.ts",
+    "packages/host-file/tests/money-not-placed.test.ts"
    ]
   },
   {
@@ -28373,7 +28389,7 @@
   },
   {
    "id": "packages/host-prod/src/social-ports.ts",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// verified payment event) and the client-brief document, ",
@@ -28445,12 +28461,11 @@
   },
   {
    "id": "packages/host-prod/src/team-decide.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "/** `tied` is the seat whose decision a talk must confirm, ",
-    "or null where ⏎ // a waiting message is never without its ",
-    "talk"
+    "* `left` says who never did. */ ⏎ /** `tied` is the seat ",
+    "whose decision a talk must confirm, or null where"
    ],
    "check": "code",
    "evidence": [
@@ -29567,8 +29582,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* brief never holds a gap the client is not asked about. ",
-    "*/"
+    "/** Who is asked is a seat of ours, never the client ",
+    "(5dq). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -29678,12 +29693,28 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/asked-gap.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// A fact our checklist never asked for, met once work ",
+    "runs (5dq): the ⏎ // legal must, without which nothing may ",
+    "be made, holds the step."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/asked-person.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* payment a missing fact is one our checklist never asked ",
-    "for (5dq). */"
+    "* missing fact comes here only where it is a legal must. ",
+    "*/"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31612,6 +31643,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/legal-must-rows.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// A legal must the client has none of (5dq): \"we have ",
+    "none\" closes the ⏎ /** Whether the answer says there is ",
+    "none: a number is never that. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/lesson-concept.ts",
    "rules": 2,
    "kinds": "all",
@@ -31848,12 +31895,11 @@
     "packages/marketing/src/marketing/services/orchestrator-f",
     "acts.ts"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "* set only when a stored dossier waits for one. */ ⏎ // No ",
-    "budget stored is a state of its own, never a budget of ",
-    "zero."
+    "/** Legal musts still with our team (legal-must-rows.ts). ",
+    "*/ ⏎ * set only when a stored dossier waits for one. */"
    ],
    "check": "code",
    "evidence": [
@@ -33201,16 +33247,11 @@
     "gets three askings ⏎ * to act on. `fact` is what was done: ",
     "filed as an event, never as a"
    ],
-   "check": "code",
-   "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/talk-told-wh",
-     "ole.test.ts"
-    ],
-    [
-     "packages/marketing/tests/marketing/services/talks-wake-o",
-     "wn.test.ts"
-    ]
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -33355,8 +33396,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// about what the brief holds. An honest \"not known\" is ",
-    "never refused."
+    "// is never refused: the team is told which lines were ",
+    "left out."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33691,24 +33732,51 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/toolhost-misc.ts",
-   "rules": 6,
+   "id": "packages/marketing/src/marketing/services/toolhost-matter.ts",
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "* reason; a cancelled task is never reopened. */ ⏎ /** The ",
-    "effort row of the task just done; the host's, never an ",
-    "agent's. */"
+    "* not ended. An ended talk is kept, never taken for a new ",
+    "escalation. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/toolhost-misc.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "* reason; a cancelled task is never reopened. */ ⏎ // a ",
+    "legal must still missing: the step is not done, the team ",
+    "has it"
    ],
    "check": "code",
    "evidence": [
     [
      "packages/marketing/tests/marketing/services/talk-share-a",
      "-around.test.ts"
-    ],
-    [
-     "packages/marketing/tests/marketing/services/unread-rows.",
-     "test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/toolhost-missing.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// what nobody has is left out, and the team gets one row. ",
+    "A legal must ⏎ /** Whether a legal must that `task` met ",
+    "still waits for the team. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -51956,10 +52024,11 @@
   },
   {
    "id": "skills/client-onboarding/examples/sahaab-client-brief.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "with a doctor; staff and repeat patients do not count."
+    "with a doctor; staff and repeat patients do not count. ⏎ ",
+    "must; no paid ads before the team holds it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52970,12 +53039,12 @@
   },
   {
    "id": "skills/client-onboarding/playbooks/write-client-brief.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
-    "known and who is asked; never zero, never a placeholder. ⏎ ",
-    "with the paper and page they came from; never as ",
-    "\"checked\". A part"
+    "or a date may still be absent: write \"Not known:\" and why; ",
+    "never zero, ⏎ never a placeholder, and no question to ",
+    "anyone."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53017,12 +53086,12 @@
   },
   {
    "id": "skills/client-onboarding/templates/client-brief.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "has one row, `to: \"all\"`, never a row per agent (what each ",
-    "starts with: the ⏎ it known and who is asked. It is never ",
-    "0 and never a placeholder, and every"
+    "starts with: the ⏎ says \"Not known:\" and why it is not ",
+    "there. It is never 0 and never a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79746,7 +79815,7 @@
   },
   {
    "id": "skills/marketing-strategist/playbooks/situation-analysis.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "when a reader can see what must change and by how much. If ",
@@ -79854,7 +79923,7 @@
   },
   {
    "id": "skills/marketing-strategist/submitting.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "same rule. Never submit a signer's document `draft`, and ",
@@ -79901,12 +79970,12 @@
   },
   {
    "id": "skills/marketing-strategist/templates/research-dossier.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "at the matching line of the client brief's questions. ",
-    "Never invent a ⏎ client figure, and never refuse to start ",
-    "for want of one."
+    "(`account-manager`, never the client), and points ⏎ at the ",
+    "matching line of the client brief's questions. Never ",
+    "invent a"
    ],
    "check": "review",
    "reasonKey": "guidance",

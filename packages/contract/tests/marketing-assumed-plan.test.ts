@@ -20,7 +20,7 @@ const assumed = (v: unknown) => ({ assumed: v,
   basis: "the pack's benchmark for the sector",
   source: "skills/media-planner/benchmarks.md", date: "2027-01-20" });
 const unknown = { notKnown: "the client's last year of sales",
-  askedOf: "the owner" };
+  askedOf: "account-manager" };
 const prov = [{ field: "budget", basis: "assumed until the owner confirms",
   owner: "performance-lead" }];
 
@@ -72,7 +72,7 @@ describe("the budget allocation takes not known, never a guess", () => {
 
 describe("a client's own fact is stated or not given", () => {
   const given = { notKnown: "the client does not know",
-    askedOf: "client-owner" };
+    askedOf: "account-manager" };
   it.each([
     [MarketingBudgetAllocation, budget, "body.unitEconomics.averageOrder"],
     [MarketingBudgetAllocation, budget, "body.unitEconomics.costCeiling"],

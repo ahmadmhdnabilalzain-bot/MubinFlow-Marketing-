@@ -2100,7 +2100,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Grid
   AR: شبكة
 
-### notices (26 lines, waiting)
+### notices (24 lines, waiting)
 
 - `notices.conceptsReadyTitle`
   EN: Your concepts are ready
@@ -2108,12 +2108,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `notices.conceptsReadyBody`
   EN: Have a look and pick the one you like.
   AR: اطّلع على التصاميم واختر ما يعجبك.
-- `notices.questionWaitingTitle`
-  EN: We need one answer from you
-  AR: نحتاج إجابة واحدة منك
-- `notices.questionWaitingBody`
-  EN: A question is waiting so your work can go on.
-  AR: هناك سؤال ينتظرك حتى يستمر العمل.
 - `notices.briefToApproveTitle`
   EN: Your brief is ready to approve
   AR: ملخص مشروعك جاهز للاعتماد
@@ -5505,7 +5499,7 @@ then add the group to `org/client-arabic/gated.json`.
   ثم السعر بالدرهم، مثل: الخدمة: 100 درهم. افصل بين الأسعار بفاصلة منقوطة. إذا
   لم ترد عرضها فقل: لا يوجد.
 
-### invoice (15 lines, gated)
+### invoice (13 lines, gated)
 
 - `invoice.invoice`
   EN: Invoice
@@ -5543,12 +5537,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `invoice.amount-due-aed`
   EN: Amount due (AED)
   AR: المبلغ المستحق بالدرهم
-- `invoice.line-content`
-  EN: Content
-  AR: محتوى
-- `invoice.line-boosting`
-  EN: Boosting
-  AR: ترويج
 - `invoice.line-service`
   EN: Service
   AR: خدمة
@@ -7098,7 +7086,7 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-85 lines sit in gated parts; 1475 lines sit in parts with no gate record at
+82 lines sit in gated parts; 1449 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 69
@@ -7127,11 +7115,10 @@ all and are served as they are. Lines per part:
 - me.kept: 1
 - me.launch: 99
 - me.messages: 32
-- me.money: 22
+- me.money: 11
 - me.orders: 16
 - me.piece: 32
 - me.plan: 7
-- me.questions: 14
 - me.revise: 20
 - me.setup: 91
 - me.tabs: 9
@@ -7146,7 +7133,7 @@ all and are served as they are. Lines per part:
 - services: 2
 - shell: 9
 - signIn: 26
-- signup: 73
+- signup: 72
 - standing: 12
 - states: 9
 - support: 83
@@ -7179,48 +7166,6 @@ all and are served as they are. Lines per part:
 - `me.chat.attach`
   EN: Attach photos or files
   AR: أرفق صوراً أو ملفات
-- `me.questions.groups.business`
-  EN: Your business
-  AR: عملك
-- `me.questions.groups.people`
-  EN: People and roles
-  AR: الأشخاص والأدوار
-- `me.questions.groups.money`
-  EN: Money and budget
-  AR: المال والميزانية
-- `me.questions.groups.customers`
-  EN: Your customers
-  AR: عملاؤك
-- `me.questions.groups.access`
-  EN: Access and accounts
-  AR: الوصول والحسابات
-- `me.money.line.present.picture post`
-  EN: Picture post
-  AR: منشور بصورة
-- `me.money.line.present.carousel post`
-  EN: Carousel post
-  AR: منشور متعدد الصور
-- `me.money.line.present.reel`
-  EN: Reel
-  AR: فيديو قصير (Reels)
-- `me.money.line.present.short film`
-  EN: Short film
-  AR: فيلم قصير
-- `me.money.line.present.story`
-  EN: Story
-  AR: ستوري
-- `me.money.line.present.creator-style film`
-  EN: Creator-style film
-  AR: فيلم بأسلوب صنّاع المحتوى
-- `me.money.line.piece`
-  EN: {present} on {platform}
-  AR: {present} على {platform}
-- `me.money.line.pieceSeconds`
-  EN: {present} on {platform}, {n} seconds
-  AR: {present} على {platform}، {n} ثانية
-- `me.money.line.boosting`
-  EN: Boosting of published pieces
-  AR: ترويج المنشورات المنشورة
 - `me.jobProgress.title`
   EN: Where your site is
   AR: أين وصل موقعك

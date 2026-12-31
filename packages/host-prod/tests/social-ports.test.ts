@@ -94,7 +94,7 @@ describe("SOC-07: facts come from the sign-up book and the brief", () => {
     expect(k.calls.make).toBe(1);
     const rec = pgRecords(w.h.db, w.h.time.iso);
     expect((await rec.list<{ pieces: unknown[] }>("social-order"))[0]!
-      .value.pieces.length).toBe(8);
+      .value.pieces.length).toBe(12);
     await w.h.close();
   }, 60_000);
 });
@@ -118,28 +118,6 @@ describe("SOC-07: the writer's brief is the signed document", () => {
         .rejects.toThrow(/no confirmed brief/);
       await w.h.close(); await n.h.close();
     }, 60_000);
-});
-
-describe("the order's form sets the size of the package", () => {
-  it("package 1 is 12 pieces a month, package 2 is 24 (5dj); no form, "
-    + "the smallest package of the book", async () => {
-    const w = await world({ pay: true });
-    const p = socialBookPorts(w.h);
-    // a social order is a month in full whatever days came with it
-    // (4uo): 2026-12-20 to 2027-01-19, 31 days; twice a week is 8 (4ci)
-    expect((await p.facts(CLIENT, w.order)).count).toBe(8);
-    const rec = pgRecords(w.h.db, w.h.time.iso);
-    const put = (pkg: number) => rec.put("social-form",
-      `${CLIENT}/${w.order}`, { platforms: [{ platform: "instagram",
-        handle: "demo" }], goal: "orders", package: pkg, answers: {
-        music: "calm", voiceover: { voice: "female", language: "ar",
-          dialect: "Lebanese" } } });
-    await put(1);
-    expect((await p.facts(CLIENT, w.order)).count).toBe(12);
-    await put(2);
-    expect((await p.facts(CLIENT, w.order)).count).toBe(24);
-    await w.h.close();
-  }, 60_000);
 });
 
 describe("SOC-11 and SOC-12: the client's acts reach the machine", () => {

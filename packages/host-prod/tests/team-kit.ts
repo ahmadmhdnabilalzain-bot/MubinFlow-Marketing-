@@ -5,11 +5,15 @@ import { memoryRecords }
   from "@payroll/marketing-worker-service";
 import { type DecideDeps } from "../src/team-decide";
 import { listQueue } from "../src/team-queue";
+import { ALL_POINTS }
+  from "../../../tools/lib/points-testkit.mjs";
 
 export const AT = "2026-12-24T10:00:00.000Z";
 export const say = (act: string, more: object = {}) =>
-  JSON.stringify({ act, words: "the record shows it", ...more });
-export const yes = JSON.stringify({ settled: true, words: "that settles it" });
+  JSON.stringify({ act, words: "the record shows it",
+    points: ALL_POINTS, ...more });
+export const yes = JSON.stringify({ settled: true, words: "that settles it",
+  points: ALL_POINTS });
 export const EN = "Your website is taking longer. We are trying again now.";
 export const AR = "يستغرق موقعكم وقتاً أطول. نحاول مرة أخرى الآن.";
 

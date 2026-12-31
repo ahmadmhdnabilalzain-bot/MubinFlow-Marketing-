@@ -409,8 +409,8 @@ export const MARKETING_TOOLS = {
       + "a task of the client, with a reason." },
   escalate: { input: MarketingEscalateInput,
     description: "Hand a matter to an agent or a person, with the reason. "
-      + "A missing fact (`missing-input`, with its `field`) goes to our "
-      + "team, never to the client." },
+      + "A missing fact (`missing-input`, with its `field`) is answered "
+      + "inside from what is signed, never by the client." },
   consult: { input: MarketingConsultInput,
     description: "Ask one colleague, or several, before you guess; your "
       + "task waits. Never in place of a review, sign-off or release." },

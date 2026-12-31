@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import {
+  marketingAskKind, marketingAskTask,
+} from "@payroll/marketing/marketing";
 import { drive, type Stop } from "../src/driver";
 import { openPilot } from "../src/host";
 import { readEntered } from "../src/ledger";
@@ -26,15 +29,16 @@ describe("a long walk", () => {
       if (more.length === have.length) break;
       have = more;
     }
+    const gaps = await o.pilot.ports.store.list(CLIENT, "task",
+      (t) => marketingAskTask(t) && marketingAskKind(t) === "gap");
     await o.pilot.close();
+    // what our checklist never asked stays with the team, filed once
+    expect(gaps.ok && gaps.records.map((r) => r.record.state))
+      .toContain("waiting-for-person");
     expect(rounds).toBeGreaterThan(1);
     expect(stop?.lines).toContain(
       "Nothing is open: every step has been taken.");
     const kinds = readEntered(folder).map((e) => e.kind);
     expect(kinds).toContain("approve-document");
-    console.info("ZZ");
-    (await import("node:fs")).writeFileSync(
-      "/tmp/claude-0/s/876783934813/scratchpad/kinds.json", JSON.stringify(
-        readEntered(folder).map((e) => e.id)));
   }, 240_000);
 });

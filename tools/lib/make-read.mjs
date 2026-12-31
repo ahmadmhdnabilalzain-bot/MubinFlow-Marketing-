@@ -241,6 +241,7 @@ export async function makeRead(w, fileName, order, base, deps) {
   deps.write(fileName, order);
   console.log(`RECORDED business-read by ${READ_WRITER}, signed by `
     + `${READ_SIGNER} (USD ${costUsd.toFixed(4)})`);
-  tellReadGaps(order, fs.readFileSync(target, 'utf8'), READ_WRITER);
+  tellReadGaps(order, fs.readFileSync(target, 'utf8'), READ_WRITER,
+    fileName);
 }
 

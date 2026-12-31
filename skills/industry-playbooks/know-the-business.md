@@ -91,8 +91,8 @@ Fixture client 1 in `docs/standards/fixture-clients.md`.
 6. The work must make true: a doctor you can trust is easy to book.
 7. Looks wrong: before-and-after pictures, outcome claims, a price
    shouted as a sale, a stranger's face where Dr Reem should be.
-8. Open: Not known: which treatments carry the highest margin (ask
-   Faisal through the account manager).
+8. Open: Not known: which treatments carry the highest margin (left
+   out of the work).
 
 ## Worked example: Rimal Roastery
 
@@ -114,7 +114,7 @@ Fixture client 3.
    reordering.
 7. Looks wrong: stock photos of beans, a discount-led first screen,
    a vague freshness claim with no roast date.
-8. Open: Not known: share of orders from gifting (ask Layla through
-   the account manager).
+8. Open: Not known: share of orders from gifting (left out
+   of the work).
 
 Money rules for both are in `docs/standards/fixture-clients.md`.

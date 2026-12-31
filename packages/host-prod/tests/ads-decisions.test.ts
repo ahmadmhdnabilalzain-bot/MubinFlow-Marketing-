@@ -74,7 +74,7 @@ describe("ruling d: the build key does not move with the clock", () => {
     dailyAed: 50, days: 6, totalAed: 300 };
   const FIELDS = { platforms: [{ platform: "meta", adAccount: null }],
     goal: "enquiries", emirates: ["dubai"], languages: ["english"],
-    monthlyAdBudgetAed: 3000, tier: null,
+    monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };

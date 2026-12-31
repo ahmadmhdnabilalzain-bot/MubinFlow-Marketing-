@@ -36,6 +36,7 @@ import { layoutGate } from './lib/floor-layout-gate.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { cachedCaptureDir, pruneCache } from './lib/capture-cache.mjs';
 import { paidPlace } from './lib/bought-place.mjs';
+import { SERVICE_OF_KIND } from './lib/service-of-kind.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:page-layout'];
@@ -166,7 +167,7 @@ export async function floorVerdict(a, d = {}) {
       return { text: r.text, costUsd: r.costUsd, model: r.model };
     });
     const deps = { talks: talkShelf(path.dirname(path.resolve(a.out))),
-      seats: judgeSeats({ job: a.job }),
+      seats: judgeSeats({ job: a.job, service: SERVICE_OF_KIND[a.kind] }),
       shuffle: shuffler(a.seed === undefined ? undefined
         : Number(a.seed)), now,
     capture: (url) => referenceCapture(url, a.kind, cap, now()),

@@ -5,8 +5,9 @@
 import { ownerJudges } from './judge-by.mjs';
 
 export const SITE_APPROVAL = 'website-documents';
-export const SITE_APPROVED = ['website-brief', 'arabic-brand-sheet',
-  'website-copy'];
+// the brief and the brand sheet are ours: the client's yes to the order
+// stands for them, and our seats sign them
+export const SITE_APPROVED = ['website-copy'];
 
 const CLIENT_ROLES = ['client', 'owner'];
 const clientSignOff = (artifact) => (r) => r.artifact === artifact

@@ -8,8 +8,10 @@ import type { Http, HttpRequest, HttpResponse } from
 import type { Place } from "@payroll/marketing-field-library";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost, type MarketingPorts,
+  marketingTodoOf, type MarketingPorts,
 } from "@payroll/marketing/marketing";
+import { marketingToolHost }
+  from "../../marketing/tests/marketing/services/pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import type { MarketingTask } from "@payroll/contract";
 import { CLIENT } from "./kit";

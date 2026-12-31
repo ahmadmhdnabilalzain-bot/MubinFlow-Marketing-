@@ -8,25 +8,28 @@ import { CLIENT, month, type Makers } from "./sent-back-rig";
 describe("a returned document whose maker hands nothing in", () => {
   it.each(["move the offer to the second week", "خلوا العرض ثاني أسبوع"])(
     "three runs, one row, then back to the client: %s", async (words) => {
-      const makers: Makers = { does: "silent", of: "marketing-strategy" };
+      // the guidelines: the one document of the month's own that the
+      // client still approves (the plan's papers stay with their manager)
+      const DOC = "brand-guidelines";
+      const makers: Makers = { does: "silent", of: DOC, keep: DOC };
       const m = await month(makers);
       const docs = async () => {
         const l = await m.store.list(CLIENT, "document",
-          (d) => d.envelope.artifact === "marketing-strategy");
+          (d) => d.envelope.artifact === DOC);
         return l.ok ? l.records.map((r) => r.record) : [];
       };
       const cal = (await docs())[0]!;
       const was = cal.envelope.status;
       expect(await m.changes.ask({ client: CLIENT, id: randomUUID(),
         session: m.session, revision: "minor", wordsData: words,
-        about: { type: "document", artifact: "marketing-strategy",
+        about: { type: "document", artifact: DOC,
           version: cal.envelope.version,
           ...cal.period ? { period: cal.period } : {} } }))
         .toMatchObject({ ok: true });
       for (let i = 0; i < 4; i += 1) { m.clock.hours(24); await m.ticks(); }
       const runs = async () => {
         const t = await m.store.list(CLIENT, "task", (x) =>
-          x.artifact === "marketing-strategy" && x.step === "submit");
+          x.artifact === DOC && x.step === "submit");
         const ids = new Set(t.ok ? t.records.map((x) => x.record.id) : []);
         const r = await m.store.list(CLIENT, "agent-run",
           (x) => ids.has(x.task));

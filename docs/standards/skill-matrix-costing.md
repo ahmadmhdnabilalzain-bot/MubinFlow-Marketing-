@@ -22,9 +22,8 @@ Tools named here:
   discount floor.
 - **proposal discount** (`proposal-discount.ts`): refuses every
   discount (`no-discount`); the margin is a measure, never a price.
-- **rate table and cost parts** (`rates-table.ts`, `cost-parts.ts`,
-  `cost-spread.ts` beside it): dated rate rows, stale-row faults, the
-  spread of shared cost by largest remainder.
+- **rate table and cost parts** (`rates-table.ts`, `cost-parts.ts`):
+  dated rate rows, stale-row faults.
 - **agency margin** (`agency-margin.ts`): price over cost, by piece and
   client.
 - **run costs** (`tools/run-costs.mjs`): what runs cost, by role,
@@ -42,7 +41,7 @@ and passed; the rows below were re-read against their pass lines.
 
 ## Summary of state
 
-Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
+Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 
 ## Rows
 
@@ -135,12 +134,10 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
 - Measured by: the spread function and its tests.
 - Pass line: shares add to the whole with 0 fils over or short; the
   same input gives the same shares twice; an empty set of lines spreads nothing.
-- State: built
+- State: not built
 - Taught in: frameworks/shared-and-fixed-costs.md
-- Backed by: packages/engine/src/marketing/cost-spread.ts,
-  packages/engine/tests/marketing/cost-spread.test.ts,
-  skills/costing/frameworks/shared-and-fixed-costs.md
-- Gap: none for the arithmetic.
+- Backed by: skills/costing/frameworks/shared-and-fixed-costs.md
+- Gap: no code spreads a shared cost over the lines of an order.
 - Reference: the largest remainder method of apportionment.
 
 ### K06. Packages and the post mix
@@ -220,26 +217,21 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   function, so the pack teaches the reading and the proof is the
   engine's.
 
-### K10. What the client is charged: tiers, month and VAT
+### K10. What the client is charged: the order's lines and month
 
-- Mastery: the client's price is a week times 30 over 7, floored, with
-  lines, boosting and services adding to a total and 5 percent VAT
-  taken once, in whole fils.
-- Proof task: price a tier month and a boosting sum; add VAT; split
-  the invoice.
+- Mastery: the client's price is the owner's fixed price of each line,
+  adding exactly to the total in whole fils; no VAT is added.
+- Proof task: price an order of two lines and split the invoice.
 - Measured by: signup money tests; engine money-views tests.
-- Pass line: lines, boosting, services and VAT agree to the fil; no
-  float drift; net plus tax equals gross.
+- Pass line: the lines agree to the fil with the total; no float drift;
+  net plus tax equals gross.
 - State: built
 - Taught in: frameworks/client-price-and-vat.md, uae.md
 - Backed by: packages/signup/src/money.ts,
-  packages/signup/src/tiers.ts,
   packages/signup/tests/parts.test.ts,
   packages/engine/src/marketing/money-views.ts,
   packages/engine/tests/marketing/money-views.test.ts
-- Gap: none for the arithmetic. The tier prices and the fixed table are
-  compared by the quote check. Only the two monthly content package prices
-  are told (4uk, 4vf); the week-based tier formula is older code.
+- Gap: none for the arithmetic.
 
 ### K11. Media rates and reach planning
 

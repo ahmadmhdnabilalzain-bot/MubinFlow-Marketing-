@@ -2,6 +2,7 @@
 // small JSON value under a collection and a key. A plain interface, so
 // that the application's store can stand in for the files. Each record
 // has one writer at a time (its holder's lease), so no version is kept.
+import { marketingPointedRecords } from "@payroll/marketing/marketing";
 import {
   mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync,
   rmSync, statSync,
@@ -130,5 +131,6 @@ export function fileRecords(folder: string): ServiceRecords {
       return out;
     },
   };
-  return records;
+  // a talk kept in a record is held to the points like one of the store
+  return marketingPointedRecords(records);
 }

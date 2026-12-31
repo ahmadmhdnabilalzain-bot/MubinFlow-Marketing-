@@ -224,8 +224,8 @@ export type SocialFacts = {
   ownOrder?: boolean;
   /** A person must release this client's public pieces. */
   regulated: boolean;
-  /** Pieces in the package. */
-  count: number; business: string;
+  /** Pieces in the package, 12 or 24; absent where none is on file. */
+  count?: number; business: string;
   /** The first publishing day the client chose (4wm), Gulf date. */
   firstDay?: string;
   /** The owner's test order (4wr): one piece at a time. */

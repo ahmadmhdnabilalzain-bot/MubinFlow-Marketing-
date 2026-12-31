@@ -275,6 +275,21 @@
                    ]
           },
           {
+           "id": "5di-tiers",
+           "order": "5di",
+           "old": "a tier or package asked for, kept or priced by tier",
+           "words": ["\\bADS_TIERS\\b", "CHOOSE_PACKAGE",
+                     "bad-tier", "noTiers", "choose a tier",
+                     "(checkout|me)\\.tier\\b",
+                     "ServicePrice\\b"],
+           "only": ["^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/(?!messages/arabic-records/)",
+                    "^apps/web/scripts/", "^tools/(?!.*test)", "^agents/",
+                    "^org/client-arabic/groups/"],
+           "plant": {"file": "apps/web/src/a.ts",
+                     "text": "error: \"bad-tier\""}
+          },
+          {
            "id": "5dj",
            "order": "5dj",
            "old": "packages of other than 12 and 24 pieces",
@@ -764,6 +779,8 @@
                     "^org/"
                    ],
            "keep": [
+            [["packages/marketing/src/marke", "ting/ports/stored-since.ts"],
+             ["reads what the version ", "on main filed (5di)"]],
                     [
                      [
                       "apps/web/src/messages/arabic-records/messages_",
@@ -818,7 +835,10 @@
    "only": ["^packages/[^/]+/src/", "^apps/[^/]+/src/",
             "^apps/web/scripts/", "^tools/(?!.*test)", "^agents/",
             "^org/lifecycle/", "^org/shapes/", "^org/product\\.json$"],
-   "keep": [["tools/lib/client-ai-word.mjs",
+   "keep": [
+            [["packages/marketing/src/marke", "ting/ports/stored-retired.ts"],
+             ["reads what the version ", "on main filed (5di)"],
+             "agency-recommendation"],["tools/lib/client-ai-word.mjs",
              "names a template file of the old pool",
              "templates/agency-recommendation.md"],
           ["tools/lib/five-services-allowed.json",
@@ -926,6 +946,38 @@
    "order": "5eo",
    "old": "a word asked for between the tasks",
    "nothing": "an order of work: finish task 5, hand over, wait"
+  },
+  {
+   "id": "5dq-brief-questions",
+   "order": "5dq",
+   "old": "a signed brief with open questions, answered after it",
+   "words": [
+             "questionsForClient\\b",
+             "marketingQuestionsView|openQuestionFor|saveAnswersOf",
+             "\"question-waiting\"|/client/questions\\b"
+            ],
+   "paths": [
+             "^apps/web/src/app/client/questions/",
+             "^apps/web/src/server/(open-question|answerable)\\.ts$",
+             "^apps/web/src/server/data/mine-(questions|answers)\\.ts$",
+             "^packages/pilot/src/questions\\.ts$"
+            ],
+   "only": [
+            "^packages/[^/]+/src/",
+            "^apps/[^/]+/src/",
+            "^tools/(?!.*test)",
+            "^skills/",
+            "^agents/",
+            "^evals/",
+            "^org/"
+           ],
+   "keep": [["packages/marketing/src/marketing/ports/stored-guess.ts",
+             "an old stored brief is read without its questions",
+             "questionsForClient"]],
+   "plant": {
+             "file": "packages/x/src/a.ts",
+             "text": "body.questionsForClient = [];"
+            }
   }
  ]
 }

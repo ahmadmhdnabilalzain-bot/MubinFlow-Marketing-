@@ -1,7 +1,7 @@
 // Every app file that asks a seat for a ruling or its "I have it" hands
-// the seat's points to the door, or is named here as still open
-// (org/talk-content.json). The refusal itself is run in the marketing
-// package's talk-points-row test.
+// the seat's points to the door, and every place the app files a talk
+// holds its turns to the points (org/talk-content.json). The refusals are
+// run in the marketing package's talk-points-row and talk-filing tests.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,8 +13,6 @@ const channels = JSON.parse(fs.readFileSync(
 
 /** Files that call the door's seats but build none: they pass them on. */
 const PASSES = ['talks-gate-take-up.ts'];
-/** Seats the door does not reach yet: the take-back question alone. */
-const OPEN = ['team-talk.ts'];
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const sources = (dir) => fs.readdirSync(path.join(ROOT, dir),
@@ -34,7 +32,7 @@ test('every ruling seat of the app hands its points to the door', () => {
   const sites = channels.flatMap((c) => c.sites ?? [])
     .filter((f) => f.startsWith('packages/'));
   const files = [...new Set([...sites, ...app()])]
-    .filter((f) => ![...PASSES, ...OPEN].includes(path.basename(f)));
+    .filter((f) => !PASSES.includes(path.basename(f)));
   assert.deepEqual(files.filter((f) => unguarded(read(f))), []);
 });
 
@@ -53,4 +51,36 @@ test('every model door of the app adds the points asked', () => {
     && !/marketingPointsNow\(/.test(read(f)));
   assert.ok(doors.length >= 4);
   assert.deepEqual(bare, []);
+});
+
+/** Where the live app files a talk, and what holds it to the points. */
+const FILED = [
+  ['packages/host-prod/src/build.ts',
+    /store: marketingPointedStore\(pg\.ports\.store\)/],
+  ['packages/host-prod/src/build.ts',
+    /joinPointsSeat\(env, pg\.ports\.store\)/],
+  ['packages/host-prod/src/kv.ts', /marketingPointedRecords\(/],
+  ['packages/worker-service/src/records.ts',
+    /return marketingPointedRecords\(records\)/],
+  ['packages/engine/src/marketing/talk-verdict.ts',
+    /marketingTalkFiledWhole\(t, filed\.get\(t\.id\)\)/],
+];
+/** The app's talk shelves: each keeps through one of the places above. */
+const SHELVES = [
+  'packages/engine/src/marketing/talk-verdict.ts',
+  'packages/marketing/src/marketing/services/talks-n.ts',
+  'packages/worker-service/src/ads-signature.ts',
+];
+export const isShelf = (text) => text.includes('MarketingTalkShelf')
+  && /\bclaim: *(async )?\(/.test(text);
+
+test('every place the app files a talk asks for its points', () => {
+  assert.deepEqual(FILED.filter(([f, re]) => !re.test(read(f))), []);
+});
+
+test('a channel with a shelf of its own is red by name', () => {
+  assert.deepEqual(app().filter((f) => isShelf(read(f))
+    && !SHELVES.includes(f)), []);
+  assert.equal(isShelf('(): MarketingTalkShelf => ({ claim: (k) => 1 })'),
+    true);
 });

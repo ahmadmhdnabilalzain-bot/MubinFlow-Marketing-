@@ -17,7 +17,8 @@ const points = z.record(z.string(), z.unknown()).optional();
 // no `stands`: the engine asks once more, then holds the talk
 const Ruling = z.strictObject({ stands: z.boolean().optional(),
   words: z.string().min(1), points });
-const Back = z.strictObject({ takeBack: z.boolean(), words: z.string() });
+const Back = z.strictObject({ takeBack: z.boolean(), words: z.string(),
+  points });
 // empty words file nothing: the engine asks again
 const Have = z.strictObject({ confirmed: z.boolean(), words: z.string(),
   points });

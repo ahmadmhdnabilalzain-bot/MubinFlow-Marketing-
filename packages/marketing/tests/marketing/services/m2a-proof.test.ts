@@ -29,7 +29,8 @@ describe("m2a proof: a brief and no plan is walked to the people", () => {
     // plan, or from an event, so before the plan is released it waits;
     // the creative direction starts by itself, once the strategy and
     // the brand rules are signed.
-    const waits = ["creative-brief"];
+    // A request is routed when a client sends one; none was sent here.
+    const waits = ["creative-brief", "request-routing"];
     // The rig sells social and paid: no assessment is made of the rest,
     // and search and logo are in scope only when bought (4ri).
     const sold = (a: string) => marketingAssessmentSold(a,

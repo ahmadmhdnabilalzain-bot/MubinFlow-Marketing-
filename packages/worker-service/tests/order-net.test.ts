@@ -282,14 +282,9 @@ describe("what counts as cared for", () => {
       expect(await r.open()).toHaveLength(0);
     });
 
-  // a filed task is not work: only one that has moved counts
   it.each([
-    ["a tier order whose task runs", undefined, "running", 0],
-    ["a tier order whose task is done", undefined, "done", 0],
-    ["a tier order waiting on a person", undefined, "waiting-for-person", 0],
-    ["a tier order whose task stays queued", undefined, "queued", 1],
-    ["a tier order with no task", undefined, undefined, 1],
-    ["a service order, its machine not begun", "social-content", "done", 1],
+    ["a paid order, its machine not begun, whatever was filed",
+      "social-content", "done", 1],
   ])("%s", async (_n, service, state, rows) => {
     const r = rig();
     const order = { id: "o1", state: "paid", paidAt: at(0), service,
@@ -304,27 +299,25 @@ describe("what counts as cared for", () => {
       : real(c, kind as never, f) });
     // an hour in, a queued task is still within its working day
     await r.day(0.1);
-    if (state) expect(await r.open()).toHaveLength(service ? 1 : 0);
+    expect(await r.open()).toHaveLength(1);
     for (let d = 1; d <= 40; d += 1) await r.day(d);
     expect(await r.open()).toHaveLength(rows);
     expect(await r.rows()).toHaveLength(rows);
   });
 
-  it("closes the row when the queued task starts", async () => {
+  it("closes the row when the order's machine begins", async () => {
     const r = rig();
     const order = { id: "o1", state: "paid", paidAt: at(0),
+      service: "social-content",
       period: { start: "2026-12-07", end: "2027-01-05", days: 30 } };
-    const task = { period: "2026-12-07-30d", createdAt: at(0),
-      state: "queued" };
     const real = r.store.list.bind(r.store);
-    const listed = (records: unknown[]) => ({ ok: true,
-      records: records.map((record) => ({ record, version: 1 })) });
     Object.assign(r.store, { list: async (c: string, kind: string,
-      f?: never) => kind === "signup-order" ? listed([order])
-      : kind === "task" ? listed([task]) : real(c, kind as never, f) });
+      f?: never) => kind === "signup-order"
+      ? { ok: true, records: [{ record: order, version: 1 }] }
+      : real(c, kind as never, f) });
     for (let d = 1; d <= 9; d += 1) await r.day(d);
     expect(await r.open()).toHaveLength(1);
-    task.state = "running";
+    await r.put("search-order", {});
     await r.day(10);
     expect(await r.open()).toHaveLength(0);
   });

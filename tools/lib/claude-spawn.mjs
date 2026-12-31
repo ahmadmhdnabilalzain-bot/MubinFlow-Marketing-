@@ -44,6 +44,8 @@ let standIn = null;
 /** Replaces the process start for scenarios and tests (a fake model
  * command in this process); `useSpawn(null)` restores it. */
 export function useSpawn(fn) { standIn = fn; }
+/** True where a test has put its own command in. */
+export const spawnFaked = () => standIn !== null;
 
 /** One argument may not pass the operating system's limit (128 KiB on
  * Linux; the whole list about 2 MiB): a longer system prompt would end

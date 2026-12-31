@@ -2,8 +2,10 @@
 // since: release_request through the real tool host.
 import { describe, expect, it } from "vitest";
 import {
-  marketingConsentAsk, marketingPrint, marketingToolHost,
+  marketingConsentAsk, marketingPrint,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { CLIENT, m2aRig, runFor, storeDoc } from "./m2a-kit";
 
 const bytes = new Uint8Array([7, 7, 7]);

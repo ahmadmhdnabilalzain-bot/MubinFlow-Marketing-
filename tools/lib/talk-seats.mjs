@@ -73,7 +73,7 @@ export const rulingOf = (t) => (t?.turns && ruledText(t)) || undefined;
 
 /** The model and instructions of an agent's own seat. */
 export async function agentSeat(agent) {
-  const { buildSystem } = await import('../media-review.mjs');
+  const { buildSystem } = await import('./seat-system.mjs');
   const { models } = JSON.parse(fs.readFileSync(new URL(
     '../../org/runtime.json', import.meta.url), 'utf8'));
   if (!models[agent]) throw new Error(`no model for the seat ${agent}`);

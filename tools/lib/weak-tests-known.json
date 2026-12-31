@@ -29,9 +29,6 @@
  "apps/web/tests/pay-step.test.tsx": [
   "source-search:d8b0608cd6"
  ],
- "apps/web/tests/plain-words.test.ts": [
-  "loop-only:9c2e064c4c"
- ],
  "apps/web/tests/preview-tile-route.test.ts": [
   "source-search:bd98fda6dd"
  ],
@@ -387,9 +384,6 @@
  "packages/marketing/tests/marketing/services/arabic-more.test.ts": [
   "every:d6bed8948d",
   "every:381a4aa85c"
- ],
- "packages/marketing/tests/marketing/services/as1-recommendation.test.ts": [
-  "every:3fb17a484a"
  ],
  "packages/marketing/tests/marketing/services/billing.test.ts": [
   "every:f8b15468c1",

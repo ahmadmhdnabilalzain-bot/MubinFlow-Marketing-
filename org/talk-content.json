@@ -32,6 +32,17 @@
    "of": {"true": "answer", "false": "question"}
   }
  },
+ "app_moves": {
+  "opening": {"field": "", "of": {"true": "question", "false": "question"}},
+  "answering": {"field": "", "of": {"true": "answer", "false": "answer"}},
+  "taken": {"field": "takes", "of": {"true": "answer", "false": "disagree"}},
+  "takeback": {
+   "field": "takeBack",
+   "of": {"true": "decision", "false": "decision"}
+  },
+  "reply": {"field": "settled", "of": {"true": "answer", "false": "question"}},
+  "read": {"field": "settled", "of": {"true": "approval", "false": "change"}}
+ },
  "roles": {
   "maker": "whose work it is",
   "reader": "a colleague who takes or checks it",

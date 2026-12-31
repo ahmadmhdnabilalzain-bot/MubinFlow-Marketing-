@@ -125,12 +125,10 @@ async function answerLogo(r: Road) {
   return st;
 }
 
-/** The one checklist chat of the service and the client's one yes to
- * the whole brief, both kept on the order. */
-export async function orderAndSayYes(r: Road) {
+/** A month of the social package ordered, with its short form. */
+export async function orderMonth(r: Road, start: string) {
   const { s, w } = r;
-  const c = await s.flow.choose(r.client,
-    { start: r.period.slice(0, 10), month: true }, SERVICE);
+  const c = await s.flow.choose(r.client, { start, month: true }, SERVICE);
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
   r.order = c.order.id;
   const form = await writeSocialForm(socialFormRecords(w.h)!, r.client,
@@ -138,9 +136,13 @@ export async function orderAndSayYes(r: Road) {
       goal: "enquiries", package: 1 } as never);
   expect(form, JSON.stringify(form)).toMatchObject({ ok: true });
   await s.flow.stampPackage(r.client, r.order, 1);
-  // no money is taken while the logo is not answered (4lu, 5dp)
-  expect(await s.flow.payState(r.client, r.order))
-    .toMatchObject({ ok: false, code: "order-waits" });
+  return c.order;
+}
+
+/** The one checklist chat of the service and the client's one yes to
+ * the whole brief, both kept on the order. */
+export async function sayYes(r: Road) {
+  const { s, w } = r;
   await completeList(w.h.ports.store, r.client, r.order, SERVICE);
   // in that chat: they bring their own logo (4lu)
   const chat = await answerLogo(r);
@@ -149,12 +151,22 @@ export async function orderAndSayYes(r: Road) {
     hash: marketingBriefHash(chat) })).toBe(true);
   expect(await s.flow.payState(r.client, r.order))
     .toMatchObject({ ok: true });
+}
+
+export async function orderAndSayYes(r: Road) {
+  await orderMonth(r, r.period.slice(0, 10));
+  // no money is taken while the logo is not answered (4lu, 5dp)
+  expect(await r.s.flow.payState(r.client, r.order))
+    .toMatchObject({ ok: false, code: "order-waits" });
+  await sayYes(r);
   r.acct.add("Order and yes", "The client picked the social package of 12 "
     + "posts, answered its one checklist chat and said yes once to the "
     + "whole brief.", { order: r.order });
 }
 
-export async function payOrder(r: Road) {
+/** The hosted page for the order, the provider's call-back through the
+ * queue, and the yes recorded as paid. */
+export async function payOnPage(r: Road, id: string) {
   const { s, w } = r;
   const o = (await s.book.order(r.client, r.order))!;
   const p: any = await s.flow.pay(r.client, o.id, {
@@ -163,22 +175,28 @@ export async function payOrder(r: Road) {
   expect((await s.spend(r.client)).ok).toBe(false);
   const placed = await s.book.order(r.client, o.id);
   const ev = r.stripe.event({ session: placed!.session!, client: r.client,
-    period: o.id, amount: placed!.grossFils, id: "evt_road_1" },
-  w.time.ms());
+    period: o.id, amount: placed!.grossFils, id }, w.time.ms());
   const u = await w.h.queue.enqueue({ client: r.client, kind:
-    "payment-callback", key: "evt_road_1", payload: ev });
+    "payment-callback", key: id, payload: ev });
   const done = await w.waitUnit(u.unit.id);
   expect(done.state, JSON.stringify(done)).toBe("done");
-  // the same call-back again: the same key, so the same unit
-  const again = await w.h.queue.enqueue({ client: r.client, kind:
-    "payment-callback", key: "evt_road_1", payload: ev });
-  expect(again.unit.id).toBe(u.unit.id);
   expect(await s.spend(r.client)).toMatchObject({ ok: true });
   // the order runner's own act at the start (level 1): this road joins
   // no runner
   expect(await marketingRecordPaidYes(w.h.ports.store,
     { client: r.client, order: o.id, at: w.time.iso() }))
     .toEqual({ ok: true });
+  return { placed: placed!, unit: u.unit, event: ev };
+}
+
+export async function payOrder(r: Road) {
+  const { s, w } = r;
+  const { placed, unit, event } = await payOnPage(r, "evt_road_1");
+  const o = { id: r.order };
+  // the same call-back again: the same key, so the same unit
+  const again = await w.h.queue.enqueue({ client: r.client, kind:
+    "payment-callback", key: "evt_road_1", payload: event });
+  expect(again.unit.id).toBe(unit.id);
   const invs = await s.book.invoices(r.client);
   expect(invs).toHaveLength(1);
   // the work starts by itself: the payment put the order's start unit
@@ -188,7 +206,7 @@ export async function payOrder(r: Road) {
   r.acct.add("Payment", "The client paid on the hosted page; the "
     + "provider's call-back went through the queue once, an invoice was "
     + "numbered and the order's work was queued by itself.",
-  { order: o.id, grossFils: placed!.grossFils, invoice: invs[0]!.number });
+  { order: o.id, grossFils: placed.grossFils, invoice: invs[0]!.number });
 }
 
 /** The owner answers, round by round, until nothing waits. */

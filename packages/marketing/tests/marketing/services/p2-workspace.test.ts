@@ -6,8 +6,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  marketingFlagger, marketingScriptedClassifier, marketingToolHost,
+  marketingFlagger, marketingScriptedClassifier,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import type { MarketingWorkspaceHost, MarketingWorkspaceReply }
   from "../../../src/marketing/services/toolhost-workspace-types";
 import { marketingToolSpeed }

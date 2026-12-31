@@ -57,11 +57,11 @@ describe("the floor", () => {
       await rig.chat.reply(CLIENT, "hello");
       expect(rig.seen[2]!.notice).toMatch(/not a field of the questions/);
     });
-  it("lets the agent ask whatever it likes: no question count, no "
-    + "values", async () => {
-    const rig = await chatRig([ask("Who? What? Why? Where?")]);
+  it("sends a run of questions back to the agent (5dq)", async () => {
+    const rig = await chatRig([ask("Who? What? Why? Where?"),
+      ask("Who buys it?")]);
     const s = await rig.chat.start(OPEN);
-    expect(s.ok && s.say).toBe("Who? What? Why? Where?");
+    expect(s.ok && s.say).toBe("Who buys it?");
   });
 });
 

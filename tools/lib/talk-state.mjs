@@ -15,6 +15,11 @@ const APP_ONLY = new Set(talkChannels.channels
 export const waits = (t) => t.state === 'confirmed' && t.stands === false
   && !t.acted && !t.stopped;
 
+/** Ruled, and a side has not confirmed: silent, or short of its points.
+ * The engine's note of that is no refusal, so held() does not see it. */
+export const owedYes = (t) => t.state !== 'confirmed'
+  && t.ruler !== undefined && t.turns.some((x) => x.kind === 'ruling');
+
 /** Ruled "stands" and nothing lifted (lift-ask.mjs): the piece is held,
  * whatever road asks. */
 export const unlifted = (t) => t.state === 'confirmed' && t.lifted === false

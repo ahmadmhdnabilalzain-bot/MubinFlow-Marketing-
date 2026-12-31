@@ -29,13 +29,13 @@ export type Offer = { earliest: string; floor: string; paid: boolean;
 
 /** The floor of an order now: payment plus 5 UAE working days (or,
  * before payment, now plus 5), later when the queue is too long. */
-export function floorFor(f: { payment?: { at: string }; count: number;
+export function floorFor(f: { payment?: { at: string }; count?: number;
   perPeriod?: Partial<Mix> },
   now: string, load?: Cap): { floor: string; why?: string;
     firstDay?: string } {
   const paidAt = f.payment?.at;
   if (paidAt || !load) return { floor: floorOf(paidAt ?? now) };
-  const mix = mixOf(f.count, f.perPeriod);
+  const mix = mixOf(f.count ?? 0, f.perPeriod);
   const c = typeof load === "function" ? load(mix, now)
     : capacityOf(now, mix, load);
   return c.ok ? { floor: floorOf(now) }

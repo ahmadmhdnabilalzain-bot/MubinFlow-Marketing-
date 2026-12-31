@@ -1,5 +1,4 @@
 import { MarketingStoredDocument } from "@payroll/contract";
-import { marketingQuestionsView } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 import { marketingUpgradeStored }
@@ -31,16 +30,11 @@ describe("a stored document holding a guess", () => {
     });
     const kept = JSON.stringify(was);
     const now = read(was);
-    expect(now.body.budget.mediaMonthly).toEqual({ askedOf: "the client",
-      notKnown: "client demo-bakery, order C-0001-J001: the figure "
+    expect(now.body.budget.mediaMonthly).toEqual({ notKnown:
+      "client demo-bakery, order C-0001-J001: the figure "
         + "stored at budget.mediaMonthly was a guess and is not read" });
     expect(now.body[G].baselineValue.notKnown).toContain("baselineValue");
     expect(JSON.stringify(now)).not.toContain("5000.00");
-    const asked = marketingQuestionsView(now.body)
-      .flatMap((g) => g.questions);
-    expect(asked.find((q) => q.field === "budget.mediaMonthly")?.ask)
-      .toBe("What is your own figure for: Monthly media budget?");
-    expect(asked.map((q) => q.field)).toContain(`${G}.baselineValue`);
     expect(sound(now)).toEqual([]);
     expect(JSON.stringify(was)).toBe(kept);
   });
@@ -66,6 +60,20 @@ describe("a stored document holding a guess", () => {
     expect(pillars.body.campaignIdeas.ideas[0].baseline.notKnown)
       .toContain("ideas.0.baseline");
     expect(sound(pillars)).toEqual([]);
+  });
+  it.each([
+    ["research-dossier", (b: any, v: object) => {
+      b.summary.goalArithmetic.monthlyBudget = v; }],
+    ["marketing-strategy", (b: any, v: object) => {
+      b.budgetAndForecast.contributionPerSale = v; }],
+  ])("%s naming the client is read as asking our seat", (kind, put) => {
+    const filed = old(kind, (b) => put(b,
+      { notKnown: "the books", askedOf: "the owner" }));
+    const { clientApproval: _a, release: _r, ...env } = filed.envelope;
+    const now = read({ ...filed, envelope: { ...env, provisional: MARK } });
+    expect(JSON.stringify(now.body)).toContain(
+      '"askedOf":"account-manager"');
+    expect(JSON.stringify(now.body)).not.toContain("the owner\"");
   });
   it("leaves a record with no guess, and other kinds, as they are", () => {
     const fine = old("client-brief", () => {});

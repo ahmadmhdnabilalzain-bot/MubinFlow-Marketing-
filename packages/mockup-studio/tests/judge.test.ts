@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { pointedSeats } from "../../../tools/lib/points-testkit.mjs";
 import { marketingMockupJudge, marketingMockupParse,
   marketingMockupTask } from "../src/index";
 
@@ -78,10 +79,10 @@ describe("a mockup talk that goes up", () => {
         "@payroll/engine/marketing");
       const shown: { brief: string; client: string; work: string }[] = [];
       const d = { ...deps(answer(3, 9)), talks: marketingTalkMemory(),
-        seats: { rule: async (_t: unknown, seen: never) => {
+        seats: pointedSeats({ rule: async (_t: unknown, seen: never) => {
           shown.push(seen);
           return "Change the light.";
-        }, have: async () => ({ confirmed: true, words: "I will." }) } };
+        }, have: async () => ({ confirmed: true, words: "I will." }) }) };
       let round = 0;
       while (shown.length === 0 && round < 8) {
         round += 1;

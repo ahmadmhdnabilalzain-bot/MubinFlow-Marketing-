@@ -133,7 +133,7 @@ const seatsOf = (o: Signing, { files }: Seen,
       seen?: MarketingSeen) => {
       const r = await reading(o, t.ruler!, `${q} Say clear to take your `
         + "ruling back, stop if not, and why.", cased(t, seen), files);
-      return { takeBack: r.yes, words: r.words };
+      return { takeBack: r.yes, words: r.words, points: r.points };
     }),
     have: async (who, t) => {
       const r = await reading(o, who, "The manager has ruled. Say clear if "

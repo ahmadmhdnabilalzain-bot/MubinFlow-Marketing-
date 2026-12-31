@@ -1,44 +1,24 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildOrder, piecesIn, scriptedProof, toFils,
-  fromFils, tierLinesFrom,
+  fromFils, scriptedProof, toFils,
 } from "../src";
+import { serviceDraft } from "../src/flow-parts";
 import {
   PERIOD, signedUp, world,
 } from "./kit";
 
-const standard = tierLinesFrom({
-  tier: "standard", boostingForPeriod: "400.00",
-  plan: [
-    { platform: "instagram", kind: "image", presents: "picture-post",
-      perWeek: 3, priceEach: "8.03" },
-    { platform: "instagram", kind: "short-video", presents: "reel",
-      lengthSeconds: 15, perWeek: 2, priceEach: "75.47" }],
-  services: [{ service: "search", workId: "search-month",
-    name: "SEO, GEO, AEO, AIO and SXO", priceForPeriod: "1500.00" }] })!;
-
 describe("the order", () => {
-  it("a period holds a week's pieces times days/7, floored", () => {
-    expect([1, 2, 3, 7].map((w) => piecesIn(w, 45)))
-      .toEqual([6, 12, 19, 45]);
-    expect([1, 2, 3, 7].map((w) => piecesIn(w, 7))).toEqual([1, 2, 3, 7]);
-    expect(piecesIn(3, 1)).toBe(0);
+  it("is one line at the service's full price, no VAT added", () => {
+    const o = serviceDraft("website", 150_000);
+    expect(o.lines).toEqual([{ kind: "service", quantity: 1,
+      description: "Your website, full price",
+      unitFils: 150_000, netFils: 150_000 }]);
+    expect([o.netFils, o.grossFils, "vat" in o])
+      .toEqual([150_000, 150_000, false]);
   });
-  it("charges no VAT: the total is the price, and no field says VAT", () => {
-    const o = buildOrder(standard, 45)!;
-    expect("vat" in o).toBe(false);
-    expect(o.grossFils).toBe(o.netFils);
-  });
-  it("lines, boosting and services agree, nothing is added", () => {
-    const o = buildOrder(standard, 45)!;
-    expect(o.lines.map((l) => l.kind))
-      .toEqual(["content", "content", "boosting", "service"]);
-    expect(o.lines[0]).toMatchObject({ quantity: 19, unitFils: 803,
-      netFils: 803 * 19 });
-    expect(o.lines[2]!.taxNote).toBe("to-be-confirmed-by-accountant");
-    expect(o.netFils).toBe(803 * 19 + 7547 * 12 + 40_000 + 150_000);
-    expect(o.grossFils).toBe(o.netFils);
-  });
+});
+
+describe("money", () => {
   it("money has no float drift", () => {
     expect(toFils("0.10")).toBe(10);
     expect(toFils("1.5")).toBeNull();
