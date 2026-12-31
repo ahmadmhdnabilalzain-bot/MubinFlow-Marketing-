@@ -1,11 +1,12 @@
-Proof of c6014f32ebb1879db5e1663af38a061e403e2c6f
+Proof of 4165e32c28277d781d55b306e6009092ce689627
 No model, no paid call: ANTHROPIC_BASE_URL=http://127.0.0.1:9,
 NO_PROXY=127.0.0.1,localhost. Run from the prove work tree.
 
 Part: proof-social-forty
-Result: PASS. 10 cases, 0 failed, 174 s.
+Result: PASS. 10 cases, 0 failed, 183 s.
+(The same on c6014f32eb: 10 cases, 174 s.)
 
-node tools/lead/prove.mjs c6014f32ebb1879db5e1663af38a061e403e2c6f \
-  --jobs 1 --out <dir> --only proof-social-forty
+node tools/lead/prove.mjs 4165e32c28277d781d55b306e6009092ce689627 \
+  --jobs 2 --out <dir> --only proof-social-forty
 
 Needs runner-mends.patch.

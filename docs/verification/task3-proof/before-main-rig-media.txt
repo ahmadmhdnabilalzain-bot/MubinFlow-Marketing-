@@ -1,0 +1,24 @@
+Proof of 4165e32c28
+No model, no paid call: ANTHROPIC_BASE_URL=http://127.0.0.1:9,
+NO_PROXY=127.0.0.1,localhost. Run from the prove work tree, with the
+runner mends (the rigs' stand-ins with points, the moved seam).
+
+Part: proof-rig-media
+Result: PASS. 12 cases (3 seeds, 4 ways each), 0 failed, 1029 s.
+
+node tools/lead/prove.mjs 4165e32c28 \
+  --jobs 1 --out <dir> --only proof-rig-media
+
+ok 1 - straight: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 2 - seed 1 cut five times: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 3 - cut at first status: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 4 - cut at first submit: 21 sends, 0 twice, 3 pieces, 1 open rows
+ok 5 - straight: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 6 - seed 2 cut five times: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 7 - cut at first status: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 8 - cut at first submit: 21 sends, 0 twice, 3 pieces, 1 open rows
+ok 9 - straight: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 10 - seed 3 cut five times: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 11 - cut at first status: 21 sends, 0 twice, 3 pieces, 0 open rows
+ok 12 - cut at first submit: 21 sends, 0 twice, 3 pieces, 1 open rows
+ORDER CASES 12, FAILED 0

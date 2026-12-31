@@ -1,0 +1,26 @@
+Proof of 4165e32c28
+No model, no paid call: ANTHROPIC_BASE_URL=http://127.0.0.1:9,
+NO_PROXY=127.0.0.1,localhost. Run from the prove work tree, with the
+runner mends.
+
+Part: proof-rig-website
+Result: PASS. 12 cases (4 silent seats, 3 ways the team answers),
+0 failed, 5596 s. "delivered day 0" means held on a row with the client
+told, which passes only where nobody answers.
+
+node tools/lead/prove.mjs 4165e32c28 \
+  --jobs 1 --out <dir> --only proof-rig-website
+
+ok 1 - none, none: delivered day 3, 2 rows, told 0
+ok 2 - none, goon: delivered day 3, 2 rows, told 0
+ok 3 - none, page: delivered day 3, 2 rows, told 0
+ok 4 - judge, none: delivered day 0, 3 rows, told 2
+ok 5 - judge, goon: delivered day 11, 2 rows, told 3
+ok 6 - judge, page: delivered day 9, 2 rows, told 3
+ok 7 - maker, none: delivered day 0, 3 rows, told 3
+ok 8 - maker, goon: delivered day 9, 2 rows, told 4
+ok 9 - maker, page: delivered day 9, 2 rows, told 4
+ok 10 - builder, none: delivered day 0, 3 rows, told 2
+ok 11 - builder, goon: delivered day 11, 2 rows, told 3
+ok 12 - builder, page: delivered day 9, 2 rows, told 3
+ORDER CASES 12, FAILED 0

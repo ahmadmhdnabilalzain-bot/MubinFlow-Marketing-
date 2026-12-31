@@ -1,0 +1,70 @@
+Proof of 4165e32c28277d781d55b306e6009092ce689627
+No model, no paid call: ANTHROPIC_BASE_URL=http://127.0.0.1:9,
+NO_PROXY=127.0.0.1,localhost.
+
+Every kind of talk with one side silent: 58 kinds, 0 with a fault.
+Columns: kind; where its row is; it goes on by itself once the side is
+back; it ends; nothing is bought twice.
+
+NODE_OPTIONS="--import <tree>/tools/lib/points-stand-in.mjs" \
+  TALK_CLOCK=1 TALK_JOBS=2 node tools/tmp.mjs --tsx node \
+  tools/talk-table.mjs --json
+
+open-talk; order; yes; yes; yes
+make-judge; order; yes; yes; yes
+chat-reply; order; yes; yes; yes
+templates-beat; order; yes; yes; yes
+interface-beat; order; yes; yes; yes
+loop-review; order; yes; yes; yes
+rule-read; order; yes; yes; release orders more
+approval-return; order; yes; yes; yes
+approval-consult; order; yes; yes; yes
+second-read; none seen; yes; yes; yes
+page-review; order; yes; yes; yes
+copy-review; order; yes; yes; yes
+contact-check; order; yes; yes; yes
+site-return; order; yes; yes; yes
+arabic-pass; order; yes; yes; yes
+site-legal; order; yes; yes; yes
+concept-judge; order; yes; yes; yes
+cards-review; order; yes; yes; yes
+cards-drop; order; yes; yes; yes
+card-preview; order; yes; yes; yes
+picture-judge; order; held by design; held by design; yes
+people-judge; order; yes; yes; yes
+app-look; order; yes; yes; yes
+film-seats; order; yes; yes; yes
+film-bar; order; yes; yes; yes
+stranger-buyer; order; yes; yes; yes
+direction; order; yes; yes; yes
+read-back; order; yes; yes; yes
+build-compare; order; yes; yes; yes
+screen-choice; team list; yes; yes; yes
+wish-check; team list; yes; yes; yes
+document-sheet; team list; yes; yes; yes
+comment-reading; team list; yes; yes; yes
+study-sheet; order; yes; yes; yes
+opening-note; order; yes; yes; yes
+interaction-score; order; yes; yes; yes
+module-review; order; yes; yes; yes
+interaction-trial; order; yes; yes; yes
+media-review; order; held by design; held by design; yes
+pair-judge; order; yes; yes; yes
+lettering-judge; order; yes; yes; yes
+studies-choice; order; yes; yes; yes
+make-return; order; yes; yes; yes
+concept-bar; order; yes; yes; yes
+concept-edit; order; yes; yes; yes
+ruled-approval-seats; order; yes; yes; yes
+ruled-arabic-gate; order; held by design; held by design; yes
+ruled-hand-over; order; yes; yes; yes
+ruled-talk-shelf; order; needs the Manager; yes; yes
+ruled-carried; order; yes; yes; yes
+ruled-brief-arabic; order; yes; yes; yes
+ruled-preview; order; yes; yes; yes
+ruled-field-repair; order; yes; yes; yes
+ruled-ideas; order; yes; yes; yes
+ruled-used; order; yes; yes; yes
+ruled-app-judging; order; yes; yes; yes
+ruled-copy-command; order; yes; yes; yes
+hand-over; order; yes; yes; yes
