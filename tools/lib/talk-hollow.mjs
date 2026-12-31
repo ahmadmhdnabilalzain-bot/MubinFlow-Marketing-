@@ -36,11 +36,15 @@ const EMPTY = new Set([...wishes.words, ...wishes.arabic, ...wishes.wholes]
   .flatMap(words));
 const PHRASES = wishes.phrases.map((p) => words(p).join(' '));
 
+const QUOTED = /^["“«][^"”»]*[\p{L}\p{N}][^"”»]*["”»][.!]?$/u;
+
 /** True where a value says nothing to act on: empty, or nothing left
  * once wish and filler words and the bare name of the whole piece are
  * taken out, so no part, value, place or act is named. */
 export const hollow = (v) => {
   if (!said(v)) return true;
+  // a value that is one quoted word is the word to put there
+  if (QUOTED.test(v.trim())) return false;
   const rest = PHRASES.reduce((s, p) => s.replaceAll(` ${p} `, ' '),
     ` ${words(v).join(' ')} `);
   return words(rest).every((w) => forms(w).some((f) => EMPTY.has(f)));
