@@ -92,16 +92,10 @@ packages/brand-kit/src/safe-types.ts
 packages/brand-kit/src/safe-zone.ts
 packages/business-kit/scripts/measure.ts
 packages/business-kit/src/idml/index.ts
-packages/business-kit/src/idml/model.ts
-packages/business-kit/src/idml/parts.ts
 packages/business-kit/src/idml/pdf.ts
-packages/business-kit/src/idml/spread.ts
 packages/business-kit/src/idml/tpl-card.ts
 packages/business-kit/src/idml/tpl-common.ts
 packages/business-kit/src/idml/tpl-sheets.ts
-packages/business-kit/src/idml/writer.ts
-packages/business-kit/src/idml/xml.ts
-packages/business-kit/src/idml/zipw.ts
 packages/business-kit/src/kashida.ts
 packages/business-kit/src/pdf-out.ts
 packages/captions/src/cues.ts
@@ -181,8 +175,6 @@ packages/engine/src/marketing/agency-stats.ts
 packages/engine/src/marketing/ai-answer-read.ts
 packages/engine/src/marketing/ai-answer-run.ts
 packages/engine/src/marketing/ai-answer-set.ts
-packages/engine/src/marketing/ai-answer-trend.ts
-packages/engine/src/marketing/ai-answer-types.ts
 packages/engine/src/marketing/arabic-copy-check.ts
 packages/engine/src/marketing/arabic-copy-numerals.ts
 packages/engine/src/marketing/arabic-copy-punct.ts

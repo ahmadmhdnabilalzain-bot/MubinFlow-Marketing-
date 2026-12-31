@@ -55,7 +55,7 @@ export function lists(root) {
 
 function write(root) {
   const { classes, read } = lists(root);
-  const by = {};
+  const by = { GO: [] };
   for (const [f, c] of classes) (by[c] ??= []).push(f);
   const total = (c) => `${c}: ${by[c].length} files, ${by[c].reduce(
     (n, f) => n + read(f).split('\n').length - 1, 0)} lines`;
