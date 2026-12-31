@@ -11,6 +11,7 @@ import { Unpointed, withPoints } from './talk-door.mjs';
 import { ASKINGS, FULL } from './talk-hollow.mjs';
 import { objectOf } from './strict-answer.mjs';
 import { asTalk } from './paid-held.mjs';
+import { homeOf } from './talk-home.mjs';
 
 const RUNTIME = new URL('../../org/runtime.json', import.meta.url);
 const ACTIONS = ['judge:page-layout'];
@@ -37,19 +38,58 @@ const HERE = path.resolve(fileURLToPath(import.meta.url), '..');
 const tool = (name) => import(/* webpackIgnore: true */
   /* turbopackIgnore: true */ pathToFileURL(path.join(HERE, name)).href);
 
-async function live({ agent, task, channel, client, id }) {
+const readOrder = (file) => {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
+    return {};
+  }
+};
+
+/** The job of talk `t`: the one the run is on, else what the place it is
+ * filed in says, else its own. */
+async function jobOf(t, home, context) {
+  const { jobName } = await tool('job-name.mjs');
+  const file = home?.rows ?? home?.file;
+  return context.job ?? home?.job ?? home?.on?.jobNumber
+    ?? (file && readOrder(file).jobNumber)
+    ?? (home?.dir && jobName(home.dir)) ?? t.jobNumber
+    ?? (t.client === 'us' ? t.id.split('/')[0] : t.client);
+}
+
+/** A test run with no stand-in would only be refused far down the road:
+ * say at once what is missing. */
+async function refuseBare() {
+  const { isStandIn, onPath, underTest } = await tool('no-live-model.mjs');
+  const { spawnFaked } = await tool('claude-spawn.mjs');
+  if (underTest() && !spawnFaked() && !isStandIn(onPath('claude'))) {
+    throw new Error('a talks test has no stand-in seat: run through '
+      + 'tools/tmp.mjs (node tools/tmp.mjs --tsx node --test <files>)');
+  }
+}
+
+async function live({ agent, task, channel, id, talk, home }) {
+  await refuseBare();
   const { claudeAsk } = await tool('claude-ask.mjs');
-  const { withUsage, usageContext } = await tool('usage.mjs');
+  const { serviceOfJob, withUsage, usageContext } = await tool('usage.mjs');
+  const { orderFileInHand, withOrderFile } = await tool(
+    'sector-bar-door.mjs');
+  const { jobDir } = await tool('job-name.mjs');
   const { buildSystem } = await tool('seat-system.mjs');
   const { models } = JSON.parse(fs.readFileSync(RUNTIME, 'utf8'));
   if (!models[agent]) throw new Error(`no model for the seat ${agent}`);
-  const job = usageContext().job ?? (client === 'us' ? id.split('/')[0]
-    : client);
-  return withUsage({ actions: ACTIONS, job, step: 'talk-points',
-    role: agent, service: usageContext().service },
+  const context = usageContext();
+  const job = await jobOf(talk, home, context);
+  const root = context.root ?? process.env.MF_JOBS_ROOT;
+  const dir = home?.dir ?? (root && jobDir(root, job));
+  const order = orderFileInHand() ?? [dir && path.join(dir, 'order.json'),
+    home?.rows, home?.file].find((f) => f && readOrder(f).jobNumber);
+  const call = () => withUsage({ actions: ACTIONS, job,
+    step: 'talk-points', role: agent,
+    service: context.service ?? serviceOfJob(root, job)
+      ?? (order && readOrder(order).services) },
   () => claudeAsk({ channel, model: models[agent],
     system: buildSystem(agent).text, task, pointsOnly: true,
     pieceId: id }));
+  return order ? withOrderFile(order, call) : call();
 }
 
 let seat;
@@ -78,7 +118,7 @@ const textsOf = (v) => Object.fromEntries(Object.entries(v ?? {})
   .filter(([, p]) => typeof p === 'string' || Array.isArray(p)));
 
 /** The points of turn `i`, asked until whole. */
-async function pointsOfTurn(t, x, i) {
+async function pointsOfTurn(t, x, i, home) {
   const kind = kindOf(t, x, i);
   const held = known(t);
   const wanted = pointsOf(kind).filter((p) => !held[p.id]);
@@ -87,7 +127,7 @@ async function pointsOfTurn(t, x, i) {
     const ask = seat ?? globalThis[POINTS_SEAT] ?? live;
     const r = await asTalk(() => ask({ agent: x.by, kind,
       task: taskOf(t, x, i, wanted, why), channel: t.channel,
-      client: t.client, id: t.id }), t);
+      client: t.client, id: t.id, talk: t, home }), t);
     const value = objectOf(String(r?.text ?? '')).value;
     const got = { ...textsOf(value?.points ?? value), ...held };
     why = holes(kind, got);
@@ -112,11 +152,11 @@ export const onRecord = (t) => (t?.turns ?? []).forEach((x) => {
 });
 
 /** Every turn of `t` not on file before (`old`) has its points after. */
-export async function pointTurns(t, old = filed) {
+export async function pointTurns(t, old = filed, home = homeOf(t)) {
   withPoints(t);
   for (const [i, x] of (t?.turns ?? []).entries()) {
     if (x.kind === 'event' || x.points || old.has(x)) continue;
-    x.points = await pointsOfTurn(t, x, i);
+    x.points = await pointsOfTurn(t, x, i, home);
   }
   return t;
 }
@@ -144,7 +184,7 @@ export const leftOut = (t, e, at) => ({ ...t, turns: [...t.turns, {
 export async function filedWhole(t, before) {
   const had = new Set(before?.turns);
   try {
-    await pointTurns(t, had);
+    await pointTurns(t, had, homeOf(t) ?? (before && homeOf(before)));
   } catch (e) {
     if (!(e instanceof Unpointed)) throw e;
     const back = before && { ...before };
