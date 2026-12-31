@@ -42,7 +42,7 @@ stands here or in the files below.
   proven before the merge (`docs/verification/task3-proof/before-main-*`).
 - STEP 2 AND TASK 3 ARE NOT "DONE". All nine proofs on main PASS
   (`docs/verification/task3-proof/after-main-*`). Main's own check: run
-  52976420617, second start, 52 parts green, none red at 16:05Z.
+  52976420617, second start: 77 of 77 green at 16:36Z.
 - TWO MENDS go in before they are done, both from task 4's 920c6363e8:
   `claude/w-chat-gates` (2gk4rTo8o345jBYriQ): the independent review found
   put-offs that still closed a line; the lead's rulings A to G are being
