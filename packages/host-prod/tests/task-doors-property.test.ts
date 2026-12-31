@@ -2,55 +2,82 @@
 // each step a row is open if and only if its work is stopped and not
 // done, it names one of the agents, and no other work's end touched it.
 // The queue's own claim, retries, lease loss and tellers run; only what
-// each handler answers is drawn.
+// each handler answers is drawn. The finishing kind runs the real
+// finish handler and a due-action pass the real action rows, over
+// stand-in runners. Every expected row name is written here by hand.
 import {
   claim, stopped, workRound, type Handler, type Outcome, type Unit,
 } from "@payroll/marketing-queue";
 import { describe, expect, it } from "vitest";
 import { MarketingAgentId } from "@payroll/contract";
+import { marketingFixture } from "@payroll/marketing/marketing";
+import { actionRows } from "../src/action-rows";
+import { finishHandler } from "../src/handlers";
 import { pgRecords } from "../src/kv";
 import { unitRan, unitStopped } from "../src/stopped";
-import { rowNameOf, WORK } from "../src/work-names";
+import { WORK } from "../src/work-names";
 import { doorsHost, type H, type Row } from "./doors-kit";
 import type { Hand } from "./kit";
 
-type Work = { kind: string; payload: (n: number) => unknown };
+type Work = { kind: string; payload: (n: number) => unknown;
+  /** The row's name, from the payload, by hand. */
+  name: (p: any) => string };
 
-// two jobs share the piece id and the key; a job has two profiles
-const act = (jobNumber: string, profile: string) => () => ({
+// two jobs and two periods share the piece and the key; a job has two
+// profiles and two timelines
+const act = (jobNumber: string, profile: string, period = "2026-12",
+  cut = "aaaa") => () => ({
   job: { piece: "reel-1", act: "export", engine: "blender", key: "key-1" },
-  run: { task: { period: "2026-12", jobNumber } },
-  input: { piece: "reel-1", timeline: "c/other/aaaa.json", profile } });
+  run: { task: { period, jobNumber } },
+  input: { piece: "reel-1", timeline: `c/other/${cut}.json`, profile } });
 const sent = (order: string, piece: string, accountId = "a1") => () =>
   ({ order, piece, platform: "instagram", accountId });
 const day = (platform: string) => (n: number) => ({ platform,
   day: `2026-12-${String(1 + (n % 28)).padStart(2, "0")}` });
 const fixed = (v: unknown) => () => v;
-const W = (kind: string, ...of: ((n: number) => unknown)[]): Work[] =>
-  of.map((payload) => ({ kind, payload }));
+const W = (kind: string, name: Work["name"],
+  ...of: ((n: number) => unknown)[]): Work[] =>
+  of.map((payload) => ({ kind, payload, name }));
 const task = (id: string) => fixed({ task: { id, agent: "copywriter" } });
 const paid = (s: string) => fixed({ body: `{"session":"${s}"}`,
   signature: "s" });
+const order = (p: any) => p.order;
 
 const WORKS: Work[] = [
-  ...W("agent-run", task("t-1"), task("t-2")),
-  ...W("due-action", fixed(null)),
-  ...W("daily-read", day("instagram"), day("tiktok")),
-  ...W("post-read", fixed({ post: "p-1", mark: "24h" }),
+  ...W("agent-run", (p) => `agent-run-${p.task.id}`, task("t-1"),
+    task("t-2")),
+  ...W("due-action", () => "due-action", fixed(null)),
+  ...W("daily-read", (p) => `daily-read-${p.platform}`, day("instagram"),
+    day("tiktok")),
+  ...W("post-read", (p) => `post-read-${p.post}.${p.mark}`,
+    fixed({ post: "p-1", mark: "24h" }),
     fixed({ post: "p-1", mark: "72h" })),
-  ...W("alarm-pass", fixed(null)),
-  ...W("alert-pass", fixed(null)),
-  ...W("grant-renewal", fixed({ platform: "x" }),
-    fixed({ platform: "meta" })),
-  ...W("payment-callback", paid("cs_1"), paid("cs_2")),
-  ...W("website-order-start", fixed({ order: "O-1" }),
-    fixed({ order: "O-2" })),
-  ...W("profile-study", fixed({ order: "O-1" }), fixed({ order: "O-2" })),
-  ...W("finish-act", act("MF-1", "instagram.reel"),
-    act("MF-2", "instagram.reel"), act("MF-1", "tiktok.video")),
-  ...W("social-post", sent("O-1", "p-1"), sent("O-1", "p-2"),
-    sent("O-2", "p-1"), sent("O-1", "p-1", "a2")),
+  ...W("alarm-pass", () => "alarm-pass", fixed(null)),
+  ...W("alert-pass", () => "alert-pass", fixed(null)),
+  ...W("grant-renewal", (p) => `grant-renewal-${p.platform}`,
+    fixed({ platform: "x" }), fixed({ platform: "meta" })),
+  ...W("payment-callback",
+    (p) => `payment-callback-${JSON.parse(p.body).session}`,
+    paid("cs_1"), paid("cs_2")),
+  ...W("website-order-start", (p) => `website-order-start-${order(p)}`,
+    fixed({ order: "O-1" }), fixed({ order: "O-2" })),
+  ...W("profile-study", (p) => `profile-study-${order(p)}`,
+    fixed({ order: "O-1" }), fixed({ order: "O-2" })),
+  ...W("finish-act", (p) => `finish-act-${p.run.task.jobNumber}.`
+    + `${p.run.task.period}.reel-1.export.`
+    + `${p.input.timeline.slice(8, 12)}.${p.input.profile}`,
+  act("MF-1", "instagram.reel"), act("MF-2", "instagram.reel"),
+  act("MF-1", "tiktok.video"),
+  act("MF-1", "instagram.reel", "2027-01"),
+  act("MF-1", "instagram.reel", "2026-12", "bbbb")),
+  ...W("social-post",
+    (p) => `social-post-${p.order}.${p.piece}.instagram.${p.accountId}`,
+    sent("O-1", "p-1"), sent("O-1", "p-2"), sent("O-2", "p-1"),
+    sent("O-1", "p-1", "a2")),
 ];
+
+/** The one action a due-action pass of these sequences fails. */
+const ACTION = "5b0b5c58-0a1d-4c1e-8f3a-aaaaaaaaaaaa";
 
 const ENDS = ["fail", "out-of-tries", "not-done", "done", "lost-worker",
   "held-lease"] as const;
@@ -69,15 +96,53 @@ const answers: Record<Exclude<End, "lost-worker" | "held-lease">,
   done: { ok: true, done: true },
 };
 
+/** The action as it now stands for the client. */
+async function stored(h: H, client: string, state: string) {
+  const had = await h.ports.store.get(client, "action", ACTION);
+  const next = { ...marketingFixture("action"), id: ACTION, client, state,
+    attempts: state === "done" ? 1 : 0 } as never;
+  const w = had.ok ? await h.ports.store.replace(client, "action", next,
+    had.version) : await h.ports.store.create(client, "action", next);
+  expect(w.ok).toBe(true);
+}
+
+/** The real action rows after a pass: a pass that fails leaves the
+ * action unsent, one that ends well finds it done. */
+async function pass(h: H, client: string, answer: Outcome) {
+  if (answer.ok && !answer.done) return;
+  const bad = !answer.ok;
+  await stored(h, client, bad ? "stored" : "done");
+  const env = { records: pgRecords(h.db, h.time.iso) } as never;
+  await actionRows(h.ports.store, env, h.time.iso).after(client,
+    bad ? [{ client, action: ACTION, outcome: "put-back",
+      code: "worker-fault" }] : []);
+}
+
+const plan = () => ({ needs: [], costCeilingMicros: 0 });
+
+/** The real finish handler over a runner that answers as drawn: a film
+ * with a fault is "done" to the runner and not done to the unit. */
+function finishing(next: { answer: Outcome }): Handler {
+  const real = finishHandler(async (p) => ({ ...p.job, state: "done",
+    ...(next.answer.ok && !next.answer.done
+      ? { looked: "problem" } : {}) }) as never);
+  return { plan, run: async (u, c) => next.answer.ok
+    ? real.run(u, c) : next.answer };
+}
+
 /** A queue over the host's database, its handlers answering `next`. */
 function worker(h: H, next: { answer: Outcome }) {
-  const handler: Handler = { plan: () => ({ needs: [],
-    costCeilingMicros: 0 }), run: async () => next.answer };
+  const handler: Handler = { plan, run: async () => next.answer };
+  const actions: Handler = { plan, run: async (u) => {
+    await pass(h, u.client, next.answer);
+    return next.answer;
+  } };
   // made anew for each use: nothing is kept in memory over a restart
   return (id: string) => ({ db: h.db, now: h.time.ms, id, slots: 1,
     settings: h.queue.settings, onStopped: unitStopped(h),
-    handlers: Object.fromEntries(Object.keys(WORK).map((k) =>
-      [k, handler])),
+    handlers: { ...Object.fromEntries(Object.keys(WORK).map((k) =>
+      [k, handler])), "finish-act": finishing(next),
+    "due-action": actions },
     onDone: (kind: string, client: string, how: string, u: Unit) => {
       ran.push(Promise.resolve(unitRan(h)(kind, client, how as never, u)));
     } });
@@ -122,7 +187,7 @@ async function sequence(h: H, seed: number, seen: Seen) {
       id = unit.id;
       pending.set(w, id);
     }
-    const name = rowNameOf({ kind: w.kind, payload: w.payload(step) });
+    const name = w.name(w.payload(step));
     const before = await rowsOf(h, client);
     await only(h, id);
     if (end === "held-lease" || end === "lost-worker") {
@@ -139,6 +204,11 @@ async function sequence(h: H, seed: number, seen: Seen) {
         (u) => stopped(o, u, "lease-lost"));
     } else {
       next.answer = answers[end];
+      // what the real action rows file and close, beside the unit's
+      if (w.kind === "due-action" && end !== "not-done") {
+        if (end === "done") open.delete(`action-${ACTION}`);
+        else open.add(`action-${ACTION}`);
+      }
       expect(await workRound(make(`w-${step}`))).toBe(1);
     }
     await Promise.all(ran.splice(0));
@@ -153,7 +223,9 @@ async function sequence(h: H, seed: number, seen: Seen) {
       .map(([k]) => k).sort(), why).toEqual([...open].sort());
     for (const [k, r] of after) {
       expect(ROSTER.has(r.seat), `${why}: ${k} ${r.seat}`).toBe(true);
-      if (k !== name) expect(r, `${why}: ${k}`).toEqual(before.get(k));
+      const own = k === name
+        || (w.kind === "due-action" && k === `action-${ACTION}`);
+      if (!own) expect(r, `${why}: ${k}`).toEqual(before.get(k));
     }
   }
 }
@@ -168,8 +240,8 @@ describe("rows and work, over 200 seeded sequences", () => {
       const kinds = new Set(WORKS.map((w) => w.kind));
       expect([...kinds].sort()).toEqual(Object.keys(WORK).sort());
       // no two works may share a row
-      expect(new Set(WORKS.map((w) => rowNameOf({ kind: w.kind,
-        payload: w.payload(1) }))).size).toBe(WORKS.length);
+      expect(new Set(WORKS.map((w) => w.name(w.payload(1)))).size)
+        .toBe(WORKS.length);
       for (let seed = 1; seed <= 200; seed++) await sequence(h, seed, seen);
       process.stdout.write(`[property] ${JSON.stringify(seen)}\n`);
       for (const k of ["fail>queued", "fail>failed", "out-of-tries>failed",
