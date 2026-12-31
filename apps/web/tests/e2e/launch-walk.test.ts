@@ -79,6 +79,23 @@ const STORY = "We are a home bakery in Dubai. I started baking for my "
   + "morning and deliver it ourselves. We make birthday cakes and weekly "
   + "boxes for families. I like https://example.com/ and @walkcafe";
 
+/** One question a turn: yes to each consent as it is asked, until the
+ * list to confirm is shown. */
+async function yesToEach(p: Page) {
+  const approve = p.locator('[data-testid="approve"]');
+  const reply = p.locator('[data-testid="reply"]');
+  for (let n = 0; n < 5; n += 1) {
+    await approve.or(reply).first().waitFor({ timeout: 60_000 });
+    if (await approve.count()) return;
+    const said = await p.locator("main").innerText();
+    await p.fill("textarea[name=text]", "Yes.");
+    await reply.locator("form button").first().click();
+    await p.waitForFunction((was) => document.querySelector("main")
+      ?.innerText !== was, said, { timeout: 60_000 });
+  }
+  await approve.waitFor({ timeout: 60_000 });
+}
+
 /** Sign-up, the service picked at checkout, the chat to its end. */
 async function walk(s: typeof SERVICES[number]) {
   const ctx = await browser.newContext({ viewport: { width: 390,
@@ -88,7 +105,7 @@ async function walk(s: typeof SERVICES[number]) {
   await shot(p, `${s.id}-1-checkout`);
   await p.fill("input[name=days]", "30");
   await p.check(`input[name=service][value=${s.intake}]`);
-  await p.locator("button[name=tier]").first().click();
+  await p.locator("[data-testid=order-service]").click();
   if (s.intake === "organic-social") await fileSocialForm(p, shot);
   await p.waitForURL(/\/client\/chat/, { timeout: 90_000 });
   await mainText(p);
@@ -103,7 +120,7 @@ async function walk(s: typeof SERVICES[number]) {
   await p.fill("textarea[name=text]", STORY + " Yes to all of these. "
     + "I like https://example.com/ and @walkcafe");
   await p.locator('[data-testid="reply"] form button').first().click();
-  await p.waitForSelector('[data-testid="approve"]', { timeout: 60_000 });
+  await yesToEach(p);
   // the brief read back: the list of what will be delivered
   expect(await p.locator("main").innerText()).toContain("We deliver");
   await shot(p, `${s.id}-4-read-back`);
