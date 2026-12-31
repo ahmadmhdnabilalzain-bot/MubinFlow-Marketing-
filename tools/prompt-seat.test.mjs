@@ -81,6 +81,9 @@ const FILLED = {
   [`packages/arabic-gate/src/protocol.ts role === "editor" ? `
     + `"Arabic editor" : "second " + "reviewer, on a stronger model,"`]:
     ['packages/arabic-gate/src/judge.ts', 'reviewTask(role,'],
+  // the live host's seat takes the turn's author as its role
+  'packages/engine/src/marketing/talk-filing.ts x.by':
+    ['packages/host-prod/src/points-seat.ts', 'ask({ role: a.agent,'],
   [`${S}/talks-c.ts by`]: [`${S}/talks-c.ts`, 'await say(by,'],
   'packages/worker-service/src/support-draft.ts seat':
     ['packages/worker-service/src/support-draft.ts',
