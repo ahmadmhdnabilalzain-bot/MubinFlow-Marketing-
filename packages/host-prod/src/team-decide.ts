@@ -14,6 +14,10 @@ import {
 import { TEAM_QUEUE, TEAM_WORK, type QueueSource, type Work }
   from "./team-queue";
 import { openTeamTalk, runTeamTalks } from "./team-talk";
+import { MARKETING_TALK_ASKS } from "@payroll/contract";
+import {
+  marketingHolding, marketingPointsAsk, marketingPointsHoles,
+} from "@payroll/contract/holding";
 import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 /** One senior seat's model call. */
@@ -63,14 +67,27 @@ export function choiceOf(text: string, acts: string[]): Choice | null {
   return plain ? c as Choice : null;
 }
 
-async function decide(ask: Seat, m: QueueSource, acts: string[]) {
+/** The first seat that decides. Where the decision is told to another
+ * agent it carries the points of an answer: sent back until it does, and
+ * `left` says who never did. */
+async function decide(ask: Seat, m: QueueSource, acts: string[],
+  left: string[]) {
   const task = JSON.stringify({ client: m.client, order: m.order,
     kind: m.kind, since: m.at, recorded: m.reasons ?? [] });
   for (const seat of SEATS) {
-    const { text } = await ask({ seat, system: system(acts), task,
-      actions: ["client-comms"] });
-    const choice = choiceOf(text, acts);
-    if (choice) return { seat, choice };
+    const tied = m.seat !== undefined && m.seat !== seat;
+    let why: string[] = [];
+    for (let n = 0; n < MARKETING_TALK_ASKS; n += 1) {
+      const call = () => ask({ seat, system: system(acts), task,
+        actions: ["client-comms"] });
+      const { text } = await (tied ? marketingHolding(
+        marketingPointsAsk("answering", why), call) : call());
+      const choice = choiceOf(text, acts);
+      if (!choice) break;
+      why = tied ? marketingPointsHoles("answering", choice) : [];
+      if (!why.length) return { seat, choice };
+    }
+    if (why.length) left.push(`${seat} left out: ${why.join(" ")}`);
   }
   return null;
 }
@@ -124,8 +141,10 @@ async function one(d: DecideDeps, key: string, m: QueueSource) {
   const acts = [...canRetry ? ["retry"] : [], "tell-client", "hold",
     "owner"];
   // a lost run that had decided to tell the client is not asked again
-  const got = await waitingMessage(d, key, m) ?? await decide(ask, m, acts);
-  if (!got) return unsettled(d, key, m, had);
+  const left: string[] = [];
+  const got = await waitingMessage(d, key, m)
+    ?? await decide(ask, m, acts, left);
+  if (!got) return unsettled(d, key, m, had, left);
   const { choice } = got;
   const seat = got.seat as typeof SEATS[number];
   const tied = m.seat && m.seat !== seat ? seat : null;
@@ -136,7 +155,8 @@ async function one(d: DecideDeps, key: string, m: QueueSource) {
     log: [...had?.log ?? [], { at: d.at, by: seat, name: NAMES[seat],
       act: "taken", note: `${did}: ${choice.words}` }] };
   // a waiting message is never without its talk
-  await openTeamTalk(d, key, m, seat, did, choice.words);
+  await openTeamTalk(d, key, m, seat, did, choice.words,
+    (choice as { points?: unknown }).points);
   await d.records.put(TEAM_WORK, key, kept);
   return { key, seat, act: choice.act };
 }
@@ -145,11 +165,11 @@ async function one(d: DecideDeps, key: string, m: QueueSource) {
  * matter stays open on the team's page. Where a seat raised it, its talk
  * stays open with the managing director and the team is told. */
 async function unsettled(d: DecideDeps, key: string, m: QueueSource,
-  had: Done | undefined) {
+  had: Done | undefined, left: string[]) {
   await d.records.put(TEAM_WORK, key, { of: m.at, log: had?.log ?? [],
     retried: had?.retried === true });
   await openTeamTalk(d, key, m, "managing-director",
-    "neither seat settled it");
+    ["neither seat settled it", ...left].join(". "));
   return null;
 }
 

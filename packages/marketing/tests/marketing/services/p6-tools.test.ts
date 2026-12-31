@@ -4,8 +4,10 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingBrandKitScripted, marketingOk,
-  marketingRefuse, marketingToolHost, type MarketingToolParts,
+  marketingRefuse, type MarketingToolParts,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { fx, uid } from "../kit";
 import { CLIENT, said, storeDoc } from "./m2a-kit";
 import { ask, t9Rig } from "./t9-kit";

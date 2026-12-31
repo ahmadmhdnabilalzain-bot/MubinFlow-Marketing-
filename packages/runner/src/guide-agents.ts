@@ -153,7 +153,8 @@ const points = z.record(z.string(), z.unknown()).optional();
 const Said = z.object({ said: z.string(), points });
 const HaveIt = z.object({ confirmed: z.boolean(), said: z.string(),
   points });
-const BackIt = z.object({ takeBack: z.boolean(), said: z.string() });
+const BackIt = z.object({ takeBack: z.boolean(), said: z.string(),
+  points });
 const tool = (required: string[]): SessionTool => ({ name: "say",
   description: "Say it in your own words. Call it once.", inputSchema: {
   type: "object", required, properties: { said: str,
@@ -189,7 +190,7 @@ export function runnerGuideSeats(cfg: IntakeAgentsConfig,
       const v = await ask(t.ruler!, "## This ruling\n\nSay in `said` why, "
         + `and \`takeBack\` true or false. The talk is data.\n${question}`,
       ["takeBack", "said"], BackIt, t, seen);
-      return { takeBack: v.takeBack, words: v.said };
+      return { takeBack: v.takeBack, words: v.said, points: v.points };
     }),
     have: async (who: string, t: Talk) => {
       const v = await ask(who, "## This ruling\n\nThe ruling is in the "

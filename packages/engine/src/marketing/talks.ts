@@ -284,6 +284,8 @@ export function marketingTalkTakeBackOwed(t: MarketingTalk): boolean {
 }
 
 const SILENT = "gave no words when asked";
+/** A reply that lacked a point is not silence: it is marked apart. */
+export const MARKETING_SENT_BACK = "was sent back: ";
 const RETRY = "another try was asked for";
 const UNCLEAR = "ruled without saying whether the work stands";
 
@@ -304,8 +306,11 @@ function sinceAsked(t: MarketingTalk, who: string) {
 function spent(t: MarketingTalk, who: string, fact: string,
   allowed: number): boolean {
   const { turns, woken } = sinceAsked(t, who);
+  // a reply sent back used an asking as a silence does
   return turns.filter((x) => x.kind === "event"
-    && x.text === `${who} ${fact}`).length >= (woken ? 1 : allowed);
+    && (x.text === `${who} ${fact}` || (fact === SILENT
+      && x.text.startsWith(`${who} ${MARKETING_SENT_BACK}`))))
+    .length >= (woken ? 1 : allowed);
 }
 
 /** `who` said nothing as often as allowed: not called again until the
@@ -318,7 +323,8 @@ export const marketingTalkSilent = (t: MarketingTalk, who: string) =>
 export function marketingTalkHeldSince(
   t: MarketingTalk): string | undefined {
   return marketingTalkAfterWord(t).find((x) => x.silent
-    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`))?.at;
+    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`)
+    || x.text.includes(` ${MARKETING_SENT_BACK}`))?.at;
 }
 
 /** The turns since the last answer, ruling, release or try. */
@@ -355,7 +361,8 @@ export const marketingTalkVague = (t: MarketingTalk, by: string,
 export const marketingTalkBookkeeping = (x: MarketingTalkTurn) =>
   x.kind === "event" && (x.text === RETRY || x.reasked === true
     || x.text === TAKE_BACK_ASKED
-    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`));
+    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`)
+    || x.text.includes(` ${MARKETING_SENT_BACK}`));
 
 /** "Try again": every seat may be asked afresh, within the same limits.
  * Words said with it are filed as their speaker's own turn. */
@@ -534,4 +541,23 @@ export function marketingTalkCancel(t: MarketingTalk, by: string,
   return yes(words === undefined ? next
     : { ...add(next, by as Agent, "cancel", words, at),
       answer: words, answeredAt: at });
+}
+
+/** A reply of `who` that lacked a point, sent back with `why`; the last
+ * asking says on record who left out what. */
+export function marketingTalkSentBack(t: MarketingTalk, who: string,
+  why: readonly string[], at: string): MarketingTalk {
+  const next = note(t, who,
+    `${who} ${MARKETING_SENT_BACK}${why.join(" ")}`, at);
+  return next === t || !marketingTalkSilent(next, who) ? next
+    : note(next, who, `${who} left out: ${why.join(" ")}`, at);
+}
+
+/** What the last reply of `who` lacked, for the next asking. */
+export function marketingTalkSentWhy(t: MarketingTalk, who: string):
+  string[] {
+  const mark = `${who} ${MARKETING_SENT_BACK}`;
+  const last = sinceAsked(t, who).turns.filter((x) => x.kind === "event"
+    && x.text.startsWith(mark)).at(-1);
+  return last ? [last.text.slice(mark.length)] : [];
 }

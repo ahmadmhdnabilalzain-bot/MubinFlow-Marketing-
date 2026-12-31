@@ -2,7 +2,9 @@
 // answer reaches the agent's next task and wakes its work.
 import { describe, expect, it } from "vitest";
 import { marketingAskAnswer, marketingAskGoOn, marketingAsks,
-  marketingConsultSteps, marketingToolHost } from "../../../src/marketing";
+  marketingConsultSteps, } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { CLIENT, m2aRig, PERIOD, runFor, type M2aRig } from "./m2a-kit";
 
 const AGENT = "marketing-strategist";

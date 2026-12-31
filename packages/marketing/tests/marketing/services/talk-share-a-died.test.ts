@@ -2,7 +2,8 @@
 // restart finds. A confirmation is never on file without the work it
 // confirmed: the two are one transaction.
 import { describe, expect, it } from "vitest";
-import { marketingToolHost } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { CLIENT, PERIOD, m2aRig, storeDoc } from "./m2a-kit";
 
 const DOC = "creative-direction";

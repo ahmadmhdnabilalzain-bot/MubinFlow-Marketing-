@@ -28444,12 +28444,11 @@
   },
   {
    "id": "packages/host-prod/src/team-decide.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "/** `tied` is the seat whose decision a talk must confirm, ",
-    "or null where ⏎ // a waiting message is never without its ",
-    "talk"
+    "* `left` says who never did. */ ⏎ /** `tied` is the seat ",
+    "whose decision a talk must confirm, or null where"
    ],
    "check": "code",
    "evidence": [
@@ -33216,16 +33215,11 @@
     "gets three askings ⏎ * to act on. `fact` is what was done: ",
     "filed as an event, never as a"
    ],
-   "check": "code",
-   "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/talk-told-wh",
-     "ole.test.ts"
-    ],
-    [
-     "packages/marketing/tests/marketing/services/talks-wake-o",
-     "wn.test.ts"
-    ]
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

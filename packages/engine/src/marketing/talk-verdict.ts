@@ -17,7 +17,8 @@ import {
   marketingTalkRule, marketingTalkRuled, marketingTalkSides, marketingTalkRuler,
   marketingTalkTakeBackOwed, marketingTalkSaysNothing,
   marketingTalkSilenced, marketingTalkSilent,
-  marketingTalkUnclear, marketingTalkUnheard,
+  marketingTalkUnclear, marketingTalkSentBack, marketingTalkSentWhy,
+  marketingTalkUnheard,
   marketingTalkVague,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
@@ -277,8 +278,8 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
   move?: MarketingMove):
   Promise<{ talk: MarketingTalk; got: T | null }> {
   let talk = was;
-  let why: string[] = [];
   while (!marketingTalkSilent(talk, who)) {
+    const why = marketingTalkSentWhy(talk, who);
     let got: T;
     try {
       got = move ? await marketingHolding(marketingPointsAsk(move, why),
@@ -293,15 +294,12 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
     const said = spoken(got);
     const lacks = said && move ? marketingPointsHoles(move, got) : [];
     if (said && !lacks.length) return { talk, got };
-    why = lacks.length ? lacks : why;
-    const next = marketingTalkUnheard(talk, who, now());
+    const next = lacks.length
+      ? marketingTalkSentBack(talk, who, lacks, now())
+      : marketingTalkUnheard(talk, who, now());
     // a talk that takes no note cannot count: no second call on it
     if (next === talk) break;
     talk = next;
-    await keep(talk);
-  }
-  if (why.length && marketingTalkSilent(talk, who)) {
-    talk = note(talk, who, `${who} left out: ${why.join(" ")}`, now());
     await keep(talk);
   }
   return { talk, got: null };
@@ -349,9 +347,10 @@ async function takeBack(was: MarketingTalk, by: string,
   const { talk, got } = await marketingTalkAsk(was, by, async () => ask
     ? marketingTakeBackRead(await ask(was,
       marketingTalkTakeBackQuestion(was), seen)) : null,
-  (x) => x !== null, now, keep);
+  (x) => x !== null, now, keep, "takeback");
   if (got === null) throw new Error(`talk ${was.id}: ${by} gave no words`);
-  const next = took(marketingTalkTakeBack(talk, by, got, now()));
+  const next = marketingTalkPointed(
+    took(marketingTalkTakeBack(talk, by, got, now())), by, got);
   await keep(next);
   return next;
 }

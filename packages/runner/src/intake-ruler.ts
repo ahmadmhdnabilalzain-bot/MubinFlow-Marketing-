@@ -17,11 +17,13 @@ const Ruling = z.object({ enough: z.boolean(), words: z.string().min(1),
 const Have = z.object({ confirmed: z.boolean(),
   words: z.string().min(1), points });
 
-const Back = z.object({ takeBack: z.boolean(), words: z.string().min(1) });
+const Back = z.object({ takeBack: z.boolean(), words: z.string().min(1),
+  points });
 const BACK: SessionTool = { name: "take_back", description: "Whether you "
   + "take your earlier decision back, and why. Call once.",
 inputSchema: { type: "object", required: ["takeBack", "words"],
-  properties: { takeBack: { type: "boolean" }, words: str } } };
+  properties: { takeBack: { type: "boolean" }, words: str,
+    points: POINTS } } };
 
 const RULING: SessionTool = { name: "ruling", description: "Your ruling: "
   + "is the brief enough to start the work, and why. Final. Call once.",

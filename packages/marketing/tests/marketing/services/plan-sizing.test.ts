@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost,
+  marketingTodoOf,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { CLIENT, PERIOD, m2aRig, said, submission } from "./m2a-kit";
 import { fileInputs } from "./inputs-kit";

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { atHome } from './talk-home.mjs';
+import { ALL_POINTS } from './points-testkit.mjs';
 
 /** A stand-in seat's yes to a ruling, as a real seat is asked to give it. */
 export const had = (words) => JSON.stringify({ confirmed: true, words });
@@ -12,7 +13,7 @@ export const ruled = (words, stands = true) =>
 
 /** A manager's answer to the take-back question. */
 export const tookIt = (words, takeBack = true) =>
-  JSON.stringify({ takeBack, words });
+  JSON.stringify({ takeBack, words, points: ALL_POINTS });
 
 /** One stand-in seat for every move of a talk: what `prompt` asks for. */
 export const toTalk = (prompt, words, stands = true) => {

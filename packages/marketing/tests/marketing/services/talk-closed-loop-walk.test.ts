@@ -4,8 +4,8 @@
 // then the same with one confirmation withheld. Seats are scripted.
 import { writeFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
-import { marketingTalkHold, marketingToolHost }
-  from "../../../src/marketing";
+import { marketingTalkHold } from "../../../src/marketing";
+import { marketingToolHost } from "./pointed-host";
 import { CLIENT, DATE, runFor, storeDoc } from "./m2a-kit";
 import {
   callIdeas, closeMeeting, confirmDecisions, meetingRig, talksOf, walk,
