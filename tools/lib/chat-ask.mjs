@@ -31,6 +31,9 @@ import { usageContext }
  * pool segments ride in the message, Sonnet answers, the owner-terms
  * gate reads the answer, the Opus review is wired and on only when the
  * owner's hold lifts. A refused answer is asked again once. */
+// the maker's turn in the review talk, so the door asks for its points
+const TALK_MEND = 'You were asked to mend these points of the talk.';
+
 export function chatAsk(ask, o = {}) {
   return async (a) => {
     const cfg = o.config ?? loopConfig();
@@ -88,11 +91,12 @@ export function chatAsk(ask, o = {}) {
         () => review(o, pool, cfg.models, ctx, r.text, cost))).adjustments;
       reviewed = adj.length > 0;
     }
-    const mend = async (list) => {
+    const mend = async (list, asked = '') => {
       r = await ask({ ...own("adjust"),
         ...a, model: cfg.models.draft, task: `${base}\n\n`
         + `--- your answer ---\n${r.text}\n\n--- adjustments ---\n`
-        + `${JSON.stringify(list)}\nAnswer again, in the same form.` });
+        + `${JSON.stringify(list)}\nAnswer again, in the same form.`
+        + (asked && `\n${asked}`) });
       paid += r.costUsd ?? 0;
     };
     if (adj.length > 0 && !kept) await mend(adj);
@@ -104,7 +108,8 @@ export function chatAsk(ask, o = {}) {
       && unsettled(book.talks.at(-1)));
     const talk = () => ({ ctx, cfg, book, reply: r.text, words: r.text,
       say: talkSay(o, ctx, cost), adjust: async (what) => {
-        await mend([{ what, where: "answer", rule: "the review talk" }]);
+        await mend([{ what, where: "answer", rule: "the review talk" }],
+          TALK_MEND);
         keep();
         return { words: r.text, text: r.text };
       } });
