@@ -206,7 +206,7 @@ export const MarketingIntakeChatState = z.strictObject({
     // bound: count: a turn index
     turn: z.number().int().min(0) }).optional(),
   /** The lines the client's yes was given over: none is added after. */
-  // bound: count: one entry for each line of the list
+  // bound: guard: one entry for each line of the list
   confirmedLines: z.array(marketingData(40)).max(200).optional(),
   /** The draft brief: the agent's own headings, its own words. */
   brief: DraftBrief,

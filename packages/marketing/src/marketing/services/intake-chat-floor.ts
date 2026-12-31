@@ -142,6 +142,12 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
         // not given: an earlier yes goes too, and the line stays open
         delete floor[f.field];
         if (c.answer === "no") {
+          // refused again: our team's row, as for any must
+          if (may !== true && st.declined?.[f.field] && !musts[f.field]
+            && st.declined[f.field]!.said !== said) {
+            musts[f.field] = { words: c.words.slice(0, 600),
+              question: f.question!.slice(0, 600), said };
+          }
           declined[f.field] = { value: c.words, at, said };
           // a line the client may turn down closes as the no it is
           if (may === true) floor[f.field] = { value: "no", at, said };

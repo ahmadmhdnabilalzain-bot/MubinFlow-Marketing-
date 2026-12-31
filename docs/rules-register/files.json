@@ -31000,12 +31000,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-floor.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "/** The must this answer to this line does not meet. */ ⏎ ",
-    "// a must given twice without the thing goes to our team, ",
-    "once"
+    "// refused again: our team's row, as for any must"
    ],
    "check": "code",
    "evidence": [
@@ -31098,11 +31097,12 @@
     "// The closing read before payment: each line with what it ",
     "must hold, the"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-guard",
+     "-table.test.ts"
+    ]
    ]
   },
   {
@@ -31328,7 +31328,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-guards.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// closing read. A must is the thing itself: no repeat and ",
@@ -31337,6 +31337,10 @@
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-guard",
+     "-table.test.ts"
+    ],
     [
      "packages/marketing/tests/marketing/services/intake-guard",
      "s.test.ts"
@@ -31615,11 +31619,12 @@
     "/** Nothing but a put-off, to the last word: what a name ",
     "line refuses. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-guard",
+     "s.test.ts"
+    ]
    ]
   },
   {
