@@ -76,11 +76,7 @@ describe.each(ALL)("%s road", (_, road) => {
     expect(got.talk.state).toBe("confirmed");
     expect(got.bad).toEqual([]);
   });
-});
-
-// the other order of G: the roads the engine's flow runs
-describe.each(ALL.filter(([name]) => name !== "tools"))("%s road",
-  (_, road) => {
+  // the other order of G
   it("I: a reader the talk goes up to rules at once", async () => {
     const w = world(1, { asker: ["yes"], maker: ["yes"], ruler: ["yes"] });
     const x = await road(w, readerBecomesRuler(await (await road(w))
@@ -103,7 +99,7 @@ describe.each(ALL.filter(([name]) => name !== "tools"))("%s road",
     expect((await x.talk()).state).toBe("confirmed");
     expect(got.bad).toEqual([]);
   });
-  });
+});
 
 /** A call is made by the first pass at or after its own due time. */
 const PASS = 10;
