@@ -62,7 +62,9 @@ const At = z.strictObject({ value: marketingData(600), at: Timestamp,
   said: z.string().max(60).optional(),
   /** A held answer the closing read is still to decide (5dq): our
    * question and the client's exact reply. */
-  toRead: z.strictObject({ question: WHOLE, reply: WHOLE }).optional(),
+  toRead: z.strictObject({ question: WHOLE, reply: WHOLE,
+    /** The value had passed its guards: never dropped undecided. */
+    kept: z.literal(true).optional() }).optional(),
   /** The uploaded file the answer is, where it is a file. */
   file: boundedData(200, "id").optional() });
 
@@ -217,7 +219,9 @@ export const MarketingIntakeChatState = z.strictObject({
   /** We asked "is this your logo?" of this upload, at this turn. */
   askedLogo: z.strictObject({ ref: boundedData(200, "id"),
     // bound: count: a turn index
-    turn: z.number().int().min(0) }).optional(),
+    turn: z.number().int().min(0),
+    /** The closing read could not tell: asked once more. */
+    again: z.literal(true).optional() }).optional(),
   /** The held line our message at this turn asks back. */
   askedBack: z.strictObject({ field: marketingData(40),
     // bound: count: a turn index

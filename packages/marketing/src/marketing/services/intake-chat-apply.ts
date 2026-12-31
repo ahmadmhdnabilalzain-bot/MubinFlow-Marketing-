@@ -288,13 +288,14 @@ Partial<MarketingIntakeChatState> {
     prefilled[k] = "read";
   }
   // a line confirmed in a refused turn is not recorded: it stays held
+  for (const k of f.noted) floor[k] = f.floor[k]!;
   const held = { ...st.sentBack, ...f.sentBack };
   const askedBack = marketingAsking(st, held, asksBack);
   return { ...(f.sentBack ? { sentBack: held } : {}),
     ...(f.musts ? { musts: f.musts } : {}),
     ...(f.askedLogo ? { askedLogo: f.askedLogo } : {}),
     ...(askedBack ? { askedBack } : {}),
-    ...(f.withdrawn.length ? { floor, prefilled } : {}) };
+    ...(f.withdrawn.length || f.noted.length ? { floor, prefilled } : {}) };
 }
 
 /** The client approves what it reads: the difference is read back. */

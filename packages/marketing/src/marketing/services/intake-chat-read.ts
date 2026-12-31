@@ -31,19 +31,57 @@ const words = (st: State, said: string | undefined) => (said ?? "")
   .split(",").filter(Boolean).map((n) => st.turns[Number(n)])
   .filter((t) => t?.from === "client").map((t) => t!.text);
 
+const readBoth = (st: State, field: string) => askedLogo(st, field)
+  ? " Whole only if their reply says that this very file is their logo."
+  : " Say which stands, the saved answer or what they said after, in "
+    + "`value`; not whole where you cannot tell.";
+
+const askedLogo = (st: State, field: string) => field === "logoFiles"
+  && st.floor[field]?.file === st.askedLogo?.ref;
+
+/** A held line the reader did not find whole. An answer that had passed
+ * stays; other held words are dropped, and where the line opens with
+ * nothing new to ask, our team holds it. Says what the seat is to do. */
+function undecided(st: State, next: State, field: string): string {
+  const at = st.floor[field]!;
+  const { question, reply, kept } = at.toRead!;
+  if (kept) {
+    return `; ask one question naming both "${at.value}" and what they `
+      + `said since, "${reply}"`;
+  }
+  delete next.floor[field];
+  if (askedLogo(st, field) && !st.askedLogo!.again) {
+    next.askedLogo = { ref: st.askedLogo!.ref, turn: st.turns.length,
+      again: true };
+    return "; ask once more, in other words, whether that file is their "
+      + "logo";
+  }
+  const q = marketingIntakeLine(st.service, field)!;
+  if (!askedLogo(st, field)
+    && !marketingListed(q, marketingSaidBare(at.value), at.value)) return "";
+  const was = next.musts?.[field];
+  if (!was || was.closed) {
+    next.musts = { ...next.musts, [field]: { words: reply, question,
+      said: at.said ?? "",
+      ...(was ? { opening: (was.opening ?? 0) + 1 } : {}) } };
+  }
+  return "; tell the client, once, that we look at it with them";
+}
+
 /** The lines still to be read: in hand, and changed since a whole one. */
 export function marketingReadLines(st: State): MarketingClosingLine[] {
   const whole = new Set(st.review?.whole ?? []);
   return Object.entries(st.floor).flatMap(([field, at]) => {
     const q = marketingIntakeLine(st.service, field);
     // our team's ruling is not the reader's to take back
-    if (!q || whole.has(mark(field, at)) || st.musts?.[field]?.ruling) {
+    if (!q || whole.has(mark(field, at))
+      || st.musts?.[field]?.ruling && !at.toRead) {
       return [];
     }
     const names = q.oneOf?.join(", ") ?? (q.ruled
       ? marketingNamesRefusal(field, "?") : undefined);
     return [{ field, holds: `${q.what} In hand: ${q.inHand}${
-      names ? `. Only: ${names}` : ""}`,
+      names ? `. Only: ${names}` : ""}${at.toRead ? readBoth(st, field) : ""}`,
       said: words(st, at.said), saved: at.value,
       ...(at.toRead ? { asked: at.toRead.question,
         reply: at.toRead.reply } : {}) }];
@@ -79,6 +117,7 @@ export function marketingReadApply(st: State,
   const whole = Object.entries(st.floor).map(([f, at]) => mark(f, at))
     .filter((m) => st.review?.whole?.includes(m));
   const short: string[] = [];
+  const next: State = { ...st, floor };
   for (const l of sent) {
     const a = by.get(l.field)!;
     if (a.whole) {
@@ -91,8 +130,9 @@ export function marketingReadApply(st: State,
       continue;
     }
     short.push(`${l.field}: missing ${a.missing!.trim()} (you had saved: ${
-      l.saved})`);
-    delete floor[l.field];
+      l.saved})${st.floor[l.field]!.toRead
+      ? undecided(st, next, l.field) : ""}`);
+    if (!st.floor[l.field]!.toRead) delete floor[l.field];
   }
-  return { state: { ...st, floor }, short, whole };
+  return { state: next, short, whole };
 }

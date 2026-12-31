@@ -82,7 +82,8 @@ describe("an unnamed or wrongly named file", () => {
     expect(first.problems.join(" ")).toContain("photo.png");
     const again = turn(says(first.st, "It is our van"), [logo("u/9")]);
     expect(again.problems.join(" ")).not.toContain("is this your logo");
-    expect(again.floor["logoFiles"]).toBeUndefined();
+    // their reply is the closing read's: nothing is closed by it
+    expect(again.floor["logoFiles"]?.toRead?.reply).toBe("It is our van");
   });
   it.each(["yes", "Yes.", "نعم", "صح", "correct"])(
     "closes on a plain %s", (words) => {
@@ -92,9 +93,9 @@ describe("an unnamed or wrongly named file", () => {
       expect(turn(st, [logo()]).floor["logoFiles"]?.file).toBe("u/1");
     });
   it.each(["no", "yes but not that one", "what?", "later"])(
-    "stays open on %s", (words) => {
+    "waits for the closing read on %s", (words) => {
       const r = turn(says(unnamed().st, words), [logo()]);
-      expect(r.floor["logoFiles"]).toBeUndefined();
+      expect(r.floor["logoFiles"]?.toRead?.reply).toBe(words);
     });
   it("takes no yes to what we never asked", () => {
     const st = says(chat([up("u/1", "photo.png")]), "yes");
