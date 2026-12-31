@@ -49,7 +49,7 @@ vi.mock("../src/server/api-call", async () => {
   const { home } = await import("@payroll/marketing-client-api");
   return { readApi: async (route: unknown) => route === home
     ? { ok: true, value: { firstName: "Noor",
-      waiting: k.state.asks.length, openQuestions: 0,
+      waiting: k.state.asks.length,
       setup: { done: 6, of: 6 }, targets: [] } }
     : k.state.orders === null
       ? { ok: false, code: "unavailable", message: "x" }

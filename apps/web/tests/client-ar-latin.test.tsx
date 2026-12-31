@@ -112,11 +112,6 @@ vi.mock("../src/server/data/mine-ask", () => ({
   ]),
   pieceShown: async () => ok({ post: piece, paid: true }),
 }));
-vi.mock("../src/server/data/mine-questions", () => ({
-  questionsOf: async () => ok({ version: 1, unanswered: 1,
-    groups: [{ group: "business", questions: [{ field: "f", ask: "What do"
-      + " you sell?", why: "So the plan fits.", waits: [], answer: "" }] }] }),
-}));
 vi.mock("../src/server/data/mine-figures", () => ({
   figuresOf: async () => ok({ targets: [] }),
 }));
@@ -144,7 +139,7 @@ import {
 } from "@payroll/marketing-client-api";
 vi.mock("../src/server/api-call", () => ({
   readApi: async (run: unknown) => run === homeRoute
-    ? ok({ firstName: "نور", waiting: 1, openQuestions: 1,
+    ? ok({ firstName: "نور", waiting: 1,
       setup: { done: 2, of: 6 }, targets: [] })
     : run === ordersRoute ? ok({ orders: [{ id: "o-1", tier: "standard",
       period: { start: "2026-12-20", end: "2027-02-02" },

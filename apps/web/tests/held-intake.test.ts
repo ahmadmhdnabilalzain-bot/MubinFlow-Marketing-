@@ -26,13 +26,6 @@ vi.mock("../src/server/services", () => ({ services: async () => ({
   intake: { saveDetails: save } }) }));
 
 describe("a failed read of the saved words", () => {
-  it("stops the answers from being saved", async () => {
-    const { saveAnswersOf } =
-      await import("../src/server/data/mine-answers");
-    const r = await saveAnswersOf(seat as never, "c1", { a: "new" });
-    expect(r).toMatchObject({ ok: false, code: "store-failed" });
-    expect(h.saved).toEqual([]);
-  });
   it("stops the files step and says so", async () => {
     const { saveFiles } = await import("../src/app/client/actions");
     const to = await went(saveFiles(form({ website: "https://a.ae" })));
@@ -47,18 +40,10 @@ describe("a failed read of the saved words", () => {
       expect(r).toMatchObject({ ok: false, code: "internal-error" });
     }
   });
-  it("never shows the questions as unanswered", async () => {
-    const { questionsOf } =
-      await import("../src/server/data/mine-questions");
-    expect(await questionsOf(seat as never, "c1"))
-      .toMatchObject({ ok: false, code: "internal-error" });
-  });
   it("reads nothing kept yet as empty", async () => {
     h.code = "not-found";
-    const { saveAnswersOf } =
-      await import("../src/server/data/mine-answers");
-    expect(await saveAnswersOf(seat as never, "c1", { a: "new" }))
-      .toEqual({ ok: true });
-    expect(h.saved).toHaveLength(1);
+    const { heldIntake } = await import("../src/server/data/held-intake");
+    expect(await heldIntake(kit as never, "c1"))
+      .toMatchObject({ ok: true });
   });
 });

@@ -32,17 +32,6 @@ describe("who may be asked, and about what", () => {
     expect(others.length).toBeGreaterThan(20);
     expect(refused).toEqual([]);
   });
-  it("a matter the signed brief already asks the client", async () => {
-    const r = await m2aRig();
-    await storeDoc(r, "client-brief", 2, "signed-off", { signOff: {
-      by: "account-manager", date: "2026-12-06" } }, CLIENT, false,
-    (b: any) => {
-      b.snapshot.zone = { notKnown: "The licence copy", askedOf: "owner" };
-      return b;
-    });
-    const a = await ask(await open(r), PM, "What is the zone?");
-    expect(a.ok, a.message).toBe(true);
-  });
   it("refuses one colleague that is none, and asks nobody", async () => {
     const r = await m2aRig();
     const a = await ask(await open(r), [PM, "nobody"]);

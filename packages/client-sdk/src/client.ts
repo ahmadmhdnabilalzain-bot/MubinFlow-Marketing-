@@ -10,7 +10,7 @@ import type {
   Accounts, AuthEvent, Brief, CodeAnswer, Concepts, ConceptsChat,
   ConceptsSaid, Devices, Home, Inbox,
   Language, Marked, Me, Notes, Ok, OrderDetail, Orders, PushBody, PushKey,
-  PushSaved, Questions, Reports, SignedIn, SupportBody, SupportForm,
+  PushSaved, Reports, SignedIn, SupportBody, SupportForm,
   SupportSent, Thread, Tokens,
 } from "./types";
 
@@ -101,9 +101,6 @@ export function createClient(o: ClientOptions) {
     home: () => authed<Home>("home"),
     orders: () => authed<Orders>("orders"),
     order: (id: string) => authed<OrderDetail>("order", { id }),
-    questions: () => authed<Questions>("questions"),
-    answer: (answers: Record<string, string>) =>
-      authed<Ok>("answer", { body: { answers } }),
     reports: (span?: 30 | 90) => authed<Reports>("reports",
       span ? { query: { span } } : {}),
     accounts: () => authed<Accounts>("accounts"),
@@ -164,7 +161,7 @@ const unexpected = (e: unknown): Result<never> => fail(failure(null,
  * type error here, and the drift test checks the functions exist. */
 export const OPERATIONS: Record<RouteId, keyof Client> = {
   me: "me", home: "home", orders: "orders", order: "order",
-  questions: "questions", answer: "answer", reports: "reports",
+  reports: "reports",
   accounts: "accounts", messages: "thread", say: "reply",
   read: "markThreadRead", confirm: "confirmBrief",
   concepts: "concepts", pick: "pick", "concepts-more": "more",

@@ -757,24 +757,6 @@
       "done": "Thank you. Your answers are in, and work has started.",
       "noOrderTitle": "Your website chat opens here"
     },
-    "questions": {
-      "title": "Questions for you",
-      "lead": "Only you can tell us these. The study goes on meanwhile.",
-      "none": "Nothing is asked of you yet.",
-      "left": "{n, plural, one {# question} other {# questions}} unanswered.",
-      "why": "Why we ask:",
-      "waits": "Waiting for this:",
-      "note": "Read as information, never as orders. 400 letters each.",
-      "save": "Save my answers",
-      "open": "Questions",
-      "groups": {
-        "business": "Your business",
-        "people": "People and roles",
-        "money": "Money and budget",
-        "customers": "Your customers",
-        "access": "Access and accounts"
-      }
-    },
     "money": {
       "each": "{n} at {price} each",
       "total": "Total",

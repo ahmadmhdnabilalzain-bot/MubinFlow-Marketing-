@@ -123,11 +123,6 @@ export const fakePorts = (): ClientApiPorts & { said: string[];
       connections: [{ platform: "instagram", state: "linked",
         label: "@shop" }], links: [] })),
     asks: guard(() => [{}, {}]),
-    questions: guard((c) => ({ version: 1, unanswered: 1, groups: [
-      { group: "Brand", questions: [{ field: `f-${c}`, ask: "Who?",
-        why: "to know", answer: "", waits: [] }] }] })),
-    saveAnswers: async (s, c, a) => (said.push(JSON.stringify(a)),
-      mine(s, c) ? ok(true as const) : deny),
     figures: guard(() => ({ today: "2026-12-20", span: 30 as const,
       targets: [], posts: [], alarms: [] })),
     orders: guard((c) => [data(c).order]),

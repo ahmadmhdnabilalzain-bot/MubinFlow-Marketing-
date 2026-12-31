@@ -58,8 +58,7 @@ describe("client-brief", () => {
   });
 
   describe("not known, where a number is asked of a new client", () => {
-    const nk = { notKnown: "The client's last twelve months of invoices",
-      askedOf: "Faisal, the decision-maker" };
+    const nk = { notKnown: "The client's last twelve months of invoices" };
     const numbers = [
       "body.goalTargetCeilingLeadDefinition.baselineValue",
       "body.goalTargetCeilingLeadDefinition.targetValue",
@@ -81,8 +80,8 @@ describe("client-brief", () => {
     it.each(numbers)("takes not known at %s", (p) => {
       expect(path(p, nk)).toBe("");
     });
-    it.each(numbers)("refuses a not known with no one asked at %s", (p) => {
-      const bad = { notKnown: nk.notKnown };
+    it.each(numbers)("refuses a not known that asks someone at %s", (p) => {
+      const bad = { ...nk, askedOf: "Faisal" };
       const top = p.startsWith("body.people.approver")
         ? "body.people.approver" : p;
       expect(path(p, bad).startsWith(top)).toBe(true);
@@ -102,8 +101,7 @@ describe("client-brief", () => {
     const G = "body.goalTargetCeilingLeadDefinition";
     const old = { assumed: "9000.00", basis: "A benchmark",
       source: "a pack", date: "2026-12-01" };
-    const given = { notKnown: "the client does not know",
-      askedOf: "client-owner" };
+    const given = { notKnown: "the client does not know" };
     it.each([
       `${G}.baselineValue`, `${G}.targetValue`, `${G}.targetDate`,
       `${G}.costCeiling`, "body.budget.mediaMonthly",
@@ -137,13 +135,11 @@ describe("client-brief", () => {
   });
 
   it("rejects a not-known without its how, at the how", () => {
-    expect(path("body.snapshot.phone",
-      { notKnown: "", askedOf: "Faisal" }))
+    expect(path("body.snapshot.phone", { notKnown: "" }))
       .toBe("body.snapshot.phone.notKnown");
   });
   it("accepts a not-known with its how, where the template allows", () => {
-    const v = { notKnown: "The analyst copies it from the footer",
-      askedOf: "the marketing analyst" };
+    const v = { notKnown: "The client gave no number" };
     expect(path("body.snapshot.phone", v)).toBe("");
     expect(path("body.snapshot.licenceNumber", v)).toBe("");
   });

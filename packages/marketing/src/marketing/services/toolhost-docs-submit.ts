@@ -17,6 +17,7 @@ import { marketingReadView } from "./orchestrator-facts";
 import {
   marketingOrderAnswers, marketingSignedFor,
 } from "./intake-signed";
+import { marketingBriefLeftOut } from "./toolhost-brief";
 import { marketingDocHash } from "./toolhost-doc-hash";
 import { marketingTermsCheck } from "./toolhost-terms";
 import { marketingCiteSweep } from "./toolhost-cite";
@@ -254,6 +255,10 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
         version: envelope.version, status: envelope.status,
         ...await marketingPackGateNotes(envelope.artifact, doc.body) }) : a;
     });
+  if (r.ok && !await marketingBriefLeftOut(env, i)) {
+    return marketingToolNo("store-failed", "the brief is filed; what it "
+      + "left out could not be told to the team");
+  }
   return r.ok ? marketingOk({ output: r }) : refusal(r.code, r.message);
 }
 

@@ -6,8 +6,8 @@ way (or its date is set). Inputs: the intake files, links and notes,
 triage note, observed data, and the set-up (profile, content choice,
 settings). The brief starts once the intake is
 stored and the set-up is whole. A budget, a baseline, a rate, a target
-or a date may still be absent: write "Not known:", what would make it
-known and who is asked; never zero, never a placeholder.
+or a date may still be absent: write "Not known:" and why; never zero,
+never a placeholder, and no question to anyone.
 A goal number, date, ceiling or media budget the client has not
 given may instead be assumed, with its basis and a dated source: read
 [the assumed path](../frameworks/assumed-path.md) first. Record, in
@@ -99,14 +99,7 @@ Output: `client-brief` using
 11. Run the [hand-off test](../frameworks/handoff-quality.md) and the
    [pre-handoff checklist](../checklists/pre-handoff.md). Done when
    every item passes or is escalated with a reason.
-12. Write section 13, the questions for the client: every "Not
-    known:" once, grouped and worded for a client, each with why it is
-    asked. Ask nothing the intake answers. The engine names what waits
-    for each answer. The client receives the questions once: on the
-    client's screen and inbox in the product, in the pilot as a file
-    and a line on the page. The answers come back as intake; write the
-    next version of the brief from them.
-13. Give the account manager the brief for sign-off, then show it to
+12. Give the account manager the brief for sign-off, then show it to
     the client on the intake screen for factual confirmation (not
     strategy). Done when the client confirms or edits there, and each
     edit is applied and versioned.
@@ -118,9 +111,9 @@ Output: `client-brief` using
   one in the body, note the gap.
 - The goal cannot be reached at the stated budget: say so plainly in
   section 5; do not soften it to keep the client comfortable.
-- A section cannot be filled: write "Not known:" with how it will
-  be found and who is asked; never delete the section. Ask once if
-  work depends on it, otherwise record the assumption and continue.
+- A section cannot be filled: write "Not known:" and why; never delete
+  the section, and ask nobody: our team is told, and the work goes on
+  without it.
 
 ## Quality gate
 

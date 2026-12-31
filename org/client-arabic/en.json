@@ -1232,8 +1232,6 @@
   "notices": {
     "conceptsReadyTitle": "Your concepts are ready",
     "conceptsReadyBody": "Have a look and pick the one you like.",
-    "questionWaitingTitle": "We need one answer from you",
-    "questionWaitingBody": "A question is waiting so your work can go on.",
     "briefToApproveTitle": "Your brief is ready to approve",
     "briefToApproveBody": "Read it and confirm, and we will begin.",
     "roundDoneTitle": "Your round of changes is done",

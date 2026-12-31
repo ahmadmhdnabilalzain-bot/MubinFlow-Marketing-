@@ -1,15 +1,12 @@
 // The faults for which a client brief is returned. An honest "not
 // known" is never one: a missing answer is a standing, not a fault.
 import {
-  marketingBriefAsks, marketingBriefStanding, marketingQuestionRefusal,
-  marketingSameField,
+  marketingBriefAsks, marketingSameField,
 } from "./brief-standing";
-import type { BriefStanding } from "./brief-standing";
 
 /** Every reason a brief is returned. */
 export const BRIEF_FAULT_CODES = [
   "unsourced-value", "observed-as-stated", "already-answered",
-  "no-question", "question-without-gap", "recorded-question",
 ] as const;
 /** A reason a brief is returned. */
 export type BriefFaultCode = (typeof BRIEF_FAULT_CODES)[number];
@@ -115,37 +112,19 @@ function evidenceFaults(i: BriefReadInput): BriefFault[] {
       + "not the client's word" }));
 }
 
-function questionFaults(body: unknown, recorded: readonly string[]):
-BriefFault[] {
-  const q = valueAt(body, "questionsForClient") as
-    { questions?: { field: string }[] } | undefined;
-  const have = (q?.questions ?? []).map((x) => x.field);
-  const gaps = marketingBriefAsks(body);
-  const missing = gaps.filter((g) =>
-    !have.some((f) => marketingSameField(f, g.field))).map((g) => ({
-    code: "no-question" as const, field: g.field,
-    why: "the brief says not known and the client is never asked" }));
-  const open = gaps.map((g) => g.field);
-  const stale = have.filter((f) =>
-    !open.some((g) => marketingSameField(f, g))).map((f) => ({
-    code: "question-without-gap" as const, field: f,
-    why: "the client is asked what the brief already holds" }));
-  const staleAt = new Set(stale.map((x) => x.field));
-  const redundant = have.filter((f) => !staleAt.has(f)).flatMap((f) => {
-    const why = marketingQuestionRefusal(f, body, recorded);
-    return why === null ? [] : [{ code: "recorded-question" as const,
-      field: f, why: `the client is asked what is ${why}` }];
-  });
-  return [...missing, ...stale, ...redundant];
+// what was read from the licence, the site or a profile is not left out
+function readFaults(i: BriefReadInput): BriefFault[] {
+  return marketingBriefAsks(i.body).filter((a) => (i.recorded ?? [])
+    .some((r) => marketingSameField(r, a.field))).map((a) => ({
+    code: "already-answered" as const, field: a.field,
+    why: "already recorded from the site, profiles or licence" }));
 }
 
-/** The brief read: its faults, or its standing when it is signable. A
- * brief that is `awaiting-client` is signable. */
+/** The brief read: its faults, or nothing when it is signable. A
+ * line left out is not a fault. */
 export function marketingBriefReview(i: BriefReadInput):
-  { ok: true; standing: BriefStanding } | { ok: false;
-    faults: BriefFault[] } {
+  { ok: true } | { ok: false; faults: BriefFault[] } {
   const faults = [...valueFaults(i), ...evidenceFaults(i),
-    ...questionFaults(i.body, i.recorded ?? [])];
-  return faults.length > 0 ? { ok: false, faults }
-    : { ok: true, standing: marketingBriefStanding(i.body) };
+    ...readFaults(i)];
+  return faults.length > 0 ? { ok: false, faults } : { ok: true };
 }

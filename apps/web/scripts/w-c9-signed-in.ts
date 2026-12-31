@@ -36,7 +36,7 @@ const cookies = jar.flatMap((c: Ck) => ["--cookie",
   `${c.name}=${c.value}`]);
 const routes = ["/client", "/client/chat", "/client/brief",
   `/client/job/${w.job}`, `/client/job/${w.job}/concepts`,
-  "/client/orders", "/client/account", "/client/questions",
+  "/client/orders", "/client/account",
   "/client/waiting", "/client/plan"];
 const r = spawnSync("node", ["../../tools/app-judge.mjs", "--base",
   app.url, "--routes", routes.join(","), "--out", out, "--sizes",
