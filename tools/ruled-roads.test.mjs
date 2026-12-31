@@ -64,7 +64,8 @@ const NO_MAKER = {
   'talk-points': 'names which kind of message a turn is',
   'talk-ruled': 'asks whether a ruling is there',
   'talk-seats': 'gives the words to the roads named here',
-  'talk-superseded': 'whether a talk stands when a newer one ends it',
+  'talk-superseded': 'files a released finding again as the ruling; the '
+    + 'maker has the engine\'s order',
   'talk-second': 'what the manager is asked again',
   'talk-state': 'what a talk means',
   'talk-unfinished': 'who is asked next',
