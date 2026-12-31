@@ -153,16 +153,23 @@ export async function confirmHad(r, t, spec, at, file) {
       broke ??= e;
       continue;
     }
-    if (move === LATER) return out;
+    if (move === LATER) return whole(out, filed);
     if (!move.ok) return move;
     out = out?.held ? { ...move, held: true } : move;
     if (!out.held) break;
   }
   // thrown only where nobody moved: a move made is filed first
   if (broke && out === LATER) throw broke;
-  // a call made after the last move stays on record with it
-  return out !== LATER && out.talk && (filed.calls?.length ?? 0)
-    > (out.talk.calls?.length ?? 0)
+  return whole(out, filed);
+}
+
+/** `out` with what was filed after its move: the words and the calls of a
+ * side whose own move never came stay on the talk. */
+function whole(out, filed) {
+  if (out === LATER || !out.talk) return out;
+  const more = (k) => (filed[k]?.length ?? 0) > (out.talk[k]?.length ?? 0);
+  if (more('turns')) return { ...out, talk: filed };
+  return more('calls')
     ? { ...out, talk: { ...out.talk, calls: filed.calls } } : out;
 }
 
@@ -198,17 +205,20 @@ async function sideHad(r, t, spec, at, file, who) {
     now = again.talk;
     shown = now;
   }
+  // nobody is asked for now: what was said so far stays on the talk
+  const later = () => (now.turns.length > t.turns.length
+    ? { ok: true, talk: now, held: true } : LATER);
   // the manager answers `said` and the talk goes on on that ruling; else
   // `end` is what the step returns
   const put = async (said) => {
     const none = () => ({ end: holding(now, at, who,
       `${NO_ANSWER}${who}: ${said}`, { silent: true }) });
     const got = await answered(now, spec, now, file);
-    if (got === LATER) return { end: LATER };
+    if (got === LATER) return { end: later() };
     if (!got) return none();
     const again = await ruledOnQuestion(r, now, `${who} asked: ${said}`,
       got, at, ask);
-    if (again.later) return { end: LATER };
+    if (again.later) return { end: later() };
     if (again.silent) return none();
     if (!again.ok) return { end: again };
     now = again.talk;
@@ -230,7 +240,7 @@ async function sideHad(r, t, spec, at, file, who) {
   for (let n = 0; ; n += 1) {
     const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
       () => file(now));
-    if (h === LATER) return LATER;
+    if (h === LATER) return later();
     if (!h) return holding(now, at, who, `${who} gave no confirmation.`,
       { silent: true });
     const said = words(h.words, who);
