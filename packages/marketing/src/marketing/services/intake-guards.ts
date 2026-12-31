@@ -44,7 +44,8 @@ type Guard = {
 };
 
 const PENDING = new RegExp("\\b(in (the )?process|applied|pending|not "
-  + "(yet )?(issued|received)|being (issued|processed))\\b");
+  + "(yet )?(issued|received)|being (issued|processed))\\b"
+  + "|قيد ال?(إصدار|اصدار|إجراء|اجراء)");
 const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
   + "(choice|call)|whatever you (think|like|want|prefer)|as you (like|"
   + "wish))\\b");
@@ -54,7 +55,8 @@ const ASKED = new Set<string>(MARKETING_POSITIONING_FIELDS);
 export const MARKETING_GUARDS: readonly Guard[] = [
   { name: "licence-held", kind: "must", refuses: (q, v, _value, f) =>
     q.field === "licence" && f?.sector !== undefined
-    && q.requiredFor?.includes(f.sector) && !/\p{Nd}/u.test(v)
+    && q.requiredFor?.includes(f.sector)
+    && (!/\p{Nd}/u.test(v) || PENDING.test(v))
       ? '"licence" stays open: your sector needs it, so give its number, '
         + "authority and end date; applied for is not issued" : undefined },
   { name: "logo-file", kind: "must", refuses: (q, _v, _value, f) =>

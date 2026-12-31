@@ -37,7 +37,8 @@ async function chat(field: string, words: string,
 }
 
 const UNHELD = ["applied, still being processed", "in process",
-  "قيد الإصدار", "no", "none", "We have none."];
+  "قيد الإصدار", "no", "none", "We have none.",
+  "applied, application 5567", "طلب 5567 قيد الإصدار"];
 
 describe("a licence the sector requires", () => {
   it.each(UNHELD)("is not kept by saying it again: %s", async (v) => {
