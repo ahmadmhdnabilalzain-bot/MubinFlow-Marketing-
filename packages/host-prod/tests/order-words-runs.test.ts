@@ -54,7 +54,8 @@ async function dispute(id: string, got: string[]) {
     got.push(q);
     return JSON.stringify({ stands: false, words: "Make it again." });
   } }, { job: id });
-  await settle(home.talks, { id, ...home, channel: "approval-return", client: "c1",
+  await settle(home.talks, { id, ...home, channel: "approval-return", client:
+    "c1",
     opener: "creative-director", answerer: "copywriter",
     about: "The first line is too long.", rounds: 1,
     work: () => "The draft: Come in today and try our bread.",

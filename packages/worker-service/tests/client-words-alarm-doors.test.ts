@@ -37,7 +37,8 @@ describe.each([["worker service", worker], ["account manager's tool", tool]])(
     it("is answered there, and raised again while still missing",
       async () => {
         const { r } = await refused();
-        const ruled = () => marketingClientWords(r.ports.store, CLIENT);
+        const ruled = () =>
+          marketingClientWords(r.ports.store, CLIENT, undefined);
         const miss = () => expect(ruled()).rejects.toThrow(/no chat message/);
         await miss();
         await miss();
@@ -53,7 +54,7 @@ describe.each([["worker service", worker], ["account manager's tool", tool]])(
         expect(await open(r)).toEqual([FIRST]);
         // the words are there: the ruling goes on, nothing new is raised
         await door(r, FIRST);
-        expect(await marketingClientWords(r.ports.store, CLIENT,
+        expect(await marketingClientWords(r.ports.store, CLIENT, undefined,
           { goal: "more walk-ins" })).toContain("more walk-ins");
         expect(await open(r)).toEqual([]);
       });
