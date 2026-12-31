@@ -51,16 +51,12 @@ vi.mock("../src/app/client/actions", () => Object.fromEntries(
     "decideDocument", "sayNo",
     "askRevision", "approvePiece", "disconnectPlatform"].map((n) =>
     [n, async () => undefined])));
-vi.mock("../src/lib/line-text", () => ({
-  lineNamer: async () => (d: string) => d,
-}));
 
 const piece = { id: "P-1", platform: "instagram", kind: "image",
   words: "Fresh bread every morning.", media: [], dueAt: "2026-12-20",
   state: "waiting", version: 1, returned: [] };
 const line = (description: string, kind = "content") => ({ kind,
-  description, quantity: 12, unitFils: 4_000, netFils: 48_000,
-  taxNote: false });
+  description, quantity: 12, unitFils: 4_000, netFils: 48_000 });
 const order = { id: "o-1",
   period: { start: "2026-12-20", end: "2027-02-02", days: 45 },
   state: "paid", lines: [line("picture post on instagram")],
@@ -226,7 +222,7 @@ describe("the words of the client's screens and documents", () => {
     const { invoiceRows } = await import("@payroll/marketing-signup");
     const rows = invoiceRows({ title: "Invoice", number: "INV-1",
       issuedOn: "2026-12-01", supplier: { name: "Agency" },
-      customer: { name: "Bakes" }, lines: [{ kind: "content",
+      customer: { name: "Bakes" }, lines: [{ kind: "service",
         description: "picture post on instagram", quantity: 12,
         unitFils: 4_000, netFils: 48_000 }], netFils: 48_000,
       grossFils: 48_000 } as never);

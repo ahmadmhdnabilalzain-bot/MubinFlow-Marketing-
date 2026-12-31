@@ -87,7 +87,7 @@ export function invoiceRows(v: Invoice): Row[] {
       ar: row("registration-number"), value: s.commercialRegistration }] : []),
     { en: "To", ar: row("to"), value: v.customer.name }];
   for (const l of v.lines) {
-    rows.push({ en: l.description, ar: lineAr(l.kind),
+    rows.push({ en: l.description, ar: row("line-service"),
       value: `${l.quantity} x ${fromFils(l.unitFils)} = `
         + fromFils(l.netFils) });
   }
@@ -98,5 +98,4 @@ export function invoiceRows(v: Invoice): Row[] {
   return rows;
 }
 
-const lineAr = (k: string) => k === "content" ? row("line-content")
-  : k === "boosting" ? row("line-boosting") : row("line-service");
+

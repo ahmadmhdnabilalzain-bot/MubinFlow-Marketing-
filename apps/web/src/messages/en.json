@@ -776,7 +776,6 @@
       }
     },
     "money": {
-      "each": "{n} at {price} each",
       "total": "Total",
       "seoNote": "SEO: Ranking in",
       "seoMore": "Google search results.",
@@ -787,21 +786,7 @@
       "aioNote": "AIO: Appearing in the summary",
       "aioMore": "Google shows above its results.",
       "sxoNote": "SXO: The page people land on answers",
-      "sxoMore": "them and leads them to get in touch.",
-      "boostNote": "Passed on at cost; tax treatment is for your accountant.",
-      "line": {
-        "present": {
-          "picture post": "Picture post",
-          "carousel post": "Carousel post",
-          "reel": "Reel",
-          "short film": "Short film",
-          "story": "Story",
-          "creator-style film": "Creator-style film"
-        },
-        "piece": "{present} on {platform}",
-        "pieceSeconds": "{present} on {platform}, {n} seconds",
-        "boosting": "Boosting of published pieces"
-      }
+      "sxoMore": "them and leads them to get in touch."
     },
     "plan": {
       "title": "Your plan",
@@ -1314,11 +1299,6 @@
         "standard": "Standard",
         "ambitious": "Ambitious"
       },
-      "line": {
-        "content": "Content",
-        "boosting": "Boosting",
-        "service": "Service"
-      },
       "service": {
         "website": "I want a website: after the tier, we open a chat about it"
       },
@@ -1354,7 +1334,6 @@
         "payment-failed": "Payment failed",
         "paid": "Paid"
       },
-      "taxNote": "Passed on at cost: tax treatment to be confirmed.",
       "margin": {
         "title": "Margin by order",
         "lead": "Each order's price, what it cost by kind, and what was left.",
