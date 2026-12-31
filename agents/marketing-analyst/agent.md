@@ -825,7 +825,8 @@ tools:
   - reviewed by: none
   - signed off by: `account-manager`
   - client approval: none
-  - needs first: `client-brief` (signed-off); `access-checklist` (signed-off)
+  - needs first: `marketing-strategy` (signed-off); `client-brief` (signed-off);
+    `access-checklist` (signed-off)
   - needs first for v2: `marketing-strategy` (signed-off); `budget-allocation`
     (signed-off)
   - hands off to: `web-developer`, `ppc-specialist`, `seo-specialist`,
@@ -853,7 +854,7 @@ tools:
   - reviewed by: none
   - signed off by: `account-manager`
   - client approval: none
-  - needs first: `measurement-plan` (signed-off)
+  - needs first: `measurement-plan` (signed-off, v2)
   - hands off to: `account-manager`, `performance-lead` (one Hand-off row for
     each, and no other; the signer and reviewers are reached by the sign-off
     route, not a Hand-off row)

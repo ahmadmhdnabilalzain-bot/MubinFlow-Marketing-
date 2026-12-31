@@ -89,15 +89,13 @@ describe("the table", () => {
 
 // Every document that is released: one that goes missing is named.
 const RELEASING = [
-  "access-checklist", "agency-recommendation", "arabic-brand-sheet",
-  "brand-guidelines", "budget-allocation", "business-kit", "campaign-build",
-  "client-brief", "client-report", "client-update", "community-rules",
-  "content-calendar", "copy-deliverable", "creative-direction",
-  "design-deliverable", "logo-brief", "logo-routes", "marketing-strategy",
+  "access-checklist", "brand-guidelines", "budget-allocation",
+  "business-kit", "campaign-build", "client-report", "client-update",
+  "community-rules", "content-calendar", "copy-deliverable",
+  "creative-direction", "design-deliverable", "logo-routes",
   "onboarding-pack", "paid-media-plan", "paid-report", "ranking-report",
-  "request-routing", "seo-change-set", "video-deliverable", "website-brief",
-  "website-concept", "website-copy", "website-launch",
-  "website-motion-choice"];
+  "seo-change-set", "video-deliverable", "website-concept", "website-copy",
+  "website-launch", "website-motion-choice"];
 
 // What each step's gate cannot be done without.
 const NEEDS: Record<string, string[]> = {

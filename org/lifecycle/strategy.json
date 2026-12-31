@@ -25,6 +25,7 @@
     },
     "measurement-plan": {
       "needs": [
+        { "artifact": "marketing-strategy", "status": "signed-off" },
         {
           "artifact": "client-brief",
           "status": "signed-off"
@@ -71,6 +72,7 @@
     },
     "competitor-watch": {
       "needs": [
+        { "artifact": "research-dossier", "status": "signed-off" },
         {
           "artifact": "client-brief",
           "status": "signed-off"
@@ -163,6 +165,7 @@
     },
     "content-pillars": {
       "needs": [
+        { "artifact": "marketing-strategy", "status": "signed-off" },
         {
           "artifact": "client-brief",
           "status": "signed-off"

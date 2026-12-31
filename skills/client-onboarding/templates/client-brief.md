@@ -30,7 +30,6 @@ here: the marketing strategy owns it.
 - Built from: the intake record and the set-up, named in words
 - Sign-off: `account-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
-- Release: <person>, <YYYY-MM-DD>, level <n> | standing release <name>
 
 ## 1. Snapshot
 - Legal name and trade name.

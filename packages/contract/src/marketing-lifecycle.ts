@@ -300,7 +300,9 @@ export const MARKETING_LIFECYCLE = {
   },
   "performance-dashboard": {
     stage: "optimisation",
-    needs: [{ artifact: "measurement-plan", status: "signed-off" }],
+    needs: [
+      { artifact: "measurement-plan", status: "signed-off", version: "v2" },
+    ],
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -1195,6 +1197,7 @@ export const MARKETING_LIFECYCLE = {
   "measurement-plan": {
     stage: "strategy",
     needs: [
+      { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "client-brief", status: "signed-off" },
       { artifact: "access-checklist", status: "signed-off" },
     ],
@@ -1222,7 +1225,10 @@ export const MARKETING_LIFECYCLE = {
   },
   "competitor-watch": {
     stage: "strategy",
-    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    needs: [
+      { artifact: "research-dossier", status: "signed-off" },
+      { artifact: "client-brief", status: "signed-off" },
+    ],
     cadence: "monthly",
     holds: "record",
     clientApproval: "none",
@@ -1296,6 +1302,7 @@ export const MARKETING_LIFECYCLE = {
   "content-pillars": {
     stage: "strategy",
     needs: [
+      { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "client-brief", status: "signed-off" },
       { artifact: "research-dossier", status: "signed-off" },
     ],

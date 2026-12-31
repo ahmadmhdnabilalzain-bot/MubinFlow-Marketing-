@@ -17,8 +17,6 @@ request routing](../playbooks/scope-change.md).
 - Built from: `roadmap-90d` v<n>, `work-request` v<n>
 - Sign-off: `managing-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
-- Release: who, YYYY-MM-DD, level <n>; class `send-request-routing-to-client`
-  (shown) or, signed, `move-client-date-or-scope` (`ref` this version)
 
 ## Request
 Sender (name and role); date (YYYY-MM-DD); channel; the client's words,
