@@ -12282,3 +12282,5 @@ lab/w-texture-pack/covers/wood-oak-planks.webp | screenshots or outputs; the run
 lab/w-texture-pack/covers/wood-walnut-planks.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 25974 | 570732692376c74d
 docs/verification/task3-proof/forty-day-mend.patch | patches files no longer in this tree; the lead ruled it goes | tools/, HANDOVER.md (31 Dec) | 1262 | d74c7784032816f4
 docs/verification/task3-proof/runner-mends.patch | patches files no longer in this tree; the lead ruled it goes | tools/, HANDOVER.md (31 Dec) | 14647 | 44a2b01e3112ec2c
+packages/host-prod/tests/social-live.test.ts | a dead test of old work: its saved pieces of 21 December are not the mix sold, and its replay fails the same on main (lead's ruling) | grep of its name over the tree: no other code reads it | 6803 | 3c0748da886dd880
+docs/verification/w-socprod-live-pieces.json | the saved pieces that only the dead replay test read (lead's ruling) | grep of its name over the tree: no other code reads it | 8590 | af308f19d0d4daef
