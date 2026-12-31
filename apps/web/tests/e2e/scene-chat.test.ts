@@ -29,8 +29,8 @@ async function seed(): Promise<{ folder: string; tune: string }> {
   const w = await jobWorld();
   const later = new Date(Date.now() + 90 * 864e5).toISOString()
     .slice(0, 10);
-  const second = await w.w.flow.choose(CLIENT, "lean",
-    { start: later, days: 45 }, "website");
+  const second = await w.w.flow.choose(CLIENT, { start: later, days: 45 },
+    "website");
   if (!second.ok || !second.job) throw new Error("no second order");
   jobs["en"] = w.job;
   jobs["ar"] = second.job;

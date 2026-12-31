@@ -18,7 +18,6 @@ const TALK = [
 ];
 
 async function main() {
-  process.env["MARKETING_SIGNUP_DEMO_TIERS"] = "1";
   const kit = await hostKit();
   const s = kit.ports.store;
   const at = new Date().toISOString();
@@ -31,7 +30,7 @@ async function main() {
     mobile: "+971500000000", createdAt: at });
   const w = await world(kit);
   const start = uaeDayAt(); // the order gate counts days in the UAE
-  const c = await w.flow.choose(CLIENT, "standard", { start, days: 45 },
+  const c = await w.flow.choose(CLIENT, { start, days: 45 },
     "website");
   if (!c.ok) throw new Error(c.message);
   const orderId = marketingPeriodOrderId(CLIENT,

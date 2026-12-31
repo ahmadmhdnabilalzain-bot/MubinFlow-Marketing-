@@ -25,7 +25,7 @@ type Page = import("playwright").Page;
 
 const up = () => startApp(folder, 3130, { MARKETING_AUTH: "scripted",
   MARKETING_SIGNUP: "scripted",
-  MARKETING_SIGNUP_DEMO_TIERS: "1",
+
   MARKETING_PRICES_FILE: testPrices(folder) });
 
 /** The client answers their order's list, then looks at it again. */
@@ -171,6 +171,22 @@ describe("sign-up, tier, payment, invoice", () => {
   });
 });
 
+describe("study progress", () => {
+  it("with no fee, shows the study's progress at once", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390,
+      height: 844 } });
+    const p = await ctx.newPage();
+    await signUp(p, "np@example.test", "Nofee Cafe");
+    expect(await p.locator("[data-testid=progress-count]").innerText())
+      .toContain("0 of 9");
+    expect(await p.locator("[data-testid=questions]").count()).toBe(1);
+    await p.screenshot({ path: path.join(tmpdir(), "progress.png"),
+      fullPage: true });
+    await ctx.close();
+  }, 120_000);
+
+});
+
 // last: it stops the priced app, since one folder runs one dev server
 describe("with no price set", () => {
   it("shows no order button and says why", async () => {
@@ -181,7 +197,7 @@ describe("with no price set", () => {
     const none = path.join(folder, "prices.json");
     writeFileSync(none, JSON.stringify(table));
     app = await startApp(folder, 3131, { MARKETING_SIGNUP: "scripted",
-      MARKETING_SIGNUP_DEMO_TIERS: "1", MARKETING_PRICES_FILE: none });
+ MARKETING_PRICES_FILE: none });
     const ctx = await browser.newContext();
     const p = await ctx.newPage();
     await signUp(p, "unpriced@example.test", "Rimal Cafe");

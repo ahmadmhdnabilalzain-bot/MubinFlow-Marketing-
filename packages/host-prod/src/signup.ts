@@ -11,7 +11,7 @@ import {
   fromFils, handleCallback,
   closePayPage, invoiceRows, loadPriceTable, loadTexts, maySpendOn, scriptedPay,
   scriptedProof, showAed, storeBook, storeListMissing,
-  storeTiers, supplierOf, uaeDay,
+  supplierOf, uaeDay,
   type PayEvent, type Supplier,
 } from "@payroll/marketing-signup";
 import { livePayOnly } from "@payroll/marketing-pay-stripe";
@@ -53,8 +53,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
     },
     ...holds,
     paymentsOn: o.paymentsOn ?? (() => paymentsOn()),
-    onPaid: (order) => onPaid(order),
-    tiers: storeTiers(h.ports.store, now) });
+    onPaid: (order) => onPaid(order) });
   // LEDGER 4rp: the verified payment puts a unit that starts the order
   // at once, so the concept run waits for no tick and no person
   const onPaid = async (order: { client: string; id: string; service?:

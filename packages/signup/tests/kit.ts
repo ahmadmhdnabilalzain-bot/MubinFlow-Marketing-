@@ -8,8 +8,7 @@ import {
 } from "@payroll/contract";
 import {
   createFlow, handleCallback, loadTexts, scriptedPay,
-  scriptedProof, storeBook, storeTiers, tierLinesFrom,
-  type PriceTable, type Supplier,
+  scriptedProof, storeBook, type PriceTable, type Supplier,
 } from "../src";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -17,16 +16,6 @@ export const supplier: Supplier = { issuer: "operator-own",
   tradeName: "Example Agency LLC", address: "Dubai, United Arab Emirates",
   contact: "billing@example.test", placeholder: true };
 
-export const standard = tierLinesFrom({
-  tier: "standard", boostingForPeriod: "400.00",
-  plan: [
-    { platform: "instagram", kind: "image", presents: "picture-post",
-      perWeek: 3, priceEach: "8.03" },
-    { platform: "instagram", kind: "short-video", presents: "reel",
-      lengthSeconds: 15, perWeek: 2, priceEach: "75.47" }],
-  services: [{ service: "search", workId: "search-month",
-    name: "SEO, GEO, AEO, AIO and SXO", priceForPeriod: "1500.00" }] })!;
-export const BOOSTING_FILS = 40_000;
 /** The period a client chooses: 45 days from a day it picked. */
 export const PERIOD = { start: "2026-12-20", days: 45 };
 export const PERIOD_KEY = "2026-12-20-45d";
@@ -59,7 +48,6 @@ export function world(opts: { strict?: boolean;
   const prices = (opts.prices ?? { ...PRICES }) as Record<string, number>;
   const flow = createFlow({ book, proof: proof.port, pay: pay.port,
     supplier, texts, now,
-    tiers: storeTiers(host.ports.store, now),
     ...(opts.strict ? { strictJobs: true } : {}),
     ...(opts.planned ? { planned: async () => opts.planned } : {}),
     // every order is paid for only on a full intake list and a price
@@ -92,7 +80,7 @@ export async function newClient(w: ReturnType<typeof world>) {
 export async function signedUp(w: ReturnType<typeof world>,
   service?: string) {
   const c = { client: await newClient(w) };
-  const o = await w.flow.choose(c.client, "", PERIOD,
+  const o = await w.flow.choose(c.client, PERIOD,
     service ?? SERVICE);
   if (!o.ok) throw new Error(o.message);
   return { client: c.client, order: o.order };

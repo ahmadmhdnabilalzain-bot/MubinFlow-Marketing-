@@ -17,7 +17,7 @@ export async function orderService(form: FormData) {
   if (!service) {
     redirect(`/checkout/${client}?error=service-not-picked`);
   }
-  const r = await w.flow.choose(client, "",
+  const r = await w.flow.choose(client,
     { start: String(form.get("start") ?? ""),
       days: Number(form.get("days")) }, service,
     // only a client that says it is changing that order's dates closes it

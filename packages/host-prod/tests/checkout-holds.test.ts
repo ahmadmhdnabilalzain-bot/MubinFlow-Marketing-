@@ -23,8 +23,8 @@ const state = (w: W, order = w.order) => w.s.flow.payState(CLIENT, order);
 
 /** A further order of `service`, with the chat's language answer. */
 async function other(w: W, service: string, said?: string) {
-  const c = await w.s.flow.choose(CLIENT, "standard",
-    { start: "2027-03-01", days: 45 }, service);
+  const c = await w.s.flow.choose(CLIENT, { start: "2027-03-01", days: 45 },
+    service);
   if (!c.ok) throw new Error(c.message);
   if (said) {
     await w.h.ports.store.transaction(CLIENT, async (tx) => {

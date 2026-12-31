@@ -14,7 +14,7 @@ const by = { kind: "agent", id: "creative-director" } as const;
 const ORDER = `${C}-2026-12-01-31d`;
 const order = (state: "paid" | "awaiting-payment") => ({ id: ORDER,
   client: C, period: { start: "2026-12-01", end: "2026-12-31", days: 31 },
-  tier: "website", lines: [{ kind: "service", description: "Website",
+  lines: [{ kind: "service", description: "Website",
     quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
   grossFils: 100, 
   state, notices: [], createdAt: "2026-12-16T08:00:00.000Z" });

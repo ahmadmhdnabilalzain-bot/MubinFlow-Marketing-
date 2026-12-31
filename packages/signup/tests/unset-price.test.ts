@@ -22,8 +22,8 @@ type Opts = NonNullable<Parameters<typeof world>[0]>;
 async function ordered(service: string, opts: Opts) {
   const w = world({ paymentsOn: true, ...opts });
   const { client } = await signedUp(w);
-  const o = await w.flow.choose(client, "standard",
-    choiceFor(service, "2026-12-20", 30)!, service);
+  const o = await w.flow.choose(client, choiceFor(service, "2026-12-20", 30)!,
+    service);
   if (!o.ok) throw new Error(o.message);
   if (service === "organic-social") {
     await w.book.saveOrder({ ...o.order, package: 1 });

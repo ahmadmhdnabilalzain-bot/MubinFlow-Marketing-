@@ -23,7 +23,7 @@ export async function paidOrder(h: ProdHost & { time: { iso(): string } },
     expect(made.ok ? "" : made.message, kind).toBe("");
   };
   await put("signup-order", { id: o.order, client: o.client,
-    tier: "standard", service: o.service ?? "website",
+    service: o.service ?? "website",
     period: { start: "2026-12-08", end: "2026-12-08", days: 1 },
     lines: [{ kind: "service", description: "Work", quantity: 1,
       unitFils: 1, netFils: 1 }],

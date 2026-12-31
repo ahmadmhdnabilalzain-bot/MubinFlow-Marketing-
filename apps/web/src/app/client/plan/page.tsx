@@ -51,7 +51,7 @@ export default async function Plan() {
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-lg font-semibold">{named.length
             ? <ServiceNames of={named} lang={lang} />
-            : name(order.tier)}</h2>
+            : t("title")}</h2>
           {paymentsOn() && (order.state === "paid" || owed)
             ? <Badge tone={order.state === "paid" ? "accent"
             : "warn"}>{t(`orderState.${order.state}` as never)}</Badge>

@@ -2,7 +2,7 @@
 // list is missing. The door reads the list itself, on every road.
 import { describe, expect, it } from "vitest";
 import { marketingIntakeSet } from "@payroll/marketing/marketing";
-import { createFlow, storeListMissing, storeTiers } from "../src";
+import { createFlow, storeListMissing } from "../src";
 import { PERIOD, signedUp, supplier, world } from "./kit";
 import { giveList } from "./list-kit";
 
@@ -14,10 +14,9 @@ async function setup(service: string | undefined = SERVICE) {
   const { client } = await signedUp(w);
   const flow = createFlow({ book: w.book, proof: w.proof.port,
     pay: w.pay.port, supplier, texts: w.texts, now: w.now,
-    tiers: storeTiers(w.host.ports.store, w.now),
     prices: { [SERVICE]: 100_000 },
     listMissing: storeListMissing(w.host.ports.store) });
-  const o = await flow.choose(client, "standard",
+  const o = await flow.choose(client,
     { start: "2027-03-01", days: PERIOD.days }, service);
   if (!o.ok) throw new Error(o.message);
   const id = o.order.id;
@@ -64,14 +63,5 @@ describe("the payment door reads the list", () => {
     const d = await setup();
     await giveList(d.w.host.ports.store, d.client, "another", SERVICE);
     expect(await d.pay()).toMatchObject(shut);
-  });
-  it("asks a tier order for every service in the tier", async () => {
-    const d = await setup(undefined);
-    expect(await d.pay()).toMatchObject(shut);
-    await d.give("organic-social");
-    await d.give("paid-social");
-    expect(await d.pay()).toMatchObject(shut);
-    await d.give(SERVICE);
-    expect(await d.pay()).toMatchObject({ ok: true });
   });
 });

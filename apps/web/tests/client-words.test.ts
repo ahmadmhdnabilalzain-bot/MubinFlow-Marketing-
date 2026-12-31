@@ -61,7 +61,7 @@ const piece = { id: "P-1", platform: "instagram", kind: "image",
 const line = (description: string, kind = "content") => ({ kind,
   description, quantity: 12, unitFils: 4_000, netFils: 48_000,
   taxNote: false });
-const order = { id: "o-1", tier: "standard",
+const order = { id: "o-1",
   period: { start: "2026-12-20", end: "2027-02-02", days: 45 },
   state: "paid", lines: [line("picture post on instagram")],
   netFils: 48_000, grossFils: 48_000 };

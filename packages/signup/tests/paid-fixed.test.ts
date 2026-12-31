@@ -43,13 +43,13 @@ describe.each([["paid", false], ["held", true]])("a %s order", (_, held) => {
     const t = await taken(held as boolean);
     const before = await t.read();
     const changes: Partial<Order>[] = [{ service: "website" },
-      { tier: "lean" }, { package: 2 }, { grossFils: 1 }];
+      { service: "logo-identity" }, { package: 2 }, { grossFils: 1 }];
     for (const more of changes) {
       await expect(t.w.book.amend(t.client, t.id, more)).rejects.toThrow();
       await t.w.book.saveOrder({ ...before, ...more });
     }
     expect(await t.read()).toEqual(before);
-    await t.w.flow.choose(t.client, "lean", PERIOD, "organic-social");
+    await t.w.flow.choose(t.client, PERIOD, "organic-social");
     expect(await t.read()).toEqual(before);
   });
 });

@@ -82,7 +82,7 @@ it("with no service named the link is the chat that asks which", () => {
 describe("answers still owed show the line and a working link", () => {
   it.each(["website", "logo-identity", "organic-social",
     "search-optimisation", "paid-social"])("%s", async (service) => {
-    const chosen = await w.w.flow.choose(CLIENT, "lean",
+    const chosen = await w.w.flow.choose(CLIENT,
       { start: uaeDayAt(), days: 45 }, service);
     if (!chosen.ok || !chosen.job) throw new Error("no order or job");
     const id = chosen.order.id;

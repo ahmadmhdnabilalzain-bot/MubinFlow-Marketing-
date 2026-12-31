@@ -15,7 +15,7 @@ import { decide } from "./decide";
 import { standInFloor } from "./floor-stand";
 import type { Road } from "./road";
 
-const SERVICE = "organic-social";
+export const SERVICE = "organic-social";
 
 /** The orchestrator again and again until a walk runs nothing. */
 export async function walk(r: Road, rounds = 40) {
@@ -129,7 +129,7 @@ async function answerLogo(r: Road) {
  * the whole brief, both kept on the order. */
 export async function orderAndSayYes(r: Road) {
   const { s, w } = r;
-  const c = await s.flow.choose(r.client, "standard",
+  const c = await s.flow.choose(r.client,
     { start: r.period.slice(0, 10), month: true }, SERVICE);
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
   r.order = c.order.id;

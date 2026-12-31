@@ -21,7 +21,7 @@ const period = (r: Rec) => (r.period ?? {}) as { start?: string;
   end?: string };
 
 export function orderFact(r: Rec): OrderFact {
-  return { id: str(r.id), client: str(r.client), tier: str(r.tier),
+  return { id: str(r.id), client: str(r.client),
     service: strOr(r.service), start: str(period(r).start),
     end: str(period(r).end), state: str(r.state),
     paidAt: strOr(r.paidAt), stage: strOr(r.stage) };
