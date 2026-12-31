@@ -142,6 +142,17 @@ packages/copy-lint/src/types.ts
 packages/copy-lint/src/verdict.ts
 packages/copy-lint/src/voice.ts
 packages/copy-lint/src/words.ts
+packages/copy-lint/tests/fixtures/ar-claims.txt
+packages/copy-lint/tests/fixtures/ar-clean.txt
+packages/copy-lint/tests/fixtures/ar-family11-after.txt
+packages/copy-lint/tests/fixtures/ar-family11-before.txt
+packages/copy-lint/tests/fixtures/ar-tells.txt
+packages/copy-lint/tests/fixtures/en-claims.txt
+packages/copy-lint/tests/fixtures/en-clean.txt
+packages/copy-lint/tests/fixtures/en-family11-after.txt
+packages/copy-lint/tests/fixtures/en-family11-before.txt
+packages/copy-lint/tests/fixtures/en-tells.txt
+packages/copy-lint/tests/fixtures/voice-cafe.json
 packages/cursor-library/live/gallery.ts
 packages/cursor-library/live/zoom.ts
 packages/delivery-profiles/src/captions-check.ts
@@ -236,6 +247,8 @@ packages/feed-opt/src/port.ts
 packages/feed-opt/src/rules.ts
 packages/feed-opt/src/run.ts
 packages/feed-opt/src/schema.ts
+packages/feed-opt/tests/fixtures/answers.json
+packages/feed-opt/tests/fixtures/products.json
 packages/field-library/src/cli.ts
 packages/field-library/src/store.ts
 packages/field-library/tests/audit-finish-day.test.ts

@@ -36,7 +36,7 @@ The mark files, the brief, the sizes and the tagline if there is one.
 
 ## Worked example (invented)
 
-Safwa Laundry (invented). Card 85 x 55 mm: horizontal lockup; stamp: the
+Safwa Laundry (invented). Card 90 x 50 mm: horizontal lockup; stamp: the
 small master at 30 mm, one colour. Colours: navy on white 11.44:1; the
 gold accent on white measures 1.96:1 so gold carries no text and appears
 only as a shape beside the navy.

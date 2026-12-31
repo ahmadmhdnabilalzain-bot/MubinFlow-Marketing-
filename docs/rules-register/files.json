@@ -18451,6 +18451,21 @@
    ]
   },
   {
+   "id": "packages/business-kit/src/card-size.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "/** Every printed item keeps at least SAFE inside the cut. ",
+    "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/business-kit/src/checks.ts",
    "rules": 2,
    "kinds": "all",

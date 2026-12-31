@@ -1,6 +1,7 @@
 // Business card face and letterhead as HTML and CSS, set by Takumi.
 // Same gated view, same palette tokens as the outline pieces; the
 // card is also rendered to PNG for a screen proof.
+import { CARD } from "./card-size";
 import type { Identity } from "@payroll/marketing-brand-kit";
 import { contrast } from "@payroll/marketing-brand-kit";
 import { onGround, tokensOf } from "./design";
@@ -16,7 +17,7 @@ const esc = (s: string): string => s.replace(/&/g, "&amp;")
 const dirOf = (s: string): string =>
   /[؀-ۿ]/.test(s) ? "rtl" : "ltr";
 
-export const CARD_MM: [number, number] = [90, 50];
+export const CARD_MM = CARD;
 export const A4_MM: [number, number] = [210, 297];
 
 function mark(id: Identity, v: View, hPx: number,

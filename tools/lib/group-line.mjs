@@ -29,9 +29,9 @@ export function groupLine(group, key, vars = {}) {
 }
 
 /** `key_1`, `key_2`, ... of a group, in order. */
-export function groupList(group, key) {
+export function groupList(group, key, vars) {
   const g = read(`groups/${group}.json`);
   const ids = Object.keys({ ...g.en, ...heldOf(group) })
     .filter((k) => k.startsWith(`${key}_`));
-  return ids.map((k) => groupLine(group, k));
+  return ids.map((k) => groupLine(group, k, vars));
 }

@@ -12,18 +12,15 @@ import { contrast } from "@payroll/marketing-brand-kit";
 import type { View } from "./gate";
 import { phoneRun } from "./gate";
 import { label } from "./labels";
+import { BLEED, CARD, CARD_SAFE, SAFE } from "./card-size";
 import { MM, type Page, lockupItems, mm, pageOps, rect } from
   "./page";
 import { bbox_ } from "./page-geom";
 import { type Qr, qrCmds } from "./qr";
 import { type Anchor, type Item, setLine, wrap } from "./typeset";
 
-export const BLEED = 3, SAFE = 5;
-/** A business card keeps 6 mm; every other printed item keeps SAFE. */
-export const CARD_SAFE = 6;
+export { BLEED, CARD, CARD_SAFE, SAFE };
 export const MAX_CARD_QR_MM = 14;
-/** The UAE business card: 90 x 50 mm trim, 3 mm bleed, 5 mm safe. */
-export const CARD: [number, number] = [90, 50];
 export const A4MM: [number, number] = [210, 297];
 
 /** One line of type of a card face, in millimetres (y down; `baselineMm`

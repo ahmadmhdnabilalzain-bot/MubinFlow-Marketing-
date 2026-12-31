@@ -17,7 +17,7 @@ shows both.
 
 ## Items
 
-- Business card, both editions, 85 x 55 mm, 200.
+- Business card, both editions, 90 x 50 mm, 200.
 - Letterhead, both editions, A4, 500.
 
 ## Proofs
