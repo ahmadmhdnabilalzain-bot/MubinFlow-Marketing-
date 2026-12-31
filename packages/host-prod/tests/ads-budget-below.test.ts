@@ -9,7 +9,7 @@ import { CLIENT, freshDb, host } from "./kit";
 const FIELDS = { platforms: [{ platform: "meta", adAccount: null },
   { platform: "tiktok", adAccount: null }], goal: "visits",
 emirates: ["dubai"], languages: ["english"], monthlyAdBudgetAed: 12000,
-tier: null, accounts: { "meta-page": "yes", "tiktok-identity": "yes" } };
+ accounts: { "meta-page": "yes", "tiktok-identity": "yes" } };
 
 describe("a budget lowered below a platform's least", () => {
   it("is refused with the least, and the team has a row", async () => {

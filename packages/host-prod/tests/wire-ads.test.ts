@@ -3,6 +3,7 @@
 // till, and rides on a renewal; one Zernio profile for a client; the
 // crisis hold and the ads jobs are joined. Recorded doors only: no real
 // ad account, no model, nobody is contacted.
+import { ALL_POINTS } from "../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it, vi } from "vitest";
 import { queuedMessages } from "@payroll/marketing-worker-service";
 import {
@@ -23,7 +24,7 @@ const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"],
   languages: ["english", "modern-standard-arabic"],
-  monthlyAdBudgetAed: 3000, tier: "start",
+  monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
@@ -257,9 +258,9 @@ describe("WLA-01: the creative maker of a paid order", () => {
       chatted(w.h.ports.store, "no promises");
       const ads = await adsDoorsOf(w.h, { ask: async () => ANSWER,
         sign: async () => '{"verdict":"clear","why":"signed"}',
-        read: async (a) => JSON.stringify(/promise results/.test(a.task)
-          ? { verdict: "stop", why: "a claim" }
-          : { verdict: "clear", why: "plain" }) });
+        read: async (a) => JSON.stringify({ ...(/promise results/
+          .test(a.task) ? { verdict: "stop", why: "a claim" }
+          : { verdict: "clear", why: "plain" }), points: ALL_POINTS }) });
       await ads.ports.preview.show(CLIENT, c.order.id, PLAN);
       const advice = await pgRecords(w.h.db, w.h.time.iso).get<{
         creatives: { held: boolean }[] }>("ads-preflight",

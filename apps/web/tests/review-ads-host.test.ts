@@ -32,7 +32,7 @@ function form(order: string) {
   for (const [k, v] of Object.entries({ order, platform: "meta",
     "meta-page": "yes",
     goal: "enquiries", emirate: "dubai", language: "english",
-    budget: "5000", tier: "",
+    budget: "5000",
     // the destination the goal needs (the page and its form)
     "lead-page": "100200300", "lead-form": "400500600",
     "lead-link": "https://bakery.example/enquire" })) f.append(k, v);

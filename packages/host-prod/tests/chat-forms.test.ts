@@ -25,18 +25,18 @@ describe("the forms the chat fills", () => {
     expect(port.asks("website")).toBeUndefined();
     expect(port.asks("search-optimisation")).toContain("dubai");
   });
-  it("asks for the ads package, which the pay door needs", async () => {
+  it("asks no package: paid ads is one service (5di)", async () => {
     const port = chatFormsPort(await prod());
     const form = { platforms: [{ platform: "meta", adAccount: null }],
       goal: "enquiries", emirates: ["dubai"], languages: ["english"],
-      monthlyAdBudgetAed: 3000, tier: null,
+      monthlyAdBudgetAed: 3000,
       accounts: { "meta-page": "yes" },
       destination: { kind: "instant-form", pageId: "100200300",
         formId: "400500600", link: "https://shop.ae/enquire" } };
-    expect(port.fault("paid-social", form)).toMatch(/^tier: /);
+    expect(port.fault("paid-social", form)).toBeUndefined();
     expect(port.fault("paid-social", { ...form, tier: "start" }))
-      .toBeUndefined();
-    expect(port.asks("paid-social")).not.toContain("| null");
+      .toContain('"tier"');
+    expect(port.asks("paid-social")).not.toMatch(/tier|package|\| null/);
   });
   it("asks which language, or the work would stop to ask after paying",
     async () => {
@@ -79,7 +79,7 @@ describe("the forms the chat fills", () => {
     const port = chatFormsPort(h);
     const form = { platforms: [{ platform: "meta", adAccount: null }],
       goal: "enquiries", emirates: ["dubai"], languages: ["english"],
-      monthlyAdBudgetAed: 3000, tier: "start",
+      monthlyAdBudgetAed: 3000,
       accounts: { "meta-page": "yes" },
       destination: { kind: "instant-form", pageId: "100200300",
         formId: "400500600", link: "https://shop.ae/enquire" } };

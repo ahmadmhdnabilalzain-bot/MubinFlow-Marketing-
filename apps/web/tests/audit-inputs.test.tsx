@@ -82,7 +82,7 @@ describe("the ads order form", () => {
     const to = await went(saveAdsForm(form({ order: "o1",
       platform: ["meta", "tiktok"], "account-meta": "act-99",
       goal: "sales", emirate: ["dubai"], language: ["english"],
-      budget: "lots", "lead-page": "700", tier: "grow" })));
+      budget: "lots", "lead-page": "700" })));
     expect(to).toContain("error=bad-input");
     const q: Record<string, string | string[]> = {};
     for (const [k, v] of new URL(to!, "http://x").searchParams) {
@@ -99,7 +99,6 @@ describe("the ads order form", () => {
         + `value="${v}" checked=""`));
     }
     expect(out).toMatch(/<option value="sales" selected/);
-    expect(out).toMatch(/<option value="grow" selected/);
   });
 
   it("never gives a long address back cut", async () => {
