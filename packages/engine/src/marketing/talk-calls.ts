@@ -10,7 +10,9 @@ import {
 } from "./talks";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import { marketingTalkCallsFrom } from "./talk-calls-from";
-import { marketingTalkSince, marketingTalkStuck } from "./talk-asked";
+import {
+  MARKETING_TALK_RETRY, marketingTalkSince, marketingTalkStuck,
+} from "./talk-asked";
 
 export type MarketingTalkCall = NonNullable<MarketingTalk["calls"]>[number];
 type Agent = MarketingTalk["asker"];
@@ -29,10 +31,21 @@ export const marketingTalkCalls = (t: MarketingTalk) =>
 const later = (at: string, minutes: number) =>
   new Date(Date.parse(at) + minutes * 60_000).toISOString();
 
+/** A try filed before turns carried the flag, in a record with no calls
+ * yet: read once, as its calls are first filed. */
+const oldTry = (t: MarketingTalk, x: MarketingTalk["turns"][number]) =>
+  t.calls === undefined && x.kind === "event"
+    && x.text === MARKETING_TALK_RETRY;
+
+/** `t` with its calls on it; an older record is read into them here,
+ * once, and its tries flagged. */
+export const marketingTalkOnFile = (t: MarketingTalk): MarketingTalk =>
+  t.calls !== undefined ? t : { ...t, calls: marketingTalkCalls(t),
+    turns: t.turns.map((x) => oldTry(t, x) ? { ...x, tried: true } : x) };
+
 /** A person's release or try: everyone starts afresh from it. */
 const freed = (t: MarketingTalk) => t.turns.map((x) => x.released === true
-  || (x.kind === "event" && x.text === "another try was asked for"))
-  .lastIndexOf(true);
+  || x.tried === true || oldTry(t, x)).lastIndexOf(true);
 
 /** After a ruling that stops the work: the asker who has a new version
  * to read, and the maker who was silent about acting on it. */
@@ -136,9 +149,9 @@ export function marketingTalkNotYet(t: MarketingTalk, who: Agent,
  * one for this instant has filed it already. */
 export function marketingTalkCalled(t: MarketingTalk, who: Agent,
   what: What, at: string): MarketingTalk {
-  const calls = marketingTalkCalls(t);
+  const read = marketingTalkOnFile(t), calls = read.calls!;
   if (calls.some((c) => c.by === who && c.at === at && c.end === undefined)) {
-    return { ...t, calls };
+    return read;
   }
   const from = given(t, who) ?? -1;
   const last = mine(t, who).at(-1);
@@ -148,7 +161,7 @@ export function marketingTalkCalled(t: MarketingTalk, who: Agent,
     || (who !== t.ruler && marketingTalkRepeats(t, who)));
   const n = !same ? 1 : last.at === at ? last.n : last.n + 1;
   // a call left open by a run that died is read as failed
-  return { ...t, calls: [...calls.map((c) => c.by === who
+  return { ...read, calls: [...calls.map((c) => c.by === who
     && c.end === undefined ? { ...c, end: "failed" as const } : c),
   { by: who, at, what, seen: t.turns.length, n }] };
 }
@@ -156,9 +169,9 @@ export function marketingTalkCalled(t: MarketingTalk, who: Agent,
 /** How the last call of `who` ended. */
 export function marketingTalkCallEnded(t: MarketingTalk, who: Agent,
   end: End): MarketingTalk {
-  const calls = marketingTalkCalls(t);
+  const read = marketingTalkOnFile(t), calls = read.calls!;
   const i = calls.map((c) => c.by === who).lastIndexOf(true);
-  return i < 0 ? t : { ...t,
+  return i < 0 ? t : { ...read,
     calls: calls.map((c, j) => (j === i ? { ...c, end } : c)) };
 }
 

@@ -7,6 +7,7 @@ import {
 } from "@payroll/engine/marketing";
 import { pointed, pointedSeats }
   from "../../../../../tools/lib/points-testkit.mjs";
+// @ts-expect-error the tools module ships no declarations
 import { unfinished } from "../../../../../tools/lib/talk-unfinished.mjs";
 import { iso, type Road, type World }
   from "../../../../../tools/lib/talk-clock-kit.mjs";

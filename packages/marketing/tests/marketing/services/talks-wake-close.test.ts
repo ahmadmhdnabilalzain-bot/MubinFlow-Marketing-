@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest";
 import { marketingSeatsAbove } from "@payroll/contract";
 import {
   marketingTalkAnswer, marketingTalkOpen, marketingTalkRuler,
-  marketingTalkUnheard, marketingTalkNeedsPerson, marketingTalkWakeAt, type MarketingTalk,
+  marketingTalkUnheard, marketingTalkNeedsPerson,
+  marketingTalkWakeAt, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
   MARKETING_TALK_TASK_CHANNELS, marketingWakeClient,

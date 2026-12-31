@@ -456,7 +456,9 @@ export const marketingTalkBookkeeping = (x: MarketingTalkTurn) =>
  * Words said with it are filed as their speaker's own turn. */
 export const marketingTalkRetry = (t: MarketingTalk, at: string,
   said?: { by: string; words: string }): MarketingTalk => {
-  const next = note(t, t.asker, RETRY, at);
+  const noted = note(t, t.asker, RETRY, at);
+  const next = { ...noted, turns: noted.turns.map((x, i) =>
+    i === noted.turns.length - 1 ? { ...x, tried: true } : x) };
   return said ? add(next, said.by as Agent, "ask", said.words, at) : next;
 };
 

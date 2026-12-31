@@ -4,7 +4,7 @@
 import { marketingSeatsAbove } from "@payroll/contract";
 import { marketingTalkNoes, type MarketingTalk } from "./talks";
 import {
-  marketingTalkCalls, marketingTalkParties, marketingTalkRulerMute,
+  marketingTalkParties, marketingTalkOnFile, marketingTalkRulerMute,
 } from "./talk-calls";
 
 type Agent = MarketingTalk["asker"];
@@ -38,7 +38,7 @@ export function marketingTalkWake(t: MarketingTalk, at: string):
   const due = parties.filter((c) => c.due <= at);
   if (!parties.length) return { talk: t, who: undefined, all: [] };
   // what was on file before this wake is read before its turns are added
-  let talk: MarketingTalk = { ...t, calls: marketingTalkCalls(t) };
+  let talk: MarketingTalk = marketingTalkOnFile(t);
   const all: Agent[] = [];
   for (const c of due.length ? due : parties.slice(0, 1)) {
     // a ruler silent as often as allowed: the one above owes it now

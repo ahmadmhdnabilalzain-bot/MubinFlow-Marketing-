@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkAnswer, marketingTalkOpen, marketingTalkRuler,
-  marketingTalkUnheard, marketingTalkNeedsPerson, marketingTalkWakeAt, type MarketingTalk,
+  marketingTalkUnheard, marketingTalkNeedsPerson,
+  marketingTalkWakeAt, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingTalkAskers } from
   "../../../src/marketing/services/talks-ask";

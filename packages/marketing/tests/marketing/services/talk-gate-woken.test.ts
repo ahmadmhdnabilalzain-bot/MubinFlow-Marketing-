@@ -2,7 +2,8 @@
 // asking a wake allows keeps what the ruler is shown (5dp).
 import {
   marketingTalkForced, marketingTalkOpen, marketingTalkUnheard,
-  marketingTalkUp, marketingTalkNeedsPerson, marketingTalkWakeAt, type MarketingSeen,
+  marketingTalkUp, marketingTalkNeedsPerson,
+  marketingTalkWakeAt, type MarketingSeen,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";

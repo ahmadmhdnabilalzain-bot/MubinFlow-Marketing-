@@ -75,7 +75,8 @@ async function world(channel: string, opener: string, to: string,
     (x: any) => x.closedAt === undefined
       && x.subject === `talk ${K}`)).records.map((x: any) =>
     x.record.figures);
-  return { kept, walk, rows, later: () => laterBy(r), hold, figures, runs: () => runs,
+  return { kept, walk, rows, later: () => laterBy(r), hold, figures,
+    runs: () => runs,
     mute: (x: boolean) => { mute = x; }, up: () => { down = false; } };
 }
 
