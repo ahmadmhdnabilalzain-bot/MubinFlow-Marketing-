@@ -2,7 +2,7 @@
 // talk held by silence is due at its own time; then ONE seat is asked
 // once. It makes nothing and pays for nothing, and no count ends a talk.
 import {
-  marketingTalkWake, marketingTalkWakeAt, type MarketingTalk,
+  marketingTalkNoes, marketingTalkWake, marketingTalkWakeAt, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports/store";
 import { marketingTellHandUps } from "./talks-told";
@@ -41,7 +41,9 @@ async function alarmed(store: MarketingStore, client: string,
   const subject = marketingTalkHeldSubject(t);
   if (!await marketingHeldAlarm(store, client, { talk: t, subject },
     subject,
-    `talk ${t.id} (${t.channel}): ${who} said nothing and is asked again`,
+    `talk ${t.id} (${t.channel}): ${who === t.ruler && marketingTalkNoes(t).length > 0
+      ? `${t.to} still asks about the ruling, and ${who} is asked again`
+      : `${who} said nothing and is asked again`}`,
     at, undefined, "account-manager", "talk-open")) {
     throw new Error(`talk ${t.id}: no alarm could be raised`);
   }

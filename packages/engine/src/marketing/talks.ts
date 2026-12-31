@@ -138,6 +138,16 @@ export const marketingTalkAskedAgain = (t: MarketingTalk) => {
       && y.by === x.by && y.text === x.text));
 };
 
+/** When the talk turned slow: the ruling that used up the rounds. A
+ * paced talk's wakes are all counted from it, so each wait is longer. */
+export const marketingTalkSlowSince = (t: MarketingTalk) => {
+  const now = since(t);
+  const retried = now.map((x) => freed(x)
+    || (x.kind === "event" && x.text === RETRY)).lastIndexOf(true);
+  return now.slice(retried + 1).filter((x) => x.kind === "ruling")
+    [MARKETING_TALK_ROUNDS - 1]?.at;
+};
+
 /** A no the manager is to answer now. */
 export const marketingTalkNoDue = (t: MarketingTalk) =>
   marketingTalkNoes(t).length > 0 && !marketingTalkPaced(t);
