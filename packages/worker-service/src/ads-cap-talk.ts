@@ -230,8 +230,11 @@ async function wake(o: Run) {
   const next = await marketingTalkWoken(o.r.e.host.ports.store,
     o.r.client, o.kept.talk, o.r.at);
   if (next === o.kept.talk) return;
+  const woke = next.turns.slice(o.kept.talk.turns.length);
   o.kept.talk = next;
-  if (next.turns.at(-1)!.by === SPECIALIST) {
+  // a redo still owed is reached by whichever side is woken
+  const owed = next.stands === false && !o.kept.redone;
+  if (woke.some((x) => x.by === SPECIALIST || (owed && x.reasked))) {
     tries(o, SPECIALIST_ASKS - 1);
   }
   await o.save();

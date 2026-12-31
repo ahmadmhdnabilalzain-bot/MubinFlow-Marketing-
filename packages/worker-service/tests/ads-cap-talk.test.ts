@@ -241,6 +241,29 @@ describe("the click cap before the plan", () => {
       await nothing(w.r);
     });
 
+  it("opens the specialist's paid question when another side's wake "
+    + "reaches it", async () => {
+    let ruledNow = false;
+    const w = world((a) => {
+      if (a.flag === "stands") {
+        ruledNow = true;
+        return { yes: false, words: "Set it lower." };
+      }
+      return a.flag === "takeBack" ? NO : ruledNow ? { words: "" } : NO;
+    });
+    let down = true, late = 0;
+    vi.mocked(w.r.ports.bid!).mockImplementation(async () => {
+      if (ruledNow && down) throw new Error("bidding is down");
+      if (ruledNow) late += 1;
+      return { aed: 3, why: "reason" };
+    });
+    await w.r.pay();
+    for (let i = 0; i < 3; i += 1) await w.run(1, i).catch(() => undefined);
+    down = false;
+    await w.run(1, 12).catch(() => undefined);
+    expect(late).toBeGreaterThan(0);
+  });
+
   it("goes on from a record that holds the old word", async () => {
     const w = world((_a, n) => n === 1 ? { yes: true, words: " " } : YES);
     await w.r.pay();

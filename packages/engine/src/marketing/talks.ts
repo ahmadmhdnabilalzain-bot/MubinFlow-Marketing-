@@ -370,16 +370,30 @@ export const marketingTalkNothing = (x: MarketingTalkTurn, who: string) =>
     || x.text!.startsWith(`${who} ${MARKETING_SENT_BACK}`));
 const UNCLEAR = "ruled without saying whether the work stands";
 
-/** The turns since the last answer, ruling, try again or wake of
- * `who`; `woken` where a wake is what they start from. */
+/** A turn that used one of `who`'s askings for `fact`: a reply sent back
+ * uses one as a silence does. */
+const used = (x: MarketingTalkTurn, who: string, fact: string) =>
+  x.kind === "event" && (x.text === `${who} ${fact}` || (fact === SILENT
+    && x.text!.startsWith(`${who} ${MARKETING_SENT_BACK}`)));
+
+/** The turns since the last answer, try again, wake or ruling; `woken`
+ * where a wake is what they start from. A new ruling gives a side its
+ * askings afresh, never one that has already fallen silent. */
 function sinceAsked(t: MarketingTalk, who: string) {
   const now = since(t);
   const mine = (x: MarketingTalkTurn) => x.reasked === true && x.by === who;
-  const from = now.map((x) => x.kind === "answer" || x.kind === "ruling"
-    || freed(x) || mine(x) || (x.kind === "event" && x.text === RETRY))
-    .lastIndexOf(true);
-  return { turns: now.slice(from + 1),
-    woken: from >= 0 && mine(now[from]!) };
+  let from = -1, woken = false, asked = 0;
+  now.forEach((x, i) => {
+    const quiet = asked >= (woken ? 1 : MARKETING_TALK_ASKS);
+    if (mine(x) || x.kind === "answer" || freed(x)
+      || (x.kind === "event" && x.text === RETRY)
+      || (x.kind === "ruling" && !quiet)) {
+      from = i;
+      woken = mine(x);
+      asked = 0;
+    } else if (used(x, who, SILENT)) asked += 1;
+  });
+  return { turns: now.slice(from + 1), woken };
 }
 
 /** `who` was asked for `fact` as often as allowed: `allowed` asks, and
@@ -387,11 +401,8 @@ function sinceAsked(t: MarketingTalk, who: string) {
 function spent(t: MarketingTalk, who: string, fact: string,
   allowed: number): boolean {
   const { turns, woken } = sinceAsked(t, who);
-  // a reply sent back used an asking as a silence does
-  return turns.filter((x) => x.kind === "event"
-    && (x.text === `${who} ${fact}` || (fact === SILENT
-      && x.text.startsWith(`${who} ${MARKETING_SENT_BACK}`))))
-    .length >= (woken ? 1 : allowed);
+  return turns.filter((x) => used(x, who, fact)).length
+    >= (woken ? 1 : allowed);
 }
 
 /** `who` said nothing as often as allowed: not called again until the

@@ -138,8 +138,27 @@ function oneClock(t: MarketingTalk, waits: Agent[]): Clock[] {
   return [{ who: who!, due }];
 }
 
+/** What follows a wake whose asking never reached its seat. */
+const UNREACHED = "was not reached when asked again";
+
+/** The note that `seat` was not reached by the asking of `at`. */
+export const marketingTalkUnreached = (t: MarketingTalk, seat: Agent,
+  at: string): MarketingTalk => ({ ...t, turns: [...t.turns,
+  { by: seat, kind: "event", text: `${seat} ${UNREACHED}`, at }] });
+
+/** `t` as the clock reads it: a wake that reached nobody was not made. */
+function reached(t: MarketingTalk): MarketingTalk {
+  const note = (x: MarketingTalkTurn) =>
+    x.kind === "event" && x.text === `${x.by} ${UNREACHED}`;
+  const lost = t.turns.filter(note);
+  return lost.length === 0 ? t : { ...t, turns: t.turns.filter((x) =>
+    !note(x) && !(x.reasked
+      && lost.some((y) => y.by === x.by && y.at === x.at))) };
+}
+
 /** Who the clock is to ask, and when. */
-export function marketingTalkClocks(t: MarketingTalk): Clock[] {
+export function marketingTalkClocks(was: MarketingTalk): Clock[] {
+  const t = reached(was);
   const waits = silent(t);
   if (!sided(t)) return oneClock(t, waits);
   const both = [...new Set([t.asker, t.to])];

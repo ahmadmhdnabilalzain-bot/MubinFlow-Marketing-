@@ -403,8 +403,19 @@ export async function marketingTalkUp(was: MarketingTalk,
   }
   for (let due = !marketingTalkRuled(t) || marketingTalkNoDue(t); ;
     due = true) {
+    // a manager that fails holds back no side that is due
+    let failed: unknown;
     if (due && !marketingTalkTakeBackOwed(t)) {
-      t = await rule(t, by, seats, now, keep);
+      const was = t;
+      try {
+        t = await rule(t, by, seats, now, async (u) => {
+          t = u;
+          await keep(u);
+        });
+      } catch (e) {
+        if (!marketingTalkRuled(was)) throw e;
+        failed = e;
+      }
     }
     if (marketingTalkTakeBackOwed(t)) {
       t = await takeBack(t, by, seats, now, keep);
@@ -423,6 +434,7 @@ export async function marketingTalkUp(was: MarketingTalk,
         took(move(t, who, marketingSaid(got.words, who), now())), who, got);
       await keep(t);
     }
+    if (failed !== undefined) throw failed;
     if (!marketingTalkNoDue(t)) {
       const done = await marketingTalkTake(t, seats, now(), keep);
       if (done.state === "confirmed") return done;

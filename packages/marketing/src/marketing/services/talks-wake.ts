@@ -2,7 +2,8 @@
 // talk held by silence is due at its own time; then each seat due is
 // asked once. It makes nothing and pays for nothing, and no count ends a talk.
 import {
-  marketingTalkNoes, marketingTalkStillAsks, marketingTalkWake,
+  marketingTalkNoes, marketingTalkStillAsks, marketingTalkUnreached,
+  marketingTalkWake,
   marketingTalkWakeAt,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -76,6 +77,22 @@ export async function marketingTalkWoken(store: MarketingStore,
   return talk;
 }
 
+/** An asking that threw with nothing of it on record is noted as not
+ * made, so that side is due at the next pass. */
+async function unreached(store: MarketingStore, client: string, id: string,
+  seat: MarketingTalk["asker"], at: string) {
+  const got = await store.get(client, "consult", id);
+  if (!got.ok) return;
+  const turns = got.record.turns!;
+  const i = turns.findLastIndex((x) => x.reasked && x.by === seat
+    && x.at === at);
+  if (i < 0 || turns.slice(i + 1).some((x) => x.by === seat)) return;
+  const w = await store.replace(client, "consult",
+    marketingTalkUnreached(got.record as MarketingTalk, seat, at),
+    got.version);
+  if (!w.ok) console.error(`talk ${id}: ${w.message}`);
+}
+
 /** Asks every due talk of `client` once. The wake is stored before the
  * seat is asked, so a second pass or a stopped run asks nobody twice. A
  * channel with no asker is left untouched and named in `unasked`. */
@@ -98,14 +115,22 @@ export async function marketingTalksWake(store: MarketingStore,
     const w = await store.replace(client, "consult", talk, version);
     // moved since it was read: the next pass reads it as it now is
     if (!w.ok) continue;
+    const fail = (e: unknown) =>
+      failed.push({ id: talk.id, why: String(e) });
     try {
       await alarmed(store, client, talk, who, at, wentUp(record, talk));
-      for (const seat of all) {
+    } catch (e) {
+      fail(e);
+    }
+    // each asking stands alone: one that throws stops no other
+    for (const seat of all) {
+      try {
         await ask(client, talk, seat);
         woken.push({ id: talk.id, who: seat });
+      } catch (e) {
+        fail(e);
+        await unreached(store, client, talk.id, seat, at);
       }
-    } catch (e) {
-      failed.push({ id: talk.id, why: String(e) });
     }
   }
   return { woken, unasked, failed };

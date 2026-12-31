@@ -26,21 +26,21 @@ const GATE = ["reader-panel", "arabic-approve"];
 /** A talk this long without a move has no run working on it. */
 export const MARKETING_GATE_TALK_LEFT_MS = 30 * 60_000;
 
-/** A wake is one asking: the walk stops before a second seat is called,
- * and what was said is kept, so a later pass goes on from it. */
+/** A wake is one asking of each seat woken: the walk stops before any
+ * other call, and what was said is kept, so a later pass goes on. */
 class Asked extends Error {}
 
-function once(seats: MarketingTalkSeats): MarketingTalkSeats {
-  let called = false;
-  const only = <T>(call: () => Promise<T>) => {
-    if (called) throw new Asked("one asking a wake");
-    called = true;
+function once(seats: MarketingTalkSeats, woke: string[]):
+  MarketingTalkSeats {
+  const left = new Set(woke);
+  const only = <T>(who: string, call: () => Promise<T>) => {
+    if (!left.delete(who)) throw new Asked("one asking a wake");
     return call();
   };
   return { ...seats,
     rule: marketingRuling((t: MarketingTalk, seen?: MarketingSeen) =>
-      only(() => seats.rule(t, seen))),
-    have: (who, t) => only(() => seats.have(who, t)) };
+      only(t.ruler!, () => seats.rule(t, seen))),
+    have: (who, t) => only(who, () => seats.have(who, t)) };
 }
 
 /** Held by silence: the silent side is asked first, not the manager. Its
@@ -116,7 +116,9 @@ export async function marketingGateTalksTakeUp(
         await shelf.put(who !== undefined
           ? await askSide(t, who, shown, now)
           : await marketingTalkUp(marketingTalkForced(t),
-            t === held ? shown : once(shown), () => now, shelf.put));
+            t === held ? shown : once(shown, t.turns.slice(held.turns.length)
+              .filter((x) => x.reasked).map((x) => x.by)),
+            () => now, shelf.put));
         done += 1;
       }
       return true;
