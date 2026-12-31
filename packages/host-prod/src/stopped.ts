@@ -202,7 +202,7 @@ type Work = Pick<Unit, "client" | "kind">
 export const unitRan = (h: ProdHost) =>
   (kind: string, client: string, how: string, u: Unit) => {
     if (!["done", "not-done", "failed"].includes(how)) return;
-    void (async () => {
+    return (async () => {
       await over(h, `unwritten-${u.id}`, client);
       if (how === "done") await over(h, rowNameOf(u), client);
     })().catch((e) =>
