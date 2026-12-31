@@ -1,6 +1,7 @@
 // `media_render`: the maker of a piece sends a scene, a composition
 // or a shot to the render service and gets the measures and the
 // frames. Nothing is bought, published or sent to a client.
+import { marketingSameWork } from "./piece-work";
 import {
   marketingTaskPiece,
   MARKETING_MODEL_LIMITS, MARKETING_RENDER_ARTIFACTS,
@@ -60,7 +61,7 @@ async function planSigned(env: MarketingToolEnv, piece: string):
   if (run.task.artifact === "website-build") return null;
   const l = await ports.store.list(run.client, "document", (d) =>
     d.envelope.artifact === "production-plan" && d.key === piece
-    && d.period === run.task.period);
+    && d.period === run.task.period && marketingSameWork(d, run.task));
   if (!l.ok) return marketingToolNo("store-failed", l.message);
   const ok = l.records.some((r) => SIGNED.includes(r.record.envelope.status));
   return ok ? null : marketingToolNo("not-ready", "the piece's production "
