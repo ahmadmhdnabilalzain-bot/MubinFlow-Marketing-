@@ -9338,21 +9338,12 @@ lab/w-flow-make/docs/business-read.md | trial orders' pictures, runs and records
 lab/w-flow-make/docs/client-brief.json | trial orders' pictures, runs and records | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 23913 | 083731290441447d
 
 ## lab/w-flow-make/order.json.store (2)
-lab/w-flow-make/order.json.store/format.json | trial orders' pictures, runs and records | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 35 | ec5d1ebd5c44f93b
-lab/w-flow-make/order.json.store/ids.jsonl | trial orders' pictures, runs and records | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 406 | 45819c174582c600
 
 ## lab/w-flow-make/order.json.store/audit (2)
-lab/w-flow-make/order.json.store/audit/nakhla-tea-rooms.head | trial orders' pictures, runs and records | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 84 | 52c5963bd205aca9
-lab/w-flow-make/order.json.store/audit/nakhla-tea-rooms.jsonl | trial orders' pictures, runs and records | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 3102 | 613b7e03bd42c180
 
 ## lab/w-flow-make/order.json.store/files/nakhla-tea-rooms/evidence (3)
-lab/w-flow-make/order.json.store/files/nakhla-tea-rooms/evidence/32f3772c578ff87120b79d98.png | trial orders' pictures, runs and records | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 59509 | 4fa5a88fa61dc6c2
-lab/w-flow-make/order.json.store/files/nakhla-tea-rooms/evidence/5554232143cde721bbb3ecf3.png | trial orders' pictures, runs and records | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 80815 | 5b7419b181820176
-lab/w-flow-make/order.json.store/files/nakhla-tea-rooms/evidence/f7d05a174d6760f76f75f07b.png | trial orders' pictures, runs and records | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 60569 | 78baa59c9af09bc1
 
 ## lab/w-flow-make/order.json.store/store (2)
-lab/w-flow-make/order.json.store/store/nakhla-tea-rooms.jsonl | trial orders' pictures, runs and records | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 93070 | ae0c36213eba1e7d
-lab/w-flow-make/order.json.store/store/operator-own.jsonl | trial orders' pictures, runs and records | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 189 | 3fd3b9bd798cc10b
 
 ## lab/w-flow-make/runs (6)
 lab/w-flow-make/runs/assessment-website-operations-manager-sign-off.jsonl | trial orders' pictures, runs and records | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 38794 | 25027e94e3dacea5
@@ -10400,20 +10391,14 @@ lab/w-make-facts/order-3.json.store/store/operator-own.jsonl | lab folders that 
 lab/w-make-facts/order-3.json.store/store/sahra-date-kitchen.jsonl | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 8878 | 38ca40675192166b
 
 ## lab/w-make-facts/order.json.store (2)
-lab/w-make-facts/order.json.store/format.json | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 35 | ec5d1ebd5c44f93b
-lab/w-make-facts/order.json.store/ids.jsonl | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 464 | 3039d2f79963d082
 
 ## lab/w-make-facts/order.json.store/audit (2)
-lab/w-make-facts/order.json.store/audit/sahra-date-kitchen.head | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 84 | 2161baaccc90d2cd
-lab/w-make-facts/order.json.store/audit/sahra-date-kitchen.jsonl | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 2231 | 1de83b1f208155e9
 
 ## lab/w-make-facts/order.json.store/files/sahra-date-kitchen/evidence (2)
 lab/w-make-facts/order.json.store/files/sahra-date-kitchen/evidence/32f3772c578ff87120b79d98.png | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 59509 | 4fa5a88fa61dc6c2
 lab/w-make-facts/order.json.store/files/sahra-date-kitchen/evidence/f7d05a174d6760f76f75f07b.png | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 60569 | 78baa59c9af09bc1
 
 ## lab/w-make-facts/order.json.store/store (2)
-lab/w-make-facts/order.json.store/store/operator-own.jsonl | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 191 | 4250c6a32a27cee4
-lab/w-make-facts/order.json.store/store/sahra-date-kitchen.jsonl | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 101216 | f7d6014ba4fb1a6b
 
 ## lab/w-make-facts/runs (4)
 lab/w-make-facts/runs/client-brief-account-manager-sign-off.jsonl | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 53116 | 44757aa45b965e2f
@@ -11657,10 +11642,6 @@ docs/verification/retrieval.txt | a trial record from before 25 Dec | name in co
 docs/verification/craft-sfx-music.txt | a trial record from before 25 Dec | name in code, data, packs, tests | 3617 | 5a852cfa0d3c087b
 docs/verification/w-answers-reach-run.txt | replaced by w-answers-reach-3-run.txt | name in code, data, packs, tests | 1352 | cdb8f7b16178e422
 jobs/fixtures/made-order-awaiting-brief/README.md | a fixture no test reads | name in code, data, packs, tests | 336 | b32282f304a9f736
-jobs/fixtures/made-order-awaiting-brief/order.json.store/format.json | a fixture no test reads | name in code, data, packs, tests | 35 | ec5d1ebd5c44f93b
-jobs/fixtures/made-order-awaiting-brief/order.json.store/ids.jsonl | a fixture no test reads | name in code, data, packs, tests | 0 | e69de29bb2d1d643
-jobs/fixtures/made-order-awaiting-brief/order.json.store/store/nakhla-site.jsonl | a fixture no test reads | name in code, data, packs, tests | 12890 | b753fb9471329943
-jobs/fixtures/made-order-awaiting-brief/order.json.store/store/operator-own.jsonl | a fixture no test reads | name in code, data, packs, tests | 184 | 5b9f7c122358ec2c
 lab/w-client-references/ads-laptop.png | lab files nothing names (lead 30 Dec) | name in code, data, packs, tests | 756006 | adf8e5cfd0fbb7c8
 lab/w-client-references/ads-phone.png | lab files nothing names (lead 30 Dec) | name in code, data, packs, tests | 627262 | 755b8c51c5b278b7
 lab/w-payment-door/pay-starts.txt | lab files nothing names (lead 30 Dec) | name in code, data, packs, tests | 458 | e8c194f504477ac5

@@ -219,5 +219,8 @@
  "jobs/fixtures/website-order/live/docs/website-copy.json",
  "jobs/fixtures/website-order/live/order.json.store/format.json",
  "tools/lib/site-fonts/IBM-Plex-Sans-Arabic-OFL.txt",
- "tools/lib/site-fonts/Inter-OFL.txt"
+ "tools/lib/site-fonts/Inter-OFL.txt",
+ "jobs/fixtures/made-order-awaiting-brief/order.json.store/format.json",
+ "jobs/fixtures/made-order-awaiting-brief/order.json.store/ids.jsonl",
+ "lab/w-make-facts/order.json.store/format.json"
 ]

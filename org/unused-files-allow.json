@@ -107,6 +107,16 @@
  "docs/verification/w-s11-decide-run.txt",
  "docs/verification/w-s8-drafts.txt",
  "docs/verification/w-site-blocks.txt",
+ "jobs/fixtures/made-order-awaiting-brief/order.json.store/format.json",
+ "jobs/fixtures/made-order-awaiting-brief/order.json.store/ids.jsonl",
+ [
+  "jobs/fixtures/made-order-awaiting-brief/order.json.store/store/nakhla-",
+  "site.jsonl"
+ ],
+ [
+  "jobs/fixtures/made-order-awaiting-brief/order.json.store/store/",
+  "operator-own.jsonl"
+ ],
  "lab/cap-imagery/.gitignore",
  "lab/cap-imagery/README.md",
  "lab/cap-imagery/shots/1440-fold.jpg",
