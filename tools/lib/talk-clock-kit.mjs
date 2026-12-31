@@ -9,7 +9,9 @@ export const DAYS = 5, TICK = 10, END = DAYS * 1440;
 /** A party that owes is called within the longest gap and two ticks. */
 export const LATEST = 360 + 2 * TICK;
 export const ROLES = ['asker', 'maker', 'ruler'];
-const HABITS = ['yes', 'same', 'new', 'mute', 'throw', 'mixed'];
+const HABITS = ['yes', 'same', 'new', 'mute', 'throw', 'mixed',
+  // a repeat then a new question, and a new one then its repeat
+  ['same', 'same', 'new'], ['new', 'same', 'same', 'new', 'same']];
 
 export function dice(seed) {
   let x = seed * 2654435761 % 4294967296 || 1;
@@ -26,7 +28,7 @@ export function dice(seed) {
  * calls, after their record. */
 export function world(seed, fixed = {}, crash = false) {
   const roll = dice(seed);
-  const habit = { asker: HABITS[roll(6)], maker: HABITS[roll(6)],
+  const habit = { asker: HABITS[roll(8)], maker: HABITS[roll(8)],
     ruler: ['yes', 'yes', 'mute', 'throw', 'mixed'][roll(5)], ...fixed };
   const seen = { at: 0, calls: [], asked: 0, rulings: 0, dead: false };
   const times = { asker: new Set(), maker: new Set(), ruler: new Set() };
@@ -93,16 +95,37 @@ export function talkScript(w, ids, other) {
   };
 }
 
-/** Who owes something on `t`. */
+/** A side's yes stands while every ruling after it only answered a
+ * question asked since the ruling before. */
+function yesStands(turns, side) {
+  const at = turns.findLastIndex((x) => x.by === side
+    && ['confirm', 'again'].includes(x.kind));
+  if (turns[at]?.kind !== 'confirm') return false;
+  let asked = false;
+  return turns.every((x, i) => {
+    if (x.kind === 'again') asked = true;
+    if (x.kind !== 'ruling') return true;
+    const answered = asked;
+    asked = false;
+    return i < at || answered;
+  });
+}
+
+/** Who owes something on `t`, reckoned from its turns alone: a test that
+ * asked the code under test would see nothing. */
 export function owing(t) {
   if (t.state === 'confirmed') return [];
   // not gone up: the answer is the maker's to give, then the asker's to take
   if (!t.ruler) return [t.state === 'open' ? 'maker' : 'asker'];
-  // the very same question again is the asking side's, not the ruler's
-  if (!r.marketingTalkRuled(t) || r.marketingTalkNoes(t)
-    .some((s) => !r.marketingTalkRepeats(t, s))) return ['ruler'];
-  return r.marketingTalkSides(t)
-    .map((s) => (s === t.asker ? 'asker' : 'maker'));
+  const ruled = t.turns.findLastIndex((x) => x.kind === 'ruling');
+  const no = (x) => x.kind === 'again' && [t.asker, t.to].includes(x.by);
+  const before = t.turns.slice(0, Math.max(ruled, 0)).filter(no);
+  const open = t.turns.slice(ruled + 1).filter(no);
+  // the ruler owes a ruling, or an answer to any question not yet answered
+  if (ruled < 0 || open.some((x) => !before
+    .some((y) => y.by === x.by && y.text === x.text))) return ['ruler'];
+  return [[t.asker, 'asker'], [t.to, 'maker']]
+    .filter(([s]) => !yesStands(t.turns, s)).map(([, role]) => role);
 }
 
 /** After a time that ended in silence or failure the next waits 10, then
@@ -146,9 +169,8 @@ export function check(w, owed, bad, cuts = []) {
         rule(false, e.message);
       }
     });
-    // a wake asks a party that gives nothing once; its first round may
-    // use all its askings
-    for (const at of times.slice(1)) {
+    // one pass asks a party that gives nothing once, the first round too
+    for (const at of times) {
       const quiet = calls.filter((c) => c.at === at && c.failed).length;
       rule(quiet <= 1, `${who} asked ${quiet} times in one pass at ${at}`);
     }
