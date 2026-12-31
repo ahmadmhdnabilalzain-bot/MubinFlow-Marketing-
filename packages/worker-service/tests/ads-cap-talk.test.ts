@@ -235,9 +235,10 @@ describe("the click cap before the plan", () => {
       await w.r.pay();
       await w.run(1);
       const calls = w.asks.length;
-      // five passes at one hour: one asking a side, not one a pass
+      // five hourly passes: each side after 10 and after 50 minutes, then
+      // not again for 300
       await w.run(5, 1);
-      expect(w.asks).toHaveLength(calls + 2);
+      expect(w.asks).toHaveLength(calls + 4);
       await nothing(w.r);
     });
 
