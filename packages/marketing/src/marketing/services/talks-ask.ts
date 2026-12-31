@@ -3,7 +3,8 @@
 // question, and that one task is run. It is never the seat's work task,
 // so nothing is made again; an unpaid step stays held.
 import {
-  marketingTalkNoes, marketingTalkWaits, type MarketingTalk,
+  marketingTalkCalled, marketingTalkNoes, marketingTalkWaits,
+  type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingTalkTodo } from "./orchestrator-todo";
 import { marketingExecuteStep, marketingStepPaid } from "./orchestrator-run";
@@ -50,8 +51,10 @@ async function place(store: Store, client: string, id: string,
   who: string, now: string): Promise<string> {
   const got = await store.get(client, "consult", id);
   if (!got.ok) throw new Error(got.message);
-  const t = { ...got.record };
   const seat = who as MarketingTalk["asker"];
+  // the call is on record before the seat is asked
+  const t = { ...marketingTalkCalled(got.record as MarketingTalk, seat,
+    seat === got.record.ruler ? "ruling" : "yes", now) };
   const task = await marketingTalkMoveTask(store, t, seat,
     { now, period: await periodOf(store, client, t, now) },
     marketingTalkTodo(t, seat), t.refs ?? (t.ref ? [t.ref] : []))

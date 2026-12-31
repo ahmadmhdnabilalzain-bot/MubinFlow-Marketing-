@@ -24,8 +24,11 @@ type Agent = MarketingTalk["asker"];
 const no = (why: string): MarketingTalkMove => ({ ok: false, why });
 const yes = (talk: MarketingTalk): MarketingTalkMove => ({ ok: true, talk });
 const add = (t: MarketingTalk, by: Agent, kind: MarketingTalkTurn["kind"],
-  text: string, at: string): MarketingTalk => ({ ...t,
-  turns: [...t.turns, { by, kind, text, at }] });
+  text: string, at: string): MarketingTalk => {
+  const next = { ...t, turns: [...t.turns, { by, kind, text, at }] };
+  // what a seat says closes the record of the call that asked it
+  return kind === "event" ? next : endOpen(next, by, "answered");
+};
 
 /** The lowest manager above both; the managing director where one of
  * the two is at the top. Never a person: every seat is an agent. */
@@ -443,12 +446,15 @@ const note = (t: MarketingTalk, about: string, fact: string, at: string) =>
 
 /** One asking that brought no words, on record. */
 export const marketingTalkUnheard = (t: MarketingTalk, who: string,
-  at: string) => silentEnd(note(t, who, `${who} ${SILENT}`, at), who);
+  at: string) => endOpen(note(t, who, `${who} ${SILENT}`, at), who,
+  "silent");
 
-/** The call of `who` still open, if any, ended in silence. */
-const silentEnd = (t: MarketingTalk, who: string): MarketingTalk =>
-  !t.calls ? t : { ...t, calls: t.calls.map((c) => c.by === who
-    && c.end === undefined ? { ...c, end: "silent" as const } : c) };
+/** The call of `who` still open, if any, ended as `end`. */
+function endOpen(t: MarketingTalk, who: string,
+  end: "answered" | "silent"): MarketingTalk {
+  return !t.calls ? t : { ...t, calls: t.calls.map((c) => c.by === who
+    && c.end === undefined ? { ...c, end } : c) };
+}
 
 /** One ruling that did not say whether the work stands, on record. */
 export const marketingTalkVague = (t: MarketingTalk, by: string,

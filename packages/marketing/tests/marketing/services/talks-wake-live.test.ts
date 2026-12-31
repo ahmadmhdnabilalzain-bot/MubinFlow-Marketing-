@@ -139,7 +139,7 @@ describe.each(CHANNELS)("%s, live", (channel) => {
       const w = await world(channel, side);
       const before = (await w.list("document")).length;
       let talk = await w.talk();
-      for (let n = 0; n < 8 && !marketingTalkWakeAt(talk); n += 1) {
+      for (let n = 0; n < 8 && !marketingTalkNeedsPerson(talk); n += 1) {
         expect(await w.pass(1)).toBeLessThanOrEqual(1);
         talk = await w.talk();
       }
@@ -163,7 +163,7 @@ describe.each(CHANNELS)("%s, its row", (channel) => {
     async (side) => {
       const w = await world(channel, side);
       for (let n = 0; n < 8
-        && !marketingTalkWakeAt(await w.talk()); n += 1) await w.pass(1);
+        && !marketingTalkNeedsPerson(await w.talk()); n += 1) await w.pass(1);
       await w.pass(15);
       const held = await w.talk();
       expect(marketingTalkNeedsPerson(held)).toBe(true);
@@ -192,7 +192,7 @@ describe.each(CHANNELS)("%s, gone up", (channel) => {
     // a manager with one above: the top has nowhere to go up to
     const w = await world(channel, "manager", "account-manager");
     for (let n = 0; n < 8
-      && !marketingTalkWakeAt(await w.talk()); n += 1) await w.pass(1);
+      && !marketingTalkNeedsPerson(await w.talk()); n += 1) await w.pass(1);
     for (const min of [10, 50, 300]) await w.pass(min);
     expect((await w.list("alarm"))[0]!.toldUp).toBeUndefined();
     await w.pass(360);
@@ -232,7 +232,7 @@ describe.each(CHANNELS)("%s, Operations told", (channel) => {
     const w = await world(channel, "manager", "account-manager");
     w.seats.deaf = deaf;
     for (let n = 0; n < 8
-      && !marketingTalkWakeAt(await w.talk()); n += 1) await w.pass(1);
+      && !marketingTalkNeedsPerson(await w.talk()); n += 1) await w.pass(1);
     for (const min of [10, 50, 300, 360]) await w.pass(min);
     for (let n = 0; n < 4; n += 1) await w.pass(1);
     const told = async () => (await w.list("alarm"))
@@ -311,7 +311,7 @@ describe.each(NOTHING)("a yes of %j", (words) => {
     const w = await world("consult", "manager", "account-manager");
     w.seats.yes = words;
     for (let n = 0; n < 8
-      && !marketingTalkWakeAt(await w.talk()); n += 1) await w.pass(1);
+      && !marketingTalkNeedsPerson(await w.talk()); n += 1) await w.pass(1);
     for (const min of [10, 50, 300, 360, 1, 15, 1]) await w.pass(min);
     const rows = await w.list("alarm");
     const told = rows.flatMap((a) => a.toldUp ?? []);

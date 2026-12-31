@@ -1,5 +1,5 @@
 // Two sides due at one tick: each asking stands alone, and one that threw
-// with nothing on record counts as not made.
+// waits its gap like any other.
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkForced, marketingTalkOpen, marketingTalkRule,
@@ -31,7 +31,7 @@ function mute() {
 
 describe("two sides due at one tick", () => {
   it("asks the second where the first asking threw, and the first again "
-    + "at the next tick", async () => {
+    + "after its gap", async () => {
     const r = await m2aRig();
     const t = mute();
     expect(marketingTalkWakeAt(t)).toBe(at("09:10"));
@@ -47,7 +47,12 @@ describe("two sides due at one tick", () => {
     expect(asked).toEqual(["copywriter", "creative-director"]);
     expect(first.failed).toHaveLength(1);
     down = false;
+    // a failed asking waits its gap like any other
     await pass(at("09:11"));
-    expect(asked.slice(2)).toEqual(["copywriter"]);
+    expect(asked.slice(2)).toEqual([]);
+    await pass(at("09:59"));
+    expect(asked.slice(2)).toEqual([]);
+    await pass(at("10:00"));
+    expect(asked.slice(2)).toEqual(["copywriter", "creative-director"]);
   });
 });

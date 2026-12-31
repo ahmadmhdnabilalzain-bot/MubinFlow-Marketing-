@@ -2,7 +2,7 @@
 // talk held by silence is due at its own time; then each seat due is
 // asked once. It makes nothing and pays for nothing, and no count ends a talk.
 import {
-  marketingTalkCallEnded, marketingTalkCalled, marketingTalkCalls,
+  marketingTalkCallEnded,
   marketingTalkNoes, marketingTalkStillAsks,
   marketingTalkWake,
   marketingTalkWakeAt,
@@ -78,23 +78,13 @@ export async function marketingTalkWoken(store: MarketingStore,
   return talk;
 }
 
-/** The record of an asking whose channel filed none of its own: answered
- * where the seat has a turn after its wake, else silent; failed where the
- * asking threw. */
-async function filed(store: MarketingStore, client: string, id: string,
-  seat: MarketingTalk["asker"], at: string, failed: boolean) {
+/** An asking that threw ends its record as failed. */
+async function failedCall(store: MarketingStore, client: string, id: string,
+  seat: MarketingTalk["asker"]) {
   const got = await store.get(client, "consult", id);
   if (!got.ok) return;
-  const t = got.record as MarketingTalk;
-  if (marketingTalkCalls(t).some((c) => c.by === seat && c.at === at
-    && c.end !== undefined)) return;
-  const woke = t.turns.map((x) => x.reasked === true && x.by === seat
-    && x.at === at).lastIndexOf(true);
-  const spoke = t.turns.slice(woke + 1)
-    .some((x) => x.by === seat && x.kind !== "event");
   const w = await store.replace(client, "consult", marketingTalkCallEnded(
-    marketingTalkCalled(t, seat, seat === t.ruler ? "ruling" : "yes", at),
-    seat, failed ? "failed" : spoke ? "answered" : "silent"), got.version);
+    got.record as MarketingTalk, seat, "failed"), got.version);
   if (!w.ok) console.error(`talk ${id}: ${w.message}`);
 }
 
@@ -132,10 +122,9 @@ export async function marketingTalksWake(store: MarketingStore,
       try {
         await ask(client, talk, seat);
         woken.push({ id: talk.id, who: seat });
-        await filed(store, client, talk.id, seat, at, false);
       } catch (e) {
         fail(e);
-        await filed(store, client, talk.id, seat, at, true);
+        await failedCall(store, client, talk.id, seat);
       }
     }
   }

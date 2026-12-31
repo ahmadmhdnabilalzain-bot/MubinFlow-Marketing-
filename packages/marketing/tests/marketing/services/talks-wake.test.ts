@@ -18,9 +18,9 @@ const open = () => marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
 /** The answerer said nothing until its askings were used up. */
 const silent = () => {
   let t = open();
-  while (!marketingTalkWakeAt(t)) {
+  do {
     t = marketingTalkUnheard(t, t.to, AT);
-  }
+  } while (!marketingTalkWakeAt(t));
   return t;
 };
 
@@ -82,16 +82,24 @@ describe("the due-talks reader", () => {
     let t = open();
     const first = "creative-director" as const;
     t = { ...t, to: "graphic-designer", ruler: first };
-    while (!marketingTalkWakeAt(t)) {
+    do {
       t = marketingTalkUnheard(t, first, AT);
-    }
+    } while (!marketingTalkWakeAt(t));
     await r.ports.store.create(CLIENT, "consult", t);
     const asked: string[] = [];
-    const askers = { consult: async (_c: string, _t: unknown,
-      who: string) => { asked.push(who); } };
+    let when = "";
+    // each asking ends in silence, as the product files it
+    const askers = { consult: async (_c: string, t: { id: string },
+      who: string) => {
+      asked.push(who);
+      const got = await r.ports.store.get(CLIENT, "consult", t.id);
+      if (!got.ok) throw new Error(got.message);
+      await r.ports.store.replace(CLIENT, "consult", marketingTalkUnheard(
+        got.record as never, who, when), got.version);
+    } };
     for (const x of ["09:10", "10:00", "15:00", "21:00"]) {
-      await marketingTalksWake(r.ports.store, CLIENT,
-        `2026-12-06T${x}:00.000Z`, askers);
+      when = `2026-12-06T${x}:00.000Z`;
+      await marketingTalksWake(r.ports.store, CLIENT, when, askers);
     }
     expect(asked.slice(0, 3)).toEqual([first, first, first]);
     expect(asked[3]).toBe(marketingSeatsAbove(first)[0]);
