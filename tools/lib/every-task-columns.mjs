@@ -49,7 +49,7 @@ const ENDS = {
   'held-row': 'the row is released; the order waits till then',
   'team-row': 'senior-queue: the row closed, cleared or released',
   alarm: 'the alarm closed: answered, or the matter over',
-  'agent-task': 'the task done or blocked',
+  'seat-task': 'the task done or blocked',
   'client-message': 'the client\'s messages and mail',
   'seat-call': 'the answer returns to the code that asked',
   'person-step': 'a person\'s answer',

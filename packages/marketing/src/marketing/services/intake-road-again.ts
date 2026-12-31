@@ -6,7 +6,8 @@ import type { MarketingIntakeChatState } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import { marketingUnconfirmed } from "./intake-chat-yes";
 import { marketingChatRowName } from "./intake-chat-watch";
-import { HELD_TO, marketingHeldAlarm } from "./talks-held";
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
+import { marketingHeldAlarm } from "./talks-held";
 import { marketingShown } from "./standing-row";
 
 type State = MarketingIntakeChatState;

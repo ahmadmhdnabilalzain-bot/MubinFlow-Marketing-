@@ -133,7 +133,7 @@ test('every kind of source is read', () => {
   const kinds = new Set(tasks.map((t) => t.kind));
   for (const k of ['document-make', 'website-step', 'clock-job', 'talk',
     'runner-step', 'queue-kind', 'order-machine', 'tool', 'seat-call',
-    'held-row', 'team-row', 'alarm', 'agent-task', 'queued-unit',
+    'held-row', 'team-row', 'alarm', 'seat-task', 'queued-unit',
     'tool-step', 'client-message', 'person-step', 'support-topic',
     'web-action', 'web-route', 'billing', 'client-action']) {
     assert.ok(kinds.has(k), `no task of kind ${k}`);

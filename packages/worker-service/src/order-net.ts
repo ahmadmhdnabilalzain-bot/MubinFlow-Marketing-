@@ -6,7 +6,7 @@
 // client is left three days. In every other state, known or not, it has one
 // row for the account manager: the same row again, never a second, closed
 // once cared for.
-import { HELD_TO } from "@payroll/marketing/marketing";
+import { HELD_TO } from "../../../tools/lib/held-to.mjs";
 import { closeOwed } from "./order-close";
 import { filed, filer } from "./order-net-row";
 import { CLIENT_STEPS, logoState } from "./logo-order";

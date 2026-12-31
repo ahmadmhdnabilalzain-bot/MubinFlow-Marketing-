@@ -1,6 +1,6 @@
 // A client without their records: paid and not set up yet, or set up and
 // a record gone. One row says which, and closes by itself.
-import { HELD_TO } from "@payroll/marketing/marketing";
+import { HELD_TO } from "../../../tools/lib/held-to.mjs";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingHeldToldUp,
   type MarketingStore,

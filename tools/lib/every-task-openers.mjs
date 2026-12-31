@@ -134,7 +134,7 @@ function alarms(src, file, text) {
 function agentTasks(src, file, text) {
   return calls(text, /\.create\(\s*[^,()]+,\s*["']task["']\s*,/g).map((m) => {
     const row = argsAt(text, text.indexOf('(', m.index))[2] ?? '';
-    return task('agent-task', file, lineAt(text, m.index), 'agent of the task',
+    return task('seat-task', file, lineAt(text, m.index), 'agent of the task',
       keyed(row, text) ?? { owners: [], per: `the agent of ${row}` });
   });
 }

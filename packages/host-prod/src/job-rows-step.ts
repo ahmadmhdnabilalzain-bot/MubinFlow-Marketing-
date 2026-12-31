@@ -2,7 +2,7 @@
 // tell anyone: the runner reads those folders' rows and raises the Account
 // Manager's alarm, once a row. A list it cannot read is an alarm of its
 // own, closed once the list reads again (LEDGER 5ef).
-import { HELD_TO } from "@payroll/marketing/marketing";
+import { HELD_TO } from "../../../tools/lib/held-to.mjs";
 import { apart } from "./each-record";
 import { createHash } from "node:crypto";
 import fs from "node:fs";

@@ -1,7 +1,7 @@
 // The packs of a run cannot be built from what the client bought or
 // planned: one stored row at once, closed by the run that can, or by the
 // end of its task.
-import { HELD_TO } from "@payroll/marketing/marketing";
+import { HELD_TO } from "../../../tools/lib/held-to.mjs";
 import {
   marketingHeldAlarm, marketingHeldOver, type MarketingStore,
 } from "@payroll/marketing/marketing";

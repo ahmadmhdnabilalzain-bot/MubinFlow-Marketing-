@@ -1,7 +1,7 @@
 // The acts of the intake chat page (LEDGER 4lm), over the ports and
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
-import { HELD_TO } from "@payroll/marketing/marketing";
+import { HELD_TO } from "../../../../tools/lib/held-to.mjs";
 import { marketingHeldAlarm, marketingHeldOver }
   from "@payroll/marketing/marketing";
 

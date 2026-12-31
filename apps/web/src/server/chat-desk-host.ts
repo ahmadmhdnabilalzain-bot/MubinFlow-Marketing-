@@ -1,7 +1,7 @@
 // The chat desk on this host (LEDGER 5bz): its records, the chats it
 // drives, the small "are you there?" judge, the team's notice and the
 // ticker that keeps talks alive and takes up what a restart left.
-import { HELD_TO } from "@payroll/marketing/marketing";
+import { HELD_TO } from "../../../../tools/lib/held-to.mjs";
 import { withAsides } from "../lib/thread";
 import { randomUUID } from "node:crypto";
 import {

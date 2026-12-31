@@ -3,7 +3,7 @@
 // with a chat talk still open is run when its seat is due, and its row
 // reaches the Account Manager's list. The settling and the sweep are the
 // tools' own: no second one.
-import { HELD_TO } from "@payroll/marketing/marketing";
+import { HELD_TO } from "../../../tools/lib/held-to.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { marketingHeldAlarm, marketingHeldOver }

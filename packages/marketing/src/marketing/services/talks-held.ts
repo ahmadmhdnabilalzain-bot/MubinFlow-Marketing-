@@ -3,7 +3,6 @@
 // in words is the way out; no time and no silent closing releases it.
 import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 
-export { HELD_TO };
 import { MarketingAlarm } from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,

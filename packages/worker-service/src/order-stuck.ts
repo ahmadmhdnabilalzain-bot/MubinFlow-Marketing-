@@ -4,7 +4,7 @@
 // own waits, the clock's
 // and a read-back page (filed on the team's queue, team-matter.ts) are
 // told elsewhere. A held row has its own alarm (order-held.ts).
-import { HELD_TO } from "@payroll/marketing/marketing";
+import { HELD_TO } from "../../../tools/lib/held-to.mjs";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingShown,
 } from "@payroll/marketing/marketing";

@@ -1,6 +1,6 @@
 // Why a client's planned work cannot run now, or null. `talksWalk`: its
 // open talks are walked all the same (no set-up, or not priced).
-import { HELD_TO } from "@payroll/marketing/marketing";
+import { HELD_TO } from "../../../tools/lib/held-to.mjs";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingReadView,
 } from "@payroll/marketing/marketing";

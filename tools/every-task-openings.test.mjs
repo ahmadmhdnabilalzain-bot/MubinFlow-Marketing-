@@ -35,7 +35,7 @@ const ROADS = [
     + '"k", { client: "c", seat: "copywriter", status: "open" });'],
   ['alarm', 'await marketingHeldAlarm(e.s, "c", "x", "y", "z", e.at, '
     + '"run", "copywriter");'],
-  ['agent-task', 'await e.tx.create("c", "task", '
+  ['seat-task', 'await e.tx.create("c", "task", '
     + '{ id: "t", agent: "copywriter" });'],
   ['queued-unit', 'await e.queue.enqueue({ client: "c", '
     + 'kind: "daily-read" });'],
