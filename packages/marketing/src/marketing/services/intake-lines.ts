@@ -15,7 +15,8 @@ import {
 } from "./service-order";
 import {
   marketingBareNo, marketingBareNone, marketingBareYes, marketingPutOff,
-  marketingSaidBare, marketingSaysNothing,
+  marketingPromised, marketingSaidBare, marketingSaysAll,
+  marketingSaysNothing,
 } from "./intake-words";
 
 /** A line that a "none" cannot close: the service needs the thing; and
@@ -65,12 +66,16 @@ function bareRefusal(q: MarketingIntakeAsked, v: string) {
 /** A put-off, a pending licence, a word that says nothing, or the
  * choice handed to us. */
 function emptyRefusal(q: MarketingIntakeAsked, v: string) {
+  // a free line has none as an answer: only a promise to send waits
+  if (q.free === true) {
+    return marketingPromised(v) ? `"${q.field}" stays open: the client `
+      + "will send them; say we can also start with our own direction, "
+      + 'and if they accept, record "none"' : undefined;
+  }
   if (marketingPutOff(v)) {
     return `"${q.field}" stays open: the client will say later, and the `
       + "order waits for it; say what to come back with";
   }
-  // asking for examples is the must: any other answer closes it
-  if (q.free === true) return undefined;
   if (q.field === "licence" && PENDING.test(v)) {
     return `"licence" stays open: the order waits for the licence; tell the `
       + "client to come back with it";
@@ -87,6 +92,11 @@ function emptyRefusal(q: MarketingIntakeAsked, v: string) {
   return undefined;
 }
 
+/** What is stored: no idea where none is an answer is none. */
+export const marketingLineValue = (q: MarketingIntakeAsked | undefined,
+  v: string) => q?.free === true && marketingPutOff(v)
+  && !marketingPromised(v) ? "none" : v;
+
 /** Why this answer does not close the line; nothing when it does. */
 export function marketingLineRefusal(q: MarketingIntakeAsked,
   value: string): string | undefined {
@@ -97,6 +107,7 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
       + "they have given, and start the logo questions now";
   }
   if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
+  if (q.takesAll === true && marketingSaysAll(v)) return undefined;
   const empty = emptyRefusal(q, v) ?? bareRefusal(q, v);
   if (empty || q.free === true) return empty;
   if (REFUSE.test(v) || (q.answer === "consent" && marketingBareNo(v)

@@ -82,13 +82,14 @@ const EN_SAYS = "fine|good|nice|great|excellent|best|standard|normal|"
   + "average|regular|usual|same|quality|good quality|high quality|various|"
   + "different|many|a lot|lots|many things|nothing special|everyone|"
   + "everybody|anyone|anybody|all|all people|all customers|everything|"
-  + "anything|it depends|depends|as usual|as before|whatever";
+  + "anything|all of them|all of it|it depends|depends|as usual|as before|"
+  + "whatever";
 const EN_OF = "prices?|service|quality|people|customers|clients|ones?|"
   + "stuff|things?|work";
 const AR_SAYS = "عادي|عادية|عاديين|الكل|للكل|الجميع|للجميع|كل الناس|"
   + "كل العالم|أي أحد|أي شخص|الناس|زين|زينة|تمام|طيب|ممتاز|كويس|حلو|"
   + "مناسب|منيح|جيد|مثل العادة|كالعادة|العادة|مثل قبل|قياسي|يعتمد|حسب|"
-  + "على حسب|أشياء كثيرة|كل شي|كل شيء";
+  + "على حسب|أشياء كثيرة|كل شي|كل شيء|كلها|كلهم|جميعها";
 const AR_OF = "أسعار|سعر|خدمة|جودة|شي|ناس|زباين|عملاء";
 
 const SAYS_NOTHING = [rx(`^((just|only) )?(the )?(${EN_SAYS})`
@@ -99,6 +100,27 @@ rx("^(we('ll| will)? see|you know( .{0,20})?)$")];
 export function marketingSaysNothing(value: string): boolean {
   const all = clauses(value);
   return all.every((c) => SAYS_NOTHING.some((p) => p.test(c)));
+}
+
+const ALL = rx("^(all|all of (them|it)|everything|الكل|كلها|كلهم|كل شي|"
+  + "كل شيء|جميعها)$");
+
+/** Every one of what was offered. */
+export const marketingSaysAll = (value: string) =>
+  ALL.test(marketingSaidBare(value));
+
+const PROMISE = [rx("^(((i|we) ?('ll|will|shall|am going to|are going to|"
+  + "gonna|have to|need to|must)|i'll|we'll|ill|will|gonna|let me) "
+  + "(send|share|forward|email)|sending)\\b.{0,60}$"),
+rx("^(و)?(سأ|سن|ب|بأ|راح أ|راح ن|رح أ|رح ن|سوف أ|سوف ن|حأ)"
+  + "(رسل|بعث|دز|طرش).{0,40}$")];
+
+/** Nothing yet but a promise to send it. */
+export function marketingPromised(value: string): boolean {
+  const all = clauses(value);
+  const promise = (c: string) => PROMISE.some((p) => p.test(c));
+  return all.some(promise) && all.every((c) => promise(c)
+    || WHEN.test(c) || PUT_OFF.some((p) => p.test(c)));
 }
 
 const YES_ONE = "yes|sure|ok|okay|yeah|yep|yup|of course|definitely|"

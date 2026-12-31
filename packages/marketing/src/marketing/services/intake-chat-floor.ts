@@ -13,7 +13,7 @@ import { marketingChatAddress } from "./intake-chat-fields";
 import { marketingFoundTaken } from "./intake-chat-found";
 import { marketingIntakeKnown } from "./intake-chat-sets";
 import {
-  marketingIntakeLine, marketingLineRefusal,
+  marketingIntakeLine, marketingLineRefusal, marketingLineValue,
   marketingReopened,
 } from "./intake-lines";
 import { marketingWords } from "./chat-words";
@@ -92,7 +92,8 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   const declined = { ...st.declined };
   for (const f of t.floor ?? []) {
     const known = marketingIntakeKnown(st.service).includes(f.field);
-    const v = marketingWords(f.value);
+    const v = marketingLineValue(marketingIntakeLine(st.service, f.field),
+      marketingWords(f.value));
     const from = f.from?.length ? f.from : latest;
     const said = from.join(",");
     const own = from.map((n) => st.turns[n]).filter((x) => x?.from

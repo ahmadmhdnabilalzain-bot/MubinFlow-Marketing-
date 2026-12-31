@@ -176,7 +176,7 @@
      "touches": ["stamp", "stampYes", "cards"]
     },
     {
-     "id": "usages", "field": "usages", "required": true,
+     "id": "usages", "takesAll": true, "field": "usages", "required": true,
      "en": [
       "Where will the logo appear: cards, stamp, letterhead,",
       "presentation, app icon, social avatar?"
@@ -266,7 +266,7 @@
      ]
     },
     {
-     "id": "files", "field": "files", "required": true,
+     "id": "files", "takesAll": true, "field": "files", "required": true,
      "en": ["Which file types do you need, and who does the printing?"],
      "what": "File kinds needed and who prints",
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],

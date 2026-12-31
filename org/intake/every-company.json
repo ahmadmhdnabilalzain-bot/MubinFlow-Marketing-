@@ -81,7 +81,7 @@
      "answer": "fact", "ownYes": false
     },
     {
-     "id": "branches", "field": "branches", "required": true,
+     "id": "branches", "takesAll": true, "field": "branches", "required": true,
      "en": [
       "Which branches do you have, and which areas and emirates",
       "do you serve?"

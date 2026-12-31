@@ -185,7 +185,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "aiMedia", "field": "aiMedia", "required": true,
+     "id": "aiMedia", "takesAll": true, "field": "aiMedia", "required": true,
      "en": [
       "May we use generated pictures, film or voice: all,",
       "only some (which), or none?"

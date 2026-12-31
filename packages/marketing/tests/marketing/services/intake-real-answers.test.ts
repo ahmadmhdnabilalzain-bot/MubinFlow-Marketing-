@@ -36,7 +36,7 @@ const FACT = ["offer", "buyer", "whyUs", "licence", "goal"];
 
 describe("a put-off keeps the line open as later", () => {
   it.each(PUT_OFF)("%s", (v) => {
-    for (const f of [...FACT, "references"]) {
+    for (const f of FACT) {
       expect(refused(f, v), f).toMatch(/stays open|not answered/);
     }
     expect(refused("offer", v)).toMatch(/later/);

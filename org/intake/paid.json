@@ -183,7 +183,7 @@
      "answer": "fact", "ownYes": true, "touches": ["adApprover"]
     },
     {
-     "id": "audience", "field": "audience", "required": true,
+     "id": "audience", "takesAll": true, "field": "audience", "required": true,
      "en": [
       "Where are your buyers (which emirates), what languages",
       "do they use, and who should we leave out?"
@@ -236,7 +236,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "media", "field": "media", "required": true,
+     "id": "media", "takesAll": true, "field": "media", "required": true,
      "en": [
       "Which pictures, films and words do you have for the ads,",
       "and what do we make?"
@@ -248,7 +248,7 @@
      "ownYes": true
     },
     {
-     "id": "emirates", "field": "emirates", "required": true,
+     "id": "emirates", "takesAll": true, "field": "emirates", "required": true,
      "en": ["Which emirates should the ads cover?"],
      "what": "Which emirates the ads cover", "usedBy": ["paid/ads-order"],
      "readFrom": ["google-listing"], "inHand": "The emirates named",
@@ -262,7 +262,7 @@
      "ownYes": true
     },
     {
-     "id": "identity", "field": "identity", "required": true,
+     "id": "identity", "takesAll": true, "field": "identity", "required": true,
      "en": [
       "Which of your pages should the ads come from: Facebook,",
       "Instagram, TikTok, Snapchat, LinkedIn, X, Reddit or",

@@ -265,7 +265,7 @@
      "inHand": "The three, or no voice", "answer": "fact", "ownYes": true
     },
     {
-     "id": "media", "field": "media", "required": true,
+     "id": "media", "takesAll": true, "field": "media", "required": true,
      "en": [
       "Which pictures and films of yours do we use, and what do",
       "we make ourselves?"
@@ -312,7 +312,8 @@
      "ownYes": true
     },
     {
-     "id": "occasions", "field": "occasions", "required": true,
+     "id": "occasions", "takesAll": true,
+     "field": "occasions", "required": true,
      "en": [
       "Ramadan, both Eids, National Day and any other occasion:",
       "mark or skip each?"
