@@ -118,8 +118,7 @@
  "/client/plan": [
   "AED",
   "NO",
-  "Notifications",
-  "Your website, full price"
+  "Notifications"
  ],
  "/client/preview/[job]": [
   "NO",
