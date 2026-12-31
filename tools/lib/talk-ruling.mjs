@@ -164,6 +164,35 @@ async function sideHad(r, t, spec, at, file, who) {
     now = again.talk;
     shown = now;
   }
+  // the manager answers `said` and the talk goes on on that ruling; else
+  // `end` is what the step returns
+  const put = async (said) => {
+    const none = () => ({ end: holding(now, at, who,
+      `${NO_ANSWER}${who}: ${said}`, { silent: true }) });
+    const got = await answered(now, spec, now, file);
+    if (got === LATER) return { end: LATER };
+    if (!got) return none();
+    const again = await ruledOnQuestion(r, now, `${who} asked: ${said}`,
+      got, at, ask);
+    if (again.later) return { end: LATER };
+    if (again.silent) return none();
+    if (!again.ok) return { end: again };
+    now = again.talk;
+    shown = { ...now, answer: `${now.answer}\n\nYou asked: ${said}\n`
+      + `The manager answers: ${got.words}` };
+    return {};
+  };
+  // a new question still waiting is ruled on before its side is asked
+  const waiting = r.marketingTalkNoes(now).includes(who)
+    && now.turns.findLast((x) => x.kind === 'again' && x.by === who)?.text;
+  // a coming back answers one question of a slow talk
+  let spare = back;
+  if (waiting && !answeredBefore(now, who, waiting)
+    && (back || !r.marketingTalkSlow(now))) {
+    spare = false;
+    const move = await put(waiting);
+    if ('end' in move) return move.end;
+  }
   for (let n = 0; ; n += 1) {
     const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
       () => file(now));
@@ -176,28 +205,13 @@ async function sideHad(r, t, spec, at, file, who) {
     if (!no.ok) return no;
     now = no.talk;
     if (answeredBefore(now, who, said)
-      || (!(back && !n) && r.marketingTalkSlow(now))) {
+      || (!(spare && !n) && r.marketingTalkSlow(now))) {
       // no refusal and no confirmation: the clock asks again (4rd)
       return holding(now, at, who, `${who} still asks: ${said}`,
         { silent: true });
     }
-    const got = await answered(now, spec, now, file);
-    if (got === LATER) return LATER;
-    if (!got) {
-      return holding(now, at, who, `${NO_ANSWER}${who}: ${said}`,
-        { silent: true });
-    }
-    const again = await ruledOnQuestion(r, now, `${who} asked: ${said}`,
-      got, at, ask);
-    if (again.later) return LATER;
-    if (again.silent) {
-      return holding(now, at, who, `${NO_ANSWER}${who}: ${said}`,
-        { silent: true });
-    }
-    if (!again.ok) return again;
-    now = again.talk;
-    shown = { ...now, answer: `${now.answer}\n\nYou asked: ${said}\n`
-      + `The manager answers: ${got.words}` };
+    const move = await put(said);
+    if ('end' in move) return move.end;
   }
 }
 

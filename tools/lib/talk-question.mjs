@@ -25,8 +25,11 @@ export function oldNo(t) {
 /** True where `by` said this very thing before the ruling in force, so
  * the manager has answered it. */
 export const answeredBefore = (t, by, text) => {
-  // what was said before the first ruling was no question on one
-  const first = t.turns.findIndex((x) => x.kind === 'ruling');
+  // what was said before the first ruling was no question on one, and a
+  // person's release starts the count afresh
+  const freed = t.turns.findLastIndex((x) => x.released);
+  const first = freed >= 0 ? freed
+    : t.turns.findIndex((x) => x.kind === 'ruling');
   return first >= 0 && t.turns.slice(first, lastRuling(t))
     .some((x) => x.by === by && x.text === text);
 };

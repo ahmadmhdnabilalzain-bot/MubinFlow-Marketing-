@@ -15,7 +15,7 @@ import { LATER, settle } from './lib/talks.mjs';
 const WORDS = 'Say whether you have it.';
 const NO = { confirmed: false, words: 'Say it again.' };
 
-test('a tools talk: released, still no: answered once, held again',
+test('a tools talk: released, still no: each side answered once, held',
   async () => {
     const talks = jobTalks();
     let answers = 0;
@@ -33,7 +33,8 @@ test('a tools talk: released, still no: answered once, held again',
       talks[0] = reopen(talks[0], WORDS);
       const before = answers;
       await settle(talks, spec);
-      assert.equal(answers - before, 1, `release ${n}`);
+      // both sides ask: the manager answers each once
+      assert.equal(answers - before, 2, `release ${n}`);
       assert.equal(held(talks[0]), true);
     }
   });
