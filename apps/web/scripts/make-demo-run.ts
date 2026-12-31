@@ -1,5 +1,6 @@
 // Makes a run folder for a made-up client, with the pilot's own
-// scripted run: the client is walked to the agency's recommendation.
+// scripted run: the client's brief is signed, the client has said yes,
+// and the order is paid.
 // Usage: tsx scripts/make-demo-run.ts <folder>
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -8,12 +9,9 @@ import type { Decisions } from "../../../packages/pilot/src/decisions";
 import { CLIENT, ROOT, operatorCosts, scripted } from
   "../../../packages/pilot/tests/kit";
 
-const ONLY = ["client-brief", "research-dossier", "assessment-social",
-  "assessment-copy", "assessment-design", "assessment-arabic",
-  "assessment-search", "assessment-paid", "assessment-website",
-  "marketing-strategy",
-  "content-pillars", "arabic-brand-sheet", "brand-guidelines", "win-plan",
-  "agency-recommendation"];
+const ONLY = ["client-brief", "research-dossier", "assessment-website",
+  "marketing-strategy", "content-pillars", "arabic-brand-sheet",
+  "brand-guidelines"];
 const OWNER = { userId: "u-owner-9", name: "Noor Owner",
   role: "client-owner" as const };
 const MEMBER = { userId: "u-member-3", name: "Sami Member",
@@ -39,14 +37,11 @@ export function decisions(): Decisions {
     decisions: [
       { kind: "approve-document", id: "a-brief", by: "owner", at: at(),
         artifact: "client-brief", version: 1 },
-      { kind: "release-document", id: "r-brief", by: "owner", at: at(),
-        artifact: "client-brief", version: 1 },
-      ...["marketing-strategy", "arabic-brand-sheet", "brand-guidelines"]
-        .flatMap((artifact) => [
-          { kind: "approve-document", id: `a-${artifact}`, by: "owner",
-            at: at(), artifact, version: 1 },
-          { kind: "release-document", id: `r-${artifact}`, by: "owner",
-            at: at(), artifact, version: 1 }])],
+      // the guidelines are the client's to see and release
+      { kind: "approve-document", id: "a-guidelines", by: "owner",
+        at: at(), artifact: "brand-guidelines", version: 1 },
+      { kind: "release-document", id: "r-guidelines", by: "owner",
+        at: at(), artifact: "brand-guidelines", version: 1 }],
   } as Decisions;
 }
 
@@ -61,10 +56,18 @@ async function main(folder: string) {
   const s = await drive(o.pilot, d);
   console.log(s.state, s.waiting.map((w) => w.artifact).join(","));
   if (process.env.DEMO_LINES) console.log(s.lines.join("\n"));
-  // the browser tests rely on this stop: say so when the flow moves on
-  if (!s.waiting.some((w) => w.artifact === "agency-recommendation")) {
-    throw new Error("the demo run did not reach the agency's "
-      + `recommendation (${s.state}: ${s.lines.join(" ")})`);
+  // the browser tests rely on this: say so when the flow moves on
+  const store = o.pilot.ports.store;
+  const briefs = await store.list(d.client, "document", (x) =>
+    x.envelope.artifact === "client-brief"
+    && x.envelope.status === "signed-off"
+    && x.envelope.clientApproval !== undefined);
+  const orders = await store.list(d.client, "signup-order",
+    (x) => x.state === "paid");
+  if (!briefs.ok || briefs.records.length === 0 || !orders.ok
+    || orders.records.length === 0) {
+    throw new Error("the demo run did not reach a signed brief, the yes "
+      + `and a paid order (${s.state}: ${s.lines.join(" ")})`);
   }
   await o.pilot.close();
 }

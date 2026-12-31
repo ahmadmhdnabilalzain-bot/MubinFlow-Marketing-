@@ -1,13 +1,13 @@
 // What the work that makes no piece costs, from the cost entries of the
-// agents' runs: the study of a client (brief, dossier, the assessments,
-// win plan and recommendation) and each month of account work (reviews,
+// agents' runs: the study of a client (brief, dossier and the website
+// assessment) and each month of account work (reviews,
 // sign-offs, calendars, reports). Dollar costs are millionths of a
 // dollar. These sums are the operator's, never shown to a client.
 import type { MarketingStoreOps } from "../ports";
 
 /** The documents the study is made of. */
 export const MARKETING_STUDY_ARTIFACTS = ["client-brief",
-  "research-dossier", "win-plan", "agency-recommendation"] as const;
+  "research-dossier"] as const;
 
 /** Whether a document belongs to the study. */
 export const marketingIsStudy = (artifact: string | undefined) =>

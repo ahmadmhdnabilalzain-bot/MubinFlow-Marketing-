@@ -1,4 +1,7 @@
 {
+  "tools/lib/talk-ruling.mjs": [
+    "if (n || (!back && r.marketingTalkSlow(now))) {"
+  ],
   "tools/lib/file-lock.mjs":
   ["if (got?.ok !== false || !box.lock || over()) return got;"],
   "tools/lib/change-picture.mjs": ["!makeLeft(order, step, deps)"],

@@ -36,9 +36,7 @@ export const NOT_PUBLISHED: Record<string, string[]> = {
     website-concept-pictures website-visuals website-design
     website-motion-choice website-motion logo-routes`),
   "a report or proposal sent to the client only": list(`
-    assessment-social assessment-copy assessment-design
-    assessment-arabic assessment-search assessment-paid
-    assessment-website win-plan agency-recommendation status-report
+    assessment-website status-report
     seo-audit cro-audit qa-report performance-dashboard
     performance-report social-report ranking-report paid-report
     client-report client-update escalation usage-report`),

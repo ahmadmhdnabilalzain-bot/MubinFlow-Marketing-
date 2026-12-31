@@ -67,6 +67,8 @@ const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "licence", value: "Trade licence 1234567, Dubai" },
   { field: "services", value: "Custom cakes, Cupcakes" },
+  { field: "publicPhone", value: "+971 4 000 0000" },
+  { field: "publicEmail", value: "hello@demo-bakery.example" },
   ...Object.entries({ ...ARABIC, ...POSITION_ANSWERS })
     .map(([field, value]) => ({ field, value }))];
 const FOOD = { id: "food-drink", words: "A home bakery with custom cakes" };
@@ -134,7 +136,7 @@ describe("live run: one bakery orders its logo and its website", () => {
     await payAndStart(w, { did: () => undefined },
       { client, order: logo, job: up.job! });
     // 2. the website order of the same client, form and payment
-    const more = await w.s.flow.choose(client, "standard",
+    const more = await w.s.flow.choose(client,
       { start: "2026-12-21", days: 45 }, "website");
     if (!more.ok) throw new Error(more.message);
     const site = more.order;

@@ -7,6 +7,8 @@
 //   FAULT <line id>: <what is wrong> | FIX: <the corrected Arabic>
 //   CLEAR <ref>: <why the checker's finding is not a fault>
 //   LINE <line id>: <the corrected Arabic>
+import { marketingPointsIn, marketingWithoutPoints }
+  from "@payroll/contract/holding";
 import type { MarketingArabicFinding, MarketingArabicLine } from "./types";
 
 export type RefFinding = MarketingArabicFinding & { ref: string };
@@ -117,7 +119,8 @@ export function seatWords(text: string): string | null {
 /** A side's receipt of a ruling: only a plain yes confirms. */
 export const parseReceipt = (text: string) => ({
   confirmed: /^[\s*>-]*CONFIRMED\s*:\s*yes\b/imu.test(text),
-  words: seatWords(text) ?? "" });
+  words: seatWords(marketingWithoutPoints(text)) ?? "",
+  points: marketingPointsIn(text) });
 
 /** The review a seat gave, or null when it is not in the form. A
  * verdict may be worded pass/ok/approved or fail/faults; a list of

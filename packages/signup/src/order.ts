@@ -29,8 +29,7 @@ export type TierLines = {
 
 /** An order before it is stored: lines and sums. */
 export type OrderDraft = Pick<MarketingSignupOrder,
-  "tier" | "lines" | "netFils" | "grossFils">
-  & { service?: MarketingSignupService };
+  "lines" | "netFils" | "grossFils"> & { tier: string };
 
 const PRESENT = {
   "picture-post": "picture post", "carousel": "carousel post",

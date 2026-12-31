@@ -47,7 +47,6 @@ async function setUp() {
   writeFileSync(file, JSON.stringify({ website: "2500.00" }));
   vi.stubEnv("MARKETING_PRICES_FILE", file);
   vi.stubEnv("MARKETING_PAYMENTS", "1");
-  vi.stubEnv("MARKETING_SIGNUP_DEMO_TIERS", "1");
   stripeStandIn();
   const { kit, db } = await prodKit();
   const w: SignupWorld = await world(kit);
@@ -61,7 +60,7 @@ async function setUp() {
     business: "Kestrel Bakery", email: "owner@kestrel.example",
     mobile: "+971500000000", createdAt: at });
   const day = uaeDayAt();
-  const c = await w.flow.choose(CLIENT, "lean", { start: day, days: 45 },
+  const c = await w.flow.choose(CLIENT, { start: day, days: 45 },
     "website");
   if (!c.ok || !c.job) throw new Error("no order");
   const order = marketingPeriodOrderId(CLIENT,

@@ -213,7 +213,7 @@ Paths the app writes and reads (set to a persistent disk):
 
 Never set in production (development and live-proof switches):
 `MARKETING_AUTH`, `MARKETING_DEV_SIGNIN`, `MARKETING_CONNECT=scripted`,
-`MARKETING_SIGNUP_DEMO_TIERS`, `MARKETING_PAY_SECRET`,
+`MARKETING_PAY_SECRET`,
 `MARKETING_TEST_NOW`, `MARKETING_*_LIVE`, `MARKETING_EVAL_LIVE`,
 `MARKETING_OWNER_FIXTURE`.
 

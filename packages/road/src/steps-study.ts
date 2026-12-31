@@ -4,7 +4,7 @@
 import { expect } from "vitest";
 import { marketingChatKey } from "@payroll/contract";
 import {
-  marketingBriefHash, marketingFixture,
+  marketingBriefHash, marketingFixture, marketingRecordPaidYes,
 } from "@payroll/marketing/marketing";
 import { marketingYesOnOrder }
   from "../../marketing/src/marketing/services/intake-chat-yes";
@@ -15,7 +15,7 @@ import { decide } from "./decide";
 import { standInFloor } from "./floor-stand";
 import type { Road } from "./road";
 
-const SERVICE = "organic-social";
+export const SERVICE = "organic-social";
 
 /** The orchestrator again and again until a walk runs nothing. */
 export async function walk(r: Road, rounds = 40) {
@@ -91,13 +91,12 @@ export async function openAndStudy(r: Road) {
       platform: "instagram", url: "https://instagram.example/rimal" }] });
   expect(d, JSON.stringify(d)).toMatchObject({ ok: true });
   const ran = await walk(r);
-  expect(ran).toBeGreaterThan(15);
+  expect(ran).toBeGreaterThan(10);
   const names = r.waiting.map(name);
   expect(names).toContain("client-approve client-brief v1");
-  // the study's own documents, and no plan and no recommendation is
-  // made before the money (5dw)
+  // the study's own documents, and nothing more is made before the
+  // money (5dw)
   const made: any = await r.w.ports.store.list(r.client, "document");
-  // (the assessments read the client's accounts, linked after payment)
   expect(made.records.map((x: any) => x.record.envelope).map(
     (e: any) => `${e.artifact} ${e.status}`).sort()).toEqual([
     "arabic-brand-sheet", "brand-guidelines", "client-brief",
@@ -130,7 +129,7 @@ async function answerLogo(r: Road) {
  * the whole brief, both kept on the order. */
 export async function orderAndSayYes(r: Road) {
   const { s, w } = r;
-  const c = await s.flow.choose(r.client, "standard",
+  const c = await s.flow.choose(r.client,
     { start: r.period.slice(0, 10), month: true }, SERVICE);
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
   r.order = c.order.id;
@@ -175,6 +174,11 @@ export async function payOrder(r: Road) {
     "payment-callback", key: "evt_road_1", payload: ev });
   expect(again.unit.id).toBe(u.unit.id);
   expect(await s.spend(r.client)).toMatchObject({ ok: true });
+  // the order runner's own act at the start (level 1): this road joins
+  // no runner
+  expect(await marketingRecordPaidYes(w.h.ports.store,
+    { client: r.client, order: o.id, at: w.time.iso() }))
+    .toEqual({ ok: true });
   const invs = await s.book.invoices(r.client);
   expect(invs).toHaveLength(1);
   // the work starts by itself: the payment put the order's start unit
@@ -218,10 +222,6 @@ export async function answerUntilCalendar(r: Road) {
   const by = new Map<string, string>();
   for (const x of docs.ok ? docs.records : []) {
     by.set(x.record.envelope.artifact, x.record.envelope.status);
-  }
-  // paid and linked: the accounts have been assessed
-  for (const a of ["social", "copy", "design", "arabic"]) {
-    expect(by.get(`assessment-${a}`), a).toBe("signed-off");
   }
   expect(by.get("content-calendar")).toBe("released");
   // the one yes is the client's: no plan paper is released (5dq)

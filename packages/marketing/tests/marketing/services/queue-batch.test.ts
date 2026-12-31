@@ -102,14 +102,14 @@ describe("batches", () => {
 describe("a document of the client", () => {
   it("is approved then released through the status machine", async () => {
     const r = await peopleRig();
-    await storePlanDocs(r, ["client-brief"]);
+    await storePlanDocs(r, ["brand-guidelines"]);
     const a: any = await r.queue.approveDocument({ session: r.owner,
-      client: r.client, artifact: "client-brief", version: 1 });
+      client: r.client, artifact: "brand-guidelines", version: 1 });
     expect(a).toMatchObject({ ok: true, status: "signed-off" });
     const b: any = await r.queue.releaseDocument({ session: r.owner,
-      client: r.client, artifact: "client-brief", version: 1 });
+      client: r.client, artifact: "brand-guidelines", version: 1 });
     expect(b).toMatchObject({ ok: true, status: "released" });
-    const g: any = await getDoc(r, "client-brief");
+    const g: any = await getDoc(r, "brand-guidelines");
     expect(g.record.envelope.release.by).toBe("Sam Owner");
   });
   it("is refused to a member and to the operator", async () => {

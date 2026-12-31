@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { ChevronRight, PartyPopper } from "lucide-react";
-import { paymentsOn } from "../../../server/flags";
 import { DocView } from "../../../components/doc-view";
 import {
   ApproveDoc, ApprovePiece, NoBox,
@@ -9,7 +8,6 @@ import {
 import { Notice } from "../../../components/client/notice";
 import { Versions } from "../../../components/client/versions";
 import { PieceFrame } from "../../../components/client/piece-frame";
-import { Tiers } from "../../../components/client/tiers";
 import { moreWaiting, OwedCards }
   from "../../../components/client/owed-cards";
 import { Refusal } from "../../../components/refusal";
@@ -18,9 +16,8 @@ import { OrdersUnread } from
 import { Badge } from "../../../components/ui/badge";
 import { Empty } from "../../../components/states/empty";
 import { Card } from "../../../components/ui/card";
-import { priced } from "../../../server/data/mine-money";
 import { asksOf } from "../../../server/data/mine-ask";
-import type { Ask, Tier } from "../../../server/data/mine-types";
+import type { Ask } from "../../../server/data/mine-types";
 import { requireClientPerson } from "../../../server/seat";
 import { day } from "../../../lib/format";
 import { isLocale } from "../../../i18n/config";
@@ -63,23 +60,20 @@ export default async function Waiting({ searchParams }: {
       <p className="mt-2 font-medium">{t("otherTitle")}</p>
       <div className="mt-3"><ApprovePiece action={a.action} hash={a.hash}
         to="/client/waiting" /></div></Card>;
-    const tiers = a.tier ? (a.body.tiers as Tier[] | undefined) : undefined;
-    const lines = tiers ? await priced(a.body.tiers) : [];
     return <Card key={a.id}>
       <Badge tone="accent">{t("document")}</Badge>
       <h2 className="mt-2 text-lg font-semibold">{a.name}</h2>
       <p className="text-xs text-ink-2">{t("version", { n: a.version,
         at: day(locale, a.date) })}</p>
       <div className="mt-4">
-        {tiers ? <Tiers tiers={tiers} priced={lines} d={a} />
-          : <ApproveDoc d={a} />}
+        <ApproveDoc d={a} />
         <NoBox about={{ type: "document", artifact: a.artifact,
           version: a.version, period: a.period }} to="/client/waiting" />
       </div>
       <details className="mt-4">
         <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium">
           {t("read")}</summary>
-        <div className="doc-body"><DocView body={shownBody(a.body)} /></div>
+        <div className="doc-body"><DocView body={a.body} /></div>
       </details>
     </Card>;
   };
@@ -95,14 +89,4 @@ export default async function Waiting({ searchParams }: {
     <div className="grid gap-4">{await Promise.all(r.value.map(card))}
     </div>
   </div>;
-}
-
-/** With payment off a recommendation shows no sums (LEDGER 4qq). */
-function shownBody(body: Record<string, unknown>) {
-  if (paymentsOn() || !Array.isArray(body.tiers)) return body;
-  const tiers = (body.tiers as Record<string, unknown>[]).map((t) => {
-    const { contentForPeriod: _c, boostingForPeriod: _b, ...rest } = t;
-    return rest;
-  });
-  return { ...body, tiers };
 }

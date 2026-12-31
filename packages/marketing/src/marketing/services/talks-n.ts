@@ -220,7 +220,8 @@ async function judged(store: MarketingStore,
         ? { takeBack: marketingRuling(ruler.takeBack) } : {}),
       rule: marketingRuling(async (x: MarketingTalk, s?: MarketingSeen) => {
         const r = await ruler.rule(x, s!);
-        return { words: r.words, stands: r.enough };
+        return { words: r.words, stands: r.enough,
+          points: (r as { points?: unknown }).points };
       }) };
     t = await marketingTalkUp(t, seats, () => c.at, async (x) => {
       const w = await save(store, x);

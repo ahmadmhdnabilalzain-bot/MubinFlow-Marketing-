@@ -25,8 +25,7 @@ beforeAll(async () => {
     // a period of its own each: an order is named by its period
     const start = new Date(Date.now() + (90 + i * 60) * DAY)
       .toISOString().slice(0, 10);
-    const got = await w.w.flow.choose(CLIENT, "lean",
-      { start, days: 45 }, s);
+    const got = await w.w.flow.choose(CLIENT, { start, days: 45 }, s);
     if (got.ok) orders.set(s, got.order.id);
   }
 }, 120_000);
@@ -171,8 +170,8 @@ it("names both where a service has two open orders, and takes either",
   async () => {
     const start = new Date(Date.now() + 500 * DAY).toISOString()
       .slice(0, 10);
-    const second = await w.w.flow.choose(CLIENT, "lean",
-      { start, days: 45 }, "logo-identity");
+    const second = await w.w.flow.choose(CLIENT, { start, days: 45 },
+      "logo-identity");
     if (!second.ok) throw new Error("no second order");
     await markPaid(w.kit, second.order.id);
     const first = orders.get("logo-identity")!;

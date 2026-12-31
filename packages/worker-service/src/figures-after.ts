@@ -13,16 +13,14 @@ import type { FigureDeps } from "./figures-deps";
 import { createOnce, dailyReadings, upsert } from "./figures-store";
 import { dayPlus, isoWeekOf, weekDaysOf } from "./figures-time";
 
-/** The rows of the chosen tier of the newest targets of a client. */
+/** The rows of the newest targets of a client. */
 export async function chosenRows(d: FigureDeps, client: string):
   Promise<{ rows: MarketingTargetRow[]; startsOn: string } | undefined> {
   const l = await d.store.list(client, "targets");
   if (!l.ok) return undefined;
   const t = l.records.map((r) => r.record)
-    .filter((g) => g.chosen !== undefined)
     .sort((a, b) => a.period < b.period ? 1 : -1)[0];
-  const tier = t?.tiers.find((x) => x.tier === t.chosen);
-  return t && tier ? { rows: tier.rows, startsOn: t.startsOn } : undefined;
+  return t ? { rows: t.rows, startsOn: t.startsOn } : undefined;
 }
 
 /** After a day was read or failed: standing, alarms, escalation. */

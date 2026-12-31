@@ -7,6 +7,8 @@ import {
 import { adActRefusal } from "../src/ads-act-gate";
 import { adMark } from "../src/ads-mark";
 import type { AdsCreative } from "../src/ads-ports";
+import { pointedRead }
+  from "../../../tools/lib/points-testkit.mjs";
 import { marketingMemoryStore } from "@payroll/marketing/marketing";
 import { withSigned } from "./ads-kit";
 
@@ -27,13 +29,13 @@ const signer = (verdicts: ("clear" | "stop")[], asked: string[] = []):
   AdsSigner => ({ about: async () => "BRIEF-AND-EXAMPLES",
   file: async () => new Uint8Array(),
   report: async () => ({ note: {}, bytes: new Uint8Array() }),
-  read: (seat) => async (q) => {
+  read: (seat) => pointedRead(async (q) => {
     asked.push(`${seat}\n${q.question}\n${q.material}`);
     // each seat in its own words: a ruling that only says the question
     // back is no ruling (5dq)
     return { verdict: verdicts.shift() ?? "clear", why: `${seat} read it`,
       costMicros: 0 };
-  } });
+  }) });
 const run = (records: ReturnType<typeof store>, s: AdsSigner) => {
   let n = 0;
   return signedAds({ records: records as never, client: C, order: O,

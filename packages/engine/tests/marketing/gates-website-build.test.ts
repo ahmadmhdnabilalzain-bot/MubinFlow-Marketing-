@@ -4,8 +4,9 @@ import type { MarketingHave } from "../../src/marketing/gates";
 import { marketingCanStart } from "../../src/marketing/gates";
 import { marketingLifecycleRow } from "../../src/marketing/common";
 
-// LEDGER 4jq: the build starts only on the website brief the client
-// approved. Named by id, so no other row can stand in for it.
+// The build starts only on a signed-off website brief: it is our own
+// plan, so no client approval is asked. Named by id, so no other row
+// can stand in for it.
 const SCOPE = MarketingServiceId.options;
 const needs = marketingLifecycleRow("website-build")!.needs;
 const have = (over: Partial<MarketingHave> = {}): MarketingHave[] =>
@@ -18,12 +19,12 @@ const ask = (h: MarketingHave[]) => marketingCanStart("website-build", h,
     order: "acme-job-1",
     orders: [{ id: "acme-job-1", paid: true }] });
 
-describe("website-build needs the client's approved website brief", () => {
-  it("starts when the brief is signed off and approved", () => {
-    expect(ask(have()).ok).toBe(true);
+describe("website-build needs the signed-off website brief", () => {
+  it("starts on it with no approval of the client", () => {
+    expect(ask(have({ clientApproved: false })).ok).toBe(true);
   });
-  it("is refused when the client has not approved the brief", () => {
-    const r = ask(have({ clientApproved: false }));
+  it("is refused while the brief is a draft", () => {
+    const r = ask(have({ status: "draft" }));
     expect(r.ok).toBe(false);
     expect(r.missing.map((m) => m.artifact)).toContain("website-brief");
   });

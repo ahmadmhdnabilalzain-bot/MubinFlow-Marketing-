@@ -1,5 +1,5 @@
 // Two orders holding the same kind of document, and a walk whose
-// copywriter step reads it before it can do its work.
+// onboarding step reads it before it can do its work.
 import { marketingAnswerAlarm }
   from "../../../src/marketing/services/figures-learning";
 import { marketingTalksTakeUp }
@@ -10,9 +10,9 @@ import {
 
 const AT = "2026-12-06T09:00:00.000Z";
 export const J = ["C-0001-J001", "C-0001-J002"] as const;
-const DOC = "copy-deliverable";
+const DOC = "sop";
 const step = (t: { agent: string; artifact: string }) =>
-  t.agent === "copywriter" && t.artifact === "assessment-copy";
+  t.agent === "client-onboarding" && t.artifact === "access-checklist";
 
 export async function walking() {
   let runs = 0;
@@ -23,15 +23,17 @@ export async function walking() {
     const read = { tool: "artifact_read", input: { client: CLIENT,
       artifact: DOC } };
     return { ...all, calls: [read, ...t.jobNumber === undefined ? []
-      : all.calls] as typeof all.calls };
+      : all.calls.map((c) => c.tool !== "artifact_submit" ? c : { ...c,
+        input: { ...c.input as object, used: [{ ref: { artifact: DOC, version: 1 },
+          words: "Kept to the rule it states." }] } })] as typeof all.calls };
   } });
   for (const [i, job] of J.entries()) {
     await r.ports.store.create(CLIENT, "job", { client: CLIENT, number: job,
       n: i + 1, kind: "other", title: job, openedAt: AT,
       openedBy: { kind: "system", id: "test" } } as never);
     await storeDoc(r, DOC, 1, "signed-off", { signOff: {
-      by: "creative-director", date: "2026-12-06" } }, CLIENT, true,
-    undefined, { jobNumber: job, key: `k${i + 1}` });
+      by: "managing-director", date: "2026-12-06" } }, CLIENT, true,
+    undefined, { jobNumber: job, key: `2026-W${49 + i}` });
   }
   const task = async () => {
     const l = await r.ports.store.list(CLIENT, "task", (t) => step(t));

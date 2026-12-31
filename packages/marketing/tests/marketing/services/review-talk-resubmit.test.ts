@@ -8,9 +8,11 @@ import {
   CLIENT, getDoc, m2aRig, runFor, said, storeDoc, submission,
 } from "./m2a-kit";
 
-const ART = "win-plan";
+const ART = "business-kit";
 const ROW = MARKETING_ARTIFACTS.find((a) => a.id === ART)!;
 const [WHO] = ROW.reviewers;
+const SIGNER = MARKETING_ARTIFACTS.find((a) => a.id === ART)!
+  .signOff!;
 const ref = (v: number) => ({ artifact: ART, version: v });
 const ASK = (a: unknown) => a as { ok: boolean; message: string };
 
@@ -19,6 +21,7 @@ async function rig() {
   const from = (submission(ART, 1, "draft").document.envelope as
     { builtFrom: { artifact: string }[] }).builtFrom;
   for (const b of from) {
+    if ((await getDoc(r, b.artifact, 1)).ok) continue;
     const by = MARKETING_ARTIFACTS.find((a) => a.id === b.artifact)
       ?.signOff;
     await storeDoc(r, b.artifact, 1, "signed-off",
@@ -32,13 +35,13 @@ describe("a returned document sent in again as a draft", () => {
   it("keeps its ledger, and its point talk ends", async () => {
     const r = await rig();
     const rev = await runFor(r, WHO!, "review", ART, 1);
-    const point = { id: "p-b", kind: "blocking", section: "strengths",
+    const point = { id: "p-b", kind: "blocking", section: "idea",
       ...change("p-b: what was found"), rule: "its checklist line",
       ground: "fact" };
     expect(said(ASK(await rev.host.call("review_record", {
       client: CLIENT, ref: ref(1), note: "Position.",
-      touches: ["strengths"], points: [point] })))).toBe("");
-    const md = await runFor(r, "managing-director", "sign-off", ART, 1);
+      touches: ["idea"], points: [point] })))).toBe("");
+    const md = await runFor(r, SIGNER, "sign-off", ART, 1);
     expect(said(ASK(await md.host.call("signoff_decide", {
       client: CLIENT, ref: ref(1), kind: "sign-off", decision: "return",
       openItems: changed([{ item: "Answer it", owner: ROW.producer }]) }))))
@@ -57,16 +60,16 @@ describe("a returned document sent in again as a draft", () => {
     const again = await runFor(r, WHO!, "review", ART, 3);
     expect(said(ASK(await again.host.call("review_record", {
       client: CLIENT, ref: ref(3), note: "Position.",
-      touches: ["strengths"], points: [],
+      touches: ["idea"], points: [],
       closes: [{ point: "p-b", how: "fixed",
         words: "Seen in this version." }] })))).toBe("");
     for (const other of ROW.reviewers.slice(1)) {
       const x = await runFor(r, other, "review", ART, 3);
       expect(said(ASK(await x.host.call("review_record", {
         client: CLIENT, ref: ref(3), note: "Position.",
-        touches: ["strengths"], points: [] })))).toBe("");
+        touches: ["idea"], points: [] })))).toBe("");
     }
-    const sign = await runFor(r, "managing-director", "sign-off", ART, 3);
+    const sign = await runFor(r, SIGNER, "sign-off", ART, 3);
     expect(said(ASK(await sign.host.call("signoff_decide", {
       client: CLIENT, ref: ref(3), kind: "sign-off", decision: "pass",
       openItems: [], closes: [{ point: "s1-1", how: "fixed",

@@ -16,7 +16,7 @@ describe("decisions", () => {
     expect(readEntered(folder).map((e) => e.id)).toEqual(["intake"]);
     const on: Decision[] = [{ kind: "approve-document", id: "d1",
       by: "owner", at: "2026-12-06T09:00:00+04:00",
-      artifact: "agency-recommendation", tier: "standard",
+      artifact: "marketing-strategy", version: 1,
       proof: "Said yes on the call" }];
     const next = await drive(p, decisionsOf({ decisions: on }));
     const e = readEntered(folder);
@@ -26,10 +26,10 @@ describe("decisions", () => {
       givenAt: "2026-12-06T09:00:00+04:00" });
     // and the product holds it as theirs, not as the driver's
     const chosen = await p.ports.store.list(CLIENT, "document",
-      (x) => x.envelope.artifact === "agency-recommendation");
+      (x) => x.envelope.artifact === "marketing-strategy");
     expect(chosen.ok && chosen.records.map((x) =>
       x.record.envelope.clientApproval?.name)).toContain("Sam Owner");
-    expect(next.waiting.some((s) => s.artifact === "agency-recommendation"
+    expect(next.waiting.some((s) => s.artifact === "marketing-strategy"
       && s.kind === "client-approve")).toBe(false);
     // the brief waits for no second yes: the one given at intake stands
     expect(first.waiting.some((s) => s.artifact === "client-brief"))

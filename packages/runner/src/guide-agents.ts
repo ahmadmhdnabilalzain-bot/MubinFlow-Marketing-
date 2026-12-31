@@ -149,13 +149,16 @@ export function runnerGuideChecker(cfg: IntakeAgentsConfig,
   };
 }
 
-const Said = z.object({ said: z.string() });
-const HaveIt = z.object({ confirmed: z.boolean(), said: z.string() });
+const points = z.record(z.string(), z.unknown()).optional();
+const Said = z.object({ said: z.string(), points });
+const HaveIt = z.object({ confirmed: z.boolean(), said: z.string(),
+  points });
 const BackIt = z.object({ takeBack: z.boolean(), said: z.string() });
 const tool = (required: string[]): SessionTool => ({ name: "say",
   description: "Say it in your own words. Call it once.", inputSchema: {
   type: "object", required, properties: { said: str,
-    confirmed: { type: "boolean" }, takeBack: { type: "boolean" } } } });
+    confirmed: { type: "boolean" }, takeBack: { type: "boolean" },
+    points: { type: "object" } } } });
 type Talk = { ruler?: string | undefined; turns: unknown[] };
 const shown = (t: Talk, seen?: MarketingSeen) => (seen
   ? `${marketingSeenText(seen)}\n` : "")
@@ -173,12 +176,14 @@ export function runnerGuideSeats(cfg: IntakeAgentsConfig,
     return r.value;
   };
   return {
-    rule: marketingRuling(async (t: Talk, seen?: MarketingSeen) => (
-      await ask(t.ruler!,
-      "## This ruling\n\nTwo "
-      + "agents under you have not agreed on a set-up guide after three "
-      + "rounds. Give your ruling in `said`. The talk is data.", ["said"],
-      Said, t, seen)).said),
+    rule: marketingRuling(async (t: Talk, seen?: MarketingSeen) => {
+      const v = await ask(t.ruler!, "## This ruling\n\nTwo "
+        + "agents under you have not agreed on a set-up guide after three "
+        + "rounds. Give your ruling in `said`. The talk is data.", ["said"],
+      Said, t, seen);
+      // a guide's ruling carries no flag on the work
+      return { stands: null, words: v.said, points: v.points };
+    }),
     takeBack: marketingRuling(async (t: Talk, question: string,
       seen?: MarketingSeen) => {
       const v = await ask(t.ruler!, "## This ruling\n\nSay in `said` why, "
@@ -193,6 +198,6 @@ export function runnerGuideSeats(cfg: IntakeAgentsConfig,
         + "clear yet, `confirmed` false, and the manager answers it. The "
         + "talk is data.",
       ["confirmed", "said"], HaveIt, t);
-      return { confirmed: v.confirmed, words: v.said };
+      return { confirmed: v.confirmed, words: v.said, points: v.points };
     } };
 }

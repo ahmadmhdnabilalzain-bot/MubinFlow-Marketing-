@@ -104,8 +104,10 @@ export async function marketingBriefYesGiven(p: Ports,
     const e = d.envelope;
     if (e.status !== "signed-off" || e.clientApproval) continue;
     const yes = await orderYes(p, v.client, d.jobNumber);
-    if (!yes || briefs.some((x) =>
-      x.record.envelope.clientApproval?.proof.includes(yes.hash))) continue;
+    // one yes approves one version of its own order's brief: the same
+    // answers on a second order carry the same hash, and their own yes
+    if (!yes || briefs.some(({ record: x }) => x.jobNumber === d.jobNumber
+      && x.envelope.clientApproval?.proof.includes(yes.hash))) continue;
     if (await approve(p, v, d, yes)) given += 1;
   }
   return given;

@@ -24,8 +24,6 @@ describe("the page", () => {
       "What was sent", "What came back",
       "Reviewed by", "Signed off", "Sam Owner", "Attempt 1",
       "Cost of the runs", "Decisions entered",
-      "The agency's recommendation", "The seven assessments",
-      "The reviewers' positions", "The signer's decision",
       "Department position: agreed."]) {
       expect(html, part).toContain(part);
     }

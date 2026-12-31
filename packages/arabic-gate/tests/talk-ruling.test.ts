@@ -1,5 +1,6 @@
 // The ruler's answer on a text a reader will not pass: it stands and
 // goes on, or it goes back to the writer. Code files no act.
+import { pointedText } from "../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkDue, marketingTalkMemory,
@@ -72,12 +73,12 @@ describe("a ruling that the text stands", () => {
 });
 
 describe("what the creative director rules on", () => {
-  it("is the brief, why no client's words, and the text", async () => {
+  it("is the brief, where the client's words stand, and the text", async () => {
     const d = deps(true);
     await run(d);
     const shown = d.ruler.asked[0]!;
     for (const part of ["The signed brief, as data:", LINES[0]!.en!,
-      "no client's words", "The work, as data:", FIXED]) {
+      "The gate is handed a text", "The work, as data:", FIXED]) {
       expect(shown).toContain(part);
     }
   });
@@ -172,13 +173,14 @@ describe("a \"stands\" given to the writer's question", () => {
     const writer = seat("writer", "sonnet", []);
     let receipts = 0;
     writer.ask = async () => (receipts += 1) === 1
-      ? "CONFIRMED: no\nSAID: Which line?"
-      : "CONFIRMED: yes\nSAID: I have it.";
+      ? pointedText("CONFIRMED: no\nSAID: Which line?")
+      : pointedText("CONFIRMED: yes\nSAID: I have it.");
     const ruler = seat("ruler", "opus", [ruled(false), ruled(true),
       '{"takeBack": false, "words": "Change it."}']);
     const editor = seat("arabic-editor", "sonnet",
       ["CONFIRMED: yes\nSAID: I have it."]);
-    editor.ask = async () => "CONFIRMED: yes\nSAID: I have it.";
+    editor.ask = async () =>
+      pointedText("CONFIRMED: yes\nSAID: I have it.");
     // no ruling lifts: finish gives nothing back
     expect(await talks.finish({ editor, second: editor, writer, ruler }, LINES))
       .toBeUndefined();

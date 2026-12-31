@@ -1,4 +1,5 @@
 // Fake seats and tools for the gate's tests: no model, no checker.
+import { pointedText } from "../../../tools/lib/points-testkit.mjs";
 import type { MarketingSeat } from "../src/approve";
 import type { MarketingArabicLine, MarketingToolRun } from "../src/types";
 
@@ -27,10 +28,11 @@ export function seat(name: string, model: "sonnet" | "opus",
       // a seat shown a ruling says it has it; no script line is used
       if (task.startsWith("The ruling on the text")) {
         asked.pop();
-        return "CONFIRMED: yes\nSAID: I have the ruling and leave it held.";
+        return pointedText(
+          "CONFIRMED: yes\nSAID: I have the ruling and leave it held.");
       }
       const a = answers[Math.min(asked.length - 1, answers.length - 1)];
-      return a!;
+      return pointedText(a!);
     } };
 }
 /** As the writer is asked to answer: the line, then its own words. */

@@ -46,7 +46,7 @@ test('a whole turn passes, its words uncut and without the points',
     const got = await d.send({ system: FORM.confirm, task: 'the answer' });
     assert.deepEqual(JSON.parse(got.text), { settled: true, words: WORDS });
     assert.equal(d.tasks.length, 1);
-    assert.match(d.tasks[0], /"points"/);
+    assert.match(d.tasks[0], /field named points/);
   });
 
 test('a missing point goes back to the same seat, whole', async () => {
@@ -65,6 +65,14 @@ test('a seat that never holds them is refused', async () => {
   assert.equal(d.tasks.length, 3);
 });
 
+test('a reply that is no verdict at all files nothing and passes on',
+  async () => {
+    const d = door(['I cannot say.']);
+    const got = await d.send({ system: FORM.confirm, task: 'x' });
+    assert.equal(got.text, 'I cannot say.');
+    assert.equal(d.tasks.length, 1);
+  });
+
 test('plain words carry their points on one last line', async () => {
   const task = 'You were asked to mend these points.';
   const d = door([WORDS, `${WORDS}\nPOINTS: ${
@@ -80,7 +88,8 @@ test('a client\'s reply and a work call ask for no points', async () => {
   const d = door(['Dear client, we open at nine.']);
   const got = await d.send({ task: 'Reply to the client.' });
   assert.equal(got.text, 'Dear client, we open at nine.');
-  assert.match(pointsAsk({ json: true }), /"changes"/);
+  assert.match(pointsAsk({ json: true }), /changes: /);
+  assert.doesNotMatch(pointsAsk({ json: true }), /"/);
 });
 
 /** One talk whose seats answer through the door. */
@@ -148,7 +157,7 @@ test('a channel planted round the door is found', () => {
 
 test('an answer asked as data is held to the points of an answer',
   async () => {
-    const task = 'Answer {"words":"…"}.';
+    const task = 'In "words", each in full: the answer.';
     const reply = (points) => JSON.stringify({ words: WORDS, points });
     const d = door([reply({}), reply(full('answer'))]);
     const got = await d.send({ task });

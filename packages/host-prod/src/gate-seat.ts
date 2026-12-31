@@ -30,8 +30,8 @@ async function servicesOf(store: MarketingStore, client: string,
   if (!order) return undefined;
   const o = await store.get(client, "signup-order", order);
   if (!o.ok) return undefined;
-  const { service, orderedServices } = o.record;
-  return service ? [service] : orderedServices;
+  const { service } = o.record;
+  return service ? [service] : undefined;
 }
 
 export const gateSeat = (store: MarketingStore) =>

@@ -23,7 +23,7 @@ let browser: Awaited<ReturnType<typeof chromium.launch>>;
 
 const up = () => startApp(folder, PORT, { MARKETING_AUTH: "scripted",
   MARKETING_CONNECT: "scripted", MARKETING_SIGNUP: "scripted",
-  MARKETING_SIGNUP_DEMO_TIERS: "1",
+
   MARKETING_PRICES_FILE: testPrices(folder),
   MARKETING_OPERATOR_EMAILS: "ops@example.test",
   APP_ORIGIN: `http://localhost:${PORT}` });

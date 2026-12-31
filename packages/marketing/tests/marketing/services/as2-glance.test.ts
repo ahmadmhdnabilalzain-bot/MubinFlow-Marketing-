@@ -15,14 +15,14 @@ const NOT = { what: "Instagram figures", area: "instagram",
 
 async function rig(body: (b: any) => void) {
   const r = await t9Rig();
-  const { host } = await r.run("social-media-manager",
-    "assessment-social", null);
+  const { host } = await r.run("web-developer",
+    "assessment-website", null);
   await r.ports.store.create("demo-bakery", "linked-account", {
     client: "demo-bakery", kind: "social", platform: "instagram",
     handle: "rimalroastery", address: ADDR, foundOn: "https://x.example/",
     place: "footer", foundAt: "2026-12-09T08:00:00.000Z",
     standing: "linked-from-the-site" });
-  const s = submission("assessment-social", 1, "draft");
+  const s = submission("assessment-website", 1, "draft");
   delete (s.document.body as any).coverage;
   body(s.document.body);
   return ask(await host.call("artifact_submit", s));

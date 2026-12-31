@@ -1,6 +1,8 @@
 // "Does not stand" is lifted only by the manager's own words taking it
 // back, asked as a question of its own: never by a "stands" given to
 // another question, by silence or by a reply that is not that answer.
+import { pointedSeats }
+  from "../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkConfirm, marketingTalkDue, marketingTalkJudged,
@@ -17,7 +19,7 @@ const v = { id: "t1", client: "c1", channel: "floor-judge" as const,
 function seats(back?: () => unknown) {
   let rulings = 0, asked = 0, taken = 0;
   const questions: string[] = [], confirmedWhileOwed: string[] = [];
-  const s: MarketingTalkSeats = {
+  const s: MarketingTalkSeats = pointedSeats({
     rule: async () => (rulings += 1) === 1
       ? { stands: false, words: "Cut the figure." }
       : { stands: true, words: "It stands." },
@@ -36,7 +38,7 @@ function seats(back?: () => unknown) {
       taken += 1;
       return { takes: true, words: "I cut it." };
     },
-  };
+  });
   return { s, questions, confirmedWhileOwed, taken: () => taken };
 }
 

@@ -15,50 +15,10 @@ import {
   MarketingOnboardingPack,
 } from "./marketing-art-onboarding-pack";
 import {
-  MARKETING_ASSESSMENT_SOCIAL_HEADER,
-  MARKETING_ASSESSMENT_SOCIAL_SECTIONS,
-  MarketingAssessmentSocial,
-} from "./marketing-art-assessment-social";
-import {
-  MARKETING_ASSESSMENT_COPY_HEADER,
-  MARKETING_ASSESSMENT_COPY_SECTIONS,
-  MarketingAssessmentCopy,
-} from "./marketing-art-assessment-copy";
-import {
-  MARKETING_ASSESSMENT_DESIGN_HEADER,
-  MARKETING_ASSESSMENT_DESIGN_SECTIONS,
-  MarketingAssessmentDesign,
-} from "./marketing-art-assessment-design";
-import {
-  MARKETING_ASSESSMENT_ARABIC_HEADER,
-  MARKETING_ASSESSMENT_ARABIC_SECTIONS,
-  MarketingAssessmentArabic,
-} from "./marketing-art-assessment-arabic";
-import {
-  MARKETING_ASSESSMENT_SEARCH_HEADER,
-  MARKETING_ASSESSMENT_SEARCH_SECTIONS,
-  MarketingAssessmentSearch,
-} from "./marketing-art-assessment-search";
-import {
-  MARKETING_ASSESSMENT_PAID_HEADER,
-  MARKETING_ASSESSMENT_PAID_SECTIONS,
-  MarketingAssessmentPaid,
-} from "./marketing-art-assessment-paid";
-import {
   MARKETING_ASSESSMENT_WEBSITE_HEADER,
   MARKETING_ASSESSMENT_WEBSITE_SECTIONS,
   MarketingAssessmentWebsite,
 } from "./marketing-art-assessment-website";
-import {
-  MARKETING_AGENCY_RECOMMENDATION_HEADER,
-  MARKETING_AGENCY_RECOMMENDATION_SECTIONS,
-  MarketingAgencyRecommendation,
-} from "./marketing-art-agency-recommendation";
-import {
-  MARKETING_WIN_PLAN_HEADER,
-  MARKETING_WIN_PLAN_SECTIONS,
-  MarketingWinPlan,
-} from "./marketing-art-win-plan";
 
 import {
   MARKETING_LOGO_BRIEF_HEADER,
@@ -82,50 +42,10 @@ export const MARKETING_STAGE_ONBOARDING = {
     sections: MARKETING_ONBOARDING_PACK_SECTIONS,
     header: MARKETING_ONBOARDING_PACK_HEADER,
   },
-  "assessment-social": {
-    schema: MarketingAssessmentSocial,
-    sections: MARKETING_ASSESSMENT_SOCIAL_SECTIONS,
-    header: MARKETING_ASSESSMENT_SOCIAL_HEADER,
-  },
-  "assessment-copy": {
-    schema: MarketingAssessmentCopy,
-    sections: MARKETING_ASSESSMENT_COPY_SECTIONS,
-    header: MARKETING_ASSESSMENT_COPY_HEADER,
-  },
-  "assessment-design": {
-    schema: MarketingAssessmentDesign,
-    sections: MARKETING_ASSESSMENT_DESIGN_SECTIONS,
-    header: MARKETING_ASSESSMENT_DESIGN_HEADER,
-  },
-  "assessment-arabic": {
-    schema: MarketingAssessmentArabic,
-    sections: MARKETING_ASSESSMENT_ARABIC_SECTIONS,
-    header: MARKETING_ASSESSMENT_ARABIC_HEADER,
-  },
-  "assessment-search": {
-    schema: MarketingAssessmentSearch,
-    sections: MARKETING_ASSESSMENT_SEARCH_SECTIONS,
-    header: MARKETING_ASSESSMENT_SEARCH_HEADER,
-  },
-  "assessment-paid": {
-    schema: MarketingAssessmentPaid,
-    sections: MARKETING_ASSESSMENT_PAID_SECTIONS,
-    header: MARKETING_ASSESSMENT_PAID_HEADER,
-  },
   "assessment-website": {
     schema: MarketingAssessmentWebsite,
     sections: MARKETING_ASSESSMENT_WEBSITE_SECTIONS,
     header: MARKETING_ASSESSMENT_WEBSITE_HEADER,
-  },
-  "win-plan": {
-    schema: MarketingWinPlan,
-    sections: MARKETING_WIN_PLAN_SECTIONS,
-    header: MARKETING_WIN_PLAN_HEADER,
-  },
-  "agency-recommendation": {
-    schema: MarketingAgencyRecommendation,
-    sections: MARKETING_AGENCY_RECOMMENDATION_SECTIONS,
-    header: MARKETING_AGENCY_RECOMMENDATION_HEADER,
   },
   "client-brief": {
     schema: MarketingClientBrief,

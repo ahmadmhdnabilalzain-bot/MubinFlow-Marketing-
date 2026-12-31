@@ -1,6 +1,4 @@
-// The live runs seed a demo folder with two scripts in a row; the
-// second must accept what the first already filed (W-ACCEPT-REOPEN:
-// live-security stopped at "recommendation: the key is taken").
+// The live runs seed a demo folder with two scripts in a row.
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";

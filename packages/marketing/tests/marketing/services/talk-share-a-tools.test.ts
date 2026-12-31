@@ -72,9 +72,9 @@ const HAND_IN: Record<string, () => Promise<[Ans, M2aRig]>> = {
   },
   signoff_decide: async () => {
     const h = await doing("account-manager", "sign-off",
-      "assessment-social", "in-review");
+      "community-rules", "in-review");
     return [await h.call("signoff_decide", { client: CLIENT, used,
-      ref: { artifact: "assessment-social", version: 1 },
+      ref: { artifact: "community-rules", version: 1 },
       kind: "sign-off", decision: "pass", openItems: [] }), h.r];
   },
   release_request: async () => {

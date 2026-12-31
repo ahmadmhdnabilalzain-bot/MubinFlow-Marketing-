@@ -104,7 +104,6 @@ const sub = (b: Body, key: string) => b?.[key] as Body;
 const MOTION = ["live-3d", "film", "made-3d"];
 /** The tiers a recommendation shows (LEDGER 4kc); `none` is the client's
  * to take. */
-const TIERS = ["lean", "standard", "ambitious"];
 
 type Shown = { step: string; shown: string[]; picked: string | null };
 type Reader = (b: Body) => Shown | null;
@@ -147,11 +146,6 @@ export const MARKETING_OPTION_DOCUMENTS: Record<string, Reader> = {
     return { step: "website-motion-choice", shown: MOTION, picked:
       m !== null && MOTION.includes(m) ? m : null };
   },
-  "agency-recommendation": (b) => {
-    const shown = rows(b?.tiers).map((t) => idOf(t.tier)!).filter(Boolean);
-    return { step: "agency-recommendation",
-      shown: shown.length > 0 ? shown : TIERS, picked: null };
-  },
 };
 
 /** The showing a submitted document makes, or null when its artifact
@@ -162,11 +156,3 @@ export function marketingShownByDocument(artifact: string,
   const s = read?.(body as Body);
   return s ? { order, ...s } : null;
 }
-
-/** What the client's choice of a tier adds: the tiers shown and the one
- * taken, or none when the client buys nothing. */
-export const marketingTierChoice = (order: string,
-  tiers: readonly string[], tier: string): MarketingShownInput => ({
-  order, step: "agency-recommendation",
-  shown: [...(tiers.length > 0 ? tiers : TIERS), "none"],
-  picked: tier });

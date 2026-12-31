@@ -28,8 +28,7 @@ Promise<R<object, "payment-page-open">> {
 export async function closePages(d: FlowDeps, client: string,
   service?: string): Promise<R<object, "payment-page-open">> {
   for (const o of await d.book.orders(client)) {
-    const mine = service === undefined || o.service === service
-      || o.orderedServices?.includes(service as never);
+    const mine = service === undefined || o.service === service;
     if (!mine || o.replacedBy) continue;
     const shut = await shutPages(d, o, openPages(o));
     if (!shut.ok) return shut;
