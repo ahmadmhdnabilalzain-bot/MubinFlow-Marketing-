@@ -57,7 +57,7 @@ async function folderOf(name: keyof typeof CASES) {
   if (!h.ok) throw new Error(h.message);
   const made = await h.host.ports.store.create(client, "signup-order", {
     id: order, client, service, period: { start: "2026-12-07",
-      end: "2027-01-05", days: 30 }, tier: "start", lines: [{
+      end: "2027-01-05", days: 30 }, lines: [{
       kind: "service", description: "Fixture", quantity: 1, unitFils: 100,
       netFils: 100 }], netFils: 100, grossFils: 100, 
     state: "awaiting-payment", notices: [], createdAt: at(1) });

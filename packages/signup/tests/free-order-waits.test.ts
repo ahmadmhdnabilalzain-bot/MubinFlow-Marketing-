@@ -1,7 +1,7 @@
 // LEDGER 5dp, 5ca: an order with nothing to pay (a practice order at 0)
 // waits for the list like any other, and is handed over once.
 import { describe, expect, it } from "vitest";
-import { createFlow, storeTiers } from "../src";
+import { createFlow } from "../src";
 import { PERIOD, signedUp, supplier, world } from "./kit";
 
 const URLS = { success: "https://x.test/ok", cancel: "https://x.test/no" };
@@ -12,12 +12,11 @@ async function free(state: { brief: boolean; wait?: string }) {
   const starts: string[] = [];
   const flow = createFlow({ book: w.book, proof: w.proof.port,
     pay: w.pay.port, supplier, texts: w.texts, now: w.now,
-    tiers: storeTiers(w.host.ports.store, w.now),
     prices: {}, practice: async () => true,
     listMissing: async () => state.brief ? [] : ["your brief"],
     readyToPay: async () => state.wait,
     onPaid: async (o) => { starts.push(o.id); } });
-  const o = await flow.choose(client, "standard",
+  const o = await flow.choose(client,
     { start: "2027-03-01", days: PERIOD.days }, "search-optimisation");
   if (!o.ok) throw new Error(o.message);
   return { w, flow, client, id: o.order.id, order: o.order, starts };

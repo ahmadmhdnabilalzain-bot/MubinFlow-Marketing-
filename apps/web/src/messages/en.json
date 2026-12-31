@@ -817,7 +817,6 @@
       "choose": "Choose on the waiting page",
       "offered": "The tiers on offer",
       "none": "No recommendation has reached you yet.",
-      "yours": "Your tier",
       "perPackage": "for one package",
       "version": "From recommendation {n}",
       "orderState": {

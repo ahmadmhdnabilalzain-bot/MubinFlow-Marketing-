@@ -25,7 +25,7 @@ export async function orderWorld(paid: boolean) {
     strict: true, createdAt: now() });
   const filed = await store.create(C, "signup-order", { id: ORDER, client: C,
     period: { start: "2026-12-01", end: "2026-12-30", days: 30 },
-    tier: "website", lines: [{ kind: "service", description: "Site",
+    lines: [{ kind: "service", description: "Site",
       quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
     grossFils: 100,
     state: paid ? "paid" : "awaiting-payment",

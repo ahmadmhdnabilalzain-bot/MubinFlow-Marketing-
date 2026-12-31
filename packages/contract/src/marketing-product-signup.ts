@@ -48,7 +48,6 @@ const SignupOrderBase = z.strictObject({
    * the start at payment: what was filed under it is what they pay
    * for. */
   planned: z.string().regex(/^\d{4}-\d\d-\d\d-\d+d$/).optional(),
-  tier: text(1, 40),
   /** The service the client picked at sign-up (LEDGER 4lm step 1). */
   service: MarketingSignupService.optional(),
   /** The content package the client picked (1 or 2, LEDGER 4uk): it
@@ -57,8 +56,6 @@ const SignupOrderBase = z.strictObject({
   lines: z.array(MarketingSignupLine).min(1),
   netFils: Fils,
   grossFils: Fils,
-  /** A tier's services, as the intake list knows them (LEDGER 5dq). */
-  orderedServices: z.array(MarketingSignupService).optional(),
   state: z.enum(["awaiting-payment", "payment-failed", "paid"]),
   /** The client's yes to the whole brief of this order, and the hash
    * of the brief as shown (5dw). Gone when the brief is reopened. */

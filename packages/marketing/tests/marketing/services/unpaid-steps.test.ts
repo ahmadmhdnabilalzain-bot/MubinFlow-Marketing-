@@ -19,7 +19,7 @@ const runsOf = async (r: Awaited<ReturnType<typeof m2aRig>>) => {
 };
 
 const signupOrder = (state: "paid") => ({
-  client: CLIENT, tier: "standard",
+  client: CLIENT,
   period: { start: "2026-12-06", end: "2026-12-06", days: 1 },
   lines: [{ kind: "service", quantity: 1, description: "Work",
     unitFils: 100, netFils: 100 }], netFils: 100, grossFils: 100,

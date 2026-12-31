@@ -7,7 +7,7 @@ import { marketingPaidOrder, marketingPaidOrders }
 
 const P = "2026-12-01-31d";
 const order = (id: string, over: object = {}) => ({ id, client: "c",
-  tier: "standard", service: "organic-social", state: "paid",
+  service: "organic-social", state: "paid",
   period: { start: "2026-12-01", days: 31 }, paidAt: id, ...over });
 const store = (rows: object[], ok = true) => ({ list: async (
   _c: string, _k: string, keep: (x: any) => boolean) => ok

@@ -14,7 +14,7 @@ describe("re-choosing a period after a payment page was made", () => {
       if (!made.ok) throw new Error(made.message);
       const before = (await w.book.order(client, order.id))!;
       // the client goes back and picks the same service and period again
-      const again = await w.flow.choose(client, "", PERIOD,
+      const again = await w.flow.choose(client, PERIOD,
         SERVICE);
       if (!again.ok) throw new Error(again.message);
       expect(again.order.session).toBe(before.session);
@@ -39,7 +39,7 @@ describe("a change of sum while a payment page is open", () => {
     await w.flow.pay(client, order.id, URLS);
     const before = (await w.book.order(client, order.id))!;
     w.prices[SERVICE] = 600_000;
-    const r = await w.flow.choose(client, "", PERIOD, SERVICE);
+    const r = await w.flow.choose(client, PERIOD, SERVICE);
     expect(r).toMatchObject({ ok: false, code: "payment-page-open" });
     const after = (await w.book.order(client, order.id))!;
     expect(after.session).toBe(before.session);
@@ -57,7 +57,7 @@ describe("a change of sum while a payment page is open", () => {
       await handleCallback({ book: w.book, pay: w.pay.port,
         supplier: w.supplier, now: w.now }, c.body, c.signature);
       w.prices[SERVICE] = 600_000;
-      const r = await w.flow.choose(client, "", PERIOD, SERVICE);
+      const r = await w.flow.choose(client, PERIOD, SERVICE);
       expect(r.ok).toBe(true);
     });
 });
@@ -68,8 +68,8 @@ describe("a social service is sold by the month at the gate (4uo)", () => {
       const w = world();
       const { client } = await signedUp(w);
       // the checkout form sends a start and a number of days
-      const o = await w.flow.choose(client, "",
-        { start: "2026-12-20", days: 10 }, "organic-social");
+      const o = await w.flow.choose(client, { start: "2026-12-20", days: 10 },
+        "organic-social");
       if (!o.ok) throw new Error(o.message);
       expect(o.order.period).toEqual({ start: "2026-12-20",
         end: "2027-01-19", days: 31 });

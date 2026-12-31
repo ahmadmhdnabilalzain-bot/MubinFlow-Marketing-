@@ -71,7 +71,7 @@ const GATED = ['signup.checkout', 'signup.hosted', 'me.job',
   'signup.terms', 'me.help'];
 const LISTED = ['me.jobProgress', 'me.figures.posts',
   'me.questions.groups', 'me.money.line', 'me.waiting.otherTitle',
-  'titles', 'me.plan.yours', 'me.plan.perPackage', 'me.chat.agent',
+  'titles', 'me.plan.perPackage', 'me.chat.agent',
   'me.chat.you', 'me.chat.attach', 'me.figures.heroPath',
   'me.launch'];
 

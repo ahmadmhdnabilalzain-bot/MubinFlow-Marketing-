@@ -31,7 +31,7 @@ const SIGNER: Record<string, string> = { "website-copy": "creative-director",
 
 function order(id: string, state: "paid" | "awaiting-payment") {
   return { id, client: C, period: { start: "2026-12-01", end: "2026-12-31",
-    days: 31 }, tier: "website",
+    days: 31 },
     lines: [{ kind: "service", description: "Website", quantity: 1,
       unitFils: 100, netFils: 100 }], netFils: 100,
     grossFils: 100, 

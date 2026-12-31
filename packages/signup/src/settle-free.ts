@@ -1,6 +1,7 @@
 // A practice order at 0 (5ca) has nothing to pay: it opens at once,
 // the only path to paid besides the verified event (LEDGER 4qx); no
 // person can reach it.
+import type { MarketingSignupService } from "@payroll/contract";
 import { finishPaid } from "./callback";
 import type { Order } from "./book";
 import type { FlowDeps } from "./flow";
@@ -23,12 +24,12 @@ export const settleFree = (d: FlowDeps) =>
   };
 
 /** LEDGER 5dp: what the client still owes an order, the one question of
- * every road to payment: a form or other hold, then the list of every
- * ordered service. An order whose services are not known stays shut. */
+ * every road to payment: a form or other hold, then the list of the
+ * ordered service. An order that names no service stays shut. */
 export async function stillOwed(d: FlowDeps, o: Order):
 Promise<{ code: string; message: string; short?: number;
   missing?: string[] } | undefined> {
-  const services = servicesOf(o) as typeof o.orderedServices;
+  const services = servicesOf(o) as MarketingSignupService[];
   const wait = await d.readyToPay?.(o.client, o);
   if (typeof wait === "string") {
     return { code: "form-not-filled", message: wait };
@@ -41,7 +42,7 @@ Promise<{ code: string; message: string; short?: number;
       + "Your other orders are saved too." } : wait;
   }
   if (wait) return wait;
-  if (!services?.length) {
+  if (!services.length) {
     return { code: "no-service", message: "Your order waits: it names no "
       + "service yet. Our team will write." };
   }

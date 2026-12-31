@@ -19,12 +19,12 @@ beforeAll(async () => { w = await jobWorld({ brief: false }); }, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 
 it("an order with no service on record shows nothing to pay", async () => {
-  const chosen = await w.w.flow.choose(CLIENT, "lean",
-    { start: uaeDayAt(), days: 45 }, "website");
+  const chosen = await w.w.flow.choose(CLIENT, { start: uaeDayAt(), days: 45 },
+    "website");
   if (!chosen.ok) throw new Error(chosen.message);
   const id = chosen.order.id;
   await w.w.book.amend(CLIENT, id,
-    { service: undefined, orderedServices: undefined } as never);
+    { service: undefined } as never);
   const need = await payNeed(CLIENT, id);
   expect(need?.href ?? "/client/chat").toBe("/client/chat");
   const page = await html(await Checkout({

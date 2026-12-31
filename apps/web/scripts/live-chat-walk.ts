@@ -20,8 +20,8 @@ const folder = process.env["MARKETING_RUN_FOLDER"]!;
 // the second order of the same client, paid before the walk begins
 const later = new Date(Date.now() + 90 * 86_400_000).toISOString()
   .slice(0, 10);
-const second = await w.w.flow.choose(CLIENT, "lean",
-  { start: later, days: 30 }, "logo-identity");
+const second = await w.w.flow.choose(CLIENT, { start: later, days: 30 },
+  "logo-identity");
 if (!second.ok) throw new Error(second.message);
 await w.kit.close();
 const port = await freePort();

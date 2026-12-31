@@ -17,7 +17,7 @@ describe("an order with no recommendation on file", () => {
     it(`takes an order for ${service}`, async () => {
       const w = world({ prices, paymentsOn: true });
       const client = await newClient(w);
-      const o = await w.flow.choose(client, "",
+      const o = await w.flow.choose(client,
         choiceFor(service, PERIOD.start, 30)!, service);
       expect(o).toMatchObject({ ok: true,
         order: { service, state: "awaiting-payment" } });
@@ -27,7 +27,7 @@ describe("an order with no recommendation on file", () => {
   it("charges the package's own price, nothing from a tier", async () => {
     const w = world({ prices, paymentsOn: true });
     const client = await newClient(w);
-    const o = await w.flow.choose(client, "",
+    const o = await w.flow.choose(client,
       choiceFor("organic-social", PERIOD.start)!, "organic-social");
     if (!o.ok) throw new Error(o.message);
     await w.book.saveOrder({ ...o.order, package: 2 });
@@ -39,7 +39,7 @@ describe("an order with no recommendation on file", () => {
   it("opens nothing while no price is set", async () => {
     const w = world({ prices: {}, paymentsOn: true });
     const client = await newClient(w);
-    const o = await w.flow.choose(client, "",
+    const o = await w.flow.choose(client,
       choiceFor("website", PERIOD.start, 30)!, "website");
     if (!o.ok) throw new Error(o.message);
     w.brief.confirmed = true;
@@ -55,8 +55,8 @@ describe("an order with no recommendation on file", () => {
     const planned = `${PERIOD.start}-30d`;
     const w = world({ prices, paymentsOn: true, planned });
     const client = await newClient(w);
-    const o = await w.flow.choose(client, "",
-      { start: PERIOD.start, month: true }, "organic-social");
+    const o = await w.flow.choose(client, { start: PERIOD.start, month: true },
+      "organic-social");
     if (!o.ok) throw new Error(o.message);
     await w.book.saveOrder({ ...o.order, package: 1 });
     w.brief.confirmed = true;

@@ -2,7 +2,7 @@
 // failed can be tried again.
 import { describe, expect, it } from "vitest";
 import { handleCallback, type PayEvent } from "../src";
-import { payByEvent, PERIOD, signedUp, world } from "./kit";
+import { payByEvent, PERIOD, signedUp, world, SERVICE } from "./kit";
 
 const URLS = { success: "/ok", cancel: "/no" };
 type W = ReturnType<typeof world>;
@@ -68,7 +68,7 @@ describe("after a payment failed", () => {
       await w.flow.pay(client, order.id, URLS);
       const first = (await w.book.order(client, order.id))!.session;
       await event(w, client, order.id, "evt-f", "failed");
-      await w.flow.choose(client, "standard", PERIOD);
+      await w.flow.choose(client, PERIOD, SERVICE);
       const r = await w.flow.pay(client, order.id, URLS);
       expect(r.ok).toBe(true);
       const second = (await w.book.order(client, order.id))!.session;

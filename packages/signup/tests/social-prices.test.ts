@@ -16,8 +16,8 @@ const SERVICE = "organic-social";
 async function ordered(pkg?: 1 | 2) {
   const w = world({ prices: loadPriceTable(FILE), paymentsOn: true });
   const { client } = await signedUp(w);
-  const o = await w.flow.choose(client, "standard",
-    choiceFor(SERVICE, "2026-12-20")!, SERVICE);
+  const o = await w.flow.choose(client, choiceFor(SERVICE, "2026-12-20")!,
+    SERVICE);
   if (!o.ok) throw new Error(o.message);
   if (pkg) await w.book.saveOrder({ ...o.order, package: pkg });
   w.brief.confirmed = true;
@@ -57,7 +57,7 @@ describe("4vf: the package names the price", () => {
     const { client } = await signedUp(w);
     for (const service of ["website", "logo-identity",
       "search-optimisation", "paid-social"]) {
-      const o = await w.flow.choose(client, "standard",
+      const o = await w.flow.choose(client,
         choiceFor(service, "2026-12-20", 30)!, service);
       if (!o.ok) throw new Error(o.message);
       w.brief.confirmed = true;
@@ -70,7 +70,7 @@ describe("4vf: the package names the price", () => {
     await payByEvent(w, client, id);
     const first = (await w.book.order(client, id))!;
     const next = nextMonthPeriod(first.period)!;
-    const again = await w.flow.choose(client, "standard",
+    const again = await w.flow.choose(client,
       { start: next.start, month: true }, SERVICE);
     if (!again.ok) throw new Error(again.message);
     expect(again.order.package).toBe(2);

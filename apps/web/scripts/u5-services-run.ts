@@ -20,7 +20,7 @@ setChatPeople(people);
 const ports = w.kit.ports;
 
 for (const [i, s] of MARKETING_SIGNUP_SERVICES.entries()) {
-  const r = await w.w.flow.choose(CLIENT, "lean",
+  const r = await w.w.flow.choose(CLIENT,
     { start: `2027-0${i + 2}-01`, days: 30 }, s);
   say(`SIGN-UP ${s}: ${r.ok ? `order ${r.order.id}, job ${r.job}`
     : `refused ${r.code}`}`);
