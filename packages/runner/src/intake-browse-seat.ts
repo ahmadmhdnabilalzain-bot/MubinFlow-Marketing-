@@ -2,7 +2,7 @@
 // over the host's browsing port, and the model's web search. It
 // decides where to look; the chat says what must be learnt.
 import {
-  MARKETING_UNDERSTOOD, type MarketingBrowser,
+  MARKETING_UNDERSTOOD, MARKETING_UNDERSTOOD_AR, type MarketingBrowser,
 } from "@payroll/marketing/marketing";
 import type { RunnerExtra } from "./intake-agents";
 
@@ -15,7 +15,9 @@ export const BROWSE_RULES = "You have your own browser. When the client "
   + "page shows: its last dated content, copyright year and software "
   + "hints; say you cannot tell, never guess), its services and its "
   + "sector. Keep this in a brief section headed "
-  + `"${MARKETING_UNDERSTOOD}", each page by its address, and tell the `
+  + `"${MARKETING_UNDERSTOOD}", each page by its address (in an `
+  + `Arabic chat written in Arabic, headed "${MARKETING_UNDERSTOOD_AR}"), and `
+  + `tell the `
   + "client what you understood before asking only what is missing. "
   + "Open only an address the client wrote, a page linked or a search "
   + "found, exactly as written. Search by the business's public name, "

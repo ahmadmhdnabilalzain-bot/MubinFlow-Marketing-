@@ -1,7 +1,8 @@
 // The study of the client's own pages before the closing read (LEDGER
 // 5dq): every website and social page they named has a reading or a try
 // that failed, one never tried is opened then, and what was understood
-// stands in the brief the client reads before their yes.
+// stands in the brief the client reads before their yes. A page that
+// cannot be brought, however it fails, is tried once and holds nothing.
 import type { MarketingIntakeChatState } from "@payroll/contract";
 import type { MarketingBrowser } from "./intake-chat-browse";
 import {
@@ -10,11 +11,34 @@ import {
 import {
   marketingAddressesIn, marketingSamePage,
 } from "./intake-chat-guard";
+import { marketingArabicChatFaults }
+  from "@payroll/marketing-arabic-gate/chat";
 
 type State = MarketingIntakeChatState;
 
-/** The brief's section that says what the pages showed. */
+/** The brief's section that says what the pages showed, headed in the
+ * language the client writes in. */
 export const MARKETING_UNDERSTOOD = "What we understood from your pages";
+export const MARKETING_UNDERSTOOD_AR = "ما فهمناه من صفحاتكم";
+
+/** The share of the letters that are Arabic, web addresses aside. */
+const arabicShare = (s: string) => {
+  const plain = s.replace(/https?:\/\/\S+|\S+\.[a-z]{2,}\S*/gi, " ");
+  const letters = plain.match(/\p{L}/gu)?.length ?? 0;
+  return letters === 0 ? 0
+    : (plain.match(/[\u0621-\u064A]/g)?.length ?? 0) / letters;
+};
+
+/** The agent answers in the client's language: its last word tells. */
+const inArabic = (st: State) => arabicShare([...st.turns].reverse()
+  .find((t) => t.from === "agent")?.text ?? "") >= 0.5;
+
+/** What an Arabic section breaks: the checks a reply passes. */
+function unwritten(text: string) {
+  if (text === "") return [];
+  return arabicShare(text) < 0.5 ? ["write it in Arabic"]
+    : marketingArabicChatFaults(text).map((f) => `in Arabic: ${f}`);
+}
 
 /** The lines that hold the client's own pages. */
 const LINES = ["site", "website", "socialPages", "identity", "metaPage",
@@ -65,11 +89,26 @@ async function standing(c: MarketingCalls, st: State) {
   });
 }
 
+/** How long one page is waited for before it counts as failed. */
+const WAIT_MS = 120_000;
+
+/** One try at one page: a throw or a hang is a failed try, no more. */
+async function tried(browser: MarketingBrowser, page: string) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<void>((done) => {
+    timer = setTimeout(done, WAIT_MS);
+  });
+  try {
+    await Promise.race([browser.open(page), late]);
+  } catch { /* recorded below as a page that cannot be opened */ }
+  clearTimeout(timer);
+}
+
 /** Opens what was never tried; the pages that could then be read. */
 async function opened(c: MarketingCalls, st: State,
   browser: MarketingBrowser) {
   const untried = (await standing(c, st)).filter((p) => !p.tried);
-  for (const { page } of untried) await browser.open(page);
+  for (const { page } of untried) await tried(browser, page);
   const now = await standing(c, st);
   // a page the browser would not even ask for counts as tried
   for (const { page } of now.filter((p) => !p.tried)) {
@@ -81,12 +120,25 @@ async function opened(c: MarketingCalls, st: State,
 }
 
 /** Read pages the section does not speak of. */
-function untold(st: State, read: string[]) {
-  const text = st.brief[MARKETING_UNDERSTOOD] ?? "";
+function untold(st: State, read: string[], heading: string) {
+  const text = st.brief[heading] ?? "";
   const named = marketingAddressesIn(text);
   const thin = text.split(/\s+/).length < 8 * read.length;
   return read.filter((p) => thin
     || !named.some((n) => marketingSamePage(`https://${n}`, p)));
+}
+
+/** What the agent is told to do about it. */
+function notice(fresh: string[], left: string[], heading: string,
+  bad: string[]) {
+  return [...(fresh.length ? [`${fresh.join(", ")} had not been opened; `
+    + "it has been now: web_open gives it, ask the client nothing about "
+    + "that"] : []), `keep a brief section headed "${heading}" `
+    + "with, for each page read, its address and what you understood: how "
+    + "it looks on a phone and a computer, how old it seems (only what the "
+    + "page shows), the services and the sector; then tell the client in "
+    + `\`say\` what you understood${left.length
+      ? ` (still to write: ${left.join(", ")})` : ""}`, ...bad].join(". ");
 }
 
 /** Why the closing read cannot pass yet, or nothing. */
@@ -95,14 +147,11 @@ export async function marketingStudyFault(c: MarketingCalls, st: State,
   const fresh = await opened(c, st, browser);
   const read = (await standing(c, st)).filter((p) => p.read)
     .map((p) => p.page);
-  const left = untold(st, read);
-  if (left.length === 0 && fresh.length === 0) return undefined;
-  return [...(fresh.length ? [`${fresh.join(", ")} had not been opened; `
-    + "it has been now: web_open gives it, ask the client nothing about "
-    + "that"] : []), `keep a brief section headed "${MARKETING_UNDERSTOOD}" `
-    + "with, for each page read, its address and what you understood: how "
-    + "it looks on a phone and a computer, how old it seems (only what the "
-    + "page shows), the services and the sector; then tell the client in "
-    + `\`say\` what you understood${left.length
-      ? ` (still to write: ${left.join(", ")})` : ""}`].join(". ");
+  const arabic = inArabic(st);
+  const heading = arabic ? MARKETING_UNDERSTOOD_AR : MARKETING_UNDERSTOOD;
+  const left = untold(st, read, heading);
+  const bad = arabic && read.length
+    ? unwritten(st.brief[heading] ?? "") : [];
+  if (left.length + fresh.length + bad.length === 0) return undefined;
+  return notice(fresh, left, heading, bad);
 }

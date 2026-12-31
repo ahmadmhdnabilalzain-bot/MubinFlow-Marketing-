@@ -1,10 +1,12 @@
 // The study of the client's pages (LEDGER 5dq): before the closing read
 // every page they named has a reading or a try that failed, and what was
 // understood stands in the brief they read before their yes.
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { marketingBriefShown, MARKETING_UNDERSTOOD }
   from "../../../src/marketing";
-import { marketingNamedPages }
+import { marketingBrowser }
+  from "../../../src/marketing/services/intake-chat-browse";
+import { marketingNamedPages, marketingStudyFault }
   from "../../../src/marketing/services/intake-study-gate";
 import {
   BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, chatRig,
@@ -71,5 +73,103 @@ describe("what was understood", () => {
   it("stands in the brief the client reads before their yes", async () => {
     const r = await run(PAGE, [...BRIEF, understood(PAGE)]);
     expect(marketingBriefShown(r.st)).toContain(understood(PAGE).text);
+  });
+});
+
+/** A chat whose browser fails in the given way. */
+async function broken(read: (...a: unknown[]) => Promise<unknown>) {
+  const rig = await chatRig([() => ({ say: "Hello?" }),
+    ready(PAGE, [...BRIEF, understood(PAGE)])]);
+  Object.assign(rig.r.ports.site, { read });
+  await rig.chat.start(OPEN);
+  return rig;
+}
+const refusals = async (rig: Awaited<ReturnType<typeof broken>>) => {
+  const uses = await rig.r.ports.store.list(CLIENT, "web-use");
+  return (uses.ok ? uses.records.map((r) => r.record) : [])
+    .filter((u) => /dune\.bakery/.test(u.address));
+};
+
+describe("a page the browser cannot bring never stops the chat", () => {
+  afterEach(() => { vi.useRealTimers(); });
+  const WAYS: [string, () => Promise<unknown>][] = [
+    ["throws", () => Promise.reject(new Error("boom"))],
+    ["has its paid source down", () => Promise.resolve({ ok: false,
+      message: "the source is down" })],
+    ["hangs", () => new Promise(() => {})]];
+  it.each(WAYS)("when it %s: one try, recorded as failed", async (_n, way) => {
+    let tries = 0;
+    const rig = await broken((...a: unknown[]) => {
+      if (!JSON.stringify(a).includes("dune.bakery")) {
+        return Promise.resolve({ ok: false, message: "another page" });
+      }
+      tries += 1;
+      return way();
+    });
+    vi.useFakeTimers({ toFake: ["setTimeout", "setInterval",
+      "clearTimeout", "clearInterval"] });
+    const sent = rig.chat.reply(CLIENT, `Everything. ${PAGE}`);
+    await vi.advanceTimersByTimeAsync(10 * 60_000);
+    const r = await sent;
+    expect(r.ok).toBe(true);
+    expect(tries).toBe(1);
+    const uses = await refusals(rig);
+    expect(uses).toHaveLength(1);
+    expect(uses[0]!.refused).toBeDefined();
+  });
+});
+
+describe("a seat that never writes the section", () => {
+  it("is tried within the bound, and the chat is held as for any fault",
+    async () => {
+      const rig = await chatRig([() => ({ say: "Hello?" }), ready(PAGE)]);
+      await rig.chat.start(OPEN);
+      const before = rig.seen.length;
+      const r = await rig.chat.reply(CLIENT, `Everything. ${PAGE}`);
+      expect(r.ok).toBe(false);
+      expect(rig.seen.length - before).toBeLessThanOrEqual(8);
+      const held = await rig.chat.state(CLIENT);
+      expect(held.ok && held.record.ready).toBe(false);
+      expect(held.ok && held.record.notice).toContain(MARKETING_UNDERSTOOD);
+      expect(held.ok && held.record.turns.some((t) => t.from === "client"
+        && t.text.includes("Everything"))).toBe(true);
+    });
+});
+
+describe("in an Arabic chat", () => {
+  const AR = "ما فهمناه من صفحاتكم";
+  const text = `صفحتكم ${PAGE} بسيطة على الهاتف والحاسوب، آخر منشور `
+    + "الربيع الماضي، كيك حسب الطلب، قطاع الأغذية.";
+  /** The gate over a chat whose agent answers in Arabic. */
+  const gate = async (heading: string, body: string) => {
+    const rig = await chatRig([() => ({ say: "Hello?" })]);
+    await rig.chat.start(OPEN);
+    const st = { client: CLIENT, order: "o-1", study: null,
+      floor: { socialPages: { value: PAGE } },
+      turns: [{ from: "agent", text: "أهلاً، هذا ما فهمناه عنكم." }],
+      brief: { [heading]: body } } as never;
+    const ports = rig.r.ports;
+    return marketingStudyFault({ ports, client: CLIENT, order: "o-1" }, st,
+      marketingBrowser({ ports, client: CLIENT, order: "o-1",
+        given: [PAGE] }));
+  };
+  /** What the second look says, once the page has been opened. */
+  const second = async (heading: string, body: string) =>
+    (await gate(heading, body))?.replace(/^.*?had not been opened.*?that\. /,
+      "");
+  it("passes with the Arabic heading and Arabic words", async () => {
+    expect(await second(AR, text)).not.toMatch(/still to write|in Arabic/);
+  });
+  it("is not passed under the English heading", async () => {
+    const why = await gate(MARKETING_UNDERSTOOD, understood(PAGE).text);
+    expect(why).toContain(AR);
+    expect(why).toContain("still to write");
+  });
+  it("is not passed in English words", async () => {
+    expect(await gate(AR, understood(PAGE).text)).toMatch(/in Arabic/);
+  });
+  it("passes the Arabic checks a reply passes", async () => {
+    expect(await gate(AR, text.replace("،", ",")))
+      .toMatch(/in Arabic: .*comma/);
   });
 });
