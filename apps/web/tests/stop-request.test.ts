@@ -71,3 +71,24 @@ describe("a client who asks to stop", () => {
     expect(await rows("senior-queue")).toEqual([]);
   });
 });
+
+// the message is posted before the row: a row that cannot be filed is
+// no reason to drop the turn
+describe("a row that cannot be filed", () => {
+  it("is logged, tried on the next message, and the turn starts",
+    async () => {
+      const logged = vi.spyOn(console, "error")
+        .mockImplementation(() => {});
+      const held = world.records;
+      world.records = undefined as never;
+      expect(await say("m9", "Please cancel our service."))
+        .toEqual({ ok: true });
+      expect(world.posted).toHaveLength(1);
+      expect(logged.mock.calls.join(" ")).toContain("m9");
+      world.records = held;
+      await say("m10", "Are you there?");
+      expect(await rows("senior-queue")).toMatchObject([{ client: "cafe",
+        reasons: ["Please cancel our service."] }]);
+      logged.mockRestore();
+    });
+});
