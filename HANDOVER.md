@@ -65,7 +65,8 @@ stands here or in the files below.
   none without exactly one agent; read by the lead, its four mends accepted;
   its own suites pass by its report. Its check by hand (run 52977452950, on
   920c6363e8) looks for reds; one found and mended. Then with the two mends:
-  pull request, check, merge, proof on main. The mended strands test and these proof files travel
+  pull request, check, merge, proof on main. The mended strands test and
+  these proof files travel
   with it. Tell the owner of the duties no step does (private notes).
 - Task 5: `claude/w-clean-code` b4c5516c06 (997 files, 6 packages gone;
   check by hand, run 52981463620; it now lists each removed checker against
