@@ -140,10 +140,10 @@ describe("tool host: escalate", () => {
     const r = await m2aRig();
     const { host } = await runFor(r, "copywriter", "start",
       "copy-deliverable");
-    const a = ASK(await host.call("escalate", { ...body,
-      to: "creative-director" }));
-    const b = ASK(await host.call("escalate", { ...body,
-      to: "creative-director" }));
+    // a missing fact is the team's alone (asked-person.test.ts)
+    const matter = { ...body, reason: "conflict", to: "creative-director" };
+    const a = ASK(await host.call("escalate", matter));
+    const b = ASK(await host.call("escalate", matter));
     expect(b.output.task).toBe(a.output.task);
     const l = await r.ports.store.list(CLIENT, "task",
       (t) => t.agent === "creative-director");
@@ -168,8 +168,9 @@ describe("tool host: escalate", () => {
         { agent: "copywriter", state: "waiting-for-person" }]);
       const talks = await r.ports.store.list(CLIENT, "consult");
       expect(talks.ok && talks.records).toEqual([]);
-      const m = ASK(await host.call("escalate", { ...body, to: "person" }));
-      expect(m.output.to).toBe("user");
+      const m = ASK(await host.call("escalate", { ...body, to: "person",
+        field: "logo" }));
+      expect(m.output.to).toBe("operator");
     });
   it("never reaches another client", async () => {
     const r = await m2aRig();
