@@ -23,8 +23,13 @@ export type Need = { vendor: string; keyId: string; want: Want };
 /** What a unit's run may use at most, known before it starts. */
 export type Plan = { needs: Need[]; costCeilingMicros: number };
 
+/** Whether a run that ended well did its work: each handler says. */
+export type Worked = { done: true }
+| { done: false; why: string };
+
 export type Outcome =
-  | { ok: true; result?: unknown; costMicros?: number; used?: Want[] }
+  | ({ ok: true; result?: unknown; costMicros?: number; used?: Want[] }
+    & Worked)
   | { ok: false; cause: string; retryable?: boolean; costMicros?: number;
     slowDown?: { vendor: string; keyId: string; retryAfterSec?: number };
     /** No answer was had: asked again after this, no attempt counted. */
@@ -57,6 +62,8 @@ export type ExecDeps = {
   maySpend?: (u: Unit) => Promise<SpendAnswer>;
   /** Told when a unit fails for good, with the cause, to alert. */
   onStopped?: (u: Unit, cause: string) => Promise<void>;
+  /** Told what became of a unit whose end was written late. */
+  late?: (u: Unit, how: Executed) => void;
   /** Told of a unit that has run and whose end cannot be written. */
   onStuck?: (u: Unit, cause: string) => Promise<void>;
   db: SqlRunner; now: Clock; handlers: Record<string, Handler>;
@@ -71,8 +78,8 @@ export type ExecDeps = {
 };
 
 /** What happened to a unit, for the caller's tally. */
-export type Executed = "done" | "failed" | "retry" | "put-back" | "held"
-| "lost" | "owed";
+export type Executed = "done" | "not-done" | "failed" | "retry"
+| "put-back" | "held" | "lost" | "owed";
 
 async function takeAll(d: ExecDeps, needs: Need[]):
 Promise<{ got: { n: Need; r: Extract<Reserved, { ok: true }> }[];
@@ -179,21 +186,24 @@ async function settle(d: ExecDeps, u: Unit, h: Handler, out: Outcome,
   stop: (() => void) | undefined,
   write: (tx: SqlRunner) => Promise<boolean>): Promise<Executed> {
   const s = d.settings ?? QUEUE_DEFAULTS;
-  let how: Executed = "lost";
+  let how: Executed = "lost", owed = false;
   const clear = () => h.ended?.(u).catch((e) =>
     console.error(`[queue] unit ${u.id} is not cleared: ${String(e)}`));
   const end = owedEnd(d, u, write, async (written) => {
     stop?.();
     if (!written) return;
-    if (out.ok) how = "done";
+    if (out.ok) how = out.done ? "done" : "not-done";
     else if (out.notATry) how = "put-back";
     else if (out.retryable && u.attempts <= s.retryMs.length) how = "retry";
     else how = "failed";
     if (how !== "retry" && how !== "put-back") await clear();
     if (how === "failed" && !out.ok) await stopped(d, u, out.cause);
+    // an end that was owed is told of now that it is written
+    if (owed) d.late?.(u, how);
   });
   if (await end.attempt()) return how;
   if (d.later) {
+    owed = true;
     d.later(end);
     return "owed";
   }

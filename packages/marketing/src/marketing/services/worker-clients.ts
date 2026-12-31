@@ -15,9 +15,9 @@ export type MarketingWorkerToday = MarketingWorkerCtx & { today: string };
 
 async function actionsOf(deps: MarketingWorkerDeps, client: string):
 Promise<MarketingAction[]> {
-  const r = await deps.store.list(client, "action")
-    .catch(() => undefined);
-  return r?.ok ? r.records.map((x) => x.record) : [];
+  const r = await deps.store.list(client, "action");
+  if (!r.ok) throw new Error(`the actions cannot be read: ${r.code}`);
+  return r.records.map((x) => x.record);
 }
 
 /** The instant and the Gulf date, or nothing when the clock fails. */
@@ -62,26 +62,29 @@ export type MarketingWorkerAppDone =
   Record<string, string[]> | (() => Promise<Record<string, string[]>>);
 
 /** Sweeps, leases and runs one client's due actions under the client's
- * run lease. A client another worker holds is skipped. */
+ * run lease. A client another worker holds is "held"; a port that fails
+ * is thrown to the caller, never an empty run. */
 export async function marketingWorkerOne(
   c: MarketingWorkerToday, cap: MarketingWorkerCapability, client: string,
   appDone: MarketingWorkerAppDone,
 ) {
-  const got = await c.deps.store.acquireRunLease(cap, client, c.lock)
-    .catch(() => undefined);
-  if (!got?.ok) return [];
+  const got = await c.deps.store.acquireRunLease(cap, client, c.lock);
+  if (!got.ok) {
+    if (got.code === "lease-held") return "held" as const;
+    throw new Error(`the run lease cannot be had: ${got.code}`);
+  }
   try {
     const swept = await marketingWorkerSweep(c, client);
     const l = await marketingWorkerLease(c, client);
-    if (!l.ok || l.leased.length === 0) return swept;
+    if (!l.ok) throw new Error(`the due actions cannot be leased: ${l.code}`);
+    if (l.leased.length === 0) return swept;
     return [...swept, ...await marketingWorkerRunLeased(c, cap, client,
       c.today, l.leased, typeof appDone === "function" ? await appDone()
         : appDone)];
-  } catch {
-    return [];
   } finally {
     await c.deps.store.releaseRunLease(cap, client,
-      { owner: c.lock.owner }).catch(() => undefined);
+      { owner: c.lock.owner }).catch((e: unknown) =>
+      console.error(`the run lease of ${client} is not released: ${e}`));
   }
 }
 

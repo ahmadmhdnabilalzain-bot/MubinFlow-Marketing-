@@ -31,7 +31,8 @@ describe("every agent run is a unit", () => {
       const h = await host(db);
       const handlers: Record<string, Handler> = { ...h.queue.handlers,
         "agent-run": { plan: () => ({ needs: [], costCeilingMicros: 0 }),
-          run: async (u) => ({ ok: true, result: { run: { id: "run-1",
+          run: async (u) => ({ ok: true, done: true, result: { run: {
+            id: "run-1",
             task: (u.payload as any).task.id } } }) } };
       const stop = new AbortController();
       const loop = (async () => {

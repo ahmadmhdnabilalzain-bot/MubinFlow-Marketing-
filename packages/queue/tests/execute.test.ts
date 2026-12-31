@@ -27,7 +27,8 @@ const add = (db: any, now: any, id: string, client = "acme-co") =>
 describe("running units", () => {
   it("runs, settles the cost and gives back what was not used",
     async () => {
-      const { db, now, o } = await rig(() => ({ ok: true, costMicros: 30,
+      const { db, now, o } = await rig(() => ({ ok: true, done: true,
+        costMicros: 30,
         used: [{ "input-tokens": 100 }] }));
       await setLimits(db, lim(1000));
       await add(db, now, "u1");
@@ -43,7 +44,7 @@ describe("running units", () => {
 
   it("puts a unit back with its time when a limit is full, and runs "
     + "it then", async () => {
-    const { db, now, o } = await rig(() => ({ ok: true }), 600);
+    const { db, now, o } = await rig(() => ({ ok: true, done: true }), 600);
     await setLimits(db, lim(1000));
     await add(db, now, "u1");
     await add(db, now, "u2", "rival-co");
@@ -61,7 +62,8 @@ describe("running units", () => {
 
   it("runs a unit past the expected daily spend: money never stops (4ys)",
     async () => {
-      const { db, now, o } = await rig(() => ({ ok: true, costMicros: 600 }),
+      const { db, now, o } = await rig(() => ({ ok: true, done: true,
+        costMicros: 600 }),
         1, 600);
       await setBudget(db, "acme-co", 1000);
       await add(db, now, "u1");
@@ -108,7 +110,7 @@ describe("the payment gate", () => {
     + "once paid", async () => {
     let paid = false, ran = 0;
     const { db, now, o } = await rig(() => { ran += 1;
-      return { ok: true }; });
+      return { ok: true, done: true }; });
     await setLimits(db, lim(1000));
     const gate = { ...o, maySpend: async () => paid ? { ok: true as const }
       : { ok: false as const, reason: "payment: 2026-12 is not paid" } };
@@ -124,7 +126,7 @@ describe("the payment gate", () => {
     let asked = 0;
     const db = await freshQueue(), now = hand();
     const free: Handler = { plan: () => ({ costCeilingMicros: 0,
-      needs: [] }), run: async () => ({ ok: true }) };
+      needs: [] }), run: async () => ({ ok: true, done: true }) };
     const o = { db, now, id: "w1", slots: 3, settings: QUEUE_DEFAULTS,
       handlers: { work: free },
       maySpend: async () => { asked += 1; return { ok: false as const,

@@ -23,7 +23,7 @@ const unit = (kind: string, payload: object, key?: string) =>
 
 describe("a stopped unit's row", () => {
   it.each([
-    ["due-action", { action: "A1" }, { action: "A2" }],
+    ["daily-read", { platform: "instagram" }, { platform: "x" }],
     ["agent-run", { task: { id: "T1", agent: "copywriter" } },
       { task: { id: "T2", agent: "copywriter" } }],
   ])("of %s stays open when other work runs", async (kind, lost, other) => {
@@ -49,7 +49,7 @@ describe("a stopped unit's row", () => {
     const payload = { post: "P1", mark: "72h" };
     await unitStopped(h)(unit("post-read", payload), "boom");
     h.queue.handlers["post-read"] = { plan: () => ({ needs: [],
-      costCeilingMicros: 0 }), run: async () => ({ ok: true }) };
+      costCeilingMicros: 0 }), run: async () => ({ ok: true, done: true }) };
     await h.queue.enqueue({ client: C, kind: "post-read", payload });
     const stop = new AbortController();
     const run = serveWorker(h, stop.signal);

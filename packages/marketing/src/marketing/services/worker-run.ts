@@ -37,8 +37,9 @@ async function safely(r: MarketingWorkerRun, l: Lease,
   step: () => Promise<MarketingWorkerResult>) {
   try {
     return await step();
-  } catch {
+  } catch (e) {
     const a = l.action;
+    console.error(`[worker] action ${a.id} failed: ${String(e)}`);
     // The version moved when the claim was written: read it again.
     const cur = await r.c.deps.store.get(a.client, "action", a.id)
       .catch(() => undefined);

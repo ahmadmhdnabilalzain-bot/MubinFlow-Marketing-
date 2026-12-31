@@ -21,9 +21,13 @@ const NAMED = new RegExp('(\\b(const|let)\\s+\\w+(\\s*:\\s*[\\w.]+)?\\s*='
   + '\\s*|\\b(import|export)\\b[^;\'"`()]*[{,]\\s*(type\\s+)?)$');
 
 const PASSED = new RegExp('\\bexport\\s+(?:const|let)\\s+\\w+[^=;\\n]*=\\s*'
-  + '(?:TEAM_QUEUE\\b|["\'`]senior-queue["\'`])'
-  + '|\\bexport\\s*\\{[^}]*\\bTEAM_QUEUE\\s+as\\b', 'g');
+  + '(?:TEAM_QUEUE\\b|TEAM_MATTERS\\b|["\'`]senior-queue["\'`])'
+  + '|\\bexport\\s*\\{[^}]*\\bTEAM_(?:QUEUE|MATTERS)\\s+as\\b', 'g');
 
+// A name built from two strings ('senior-' + 'queue') is not seen here:
+// the store checks the row's agent as it is written, whatever it was
+// called. An alias is named where it is exported, so no file that uses
+// it elsewhere can have one.
 /** Every use of the team's queue that is no read: put, set, update, any
  * verb, a helper the name is handed to, or SQL. */
 function teamQueue(file, text) {
@@ -56,13 +60,14 @@ const HELD_WRITERS = ['floor-hold', 'held-file', 'held-list', 'held-rows',
   'people-takes', 'talk-release', 'talk-row', 'team-gap', 'team-rows']
   .map((n) => `tools/lib/${n}.mjs`);
 
-/** A held.json written by hand, or a held row pushed onto approvals. */
+/** A held.json written by hand, or any row pushed onto approvals. */
 const BY_HAND = [/writeFile(?:Sync)?\([^;]{0,120}held\.json/g,
-  /approvals[\w?.\s=\[\]]{0,20}\.push\(\s*heldRow\b/g];
+  /approvals[\w?.\s=\[\]()]{0,20}\.push\(/g];
 
 function heldRows(file, text) {
-  const lists = (/\bwriteList\b[^;]*from\s+['"][^'"]*held-list\.mjs/
-    .test(text) || /(?:\bas\s+\w+\s+from|\bimport\()\s*['"][^'"]*held-list\.mjs/
+  const lists = (/\bwriteList\b[^;]*from\s+['"][^'"]*held-list(\.mjs)?['"]/
+    .test(text)
+    || /(?:\bas\s+\w+\s+from|\bimport\()\s*['"][^'"]*held-list(\.mjs)?['"]/
     .test(text)) && !HELD_WRITERS.includes(file)
     ? [/\bwriteList\b/.exec(text)].filter(Boolean) : [];
   const pushed = file === 'tools/lib/held-row.mjs' ? []
@@ -78,6 +83,9 @@ function heldRows(file, text) {
 const ENQUEUE = ['packages/host-prod/src/queue.ts',
   'packages/queue/src/sim/day.ts', 'tools/lib/load-engine.mjs'];
 
+const WHOLE = new RegExp('import\\s*\\*\\s*as\\s+(\\w+)\\s+from\\s*'
+  + '["\'][^"\']*(?:marketing-queue|queue/src)', 'g');
+
 function units(file, text) {
   const rows = file.startsWith('packages/queue/src/') ? []
     : [...text.matchAll(/insert\s+into\s+queue_units/gi)];
@@ -87,7 +95,11 @@ function units(file, text) {
     : [...text.matchAll(/import\s*\{[^}]*(?<![\w])enqueue(?![\w])[^}]*\}/g)];
   const late = own ? []
     : [...text.matchAll(/import\(\s*['"][^'"]*marketing-queue['"]/g)];
-  return [...rows, ...direct, ...late].map((m) => ['the work queue', m.index]);
+  // the whole queue under one name, then its enqueue
+  const whole = own ? [] : [...text.matchAll(WHOLE)].flatMap((m) =>
+    [...text.matchAll(new RegExp(`\\b${m[1]}\\.enqueue\\b`, 'g'))]);
+  return [...rows, ...direct, ...late, ...whole]
+    .map((m) => ['the work queue', m.index]);
 }
 
 /** `alarm` and `action` records are read by their schema as they are

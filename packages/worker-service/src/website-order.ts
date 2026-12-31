@@ -7,6 +7,7 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
+import { clearMatter } from "./team-matter";
 import { delayed, delayMatter, delayPromise } from "./delay-lines";
 import { loadTable, minutesFor } from "./step-times";
 import { readLeftOver } from "./social-order-comments";
@@ -95,6 +96,11 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
     const st = await p.state(client, order);
     await tellOwed(e, client, order, st, at);
     let rec = await e.records.get<OrderRecord>(k.record, rk);
+    // the order has been taken forward: a stopped start of it is over
+    const startOver = () => k.record === "website-order"
+      ? clearMatter(e, `${client}/stopped/website-order-start-${order}`)
+      : Promise.resolve();
+    if (rec?.closed || st.done || k.isClient(st.step)) await startOver();
     if (rec?.closed) return unstuck(e, client, order, at);
     // another step than the one told: that wait is over
     if (rec !== undefined && rec.step !== st.step) {
@@ -195,6 +201,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
       }
       return;
     }
+    await startOver();
     await noteStepTime(e, client, order, st.step,
       ((k.now ?? Date.now)() - t0) / 60_000, at);
     // done, yet the order stands where it was: never run again on its

@@ -65,7 +65,7 @@ export function openRows(orderFile, job) {
     ...lists(orderFile, job).filter((f) => !team.includes(f))
       .flatMap((f) => rowsIn(f, job)),
     ...team.flatMap((f) => rowsIn(f, job).map((r) => (
-      { ...r, team: true })))].filter(isOf(job));
+      { ...r, team: true })))].filter((r) => r && isOf(job)(r));
 }
 
 /** The rows this order's run waits for. */
@@ -75,6 +75,7 @@ export const orderRows = (orderFile, job) => openRows(orderFile, job)
 /** Each row of this order's `matter` becomes `to(row)`; null takes it away. */
 export function changeRows(orderFile, job, matter, to) {
   const change = (rows) => rows.flatMap((r) => {
+    if (!r) return [];
     if (!isOf(job)(r) || r.matter !== matter) return [r];
     const next = to(r);
     return next ? [next] : [];

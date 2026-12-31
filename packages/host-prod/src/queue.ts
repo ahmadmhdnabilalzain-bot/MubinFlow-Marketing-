@@ -33,6 +33,10 @@ import {
 } from "@payroll/marketing-runner";
 import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
 import type { MarketingOperatorSettings } from "@payroll/contract";
+import { rowNameOf } from "./work-names";
+import { dayBook } from "./day-reads";
+import { actionRows } from "./action-rows";
+import { pgRecords } from "./kv";
 import {
   agentOfUnit, DEFAULT_KINDS, lendMax, type HostConfig,
 } from "./config";
@@ -101,6 +105,8 @@ function door(d: QueueDeps, prio: Record<string, number>) {
     if (!(w.kind in prio)) throw new Error(`no such kind: ${w.kind}`);
     // no unit without its agent; in production it is queued all the same
     rowSeat(agentOfUnit(w, d.config.kinds), `the unit of kind ${w.kind}`);
+    // a unit that cannot name its work is refused here, loudly
+    rowNameOf(w);
     return enqueue(d.db, d.now, { id: `u-${d.ids()}-${randomUUID()
       .slice(0, 8)}`, client: w.client, kind: w.kind,
     priority: prio[w.kind]!, ...(w.key ? { uniqueKey: w.key } : {}),
@@ -230,7 +236,10 @@ export function buildQueue(d: QueueDeps) {
   const iso = () => new Date(d.now()).toISOString();
   const kept = async (c: string, run: string) =>
     (await d.ports.store.get(c, "agent-run", run)).ok;
+  const records = pgRecords(d.db, iso);
   const handlers: Record<string, Handler> = loggedAll(kindHandlers({
+    days: dayBook(d.db, records),
+    actions: actionRows(d.ports.store, { records } as never, iso),
     ports: d.ports, cap: d.cap, now: iso, alerts: d.alerts,
     agent: oneBuy(agentOf(d, inner), d.db, kept),
     figures: { store: d.ports.store, read: (c, i) =>

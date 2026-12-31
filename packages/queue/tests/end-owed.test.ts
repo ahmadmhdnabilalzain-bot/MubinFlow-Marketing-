@@ -22,7 +22,7 @@ describe("an end that can never be written", () => {
       run: async (u) => {
         runs.push(u.id);
         // a cost the books cannot take: a fault that lasts
-        return { ok: true, costMicros: u.id === "good" ? 3 : 12.5 };
+        return { ok: true, done: true, costMicros: u.id === "good" ? 3 : 12.5 };
       } };
     const told: string[] = [];
     const stop = new AbortController();

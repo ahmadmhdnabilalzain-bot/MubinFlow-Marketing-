@@ -62,7 +62,8 @@ describe("a client's walk with no scope stored", () => {
 describe("work that is out of tries", () => {
   it("is alerted once for one reason, with the reason", async () => {
     const h = await host(await freshDb());
-    const unit = (id: string) => ({ id, client: C, kind: "profile-study" });
+    const unit = (id: string) => ({ id, client: C, kind: "profile-study",
+      payload: { order: "O-1" } });
     const stop = unitStopped(h);
     await stop(unit("u-1") as never, "study: the page could not be read 17");
     await stop(unit("u-2") as never, "study: the page could not be read 18");

@@ -12,7 +12,7 @@ async function rig() {
   const ran: string[] = [];
   const agent: Handler = { plan: () => ({ needs: [{ vendor: "v:model",
     keyId: "default", want: { requests: 1 } }], costCeilingMicros: 0 }),
-  run: async (u) => { ran.push(u.id); return { ok: true,
+  run: async (u) => { ran.push(u.id); return { ok: true, done: true,
     result: { run: { id: u.id } } }; } };
   const handlers = { ...h.queue.handlers, "agent-run": agent };
   const now = h.time.ms as Hand;
@@ -46,10 +46,10 @@ describe("the vendor limits bind the queue", () => {
         "https://example.test/limits (made up)", readOn: "2026-12-07" }]);
       const a = await h.queue.enqueue({ client: "demo-bakery",
         kind: "agent-run", key: "run:a", payload: { task:
-          { agent: "copywriter" } } });
+          { id: "t-1", agent: "copywriter" } } });
       const b = await h.queue.enqueue({ client: "demo-bakery",
         kind: "agent-run", key: "run:b", payload: { task:
-          { agent: "copywriter" } } });
+          { id: "t-1", agent: "copywriter" } } });
       await work("w1");
       expect(ran).toHaveLength(1);
       const states = [await getUnit(h.db, a.unit.id),
@@ -65,14 +65,15 @@ describe("the vendor limits bind the queue", () => {
   it("lets two workers take one unit once", async () => {
     const { h, ran, work } = await rig();
     await h.queue.enqueue({ client: "demo-bakery", kind: "agent-run",
-      key: "run:only", payload: { task: { agent: "copywriter" } } });
+      key: "run:only", payload: { task: { id: "t-1", agent: "copywriter" } } });
     await Promise.all([work("w1"), work("w2")]);
     expect(ran).toHaveLength(1);
   });
   it("asking twice with one key is one unit", async () => {
     const { h } = await rig();
     const w = { client: "demo-bakery", kind: "daily-read",
-      key: "read-day:x:2026-12-06" };
+      key: "read-day:x:2026-12-06",
+      payload: { platform: "x", day: "2026-12-06" } };
     const a = await h.queue.enqueue(w), b = await h.queue.enqueue(w);
     expect(b.created).toBe(false);
     expect(b.unit.id).toBe(a.unit.id);

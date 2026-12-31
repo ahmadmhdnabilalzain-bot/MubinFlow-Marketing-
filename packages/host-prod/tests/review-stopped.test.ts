@@ -141,7 +141,8 @@ describe("a client who never set up", () => {
 describe("work out of tries", () => {
   it("is alerted again when it stops on a later day", async () => {
     const { h, now } = await clocked();
-    const u = { client: C, kind: "profile-study" } as never;
+    const u = { client: C, kind: "profile-study",
+      payload: { order: "O-1" } } as never;
     await unitStopped(h)(u, "study: no page");
     now.add(40 * 86_400_000);
     await unitStopped(h)(u, "study: no page");

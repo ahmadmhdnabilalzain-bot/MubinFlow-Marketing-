@@ -1,0 +1,79 @@
+// What one piece of work is, for every kind of unit. Each kind declares
+// it from its own payload; a kind with no entry does not compile, and a
+// payload that lacks a named field is refused at enqueue, never given a
+// name it would share. A stop's row is filed and closed under this name.
+import type { MarketingTask } from "@payroll/contract";
+import type { FinishPayload } from "@payroll/marketing/marketing";
+import type { PostPayload } from "@payroll/marketing-queue";
+
+/** What each kind's unit carries, as its enqueue site writes it. */
+export type Payloads = {
+  "agent-run": { task: MarketingTask };
+  "due-action": null;
+  "daily-read": { platform: string; day: string };
+  "post-read": { post: string; mark: string };
+  "alarm-pass": null;
+  "alert-pass": null;
+  "grant-renewal": { platform: string };
+  "payment-callback": { body: string; signature: string };
+  "website-order-start": { order: string };
+  "profile-study": { order: string };
+  "finish-act": FinishPayload;
+  "social-post": PostPayload;
+};
+
+export type UnitKind = keyof Payloads;
+
+/** The work is the pass itself: one name for the client. */
+const PASS = null;
+
+const field = (of: unknown, name: string): string => {
+  if (typeof of !== "string" || !of) {
+    throw new Error(`the unit's payload names no ${name}`);
+  }
+  return of;
+};
+
+/** The payment a call-back is about: its checkout session, which the
+ * provider keeps when it sends the event again. */
+function paymentOf(body: string): string {
+  const e = JSON.parse(field(body, "body")) as { id?: string;
+    data?: { object?: { id?: string } }; session?: string };
+  return field(e.data?.object?.id ?? e.session ?? e.id, "payment");
+}
+
+/** What a finishing act makes: of its order or job, the piece and the
+ * act. A fresh try has a new key and the same name. */
+const made = (p: FinishPayload): string => [
+  field(p.job?.piece, "piece"), field(p.job?.act, "act"),
+].join(".");
+
+export const WORK: { [K in UnitKind]:
+  ((p: Payloads[K]) => string) | typeof PASS } = {
+  "agent-run": (p) => field(p.task?.id, "task"),
+  "due-action": PASS,
+  "daily-read": (p) => field(p.platform, "platform"),
+  "post-read": (p) => `${field(p.post, "post")}.${field(p.mark, "mark")}`,
+  "alarm-pass": PASS,
+  "alert-pass": PASS,
+  "grant-renewal": (p) => field(p.platform, "platform"),
+  "payment-callback": (p) => paymentOf(p.body),
+  "website-order-start": (p) => field(p.order, "order"),
+  "profile-study": (p) => field(p.order, "order"),
+  "finish-act": made,
+  "social-post": (p) => [field(p.order, "order"), field(p.piece, "piece"),
+    field(p.platform, "platform")].join("."),
+};
+
+const isKind = (k: string): k is UnitKind => Object.hasOwn(WORK, k);
+
+/** The name of a stop's row: the kind, and the work where the kind is
+ * not itself one pass. Throws where the kind or its payload cannot say. */
+export function rowNameOf(u: { kind: string; payload?: unknown }): string {
+  if (!isKind(u.kind)) {
+    throw new Error(`the kind ${u.kind} declares no piece of work`);
+  }
+  const of = WORK[u.kind] as ((p: unknown) => string) | null;
+  if (of === PASS) return u.kind;
+  return `${u.kind}-${of((u.payload ?? {}) as unknown)}`;
+}

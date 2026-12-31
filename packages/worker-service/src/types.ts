@@ -57,6 +57,8 @@ export interface ServiceHost {
   unreadable?(client: string, why: string | null): Promise<void>;
   /** Puts a row nobody answered in time before the team, once for `id`. */
   overdue?(client: string, id: string, message: string): Promise<void>;
+  /** The set-up is neither missing nor lost: its row is over. */
+  setUp?(client: string): Promise<void>;
   /** Runs what the action worker has due, for every client; absent
    * when the host has no worker. */
   runDue?(): Promise<
@@ -65,8 +67,11 @@ export interface ServiceHost {
 
 /** The result of a job that came by the clock. */
 export type JobResult =
-  | { ok: true; note?: string }
+  /** `unread`: the run ended well and the figures were not had. */
+  | { ok: true; note?: string; unread?: string }
   | { ok: false; code: "not-connected" | "failed"; message: string;
+    /** A reading's own code where the platform gave none. */
+    why?: string;
     /** A fault sent back to its maker still stands. */
     unmended?: true }
   /** A seat gave no answer: no try is counted, and the step is run again

@@ -14,7 +14,7 @@ async function rig() {
   const kept = async (_c: string, id: string) => state.booked.has(id);
   const buy: Handler = {
     plan: () => ({ needs: [], costCeilingMicros: 0 }),
-    run: async () => ({ ok: true,
+    run: async () => ({ ok: true, done: true,
       result: { run: { id: `run-${++state.buys}` } } }) };
   const one = queue.oneBuy(buy, db, kept);
   const handlers = { ...h.queue.handlers, "agent-run": one };

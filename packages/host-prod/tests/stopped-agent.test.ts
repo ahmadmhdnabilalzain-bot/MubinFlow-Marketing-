@@ -1,5 +1,6 @@
 // Owner's order, task 4: a clock step or a kind of unit that keeps
 // failing files a row for the agent it declares, proved by breaking it.
+import { rowNameOf } from "../src/work-names";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_KINDS } from "../src/config";
 import { pgRecords } from "../src/kv";
@@ -35,8 +36,13 @@ describe("a broken clock step reaches its declared agent", () => {
     const agentKinds = DEFAULT_KINDS.filter((x) => x.agent);
     expect(agentKinds.length).toBeGreaterThan(0);
     for (const k of agentKinds) {
-      await unitStopped(h)({ client: "walk-bakery", kind: k.kind }, "boom");
-      expect(await row(h, `walk-bakery/stopped/${k.kind}`), k.kind)
+      const payload = { platform: "x", order: "O-1", post: "P", mark: "72h",
+        day: "2026-12-07", body: '{"id":"evt"}', piece: "p", task: { id: "T" },
+        job: { piece: "p", act: "export" } };
+      await unitStopped(h)({ client: "walk-bakery", kind: k.kind, payload },
+        "boom");
+      expect(await row(h, `walk-bakery/stopped/${rowNameOf({ ...k,
+        payload })}`), k.kind)
         .toMatchObject({ seat: k.agent, status: "open" });
     }
     await h.close();

@@ -39,7 +39,7 @@ describe("the database away when a unit finishes", () => {
       run: async () => {
         runs++;
         w.state.down = true;
-        return { ok: true, result: { made: 1 }, costMicros: 700 };
+        return { ok: true, done: true, result: { made: 1 }, costMicros: 700 };
       } };
     const sleep = async () => {
       // longer than a lease by the time it is back

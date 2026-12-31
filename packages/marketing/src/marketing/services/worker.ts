@@ -48,7 +48,7 @@ export interface MarketingWorker {
   R<{ results: MarketingWorkerResult[] }>;
   /** Runs what is due for one client. */
   runClient(input: { client: string }):
-  R<{ results: MarketingWorkerResult[] }>;
+  R<{ results: MarketingWorkerResult[]; held?: true }>;
   /** Confirms a post its holder had to confirm, when the platform
    * says it is public. */
   confirmHolder(input: { client: string; action: string }):
@@ -85,7 +85,8 @@ async function runAll(deps: Deps, cap: MarketingWorkerCapability,
     await marketingApart({ store: deps.store, holder: client,
       now: () => new Date().toISOString() }, client,
     { kind: "publishing", id: client }, async () => {
-      results.push(...await marketingWorkerOne(v.c, cap, client, appDone));
+      const r = await marketingWorkerOne(v.c, cap, client, appDone);
+      if (r !== "held") results.push(...r);
     });
   }
   return marketingOk({ results });
@@ -96,8 +97,10 @@ async function runOneClient(deps: Deps, cap: MarketingWorkerCapability,
   const v = await view(deps, retry, lock);
   if (!v) return no("unavailable", "no clock or clients");
   const appDone = () => marketingWorkerShared(deps, v.clients);
-  return marketingOk({ results: await marketingWorkerOne(v.c, cap,
-    client, appDone) });
+  const r = await marketingWorkerOne(v.c, cap, client, appDone);
+  // held by another pass: nothing of this one's was done
+  return marketingOk(r === "held" ? { results: [], held: true as const }
+    : { results: r });
 }
 
 async function confirm(deps: Deps, retry: readonly number[], lock: Lock,
@@ -126,7 +129,8 @@ async function door<S extends z.ZodType, T extends object>(
   if (!p.ok) return p;
   try {
     return await then(p.value);
-  } catch {
+  } catch (e) {
+    console.error(`[worker] a port failed: ${String(e)}`);
     return no("unavailable", "a port failed");
   }
 }

@@ -12,7 +12,7 @@ import { parseJson } from './own-record.mjs';
 const before = (file) => {
   try {
     const rows = parseJson(fs.readFileSync(file, 'utf8'));
-    return Array.isArray(rows) ? rows : [];
+    return Array.isArray(rows) ? rows.filter(Boolean) : [];
   } catch {
     return [];
   }
@@ -22,7 +22,8 @@ const before = (file) => {
  * agents. A row already there is written back as it stands. */
 const seated = (file, rows) => {
   const had = before(file);
-  return rows.map((r) => had.some((o) => o.matter === r.matter
+  // an entry that is no row is dropped, never a reason to lose the rest
+  return rows.filter(Boolean).map((r) => had.some((o) => o.matter === r.matter
     && o.seat === r.seat) ? r : { ...r, seat: heldSeat(r.seat, r.matter) });
 };
 
@@ -68,7 +69,8 @@ export function heldList(file, job) {
     return setAside(file, e.message, job);
   }
   try {
-    return parseJson(text);
+    const rows = parseJson(text);
+    return Array.isArray(rows) ? rows.filter(Boolean) : rows;
   } catch (e) {
     return setAside(file, e.message, job);
   }

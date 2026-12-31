@@ -11,7 +11,8 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { Unit } from "@payroll/marketing-queue";
 import type { ProdHost } from "./build";
-import { agentOfUnit, workOfUnit } from "./config";
+import { agentOfUnit } from "./config";
+import { rowNameOf } from "./work-names";
 import { pgRecords } from "./kv";
 import { serviceHost } from "./service-host";
 
@@ -32,13 +33,14 @@ export async function tellTeam(h: ProdHost, agent: MarketingAgentId,
   return true;
 }
 
-/** Work for an agent to do: the team's alert, and once for it a row. */
+/** Work for an agent to do: the team's alert, and its open row. */
 export async function tellWork(h: ProdHost, agent: MarketingAgentId,
   id: string, client: string | null, subject: string, message: string,
   key = subject.replaceAll(" ", "-")): Promise<void> {
-  if (await tellTeam(h, agent, id, client, subject, message)) {
-    await toAgent(h, key, client ?? "host", agent, message);
-  }
+  // the alert is raised once; the row stands while the fault does, so an
+  // alert told before there were rows gets its row at the next telling
+  await tellTeam(h, agent, id, client, subject, message);
+  await toAgent(h, key, client ?? "host", agent, message);
 }
 
 const jobEnv = (h: ProdHost) => ({ host: serviceHost(h),
@@ -87,6 +89,8 @@ const overdue = async (h: ProdHost, client: string, t: Tries) =>
 
 /** A walk has run to its end: a stop the client was told of is over. */
 export async function walkEnded(h: ProdHost, client: string) {
+  // a walk ran, so the launch lock holds it no more
+  await clearMatter(jobEnv(h), `${client}/launch-lock`);
   for (const job of ["stopped-scope", "stopped-read"]) {
     await delayPassed(jobEnv(h), client, delayMatter(job, ""),
       h.time.iso());
@@ -183,21 +187,31 @@ const over = (h: ProdHost, key: string, client: string) =>
     `${client}/stopped/${key}`);
 
 type Work = Pick<Unit, "client" | "kind">
-  & { payload?: unknown; id?: string; uniqueKey?: string | null };
+  & { payload?: unknown; id?: string };
 
-/** One row for one piece of work: it closes only when that work runs. */
-const rowName = (h: ProdHost, u: Work) => {
-  const work = workOfUnit(u, h.config?.kinds);
-  return work === "all" ? u.kind : `${u.kind}-${work}`;
-};
-
-/** A unit that ran to its end clears the row its work had. */
+/** A unit whose end is written: its "cannot be written" row is over.
+ * One that did its work also clears the work's row; a unit that did
+ * nothing leaves an open row open. */
 export const unitRan = (h: ProdHost) =>
   (kind: string, client: string, how: string, u: Unit) => {
-    if (how !== "done") return;
-    void over(h, rowName(h, u), client).catch((e) =>
+    if (!["done", "not-done", "failed"].includes(how)) return;
+    void (async () => {
+      await over(h, `unwritten-${u.id}`, client);
+      if (how === "done") await over(h, rowNameOf(u), client);
+    })().catch((e) =>
       console.error(`the row of ${kind} was not cleared: ${String(e)}`));
   };
+
+/** Said on the row where the work may end without a unit that says so. */
+const CLOSED_BY: Record<string, string> = {
+  "website-order-start": ". This closes when a later try starts the order "
+    + "or the clock takes a website order forward; for any other order a "
+    + "person closes it once it has started, as nothing here can tell.",
+  "post-read": ". This closes when the reading is had; a person closes it "
+    + "where the platform will never give it.",
+  "payment-callback": ". This closes when the call-back is applied; a "
+    + "person closes it where the provider settled the payment otherwise.",
+};
 
 /** A unit that is out of tries: told once a day for each client, kind
  * and reason (ids and dates left out of the reason's name). */
@@ -213,8 +227,9 @@ export const unitStopped = (h: ProdHost) =>
       `work-stopped:${u.kind}:${u.client}:${day}:${reason}`, client, u.kind,
       `Work of the kind ${u.kind} for ${u.client} stopped after its last `
       + `try: ${cause}`);
-    await toAgent(h, rowName(h, u), u.client, agent,
-      `Work of the kind ${u.kind} stopped after its last try: ${cause}`);
+    await toAgent(h, rowNameOf(u), u.client, agent,
+      `Work of the kind ${u.kind} stopped after its last try: ${cause}`
+      + (CLOSED_BY[u.kind] ?? ""));
     if (client && (WAITED_FOR.includes(u.kind) || /no scope/.test(cause))) {
       await tellClient(h, client, `stopped-unit-${u.kind}-${day}`,
         `stopped/${u.kind}/${day}`);
@@ -252,3 +267,11 @@ export async function stepRan(h: ProdHost, step: string, error?: string,
       `The clock step ${step} keeps failing: ${error}`);
   }
 }
+
+/** The set-up is no longer missing or lost: its row is over. */
+export const setupDone = (h: ProdHost, client: string) =>
+  over(h, "set-up", client);
+
+/** A half of the app host started: the row of its stop is over. */
+export const halfStarted = (h: ProdHost, name: string) =>
+  over(h, `${name}-stopped`, "host");

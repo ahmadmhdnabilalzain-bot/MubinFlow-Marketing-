@@ -47,8 +47,13 @@ export function postHandler(e: JobEnv, p: SchedulePorts,
       const body = u.payload as PostPayload;
       try {
         await runPostUnit(e, p, u.client, body.order, body, now());
-        return { ok: true as const, result: { piece: body.piece },
-          used: [{ requests: 1 }] };
+        const got = await e.records.get<PostResult>(POSTS,
+          postKey({ client: u.client, order: body.order }, body.piece));
+        const worked = got?.state === "partial"
+          ? { done: false as const, why: "published in part" }
+          : { done: true as const };
+        return { ok: true as const, ...worked,
+          result: { piece: body.piece }, used: [{ requests: 1 }] };
       } catch (x) {
         const cause = String((x as Error).message);
         // a refusal is final; anything else is tried again (the send's

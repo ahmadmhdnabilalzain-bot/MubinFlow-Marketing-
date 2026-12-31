@@ -14,14 +14,15 @@ describe("a unit held for payment", () => {
       const ran: string[] = [];
       const handlers = { ...h.queue.handlers, "agent-run": { plan: () => ({
         needs: [], costCeilingMicros: 1000 }), run: async (u: any) => {
-        ran.push(u.id); return { ok: true as const,
+        ran.push(u.id); return { ok: true as const, done: true as const,
           result: { run: { id: u.id } }, costMicros: 900 }; } } };
       const gate = spendGates(h.ports.store, h.time.ms).unit;
       const round = () => workRound({ db, now: h.time.ms, handlers,
         id: "w", slots: 6, settings: h.queue.settings, maySpend: gate,
         budgetFallback: h.config.queue.dailyBudgetMicros });
       const u = (await h.queue.enqueue({ client: CLIENT, kind: "agent-run",
-        key: "run:x", payload: { task: { agent: "copywriter" } } })).unit;
+        key: "run:x", payload: { task: { id: "t-1",
+          agent: "copywriter" } } })).unit;
       await round();
       const held = (await getUnit(db, u.id))!;
       expect(held.state).toBe("held");
