@@ -788,7 +788,8 @@
   "loop-only:c9d162bb5b",
   "loop-only:4f7d29bb43",
   "loop-only:eb5c601301",
-  "every:5c6ebf16c0"
+  "every:5c6ebf16c0",
+  "loop-only:50b1002a62"
  ],
  "packages/video-tools/tests/sheet.test.ts": [
   "every:2ffa64e7c2"
@@ -1275,7 +1276,8 @@
  ],
  "tools/video-paths.test.mjs": [
   "loop-only:6cdf6a49a2",
-  "source-search:f9d874110f"
+  "source-search:f9d874110f",
+  "source-search:5df5d2010b"
  ],
  "tools/visual-floor.test.mjs": [
   "loop-only:bb4bb48cd0"
