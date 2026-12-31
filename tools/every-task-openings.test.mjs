@@ -120,6 +120,13 @@ test('a comma inside a quoted line does not move the alarm\'s owner', () => {
   assert.deepEqual(mine.map((t) => t.owners), [['copywriter']]);
 });
 
+test('a template string nested in the line moves no argument', () => {
+  const { mine } = opened('await marketingHeldAlarm(e.s, "c", "x", "y",\n'
+    + '    `t ${e.no ? `${e.to} asks, and ${e.who}` : "}, ("}`,\n'
+    + '    e.at, "run", "copywriter");');
+  assert.deepEqual(mine.map((t) => t.owners), [['copywriter']]);
+});
+
 test('planted: an alarm that names no owner is a fault', () => {
   const { mine } = opened('await marketingHeldAlarm(e.s, "c", "x", "y", '
     + '"z", e.at, "run");');
