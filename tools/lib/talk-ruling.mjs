@@ -97,19 +97,22 @@ const answered = (now, spec, shown, file, read = ruleOf, asked) => askUntil(
   (x) => read(x) ?? undefined,
   () => file(now));
 
-/** True where `who` has already put a question on the ruling. */
-const askedBefore = (t, who) => {
+/** True where a side's question waited for the talk to come back, and
+ * has: asked again and still asking, it is answered now. */
+const cameBack = (t) => {
   const turns = sinceRelease(t);
-  const from = turns.findIndex((x) => x.kind === 'ruling');
-  return turns.slice(from + 1).filter((x) => x.kind === 'again'
-    && x.by === who && !x.refusal).length > 1;
+  const i = turns.findLastIndex((x) => x.kind === 'again'
+    && x.by !== t.ruler);
+  return i > turns.findLastIndex((x) => x.kind === 'ruling')
+    && turns.slice(i + 1).some((x) => x.reasked);
 };
 
 /** One side's word on the ruling. A side does not refuse it: where it does
  * not confirm, its words are a question, the manager answers in full and
  * the side is asked again. The answer is the ruling as it now is, "stands"
- * and all. A side's second question, or nothing readable in ASKINGS
- * askings, holds the talk. `file` keeps each asking. */
+ * and all. No count of questions ends the talk (LEDGER 5dg): a second
+ * question, and any after the third ruling, waits for the talk to come
+ * back, and the manager answers it then. `file` keeps each asking. */
 export async function confirmHad(r, t, spec, at, file) {
   if (silentHeld(t)) return LATER;
   // whose confirmation, not whose move: a no may be the manager's to answer
@@ -120,6 +123,7 @@ export async function confirmHad(r, t, spec, at, file) {
     asked);
   const owed = takeBackOwed(now);
   const open = owed ? undefined : openQuestion(now);
+  const back = cameBack(now);
   if (owed || open) {
     let again;
     if (owed) {
@@ -139,7 +143,8 @@ export async function confirmHad(r, t, spec, at, file) {
     now = again.talk;
     shown = now;
   }
-  for (let n = 0; n < 2; n += 1) {
+  // one question answered a run; the next waits for the talk to come back
+  for (let n = 0; ; n += 1) {
     const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
       () => file(now));
     if (h === LATER) return LATER;
@@ -150,8 +155,7 @@ export async function confirmHad(r, t, spec, at, file) {
     const no = r.marketingTalkRefused(now, who, said, at());
     if (!no.ok) return no;
     now = no.talk;
-    // n: after a release no new ruling yet marks the first question
-    if (n || askedBefore(now, who)) {
+    if (n || (!back && r.marketingTalkSlow(now))) {
       // no refusal and no confirmation: the clock asks again (4rd)
       return holding(now, at, who, `${who} still asks: ${said}`,
         { silent: true });
@@ -174,7 +178,6 @@ export async function confirmHad(r, t, spec, at, file) {
     shown = { ...now, answer: `${now.answer}\n\nYou asked: ${said}\n`
       + `The manager answers: ${got.words}` };
   }
-  return undefined;
 }
 
 const APPLIED = 'New work came on the ruling.';

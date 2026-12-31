@@ -148,6 +148,19 @@ export const marketingSignedBrief = (store: Store, client: string,
 
 export const MARKETING_NO_ORDER = "No order is tied to this.";
 
+/** `of` where something was sold under it: a job is opened or a signed
+ * brief stands. A matter from before that has no brief to wait for. */
+export async function marketingSoldOrder(store: Store, client: string,
+  of: string | undefined): Promise<string | undefined> {
+  if (of === undefined) return undefined;
+  const jobs = await store.list(client, "job", (j) => j.order === of
+    || j.number === of);
+  if (!jobs.ok) throw new Error(`the order's job: ${jobs.message}`);
+  if (jobs.records.length) return of;
+  return await marketingBriefOnFile(store, client, of) === null
+    ? undefined : of;
+}
+
 /** The ruler's view of a matter that may have no order. */
 export async function marketingMatterSeen(store: Store, client: string,
   of: string | undefined, work: string) {

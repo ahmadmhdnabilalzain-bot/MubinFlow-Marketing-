@@ -105,13 +105,16 @@ describe("a no to a ruling, walked", () => {
       + `creative-director, job not told, waits for ${MD})`);
   }, 60000);
 
-  it("after the last round holds with a row, the no-sayer not asked",
-    async () => {
-      const got = await walked("always-no");
-      expect(got.made).toMatchObject({ rulings: 3, noes: 6, asks: 3 });
-      expect(got.t.state).toBe("answered");
-      expect(got.day.at(-1)).toEqual({ asks: 3, steps: [],
-        rows: ["account-manager"] });
-      expect(got.hold).toContain(`${got.t.id} (`);
-    }, 60000);
+  it("after the third ruling has a row and is answered at each coming "
+    + "back", async () => {
+    const got = await walked("always-no");
+    expect(got.t.state).toBe("answered");
+    for (const d of got.day) expect(d.rows).toEqual(["account-manager"]);
+    // no count ends it (LEDGER 5dg), and no run spends without a pause
+    const bought = got.day.at(-1)!.asks - got.day.at(-2)!.asks;
+    expect(bought).toBeGreaterThan(0);
+    expect(bought).toBeLessThanOrEqual(4);
+    expect(got.made.rulings).toBeGreaterThan(3);
+    expect(got.hold).toContain(`${got.t.id} (`);
+  }, 60000);
 });

@@ -93,6 +93,11 @@ export { MARKETING_SAY_FULL, MARKETING_SAY_RULING,
   MARKETING_TALK_ROUNDS, MARKETING_TALK_RULING_ASKS }
   from "./marketing-rounds";
 
+/** A point is its words, or a list of entries with their own points. */
+export const MarketingTalkPoints = z.record(z.string(), z.union([
+  z.string(), z.array(z.record(z.string(), z.string()))]));
+export type MarketingTalkPoints = z.infer<typeof MarketingTalkPoints>;
+
 const Turn = z.strictObject({
   by: MarketingAgentId,
   // `event` is a machine fact (a piece was made): it is nobody's speech
@@ -101,6 +106,9 @@ const Turn = z.strictObject({
     "event"]),
   text: said,
   at: Timestamp,
+  /** What the message holds, point by point (org/talk-content.json),
+   * beside its words. A turn from before the points still reads. */
+  points: MarketingTalkPoints.optional(),
   /** A seat said no, or nothing: the talk is held until released. */
   refusal: z.boolean().optional(),
   /** A person released the hold here: asks and tries start again. */

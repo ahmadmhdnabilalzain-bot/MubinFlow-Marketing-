@@ -6,10 +6,22 @@ import { setScopeJudge } from "../src/server/scope-guard";
 const h = vi.hoisted(() => ({ kept: [] as string[] }));
 vi.mock("../src/server/data/common", () => ({
   seatFor: async () => ({ ok: true }) }));
-vi.mock("../src/server/logo-view", () => ({
-  orderAskingFact: async () => "order-1",
-  logoDo: async (_s: unknown, _c: string, _j: string,
-    a: { text: string }) => { h.kept.push(a.text); return "ok"; } }));
+vi.mock("../src/server/job-call", () => ({
+  asJobCall: async (_c: string, _j: string, _o: unknown,
+    f: () => unknown) => f() }));
+vi.mock("../src/server/host", () => ({
+  kit: async () => ({ ports: { store: {} } }) }));
+vi.mock("@payroll/marketing/marketing", async (real) => ({
+  ...await real<object>(), marketingAsks: async () => [] }));
+vi.mock("../src/server/data/mine-questions", () => ({
+  questionsOf: async () => ({ ok: true, value: { groups: [{ questions: [
+    { field: "order-1", ask: "When do you open?", answer: "" }] }] } }) }));
+vi.mock("../src/server/data/mine-answers", () => ({
+  saveAnswersOf: async (_s: unknown, _c: string,
+    a: Record<string, string>) => {
+    h.kept.push(...Object.values(a));
+    return { ok: true };
+  } }));
 vi.mock("../src/server/profile-view", () => ({
   profileStoreForSeat: async () => ({}) }));
 vi.mock("../../../tools/lib/client-dossier.mjs", () => ({

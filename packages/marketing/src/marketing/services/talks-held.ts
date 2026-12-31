@@ -6,6 +6,7 @@ import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import { MarketingAlarm } from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
+  marketingTalkPaced,
   marketingTalkDropped, marketingTalkDue, marketingTalkFiled,
   marketingTalkRetries,
   marketingTalkRetry, marketingTalkWaits,
@@ -226,12 +227,15 @@ export async function marketingTalkHeldAlarm(store: MarketingStore,
     "account-manager", waitsOn, undefined, undefined, order);
 }
 
-/** Every talk of `talks` that waits for a person, told once each. A row
- * names the `order` it holds, so that its answer wakes that order. */
+/** Every talk of `talks` that waits for a person, or whose question on a
+ * ruling waits for the talk to come back (the team's alarm from the third
+ * ruling, LEDGER 5dg), told once each. A row names the `order` it holds, so
+ * that its answer wakes that order. */
 export async function marketingTalksHeldTold(store: MarketingStore,
   client: string, talks: readonly MarketingTalk[], what: string,
   at: string, shelf?: Shelf, order?: string): Promise<void> {
-  for (const t of talks.filter(marketingTalkNeedsPerson)) {
+  for (const t of talks.filter((t) => marketingTalkNeedsPerson(t)
+    || marketingTalkPaced(t))) {
     const why = `${what}: ${t.asker} with ${t.to} is held`;
     if (!await marketingTalkHeldAlarm(store, client, t, why, at, shelf,
       "talk-open", order)) {

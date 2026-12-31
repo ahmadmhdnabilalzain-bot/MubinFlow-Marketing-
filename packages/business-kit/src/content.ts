@@ -29,7 +29,7 @@ export function contactRows(v: View): [string, string][] {
   if (v.address) rows.push([l("address"), v.address]);
   v.phones.forEach((p) => rows.push([l("phone"), phoneRun(v, p)]));
   if (v.whatsapp) rows.push([l("whatsapp"), v.whatsapp]);
-  rows.push([l("email"), v.email]);
+  if (v.email) rows.push([l("email"), v.email]);
   if (v.web) rows.push([l("web"), v.web]);
   v.social.forEach((s) => rows.push([s.network, s.handle]));
   if (v.hours) rows.push([l("hours"), v.hours]);
