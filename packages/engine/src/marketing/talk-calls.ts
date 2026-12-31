@@ -1,17 +1,28 @@
 // The clock of a ruled talk. Every call to a seat leaves one record on the
 // talk, and one function says from those records who owes what and when
-// each is due: asker, maker and ruler, each alone. No clock reads a text.
+// each is due: asker, maker and ruler, each alone.
+//
+// The rule, written here once:
+// (a) on the same matter a seat is called once a pass. New matter is taken
+//     at once, in the same pass too, up to MARKETING_TALK_ROUNDS rulings;
+//     then each next new question waits, longer after each ruling (up to
+//     six hours), and no count ends it. The take-back question is new
+//     matter; words a side had said before are not.
+// (b) a silent, failing or repeating seat's waits go on through new matter.
+// (c) a wait runs from the seat's last call; past the rounds, a new
+//     question's wait runs from the question.
+// (d) a ruler silent MARKETING_RULER_SILENCES times (four), each with its
+//     whole wait, gives way to the one above. A failure is no silence.
 import {
   marketingTalkNoes, marketingTalkFirstNew,
   marketingTalkRepeats, marketingTalkRuled,
   marketingTalkSides, marketingTalkSlow, marketingTalkTakeBackOwed,
   marketingTalkRulings, marketingTalkDue, marketingTalkFiled,
   marketingTalkSilent, marketingTalkWaits, marketingTalkAskedAgain,
-  marketingTalkSameAgain, TAKE_BACK_ASKED,
+  marketingTalkSameAgain, marketingTalkSaidBefore, TAKE_BACK_ASKED,
   type MarketingTalk,
 } from "./talks";
-import { marketingSameWords, MARKETING_TALK_ROUNDS }
-  from "@payroll/contract";
+import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import { marketingTalkCallsFrom } from "./talk-calls-from";
 import {
   MARKETING_TALK_RETRY, marketingTalkSince, marketingTalkStuck,
@@ -22,10 +33,9 @@ type Agent = MarketingTalk["asker"];
 type What = MarketingTalkCall["what"];
 type End = NonNullable<MarketingTalkCall["end"]>;
 
-/** Minutes a party waits after its first, second, third and later calls
- * on the same matter: due 10, 60, 360, 720, ... after the first. */
+/** Minutes a party waits after its first, second, third and later calls:
+ * on time, due 10, 60, 360, 720, ... after the first. */
 const GAPS = [10, 50, 300, 360];
-/** Silent times the ruler is allowed before the one above is asked. */
 export const MARKETING_RULER_SILENCES = 4;
 
 export const marketingTalkCalls = (t: MarketingTalk) =>
@@ -79,8 +89,7 @@ function asked(t: MarketingTalk, who: Agent): number | undefined {
  * and not the same words it had said before. -1 where there is none. */
 const sentUp = (t: MarketingTalk) => t.turns.map((x, i) =>
   x.kind !== "event" && !x.silent && x.by !== t.ruler
-  && !t.turns.slice(0, i).some((y) => y.by === x.by
-    && marketingSameWords(y.text, x.text))).lastIndexOf(true);
+  && !marketingTalkSaidBefore(t, t.turns, i, x)).lastIndexOf(true);
 
 /** The turn that gave `who` something new to answer; undefined where it
  * owes nothing. */

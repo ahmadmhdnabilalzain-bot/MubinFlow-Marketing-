@@ -160,15 +160,15 @@ export const marketingTalkFirstNew = (t: MarketingTalk) => {
   return x ? t.turns.lastIndexOf(x) : -1;
 };
 
-/** True where `side` last asked what it had asked before: the very same
+/** True where `side` last asked what it had said before: the very same
  * words again are not new matter, woken since or not. */
 export const marketingTalkSameAgain = (t: MarketingTalk, side: string) => {
   // across rulings: a new ruling answers it, the words stay the same
-  const said = since(t).filter((x) => x.by === side
-    && (x.kind === "again" || x.kind === "confirm"));
-  const last = said.at(-1);
-  return last?.kind === "again" && said.slice(0, -1)
-    .some((x) => x.kind === "again" && x.text === last.text);
+  const now = since(t);
+  const at = now.map((x) => x.by === side
+    && (x.kind === "again" || x.kind === "confirm")).lastIndexOf(true);
+  return now[at]?.kind === "again"
+    && marketingTalkSaidBefore(t, now, at, now[at]!);
 };
 
 /** True where each open no is the very same question the manager already
@@ -178,15 +178,22 @@ export const marketingTalkAskedAgain = (t: MarketingTalk) => {
   return noes.length > 0 && noes.every((x) => answeredOnce(t, x));
 };
 
-/** Whether `x`'s words were said before a ruling that followed them. */
+/** True where `x`'s side had said its words before place `upto` of
+ * `turns`, or they are its own question: the very same words are no new
+ * matter, however they are marked. */
+export const marketingTalkSaidBefore = (t: MarketingTalk,
+  turns: readonly MarketingTalkTurn[], upto: number,
+  x: MarketingTalkTurn) => (x.by === t.asker
+  && marketingSameWords(t.question, x.text!))
+  || turns.slice(0, upto).some((y) => y.by === x.by && y.kind !== "event"
+    && marketingSameWords(y.text!, x.text!));
+
+/** Whether `x`'s words were said before the last ruling: it answered
+ * them. */
 function answeredOnce(t: MarketingTalk, x: MarketingTalkTurn) {
   const now = since(t);
-  const kinds = now.map((y) => y.kind);
-  // what was said before the first ruling was no question on one
-  const first = kinds.indexOf("ruling");
-  const last = kinds.lastIndexOf("ruling");
-  return first >= 0 && now.slice(first, last).some((y) => y.kind === "again"
-    && y.by === x.by && y.text === x.text);
+  const last = now.map((y) => y.kind).lastIndexOf("ruling");
+  return last >= 0 && marketingTalkSaidBefore(t, now, last, x);
 }
 
 /** Who last asked about the ruling in force, woken since or not. */
