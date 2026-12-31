@@ -336,6 +336,43 @@
    "file": "tools/lib/talk-returned-rows.mjs",
    "find": "  'interface-beat': road(TAKE,\n    'Our piece, as published.'),\n",
    "replace": ""
+  },
+  {
+   "file": "org/ledger-map/4vi-launch-terms.json",
+   "find": [
+    "  \"id\": \"4zz\",\n  \"class\": \"rule\",\n  \"grade\": \"enforce",
+    "d\",\n  \"evidence\": [\n   \"packages/image-effects/tests/round2-",
+    "spend.test.ts\",\n   \"packages/scene-kit/tests/round2-spend.test.",
+    "ts\"\n  ],\n  \"why\": \"both runs go past a dollar already spent ",
+    "and print the total\""
+   ],
+   "replace": [
+    "  \"id\": \"4zz\",\n  \"class\": \"rule\",\n  \"grade\": \"enforce",
+    "d\",\n  \"evidence\": [\n   \"tools/spend-rule.test.mjs\",\n   \"p",
+    "ackages/media-gen/tests/routed.test.ts\"\n  ],\n  \"why\": \"the t",
+    "wo scripts left; no spend rule stops a paid send\""
+   ]
+  },
+  {
+   "file": "org/rules-register.json",
+   "find": [
+    "\"id\": \"L-4zz\",\n   \"source\": {\n    \"ledger\": \"4zz\",\n  ",
+    "  \"file\": \"LEDGER.md\"\n   },\n   \"words\": [\n    \"\\\"Remov",
+    "e the spend stops\\\"\"\n   ],\n   \"applies\": [\n    \"picture\"",
+    "\n   ],\n   \"check\": \"code\",\n   \"evidence\": [\n    \"packag",
+    "es/image-effects/tests/round2-spend.test.ts\",\n    \"packages/sce",
+    "ne-kit/tests/round2-spend.test.ts\"\n   ],\n   \"kinds\": \"social",
+    "-content social-campaigns pictures-and-video\""
+   ],
+   "replace": [
+    "\"id\": \"L-4zz\",\n   \"source\": {\n    \"ledger\": \"4zz\",\n  ",
+    "  \"file\": \"LEDGER.md\"\n   },\n   \"words\": [\n    \"\\\"Remov",
+    "e the spend stops\\\"\"\n   ],\n   \"applies\": [\n    \"picture\"",
+    "\n   ],\n   \"check\": \"code\",\n   \"evidence\": [\n    \"tools/",
+    "spend-rule.test.mjs\",\n    \"packages/media-gen/tests/routed.test",
+    ".ts\"\n   ],\n   \"kinds\": \"social-content social-campaigns pict",
+    "ures-and-video\""
+   ]
   }
  ],
  "rowFiles": [

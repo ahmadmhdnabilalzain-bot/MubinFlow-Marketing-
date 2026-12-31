@@ -260,6 +260,7 @@ packages/image-effects/live/image.mjs
 packages/image-effects/live/rows.mjs
 packages/image-effects/live/run.mjs
 packages/image-effects/live/sources-map.mjs
+packages/image-effects/live/sources.mjs
 packages/image-effects/src/check.ts
 packages/image-score/py/aesthetic.py
 packages/image-score/py/score.py
@@ -352,7 +353,10 @@ packages/scene-kit/src/terrain/terrain_render.py
 packages/scene-kit/src/textures/apply_textures.py
 packages/scene-kit/src/textures/blender.ts
 packages/scene-kit/src/textures/files.ts
+packages/scene-kit/src/textures/generate.ts
 packages/scene-kit/src/textures/index.ts
+packages/scene-kit/src/textures/media-port.ts
+packages/scene-kit/src/textures/pbr.ts
 packages/scene-kit/src/textures/proc/index.ts
 packages/scene-kit/src/textures/proc/mesh.ts
 packages/scene-kit/src/textures/proc/obj.ts
@@ -360,6 +364,8 @@ packages/scene-kit/src/textures/proc/rng.ts
 packages/scene-kit/src/textures/proc/setpiece.ts
 packages/scene-kit/src/textures/proc/ship.ts
 packages/scene-kit/src/textures/proc/skyline.ts
+packages/scene-kit/src/textures/prompt.ts
+packages/scene-kit/src/textures/seamless.ts
 packages/scene-sequence/live/run-4k120.ts
 packages/schema-ld/src/builders.ts
 packages/scroll-kit/live/address-bar.ts
