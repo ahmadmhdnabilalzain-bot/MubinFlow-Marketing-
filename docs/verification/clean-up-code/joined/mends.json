@@ -18,18 +18,17 @@
   {
    "file": "packages/site-runtime/scripts/build-demo.ts",
    "find": [
-    "  copyFileSync(createRequire(import.meta.url).resolve(\n",
-    "    \"vanilla-cookieconsent/dist/cookieconsent.css\"),\n",
-    "    join(OUT, \"cookieconsent.css\"));\n"
+    "  copyFileSync(createRequire(import.meta.url).resolve(\n    \"vani",
+    "lla-cookieconsent/dist/cookieconsent.css\"),\n    join(OUT, \"cook",
+    "ieconsent.css\"));\n"
    ],
    "replace": ""
   },
   {
    "file": "packages/shader-library/live/update-catalogue.ts",
    "find": [
-    "\n",
-    "      sourceOf(look.tech), \"packages/shader-library/src/looks",
-    "/export.ts\"]);"
+    "\n      sourceOf(look.tech), \"packages/shader-library/src/looks/e",
+    "xport.ts\"]);"
    ],
    "replace": "\n      sourceOf(look.tech)]);"
   },
@@ -41,78 +40,46 @@
   {
    "file": "tools/lib/held-roads-testkit.mjs",
    "find": [
-    "function field() {\n",
-    "  const dir = tmp();\n",
-    "  const from = { en: '## Old\\n\\nThe screens show a calendar.",
-    "',\n",
-    "    ar: '## قديم\\n\\nتعرض",
-    " الشاشات تقو",
-    "يمًا.' };\n",
-    "  const copy = put(path.join(dir, 'docs', 'website-copy.json')",
-    ",\n",
-    "    { envelope: {}, body: { pages: [{ english: from.en,\n",
-    "      arabic: from.ar }] } });\n",
-    "  const file = put(path.join(dir, 'order.json'), { jobNumber: ",
-    "'J1',\n",
-    "    records: [{ artifact: 'website-copy', files: [copy] }] });",
-    "\n",
-    "  const text = { en: `## Who plans\\n\\n${'word '.repeat(25).t",
-    "rim()}`,\n",
-    "    ar: '## من يخطط\\n\\nمد",
-    "ير تسويق واح",
-    "د مع تطبيقنا",
-    ".' };\n",
-    "  let takes = 0;\n",
-    "  let accepts = false;\n",
-    "  const ctx = { order: {}, jobNumber: 'J1',\n",
-    "    cacheDir: path.join(dir, 'cache'),\n",
-    "    seat: async ({ step, task }) => {\n",
-    "      if (step.startsWith('talk-have')) return had('I have it.",
-    "');\n",
-    "      if (step === 'talk-rule') return ruled('Name who plans.'",
-    ", false);\n",
-    "      if (step !== 'talk-field') {\n",
-    "        return JSON.stringify({ ar: `${text.ar} ${takes}`,\n",
-    "          en: `${text.en} ${'more '.repeat(takes % 9)}`.trim()",
-    ",\n",
-    "          words: `Draft ${takes}.` });\n",
-    "      }\n",
-    "      const said = JSON.parse(settledSaid(task));\n",
-    "      if (!accepts) Object.assign(said.verdicts[0], { settled:",
-    " false,\n",
-    "        words: 'Say who plans.' });\n",
-    "      return JSON.stringify(said);\n",
-    "    } };\n",
-    "  const gate = async () => ({ approved: true, models: ['claude",
-    "-x'] });\n",
-    "  const run = (why) => repairField(file, { name: 'x', why, fro",
-    "m,\n",
-    "    never: ['screen'], by: 'gulf-reader', said: 'mend it' }, {",
-    " ctx, gate })\n",
-    "    .catch((e) => e);\n",
-    "  // one passage a hold, so no ruling is met; a new one at the",
-    " close\n",
-    "  return { hold: () => { accepts = false; takes += 1;\n",
-    "    return run(`hold ${takes}`); },\n",
-    "  close: () => { accepts = true; takes += 1;\n",
-    "    return run(`close ${takes}`); },\n",
-    "    rows: () => rowsAt(file) };\n",
-    "}\n",
-    "\n"
+    "function field() {\n  const dir = tmp();\n  const from = { en: '##",
+    " Old\\n\\nThe screens show a calendar.',\n    ar: '## قديم\\n\\nتع",
+    "رض الشاشات تقويمًا.' };\n  const copy = put(path.join(dir, 'docs',",
+    " 'website-copy.json'),\n    { envelope: {}, body: { pages: [{ engl",
+    "ish: from.en,\n      arabic: from.ar }] } });\n  const file = put(",
+    "path.join(dir, 'order.json'), { jobNumber: 'J1',\n    records: [{ ",
+    "artifact: 'website-copy', files: [copy] }] });\n  const text = { e",
+    "n: `## Who plans\\n\\n${'word '.repeat(25).trim()}`,\n    ar: '## ",
+    "من يخطط\\n\\nمدير تسويق واحد مع تطبيقنا.' };\n  let takes = 0;\n  ",
+    "let accepts = false;\n  const ctx = { order: {}, jobNumber: 'J1',",
+    "\n    cacheDir: path.join(dir, 'cache'),\n    seat: async ({ step,",
+    " task }) => {\n      if (step.startsWith('talk-have')) return had(",
+    "'I have it.');\n      if (step === 'talk-rule') return ruled('Name",
+    " who plans.', false);\n      if (step !== 'talk-field') {\n       ",
+    " return JSON.stringify({ ar: `${text.ar} ${takes}`,\n          en:",
+    " `${text.en} ${'more '.repeat(takes % 9)}`.trim(),\n          word",
+    "s: `Draft ${takes}.` });\n      }\n      const said = JSON.parse(s",
+    "ettledSaid(task));\n      if (!accepts) Object.assign(said.verdict",
+    "s[0], { settled: false,\n        words: 'Say who plans.' });\n    ",
+    "  return JSON.stringify(said);\n    } };\n  const gate = async () ",
+    "=> ({ approved: true, models: ['claude-x'] });\n  const run = (why",
+    ") => repairField(file, { name: 'x', why, from,\n    never: ['scree",
+    "n'], by: 'gulf-reader', said: 'mend it' }, { ctx, gate })\n    .ca",
+    "tch((e) => e);\n  // one passage a hold, so no ruling is met; a ne",
+    "w one at the close\n  return { hold: () => { accepts = false; take",
+    "s += 1;\n    return run(`hold ${takes}`); },\n  close: () => { acc",
+    "epts = true; takes += 1;\n    return run(`close ${takes}`); },\n  ",
+    "  rows: () => rowsAt(file) };\n}\n\n"
    ],
    "replace": ""
   },
   {
    "file": "tools/lib/held-roads-testkit.mjs",
    "find": [
-    "export const ROADS = { decision, floor, media, people, filmBar",
-    ", page, field,\n",
-    "  arabic };"
+    "export const ROADS = { decision, floor, media, people, filmBar, pa",
+    "ge, field,\n  arabic };"
    ],
    "replace": [
-    "export const ROADS = { decision, floor, media, people, filmBar",
-    ", page,\n",
-    "  arabic };"
+    "export const ROADS = { decision, floor, media, people, filmBar, pa",
+    "ge,\n  arabic };"
    ]
   },
   {
@@ -128,23 +95,21 @@
   {
    "file": "tools/lib/order-call-sites.mjs",
    "find": [
-    "  ...['cursors-beat', 'effects-beat', ",
-    "'interface-beat', 'logo-beat',\n",
-    "    'mockup-beat', 'pack-beat', 'shaders-beat', ",
-    "'templates-beat',\n",
-    "    'props-judge', 'scenes-judge', ",
-    "'effects-imagery-judge'].map"
+    "  ...['cursors-beat', 'effects-beat', 'interface-beat', 'logo-beat",
+    "',\n    'mockup-beat', 'pack-beat', 'shaders-beat', 'templates-bea",
+    "t',\n    'props-judge', 'scenes-judge', 'effects-imagery-judge'].m",
+    "ap"
    ],
    "replace": [
-    "  ...['effects-beat', 'interface-beat', 'templates-beat',\n",
-    "    'effects-imagery-judge'].map"
+    "  ...['effects-beat', 'interface-beat', 'templates-beat',\n    'ef",
+    "fects-imagery-judge'].map"
    ]
   },
   {
    "file": "packages/audio-check/package.json",
    "find": [
-    "    \"test:py\": \"python3 -I -B ",
-    "-m pytest -q -p no:cacheprovider py\",\n"
+    "    \"test:py\": \"python3 -I -B -m pytest -q -p no:cacheprovider ",
+    "py\",\n"
    ],
    "replace": ""
   },
@@ -161,32 +126,32 @@
   {
    "file": "tools/endless-loops.json",
    "find": [
-    " \"packages/connect-wordpress/src/http.ts\":\n",
-    "  [\"if (n > max) { await reader?.cancel()\"],\n"
+    " \"packages/connect-wordpress/src/http.ts\":\n  [\"if (n > max) { ",
+    "await reader?.cancel()\"],\n"
    ],
    "replace": ""
   },
   {
    "file": "tools/endless-loops.json",
    "find": [
-    " \"packages/edit-remote/src/collect.ts\": [\"if (now() - t0",
-    " > limit)\"],\n"
+    " \"packages/edit-remote/src/collect.ts\": [\"if (now() - t0 > limi",
+    "t)\"],\n"
    ],
    "replace": ""
   },
   {
    "file": "tools/endless-loops.json",
    "find": [
-    " \"packages/edit-remote/src/results.ts\": [\"if (i >= 3) th",
-    "row e\"],\n"
+    " \"packages/edit-remote/src/results.ts\": [\"if (i >= 3) throw e\"",
+    "],\n"
    ],
    "replace": ""
   },
   {
    "file": "tools/endless-loops.json",
    "find": [
-    " \"packages/edit-remote/src/runpod.ts\": [\"if (!cursor) re",
-    "turn null\"],\n"
+    " \"packages/edit-remote/src/runpod.ts\": [\"if (!cursor) return nu",
+    "ll\"],\n"
    ],
    "replace": ""
   },
@@ -198,24 +163,20 @@
   {
    "file": "tools/endless-loops.json",
    "find": [
-    " \"tools/lib/load-engine.mjs\": [\"if (to === null) return ",
-    "this\"],\n"
+    " \"tools/lib/load-engine.mjs\": [\"if (to === null) return this\"]",
+    ",\n"
    ],
    "replace": ""
   },
   {
    "file": "tools/flag-loops.json",
    "find": [
-    " \"tools/lib/load-engine.mjs\": [\n",
-    "  {\"loop\": [\"this.nextArrival < this.arrivals.length &&\"",
-    ",\n",
-    "     \"this.arrivals[this.nextArrival].at <= this.T\"],\n",
-    "   \"ends\": [\"the count in its head rises each pass: this",
-    ".nextArrival\"]},\n",
-    "  {\"loop\": \"await this.claims()\",\n",
-    "   \"ends\": [\"a load test: every pass claims a job and th",
-    "e jobs are finite\"]}\n",
-    " ],\n"
+    " \"tools/lib/load-engine.mjs\": [\n  {\"loop\": [\"this.nextArriva",
+    "l < this.arrivals.length &&\",\n     \"this.arrivals[this.nextArri",
+    "val].at <= this.T\"],\n   \"ends\": [\"the count in its head rises",
+    " each pass: this.nextArrival\"]},\n  {\"loop\": \"await this.claim",
+    "s()\",\n   \"ends\": [\"a load test: every pass claims a job and t",
+    "he jobs are finite\"]}\n ],\n"
    ],
    "replace": ""
   },
@@ -272,30 +233,20 @@
   {
    "file": "org/option-sites.json",
    "find": [
-    "  {\n",
-    "   \"dir\": \"tools\",\n",
-    "   \"file\": \"drop-concepts.mjs\",\n",
-    "   \"export\": \"dropConcepts\",\n",
-    "   \"keeps\": \"marketingShownOptions\",\n",
-    "   \"shows\": \"the concepts the owner is shown; filed as a",
-    " showing\"\n",
-    "  },\n"
+    "  {\n   \"dir\": \"tools\",\n   \"file\": \"drop-concepts.mjs\",\n",
+    "   \"export\": \"dropConcepts\",\n   \"keeps\": \"marketingShownOp",
+    "tions\",\n   \"shows\": \"the concepts the owner is shown; filed a",
+    "s a showing\"\n  },\n"
    ],
    "replace": ""
   },
   {
    "file": "org/option-sites.json",
    "find": [
-    "  {\n",
-    "   \"dir\": \"packages/brand-kit/src\",\n",
-    "   \"file\": \"letterforms.ts\",\n",
-    "   \"export\": \"drawnOptions\",\n",
-    "   \"why\": [\n",
-    "    \"draws the marks; what is shown is kept at logo-rout",
-    "es\",\n",
-    "    \"submit\"\n",
-    "   ]\n",
-    "  },\n"
+    "  {\n   \"dir\": \"packages/brand-kit/src\",\n   \"file\": \"lette",
+    "rforms.ts\",\n   \"export\": \"drawnOptions\",\n   \"why\": [\n   ",
+    " \"draws the marks; what is shown is kept at logo-routes\",\n    ",
+    "\"submit\"\n   ]\n  },\n"
    ],
    "replace": ""
   },
@@ -326,10 +277,7 @@
   },
   {
    "file": "tools/lib/old-pool-allowed.mjs",
-   "find": [
-    "\n",
-    "    craft-cgi-vfx-dry-run`"
-   ],
+   "find": "\n    craft-cgi-vfx-dry-run`",
    "replace": "`"
   },
   {
@@ -344,17 +292,30 @@
   },
   {
    "file": "tools/lib/flow-map-reqs.mjs",
-   "find": "`${MK}job-launch.ts`, 'marketingAskAdjustment',\n      `${MT}job-launch.test.ts`)",
-   "replace": "'apps/web/src/server/' +\n      'job-delivery.ts', 'askChange',\n      'apps/web/tests/review-comment-filing.test.ts')"
+   "find": [
+    "`${MK}job-launch.ts`, 'marketingAskAdjustment',\n      `${MT}job-l",
+    "aunch.test.ts`)"
+   ],
+   "replace": [
+    "'apps/web/src/server/' +\n      'job-delivery.ts', 'askChange',\n ",
+    "     'apps/web/tests/review-comment-filing.test.ts')"
+   ]
   },
   {
    "file": "tools/lib/order-call-sites.mjs",
-   "find": "...['effects-beat', 'templates-beat',\n    'effects-imagery-judge']",
+   "find": [
+    "...['effects-beat', 'templates-beat',\n    'effects-imagery-judge'",
+    "]"
+   ],
    "replace": "...['effects-beat',\n    'effects-imagery-judge']"
   },
   {
    "file": "org/talk-roads.json",
-   "find": "  \"templates-beat\": {\n   \"startedBy\": \"the tech lead, by tools/templates-beat.mjs\",\n   \"why\": \"a library check of our own templates\",\n   \"servesClient\": false\n  },\n",
+   "find": [
+    "  \"templates-beat\": {\n   \"startedBy\": \"the tech lead, by too",
+    "ls/templates-beat.mjs\",\n   \"why\": \"a library check of our own",
+    " templates\",\n   \"servesClient\": false\n  },\n"
+   ],
    "replace": ""
   },
   {
@@ -364,7 +325,11 @@
   },
   {
    "file": "org/talk-roads.json",
-   "find": "  \"interface-beat\": {\n   \"startedBy\": \"the tech lead, by tools/interface-beat.mjs\",\n   \"why\": \"a check of our own agent interface\",\n   \"servesClient\": false\n  },\n",
+   "find": [
+    "  \"interface-beat\": {\n   \"startedBy\": \"the tech lead, by too",
+    "ls/interface-beat.mjs\",\n   \"why\": \"a check of our own agent i",
+    "nterface\",\n   \"servesClient\": false\n  },\n"
+   ],
    "replace": ""
   },
   {
