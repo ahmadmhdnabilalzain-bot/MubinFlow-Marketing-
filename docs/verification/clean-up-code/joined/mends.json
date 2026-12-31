@@ -896,6 +896,11 @@
    "replace": [
     ""
    ]
+  },
+  {
+   "file": "tools/lib/talk-rows.mjs",
+   "find": "'preview', 'field-repair', 'ideas',",
+   "replace": "'preview', 'ideas',"
   }
  ],
  "rowFiles": [
@@ -915,7 +920,8 @@
  "after": [
   "tools/flow-map.mjs",
   "tools/flow-map-html.mjs",
-  "tools/rules-register.mjs build"
+  "tools/rules-register.mjs build",
+  "tools/clean-up/weak-known.mjs"
  ],
  "registers": [
   "tools/fixtures/browser-starts.json",
@@ -931,5 +937,12 @@
    "tools/words-whole-tools.json",
    "tools/"
   ]
+ ],
+ "late": [
+  {
+   "file": "tools/talk-told-walk.test.mjs",
+   "find": "const NO_ORDER = ['held-list.mjs', ];",
+   "replace": "const NO_ORDER = ['held-list.mjs', 'talk-row.mjs'];"
+  }
  ]
 }

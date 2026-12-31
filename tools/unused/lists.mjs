@@ -16,7 +16,7 @@ const SEARCHED = 'imports, paths written as text, package scripts, CI, '
 function walk(tree, resolver, read, roots, tests) {
   const graph = makeGraph(tree, resolver, read, tests);
   // a root is run, not imported: its own exports are not asked for
-  for (const r of roots) graph.ask(r);
+  for (const r of roots) graph.want(r);
   return graph.run();
 }
 

@@ -40,7 +40,7 @@ export function makeGraph(tree, resolver, read, tests = true) {
         && provides(resolver.spec(file, r.spec), name, path)));
   };
 
-  const ask = (file, names = []) => {
+  const want = (file, names = []) => {
     if (!file || !isCode(file) || (!tests && TEST.test(file))) return;
     const first = !used.has(file);
     if (first) used.set(file, new Set());
@@ -52,27 +52,27 @@ export function makeGraph(tree, resolver, read, tests = true) {
 
   const through = (file, r, name) => {
     const to = resolver.spec(file, r.spec);
-    if (name === '*') return ask(to, ['*']);
-    if (r.as === name) return ask(to, [r.from]);
-    if (r.as === '*' && provides(to, name)) ask(to, [name]);
+    if (name === '*') return want(to, ['*']);
+    if (r.as === name) return want(to, [r.from]);
+    if (r.as === '*' && provides(to, name)) want(to, [name]);
     return null;
   };
 
   const open = (file) => {
     const { js, context } = read(file);
     if (js) {
-      for (const i of js.imports) ask(resolver.spec(file, i.spec), i.names);
-      for (const s of js.lazy) ask(resolver.spec(file, s), context.words);
+      for (const i of js.imports) want(resolver.spec(file, i.spec), i.names);
+      for (const s of js.lazy) want(resolver.spec(file, s), context.words);
       for (const r of js.reexports) {
         const to = resolver.spec(file, r.spec);
         // a file that does something when loaded counts as used
-        if (to && read(to).js?.sideEffects) ask(to);
+        if (to && read(to).js?.sideEffects) want(to);
       }
     }
-    for (const f of refsOf(tree, resolver, context)) ask(f, context.words);
+    for (const f of refsOf(tree, resolver, context)) want(f, context.words);
     const typed = file.replace(/\.m?js$/, (e) => `.d${e[1] === 'm'
       ? '.mts' : '.ts'}`);
-    if (typed !== file && tree.set.has(typed)) ask(typed, ['*']);
+    if (typed !== file && tree.set.has(typed)) want(typed, ['*']);
   };
 
   const run = () => {
@@ -85,5 +85,5 @@ export function makeGraph(tree, resolver, read, tests = true) {
     }
     return used;
   };
-  return { ask, run, used };
+  return { want, run, used };
 }

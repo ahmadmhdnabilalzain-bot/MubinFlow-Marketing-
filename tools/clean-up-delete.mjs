@@ -47,6 +47,17 @@ function registers(root, result, files) {
   }
 }
 
+// mends of text the plan itself rewrites, put right after it
+function late(root, result, mends) {
+  for (const { file, find, replace } of mends) {
+    const [a, b] = [find, replace].map((t) => [t].flat().join(''));
+    const was = result.edits.get(file)
+      ?? fs.readFileSync(path.join(root, file), 'utf8');
+    if (was.includes(a)) result.edits.set(file, was.replace(a, () => b));
+    else result.problems.push(`late mend not found in ${file}: ${a}`);
+  }
+}
+
 const report = (r) => [
   `listed to go ${r.listed.length}; gone already ${r.missing.length}`,
   `deleted in all ${r.gone.length} (tests, helpers, packages included)`,
@@ -65,6 +76,7 @@ export function main(root) {
   const result = plan({ root, ...conf,
     go: lines(arg('--list', `${JOINED}/go.txt`)) });
   registers(root, result, conf.registers ?? []);
+  late(root, result, conf.late ?? []);
   const out = arg('--report');
   if (out) fs.writeFileSync(out, `${report(result).join('\n')}\n`);
   for (const l of report(result).slice(0, 5)) console.log(l);
