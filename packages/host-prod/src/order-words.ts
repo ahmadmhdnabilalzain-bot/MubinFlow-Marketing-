@@ -8,15 +8,11 @@ import {
   requireOrderWords, withOrderWords,
 } from "../../../tools/lib/ruling-case.mjs";
 import type { ProdHost } from "./build";
+import { WORDS, type Kind } from "./order-words-kinds";
 
 requireOrderWords();
 
 type Host = Pick<ProdHost, "ports" | "time">;
-type Said = { from: string; text: string; at: string };
-type Chat = { order?: string; jobNumber?: string; turns: Said[];
-  floor?: unknown };
-const CHATS = ["intake-chat", "adjust-chat", "concept-chat", "scene-chat"];
-
 async function listed<T>(h: Host, client: string, kind: string):
 Promise<T[]> {
   const got = await h.ports.store.list(client, kind as never);
@@ -27,17 +23,26 @@ Promise<T[]> {
 /** The brief and words of one order; `of` is its id or one of its job
  * numbers. With no word of the client there is nothing to rule on. */
 async function read(h: Host, client: string, of: string) {
-  const jobs = await listed<{ number: string; order?: string }>(h, client,
-    "job");
+  const jobs = await listed<
+    { number: string; order?: string; kind?: string }>(h, client, "job");
   const order = jobs.find((j) => j.number === of)?.order ?? of;
   const mine = new Set(jobs.filter((j) => j.order === order)
     .map((j) => j.number));
-  const chats: Chat[] = [];
-  for (const kind of CHATS) {
-    chats.push(...(await listed<Chat>(h, client, kind)).filter((c) =>
-      c.order === order || mine.has(c.jobNumber ?? "")));
+  const kept: Kind[] = [];
+  const floors: unknown[] = [];
+  for (const [kind, readKind] of Object.entries(WORDS)) {
+    for (const r of await listed<Parameters<typeof readKind>[0]>(h, client,
+      kind)) {
+      const got = readKind(r);
+      if (got.order !== order && !mine.has(got.job ?? "")) continue;
+      kept.push(got);
+      if (r["floor"]) floors.push(r["floor"]);
+    }
   }
-  const turns = chats.flatMap((c) => c.turns)
+  // a job's chat says its service by the job
+  const serviceOf = new Map(jobs.map((j) => [j.number, j.kind]));
+  const turns = kept.flatMap((k) => k.said.map((t) => ({ ...t,
+    service: t.service ?? serviceOf.get(k.job ?? "") })))
     .sort((a, b) => a.at.localeCompare(b.at));
   const subject = `no words for order ${order}`;
   if (!turns.some((t) => t.from === "client")) {
@@ -51,9 +56,10 @@ async function read(h: Host, client: string, of: string) {
     "the words are on file", h.time.iso());
   const brief = await marketingBriefOnFile(h.ports.store, client, order)
     ?? "No signed brief is on file yet. The answers so far: "
-    + JSON.stringify(chats.flatMap((c) => c.floor ? [c.floor] : []));
+    + JSON.stringify(floors);
   return { brief, words: turns.map((t) =>
-    `${t.from === "client" ? "Client" : "Agency"}: ${t.text}`) };
+    `${t.from === "client" ? "Client" : "Agency"}`
+    + `${t.service ? ` (${t.service})` : ""}: ${t.text}`) };
 }
 
 /** `work()` with this order in hand. */
@@ -62,12 +68,22 @@ export const forOrder = <T>(h: Host, client: string, order: string,
   withOrderWords({ client, order, service },
     () => read(h, client, order), work);
 
-// the client and order a call names: two words, or one record holding both
-function named([a, b]: unknown[]): [string?, string?] {
-  if (typeof a === "string" && typeof b === "string") return [a, b];
-  const r = a as { client?: unknown; order?: unknown } | null;
-  return typeof r?.client === "string" && typeof r.order === "string"
-    ? [r.client, r.order] : [];
+// ports whose calls name no order, each with why
+const NO_ORDER_PORTS: Record<string, string> = {
+  orders: "lists the client's orders",
+  readAll: "reads the comments of the whole account",
+  mediaPrint: "its second word is a file",
+};
+
+// the client and order a call names, in any of the shapes ports take
+function named([a, b]: unknown[]):
+[string | undefined, string | undefined] {
+  const of = (v: unknown) => (v ?? {}) as Record<string, unknown>;
+  const word = (...v: unknown[]) =>
+    v.find((x): x is string => typeof x === "string");
+  return [word(a, of(a)["client"]), word(b, of(b)["order"],
+    of(b)["orderId"], of(b)["jobNumber"], of(a)["order"],
+    of(a)["orderId"], of(a)["jobNumber"])];
 }
 
 /** On every call that takes its order in hand, for the wiring's test. */
@@ -81,9 +97,16 @@ export function carried<P extends object>(h: Host, ports: P,
     if (typeof v === "function") {
       return [name, Object.assign((...a: unknown[]) => {
         const [client, order] = named(a);
-        return client && order
-          ? forOrder(h, client, order, service, () => v.apply(ports, a))
-          : v.apply(ports, a);
+        if (NO_ORDER_PORTS[name]) return v.apply(ports, a);
+        if (client && order) {
+          return forOrder(h, client, order, service,
+            () => v.apply(ports, a));
+        }
+        // a new shape is found by the tests, not passed by in silence
+        if (process.env["VITEST"]) {
+          throw new Error(`port ${name}: the call names no client and order`);
+        }
+        return v.apply(ports, a);
       }, { [CARRIED]: service })];
     }
     const group = v && Object.getPrototypeOf(v) === Object.prototype;

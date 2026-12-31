@@ -27,15 +27,19 @@ const HELD = Symbol.for('mf.order-words');
 globalThis[HELD] ??= { order: new AsyncLocalStorage(),
   said: new AsyncLocalStorage(), strict: false };
 const held = globalThis[HELD];
-const SERVED =
-  /^(website|organic-social|social-content|logo-|seo-geo|search|paid-)/;
+// our own jobs that serve no client, the only ones ruled with no order
+const OURS = [
+  /^INT-practice/, // our seats practising on made-up cases
+  /^INT-motion-notes$/, // our own notes on film craft
+];
+const ours = (job) => OURS.some((name) => name.test(job ?? ''));
 
 /** `work()` on one client's order: `read()` gives that order's
  * { brief, words } right before each ruling in it. */
 export const withOrderWords = (of, read, work) =>
   held.order.run({ ...of, read }, work);
 
-/** The app's switch: a service's ruling with no order in hand stops. */
+/** The app's switch: a ruling with no order in hand stops. */
 export const requireOrderWords = () => { held.strict = true; };
 
 /** `ask()`, after the order's words are read where an order is in hand. */
@@ -52,7 +56,7 @@ function caseInHand(at) {
     return ['--- the client\'s brief ---', got.brief,
       '--- the client\'s own words ---', got.words.join('\n')].join('\n\n');
   }
-  if (held.order.getStore() || (held.strict && SERVED.test(at.service ?? '')
+  if (held.order.getStore() || (held.strict && !ours(at.job)
     && at.step !== 'chat-talk')) {
     throw new Error(`no ruling: no order in hand, or no words of the client `
       + `on it (job ${at.job ?? 'none'})`);

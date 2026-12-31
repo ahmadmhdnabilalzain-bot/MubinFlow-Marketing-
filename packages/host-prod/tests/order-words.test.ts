@@ -58,10 +58,10 @@ it.each(SERVICES)("%s: its own order's words, read at each ruling",
       seen.push(await rule() as string);
     } }, service);
     await ports.make("c1", `o-${service}`);
-    expect(seen[0]).toContain(`Client: words of ${service}`);
+    expect(seen[0]).toContain(`Client (${service}): words of ${service}`);
     expect(seen[0]).toContain(`goal of ${service}`);
     expect(seen[0]).not.toContain("a later word");
-    expect(seen[1]).toContain("Client: a later word");
+    expect(seen[1]).toContain(`Client (${service}): a later word`);
     for (const other of SERVICES.filter((s) => s !== service)) {
       expect(seen[1]).not.toContain(`words of ${other}`);
     }
@@ -93,4 +93,19 @@ it.each(SERVICES)("%s: no words on file stops, with one row",
 it("a ruling of a service with no order in hand is refused", async () => {
   await expect(withUsage({ job: "INT-social-o1", service: "social-content" },
     rule)).rejects.toThrow(/no order in hand/);
+});
+
+it("a call is read in every shape, and a bare one is found", async () => {
+  const w = await world();
+  const seen: string[] = [];
+  const see = async () => { seen.push(await rule()); };
+  const ports = carried(w.h, { one: (_a: object) => see(),
+    two: (_c: string, _o: object) => see(), bare: (_c: string) => see(),
+    orders: (_c: string) => "listed" }, "website");
+  await ports.one({ client: "c1", orderId: "o-website" });
+  await ports.two("c1", { jobNumber: "C-0001-J002" });
+  expect(seen[0]).toContain("words of website");
+  expect(seen[1]).toContain("words of organic-social");
+  expect(() => ports.bare("c1")).toThrow(/names no client and order/);
+  expect(ports.orders("c1")).toBe("listed");
 });
