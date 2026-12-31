@@ -93,7 +93,7 @@ export const DOOR_SEATS: Readonly<Record<string, Door>> = {
   "/owner/rules": seat("operations-manager"),
   "/owner/standing": seat("operations-manager"),
   "/owner/support": seat("account-manager"),
-  "/sign-back": seat("managing-director"),
+  "/sign-back": step("website", "sign-up"),
   "/sign-in": step("website", "sign-up"),
   "/sign-up": step("website", "sign-up"),
   "/sign/orders": seat("managing-director"),

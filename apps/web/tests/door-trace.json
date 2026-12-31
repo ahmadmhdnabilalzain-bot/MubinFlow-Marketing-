@@ -158,7 +158,7 @@
  "/owner/support":
   ["account-manager", ""],
  "/sign-back":
-  ["managing-director", ""],
+  ["account-manager", ""],
  "/sign-in":
   ["account-manager", "cleanEmail"],
  "/sign-up":
