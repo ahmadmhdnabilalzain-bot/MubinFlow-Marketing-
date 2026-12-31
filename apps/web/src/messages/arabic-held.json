@@ -14,6 +14,8 @@
   "me.figures.compare.estimate",
   "me.piece.withTeam",
   "me.piece.stateLabel.with-team",
+  "me.plan.lead",
+  "me.plan.notChosen",
   "me.thread.confirmPage",
   "me.talk.say",
   "me.talk.send",

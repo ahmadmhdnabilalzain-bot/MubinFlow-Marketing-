@@ -281,7 +281,7 @@ export function marketingTalkNeedsPerson(t: MarketingTalk): boolean {
  * lack a point of their kind are sent back the same way: nothing of
  * them is filed, and a row says who left out what. */
 export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
-  call: () => Promise<T>, spoken: (got: T) => boolean,
+  call: (talk: MarketingTalk) => Promise<T>, spoken: (got: T) => boolean,
   now: () => string, keep: MarketingTalkShelf["put"],
   move?: MarketingMove):
   Promise<{ talk: MarketingTalk; got: T | null }> {
@@ -290,8 +290,9 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
     const why = marketingTalkSentWhy(talk, who);
     let got: T;
     try {
+      // the talk as it stands: an asking may have noted itself on it
       got = move ? await marketingHolding(marketingPointsAsk(move, why),
-        call) : await call();
+        () => call(talk)) : await call(talk);
     } catch (e) {
       // a broken answer is an unanswered ask: counted, not bought again
       // in this pass
@@ -325,7 +326,7 @@ async function rule(was: MarketingTalk, by: string,
   let talk = was;
   const seen = await shownTo(seats);
   while (!marketingTalkUnclear(talk, by)) {
-    const a = await marketingTalkAsk(talk, by, () => seats.rule(talk, seen),
+    const a = await marketingTalkAsk(talk, by, (u) => seats.rule(u, seen),
       // an echo of the question is no ruling: counted like silence
       (r) => spoke(said(r)) && !marketingTalkSaysNothing(talk, said(r)),
       now, keep, "ruling");
@@ -352,9 +353,9 @@ async function takeBack(was: MarketingTalk, by: string,
   seats: MarketingTalkSeats, now: () => string,
   keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
   const ask = seats.takeBack, seen = await shownTo(seats);
-  const { talk, got } = await marketingTalkAsk(was, by, async () => ask
-    ? marketingTakeBackRead(await ask(was,
-      marketingTalkTakeBackQuestion(was), seen)) : null,
+  const { talk, got } = await marketingTalkAsk(was, by, async (u) => ask
+    ? marketingTakeBackRead(await ask(u,
+      marketingTalkTakeBackQuestion(u), seen)) : null,
   (x) => x !== null, now, keep, "takeback");
   if (got === null) throw new Error(`talk ${was.id}: ${by} gave no words`);
   const next = marketingTalkPointed(
@@ -392,7 +393,7 @@ export async function marketingTalkUp(was: MarketingTalk,
     for (const who of marketingTalkSides(t)) {
       if (noes.includes(who)) continue;
       const { talk, got } = await marketingTalkAsk(t, who,
-        () => seats.have(who, t), (x) => spoke(x.words), now, keep,
+        (u) => seats.have(who, u), (x) => spoke(x.words), now, keep,
         "receipt");
       t = talk;
       if (got === null) continue;

@@ -12,7 +12,7 @@ const C = "demo-bakery";
 const form = (accounts: object, languages = ["english"]) => ({
   order: "o1", client: C, goal: "visits", emirates: ["dubai"],
   languages, platforms: [], accounts,
-  savedAt: "2026-12-01T00:00:00Z", package: { tier: null, price: null },
+  savedAt: "2026-12-01T00:00:00Z",
   adBudget: { monthlyAed: 3000, paidTo: "platforms" } });
 const ACCOUNTS = {
   "youtube-film": "https://youtu.be/dQw4w9WgXcQ",

@@ -38,7 +38,7 @@ async function save(budget: string) {
   const f = new FormData();
   for (const [k, v] of Object.entries({ order: "bak-1", platform: "meta",
     "meta-page": "yes", goal: "followers", emirate: "dubai",
-    language: "english", budget, tier: "" })) f.append(k, v);
+    language: "english", budget })) f.append(k, v);
   const { saveAdsForm } = await import("../src/app/start/ads/actions");
   const went = await saveAdsForm(f).then(() => "",
     (e: Error) => e.message);

@@ -177,7 +177,7 @@ export function judgeSeats({ job, ask, models, service }) {
   const seat = ask ?? (async (role, task, channel) => {
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
-    const { buildSystem } = await import('../media-review.mjs');
+    const { buildSystem } = await import('./seat-system.mjs');
     const rt = models ?? JSON.parse(fs.readFileSync(new URL(
       '../../org/runtime.json', import.meta.url), 'utf8')).models;
     const r = await withUsage({ actions: ACTIONS, job, service,

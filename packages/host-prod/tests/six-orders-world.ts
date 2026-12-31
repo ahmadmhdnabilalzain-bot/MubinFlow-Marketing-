@@ -84,7 +84,7 @@ const ads = async (w: Paying) => {
   const saved = await adsFormStore(w.h.db, w.h.time.iso)
     .save(CLIENT, w.order, { platforms: [{ platform: "meta",
       adAccount: null }], goal: "enquiries", emirates: ["dubai"],
-    languages: ["english"], monthlyAdBudgetAed: 3000, tier: "start",
+    languages: ["english"], monthlyAdBudgetAed: 3000,
     accounts: { "meta-page": "yes" },
     destination: { kind: "instant-form", pageId: "100200300",
       formId: "400500600", link: "https://demo.example/enquire" } });

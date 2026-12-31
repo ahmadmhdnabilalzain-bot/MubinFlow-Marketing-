@@ -29,8 +29,7 @@ process.env["MARKETING_PRICES_FILE"] = prices;
 export const formOf = (monthlyAdBudgetAed: number) => ({
   platforms: [{ platform: "x", adAccount: null }],
   accounts: { "x-payment": "yes" }, goal: "followers",
-  emirates: ["dubai"], languages: ["english"], monthlyAdBudgetAed,
-  tier: "start" });
+  emirates: ["dubai"], languages: ["english"], monthlyAdBudgetAed });
 
 type H = Awaited<ReturnType<typeof host>>;
 

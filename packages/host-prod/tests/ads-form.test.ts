@@ -1,7 +1,7 @@
 // CAM-03: the ads order form's record through the production host's
 // database: ticked platforms with their ad accounts, goal, emirates,
 // ad language, the client's own monthly ad budget kept apart from our
-// fee, the package slot unpriced, and one record for each order.
+// fee, no package, and one record for each order.
 import { describe, expect, it } from "vitest";
 import { adsFormStore } from "../src/ads-form";
 import { CLIENT, freshDb, host, OTHER } from "./kit";
@@ -11,7 +11,7 @@ const FIELDS = {
     { platform: "google", adAccount: null }],
   goal: "enquiries", emirates: ["dubai", "sharjah"],
   languages: ["english", "emirati-arabic"],
-  monthlyAdBudgetAed: 6000, tier: null,
+  monthlyAdBudgetAed: 6000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
@@ -39,16 +39,25 @@ describe("the ads form record", () => {
     await s.save(CLIENT, "o-1", FIELDS);
     const r = (await s.read("o-1"))!;
     expect(r.adBudget).toEqual({ monthlyAed: 6000, paidTo: "platforms" });
-    expect(JSON.stringify(r.package)).not.toContain("6000");
   });
-  it("leaves the package slot unpriced", async () => {
-    const s = await store();
-    await s.save(CLIENT, "o-1", { ...FIELDS, tier: "grow" });
-    expect((await s.read("o-1"))!.package)
-      .toEqual({ tier: "grow", price: null });
-    await s.save(CLIENT, "o-2", FIELDS);
-    expect((await s.read("o-2"))!.package)
-      .toEqual({ tier: null, price: null });
+  it("asks, keeps and reads no package (5di)", async () => {
+    const h = await host(await freshDb());
+    const s = adsFormStore(h.db, h.time.iso);
+    const asked = await s.save(CLIENT, "o-1", { ...FIELDS, tier: "grow" });
+    expect(asked.ok).toBe(false);
+    OK(await s.save(CLIENT, "o-1", FIELDS));
+    expect(Object.keys((await s.read("o-1"))!)).not.toContain("package");
+  });
+  it("reads a form saved when a package was still kept", async () => {
+    const h = await host(await freshDb());
+    const s = adsFormStore(h.db, h.time.iso);
+    OK(await s.save(CLIENT, "o-1", FIELDS));
+    await h.db.query("update host_kv set value = jsonb_set(value::jsonb, "
+      + "'{package}', '{\"tier\": \"grow\", \"price\": null}')::text "
+      + "where area = 'ads-form' and key = 'o-1'");
+    const r = (await s.read("o-1"))!;
+    expect(r.goal).toBe("enquiries");
+    expect(Object.keys(r)).not.toContain("package");
   });
   it("keeps one record for each order, the latest save", async () => {
     const s = await store();

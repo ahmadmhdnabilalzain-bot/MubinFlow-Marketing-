@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import {
   ADS_ACCOUNT_MINIMUM_NOTE, ADS_EMIRATES, ADS_GOALS, ADS_LANGUAGES,
   ADS_MEDIA, ADS_NEEDS,
-  ADS_PLATFORMS, ADS_TIERS,
+  ADS_PLATFORMS,
 } from "@payroll/contract";
 import { BASE_PATH } from "../../../lib/base-path";
 import { fill } from "../../../lib/fill";
@@ -78,7 +78,6 @@ const en = {
   no: "No",
   needs: Object.fromEntries(ADS_NEEDS.map((n) =>
     [n.field, { ask: n.ask, help: n.help }])),
-  tier: "Package",
   save: "Save my ads form",
   platform: { meta: "Facebook and Instagram", tiktok: "TikTok",
     google: "Google Search", youtube: "YouTube", snapchat: "Snapchat",
@@ -92,7 +91,6 @@ const en = {
     fujairah: "Fujairah" },
   languages: { english: "English", "modern-standard-arabic":
     "Modern Standard Arabic", "emirati-arabic": "Emirati Arabic" },
-  tiers: { start: "Start", grow: "Grow", everywhere: "Everywhere" },
 };
 const ar: typeof en = appArabic("app-start-ads", en);
 const WORDS = { en, ar };
@@ -193,12 +191,6 @@ export default async function AdsForm({ searchParams }:
             <input name={n} dir="ltr" className={input}
               defaultValue={was(n)} /></label>)}
       </fieldset>
-      <label className="grid gap-1">{w.tier}
-        <select name="tier" required className={input}
-          defaultValue={was("tier")}>
-          <option value="">{w.choose}</option>
-          {ADS_TIERS.map((t) => <option key={t} value={t}>{w.tiers[t]}
-          </option>)}</select></label>
       <Submit size="lg" block>{w.save}</Submit>
     </form></Card></Frame>;
 }
