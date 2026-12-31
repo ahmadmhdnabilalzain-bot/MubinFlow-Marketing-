@@ -1,5 +1,143 @@
+diff --git a/tools/lead/proof/rigs/common.sh b/tools/lead/proof/rigs/common.sh
+index 61a01f1..7bfc473 100644
+--- a/tools/lead/proof/rigs/common.sh
++++ b/tools/lead/proof/rigs/common.sh
+@@ -12,6 +12,9 @@ open_tree() {
+     exit 1
+   fi
+   TREE=$PWD
++  # the seat that gives a filed turn its points, as the test runs have it
++  local points="$TREE/tools/lib/points-stand-in.mjs"
++  export NODE_OPTIONS="${NODE_OPTIONS:-} --import $points"
+   OUT=$(mktemp -d "${TMPDIR:-/tmp}/proof-XXXXXX")
+   echo "results in $OUT"
+ }
+diff --git a/tools/lead/proof/rigs/seams.py b/tools/lead/proof/rigs/seams.py
+index a94197d..8f1b3c9 100644
+--- a/tools/lead/proof/rigs/seams.py
++++ b/tools/lead/proof/rigs/seams.py
+@@ -2,8 +2,8 @@
+ 
+ SEAMS = [
+     ('tools/lib/social-order-vet.mjs',
+-     ': await realPorts(c, o, a.dir) });',
+-     ': Object.assign(await realPorts(c, o, a.dir),'
++     ': await realPorts(c, o, a.dir, a.id) });',
++     ': Object.assign(await realPorts(c, o, a.dir, a.id),'
+      ' globalThis.zzOver ?? {}) });'),
+     ('tools/lib/gen-loop-talk.mjs',
+      "() => ask(ctx, step, model, handed(ctx, 'judge', task)));",
+diff --git a/tools/lead/proof/rigs/seats.mjs b/tools/lead/proof/rigs/seats.mjs
+index 343af79..0421368 100644
+--- a/tools/lead/proof/rigs/seats.mjs
++++ b/tools/lead/proof/rigs/seats.mjs
+@@ -4,6 +4,7 @@ import fs from 'node:fs';
+ import os from 'node:os';
+ import path from 'node:path';
+ import { withFixed } from './gen-loop-testkit.mjs';
++import { pointedReply } from './points-testkit.mjs';
+ import { standInReading } from './prompt-write.mjs';
+ import { wholeList } from './genfilm-prepared-kit.mjs';
+ 
+@@ -113,9 +114,17 @@ function prompt(t) {
+     + plan.slice(at + 37).trim();
+ }
+ 
++// the request for points comes after the task: the seat is matched on the
++// task alone, and its reply carries the points as the test runs' seats do
++const ASKED = /\n(?=Add a field named |End with one last)/;
++
+ /** `message` of one seat call, answered. */
+ export function answer(message) {
+-  const t = String(message);
++  const all = String(message);
++  return pointedReply(all, own(all.split(ASKED)[0]));
++}
++
++function own(t) {
+   const sp = t.lastIndexOf('square brackets.\n\n');
+   if (/Direct the delivery of this spoken line/.test(t) && sp >= 0
+     && !/--- draft ---/.test(t)) {
+diff --git a/tools/lead/proof/rigs/social-40.test.ts b/tools/lead/proof/rigs/social-40.test.ts
+index 3cbb94c..f8ab0a3 100644
+--- a/tools/lead/proof/rigs/social-40.test.ts
++++ b/tools/lead/proof/rigs/social-40.test.ts
+@@ -151,6 +151,16 @@ it(`40 days: ${CASE} ${CLOSE}`, async () => {
+     + `sends=${seen.sends} alarms=${(await openAlarms(x)).length} `
+     + `failed=${seen.failed} told=${told.length}`);
+   for (const n of said) lines.push(`NOTICE ${n.en}`);
++  for (const p of rec?.pieces ?? []) {
++    if (p.held) lines.push(`HELD ${p.id} ${JSON.stringify(p.held)}`);
++  }
++  for (const a of await openAlarms(x)) {
++    lines.push(`ROW ${a.subject}: ${a.figures}`);
++  }
++  for (const { key, value: v } of await pgRecords(x.h.db, x.h.time.iso)
++    .list<any>("senior-queue", "")) {
++    lines.push(`TEAM ${key} ${JSON.stringify(v)}`);
++  }
+   fs.writeFileSync(process.env.OUT!, lines.join("\n") + "\n");
+   await x.h.close();
+ }, 3_000_000);
+diff --git a/tools/lead/proof/rigs/social-order.ts b/tools/lead/proof/rigs/social-order.ts
+index 3fad22e..50dde50 100644
+--- a/tools/lead/proof/rigs/social-order.ts
++++ b/tools/lead/proof/rigs/social-order.ts
+@@ -9,6 +9,7 @@ import { profileRecords } from "../src/client-profile";
+ import { serviceJobs } from "../src/service-host";
+ import { briefOfBook } from "../src/social-ports";
+ import { CLIENT, freshDb, hand, host } from "./kit";
++import { haveLogo } from "./logo-in-hand-kit";
+ import { answerLanguage, pay } from "./social-world";
+ import { loadFixture } from "../../contract/tests/marketing-fixture";
+ 
+@@ -27,9 +28,6 @@ async function account(h: Host) {
+   await store.create(CLIENT, "signup-account", { client: CLIENT,
+     business: "Demo Bakery", email: "o@demo.example",
+     mobile: "+971500000000", createdAt: at });
+-  const { giveRecommendation } = await import("../../signup/tests/kit");
+-  await giveRecommendation({ host: { ports: { store } } } as never,
+-    CLIENT);
+ }
+ 
+ async function brief(h: Host, job: string) {
+@@ -46,8 +44,9 @@ async function brief(h: Host, job: string) {
+ 
+ async function order(h: Host) {
+   await account(h);
++  await haveLogo(h);
+   const s = await hostServices(h).signup();
+-  const c: any = await s.flow.choose(CLIENT, "standard",
++  const c: any = await s.flow.choose(CLIENT,
+     { start: "2026-12-28", days: 45 }, "organic-social");
+   if (!c.ok) throw new Error(c.message);
+   await s.book.saveOrder({ ...c.order, package: 1 });
+@@ -67,8 +66,10 @@ async function agents(silent: Silent) {
+       caption: { en: `Fresh ${w} this morning.` },
+       hashtags: ["#UAE", "#Ajman"] };
+   };
++  // silence as every road to a seat marks it: no failed try
++  const { noAnswer } = await tool("seat-silence.mjs");
+   const gone = (who: string) => {
+-    if (silent(who)) throw new Error(`the ${who} gave no answer`);
++    if (silent(who)) throw noAnswer(`the ${who} gave no answer`);
+   };
+   return {
+     write: async (_b: unknown, days: string[]) => {
+diff --git a/tools/lead/proof/rigs/social.sh b/tools/lead/proof/rigs/social.sh
+index 18645d3..2619743 100644
+--- a/tools/lead/proof/rigs/social.sh
++++ b/tools/lead/proof/rigs/social.sh
+@@ -18,7 +18,6 @@ cp "$RIG/social-order.ts" "$T/proof-social-order.ts"
+ cp "$RIG/social-40.test.ts" "$T/proof-social-40.test.ts"
+ trap remove_rig EXIT
+ python3 "$RIG/review-open.py"
+-node tools/build-pool.mjs > "$OUT/pool.log" || exit 1
+ 
+ cd packages/host-prod || exit 1
+ for c in ${CASES:-clean writer judge picture down lost}; do
 diff --git a/tools/lead/proof/rigs/website-days.ts b/tools/lead/proof/rigs/website-days.ts
-index f26e85df9c..2d703abf4b 100644
+index f26e85d..2d703ab 100644
 --- a/tools/lead/proof/rigs/website-days.ts
 +++ b/tools/lead/proof/rigs/website-days.ts
 @@ -1,7 +1,8 @@
@@ -76,7 +214,7 @@ index f26e85df9c..2d703abf4b 100644
    fs.writeFileSync(process.env.OUT!, lines.join("\n") + "\n");
  }
 diff --git a/tools/lead/proof/rigs/website.sh b/tools/lead/proof/rigs/website.sh
-index ea6e37f5a1..218872eabd 100644
+index ea6e37f..218872e 100644
 --- a/tools/lead/proof/rigs/website.sh
 +++ b/tools/lead/proof/rigs/website.sh
 @@ -20,6 +20,6 @@ for c in ${CASES:-none judge maker builder}; do
@@ -88,7 +226,7 @@ index ea6e37f5a1..218872eabd 100644
    done
  done
 diff --git a/tools/lead/proof/social-forty-walk.mjs b/tools/lead/proof/social-forty-walk.mjs
-index 6a65aacbff..e29034195c 100644
+index 6a65aac..e290341 100644
 --- a/tools/lead/proof/social-forty-walk.mjs
 +++ b/tools/lead/proof/social-forty-walk.mjs
 @@ -6,6 +6,8 @@
@@ -126,10 +264,10 @@ index 6a65aacbff..e29034195c 100644
  let since;
  let doneAt;
 diff --git a/tools/lead/proof/website-order.mjs b/tools/lead/proof/website-order.mjs
-index f0f22f0334..a565ab5960 100644
+index f0f22f0..5d3917b 100644
 --- a/tools/lead/proof/website-order.mjs
 +++ b/tools/lead/proof/website-order.mjs
-@@ -37,11 +37,15 @@ function one(file, verdicts) {
+@@ -37,11 +37,16 @@ function one(file, verdicts) {
    const env = { ...process.env, TMPDIR: tmp };
    if (verdicts) env.WL_MATCH = JSON.stringify(verdicts);
    else delete env.WL_MATCH;
@@ -143,12 +281,13 @@ index f0f22f0334..a565ab5960 100644
 -    `tests/${folder}/${file}`], { cwd: tree, env, stdio: 'inherit' })
 +  // through tmp.mjs, as CI runs journeys: it gives the stand-in seats
 +  return spawnSync('node', ['tools/tmp.mjs', 'pnpm', 'exec', 'vitest',
-+    'run', '-c', at, `tests/${folder}/${file}`], { cwd: tree, env, stdio: 'inherit' })
++    'run', '-c', at, `tests/${folder}/${file}`],
++  { cwd: tree, env, stdio: 'inherit' })
      .status === 0;
  }
  
 diff --git a/tools/lead/prove-parts.mjs b/tools/lead/prove-parts.mjs
-index c398cd2c0c..1b89e3a348 100644
+index c398cd2..fbdfab9 100644
 --- a/tools/lead/prove-parts.mjs
 +++ b/tools/lead/prove-parts.mjs
 @@ -30,7 +30,6 @@ export const PER_TREE = [
@@ -159,8 +298,18 @@ index c398cd2c0c..1b89e3a348 100644
  ];
  
  /** The browser the tests are pointed at, read in the tree. */
+@@ -162,7 +161,8 @@ const NO_DNS = { job: 'check-parts (engines)',
+   tests: ['test_film_refusal_is_in_words',
+     'test_film_skips_the_volume_check'] };
+ 
+-const talkTable = sh('talk-table', 'TALK_CLOCK=1 TALK_JOBS=3 node '
++const talkTable = sh('talk-table', 'NODE_OPTIONS="--import '
++  + '$PWD/tools/lib/points-stand-in.mjs" TALK_CLOCK=1 TALK_JOBS=3 node '
+   + 'tools/tmp.mjs --tsx node tools/talk-table.mjs --json', 40,
+ { list: true, rows: true });
+ 
 diff --git a/tools/real-server/seed.mjs b/tools/real-server/seed.mjs
-index 120b4048cb..dce3695162 100644
+index 120b404..dce3695 100644
 --- a/tools/real-server/seed.mjs
 +++ b/tools/real-server/seed.mjs
 @@ -37,11 +37,11 @@ for (const [c, business, email] of [["demo-bakery", "Demo Bakery",

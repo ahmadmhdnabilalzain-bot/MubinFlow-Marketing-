@@ -1,0 +1,12 @@
+Proof of 4165e32c28 (the trunk head, with the service mend)
+No model, no paid call: ANTHROPIC_BASE_URL=http://127.0.0.1:9,
+NO_PROXY=127.0.0.1,localhost. Run from the prove work tree.
+
+Part: proof-website-order
+Result: PASS. 6 journeys (English and Arabic, each three ways),
+12 tests passed, 0 failed, 4984 s.
+
+node tools/lead/prove.mjs 4165e32c28 \
+  --jobs 1 --out <dir> --only proof-website-order
+
+Needs runner-mends.patch.

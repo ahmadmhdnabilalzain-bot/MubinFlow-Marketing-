@@ -1,0 +1,29 @@
+Proof of 4165e32c28277d781d55b306e6009092ce689627
+No model, no paid call: ANTHROPIC_BASE_URL=http://127.0.0.1:9,
+NO_PROXY=127.0.0.1,localhost. Run from the prove work tree.
+
+One social order, forty days, a part silent or refused on days 1 to 4.
+Part: proof-rig-social
+Result: PASS. 18 cases, 817 s.
+
+END case=clean close=none delivered=2 sends=2 alarms=0 failed=0 told=0
+END case=clean close=page delivered=2 sends=2 alarms=0 failed=0 told=0
+END case=clean close=tool delivered=2 sends=2 alarms=0 failed=0 told=0
+END case=down close=none delivered=6 sends=2 alarms=0 failed=0 told=1
+END case=down close=page delivered=6 sends=2 alarms=0 failed=0 told=1
+END case=down close=tool delivered=6 sends=2 alarms=0 failed=0 told=1
+END case=judge close=none delivered=6 sends=2 alarms=0 failed=0 told=2
+END case=judge close=page delivered=6 sends=2 alarms=0 failed=0 told=2
+END case=judge close=tool delivered=6 sends=2 alarms=0 failed=0 told=2
+END case=lost close=none delivered=0 sends=2 alarms=2 failed=1 told=2
+END case=lost close=page delivered=0 sends=2 alarms=2 failed=1 told=2
+END case=lost close=tool delivered=8 sends=3 alarms=0 failed=1 told=2
+END case=picture close=none delivered=0 sends=2 alarms=4 failed=2 told=2
+END case=picture close=page delivered=0 sends=2 alarms=4 failed=2 told=2
+END case=picture close=tool delivered=8 sends=4 alarms=0 failed=2 told=2
+END case=writer close=none delivered=6 sends=2 alarms=0 failed=0 told=2
+END case=writer close=page delivered=6 sends=2 alarms=0 failed=0 told=2
+END case=writer close=tool delivered=6 sends=2 alarms=0 failed=0 told=2
+
+picture and lost with no go-on are held by rule: rows open, the client
+told, nothing bought again. Needs runner-mends.patch.
