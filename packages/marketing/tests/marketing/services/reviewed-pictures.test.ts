@@ -7,8 +7,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost,
+  marketingTodoOf,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import {
   marketingCatalogueEntry, type MarketingStep,
 } from "@payroll/engine/marketing";

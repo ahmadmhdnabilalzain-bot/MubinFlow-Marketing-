@@ -1,9 +1,11 @@
 // The render tool's rig: a client with a signed-off production plan
 // for the piece `k1`, and the tool host over a fake renderer.
 import { dropStandIn, fileInputs } from "./inputs-kit";
-import { marketingFlagger, marketingScriptedClassifier, marketingToolHost,
+import { marketingFlagger, marketingScriptedClassifier,
   marketingTaskId, marketingTodoOf, type MarketingToolOptions,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { fakeSite, type FakeSiteOptions } from "../site-fake";
 import {

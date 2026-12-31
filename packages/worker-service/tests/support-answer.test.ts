@@ -6,8 +6,10 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  marketingAnswerSupport, marketingFileSupport, marketingToolHost,
+  marketingAnswerSupport, marketingFileSupport,
 } from "@payroll/marketing/marketing";
+import { marketingToolHost }
+  from "../../marketing/tests/marketing/services/pointed-host";
 import { createService } from "../src/service";
 import { memoryRecords } from "../src/records";
 import { pilotHost } from "../src/pilot-host";

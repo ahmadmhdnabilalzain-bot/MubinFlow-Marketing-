@@ -9,7 +9,8 @@ import list from "../../../org/talk-content.json";
 import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 import { marketingHoles } from "./marketing-talk-content";
 
-export type MarketingMove = keyof typeof list.moves;
+const MOVES = { ...list.moves, ...list.app_moves };
+export type MarketingMove = keyof typeof MOVES;
 type Kinds = keyof typeof list.kinds;
 type Move = { field: string; of: { true: string; false: string } };
 
@@ -31,7 +32,7 @@ const lines = (kind: string) => {
  * what its last reply lacked, sent back whole. */
 export function marketingPointsAsk(move: MarketingMove,
   why: readonly string[] = []): string {
-  const { field, of } = list.moves[move] as Move;
+  const { field, of } = MOVES[move] as Move;
   const forms = of.true === of.false
     ? lines(of.true)
     : [`Where "${field}" is true:`, ...lines(of.true),
@@ -47,13 +48,15 @@ export function marketingPointsAsk(move: MarketingMove,
  * no, which is the channel's own silence to count. */
 export function marketingPointsHoles(move: MarketingMove,
   reply: unknown): string[] {
-  const { field, of } = list.moves[move] as Move;
+  const { field, of } = MOVES[move] as Move;
   // a ruling in a bare string holds no point at all
   if (move === "ruling" && typeof reply === "string") {
     return marketingHoles(of.true, {});
   }
   const got = (reply ?? {}) as Record<string, unknown>;
-  const flag = move === "ruling" && got[field] === null ? true : got[field];
+  // a move with no flag is the same kind whatever was said
+  const flag = !field || (move === "ruling" && got[field] === null)
+    ? true : got[field];
   if (typeof flag !== "boolean") return [];
   return marketingHoles(of[`${flag}`], got["points"] ?? {});
 }

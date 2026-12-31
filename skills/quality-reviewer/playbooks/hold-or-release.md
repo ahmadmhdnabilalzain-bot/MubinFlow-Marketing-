@@ -162,8 +162,9 @@ hold; do not write it.
 
 ## Decision points
 - A hold: `task_update` to `blocked` with the reason, and `escalate`
-  reason `missing-input` with `field` naming the absent input (it
-  goes to our team), else to the operations manager, reason `other`,
+  reason `missing-input` with `field` naming the absent input (a
+  colleague answers from what is signed), else to the operations
+  manager, reason `other`,
   who passes it up. A hold past the piece's slot says the cost of
   waiting.
 - An answer from an automated check overrules an unsure viewer, never

@@ -9,6 +9,8 @@ import { scriptedWith, verdicts, YES }
   from "../../marketing/tests/marketing/services/intake-chat-kit";
 import { BUILD_DONE, serviceHost } from "../src";
 import { CLIENT, freshDb, hand, host } from "./kit";
+import { ALL_POINTS }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const LATER = "2027-01-16-1d";
 
@@ -18,7 +20,8 @@ const session = { run: async (r: any) => {
   seats.push({ tools: [...r.tools.map((t: any) => t.name), ...r.native] });
   const id = "watch-o1-1";
   const say = (more: object) => r.dispatch("consult_answer",
-    { client: CLIENT, consult: id, answer: "Ask it once.", ...more });
+    { client: CLIENT, consult: id, answer: "Ask it once.",
+      points: ALL_POINTS, ...more });
   let a = await say({});
   // a ruling also says whether the work stands
   if (a.text.includes("whether the work stands")) {
@@ -26,7 +29,8 @@ const session = { run: async (r: any) => {
   }
   if (a.text.includes('"refused":true')) {
     await r.dispatch("talk_close", { client: CLIENT, talk: id,
-      settled: true, words: "Taken." });
+      settled: true, words: "Taken.",
+          points: ALL_POINTS });
   }
   return { reason: "finished", turns: 1, costMicros: 1, usage: {
     inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };

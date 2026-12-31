@@ -34,7 +34,23 @@ export const pointedSeats = (seats) => ({ ...seats,
   ...(seats.rule ? { rule: async (...a) =>
     pointed('ruling', await seats.rule(...a)) } : {}),
   ...(seats.have ? { have: async (...a) =>
-    pointed('receipt', await seats.have(...a)) } : {}) });
+    pointed('receipt', await seats.have(...a)) } : {}),
+  ...(seats.word ? { word: async (...a) =>
+    pointed('receipt', await seats.word(...a)) } : {}),
+  ...(seats.takeBack ? { takeBack: async (...a) =>
+    withAll(await seats.takeBack(...a)) } : {}) });
+
+/** A take-back answer with its points, object or JSON text. */
+function withAll(reply) {
+  if (typeof reply !== 'string') {
+    return reply && { ...reply, points: reply.points ?? ALL_POINTS };
+  }
+  try {
+    return JSON.stringify(withAll(JSON.parse(reply)));
+  } catch {
+    return reply;
+  }
+}
 
 /** The last line of a seat's reply where it is not JSON. */
 export const pointsLine = (kind) =>
@@ -62,6 +78,9 @@ export function pointedText(text) {
  * or receipt: its points come with the reading. */
 export const pointedRead = (read) => async (q) => {
   const r = await read(q);
+  if (q.question.includes('take your ruling back')) {
+    return { ...r, points: ALL_POINTS };
+  }
   const move = /^(May the ad|You are the manager above)/u
     .test(q.question) ? 'ruling'
     : q.question.startsWith('The manager has ruled') ? 'receipt' : null;
@@ -73,14 +92,19 @@ export const pointedRead = (read) => async (q) => {
 export const pointedCap = (seat) => async (c, o, a) => {
   const move = { stands: 'ruling', confirmed: 'receipt' }[a.flag];
   const r = await seat(c, o, a);
+  if (a.flag === 'takeBack') return { ...r, points: ALL_POINTS };
   return move && typeof r.yes === 'boolean' ? { ...r,
     points: pointsFor(list.moves[move].of[`${r.yes}`]) } : r;
 };
 
 // The same for a tools seat, whose ask names the field it wants: every
 // point of every kind, so one object serves whichever turn is made.
+// the lists go last: a list satisfies a point that "None: " also would
+const kinds = Object.entries(list.kinds);
 export const ALL_POINTS = Object.assign({},
-  ...Object.keys(list.kinds).map(pointsFor));
+  ...kinds.map(([k]) => pointsFor(k)),
+  ...kinds.filter(([, k]) => k.each)
+    .map(([, k]) => ({ [k.each.field]: [all(k.each.points)] })));
 
 const verdicts = (v) => {
   if (!v || typeof v !== 'object') return [];

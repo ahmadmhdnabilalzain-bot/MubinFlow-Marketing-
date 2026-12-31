@@ -941,13 +941,12 @@
   {
    "id": "4at",
    "title": "The whole agency recommends before content",
-   "class": "rule",
-   "grade": "enforced",
-   "evidence": [
-    "packages/contract/tests/marketing-assessments.test.ts",
-    "org/lifecycle/onboarding.json"
-   ],
-   "fix": []
+   "class": "superseded",
+   "grade": "n/a",
+   "why": "replaced by 5de and 5di: the order is agreed in the chat",
+   "evidence": [],
+   "fix": [],
+   "supersededBy": "5di"
   },
   {
    "id": "4au",
@@ -1223,14 +1222,12 @@
   {
    "id": "4bo",
    "title": "Every option carries its total price",
-   "class": "rule",
-   "grade": "enforced",
-   "evidence": [
-    "packages/signup/src/order.ts",
-    "packages/contract/tests/marketing-assessments.test.ts",
-    "packages/marketing/tests/marketing/services/as1-host.test.ts"
-   ],
-   "fix": []
+   "class": "superseded",
+   "grade": "n/a",
+   "why": "replaced by 5de and 5di; prices are told as 4ro and 4vf say",
+   "evidence": [],
+   "fix": [],
+   "supersededBy": "5di"
   },
   {
    "id": "4bp",

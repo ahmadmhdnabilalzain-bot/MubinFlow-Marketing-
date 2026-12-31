@@ -5,8 +5,10 @@
 import { MarketingOperatorSettings } from "@payroll/contract";
 import {
   marketingFlagger, marketingFixture, marketingMeter, marketingOrchestrator,
-  marketingScriptedClassifier, marketingSeedClient, marketingToolHost,
+  marketingScriptedClassifier, marketingSeedClient,
 } from "@payroll/marketing/marketing";
+import { marketingToolHost }
+  from "../../marketing/tests/marketing/services/pointed-host";
 import {
   CLIENT, PERIOD, askAsClient, approveAsClient, scriptOf,
 } from "../../marketing/tests/marketing/services/m2a-kit";

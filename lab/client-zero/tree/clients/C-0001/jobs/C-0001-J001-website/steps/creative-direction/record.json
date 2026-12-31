@@ -41,7 +41,7 @@
         "rule": "Scrub rules 2, 3 and 4",
         "section": "envelope and body",
         "status": "open",
-        "text": "Field diff vs signed v2: only builtFrom versions, version 1, status in-review, signOff removed, cited versions renumbered, and the 9 listed rule-2 rewrites. No row, citation, figure or open question lost."
+        "wrong": "Field diff vs signed v2: only builtFrom versions, version 1, status in-review, signOff removed, cited versions renumbered, and the 9 listed rule-2 rewrites. No row, citation, figure or open question lost."
       },
       {
         "id": "P2",
@@ -51,7 +51,7 @@
         "rule": "Scrub rule 2",
         "section": "screens-that-carry-the-page.md",
         "status": "open",
-        "text": "Companion files: the md rewrites state each weak finding as a requirement; one is slightly softer ('shows a limit' became 'no limits'). Meaning kept for makers."
+        "wrong": "Companion files: the md rewrites state each weak finding as a requirement; one is slightly softer ('shows a limit' became 'no limits'). Meaning kept for makers."
       }
     ],
     "returns": 0,

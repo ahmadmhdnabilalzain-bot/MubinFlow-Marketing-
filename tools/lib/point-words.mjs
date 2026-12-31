@@ -3,10 +3,11 @@
 // marketingPointWords says; tools/point-words.test.mjs holds the two
 // alike.
 
-/** A point's words: its five parts; a point stored before them, its
- * text. */
+/** A point's words: its five parts; where only what is wrong was said,
+ * that. */
 export function pointWords(p) {
-  if (p.wrong === undefined) return p.text ?? '';
+  if (p.wrong === undefined) return '';
+  if (p.where === undefined) return p.wrong;
   return `${p.wrong.replace(/[.\s]+$/, '')}. Where: ${p.where}. It must `
     + `become: ${p.becomes}. How: ${p.how}. Keep: ${p.stays}.`;
 }

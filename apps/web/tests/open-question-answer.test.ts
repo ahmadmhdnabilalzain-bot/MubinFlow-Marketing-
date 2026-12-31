@@ -2,16 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 // Owner rule 4za: a client's words are never cut. An answer longer
 // than a profile line holds is refused, and nothing of it is kept.
-const h = vi.hoisted(() => ({ said: [] as string[], saved: 0,
-  asks: [] as { id: string; words: string; to: string;
-    say?: { en: string; ar: string; at: string } }[],
-  given: [] as string[] }));
-vi.mock("@payroll/marketing/marketing", async (real) => ({
-  ...await real<object>(), marketingAsks: async () => h.asks,
-  marketingAskAnswer: async (_s: unknown, _c: string, id: string,
-    text: string) => { h.given.push(`${id}: ${text}`); return true; } }));
-vi.mock("../src/server/host", () => ({
-  kit: async () => ({ ports: { store: {} } }) }));
+const h = vi.hoisted(() => ({ said: [] as string[], saved: 0 }));
 vi.mock("../src/server/data/common", () => ({
   seatFor: async () => ({ ok: true }) }));
 vi.mock("../src/server/data/mine-questions", () => ({
@@ -56,35 +47,13 @@ describe("a request on the thread", () => {
   });
 });
 
-describe("a question our work has for the client", () => {
-  const ask = async (text: string) => {
-    const { answerQuestion, openQuestionFor } =
-      await import("../src/server/open-question");
-    h.asks = [{ id: "t1", words: "Gate failed.", to: "client" },
-      { id: "a1", words: "Gate failed: art-director, cap $0.40.",
-        to: "client", say: { en: "Which logo?", ar: "أي شعار؟",
-          at: "2026-12-05T09:00:00Z" } }];
-    h.given.length = 0;
-    h.saved = 0;
-    const q = await openQuestionFor({ client: "c1" } as never, "c1");
-    const code = await answerQuestion({ client: "c1" } as never, "c1",
-      "a1", text);
-    h.asks = [];
-    return { q, code, given: h.given.slice(), saved: h.saved };
-  };
-  it("shows the account manager's words and keeps the answer", async () => {
-    expect(await ask("The blue one.")).toEqual({
-      q: { job: "a1", ask: "Which logo?", askAr: "أي شعار؟",
-        asked: true }, code: "ok",
-      given: ["a1: The blue one."], saved: 0 });
+describe("what the thread never keeps", () => {
+  it("is a card number", async () => {
+    expect(await answer("4111 1111 1111 1111"))
+      .toEqual({ code: "card", saved: 0, filed: undefined });
   });
-  it("keeps no card number, and a long answer whole", async () => {
-    expect((await ask("4111 1111 1111 1111")).code).toBe("card");
-    const words = "b".repeat(5_000);
-    expect(await ask(words))
-      .toMatchObject({ code: "ok", given: [`a1: ${words}`] });
-    // only the one high guard refuses (LEDGER 5dp)
-    expect(await ask("b".repeat(100_001)))
-      .toMatchObject({ code: "too-long", given: [] });
+  it("is an answer past the one high guard (5dp)", async () => {
+    expect(await answer("b".repeat(100_001)))
+      .toEqual({ code: "too-long", saved: 0, filed: undefined });
   });
 });

@@ -20,7 +20,7 @@ async function escalate(summary: string) {
   const r = await m2aRig();
   await storeDoc(r, "client-brief", 2, "signed-off", { signOff: {
     by: "account-manager", date: "2026-12-06" }, ledger: [{
-    id: "s1-1", by: "account-manager", version: 2, text: OTHER,
+    id: "s1-1", by: "account-manager", version: 2, wrong: OTHER,
     rule: "the signer's return", kind: "blocking", state: "open" }]
   }, CLIENT, false);
   const { host } = await runFor(r, "marketing-strategist", "start",

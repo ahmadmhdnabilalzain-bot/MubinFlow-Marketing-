@@ -3,9 +3,11 @@
 import { MarketingOperatorSettings } from "@payroll/contract";
 import {
   marketingFixture, marketingFlagger, marketingMemoryHost, marketingMeter,
-  marketingOrchestrator, marketingScriptedClassifier, marketingSeedClient,
-  marketingToolHost, marketingTestClock,
+marketingOrchestrator, marketingScriptedClassifier, marketingSeedClient,
+  marketingTestClock,
 } from "../../marketing/src/marketing";
+import { marketingToolHost }
+  from "../../marketing/tests/marketing/services/pointed-host";
 import { withUsed } from "../../marketing/tests/marketing/services/used-kit";
 import {
   CLIENT, PERIOD, scriptOf,

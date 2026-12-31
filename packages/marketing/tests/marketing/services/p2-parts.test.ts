@@ -84,7 +84,8 @@ describe("a long document is read in parts", () => {
         }
       }
       expect(total).toBeGreaterThan(120_000);
-      expect(said(await decide())).toMatch(/section `theIdea`|section `business`/);
+      expect(said(await decide()))
+        .toMatch(/section `theIdea`|section `business`/);
       const sec = await call({ part: { kind: "sections",
         names: ["theIdea", "business"] } });
       expect(sec.output.remaining).toBe(0);
