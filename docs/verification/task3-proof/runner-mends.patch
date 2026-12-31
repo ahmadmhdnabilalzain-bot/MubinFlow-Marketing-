@@ -1,0 +1,180 @@
+diff --git a/tools/lead/proof/rigs/website-days.ts b/tools/lead/proof/rigs/website-days.ts
+index f26e85df9c..2d703abf4b 100644
+--- a/tools/lead/proof/rigs/website-days.ts
++++ b/tools/lead/proof/rigs/website-days.ts
+@@ -1,7 +1,8 @@
+ // Forty days of one website order: the client does their part at each
+ // turn, one seat is silent for the first five days. Copied into
+ // tests/journeys of a throwaway tree. No paid call, no model call.
+-// PLANT: none judge maker builder. CLOSE: none goon page.
++// PLANT: none judge maker builder client4 client. CLOSE: none goon page.
++// client4: the client does nothing on days 1 to 4. client: never.
+ import fs from "node:fs";
+ import { queuedMessages } from "../../packages/worker-service/src";
+ import { jobRowsStep } from "../../packages/host-prod/src/job-rows-step";
+@@ -57,6 +58,7 @@ type Order = { w: any; s: any; client: string; job: string; rec: any };
+ 
+ /** What the client does at this step; true once delivered. */
+ async function clientTurn({ s, job }: Order, at: string) {
++  if (PLANT === "client" || silent("client4")) return false;
+   if (at === "pick") {
+     const shown = shownCards(s.file());
+     await s.pick(shown[2]!, "Warmer colours, please", shown);
+@@ -143,15 +145,43 @@ async function oneDay(o: Order, day: number, lines: string[]) {
+   return { at, done };
+ }
+ 
++/** Every row by kind and subject: how often it was raised, counting one
++ * that was closed and opened again, and the day it first stood. */
++type Seen = { open: Set<string>; times: Map<string, number>;
++  first: number; delay: number };
++
++async function watch(o: Order, day: number, seen: Seen) {
++  const all = await o.w.h.ports.store.list(o.client, "alarm");
++  const records = all.ok ? all.records.map((x: any) => x.record) : [];
++  const key = (a: any) => `${a.kind} ${a.subject}`;
++  const open = new Set<string>();
++  for (const a of records) if (!a.closedAt && !a.answer) open.add(key(a));
++  for (const k of open) {
++    if (!seen.open.has(k)) {
++      seen.times.set(k, (seen.times.get(k) ?? 0) + 1);
++    }
++  }
++  seen.open = open;
++  if (open.size && !seen.first) seen.first = day;
++  const said = await queuedMessages(o.rec, o.client);
++  if (!seen.delay
++    && said.some((m) => String(m.key).startsWith("delay/"))) {
++    seen.delay = day;
++  }
++}
++
+ export async function fortyDays(o: Order) {
+   const now = () => Date.parse(o.w.h.time.iso());
+   const start = now();
+   Object.assign(clock, { back: start + 5 * DAY, now });
+   const lines: string[] = [];
+   let delivered = 0, last = "";
++  const seen: Seen = { open: new Set(), times: new Map(), first: 0,
++    delay: 0 };
+   for (let i = 0; i < 400 && !delivered && now() < start + 40 * DAY; i++) {
+     const day = Math.floor((now() - start) / DAY) + 1;
+     const r = await oneDay(o, day, lines);
++    await watch(o, day, seen);
+     if (r.at !== last) lines.push(`d${day} now at ${r.at}`);
+     last = r.at;
+     if (r.done) delivered = day;
+@@ -162,6 +192,10 @@ export async function fortyDays(o: Order) {
+   lines.push(`END case=${PLANT} close=${CLOSE} delivered=${delivered} `
+     + `alarms=${(await openAlarms(o)).length} told=${told.length} `
+     + `at=${last}`);
++  const twice = [...seen.times].filter(([, n]) => n > 1);
++  lines.push(`ROWS raised=${seen.times.size} twice=${twice.length} `
++    + `firstRow=d${seen.first} firstDelay=d${seen.delay}`);
++  for (const [k, n] of seen.times) lines.push(`ROW ${n}x ${k}`);
+   for (const m of said) lines.push(`NOTICE ${m.en}`);
+   fs.writeFileSync(process.env.OUT!, lines.join("\n") + "\n");
+ }
+diff --git a/tools/lead/proof/rigs/website.sh b/tools/lead/proof/rigs/website.sh
+index ea6e37f5a1..218872eabd 100644
+--- a/tools/lead/proof/rigs/website.sh
++++ b/tools/lead/proof/rigs/website.sh
+@@ -20,6 +20,6 @@ for c in ${CASES:-none judge maker builder}; do
+       vitest run -c vitest.journeys.config.ts \
+       tests/journeys/proof-40.test.ts --testTimeout=1450000 \
+       > "$OUT/$c-$m.log" 2>&1
+-    grep '^END' "$OUT/$c-$m.txt" || echo "no result: $c $m"
++    grep -E '^(END|ROWS)' "$OUT/$c-$m.txt" || echo "no result: $c $m"
+   done
+ done
+diff --git a/tools/lead/proof/social-forty-walk.mjs b/tools/lead/proof/social-forty-walk.mjs
+index 6a65aacbff..e29034195c 100644
+--- a/tools/lead/proof/social-forty-walk.mjs
++++ b/tools/lead/proof/social-forty-walk.mjs
+@@ -6,6 +6,8 @@
+ // -end: a person finishes the team's item on day 10; -5: the seat is back
+ // on day 5 and nobody does anything.
+ import './ts-load.mjs';
++// the seat that gives a filed turn its points, as the test runs have it
++import './points-stand-in.mjs';
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { OWN, openOwnOrder, ownProfile } from './social-own-order.mjs';
+@@ -72,7 +74,9 @@ function written(t) {
+   const head = plan.slice(0, at).split('Composition:')[0].trim();
+   return `${head}\n${plan.slice(at + 37).trim()}`;
+ }
+-useSpawn(fakeSeat((m) => {
++// every talk answer carries the points of its move (the target asks them)
++const { pointedReply } = await import('./points-testkit.mjs');
++const seatSays = (m) => {
+   const t = String(m);
+   if (/Say whether you have this ruling/.test(t)
+     || /"confirmed"/.test(t.slice(-1500))) {
+@@ -94,7 +98,12 @@ useSpawn(fakeSeat((m) => {
+     return review(t);
+   }
+   return /Confirm or not\.|"settled"/.test(t) ? yes : written(t);
+-}));
++};
++// the request for points is added after the task: the seat is matched on
++// the task alone, or the words it looks for fall out of its window
++const own = (t) => t.split(/\n(?=Add a field named |End with one last)/)[0];
++useSpawn(fakeSeat((m) =>
++  pointedReply(String(m), seatSays(own(String(m))))));
+ 
+ let since;
+ let doneAt;
+diff --git a/tools/lead/proof/website-order.mjs b/tools/lead/proof/website-order.mjs
+index f0f22f0334..a565ab5960 100644
+--- a/tools/lead/proof/website-order.mjs
++++ b/tools/lead/proof/website-order.mjs
+@@ -37,11 +37,15 @@ function one(file, verdicts) {
+   const env = { ...process.env, TMPDIR: tmp };
+   if (verdicts) env.WL_MATCH = JSON.stringify(verdicts);
+   else delete env.WL_MATCH;
++  // tmp.mjs knows a journey run by the config's name, not by our copy's
++  env.NODE_OPTIONS = `${env.NODE_OPTIONS ?? ''} --import ${path.join(tree,
++    'tools', 'lib', 'points-stand-in.mjs')}`.trim();
+   // the matching walk is the tree's own, untouched
+   const [at, folder] = verdicts ? [config, 'journeys-proof']
+     : ['vitest.journeys.config.ts', 'journeys'];
+-  return spawnSync('pnpm', ['exec', 'vitest', 'run', '-c', at,
+-    `tests/${folder}/${file}`], { cwd: tree, env, stdio: 'inherit' })
++  // through tmp.mjs, as CI runs journeys: it gives the stand-in seats
++  return spawnSync('node', ['tools/tmp.mjs', 'pnpm', 'exec', 'vitest',
++    'run', '-c', at, `tests/${folder}/${file}`], { cwd: tree, env, stdio: 'inherit' })
+     .status === 0;
+ }
+ 
+diff --git a/tools/lead/prove-parts.mjs b/tools/lead/prove-parts.mjs
+index c398cd2c0c..1b89e3a348 100644
+--- a/tools/lead/prove-parts.mjs
++++ b/tools/lead/prove-parts.mjs
+@@ -30,7 +30,6 @@ export const PER_TREE = [
+   part('install', ['pnpm', 'install', '--frozen-lockfile'], 20),
+   // the studio's media too: the road's tests need them (test-core's job)
+   sh('setup-fonts', 'pnpm --filter @payroll/marketing-studio assets', 30),
+-  npm('setup-pool', 'pool', 15),
+ ];
+ 
+ /** The browser the tests are pointed at, read in the tree. */
+diff --git a/tools/real-server/seed.mjs b/tools/real-server/seed.mjs
+index 120b4048cb..dce3695162 100644
+--- a/tools/real-server/seed.mjs
++++ b/tools/real-server/seed.mjs
+@@ -37,11 +37,11 @@ for (const [c, business, email] of [["demo-bakery", "Demo Bakery",
+ const day = (d: number) => new Date(Date.now() + d * 864e5)
+   .toISOString().slice(0, 10);
+ const o = await s.create("mubinflow-site", "signup-order" as never, {
+-  id: "sample-order-45d", client: "mubinflow-site", tier: "standard",
++  id: "sample-order-45d", client: "mubinflow-site",
+   period: { start: day(-7), end: day(37), days: 45 }, service: "website",
+-  lines: [{ kind: "content", description: "picture post on instagram",
++  lines: [{ kind: "service", description: "picture post on instagram",
+     quantity: 12, unitFils: 803, netFils: 9636 }], netFils: 9636,
+-  grossFils: 9636, creditFils: 0, state: "paid", startedAt: at,
++  grossFils: 9636, state: "paid", startedAt: at,
+   invoice: "INV-operator-own-2026-00001", notices: [],
+   createdAt: at } as never);
+ if (!o.ok) throw new Error("order " + o.message);
