@@ -9,7 +9,8 @@ import {
   type MarketingTalk,
   type MarketingTalkSeats,
   marketingTalkPointed, marketingTalkSentBack, marketingTalkSentWhy,
-  marketingTalkCalled, marketingTalkCallEnded, marketingTalkNotYet,
+  marketingTalkCalled, marketingTalkCalls,
+  marketingTalkCallEnded, marketingTalkNotYet,
 } from "@payroll/engine/marketing";
 import {
   marketingHolding, marketingPointsAsk, marketingPointsHoles,
@@ -72,8 +73,15 @@ async function calledSide(t: MarketingTalk, who: MarketingTalk["asker"],
 function owedSide(t: MarketingTalk, woke: boolean) {
   if (t.ruler !== undefined) return undefined;
   if (woke) return t.turns.at(-1)!.by;
-  return t.state === "answered" && t.turns.some((x) => x.reasked)
-    ? t.asker : undefined;
+  const calls = marketingTalkCalls(t);
+  const quiet = (c: (typeof calls)[number]) => c.end !== "answered";
+  if (t.state === "answered") {
+    return t.turns.some((x) => x.reasked) || calls.some(quiet)
+      ? t.asker : undefined;
+  }
+  // the writer that gave nothing is asked itself, not gone over
+  const last = calls.at(-1);
+  return last && quiet(last) && last.by === t.to ? t.to : undefined;
 }
 
 /** Due at its slot where silence holds it; else when left long enough. */

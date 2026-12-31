@@ -102,9 +102,10 @@ const timed = (road: (w: World) => Promise<Road>, out: string[]) =>
   async (w: World): Promise<Road> => {
     const x = await road(w);
     return { talk: x.talk, tick: async (min) => {
-      const was = await x.talk(), from = was.calls?.length ?? 0;
+      const was = await x.talk() as MarketingTalk;
+      const from = was.calls?.length ?? 0;
       await x.tick(min);
-      const t = await x.talk();
+      const t = await x.talk() as MarketingTalk;
       (t.calls ?? []).slice(from).forEach((c, i) => {
         // as the talk stood: a pass that ends it changes what is owed
         const due = marketingTalkDueAt({ ...was,

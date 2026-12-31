@@ -2,12 +2,13 @@
 // the order's talks still run, and a silent one is asked again.
 import { describe, expect, it } from "vitest";
 import {
-  marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt,
+  marketingTalkCalled, marketingTalkCallEnded, marketingTalkOpen,
+  marketingTalkUnheard,
 } from "@payroll/engine/marketing";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { BUILD_DONE, serviceHost } from "../src";
 import { talksWakeStep } from "../src/talks-wake-step";
-import { CLIENT } from "./kit";
+import { CLIENT, hand } from "./kit";
 import { world as social } from "./social-world";
 
 const START = "2026-12-07T09:00:00.000Z";
@@ -15,7 +16,9 @@ const ASKER = "00000000-0000-4000-8000-00000000000a";
 const ASKED = "00000000-0000-4000-8000-00000000000b";
 
 async function world(had: "nothing" | "no-cost-table") {
-  const w = await social({ pay: true, brief: false });
+  const clock = hand();
+  const w = await social({ pay: true, brief: false,
+    deps: { now: clock } });
   const h = w.h;
   if (had === "no-cost-table") {
     for (const c of ["period-budget", "profile"] as const) {
@@ -30,9 +33,9 @@ async function world(had: "nothing" | "no-cost-table") {
     channel: "consult", opener: "copywriter", to: "creative-director",
     askerTask: ASKER, consultTask: ASKED, question: "Which offer?" },
   START);
-  while (!marketingTalkWakeAt(t)) {
-    t = marketingTalkUnheard(t, t.to, START);
-  }
+  // the seat was called and gave nothing
+  t = marketingTalkCallEnded(marketingTalkUnheard(marketingTalkCalled(t,
+    t.to, "yes", START), t.to, START), t.to, "silent");
   expect(await h.ports.store.create(CLIENT, "consult", t))
     .toMatchObject({ ok: true });
   expect(await h.ports.store.create(CLIENT, "task", {
@@ -40,7 +43,7 @@ async function world(had: "nothing" | "no-cost-table") {
     agent: "creative-director", artifact: "consult", step: "start",
     builtFrom: [], state: "queued", period: "2026-12-01-31d" } as never))
     .toMatchObject({ ok: true });
-  return { h };
+  return { h, clock };
 }
 
 describe.each(["nothing", "no-cost-table"] as const)(
@@ -56,15 +59,19 @@ describe.each(["nothing", "no-cost-table"] as const)(
     }, 60_000);
     it("asks a silent side again", async () => {
       const w = await world(had);
-      (w.h.time as { add?: (n: number) => void }).add?.(11 * 60_000);
+      w.clock.add(11 * 60_000);
       await talksWakeStep(w.h).run();
-      const l = await w.h.ports.store.list(CLIENT, "consult");
-      expect(l.ok && l.records[0]!.record.turns!
-        .filter((x) => x.reasked).length).toBe(1);
-      (w.h.time as { add?: (n: number) => void }).add?.(61 * 60_000);
+      // a wake files no turn of its own: the seat's call is the record
+      const calls = async () => {
+        const l = await w.h.ports.store.list(CLIENT, "consult");
+        if (!l.ok) throw new Error(l.message);
+        return (l.records[0]!.record.calls ?? [])
+          .filter((c) => c.by === "creative-director").length;
+      };
+      const first = await calls();
+      expect(first).toBe(2);
+      w.clock.add(61 * 60_000);
       await talksWakeStep(w.h).run();
-      const after = await w.h.ports.store.list(CLIENT, "consult");
-      expect(after.ok && after.records[0]!.record.turns!
-        .filter((x) => x.reasked).length).toBeGreaterThan(1);
+      expect(await calls()).toBe(3);
     }, 60_000);
   });
