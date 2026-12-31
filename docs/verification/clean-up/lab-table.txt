@@ -1,7 +1,8 @@
 The lab table (lead, 27 December). Per folder: files | a program reads,
 writes only, or does neither | where (file:line). "neither, named" is named
-by code, data or ledger evidence though no program opens it. Nothing in
-lab/ was deleted from this table: it waits for the lead's ruling.
+by code, data or ledger evidence though no program opens it. Ruled
+30 December: the folders marked deleted are gone. Kept of the 18: two that
+hold the only record of their spend, and one that org/ names.
 Totals: neither, named: 56 folders, 1615 files; read: 51 folders, 5298 files;
   neither: 18 folders, 48 files; write only: 12 folders, 808 files
 
@@ -19,7 +20,7 @@ cap-depth | 80 | neither, named
 cap-domgl | 58 | neither, named
 cap-gpgpu | 82 | read
   tools/props-rows.mjs:154
-cap-imagery | 10 | neither
+cap-imagery | 10 | neither, deleted
 cap-kinetic | 159 | neither, named
 cap-layoutsys | 61 | neither, named
 cap-map | 39 | read
@@ -46,11 +47,11 @@ gaps | 12 | read
 gpu-lighthouse | 6 | neither, named
 landing-concepts | 1 | neither
 lead-family-council | 1 | neither, named
-lead-family-council2 | 1 | neither
+lead-family-council2 | 1 | neither, deleted
 lead-family-council3 | 9 | neither, named
-lead-family-council4 | 1 | neither
-lead-floor-guide | 1 | neither
-lead-neon | 1 | neither
+lead-family-council4 | 1 | neither, deleted
+lead-floor-guide | 1 | neither, deleted
+lead-neon | 1 | neither, deleted
 owner-captures | 4 | read
   tools/lib/visual-floor.mjs:83
   tools/visual-recapture.mjs:31
@@ -67,7 +68,7 @@ reach | 2 | write only
 sector-bar-join | 7 | neither, named
 sector-bar-wire | 1 | neither, named
 unpaid-doors | 1 | neither, named
-usage-ledger | 4 | neither
+usage-ledger | 4 | neither, deleted
 voice-ab | 1 | neither, named
 w-3d-assets | 114 | read
   tools/asset-3d.mjs:26
@@ -80,14 +81,14 @@ w-arabic | 28 | read
   packages/arabic-gate/tests/vet-live.test.ts:11
   tools/arabic-gate.mjs:146
 w-arabic-fix | 20 | neither, named
-w-b3-run | 1 | neither
+w-b3-run | 1 | neither, deleted
 w-blocks | 17 | write only
   tools/live/site-blocks-shoot.mjs:24
 w-brand-beat | 28 | neither, named
 w-brand-source | 5 | neither, named
 w-capture-fixes | 1 | neither, named
 w-card-redesign | 1 | neither, named
-w-cd-gemini | 1 | neither
+w-cd-gemini | 1 | neither, deleted
 w-claude-only | 11 | read
   tools/brand-source.test.mjs:181
   tools/concept-breadth.test.mjs:177
@@ -107,22 +108,22 @@ w-editor | 16 | write only
 w-effects-beat | 456 | read
   packages/site-shaders/tests/measures.test.ts:12
   tools/effects-imagery-judge.mjs:108
-w-effects-fix-1 | 2 | neither
+w-effects-fix-1 | 2 | neither, deleted
 w-effects-fix-3 | 1 | neither, named
 w-effects-fix-4 | 1 | neither, named
 w-effects-imagery | 178 | read
   tools/effects-imagery.test.mjs:93
 w-effects-lift | 11 | read
   packages/site-shaders/tests/measures.test.ts:20
-w-family-fit | 1 | neither
+w-family-fit | 1 | neither, deleted
 w-floor-all | 1 | read
   packages/contract/tests/marketing-floor-all.test.ts:55
   tools/floor-median.test.mjs:13
 w-floor-c | 6 | read
   tools/floor-added.test.mjs:15
-w-floor-converge | 1 | neither
+w-floor-converge | 1 | neither, deleted
 w-floor-gate | 16 | neither, named
-w-floor-guide | 15 | neither
+w-floor-guide | 15 | neither, deleted
 w-gap-cursors | 275 | write only
   packages/cursor-library/live/run.ts:14
 w-gap-image-fx | 211 | read
@@ -176,14 +177,14 @@ w-j-campaigns | 1 | neither, named
 w-knowledge-access | 1 | neither
 w-library-mcp | 1 | neither, named
 w-motion-notes | 3 | neither
-w-motion-phone-judge | 1 | neither
+w-motion-phone-judge | 1 | neither, deleted
 w-no-gemini-arabic | 15 | neither, named
-w-no-operator | 1 | neither
+w-no-operator | 1 | neither, deleted
 w-no-refunds | 4 | neither, named
 w-order-pay | 2 | neither, named
 w-payment-door | 1 | neither, named
 w-plan-gap | 5 | neither, named
-w-positioning | 2 | neither
+w-positioning | 2 | neither, deleted
 w-price-truth | 14 | neither, named
 w-q-pay-first | 2 | neither, named
 w-real-people | 3 | neither, named
