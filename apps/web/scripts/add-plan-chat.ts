@@ -1,5 +1,6 @@
 // Adds to a demo run folder an open order (not yet paid), the job it
-// opened and a website chat with turns, so the screens are judged full, not empty.
+// opened and a website chat with turns, so the screens are judged full,
+// not empty.
 // Usage: MARKETING_RUN_FOLDER=<folder> tsx scripts/add-plan-chat.ts
 import { marketingPeriodFrom, marketingPeriodOrderId } from "@payroll/contract";
 import { marketingIntakeChat } from "@payroll/marketing/marketing";

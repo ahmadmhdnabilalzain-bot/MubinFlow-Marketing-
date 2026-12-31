@@ -95,7 +95,7 @@
     "packages/marketing/src/marketing/services/pack-gate-words.ts",
     "packages/marketing/src/marketing/services/result-lessons-guards.ts",
     "packages/marketing/src/marketing/services/survey-accounts.ts",
-    "packages/marketing/src/marketing/services/toolhost-recommend.ts",
+    "packages/marketing/src/marketing/services/toolhost-shown.ts",
     "packages/marketing/src/marketing/services/zip-reports.ts",
     "packages/media-gen/src/arabic-guard.ts",
     "packages/media-gen/src/fal-upload.ts",
