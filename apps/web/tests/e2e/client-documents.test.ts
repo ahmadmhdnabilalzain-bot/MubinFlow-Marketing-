@@ -5,6 +5,8 @@ import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { openFileHost } from "@payroll/marketing-host-file";
+// the seat that gives the made turns their points (no model call)
+import "../../../../tools/lib/points-stand-in.mjs";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { approvalOrder, orderOf, WORD }
   from "../../../../tools/fixtures/site-approval-order.mjs";
