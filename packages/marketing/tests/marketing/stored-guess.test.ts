@@ -61,6 +61,20 @@ describe("a stored document holding a guess", () => {
       .toContain("ideas.0.baseline");
     expect(sound(pillars)).toEqual([]);
   });
+  it.each([
+    ["research-dossier", (b: any, v: object) => {
+      b.summary.goalArithmetic.monthlyBudget = v; }],
+    ["marketing-strategy", (b: any, v: object) => {
+      b.budgetAndForecast.contributionPerSale = v; }],
+  ])("%s naming the client is read as asking our seat", (kind, put) => {
+    const filed = old(kind, (b) => put(b,
+      { notKnown: "the books", askedOf: "the owner" }));
+    const { clientApproval: _a, release: _r, ...env } = filed.envelope;
+    const now = read({ ...filed, envelope: { ...env, provisional: MARK } });
+    expect(JSON.stringify(now.body)).toContain(
+      '"askedOf":"account-manager"');
+    expect(JSON.stringify(now.body)).not.toContain("the owner\"");
+  });
   it("leaves a record with no guess, and other kinds, as they are", () => {
     const fine = old("client-brief", () => {});
     expect(read(fine)).toBe(fine);

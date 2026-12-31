@@ -2,13 +2,14 @@ import { z } from "zod";
 import { IsoDate, Lang, Money, text } from "./primitives";
 import {
   MarketingLooseMeasure,
+  MarketingLooseOurs,
   MarketingCount,
   MarketingMeasure,
   MarketingPercent,
   MarketingPerson,
   MarketingQuantity,
   marketingKnown,
-  marketingKnownAsked as KA,
+  marketingKnownOurs as KA,
   marketingOptionalSection,
   marketingProse,
   marketingSection,
@@ -57,7 +58,7 @@ const Product = z.strictObject({
 
 const Capacity = z.strictObject({
   kind: z.enum(["staff", "sessions", "stock", "delivery"]),
-  limit: KA(MarketingLooseMeasure),
+  limit: MarketingLooseOurs,
   basis: text(1, 300),
 });
 

@@ -87,7 +87,8 @@ function settle(artifact: string, body: any) {
   if (artifact === "research-dossier" && body.summary) unsaid(body);
 }
 
-const NK = (what: string) => ({ notKnown: what, askedOf: "the owner" });
+const NK = (what: string) =>
+  ({ notKnown: what, askedOf: "account-manager" });
 
 /** A dossier of a client who gave a website only: what only the client
  * knows is not known, and the public research stands. */

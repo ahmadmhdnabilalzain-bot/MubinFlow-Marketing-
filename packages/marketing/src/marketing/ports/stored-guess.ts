@@ -3,6 +3,8 @@
 // not given, saying whose it is and why.
 // The stored bytes are not touched.
 
+import { MarketingAgentId } from "@payroll/contract";
+
 type Held = Record<string, unknown>;
 const held = (r: unknown): Held => (r !== null && typeof r === "object"
   && !Array.isArray(r) ? r as Held : {});
@@ -23,6 +25,8 @@ const FACTS: Record<string, string[]> = {
 };
 
 type Whose = (at: string) => string;
+/** Who is asked is a seat of ours, never the client (5dq). */
+const ASKER = "account-manager";
 
 /** `v` with every guess found along `path` read as not given. */
 function read(v: unknown, path: string[], at: string, whose: Whose):
@@ -30,7 +34,7 @@ unknown {
   const [head, ...rest] = path;
   if (head === undefined) {
     return Object.hasOwn(held(v), "assumed")
-      ? { notKnown: whose(at), askedOf: "the client" } : v;
+      ? { notKnown: whose(at), askedOf: ASKER } : v;
   }
   if (head === "*") {
     return Array.isArray(v)
@@ -60,6 +64,16 @@ function unasked(v: unknown): unknown {
   return Object.fromEntries(all.map(([k, x]) => [k, unasked(x)]));
 }
 
+/** `v` with every "who is asked" a seat of ours. */
+function ours(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(ours);
+  if (v === null || typeof v !== "object") return v;
+  const all = Object.entries(v as Held).map(([k, x]) =>
+    [k, k === "askedOf" && "notKnown" in (v as Held)
+      && !MarketingAgentId.safeParse(x).success ? ASKER : ours(x)]);
+  return Object.fromEntries(all);
+}
+
 /** A stored document as it is read today. */
 export function marketingReadGuesses(record: unknown): unknown {
   const r = held(record);
@@ -74,6 +88,9 @@ export function marketingReadGuesses(record: unknown): unknown {
     ) as Held;
   }
   if (kind === "client-brief") body = briefToday(body);
+  if (kind === "research-dossier" || kind === "marketing-strategy") {
+    body = ours(body) as Held;
+  }
   return JSON.stringify(body) === JSON.stringify(before)
     ? record : { ...r, body };
 }

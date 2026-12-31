@@ -14,7 +14,8 @@ and the client's public footprint are researched from public sources.
 What only the client knows (goal date, monthly budget, the binding-limit
 number, price and contribution, monthly capacity, funnel volumes and
 rates, who signs claims, the compliance owner, the approval lead time)
-is "Not known:", what would make it known and who is asked, and points
+is "Not known:", what would make it known and the seat of ours asked
+(`account-manager`, never the client), and points
 at the matching line of the client brief's questions. Never invent a
 client figure, and never refuse to start for want of one.
 
