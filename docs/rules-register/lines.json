@@ -39880,9 +39880,23 @@
    ]
   },
   {
-   "id": "org/option-sites.json:171",
+   "id": "org/option-sites.json:107",
    "file": "org/option-sites.json",
-   "line": 171,
+   "line": 107,
+   "words": [
+    "\"why\": \"refuses a document that shows what it may not; no ",
+    "option\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:177",
+   "file": "org/option-sites.json",
+   "line": 177,
    "words": [
     "\"why\": \"says why the filed screen choices do not stand; no ",
     "option set\"},"
@@ -39894,9 +39908,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:228",
+   "id": "org/option-sites.json:234",
    "file": "org/option-sites.json",
-   "line": 228,
+   "line": 234,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -39908,9 +39922,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:261",
+   "id": "org/option-sites.json:267",
    "file": "org/option-sites.json",
-   "line": 261,
+   "line": 267,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -39922,9 +39936,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:303",
+   "id": "org/option-sites.json:309",
    "file": "org/option-sites.json",
-   "line": 303,
+   "line": 309,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -39935,9 +39949,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:342",
+   "id": "org/option-sites.json:348",
    "file": "org/option-sites.json",
-   "line": 342,
+   "line": 348,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -39949,9 +39963,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:354",
+   "id": "org/option-sites.json:360",
    "file": "org/option-sites.json",
-   "line": 354,
+   "line": 360,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
@@ -40737,9 +40751,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1172",
+   "id": "org/talk-channels.json:1176",
    "file": "org/talk-channels.json",
-   "line": 1172,
+   "line": 1176,
    "words": [
     "\"why\": \"the walk's planted kind that never ends; the walk ",
     "goes red\","
@@ -40755,9 +40769,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1186",
+   "id": "org/talk-channels.json:1190",
    "file": "org/talk-channels.json",
-   "line": 1186,
+   "line": 1190,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -40773,9 +40787,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1199",
+   "id": "org/talk-channels.json:1203",
    "file": "org/talk-channels.json",
-   "line": 1199,
+   "line": 1203,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","

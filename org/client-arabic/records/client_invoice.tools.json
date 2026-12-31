@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:invoice",
  "textHash": [
-  "5f2fc13151308ad1dea1f4ee10fe9ce1b6cbda20297e8e6b57ec",
-  "cc4f87850089"
+  "a5775050610e958d6d6ffc749c573a86a63630f7d3c09d802451",
+  "6b65379f93a3"
  ],
  "lines": [
   {
@@ -160,6 +160,12 @@
   "rows": [
    {
     "mark": "0d1c900cc6cfd166"
+   },
+   {
+    "mark": "b4b867bc972e864e"
+   },
+   {
+    "mark": "31909e99787ac279"
    }
   ]
  }

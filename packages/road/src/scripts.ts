@@ -10,6 +10,7 @@ import type { ModelSession, SessionRequest }
   from "@payroll/marketing-runner";
 import { COMPOSITION } from "../../media-studio/tests/kit";
 import { scripted } from "../../pilot/tests/kit";
+import { ALL_POINTS } from "../../../tools/lib/points-testkit.mjs";
 import { TALK_REPLY } from "../tests/talk-reply";
 
 const field = (m: string, name: string) =>
@@ -123,9 +124,9 @@ async function answers(r: SessionRequest, task: MarketingTask,
   said: { tool: string; text: string }[]) {
   const consult = /\(consult "([^"]+)"/.exec(task.todo)?.[1];
   const a = await r.dispatch("consult_answer", { client: task.client,
-    consult, answer: "Seen. I have moved the next posts to the evening "
-    + "and will read the week's figures again on Sunday; nothing in the "
-    + "plan changes." });
+    consult, points: ALL_POINTS, answer: "Seen. I have moved the next "
+    + "posts to the evening and will read the week's figures again on "
+    + "Sunday; nothing in the plan changes." });
   said.push({ tool: "consult_answer", text: a.text.slice(0, 400) });
   return { reason: "finished" as const, turns: 1, costMicros: 1, usage: {
     inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };

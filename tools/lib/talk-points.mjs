@@ -4,6 +4,8 @@
 // holds as a fact it fills itself. A point left out goes back to the same
 // seat, and a seat that never gives them files nothing (Unpointed).
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { holes, pointsOf } from './talk-content.mjs';
 import { Unpointed, withPoints } from './talk-door.mjs';
 import { ASKINGS, FULL } from './talk-hollow.mjs';
@@ -29,17 +31,25 @@ export function kindOf(t, x, i) {
 const known = (t) => ({ piece: `client ${t.client}, talk ${t.id} of `
   + `channel ${t.channel}, on: ${t.question}` });
 
+const HERE = path.resolve(fileURLToPath(import.meta.url), '..');
+/** A tool of the paid door, loaded by file address: the app reads talks
+ * too, and must not take that door's whole tree into its bundle. */
+const tool = (name) => import(/* webpackIgnore: true */
+  /* turbopackIgnore: true */ pathToFileURL(path.join(HERE, name)).href);
+
 async function live({ agent, task, channel, client, id }) {
-  const { claudeAsk } = await import('./claude-ask.mjs');
-  const { withUsage, usageContext } = await import('./usage.mjs');
-  const { buildSystem } = await import('../media-review.mjs');
+  const { claudeAsk } = await tool('claude-ask.mjs');
+  const { withUsage, usageContext } = await tool('usage.mjs');
+  const { buildSystem } = await tool('seat-system.mjs');
   const { models } = JSON.parse(fs.readFileSync(RUNTIME, 'utf8'));
   if (!models[agent]) throw new Error(`no model for the seat ${agent}`);
   const job = usageContext().job ?? (client === 'us' ? id.split('/')[0]
     : client);
   return withUsage({ actions: ACTIONS, job, step: 'talk-points',
-    role: agent }, () => claudeAsk({ channel, model: models[agent],
-    system: buildSystem(agent).text, task, pointsOnly: true }));
+    role: agent, service: usageContext().service },
+  () => claudeAsk({ channel, model: models[agent],
+    system: buildSystem(agent).text, task, pointsOnly: true,
+    pieceId: id }));
 }
 
 let seat;

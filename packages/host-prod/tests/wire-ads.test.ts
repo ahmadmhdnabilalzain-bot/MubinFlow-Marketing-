@@ -18,6 +18,7 @@ import { haveLogo } from "./logo-in-hand-kit";
 import { signBrief } from "./social-world";
 import { socialFormRecords, writeSocialForm } from "../src/social-form";
 import { chatted } from "./signed-store";
+import { ALL_POINTS } from "../../../tools/lib/points-testkit.mjs";
 
 const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
@@ -257,9 +258,10 @@ describe("WLA-01: the creative maker of a paid order", () => {
       chatted(w.h.ports.store, "no promises");
       const ads = await adsDoorsOf(w.h, { ask: async () => ANSWER,
         sign: async () => '{"verdict":"clear","why":"signed"}',
-        read: async (a) => JSON.stringify(/promise results/.test(a.task)
-          ? { verdict: "stop", why: "a claim" }
-          : { verdict: "clear", why: "plain" }) });
+        read: async (a) => JSON.stringify({ points: ALL_POINTS,
+          ...(/promise results/.test(a.task)
+            ? { verdict: "stop", why: "a claim" }
+            : { verdict: "clear", why: "plain" }) }) });
       await ads.ports.preview.show(CLIENT, c.order.id, PLAN);
       const advice = await pgRecords(w.h.db, w.h.time.iso).get<{
         creatives: { held: boolean }[] }>("ads-preflight",

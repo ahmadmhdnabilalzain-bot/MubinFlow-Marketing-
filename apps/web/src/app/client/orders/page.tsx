@@ -96,7 +96,7 @@ export default async function Orders() {
             <div className="min-w-0">
               <h3 className="app-t-h3">{titles.get(o.id)?.length
                 ? <ServiceNames of={titles.get(o.id)!} lang={lang} />
-                : t("title")}</h3>
+                : t("orders")}</h3>
               {o.state === "paid" ? <p className="app-t-small mt-0.5">
                 <span className="sr-only">{a("period")}: </span>
                 <bdi dir="ltr">

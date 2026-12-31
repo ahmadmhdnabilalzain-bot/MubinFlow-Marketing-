@@ -1,0 +1,11 @@
+{
+ "note": [
+  "Templates in the old knowledge pool for documents that are no longer",
+  "made. The pool stays as it is until the owner says otherwise, and no",
+  "agent reads it, so the file stays while its document is gone from",
+  "org/artifacts.json. An entry whose document is made again is refused."
+ ],
+ "gone": ["agency-recommendation", "win-plan", "assessment-copy",
+  "assessment-design", "assessment-arabic", "assessment-social",
+  "assessment-search", "assessment-paid"]
+}

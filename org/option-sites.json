@@ -101,6 +101,12 @@
  ],
  "exempt": [
   {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "toolhost-shown.ts",
+   "export": "marketingShownCheck",
+   "why": "refuses a document that shows what it may not; no option"
+  },
+  {
    "dir": "tools/lib",
    "file": "change-answer.mjs",
    "export": "dropBefore",
