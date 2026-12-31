@@ -44,3 +44,17 @@ it.each([/for a page, open it and propose what you read for their yes/,
   "the browsing agent is told: %s", (part) => {
     expect(BROWSE_RULES).toMatch(part);
   });
+
+it.each(MARKETING_INTAKE_SERVICES)(
+  "%s: the closing reader is shown each kind of non-answer", (service) => {
+    const rules = stagedReviewRules(service);
+    for (const kind of ["puts it off", "hands it to someone else",
+      "asks us back", "says nothing", "forgot", "points to a page",
+      "a bare yes"]) expect(rules).toContain(`- ${kind}:`);
+    for (const example of ["I'll send it later", "بعدين أخبرك",
+      "my accountant knows", "what do you think?", "مب متذكر",
+      "as2al abooy", "check our instagram", "wallah mdri"]) {
+      expect(rules).toContain(example);
+    }
+    expect(rules).toContain("A true name may look like one of these");
+  });

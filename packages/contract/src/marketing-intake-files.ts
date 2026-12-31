@@ -12,6 +12,7 @@ import paidSocial from "../../../org/intake/paid-social.json";
 import searchOptimisation
   from "../../../org/intake/search-optimisation.json";
 import putOff from "../../../org/intake/every-put-off.json";
+import retired from "../../../org/intake/every-retired.json";
 import logoIdentity from "../../../org/intake/logo-identity.json";
 
 export type MarketingIntakeRawQuestion = Record<string, unknown>
@@ -79,3 +80,7 @@ export const MARKETING_PUT_OFF = {
   platforms: putOff.platforms.map((p) => ({ base: p.base,
     words: whole(p.words) })),
 };
+
+/** Lines no longer asked, by field: label and place. */
+export const MARKETING_RETIRED_LINES: Readonly<Record<string,
+  { what: string; after: string }>> = retired.lines;

@@ -4,10 +4,11 @@ CLIENT: We bake cakes.
 AGENT: Anything more?
 CLIENT: Honestly, no idea. fine. everyone
   [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again; "buyer" is too general: say what you have and ask for exactly
-    what is missing, with two answers from research; "whyUs" is too general: say
-    what you have and ask for exactly what is missing, with two answers from
-    research
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "buyer" is too
+    general: say what you have and ask for exactly what is missing, with two
+    answers from research; "whyUs" is too general: say what you have and ask for
+    exactly what is missing, with two answers from research
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs
@@ -16,10 +17,14 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     this order stays saved, with nothing to pay until then.
 CLIENT: yes. normal prices. سأرسله غدا
   [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again; "whyUs" needs The reasons, in the client's words; a yes or no
-    alone is not it; "goal" stays open: the client will say later, and the order
-    waits for it; say what to come back with; "references" needs Two or three,
-    with what they like, or a chosen direction; a yes or no alone is not it
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "whyUs" needs The
+    reasons, in the client's words; a yes or no alone is not it; "goal" stays
+    open: the client will say later, and the order waits for it; say what to
+    come back with Tell them plainly what you understood and ask if that is
+    their answer; if they say it again or confirm it, record it.; "references"
+    needs Two or three, with what they like, or a chosen direction; a yes or no
+    alone is not it
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, whyUs, goal, references
@@ -28,11 +33,19 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     this order stays saved, with nothing to pay until then.
 CLIENT: بعدين. عادي. I will get back to you
   [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with; "buyer" is not
-    answered yet: say what is missing and ask again; "whyUs" is not answered
-    yet: say what is missing and ask again; "goal" stays open: the client will
-    say later, and the order waits for it; say what to come back with; "feel" is
-    not answered yet: say what is missing and ask again
+    and the order waits for it; say what to come back with Tell them plainly
+    what you understood and ask if that is their answer; if they say it again or
+    confirm it, record it.; "buyer" is not answered yet: say what is missing and
+    ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "whyUs" is not
+    answered yet: say what is missing and ask again Tell them plainly what you
+    understood and ask if that is their answer; if they say it again or confirm
+    it, record it.; "goal" stays open: the client will say later, and the order
+    waits for it; say what to come back with Tell them plainly what you
+    understood and ask if that is their answer; if they say it again or confirm
+    it, record it.; "feel" is not answered yet: say what is missing and ask
+    again Tell them plainly what you understood and ask if that is their answer;
+    if they say it again or confirm it, record it.
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs, goal, feel
@@ -107,10 +120,11 @@ CLIENT: We bake cakes.
 AGENT: Anything more?
 CLIENT: Honestly, no idea. fine. everyone
   [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again; "buyer" is too general: say what you have and ask for exactly
-    what is missing, with two answers from research; "whyUs" is too general: say
-    what you have and ask for exactly what is missing, with two answers from
-    research
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "buyer" is too
+    general: say what you have and ask for exactly what is missing, with two
+    answers from research; "whyUs" is too general: say what you have and ask for
+    exactly what is missing, with two answers from research
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs
@@ -121,10 +135,14 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     annoys buyers about that way; Proof we
 CLIENT: yes. normal prices. سأرسله غدا
   [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again; "whyUs" needs The reasons, in the client's words; a yes or no
-    alone is not it; "goal" stays open: the client will say later, and the order
-    waits for it; say what to come back with; "references" needs Two or three,
-    with what they like, or a chosen direction; a yes or no alone is not it
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "whyUs" needs The
+    reasons, in the client's words; a yes or no alone is not it; "goal" stays
+    open: the client will say later, and the order waits for it; say what to
+    come back with Tell them plainly what you understood and ask if that is
+    their answer; if they say it again or confirm it, record it.; "references"
+    needs Two or three, with what they like, or a chosen direction; a yes or no
+    alone is not it
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, whyUs, goal, references
@@ -135,11 +153,19 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     annoys buyers about that way; Proof we
 CLIENT: بعدين. عادي. I will get back to you
   [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with; "buyer" is not
-    answered yet: say what is missing and ask again; "whyUs" is not answered
-    yet: say what is missing and ask again; "goal" stays open: the client will
-    say later, and the order waits for it; say what to come back with; "feel" is
-    not answered yet: say what is missing and ask again
+    and the order waits for it; say what to come back with Tell them plainly
+    what you understood and ask if that is their answer; if they say it again or
+    confirm it, record it.; "buyer" is not answered yet: say what is missing and
+    ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "whyUs" is not
+    answered yet: say what is missing and ask again Tell them plainly what you
+    understood and ask if that is their answer; if they say it again or confirm
+    it, record it.; "goal" stays open: the client will say later, and the order
+    waits for it; say what to come back with Tell them plainly what you
+    understood and ask if that is their answer; if they say it again or confirm
+    it, record it.; "feel" is not answered yet: say what is missing and ask
+    again Tell them plainly what you understood and ask if that is their answer;
+    if they say it again or confirm it, record it.
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs, goal, feel
@@ -219,10 +245,11 @@ CLIENT: We bake cakes.
 AGENT: Anything more?
 CLIENT: Honestly, no idea. fine. everyone
   [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again; "buyer" is too general: say what you have and ask for exactly
-    what is missing, with two answers from research; "whyUs" is too general: say
-    what you have and ask for exactly what is missing, with two answers from
-    research
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "buyer" is too
+    general: say what you have and ask for exactly what is missing, with two
+    answers from research; "whyUs" is too general: say what you have and ask for
+    exactly what is missing, with two answers from research
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs
@@ -231,10 +258,14 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     this order stays saved, with nothing to pay until then.
 CLIENT: yes. normal prices. سأرسله غدا
   [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again; "whyUs" needs The reasons, in the client's words; a yes or no
-    alone is not it; "goal" stays open: the client will say later, and the order
-    waits for it; say what to come back with; "references" needs Two or three,
-    with what they like, or a chosen direction; a yes or no alone is not it
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "whyUs" needs The
+    reasons, in the client's words; a yes or no alone is not it; "goal" stays
+    open: the client will say later, and the order waits for it; say what to
+    come back with Tell them plainly what you understood and ask if that is
+    their answer; if they say it again or confirm it, record it.; "references"
+    needs Two or three, with what they like, or a chosen direction; a yes or no
+    alone is not it
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, whyUs, goal, references
@@ -243,11 +274,19 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     this order stays saved, with nothing to pay until then.
 CLIENT: بعدين. عادي. I will get back to you
   [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with; "buyer" is not
-    answered yet: say what is missing and ask again; "whyUs" is not answered
-    yet: say what is missing and ask again; "goal" stays open: the client will
-    say later, and the order waits for it; say what to come back with; "feel" is
-    not answered yet: say what is missing and ask again
+    and the order waits for it; say what to come back with Tell them plainly
+    what you understood and ask if that is their answer; if they say it again or
+    confirm it, record it.; "buyer" is not answered yet: say what is missing and
+    ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "whyUs" is not
+    answered yet: say what is missing and ask again Tell them plainly what you
+    understood and ask if that is their answer; if they say it again or confirm
+    it, record it.; "goal" stays open: the client will say later, and the order
+    waits for it; say what to come back with Tell them plainly what you
+    understood and ask if that is their answer; if they say it again or confirm
+    it, record it.; "feel" is not answered yet: say what is missing and ask
+    again Tell them plainly what you understood and ask if that is their answer;
+    if they say it again or confirm it, record it.
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs, goal, feel
@@ -322,10 +361,11 @@ CLIENT: We bake cakes.
 AGENT: Anything more?
 CLIENT: Honestly, no idea. fine. everyone
   [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again; "buyer" is too general: say what you have and ask for exactly
-    what is missing, with two answers from research; "whyUs" is too general: say
-    what you have and ask for exactly what is missing, with two answers from
-    research
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "buyer" is too
+    general: say what you have and ask for exactly what is missing, with two
+    answers from research; "whyUs" is too general: say what you have and ask for
+    exactly what is missing, with two answers from research
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs
@@ -333,10 +373,14 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     your site, sector, areas, goals and languages. Fill it in, then pay.
 CLIENT: yes. normal prices. سأرسله غدا
   [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again; "whyUs" needs The reasons, in the client's words; a yes or no
-    alone is not it; "goal" stays open: the client will say later, and the order
-    waits for it; say what to come back with; "references" needs Two or three,
-    with what they like, or a chosen direction; a yes or no alone is not it
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "whyUs" needs The
+    reasons, in the client's words; a yes or no alone is not it; "goal" stays
+    open: the client will say later, and the order waits for it; say what to
+    come back with Tell them plainly what you understood and ask if that is
+    their answer; if they say it again or confirm it, record it.; "references"
+    needs Two or three, with what they like, or a chosen direction; a yes or no
+    alone is not it
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, whyUs, goal, references
@@ -344,11 +388,19 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     your site, sector, areas, goals and languages. Fill it in, then pay.
 CLIENT: بعدين. عادي. I will get back to you
   [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with; "buyer" is not
-    answered yet: say what is missing and ask again; "whyUs" is not answered
-    yet: say what is missing and ask again; "goal" stays open: the client will
-    say later, and the order waits for it; say what to come back with; "feel" is
-    not answered yet: say what is missing and ask again
+    and the order waits for it; say what to come back with Tell them plainly
+    what you understood and ask if that is their answer; if they say it again or
+    confirm it, record it.; "buyer" is not answered yet: say what is missing and
+    ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "whyUs" is not
+    answered yet: say what is missing and ask again Tell them plainly what you
+    understood and ask if that is their answer; if they say it again or confirm
+    it, record it.; "goal" stays open: the client will say later, and the order
+    waits for it; say what to come back with Tell them plainly what you
+    understood and ask if that is their answer; if they say it again or confirm
+    it, record it.; "feel" is not answered yet: say what is missing and ask
+    again Tell them plainly what you understood and ask if that is their answer;
+    if they say it again or confirm it, record it.
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs, goal, feel
@@ -420,10 +472,11 @@ CLIENT: We bake cakes.
 AGENT: Anything more?
 CLIENT: Honestly, no idea. fine. everyone
   [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again; "buyer" is too general: say what you have and ask for exactly
-    what is missing, with two answers from research; "whyUs" is too general: say
-    what you have and ask for exactly what is missing, with two answers from
-    research
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "buyer" is too
+    general: say what you have and ask for exactly what is missing, with two
+    answers from research; "whyUs" is too general: say what you have and ask for
+    exactly what is missing, with two answers from research
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs
@@ -432,10 +485,14 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     order stays saved, with nothing to pay until then.
 CLIENT: yes. normal prices. سأرسله غدا
   [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again; "whyUs" needs The reasons, in the client's words; a yes or no
-    alone is not it; "goal" stays open: the client will say later, and the order
-    waits for it; say what to come back with; "references" needs Two or three,
-    with what they like, or a chosen direction; a yes or no alone is not it
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "whyUs" needs The
+    reasons, in the client's words; a yes or no alone is not it; "goal" stays
+    open: the client will say later, and the order waits for it; say what to
+    come back with Tell them plainly what you understood and ask if that is
+    their answer; if they say it again or confirm it, record it.; "references"
+    needs Two or three, with what they like, or a chosen direction; a yes or no
+    alone is not it
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, whyUs, goal, references
@@ -444,11 +501,19 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     order stays saved, with nothing to pay until then.
 CLIENT: بعدين. عادي. I will get back to you
   [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with; "buyer" is not
-    answered yet: say what is missing and ask again; "whyUs" is not answered
-    yet: say what is missing and ask again; "goal" stays open: the client will
-    say later, and the order waits for it; say what to come back with; "feel" is
-    not answered yet: say what is missing and ask again
+    and the order waits for it; say what to come back with Tell them plainly
+    what you understood and ask if that is their answer; if they say it again or
+    confirm it, record it.; "buyer" is not answered yet: say what is missing and
+    ask again Tell them plainly what you understood and ask if that is their
+    answer; if they say it again or confirm it, record it.; "whyUs" is not
+    answered yet: say what is missing and ask again Tell them plainly what you
+    understood and ask if that is their answer; if they say it again or confirm
+    it, record it.; "goal" stays open: the client will say later, and the order
+    waits for it; say what to come back with Tell them plainly what you
+    understood and ask if that is their answer; if they say it again or confirm
+    it, record it.; "feel" is not answered yet: say what is missing and ask
+    again Tell them plainly what you understood and ask if that is their answer;
+    if they say it again or confirm it, record it.
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs, goal, feel

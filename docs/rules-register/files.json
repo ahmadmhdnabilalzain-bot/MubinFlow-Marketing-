@@ -15482,7 +15482,7 @@
   },
   {
    "id": "org/intake/every-put-off.json",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "\"(i )?(really )?(don't|dont|do not) know\", ⏎ \" to|need ",
@@ -30824,6 +30824,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-ask-once.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// A word guard may ask again, it may never lock (LEDGER ",
+    "5dq): what it ⏎ // a bare yes or no is never the fact ",
+    "itself"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-canon.ts",
    "rules": 1,
    "kinds": "all",
@@ -31337,8 +31353,8 @@
      "ns.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-chat-",
-     "found.test.ts"
+     "packages/marketing/tests/marketing/services/intake-ask-o",
+     "nce.test.ts"
     ]
    ]
   },
@@ -31545,6 +31561,21 @@
    "words": [
     "// each language written must say something ⏎ // never ",
     "\"sent\": the row is opened to be answered again"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-words.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Nothing but a put-off, to the last word: what a name ",
+    "line refuses. */"
    ],
    "check": "review",
    "reasonKey": "guidance",

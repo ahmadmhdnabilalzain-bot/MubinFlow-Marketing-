@@ -4,7 +4,8 @@
 // A store may hand an object's keys back in another order: the client
 // reads the rows in a kept order, and the hash sorts them.
 import { createHash } from "node:crypto";
-import type { MarketingIntakeChatState } from "@payroll/contract";
+import { MARKETING_RETIRED_LINES, type MarketingIntakeChatState }
+  from "@payroll/contract";
 import { marketingIntakeSet } from "./intake-chat-sets";
 import { marketingIntakeLine } from "./intake-lines";
 
@@ -39,8 +40,12 @@ MarketingIntakeChatState {
 function floorRows(st: MarketingIntakeChatState) {
   const asked = marketingIntakeSet(st.service).stages
     .flatMap((s) => s.questions.map((q) => q.field));
-  const place = (k: string) =>
-    asked.includes(k) ? asked.indexOf(k) : asked.length;
+  // a retired line stays where it was approved
+  const place = (k: string): number => {
+    const gone = MARKETING_RETIRED_LINES[k];
+    if (gone) return place(gone.after) + 0.5;
+    return asked.includes(k) ? asked.indexOf(k) : asked.length;
+  };
   return Object.keys(st.floor).sort()
     .sort((a, b) => place(a) - place(b))
     .map((k) => [k, st.floor[k]!] as const);
@@ -55,7 +60,8 @@ const said = (v: unknown): string => Array.isArray(v)
 
 function text(st: MarketingIntakeChatState, keys: Keys): string {
   const answers = floorRows(st).map(([field, v]) =>
-    `${marketingIntakeLine(st.service, field)?.what ?? field}: ${v.value}`);
+    `${marketingIntakeLine(st.service, field)?.what
+      ?? MARKETING_RETIRED_LINES[field]?.what ?? field}: ${v.value}`);
   const form = keys.form.map((k) => `${k}: ${said(st.orderForm![k])}`);
   const draft = keys.brief.map((h) => `${h}: ${st.brief[h]}`);
   const liked = st.benchmarks.map((b) =>
