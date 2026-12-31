@@ -3,7 +3,7 @@
 Updated: 2026-12-31T16:05Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
-and task 3 are on main, all nine proofs there passed; two mends are open. This file is
+and task 3 are on main, nine proofs there passed; two mends are open. File
 renewed every 2 hours (5en). The owner is awake since 02:51Z. Their order of
 17:45Z stands (5eo): finish all five tasks, each tested, green, merged and
 proven on main; then save this file and wait for their next word.
