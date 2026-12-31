@@ -1,3 +1,16 @@
+diff --git a/tools/lead/proof/rigs/common.sh b/tools/lead/proof/rigs/common.sh
+index 61a01f1354..872d75af89 100644
+--- a/tools/lead/proof/rigs/common.sh
++++ b/tools/lead/proof/rigs/common.sh
+@@ -12,6 +12,8 @@ open_tree() {
+     exit 1
+   fi
+   TREE=$PWD
++  # the seat that gives a filed turn its points, as the test runs have it
++  export NODE_OPTIONS="${NODE_OPTIONS:-} --import $TREE/tools/lib/points-stand-in.mjs"
+   OUT=$(mktemp -d "${TMPDIR:-/tmp}/proof-XXXXXX")
+   echo "results in $OUT"
+ }
 diff --git a/tools/lead/proof/rigs/website-days.ts b/tools/lead/proof/rigs/website-days.ts
 index f26e85df9c..2d703abf4b 100644
 --- a/tools/lead/proof/rigs/website-days.ts
