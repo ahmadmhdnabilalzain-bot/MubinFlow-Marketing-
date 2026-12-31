@@ -31308,12 +31308,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-lines.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// as in hand, never with a bare yes or no where a fact is ",
-    "needed, never ⏎ // asking for examples is the must: any ",
-    "other answer closes it"
+    "needed, never"
    ],
    "check": "code",
    "evidence": [
