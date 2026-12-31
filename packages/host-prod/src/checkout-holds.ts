@@ -130,7 +130,7 @@ const heldOf = (prod: ProdHost | undefined) =>
     }
     const records = pgRecords(prod.db, prod.time.iso);
     const matter = (reasons: string[]) => ({ client: o.client,
-      order: o.id, seat: "account-manager", status: "open",
+      order: o.id, seat: "account-manager" as const, status: "open",
       at: prod.time.iso(), reasons,
       by: { kind: "system", id: "payments" } });
     const filed = (key: string) => records.get("senior-queue", key);

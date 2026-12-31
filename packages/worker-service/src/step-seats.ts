@@ -4,6 +4,7 @@
 // it too. A step that makes a document is its producer's, a search step
 // is the seat of its own row, a step step-agents.ts names is that agent's;
 // only the rest are written here.
+import { rowSeat, type MarketingAgentId } from "@payroll/contract";
 import { marketingCatalogueEntry } from "@payroll/engine/marketing";
 import { MARKETING_STEP_AGENTS } from "@payroll/marketing/marketing";
 import { SEARCH_STEPS } from "./search-order";
@@ -59,11 +60,11 @@ export function seatOfSlot(job: string, slot: string): string | undefined {
 /** Whose the matter of a job is. Where no agent is declared for it that is
  * said, never left out: the operations manager's, with why. */
 export function seatSaid(job: string, slot: string,
-  declared: string | undefined): { seat: string; why: string[] } {
-  if (declared) return { seat: declared, why: [] };
+  declared: string | undefined): { seat: MarketingAgentId; why: string[] } {
+  if (declared) return { seat: rowSeat(declared, job), why: [] };
   const [name, order] = job.split(":");
   const parts = slot.split(":");
-  return { seat: "operations-manager", why: ["no agent is declared for "
+  return { seat: "operations-manager" as const, why: ["no agent is declared for "
     + `${name!.replace(/-order$/, "")}/`
     + (parts[0] === order ? parts[1] : parts[0])] };
 }

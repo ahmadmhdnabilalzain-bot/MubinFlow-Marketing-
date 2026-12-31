@@ -9,7 +9,7 @@ import { FREES, stoppedMatter } from "./team-matter";
 import { delayMatter, delayed, wordsOf } from "./delay-lines";
 import type { JobEnv, JobState } from "./jobs";
 
-export const TRIAGE_SEAT = "operations-manager";
+export const TRIAGE_SEAT = "operations-manager" as const;
 
 export type TriageRecord = {
   seat: typeof TRIAGE_SEAT; client: string; job: string; slot: string;

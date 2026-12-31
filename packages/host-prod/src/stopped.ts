@@ -168,7 +168,7 @@ const over = (h: ProdHost, key: string, client: string) =>
     `${client}/stopped/${key}`);
 
 /** A kind of unit, and for an `agent-run` the agent of its task. */
-const rowName = (u: Pick<Unit, "kind" | "payload">) =>
+const rowName = (u: { kind: string; payload?: unknown }) =>
   u.kind === "agent-run" ? `${u.kind}-${agentOfUnit(u)}` : u.kind;
 
 /** A unit that ran to its end clears the row its kind had. */
@@ -182,7 +182,8 @@ export const unitRan = (h: ProdHost) =>
 /** A unit that is out of tries: told once a day for each client, kind
  * and reason (ids and dates left out of the reason's name). */
 export const unitStopped = (h: ProdHost) =>
-  async (u: Pick<Unit, "client" | "kind" | "payload">, cause: string) => {
+  async (u: Pick<Unit, "client" | "kind"> & { payload?: unknown },
+    cause: string) => {
     const reason = cause.replace(/[0-9a-f]*\d[0-9a-f-]*/g, "")
       .replace(/\s+/g, " ");
     const client = u.client === "host" ? null : u.client;

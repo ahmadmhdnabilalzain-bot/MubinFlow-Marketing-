@@ -26,7 +26,7 @@ export function rowSeat(seat: unknown, what: string): MarketingAgentId {
 
 /** A row as it is opened. */
 export type TeamRow = { client: string; kind: string; at: string;
-  seat: MarketingAgentId; status: string; reasons?: string[];
+  seat: MarketingAgentId; status: string; reasons?: string[] | undefined;
   [more: string]: unknown };
 
 /** The records a row is written through. */
