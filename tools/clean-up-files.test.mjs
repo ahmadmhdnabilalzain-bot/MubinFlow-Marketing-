@@ -13,7 +13,7 @@ import { LIST, plan, rows, staged } from './clean-up-apply.mjs';
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 /** What of the list stands again; `same` may hold a listed content. */
-export function back(list, files, same) {
+function back(list, files, same) {
   const paths = new Set(list.map((r) => r.file));
   const ids = new Set(list.map((r) => r.id));
   const free = new Set(same);

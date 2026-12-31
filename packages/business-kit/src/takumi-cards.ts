@@ -15,8 +15,6 @@ import { fontsFor, htmlToPdf, htmlToPng, pxOfMm, svgOf } from "./takumi";
 
 const esc = (s: string): string => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;");
-const dirOf = (s: string): string =>
-  /[؀-ۿ]/.test(s) ? "rtl" : "ltr";
 
 export const CARD_MM = CARD;
 export const A4_MM: [number, number] = [210, 297];

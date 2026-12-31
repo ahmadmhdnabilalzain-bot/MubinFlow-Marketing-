@@ -11,7 +11,7 @@ import type { Item } from "./typeset";
 
 export type CardQr = { svg: string; sideMm: number };
 export type Face = "front" | "back";
-export type Side = "left" | "right";
+type Side = "left" | "right";
 
 export type TextPart = { role: "name" | "title" | "detail"; text: string;
   sizePx: number; hex: string; rtl: boolean; align: Side;

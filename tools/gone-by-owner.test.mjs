@@ -28,7 +28,7 @@ const wordFiles = (word) =>
   git(['grep', '-I', '-i', '-F', '-l', '-z', '-e', word]);
 
 /** One line per trace of a named thing: path, content or word. */
-export function faults(thing, files, find, always) {
+function faults(thing, files, find, always) {
   // a long path is listed in pieces
   const listed = Object.values(thing.kept).flat(1)
     .map((f) => [f].flat().join(''));

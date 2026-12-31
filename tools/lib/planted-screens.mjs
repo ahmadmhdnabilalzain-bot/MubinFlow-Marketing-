@@ -30,7 +30,7 @@ results-ar 1728 1356 1170 1877`.split('\n').flatMap((line) => {
   ['marketing-ideas-ar.webp', 1600, 1410]]);
 
 /** The eight screens a list registers, in its order. */
-export const IDS = ['content-calendar', 'concepts', 'dashboard',
+const IDS = ['content-calendar', 'concepts', 'dashboard',
   'dashboard-ar', 'order-timeline', 'order-timeline-ar', 'approvals',
   'results'].map((n) => `marketing-${n}`);
 
@@ -102,10 +102,4 @@ const planted = (file) => (OLD.test(String(file))
 export function plantScreens(order) {
   for (const a of order.screenAssets ?? []) a.file = planted(a.file);
   return order;
-}
-
-/** The same, written into an order file a test has copied. */
-export function plantOrderFile(file) {
-  json(file, plantScreens(JSON.parse(fs.readFileSync(file, 'utf8'))));
-  return file;
 }
