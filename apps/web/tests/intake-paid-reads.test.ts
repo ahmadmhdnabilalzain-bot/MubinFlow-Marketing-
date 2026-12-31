@@ -66,8 +66,8 @@ describe("a paid read before any order's job", () => {
       });
       const at = { client: C, service: "website" };
       await runChat({ kind: "start", order: "o-1", ...at });
-      await runChat({ kind: "upload", text: "Our leaflet.", ...at,
-        files: [{ name: "leaflet.txt",
+      await runChat({ kind: "upload", text: "Our menu.", ...at,
+        files: [{ name: "menu.txt",
           bytes: new TextEncoder().encode("We bake bread.") }] });
       await runChat({ kind: "reply", text: "Anything else?", ...at });
 

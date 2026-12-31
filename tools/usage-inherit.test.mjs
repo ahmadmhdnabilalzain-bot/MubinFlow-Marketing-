@@ -75,3 +75,16 @@ test('another job keeps neither the list nor the mark', () => {
   assert.equal(got.services, undefined);
   assert.equal(got.preBrief, undefined);
 });
+
+test('the packs a seat opens never take the place of the service', () => {
+  const packs = ['always', 'website'];
+  const order = { ...outer, service: 'website' };
+  const seat = { job: 'INT-a', step: 's', services: packs };
+  const at = withUsage(order, () => withUsage(seat, usageContext));
+  assert.equal(at.service, 'website');
+  assert.deepEqual(at.services, packs);
+  const deeper = withUsage(order, () => withUsage(seat, () =>
+    withUsage({ job: 'INT-a', step: 't' }, usageContext)));
+  assert.equal(deeper.service, 'website');
+  assert.equal(deeper.services, undefined);
+});

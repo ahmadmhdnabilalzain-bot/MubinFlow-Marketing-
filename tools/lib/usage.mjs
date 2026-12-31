@@ -102,9 +102,11 @@ export function withUsage(ctx, fn) {
     ? Object.fromEntries(["job", ...JOB_KEYS]
       .filter((k) => outer[k] !== undefined).map((k) => [k, outer[k]]))
     : {};
-  // a caller that names a service of its own is not overruled
-  if (ctx.service !== undefined) delete kept.services;
-  if (ctx.services !== undefined) delete kept.service;
+  // `services` may be the packs a seat opens ("always" among them): it
+  // stands for the service a call is filed under only where none is named
+  if (ctx.service ?? outer?.service ?? process.env.MF_USAGE_SERVICE) {
+    delete kept.services;
+  }
   return store.run({ ...kept, ...defined(ctx) }, fn);
 }
 
