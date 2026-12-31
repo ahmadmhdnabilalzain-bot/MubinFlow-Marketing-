@@ -1201,7 +1201,8 @@
   },
   {
     "why": "what a message must hold; its caller's channel does the asking",
-    "files": ["packages/contract/src/marketing-talk-content.ts", "tools/lib/unread-ask.mjs"]
+    "files": ["packages/contract/src/marketing-talk-content.ts",
+      "tools/lib/unread-ask.mjs"]
   },
   {
    "why": "reads a seat's verdict into the engine's moves for the channels",
