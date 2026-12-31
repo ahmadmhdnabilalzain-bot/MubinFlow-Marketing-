@@ -8,7 +8,8 @@ import {
 } from "../../../../../tools/lib/talk-clock-kit.mjs";
 import { appRoad, gateRoad } from "./talk-clock-roads";
 import { engineRoad, toolsRoad } from "./talk-clock-roads-pure";
-import { asksNewThenRepeats } from "./talk-clock-history";
+import { asksNewThenRepeats, readerBecomesRuler }
+  from "./talk-clock-history";
 
 const ALL: [string,
   (w: World, start?: MarketingTalk) => Promise<Road>][] = [
@@ -80,6 +81,18 @@ describe.each(ALL)("%s road", (_, road) => {
 // the other order of G: the roads the engine's flow runs
 describe.each(ALL.filter(([name]) => name !== "tools"))("%s road",
   (_, road) => {
+  it("I: a reader the talk goes up to rules at once", async () => {
+    const w = world(1, { asker: ["yes"], maker: ["yes"], ruler: ["yes"] });
+    const x = await road(w, readerBecomesRuler(await (await road(w))
+      .talk()));
+    await x.tick(0);
+    expect(w.seen.calls.map((c) => c.who)).toContain("ruler");
+  });
+  it("J: a silent ruler keeps its gaps past the silences on file",
+    async () => {
+      const got = await play(road, { ruler: ["mute"] }, 360);
+      expect(got.at("ruler")).toEqual([0, 10, 60, 360]);
+    });
   it("H: a new question then a repeat is answered", async () => {
     const w = world(1, { asker: ["yes"], maker: ["yes"], ruler: ["yes"] });
     const x = await road(w, asksNewThenRepeats(await (await road(w))
