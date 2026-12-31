@@ -40751,9 +40751,46 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1181",
+   "id": "org/talk-channels.json:1152",
    "file": "org/talk-channels.json",
-   "line": 1181,
+   "line": 1152,
+   "words": [
+    "\"why\": \"files one row to the team for a legal must; it ",
+    "asks no agent\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/talk-alarm.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/talk-channel",
+     "s.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": "org/talk-channels.json:1153",
+   "file": "org/talk-channels.json",
+   "line": 1153,
+   "words": [
+    "\"files\": ",
+    "[\"packages/marketing/src/marketing/services/legal-must-row",
+    "s.ts\"]"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/talk-alarm.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/talk-channel",
+     "s.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": "org/talk-channels.json:1185",
+   "file": "org/talk-channels.json",
+   "line": 1185,
    "words": [
     "\"why\": \"the walk's planted kind that never ends; the walk ",
     "goes red\","
@@ -40769,9 +40806,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1195",
+   "id": "org/talk-channels.json:1199",
    "file": "org/talk-channels.json",
-   "line": 1195,
+   "line": 1199,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -40787,9 +40824,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1208",
+   "id": "org/talk-channels.json:1212",
    "file": "org/talk-channels.json",
-   "line": 1208,
+   "line": 1212,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
