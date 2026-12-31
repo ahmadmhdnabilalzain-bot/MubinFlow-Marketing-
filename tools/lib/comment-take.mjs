@@ -14,6 +14,10 @@ import { dueAfter } from './talk-due.mjs';
 import { atHome } from './talk-home.mjs';
 import { noTry } from './seat-silence.mjs';
 
+// the one door to the team's queue
+const door = () => import(
+  '../../packages/contract/src/marketing-team-door.ts');
+
 export const COMMENTS = 'client-comments';
 export const MOST_TRIES = 3;
 /** Silences of one comment after which the team has its row. */
@@ -100,7 +104,8 @@ async function unanswered(records, row, e) {
   const was = await records.get('senior-queue', matterOf(row));
   const why = e.account ? REFUSED : SILENT;
   if (was?.status === 'open' && !again && was.reasons?.[0] === why) return;
-  await records.put('senior-queue', matterOf(row), { client: row.client,
+  const { openTeamRow } = await door();
+  await openTeamRow(records, matterOf(row), { client: row.client,
     kind: 'comment-unread', silent: true, seat: 'account-manager',
     status: 'open', reasons: [why],
     at: again ? laterThan(was?.at) : was?.at ?? quiet.since });
@@ -110,8 +115,8 @@ async function unanswered(records, row, e) {
 async function answered(records, row) {
   const was = await records.get('senior-queue', matterOf(row));
   if (was?.silent && was.status === 'open') {
-    await records.put('senior-queue', matterOf(row),
-      { ...was, status: 'cleared' });
+    const { changeTeamRow } = await door();
+    await changeTeamRow(records, matterOf(row), { status: 'cleared' });
   }
 }
 
@@ -195,7 +200,8 @@ async function giveUp(records, row, ask) {
   await keep();
   // a new filing: what a person did on the last one does not count for it
   const last = await records.get('senior-queue', matterOf(row));
-  await records.put('senior-queue', matterOf(row), {
+  const { openTeamRow } = await door();
+  await openTeamRow(records, matterOf(row), {
     client: row.client, kind: 'comment-unread', seat: 'account-manager',
     status: 'open', reasons: ['a client comment could not be read',
       ...rulings, ...(stop === undefined ? [] : [`no ruling: ${stop}; `

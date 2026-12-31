@@ -2,6 +2,7 @@
 // job code writes the matters, the host's step tells the team, the local
 // app shows both in Chromium. Nothing real is called or sent.
 // Run: node --import tsx scripts/wave1-launch-team-live.ts <out-folder>
+import { openTeamRow } from "@payroll/contract";
 import fs from "node:fs";
 import { createServer } from "node:http";
 import os from "node:os";
@@ -81,8 +82,8 @@ async function main() {
   fs.writeFileSync(order, JSON.stringify({ jobNumber: "DEMO-5",
     siteLaunch: { failed: { n: 3 } } }));
   const held = "demo-cafe/DEMO-5/launch";
-  await records.put("senior-queue", held, { client: "demo-cafe",
-    order: "DEMO-5", kind: "launch-stuck", status: "open", at: AT,
+  await openTeamRow(records, held, { client: "demo-cafe",
+    order: "DEMO-5", seat: "account-manager", kind: "launch-stuck", status: "open", at: AT,
     reasons: ["your host does not follow the rewrite rules we need"] });
   const sent: string[] = [];
   const notify = { put: async (c: string, n: { refersTo: string[] }) => {

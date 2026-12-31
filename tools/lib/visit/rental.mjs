@@ -46,7 +46,8 @@ export const forget = (name) => fs.rmSync(fileOf(name), { force: true });
 
 const matter = (name) => `machine ${name}`;
 const row = (name, why) => ({ order: JOB, matter: matter(name),
-  seat: 'visitor', why });
+  // the site study serves the websites we build
+  seat: 'web-developer', why });
 const fileRow = (name, why) => fileHeldIn(jobDir(ROOT(), JOB),
   row(name, why));
 const rowOff = (name) => rowGoneIn(jobDir(ROOT(), JOB), matter(name));

@@ -3,6 +3,7 @@
 // at once (one email with the preview link) so every piece's 48-hour
 // review clock starts together, and a piece not approved by its slot
 // is not published but moves to the next free slot.
+import { openTeamRow } from "@payroll/contract";
 import type { Counted } from "./social-package";
 import { pieceTurn } from "./social-turn";
 import { timedLine } from "./social-film-watch";
@@ -19,7 +20,6 @@ import { settleFirstDay } from "./social-first-day";
 import { progressOf, queueMonth } from "./social-window";
 import type { PieceState, SocialFacts } from "./social-order-types";
 
-const QUEUE = "senior-queue";
 const HOUR = 3_600_000;
 
 const stamp = (iso: string): string => new Intl.DateTimeFormat("en-GB", {
@@ -92,7 +92,7 @@ export async function watchWindow(c: Ctx) {
   const g = progressOf(m, c.at);
   if (g.alertDue) {
     m.alerted = c.at;
-    await c.e.records.put(QUEUE, `${c.client}/${c.order}/month/late`,
+    await openTeamRow(c.e.records, `${c.client}/${c.order}/month/late`,
       { client: c.client, order: c.order, seat: "account-manager",
         kind: "month-late", status: "open", at: c.at,
         reasons: [`${m.total - m.made} of ${m.total} pieces are not made `

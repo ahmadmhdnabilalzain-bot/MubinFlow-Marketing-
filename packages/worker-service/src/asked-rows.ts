@@ -1,6 +1,7 @@
 // The questions agents ask, at each clock step: each is on the team's
 // queue, and the note a person ends the row with is the answer (on work
 // that failed on an answer, a go-on). None reaches the client (5dq).
+import { changeTeamRow, openTeamRow } from "@payroll/contract";
 import { marketingAskAnswer, marketingAskClose, marketingAskGoOn,
   marketingAsks, type MarketingAsk }
   from "@payroll/marketing/marketing";
@@ -22,7 +23,7 @@ async function file(ports: ServicePorts, records: ServiceRecords,
   const key = `${client}/asked/${question.id}`;
   const row = await records.get<Row>("senior-queue", key);
   if (row?.status !== "open" || row.reasons[0] !== question.words) {
-    await records.put("senior-queue", key, { client,
+    await openTeamRow(records, key, { client,
       order: question.job ?? "-", seat: "account-manager", kind: "agent-asks",
       status: "open", at: now, reasons: [question.words],
       by: { kind: "system", id: "asked-rows" } });
@@ -47,7 +48,7 @@ async function closeAnswered(ports: ServicePorts, records: ServiceRecords,
   for (const { key, value } of await records.list<Row>("senior-queue",
     `${client}/asked/`)) {
     if (value.status !== "open" || waiting.has(key)) continue;
-    await records.put("senior-queue", key, { ...value, status: "closed" });
+    await changeTeamRow(records, key, { status: "closed" });
   }
 }
 

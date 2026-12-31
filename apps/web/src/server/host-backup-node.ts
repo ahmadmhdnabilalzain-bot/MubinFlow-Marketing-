@@ -2,6 +2,7 @@
 // the host. It reads why publishing waits from the job's own order
 // file, keeps the confirmation in the store the publish gate reads, and
 // puts the site on the team's queue. Loaded by file address (load.ts).
+import { openTeamRow } from "@payroll/contract";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -127,7 +128,7 @@ async function fileConfirmed(records: ServiceRecords,
   const key = `${i.client}/${w.order}/host-backup`;
   const had = await records.get<{ attempt?: string }>("senior-queue", key);
   if (had && had.attempt === w.seen) return;
-  await records.put("senior-queue", key, { client: i.client,
+  await openTeamRow(records, key, { client: i.client,
     order: w.order, seat: "account-manager", attempt: w.seen,
     kind: "host-backup-confirmed", status: "open",
     at: new Date(i.now).toISOString(), reasons: [`${w.files!.length} `

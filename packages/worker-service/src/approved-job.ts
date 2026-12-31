@@ -1,5 +1,6 @@
 // The post step as the service's tick runs it: what became a post is
 // reported, and what cannot be one reaches the account manager.
+import { openTeamRow } from "@payroll/contract";
 import { storeApprovedPosts } from "./approved-posts";
 import { filmsWatched } from "./film-watch-job";
 import { jobFailed, type JobEnv, type JobRan } from "./jobs";
@@ -9,7 +10,7 @@ async function fileLeft(e: JobEnv, client: string, piece: string,
   why: string, at: string): Promise<void> {
   const key = `${client}/piece/${piece}/${why.replace(/\W+/g, "-")}`;
   if (await e.records.get("senior-queue", key)) return;
-  await e.records.put("senior-queue", key, { client, piece,
+  await openTeamRow(e.records, key, { client, piece,
     seat: "account-manager", kind: "piece-not-posted", status: "open", at,
     reasons: [why], by: { kind: "system", id: "piece-post" } });
 }

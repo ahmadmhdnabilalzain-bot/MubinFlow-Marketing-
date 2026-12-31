@@ -32,13 +32,12 @@ for (const [kind, order] of Object.entries(TABLES)) {
 test('every clock job has an agent, or is an order whose steps do', () => {
   assert.ok(JOBS.length);
   const walked = Object.values(TABLES).map((o) => `${o}-order`);
-  // an order's loop names none: the step's seat is told (walked above)
-  const none = JOBS.filter((r) => !walked.includes(r.id))
-    .flatMap((r) => [r.id, `${r.id}:o1`])
+  // an order's step is told to its own seat (walked above); the loop
+  // that throws has its row's agent
+  const none = JOBS.flatMap((r) => [r.id, `${r.id}:o1`])
     .filter((name) => !roster.has(jobAgent(name)));
   assert.deepEqual(none, []);
-  const two = JOBS.filter((r) => walked.includes(r.id) && r.agent);
-  assert.deepEqual(two, [], 'an order loop names no agent of its own');
+  assert.ok(walked.every((id) => JOBS.some((r) => r.id === id)));
 });
 
 test('a step or job nobody declared gets none', () => {

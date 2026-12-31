@@ -3,7 +3,8 @@
 // in words is the way out; no time and no silent closing releases it.
 import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 
-import { MarketingAlarm } from "@payroll/contract";
+import { MarketingAlarm, rowSeat,
+} from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkAfterWord,
   marketingTalkNeedsPerson, marketingTalkPaced,
@@ -140,7 +141,8 @@ Promise<boolean> {
     answerBy: first?.answerBy ?? marketingAnswerBy(at),
     figures,
     clientWords: marketingAlarmWords("talk-held", what),
-    owner, ...shelf ? { shelf } : {}, ...ofTalk ? { ofTalk } : {},
+    owner: rowSeat(owner, `the alarm on ${subject}`),
+    ...shelf ? { shelf } : {}, ...ofTalk ? { ofTalk } : {},
     ...waitsOn ? { waitsOn } : {}, ...cause ? { cause } : {},
     ...asked ? { asked } : {}, ...order ? { order } : {},
     ...matter ? { matter } : {} });

@@ -31,27 +31,31 @@ function plant(rel, from, to, name) {
   return faults(found, roster).map((f) => f.why);
 }
 
-const JOBS = 'packages/worker-service/src/jobs-table.ts';
-const job = (who) => ['export const JOBS: readonly JobRow[] = [',
-  'export const JOBS: readonly JobRow[] = [\n  { id: "planted", '
-  + `every: "day", hour: 1,${who} what: "x" },`];
+/** The faults of a row added to the running clock table. */
+function job(who) {
+  const jobs = [{ id: 'planted', every: 'day', hour: 1, what: 'x', ...who },
+    ...runtime.jobs];
+  const found = everyTask(root, { ...runtime, jobs })
+    .filter((t) => t.name === 'planted');
+  assert.ok(found.length, 'the planted job is not listed');
+  return faults(found, roster).map((f) => f.why);
+}
+
 const PLANTS = [
-  ['a job with no agent', '', 'no agent'],
-  ['a job with an unknown agent', ' agent: "ghost-agent",',
+  ['a job with no agent', {}, 'no agent'],
+  ['a job with an unknown agent', { agent: 'ghost-agent' },
     'unknown agent ghost-agent'],
-  ['a job with two owners',
-    ' agent: "copywriter", seat: "web-developer",',
+  ['a job with two owners', { agent: 'copywriter', seat: 'web-developer' },
     'two owners copywriter, web-developer'],
 ];
 for (const [what, who, why] of PLANTS) {
   test(`planted: ${what} is found`, () => {
-    assert.deepEqual(plant(JOBS, ...job(who), 'planted'), [why]);
+    assert.deepEqual(job(who), [why]);
   });
 }
 
 test('planted: a job with one rostered agent passes', () => {
-  assert.deepEqual(plant(JOBS, ...job(' agent: "copywriter",'),
-    'planted'), []);
+  assert.deepEqual(job({ agent: 'copywriter' }), []);
 });
 
 test('planted: a runner step with no agent is found', () => {

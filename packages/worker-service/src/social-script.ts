@@ -8,6 +8,7 @@
 // approved, and no unchecked client text reaches a prompt. A video is
 // made only from its approved
 // script, never before. Statics and carousels have no script step.
+import { openTeamRow } from "@payroll/contract";
 import { reminded } from "./silence-nudge";
 import { later } from "./answer-window";
 import { promised } from "./social-promise";
@@ -281,7 +282,7 @@ export async function watchVideos(c: Ctx) {
       || !s.approvedAt || (Date.parse(c.at) - Date.parse(s.approvedAt))
         / HOUR < ALERT_HOURS) continue;
     s.alerted = c.at;
-    await c.e.records.put("senior-queue",
+    await openTeamRow(c.e.records,
       `${c.client}/${c.order}/${p.id}/video-late`, { client: c.client,
         order: c.order, piece: p.id, seat: "account-manager",
         kind: "video-late", status: "open", at: c.at,

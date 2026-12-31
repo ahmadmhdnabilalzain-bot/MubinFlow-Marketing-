@@ -14,8 +14,8 @@ export function code(src) {
   const packs = src.walk('packages')
     .filter((f) => /^packages\/[\w-]+\/src\//.test(f))
     .filter((f) => !/^packages\/(road|queue)\//.test(f));
-  const tools = [...src.files('tools', '.mjs'), ...src.files('tools/lib',
-    '.mjs')].filter((f) => !/every-task|scenario|seat-sees/.test(f));
+  const tools = src.walk('tools', /(^|\/)(node_modules|fixtures|tests)\//)
+    .filter((f) => !/every-task|scenario|seat-sees/.test(f));
   return [...packs, ...src.walk('apps/web/src'), ...tools]
     .filter((f) => /\.(ts|tsx|mjs)$/.test(f) && !/testkit|\.d\.m?ts$/.test(f));
 }
@@ -93,21 +93,14 @@ function filed(src, file, text) {
 const scheduled = (src) => literals(/\bseat:\s*"[\w-]+"/.exec(src.read(
   'packages/worker-service/src/schedule-post-matter.ts'))?.[0] ?? '');
 
-/** A direct write on the team's queue, under any name the file gives it;
- * a write that only brings a row up to date (`...was`) opens nothing. */
+/** A row opened through the team queue's door (contract). */
 function written(src, file, text) {
-  if (file.endsWith('/team-matter.ts')) return [];
-  const names = [...text.matchAll(/\b(\w+)\s*=\s*["']senior-queue["']/g)]
-    .map((m) => m[1]);
-  const queue = ['["\']senior-queue["\']', 'TEAM_QUEUE', 'TEAM_MATTERS',
-    ...names].join('|');
-  const re = new RegExp(`\\.put\\(\\s*(?:${queue})\\s*,`, 'g');
-  return calls(text, re).flatMap((m) => {
-    const open = text.indexOf('(', m.index);
+  if (/\/(team-matter|marketing-team-door)\.ts$/.test(file)) return [];
+  return calls(text, /(?<![\w.])openTeamRow(?:Once)?\(/g).map((m) => {
+    const open = m.index + m[0].length - 1;
     const row = argsAt(text, open)[2] ?? '';
-    if (/^\{\s*\.\.\.\w+\s*[,}]/.test(row) && !/\bseat\b/.test(row)) return [];
-    return [task('team-row', file, lineAt(text, m.index),
-      'seat of the row written', keyed(row, text) ?? { owners: [] })];
+    return task('team-row', file, lineAt(text, m.index),
+      'seat of the row written', keyed(row, text) ?? { owners: [] });
   });
 }
 

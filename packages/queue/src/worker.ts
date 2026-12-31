@@ -11,7 +11,7 @@ export type WorkerOptions = ExecDeps & { id: string; slots: number;
   idleMs?: number; settings?: QueueSettings;
   sleep?: (ms: number) => Promise<void>;
   /** Told what became of each unit, for the operator's tally. */
-  onDone?: (kind: string, client: string, how: string) => void };
+  onDone?: (kind: string, client: string, how: string, u: Unit) => void };
 
 /** One round: claims what fits and runs it; the number run. */
 export async function workRound(o: WorkerOptions, busy = 0):
@@ -27,7 +27,7 @@ const claimed = async (o: WorkerOptions, free: number) => free <= 0 ? []
 
 async function runUnit(o: WorkerOptions, u: Unit) {
   const how = await execute(o, u);
-  o.onDone?.(u.kind, u.client, how);
+  o.onDone?.(u.kind, u.client, how, u);
 }
 
 type Running = Map<Promise<void>, { u: Unit; renewed: number }>;

@@ -4,6 +4,7 @@
 // A piece the seat returns is made again once with its reasons, then
 // held: the agency is told why, and the seat judges it again each day
 // until it passes, when the piece is released to the client.
+import { changeTeamRow, openTeamRow, TEAM_QUEUE } from "@payroll/contract";
 import type { Counted } from "./social-package";
 import { postWords } from "./delay-late";
 import { delayed, delayMatter, delayPassed } from "./delay-lines";
@@ -31,9 +32,9 @@ import type { HeldRow, JobResult } from "./types";
 
 /** How long a held piece waits before the seat judges it again. */
 export const RECHECK_HOURS = 24;
-const QUEUE = "senior-queue";
+const QUEUE = TEAM_QUEUE;
 /** The seat of the client-comms matter (org/approvals.json). */
-const SEAT = "account-manager";
+const SEAT = "account-manager" as const;
 
 export const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   platform: p.platform, day: p.day, caption: { ...p.caption },
@@ -123,7 +124,7 @@ export async function tellHold(c: Ctx, p: PieceState) {
     team: true, what: postWords(p) });
   if (p.talkHeld) return;
   if (await c.e.records.get(QUEUE, queueKey(c, p)) !== undefined) return;
-  await c.e.records.put(QUEUE, queueKey(c, p), { client: c.client,
+  await openTeamRow(c.e.records, queueKey(c, p), { client: c.client,
     order: c.order, piece: p.id, seat: SEAT, kind: "piece-held",
     status: "open", reasons: p.reasons ?? [], at: c.at,
     by: { kind: "system", id: "social-order" } });
@@ -134,7 +135,7 @@ export async function tellHold(c: Ctx, p: PieceState) {
 async function tellLeft(c: Ctx, p: PieceState) {
   const key = `${c.client}/${c.order}/${p.id}/left`;
   if (await c.e.records.get(QUEUE, key) !== undefined) return;
-  await c.e.records.put(QUEUE, key, { client: c.client, order: c.order,
+  await openTeamRow(c.e.records, key, { client: c.client, order: c.order,
     piece: p.id, seat: SEAT, kind: "piece-left", status: "open",
     reasons: p.left, at: c.at,
     by: { kind: "system", id: "social-order" } });
@@ -322,7 +323,6 @@ async function rejudge(c: Ctx, p: PieceState) {
   await holdOver(c, p);
   keepStory(c.rec, p);
   if (c.rec.making?.shownAt) await show(c, p);
-  const q = await c.e.records.get<object>(QUEUE, queueKey(c, p));
-  if (q) await c.e.records.put(QUEUE, queueKey(c, p), { ...q,
-    status: "released", releasedAt: c.at });
+  await changeTeamRow(c.e.records, queueKey(c, p),
+    { status: "released", releasedAt: c.at });
 }

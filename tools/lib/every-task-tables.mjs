@@ -77,17 +77,24 @@ export function orderSteps(src, runtime) {
   ];
 }
 
-export function clockJobs(src) {
-  const file = `${WS}/jobs-table.ts`;
-  const text = bare(src.read(file));
-  const b = constBlock(text, 'JOBS');
-  return [...b.all.matchAll(/\{\s*id:\s*"([\w-]+)"/g)].map((m) => {
-    const at = b.at + m.index;
-    const owners = declared(blockAt(text, at), text);
-    return task('clock-job', m[1], file, lineAt(text, at), owners,
-      owners.length ? 'declared on the JOBS row' : 'JOBS row names no agent');
+/** The line of `file` that names `id`. */
+const rowLine = (text, id) => lineAt(text, Math.max(0,
+  text.search(new RegExp(`(id|kind): "${id}"`))));
+
+/** The tables as they run: no row is missed for how it is written. */
+function tableTasks(src, file, kind, rows, key, per = () => null) {
+  const text = src.read(file);
+  return rows.map((r) => {
+    const owners = ['agent', 'seat', 'owner'].flatMap((k) => r[k] ?? []);
+    const many = owners.length ? null : per(r[key]);
+    return task(kind, r[key], file, rowLine(text, r[key]), owners,
+      owners.length ? 'declared on the row' : many ? 'per unit'
+        : 'the row names no agent', many ? { per: many } : {});
   });
 }
+
+export const clockJobs = (src, runtime) => tableTasks(src,
+  `${WS}/jobs-table.ts`, 'clock-job', runtime.jobs, 'id');
 
 /** Runner steps (`{ id, everyMs }`) and order machines (`{ id, owns }`). */
 export function runnerSteps(src) {
@@ -106,19 +113,10 @@ export function runnerSteps(src) {
   });
 }
 
-export function queueKinds(src) {
-  const file = `${HP}/config.ts`;
-  const text = bare(src.read(file));
-  return [...text.matchAll(/\{\s*kind:\s*"([\w-]+)",\s*priority/g)]
-    .map((m) => {
-      const owners = declared(blockAt(text, m.index), text);
-      const per = m[1] === 'agent-run'
-        ? 'the agent of the queued task (handlers.ts agentHandler)' : null;
-      return task('queue-kind', m[1], file, lineAt(text, m.index), owners,
-        owners.length ? 'declared on the row' : per ? 'per unit'
-          : 'the kind names no agent', per ? { per } : {});
-    });
-}
+export const queueKinds = (src, runtime) => tableTasks(src,
+  `${HP}/config.ts`, 'queue-kind', runtime.kinds, 'kind', (kind) =>
+    (kind === 'agent-run'
+      ? 'the agent of the queued task (handlers.ts agentHandler)' : null));
 
 const spoken = (s) => ` ${s.toLowerCase().replace(/[^a-z]+/g, ' ')} `;
 

@@ -2,6 +2,7 @@
 // Manager for each piece, and at each clock step a release the client
 // already asked for goes by itself once the talk is confirmed. The doors
 // ask; this never decides (no limit ends a talk, 5ds).
+import { openTeamRow } from "@payroll/contract";
 import {
   type MarketingStep,
 } from "@payroll/engine/marketing";
@@ -20,7 +21,7 @@ export async function talkHoldRow(records: ServiceRecords, client: string,
   const key = `${client}/talk-holds/${piece}`;
   const was = await records.get<Row>("senior-queue", key);
   if ((was?.status === "open") === (why !== null)) return;
-  await records.put("senior-queue", key, { client, order: "-", piece,
+  await openTeamRow(records, key, { client, order: "-", piece,
     seat: "account-manager", kind: "talk-holds-piece",
     status: why === null ? "closed" : "open", at: now,
     reasons: [why ?? "it is no longer held"],

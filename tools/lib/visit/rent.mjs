@@ -39,7 +39,7 @@ export function graphql(query, variables) {
     return Promise.reject(new Error('no real RunPod from a test'));
   }
   return withUsage({ job: 'INT-site-visit', step: 'machine',
-    role: 'visitor', service: 'website', root: ROOT() }, async () => {
+    role: 'web-developer', service: 'website', root: ROOT() }, async () => {
     const r = await gatedFetch(API, { method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ query, variables }) });

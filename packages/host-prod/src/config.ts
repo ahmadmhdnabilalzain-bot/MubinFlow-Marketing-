@@ -3,6 +3,7 @@
 // NAMES of the secrets and of the environment variables that hold
 // them. A value of a secret is never in it. `parseConfig` checks it;
 // `buildHost` (build.ts) turns it into the host.
+import { MarketingAgentId } from "@payroll/contract";
 import { z } from "zod";
 
 /** The models the app may run on: the agents' own pair. */
@@ -47,7 +48,7 @@ const KindRow = z.strictObject({
   perClient: z.number().int().min(1).max(50),
   /** Who is told when a unit of this kind is out of tries; `agent-run`
    * names none: the task has its own agent. */
-  agent: z.string().max(40).optional(),
+  agent: MarketingAgentId.optional(),
 });
 
 export const HostConfigSchema = z.strictObject({
@@ -215,6 +216,20 @@ export const DEFAULT_KINDS: readonly z.infer<typeof KindRow>[] = [
   { kind: "social-post", priority: 6, perClient: 2,
     agent: "social-media-manager" },
 ];
+
+/** The one agent of a unit: its task's for an `agent-run`, else its
+ * kind's row (the configuration's, or the default table's); undefined
+ * where neither names one. */
+export function agentOfUnit(u: { kind: string; payload?: unknown },
+  kinds: typeof DEFAULT_KINDS = DEFAULT_KINDS): string | undefined {
+  if (u.kind === "agent-run") {
+    return (u.payload as { task?: { agent?: string } } | null | undefined)
+      ?.task?.agent;
+  }
+  const of = (rows: typeof DEFAULT_KINDS) =>
+    rows.find((k) => k.kind === u.kind)?.agent;
+  return of(kinds) ?? of(DEFAULT_KINDS);
+}
 
 /** Most a client may be lent: three quarters of the slots. */
 export const lendMax = (slots: number): number => Math.floor(slots * 0.75);

@@ -58,8 +58,12 @@ export async function runtimeOf(root) {
     '../../apps/web/src/server/door-seats.ts');
   const { marketingTalkRuler: ruler } = await import(
     '../../packages/engine/src/marketing/talks.ts');
+  const { JOBS: jobs } = await import(
+    '../../packages/worker-service/src/jobs-table.ts');
+  const { DEFAULT_KINDS: kinds } = await import(
+    '../../packages/host-prod/src/config.ts');
   return { holders: await holdersOf(root), talkers: TALKERS, seatOf,
-    doorSeat, ruler };
+    doorSeat, ruler, jobs, kinds };
 }
 
 export function everyTask(root, runtime, overlay) {

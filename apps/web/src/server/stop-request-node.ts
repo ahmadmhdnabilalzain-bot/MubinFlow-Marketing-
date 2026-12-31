@@ -3,16 +3,22 @@
 import {
   fileMatter, queueClientMessage, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
-import { marketingClientLine } from "@payroll/contract";
+import {
+  marketingClientLine, rowSeat, TEAM_QUEUE,
+} from "@payroll/contract";
 
 export async function fileStop(records: ServiceRecords, ports: unknown,
   o: { client: string; id: string; words: string; seat: string;
     at: string }): Promise<void> {
   const { client, id, at } = o;
   const key = `${client}/stop-request/${id}`;
-  if (await records.get("senior-queue", key)) return;
-  await fileMatter({ records } as never, key, { client,
-    kind: "client-asks-to-stop", at, seat: o.seat, reasons: [o.words] });
+  // a second send files no second row; the answer is still owed where
+  // the first one failed after the row (the message has its own key)
+  if (!await records.get(TEAM_QUEUE, key)) {
+    await fileMatter({ records } as never, key, { client,
+      kind: "client-asks-to-stop", at,
+      seat: rowSeat(o.seat, `the stop request ${id}`), reasons: [o.words] });
+  }
   await queueClientMessage({ host: { ports }, records } as never, { client,
     key: `stop-request/${id}`, kind: "stage", at,
     ...marketingClientLine("support-entry.ack") });

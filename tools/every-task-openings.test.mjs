@@ -29,10 +29,11 @@ const why = (t) => faultOf(t, roster);
 
 const ROADS = [
   ['team-row', 'await fileMatter(e, "k", { seat: "copywriter" });'],
-  ['team-row', 'await e.records.put("senior-queue", "k", '
+  ['team-row', 'await openTeamRow(e.records, "k", '
     + '{ client: "c", seat: "copywriter", status: "open" });'],
-  ['team-row', 'const DESK = "senior-queue";\n  await e.records.put(DESK, '
-    + '"k", { client: "c", seat: "copywriter", status: "open" });'],
+  ['team-row', 'await openTeamRowOnce(e.records, "k", '
+    + '{ client: "c", seat: "copywriter", status: "open" });'],
+  ['held-row', "fileHeld(file, { order: 'j', matter: 'm' });"],
   ['alarm', 'await marketingHeldAlarm(e.s, "c", "x", "y", "z", e.at, '
     + '"run", "copywriter");'],
   ['seat-task', 'await e.tx.create("c", "task", '
@@ -54,7 +55,7 @@ for (const [kind, code] of ROADS) {
 }
 
 test('planted: a team row with no agent is found', () => {
-  const { mine } = opened('await e.records.put("senior-queue", "k", '
+  const { mine } = opened('await openTeamRow(e.records, "k", '
     + '{ client: "c", status: "open" });');
   assert.deepEqual(mine.map(why), ['no agent']);
 });

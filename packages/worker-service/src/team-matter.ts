@@ -1,14 +1,17 @@
 // A job's matter on the team's queue (`senior-queue`), so a person sees
 // it. The host tells the team about it; this service sends nothing to
 // an operator.
+import {
+  changeTeamRow, openTeamRow, TEAM_QUEUE, type MarketingAgentId,
+} from "@payroll/contract";
 import type { JobEnv, JobState } from "./jobs";
 
-export const TEAM_MATTERS = "senior-queue";
+export const TEAM_MATTERS = TEAM_QUEUE;
 
 export type Matter = { client: string; order?: string; kind: string;
   at: string; reasons: string[];
   /** Who is told. No row has a default owner (LEDGER, task 4). */
-  seat: string;
+  seat: MarketingAgentId;
   /** Worse than a wait: a team already told is told again. */
   grave?: boolean };
 type Filed = Matter & { status: string };
@@ -34,14 +37,14 @@ export async function fileMatter(e: JobEnv, key: string, m: Matter):
   const had = await e.records.get<Filed>(TEAM_MATTERS, key);
   if (had?.status === "open" && !await back(e, key, had.at, m)) {
     const worse = m.grave === true && !had.grave;
-    if (!worse && String(had.reasons) === String(m.reasons)) return;
-    // the newest reason always; a new opening only when it got worse
-    await e.records.put(TEAM_MATTERS, key, { ...had, reasons: m.reasons,
+    if (!worse && had.seat === m.seat
+      && String(had.reasons) === String(m.reasons)) return;
+    // the newest reason and agent always; a new opening when it is worse
+    await changeTeamRow(e.records, key, { reasons: m.reasons, seat: m.seat,
       ...(worse ? { grave: true, at: m.at } : {}) });
     return;
   }
-  await e.records.put(TEAM_MATTERS, key,
-    { ...m, status: "open" });
+  await openTeamRow(e.records, key, { ...m, status: "open" });
 }
 
 const HELD_READ_BACK = "held-by-read-back";
@@ -65,7 +68,7 @@ export async function clearMatter(e: JobEnv, key: string):
   Promise<void> {
   const had = await e.records.get<Filed>(TEAM_MATTERS, key);
   if (had?.status === "open") {
-    await e.records.put(TEAM_MATTERS, key, { ...had, status: "cleared" });
+    await changeTeamRow(e.records, key, { status: "cleared" });
   }
 }
 
@@ -94,8 +97,7 @@ export async function freed(e: JobEnv, key: string): Promise<boolean> {
 export async function spendMark(e: JobEnv, key: string, at: string):
   Promise<boolean> {
   if (!await freed(e, key)) return false;
-  const had = await e.records.get<Filed>(TEAM_MATTERS, key);
-  await e.records.put(TEAM_MATTERS, key, { ...had!, at });
+  await changeTeamRow(e.records, key, { at });
   return true;
 }
 
@@ -105,6 +107,5 @@ export async function stoppedMatter(e: JobEnv, key: string, m: Matter):
   Promise<void> {
   const done = await doneAt(e, key);
   if (done === undefined || m.at <= done) return fileMatter(e, key, m);
-  await e.records.put(TEAM_MATTERS, key,
-    { ...m, status: "open" });
+  await openTeamRow(e.records, key, { ...m, status: "open" });
 }

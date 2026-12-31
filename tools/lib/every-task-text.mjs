@@ -16,10 +16,13 @@ export function sourceOf(root, overlay = {}) {
   const has = (rel) => overlay[rel] !== undefined
     || (fs.existsSync(path.join(root, rel))
       && fs.statSync(path.join(root, rel)).isFile());
-  const walk = (dir) => fs.readdirSync(path.join(root, dir),
-    { withFileTypes: true }).flatMap((e) => (e.isDirectory()
-    ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]))
-    .filter((f) => !f.includes('.test.')).sort();
+  const walk = (dir, skip = /(^|\/)node_modules\//) => fs.readdirSync(
+    path.join(root, dir), { withFileTypes: true }).flatMap((e) => {
+    const at = `${dir}/${e.name}`;
+    if (e.isDirectory()) return skip.test(`${at}/`) ? [] : walk(at, skip);
+    return e.isFile() && !skip.test(at) && !e.name.includes('.test.')
+      ? [at] : [];
+  }).sort();
   return { root, read, json, files, has, walk };
 }
 

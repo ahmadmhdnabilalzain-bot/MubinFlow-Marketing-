@@ -2,6 +2,7 @@
 // 48 hours unless they chose longer, or never. Also when the client was
 // really told of something, and the team's note when the setting cannot
 // be read for long.
+import { changeTeamRow, openTeamRow } from "@payroll/contract";
 import { MARKETING_SILENCE_DEFAULT_HOURS } from "@payroll/engine/marketing";
 import type { ServiceRecords } from "./records";
 
@@ -40,12 +41,12 @@ export async function watchUnsent(records: ServiceRecords,
   const key = `${client}/client-not-told`;
   const was = await records.get<{ status: string }>("senior-queue", key);
   if (late.length === 0) {
-    if (was?.status === "open") await records.put("senior-queue", key,
-      { ...was, status: "closed" });
+    if (was?.status === "open") await changeTeamRow(records, key,
+      { status: "closed" });
     return;
   }
   if (was?.status === "open") return;
-  await records.put("senior-queue", key, { client, order: "-",
+  await openTeamRow(records, key, { client, order: "-",
     piece: "-", seat: "account-manager", kind: "client-not-told",
     status: "open", at: now, reasons: [`a message to the client has not `
       + `been sent since ${late[0]}: check the mail sender and the `
@@ -64,8 +65,8 @@ export async function noteUnread(records: ServiceRecords, client: string,
   unread: boolean, now: string): Promise<void> {
   const was = await records.get<Unread>(UNREAD, client);
   const key = `${client}/silence-setting-unread`;
-  const item = (status: string, since: string) => records.put(
-    "senior-queue", key, { client, order: "-", piece: "-",
+  const item = (status: string, since: string) => openTeamRow(
+    records, key, { client, order: "-", piece: "-",
       seat: "account-manager", kind: "silence-setting-unread", status,
       at: now, reasons: [`the client's approval setting cannot be read `
         + `since ${since}: nothing is approved by silence until it is`],

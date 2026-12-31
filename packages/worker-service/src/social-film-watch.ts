@@ -1,6 +1,7 @@
 // Silence approves only what our team has let go (LEDGER 4ry): a film
 // the posting gate would hold as unwatched is left out of it, stands on
 // the team's page, and the client reads once that it follows.
+import { changeTeamRow } from "@payroll/contract";
 import { marketingUnpassedSent } from "@payroll/marketing/marketing";
 import { closeFilms, filmStands } from "./film-watch-job";
 import { answerOf, lineFor, previewOf, tell, type Ctx }
@@ -79,7 +80,7 @@ export async function clientSaidYes(c: Ctx, p: PieceState) {
     `${c.client}/film/order/`)) {
     if (value.order !== c.order || value.piece !== p.id
       || value.status !== "open") continue;
-    await c.e.records.put("senior-queue", key, { ...value,
-      status: "released", why: "the client watched it and said yes" });
+    await changeTeamRow(c.e.records, key,
+      { status: "released", why: "the client watched it and said yes" });
   }
 }

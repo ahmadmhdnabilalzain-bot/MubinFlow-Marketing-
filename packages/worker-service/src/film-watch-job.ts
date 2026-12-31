@@ -1,6 +1,7 @@
 // A held film nobody has watched: watching is our team's work, so it
 // stands on the team's page, one item for each file of each version,
 // until it is answered. The client's own yes counts as watched.
+import { changeTeamRow, openTeamRow, TEAM_QUEUE } from "@payroll/contract";
 import {
   marketingFilmExpired, marketingFilmLapsed,
   marketingFilmRounds, marketingFilmSeenByClient, marketingUnpassedFilms,
@@ -9,7 +10,7 @@ import {
 import type { JobEnv } from "./jobs";
 
 const OPEN = ["stored", "held", "awaiting-holder"];
-const QUEUE = "senior-queue";
+const QUEUE = TEAM_QUEUE;
 type Item = { status: string; again?: string };
 const DAY = 86_400_000;
 type Act = Parameters<typeof marketingFilmLapsed>[0];
@@ -28,7 +29,7 @@ export async function closeFilms(e: JobEnv, prefix: string, keep: Set<string>) {
     if (keep.has(key)) continue;
     const was = await e.records.get<Item>(QUEUE, key);
     if (was?.status === "open") {
-      await e.records.put(QUEUE, key, { ...was, status: "released" });
+      await changeTeamRow(e.records, key, { status: "released" });
     }
   }
 }
@@ -44,12 +45,13 @@ export async function filmStands(e: JobEnv, key: string,
     ? { again: at } : {};
   const was = await e.records.get<Item>(QUEUE, key);
   if (!was) {
-    await e.records.put(QUEUE, key, { ...what,
+    await openTeamRow(e.records, key, { ...what,
       seat: "account-manager", kind: "film-unwatched", status: "open", at,
       ...near, reasons: ["nobody has watched this film yet"],
       by: { kind: "system", id: "piece-post" } });
   } else if (was.status !== "open" || (!was.again && near.again)) {
-    await e.records.put(QUEUE, key, { ...near, ...was, status: "open" });
+    await changeTeamRow(e.records, key,
+      { ...near, ...was, status: "open" });
   }
 }
 

@@ -2,6 +2,7 @@
 // gives the queue, the handler of each kind, `enqueue` as the one door
 // for work, and the runner port that turns every agent run into a unit
 // and waits for it. Several processes may serve one queue.
+import { rowSeat } from "@payroll/contract";
 import { runSpendSink } from "./run-spend";
 import { marketingDayPeriodKey } from "@payroll/contract";
 import {
@@ -32,7 +33,9 @@ import {
 } from "@payroll/marketing-runner";
 import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
 import type { MarketingOperatorSettings } from "@payroll/contract";
-import { DEFAULT_KINDS, lendMax, type HostConfig } from "./config";
+import {
+  agentOfUnit, DEFAULT_KINDS, lendMax, type HostConfig,
+} from "./config";
 import { agentHandler, kindHandlers } from "./handlers";
 import { loggedAll } from "./error-log";
 import { PAIR } from "../../../tools/lib/claude-pair.mjs";
@@ -96,6 +99,8 @@ export const RUN_PLAN = { requests: 1, inputTokens: 40_000,
 function door(d: QueueDeps, prio: Record<string, number>) {
   return async (w: NewWork) => {
     if (!(w.kind in prio)) throw new Error(`no such kind: ${w.kind}`);
+    // no unit without its agent; in production it is queued all the same
+    rowSeat(agentOfUnit(w, d.config.kinds), `the unit of kind ${w.kind}`);
     return enqueue(d.db, d.now, { id: `u-${d.ids()}-${randomUUID()
       .slice(0, 8)}`, client: w.client, kind: w.kind,
     priority: prio[w.kind]!, ...(w.key ? { uniqueKey: w.key } : {}),

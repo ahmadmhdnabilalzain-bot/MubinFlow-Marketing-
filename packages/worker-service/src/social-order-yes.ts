@@ -1,5 +1,6 @@
 // A piece whose asked change was ended is never approved by silence: the
 // client is reminded, then our team is told, until the client says yes.
+import { changeTeamRow, openTeamRow } from "@payroll/contract";
 import { MARKETING_REMINDER_HOURS } from "@payroll/engine/marketing";
 import { lineFor, slots, tell, type Ctx } from "./social-order-ctx";
 import { hoursSince, reminderDue } from "./social-order-rules";
@@ -21,7 +22,7 @@ export async function waitForYes(c: Ctx, p: PieceState) {
   if (!p.reminded || hoursSince(p.shownAt, c.at)
     < 2 * MARKETING_REMINDER_HOURS) return;
   if (await c.e.records.get("senior-queue", waitsKey(c, p))) return;
-  await c.e.records.put("senior-queue", waitsKey(c, p), {
+  await openTeamRow(c.e.records, waitsKey(c, p), {
     client: c.client, order: c.order, piece: p.id, seat: "account-manager",
     kind: "waits-for-yes", status: "open", at: c.at,
     reasons: ["we did not make the change; the client has not approved "
@@ -30,7 +31,6 @@ export async function waitForYes(c: Ctx, p: PieceState) {
 
 /** The client's yes ends that row. */
 export async function yesGiven(c: Ctx, p: PieceState) {
-  const row = await c.e.records.get<object>("senior-queue", waitsKey(c, p));
-  if (row) await c.e.records.put("senior-queue", waitsKey(c, p),
-    { ...row, status: "released", releasedAt: c.at });
+  await changeTeamRow(c.e.records, waitsKey(c, p),
+    { status: "released", releasedAt: c.at });
 }

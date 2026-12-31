@@ -2,8 +2,12 @@
 // the people road (people/held.json). The host reads it and tells the
 // Account Manager; the run itself ends with the record's sentence.
 
+import org from '../../org/org.json' with { type: 'json' };
 import { noteHeld } from './paid-held.mjs';
 import { HELD_TO } from './held-to.mjs';
+
+// the agents of the org: the one list, as org/org.json holds it
+const AGENTS = new Set(org.agents.map((a) => a.id));
 
 const sentence = (why) => {
   const s = String(why).replace(/\s+/g, ' ').trim().replace(/\.+$/, '');
@@ -28,6 +32,11 @@ export const heldRow = ({ order, matter, seat, why, at, piece, places,
     || /^\s*undefined\b|\bundefined is held\b/i.test(why)) {
     throw new Error(`the held row for ${matter} names what is not there: ${
       why}`);
+  }
+  // the door of the tools road: it throws, in a run as in a test
+  if (!AGENTS.has(seat)) {
+    throw new Error(`the held row for ${matter} asks ${seat}, not one of `
+      + `the agents: ${why}`);
   }
   noteHeld();
   return { kind: 'held', order, matter, seat, to: HELD_TO,

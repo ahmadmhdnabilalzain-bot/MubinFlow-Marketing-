@@ -16,7 +16,7 @@ const CALLS = [
   `\\bmetered\\(\\s*${NAME},\\s*${NAME}`,
 ].map((p) => new RegExp(p, 'g'));
 // rents a machine and calls no model
-const NO_MODEL = new Set(['visitor']);
+const NO_MODEL = new Set();
 const CODE = /\.(mjs|mts|ts|js)$/;
 const TESTS = /\.test\.|\/tests\//;
 
