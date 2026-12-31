@@ -44,7 +44,7 @@ export const CALLERS = {
   'lib/page-review.mjs': [1, OWN],
   'lib/picture-outage.mjs': [1, OWN],
   'lib/picture-remake.mjs': [3, OWN],
-  'lib/second-read.mjs': [4, STEP],
+  'lib/second-read.mjs': [3, STEP],
   'lib/sector-bar-command.mjs': [1, FLOW],
   'lib/sector-bar-step.mjs': [1, OWN],
   'lib/silent-judge.mjs': [1, OWN],
