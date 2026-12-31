@@ -1,0 +1,11 @@
+node docs/proof/w-task-doors-run.mjs, PostgreSQL 16, the real worker loop.
+
+P1 (post:P1): unit failed
+  demo-bakery/stopped/social-post-P1 [social-media-manager] open
+P2 (post:P2): unit done
+  demo-bakery/stopped/social-post-P1 [social-media-manager] open
+P1 (post:P1:r1): unit done
+  demo-bakery/stopped/social-post-P1 [social-media-manager] cleared
+alert [social-media-manager] Work of the kind social-post for demo-bakery stopped after its last try: the platform refused
+after a planted stranger: demo-bakery/planted [account-manager] open
+after a planted stranger: demo-bakery/stopped/social-post-P1 [social-media-manager] cleared
