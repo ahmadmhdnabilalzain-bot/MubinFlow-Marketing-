@@ -834,7 +834,7 @@ tools:
   - reviewed by: none
   - signed off by: `account-manager`
   - client approval: none
-  - needs first: `client-brief` (signed-off)
+  - needs first: `research-dossier` (signed-off); `client-brief` (signed-off)
   - hands off to: `social-media-manager`, `creative-director`, `ppc-specialist`,
     `performance-lead`, `copywriter` (one Hand-off row for each, and no other;
     the signer and reviewers are reached by the sign-off route, not a Hand-off
@@ -872,7 +872,8 @@ tools:
   - reviewed by: none
   - signed off by: `account-manager`
   - client approval: none
-  - needs first: `client-brief` (signed-off); `research-dossier` (signed-off)
+  - needs first: `marketing-strategy` (signed-off); `client-brief` (signed-off);
+    `research-dossier` (signed-off)
   - hands off to: `creative-director`, `social-media-manager`, `copywriter`,
     `project-manager` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)

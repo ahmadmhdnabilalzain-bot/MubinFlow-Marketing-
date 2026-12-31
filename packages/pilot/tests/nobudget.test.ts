@@ -49,13 +49,13 @@ describe("a client with no budget yet", () => {
     const state = (a: string) => docs.records.filter((r) =>
       r.record.envelope.artifact === a).map((r) => r.record.envelope);
     const brief = state("client-brief")[0]!;
-    expect(brief.signOff && brief.clientApproval && brief.release)
-      .toBeTruthy();
+    expect(brief.signOff && brief.clientApproval).toBeTruthy();
+    expect(brief.release).toBeUndefined();
     // no budget entered: nothing is bought, so no website is assessed
     expect(state("assessment-website")).toEqual([]);
     expect(state("research-dossier")[0]?.signOff).toBeTruthy();
     expect(s.waiting.map((w) => w.artifact).sort()).toEqual(
-      ["arabic-brand-sheet", "brand-guidelines", "marketing-strategy"]);
+      ["brand-guidelines"]);
     expect(s.lines.join("\n")).toMatch(/Left by the file \("only"\)/);
     await o.pilot.close();
   }, 240_000);
