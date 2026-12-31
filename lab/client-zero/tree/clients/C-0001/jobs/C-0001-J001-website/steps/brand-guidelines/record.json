@@ -41,7 +41,7 @@
         "rule": "SCRUB-RULES 2: no finding implying weakness of earlier work; wording only",
         "section": "envelope.handOff, body.copy",
         "status": "open",
-        "text": "Two leftovers still say retake (handOff graphic-designer next line 90; openItems text 'until the order screen is retaken'). Same sense as the scrubbed wording; suggest 'capture' next round."
+        "wrong": "Two leftovers still say retake (handOff graphic-designer next line 90; openItems text 'until the order screen is retaken'). Same sense as the scrubbed wording; suggest 'capture' next round."
       }
     ],
     "returns": 0,
@@ -72,7 +72,7 @@
         "rule": "SCRUB-RULES 2: findings on earlier work become requirements",
         "section": "handOff next; provenance",
         "status": "open",
-        "text": "Two phrases still imply earlier screens were faulty: line 90 'retake screens' and line 571 'until the order screen is retaken'. Capture wording was used in openItems and imagery. Consistency only; no score or verdict."
+        "wrong": "Two phrases still imply earlier screens were faulty: line 90 'retake screens' and line 571 'until the order screen is retaken'. Capture wording was used in openItems and imagery. Consistency only; no score or verdict."
       }
     ],
     "returns": 0,

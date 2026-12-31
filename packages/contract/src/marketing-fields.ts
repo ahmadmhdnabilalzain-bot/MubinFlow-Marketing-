@@ -26,7 +26,7 @@ export function marketingProse(aim: number) {
 export function marketingWhole() {
   return z.string().trim().min(1).max(MARKETING_RUNAWAY_CHARS)
     .regex(PROSE)
-    .describe("in full: what, where, what it must become");
+    .describe("in full: what, where, what it becomes");
 }
 
 /** A percentage from 0 to 100. */

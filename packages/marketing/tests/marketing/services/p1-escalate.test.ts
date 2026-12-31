@@ -13,11 +13,11 @@ async function signedBriefAsking(r: Rig) {
     });
 }
 
-const call = async (r: Rig, summary: string) => {
+const call = async (r: Rig, summary: string, field = "brand.colours") => {
   const { host } = await runFor(r, "marketing-strategist", "start",
     "research-dossier");
   return ask(await host.call("escalate", { client: CLIENT,
-    to: "person", reason: "missing-input", summary, urgent: false }));
+    to: "person", reason: "missing-input", summary, field, urgent: false }));
 };
 
 describe("a missing answer is never escalated", () => {

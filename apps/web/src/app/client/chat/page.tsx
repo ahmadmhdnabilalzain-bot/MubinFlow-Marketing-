@@ -56,7 +56,7 @@ export default async function Messages({ searchParams }: {
     (talk) => chats.asides(seat.client, talk));
   const th = r.ok ? r.value : null;
   const teamQ = await openQuestionFor(seat, seat.client);
-  const asks = (lang === "ar" && teamQ?.askAr) || teamQ?.ask;
+  const asks = teamQ?.ask;
   const other = th && !th.reply && !teamQ
     ? await elsewhereChat(seat, seat.client, sid) : null;
   // what was unread is shown as new now, and is read from here on

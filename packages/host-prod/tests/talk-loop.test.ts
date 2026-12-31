@@ -8,6 +8,8 @@ import { spendGates } from "@payroll/marketing-worker-service";
 import { BUILD_DONE, serviceHost } from "../src";
 import { CLIENT } from "./kit";
 import { world } from "./social-world";
+import { ALL_POINTS }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const ASKER = "00000000-0000-4000-8000-00000000000a";
 const AT = "2026-12-07T09:00:00.000Z";
@@ -21,10 +23,12 @@ async function loop(o: { setUp: boolean; planned?: boolean;
     given.push(text);
     if (given.length === 1) {
       await r.dispatch("consult_answer",
-        { client: CLIENT, consult: "talk-1", answer: ANSWER });
+        { client: CLIENT, consult: "talk-1", answer: ANSWER,
+          points: ALL_POINTS });
     } else {
       await r.dispatch("talk_close", { client: CLIENT, talk: "talk-1",
-        settled: true, words: "Taken." });
+        settled: true, words: "Taken.",
+          points: ALL_POINTS });
     }
     return { reason: "finished", turns: 1, costMicros: 1, usage: {
       inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };

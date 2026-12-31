@@ -341,6 +341,8 @@ export const MarketingEscalateInput = z.strictObject({
   to: z.union([MarketingAgentId, z.literal("person")]),
   reason: MarketingEscalateReason,
   summary: note,
+  /** A missing input: the fact that is missing, by its field. */
+  field: text(1, 100).optional(),
   ref: MarketingRef.optional(),
   urgent: z.boolean(),
 });
@@ -406,7 +408,9 @@ export const MARKETING_TOOLS = {
       + "The project manager and operations manager may also cancel "
       + "a task of the client, with a reason." },
   escalate: { input: MarketingEscalateInput,
-    description: "Hand a matter to an agent or a person, with the reason." },
+    description: "Hand a matter to an agent or a person, with the reason. "
+      + "A missing fact (`missing-input`, with its `field`) is answered "
+      + "inside from what is signed, never by the client." },
   consult: { input: MarketingConsultInput,
     description: "Ask one colleague, or several, before you guess; your "
       + "task waits. Never in place of a review, sign-off or release." },

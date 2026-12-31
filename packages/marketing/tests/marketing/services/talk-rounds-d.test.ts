@@ -5,8 +5,10 @@ import { describe, expect, it } from "vitest";
 import { marketingTalkDue } from "@payroll/engine/marketing";
 import {
   marketingMemoryStore, marketingTalkHold, marketingTeamTalkId,
-  marketingTeamTalkOpen, marketingTeamTalkRun, type MarketingTeamSeats,
+  marketingTeamTalkOpen, type MarketingTeamSeats,
 } from "../../../src/marketing";
+import { marketingTeamTalkRun }
+  from "./pointed-host";
 
 const CLIENT = "cafe", NOW = "2026-12-25T08:00:00Z";
 const KEY = "cafe/launch/J1", ID = marketingTeamTalkId(CLIENT, KEY, NOW);

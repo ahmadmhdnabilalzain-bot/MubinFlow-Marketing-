@@ -1,5 +1,6 @@
 // A seat asked for its word: each asking is filed before it is made, so a
 // run that dies has used it, and three in all is the end of it.
+import type { MarketingTalkPoints } from "@payroll/contract";
 import type { MarketingTalk } from "./talks";
 import { marketingSaid } from "./talk-verdict";
 
@@ -66,4 +67,16 @@ export async function marketingTalkAsked<T>(was: MarketingTalk,
     if (ok(got)) return { t, got };
   }
   return { t, got: null };
+}
+
+/** `t` with the points of `got` on the last turn `by` spoke: beside the
+ * words, never in them. */
+export function marketingTalkPointed(t: MarketingTalk, by: string,
+  got: unknown): MarketingTalk {
+  const points = (got as { points?: unknown } | null)?.points;
+  const at = t.turns.map((x) => x.by === by && x.kind !== "event")
+    .lastIndexOf(true);
+  return points === undefined || at < 0 ? t : { ...t,
+    turns: t.turns.map((x, i) => i === at
+      ? { ...x, points: points as MarketingTalkPoints } : x) };
 }

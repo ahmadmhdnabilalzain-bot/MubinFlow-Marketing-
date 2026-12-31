@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { marketingToolHost } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { marketingRenderDrop }
   from "../../../src/marketing/services/toolhost-render-ledger";
 import { said, submission } from "./m2a-kit";

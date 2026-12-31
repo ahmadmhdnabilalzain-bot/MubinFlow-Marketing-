@@ -3966,27 +3966,6 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Umm Al Quwain
   AR: أم القيوين
 
-### client-questions (6 lines, gated)
-
-- `client-questions.ask`
-  EN: Question about your order: {q}
-  AR: لدينا سؤال عن طلبكم: {q}
-- `client-questions.why`
-  EN: Why we ask: {q}
-  AR: سبب السؤال: {q}
-- `client-questions.blocking`
-  EN: Some of our work waits for your answer.
-  AR: يتوقف جزء من عملنا على إجابتكم.
-- `client-questions.reminder`
-  EN: Gentle reminder, still waiting for you. 
-  AR: تذكير لطيف: لا يزال هذا السؤال بانتظار ردكم. 
-- `client-questions.tapChoice`
-  EN: Tap one answer, or reply in your own words.
-  AR: اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم بكلماتكم.
-- `client-questions.tapFree`
-  EN: Reply in your own words.
-  AR: اكتبوا ردكم بكلماتكم.
-
 ### email-footer (1 line, gated)
 
 - `email-footer.unsubscribe`

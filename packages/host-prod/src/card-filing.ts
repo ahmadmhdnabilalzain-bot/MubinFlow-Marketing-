@@ -6,8 +6,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { MarketingStoredDocument } from "@payroll/contract";
+import { clearMatter, fileMatter }
+  from "@payroll/marketing-worker-service";
 import { marketingSaveVersion } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import { pgRecords } from "./kv";
 
 const DOCS = {
   "concept-cards": { author: "creative-director", from: "client-brief",
@@ -51,10 +54,25 @@ async function withPictures(h: ProdHost, client: string, docs: string,
   return { ...body, cards };
 }
 
-function envelope(name: Name, client: string, date: string) {
+/** The version of the record this one was read from: the newest held
+ * for the job, of those the client said yes to where any is (1 where the
+ * store holds none). */
+async function versionRead(h: ProdHost, client: string, job: string,
+  artifact: string): Promise<number> {
+  const l = await h.ports.store.list(client, "document", (d) =>
+    d.envelope.artifact === artifact
+    && (d.jobNumber === job || d.jobNumber === undefined));
+  if (!l.ok) throw new Error(`card records: ${l.message}`);
+  const held = l.records.map((r) => r.record.envelope);
+  const yes = held.filter((e) => e.clientApproval);
+  return Math.max(1, ...(yes.length ? yes : held).map((e) => e.version));
+}
+
+function envelope(name: Name, client: string, date: string,
+  read: number) {
   const d = DOCS[name];
   return { artifact: name, client, version: 1, date, author: d.author,
-    status: "in-review", builtFrom: [{ artifact: d.from, version: 1 }],
+    status: "in-review", builtFrom: [{ artifact: d.from, version: read }],
     reviews: [], openItems: [],
     handOff: d.to.map((to) => ({ to, next: "takes the record on" })) };
 }
@@ -123,14 +141,22 @@ async function fileOne(h: ProdHost, client: string, job: string,
   if (name === "card-preview") {
     body = await withPictures(h, client, docs, body);
   }
+  const read = await versionRead(h, client, job, DOCS[name].from);
   const doc = { client, jobNumber: job,
-    envelope: envelope(name, client, h.time.iso().slice(0, 10)), body };
+    envelope: envelope(name, client, h.time.iso().slice(0, 10), read),
+    body };
   const env = { store: h.ports.store, now: h.time.iso } as never;
   const r = await marketingSaveVersion(env,
     { kind: "agent", id: DOCS[name].author }, doc);
+  const team = { records: pgRecords(h.db, h.time.iso) } as never;
+  const row = `${client}/card-record/${job}/${name}`;
   if (!r.ok) {
-    throw new Error(`card records: ${name}: ${r.message}: ${why(doc)}`);
+    const refused = `card records: ${name}: ${r.message}: ${why(doc)}`;
+    await fileMatter(team, row, { client, kind: "card-record-refused",
+      at: h.time.iso(), reasons: [refused] });
+    throw new Error(refused);
   }
+  await clearMatter(team, row);
 }
 
 /** Files what the order has finished and the store lacks. */

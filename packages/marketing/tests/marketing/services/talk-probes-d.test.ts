@@ -3,8 +3,10 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingMemoryStore, marketingTalkHold,
-  marketingTeamTalkId, marketingTeamTalkOpen, marketingTeamTalkRun,
+  marketingTeamTalkId, marketingTeamTalkOpen,
 } from "../../../src/marketing";
+import { marketingTeamTalkRun }
+  from "./pointed-host";
 import { probeFaults } from "../../../../../tools/talk-probes/shape.mjs";
 
 const NOW = () => "2026-12-25T08:00:00Z";

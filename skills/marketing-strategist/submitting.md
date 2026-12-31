@@ -30,7 +30,9 @@ Where the task gives the body (for example `{}`), submit it exactly as
 given. Never fill a shape with placeholder figures: no zeros, "TBC",
 "0.00", no invented rival, price or share. If the host refuses the
 body, set the task `blocked` with a `note` naming the paths it listed,
-and `escalate` to `account-manager`, reason `missing-input`. Do not
+and `escalate`, reason `missing-input`, with `field` naming the path;
+it is answered inside from what is signed, never by the client; what
+nobody has is left out. Do not
 fix the refusal by inventing a value. Where the shape allows it, a
 field you do not know is `{ "notKnown": "<how it will be found>" }`,
 but only when you write the body yourself.

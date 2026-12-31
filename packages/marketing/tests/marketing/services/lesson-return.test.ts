@@ -103,7 +103,7 @@ describe("held, order, conflicts, age", () => {
     const id = await approved(x);
     marketingLessonTodo(x.lessons, CLIENT, step, "t", at);
     await storeDoc(x.r, ART, 1, "in-review", { ledger: [{ id: "p1",
-      by: "creative-director", version: 1, text: "A rule was broken.",
+      by: "creative-director", version: 1, wrong: "A rule was broken.",
       rule: "the rule", kind: "blocking", ground: "rule",
       state: "fixed", closedBy: "creative-director", closedIn: 2 }] });
     const run = { client: CLIENT, agent: "managing-director" as never,

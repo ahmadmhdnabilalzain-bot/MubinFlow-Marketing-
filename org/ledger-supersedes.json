@@ -710,10 +710,19 @@
    "gone": "all",
    "why": "a later order of work holds"
   },
+  "4at": {
+   "by": [
+    "5de",
+    "5di"
+   ],
+   "gone": "all",
+   "why": "the order is agreed in the chat, five services only"
+  },
   "4bo": {
    "by": [
     "4ro",
-    "4vf"
+    "4vf",
+    "5di"
    ],
    "gone": [
     "prices to follow"

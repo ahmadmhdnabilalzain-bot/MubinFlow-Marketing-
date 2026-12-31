@@ -13,12 +13,15 @@ import type {
 import type { ModelSession, RunLimits } from "@payroll/marketing-runner";
 import { ask } from "./ask";
 
+const points = z.record(z.string(), z.unknown()).optional();
 // no `stands`: the engine asks once more, then holds the talk
 const Ruling = z.strictObject({ stands: z.boolean().optional(),
-  words: z.string().min(1) });
-const Back = z.strictObject({ takeBack: z.boolean(), words: z.string() });
+  words: z.string().min(1), points });
+const Back = z.strictObject({ takeBack: z.boolean(), words: z.string(),
+  points });
 // empty words file nothing: the engine asks again
-const Have = z.strictObject({ confirmed: z.boolean(), words: z.string() });
+const Have = z.strictObject({ confirmed: z.boolean(), words: z.string(),
+  points });
 const LIMITS: RunLimits = {
   maxTurns: 2, maxSeconds: 180, maxCostMicros: 2_000_000,
 };
@@ -44,13 +47,13 @@ export function panelRuler(session: ModelSession, model: string):
       if (!seen) {
         throw new Error("the ruler is not shown the work: nothing is ruled");
       }
-      const { stands, words } = await call(t.ruler!, "A reader and the "
+      const { stands, words, points } = await call(t.ruler!, "A reader and the "
         + "writer did not agree on a piece. Rule in two sentences in "
         + "words. Set stands to true where the piece goes on as it is, or "
         + "false where the writer must change it as you say.", t, Ruling,
       seen);
       // without the flag the engine reads it as no ruling, and holds
-      return { stands, words } as MarketingTalkRuling;
+      return { stands, words, points } as MarketingTalkRuling;
     }),
     takeBack: marketingRuling(async (t: MarketingTalk, question: string,
       seen?: MarketingSeen) => {

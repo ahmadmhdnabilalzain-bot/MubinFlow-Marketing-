@@ -6,6 +6,8 @@ import { queuedMessages } from "@payroll/marketing-worker-service";
 import { describe, expect, it } from "vitest";
 import { decideMatters, type DecideDeps } from "../src/team-decide";
 import { AR, EN, rig, say, yes } from "./team-kit";
+import { ALL_POINTS }
+  from "../../../tools/lib/points-testkit.mjs";
 
 describe("a waiting matter is decided by a seat", () => {
   it("the account manager acts, once, and the page shows it", async () => {
@@ -124,7 +126,8 @@ describe("the team talk holds the seats' own words and no others", () => {
   it("files the seat's words as its answer, and what was done as an event",
     async () => {
       const r = await rig({ "account-manager": say("retry"),
-        [RAISER]: JSON.stringify({ settled: true, words: "good" }) },
+        [RAISER]: JSON.stringify({ settled: true, words: "good",
+          points: ALL_POINTS }) },
       "launch-stuck", RAISER);
       await decideMatters(r.d);
       expect((await turns(r.store)).all).toEqual([
@@ -174,7 +177,8 @@ describe("the team talk holds the seats' own words and no others", () => {
   });
 });
 
-const no = JSON.stringify({ settled: false, words: "not yet" });
+const no = JSON.stringify({ settled: false, words: "not yet",
+  points: ALL_POINTS });
 
 describe("after a ruling", () => {
   it("tells the seat the ruling stands, and holds until it says it has it",
@@ -192,7 +196,8 @@ describe("after a ruling", () => {
         if (a.system.includes("the ruling stands") && !settled) {
           return { text: "later" };
         }
-        return { text: JSON.stringify({ settled, words: "as I see it" }) };
+        return { text: JSON.stringify({ settled, words: "as I see it",
+          points: ALL_POINTS }) };
       } };
       await decideMatters(d);
       await decideMatters(d);

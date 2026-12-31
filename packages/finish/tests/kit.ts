@@ -4,9 +4,10 @@
 // and a fake viewer.
 import {
   marketingFlagger, marketingKeyedId, marketingScriptedClassifier,
-  marketingStoreMakeAttempts, marketingTaskId, marketingTodoOf,
-  marketingToolHost, type FinishJobs,
+  marketingStoreMakeAttempts, marketingTaskId, marketingTodoOf, type FinishJobs,
 } from "@payroll/marketing/marketing";
+import { marketingToolHost }
+  from "../../marketing/tests/marketing/services/pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { flowFilmReader } from "../../host-prod/src/flow-film";
 import { FILMS } from "./flow-films";

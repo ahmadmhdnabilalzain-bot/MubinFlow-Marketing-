@@ -7,8 +7,10 @@ import os from "node:os";
 import path from "node:path";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost,
+  marketingTodoOf,
 } from "@payroll/marketing/marketing";
+import { marketingToolHost }
+  from "../../marketing/tests/marketing/services/pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import {
   CLIENT, PERIOD, m2aRig, storeDoc,

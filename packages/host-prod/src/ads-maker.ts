@@ -7,6 +7,7 @@
 // door, no signed brief, or an answer that cannot be read the maker
 // throws, and the machine holds the order under that reason and tries
 // again.
+import { marketingPointsIn } from "@payroll/contract/holding";
 import { aloneSaid, madeOf }
   from "../../../tools/lib/strict-answer.mjs";
 import { noTry } from "../../../tools/lib/seat-silence.mjs";
@@ -203,7 +204,8 @@ export function panelReadOver(ask: Ask, seat = "gulf-reader",
       // a verdict with no reason is no reading
       return (a.verdict === "clear" || a.verdict === "stop"
         || a.verdict === "unsure") && marketingSpoken(why)
-        ? { verdict: a.verdict, why, costMicros: 0 } : none;
+        ? { verdict: a.verdict, why, costMicros: 0,
+          points: marketingPointsIn(text) } : none;
     } catch (e) {
       // a call that is no try is thrown on; any other loss is a failed
       // reading

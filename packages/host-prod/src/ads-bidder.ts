@@ -1,6 +1,7 @@
 // The ads specialist sets the most a click may cost, for one order, and
 // says why. It is asked through the host's model door; an answer that
 // cannot be read is no cap, and the order waits.
+import { marketingPointsIn } from "@payroll/contract/holding";
 import type { MarketingAdsForm } from "@payroll/contract";
 import type { AdsPorts } from "@payroll/marketing-worker-service";
 import type { Ask } from "./search-doors";
@@ -55,6 +56,7 @@ export function capSeatOf(ask: Ask): NonNullable<AdsPorts["capSeat"]> {
     if (!got) return { words: "" };
     const yes = got[a.flag];
     return { ...(typeof yes === "boolean" ? { yes } : {}),
-      words: typeof got.words === "string" ? got.words : "" };
+      words: typeof got.words === "string" ? got.words : "",
+      points: marketingPointsIn(text) };
   };
 }

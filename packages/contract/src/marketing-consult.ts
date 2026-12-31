@@ -29,6 +29,16 @@ export type MarketingConsultRef = z.infer<typeof MarketingConsultRef>;
 
 const agent = text(1, 60);
 
+/** A point is its words, or a list of entries with their own points. */
+const Points = z.record(z.string(), z.union([
+  z.string(), z.array(z.record(z.string(), z.string()))]));
+export type MarketingTalkPoints = z.infer<typeof Points>;
+
+/** The points of a call that speaks to another agent, beside its words. */
+const points = Points.optional().describe("Required: each point of this "
+  + "message, beside your words. A call without them files nothing and "
+  + "answers with the list.");
+
 /** `consult`: an open question to one colleague, or to several in one
  * talk. Documents go by reference. */
 export const MarketingConsultInput = z.strictObject({
@@ -40,6 +50,7 @@ export const MarketingConsultInput = z.strictObject({
   options: z.array(said).min(1).optional(),
   ref: z.union([MarketingConsultRef,
     z.array(MarketingConsultRef).min(1)]).optional(),
+  points,
 });
 export type MarketingConsultInput = z.infer<typeof MarketingConsultInput>;
 
@@ -55,6 +66,7 @@ export const MarketingConsultAnswerInput = z.strictObject({
   /** Only on the take-back question, asked of the manager: whether the
    * earlier "does not stand" is taken back. */
   takeBack: z.boolean().optional(),
+  points,
 });
 export type MarketingConsultAnswerInput =
   z.infer<typeof MarketingConsultAnswerInput>;
@@ -67,6 +79,7 @@ export const MarketingTalkCloseInput = z.strictObject({
   talk: text(1, 120),
   settled: z.boolean(),
   words: said,
+  points,
 });
 export type MarketingTalkCloseInput =
   z.infer<typeof MarketingTalkCloseInput>;
@@ -93,10 +106,6 @@ export { MARKETING_SAY_FULL, MARKETING_SAY_RULING,
   MARKETING_TALK_ROUNDS, MARKETING_TALK_RULING_ASKS }
   from "./marketing-rounds";
 
-/** A point is its words, or a list of entries with their own points. */
-export const MarketingTalkPoints = z.record(z.string(), z.union([
-  z.string(), z.array(z.record(z.string(), z.string()))]));
-export type MarketingTalkPoints = z.infer<typeof MarketingTalkPoints>;
 
 const Turn = z.strictObject({
   by: MarketingAgentId,
@@ -108,7 +117,7 @@ const Turn = z.strictObject({
   at: Timestamp,
   /** What the message holds, point by point (org/talk-content.json),
    * beside its words. A turn from before the points still reads. */
-  points: MarketingTalkPoints.optional(),
+  points: Points.optional(),
   /** A seat said no, or nothing: the talk is held until released. */
   refusal: z.boolean().optional(),
   /** A person released the hold here: asks and tries start again. */
@@ -186,7 +195,8 @@ export const MarketingConsult = z.strictObject({
   jobRef: boundedText(1, 120, "id").optional(),
   state: z.enum(["open", "answered", "confirmed"]),
   channel: z.enum(MARKETING_TALK_CHANNELS),
-  turns: z.array(Turn).min(1),
+  turns: z.array(Turn).min(1, "a talk with no turn was one-way: it is "
+    + "not read (5dg)"),
   /** A task of the talk was cancelled: who, when, and how many turns had
    * been said. The seat's own reason, if it gave one, is the next turn. */
   cancelled: z.strictObject({ by: MarketingAgentId, at: Timestamp,

@@ -1,5 +1,6 @@
 // Phase 2 proof: reviews that converge, scripted. The department heads
-// of a paper with several reviewers (the business kit) review one document; points are data; a
+// of a paper with several reviewers (the business kit) review one
+// document; points are data; a
 // reviewer answers for its own earlier points; the maker answers every
 // point and note; the signer decides after three returns; reviewers who
 // agreed and whose part is untouched are not asked again.

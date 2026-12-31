@@ -230,6 +230,7 @@ export * from "./consent-said";
 export * from "./consent-due";
 export * from "./consent-job";
 export { marketingClientRow } from "./consent-row";
+export { marketingHeldOver } from "./talks-held";
 export { marketingAskAnswer, marketingAskClose, marketingAskGoOn,
   marketingAsks,
   type MarketingAsk }

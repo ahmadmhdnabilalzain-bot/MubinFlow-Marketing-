@@ -4,9 +4,11 @@ import { describe, expect, it } from "vitest";
 import { marketingSeatsAbove } from "@payroll/contract";
 import {
   marketingMemoryStore, marketingTalkHold, marketingTeamTalkId,
-  marketingTeamTalkOpen, marketingTeamTalkRun, MarketingTeamActFailed,
+  marketingTeamTalkOpen, MarketingTeamActFailed,
   type MarketingTeamSeats,
 } from "../../../src/marketing";
+import { marketingTeamTalkRun }
+  from "./pointed-host";
 
 const CLIENT = "cafe", NOW = "2026-12-25T08:00:00Z";
 const KEY = "cafe/launch/J1", ID = marketingTeamTalkId(CLIENT, KEY, NOW);

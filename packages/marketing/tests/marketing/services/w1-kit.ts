@@ -11,9 +11,11 @@ import {
   MARKETING_VIEWER_HOLD, type MarketingTask,
 } from "@payroll/contract";
 import {
-  marketingFlagger, marketingOrchestrator, marketingScriptedClassifier,
-  marketingToolHost, type MarketingOrchestratorOptions,
+marketingFlagger, marketingOrchestrator, marketingScriptedClassifier, type
+  MarketingOrchestratorOptions,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { fakeMedia, fakeViewer, type FakeViewerOptions }
   from "../media-fake";
 import {

@@ -41,7 +41,7 @@
         "rule": "Scrub rule 2: keep neutral facts a maker needs",
         "section": "funnel.weakestStep",
         "status": "open",
-        "text": "Note: weakestStep keeps 'measured 2026-12-16: no way in counted'. It is a neutral measurement and is acceptable under rule 2."
+        "wrong": "Note: weakestStep keeps 'measured 2026-12-16: no way in counted'. It is a neutral measurement and is acceptable under rule 2."
       }
     ],
     "returns": 0,
@@ -72,7 +72,7 @@
         "rule": "Scrub rule 3: nothing else changes",
         "section": "whole document",
         "status": "open",
-        "text": "Field-by-field diff of signed v6 and clean v1: every change is a scrub (rules 1, 2, 4) or the S1 fix. S1 facts match LEDGER 4hi/4hj/4gl (16 or 24 pieces, one zip, no posting) and 4ir (six coming-soon products)."
+        "wrong": "Field-by-field diff of signed v6 and clean v1: every change is a scrub (rules 1, 2, 4) or the S1 fix. S1 facts match LEDGER 4hi/4hj/4gl (16 or 24 pieces, one zip, no posting) and 4ir (six coming-soon products)."
       },
       {
         "id": "P2",
@@ -82,7 +82,7 @@
         "rule": "Scrub rules 1 and 2",
         "section": "kpiTree, pageOne",
         "status": "open",
-        "text": "No owner quote, score or verdict remains. The one KPI removed is the owner-verdict KPI (rule 1). Citations, open questions, claims rows and requirements are all kept. Validator prints VALID."
+        "wrong": "No owner quote, score or verdict remains. The one KPI removed is the owner-verdict KPI (rule 1). Citations, open questions, claims rows and requirements are all kept. Validator prints VALID."
       }
     ],
     "returns": 0,
@@ -113,7 +113,7 @@
         "rule": "Marketing facts must match LEDGER 4hi/4hj/4gl/4ir",
         "section": "pageOne.situation",
         "status": "open",
-        "text": "S1 now states 16 or 24 pieces a month, four piece types, one zip, no posting, and names the six coming-soon products. All match LEDGER 4hi, 4hj, 4gl and 4ir."
+        "wrong": "S1 now states 16 or 24 pieces a month, four piece types, one zip, no posting, and names the six coming-soon products. All match LEDGER 4hi, 4hj, 4gl and 4ir."
       }
     ],
     "returns": 0,
