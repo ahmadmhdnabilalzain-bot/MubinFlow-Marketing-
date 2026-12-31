@@ -42,9 +42,6 @@ border-block-start:1px solid var(--line);padding-block-start:.9rem}
 .sty-name a{display:inline-flex;align-items:center;min-block-size:44px;
 color:inherit;text-decoration:none}
 .sty-name .st-name{font-size:1.15rem;font-weight:700}
-.sty-name .st-name .st-live,.sty-end .st-live,.sty-moment .st-live{
-display:inline-flex;align-items:baseline;gap:.4rem;font-size:1rem;
-font-weight:500;margin-inline-start:.6rem;letter-spacing:0}
 .sty-set{position:relative;padding-block-end:3rem}
 .sty-set>.sty-desk{aspect-ratio:16/10.4}
 .sty-set>.sty-desk img{block-size:100%;object-fit:contain;

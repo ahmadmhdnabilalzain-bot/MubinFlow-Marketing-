@@ -38,8 +38,6 @@
     calc(var(--press) * 5px * var(--move)),
     calc(var(--press) * 5px * var(--move))); --off: 5px; }
 }
-.btn--dark { --fill: var(--ink); --fg: var(--paper); }
-.btn--dark { box-shadow: var(--d) var(--d) 0 var(--accent); }
 .btn--ghost { --fill: transparent; --fg: var(--ink); }
 .btn:disabled { --fill: rgb(21 17 12 / 0.08); --fg: #8a8070;
   cursor: not-allowed; box-shadow: none; border-color: var(--line); }

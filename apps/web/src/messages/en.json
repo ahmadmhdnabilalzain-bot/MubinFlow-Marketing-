@@ -89,8 +89,6 @@
   "operator": {
     "clients": "Clients",
     "clientsLead": "Every client, what waits and for whom.",
-    "noClients": "No client has records yet.",
-    "noStage": "Not started",
     "stage": {
       "onboarding": "Onboarding",
       "strategy": "Strategy",
@@ -101,10 +99,7 @@
       "optimisation": "Optimisation",
       "operations": "Operations"
     },
-    "waitingClient": "For the client: {n}",
-    "waitingOperator": "For you: {n}",
     "lastAct": "{who}: {kind}, {at}",
-    "noAct": "No act yet",
     "kind": {
       "move": "moved a document",
       "release": "released",
@@ -117,20 +112,12 @@
       "arabic-confirmation": "confirmed Arabic",
       "arabic-check": "checked Arabic"
     },
-    "waitingNow": "What waits now",
-    "waitingHint": "Each item says who it waits for and why.",
-    "nothingWaits": "Nothing waits for anyone.",
     "forClient": "For the client",
-    "forOperator": "For you",
     "documents": "Documents",
-    "docsHint": "In the order of work, each with its state and who said what.",
-    "noDocs": "No document is on record.",
     "madeBy": "Made by {who} on {at}",
-    "noReview": "No review is recorded.",
     "agreed": "agreed",
     "asked": "asked for a change",
     "signedBy": "Signed off by {who} on {at}",
-    "notSigned": "Not signed off",
     "clientApproved": "Approved by {who} on {at}",
     "released": "Released",
     "status": {
@@ -140,29 +127,18 @@
       "released": "Released"
     },
     "runs": "What each agent did",
-    "runsHint": "In order; steps that ran at the same time name each other.",
-    "noRuns": "No agent has run yet.",
-    "refusedCalls": "{n} refused",
     "calls": "{n} tool calls",
     "beside": "beside {list}",
     "attempt": "Attempt {n}",
     "turns": "turns",
     "looks": "Looks at sites",
-    "looksHint": "What the viewer saw. A rival's page is yours only.",
-    "noLooks": "No page was looked at.",
     "ownSite": "The client's own page",
-    "noPictures": "No picture was kept.",
-    "lookAlt": "A look at {address}",
     "cost": "Cost so far",
-    "runsCost": "Agent runs",
     "entriesCost": "Recorded costs",
     "entries": "{n} entries",
     "byAgent": "By agent",
     "versions": "Versions",
     "changes": "What the client asked to change",
-    "changesHint": "A no with a comment, sent back to its maker.",
-    "noChanges": "Nothing sent back.",
-    "changesAsked": "Sent back",
     "nav": {
       "label": "Operator pages",
       "clients": "Clients",
@@ -495,10 +471,6 @@
         "behind": "Behind",
         "too-early": "Too early"
       },
-      "saysEarly": "A few more days of figures are needed before this can say.",
-      "saysAhead": "Ahead: {actual} so far against {target}, {gap}% above.",
-      "saysBehind": "Behind: {actual} so far against {target}, {gap}% below.",
-      "saysOn": "On course: {actual} so far against {target}.",
       "target": "Target",
       "actual": "Actual",
       "posts": {
@@ -1032,7 +1004,6 @@
           "2": "To put it there and update it, we need one access",
           "3": "key with four permissions and nothing more."
         },
-        "guideTitle": "How to make the access key",
         "guide": {
           "signIn": "Sign in to your own account at dash.cloudflare.com.",
           "accountId": {
@@ -1058,7 +1029,6 @@
           "2": "cannot update your website after that date."
         },
         "accountId": "Account ID",
-        "accountIdHint": "32 letters and numbers.",
         "token": "Access token",
         "tokenHint": "Paste it here only. It is not shown again.",
         "safe": {
@@ -1068,7 +1038,6 @@
         },
         "send": "Check and save access",
         "held": "Access is held",
-        "givenOn": "Given on {date}.",
         "replace": "Replace the access",
         "remove": "Remove access",
         "removeWarn": {
@@ -1076,9 +1045,6 @@
           "2": "to an earlier version until you give access again. Also delete",
           "3": "the token in Cloudflare, under My Profile, API Tokens."
         },
-        "removeConfirm": "Yes, remove access",
-        "removedOn": "Access removed on {date}.",
-        "ownerOnly": "Only the account owner can give or remove this access.",
         "outcome": {
           "saved": "Access checked and saved.",
           "removed": "Access removed. We no longer hold the token.",
@@ -1157,7 +1123,6 @@
           "1": "Sign in to your {registrar} account yourself,",
           "2": "open your domain and then its DNS settings."
         },
-        "writeDown": "Write down what is there now before you change anything.",
         "record": "Add or change this record:",
         "type": "Type",
         "name": "Name",
@@ -1173,7 +1138,6 @@
           "1": "Before you change name servers, copy every record you",
           "2": "have now to Cloudflare, the mail records above all."
         },
-        "apexRecord": "Then add this record at Cloudflare:",
         "mail": {
           "1": "Leave the mail records (MX, SPF, DKIM, DMARC) as they",
           "2": "are, and do not turn on Email Routing: it replaces them."
@@ -1185,8 +1149,7 @@
         "used": "The record used",
         "checked": "Last checked: {time}",
         "copy": "Copy",
-        "copied": "Copied",
-        "copyFailed": "Select and copy"
+        "copied": "Copied"
       }
     },
     "googleAds": {
@@ -1388,15 +1351,11 @@
     "back": "Health",
     "clients": "Clients",
     "asOf": "As of",
-    "notJoined": "Health is not joined to the queue yet.",
     "alerts": "Alerts",
-    "alertsNone": "No alert has been raised.",
-    "alertsHint": "One alert for each cause; sent through the notifier.",
     "sent": "sent",
     "failed": "not delivered",
     "refused": "not connected",
     "queue": "Queue",
-    "queueHint": "Depth and the oldest unit, by kind.",
     "kind": "Kind",
     "depth": "Waiting",
     "oldest": "Oldest waits",
@@ -1410,16 +1369,13 @@
     "waiting": "Waiting",
     "running": "Running",
     "done": "Done",
-    "failedState": "Failed",
     "held": "Held",
     "failures": "Failures by cause",
     "cause": "Cause",
     "hour": "Last hour",
     "day": "Last day",
-    "noFailures": "No failures in the last day.",
     "rate": "Of {n} runs finished in the last hour, {f} failed.",
     "vendors": "Vendors against their limits",
-    "vendorsHint": "Use of each key in the minute and in the day.",
     "perMinute": "a minute",
     "perDay": "a day",
     "ok": "Within limits",
@@ -1434,23 +1390,16 @@
     "byVendor": "By vendor",
     "budget": "budget",
     "over": "Past the budget",
-    "at80": "Over 80 percent",
     "grants": "Grants about to lapse",
-    "grantsNone": "No grant lapses soon.",
     "days": "{n} days left",
     "lapsed": "lapses within a day",
     "reads": "Daily read",
     "readsHint": "Each client's figures for today.",
-    "rdone": "Read",
     "rpending": "Waiting",
-    "rfailed": "Failed",
-    "rnot-connected": "Not connected",
     "unknown": "Not known",
     "openClient": "Open",
     "spend": "Spend today",
-    "noSpend": "No spend yet.",
     "clientLead": "One client's failures, spend, grants and daily read.",
-    "failuresOf": "Failures of this client",
     "parts": "Parts of the product",
     "partsHint": "Each part is on, off or not connected, and why.",
     "partOn": "on",
@@ -1461,7 +1410,6 @@
     "title": "Costs",
     "lead": "Each part of a piece's cost and the cost of work with no piece.",
     "table": "The cost table",
-    "tableHint": "Setting beside observed, and which is in use.",
     "part": "Part",
     "setting": "Setting",
     "observed": "Observed",
@@ -1472,7 +1420,6 @@
     "per": "per {unit}",
     "whole": "Whole cost",
     "service": "service: {service}",
-    "noTable": "No cost table is kept yet.",
     "parts": {
       "generation": "Generation",
       "finishing": "Finishing",
@@ -1493,11 +1440,8 @@
       "demonstration": "demonstration"
     },
     "clients": "Work that makes no piece, by client",
-    "clientsHint": "The study and each month, from the agents' runs.",
-    "noClients": "No client yet.",
     "study": "Study cost",
     "months": "Account work by month",
-    "noMonths": "No month yet.",
     "unlinked": "{n} runs name no document."
   },
   "unsubscribe": {
@@ -1527,7 +1471,6 @@
     "clientAdsFigures": "Your ads figures",
     "clientWaiting": "What waits for me",
     "clientChat": "Chat about your website",
-    "clientQuestions": "Questions",
     "clientSetup": "Set-up",
     "clientStudy": "Your page study",
     "clientAccount": "Your account",
@@ -1543,17 +1486,12 @@
     "aims": "Aim {aim}. Alarm below {alarm}. Needs {min} assets to mean much.",
     "tooFew": "Under {min} assets so far: the rate concludes nothing.",
     "byAgent": "By agent",
-    "agentHint": "The agent that asked for the paid call.",
     "byService": "By service",
-    "serviceHint": "The service the client's work is booked to.",
-    "byCause": "Waste by cause",
-    "causeHint": "The cause named when an output was refused.",
     "name": "Name",
     "assets": "Assets",
     "rate": "First shot",
     "state": "State",
     "none": "No paid attempt yet.",
-    "noWaste": "No waste yet.",
     "times": "{n} times",
     "status": {
       "meets-aim": "meets the aim",
@@ -1707,7 +1645,6 @@
       "hostingTag": "Guidance only",
       "guideInZip": "Your step-by-step guide is in your site's zip: {name}.",
       "previewTrouble": "Preview blank? Open it in a new tab.",
-      "heroKicker": "Your site now",
       "previewTitle": "Your site, as visitors will see it",
       "approveAgain": "Your site changed. Please check and approve again.",
       "guidePdf": "Download your set-up guide (PDF).",
@@ -1723,8 +1660,6 @@
       "private": "Private space: only you and your account manager see it.",
       "signUpLead": "New here? Make your account in three short steps.",
       "haveAccount": "Already have an account?",
-      "needAccount": "New here?",
-      "goSignUp": "Make an account",
       "goSignIn": "Sign in",
       "choose": "Choose a person"
     }

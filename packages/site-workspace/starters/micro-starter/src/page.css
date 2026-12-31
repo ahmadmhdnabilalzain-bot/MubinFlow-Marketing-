@@ -125,7 +125,6 @@
   --fg: #0d4a2e; }
 .band .btn[data-state='error']:not(:disabled) { --fill: #fff0ec;
   --fg: #a3140a; }
-.sr-legend { position: absolute; left: -9999px; }
 
 .foot { padding-block: 36px 56px; display: flex; flex-wrap: wrap;
   gap: 12px 40px; justify-content: space-between; color: var(--ink-2);

@@ -11,7 +11,6 @@ align-self:stretch;column-gap:.75rem;margin:0;color:var(--ink);
 font-size:clamp(1.25rem,5.3vw,1.6rem);text-wrap:balance}
 :where(:root:not(:lang(ar))) .tr-head .st-name{line-height:1.2}
 :where(:lang(ar)) .tr-head .st-name{line-height:1.7}
-.tr-head .st-name .st-live{margin:0}
 .tr-head .st-name::after{content:"";flex:1 1 1rem;block-size:1px;
 background:var(--rule)}
 .tr p.st-note,.tr-demo{color:var(--muted);margin:0}
