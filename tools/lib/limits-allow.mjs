@@ -90,8 +90,6 @@ export const ALLOW = [
     // which lines are long enough to be missed, none refused
     ['client-docs.mjs', 'wordsOf(l).length > 2'],
   ]),
-  ...stays('where a call was made: the last match before it, no words '
-    + 'cut', [['every-task-openers.mjs', 'text.slice(0, before)']]),
   ...stays('a search query: a long description is shortened to what a '
     + 'search carries; the order keeps it whole', [
     ['concept-rivals.mjs', 'MAX_WORDS'],
