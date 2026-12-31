@@ -25,3 +25,17 @@ test('the ruler on an order reads the chat as it was held', () => {
   assert.ok(got.includes(transcript), got);
   fs.rmSync(root, { recursive: true, force: true });
 });
+
+test('where the host wrote every chat on the order, all are read', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ruler-chat-all-'));
+  const dir = path.join(root, 'internal', 'J1');
+  fs.mkdirSync(dir, { recursive: true });
+  const chatSaid = ['Agency: shall the header stay dark green?',
+    `Client: ${SAID}`, 'Agency: which photo opens the page?',
+    'Client: the second one'];
+  fs.writeFileSync(path.join(dir, 'order.json'),
+    JSON.stringify({ jobNumber: 'J1', chatSaid }));
+  const got = rulingCase({ job: 'J1', root });
+  assert.ok(got.includes(chatSaid.join('\n')), got);
+  fs.rmSync(root, { recursive: true, force: true });
+});

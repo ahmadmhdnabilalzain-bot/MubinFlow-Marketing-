@@ -1,7 +1,9 @@
 // The production host's part of the client's one profile (LEDGER 4zq):
 // a writer's brief with the profile in it, filled on first read from
 // what the Store holds of earlier orders.
-import { marketingExamplesOf } from "@payroll/marketing/marketing";
+import {
+  marketingChatted, marketingExamplesOf,
+} from "@payroll/marketing/marketing";
 import {
   profileStore, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
@@ -76,6 +78,7 @@ export async function orderProfile(h: ProdHost, client: string,
   file: string, env: Env = process.env): Promise<void> {
   await fileOrder(h, client, file, env);
   await orderAnswers(h, client, file);
+  await orderChat(h, client, file);
   const order = JSON.parse(fs.readFileSync(file, "utf8")) as Held;
   if (order.profile && !order.profile.snapshot) return;
   const d = await readDossier(profileRecords(h, env), client,
@@ -100,6 +103,17 @@ export async function orderAnswers(h: ProdHost, client: string,
   if (!said || order.clientSaid === said) return;
   whole(file, `${JSON.stringify({ ...order, clientSaid: said },
     null, 1)}\n`);
+}
+
+/** Every chat of the client on the order file, as the ruler of the
+ * engine road reads it: the tools road's ruler reads it there (5dp). */
+async function orderChat(h: ProdHost, client: string, file: string) {
+  const said = await marketingChatted(h.ports.store, client);
+  // read after the store: a payment may have been put on the file
+  const order = JSON.parse(fs.readFileSync(file, "utf8")) as
+    { chatSaid?: string[] };
+  if (!said.length || order.chatSaid?.join("\n") === said.join("\n")) return;
+  whole(file, `${JSON.stringify({ ...order, chatSaid: said }, null, 1)}\n`);
 }
 
 const whole = (file: string, text: string) => {

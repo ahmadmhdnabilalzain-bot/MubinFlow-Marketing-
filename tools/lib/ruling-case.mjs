@@ -28,7 +28,8 @@ function wordsSaid(dir) {
   }
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   const { amendments } = contextParts(order);
-  const talk = chatOf(order);
+  // every chat of the client, where the host wrote them on the order
+  const talk = order.chatSaid?.join('\n') || chatOf(order);
   const said = [talk, amendments].filter((x) => x && x !== 'none recorded');
   return said.join('\n\n') || 'The client\'s own words are not attached: '
     + 'the order records no conversation and no later change.';
