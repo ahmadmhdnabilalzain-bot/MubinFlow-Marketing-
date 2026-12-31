@@ -28,7 +28,8 @@ const NEEDS = ["client-brief", "website-copy", "website-visuals",
   "website-design",
   "measurement-plan", "website-brief", "website-motion-choice",
   "website-motion"];
-const ASKED = ["client-brief", "website-brief", "website-motion-choice"];
+const ASKED = ["client-brief", "website-copy", "website-brief",
+  "website-motion-choice"];
 const SIGNER: Record<string, string> = { "client-brief": "account-manager",
   "website-copy": "creative-director",
   "website-visuals": "creative-director",
