@@ -206,3 +206,20 @@ test('planted: a builder\'s agent off the roster is found', () => {
   assert.deepEqual(faults(tasks, roster).map((f) => f.why),
     ['unknown agent ghost-agent']);
 });
+
+test('a row written straight into raiseHeld is listed with its `to`', () => {
+  const rows = everyTask(root, runtime)
+    .filter((t) => t.kind === 'held-row');
+  for (const file of ['social-package.ts', 'social-undelivered.ts']) {
+    const mine = rows.filter((t) => t.file.endsWith(file));
+    assert.ok(mine.length, `no row for ${file}`);
+    assert.deepEqual(mine[0].owners, ['account-manager'], file);
+  }
+});
+
+test('planted: a raiseHeld row with no `to` is a fault', () => {
+  const { mine } = opened('await raiseHeld(c, p, [{ order: "o",\n'
+    + '    matter: "m", why: "w", at: "a" }]);');
+  assert.deepEqual(mine.filter((t) => t.kind === 'held-row').map(why),
+    ['no agent']);
+});

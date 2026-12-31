@@ -26,5 +26,7 @@
  "tools/lib/talk-shelf.mjs waitFor",
  "tools/lib/talk-unfinished.mjs note",
  "tools/lib/talk-unfinished.mjs noteStuck",
- "tools/lib/team-gap.mjs tellTeam"
+ "tools/lib/team-gap.mjs tellTeam",
+ "worker-service/social-package.ts packageOnFile",
+ "worker-service/social-undelivered.ts watchUndelivered"
 ]

@@ -16,7 +16,7 @@ export async function packageOnFile(c: Ctx, f: SocialFacts):
   const mine = (c.rec.talkHeld ?? []).filter((h) =>
     h.matter.startsWith(NO_PACKAGE));
   if (f.count === undefined) {
-    await raiseHeld(c, c.rec, [{ order: c.order,
+    await raiseHeld(c, c.rec, [{ order: c.order, to: "account-manager",
       matter: NO_PACKAGE + c.order, at: c.at, why: "no package is on file: "
         + "neither the order's form nor the order itself names package 1 "
         + "(12 pieces) or 2 (24). Nothing is made until one does." }]);

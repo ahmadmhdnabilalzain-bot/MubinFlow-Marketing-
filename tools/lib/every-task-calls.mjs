@@ -29,6 +29,21 @@ const roadOf = (before) => (/fileHeld(In)?\(/.test(before) ? 'held.json'
   : /records\.push\(|approvals/.test(before) ? 'order.approvals'
     : 'filed by its caller');
 
+/** Rows a step writes itself into `raiseHeld`: each names its `to`. */
+function rawRows(src) {
+  return sources(src).flatMap((file) => {
+    const text = bare(src.read(file));
+    const re = /(?<![\w.])raiseHeld\([^;]*?\[(?=\{)/g;
+    return [...text.matchAll(re)].map((m) => {
+      const at = m.index + m[0].length;
+      const to = /\bto:\s*["']([\w-]+)["']/.exec(blockAt(text, at).all)?.[1];
+      return task('held-row', `${under(file)}:${lineAt(text, m.index)}`,
+        file, lineAt(text, m.index), to ? [to] : [],
+        'the row\'s own `to`');
+    });
+  });
+}
+
 /** A held row goes `to` one agent, which held-row.mjs sets; `seat` is
  * the one who was asked. */
 export function heldRows(src) {
@@ -39,7 +54,8 @@ export function heldRows(src) {
   const reads = bare(src.read(rule)).includes('to: HELD_TO,')
     && bare(src.read('packages/worker-service/src/order-held.ts'))
       .includes('row.to,');
-  return sources(src).filter((f) => f !== rule).flatMap((file) => {
+  const made = sources(src).filter((f) => f !== rule);
+  return [...rawRows(src), ...made.flatMap((file) => {
     const text = bare(src.read(file));
     return [...text.matchAll(/(?<![\w.])heldRow\(\{/g)].map((m) => task(
       'held-row', `${under(file)}:${lineAt(text, m.index)}`, file,
@@ -47,7 +63,7 @@ export function heldRows(src) {
       'told by the held alarm (order-held.ts, job-rows-step.ts)',
       { asked: askedOf(blockAt(text, m.index + 'heldRow('.length), text),
         road: roadOf(text.slice(Math.max(0, m.index - 80), m.index)) }));
-  });
+  })];
 }
 
 /** A call whose seat is a variable: the run fills it. */
