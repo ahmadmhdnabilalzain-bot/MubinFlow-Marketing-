@@ -37,7 +37,8 @@ test('every clock job has an agent, or is an order whose steps do', () => {
   const none = JOBS.flatMap((r) => [r.id, `${r.id}:o1`])
     .filter((name) => !roster.has(jobAgent(name)));
   assert.deepEqual(none, []);
-  assert.ok(walked.every((id) => JOBS.some((r) => r.id === id)));
+  assert.deepEqual(walked.filter((id) => !JOBS.some((r) => r.id === id)),
+    []);
 });
 
 test('a step or job nobody declared gets none', () => {
