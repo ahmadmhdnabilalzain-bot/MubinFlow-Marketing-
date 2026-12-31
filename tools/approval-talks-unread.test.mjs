@@ -94,9 +94,8 @@ for (const bad of ['answer', 'have']) {
       for (let n = 0; n < 4; n += 1) {
         await assert.rejects(run(), /529|no JSON object/);
       }
-      // each side is asked in every run, whether or not the other failed;
-      // the first run also asks the asker of the second talk
-      assert.equal(asked, bad === 'have' ? 9 : 4);
+      // each side is asked in every run, whether or not the other failed
+      assert.equal(asked, bad === 'have' ? 8 : 4);
       const counts = order.talks.map((t) => t.asks ?? {});
       // silence uses no try: a woken side keeps the one its wake left it
       assert.ok(counts.flatMap((c) => Object.values(c)).every((n) => n === 2),

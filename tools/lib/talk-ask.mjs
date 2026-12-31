@@ -18,10 +18,11 @@ const count = (t, who, n) => {
 /** An ask whose call broke: no other follows it before the clock. */
 export const BROKE = Symbol('the call broke');
 
-/** The instant of the run that is asking: every asking of one run of a
- * talk is one time on its clock. */
+/** The run that is asking: `instant` names its askings, one time on the
+ * clock of calls; `now` is the run's clock, which its turns are read by. */
 export const runTime = new AsyncLocalStorage();
-const clock = () => runTime.getStore() ?? new Date().toISOString();
+const now = () => runTime.getStore()?.now() ?? new Date().toISOString();
+const clock = () => runTime.getStore()?.instant ?? now();
 const records = () => import(
   '../../packages/engine/src/marketing/talk-calls.ts');
 
@@ -41,9 +42,18 @@ export async function recorded(t, who) {
   };
 }
 
-/** True where `who`'s wait since its last call is still running. */
-export const stillWaits = async (t, who) => Boolean(t.ruler)
-  && (await records()).marketingTalkNotYet(t, who, clock());
+/** True where `who`'s wait since its last call is still running. A call
+ * opened and never ended is a dead run's: it waits its gap like any. */
+export async function stillWaits(t, who) {
+  if (!t.ruler) return false;
+  const r = await records();
+  const last = t.calls?.findLast((c) => c.by === who);
+  if (!last) return false;
+  // this run's own askings are one time; an open call never ends the wait
+  if (last.end && last.at === clock()) return false;
+  if (r.marketingTalkNotYet(t, who, now())) return true;
+  return !last.end && r.marketingTalkDueAt(t, who) > now();
+}
 
 /** `read` of `who`'s answer to `ask()`. Each asking is counted on the talk
  * and filed by `save` before it is made, so a run that dies has used it;
