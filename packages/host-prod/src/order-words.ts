@@ -37,15 +37,24 @@ async function read(h: Host, client: string, of: string) {
 /** A ruling with no order is our fault, not the client's: one row for
  * the seat and step, to operations, on the operator's own file. */
 export function watchLostRulings(h: Host, operator: string | undefined) {
+  type At = { role?: string; step?: string; job?: string };
+  const seat = (at: At) =>
+    `${at.role ?? "a seat"} at ${at.step ?? "no step"}`;
+  const subject = (at: At) =>
+    `ruling with no order: ${seat(at)}, job ${at.job ?? "none"}`;
+  const say = (e: unknown) =>
+    console.error(`[rulings] no row: ${String(e)}`);
   onLostRuling((at) => {
-    const seat = `${at.role ?? "a seat"} at ${at.step ?? "no step"}`;
-    const why = `The ruling of ${seat} (job ${at.job ?? "none"}) had no `
-      + "order in hand, so it was not made. The work waits.";
+    const why = `The ruling of ${seat(at)} (job ${at.job ?? "none"}) had `
+      + "no order in hand, so it was not made. The work waits.";
     if (!operator) return console.error(`[rulings] ${why}`);
-    void marketingHeldAlarm(h.ports.store, operator,
-      `ruling with no order: ${seat}`, "a ruling", why, h.time.iso(),
-      "run", "operations-manager").catch((e: unknown) =>
-      console.error(`[rulings] no row: ${String(e)}: ${why}`));
+    void marketingHeldAlarm(h.ports.store, operator, subject(at),
+      "a ruling", why, h.time.iso(), "run", "operations-manager")
+      .catch(say);
+  }, (at) => {
+    if (!operator) return;
+    void marketingHeldOver(h.ports.store, operator, subject(at),
+      "the order is in hand", h.time.iso()).catch(say);
   });
 }
 

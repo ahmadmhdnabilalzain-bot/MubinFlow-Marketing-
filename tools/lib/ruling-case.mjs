@@ -9,6 +9,7 @@ import { briefOf, DoorRefusal } from './model-door.mjs';
 import { chatOf, contextParts } from './order-context.mjs';
 import { deciding, modelNow, questionDecided, workDecided }
   from './ruling-model.mjs';
+import { noAnswer } from './seat-silence.mjs';
 import { orderFileInHand } from './sector-bar-door.mjs';
 import { workOf } from './work-read.mjs';
 import { jobDir, usageContext } from './usage.mjs';
@@ -43,7 +44,9 @@ export const withOrderWords = (of, read, work) =>
 export const requireOrderWords = () => { held.strict = true; };
 
 /** Who is told of a ruling stopped for want of an order. */
-export const onLostRuling = (tell) => { held.lost = tell; };
+export const onLostRuling = (tell, found) => {
+  Object.assign(held, { lost: tell, found });
+};
 
 /** `ask()`, after the order's words are read where an order is in hand. */
 export const chatFirst = (ask) => {
@@ -56,12 +59,14 @@ export const chatFirst = (ask) => {
 function caseInHand(at) {
   const got = held.said.getStore();
   if (got?.words?.length) {
+    held.found?.(at);
     return ['--- the client\'s brief ---', got.brief,
       '--- the client\'s own words ---', got.words.join('\n')].join('\n\n');
   }
   if (held.order.getStore() || (held.strict && !ours(at.job))) {
     if (!held.order.getStore()) held.lost?.(at);
-    throw new Error(`no ruling: no order in hand, or no words of the client `
+    // a silence: held and asked again on the talk's times, never failed
+    throw noAnswer(`no ruling: no order in hand, or no words of the client `
       + `on it (job ${at.job ?? 'none'})`);
   }
   return null;

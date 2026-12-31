@@ -8,5 +8,6 @@ export function rulingCase(at?: { job?: string; root?: string;
   service?: string }): string;
 export function casedSeat<S extends { ask(q: string): unknown }>(
   seat: S, at: object): S;
-export function onLostRuling(tell: (at: { role?: string;
-  step?: string; job?: string }) => void): void;
+type LostAt = { role?: string; step?: string; job?: string };
+export function onLostRuling(tell: (at: LostAt) => void,
+  found?: (at: LostAt) => void): void;

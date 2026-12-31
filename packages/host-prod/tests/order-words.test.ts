@@ -124,6 +124,6 @@ it("a ruling stopped for want of an order files one row to operations",
     const rows = got.ok ? got.records.map((r) => r.record as
       { subject: string; owner?: string; figures: string }) : [];
     expect(rows.map((r) => [r.subject, r.owner])).toEqual([[
-      "ruling with no order: quality-reviewer at release-gate",
+      "ruling with no order: quality-reviewer at release-gate, job none",
       "operations-manager"]]);
   });
