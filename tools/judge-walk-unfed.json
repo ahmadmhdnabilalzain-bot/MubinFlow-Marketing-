@@ -1,4 +1,5 @@
 {
+ "../logo-beat": "outside lib, not fed",
  "../cd-judge": "outside lib, not fed",
  "../effects-beat": "outside lib, not fed",
  "../effects-imagery-judge": "outside lib, not fed",
@@ -41,7 +42,6 @@
  "read-back": "not fed: reads kept files, no seat answer here",
  "rich-ask": "not fed: made content, judged afterwards",
  "rule-talks": "not fed: verdict read by a strict shared reader",
- "scheduler-wiring": "passes a channel on; judges nothing",
  "screen-choice-command": "not fed: reads kept files, no seat answer here",
  "sector-bar-step": "not fed: verdict read by a strict shared reader",
  "social-buyer-profile": "not fed: made content, judged afterwards",

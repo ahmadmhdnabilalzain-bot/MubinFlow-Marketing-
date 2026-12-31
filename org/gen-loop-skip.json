@@ -7,6 +7,12 @@
  ],
  "infra": [
     {
+   "why": "reads the usage files",
+   "files": [
+    "tools/usage-report.mjs"
+   ]
+  },
+  {
       "why": "media_make's writer seat: prompt-write.mjs drafts and reviews",
       "files": ["tools/lib/prompt-write.mjs"]
     },
@@ -307,6 +313,9 @@
   {
    "why": "a judge or beat check: it scores a made piece, makes none",
    "files": [
+      "tools/pack-beat.mjs",
+      "tools/mockup-beat.mjs",
+      "tools/logo-beat.mjs",
     "tools/cd-judge.mjs",
     "tools/lib/build-match-command.mjs",
     "tools/concept-bench.mjs",

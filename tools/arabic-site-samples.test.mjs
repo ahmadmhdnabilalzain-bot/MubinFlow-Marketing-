@@ -27,7 +27,7 @@ const SAMPLE_FILES = [
 // our own tools that read them: image makers, our judging shoots, and a
 // count of the element specs
 const OWN_TOOLS = new Set([
-  
+  'tools/template-art.mjs',
   'tools/lib/door-scan-pool.mjs', 'tools/lib/element-library.mjs',
   'tools/lib/pick-catalogues.mjs',
   'tools/arabic-site-samples.test.mjs', 'tools/lib/arabic-scope.mjs',

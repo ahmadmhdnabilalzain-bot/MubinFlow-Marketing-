@@ -160,6 +160,12 @@
  ],
  "open": [
   {
+   "needs": "one-off art script, paused by 4tr: route on resume",
+   "files": [
+    "tools/template-art.mjs"
+   ]
+  },
+  {
    "needs": "one-off art script, paused by 4tr: route on resume"
   }
  ]

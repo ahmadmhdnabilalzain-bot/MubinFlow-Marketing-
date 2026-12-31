@@ -444,6 +444,14 @@
   {"loop": "!lockRun(file)",
    "ends": ["a time limit in the loop throws"]}
  ],
+ "tools/logo-beat.mjs": [
+  {"loop": "t",
+   "ends": ["each pass takes one off the queue, or ends at its limit"]}
+ ],
+ "tools/pack-beat.mjs": [
+  {"loop": "t",
+   "ends": ["each pass takes one off the queue, or ends at its limit"]}
+ ],
  "tools/talk-probes/picture-judge.mjs": [
   {"loop": "n < 6 && !order.signed.includes(STEP)",
    "ends": ["the count in its head rises each pass: n"]}
