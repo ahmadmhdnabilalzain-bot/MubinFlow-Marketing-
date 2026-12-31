@@ -19,7 +19,7 @@ export async function paidOrder(r: Rig, o: { service?: string;
   const by = o.by ?? "u-owner-1";
   const made = await r.host.ports.store.create(r.client, "signup-order", {
     id: o.id ?? `${r.client}-${period.start}-${period.days}d`,
-    client: r.client, period, tier: "standard",
+    client: r.client, period,
     service: o.service ?? "organic-social",
     ...(o.package ? { package: o.package } : {}),
     lines: [{ kind: "service", description: "Plan", quantity: 1,

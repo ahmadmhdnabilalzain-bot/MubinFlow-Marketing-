@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { judgeSeats, talkShelf } from '../lib/talk-shelf.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { pointedText } from '../lib/points-testkit.mjs';
 import { counted } from './calls.mjs';
 import { makes, seesNew, step, walking } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
@@ -32,8 +33,8 @@ export default async function probe() {
       piece += makes(task);
       return '{"takes":true,"words":"I cut it."}';
     }
-    return task.includes('"confirmed"') ? had('I have it.')
-      : ruled('Cut the second panel.');
+    return pointedText(task.includes('"confirmed"') ? had('I have it.')
+      : ruled('Cut the second panel.'));
   });
   const seats = judgeSeats({ job: 'INT-x', ask });
   floor.seats = seats;

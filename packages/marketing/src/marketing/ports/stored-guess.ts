@@ -42,20 +42,6 @@ unknown {
     at === "" ? head : `${at}.${head}`, whose) };
 }
 
-/** The recommendation's old list of assumptions becomes a question to
- * the client for each, naming the order and the field. */
-function assumptions(body: Held, order: string): Held {
-  if (!Object.hasOwn(body, "assumed")) return body;
-  const { assumed, ...rest } = body;
-  const list = held(assumed)["assumptions"];
-  const asked = (Array.isArray(list) ? list : []).map((a) =>
-    `${order}: what is ${String(held(a)["field"])}? We had guessed it, `
-    + "and a guess is not read.");
-  const open = Array.isArray(rest["openQuestions"])
-    ? rest["openQuestions"] : [];
-  return { ...rest, openQuestions: [...open, ...asked] };
-}
-
 type Ask = { field: string; ask: string };
 
 /** A brief row whose evidence is "assumed" is left out, and the client
@@ -113,7 +99,6 @@ export function marketingReadGuesses(record: unknown): unknown {
   const order = `client ${String(r["client"])}, order `
     + String(r["jobNumber"] ?? "not numbered");
   let body = before;
-  if (kind === "agency-recommendation") body = assumptions(body, order);
   const found: string[] = [];
   for (const path of FACTS[kind] ?? []) {
     body = read(body, path.split("."), "", (at) => {

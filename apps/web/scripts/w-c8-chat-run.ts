@@ -31,8 +31,8 @@ writeCap(dir, 0.6);
 process.env["MF_RUN_BUDGET_USD"] = "0.6";
 const w = await jobWorld();
 setChatPeople(runnerChatPeople());
-const r = await w.w.flow.choose(CLIENT, "lean",
-  { start: "2027-02-01", days: 30 }, SERVICE);
+const r = await w.w.flow.choose(CLIENT, { start: "2027-02-01", days: 30 },
+  SERVICE);
 if (!r.ok) throw new Error(r.code);
 const act = (a: object) => runChat({ client: CLIENT, service: SERVICE,
   ...a } as never);

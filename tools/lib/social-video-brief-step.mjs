@@ -47,8 +47,9 @@ export function briefStep(k) {
     const write = async (why) => {
       const got = await door('social-video-brief', 'social-media-manager',
         c, o, () => agents.videoBrief(b, asked, why));
-      if (!got.body) ask(at, jobOf(o), p.id, `for the video ${p.id} we `
-        + `need: ${got.questions.join(' ')}`);
+      // a paid order puts no question to the client (5dq): the team's
+      if (!got.body) ask(at, jobOf(o), p.id, 'fault of our checklist: for '
+        + `the video ${p.id} we need: ${got.questions.join(' ')}`);
       return got.body;
     };
     let body = await write([]);

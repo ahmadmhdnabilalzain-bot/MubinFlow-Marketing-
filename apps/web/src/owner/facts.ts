@@ -10,7 +10,7 @@ import type { FirstShotView } from "../server/data/first-shot";
 import type { StandingRow } from "../server/data/standing";
 
 export type OrderFact = {
-  id: string; client: string; tier: string; service: string | null;
+  id: string; client: string; service: string | null;
   start: string; end: string; state: string; paidAt: string | null;
   /** The stage its work has reached, when the record says; else the
    * client's. */

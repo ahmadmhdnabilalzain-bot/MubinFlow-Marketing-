@@ -51,7 +51,9 @@ in the files below.
 - Task 3, NOT merged: draft pull request 72, from this branch to main. Its
   first whole check (run 52844591019): 35 parts red, 41 green. Save on
   `claude/w-closed-loop` (the shared trunk of the workers, newest version);
-  push here only when no check runs, last commit WITHOUT [skip ci].
+  push here only when no check runs, last commit WITHOUT [skip ci]. A second
+  whole check was started about 00:30Z on the joined version, to show every
+  red that is left; the recommendation document is still in the code there.
 - FOUND AND MENDED TONIGHT, on the trunk: (a) after the client's one yes
   the brief was also "released", so the website and social orders read it
   as not signed and stopped after payment; there is no release any more.

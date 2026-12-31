@@ -44,9 +44,11 @@ export const usedAsIs = () =>
   find((e) => e.signOff === null && !releasable(e));
 export const reviewed = () =>
   find((e) => e.signOff !== null && e.reviewers.length > 0
+    // the Arabic readers are asked only where Arabic is carried
+    && !e.reviewers.some((r) => r === "arabic-editor" || r === "gulf-reader")
     && e.approval === null);
 export const withApprover = () =>
-  find((e) => e.signOff !== null && e.approval !== null && releasable(e));
+  find((e) => e.signOff !== null && e.approval !== null);
 export const clientOwned = () =>
   find((e) => e.inProduct && e.signOff !== null && e.approval === null
     && approvalOf(e.id) === "always" && releasable(e));

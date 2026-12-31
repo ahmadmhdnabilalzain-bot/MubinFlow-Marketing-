@@ -14,6 +14,8 @@ import { adsPreviewOver, type CreativeMaker }
 import type { AdsCreative, AdsPlan } from "../src/ads-ports";
 import { queuedMessages } from "../src/client-messages";
 import { C, FORM, ORDER, own, rig, START } from "./ads-kit";
+import { pointedRead }
+  from "../../../tools/lib/points-testkit.mjs";
 
 type ModelSession = Ask["session"];
 const limits = { maxTurns: 2, maxSeconds: 5, maxCostMicros: 1000 };
@@ -59,8 +61,9 @@ function recorded(script = SCRIPT): ModelSession & { calls: number } {
   } };
   return s;
 }
-const readWith = (s: ModelSession): PanelRead => (q) => blindCheck(
-  { client: "demo", session: s, model: "stand-in", limits }, q);
+const readWith = (s: ModelSession): PanelRead => pointedRead((q) =>
+  blindCheck({ client: "demo", session: s, model: "stand-in", limits },
+    q));
 
 describe("the ads are ranked by the reader panel before spend", () => {
   it("puts the best first, ties in the maker's order, held last",

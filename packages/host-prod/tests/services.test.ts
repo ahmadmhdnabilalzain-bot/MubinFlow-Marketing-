@@ -7,7 +7,7 @@ import { CLIENT, freshDb, FULL, host } from "./kit";
 
 const ORDER = `${CLIENT}-order`;
 const awaiting = (at: string) => ({ id: ORDER, client: CLIENT,
-  tier: "standard", service: "website" as const,
+  service: "website" as const,
   lines: [{ kind: "service" as const, description: "Work", quantity: 1,
     unitFils: 5000, netFils: 5000 }],
   netFils: 5000, grossFils: 5000, 

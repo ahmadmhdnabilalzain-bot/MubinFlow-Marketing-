@@ -3966,27 +3966,6 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Umm Al Quwain
   AR: أم القيوين
 
-### client-questions (6 lines, gated)
-
-- `client-questions.ask`
-  EN: Question about your order: {q}
-  AR: لدينا سؤال عن طلبكم: {q}
-- `client-questions.why`
-  EN: Why we ask: {q}
-  AR: سبب السؤال: {q}
-- `client-questions.blocking`
-  EN: Some of our work waits for your answer.
-  AR: يتوقف جزء من عملنا على إجابتكم.
-- `client-questions.reminder`
-  EN: Gentle reminder, still waiting for you. 
-  AR: تذكير لطيف: لا يزال هذا السؤال بانتظار ردكم. 
-- `client-questions.tapChoice`
-  EN: Tap one answer, or reply in your own words.
-  AR: اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم بكلماتكم.
-- `client-questions.tapFree`
-  EN: Reply in your own words.
-  AR: اكتبوا ردكم بكلماتكم.
-
 ### email-footer (1 line, gated)
 
 - `email-footer.unsubscribe`
@@ -7119,7 +7098,7 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-99 lines sit in gated parts; 1488 lines sit in parts with no gate record at
+85 lines sit in gated parts; 1475 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 69
@@ -7128,7 +7107,7 @@ all and are served as they are. Lines per part:
 - appConcepts: 28
 - appServiceChat: 1
 - client: 2
-- costs: 36
+- costs: 35
 - decide: 22
 - docKeys: 76
 - firstShot: 24
@@ -7151,14 +7130,14 @@ all and are served as they are. Lines per part:
 - me.money: 22
 - me.orders: 16
 - me.piece: 32
-- me.plan: 13
+- me.plan: 7
 - me.questions: 14
 - me.revise: 20
 - me.setup: 91
 - me.tabs: 9
 - me.talk: 22
 - me.thread: 26
-- me.tier: 9
+- me.tier: 3
 - me.waiting: 11
 - operator: 77
 - orderConfirm: 22
@@ -7242,12 +7221,6 @@ all and are served as they are. Lines per part:
 - `me.money.line.boosting`
   EN: Boosting of published pieces
   AR: ترويج المنشورات المنشورة
-- `me.plan.yours`
-  EN: Your tier
-  AR: باقتك
-- `me.plan.perPackage`
-  EN: for one package
-  AR: للباقة الواحدة
 - `me.jobProgress.title`
   EN: Where your site is
   AR: أين وصل موقعك

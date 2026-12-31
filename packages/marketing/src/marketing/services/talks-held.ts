@@ -5,8 +5,8 @@ import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 
 import { MarketingAlarm } from "@payroll/contract";
 import {
-  marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
-  marketingTalkPaced,
+  marketingAlarmWords, marketingAnswerBy, marketingTalkAfterWord,
+  marketingTalkNeedsPerson, marketingTalkPaced,
   marketingTalkDropped, marketingTalkDue, marketingTalkFiled,
   marketingTalkRetries,
   marketingTalkRetry, marketingTalkWaits,
@@ -236,7 +236,11 @@ export async function marketingTalksHeldTold(store: MarketingStore,
   at: string, shelf?: Shelf, order?: string): Promise<void> {
   for (const t of talks.filter((t) => marketingTalkNeedsPerson(t)
     || marketingTalkPaced(t))) {
-    const why = `${what}: ${t.asker} with ${t.to} is held`;
+    // a seat that never gave every point: the row says who left out what
+    const left = marketingTalkAfterWord(t).find((x) => x.kind === "event"
+      && x.text.includes(" left out: "));
+    const why = `${what}: ${t.asker} with ${t.to} is held`
+      + (left ? `. ${left.text}` : "");
     if (!await marketingTalkHeldAlarm(store, client, t, why, at, shelf,
       "talk-open", order)) {
       throw new Error(`no alarm could be raised on talk ${t.id}`);

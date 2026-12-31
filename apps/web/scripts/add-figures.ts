@@ -24,8 +24,7 @@ async function main(folder: string) {
     .toISOString().slice(0, 10);
   const rows = chosenRows();
   await put("targets", { client: CLIENT, period: `${startsOn}-30d`,
-    version: 1, startsOn, chosen: "standard", computedAt: `${t}T05:00:00Z`,
-    tiers: [{ tier: "standard", rows, noBasisYet: [] }] });
+    version: 1, startsOn, computedAt: `${t}T05:00:00Z`, rows, noBasisYet: [] });
   const days = dayRecords(t);
   for (const d of days) await put("daily-reading", d);
   for (const r of rows) {

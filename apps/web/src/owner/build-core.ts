@@ -172,7 +172,7 @@ export function orders(x: Facts): Dataset {
   const by = (s: string) => x.orders.filter((o) => o.state === s).length;
   const stage = (o: Facts["orders"][number]) => stageL(o.stage
     ?? x.clients.find((r) => r.client === o.client)?.stage ?? "");
-  const rows = x.orders.map((o): Cell[] => [o.id, o.client, o.tier,
+  const rows = x.orders.map((o): Cell[] => [o.id, o.client,
     serviceL(o.service), o.start, o.end, orderStateL(o.state),
     stage(o)]);
   return { subject: "orders", asOf: x.asOf,
@@ -188,7 +188,7 @@ export function orders(x: Facts): Dataset {
         "int", by("payment-failed") > 0 ? "bad" : "plain")],
     tables: [table("orders", "Orders", "الطلبات",
       [col("id", "Order", "الطلب"), col("client", "Client", "العميل"),
-        col("tier", "Tier", "الباقة"), col("service", "Service", "الخدمة"),
+        col("service", "Service", "الخدمة"),
         col("start", "From", "من"), col("end", "To", "إلى"),
         col("state", "Payment", "الدفع"),
         col("stage", "Work stage", "مرحلة العمل")], rows,
@@ -228,8 +228,8 @@ export function order(x: Facts, id: string): Dataset | null {
   const waits = (x.views[o.client]?.waiting ?? []).map((w): Cell[] =>
     [w.for, w.what, w.why]);
   return { subject: "order", asOf: x.asOf, title: l(`Order ${o.id}`,
-    `الطلب ${o.id}`), lead: l(`${o.client} · ${o.tier} · ${o.start} → `
-    + `${o.end}`, `${o.client} · ${o.tier} · ${o.start} ← ${o.end}`),
+    `الطلب ${o.id}`), lead: l(`${o.client} · ${o.start} → `
+    + `${o.end}`, `${o.client} · ${o.start} ← ${o.end}`),
   kpis: [kpi("state", "State", "الحالة", orderStateL(o.state), "text"),
     kpi("steps", "Steps", "الخطوات", ts.length),
     kpi("retries", "Retries", "إعادات", sum(ts.map(retried)), "int",

@@ -115,8 +115,6 @@ export async function marketingClientWords(store: Store, client: string,
   throw new MarketingUnread(why);
 }
 
-const SIGNED = ["signed-off", "released"];
-
 /** The newest version of the job's brief the client signed, whole. `of`
  * is the job's number, or the order the job was opened for. */
 export async function marketingBriefOnFile(store: Store, client: string,
@@ -127,9 +125,8 @@ export async function marketingBriefOnFile(store: Store, client: string,
   const got = await store.list(client, "document", (d) =>
     d.jobNumber === job && d.envelope.artifact === "client-brief");
   if (!got.ok) throw new Error(`the signed brief: ${got.message}`);
-  // released comes after signed off: the client's yes still stands
   const signed = got.records.map((r) => r.record).filter((r) =>
-    SIGNED.includes(r.envelope.status)
+    r.envelope.status === "signed-off"
     && r.envelope.clientApproval !== undefined)
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
   return signed ? JSON.stringify(signed.body) : null;

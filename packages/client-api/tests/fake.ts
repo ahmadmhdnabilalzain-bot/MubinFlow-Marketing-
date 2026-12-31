@@ -12,7 +12,7 @@ const deny = { ok: false as const, code: "not-permitted",
   message: "not your client" };
 
 const data = (c: string) => ({
-  order: { id: `ord-${c}`, tier: "lean", state: "paid",
+  order: { id: `ord-${c}`, service: "website", state: "paid",
     period: { start: "2026-12-01", end: "2026-12-31" } },
   job: { number: `J-${c}`, order: `ord-${c}`, title: "Website",
     openedAt: "2026-12-02T08:00:00Z" } });

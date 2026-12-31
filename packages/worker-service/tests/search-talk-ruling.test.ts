@@ -6,6 +6,8 @@ import {
 } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import { seniorApproval } from "../src/search-talk";
+import { pointedSeats }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const AT = "2026-12-25T00:00:00Z";
 const order = () => ({ id: "o1", client: "c1", done: [],
@@ -22,7 +24,7 @@ function ports(stands: boolean, acts = "Taken out as ruled.",
     coded?: boolean } = { verdict: "approved", notes: ["As ruled."] }) {
   const count = { acted: 0, read: 0, all: 0 }, shown: unknown[] = [];
   const given: [string[], string][] = [];
-  return { count, shown, given,
+  return pointedSeats({ count, shown, given,
     approve: async (_s: unknown, seat: string) => {
       count.all += 1;
       if (count.acted === 0) {
@@ -45,7 +47,7 @@ function ports(stands: boolean, acts = "Taken out as ruled.",
       ({ brief: "the signed brief", client: "the client's words", work }),
     rule: async (...a: unknown[]) => { shown.push(a[2]);
       return { words: "Ruled.", stands, drop: [] }; },
-    have: async () => ({ confirmed: true, words: "Accepted." }) };
+    have: async () => ({ confirmed: true, words: "Accepted." }) });
 }
 const run = (o: object, p: object) => seniorApproval(o as never,
   p as never, AT, { seat: "senior-seat" } as never);
@@ -55,13 +57,13 @@ describe("a ruling on the search change set", () => {
     const p = ports(false), put: unknown[] = [];
     let noes = 0, rulings = 0;
     // a "stands" after "does not stand" is what goes to the take-back
-    await run(order(), { ...p, rule: async () => ({ drop: [],
+    await run(order(), pointedSeats({ ...p, rule: async () => ({ drop: [],
       words: "Ruled.", stands: (rulings += 1) > 1 }),
     have: async () => (noes += 1) === 1
       ? { confirmed: false, words: "Which title?" }
       : { confirmed: true, words: "Accepted." },
     takeBack: async (...a: unknown[]) => { put.push(a[3]);
-      return '{"takeBack":true,"words":"It may go on."}'; } });
+      return '{"takeBack":true,"words":"It may go on."}'; } }));
     expect(put[0]).toMatchObject({ brief: "the signed brief",
       client: "the client's words" });
   });

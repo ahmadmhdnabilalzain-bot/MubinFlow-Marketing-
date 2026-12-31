@@ -122,9 +122,24 @@ function assumedChain(collection: string, record: unknown): boolean {
     && hops.some((h) => isHeld(h) && h["howKnown"] === "assumed");
 }
 
+/** Why a get of this stored record is refused. A one-way talk, a consult
+ * with no turns (5dg), is work no longer done. */
+export const marketingUnreadWhy = (collection: string, stored: unknown) =>
+  oneWay(collection, stored)
+    ? "a talk with no turn was one-way: it is not read (5dg)"
+    : "no such record";
+
+function oneWay(collection: string, record: unknown): boolean {
+  if (collection !== "consult" || !isHeld(record)) return false;
+  const { turns, question } = record;
+  return typeof question === "string"
+    && (turns === undefined || (Array.isArray(turns) && !turns.length));
+}
+
 export function marketingReadRetired(collection: string,
   stored: unknown): MarketingRetiredRead {
-  if (GONE.has(collection) || assumedChain(collection, stored)) {
+  if (GONE.has(collection) || assumedChain(collection, stored)
+    || oneWay(collection, stored)) {
     return { hidden: true };
   }
   const record = without(collection, stored);

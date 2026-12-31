@@ -293,7 +293,7 @@ export const RULES = [
     'packages/studio/src/components/counter.ts',
     'packages/marketing/src/marketing/services/gate-arabic.ts',
     'packages/marketing/src/marketing/services/intake-',
-    'packages/marketing/src/marketing/services/toolhost-recommend.ts',
+    'packages/marketing/src/marketing/services/toolhost-shown.ts',
     'packages/marketing/src/marketing/services/survey-map.ts',
     'apps/web/src/client/figures.ts', 'apps/web/src/lib/change-rules.ts',
     'apps/web/src/server/data/mine-brief.ts'], 'detectors and word lists'),

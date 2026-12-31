@@ -73,10 +73,11 @@ export function marketingSaidBack(c: { where?: string | undefined;
   }
 }
 
-/** A point's words: its parts; a point stored before them, its text. */
-export function marketingPointWords(p: { [K in keyof MarketingChange
-  | "text"]?: string | undefined }): string {
-  if (p.wrong === undefined) return p.text ?? "";
+/** A point's words: its parts; where only what is wrong was said, that. */
+export function marketingPointWords(p: { [K in keyof MarketingChange]?:
+  string | undefined }): string {
+  if (p.wrong === undefined) return "";
+  if (p.where === undefined) return p.wrong;
   return `${p.wrong.replace(/[.\s]+$/, "")}. Where: ${p.where}. It must `
     + `become: ${p.becomes}. How: ${p.how}. Keep: ${p.stays}.`;
 }
@@ -102,14 +103,13 @@ export const MarketingPoint = z.strictObject({
 });
 export type MarketingPoint = z.infer<typeof MarketingPoint>;
 
-/** A point as a filed review holds it. One filed before the parts has
- * `text` alone: it is read, never rewritten and never written anew. */
+/** The parts a kept point may hold: it says at least what is wrong. */
+const keptParts = { ...changeParts.partial().shape,
+  wrong: changeParts.shape.wrong };
+
+/** A point as a filed review holds it. */
 export const MarketingFiledPoint = z.strictObject({
-  ...MarketingPoint.shape,
-  text: text(1, 300).optional(),
-  ...changeParts.partial().shape,
-}).refine((p) => p.text !== undefined || p.wrong !== undefined,
-  { path: ["wrong"], message: "a point says what is wrong" });
+  ...MarketingPoint.shape, ...keptParts });
 
 /** How a reviewer closes an earlier blocking point of its own. */
 export const MarketingPointClose = z.strictObject({
@@ -133,9 +133,7 @@ export const MarketingLedgerPoint = z.strictObject({
   id: MarketingPointId,
   by: MarketingAgentId,
   version: z.number().int().min(1),
-  /** Only on a point stored before the parts: read, never written. */
-  text: text(1, 300).optional(),
-  ...changeParts.partial().shape,
+  ...keptParts,
   rule: marketingWhole(),
   kind: MarketingPointKind,
   ground: MarketingPointGround.optional(),
@@ -144,6 +142,5 @@ export const MarketingLedgerPoint = z.strictObject({
   closedBy: MarketingAgentId.optional(),
   closedIn: z.number().int().min(1).optional(),
   notFixed: z.number().int().min(0).optional(),
-}).refine((p) => p.text !== undefined || p.wrong !== undefined,
-  { path: ["wrong"], message: "a point says what is wrong" });
+});
 export type MarketingLedgerPoint = z.infer<typeof MarketingLedgerPoint>;

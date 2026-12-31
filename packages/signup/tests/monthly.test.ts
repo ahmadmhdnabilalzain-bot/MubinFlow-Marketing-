@@ -77,7 +77,7 @@ describe("a month is taken in full in advance", () => {
         const w = world({ prices: PRICES, paymentsOn: true });
         const { client } = await signedUp(w);
         const choice = choiceFor(service, "2026-12-20")!;
-        const o = await w.flow.choose(client, "standard", choice, service);
+        const o = await w.flow.choose(client, choice, service);
         if (!o.ok) throw new Error(o.message);
         expect(o.order.period).toEqual(
           { start: "2026-12-20", end: "2027-01-19", days: 31 });
@@ -96,7 +96,7 @@ describe("a renewal opens a new order (4no)", () => {
     async () => {
       const w = world({ prices: PRICES, paymentsOn: true });
       const { client } = await signedUp(w);
-      const first = await w.flow.choose(client, "standard",
+      const first = await w.flow.choose(client,
         choiceFor("organic-social", "2026-12-20")!, "organic-social");
       if (!first.ok) throw new Error(first.message);
       await pick(w, first.order, 2);
@@ -104,7 +104,7 @@ describe("a renewal opens a new order (4no)", () => {
       await payByEvent(w, client, first.order.id);
       const paidFirst = (await w.book.order(client, first.order.id))!;
       const next = nextMonthPeriod(paidFirst.period)!;
-      const again = await w.flow.choose(client, "standard",
+      const again = await w.flow.choose(client,
         { start: next.start, month: true }, "organic-social");
       if (!again.ok) throw new Error(again.message);
       expect(again.order.id).not.toBe(first.order.id);
@@ -128,7 +128,7 @@ describe("other services keep their day count (4nr)", () => {
     const w = world({ prices: PRICES, paymentsOn: true });
     const { client } = await signedUp(w);
     const choice = choiceFor("website", "2026-12-20", 45)!;
-    const o = await w.flow.choose(client, "standard", choice, "website");
+    const o = await w.flow.choose(client, choice, "website");
     if (!o.ok) throw new Error(o.message);
     expect(o.order.period).toEqual(
       { start: "2026-12-20", end: "2027-02-02", days: 45 });

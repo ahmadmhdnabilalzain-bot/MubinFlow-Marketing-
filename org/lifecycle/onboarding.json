@@ -5,15 +5,7 @@
     "client-brief",
     "access-checklist",
     "onboarding-pack",
-    "assessment-social",
-    "assessment-copy",
-    "assessment-design",
-    "assessment-arabic",
-    "assessment-search",
-    "assessment-paid",
     "assessment-website",
-    "win-plan",
-    "agency-recommendation",
     "logo-brief"
   ],
   "artifacts": {
@@ -25,16 +17,14 @@
         }
       ],
       "cadence": "once",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
+      "clientApproval": "none",
+      "release": false
     },
     "client-brief": {
       "needs": [],
       "cadence": "once",
       "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client",
+      "release": false,
       "needsWhen": []
     },
     "access-checklist": {
@@ -67,192 +57,12 @@
       "releasedBy": "agent",
       "releaseSeat": "account-manager"
     },
-    "assessment-social": {
-      "needs": [
-        {
-          "artifact": "client-brief",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "once",
-      "clientApproval": "none",
-      "release": false
-    },
-    "assessment-copy": {
-      "needs": [
-        {
-          "artifact": "client-brief",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "once",
-      "clientApproval": "none",
-      "release": false
-    },
-    "assessment-design": {
-      "needs": [
-        {
-          "artifact": "client-brief",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "once",
-      "clientApproval": "none",
-      "release": false
-    },
-    "assessment-arabic": {
-      "needs": [
-        {
-          "artifact": "client-brief",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "once",
-      "clientApproval": "none",
-      "release": false
-    },
-    "assessment-search": {
-      "needs": [
-        {
-          "artifact": "client-brief",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "once",
-      "clientApproval": "none",
-      "release": false
-    },
-    "assessment-paid": {
-      "needs": [
-        {
-          "artifact": "client-brief",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "once",
-      "clientApproval": "none",
-      "release": false
-    },
     "assessment-website": {
       "needs": [
         {
           "artifact": "client-brief",
           "status": "signed-off"
         }
-      ],
-      "cadence": "once",
-      "clientApproval": "none",
-      "release": false
-    },
-    "agency-recommendation": {
-      "needs": [
-        {
-          "artifact": "client-brief",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-social",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-copy",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-design",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-arabic",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "marketing-strategy",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "content-calendar",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "once",
-      "clientApproval": "none",
-      "release": false,
-      "needsWhen": [
-        {
-          "artifact": "win-plan",
-          "status": "signed-off",
-          "when": "the client bought more than social media",
-          "whenId": "win-plan-needed",
-          "holdsWhen": [
-            "paid",
-            "paid-social",
-            "paid-search",
-            "search-optimisation",
-            "search-keywords",
-            "website"
-          ]
-        },
-        {
-          "artifact": "assessment-search",
-          "status": "signed-off",
-          "when": "the client bought search-optimisation",
-          "whenId": "assessment-search-sold",
-          "holdsWhen": ["search-optimisation"]
-        },
-        {
-          "artifact": "assessment-paid",
-          "status": "signed-off",
-          "when": "the client bought paid",
-          "whenId": "assessment-paid-sold",
-          "holdsWhen": ["paid", "paid-social", "paid-search"]
-        },
-        {
-          "artifact": "assessment-website",
-          "status": "signed-off",
-          "when": "the client bought website",
-          "whenId": "assessment-website-sold",
-          "holdsWhen": ["website"]
-        }
-      ]
-    },
-    "win-plan": {
-      "needs": [
-        {
-          "artifact": "client-brief",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-social",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-copy",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-design",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-arabic",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-search",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-paid",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-website",
-          "status": "signed-off"
-        }
-      ],
-      "cites": [
-        { "artifact": "research-dossier", "status": "signed-off" }
       ],
       "cadence": "once",
       "clientApproval": "none",

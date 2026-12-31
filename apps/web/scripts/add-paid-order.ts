@@ -23,7 +23,7 @@ async function paid(id: string, service: string) {
   const made = await store.create(CLIENT, "signup-order", {
     id, client: CLIENT, service,
     period: { start: "2026-12-07", end: "2027-01-05", days: 30 },
-    tier: "start", lines: [{ kind: "service", description: "Fixture",
+    lines: [{ kind: "service", description: "Fixture",
       quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
     grossFils: 100, state: "paid", paidAt: AT, notices: [],
     createdAt: "2026-12-01T09:00:00.000Z" } as never);

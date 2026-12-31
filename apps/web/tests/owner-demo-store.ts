@@ -8,27 +8,27 @@ import { seeded } from "./owner-fixture";
 import { DEMO_CLIENTS, demoViews } from "./owner-demo-views";
 
 type Rec = Record<string, unknown>;
-const order = (id: string, client: string, tier: string, service: string,
+const order = (id: string, client: string, service: string,
   start: string, end: string, state: string, stage: string): Rec =>
-  ({ id, client, tier, service, period: { start, end }, state, stage,
+  ({ id, client, service, period: { start, end }, state, stage,
     ...(state === "paid" ? { paidAt: `${start}T10:00:00.000Z` } : {}) });
 
 const ORDERS: Rec[] = [
-  order("harbour-loaf-2026-12-01-30d", "harbour-loaf", "standard",
+  order("harbour-loaf-2026-12-01-30d", "harbour-loaf",
     "organic-social", "2026-12-01", "2026-12-30", "paid", "production"),
-  order("harbour-loaf-2026-12-08-30d", "harbour-loaf", "standard",
+  order("harbour-loaf-2026-12-08-30d", "harbour-loaf",
     "website", "2026-12-08", "2027-01-06", "paid", "planning"),
-  order("harbour-loaf-2026-12-18-30d", "harbour-loaf", "starter",
+  order("harbour-loaf-2026-12-18-30d", "harbour-loaf",
     "paid-social", "2026-12-18", "2027-01-16", "paid", "execution"),
-  order("meridian-smile-2026-12-05-30d", "meridian-smile", "standard",
+  order("meridian-smile-2026-12-05-30d", "meridian-smile",
     "search-keywords", "2026-12-05", "2027-01-03", "paid", "strategy"),
-  order("meridian-smile-2026-11-05-30d", "meridian-smile", "starter",
+  order("meridian-smile-2026-11-05-30d", "meridian-smile",
     "paid-search", "2026-11-05", "2026-12-04", "payment-failed",
     "onboarding"),
-  order("dune-atelier-2026-12-20-30d", "dune-atelier", "starter",
+  order("dune-atelier-2026-12-20-30d", "dune-atelier",
     "organic-social", "2026-12-20", "2027-01-18", "awaiting-payment",
     "onboarding"),
-  order("dune-atelier-2026-12-14-30d", "dune-atelier", "standard",
+  order("dune-atelier-2026-12-14-30d", "dune-atelier",
     "website", "2026-12-14", "2027-01-12", "paid", "execution"),
 ];
 

@@ -23,8 +23,8 @@ const SECTOR = { words: "A home bakery selling custom cakes.",
  * the language the site is in are the form's three facts. */
 const own = (lang: Lang) => [
   { field: "contact", value: "Noor, 0500000001" },
-  { field: "language", value: lang === "ar" ? "Arabic first, English "
-    + "second" : "English and Arabic" },
+  { field: "language", value: lang === "ar" ? "Arabic and English"
+    : "English and Arabic" },
   { field: "site", value: "none" },
   { field: "offer", value: "Custom cakes for families in Dubai" },
   { field: "action", value: "Order a cake on WhatsApp" },

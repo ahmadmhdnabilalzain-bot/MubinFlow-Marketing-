@@ -219,7 +219,7 @@ export const MARKETING_COLLECTIONS = {
     marketingPublicAccountKey),
   "public-post": def(MarketingPublicPost, marketingPublicPostKey),
   "public-use": def(MarketingPublicUse, (r) => r.task),
-  // The machine's targets for a period: the plan and the tiers show
+  // The machine's targets for a period: the measurement plan shows
   // these rows. Published figures: operator data, like the cost table.
   targets: def(MarketingGrowthTargets, (r) => r.period),
   "published-figures": def(MarketingPublishedFigures,

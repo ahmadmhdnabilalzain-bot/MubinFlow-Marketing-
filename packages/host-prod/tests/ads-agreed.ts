@@ -14,7 +14,6 @@ export async function agreedYes(h: H, order: string, aed: number,
       { ...had.record, adYes }, had.version)
     : await h.ports.store.create(client, "signup-order", { id: order,
       client, period: { start: "2026-12-01", end: "2026-12-30", days: 30 },
-      tier: "start",
       service: "paid-social", lines: [{ kind: "service",
         description: "Paid ads", quantity: 1, unitFils: 70000,
         netFils: 70000 }], netFils: 70000, grossFils: 70000,

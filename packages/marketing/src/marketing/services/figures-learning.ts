@@ -16,7 +16,6 @@ import {
   marketingClosedByHand, marketingHeldByTwo, marketingRoundRow,
   MARKETING_GIVES_BACK,
 } from "./consent-row";
-import { marketingAskedRefusal } from "./asked-client";
 import {
   MARKETING_HELD, marketingHeldBack, marketingHeldQueued,
 } from "./held-again";
@@ -350,8 +349,6 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     got.version);
     return w.ok ? { ok: true } : { ok: false, why: "the alarm changed" };
   }
-  const notAsked = marketingAskedRefusal(got.record, a);
-  if (notAsked) return { ok: false, why: notAsked };
   const refused = budgetRefusal(got.record, by, a.reply);
   if (refused !== undefined) return { ok: false, why: refused };
   if (marketingSilentRow(got.record)) {

@@ -81,8 +81,8 @@ export function expertUseCards(d: RunData): string {
 /** One line on what the client was asked of the newest signed brief. */
 export function questionsSection(d: RunData): string {
   const top = d.docs.filter((x) => x.record.envelope.artifact
-    === "client-brief" && ["signed-off", "released"].includes(
-    x.record.envelope.status)).sort((a, b) =>
+    === "client-brief" && x.record.envelope.status === "signed-off")
+    .sort((a, b) =>
     b.record.envelope.version - a.record.envelope.version)[0];
   const line = top ? questionsLine(top.record.body,
     top.record.envelope.version) : "";

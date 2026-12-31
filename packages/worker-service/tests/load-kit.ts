@@ -254,7 +254,7 @@ export async function setUp(h: ProdHost, c: string) {
   // the client pays for the period first: nothing runs unpaid
   const p = marketingPeriodOf(rec.period)!;
   const paid = await h.ports.store.create(c, "signup-order", { id: `${c}-o1`,
-    client: c, period: p, tier: "standard", lines: [{ kind: "service",
+    client: c, period: p, lines: [{ kind: "service",
       description: "The period", quantity: 1, unitFils: 100,
       netFils: 100 }], netFils: 100, grossFils: 100,
     // the client's one yes to the whole brief, as the chat keeps it

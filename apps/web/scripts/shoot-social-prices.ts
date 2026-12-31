@@ -16,7 +16,7 @@ async function main() {
   process.env["MARKETING_SERVICE_FOLDER"] = folder;
   const start = new Date(Date.now() + 30 * 86_400_000).toISOString()
     .slice(0, 10);
-  const c = await w.w.flow.choose(CLIENT, "lean", { start, days: 30 },
+  const c = await w.w.flow.choose(CLIENT, { start, days: 30 },
     "organic-social");
   if (!c.ok || !c.job) throw new Error("no social order");
   await seedNeeds(w.kit, c.job);

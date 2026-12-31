@@ -84,7 +84,7 @@ Promise<{ code: string; href: string | null; short?: number;
   const r = await w.flow.payState(client, order);
   if (r.ok) return undefined;
   const o = await w.book.order(client, order);
-  const service = o?.service ?? o?.orderedServices?.[0];
+  const service = o?.service;
   if (r.code === "order-waits" && service) {
     return { code: r.code, href: null, service,
       words: (r as { message?: string }).message ?? "" };

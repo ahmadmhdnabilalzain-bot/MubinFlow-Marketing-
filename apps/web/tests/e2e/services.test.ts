@@ -12,7 +12,7 @@ beforeAll(async () => {
   const w = await jobWorld();
   for (const [i, s] of MARKETING_SIGNUP_SERVICES.entries()) {
     if (s === "website") continue;
-    const r = await w.w.flow.choose(CLIENT, "lean",
+    const r = await w.w.flow.choose(CLIENT,
       { start: `2027-0${i + 2}-01`, days: 30 }, s);
     if (!r.ok) throw new Error(r.message);
   }

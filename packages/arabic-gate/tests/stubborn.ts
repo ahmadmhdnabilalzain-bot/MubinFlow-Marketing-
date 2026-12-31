@@ -1,5 +1,6 @@
 // Both readers refuse, the writer repeats itself, the ruler rules each
 // time and takes turns at "stands": the dearest text there is.
+import { pointedText } from "../../../tools/lib/points-testkit.mjs";
 import {
   marketingTalkMemory, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
@@ -12,7 +13,8 @@ export function stubborn(talks: MarketingTalkShelf = marketingTalkMemory()) {
     seat: who === "editor" ? "arabic-editor" : who,
     model: who === "second" ? "opus-test" : "sonnet-test",
     ask: async (task: string) => task.startsWith("The ruling on the text")
-      ? "CONFIRMED: yes\nSAID: I have it." : say(task) });
+      ? pointedText("CONFIRMED: yes\nSAID: I have it.")
+      : pointedText(say(task)) });
   const run = (dies = Infinity, lines = LINES) => marketingArabicApproved(
     { subject: "t", lines }, {
       editor: seat("editor", () => failing("a")),

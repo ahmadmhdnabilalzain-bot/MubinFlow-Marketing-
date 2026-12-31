@@ -21,7 +21,7 @@ async function world() {
     business: "Demo Bakery", email: "o@demo.example",
     mobile: "+971500000000", createdAt: h.time.iso() });
   const w = await signupOf(h);
-  await w.book.saveOrder({ id: ORDER, client: CLIENT, tier: "standard",
+  await w.book.saveOrder({ id: ORDER, client: CLIENT,
     service: "website", lines: [{ kind: "service", description: "Work",
       quantity: 1, unitFils: 5000, netFils: 5000 }], netFils: 5000,
     grossFils: 5000, state: "awaiting-payment",

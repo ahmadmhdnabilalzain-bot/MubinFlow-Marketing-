@@ -3,12 +3,10 @@
 // the way on. "Read the document it refers to" alone never does.
 import { describe, expect, it } from "vitest";
 import {
-  marketingAlarmUp, marketingTalkStuck,
+  marketingAlarmUp,
 } from "../../../src/marketing";
 import { marketingEventTodo } from
   "../../../src/marketing/services/hand-up";
-import { marketingTalkOldStuck } from
-  "../../../src/marketing/services/talks-before";
 import { fx, uid } from "../kit";
 import { CLIENT, PERIOD, m2aRig, runFor, storeDoc } from "./m2a-kit";
 
@@ -22,7 +20,7 @@ async function escalate(summary: string) {
   const r = await m2aRig();
   await storeDoc(r, "client-brief", 2, "signed-off", { signOff: {
     by: "account-manager", date: "2026-12-06" }, ledger: [{
-    id: "s1-1", by: "account-manager", version: 2, text: OTHER,
+    id: "s1-1", by: "account-manager", version: 2, wrong: OTHER,
     rule: "the signer's return", kind: "blocking", state: "open" }]
   }, CLIENT, false);
   const { host } = await runFor(r, "marketing-strategist", "start",
@@ -98,23 +96,6 @@ describe("the other matters handed to a manager", () => {
     expect(q).toContain(LONG.trim());
     expect(q).toContain("A post did less than usual.");
     expect(q).toContain("s1");
-  });
-  it("a talk that holds an order carries what was asked in it", async () => {
-    const r = await m2aRig();
-    const old = { id: "old-1", client: CLIENT, channel: "consult" as const,
-      asker: "copywriter" as const, to: "creative-director" as const,
-      state: "answered" as const, turns: [], n: 1, askerTask: "lost-task",
-      consultTask: "c1", question: `Which offer? ${LONG}`,
-      answer: "Both.", askedAt: AT };
-    const says = (await marketingTalkOldStuck(r.ports.store,
-      [old as never]))[0]?.says ?? "";
-    await marketingTalkStuck(r.ports.store, CLIENT, "old-1", says,
-      { now: AT, period: PERIOD });
-    const t = await r.ports.store.list(CLIENT, "consult",
-      (c) => c.asker === "account-manager");
-    const q = t.ok ? t.records[0]?.record.question ?? "" : "";
-    expect(q).toContain(`Which offer? ${LONG.trim()}`);
-    expect(q).toContain("Both.");
   });
   it("a platform event says what happened and what is asked", async () => {
     const r = await m2aRig();

@@ -3,8 +3,8 @@ import {
   buildPdf, handleCallback, invoiceRows, maySpend, type PayEvent,
 } from "../src";
 import {
-  giveRecommendation, keyOf, payByEvent, PERIOD, PERIOD_KEY, signedUp,
-  world,
+  keyOf, payByEvent, PERIOD, PERIOD_KEY, signedUp,
+  world, SERVICE
 } from "./kit";
 
 async function toPayPage(w: ReturnType<typeof world>) {
@@ -103,8 +103,7 @@ describe("sign-up to open work, on the scripted provider", () => {
       business: "Dune Studio", terms: w.texts.terms.version,
       privacy: w.texts.privacy.version });
     if (!c.ok) throw new Error();
-    await giveRecommendation(w, c.client);
-    const o = await w.flow.choose(c.client, "standard", PERIOD);
+    const o = await w.flow.choose(c.client, PERIOD, SERVICE);
     if (!o.ok) throw new Error();
     await payByEvent(w, c.client, o.order.id);
     const paid = await w.book.order(c.client, o.order.id);

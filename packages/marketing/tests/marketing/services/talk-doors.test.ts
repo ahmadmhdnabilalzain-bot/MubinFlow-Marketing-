@@ -110,15 +110,15 @@ describe("the client's release of a document", () => {
   it("keeps the yes and releases nothing while the talk is open",
     async () => {
       const r = await peopleRig();
-      await storePlanDocs(r, ["client-brief"]);
+      await storePlanDocs(r, ["brand-guidelines"]);
       await talk(r.host.ports.store, r.client,
-        { ref: { artifact: "client-brief", version: 1 } });
+        { ref: { artifact: "brand-guidelines", version: 1 } });
       const i = { session: r.owner, client: r.client,
-        artifact: "client-brief", version: 1 };
+        artifact: "brand-guidelines", version: 1 };
       await r.queue.approveDocument(i);
       const out: any = await r.queue.releaseDocument(i);
       expect(out).toMatchObject({ ok: true, status: "signed-off" });
-      expect((await doc(r, "client-brief")).releaseAsked.signer.name)
+      expect((await doc(r, "brand-guidelines")).releaseAsked.signer.name)
         .toBe("Sam Owner");
     });
 });

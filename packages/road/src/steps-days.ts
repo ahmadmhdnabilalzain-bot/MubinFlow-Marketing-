@@ -8,7 +8,7 @@ import {
 import { marketingPeriodKey, marketingPeriodShift } from "@payroll/contract";
 import { enterPiece } from "./pieces";
 import { WORDS, type Road } from "./road";
-import { walk } from "./steps-study";
+import { SERVICE, walk } from "./steps-study";
 
 /** The next period the client can order: thirty days from today in
  * Dubai, since a day that is over is never ordered. */
@@ -208,8 +208,8 @@ export async function nextCalendar(r: Road) {
 
 export async function nextInvoice(r: Road) {
   const { s, w } = r;
-  const c = await s.flow.choose(r.client, "standard",
-    { start: r.period.slice(0, 10), days: 30 });
+  const c = await s.flow.choose(r.client,
+    { start: r.period.slice(0, 10), days: 30 }, SERVICE);
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
   expect(marketingPeriodKey(c.order.period)).toBe(r.period);
   const p: any = await s.flow.pay(r.client, c.order.id, {

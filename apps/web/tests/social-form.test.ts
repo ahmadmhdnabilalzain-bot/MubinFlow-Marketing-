@@ -51,7 +51,7 @@ beforeAll(async () => {
   w = await jobWorld();
   const start = new Date(Date.now() + 90 * 86_400_000).toISOString()
     .slice(0, 10);
-  const c = await w.w.flow.choose(CLIENT, "lean", { start, days: 30 },
+  const c = await w.w.flow.choose(CLIENT, { start, days: 30 },
     "organic-social");
   if (!c.ok) throw new Error(c.message);
   social = c.order.id;
@@ -347,7 +347,7 @@ describe("a repeat order", () => {
       { ...ok, languages: ["ar"] })).ok).toBe(true);
     const start = new Date(Date.now() + 180 * 86_400_000).toISOString()
       .slice(0, 10);
-    const next = await w.w.flow.choose(CLIENT, "lean", { start, days: 30 },
+    const next = await w.w.flow.choose(CLIENT, { start, days: 30 },
       "organic-social");
     if (!next.ok) throw new Error(next.message);
     const h = await html({ order: next.order.id });

@@ -6,6 +6,7 @@
 // through the knowledge door, each by the seat the machine names. Nothing
 // here is scripted: a seat's answer that is not what was asked for is
 // refused and the step is tried again by the next tick.
+import { marketingPointsIn } from "@payroll/contract/holding";
 import { aloneOf, aloneSaid, madeOf, unlabelled }
   from "../../../tools/lib/strict-answer.mjs";
 import { marketingJobSeen } from "@payroll/marketing/marketing";
@@ -135,7 +136,7 @@ export function rulingOf(text: string) {
   if (typeof stands !== "boolean") {
     throw new Error("the ruling does not say whether the set stands");
   }
-  return { ...got, stands };
+  return { ...got, stands, points: marketingPointsIn(text) };
 }
 
 const SYSTEM = "You are the senior seat that approves a change set for a "

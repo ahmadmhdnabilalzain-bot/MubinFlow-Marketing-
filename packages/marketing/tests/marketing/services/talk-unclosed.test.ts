@@ -11,7 +11,7 @@ const run = (tool: string, input: object): Move =>
   ({ tool, input: { client: CLIENT, ...input } });
 const script = (calls: Move[]) => ({ calls }) as never;
 const PERIOD = "2026-12-01-31d";
-const SEAT = "social-media-manager";
+const SEAT = "marketing-strategist";
 
 /** A work task asks a colleague; `onTurn` says what the opener does the
  * n-th time it is run with the answer in hand. */
@@ -30,7 +30,7 @@ async function rig(onTurn: (n: number, talk: string) => Move[]) {
       return script(onTurn(turns, talkId));
     }
     // the first script asked for is never run: take a work task
-    if (opener || t.artifact !== "assessment-social") return script([]);
+    if (opener || t.artifact !== "research-dossier") return script([]);
     opener = t.id;
     return script([run("consult",
       { to: "copywriter", question: "Warm?" })]);
@@ -138,7 +138,7 @@ describe("a talk-task opener that ends without closing", () => {
         return script([run("consult_answer",
           { consult: t.key, answer: "Friday." })]);
       }
-      if (started || t.artifact !== "assessment-social") return script([]);
+      if (started || t.artifact !== "research-dossier") return script([]);
       started = true;
       return script([run("consult",
         { to: "copywriter", question: "Warm?" })]);
@@ -176,7 +176,7 @@ describe("an escalation task that asked a colleague", () => {
           .exec(t.todo)?.[1], settled: true, words: "Noted." }),
         run("consult_answer", { consult: t.id, answer: "Take the first." })]);
       }
-      if (raised || t.artifact !== "assessment-social") return script([]);
+      if (raised || t.artifact !== "research-dossier") return script([]);
       raised = true;
       return script([run("escalate", { to: "creative-director",
         reason: "conflict", summary: "Two directions disagree.",

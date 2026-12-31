@@ -52,17 +52,29 @@ function people(said: Record<string, string>): ChatPeople {
     deliverables: ["Your search, as agreed"] }) as MarketingIntakeAgent };
 }
 
-async function handOver(said: Record<string, string>) {
+/** `onFile`: a language as an older record holds it, which the chat no
+ * longer records (the line takes only english and arabic). */
+async function handOver(said: Record<string, string>, onFile?: string) {
   const ports = marketingMemoryHost({ start: at }).ports;
   const records = memoryRecords();
   const who = { ...people(said), records };
   const act = (kind: string, more: object = {}) => chatAct(ports, who,
     { kind, client: C, service: S, order: "o-1", ...more } as never);
+  const put = async (value: string) => {
+    const l = await ports.store.list(C, "intake-chat");
+    if (!l.ok) throw new Error(l.message);
+    const { record, version } = l.records[0]!;
+    const language = { ...record.floor["language"]!, value };
+    const w = await ports.store.replace(C, "intake-chat",
+      { ...record, floor: { ...record.floor, language } }, version);
+    if (!w.ok) throw new Error(w.message);
+  };
   for (const [kind, more] of [["start", {}],
     ["reply", { text: `all, I like example.com. ${STORY}` }],
     ["confirm", { text: "Confirmed",
       // the page showed no list to approve
       shown: MARKETING_NO_LIST_SHOWN }]] as const) {
+    if (kind === "confirm" && onFile) await put(onFile);
     const got = await act(kind, more);
     expect(got.ok, `${kind}: ${JSON.stringify(got)}`).toBe(true);
   }
@@ -87,16 +99,15 @@ async function handOver(said: Record<string, string>) {
   return { ports, records, act, done, started, rows };
 }
 
-const GOOD = { site: "example.ae", language: "English and Arabic" };
+const GOOD = { site: "example.ae", language: "english, arabic" };
 
 describe("a search hand-over that starts no order", () => {
   it.each([["no site", { ...GOOD, site: "none" }, /site|address/],
-    ["no language we write", { ...GOOD, language: "French only" },
-      /language/],
-    ["Arabic only", { ...GOOD, language: "Arabic only" }, /Arabic/]])(
+    ["no language we write", GOOD, /language/, "French only"],
+    ["Arabic only", { ...GOOD, language: "arabic" }, /Arabic/]])(
     "%s: says nothing started and tells the account manager",
-    async (_n, said, why) => {
-      const x = await handOver(said);
+    async (_n, said, why, onFile?: string) => {
+      const x = await handOver(said, onFile);
       expect(x.done).toEqual({ ok: true });
       expect(await x.records.list("search-order")).toEqual([]);
       expect(await x.started()).toBe(0);

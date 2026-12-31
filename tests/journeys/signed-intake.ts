@@ -20,8 +20,6 @@ import { allOf, holding, inFull, opening, yesReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { loadFixture } from
   "../../packages/contract/tests/marketing-fixture";
-import { marketingApproveDocument } from
-  "../../packages/marketing/src/marketing/services/queue-document";
 import { POSITIONING, wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 import { spendGates } from "../../packages/worker-service/src";
@@ -40,7 +38,8 @@ const SITE = "flourandfig.ae";
 const PRINTED: Record<string, string> = {
   names: "Demo Bakery / مخبز ديمو", legalName: "Demo Bakery / مخبز ديمو",
   services: "Custom cakes, Cupcakes", servicesAr: "كعك مخصص، كب كيك",
-  aboutAr: "مخبز منزلي للكعك المخصص", addressAr: "القوز، دبي" };
+  aboutAr: "مخبز منزلي للكعك المخصص", addressAr: "القوز، دبي",
+  publicPhone: "+971 4 000 0000", publicEmail: "hello@demo-bakery.example" };
 
 /** What the client answers, line by line, in the words they say it. */
 export const answersOf = (s: MarketingIntakeService, site = SITE) =>
@@ -230,16 +229,6 @@ export async function walkBrief(w: World, client: string,
   return { walk: done.walk, problems, seen };
 }
 
-/** The client says yes to the signed brief of `version`. */
-export async function clientYes(w: World, client: string,
-  version: number) {
-  const r = await w.h.ports.store.transaction(client, (s) =>
-    marketingApproveDocument(s, { client, artifact: "client-brief",
-      version, today: w.h.time.day(), proof: "typed yes",
-      signer: { userId: "u-1", name: "Noor", role: "client-owner" } }));
-  if (!r.ok) throw new Error(r.message);
-}
-
 /** A signed-up client's whole road to the link, as the door wants it: a
  * profile, the files an ads order starts from, the chat's list, the yes,
  * the brief signed and approved. Nothing is loosened for a test. */
@@ -263,15 +252,23 @@ export async function saidYes(w: World, client: string,
   await briefApproved(w, client);
 }
 
-/** The brief is written from the signed chat and the client approves it. */
-export async function briefApproved(w: World, client: string) {
-  await walkBrief(w, client);
+/** How many signed briefs hold the client's one yes from the chat. The
+ * walk puts it there by itself: nobody says yes a second time. */
+export async function yesStands(w: World, client: string) {
   const briefs = await w.h.ports.store.list(client, "document",
     (d) => d.envelope.artifact === "client-brief"
-      && d.envelope.status === "signed-off" && !d.envelope.clientApproval);
+      && d.envelope.status === "signed-off");
   if (!briefs.ok) throw new Error(briefs.message);
-  for (const r of briefs.records) {
-    await clientYes(w, client, r.record.envelope.version);
+  for (const { record: { envelope: e } } of briefs.records) {
+    if (!e.clientApproval?.proof.startsWith("yes to the brief ")) {
+      throw new Error(`brief v${e.version} does not hold the client's yes`);
+    }
   }
+  return briefs.records.length;
 }
 
+/** The brief is written from the signed chat and holds the yes. */
+export async function briefApproved(w: World, client: string) {
+  await walkBrief(w, client);
+  if (await yesStands(w, client) === 0) throw new Error("no signed brief");
+}

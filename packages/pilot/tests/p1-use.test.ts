@@ -46,10 +46,9 @@ describe("Phase 1 used, scripted, no model", () => {
         await read(h);
       }
       const lead = await toolsFor(p.ports, "performance-lead");
-      for (const [tier, perWeek, aed] of [["lean", 2, 500],
-        ["standard", 3, 1500]] as const) {
+      for (const [perWeek, aed] of [[2, 500], [3, 1500]] as const) {
         const a = ask(await lead.call("targets_project", { client: CLIENT,
-          platform: "tiktok", tier, boostingAed: aed,
+          platform: "tiktok", boostingAed: aed,
           postsPerWeek: [{ kind: "video", perWeek }],
           leaders: LEADERS.map((l) => l.handle) }));
         expect(a.ok, a.message).toBe(true);
@@ -63,7 +62,7 @@ describe("Phase 1 used, scripted, no model", () => {
       expect(op).toContain("Phase 1");
       expect(op).toContain("tiktok/leader.1, 90 days");
       expect(op).toContain("posts read");
-      expect(op).toContain("lean");
+      expect(op).toContain("<h3>Targets</h3>");
       const client = readFileSync(path.join(path.dirname(page.file),
         "client.html"), "utf8");
       expect(client).toContain("tiktok/demo.bakery, 28 days");

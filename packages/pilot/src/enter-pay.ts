@@ -28,7 +28,7 @@ async function payOrder(p: Pilot, d: Decisions, fils: number,
   if (had?.state === "paid") return { ok: true };
   // the door's own save records what the page was made for
   if (!had) await book.saveOrder({
-    id, client: d.client, period, tier: "standard",
+    id, client: d.client, period,
     service: "organic-social",
     lines: [{ kind: "service", description: "Practice plan", quantity: 1,
       unitFils: fils, netFils: fils }],
@@ -50,6 +50,9 @@ export async function pilotPaidOrder(p: Pilot, d: Decisions, at: string):
   if (!d.people.owner || !marketingPeriodOf(d.period)) return;
   const paid = await payOrder(p, d, 0, at);
   if (!paid.ok) throw new Error(paid.why);
+  // the payment approves the plan (level 1), as the order runner does
+  await marketingRecordPaidYes(p.ports.store,
+    { client: d.client, order: `${d.client}-${d.period}`, at });
 }
 
 export async function pilotPay(p: Pilot, d: Decisions, at: string):
