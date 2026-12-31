@@ -55,6 +55,36 @@ export const forOrder = <T>(h: Host, client: string, order: string,
   withOrderWords({ client, order, service },
     () => read(h, client, order), work);
 
+type Chat = { client: string; order: string; service: string };
+/** The order of a chat: its job's where it works on one, else that of the
+ * client's one chat of the service. */
+async function chatOrder(h: Host, client: string,
+  of: { job?: string | undefined; service?: string | undefined }) {
+  if (of.job && !of.job.startsWith("INT-")) return of.job;
+  const l = await h.ports.store.list(client, "intake-chat", (c) =>
+    !of.service || (c as Chat).service === of.service);
+  if (!l.ok) throw new Error(`the client's chat: ${l.message}`);
+  const [one, more] = l.records.map((r) => r.record as Chat);
+  if (one && !more) return one.order;
+  throw new Error(`no ruling: the chat of ${client} names no one order`);
+}
+
+/** `work()` inside one chat's talk session: a ruling in it shows the
+ * words of that chat's own order. */
+export const inChat = <T>(h: Host, client: string,
+  of: { job?: string | undefined; service?: string | undefined },
+  work: () => T): T => withOrderWords(
+  { client, order: of.job ?? "", service: of.service ?? "" },
+  async () => read(h, client, await chatOrder(h, client, of)), work);
+
+/** The same frame for the app, which holds ports and no host. */
+export const inAppChat = <T>(ports: Pick<ProdHost["ports"], "store">,
+  client: string,
+  of: { job?: string | undefined; service?: string | undefined },
+  work: () => T): T => inChat({ ports: ports as ProdHost["ports"],
+  time: { iso: () => new Date().toISOString() } as ProdHost["time"] },
+client, of, work);
+
 // ports whose calls name no order, each with why
 const NO_ORDER_PORTS: Record<string, string> = {
   orders: "lists the client's orders",

@@ -17,6 +17,7 @@ import {
   type MarketingIntakeReader, type MarketingIntakeReviewer,
   type MarketingPorts,
 } from "@payroll/marketing/marketing";
+import { inAppChat } from "@payroll/marketing-host-prod/order-words";
 
 export type ChatPorts = Pick<MarketingPorts, "store" | "files" | "clock"
   | "site" | "publicFigures">;
@@ -115,12 +116,17 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
 /** Runs one act of the chat and says how it went. */
 export async function chatAct(ports: ChatPorts, who: ChatPeople,
   a: ChatAct): Promise<ChatSaid> {
-  const r = await run(marketingIntakeChat({ ports, ...who }), a);
+  // a ruling in any seat of this chat shows this chat's order only
+  const of = { service: chatServiceOf(a),
+    job: a.kind === "start" ? a.order : undefined };
+  const r = await inAppChat(ports, a.client, of,
+    () => run(marketingIntakeChat({ ports, ...who }), a));
   if (!r.ok) return { ok: false, code: r.code, message: r.message };
   if (a.kind === "confirm" || a.kind === "approve") {
     // the one yes files the brief and hands over at once
     const chat = marketingIntakeChat({ ports, ...who });
-    const h = await chat.handOver(marketingChatRef(a.client, a.service));
+    const h = await inAppChat(ports, a.client, of,
+      () => chat.handOver(marketingChatRef(a.client, a.service)));
     if (!h.ok) return { ok: false, code: h.code, message: h.message };
   } else if (a.kind !== "hand-over") return { ok: true };
   const svc = chatServiceOf(a);

@@ -59,8 +59,7 @@ function caseInHand(at) {
     return ['--- the client\'s brief ---', got.brief,
       '--- the client\'s own words ---', got.words.join('\n')].join('\n\n');
   }
-  if (held.order.getStore() || (held.strict && !ours(at.job)
-    && at.step !== 'chat-talk')) {
+  if (held.order.getStore() || (held.strict && !ours(at.job))) {
     if (!held.order.getStore()) held.lost?.(at);
     throw new Error(`no ruling: no order in hand, or no words of the client `
       + `on it (job ${at.job ?? 'none'})`);
