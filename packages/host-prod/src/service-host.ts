@@ -2,6 +2,7 @@
 // orchestrator that walks one client, and the readers of figures. The
 // walk's agent runs, the due actions and the daily and post reads are
 // all units of the queue; the service only decides what is due.
+import { TEAM_QUEUE } from "@payroll/contract";
 import type { FilmCheck } from "@payroll/marketing-worker-service";
 import { profileCheck } from "./check";
 import { orderFileBusy } from "./order-file-lock";
@@ -112,15 +113,19 @@ export function serviceHost(h: ProdHost, site = h.launch):
       const all = await h.ports.store.operatorViewClientIds();
       if (!all.ok) return { ok: false, message: all.message };
       const slot = h.time.iso().slice(0, 16);
-      // a client with no action due costs no unit, but in the first
-      // minute of each hour all are asked, so what is owed to the audit
-      // is paid
+      // a client with no action due costs no unit, but one whose pass
+      // stopped is tried again, and in the first minute of each hour all
+      // are asked, so what is owed to the audit is paid
       const at = h.time.ms();
       const live = slot.slice(14) === "00" ? undefined
         : new Set((await h.db.query("select distinct client from records "
           + "where collection = 'action' and ((state = 'stored' and "
           + "due_ms <= $1) or (state = 'leased' and lease_ms <= $1) "
-          + "or state = 'held')", [at])).rows.map((x) => String(x.client)));
+          + "or state = 'held') union select split_part(key, '/', 1) from "
+          + "host_kv where area = $2 and split_part(key, '/', 2) = "
+          + "'stopped' and split_part(key, '/', 3) = 'due-action' and "
+          + "value::jsonb->>'status' = 'open'", [at, `svc/${TEAM_QUEUE}`]))
+          .rows.map((x) => String(x.client)));
       for (const client of all.clients) {
         if (live && !live.has(client)) continue;
         await h.queue.enqueue({ client, kind: "due-action",
