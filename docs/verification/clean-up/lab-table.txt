@@ -1,0 +1,235 @@
+The lab table (lead, 27 December). Per folder: files | a program reads,
+writes only, or does neither | where (file:line). "neither, named" is named
+by code, data or ledger evidence though no program opens it. Nothing in
+lab/ was deleted from this table: it waits for the lead's ruling.
+Totals: neither, named: 56 folders, 1615 files; read: 51 folders, 5298 files;
+  neither: 18 folders, 48 files; write only: 12 folders, 808 files
+
+app-directions | 16 | neither, named
+cap | 306 | read
+  tools/ui-bans-vendored-three.test.mjs:14
+  tools/web-rebuild-lab.mjs:14
+cap-a11y | 107 | neither, named
+cap-aiux | 83 | neither, named
+cap-blender | 87 | read
+  tools/element-guidelines.test.mjs:22
+  tools/props-blend.py:5
+cap-camera | 122 | neither, named
+cap-depth | 80 | neither, named
+cap-domgl | 58 | neither, named
+cap-gpgpu | 82 | read
+  tools/props-rows.mjs:154
+cap-imagery | 10 | neither
+cap-kinetic | 159 | neither, named
+cap-layoutsys | 61 | neither, named
+cap-map | 39 | read
+  packages/env-scenes/live/run.ts:20
+cap-perf | 65 | neither, named
+cap-physics | 95 | neither, named
+cap-scrollseq | 807 | read
+  tools/org-23-software.json:96
+cap-shaders | 62 | read
+  tools/site-rounds.test.mjs:38
+cap-transitions | 116 | neither, named
+claude | 2 | neither, named
+craft-3d | 110 | neither, named
+craft-layout | 66 | neither, named
+door-ab | 1 | read
+  tools/lead/regen.sh:14
+gap-ban-fit-b | 22 | write only
+  tools/live/web-gap-ban-fit-b/proof.mjs:15
+gap-depth-relight | 6 | write only
+  tools/live/web-depth-order/proof.mjs:15
+gaps | 12 | read
+  tools/media-proofs.test.mjs:13
+  tools/rules-u03c.test.mjs:80
+gpu-lighthouse | 6 | neither, named
+landing-concepts | 1 | neither
+lead-family-council | 1 | neither, named
+lead-family-council2 | 1 | neither
+lead-family-council3 | 9 | neither, named
+lead-family-council4 | 1 | neither
+lead-floor-guide | 1 | neither
+lead-neon | 1 | neither
+owner-captures | 4 | read
+  tools/lib/visual-floor.mjs:83
+  tools/visual-recapture.mjs:31
+owner-tests | 1 | read
+  tools/lib/sector-notes.mjs:22
+pool-exam | 85 | neither, named
+practical-tests | 3 | read
+  tools/lib/practical-tests.mjs:9
+  tools/rules-u03b.test.mjs:32
+premium-bar | 4 | read
+  tools/site-rounds.test.mjs:20
+reach | 2 | write only
+  tools/live/web-b-adapt/live.mjs:18
+sector-bar-join | 7 | neither, named
+sector-bar-wire | 1 | neither, named
+unpaid-doors | 1 | neither, named
+usage-ledger | 4 | neither
+voice-ab | 1 | neither, named
+w-3d-assets | 114 | read
+  tools/asset-3d.mjs:26
+  tools/asset-3d.test.mjs:135
+w-adjust-guide | 10 | neither, named
+w-app-visual-2 | 6 | read
+  apps/web/scripts/add-pieces.ts:46
+w-app-visuals | 1 | neither, named
+w-arabic | 28 | read
+  packages/arabic-gate/tests/vet-live.test.ts:11
+  tools/arabic-gate.mjs:146
+w-arabic-fix | 20 | neither, named
+w-b3-run | 1 | neither
+w-blocks | 17 | write only
+  tools/live/site-blocks-shoot.mjs:24
+w-brand-beat | 28 | neither, named
+w-brand-source | 5 | neither, named
+w-capture-fixes | 1 | neither, named
+w-card-redesign | 1 | neither, named
+w-cd-gemini | 1 | neither
+w-claude-only | 11 | read
+  tools/brand-source.test.mjs:181
+  tools/concept-breadth.test.mjs:177
+w-client-references | 2 | neither, named
+w-component-library | 157 | read
+  packages/host-prod/tests/ads-signer-sees.test.ts:27
+  packages/ui-library/catalogue.json:12
+w-converge | 21 | read
+  tools/converge-replay.mjs:25
+w-council | 125 | neither, named
+w-council-refill | 3 | neither, named
+w-counted-gate | 6 | neither, named
+w-domain-connect | 8 | read
+  tools/domain-connect.test.mjs:63
+w-editor | 16 | write only
+  packages/site-editor/live/run.ts:11
+w-effects-beat | 456 | read
+  packages/site-shaders/tests/measures.test.ts:12
+  tools/effects-imagery-judge.mjs:108
+w-effects-fix-1 | 2 | neither
+w-effects-fix-3 | 1 | neither, named
+w-effects-fix-4 | 1 | neither, named
+w-effects-imagery | 178 | read
+  tools/effects-imagery.test.mjs:93
+w-effects-lift | 11 | read
+  packages/site-shaders/tests/measures.test.ts:20
+w-family-fit | 1 | neither
+w-floor-all | 1 | read
+  packages/contract/tests/marketing-floor-all.test.ts:55
+  tools/floor-median.test.mjs:13
+w-floor-c | 6 | read
+  tools/floor-added.test.mjs:15
+w-floor-converge | 1 | neither
+w-floor-gate | 16 | neither, named
+w-floor-guide | 15 | neither
+w-gap-cursors | 275 | write only
+  packages/cursor-library/live/run.ts:14
+w-gap-image-fx | 211 | read
+  packages/image-effects/live/beat.mjs:21
+  packages/image-effects/live/rows.mjs:24
+w-gap-lib-style | 70 | write only
+  tools/gap-lib-style-run.mjs:23
+w-gap-logos | 283 | read
+  tools/lib/logo-rows.mjs:12
+  tools/logo-beat.mjs:26
+w-gap-mcp | 50 | read
+  tools/interface-beat.test.mjs:162
+  tools/lib/interface-beat.mjs:161
+w-gap-mockups | 34 | read
+  packages/mockup-studio/live/run.ts:11
+w-gap-props | 1301 | read
+  tools/props-3d.mjs:22
+  tools/props-judge.mjs:27
+w-gap-shaders | 278 | read
+  packages/shader-library/live/update-catalogue.ts:15
+  tools/horizonx-catalogue.test.mjs:156
+w-gap-templates | 104 | write only
+  packages/page-templates/live/run.ts:8
+w-gemini-cache | 17 | neither, named
+w-gen-models | 6 | neither, named
+w-grant-wire | 4 | neither, named
+w-guide-pdf | 25 | write only
+  packages/domain-connect/src/cli-guide.ts:74
+w-hx-a | 23 | read
+  tools/horizonx-study-a.test.mjs:8
+w-hx-b | 12 | read
+  tools/horizonx-catalogue-b.test.mjs:46
+  tools/horizonx-catalogue.test.mjs:135
+w-hx-c | 3 | read
+  tools/horizonx-catalogue.test.mjs:72
+  tools/interface-beat.test.mjs:106
+w-hx-d | 12 | read
+  packages/image-effects/live/beat.mjs:28
+  tools/reference-index.test.mjs:228
+w-hx-d2 | 11 | read
+  tools/horizonx-study-d2.test.mjs:16
+  tools/lib/five-services-allowed.json:1267
+w-hx-d3 | 295 | read
+  tools/horizonx-study-d3.test.mjs:9
+  tools/shaders-beat.mjs:61
+w-hx-recapture | 2 | read
+  tools/lib/reference-index.mjs:191
+w-intake-chat | 1 | neither, named
+w-intake-stages | 35 | neither, named
+w-j-campaigns | 1 | neither, named
+w-knowledge-access | 1 | neither
+w-library-mcp | 1 | neither, named
+w-motion-notes | 3 | neither
+w-motion-phone-judge | 1 | neither
+w-no-gemini-arabic | 15 | neither, named
+w-no-operator | 1 | neither
+w-no-refunds | 4 | neither, named
+w-order-pay | 2 | neither, named
+w-payment-door | 1 | neither, named
+w-plan-gap | 5 | neither, named
+w-positioning | 2 | neither
+w-price-truth | 14 | neither, named
+w-q-pay-first | 2 | neither, named
+w-real-people | 3 | neither, named
+w-references-wired | 3 | read
+  packages/contract/tests/marketing-floor-all.test.ts:56
+w-rules-u06 | 3 | neither, named
+w-rules-u10 | 3 | read
+  tools/rules-u10.test.mjs:137
+w-rules-u11 | 2 | read
+  tools/flow-rows.test.mjs:54
+w-s-support | 14 | read
+  apps/web/scripts/measure-picture-tokens.ts:17
+  apps/web/scripts/support-live-run.ts:14
+w-s11-decide | 8 | read
+  apps/web/scripts/decide-live-run.ts:20
+w-seo-beat | 31 | read
+  tools/check-seo-rivals.mjs:16
+  tools/seo-rivals.test.mjs:20
+w-services-landed | 5 | neither, named
+w-shader-library | 52 | read
+  packages/shader-library/catalogue.json:4
+  packages/shader-library/live/catalogue.ts:12
+w-site-blocks | 4 | write only
+  packages/page-templates/live/site-blocks.ts:14
+w-site-docs | 10 | read
+  packages/site-deploy/proof/local.mjs:12
+  tools/lead/join.sh:11
+w-site-mubinflow | 6 | read
+  tools/read-back-facts.test.mjs:12
+w-social-beat | 41 | read
+  packages/social-chain/tests/measure-run.mjs:13
+  tools/org-23-software.json:99
+w-social-film | 1 | write only
+  tools/social-film-board.mjs:150
+w-sound-library | 159 | read
+  tools/lib/element-library.mjs:149
+  tools/sound-library.mjs:35
+w-studies | 1 | neither, named
+w-t2-door | 3 | read
+  tools/door-trace-run.test.mjs:16
+w-texture-pack | 43 | read
+  tools/texture-pack.mjs:20
+w-ui-floor | 266 | write only
+  packages/ui-library/scripts/shoot-family.ts:43
+w-ui-motion | 21 | neither, named
+w-visual-evidence | 3 | read
+  tools/refused.test.mjs:31
+  tools/visual-evidence.test.mjs:158
+w-website-concept | 3 | neither, named
