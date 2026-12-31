@@ -10,8 +10,8 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingGateTalksTakeUp } from
   "../../../src/marketing/services/talks-gate-take-up";
-import { marketingTeamTalkRun } from
-  "../../../src/marketing/services/talks-d";
+import { marketingTeamTalkRun }
+  from "./pointed-host";
 import { CLIENT, m2aRig } from "./m2a-kit";
 import { rowOpens } from "./talk-row-kit";
 

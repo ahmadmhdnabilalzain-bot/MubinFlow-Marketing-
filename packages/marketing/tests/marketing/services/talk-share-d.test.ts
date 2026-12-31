@@ -4,9 +4,11 @@ import { describe, expect, it } from "vitest";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import {
   marketingMemoryStore, marketingTalkHold,
-  marketingTeamTalkId, marketingTeamTalkOpen, marketingTeamTalkRun,
+  marketingTeamTalkId, marketingTeamTalkOpen,
   type MarketingTeamSeats,
 } from "../../../src/marketing";
+import { marketingTeamTalkRun }
+  from "./pointed-host";
 
 const NOW = () => "2026-12-25T08:00:00Z";
 const kinds = (t: MarketingTalk) => t.turns!.map((x) => `${x.by}:${x.kind}`);

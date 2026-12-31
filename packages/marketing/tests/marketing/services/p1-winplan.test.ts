@@ -6,8 +6,10 @@ import {
 } from "@payroll/contract";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost,
+  marketingTodoOf,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { CLIENT, PERIOD, m2aRig, said, storeDoc, submission }
   from "./m2a-kit";

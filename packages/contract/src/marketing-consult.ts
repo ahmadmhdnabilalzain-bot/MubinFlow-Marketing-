@@ -29,6 +29,16 @@ export type MarketingConsultRef = z.infer<typeof MarketingConsultRef>;
 
 const agent = text(1, 60);
 
+/** A point is its words, or a list of entries with their own points. */
+const Points = z.record(z.string(), z.union([
+  z.string(), z.array(z.record(z.string(), z.string()))]));
+export type MarketingTalkPoints = z.infer<typeof Points>;
+
+/** The points of a call that speaks to another agent, beside its words. */
+const points = Points.optional().describe("Required: each point of this "
+  + "message, beside your words. A call without them files nothing and "
+  + "answers with the list.");
+
 /** `consult`: an open question to one colleague, or to several in one
  * talk. Documents go by reference. */
 export const MarketingConsultInput = z.strictObject({
@@ -40,6 +50,7 @@ export const MarketingConsultInput = z.strictObject({
   options: z.array(said).min(1).optional(),
   ref: z.union([MarketingConsultRef,
     z.array(MarketingConsultRef).min(1)]).optional(),
+  points,
 });
 export type MarketingConsultInput = z.infer<typeof MarketingConsultInput>;
 
@@ -55,6 +66,7 @@ export const MarketingConsultAnswerInput = z.strictObject({
   /** Only on the take-back question, asked of the manager: whether the
    * earlier "does not stand" is taken back. */
   takeBack: z.boolean().optional(),
+  points,
 });
 export type MarketingConsultAnswerInput =
   z.infer<typeof MarketingConsultAnswerInput>;
@@ -67,6 +79,7 @@ export const MarketingTalkCloseInput = z.strictObject({
   talk: text(1, 120),
   settled: z.boolean(),
   words: said,
+  points,
 });
 export type MarketingTalkCloseInput =
   z.infer<typeof MarketingTalkCloseInput>;
@@ -93,10 +106,6 @@ export { MARKETING_SAY_FULL, MARKETING_SAY_RULING,
   MARKETING_TALK_ROUNDS, MARKETING_TALK_RULING_ASKS }
   from "./marketing-rounds";
 
-/** A point is its words, or a list of entries with their own points. */
-const Points = z.record(z.string(), z.union([
-  z.string(), z.array(z.record(z.string(), z.string()))]));
-export type MarketingTalkPoints = z.infer<typeof Points>;
 
 const Turn = z.strictObject({
   by: MarketingAgentId,

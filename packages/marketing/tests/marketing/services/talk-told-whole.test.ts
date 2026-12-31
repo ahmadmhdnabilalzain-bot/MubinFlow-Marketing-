@@ -4,8 +4,8 @@ import { expect, it } from "vitest";
 import {
   marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt,
 } from "@payroll/engine/marketing";
-import { marketingTeamTalkRun } from
-  "../../../src/marketing/services/talks-d";
+import { marketingTeamTalkRun }
+  from "./pointed-host";
 import { marketingKeepHave } from
   "../../../src/marketing/services/talks-told";
 import { CLIENT, m2aRig } from "./m2a-kit";

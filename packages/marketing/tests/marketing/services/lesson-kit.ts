@@ -4,8 +4,9 @@ import { expect } from "vitest";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import {
   marketingMemoryLessonStore, marketingTaskId, marketingTodoOf,
-  marketingToolHost,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { CLIENT, PERIOD, m2aRig } from "./m2a-kit";
 
 export { CLIENT, PERIOD };

@@ -3,8 +3,10 @@ import {
   MARKETING_ARTIFACTS, marketingFlagId,
 } from "@payroll/contract";
 import {
-  marketingOrchestrator, marketingReadView, marketingToolHost,
+  marketingOrchestrator, marketingReadView,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import {
   marketingTriggers,
 } from "../../../src/marketing/services/orchestrator-steps";

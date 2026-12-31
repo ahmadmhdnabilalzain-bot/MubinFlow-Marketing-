@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost,
+  marketingTodoOf,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import {
   MARKETING_ARTIFACTS, MARKETING_ASSESSMENT_MAKERS,

@@ -4,8 +4,10 @@
 // host's own store.
 import { describe, expect, it } from "vitest";
 import {
-  marketingFlagger, marketingScriptedClassifier, marketingToolHost,
+  marketingFlagger, marketingScriptedClassifier,
 } from "@payroll/marketing/marketing";
+import { marketingToolHost }
+  from "../../marketing/tests/marketing/services/pointed-host";
 import { submission }
   from "../../marketing/tests/marketing/services/m2a-kit";
 import { CLIENT, freshDb, host } from "./kit";
