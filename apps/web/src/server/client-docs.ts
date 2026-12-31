@@ -91,9 +91,9 @@ export const heldDocs = (docs: SiteDoc[], shut: ReadonlySet<string>):
     ...content }];
 });
 
-/** The documents the client approves, or null when the order has none to speak of. */
-export async function siteDocsOf(seat: Seat, client: string):
-Promise<SiteDocs | null> {
+/** The documents the client approves, or null when the order has none. */
+export async function siteDocsOf(
+  seat: Seat, client: string): Promise<SiteDocs | null> {
   const file = fileOf(client);
   if (!file) return null;
   const k = await seatFor(seat, client, ["client-owner", "client-member"]);
