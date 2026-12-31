@@ -1,5 +1,6 @@
 // The gate's talks are kept where the caller says, so a run that stops
 // is taken up: the talk goes on, and a ruling is never paid twice.
+import { pointedText } from "../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkDue, marketingTalkMemory,
@@ -94,7 +95,8 @@ describe("a no to the gate's ruling", () => {
     d.writer.ask = async (task) => {
       if (no && task.startsWith("The ruling on the text")) {
         no = false;
-        return "CONFIRMED: no\nSAID: The line still reads badly.";
+        return pointedText(
+          "CONFIRMED: no\nSAID: The line still reads badly.");
       }
       return ask(task);
     };

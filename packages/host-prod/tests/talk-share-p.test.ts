@@ -12,14 +12,18 @@ import { searchDoors, type Ask } from "../src/search-doors";
 import { signed } from "./signed-store";
 import { counted } from "../../../tools/talk-probes/calls.mjs";
 import { probeFaults } from "../../../tools/talk-probes/shape.mjs";
+import { pointedText }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const AT = () => "2026-12-25T08:00:00.000Z";
 const RULES = { seat: "performance-lead" };
 
 /** The seats' words: what is answered is by role; `lost` fails once. */
 type Say = { verdicts?: string[]; rule?: string; lost?: string[] };
-const seats = (say: Say, calls: string[] = []): Ask =>
-  counted(answering(say, calls));
+const seats = (say: Say, calls: string[] = []): Ask => {
+  const answer = answering(say, calls);
+  return counted(async (a) => pointedText(await answer(a)));
+};
 const answering = (say: Say, calls: string[]): Ask => async (a) => {
   calls.push(a.role);
   // the writer is lost only while it answers the checker, never at first

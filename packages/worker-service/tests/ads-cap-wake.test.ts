@@ -5,6 +5,8 @@ import { marketingTalkWakeAt, type MarketingTalk }
   from "@payroll/engine/marketing";
 import type { AdsPlan, CapAsk } from "../src/ads-ports";
 import { C, FORM, ORDER, own, rig, START } from "./ads-kit";
+import { pointedCap }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const plus = (iso: string, min: number) =>
   new Date(Date.parse(iso) + min * 60_000).toISOString();
@@ -24,10 +26,10 @@ function cap(seat: CapSeat) {
   const asked: string[] = [];
   let bids = 0;
   r.ports.bid = async () => ({ aed: 1, why: `reason ${(bids += 1)}` });
-  r.ports.capSeat = async (_c, _o, a) => {
+  r.ports.capSeat = pointedCap(async (_c, _o, a) => {
     asked.push(a.role);
     return seat(a);
-  };
+  });
   const talk = async () => (await r.records.list<{ talk: MarketingTalk }>(
     "ads-cap-talk"))[0]!.value.talk;
   const state = async () => (await r.records.list<{ held?: string }>(

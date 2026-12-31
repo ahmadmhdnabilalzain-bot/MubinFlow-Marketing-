@@ -4,6 +4,8 @@
 import { describe, expect, it } from "vitest";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import { runTalk, type TalkSeats } from "../src/talk-run";
+import { pointedSeats }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const AT = "2026-12-25T00:00:00Z";
 const START = { id: "o/1", client: "c1", channel: "search-change-set" as
@@ -21,7 +23,7 @@ function seats(more: Partial<TalkSeats> = {}) {
     have: async (who) => { asked.push(who);
       return { confirmed: true, words: `${who} has it.` }; },
     ...more };
-  return { s, asked };
+  return { s: pointedSeats(s), asked };
 }
 const run = (talks: MarketingTalk[], s: TalkSeats, start = START) =>
   runTalk(talks, start, s, () => AT);

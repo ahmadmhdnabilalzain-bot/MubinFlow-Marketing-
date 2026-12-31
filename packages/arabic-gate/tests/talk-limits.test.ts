@@ -1,5 +1,6 @@
 // The most model calls one text can take, over 4,000 runs of scripted
 // seats that answer at random from a fixed seed.
+import { pointedText } from "../../../tools/lib/points-testkit.mjs";
 import { expect, it } from "vitest";
 import { marketingTalkMemory } from "@payroll/engine/marketing";
 import {
@@ -26,11 +27,12 @@ async function most(sameBack: boolean) {
       : "sonnet-test", ask: async (task: string) => {
         if (task.startsWith("The ruling on the text")) {
           c.receipts += 1;
-          return coin() || coin() ? "CONFIRMED: yes\nSAID: I have it."
-            : "CONFIRMED: no\nSAID: Not so.";
+          return pointedText(coin() || coin()
+            ? "CONFIRMED: yes\nSAID: I have it."
+            : "CONFIRMED: no\nSAID: Not so.");
         }
         c[who] += 1;
-        return say(task);
+        return pointedText(say(task));
       } });
     const read = () => coin() ? PASS : failing("a");
     try {
