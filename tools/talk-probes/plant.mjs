@@ -19,7 +19,6 @@ import { walkEnd } from './held-end.mjs';
 import { renewed } from './renewed.mjs';
 import { onReplay } from '../lib/call-journal.mjs';
 import { TALK } from './talk-asks.mjs';
-import { ASKED_ON_CLOCK } from '../lib/talk-exceptions.mjs';
 
 export const SHORT = 'PLANTED-RULING 7Q: move the thing that was named';
 /** A ruling of 2,500 characters and more, its last sentence its own. */
@@ -268,8 +267,8 @@ export async function step(fn, read = () => '', again) {
       ? JSON.parse(fs.readFileSync(team, 'utf8')).length : 0;
     if (mode()?.startsWith('late')) seen.released += await released();
     // TALK_NOWAIT: the list's own test leaves a listed kind unmoved
-    const due = quiet() || (stops() && !process.env.TALK_NOWAIT
-      && process.argv[2] in ASKED_ON_CLOCK);
+    // a stopped call waits its gap like any: the clock moves past it
+    const due = quiet() || (stops() && !process.env.TALK_NOWAIT);
     const back = due ? movedOn(11) : undefined;
     if (back) await swept();
     // where the tree has the clock's release (TALK_CLOCK=1), use it

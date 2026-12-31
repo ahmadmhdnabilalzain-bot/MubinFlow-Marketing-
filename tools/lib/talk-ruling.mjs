@@ -44,7 +44,7 @@ export { PERSON_ASKS } from './talk-manager.mjs';
 /** The manager's ruling, asked once more where it does not say whether
  * the work stands. Each such answer is filed: two in all, over every run,
  * and after them nothing more is bought until a person asks again. */
-export async function ruling(r, t, spec, at, file) {
+export async function ruling(r, t, spec, at) {
   const limit = askLimit(t);
   const stop = `talk ${spec.id}: ${t.ruler} gave no ruling of stands or `
     + 'not';
@@ -58,18 +58,19 @@ export async function ruling(r, t, spec, at, file) {
   // taken before the manager is asked: what they are shown
   const prints = printsOf(await inHand(spec));
   const end = await recorded(t, t.ruler);
-  await file?.(t);
+  // the record alone is saved: no row is filed for a call being made
+  await spec.save?.();
   let reply;
   try {
     reply = await asTalk(() => asRuling(() => spec.rule(t), work), t);
   } catch (e) {
     end('failed');
-    await file?.(t);
+    await spec.save?.();
     throw e;
   }
   if (reply === LATER) {
     end(undefined);
-    await file?.(t);
+    await spec.save?.();
     return LATER;
   }
   const v = ruleOf(reply);

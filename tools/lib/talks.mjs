@@ -351,7 +351,7 @@ function answerOf(r, t, said, at) {
 async function move(r, t, spec, at, file) {
   const ruled = (t.turns ?? []).some((x) => x.kind === 'ruling');
   if (t.ruler && !ruled) {
-    return ruling(r, t, spec, at, file);
+    return ruling(r, t, spec, at);
   }
   if (t.ruler) return confirmHad(r, t, spec, at, file);
   if (t.state === 'open') {
@@ -395,7 +395,8 @@ export async function settle(talks, spec,
   const free = leaseTalk(spec.id, at0?.file ?? at0?.rows
     ?? (at0?.dir && path.join(at0.dir, 'order.json')));
   try {
-    return await runTime.run(at(), () => settled(talks, spec, at));
+    return await runTime.run({ instant: at(), now: at },
+      () => settled(talks, spec, at));
   } finally { free(); }
 }
 
