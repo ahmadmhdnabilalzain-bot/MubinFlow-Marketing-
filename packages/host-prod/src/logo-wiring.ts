@@ -79,6 +79,7 @@ function gated(h: ProdHost, port: WebsiteOrderPorts,
     const id = `logo-held:${h.time.iso().slice(0, 10)}`;
     if (list.length && !await h.alerts.book.get(id)) {
       await h.alerts.book.put({ id, rule: "tool-missing", client: null,
+        agent: "operations-manager",
         severity: "critical", subject: "logo makers",
         raisedAt: h.time.iso(), sends: {},
         message: `Logo orders are held: ${why.join("; ")}.` });

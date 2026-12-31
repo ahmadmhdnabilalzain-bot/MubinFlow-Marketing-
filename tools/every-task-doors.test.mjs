@@ -2,13 +2,15 @@
 // order, task 4); here each door is tried, and each way round it planted.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { everySource, goneRound } from './lib/every-task-round.mjs';
 import { sourceOf } from './lib/every-task-text.mjs';
 import { rosterOf } from './lib/every-task.mjs';
-import { heldRow } from './lib/held-row.mjs';
+import { writeList } from './lib/held-list.mjs';
+import { heldRow, heldSeat } from './lib/held-row.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const roster = new Set(rosterOf(root));
@@ -134,6 +136,14 @@ const ROUND = [
   "import { enqueue } from '@payroll/marketing-queue';",
   "import { writeList } from './held-list.mjs';\nwriteList(f, rows);",
   "order.approvals.push({ kind: 'held', order: 'J' });",
+  "import * as c from '@payroll/contract';\nr.put(c.TEAM_QUEUE, k, v);",
+  "import * as h from './held-list.mjs';\nh.writeList(f, rows);",
+  "export const DESK = TEAM_QUEUE;",
+  "export { TEAM_QUEUE as DESK } from '@payroll/contract';",
+  "fs.writeFileSync(path.join(d, 'held.json'), JSON.stringify(rows));",
+  "order.approvals.push(heldRow(more));",
+  "const h = await import('./held-list.mjs');\nh.writeList(f, rows);",
+  "const q = await import('@payroll/marketing-queue');\nq.enqueue(u);",
 ];
 test('every way round a door is named', () => {
   for (const code of ROUND) {
@@ -162,4 +172,25 @@ test('a live run files a stranger\'s held row for the manager', () => {
   } finally {
     process.env.NODE_TEST_CONTEXT = had;
   }
+});
+
+test('both copies of the rule agree for every agent and a stranger', () => {
+  for (const id of [...rosterOf(root), 'ghost-agent']) {
+    const told = (run) => {
+      try { return run(); } catch { return 'refused'; }
+    };
+    assert.equal(told(() => heldSeat(id, 'm')),
+      told(() => rowSeat(id, 'm')), id);
+  }
+});
+
+test('a held list takes no new row of a stranger', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'door-'));
+  const file = path.join(dir, 'held.json');
+  const old = { matter: 'old', seat: 'producer', why: 'an old hold' };
+  fs.writeFileSync(file, JSON.stringify([old]));
+  writeList(file, [old]);
+  assert.throws(() => writeList(file, [old, { matter: 'new',
+    seat: 'ghost-agent' }]), /not one of the agents/);
+  fs.rmSync(dir, { recursive: true, force: true });
 });

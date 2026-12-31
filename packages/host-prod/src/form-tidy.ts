@@ -27,6 +27,8 @@ async function alert(h: Keeping, key: string, client: string,
   const site = key.split("/")[1]!, day = uaeDay(h.time.ms());
   const text = `Website enquiries of ${site} could not be e-mailed. ${why} `
     + "They are kept. Check the client's address and the mail settings.";
+  // the row is the web developer's (form-overflow): the site's forms and
+  // where they send are wired by that agent
   await tellTeam(h, client, "form-unsent", `${site}/${day}`, text);
   if (team) await queueTeamAlert(h.db, { id: `form-unsent/${site}/${day}`,
     to: team, subject: "A website enquiry could not be e-mailed", text },

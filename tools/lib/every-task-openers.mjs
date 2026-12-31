@@ -177,8 +177,27 @@ function toolSteps(src, file, text) {
     lineAt(text, m.index), `step ${m[1]} of the tool`, { owners: [m[2]] }));
 }
 
+/** An alert written to the book, or through `tellTeam` of stopped.ts. */
+function alerts(src, file, text) {
+  const tells = /\/stopped\.ts$/.test(file)
+    || /\btell(?:Team|Work)\b[^;]*from\s+"\.\/stopped"/.test(text);
+  const re = new RegExp('\\bbook\\.put\\(\\{|\\bsettle\\(o\\.book, \\{|'
+    + 'rule: "task-digest",'
+    + (tells ? '|\\btell(?:Team|Work)\\(h, ' : ''), 'g');
+  return calls(text, re).map((m) => {
+    const rest = text.slice(m.index, m.index + 300);
+    const own = m[0].startsWith('tell')
+      ? /^tell(?:Team|Work)\(h,\s*"([\w-]+)"/.exec(rest)
+      : /\bagent:\s*"([\w-]+)"/.exec(rest);
+    return task('alert', file, lineAt(text, m.index), 'agent of the alert',
+      own ? { owners: [own[1]] }
+        : { owners: [], per: 'the agent its writer passes' });
+  });
+}
+
 export function openers(src) {
-  const readers = [filed, written, alarms, agentTasks, units, toolSteps];
+  const readers = [filed, written, alarms, agentTasks, units, toolSteps,
+    alerts];
   return code(src).flatMap((file) => {
     const text = bare(src.read(file));
     return readers.flatMap((read) => read(src, file, text));

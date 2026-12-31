@@ -28,9 +28,9 @@ describe("the task doors of the host", () => {
   it("an agent run out of tries reaches its task's agent", async () => {
     const h = await host(await freshDb());
     const u = { client: CLIENT, kind: "agent-run",
-      payload: { task: { agent: "copywriter" } } };
+      payload: { task: { id: "T1", agent: "copywriter" } } };
     await unitStopped(h)(u, "boom");
-    const key = `${CLIENT}/stopped/agent-run-copywriter`;
+    const key = `${CLIENT}/stopped/agent-run-T1`;
     expect(await row(h, key)).toMatchObject({ seat: "copywriter" });
     unitRan(h)("agent-run", CLIENT, "done", u as never);
     await expect.poll(async () => (await row(h, key))?.status)
@@ -62,8 +62,10 @@ describe("the task doors of the host", () => {
   it("a row filed before rows named an agent is worked", async () => {
     const h = await host(await freshDb());
     const at = h.time.iso(), id = `${CLIENT}/old`;
-    await records(h).put("senior-queue", id, { client: CLIENT,
-      kind: "piece-left", status: "open", at, reasons: ["old"] });
+    // as main stored it: no seat, and past the door of today
+    await h.db.query("insert into host_kv values ('svc/senior-queue', $1, "
+      + "$2, $3)", [id, JSON.stringify({ client: CLIENT, kind: "piece-left",
+      status: "open", at, reasons: ["old"] }), at]);
     expect((await listQueue(records(h)))[0]?.id).toBe(id);
     const who = { id: "p1", name: "Sara" };
     expect(await takeItem(records(h), id, who, at)).toEqual({ ok: true });

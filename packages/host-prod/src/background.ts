@@ -4,7 +4,7 @@
 // leases) and keep nothing in memory, so a restart takes the work up.
 import type { ProdHost } from "./build";
 import { serveRunner } from "./runner";
-import { tellTeam } from "./stopped";
+import { tellWork } from "./stopped";
 import type { RunnerWiring } from "./runner-steps";
 import { tickWatchStep } from "./tick-lease";
 import { serveWorker } from "./worker";
@@ -29,7 +29,8 @@ export async function serveBackground(h: ProdHost, signal: AbortSignal,
   const guard = (name: string, run: Promise<void>) => run.catch((x) => {
     o.stopped?.(name);
     log(`${name} stopped: ${String((x as Error)?.message ?? x)}`);
-    return tellTeam(h, `work-stopped:${o.id}:${name}`, null,
+    return tellWork(h, "operations-manager",
+      `work-stopped:${o.id}:${name}`, null,
       `${name} stopped`, `The ${name} of the app host stopped: its work `
       + "waits until the host is started again.")
       .catch((e) => log(`alert not filed: ${String(e)}`));

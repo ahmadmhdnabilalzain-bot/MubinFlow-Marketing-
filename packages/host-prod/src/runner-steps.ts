@@ -56,7 +56,7 @@ const MIN = 60_000;
 export { loadTools };
 export type RunnerStep = { id: string; everyMs: number;
   /** Who is told when the step keeps failing. */
-  agent?: string;
+  agent: MarketingAgentId;
   run(): Promise<unknown> };
 
 /** What the host that starts the runner adds: it is data, not code. */

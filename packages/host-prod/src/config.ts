@@ -49,6 +49,9 @@ const KindRow = z.strictObject({
   /** Who is told when a unit of this kind is out of tries; `agent-run`
    * names none: the task has its own agent. */
   agent: MarketingAgentId.optional(),
+  /** Each run redoes all the job's work, so its next run that ends well
+   * closes the row of one that stopped. */
+  standing: z.boolean().optional(),
 });
 
 export const HostConfigSchema = z.strictObject({
@@ -193,15 +196,15 @@ export type HostConfigInput = z.input<typeof HostConfigSchema>;
 export const DEFAULT_KINDS: readonly z.infer<typeof KindRow>[] = [
   { kind: "agent-run", priority: 3, perClient: 6 },
   { kind: "due-action", priority: 6, perClient: 4,
-    agent: "project-manager" },
+    agent: "project-manager", standing: true },
   { kind: "daily-read", priority: 1, perClient: 2,
     agent: "marketing-analyst" },
   { kind: "post-read", priority: 1, perClient: 2,
     agent: "marketing-analyst" },
   { kind: "alarm-pass", priority: 3, perClient: 1,
-    agent: "account-manager" },
+    agent: "account-manager", standing: true },
   { kind: "alert-pass", priority: 3, perClient: 1,
-    agent: "operations-manager" },
+    agent: "operations-manager", standing: true },
   { kind: "grant-renewal", priority: 3, perClient: 2,
     agent: "client-onboarding" },
   { kind: "payment-callback", priority: 6, perClient: 2,
@@ -229,6 +232,24 @@ export function agentOfUnit(u: { kind: string; payload?: unknown },
   const of = (rows: typeof DEFAULT_KINDS) =>
     rows.find((k) => k.kind === u.kind)?.agent;
   return of(kinds) ?? of(DEFAULT_KINDS);
+}
+
+/** What a unit does, named the same at each try: what its payload names,
+ * else its key without the try; a standing job's is the kind itself. */
+export function workOfUnit(u: { kind: string; payload?: unknown;
+  id?: string; uniqueKey?: string | null },
+kinds: typeof DEFAULT_KINDS = DEFAULT_KINDS): string {
+  const p = (u.payload ?? {}) as Record<string, unknown>;
+  const id = (of: unknown) => (of as { id?: unknown } | undefined)?.id;
+  const named = [p.action, p.post, p.order, id(p.task), id(p.job),
+    p.platform].filter((x) => typeof x === "string");
+  if (named.length) {
+    return [...named, p.mark, p.day].filter(Boolean).join(".");
+  }
+  const standing = (rows: typeof DEFAULT_KINDS) =>
+    rows.find((k) => k.kind === u.kind)?.standing;
+  if (standing(kinds) ?? standing(DEFAULT_KINDS)) return "all";
+  return u.uniqueKey?.replace(/:(r|try:)\d+$/, "") ?? u.id ?? "all";
 }
 
 /** Most a client may be lent: three quarters of the slots. */

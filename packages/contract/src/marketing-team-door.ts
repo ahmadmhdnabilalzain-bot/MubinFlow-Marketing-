@@ -63,3 +63,19 @@ export async function changeTeamRow(records: TeamRecords, key: string,
       ? { seat: rowSeat(patch.seat, `the team row ${key}`) } : {}) });
   return true;
 }
+
+/** The store's own check, made by every record store on each write: a row
+ * into the team's queue names one of the agents, however it got there.
+ * `had` reads what stands under the key: an old row that names no seat
+ * may be written again as it is. */
+export async function seatedWrite(collection: string, key: string,
+  value: unknown, had: () => Promise<unknown>): Promise<unknown> {
+  if (collection !== TEAM_QUEUE) return value;
+  const { seat } = (value ?? {}) as { seat?: unknown };
+  if (seat === undefined) {
+    const old = await had() as { seat?: unknown } | undefined;
+    if (old !== undefined && old.seat === undefined) return value;
+  }
+  return { ...value as object,
+    seat: rowSeat(seat, `the team row ${key}`) };
+}

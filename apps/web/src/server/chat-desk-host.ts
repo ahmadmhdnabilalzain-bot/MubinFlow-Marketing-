@@ -42,6 +42,7 @@ async function alert(id: string, subject: string, message: string) {
   const key = `work-stopped:${id}:${day.slice(0, 10)}`;
   if (!book || await book.get(key)) return;
   await book.put({ id: key, rule: "work-stopped", severity: "critical",
+    agent: "account-manager",
     client: null, subject, message, raisedAt: new Date().toISOString(),
     sends: {} });
 }

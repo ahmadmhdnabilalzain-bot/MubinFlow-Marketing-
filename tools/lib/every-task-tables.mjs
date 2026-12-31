@@ -118,6 +118,9 @@ export const queueKinds = (src, runtime) => tableTasks(src,
     (kind === 'agent-run'
       ? 'the agent of the queued task (handlers.ts agentHandler)' : null));
 
+export const alertRules = (src, runtime) => tableTasks(src,
+  'packages/watch/src/rules.ts', 'alert-rule', runtime.alertRules, 'id');
+
 const spoken = (s) => ` ${s.toLowerCase().replace(/[^a-z]+/g, ' ')} `;
 
 /** Who a talk's answerer text names. A role word ("the maker") is set

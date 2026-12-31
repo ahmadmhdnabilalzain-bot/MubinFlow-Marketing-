@@ -11,7 +11,7 @@ const AGENTS = new Set(org.agents.map((a) => a.id));
 
 // the door of the tools road: a test run throws; a live run still files
 // the row, for the Account Manager, and logs it as an error
-const agentFor = (seat, matter) => {
+export const heldSeat = (seat, matter) => {
   if (AGENTS.has(seat)) return seat;
   const told = `the held row for ${matter} asks ${seat}, not one of the `
     + 'agents';
@@ -46,7 +46,7 @@ export const heldRow = ({ order, matter, seat, why, at, piece, places,
     throw new Error(`the held row for ${matter} names what is not there: ${
       why}`);
   }
-  const asked = agentFor(seat, matter);
+  const asked = heldSeat(seat, matter);
   noteHeld();
   return { kind: 'held', order, matter, seat: asked, to: HELD_TO,
     why: sentence(why), at, ...(handUp && { handUp }),

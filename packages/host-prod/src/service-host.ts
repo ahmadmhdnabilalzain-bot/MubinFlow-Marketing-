@@ -16,7 +16,7 @@ import type { ProdHost } from "./build";
 import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { socialBookPorts } from "./social-ports";
 import { holdOrders } from "./outside-tools";
-import { lockedOut, readBlocked, tellTeam, walkEnded } from "./stopped";
+import { lockedOut, readBlocked, tellWork, walkEnded } from "./stopped";
 import { studyJobs } from "./study";
 import { planHeld } from "./plan-held";
 
@@ -94,7 +94,7 @@ export function serviceHost(h: ProdHost, site = h.launch):
     },
     unreadable: (client, why) => readBlocked(h, client, why),
     overdue: (client, id, message) =>
-      tellTeam(h, id, client, "set-up", message),
+      tellWork(h, "client-onboarding", id, client, "set-up", message),
     collect: async (client, period) => {
       await orchestrator(`collect-${process.pid}`, 1, 1)
         .takeUp({ client, period });

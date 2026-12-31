@@ -5,7 +5,9 @@
 import { bare, lineAt } from './every-task-text.mjs';
 
 const DOOR = 'packages/contract/src/marketing-team-door.ts';
-const SKIP = /(^|\/)(node_modules|dist|\.next|tests?|fixtures)\/|testkit/;
+// tests, and the probes a test plants, write what they try
+const SKIP = new RegExp('(^|/)(node_modules|dist|\\.next|tests?|fixtures'
+  + '|talk-probes)/|testkit');
 const CODE = /\.(tsx?|mjs|cjs|js|sql)$/;
 
 export const everySource = (src) => ['packages', 'apps', 'tools']
@@ -18,6 +20,10 @@ const READ = /\.(get|list|entry|all)(<[^()]*>)?\(\s*$|\brec\(\s*$/;
 const NAMED = new RegExp('(\\b(const|let)\\s+\\w+(\\s*:\\s*[\\w.]+)?\\s*='
   + '\\s*|\\b(import|export)\\b[^;\'"`()]*[{,]\\s*(type\\s+)?)$');
 
+const PASSED = new RegExp('\\bexport\\s+(?:const|let)\\s+\\w+[^=;\\n]*=\\s*'
+  + '(?:TEAM_QUEUE\\b|["\'`]senior-queue["\'`])'
+  + '|\\bexport\\s*\\{[^}]*\\bTEAM_QUEUE\\s+as\\b', 'g');
+
 /** Every use of the team's queue that is no read: put, set, update, any
  * verb, a helper the name is handed to, or SQL. */
 function teamQueue(file, text) {
@@ -27,6 +33,8 @@ function teamQueue(file, text) {
   const aka = [...text.matchAll(/\bTEAM_(?:QUEUE|MATTERS)\s+as\s+(\w+)/g)]
     .map((m) => m[1]);
   const names = ['["\'`]senior-queue["\'`]',
+    // reached through a namespace
+    '(?<=[\\w\\]]\\.)TEAM_QUEUE\\b',
     ...['TEAM_QUEUE', 'TEAM_MATTERS', ...aliases, ...aka]
       .map((n) => `(?<![\\w.])${n}\\b`)].join('|');
   const used = [...text.matchAll(new RegExp(names, 'g'))].filter((m) => {
@@ -37,7 +45,9 @@ function teamQueue(file, text) {
       && !/\bas\s+$/.test(before);
   });
   const sql = [...text.matchAll(/svc\/senior-queue(?![\w-])/g)];
-  return [...used, ...sql].map((m) => ['the team queue', m.index]);
+  // the name passed on under another one hides every later use
+  const passed = [...text.matchAll(PASSED)];
+  return [...used, ...sql, ...passed].map((m) => ['the team queue', m.index]);
 }
 
 /** The files that may write a held list (held-list.mjs): each builds its
@@ -46,13 +56,21 @@ const HELD_WRITERS = ['floor-hold', 'held-file', 'held-list', 'held-rows',
   'people-takes', 'talk-release', 'talk-row', 'team-gap', 'team-rows']
   .map((n) => `tools/lib/${n}.mjs`);
 
+/** A held.json written by hand, or a held row pushed onto approvals. */
+const BY_HAND = [/writeFile(?:Sync)?\([^;]{0,120}held\.json/g,
+  /approvals[\w?.\s=\[\]]{0,20}\.push\(\s*heldRow\b/g];
+
 function heldRows(file, text) {
-  const lists = /\bwriteList\b[^;]*from\s+['"][^'"]*held-list\.mjs/
-    .test(text) && !HELD_WRITERS.includes(file)
+  const lists = (/\bwriteList\b[^;]*from\s+['"][^'"]*held-list\.mjs/
+    .test(text) || /(?:\bas\s+\w+\s+from|\bimport\()\s*['"][^'"]*held-list\.mjs/
+    .test(text)) && !HELD_WRITERS.includes(file)
     ? [/\bwriteList\b/.exec(text)].filter(Boolean) : [];
   const pushed = file === 'tools/lib/held-row.mjs' ? []
     : [...text.matchAll(/approvals[^;]{0,80}kind:\s*['"]held['"]/g)];
-  return [...lists, ...pushed].map((m) => ['the held rows', m.index]);
+  const hand = HELD_WRITERS.includes(file) ? []
+    : BY_HAND.flatMap((re) => [...text.matchAll(re)]);
+  return [...lists, ...pushed, ...hand]
+    .map((m) => ['the held rows', m.index]);
 }
 
 /** The queue's table is filled by its own package; a unit is enqueued on
@@ -67,7 +85,9 @@ function units(file, text) {
     || ENQUEUE.includes(file);
   const direct = own || !/marketing-queue|queue\/src/.test(text) ? []
     : [...text.matchAll(/import\s*\{[^}]*(?<![\w])enqueue(?![\w])[^}]*\}/g)];
-  return [...rows, ...direct].map((m) => ['the work queue', m.index]);
+  const late = own ? []
+    : [...text.matchAll(/import\(\s*['"][^'"]*marketing-queue['"]/g)];
+  return [...rows, ...direct, ...late].map((m) => ['the work queue', m.index]);
 }
 
 /** `alarm` and `action` records are read by their schema as they are

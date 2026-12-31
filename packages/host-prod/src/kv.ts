@@ -1,5 +1,6 @@
 // The host's small key-value area in the database: the alert book's
 // storage and the worker service's records, for every process.
+import { seatedWrite } from "@payroll/contract";
 import { marketingPointedRecords } from "@payroll/marketing/marketing";
 import type { KeyValue } from "@payroll/marketing-watch";
 import {
@@ -36,13 +37,16 @@ export function pgRecords(db: SqlRunner, now: () => string,
 ServiceRecords & { putIfAbsent(c: string, k: string, v: unknown):
   Promise<boolean> } {
   const kv = (c: string) => pgKeyValue(db, `svc/${c}`, now);
+  // the store is the last door: a team row is checked whoever wrote it
+  const row = async (c: string, k: string, v: unknown) => JSON.stringify(
+    await seatedWrite(c, k, v, async () => plain.get(c, k)));
   const plain: ServiceRecords & { putIfAbsent(c: string, k: string,
     v: unknown): Promise<boolean> } = {
     get: async <T>(c: string, k: string) => {
       const v = await kv(c).get(k);
       return v === undefined ? undefined : JSON.parse(v) as T;
     },
-    put: async (c, k, v) => kv(c).put(k, JSON.stringify(v)),
+    put: async (c, k, v) => kv(c).put(k, await row(c, k, v)),
     // compare and set on the text read: another process's write makes
     // this one read again
     change: async <T>(c: string, k: string,
@@ -52,7 +56,7 @@ ServiceRecords & { putIfAbsent(c: string, k: string, v: unknown):
         const held = raw === undefined ? undefined : JSON.parse(raw) as T;
         const next = fn(held);
         if (next === undefined) return held;
-        const s = JSON.stringify(next);
+        const s = await row(c, k, next);
         const done = raw === undefined ? await db.query("insert into "
           + "host_kv values ($1, $2, $3, $4) on conflict (area, key) do "
           + "nothing returning key", [`svc/${c}`, k, s, now()])
@@ -65,7 +69,7 @@ ServiceRecords & { putIfAbsent(c: string, k: string, v: unknown):
     },
     putIfAbsent: async (c, k, v) => (await db.query("insert into "
       + "host_kv values ($1, $2, $3, $4) on conflict (area, key) do "
-      + "nothing returning key", [`svc/${c}`, k, JSON.stringify(v),
+      + "nothing returning key", [`svc/${c}`, k, await row(c, k, v),
       now()])).rows.length > 0,
     list: async <T>(c: string, prefix = "") => {
       const keys = await kv(c).keys(prefix);

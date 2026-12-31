@@ -3,7 +3,7 @@
 // tries and a clock step that keeps failing
 // are alerted to our team once, with the reason; and a client who waits
 // for the work reads that we are on it, never that it goes on.
-import { rowSeat } from "@payroll/contract";
+import { rowSeat, type MarketingAgentId } from "@payroll/contract";
 import { marketingPeriodAt } from "@payroll/marketing/marketing";
 import {
   clearMatter, delayed, delayMatter, delayPassed, fileMatter,
@@ -11,7 +11,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { Unit } from "@payroll/marketing-queue";
 import type { ProdHost } from "./build";
-import { agentOfUnit } from "./config";
+import { agentOfUnit, workOfUnit } from "./config";
 import { pgRecords } from "./kv";
 import { serviceHost } from "./service-host";
 
@@ -21,12 +21,24 @@ export const STUCK_TRIES = 3;
 export const STUCK_AFTER_MS = 30 * 60_000;
 const STEP_TRIES = 3;
 
-/** One alert for each `id`, for our own team. */
-export async function tellTeam(h: ProdHost, id: string, client: string | null,
-  subject: string, message: string): Promise<void> {
-  if (await h.alerts.book.get(id)) return;
+/** One alert for each `id`, for our own team and the agent it is for;
+ * true where it was raised now. */
+export async function tellTeam(h: ProdHost, agent: MarketingAgentId,
+  id: string, client: string | null, subject: string,
+  message: string): Promise<boolean> {
+  if (await h.alerts.book.get(id)) return false;
   await h.alerts.book.put({ id, rule: "work-stopped", severity: "critical",
-    client, subject, message, raisedAt: h.time.iso(), sends: {} });
+    agent, client, subject, message, raisedAt: h.time.iso(), sends: {} });
+  return true;
+}
+
+/** Work for an agent to do: the team's alert, and once for it a row. */
+export async function tellWork(h: ProdHost, agent: MarketingAgentId,
+  id: string, client: string | null, subject: string, message: string,
+  key = subject.replaceAll(" ", "-")): Promise<void> {
+  if (await tellTeam(h, agent, id, client, subject, message)) {
+    await toAgent(h, key, client ?? "host", agent, message);
+  }
 }
 
 const jobEnv = (h: ProdHost) => ({ host: serviceHost(h),
@@ -88,14 +100,15 @@ export async function walkBlocked(h: ProdHost, client: string,
   if ((await h.ports.store.get(client, "scope", period)).ok) {
     // the block is lifted; nothing has run yet, so nothing is said
     await pgRecords(h.db, h.time.iso).put("stuck-walk", client, { n: 0 });
+    await over(h, "no-scope", client);
     return null;
   }
   const why = `no scope stored for ${client} ${period}: the walk waits`;
   const t = await count(h, "stuck-walk", client);
   if (await overdue(h, client, t)) {
     // one for each time it goes missing, not one for ever
-    await tellTeam(h, `work-stopped:no-scope:${client}:${t.since}`, client,
-      "no scope",
+    await tellWork(h, "client-onboarding",
+      `work-stopped:no-scope:${client}:${t.since}`, client, "no scope",
       `No work runs for ${client}: no scope is stored for ${period} `
       + `after ${t.n} tries. The set-up of this client needs a look.`);
     await tellClient(h, client, "stopped-scope",
@@ -132,6 +145,7 @@ export async function readBlocked(h: ProdHost, client: string,
   if (why === null) {
     if ((await r.get<Tries>("stuck-read", client))?.n) {
       await r.put("stuck-read", client, { n: 0 });
+      await over(h, "unreadable", client);
     }
     return;
   }
@@ -141,8 +155,9 @@ export async function readBlocked(h: ProdHost, client: string,
   for (const c of NEEDED) {
     if (!(await h.ports.store.get(client, c, client)).ok) gone.push(c);
   }
-  await tellTeam(h, `work-stopped:unreadable:${client}:${t.since}`, client,
-    "unreadable", `No work runs for ${client}: its records cannot be read `
+  await tellWork(h, "operations-manager",
+    `work-stopped:unreadable:${client}:${t.since}`, client, "unreadable",
+    `No work runs for ${client}: its records cannot be read `
     + `(${gone.length ? `missing: ${gone.join(", ")}` : why}) after ${t.n} `
     + "tries. The set-up of this client needs a look.");
   // one who never set up and was never opened is not kept waiting by us:
@@ -167,32 +182,38 @@ const over = (h: ProdHost, key: string, client: string) =>
   clearMatter({ records: pgRecords(h.db, h.time.iso) } as never,
     `${client}/stopped/${key}`);
 
-/** A kind of unit, and for an `agent-run` the agent of its task. */
-const rowName = (u: { kind: string; payload?: unknown }) =>
-  u.kind === "agent-run" ? `${u.kind}-${agentOfUnit(u)}` : u.kind;
+type Work = Pick<Unit, "client" | "kind">
+  & { payload?: unknown; id?: string; uniqueKey?: string | null };
 
-/** A unit that ran to its end clears the row its kind had. */
+/** One row for one piece of work: it closes only when that work runs. */
+const rowName = (h: ProdHost, u: Work) => {
+  const work = workOfUnit(u, h.config?.kinds);
+  return work === "all" ? u.kind : `${u.kind}-${work}`;
+};
+
+/** A unit that ran to its end clears the row its work had. */
 export const unitRan = (h: ProdHost) =>
   (kind: string, client: string, how: string, u: Unit) => {
     if (how !== "done") return;
-    void over(h, rowName(u), client).catch((e) =>
+    void over(h, rowName(h, u), client).catch((e) =>
       console.error(`the row of ${kind} was not cleared: ${String(e)}`));
   };
 
 /** A unit that is out of tries: told once a day for each client, kind
  * and reason (ids and dates left out of the reason's name). */
 export const unitStopped = (h: ProdHost) =>
-  async (u: Pick<Unit, "client" | "kind"> & { payload?: unknown },
-    cause: string) => {
+  async (u: Work, cause: string) => {
     const reason = cause.replace(/[0-9a-f]*\d[0-9a-f-]*/g, "")
       .replace(/\s+/g, " ");
     const client = u.client === "host" ? null : u.client;
     const day = dayOf(h);
-    await tellTeam(h, `work-stopped:${u.kind}:${u.client}:${day}:${reason}`,
-      client, u.kind, `Work of the kind ${u.kind} for ${u.client} stopped `
-      + `after its last try: ${cause}`);
-    await toAgent(h, rowName(u), u.client,
-      agentOfUnit(u, h.config?.kinds),
+    const agent = rowSeat(agentOfUnit(u, h.config?.kinds),
+      `the unit of kind ${u.kind}`);
+    await tellTeam(h, agent,
+      `work-stopped:${u.kind}:${u.client}:${day}:${reason}`, client, u.kind,
+      `Work of the kind ${u.kind} for ${u.client} stopped after its last `
+      + `try: ${cause}`);
+    await toAgent(h, rowName(h, u), u.client, agent,
       `Work of the kind ${u.kind} stopped after its last try: ${cause}`);
     if (client && (WAITED_FOR.includes(u.kind) || /no scope/.test(cause))) {
       await tellClient(h, client, `stopped-unit-${u.kind}-${day}`,
@@ -203,12 +224,14 @@ export const unitStopped = (h: ProdHost) =>
 /** Work that ran and cannot be written down: one row for our team, a
  * unit; it is not run again and the client is told nothing. */
 export const unitStuck = (h: ProdHost) =>
-  async (u: Pick<Unit, "id" | "client" | "kind">, cause: string) => {
-    await tellTeam(h, `work-unwritten:${u.id}`,
+  async (u: Work & { id: string }, cause: string) => {
+    const agent = rowSeat(agentOfUnit(u, h.config?.kinds),
+      `the unit of kind ${u.kind}`);
+    await tellWork(h, agent, `work-unwritten:${u.id}`,
       u.client === "host" ? null : u.client, u.kind,
       `Work of the kind ${u.kind} for ${u.client} has run and its end `
       + "cannot be written. It is not run again; the write is tried every "
-      + `hour. ${cause}`);
+      + `hour. ${cause}`, `unwritten-${u.id}`);
   };
 
 /** What a clock step came to: the third failure in a row is alerted. */
@@ -221,10 +244,11 @@ export async function stepRan(h: ProdHost, step: string, error?: string,
   }
   const t = await count(h, "step-fails", step);
   if (t.n >= STEP_TRIES) {
-    await tellTeam(h, `work-stopped:step:${step}:${t.since}`, null, step,
-      `The clock step ${step} failed ${STEP_TRIES} times in a row: `
+    const who = rowSeat(agent, `the clock step ${step}`);
+    await tellTeam(h, who, `work-stopped:step:${step}:${t.since}`, null,
+      step, `The clock step ${step} failed ${STEP_TRIES} times in a row: `
       + error);
-    await toAgent(h, step, "host", agent,
+    await toAgent(h, step, "host", who,
       `The clock step ${step} keeps failing: ${error}`);
   }
 }

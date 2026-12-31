@@ -1,0 +1,16 @@
+[
+ "host-prod/background.ts guard",
+ "host-prod/logo-wiring.ts gated",
+ "host-prod/outside-tools.ts toolsHold",
+ "host-prod/service-host.ts orchestrator",
+ "host-prod/stopped.ts readBlocked",
+ "host-prod/stopped.ts stepRan",
+ "host-prod/stopped.ts tellTeam",
+ "host-prod/stopped.ts tellWork",
+ "host-prod/stopped.ts unitStopped",
+ "host-prod/stopped.ts unitStuck",
+ "host-prod/stopped.ts walkBlocked",
+ "watch/digest-build.ts digestAlert",
+ "watch/digest-pass.ts digestPass",
+ "web/server/chat-desk-host.ts alert"
+]
