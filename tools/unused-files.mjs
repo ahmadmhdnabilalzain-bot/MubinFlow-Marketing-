@@ -25,7 +25,7 @@ const PAPERS = new RegExp([
 ].join('|'));
 // lists of files, not users of them
 const NOT_READERS = new Set([ALLOW, 'org/clean-up-same.json',
-  'org/gone-by-owner.json', 'org/knowledge-pool.json',
+  'org/gone-by-owner.json',
   'tools/large-files-allow.json', 'docs/rules-register/lines.json']);
 const TEXT = new RegExp('\\.(mjs|js|cjs|tsx?|jsx|jsonl?|md|ya?ml|py|sh'
   + '|toml|html|css|txt)$');
