@@ -99,3 +99,22 @@ quality-reviewer [confirm] +points: I have it.
 generation-specialist [confirm] +points: I have it.
 state: confirmed, askings of the take-back: 2
 ```
+
+## A turn written by code (31 December, stand-in seat)
+
+The real store wrapper on a real talk, no model call: code opens a talk,
+the author's first answer lacks a point, is sent back and answers again.
+The stand-in gives every point there is, so more keys than a question
+needs are filed.
+
+```text
+asking 1 of copywriter: first asking
+asking 2 of copywriter: sent back with 1 reasons
+copywriter [ask]: Which offer leads?
+points filed: piece, why, facts, keep, done, result, material, decided,
+    open, made, choices, checked, doubts, undone, known, tried, missing,
+    ways, waiting, answers, changes, seen, conditions, sides, decision,
+    reason, each, falls, point, ground, harm, instead, happened, asked, way,
+    stops, needs
+piece, filled by code: client cafe, talk walk3 of channel consult
+```

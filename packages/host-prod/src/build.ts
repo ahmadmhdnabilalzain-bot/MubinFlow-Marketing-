@@ -1,6 +1,8 @@
 // The host, built from a configuration. One function; every part of
 // the product joined here and nowhere else. A part that is switched
 // off or has no secret is not made, and says so in the report.
+import { marketingPointedStore } from "@payroll/marketing/marketing";
+import { joinPointsSeat } from "./points-seat";
 import { marketingUseUnreadRows } from "@payroll/marketing/marketing";
 import { unreadRows } from "./unread-rows";
 import { openShared, sharedFiles } from "./shared-file";
@@ -274,7 +276,11 @@ Promise<ProdHost> {
   const parts = partBook(), cap = pg.capabilities;
   const share = { master: masterKey(env[config.database.secretsKeyEnv]),
     nowMs: d.time.ms, ...(config.app ? { origin: config.app.origin } : {}) };
-  const base = { ...pg.ports, secrets: secretsOf(config, db, env, parts,
+  // every talk this host files is held to its points, its author asked
+  joinPointsSeat(env);
+  const base = { ...pg.ports,
+    store: marketingPointedStore(pg.ports.store),
+    secrets: secretsOf(config, db, env, parts,
     d.time.iso), files: sharedFiles(pg.ports.files, share) };
   const vault = await sealVault(base.secrets, { [TOKEN]: cap.adapter,
     [PAY]: cap.adapter }, config.holder, config.secrets, env,

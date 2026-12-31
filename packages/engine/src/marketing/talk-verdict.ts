@@ -4,6 +4,8 @@
 // only the judge's next verdict confirms it; the third refusal goes to
 // the manager above both, whose ruling both sides confirm. The callers
 // give every seat's words; none is written for an agent.
+import { marketingPointsSeated, marketingTalkFiledWhole }
+  from "./talk-filing";
 import {
   MARKETING_RUNAWAY_CHARS, marketingSpoken, type MarketingTalkChannel,
 } from "@payroll/contract";
@@ -101,12 +103,18 @@ export type MarketingTalkHave = { confirmed: boolean; words: string;
 export function marketingTalkMemory(): MarketingTalkShelf {
   const kept = new Map<string, MarketingTalk>();
   const taken = new Set<string>();
+  // what each talk held when filed: the turns already on record
+  const filed = new Map<string, MarketingTalk>();
+  const keep = (t: MarketingTalk) => {
+    marketingTalkKeeps(kept.get(t.id), t);
+    kept.set(t.id, t);
+    filed.set(t.id, { ...t, turns: [...t.turns ?? []] });
+  };
   return { get: (id) => kept.get(id),
     claim: (key) => !taken.has(key) && Boolean(taken.add(key)),
-    put: (t) => {
-      marketingTalkKeeps(kept.get(t.id), t);
-      kept.set(t.id, t);
-    } };
+    put: (t) => marketingPointsSeated()
+      ? marketingTalkFiledWhole(t, filed.get(t.id)).then(keep)
+      : keep(t) };
 }
 
 /** Whether `next` would write over what a ruled talk already says. */
