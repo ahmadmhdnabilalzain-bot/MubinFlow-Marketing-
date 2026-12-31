@@ -58,7 +58,8 @@ export async function revised(ctx, facts, before, built, notes = []) {
   const said = await seatRepaired(ctx, { role: 'copywriter', system: RULES,
     step: `answers-${document.envelope.artifact}-v${before.version + 1}`,
     facts, task: `Points:\n${all
-      .map((p) => `${p.id}: ${pointWords(p)}`)
+      // an ask carries its words; a ledger point is told by its parts
+      .map((p) => `${p.id}: ${p.text ?? pointWords(p)}`)
       .join('\n')}\n[ENVELOPE]\n${shownOf(document.envelope)}\n`
       + `[END ENVELOPE]\n[NEW DOCUMENT]\n${JSON.stringify(document.body)}\n`
       + '[END NEW DOCUMENT]' }, faultsOf(ids));
