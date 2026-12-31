@@ -131,7 +131,9 @@ template-reexport-rules (client), ops-queue-rules (operator).
 
 #### `change`
 Performed by: the client.
+Gesture: confirm.
 See work outside the order; add it as a new order.
+Documents: request-routing.
 
 #### `library`
 Performed by: the client.

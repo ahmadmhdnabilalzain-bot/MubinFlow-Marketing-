@@ -7,8 +7,7 @@
     "community-rules",
     "paid-media-plan",
     "marketing-strategy",
-    "arabic-brand-sheet",
-    "request-routing"
+    "arabic-brand-sheet"
   ],
   "settings": {
     "replies": {
@@ -145,7 +144,14 @@
     },
     "change": {
       "person": "client",
-      "gesture": "See work outside the order; add it as a new order."
+      "verb": "confirm",
+      "gesture": "See work outside the order; add it as a new order.",
+      "documents": [
+        {
+          "artifact": "request-routing",
+          "when": "always"
+        }
+      ]
     },
     "library": {
       "person": "client",
