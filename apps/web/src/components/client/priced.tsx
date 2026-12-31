@@ -1,4 +1,4 @@
-// The priced lines of a tier or an order: what each line is, how many
+// The priced lines of an order: what each line is, how many
 // a month, the price of each, its net; then the total. The agency
 // charges no VAT, so no VAT line shows unless a VAT amount is set.
 // Money is shown in the reader's form; a line's words are the

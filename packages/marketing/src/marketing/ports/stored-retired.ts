@@ -30,7 +30,8 @@ const VALUES = words("account-plan agency-only agency-scorecard "
   + "service-update show-service-update signage spend-extra-for-tests "
   + "standalone status stop-own-running-test test-programme vehicle");
 /** Collections that are gone whole. */
-const GONE = words("talent ugc-request ugc-strike");
+const GONE = words("service-price talent ugc-request "
+  + "ugc-strike");
 /** Keys that are gone and held nothing anything reads. */
 const KEYS: Record<string, string> = { profile: "cameBy" };
 
