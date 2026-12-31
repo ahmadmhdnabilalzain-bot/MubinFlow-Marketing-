@@ -526,7 +526,8 @@ async function openersWord(t: MarketingTalk, v: MarketingTalkVerdict,
       marketingSaid(asked.got.words, t.asker), v.at));
   }
   // a no in words holds at once; silence only when its askings are used
-  return heard || asked.used ? hold(asked.t, t.asker, `${t.asker} passed the work and did not say `
+  return heard || asked.used ? hold(asked.t, t.asker,
+    `${t.asker} passed the work and did not say `
       + "the matter is closed", v.at, { silent: !heard }) : asked.t;
 }
 

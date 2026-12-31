@@ -2,7 +2,7 @@
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
 import { asTalk } from './paid-held.mjs';
 import { asRuling } from './ruling-model.mjs';
-import { ASKINGS, askUntil, recorded, stillWaits }
+import { askUntil, recorded, stillWaits }
   from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
 import { askerOwes, askerSpent, muteKept, owedCheck }
@@ -29,7 +29,7 @@ import { haveOf, LATER, ruleOf, takeBackOf, words }
 import { acted, isOutcome, later, sameWork }
   from './talk-outcome.mjs';
 
-export { ASKINGS, askUntil };
+export { askUntil };
 export { against, AGREED, disowned, stopped, UNREAD }
   from './talk-against.mjs';
 export { held, makerOwes, NOTHING_NEW, reasked, reopen, silent, silentHeld,
@@ -153,7 +153,8 @@ export async function confirmHad(r, t, spec, at, file) {
       broke ??= e;
       continue;
     }
-    if (move === LATER) return whole(out, filed);
+    // one side not yet due never keeps the other from being asked
+    if (move === LATER) continue;
     if (!move.ok) return move;
     out = out?.held ? { ...move, held: true } : move;
     if (!out.held) break;
@@ -250,9 +251,8 @@ async function sideHad(r, t, spec, at, file, who) {
     now = no.talk;
     if (answeredBefore(now, who, said)
       || (!(spare && !n) && r.marketingTalkSlow(now))) {
-      // no refusal and no confirmation: the clock asks again (4rd)
-      return holding(now, at, who, `${who} still asks: ${said}`,
-        { silent: true });
+      // the question is on the talk: the engine's clock asks again
+      return { ok: true, talk: now, held: true };
     }
     const move = await put(said);
     if ('end' in move) return move.end;

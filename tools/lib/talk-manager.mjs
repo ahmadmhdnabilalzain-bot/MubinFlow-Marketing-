@@ -1,9 +1,13 @@
 // The manager of a ruled talk who says nothing (LEDGER 5dp): asked again
-// by the come-back clock, one asking a wake, the whole matter; after three
-// wakes the manager above has it, up to the Managing Director, who stays
+// by the engine's clock, one asking a wake, the whole matter; after four
+// silences the manager above has it, up to the Managing Director, who stays
 // asked. No count ends the talk, and the tries at the work stay used.
 import fs from 'node:fs';
-import { ASKINGS } from './talk-ask.mjs';
+import { tsImport } from 'tsx/esm/api';
+
+// the engine is TypeScript: loaded so that plain node reads it too
+const { marketingTalkRulerMute } = await tsImport(
+  '../../packages/engine/src/marketing/talk-calls.ts', import.meta.url);
 
 export const RULE_AGAIN = 'No ruling was read: say in the shape asked '
   + 'whether the work stands.';
@@ -14,7 +18,6 @@ const HANDED = ' rules it now.';
 /** How a hold begins where it is the manager who gave no answer. */
 export const NO_ANSWER = 'No answer to ';
 export const NO_WORD_ON_WORK = 'No answer on the work of ';
-const WAKES = 3;
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 const above = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8')).agents
@@ -60,21 +63,13 @@ export function managerOwes(t) {
     && rulerAsks(t) >= askLimit(t);
 }
 
-/** Wakes this manager has had on what it owes. */
-function wakes(t) {
-  const now = sinceRelease(t);
-  const kept = now.slice(now.findLastIndex((x) => x.kind === 'ruling') + 1);
-  const from = kept.findLastIndex((x) => x.text.endsWith(HANDED));
-  return kept.slice(Math.max(from, 0)).filter(marked).length;
-}
-
-/** The talk woken for its silent manager: one asking of it is left, and
- * after three wakes it is the manager above who is asked. */
+/** The talk woken for its silent manager; silent as often as the engine
+ * allows, it is the manager above who is asked. */
 export function askManagerAgain(t, at) {
-  const up = wakes(t) >= WAKES ? above(t.ruler) : undefined;
+  const up = marketingTalkRulerMute(t) ? above(t.ruler) : undefined;
   const ruler = up ?? t.ruler;
   const text = up ? `${t.ruler} gave no answer: ${up}${HANDED}` : AGAIN;
-  return { ...t, ruler, asks: { [ruler]: ASKINGS - 1 }, turns: [...t.turns,
+  return { ...t, ruler, asks: {}, turns: [...t.turns,
     { by: up ?? t.to, kind: 'event', text, at, reasked: true,
       wakes: ruler }] };
 }

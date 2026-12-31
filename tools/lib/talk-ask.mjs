@@ -1,19 +1,10 @@
-// The one loop that asks a seat until its answer can be read, each asking
-// counted on the talk before it is made.
+// The one way a seat of a talk is asked: once, with the call on the talk's
+// record before it is made.
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { asTalk } from './paid-held.mjs';
 import { LATER } from './talks.mjs';
-import { ASKINGS } from './talk-hollow.mjs';
 import { isSilence } from './seat-silence.mjs';
 import { Unpointed } from './talk-door.mjs';
-
-export { ASKINGS };
-
-const askedOf = (t, who) => t.asks?.[who] ?? 0;
-const count = (t, who, n) => {
-  const { [who]: _, ...rest } = t.asks ?? {};
-  t.asks = n ? { ...rest, [who]: n } : rest;
-};
 
 /** An ask whose call broke: no other follows it before the clock. */
 export const BROKE = Symbol('the call broke');
@@ -42,61 +33,43 @@ export async function recorded(t, who) {
   };
 }
 
-/** True where `who` is not to be asked now: it owes nothing, or its
- * wait since its last call is still running. A call opened and never ended
- * is a dead run's: it waits its gap like any. */
+/** True where `who` is not to be asked now, by the engine's one clock:
+ * its wait since its last call is still running, or a ruled talk asks
+ * nothing of it. */
 export async function stillWaits(t, who) {
-  if (!t.ruler) return false;
+  // a count kept outside a talk has no clock
+  if (!t.turns) return false;
   const r = await records();
-  if (r.marketingTalkDueAt(t, who) === undefined) return true;
-  const last = t.calls?.findLast((c) => c.by === who);
-  if (!last) return false;
-  // this run's own askings are one time; an open call never ends the wait
-  if (last.end && last.at === clock()) return false;
-  if (r.marketingTalkNotYet(t, who, now())) return true;
-  return !last.end && r.marketingTalkDueAt(t, who) > now();
+  const due = r.marketingTalkDueAt(t, who);
+  if (due === undefined) return Boolean(t.ruler);
+  return Boolean(t.calls?.some((c) => c.by === who))
+    && r.marketingTalkNotYet(t, who, now());
 }
 
-/** `read` of `who`'s answer to `ask()`. Each asking is counted on the talk
- * and filed by `save` before it is made, so a run that dies has used it;
- * a readable answer clears the count. `read` gives undefined for one that
- * is not readable. Undefined once ASKINGS are used; LATER takes none. */
+/** `read` of `who`'s answer to `ask()`, asked once. The call is on the
+ * talk and filed by `save` before it is made, so a run that dies has made
+ * it. `read` gives undefined for a reply that is not readable: undefined,
+ * as for a broken call. LATER where the seat is not to be asked now. */
 export async function askUntil(t, who, ask, read, save) {
-  while (askedOf(t, who) < ASKINGS) {
-    // a seat whose wait is still running is not called
-    if (await stillWaits(t, who)) return LATER;
-    const was = askedOf(t, who);
-    count(t, who, was + 1);
-    const end = await recorded(t, who);
+  if (await stillWaits(t, who)) return LATER;
+  const end = await recorded(t, who);
+  await save?.();
+  let reply;
+  try { reply = await asTalk(ask, t); } catch (e) {
+    // a reply turned back for its points was never taken
+    end(e instanceof Unpointed ? undefined
+      : isSilence(e) ? 'silent' : 'failed');
     await save?.();
-    let reply;
-    try { reply = await asTalk(ask, t); } catch (e) {
-      // silence is no try: the count is as it was; a failure keeps it
-      if (isSilence(e) || e instanceof Unpointed) {
-        count(t, who, was);
-        end(e instanceof Unpointed ? undefined : 'silent');
-      } else end('failed');
-      await save?.();
-      throw e;
-    }
-    if (reply === LATER) {
-      count(t, who, was);
-      end(undefined);
-      await save?.();
-      return LATER;
-    }
-    // one ask a time on the clock: a broken call is not tried in a row
-    if (reply === BROKE) {
-      end('failed');
-      return undefined;
-    }
-    const got = read(reply);
-    end(got === undefined ? 'silent' : 'answered');
-    if (got === undefined) continue;
-    count(t, who, 0);
-    return got;
+    throw e;
   }
-  return undefined;
+  if (reply === LATER || reply === BROKE) {
+    end(reply === BROKE ? 'failed' : undefined);
+    await save?.();
+    return reply === BROKE ? undefined : LATER;
+  }
+  const got = read(reply);
+  end(got === undefined ? 'silent' : 'answered');
+  return got;
 }
 
 /** `askUntil` for a move of the talk: a reply that fails, says nothing or

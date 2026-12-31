@@ -7,7 +7,6 @@
 // (`rerun`) asks a side's no again too, on the same rhythm: a yes not
 // given may be given.
 import { tsImport } from 'tsx/esm/api';
-import { ASKINGS } from './talk-ask.mjs';
 import { managerOwes, RULE_AGAIN } from './talk-manager.mjs';
 import { askerOwes } from './talk-asker.mjs';
 import { heldSides, makerOwes, NOTHING_NEW, sideHeld }
@@ -82,47 +81,29 @@ function ripe(t, held, side, at, rerun) {
   return minutes(first.at, at) >= dueAfter(n);
 }
 
-/** Who of a ruled talk is due by the records of its calls, the engine's
- * one reckoning; undefined where the talk has no such clock. */
-function partiesDue(t, at, rerun) {
-  if (t.state === 'confirmed' || t.ruler === undefined || askerOwes(t)
-    || sinceRelease(t).some((x) => x.stays)) return undefined;
-  const parties = marketingTalkParties(t);
-  // a side's no is asked again only where the command is run again
-  if (!parties.length) return rerun ? undefined : [];
-  return parties.filter((p) => p.due <= at).map((p) => p.who);
-}
+/** True where the engine's one clock says who is due: every talk whose
+ * seats still owe a word. The maker's work on a ruling and the asker's
+ * reading of it are the flow's own tries. */
+const seats = (t) => t.state !== 'confirmed' && !askerOwes(t);
 
-/** True where the clock asks `t` again at `at`. A new answer since the
- * silence asks at once. */
+const partiesDue = (t, at) => marketingTalkParties(t)
+  .filter((p) => p.due <= at).map((p) => p.who);
+
+/** True where the clock asks `t` again at `at`. */
 export function due(t, at, rerun = false) {
-  if (t.unshown) return false;
-  const parties = partiesDue(t, at, rerun);
-  if (parties) return parties.length > 0;
+  if (t.unshown || sinceRelease(t).some((x) => x.stays)) return false;
+  if (seats(t)) return partiesDue(t, at).length > 0;
   const held = silence(t, rerun);
   return held ? ripe(t, held, undefined, at, rerun) : false;
 }
 
-const unmet = (t, who) => {
-  const last = t.calls?.findLast((c) => c.by === who);
-  return Boolean(last) && last.end !== 'answered';
-};
-
-/** `t` woken at `at`: each seat that holds it and is due has exactly one
- * asking. */
+/** `t` woken at `at`: the holds of the seats that are due are lifted. */
 export function woken(t, at, rerun = false) {
-  const parties = partiesDue(t, at, rerun);
-  if (managerOwes(t) && (!parties?.length || parties.includes(t.ruler))) {
-    return reasked(t, at);
-  }
-  const who = parties?.length ? parties : [silence(t, rerun).by];
+  const parties = seats(t) ? partiesDue(t, at) : [];
+  const who = parties.length ? parties : [silence(t, rerun).by];
+  if (managerOwes(t) && who.includes(t.ruler)) return reasked(t, at);
   // the ruler is woken for a side's question: that side comes back with it
-  const asked = parties?.includes(t.ruler)
-    ? [...new Set([...parties, ...marketingTalkNoes(t)])] : parties;
-  return { ...reasked(t, at, asked?.length ? asked : undefined),
-    // one asking for a seat that holds it or gave nothing to its last call;
-    // a first asking has all its tries
-    asks: Object.fromEntries(who.filter((by) => by === t.ruler
-      || sideHeld(t, by).length || unmet(t, by))
-      .map((by) => [by, ASKINGS - 1])) };
+  const asked = who.includes(t.ruler)
+    ? [...new Set([...who, ...marketingTalkNoes(t)])] : who;
+  return reasked(t, at, asked);
 }
