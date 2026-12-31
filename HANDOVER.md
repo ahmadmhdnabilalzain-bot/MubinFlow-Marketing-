@@ -1,9 +1,9 @@
 # Handover
 
-Updated: 2026-12-31T14:33Z
+Updated: 2026-12-31T16:05Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
-and task 3 are on main; their proof there is running (see NOW). This file is
+and task 3 are on main, all nine proofs there passed; two mends are open. This file is
 renewed every 2 hours (5en). The owner is awake since 02:51Z. Their order of
 17:45Z stands (5eo): finish all five tasks, each tested, green, merged and
 proven on main; then save this file and wait for their next word.
@@ -35,24 +35,27 @@ stands here or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 31 DECEMBER, 14:33Z
+## NOW, 31 DECEMBER, 16:05Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, its
   tree equal to the version checked (4165e32c28, 77 parts of 77 green) and
   proven before the merge (`docs/verification/task3-proof/before-main-*`).
-- STEP 2 AND TASK 3 ARE NOT "DONE". Proof on main: talk-table, real-server,
-  social-forty, rig-social, random-pauses, rig-media PASS (`after-main-*`);
-  website-order and rig-website run in the session of
-  `claude/w-every-task-2`, the 40-day website walk in that of
-  `claude/w-line-skips`. Main's own check: run 52976420617, second start
-  (the lead stopped the first by mistake).
-- TWO MENDS go in before they are done: the lead's reading of the owner's
-  orders, point by point, against main (60 points) asked for them. Both
-  start from task 4's 920c6363e8 and join it, one pull request for all:
-  `claude/w-chat-gates` (2gk4rTo8o345jBYriQ: put-off and thin answers, the
-  ad package question goes, the website study) and `claude/w-talk-whole`
-  (2fPSbuzpABQ3phnLpj: vague wishes, the manager sees the whole chat, a
-  ruling is not asked for agreement, whole words in the tools).
+- STEP 2 AND TASK 3 ARE NOT "DONE". All nine proofs on main PASS
+  (`docs/verification/task3-proof/after-main-*`). Main's own check: run
+  52976420617, second start, 52 parts green, none red at 16:05Z.
+- TWO MENDS go in before they are done, both from task 4's 920c6363e8:
+  `claude/w-chat-gates` (2gk4rTo8o345jBYriQ): the independent review found
+  put-offs that still closed a line; the lead's rulings A to G are being
+  built: no payment page while the closing reader has not passed each line's
+  present value; a clause that begins as a put-off is one; a later put-off
+  never replaces an answer; "all" and "none" close only where org/intake
+  says so; every named profile is studied, 60 s in all.
+  `claude/w-talk-whole` (2fPSbuzpABQ3phnLpj), read by the lead: vague wishes
+  go back, the manager sees the whole chat, a ruling is not asked for
+  agreement, the same question again is asked by the clock and never stops a
+  talk. Reviewer of both: 2dZBSRezTd2M5ezsYT, second look at the first due.
+  Then 2ejoSGLxYuHDmuktdC joins both into `claude/w-every-task-2` (a trial
+  join had four small clashes, settled), one pull request for all three.
 - The limit of running sessions of the account is shared with their jewelry
   project (never touched). A worker that gets no machine is asked again by a
   short message; a finished worker's machine takes the next unit.
@@ -61,20 +64,18 @@ stands here or in the files below.
   `docs/verification/task3-proof/runner-mends.patch`. The rigs were out of
   date, not the product: a stand-in seat gives its points, a silent one
   carries the mark `noAnswer`, an order is placed without the old tiers.
-- Task 4: `claude/w-every-task-2` 1e26bab3a5, the trunk in it: 960 tasks,
-  none without exactly one agent; read by the lead, its four mends accepted;
-  its own suites pass by its report. Its check by hand (run 52977452950, on
-  920c6363e8) looks for reds; one found and mended. Then with the two mends:
-  pull request, check, merge, proof on main. The mended strands test and
-  these proof files travel
-  with it. Tell the owner of the duties no step does (private notes).
-- Task 5: `claude/w-clean-code` b4c5516c06 (997 files, 6 packages gone;
-  check by hand, run 52981463620; it now lists each removed checker against
-  the owner's orders: one that was ordered and that nothing live does comes
-  back) and `claude/w-clean-own-order` 33efd0ec04 (10,750 files; the 17
-  proof papers stay). Joined last, after task 4: own check, merge, proof.
-  UNWIRED goes only with no live caller, no sold line and no order of the
-  owner; nothing is deleted on main yet.
+- Task 4: `claude/w-every-task-2` 1e26bab3a5: 960 tasks, none without
+  exactly one agent. Its check on 920c6363e8: 76 of 77 green, the one red
+  mended since. After the join: quick doors, proof on that head, pull
+  request, check, merge, proof on main. Tell the owner of the duties no step
+  does (private notes).
+- Task 5: `claude/w-clean-code` 5e786a21b6 and `claude/w-clean-own-order`
+  33efd0ec04. Each removed checker was held against the owner's orders: one
+  came back wired, the editable card template (LEDGER 4hy); ai-answer-trend
+  stays unwired (a sold line; a question to the owner). The brand guide's
+  card size is being mended (90 x 50). Joined last, after task 4: own check,
+  merge, proof. UNWIRED goes only with no live caller, no sold line and no
+  order; nothing is deleted on main yet.
 - Then: the merged branches are deleted after a re-check that each is in
   main (never the 233 old ones); the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker; save this file, tell the owner,
