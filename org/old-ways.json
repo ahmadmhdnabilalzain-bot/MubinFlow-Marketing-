@@ -779,6 +779,8 @@
                     "^org/"
                    ],
            "keep": [
+            [["packages/marketing/src/marke", "ting/ports/stored-since.ts"],
+             ["reads what the version ", "on main filed (5di)"]],
                     [
                      [
                       "apps/web/src/messages/arabic-records/messages_",
@@ -833,7 +835,10 @@
    "only": ["^packages/[^/]+/src/", "^apps/[^/]+/src/",
             "^apps/web/scripts/", "^tools/(?!.*test)", "^agents/",
             "^org/lifecycle/", "^org/shapes/", "^org/product\\.json$"],
-   "keep": [["tools/lib/client-ai-word.mjs",
+   "keep": [
+            [["packages/marketing/src/marke", "ting/ports/stored-retired.ts"],
+             ["reads what the version ", "on main filed (5di)"],
+             "agency-recommendation"],["tools/lib/client-ai-word.mjs",
              "names a template file of the old pool",
              "templates/agency-recommendation.md"],
           ["tools/lib/five-services-allowed.json",
