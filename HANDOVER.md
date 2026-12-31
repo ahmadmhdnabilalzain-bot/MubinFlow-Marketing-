@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-31T16:05Z
+Updated: 2026-12-31T17:45Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 and task 3 are on main, nine proofs there passed; two mends are open. File
@@ -35,7 +35,7 @@ stands here or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 31 DECEMBER, 16:05Z
+## NOW, 31 DECEMBER, 17:45Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, its
   tree equal to the version checked (4165e32c28, 77 parts of 77 green) and
@@ -44,18 +44,17 @@ stands here or in the files below.
   (`docs/verification/task3-proof/after-main-*`). Main's own check: run
   52976420617, second start: 77 of 77 green at 16:36Z.
 - TWO MENDS go in before they are done, both from task 4's 920c6363e8:
-  `claude/w-chat-gates` (2gk4rTo8o345jBYriQ): the independent review found
-  put-offs that still closed a line; the lead's rulings A to G are being
-  built: no payment page while the closing reader has not passed each line's
-  present value; a clause that begins as a put-off is one; a later put-off
-  never replaces an answer; "all" and "none" close only where org/intake
-  says so; every named profile is studied, 60 s in all.
-  `claude/w-talk-whole` (2fPSbuzpABQ3phnLpj), read by the lead: vague wishes
-  go back, the manager sees the whole chat, a ruling is not asked for
-  agreement, the same question again is asked by the clock and never stops a
-  talk. Reviewer of both: 2dZBSRezTd2M5ezsYT, second look at the first due.
-  Then 2ejoSGLxYuHDmuktdC joins both into `claude/w-every-task-2` (a trial
-  join had four small clashes, settled), one pull request for all three.
+  1. First chat, `claude/w-chat-gates` de60c34e6 (2gk4rTo8o345jBYriQ): the
+  lead's rulings are built: payment opens only when the closing reader has
+  passed each line's present value; a guard asks once and keeps what the
+  client says again; a yes is the whole message and for the one line asked;
+  a confirmed brief stays confirmed when only our lines change. Whole suites
+  run on that head, and a last independent look. "Ready" is still owed.
+  2. Talks, `claude/w-talk-whole` 1fe8f53363 (2fPSbuzpABQ3phnLpj): each
+  side and the manager have a clock of their own. An independent look gave
+  six points, ruled and with the builder. Beside it `claude/w-talk-asks`
+  33f12558a9 (2ejoSGLxYuHDmuktdC): every ask is marked, and a ruler reads the
+  client's whole chat, written at each ruling; it joins w-talk-whole.
 - The limit of running sessions of the account is shared with their jewelry
   project (never touched). A worker that gets no machine is asked again by a
   short message; a finished worker's machine takes the next unit.
@@ -64,18 +63,21 @@ stands here or in the files below.
   `docs/verification/task3-proof/runner-mends.patch`. The rigs were out of
   date, not the product: a stand-in seat gives its points, a silent one
   carries the mark `noAnswer`, an order is placed without the old tiers.
-- Task 4: `claude/w-every-task-2` 1e26bab3a5: 960 tasks, none without
-  exactly one agent. Its check on 920c6363e8: 76 of 77 green, the one red
-  mended since. After the join: quick doors, proof on that head, pull
-  request, check, merge, proof on main. Tell the owner of the duties no step
-  does (private notes).
-- Task 5: `claude/w-clean-code` 5e786a21b6 and `claude/w-clean-own-order`
-  33efd0ec04. Each removed checker was held against the owner's orders: one
-  came back wired, the editable card template (LEDGER 4hy); ai-answer-trend
-  stays unwired (a sold line; a question to the owner). The brand guide's
-  card size is being mended (90 x 50). Joined last, after task 4: own check,
-  merge, proof. UNWIRED goes only with no live caller, no sold line and no
-  order; nothing is deleted on main yet.
+- Task 4: `claude/w-every-task-2` 6afa8cf88d: 960 tasks listed. An
+  independent look asked for more; `claude/w-task-doors` (a worker inside the
+  lead's session) builds one door for each kind of task, which refuses a
+  task without one of the 23 and files it for the account manager. Then both
+  mends and the doors join into w-every-task-2: quick doors, proof on that
+  head, one pull request, check, merge, proof on main. Tell the owner of the
+  duties no step does (private notes).
+- Task 5: `claude/w-clean-code` 2b8ff7bb12 (2dqaQxp1hYZsZcdyPA) takes in
+  `claude/w-clean-own-order` 33efd0ec04 and the lead's six rulings:
+  edit-remote comes back (the owner's order 4bv), every other deletion is
+  held against the orders again, the editable card equals the printed one,
+  leftovers go. `claude/w-clean-names` (inside the lead's session) judges the
+  finder's lists of names, settings and dependencies. Joined last, after task
+  4: own check, merge, proof. UNWIRED goes only with no live caller, no sold
+  line and no order; skills/ is not touched; nothing is deleted on main yet.
 - Then: the merged branches are deleted after a re-check that each is in
   main (never the 233 old ones); the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker; save this file, tell the owner,
