@@ -27,7 +27,10 @@ const refusals = (t) => {
  * manager's word (talk-manager) or the maker's work on the ruling. The
  * tries at it stay used. */
 export function reasked(t, at, who) {
-  if (managerOwes(t)) return askManagerAgain(t, at);
+  // the manager is woken only where their own time has come
+  if (managerOwes(t) && (!who || who.includes(t.ruler))) {
+    return askManagerAgain(t, at);
+  }
   const text = makerOwes(t) ? MAKER_AGAIN : 'The confirmation is asked again.';
   const sides = who ?? heldSides(t);
   return { ...t, asks: {}, turns: [...t.turns,

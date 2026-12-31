@@ -23,6 +23,13 @@ const GOOD = {
   rule: { stands: true, words: 'It stands.' },
 };
 
+/** Each run comes `minutes` after the one before. */
+const later = (minutes = 400) => {
+  let n = 0;
+  return () => new Date(Date.parse('2026-12-01T09:00:00.000Z')
+    + (n += 1) * minutes * 60_000).toISOString();
+};
+
 /** Every answer of kind `bad` is unreadable; `asked` keeps its askings. */
 const side = (bad, asked) => async (i) => {
   if (i.kind === 'lift') return lifting(i.task);
@@ -58,9 +65,7 @@ for (const bad of ['answer', 'rule', 'have']) {
       const tries = [false, true, true].slice(0, bad === 'rule' ? 2 : 3);
       assert.ok(held.length > 0, `${out}`);
       // each side asked has its own tries, whether or not another failed
-      const sides = asked.length / tries.length;
-      assert.ok(Number.isInteger(sides) && sides >= held.length
-        && sides <= held.length * 2, `${out}: ${asked.length}`);
+      const sides = { answer: 2, rule: 1, have: 3 }[bad];
       assert.deepEqual(asked, Array(sides).fill(tries).flat(), `${out}`);
       assert.equal(out.at(-1), 'held', `${out}`);
     });
@@ -78,7 +83,8 @@ for (const bad of ['answer', 'have']) {
       let version = 0;
       let asked = 0;
       const ok = side('none', []);
-      const run = () => decideOnOrder(order, A, { matrix,
+      const now = later();
+      const run = () => decideOnOrder(order, A, { matrix, now,
         ask: async (i) => {
           if (i.kind !== bad) return ok(i);
           asked += 1;
@@ -88,9 +94,13 @@ for (const bad of ['answer', 'have']) {
       for (let n = 0; n < 4; n += 1) {
         await assert.rejects(run(), /529|no JSON object/);
       }
-      assert.equal(asked, 4);
+      // each side is asked in every run, whether or not the other failed;
+      // the first run also asks the asker of the second talk
+      assert.equal(asked, bad === 'have' ? 9 : 4);
       const counts = order.talks.map((t) => t.asks ?? {});
-      assert.deepEqual(counts, counts.map(() => ({})));
+      // silence uses no try: a woken side keeps the one its wake left it
+      assert.ok(counts.flatMap((c) => Object.values(c)).every((n) => n === 2),
+        JSON.stringify(counts));
       assert.deepEqual(order.talks.flatMap((t) => t.turns)
         .filter((x) => x.silent), []);
     });

@@ -82,7 +82,7 @@ export async function marketingTalkWoken(store: MarketingStore,
 async function failedCall(store: MarketingStore, client: string, id: string,
   seat: MarketingTalk["asker"]) {
   const got = await store.get(client, "consult", id);
-  if (!got.ok) return;
+  if (!got.ok) throw new Error(got.message);
   const w = await store.replace(client, "consult", marketingTalkCallEnded(
     got.record as MarketingTalk, seat, "failed"), got.version);
   if (!w.ok) console.error(`talk ${id}: ${w.message}`);

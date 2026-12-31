@@ -75,5 +75,6 @@ export function askManagerAgain(t, at) {
   const ruler = up ?? t.ruler;
   const text = up ? `${t.ruler} gave no answer: ${up}${HANDED}` : AGAIN;
   return { ...t, ruler, asks: { [ruler]: ASKINGS - 1 }, turns: [...t.turns,
-    { by: up ?? t.to, kind: 'event', text, at, reasked: true }] };
+    { by: up ?? t.to, kind: 'event', text, at, reasked: true,
+      wakes: ruler }] };
 }

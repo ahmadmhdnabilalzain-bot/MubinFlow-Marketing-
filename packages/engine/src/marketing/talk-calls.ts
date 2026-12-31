@@ -95,9 +95,11 @@ export function marketingTalkParties(t: MarketingTalk):
 export function marketingTalkNotYet(t: MarketingTalk, who: Agent,
   at: string): boolean {
   const last = mine(t, who).at(-1);
-  // the askings of one instant are one time, and a wake opens its own
-  if (!last || last.at === at || t.turns.some((x) => x.reasked
-    && x.at === at && x.by === who)) return false;
+  // the askings of one instant are one time; a seat woken or released
+  // since its last call is due by that wake
+  if (!last || last.at === at || t.turns.slice(last.seen + 1)
+    .some((x) => x.reasked && ((x as { wakes?: string }).wakes ?? x.by)
+      === who)) return false;
   const due = marketingTalkDueAt(t, who);
   return due !== undefined && due > at;
 }

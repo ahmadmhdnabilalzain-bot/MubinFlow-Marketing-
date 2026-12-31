@@ -1,5 +1,6 @@
 // The one loop that asks a seat until its answer can be read, each asking
 // counted on the talk before it is made.
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { asTalk } from './paid-held.mjs';
 import { LATER } from './talks.mjs';
 import { ASKINGS } from './talk-hollow.mjs';
@@ -17,32 +18,68 @@ const count = (t, who, n) => {
 /** An ask whose call broke: no other follows it before the clock. */
 export const BROKE = Symbol('the call broke');
 
+/** The instant of the run that is asking: every asking of one run of a
+ * talk is one time on its clock. */
+export const runTime = new AsyncLocalStorage();
+const clock = () => runTime.getStore() ?? new Date().toISOString();
+const records = () => import(
+  '../../packages/engine/src/marketing/talk-calls.ts');
+
+/** One call of `who` on the talk's record, as the engine keeps it: filed
+ * before the call, ended after. `end` undefined takes it back. */
+export async function recorded(t, who) {
+  // a count kept outside a talk has no record to file the call on
+  if (!t.turns) return () => {};
+  const r = await records();
+  const what = who === t.ruler ? 'ruling' : 'yes';
+  t.calls = r.marketingTalkCalled(t, who, what, clock()).calls;
+  const before = t.calls.length;
+  return (end) => {
+    if (t.calls?.length !== before) return;
+    t.calls = end ? r.marketingTalkCallEnded(t, who, end).calls
+      : t.calls.slice(0, -1);
+  };
+}
+
+/** True where `who`'s wait since its last call is still running. */
+export const stillWaits = async (t, who) => Boolean(t.ruler)
+  && (await records()).marketingTalkNotYet(t, who, clock());
+
 /** `read` of `who`'s answer to `ask()`. Each asking is counted on the talk
  * and filed by `save` before it is made, so a run that dies has used it;
  * a readable answer clears the count. `read` gives undefined for one that
  * is not readable. Undefined once ASKINGS are used; LATER takes none. */
 export async function askUntil(t, who, ask, read, save) {
   while (askedOf(t, who) < ASKINGS) {
+    // a seat whose wait is still running is not called
+    if (await stillWaits(t, who)) return LATER;
     const was = askedOf(t, who);
     count(t, who, was + 1);
+    const end = await recorded(t, who);
     await save?.();
     let reply;
     try { reply = await asTalk(ask, t); } catch (e) {
       // silence is no try: the count is as it was; a failure keeps it
       if (isSilence(e) || e instanceof Unpointed) {
         count(t, who, was);
-        await save?.();
-      }
+        end(e instanceof Unpointed ? undefined : 'silent');
+      } else end('failed');
+      await save?.();
       throw e;
     }
     if (reply === LATER) {
       count(t, who, was);
+      end(undefined);
       await save?.();
       return LATER;
     }
     // one ask a time on the clock: a broken call is not tried in a row
-    if (reply === BROKE) return undefined;
+    if (reply === BROKE) {
+      end('failed');
+      return undefined;
+    }
     const got = read(reply);
+    end(got === undefined ? 'silent' : 'answered');
     if (got === undefined) continue;
     count(t, who, 0);
     return got;
