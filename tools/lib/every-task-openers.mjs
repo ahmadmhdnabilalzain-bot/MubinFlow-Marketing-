@@ -1,7 +1,8 @@
 // The roads by which running code opens a task, read at their lowest
 // point, where the record is written: a row on the team's queue, an
 // alarm, a task for an agent, a queued unit, a step named in a tool.
-import { bare, blockAt, lineAt } from './every-task-text.mjs';
+import { bare, blockAt, lineAt, stringEnd }
+  from './every-task-text.mjs';
 
 const task = (kind, file, line, how, who) =>
   ({ kind, name: `${kind}@${file}:${line}`, file, line, how, ...who });
@@ -23,14 +24,16 @@ export function code(src) {
 function argsAt(text, at) {
   const all = blockAt(text, at).all.slice(1, -1);
   const out = [''];
-  let depth = 0, quote = '';
+  let depth = 0;
   for (let i = 0; i < all.length; i += 1) {
     const c = all[i];
-    if (quote) {
-      if (c === quote) quote = '';
-      if (c === '\\') { out[out.length - 1] += c + all[i += 1]; continue; }
-    } else if (c === '"' || c === "'" || c === '`') quote = c;
-    else if ('{[('.includes(c)) depth += 1;
+    if (c === '"' || c === "'" || c === '`') {
+      const end = stringEnd(all, i);
+      out[out.length - 1] += all.slice(i, end + 1);
+      i = end;
+      continue;
+    }
+    if ('{[('.includes(c)) depth += 1;
     else if ('}])'.includes(c)) depth -= 1;
     else if (c === ',' && depth === 0) { out.push(''); continue; }
     out[out.length - 1] += c;
