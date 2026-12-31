@@ -2,7 +2,8 @@
 // talk, and one function says from those records who owes what and when
 // each is due: asker, maker and ruler, each alone. No clock reads a text.
 import {
-  marketingTalkNoes, marketingTalkFirstNew, marketingTalkRepeats, marketingTalkRuled,
+  marketingTalkNoes, marketingTalkFirstNew,
+  marketingTalkRepeats, marketingTalkRuled,
   marketingTalkSides, marketingTalkSlow, marketingTalkTakeBackOwed,
   marketingTalkRulings, marketingTalkDue, marketingTalkFiled,
   marketingTalkSilent, marketingTalkWaits, marketingTalkAskedAgain,
