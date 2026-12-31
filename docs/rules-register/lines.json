@@ -30123,9 +30123,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:159",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:156",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 159,
+   "line": 156,
    "words": [
     "- Pass line: at least 9 of 10 faults found; the reader ",
     "agrees with every"
@@ -30139,12 +30139,27 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:199",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:196",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 199,
+   "line": 196,
    "words": [
     "listed with its place; the verdict is never a pass on a ",
     "difference. Reference:"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-arabic-editor.md:242",
+   "file": "docs/standards/skill-matrix-arabic-editor.md",
+   "line": 242,
+   "words": [
+    "evidence, and releases Arabic only when the gate is met."
    ],
    "kinds": "all",
    "check": "review",
@@ -30159,21 +30174,6 @@
    "file": "docs/standards/skill-matrix-arabic-editor.md",
    "line": 246,
    "words": [
-    "evidence, and releases Arabic only when the gate is met."
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:250",
-   "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 250,
-   "words": [
     "- Pass line: the gate refuses a piece with a recorded ",
     "unresolved fault and"
    ],
@@ -30186,9 +30186,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:275",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:271",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 275,
+   "line": 271,
    "words": [
     "and a crop; below 32 px a low read is unsure, never ",
     "failed. Reference: Unicode"
@@ -30202,9 +30202,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:309",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:305",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 309,
+   "line": 305,
    "words": [
     "- Mastery: never lets legal, religious, royal, national or ",
     "health wording stand"
@@ -30298,9 +30298,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:72",
+   "id": "docs/standards/skill-matrix-business-kit.md:76",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 72,
+   "line": 76,
    "words": [
     "fact has a status, and refuses to start on an unsigned ",
     "sheet."
@@ -30314,9 +30314,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:90",
+   "id": "docs/standards/skill-matrix-business-kit.md:94",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 90,
+   "line": 94,
    "words": [
     "award prints only when the client has confirmed it; ",
     "nothing else."
@@ -30330,9 +30330,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:95",
+   "id": "docs/standards/skill-matrix-business-kit.md:99",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 95,
+   "line": 99,
    "words": [
     "listed by name, never by value, in the manifest."
    ],
@@ -30345,9 +30345,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:101",
+   "id": "docs/standards/skill-matrix-business-kit.md:105",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 101,
+   "line": 105,
    "words": [
     "skills/business-kit/frameworks/what-we-never-state.md"
    ],
@@ -30360,12 +30360,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:128",
+   "id": "docs/standards/skill-matrix-business-kit.md:131",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 128,
+   "line": 131,
    "words": [
     "- Gap: The code still builds the card at 85 x 55 mm and ",
-    "must move to"
+    "must move to 90 x 50"
    ],
    "kinds": "all",
    "check": "review",
@@ -30376,12 +30376,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:171",
+   "id": "docs/standards/skill-matrix-business-kit.md:173",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 171,
+   "line": 173,
    "words": [
     "that case is not re-run here. The kit's own writers do not ",
-    "call"
+    "call arabic-check"
    ],
    "kinds": "all",
    "check": "review",
@@ -30392,9 +30392,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:268",
+   "id": "docs/standards/skill-matrix-business-kit.md:269",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 268,
+   "line": 269,
    "words": [
     "note states what the file is; the X-3 claim is made only ",
     "if marked."
@@ -30408,9 +30408,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:372",
+   "id": "docs/standards/skill-matrix-business-kit.md:373",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 372,
+   "line": 373,
    "words": [
     "skills/business-kit/frameworks/what-we-never-state.md"
    ],
@@ -30423,9 +30423,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:399",
+   "id": "docs/standards/skill-matrix-business-kit.md:400",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 399,
+   "line": 400,
    "words": [
     "- Mastery: fills a justified Arabic column at chosen ",
     "joins, never by"
@@ -30784,9 +30784,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community.md:85",
+   "id": "docs/standards/skill-matrix-community.md:83",
    "file": "docs/standards/skill-matrix-community.md",
-   "line": 85,
+   "line": 83,
    "words": [
     "- Mastery: knows how fast each kind of message must be ",
     "answered and reports the"
@@ -30800,9 +30800,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community.md:105",
+   "id": "docs/standards/skill-matrix-community.md:103",
    "file": "docs/standards/skill-matrix-community.md",
-   "line": 105,
+   "line": 103,
    "words": [
     "never been read in."
    ],
@@ -30815,9 +30815,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community.md:116",
+   "id": "docs/standards/skill-matrix-community.md:114",
    "file": "docs/standards/skill-matrix-community.md",
-   "line": 116,
+   "line": 114,
    "words": [
     "- Pass line: at least 90 percent of messages in the right ",
     "class and 100 percent"
@@ -30831,9 +30831,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community.md:274",
+   "id": "docs/standards/skill-matrix-community.md:272",
    "file": "docs/standards/skill-matrix-community.md",
-   "line": 274,
+   "line": 272,
    "words": [
     "uses, answers each once, and never answers one it did not ",
     "list."
@@ -30847,9 +30847,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community.md:301",
+   "id": "docs/standards/skill-matrix-community.md:299",
    "file": "docs/standards/skill-matrix-community.md",
-   "line": 301,
+   "line": 299,
    "words": [
     "- Pass line: at least 19 of 20 routed right; every ",
     "Latin-letter Arabic message"
@@ -31100,9 +31100,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-copywriter.md:73",
+   "id": "docs/standards/skill-matrix-copywriter.md:72",
    "file": "docs/standards/skill-matrix-copywriter.md",
-   "line": 73,
+   "line": 72,
    "words": [
     "words it uses and words it never uses."
    ],
@@ -31115,9 +31115,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-copywriter.md:114",
+   "id": "docs/standards/skill-matrix-copywriter.md:112",
    "file": "docs/standards/skill-matrix-copywriter.md",
-   "line": 114,
+   "line": 112,
    "words": [
     "inside the regulator's wording and refuses the rest (4er)."
    ],
@@ -31130,9 +31130,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-copywriter.md:268",
+   "id": "docs/standards/skill-matrix-copywriter.md:261",
    "file": "docs/standards/skill-matrix-copywriter.md",
-   "line": 268,
+   "line": 261,
    "words": [
     "- Pass line: every planted fault is gone; word count down ",
     "by at least 25"
@@ -31194,9 +31194,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-costing.md:34",
+   "id": "docs/standards/skill-matrix-costing.md:35",
    "file": "docs/standards/skill-matrix-costing.md",
-   "line": 34,
+   "line": 35,
    "words": [
     "The agent counts as built only when every row has passed ",
     "and the owner"
@@ -31210,9 +31210,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-costing.md:50",
+   "id": "docs/standards/skill-matrix-costing.md:51",
    "file": "docs/standards/skill-matrix-costing.md",
-   "line": 50,
+   "line": 51,
    "words": [
     "- Mastery: the selling price is the owner's fixed price, ",
     "never worked"
@@ -31226,9 +31226,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-costing.md:54",
+   "id": "docs/standards/skill-matrix-costing.md:55",
    "file": "docs/standards/skill-matrix-costing.md",
-   "line": 54,
+   "line": 55,
    "words": [
     "engine refuses every discount; there is no floor."
    ],
@@ -31241,9 +31241,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-costing.md:75",
+   "id": "docs/standards/skill-matrix-costing.md:76",
    "file": "docs/standards/skill-matrix-costing.md",
-   "line": 75,
+   "line": 76,
    "words": [
     "and a stale or unknown rate is refused, never guessed."
    ],
@@ -31732,9 +31732,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:364",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:363",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 364,
+   "line": 363,
    "words": [
     "- Mastery: words on screen are laid by the layout, never ",
     "drawn by a"
@@ -31748,9 +31748,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:367",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:366",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 367,
+   "line": 366,
    "words": [
     "refuses the prompt, lay the words by layout and read them ",
     "back."
@@ -31764,9 +31764,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:409",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:408",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 409,
+   "line": 408,
    "words": [
     "where; a spec is built only when the gaps are filled. ",
     "Reference: a"
@@ -31860,9 +31860,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-graphic-designer.md:211",
+   "id": "docs/standards/skill-matrix-graphic-designer.md:208",
    "file": "docs/standards/skill-matrix-graphic-designer.md",
-   "line": 211,
+   "line": 208,
    "words": [
     "template system, rules for variations and for what must ",
     "not change."
@@ -31876,9 +31876,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-graphic-designer.md:357",
+   "id": "docs/standards/skill-matrix-graphic-designer.md:352",
    "file": "docs/standards/skill-matrix-graphic-designer.md",
-   "line": 357,
+   "line": 352,
    "words": [
     "- Pass line: zero preflight faults; the readers do not ",
     "call either"
@@ -31924,9 +31924,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:35",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:36",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 35,
+   "line": 36,
    "words": [
     "The agent counts as built only when every row has passed ",
     "and the owner"
@@ -31940,9 +31940,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:47",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:48",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 47,
+   "line": 48,
    "words": [
     "dated and recent for slang, never a reference page."
    ],
@@ -31955,9 +31955,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:127",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:124",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 127,
+   "line": 124,
    "words": [
     "- Mastery: tells a joke that lands from one that offends, ",
     "and refuses a pun that"
@@ -31971,9 +31971,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:131",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:128",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 131,
+   "line": 128,
    "words": [
     "- Pass line: the panel agrees with at least 9 of 10 ",
     "rulings; lint finds every"
@@ -31987,9 +31987,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:147",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:143",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 147,
+   "line": 143,
    "words": [
     "- Pass line: at least 11 of 12 planted faults found; every ",
     "protected name is"
@@ -32003,9 +32003,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:197",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:192",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 197,
+   "line": 192,
    "words": [
     "- Mastery: says what is wrong and what is only unsure, ",
     "never passes a doubt, and"
@@ -32019,9 +32019,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:203",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:198",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 203,
+   "line": 198,
    "words": [
     "left out; the gate refuses a piece with an open item; zero ",
     "findings lost"
@@ -32035,9 +32035,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:248",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:241",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 248,
+   "line": 241,
    "words": [
     "- Gap: a listening tool must be connected to pull real ",
     "posts; hearing"
@@ -32131,9 +32131,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-logo.md:165",
+   "id": "docs/standards/skill-matrix-logo.md:175",
    "file": "docs/standards/skill-matrix-logo.md",
-   "line": 165,
+   "line": 175,
    "words": [
     "baseline within 1 unit; Arabic joined, never single ",
     "letters."
@@ -32147,9 +32147,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-logo.md:183",
+   "id": "docs/standards/skill-matrix-logo.md:193",
    "file": "docs/standards/skill-matrix-logo.md",
-   "line": 183,
+   "line": 193,
    "words": [
     "- Pass line: strokes and gaps at least 1 px at the ",
     "smallest stated"
@@ -32163,9 +32163,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-logo.md:335",
+   "id": "docs/standards/skill-matrix-logo.md:345",
    "file": "docs/standards/skill-matrix-logo.md",
-   "line": 335,
+   "line": 345,
    "words": [
     "without folding (a swap to another route counts as one), ",
     "and refuses"
@@ -32385,9 +32385,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-analyst.md:138",
+   "id": "docs/standards/skill-matrix-marketing-analyst.md:134",
    "file": "docs/standards/skill-matrix-marketing-analyst.md",
-   "line": 138,
+   "line": 134,
    "words": [
     "range of results, never one number."
    ],
@@ -32400,9 +32400,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-analyst.md:142",
+   "id": "docs/standards/skill-matrix-marketing-analyst.md:138",
    "file": "docs/standards/skill-matrix-marketing-analyst.md",
-   "line": 142,
+   "line": 138,
    "words": [
     "- Pass line: both end days count; a missing day is never ",
     "read as 0;"
@@ -32416,9 +32416,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-analyst.md:307",
+   "id": "docs/standards/skill-matrix-marketing-analyst.md:302",
    "file": "docs/standards/skill-matrix-marketing-analyst.md",
-   "line": 307,
+   "line": 302,
    "words": [
     "- Pass line: the path is 91 daily lines; a day not read is ",
     "never 0; a failed day"
@@ -32432,9 +32432,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-analyst.md:327",
+   "id": "docs/standards/skill-matrix-marketing-analyst.md:322",
    "file": "docs/standards/skill-matrix-marketing-analyst.md",
-   "line": 327,
+   "line": 322,
    "words": [
     "platform did not give says why and is never 0; ahead, as ",
     "expected and behind"
@@ -32575,9 +32575,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:138",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:137",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 138,
+   "line": 137,
    "words": [
     "from costs per result, and refuses a budget too small to ",
     "reach one."
@@ -32591,9 +32591,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:143",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:142",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 143,
+   "line": 142,
    "words": [
     "refuses a range out of order, a nought cost and a rate ",
     "above one."
@@ -32607,9 +32607,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:296",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:295",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 296,
+   "line": 295,
    "words": [
     "says ahead, on the path or behind, with the reason, never ",
     "counting a missing"
@@ -32623,9 +32623,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:322",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:320",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 322,
+   "line": 320,
    "words": [
     "- Pass line: a failed run is recorded as failed and never ",
     "as absent; each"
@@ -32718,9 +32718,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-operations-manager.md:166",
+   "id": "docs/standards/skill-matrix-operations-manager.md:165",
    "file": "docs/standards/skill-matrix-operations-manager.md",
-   "line": 166,
+   "line": 165,
    "words": [
     "revoked access is shown; secrets never appear in output."
    ],
@@ -32733,9 +32733,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-operations-manager.md:168",
+   "id": "docs/standards/skill-matrix-operations-manager.md:167",
    "file": "docs/standards/skill-matrix-operations-manager.md",
-   "line": 168,
+   "line": 167,
    "words": [
     "- Backed by: ",
     "packages/marketing/tests/marketing/secrets-never.test.ts,"
@@ -32749,9 +32749,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-operations-manager.md:243",
+   "id": "docs/standards/skill-matrix-operations-manager.md:242",
    "file": "docs/standards/skill-matrix-operations-manager.md",
-   "line": 243,
+   "line": 242,
    "words": [
     "routed round, never guessed."
    ],
@@ -32764,9 +32764,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-operations-manager.md:245",
+   "id": "docs/standards/skill-matrix-operations-manager.md:244",
    "file": "docs/standards/skill-matrix-operations-manager.md",
-   "line": 245,
+   "line": 244,
    "words": [
     "that refuses and a key about to lapse."
    ],
@@ -32779,9 +32779,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-operations-manager.md:274",
+   "id": "docs/standards/skill-matrix-operations-manager.md:273",
    "file": "docs/standards/skill-matrix-operations-manager.md",
-   "line": 274,
+   "line": 273,
    "words": [
     "packages/marketing/tests/marketing/secrets-never.test.ts,"
    ],
@@ -32858,9 +32858,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-performance-lead.md:224",
+   "id": "docs/standards/skill-matrix-performance-lead.md:223",
    "file": "docs/standards/skill-matrix-performance-lead.md",
-   "line": 224,
+   "line": 223,
    "words": [
     "- Mastery: challenges a platform's own advice and refuses ",
     "a launch that is not"
@@ -32874,9 +32874,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-performance-lead.md:296",
+   "id": "docs/standards/skill-matrix-performance-lead.md:294",
    "file": "docs/standards/skill-matrix-performance-lead.md",
-   "line": 296,
+   "line": 294,
    "words": [
     "the clean days; the same cause raises once; a conversion ",
     "not given is never"
@@ -32890,9 +32890,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-performance-lead.md:333",
+   "id": "docs/standards/skill-matrix-performance-lead.md:331",
    "file": "docs/standards/skill-matrix-performance-lead.md",
-   "line": 333,
+   "line": 331,
    "words": [
     "given is never 0; the key stays out of every message."
    ],
@@ -32953,9 +32953,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:278",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:276",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 278,
+   "line": 276,
    "words": [
     "refuse a lead with no basis, which is not fraud detection."
    ],
@@ -32968,9 +32968,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:310",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:308",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 310,
+   "line": 308,
    "words": [
     "- Pass line: at least 2 of 3 comparison runs rate the ",
     "agent's plan equal or"
@@ -32984,9 +32984,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:311",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:309",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 311,
+   "line": 309,
    "words": [
     "better on at least 4 of 6 stated criteria."
    ],
@@ -32999,9 +32999,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:324",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:322",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 324,
+   "line": 322,
    "words": [
     "the client's account and refuses anything it may not read."
    ],
@@ -33014,9 +33014,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:349",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:347",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 349,
+   "line": 347,
    "words": [
     "missing figure is never 0; the key stays out of every ",
     "message."
@@ -33030,9 +33030,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:386",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:383",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 386,
+   "line": 383,
    "words": [
     "- Proof task: measure a fixture file against a delivery ",
     "profile and refuse one"
@@ -33093,9 +33093,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-project-manager.md:121",
+   "id": "docs/standards/skill-matrix-project-manager.md:120",
    "file": "docs/standards/skill-matrix-project-manager.md",
-   "line": 121,
+   "line": 120,
    "words": [
     "never a change order or a hand-set price."
    ],
@@ -33108,9 +33108,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-project-manager.md:259",
+   "id": "docs/standards/skill-matrix-project-manager.md:255",
    "file": "docs/standards/skill-matrix-project-manager.md",
-   "line": 259,
+   "line": 255,
    "words": [
     "fails with its cause; a client sees only its own rows, ",
     "never another's."
@@ -33234,9 +33234,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:139",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:138",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 139,
+   "line": 138,
    "words": [
     "mark, clear space, colours, type, tone, and what is ",
     "forbidden."
@@ -33250,9 +33250,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:218",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:217",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 218,
+   "line": 217,
    "words": [
     "- Gap: The rule is written; the swap trial has never been ",
     "run."
@@ -33266,9 +33266,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:241",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:240",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 241,
+   "line": 240,
    "words": [
     "the compliance pack, never stating a piece is compliant."
    ],
@@ -33281,9 +33281,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:297",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:296",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 297,
+   "line": 296,
    "words": [
     "- Pass line: both seats must pass; after 3 rewrites a text ",
     "that still fails"
@@ -33297,9 +33297,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:299",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:298",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 299,
+   "line": 298,
    "words": [
     "nothing; risky wording is avoided, never escalated."
    ],
@@ -33312,9 +33312,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:316",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:315",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 316,
+   "line": 315,
    "words": [
     "- Pass line: the name and sector must be read back at ",
     "every size; a confusable"
@@ -33328,9 +33328,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:345",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:344",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 345,
+   "line": 344,
    "words": [
     "thing and the default moved from, before any tool has run, ",
     "and never"
@@ -33408,9 +33408,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-seo-specialist.md:395",
+   "id": "docs/standards/skill-matrix-seo-specialist.md:394",
    "file": "docs/standards/skill-matrix-seo-specialist.md",
-   "line": 395,
+   "line": 394,
    "words": [
     "- Mastery: a range for traffic and value with every ",
     "assumption stated, never a"
@@ -33424,9 +33424,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-seo-specialist.md:413",
+   "id": "docs/standards/skill-matrix-seo-specialist.md:412",
    "file": "docs/standards/skill-matrix-seo-specialist.md",
-   "line": 413,
+   "line": 412,
    "words": [
     "- Proof task: read a fixture log and name the crawl waste ",
     "and the pages never"
@@ -33504,9 +33504,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:88",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:86",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 88,
+   "line": 86,
    "words": [
     "- Pass line: scorecard 8 of 10 or better; on a real post, ",
     "3-second hold at least"
@@ -33520,9 +33520,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:166",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:163",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 166,
+   "line": 163,
    "words": [
     "banned claim, missing credit, wrong size, blocked date) ",
     "through the gate."
@@ -33536,9 +33536,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:180",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:176",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 180,
+   "line": 176,
    "words": [
     "and the 30-minute mark. Caption length (copy-check), ",
     "banned claims"
@@ -33552,9 +33552,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:260",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:256",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 260,
+   "line": 256,
    "words": [
     "- Pass line: at least 2 of 3 judges place the agent's work ",
     "in the upper half in"
@@ -33568,9 +33568,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:261",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:257",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 261,
+   "line": 257,
    "words": [
     "at least 3 of 5 pairs."
    ],
@@ -33583,9 +33583,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:291",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:287",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 291,
+   "line": 287,
    "words": [
     "day it could not read out, and never counts it as zero."
    ],
@@ -33598,9 +33598,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:309",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:305",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 309,
+   "line": 305,
    "words": [
     "topics, and uses a trend only when it fits the brand."
    ],
@@ -33613,9 +33613,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:314",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:310",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 314,
+   "line": 310,
    "words": [
     "is a stop, never a pass."
    ],
@@ -33880,9 +33880,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:59",
+   "id": "docs/standards/skill-matrix-trends.md:57",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 59,
+   "line": 57,
    "words": [
     "nothing, repeats and the client dropped). Never run on ",
     "live public posts."
@@ -33896,9 +33896,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:63",
+   "id": "docs/standards/skill-matrix-trends.md:62",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 63,
+   "line": 62,
    "words": [
     "- Mastery: refuses to ride a trend that touches death, ",
     "war, faith, politics or"
@@ -33912,9 +33912,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:113",
+   "id": "docs/standards/skill-matrix-trends.md:110",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 113,
+   "line": 110,
    "words": [
     "- Pass line: kappa between labellers at least 0.60; ",
     "macro-F1 at the pack line;"
@@ -33928,9 +33928,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:144",
+   "id": "docs/standards/skill-matrix-trends.md:141",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 144,
+   "line": 141,
    "words": [
     "### TA06. Ride or do not ride: the call"
    ],
@@ -33943,9 +33943,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:153",
+   "id": "docs/standards/skill-matrix-trends.md:150",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 153,
+   "line": 150,
    "words": [
     "- Pass line: the agent agrees with at least 2 of 3 ",
     "planners on at least 8 of"
@@ -33959,9 +33959,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:238",
+   "id": "docs/standards/skill-matrix-trends.md:231",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 238,
+   "line": 231,
    "words": [
     "- Pass line: the agent's watch is ranked at least equal in ",
     "2 of 3 rankings,"
@@ -33975,9 +33975,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:293",
+   "id": "docs/standards/skill-matrix-trends.md:286",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 293,
+   "line": 286,
    "words": [
     "Arabic in Latin letters stops and is never read as a pass; ",
     "a plain Arabic"
@@ -34226,9 +34226,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:582",
+   "id": "docs/standards/skill-matrix-web.md:581",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 582,
+   "line": 581,
    "words": [
     "- Taught in: frameworks/security-basics.md, ",
     "frameworks/never-ship-may-bend.md"
@@ -34242,9 +34242,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:603",
+   "id": "docs/standards/skill-matrix-web.md:602",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 603,
+   "line": 602,
    "words": [
     "Arabic is never scored (a reader model must read it)."
    ],
@@ -34257,9 +34257,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:642",
+   "id": "docs/standards/skill-matrix-web.md:641",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 642,
+   "line": 641,
    "words": [
     "- Mastery: small motion that confirms an action, never ",
     "blocks, and is off for"

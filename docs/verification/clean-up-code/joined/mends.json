@@ -1,6 +1,11 @@
 {
  "mends": [
   {
+   "file": "tools/review-ci-legs.test.mjs",
+   "find": "'npm run test:files && npm run test:py'",
+   "replace": "'npm run test:py'"
+  },
+  {
    "file": "packages/site-runtime/scripts/build-demo.ts",
    "find": "import { consentPages } from \"./consent-page\";\n",
    "replace": ""
