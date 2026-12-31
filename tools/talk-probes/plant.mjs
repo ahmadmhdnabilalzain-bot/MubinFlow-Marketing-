@@ -15,7 +15,7 @@ import { folders, heldRows, released, ruledTalks,
   talkChannels, told, unconfirmed }
   from './shelf.mjs';
 
-import { walkEnd } from './held-end.mjs';
+import { end, walkEnd } from './held-end.mjs';
 import { renewed } from './renewed.mjs';
 import { onReplay } from '../lib/call-journal.mjs';
 import { TALK } from './talk-asks.mjs';
@@ -221,7 +221,7 @@ async function later(fn, read) {
 
 /** The clock as it stands after `minutes` more; gives back what puts it
  * right. */
-function movedOn(minutes) {
+export function movedOn(minutes) {
   const Real = Date;
   const now = () => Real.now() + minutes * 60_000;
   globalThis.Date = class extends Real {
@@ -267,8 +267,10 @@ export async function step(fn, read = () => '', again) {
       ? JSON.parse(fs.readFileSync(team, 'utf8')).length : 0;
     if (mode()?.startsWith('late')) seen.released += await released();
     // TALK_NOWAIT: the list's own test leaves a listed kind unmoved
-    // a stopped call waits its gap like any: the clock moves past it
-    const due = quiet() || (stops() && !process.env.TALK_NOWAIT);
+    // a stopped call waits its gap like any: the clock moves past it,
+    // but not where the road says nobody is to be asked
+    const due = quiet() || (stops() && !process.env.TALK_NOWAIT
+      && !end.truth?.stop?.asks?.every((n) => n === 0));
     const back = due ? movedOn(11) : undefined;
     if (back) await swept();
     // where the tree has the clock's release (TALK_CLOCK=1), use it
