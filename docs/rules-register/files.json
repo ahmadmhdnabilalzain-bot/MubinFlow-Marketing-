@@ -31079,12 +31079,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/intake-every",
-     "-line.test.ts"
+     "packages/marketing/tests/marketing/services/intake-ads-l",
+     "ines.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-line-",
-     "skips.test.ts"
+     "packages/marketing/tests/marketing/services/intake-every",
+     "-line.test.ts"
     ]
    ]
   },
@@ -31312,8 +31312,8 @@
    "kinds": "all",
    "words": [
     "// as in hand, never with a bare yes or no where a fact is ",
-    "needed, never ⏎ /** A whole answer that says nothing never ",
-    "closes a line. */"
+    "needed, never ⏎ // asking for examples is the must: any ",
+    "other answer closes it"
    ],
    "check": "code",
    "evidence": [
@@ -31454,6 +31454,23 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-study-gate.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// that failed, one never tried is opened then, and what ",
+    "was understood ⏎ /** Where each named page stands: never ",
+    "tried, failed or read. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-study",
+     "-gate.test.ts"
+    ]
    ]
   },
   {
@@ -37840,7 +37857,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/runner/tests/intake-browse-seat.test.ts"
+    "packages/runner/tests/intake-browse-seat.test.ts",
+    "packages/runner/tests/intake-study-rules.test.ts"
    ]
   },
   {
