@@ -15,7 +15,7 @@ import { writerSays, writerStep } from './writer.mjs';
 
 const artifact = 'website-copy';
 const point = { id: 'g1', by: 'gulf-reader', kind: 'blocking',
-  state: 'open', version: 1, text: 'The first line reads as translated.' };
+  state: 'open', version: 1, wrong: 'The first line reads as translated.' };
 const signed = (state) => ({ version: 2, status: 'signed-off', reviews: [],
   ledger: [{ ...point, state, ...(state === 'fixed'
     ? { closedIn: 2 } : {}) }] });

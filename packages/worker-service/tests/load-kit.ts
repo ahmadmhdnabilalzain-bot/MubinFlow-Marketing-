@@ -207,8 +207,7 @@ async function answering(h: ProdHost, svc: {
         : undefined;
     if (!call) continue;
     const a = await call({ session, client, artifact: s.artifact,
-      version: s.version, ...(s.artifact === "agency-recommendation"
-        ? { tier: "standard" } : {}),
+      version: s.version,
       ...(s.period ? { period: s.period } : {}),
       ...(s.key ? { key: s.key } : {}) });
     if (a.ok) n += 1;

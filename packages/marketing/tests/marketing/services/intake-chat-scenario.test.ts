@@ -14,7 +14,7 @@ describe("a Dubai clinic start-up", () => {
   it("is asked less, and approves with one click", async () => {
     const rig = await chatRig([
       (i) => ({ say: `Welcome! I have you as ${
-        i.prefilled[0]?.value}: is that right? And what does your `
+        i.prefilled[0]?.value}: tell me if not. What does your `
         + "business do?" }),
       () => ({ say: "A dental clinic in Jumeirah, lovely. Do you have a "
         + "website today?",
@@ -25,7 +25,7 @@ describe("a Dubai clinic start-up", () => {
         + "visitor do first, and why do patients choose you?",
       floor: FLOOR([["site", "none"], ["offer", "Dental care for families "
         + "in Dubai"]]) }),
-      () => ({ say: "Got it. Which look feels right? Any sites you "
+      () => ({ say: "Got it. Which look feels right, and any sites you "
         + "like? Say none if not.",
       floor: FLOOR([["action", "Book a visit on WhatsApp"],
         ["whyUs", "Gentle, same-week appointments"]]) }),

@@ -253,7 +253,7 @@ async function heldRow(p: Ports, r: MarketingReady, why: string,
   const at = await marketingRunInstant(p);
   if (!await marketingClientRow(p.store, r.task.client,
     `${MARKETING_HELD}${r.task.id}`, `${r.step.artifact}: ${why}. `
-    + reasons.join("; ").slice(0, 200), at)) {
+    + reasons.join("; "), at)) {
     throw new Error(`nobody was told of the held piece ${r.task.id}`);
   }
 }

@@ -171,7 +171,7 @@ describe("tool host: escalate", () => {
       expect(talks.ok && talks.records).toEqual([]);
       const m = ASK(await host.call("escalate", { ...body, to: "person",
         field: "logo" }));
-      expect(m.output.to).toBe("operator");
+      expect(m.output.to).toBe("creative-director");
     });
   it("never reaches another client", async () => {
     const r = await m2aRig();
