@@ -1,13 +1,4 @@
 // The ElevenLabs models the adapters name outright, as data, each with
-// the page it was read from and the day. Read again on 2026-12-06 from
-// https://elevenlabs.io/docs/overview/models.md, /docs/api-reference/
-// music/compose.md, /docs/api-reference/text-to-sound-effects/
-// convert.md, /docs/overview/capabilities/{music,sound-effects}.md and
-// https://elevenlabs.io/pricing/api. No adapter relies on a default
-// model: the pages name defaults that are to be removed (`music_v1`,
-// `eleven_text_to_sound_v2`), so a request names its model and the
-// body always carries `model_id`.
-export const ELEVEN_READ_ON = "2026-12-06";
 const D = "https://elevenlabs.io/docs/";
 
 /** What a speech model takes. `limit` is the most characters a request

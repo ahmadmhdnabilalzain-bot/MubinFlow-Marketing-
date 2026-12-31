@@ -63,7 +63,4 @@ for (const silent of ['copywriter', 'account-manager']) {
   });
 }
 
-const lost = (round) => ({ template: 't', round, outcome: 'lose',
-  rival: { slug: 'r' }, reasons: { verdict: ['weak type'] } });
-
 

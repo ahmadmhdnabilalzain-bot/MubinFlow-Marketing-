@@ -13,11 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const pairs = read('org/cursor-pairs.json');
-const verdicts = read('org/cursor-verdicts.json');
 const cat = read('packages/cursor-library/catalogue.json');
-const rows = ['d', 'd2', 'd3'].flatMap((p) => read(
-  `org/horizonx-catalogue/${p}.json`)).filter((r) => r.family === 'cursor'
-  && r.url.length);
 
 test('every library cursor has a family pair that is judged', () => {
   const ids = cat.items.map((i) => i.id);

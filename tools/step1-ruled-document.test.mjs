@@ -26,17 +26,6 @@ const round = (order, v) => [
   signs('demo-bakery', 'client-brief', 'return', v,
     v > 1 ? [`s${v - 1}-1`] : [])];
 const open = () => says('{"settled":false,"words":"the aim is not there"}');
-const answer = (settled) => says(JSON.stringify({ settled, words: 'Seen.' }));
-
-/** Version `v` with a sentence the earlier ones do not have. */
-const anew = (order, v) => {
-  const i = briefInput(order, 'for-review', v);
-  const { customers } = i.document.body;
-  i.document.body.customers = { ...customers,
-    idealCustomerWhere: 'Dubai, within reach of the clinic' };
-  return submits(i);
-};
-const same = (order, v) => submits(briefInput(order, 'for-review', v));
 
 /** Three returns, the seat above signs, the returner is still not
  * content, the manager rules the document is not used. */

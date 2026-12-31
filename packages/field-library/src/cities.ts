@@ -38,10 +38,6 @@ export function cityById(id: string): City | undefined {
   return CITIES.find((c) => c.id === id);
 }
 
-export function cityIds(): CityId[] {
-  return CITIES.map((c) => c.id);
-}
-
 /** Words a licence's place text may carry, to find the city. */
 export const CITY_WORDS: Record<CityId, string[]> = {
   "abu-dhabi": ["abu dhabi", "abudhabi", "أبوظبي", "ابوظبي", "mussafah",

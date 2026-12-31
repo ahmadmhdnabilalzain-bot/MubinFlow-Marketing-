@@ -15,15 +15,6 @@ export type TaskRow = {
   blockedBy: string | null;
 };
 
-export type TaskAnswer =
-  | { ok: true; tasks: TaskRow[] }
-  | { ok: false; code: "not-connected" | "unavailable";
-    message: string };
-
-export interface TaskPort {
-  read(now: string): Promise<TaskAnswer>;
-}
-
 export type DigestRiskKind = "overdue" | "at-risk";
 
 export type DigestItem = {
@@ -33,13 +24,3 @@ export type DigestItem = {
   /** Why it is at risk: a short code. */
   reason: "overdue" | "blocked" | "behind";
 };
-
-export type DigestRules = {
-  /** A task due within this many hours can be at risk. */
-  riskWindowHours: number;
-  /** Below this percent done inside the window, a task is behind. */
-  minPercentInWindow: number;
-};
-
-export const DEFAULT_DIGEST_RULES: DigestRules = {
-  riskWindowHours: 48, minPercentInWindow: 50 };

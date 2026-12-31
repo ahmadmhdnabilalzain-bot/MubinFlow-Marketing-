@@ -47,7 +47,6 @@ const after = (t: MarketingTalk) => {
     .map((x) => `${x.kind}: ${x.text}`);
 };
 
-const ROUND = ["again: I cannot work by this.", "confirm: I have it."];
 describe("a no to a ruling is filed, and the manager answers it", () => {
   it("search change set: held after its rounds, then no call", async () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), "tp-h-"));

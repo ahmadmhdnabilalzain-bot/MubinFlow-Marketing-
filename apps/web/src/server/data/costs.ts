@@ -7,9 +7,7 @@ import {
   type MarketingObservedCost,
 } from "@payroll/marketing/records";
 import type { MarketingCostTable } from "@payroll/contract";
-import { kit } from "../host";
 import type { HostKit } from "../kit";
-import type { Seat } from "../seat";
 import { no, yes, type Result } from "./common";
 
 type Row = MarketingCostTable["rows"][number];
@@ -99,12 +97,4 @@ export async function costsOf(k: HostKit): Promise<Result<CostsView>> {
   const clients = await Promise.all(ids.clients.map((c) =>
     clientCosts(k, c, table)));
   return yes({ rows, works, clients, tableOf: found?.client ?? null });
-}
-
-/** The cost screen. Operator only. */
-export async function costsView(seat: Seat): Promise<Result<CostsView>> {
-  if (seat.reader !== "operator") {
-    return no("wrong-role", "Only the operator reads the costs.");
-  }
-  return costsOf(await kit());
 }

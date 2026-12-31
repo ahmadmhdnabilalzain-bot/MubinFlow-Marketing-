@@ -20,11 +20,6 @@ const ev = {
   },
   signals: { fbp: "fb.1.1.2", gaClientId: "123.456", gaSessionId: "99" },
 };
-const cfg = {
-  meta: { pixelId: "111", accessToken: "tok" },
-  ga4: { measurementId: "G-ABC", apiSecret: "sec" },
-};
-const calls: { url: string; body: unknown }[] = [];
 
 describe("hashing", () => {
   it("normalises then hashes", () => {

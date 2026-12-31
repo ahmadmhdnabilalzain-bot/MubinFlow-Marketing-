@@ -27,7 +27,8 @@ const SAMPLE = /(^|\/)(example\.env|\.env\.example|compose\.ya?ml)$/;
 export function unreadSettings(tree, { words }) {
   const out = [];
   const read = [...words].join('\n') + tree.files.filter((f) =>
-    /(\.sh|\.py|Dockerfile|\.yml)$/.test(f) && !/^(lab|jobs|docs)\//.test(f))
+    /(\.sh|\.py|Dockerfile|\.yml|deploy\/[^/]+\.json)$/.test(f)
+    && !/^(lab|jobs|docs)\//.test(f))
     .map((f) => tree.read(f).replace(/^\s*[A-Z_]+[:=].*$/gm, '')).join('\n');
   for (const f of tree.files.filter((x) => SAMPLE.test(x))) {
     for (const m of tree.read(f).matchAll(/^#?\s*([A-Z][A-Z0-9_]{5,})[:=]/gm)) {

@@ -65,7 +65,6 @@ export async function publicRig(script = SCRIPT) {
   }
   return { ...r, ports, run, source };
 }
-export type PublicRig = Awaited<ReturnType<typeof publicRig>>;
 
 export const read = (what: string, handle: string, more: object = {}) =>
   ({ client: CLIENT, platform: "instagram", handle, what, ...more });

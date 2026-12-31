@@ -7,7 +7,6 @@ import { marketingFixture, marketingGateActions }
 import { hostServices } from "../src";
 import { freshDb, host, CLIENT, START } from "./kit";
 
-const PASS = { verdict: "passed", findings: [], words: "Fine." };
 const EN = ["Fresh bread", "Every morning"];
 const ID = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
 const AID = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";

@@ -41,9 +41,6 @@ export const SpeechSpans = z.object({
 });
 export type SpeechSpans = z.infer<typeof SpeechSpans>;
 
-/** The shape `packages/motion-html` captions read. */
-export type Cue = { text: string; start: number; end: number };
-
 export const Wer = z.object({
   version: z.literal(1),
   language: Language,

@@ -3,7 +3,7 @@
 // way back does not depend on it (./switch). A host that keeps every
 // release (Vercel, Netlify, Cloudflare) rolls back by a platform call.
 import { createHash } from "node:crypto";
-import { ok, type Answer } from "./answer";
+import { type Answer } from "./answer";
 import type { Backup } from "./adapter";
 import { type DeployOptions, type HostRef, withHost } from "./credential";
 
@@ -52,5 +52,3 @@ export async function backUp(
 export function isFresh(r: BackupRecord, at: number): boolean {
   return at - Date.parse(r.takenAt) <= FRESH_MS && at >= Date.parse(r.takenAt);
 }
-
-export const noop = () => ok({});

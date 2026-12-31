@@ -18,7 +18,6 @@ export function useBarRoot(dir) {
   rootNow = dir;
   return () => { rootNow = was; };
 }
-export const barRoot = () => rootNow;
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));

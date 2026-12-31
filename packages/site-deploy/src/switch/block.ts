@@ -4,7 +4,6 @@
 // out again leaves every other byte as it is.
 import type { SiteFile } from "../adapter";
 
-export const FOLDER = /^mf-[a-z0-9]{16}$/;
 export const MARKER = "mf-marker.txt";
 const BEGIN = "# BEGIN MubinFlow ", END = "# END MubinFlow";
 

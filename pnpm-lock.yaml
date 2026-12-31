@@ -71,9 +71,6 @@ importers:
       '@payroll/marketing-client-api':
         specifier: workspace:*
         version: link:../../packages/client-api
-      '@payroll/marketing-domain-connect':
-        specifier: workspace:*
-        version: link:../../packages/domain-connect
       '@payroll/marketing-finish-editor':
         specifier: workspace:*
         version: link:../../packages/finish-editor
@@ -179,12 +176,6 @@ importers:
       tsx:
         specifier: 4.23.15
         version: 4.23.15
-      web-push:
-        specifier: 3.6.7
-        version: 3.6.7
-      zod:
-        specifier: 4.6.7
-        version: 4.6.7
     devDependencies:
       '@electric-sql/pglite':
         specifier: 0.6.1
@@ -207,18 +198,12 @@ importers:
       '@types/react-dom':
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      '@types/web-push':
-        specifier: 3.6.4
-        version: 3.6.4
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
 
   packages/ad-report:
     dependencies:
-      '@payroll/contract':
-        specifier: workspace:*
-        version: link:../contract
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -345,9 +330,6 @@ importers:
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
-      '@payroll/marketing-viewer-av':
-        specifier: workspace:*
-        version: link:../viewer-av
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -361,9 +343,6 @@ importers:
       '@payroll/contract':
         specifier: workspace:*
         version: link:../contract
-      '@payroll/marketing-delivery-profiles':
-        specifier: workspace:*
-        version: link:../delivery-profiles
       '@payroll/marketing-web-capture':
         specifier: workspace:*
         version: link:../web-capture
@@ -526,9 +505,6 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
-      zod:
-        specifier: 4.6.7
-        version: 4.6.7
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -619,9 +595,6 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
-      zod:
-        specifier: 4.6.7
-        version: 4.6.7
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -680,9 +653,6 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
-      zod:
-        specifier: 4.6.7
-        version: 4.6.7
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -803,9 +773,6 @@ importers:
       '@payroll/marketing-site-deploy':
         specifier: workspace:*
         version: link:../site-deploy
-      playwright-core:
-        specifier: 1.63.0
-        version: 1.63.0
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -889,9 +856,6 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
 
   packages/embed-targets:
     devDependencies:
@@ -995,15 +959,9 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
 
   packages/finish:
     dependencies:
-      '@payroll/contract':
-        specifier: workspace:*
-        version: link:../contract
       '@payroll/engine':
         specifier: workspace:*
         version: link:../engine
@@ -1026,9 +984,6 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
 
   packages/finish-editor:
     dependencies:
@@ -1166,9 +1121,6 @@ importers:
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
-      '@payroll/marketing-domain-connect':
-        specifier: workspace:*
-        version: link:../domain-connect
       '@payroll/marketing-edit':
         specifier: workspace:*
         version: link:../edit
@@ -1291,9 +1243,6 @@ importers:
       '@anthropic-ai/claude-agent-sdk':
         specifier: 0.3.354
         version: 0.3.354(@anthropic-ai/sdk@1.17.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.3(zod@4.6.7))(zod@4.6.7)
-      '@payroll/contract':
-        specifier: workspace:*
-        version: link:../contract
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
@@ -1316,9 +1265,6 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
 
   packages/layer-stack:
     devDependencies:
@@ -1378,15 +1324,9 @@ importers:
       '@napi-rs/canvas':
         specifier: 1.2.1
         version: 1.2.1
-      '@payroll/marketing-brand-kit':
-        specifier: workspace:*
-        version: link:../brand-kit
       fontkit:
         specifier: 2.0.4
         version: 2.0.4
-      pdf-lib:
-        specifier: 1.17.1
-        version: 1.17.1
     devDependencies:
       '@payroll/contract':
         specifier: workspace:*
@@ -1397,9 +1337,6 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      playwright-core:
-        specifier: 1.63.0
-        version: 1.63.0
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -1508,9 +1445,6 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
 
   packages/mockup-screen:
     dependencies:
@@ -1592,9 +1526,6 @@ importers:
       '@payroll/contract':
         specifier: workspace:*
         version: link:../contract
-      '@payroll/engine':
-        specifier: workspace:*
-        version: link:../engine
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
@@ -1636,9 +1567,6 @@ importers:
         specifier: workspace:*
         version: link:../site-shop
     devDependencies:
-      '@payroll/marketing-site-check':
-        specifier: workspace:*
-        version: link:../site-check
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
@@ -1719,9 +1647,6 @@ importers:
       '@payroll/marketing-finish':
         specifier: workspace:*
         version: link:../finish
-      '@payroll/marketing-media-gen':
-        specifier: workspace:*
-        version: link:../media-gen
       '@payroll/marketing-motion-html':
         specifier: workspace:*
         version: link:../motion-html
@@ -1915,9 +1840,6 @@ importers:
       '@fontsource-variable/noto-naskh-arabic':
         specifier: 5.3.1
         version: 5.3.1
-      '@payroll/marketing-site-judge':
-        specifier: workspace:*
-        version: link:../site-judge
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
@@ -2043,9 +1965,6 @@ importers:
       '@payroll/marketing-host-prod':
         specifier: workspace:*
         version: link:../host-prod
-      '@payroll/marketing-pay-stripe':
-        specifier: workspace:*
-        version: link:../pay-stripe
       '@payroll/marketing-queue':
         specifier: workspace:*
         version: link:../queue
@@ -2055,25 +1974,13 @@ importers:
       '@payroll/marketing-signup':
         specifier: workspace:*
         version: link:../signup
-      '@payroll/marketing-watch':
-        specifier: workspace:*
-        version: link:../watch
       '@payroll/marketing-worker-service':
         specifier: workspace:*
         version: link:../worker-service
-      zod:
-        specifier: 4.6.7
-        version: 4.6.7
     devDependencies:
-      '@electric-sql/pglite':
-        specifier: 0.6.1
-        version: 0.6.1
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
 
   packages/runner:
     dependencies:
@@ -2128,20 +2035,10 @@ importers:
         version: 22.20.7
 
   packages/scene-sequence:
-    dependencies:
-      '@payroll/marketing-shader-library':
-        specifier: workspace:*
-        version: link:../shader-library
     devDependencies:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      esbuild:
-        specifier: 0.28.2
-        version: 0.28.2
-      playwright-core:
-        specifier: 1.63.0
-        version: 1.63.0
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -2300,9 +2197,6 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
 
   packages/site-check:
     dependencies:
@@ -2322,9 +2216,6 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
 
   packages/site-deploy:
     dependencies:
@@ -2344,9 +2235,6 @@ importers:
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
-      miniflare:
-        specifier: ^4.20260730.0
-        version: 4.20260730.0(@types/node@22.20.7)
 
   packages/site-editor:
     dependencies:
@@ -2426,9 +2314,6 @@ importers:
       three:
         specifier: 0.187.0
         version: 0.187.0
-      vanilla-cookieconsent:
-        specifier: 3.3.1
-        version: 3.3.1
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -2467,9 +2352,6 @@ importers:
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
-      react-dom:
-        specifier: 19.3.1
-        version: 19.3.1(react@19.3.1)
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -2502,27 +2384,9 @@ importers:
 
   packages/social-chain:
     dependencies:
-      '@payroll/marketing-beat-gate':
-        specifier: workspace:*
-        version: link:../beat-gate
-      '@payroll/marketing-ig-fetch':
-        specifier: workspace:*
-        version: link:../ig-fetch
-      '@payroll/marketing-ig-study':
-        specifier: workspace:*
-        version: link:../ig-study
-      '@payroll/marketing-package-plan':
-        specifier: workspace:*
-        version: link:../package-plan
-      '@payroll/marketing-rival-find':
-        specifier: workspace:*
-        version: link:../rival-find
       '@payroll/marketing-social-templates':
         specifier: workspace:*
         version: link:../social-templates
-      '@payroll/marketing-spec-cost':
-        specifier: workspace:*
-        version: link:../spec-cost
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -2612,9 +2476,6 @@ importers:
       '@dimforge/rapier3d-compat':
         specifier: 0.21.0
         version: 0.21.0
-      cannon-es:
-        specifier: 0.20.0
-        version: 0.20.0
       harfbuzzjs:
         specifier: 1.6.4
         version: 1.6.4
@@ -2675,9 +2536,6 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
 
   packages/topics:
     dependencies:
@@ -2806,9 +2664,6 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
 
   packages/video-fx:
     dependencies:
@@ -2848,9 +2703,6 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
 
   packages/viewer-frames:
     dependencies:
@@ -2892,9 +2744,6 @@ importers:
       '@payroll/contract':
         specifier: workspace:*
         version: link:../contract
-      '@payroll/marketing-site-look':
-        specifier: workspace:*
-        version: link:../site-look
       '@payroll/marketing-web-read':
         specifier: workspace:*
         version: link:../web-read
@@ -2942,9 +2791,6 @@ importers:
       '@types/turndown':
         specifier: 5.0.6
         version: 5.0.6
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
 
   packages/worker-service:
     dependencies:
@@ -3069,40 +2915,6 @@ packages:
   '@babel/types@7.29.20':
     resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
     engines: {node: '>=6.9.0'}
-
-  '@cloudflare/workerd-darwin-64@1.20260730.1':
-    resolution: {integrity: sha512-+MBHmPaiTe2KajryW0T24rZvWFxb41hD3d8anNzQqHzft6vSEb18+sp0znSwxgij7ApPhSM1+vhkNg4f3YMguA==}
-    engines: {node: '>=16'}
-    cpu: [x64]
-    os: [darwin]
-
-  '@cloudflare/workerd-darwin-arm64@1.20260730.1':
-    resolution: {integrity: sha512-SBHKntPkKvNPgaCrTe99xC1CAl8ygJDzlYfK0LbuJ1muKadIw35WnhO0wu894fKBtllsVQdNzDLee+cm0ppLSQ==}
-    engines: {node: '>=16'}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@cloudflare/workerd-linux-64@1.20260730.1':
-    resolution: {integrity: sha512-ouyPOSMbiKPeSwUJUvxtMcxGAXs2J4aPE4T5ABIYX5ClcQx5j5bbHTmnqOQEY8sAuLTPjH7dY+iB6UI5ISlwwA==}
-    engines: {node: '>=16'}
-    cpu: [x64]
-    os: [linux]
-
-  '@cloudflare/workerd-linux-arm64@1.20260730.1':
-    resolution: {integrity: sha512-YQ+Mi78U3TPdgBPtwq+Sm6rJU+Ihl2y0pjYtuuKkdmUbYzL7oLR6Xqq9wljhasnuCFICssDJaqhMep5WizYoEQ==}
-    engines: {node: '>=16'}
-    cpu: [arm64]
-    os: [linux]
-
-  '@cloudflare/workerd-windows-64@1.20260730.1':
-    resolution: {integrity: sha512-27fAN+vUECW1oYVc1KOcHYpkL8COM2Uxtxql7TL595kxbjoqS5yckw7NLz7bTf2pALFCZWjqXDjZGJ/xbG4ZKQ==}
-    engines: {node: '>=16'}
-    cpu: [x64]
-    os: [win32]
-
-  '@cspotcode/source-map-support@0.8.1':
-    resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
-    engines: {node: '>=12'}
 
   '@dimforge/rapier2d-compat@0.21.0':
     resolution: {integrity: sha512-cMStLQZbY5D/ajAPjOwTwoYuAJAungTYB45MNFEa5B+LGaMiZfxLwjHsfpxH5B0sDa+gkmcQFJJKiHNKnlpMnA==}
@@ -3687,9 +3499,6 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@jridgewell/trace-mapping@0.3.9':
-    resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
-
   '@jsquash/webp@1.5.0':
     resolution: {integrity: sha512-KggLoj2MnRSfIqTeKe1EmbljTX2vuV7mh79k89PCL1pyqiDULcPM1L47twxXt0hkb68F70bXiL31MxsuoZtKFw==}
 
@@ -4168,15 +3977,6 @@ packages:
   '@pdf-lib/upng@1.0.1':
     resolution: {integrity: sha512-dQK2FUMQtowVP00mtIksrlZhdFXQZPC+taih1q4CvPZ5vqdxR/LKBaFg0oAfzd1GlHZXXSPdQfzQnt+ViGvEIQ==}
 
-  '@poppinss/colors@4.1.6':
-    resolution: {integrity: sha512-H9xkIdFswbS8n1d6vmRd8+c10t2Qe+rZITbbDHHkQixH5+2x1FDGmi/0K+WgWiqQFKPSlIYB7jlH6Kpfn6Fleg==}
-
-  '@poppinss/dumper@0.6.5':
-    resolution: {integrity: sha512-NBdYIb90J7LfOI32dOewKI1r7wnkiH6m920puQ3qHUeZkxNkQiFnXVWoE6YtFSv6QOiPPf7ys6i+HWWecDz7sw==}
-
-  '@poppinss/exception@1.2.3':
-    resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
-
   '@protobufjs/aspromise@1.1.2':
     resolution: {integrity: sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==}
 
@@ -4382,13 +4182,6 @@ packages:
 
   '@schummar/icu-type-parser@1.21.5':
     resolution: {integrity: sha512-bXHSaW5jRTmke9Vd0h5P7BtWZG9Znqb8gSDxZnxaGSJnGwPLDPfS+3g0BKzeWqzgZPsIVZkM7m2tbo18cm5HBw==}
-
-  '@sindresorhus/is@7.2.0':
-    resolution: {integrity: sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw==}
-    engines: {node: '>=18'}
-
-  '@speed-highlight/core@1.2.24':
-    resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
 
   '@stablelib/base64@1.0.1':
     resolution: {integrity: sha512-1bnPQqSxSuc3Ii6MhBysoWCg58j97aUjuCSZrGSmDxNqtytIi0k8utUenAwTZN4V5mXXYGsVUI9zeBqy+jBOSQ==}
@@ -5023,9 +4816,6 @@ packages:
   caniuse-lite@1.0.30001830:
     resolution: {integrity: sha512-0TFl6VuW52V0JxUPXnqjNNxZ9I8bAH9to34KYZZBUWe/5yD+YBWda/mBXxlwnLLHm5LSoGyyo2KeuNheSJXywA==}
 
-  cannon-es@0.20.0:
-    resolution: {integrity: sha512-eZhWTZIkFOnMAJOgfXJa9+b3kVlvG+FX4mdkpePev/w/rP5V8NRquGyEozcjPfEoXUlb+p7d9SUcmDSn14prOA==}
-
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
@@ -5087,10 +4877,6 @@ packages:
   cookie@0.7.2:
     resolution: {integrity: sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==}
     engines: {node: '>= 0.6'}
-
-  cookie@1.1.1:
-    resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
-    engines: {node: '>=18'}
 
   core-util-is@1.0.3:
     resolution: {integrity: sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ==}
@@ -5302,9 +5088,6 @@ packages:
   entities@9.0.0:
     resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
     engines: {node: '>=20.19.0'}
-
-  error-stack-parser-es@1.0.5:
-    resolution: {integrity: sha512-5qucVt2XcuGMcEGgWI7i+yZpmpByQ8J1lHhcL7PwqCwu9FPP3VUXzT4ltHe5i2z9dePwEHcDVOAfSnHsOlCXRA==}
 
   es-define-property@1.0.1:
     resolution: {integrity: sha512-e3nRfgfUZ4rNGL232gUgX06QNyyez04KdjFrF+LTRoOXmrOgFKDg4BCdsjW8EnT69eqdYGmRpJwiPVYNrCaW3g==}
@@ -5675,10 +5458,6 @@ packages:
   jws@4.0.1:
     resolution: {integrity: sha512-EKI/M/yqPncGUUh44xz0PxSidXFr/+r0pA70+gIYhjv+et7yxM+s29Y+VGDkovRofQem0fs7Uvf4+YmAdyRduA==}
 
-  kleur@4.1.5:
-    resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
-    engines: {node: '>=6'}
-
   ktx-parse@1.1.0:
     resolution: {integrity: sha512-mKp3y+FaYgR7mXWAbyyzpa/r1zDWeaunH+INJO4fou3hb45XuNSwar+7llrRyvpMWafxSIi99RNFJ05MHedaJQ==}
 
@@ -5832,11 +5611,6 @@ packages:
   mime-types@3.0.2:
     resolution: {integrity: sha512-Lbgzdk0h4juoQ9fCKXW4by0UJqj+nOOrI9MJ1sSj4nI8aI2eo1qmvQEie4VD1glsS250n15LsWsYtCugiStS5A==}
     engines: {node: '>=18'}
-
-  miniflare@4.20260730.0:
-    resolution: {integrity: sha512-1Z9SB9r/o//80UA02Re3QhtcecSHAyAjf5EcKBfQVlQrCg7Miy79hl2PvtkwFLIaJ5rcrOPdDcRr577okwZPsg==}
-    engines: {node: '>=22.0.0'}
-    hasBin: true
 
   minimalistic-assert@1.0.1:
     resolution: {integrity: sha512-UtJcAD4yEaGtjPezWuO9wC4nwUnVH/8/Im3yEHQP4b67cXlD/Qr9hdITCU1xDbSEXg2XKNaP8jsReV7vQd00/A==}
@@ -6379,10 +6153,6 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  supports-color@10.2.2:
-    resolution: {integrity: sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g==}
-    engines: {node: '>=18'}
-
   svelte@5.61.1:
     resolution: {integrity: sha512-2YU/U7NOZETqZwyug2CM/tGF361yMEq6XwRvs1pArKGUixpLTbPKUN8oFuDi26Vtzj0QDuullT3NEAuRW4j0FQ==}
     engines: {node: '>=18'}
@@ -6498,10 +6268,6 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  undici@7.30.5:
-    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
-    engines: {node: '>=20.18.1'}
-
   undici@8.13.0:
     resolution: {integrity: sha512-mxbeyRlRhHUTWE1zf/FwDOXTKMhE1vMQRz/o2oOir/5fIWsB79TeZrByMkj019EdDuxPg03jprCjFLxLkmxTCQ==}
     engines: {node: '>=22.19.0'}
@@ -6535,9 +6301,6 @@ packages:
 
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
-
-  vanilla-cookieconsent@3.3.1:
-    resolution: {integrity: sha512-gfen9i8ulD6grHFKSTL/CWuZX1/Bcsc8DNRr0s68QTqGNFWtQSxqK9vrkmi/t3elpjE9D3Q0YG8wq5ZF6HJN7Q==}
 
   vary@1.1.2:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
@@ -6665,11 +6428,6 @@ packages:
     engines: {node: '>=20.11'}
     hasBin: true
 
-  workerd@1.20260730.1:
-    resolution: {integrity: sha512-zmfNIjwYSWFY5chGBOjWtH3xAE7p97FTC6vR4Ep98290ho6AeAR/NVcBD274YCLEUYzqm8yxdtZlxMybU8a3jA==}
-    engines: {node: '>=16'}
-    hasBin: true
-
   wrap-ansi@9.0.2:
     resolution: {integrity: sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww==}
     engines: {node: '>=18'}
@@ -6717,12 +6475,6 @@ packages:
   yauzl@3.4.0:
     resolution: {integrity: sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==}
     engines: {node: '>=12'}
-
-  youch-core@0.3.3:
-    resolution: {integrity: sha512-ho7XuGjLaJ2hWHoK8yFnsUGy2Y5uDpqSTq1FkHLK4/oqKtyUU1AFbOOxY4IpC9f0fTLjwYbslUz0Po5BpD1wrA==}
-
-  youch@4.1.0-beta.10:
-    resolution: {integrity: sha512-rLfVLB4FgQneDr0dv1oddCVZmKjcJ6yX6mS4pU82Mq/Dt9a3cLZQ62pDBL4AUO+uVrCvtWz3ZFUL2HFAFJ/BXQ==}
 
   zimmerframe@1.1.5:
     resolution: {integrity: sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==}
@@ -6818,25 +6570,6 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.20
       '@babel/helper-validator-identifier': 7.29.20
-
-  '@cloudflare/workerd-darwin-64@1.20260730.1':
-    optional: true
-
-  '@cloudflare/workerd-darwin-arm64@1.20260730.1':
-    optional: true
-
-  '@cloudflare/workerd-linux-64@1.20260730.1':
-    optional: true
-
-  '@cloudflare/workerd-linux-arm64@1.20260730.1':
-    optional: true
-
-  '@cloudflare/workerd-windows-64@1.20260730.1':
-    optional: true
-
-  '@cspotcode/source-map-support@0.8.1':
-    dependencies:
-      '@jridgewell/trace-mapping': 0.3.9
 
   '@dimforge/rapier2d-compat@0.21.0': {}
 
@@ -7243,11 +6976,6 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@jridgewell/trace-mapping@0.3.9':
-    dependencies:
-      '@jridgewell/resolve-uri': 3.1.3
-      '@jridgewell/sourcemap-codec': 1.6.0
-
   '@jsquash/webp@1.5.0':
     dependencies:
       wasm-feature-detect: 1.10.1
@@ -7624,18 +7352,6 @@ snapshots:
     dependencies:
       pako: 1.0.11
 
-  '@poppinss/colors@4.1.6':
-    dependencies:
-      kleur: 4.1.5
-
-  '@poppinss/dumper@0.6.5':
-    dependencies:
-      '@poppinss/colors': 4.1.6
-      '@sindresorhus/is': 7.2.0
-      supports-color: 10.2.2
-
-  '@poppinss/exception@1.2.3': {}
-
   '@protobufjs/aspromise@1.1.2': {}
 
   '@protobufjs/base64@1.1.2': {}
@@ -7762,10 +7478,6 @@ snapshots:
   '@rolldown/pluginutils@1.1.1': {}
 
   '@schummar/icu-type-parser@1.21.5': {}
-
-  '@sindresorhus/is@7.2.0': {}
-
-  '@speed-highlight/core@1.2.24': {}
 
   '@stablelib/base64@1.0.1': {}
 
@@ -8273,8 +7985,6 @@ snapshots:
 
   caniuse-lite@1.0.30001830: {}
 
-  cannon-es@0.20.0: {}
-
   chai@6.3.0: {}
 
   chromium-bidi@157.0.8090-0(devtools-protocol@0.0.1724436):
@@ -8316,8 +8026,6 @@ snapshots:
   cookie-signature@1.2.2: {}
 
   cookie@0.7.2: {}
-
-  cookie@1.1.1: {}
 
   core-util-is@1.0.3: {}
 
@@ -8511,8 +8219,6 @@ snapshots:
   entities@7.0.1: {}
 
   entities@9.0.0: {}
-
-  error-stack-parser-es@1.0.5: {}
 
   es-define-property@1.0.1: {}
 
@@ -8938,8 +8644,6 @@ snapshots:
       jwa: 2.0.1
       safe-buffer: 5.1.2
 
-  kleur@4.1.5: {}
-
   ktx-parse@1.1.0: {}
 
   libphonenumber-js@1.13.18: {}
@@ -9062,19 +8766,6 @@ snapshots:
   mime-types@3.0.2:
     dependencies:
       mime-db: 1.54.0
-
-  miniflare@4.20260730.0(@types/node@22.20.7):
-    dependencies:
-      '@cspotcode/source-map-support': 0.8.1
-      sharp: 0.35.6(@types/node@22.20.7)
-      undici: 7.30.5
-      workerd: 1.20260730.1
-      ws: 8.23.4
-      youch: 4.1.0-beta.10
-    transitivePeerDependencies:
-      - '@types/node'
-      - bufferutil
-      - utf-8-validate
 
   minimalistic-assert@1.0.1: {}
 
@@ -9677,8 +9368,6 @@ snapshots:
       client-only: 0.0.1
       react: 19.3.1
 
-  supports-color@10.2.2: {}
-
   svelte@5.61.1:
     dependencies:
       '@jridgewell/remapping': 2.3.5
@@ -9820,8 +9509,6 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  undici@7.30.5: {}
-
   undici@8.13.0: {}
 
   unicode-properties@1.4.1:
@@ -9853,8 +9540,6 @@ snapshots:
       react: 19.3.1
 
   util-deprecate@1.0.2: {}
-
-  vanilla-cookieconsent@3.3.1: {}
 
   vary@1.1.2: {}
 
@@ -9950,14 +9635,6 @@ snapshots:
 
   why-is-node-running@3.2.1: {}
 
-  workerd@1.20260730.1:
-    optionalDependencies:
-      '@cloudflare/workerd-darwin-64': 1.20260730.1
-      '@cloudflare/workerd-darwin-arm64': 1.20260730.1
-      '@cloudflare/workerd-linux-64': 1.20260730.1
-      '@cloudflare/workerd-linux-arm64': 1.20260730.1
-      '@cloudflare/workerd-windows-64': 1.20260730.1
-
   wrap-ansi@9.0.2:
     dependencies:
       ansi-styles: 6.2.3
@@ -9992,19 +9669,6 @@ snapshots:
   yauzl@3.4.0:
     dependencies:
       pend: 1.2.0
-
-  youch-core@0.3.3:
-    dependencies:
-      '@poppinss/exception': 1.2.3
-      error-stack-parser-es: 1.0.5
-
-  youch@4.1.0-beta.10:
-    dependencies:
-      '@poppinss/colors': 4.1.6
-      '@poppinss/dumper': 0.6.5
-      '@speed-highlight/core': 1.2.24
-      cookie: 1.1.1
-      youch-core: 0.3.3
 
   zimmerframe@1.1.5: {}
 

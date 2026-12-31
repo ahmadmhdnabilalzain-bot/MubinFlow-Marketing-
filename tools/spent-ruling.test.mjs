@@ -13,12 +13,6 @@ import { letterName } from './lib/lettering-pick.mjs';
 import { had, ruled, lifting, jobTalks } from './lib/had-testkit.mjs';
 import { peopleTalks } from './lib/people-talk.mjs';
 
-const put = (file, text) => {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, text);
-  return file;
-};
-
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'spent-'));
 const whole = (t, proceed) => {

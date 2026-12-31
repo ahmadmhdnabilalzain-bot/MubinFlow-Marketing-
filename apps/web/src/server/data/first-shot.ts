@@ -7,10 +7,8 @@ import {
   MARKETING_FIRST_SHOT_MIN, marketingFirstShotReport,
   marketingStoreShotLedger, type ShotReport,
 } from "@payroll/marketing/first-shot";
-import { kit } from "../host";
 import type { HostKit } from "../kit";
-import type { Seat } from "../seat";
-import { no, yes, type Result } from "./common";
+import { yes, type Result } from "./common";
 
 export type FirstShotView = { report: ShotReport; aim: number;
   alarm: number; minimum: number };
@@ -22,13 +20,4 @@ export async function firstShotOf(k: HostKit):
   return yes({ report: marketingFirstShotReport(rows),
     aim: MARKETING_FIRST_SHOT_AIM, alarm: MARKETING_FIRST_SHOT_ALARM,
     minimum: MARKETING_FIRST_SHOT_MIN });
-}
-
-/** The first-shot screen. Operator only. */
-export async function firstShotView(seat: Seat):
-  Promise<Result<FirstShotView>> {
-  if (seat.reader !== "operator") {
-    return no("wrong-role", "Only the operator reads the first-shot rate.");
-  }
-  return firstShotOf(await kit());
 }

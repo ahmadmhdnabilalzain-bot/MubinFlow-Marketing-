@@ -88,9 +88,6 @@ export const FACE_RISK = new Set(["handheld", "whip-pan", "fpv",
   "dolly zoom", "orbit"]);
 /** Moves that need open space: not for tight shots. */
 export const SPACE_MOVES = new Set(["aerial", "crane up", "fpv"]);
-/** Moves safe for people, products and food. */
-export const SAFE_MOVES = new Set(["locked-off", "push-in", "pull-out",
-  "pan", "tilt up", "tilt down", "lateral track", "follow"]);
 
 export const TIGHT = new Set(["close-up", "extreme close-up",
   "medium close-up", "macro"]);

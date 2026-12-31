@@ -49,14 +49,6 @@ export function bandOf(
     i0: (cy - t) / env.canvas.height, i1: (cy + t) / env.canvas.height };
 }
 
-export interface BlockBox {
-  /** Centre and size of the text block, canvas px. */
-  cx: number;
-  cy: number;
-  w: number;
-  h: number;
-}
-
 export interface PanelOpts {
   panel: string;
   panelColor: string;

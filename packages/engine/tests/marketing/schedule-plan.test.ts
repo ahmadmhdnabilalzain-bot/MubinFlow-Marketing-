@@ -4,12 +4,6 @@ import {
   marketingWorkingDaysBetween, 
 } from "../../src/marketing";
 
-// 2026-12-07 is a Monday. Weekend: Saturday and Sunday.
-const T = (id: string, days: number, after: string[] = []) =>
-  ({ id, days, after });
-const tasks = [T("a", 2), T("b", 3, ["a"]), T("c", 1, ["a"]),
-  T("d", 2, ["b", "c"])];
-
 describe("working days", () => {
   it("skips the weekend and listed dates", () => {
     expect(marketingAddWorkingDays("2026-12-10", 3)).toBe("2026-12-15");

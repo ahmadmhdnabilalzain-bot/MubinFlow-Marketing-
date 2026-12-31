@@ -30,8 +30,6 @@ export function makeFetchHttp(maxBytes = MAX_BYTES): Http {
   };
 }
 
-export const fetchHttp: Http = makeFetchHttp();
-
 async function readCapped(res: Response, max: number):
 Promise<Uint8Array> {
   if (!res.body) return new Uint8Array();

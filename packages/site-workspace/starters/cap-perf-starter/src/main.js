@@ -31,16 +31,6 @@ async function mount() {
   });
 }
 
-// Call from your router when the hero page is left.
-export function unmount() {
-  if (!live) return;
-  const c = live.renderer.domElement;
-  live.dispose();
-  c.remove();
-  poster.classList.remove('off');
-  live = null;
-}
-
 if (tier.name !== 'poster') {
   await afterLcp();
   prefetch(ENV, 'fetch');           // downloads while the scene chunk parses

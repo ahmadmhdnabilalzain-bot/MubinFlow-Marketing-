@@ -15,9 +15,6 @@ export const SOURCES = ["website-form", "whatsapp-message",
   "instagram-message", "comment", "ad-lead-form", "event-registration",
   "referral", "phone-call", "walk-in"] as const;
 
-export const BASES = ["consent", "contract", "legitimate-interest"] as
-  const;
-
 const Person = z.strictObject({
   email: z.string().max(254).regex(ADDR),
   firstName: Plain.optional(), lastName: Plain,

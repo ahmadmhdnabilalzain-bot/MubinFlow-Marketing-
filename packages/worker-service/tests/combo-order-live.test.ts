@@ -28,12 +28,7 @@ import {
 } from "../src/combo-order";
 import type { ServiceRecords } from "../src/records";
 
-const C = "demo-bakery", ID = "combo-1", AT = "2026-12-20T09:00:00.000Z";
-const SHOWN = [{ id: "c1-1", headline: "Warm morning",
-  idea: "bread at sunrise" }, { id: "c1-2", headline: "Quiet craft",
-  idea: "hands and flour" }];
 const me = { kind: "client", id: "noor" } as const;
-const BOTH = { logo: "o-l", website: "o-w" };
 const say = (s: string, x: Partial<ComboAgentTurn> = {}): ComboAgentTurn =>
   ({ say: s, ...x });
 

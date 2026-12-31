@@ -18,7 +18,6 @@
     "live": "tsx live/run.ts"
   },
   "devDependencies": {
-    "@payroll/marketing-site-check": "workspace:*",
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

@@ -36,14 +36,6 @@ export const typeOf = (ref: string) =>
   TYPES[ref.split(".").pop()?.toLowerCase() ?? ""]
   ?? "application/octet-stream";
 
-export async function readFile(client: string, ref: string) {
-  const k = await kit();
-  const g = await k.ports.files.read(client, ref);
-  if (!g.ok) return null;
-  const ext = ref.split(".").pop()?.toLowerCase() ?? "";
-  return { bytes: g.bytes, type: TYPES[ext] ?? "application/octet-stream" };
-}
-
 /** A kept file as a stream, with its size and type, for a download: a
  * film is sent in pieces and never held whole. */
 export async function streamFile(client: string, ref: string,

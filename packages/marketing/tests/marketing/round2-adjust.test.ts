@@ -6,8 +6,7 @@ import {
   MARKETING_OUTSIDE_ORDER, marketingAdjustmentRefusal,
   marketingAdjustChat, marketingAdjustmentAsked, marketingAdjustmentMade,
   marketingAdjustmentReviewed, marketingFinalApproval, marketingMemoryStore,
-  marketingOpenJob, MARKETING_ADJUSTMENT_ROUNDS, MARKETING_BUILD_MAKER,
-  MARKETING_BUILD_REVIEWER, type MarketingAdjustAgent,
+  marketingOpenJob, MARKETING_ADJUSTMENT_ROUNDS, type MarketingAdjustAgent,
   type MarketingAdjustAgentTurn, type MarketingJobEnv, type MarketingStore,
 } from "../../src/marketing";
 import {
@@ -19,8 +18,6 @@ import { createCited } from "./services/inputs-kit";
 
 const OP = "operator-own", C = "rimal-cafe";
 const op = { kind: "agent", id: "operations-manager" } as const;
-const maker = { kind: "agent", id: MARKETING_BUILD_MAKER } as const;
-const checker = { kind: "agent", id: MARKETING_BUILD_REVIEWER } as const;
 const me = { kind: "client", id: "owner" } as const;
 
 async function world(build = true) {
@@ -64,16 +61,8 @@ MarketingAdjustAgent & { seen: number } => {
 const chat = (w: W, turns: MarketingAdjustAgentTurn[], rounds?: number) =>
   marketingAdjustChat({ ports: { store: w.store, clock: w.clock },
     agent: scripted(turns), ...(rounds ? { rounds } : {}) });
-const SAY = "I will make the phone number larger. Shall I do that?";
-const POINT = [{ target: "header", change: "make the phone number larger" }];
-const ASK: MarketingAdjustAgentTurn = { say: SAY,
-  request: "make the phone number larger", points: POINT };
 const YES: MarketingAdjustAgentTurn = { say: "Done: I have passed it on.",
   confirmed: true };
-const count = async (w: W) => {
-  const r = await w.store.list(C, "job-adjustment");
-  return r.ok ? r.records.length : -1;
-};
 
 describe("a request outside the order", () => {
   it("says so in the reply too", async () => {

@@ -7,8 +7,6 @@ import { seatRepaired } from './site-seat.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
-export const wordCount = (t) => String(t ?? '').split(/\s+/)
-  .filter(Boolean).length;
 
 const SYSTEM = 'You write Modern Standard Arabic for lines of a UAE '
   + 'business website, meaning for meaning, addressing the reader in the '

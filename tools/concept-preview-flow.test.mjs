@@ -12,7 +12,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { nextStep } from './lib/brand-source.mjs';
 import { signoffPreviewProblems } from './lib/preview-flow.mjs';
-import { needsOf, refusals } from './visual-flow.mjs';
 import { inOrder, read, write } from './lib/make-testkit.mjs';
 import {
   good, keptOf, make, prepare, run, versioned,
@@ -25,22 +24,9 @@ import {
 } from './lib/usage.mjs';
 import { assertJudgingOpen } from './lib/judging-hold.mjs';
 
-const deps = { read, write, needsOf, refusals };
-const quiet = (fn) => {
-  const out = [];
-  const log = console.log;
-  console.log = (...a) => out.push(a.join(' '));
-  process.exitCode = 0;
-  try { fn(); } finally { console.log = log; }
-  const code = process.exitCode;
-  process.exitCode = 0;
-  return { out: out.join('\n'), code };
-};
 const said = { by: 'Ahmad', said: 'Go ahead.' };
 const RULE = { cap: 'none', until: 'order-finished', by: 'Ahmad',
   said: 'No cap until the order is finished.', date: '2026-12-19' };
-const AR_MSG = '\u0643\u0644 \u0635\u0641\u062d\u0629 \u0645\u0628\u0646\u064a'
-  + '\u0629 \u0628\u0647\u062f\u0648\u0621';
 
 /** As the real floors do: the judge's own reply beside its verdict. */
 const judgeSaid = (a) => a?.out && fs.writeFileSync(`${a.out}.answers.txt`,

@@ -15,7 +15,6 @@ const pick = (d: string, values: readonly string[],
   ({ type: "string", default: d, enum: values, description });
 const obj = (properties: Record<string, JsonSchema>): JsonSchema =>
   ({ type: "object", properties, additionalProperties: false });
-const HEX = "^#[0-9a-fA-F]{6}$";
 
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "scene-events", package: "@payroll/marketing-scene-events",

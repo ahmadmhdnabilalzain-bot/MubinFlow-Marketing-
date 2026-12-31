@@ -85,14 +85,3 @@ export function supabaseProvider(o: { url: string; anonKey: string;
     },
   };
 }
-
-/** Google's sign-in through Supabase: not offered. The pages show the
- * address (`/authorize`) but not how the code challenge reaches it. */
-export const GOOGLE_NOT_FOUND = "not found: Supabase's pages do not "
-  + "state how the code challenge is sent to /authorize";
-
-/** A verified person, as the product knows them, or no one. */
-export async function personOf(who: Verified, dir: Directory) {
-  const found = await dir(who.email.toLowerCase());
-  return found ?? null;
-}

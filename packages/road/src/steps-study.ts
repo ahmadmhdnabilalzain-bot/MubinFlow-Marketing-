@@ -209,19 +209,6 @@ export async function payOrder(r: Road) {
   { order: o.id, grossFils: placed.grossFils, invoice: invs[0]!.number });
 }
 
-/** The owner answers, round by round, until nothing waits. */
-export async function answerUntilPlanned(r: Road) {
-  const rounds: string[][] = [];
-  await walk(r);
-  for (let i = 0; i < 12; i += 1) {
-    const said = await answerOwner(r);
-    rounds.push(said);
-    await walk(r);
-    if (said.length === 0) break;
-  }
-  return rounds.flat();
-}
-
 export async function answerUntilCalendar(r: Road) {
   const rounds: string[][] = [];
   // the one yes stands on the brief: nothing about it is asked again

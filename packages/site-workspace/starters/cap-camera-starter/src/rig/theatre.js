@@ -15,13 +15,6 @@ export const PATH_SHAPE = {
   bgC: t.compound({ r: t.number(0.9), g: t.number(0.93), b: t.number(0.96) }),
 };
 
-// The reveal object: orbit coordinates plus a 0..1 settle blend.
-export const REVEAL_SHAPE = {
-  dolly: t.number(14), orbit: t.number(-1), elev: t.number(0.3),
-  settle: t.number(0), glow: t.number(1.1), bokeh: t.number(4),
-  range: t.number(2), copy: t.number(1), key: t.number(1),
-};
-
 export async function createRig({ url, shape, project = 'cap-camera',
   sheet = 'path', name = 'camera' }) {
   const state = await (await fetch(url)).json();

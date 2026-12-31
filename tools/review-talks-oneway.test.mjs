@@ -11,7 +11,7 @@ import { generate } from "./lib/gen-loop.mjs";
 import { config, fakeModel, job } from "./lib/gen-loop-testkit.mjs";
 import { openGate } from "./lib/pre-make.mjs";
 import { unnamedProblem } from "./lib/call-name.mjs";
-import { had, ruled, ruleFolder, lifting } from './lib/had-testkit.mjs';
+import { had, ruled, ruleFolder } from './lib/had-testkit.mjs';
 import { upSeats } from "./lib/judge-talk.mjs";
 import { withUsage } from "./lib/usage.mjs";
 import { mendRound } from "./lib/rule-reader.mjs";
@@ -19,7 +19,6 @@ import { mendRound } from "./lib/rule-reader.mjs";
 const FAULT = { what: "the handle is bent", where: "left", rule: "bar" };
 const kinds = (t) => t.turns.map((x) => x.kind);
 const yes = JSON.stringify({ settled: true, words: "Mended." });
-const HAD = JSON.stringify({ confirmed: true, words: "I have it." });
 const no = JSON.stringify({ settled: false, words: "Still bent." });
 const STOP = ruled('Send it to our own team.', false);
 const judged = (c) => c.task.includes("--- the made thing ---");
@@ -173,13 +172,6 @@ const tmp = (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "beat-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return path.join(dir, "v.json");
-};
-const talksIn = (f) => JSON.parse(fs.readFileSync(f, "utf8")).talks;
-const TOOK = '{"takes": true, "words": "I will mend it."}';
-const up = async (_, c) => {
-  if (c.task.startsWith("The manager ruled")) return TOOK;
-  if (lifting(c.task)) return lifting(c.task);
-  return c.task.startsWith("Rule on") ? STOP : had("I have it");
 };
 
 

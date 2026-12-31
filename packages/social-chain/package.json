@@ -11,13 +11,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@payroll/marketing-beat-gate": "workspace:*",
-    "@payroll/marketing-ig-fetch": "workspace:*",
-    "@payroll/marketing-ig-study": "workspace:*",
-    "@payroll/marketing-package-plan": "workspace:*",
-    "@payroll/marketing-rival-find": "workspace:*",
-    "@payroll/marketing-social-templates": "workspace:*",
-    "@payroll/marketing-spec-cost": "workspace:*"
+    "@payroll/marketing-social-templates": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "22.20.7"

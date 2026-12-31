@@ -1,5 +1,4 @@
 // Helpers the SEO and GEO gates share (LEDGER 4tc).
-export const LOCALES = ['en', 'ar'];
 
 export const isNoindex = (pg) => /\bnoindex\b/.test(pg.p.robots)
   || /\bnoindex\b/i.test(pg.headers?.['x-robots-tag'] ?? '');
@@ -24,7 +23,6 @@ export const PREVIEW = rx(['(^|\\.)(staging|stage|preview|dev|uat)\\.',
   'localhost']);
 export const isPreview = (site) => site.config?.preview
   ?? PREVIEW.test(new URL(site.origin).host);
-export const statusOf = (site, url) => site.statuses[url];
 export const AR = /[\u0600-\u06FF]/g;
 export const LATIN = /[A-Za-z]/g;
 export const count = (s, re) => (s.match(re) ?? []).length;

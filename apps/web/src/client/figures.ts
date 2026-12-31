@@ -133,11 +133,6 @@ export function overall(list: readonly Standing[]): Standing {
   return [...list].sort((a, b) => RANK[a] - RANK[b])[0] as Standing;
 }
 
-/** Whole days between two dates (b minus a). */
-export const daysBetween = (a: string, b: string): number =>
-  Math.round((Date.parse(`${b}T00:00:00Z`)
-    - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
-
 /** How old an alarm is, in whole days. */
 export const ageInDays = (raisedAt: string, nowIso: string): number =>
   Math.max(0, Math.floor((Date.parse(nowIso) - Date.parse(raisedAt))

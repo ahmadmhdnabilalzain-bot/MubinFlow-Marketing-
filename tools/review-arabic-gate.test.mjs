@@ -72,42 +72,6 @@ test('both tiers: a seat record in the tools file is not a tools record',
   });
 
 
-function storeCopy() {
-  const d = copyOf();
-  fs.copyFileSync(path.join(REAL, 'ar.json'), path.join(d, 'ar.json'));
-  fs.copyFileSync(path.join(REAL, 'held.json'), path.join(d, 'held.json'));
-  fs.cpSync(path.join(REAL, 'groups'), path.join(d, 'groups'),
-    { recursive: true });
-  return d;
-}
-const seatGroups = () => fs.readdirSync(path.join(REAL, 'records'))
-  .filter((n) => !n.endsWith('.tools.json'))
-  .map((n) => n.replace(/^client_|\.json$/g, ''));
-
-/** Drops from a copied record the lines the store no longer has: a
- * judged line that is gone is simply not served. */
-function prune(d, g) {
-  const read = (f) => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'));
-  const own = path.join('groups', `${g}.json`);
-  const store = fs.existsSync(path.join(d, own)) ? read(own).ar
-    : read('ar.json')[g];
-  const f = `records/client_${g}.json`;
-  const rec = read(f);
-  const body = rec.body ?? rec;
-  body.lines = body.lines.filter((l) => Object.hasOwn(store,
-    [l.id].flat().join('').slice(`client.${g}.`.length)));
-  fs.writeFileSync(path.join(d, f), JSON.stringify(rec));
-}
-
-
-function planted(mutate) {
-  const d = storeCopy();
-  const f = path.join(d, 'records/client_rounds.json');
-  const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
-  mutate(rec);
-  fs.writeFileSync(f, JSON.stringify(rec));
-  return d;
-}
 
 
 

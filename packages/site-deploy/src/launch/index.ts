@@ -1,7 +1,7 @@
 export { authorised } from "../credential";
 export { checkLaunchAccess, LAUNCH_RIGHTS, type AccessCheck,
   type LaunchRight } from "./access";
-export { namesOf, planLaunch, SENDING, STAGING_SETTINGS } from "./names";
+export { namesOf, SENDING, STAGING_SETTINGS } from "./names";
 export { stageSite, type StageInput } from "./stage";
 export { goLiveSite, type LiveInput, type Stopped } from "./live";
 export { goLiveElsewhere, resultOf, type ElsewhereInput }

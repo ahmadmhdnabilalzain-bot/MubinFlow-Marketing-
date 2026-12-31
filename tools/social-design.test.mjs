@@ -14,8 +14,6 @@ const r = spawnSync(process.execPath, ['--import', 'tsx',
   maxBuffer: 1 << 26 });
 const got = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n')
   .at(-1)) : null;
-const copy = { en: { headline: 'Fresh **karak** every ==morning==' },
-  ar: { headline: 'كرك طازج كل صباح' } };
 
 test('the order cases ran', () => { assert.equal(r.status, 0, r.stderr); });
 

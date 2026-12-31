@@ -6,9 +6,6 @@
 // LEDGER 4me): the Arabic shows once its gate record passes.
 import { adsLine } from "./ads-lines";
 
-export const LOGO_KIT_PARTS = ["logo/", "business-cards/", "signature/",
-  "letterhead/", "deck/", "stamp/", "guide/"] as const;
-
 
 const PARTS: [string, string][] = [["logo/", "logo"],
   ["business-cards/", "cards"], ["signature/", "signature"],

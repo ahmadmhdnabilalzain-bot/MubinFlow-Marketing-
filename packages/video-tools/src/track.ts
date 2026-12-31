@@ -53,7 +53,6 @@ const Raw = z.object({
   }
 });
 
-export type TrackFrame = z.infer<typeof Row>;
 export type Track = z.infer<typeof Raw>;
 
 export type TrackReport = {

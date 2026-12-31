@@ -39,8 +39,6 @@ export class Biquad {
 }
 
 export const dbToGain = (db: number): number => 10 ** (db / 20);
-export const gainToDb = (g: number): number =>
-  20 * Math.log10(Math.max(g, 1e-12));
 export const clamp = (x: number, lo: number, hi: number): number =>
   Math.min(hi, Math.max(lo, x));
 

@@ -7,7 +7,6 @@ import { waitFile } from './wait-file.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { SITE_APPROVAL, SITE_APPROVED, siteApproval }
   from './site-approval.mjs';
 import { serial, viaFlow } from './owner-sign.mjs';
@@ -16,8 +15,6 @@ import { overName, overNote } from './client-bounds.mjs';
 import { changesPage } from './site-legal-offer.mjs';
 import { byLanguage } from './site-page-text.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
-  '..', '..');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 /** Only what the client is to read of the copy: never the envelope, the

@@ -51,16 +51,11 @@ export const noteEntered = (f: string, e: Entered) => put(entered(f), e);
 export const readEntered = (f: string) => lines<Entered>(entered(f));
 /** Notes one walk. */
 export const noteWalk = (f: string, w: WalkNote) => put(walks(f), w);
-/** The walks, in order. */
-export const readWalks = (f: string) => lines<WalkNote>(walks(f));
 
 export const viewerFile = (f: string) =>
   path.join(pilotDir(f), "viewer.jsonl");
 /** Notes what the viewer saw, asked and answered. */
 export const noteViewer = (f: string, e: unknown) => put(viewerFile(f), e);
-/** What the viewer recorded, in order. */
-export const readViewer = (f: string) => lines<Record<string, any>>(
-  viewerFile(f));
 
 const readsFile = (f: string) => path.join(pilotDir(f), "reads.jsonl");
 /** What became of each file the reader was given. */
@@ -71,8 +66,6 @@ export type FileNote = { id: string; extension: string; purpose: string;
   fields: { field: string; value: string; page: number }[] };
 /** Notes the reader's record of one file. */
 export const noteRead = (f: string, r: FileNote) => put(readsFile(f), r);
-/** The reader's records, in order. */
-export const readReads = (f: string) => lines<FileNote>(readsFile(f));
 
 const attachedFile = (f: string) =>
   path.join(pilotDir(f), "attached.jsonl");
@@ -80,4 +73,3 @@ const attachedFile = (f: string) =>
 export type Attached = { id: string; path: string; purpose: string };
 export const noteAttached = (f: string, a: Attached) =>
   put(attachedFile(f), a);
-export const readAttached = (f: string) => lines<Attached>(attachedFile(f));

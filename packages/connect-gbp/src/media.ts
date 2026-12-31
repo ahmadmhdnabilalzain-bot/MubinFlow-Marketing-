@@ -7,14 +7,6 @@ import type { Ans } from "./call";
 import { PLATFORM, type GbpCtx } from "./ctx";
 
 export type FileKind = "image" | "video";
-const IMAGE = /\.(jpe?g|png)$/i;
-const VIDEO = /\.mp4$/i;
-
-/** The kind of a file from its reference's extension. */
-export function kindOfFile(ref: string): FileKind | undefined {
-  return IMAGE.test(ref) ? "image" : VIDEO.test(ref) ? "video"
-    : undefined;
-}
 
 /** A public address for a file Google fetches itself; the file is
  * read and checked first, and a file that fails is refused. */

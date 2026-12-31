@@ -2,9 +2,9 @@
 // work, what waits, the runs, the looks, the cost and the trail.
 import type { Seat } from "../seat";
 import { seatFor, no, yes, type Result } from "./common";
-import { documentFull, documentsOf, rowsOf } from "./docs";
+import { documentsOf, rowsOf } from "./docs";
 import { looksOf, tasksOf } from "./runs";
-import type { ClientView, DocFull } from "./types";
+import type { ClientView } from "./types";
 import { waitingFor } from "./waiting";
 
 /** The operator's page of one client. */
@@ -33,12 +33,4 @@ export async function clientView(seat: Seat, client: string):
     audit: (trail.ok ? trail.entries : []).slice(-40).map((e) => ({
       at: e.at, kind: e.kind, who: e.who.kind === "agent" ? e.who.agent
         : e.who.signer.name })) });
-}
-
-/** One document of a client as a page, for the seat's reader. */
-export async function documentPage(seat: Seat, client: string,
-  artifact: string, version: number): Promise<Result<DocFull>> {
-  const s = await seatFor(seat, client);
-  if (!s.ok) return s;
-  return documentFull(s.value, client, seat.reader, artifact, version);
 }

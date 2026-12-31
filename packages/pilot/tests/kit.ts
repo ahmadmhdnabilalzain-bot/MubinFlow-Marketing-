@@ -2,7 +2,7 @@
 // made-up client's decisions file, and a scripted stand-in for the
 // model that goes through the real runner and the real tool host.
 import "../../../tools/lib/gen-loop-open-testkit.mjs";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -131,11 +131,6 @@ export function decisionsOf(more: Partial<Decisions> = {}): Decisions {
       url: "https://instagram.example/demo-bakery" }],
       notes: "A small family bakery. Made up for this test." },
     decisions: [], ...more };
-}
-
-export function writeDecisions(folder: string, d: Decisions) {
-  writeFileSync(path.join(folder, "decisions.json"),
-    JSON.stringify(d, null, 2));
 }
 
 /** The owner, as a test plays them: one decision for each stop. */

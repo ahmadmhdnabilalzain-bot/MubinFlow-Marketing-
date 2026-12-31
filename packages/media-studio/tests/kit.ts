@@ -5,7 +5,6 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { makeGlb } from "../../studio/three-d/tests/glb-fixture";
-import { MARKETING_RENDER_LIMITS } from "@payroll/contract";
 import {
   marketingMemoryFiles, marketingTestClock,
 } from "@payroll/marketing/marketing";
@@ -123,5 +122,3 @@ export const SHOT = JSON.stringify({
   camera: { position: [0, 6, 14], lookAt: [0, 2, 0], fov: 35 },
   render: { samples: 4, shutter: 0, denoise: false },
 });
-
-export const LIMITS = MARKETING_RENDER_LIMITS;

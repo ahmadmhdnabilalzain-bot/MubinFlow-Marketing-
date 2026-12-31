@@ -26,17 +26,3 @@ export const DailySpend = z.strictObject({
   conversionValue: Money,
 });
 export type DailySpend = z.infer<typeof DailySpend>;
-
-/** A row that could not be made, and why (never shown as 0). */
-export type NotRead = { what: string; why: string };
-export type Mapped = { rows: DailySpend[]; notRead: NotRead[] };
-
-/** Accept a candidate row or say why not. */
-export function accept(c: unknown, what: string, out: Mapped): void {
-  const r = DailySpend.safeParse(c);
-  if (r.success) out.rows.push(r.data);
-  else out.notRead.push({ what, why: r.error.issues[0]?.message
-    ?? "the row is not valid" });
-}
-
-export const emptyMapped = (): Mapped => ({ rows: [], notRead: [] });

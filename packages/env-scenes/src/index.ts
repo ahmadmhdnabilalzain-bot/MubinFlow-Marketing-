@@ -7,7 +7,7 @@ export { cameraAt, pathPoint, mirror, type PathSpec, type Vec3 }
   from "./path";
 export { PHONE_PIXELS, PHONE_TRIANGLES, budgetSize, detailFor }
   from "./budget";
-export { buildEnvironment, envNormalise, familyIds } from "./scene";
+export { buildEnvironment, envNormalise } from "./scene";
 export { terrainHeight } from "./terrain";
 export { duneHeight } from "./dunes";
 export { envRenderer, type EnvRenderer } from "./render";

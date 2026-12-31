@@ -2,10 +2,6 @@ import { describe, expect, it } from "vitest";
 import { marketingWeekBehind } from "../../src/marketing/figures-path";
 
 
-const move = (n: number, taskId: string, from: string, to: string,
-  timestamp: string, owner = "copywriter") =>
-  ({ n, taskId, owner, from, to, timestamp });
-
 
 
 describe("a week that began before the targets did", () => {

@@ -2,8 +2,6 @@
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 export const isDay = (v: unknown): v is string =>
   typeof v === "string" && DAY.test(v) && !Number.isNaN(Date.parse(v));
-/** Seconds at the start of a UTC day. */
-export const startOf = (d: string): number => Date.parse(d) / 1000;
 /** The days from `from` to `to`, both included. */
 export function daysBetween(from: string, to: string): string[] {
   const out: string[] = [];

@@ -106,10 +106,6 @@ p { text-wrap: pretty; }
   @keyframes shimmer { to { background-position: -200% 0; } }
 }
 @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
-.brand-panel {
-  background: radial-gradient(120% 90% at 0% 0%, #0f8a7c 0%,
-    var(--color-accent) 38%, var(--accent-deep) 100%);
-}
 body {
   font-family: var(--font-latin);
   -webkit-font-smoothing: antialiased;

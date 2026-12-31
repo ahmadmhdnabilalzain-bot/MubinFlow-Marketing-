@@ -20,7 +20,6 @@ const kind = (t) => (t.includes('cannot stay as it is') ? 'make'
 export const GOOD = { read: () => no, answer: () => 'For phones.',
   rule: () => ruled('Name it.', false), have: () => had('I have it.'),
   make: () => doc(NEW), check: () => '{"settled":true,"words":"I take it."}' };
-const boom = () => { throw new Error('boom'); };
 
 export function world(over) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'silent-'));

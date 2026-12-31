@@ -8,5 +8,5 @@ export { readGrade, clientGrade, GRADES } from "./grade";
 export { adjustedRating, gate, rank } from "./score";
 export { fieldStudy, KINDS } from "./field";
 export { readAgainBy, isDue } from "./dates";
-export { offSource, scriptedSource, fileSource, offReader,
-  scriptedReader, fileReader } from "./sources";
+export { offSource, scriptedSource, offReader,
+  scriptedReader } from "./sources";

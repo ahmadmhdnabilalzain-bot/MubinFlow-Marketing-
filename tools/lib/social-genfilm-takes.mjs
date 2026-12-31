@@ -12,8 +12,6 @@ import { writeAtomic, copyAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
-/** A shot is made at most this many times. */
-export const MAX_TAKES = 2;
 /** The one thing changed between takes, by what was wrong. Plain words
  * added to the shot's scene; none names a person or a place. */
 export const FIXES = {

@@ -242,7 +242,6 @@ animation-timeline:view();animation-range:entry 0% cover 40%}
 }
 }
 .sty-moment h2{font-size:clamp(1.9rem,3.2vw,3rem)}
-.sty-moment h2 .st-live,.sty-end .st-live{white-space:nowrap}
 /* the last scene */
 .sty-end{background:var(--accent);color:var(--accent-ink);
 padding:clamp(3.5rem,8vw,8rem) var(--edge);text-align:center}
@@ -261,7 +260,6 @@ padding-block-start:1.5rem}
 .sty-end p,.sty-end .st-name{color:var(--accent-ink);margin:0}
 .sty-end .st-name{font-size:1.35rem;font-weight:700}
 .sty-end li p:not(.st-name){font-size:1.15rem;flex:1}
-.sty-end .st-live i{background:var(--accent-ink)}
 .sty-end .btn{background:var(--accent-ink);color:var(--paper);
 border-color:var(--accent-ink);text-align:center;justify-content:center}
 .sty-end :focus-visible{outline-color:var(--accent-ink)}

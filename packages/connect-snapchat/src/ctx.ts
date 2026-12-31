@@ -49,7 +49,6 @@ export type SnapCtx = {
 export const BUSINESS = "https://businessapi.snapchat.com";
 export const ACCOUNTS = "https://accounts.snapchat.com";
 export const TOKEN_PURPOSE = "platform-token";
-export const APP_PURPOSE = "platform-app";
 /** The only scope the Public Profile pages name for this API. */
 export const SCOPE = "snapchat-profile-api";
 /** Seconds an access token lives, per the authentication page. */

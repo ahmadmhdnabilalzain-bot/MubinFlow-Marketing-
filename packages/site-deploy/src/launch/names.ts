@@ -25,27 +25,3 @@ export const missingSettings = (env: Env, names: readonly string[]) =>
  * mail records the client already has. */
 export const senderOf = (domain: string) =>
   `website@send.${domain.replace(/^www\./, "")}`;
-
-export type PlanInput = { job: string; hasForm: boolean; env: Env;
-  domain?: string | undefined; access?: boolean; inbox?: boolean };
-
-const resources = (n: Names, form: boolean) => [`Pages project ${n.project}`,
-  ...(form ? [`Worker script ${n.script}`, `D1 database ${n.database}`,
-    `KV namespace ${n.keys}`, "tables counts, seen, beat, held",
-    "hourly job"] : [])];
-
-/** The dry run: what would be created, and what is missing. */
-export function planLaunch(i: PlanInput): string[] {
-  const live = namesOf(i.job, "live");
-  const missing = [...missingSettings(i.env, STAGING_SETTINGS),
-    ...(i.access ? [] : ["the client's Cloudflare access (secure form)"]),
-    ...(i.domain ? [] : ["the client's domain (hosting answer)"]),
-    ...(i.hasForm && !i.inbox ? ["SITE_FORM_INBOX"] : []),
-    ...(i.hasForm && i.env[SENDING] !== "on" ? [`${SENDING} (owner)`] : [])];
-  return ["staging, on our account:",
-    ...resources(namesOf(i.job, "staging"), i.hasForm),
-    "live, on the client's account:", ...resources(live, i.hasForm),
-    ...(i.domain ? [`custom domain for ${i.domain}`,
-      ...(i.hasForm ? [`mail sender ${senderOf(i.domain)}`] : [])] : []),
-    ...(missing.length ? ["missing:", ...missing] : ["nothing is missing"])];
-}

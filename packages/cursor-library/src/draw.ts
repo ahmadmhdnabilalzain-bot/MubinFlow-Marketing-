@@ -93,30 +93,6 @@ export function smooth(p: { x: number; y: number }[], n: number):
   return out;
 }
 
-/** A tapered ribbon along `p` (head first) as joined quads: half-width
- * `w(u)` and colour `c(u)` for u from 0 (head) to 1 (tail). */
-export function strip(g: G, p: { x: number; y: number }[],
-  w: (u: number) => number, c: (u: number) => string): void {
-  const n = p.length;
-  if (n < 2) return;
-  const L: number[] = [], R: number[] = [];
-  for (let i = 0; i < n; i++) {
-    const a = p[Math.max(0, i - 1)]!, b = p[Math.min(n - 1, i + 1)]!;
-    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
-    const h = w(i / (n - 1));
-    L.push(p[i]!.x - (dy / d) * h, p[i]!.y + (dx / d) * h);
-    R.push(p[i]!.x + (dy / d) * h, p[i]!.y - (dx / d) * h);
-  }
-  for (let i = 0; i < n - 1; i++) {
-    g.fillStyle = c(i / (n - 1)); g.strokeStyle = g.fillStyle;
-    g.lineWidth = 0.6; g.beginPath();
-    g.moveTo(L[i * 2]!, L[i * 2 + 1]!); g.lineTo(L[i * 2 + 2]!,
-      L[i * 2 + 3]!); g.lineTo(R[i * 2 + 2]!, R[i * 2 + 3]!);
-    g.lineTo(R[i * 2]!, R[i * 2 + 1]!); g.closePath(); g.fill();
-    g.stroke();
-  }
-}
-
 /** One filled, tapered ribbon along `p` (head first): a single path,
  * so no seams; `stops` colour it from head (0) to tail (1). `bloom`
  * adds a soft glow in the colour of the first stop. */

@@ -77,8 +77,6 @@ export type YtCtx = {
 export const APP_KEY = "*";
 /** The platform id this connector serves. */
 export const PLATFORM = "youtube" as const;
-/** The purpose the application's id and secret are sealed under. */
-export const APP_PURPOSE = "platform-app";
 /** The purpose a token is sealed under. */
 export const TOKEN_PURPOSE = "platform-token";
 

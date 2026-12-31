@@ -11,9 +11,3 @@ export function run(renderer, frame) {
     if (still && n >= 4) renderer.setAnimationLoop(null);
   });
 }
-
-export function note(text) {
-  if (!document.querySelector('[data-note]')) return;
-  const el = document.querySelector('[data-note]');
-  if (el) el.textContent = text;
-}

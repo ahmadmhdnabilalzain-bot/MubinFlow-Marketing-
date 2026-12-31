@@ -5,7 +5,6 @@ import { orderPlan, takesOf } from "./lib/capacity-plan.mjs";
 import { earliestReady, runScenario } from "./lib/capacity.mjs";
 import { Rate } from "./lib/capacity-rate.mjs";
 
-const H = 3_600_000;
 const social = (pkg, id = "o") => ({ id, client: id, kind: "social", pkg,
   paidAtMs: 0 });
 const fixed = () => {

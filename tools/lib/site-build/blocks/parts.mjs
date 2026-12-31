@@ -2,8 +2,6 @@
 // writing a word) and the head every block opens with.
 import { esc, tagOf } from '../html.mjs';
 
-export const of = (nodes, ...k) => nodes.filter((n) => k.includes(n.k));
-
 /** The h2 and the paragraphs before the first h3 or list item. */
 export function opening(nodes) {
   if (nodes[0]?.k !== 'h2') return null;

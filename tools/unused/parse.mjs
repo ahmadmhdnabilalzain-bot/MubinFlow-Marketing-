@@ -64,19 +64,28 @@ const imports = {
     names: [n.qualifier?.name ?? n.qualifier?.left?.name ?? '*'] }),
 };
 
+// the names a pattern binds; a default value's own names are not bound
+function bound(p) {
+  if (!p) return [];
+  if (p.type === 'Identifier') return [p.name];
+  if (p.type === 'AssignmentPattern') return bound(p.left);
+  if (p.type === 'RestElement') return bound(p.argument);
+  if (p.type === 'ObjectPattern') {
+    // beside a rest, the other names are what is left out of it
+    const rest = p.properties.find((x) => x.type === 'RestElement');
+    if (rest) return bound(rest.argument);
+    return p.properties.flatMap((x) => bound(x.value ?? x.argument));
+  }
+  return (p.elements ?? []).flatMap(bound);
+}
+
 function declared(d) {
   if (!d) return [];
   if (d.type === 'VariableDeclaration') {
-    return d.declarations.flatMap((v) => {
-      const ids = [];
-      walk(v.id, (n, p) => {
-        if (n.type === 'Identifier' && p?.key !== n) ids.push(n.name);
-        if (n.type === 'Identifier' && p?.shorthand) ids.push(n.name);
-      });
-      return v.id.type === 'Identifier' ? [v.id.name] : [...new Set(ids)];
-    });
+    return d.declarations.flatMap((v) => bound(v.id));
   }
-  return d.id ? [nameOf(d.id)] : [];
+  // `declare global` binds no name
+  return d.id && d.kind !== 'global' && !d.global ? [nameOf(d.id)] : [];
 }
 
 function namedExport(n, out) {

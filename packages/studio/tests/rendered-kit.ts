@@ -117,24 +117,6 @@ export async function inkContrast(
     pixels: ratios.length };
 }
 
-/** Mean horizontal and vertical luminance step behind a box: how busy
- * the picture is where the text sits. */
-export async function busyness(bg: Buffer, box: InkBox): Promise<number> {
-  const c = cropOf(box);
-  const b = await rgbBytes(bg, c.s);
-  const L = (i: number) => lum(b[i] ?? 0, b[i + 1] ?? 0, b[i + 2] ?? 0);
-  let sum = 0;
-  let n = 0;
-  for (let y = 0; y < c.h - 1; y++) {
-    for (let x = 0; x < c.w - 1; x++) {
-      const i = (y * c.w + x) * 3;
-      sum += Math.abs(L(i) - L(i + 3)) + Math.abs(L(i) - L(i + c.w * 3));
-      n += 2;
-    }
-  }
-  return sum / n;
-}
-
 export const insideSafe = (
   b: InkBox, safe: { top: number; bottom: number; left: number; right: number },
   w = 1080, h = 1920,

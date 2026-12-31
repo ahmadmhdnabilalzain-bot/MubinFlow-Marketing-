@@ -6,8 +6,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "build": "tsx scripts/build.ts",
-    "judge": "pnpm --filter ./packages/site-judge judge"
+    "build": "tsx scripts/build.ts"
   },
   "dependencies": {},
   "devDependencies": {

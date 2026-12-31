@@ -32,7 +32,6 @@ export const tidy = (s: unknown, max = 300): string =>
 
 const NAME: Record<Provider, string> = { hubspot: "HubSpot",
   zoho: "Zoho CRM" };
-export const nameOf = (p: Provider) => NAME[p];
 
 /** The client's key for a provider, opened for this call only. */
 export async function openKey(ctx: CrmCtx, client: string, p: Provider):

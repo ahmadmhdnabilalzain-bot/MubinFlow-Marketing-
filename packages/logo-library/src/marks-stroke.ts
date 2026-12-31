@@ -1,5 +1,5 @@
 // Marks drawn as flowing strokes and swept shapes.
-import { circle, grad, n, part, path, polar, ring, stroke, type P }
+import { circle, grad, part, path, ring, stroke }
   from "./kit";
 import type { MarketingMark } from "./types";
 
@@ -17,16 +17,6 @@ const waveBands: MarketingMark = { id: "wave-bands", name: "Wave bands",
     + part(1, path("M0 62C22 48 40 74 62 62S90 52 100 58V100H0Z", c[2]!))
     + "</g>" };
 
-function spiral(cx: number, cy: number, turns: number, r0: number,
-  r1: number, a0: number): string {
-  const steps = Math.round(turns * 28);
-  const pts: P[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    pts.push(polar(cx, cy, r0 + (r1 - r0) * t, a0 + 360 * turns * t));
-  }
-  return `M${pts.map((p) => `${n(p[0])} ${n(p[1])}`).join("L")}`;
-}
 const infinityFade: MarketingMark = { id: "infinity-fade",
   name: "Fading infinity", family: "stroke", motion: "draw",
   rows: ["aqua-infinity"], about: "An infinity loop fades from aqua to blue.",

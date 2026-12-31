@@ -11,7 +11,7 @@ export { buildSample, buildAll, SAMPLES } from "./build";
 export { defaultCache } from "./cache";
 export * as ktx2 from "./ktx2";
 export {
-  buildMsdfAtlas, decodeGrey, defaultCorpus, hbShaper, shapeIds,
+  buildMsdfAtlas, defaultCorpus, hbShaper, shapeIds,
   type AtlasJson, type MsdfAtlas,
 } from "./msdf-atlas";
 export * as fracture from "./fracture";

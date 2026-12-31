@@ -47,8 +47,3 @@ export function startNativeScroll(): () => void {
   read();
   return () => removeEventListener('scroll', read);
 }
-
-export function scrollToProgress(p: number): void {
-  const limit = document.documentElement.scrollHeight - innerHeight;
-  scrollTo({ top: p * limit, behavior: 'smooth' });
-}

@@ -18,7 +18,6 @@ export const LEAST_REFERENCES = 3;
 /** Pictures one call may carry: above 20 the model's side limit falls to
  * 2000 px, and more would be refused or shrunk past reading. */
 export const MOST_PICTURES = 20;
-export const MOST_SIDE = 2000;
 
 /** Which walk a recording of the store is, by its name. */
 export function kindOf(name) {

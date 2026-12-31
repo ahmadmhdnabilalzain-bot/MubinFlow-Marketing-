@@ -25,18 +25,6 @@ export type MarketingWorkerNext = {
   item?: MarketingAction["item"];
 };
 
-/** The usage of a record after one more action of an amount. */
-export function marketingWorkerBump(
-  u: MarketingStandingUsage, amount: string | undefined, day: string,
-): MarketingStandingUsage {
-  const was = u.actionsPerDay.filter((d) => d.day === day)
-    .reduce((n, d) => n + d.count, 0);
-  return { ...u, amountSpent: marketingMoneyFrom(marketingFilsOf(
-    u.amountSpent) + marketingFilsOf(amount ?? "0.00")),
-  actionsPerDay: [...u.actionsPerDay.filter((d) => d.day !== day),
-    { day, count: was + 1 }] };
-}
-
 /** A claim on usage, to be given back if the action is not carried out. */
 export type MarketingWorkerReserve = {
   record: string; amount: string | undefined; day: string;

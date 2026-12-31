@@ -54,7 +54,7 @@ export type {
 export { godaddyDns } from "./godaddy-dns";
 export { withDns } from "./dns-access";
 export type { DnsAccess } from "./dns-access";
-export { recordProblems, systemResolver } from "./resolve-check";
+export { recordProblems } from "./resolve-check";
 export type { Expected, Resolver } from "./resolve-check";
 export { liveCheck } from "./live-check";
 export {

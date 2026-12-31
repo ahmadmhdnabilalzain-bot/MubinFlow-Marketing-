@@ -54,8 +54,6 @@ export type GbpCtx = {
 
 /** The scope every call needs (the pages read 2026-12-07). */
 export const SCOPE = "https://www.googleapis.com/auth/business.manage";
-/** The purpose the OAuth client's id and secret are sealed under. */
-export const APP_PURPOSE = "platform-app";
 /** The purpose a credential is sealed under. */
 export const TOKEN_PURPOSE = "platform-token";
 export const PLATFORM = "google-business-profile" as const;

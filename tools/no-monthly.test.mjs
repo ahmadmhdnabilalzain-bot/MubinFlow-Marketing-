@@ -21,7 +21,6 @@ export const EN = new RegExp('monthly|per month|a month|each month|'
   + 'subscri|/month', 'i');
 export const AR = new RegExp('شهري|شهريا|شهرياً|في الشهر|كل شهر|هذا الشهر|'
   + 'حسب الشهر|اشتراك|الشهرية');
-export const BAD_PER = new Set(['month', 'monthly', 'year', 'week']);
 
 /** Why a price row is not per job or package, or null. */
 export function perProblem(row) {
@@ -47,14 +46,12 @@ export function messageHits(json, re, allow = {}) {
 const NOT_AN_OFFER_EN = {
   'me.figures.pace': 'the client\'s own growth pace, not our price',
   'me.figures.stepsLead': 'the client\'s own growth pace, not our price',
-  'costs.clientsHint': 'the operator\'s cost table, by calendar month',
   'costs.months': 'the operator\'s cost table, by calendar month',
   'titles.unsubscribeId': 'unsubscribe from our e-mail, not an offer',
 };
 const NOT_AN_OFFER_AR = {
   'me.figures.pace': NOT_AN_OFFER_EN['me.figures.pace'],
   'me.figures.stepsLead': NOT_AN_OFFER_EN['me.figures.stepsLead'],
-  'costs.clientsHint': NOT_AN_OFFER_EN['costs.clientsHint'],
   'costs.months': NOT_AN_OFFER_EN['costs.months'],
   'titles.unsubscribeId': NOT_AN_OFFER_EN['titles.unsubscribeId'],
 };

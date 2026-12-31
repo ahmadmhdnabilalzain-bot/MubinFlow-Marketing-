@@ -6,9 +6,6 @@ import type { JsonSchema, WebBlockDescriptor }
 const str = (d: string, description: string,
   more: Partial<JsonSchema> = {}): JsonSchema =>
   ({ type: "string", default: d, description, ...more });
-const num = (d: number, minimum: number, maximum: number,
-  description: string): JsonSchema =>
-  ({ type: "number", default: d, minimum, maximum, description });
 const bool = (d: boolean, description: string): JsonSchema =>
   ({ type: "boolean", default: d, description });
 const pick = (d: string, values: readonly string[],
@@ -16,7 +13,6 @@ const pick = (d: string, values: readonly string[],
   ({ type: "string", default: d, enum: values, description });
 const obj = (properties: Record<string, JsonSchema>): JsonSchema =>
   ({ type: "object", properties, additionalProperties: false });
-const HEX = "^#[0-9a-fA-F]{6}$";
 
 export const uiMotionBlocks = (ids: readonly string[]):
 WebBlockDescriptor[] => [

@@ -24,7 +24,6 @@ export const marketingAtlasFile = (s: MarketingDemoSpec): string =>
   s.env ? `env-${s.env}.jpg` : s.art
     ? `atlas-${s.art}${s.plain ? "-plain" : ""}.jpg` : "atlas.jpg";
 
-const COOL = ["#070a1c", "#1e3bff", "#7b3cff", "#ff4fa3", "#ffe3b0"];
 const CREAM = ["#efe8d8", "#1f3bd6", "#e8452c", "#1f3bd6", "#f7f0e0"];
 const SOFT = ["#f4f2ee", "#2b3fff", "#7a3cff", "#ff4fa3", "#ffd9a0"];
 /** Client zero's own palette: ink, a lit gold, steel, paper. */

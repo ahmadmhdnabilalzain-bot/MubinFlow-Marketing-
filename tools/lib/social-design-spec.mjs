@@ -16,7 +16,6 @@ const E = new URL('../../packages/image-effects/src/index.ts',
 export const SHAPES = ['4:5', '1:1'];
 export const SIZES = ['1:1', '4:5', '1.91:1', '2:3', '16:9', '4:3'];
 export const TREND = ['caption', 'grid'];
-export const LANGS = ['en', 'ar'];
 
 let cache;
 /** The libraries the spec is checked against, loaded once. */

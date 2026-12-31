@@ -6,8 +6,6 @@
 import { aloneOf, unlabelled } from './strict-answer.mjs';
 import { readFileSync } from 'node:fs';
 
-const list = (v) => (Array.isArray(v) ? v : []);
-
 import { seatRecordHolds } from './past-seats.mjs';
 
 export const CRITERIA = ['idea', 'suite', 'distinct', 'premium'];

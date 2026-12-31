@@ -176,7 +176,6 @@ describe("marketingMayAttempt", () => {
   });
 });
 
-type Auth = { rel?: MarketingOperatorRelease; dec: MarketingAttemptDecision[] };
 const isPaid = (st: string) => ["succeeded", "accepted", "rejected",
   "failed-charged"].includes(st);
 const STEPS = ["s1", "s2", "s3"] as const;

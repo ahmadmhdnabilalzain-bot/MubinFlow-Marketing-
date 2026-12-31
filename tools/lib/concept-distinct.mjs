@@ -9,8 +9,6 @@
 // twice, however the layout, font or colour changes. Pure: no model.
 import { norm, overlap } from './concept-breadth.mjs';
 
-const list = (v) => (Array.isArray(v) ? v : []);
-
 /** What a concept's world is made of: one value of each, chosen from
  * these lists so that "the same" is never a matter of wording. Each list
  * holds more than ten, so a second set of five can differ from the

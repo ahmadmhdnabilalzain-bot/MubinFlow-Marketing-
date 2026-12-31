@@ -3,7 +3,7 @@
 // (with the shadow's reach), so no example can ever be cut off.
 import { type Box, type Cmd, bbox, mapPoints, toD, union } from "./geometry";
 import type { Lockup } from "./lockups";
-import { hexOf, lockupSvg } from "./svg";
+import { hexOf } from "./svg";
 import type { Identity } from "./types";
 
 export type Cell = { label: string; svg: string; art: Box;
@@ -87,8 +87,3 @@ const mix = (paper: string, t: number): string => {
     Math.round(q + (128 - q) * t).toString(16).padStart(2, "0"));
   return "#" + ch.join("").toUpperCase();
 };
-
-/** The plain lockup, for a "do" beside the "do not" examples. */
-export const doCell = (id: Identity, lk: Lockup): string =>
-  lockupSvg(id, lk, "colour").replace(/ width="[^"]*" height="[^"]*"/, "")
-    .replace(/<\?xml[^>]*>/, "");

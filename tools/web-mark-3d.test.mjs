@@ -8,7 +8,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { assemble } from './lib/web-assemble.mjs';
 import { NOTES } from './lib/web-notes.mjs';
-import { readParts } from './lib/glb-read.mjs';
 import { PHONE_MODEL_MAX } from './lib/web-bake-mark.mjs';
 import { page } from './live/web-adapters/markup-page.mjs';
 

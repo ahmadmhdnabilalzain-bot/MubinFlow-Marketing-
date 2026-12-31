@@ -12,7 +12,6 @@ import type {
 
 const norm = (v: string) => v.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,
   " ").trim();
-const words = (v: string) => norm(v).split(" ").filter((w) => w !== "");
 
 /** Whether `text` names the product (its name, whole, any case). */
 export function names(text: string, p: MarketingFamilyProduct): boolean {

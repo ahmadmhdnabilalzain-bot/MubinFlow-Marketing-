@@ -63,11 +63,6 @@ const KINDS = {
   speckle: (x, y) => (noise(x, y, 5, 3) > 0.72 ? 1 : 0.25),
 };
 
-export const MARKETING_TEXTURE_KINDS = [
-  ...Object.keys(KINDS),
-  ...Object.keys(MORE_KINDS),
-];
-
 /** Maps of a MORE_KINDS entry: colour, metal-rough and normal. */
 function makeMore(kind, size) {
   const fn = MORE_KINDS[kind];

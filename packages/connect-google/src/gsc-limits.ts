@@ -46,6 +46,14 @@ export const GSC_FIELDS = {
   dataStates: ["final", "all", "hourly_all"],
 } as const;
 
+/** Where each read goes. Nothing else is ever called. */
+export const HOSTS = {
+  gsc: "https://www.googleapis.com/webmasters/v3",
+  inspect: "https://searchconsole.googleapis.com/v1",
+  ga4: "https://analyticsdata.googleapis.com/v1beta",
+  gtm: "https://tagmanager.googleapis.com/tagmanager/v2",
+} as const;
+
 /** GA4 Data API quotas for a standard property. */
 export const GA4_LIMITS: Cited & { tokensDay: number;
   tokensHour: number; concurrent: number; rowsMax: number;
@@ -65,22 +73,3 @@ export const GA4_LIMITS: Cited & { tokensDay: number;
   realtimeRanges: 2,
   batchReports: 5,
 };
-
-export const GA4_REALTIME_ADDRESS = "https://developers.google.com/"
-  + "analytics/devguides/reporting/data/v1/rest/v1beta/properties/"
-  + "runRealtimeReport";
-
-export const GTM_ADDRESS = "https://developers.google.com/tag-platform/"
-  + "tag-manager/api/reference/rest/v2/"
-  + "accounts.containers.workspaces.tags/list";
-
-export const URL_INSPECTION_ADDRESS = "https://developers.google.com/"
-  + "webmaster-tools/v1/urlInspection.index/inspect";
-
-/** Where each read goes. Nothing else is ever called. */
-export const HOSTS = {
-  gsc: "https://www.googleapis.com/webmasters/v3",
-  inspect: "https://searchconsole.googleapis.com/v1",
-  ga4: "https://analyticsdata.googleapis.com/v1beta",
-  gtm: "https://tagmanager.googleapis.com/tagmanager/v2",
-} as const;

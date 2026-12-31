@@ -1,17 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
-  CaptionsError, SpeechSpans, WordList, speechSpans,
+  CaptionsError, SpeechSpans, speechSpans,
   transcribe, wordErrorRate, 
 } from "../src";
 
 const file = (n: string) =>
   fileURLToPath(new URL(`./fixtures/${n}`, import.meta.url));
-const load = (n: string) => WordList.parse(JSON.parse(
-  readFileSync(file(n), "utf8")));
-const en = load("words-en.json");
-const ar = load("words-ar.json");
 
 
 

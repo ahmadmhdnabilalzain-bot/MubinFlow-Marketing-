@@ -1,9 +1,4 @@
 // The intake's free text holds three things the application writes:
-// one `Where:` line (the business step), one `Answer <field>:` line for
-// each question the client has answered, and the client's own notes.
-// They are kept apart on the way in and out, so saving one never
-// loses another. Whatever a person wrote is data, never an order.
-export const WHERE = /^Where: (.*)$/m;
 const ANSWER = /^Answer ([a-zA-Z0-9_.-]{1,120}): (.*)$/;
 
 export type Notes = { where: string; answers: Record<string, string>;

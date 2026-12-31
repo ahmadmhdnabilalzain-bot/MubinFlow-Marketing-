@@ -135,8 +135,3 @@ export function probeLottie(input: string | object): LottieProbe {
     height, fps, inFrame, outFrame, frames, seconds: (outFrame - inFrame) / fps,
     layers, unsupported: [...unsupported] };
 }
-
-/** Reads a Lottie file from disk. */
-export function probeLottieFile(file: string): LottieProbe {
-  return probeLottie(fs.readFileSync(file, 'utf8'));
-}
