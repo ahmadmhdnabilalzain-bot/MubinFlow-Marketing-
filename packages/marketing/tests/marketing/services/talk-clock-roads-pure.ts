@@ -48,9 +48,12 @@ export async function toolsRoad(w: World, start?: MarketingTalk) {
   let talks = [start ?? talk()];
   const s = seat(w);
   const road: Road = { talk: async () => talks[0]!, tick: async (min) => {
-    talks = copy(talks);
+    const now = copy(talks);
+    // what is saved is what the next pass reads; a dead process saves none
+    const save = () => { if (!w.seen.dead) talks = copy(now); };
     try {
-      await unfinished({ talks, on: { approvals: [] }, order: "o1",
+      await unfinished({ talks: now, save, on: { approvals: [] },
+        order: "o1",
         matter: "film", at: () => iso(min), material: () => "The film.",
         rule: async () => pointed("ruling",
           { stands: true, words: await s.rule() }),
