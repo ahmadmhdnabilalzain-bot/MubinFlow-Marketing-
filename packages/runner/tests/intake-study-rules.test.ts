@@ -1,10 +1,12 @@
 // What the chat's agent is told to study and the closing reader to ask
 // (LEDGER 5dq).
 import { describe, expect, it } from "vitest";
+import { MARKETING_INTAKE_SERVICES } from "@payroll/contract";
 import { MARKETING_UNDERSTOOD, MARKETING_UNDERSTOOD_AR }
   from "@payroll/marketing/marketing";
 import { BROWSE_RULES } from "../src/intake-browse-seat";
-import { stagedReviewRules } from "../src/intake-stages";
+import { stagedChatRules, stagedReviewRules }
+  from "../src/intake-stages";
 
 describe("the study of the client's pages", () => {
   it.each([/phone and a computer/, /how old it seems/,
@@ -26,3 +28,19 @@ it("heads and writes it in Arabic for an Arabic chat", () => {
   expect(BROWSE_RULES).toContain(MARKETING_UNDERSTOOD_AR);
   expect(BROWSE_RULES).toMatch(/Arabic chat written in Arabic/);
 });
+
+it.each(MARKETING_INTAKE_SERVICES)(
+  "%s: the chat never saves a put-off as an answer", (service) => {
+    expect(stagedChatRules(service)).toContain("A put-off, a non-answer "
+      + "or \"look at my page\" is never saved as an answer: save "
+      + "nothing, say what is missing and ask again.");
+  });
+
+it.each([/for a page, open it and propose what you read for their yes/,
+  /one line a page/, /Arabic line starts in Arabic, the address after/,
+  /beside one platform word, with no @, is that profile/,
+  /@name with no platform: ask which/,
+  /Never ask again for a page or an address they gave/])(
+  "the browsing agent is told: %s", (part) => {
+    expect(BROWSE_RULES).toMatch(part);
+  });

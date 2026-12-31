@@ -117,7 +117,9 @@ export function stagedChatRules(
     + "`inHandWhen` says, never by a bare yes or no where a fact is "
     + "needed. A line with `notNeededWhen` is left out by the system "
     + "when that holds; never leave one out yourself. \"Later\" keeps "
-    + "the line open and the order waits. When the client changes an "
+    + "the line open and the order waits. A put-off, a non-answer or "
+    + "\"look at my page\" is never saved as an answer: save nothing, "
+    + "say what is missing and ask again. When the client changes an "
     + "answer, the lines it touches open again.",
     "There is no fixed order and no scripted question: ask whichever "
     + "open line of `questionSet` fits what the client has just said, "

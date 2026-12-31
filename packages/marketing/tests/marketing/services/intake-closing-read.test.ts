@@ -159,4 +159,32 @@ describe("in the chat", () => {
     expect(h.reviews.at(-1)!.lines![0]!.said.join(" "))
       .toContain("Cakes from AED 90.");
   });
+
+  it("opens no payment when the reader leaves one line out", async () => {
+    const leftOut = { ...YES, lines: NEW_FLOOR.slice(1)
+      .map((f) => ({ field: f.field, whole: true })) };
+    const h = await chatRig([() => ({ say: "What does the business do?" }),
+      () => ready, () => ready, () => ready, () => ready, () => ready,
+      () => ready, () => ready, () => ready], [leftOut, leftOut, leftOut,
+      leftOut, leftOut, leftOut, leftOut, leftOut]);
+    await h.chat.start({ client: "demo-bakery", order: "o-1",
+      service: "website" });
+    const a = await h.chat.reply("demo-bakery", "Here is all of it.");
+    expect(a.ok && a.state.ready).toBeFalsy();
+    const yes = await h.chat.confirm("demo-bakery", "yes");
+    expect(yes).toMatchObject({ ok: false });
+    expect(await marketingListMissing(h.r.ports.store, "demo-bakery",
+      "website", "o-1")).not.toEqual([]);
+    // the reader was asked, and every line but the one had its yes
+    expect(h.reviews.length).toBeGreaterThan(0);
+  });
+  it("opens it when the same reader answers every line", async () => {
+    const h = await chatRig([() => ({ say: "What does the business do?" }),
+      () => ready], [{ ...YES, lines: NEW_FLOOR
+      .map((f) => ({ field: f.field, whole: true })) }]);
+    await h.chat.start({ client: "demo-bakery", order: "o-1",
+      service: "website" });
+    const a = await h.chat.reply("demo-bakery", "Here is all of it.");
+    expect(a.ok && a.state.ready).toBe(true);
+  });
 });
