@@ -44,6 +44,11 @@ export function marketingPointsAsk(move: MarketingMove,
   list.empty.rule, list.wish, ...why].join("\n");
 }
 
+/** What the author of a turn of `kind` is asked to give. */
+export const marketingKindAsk = (kind: string,
+  why: readonly string[] = []) =>
+  [...lines(kind), list.empty.rule, list.wish, ...why].join("\n");
+
 /** What `reply` of this move lacks; none where it says neither yes nor
  * no, which is the channel's own silence to count. */
 export function marketingPointsHoles(move: MarketingMove,

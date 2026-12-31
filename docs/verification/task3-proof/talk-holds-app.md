@@ -81,3 +81,40 @@ The talk as filed:
   creative-director event: creative-director gave no confirmation.
 state open, stands undefined, ruler asked 3 time(s), text approved false
 ```
+
+## The manager's take-back (31 December, stand-in seats)
+
+The real engine on a real talk, no model call: the manager first answers
+with no points, is sent back with the reasons and answers again.
+
+```text
+asking 1: seat answers with no points
+asking 2: seat answers with every point
+managing-director [event]: managing-director was sent back: Sent back. A
+    decision must say: the client, order, piece and version it is about.
+    Sent back. A decision must say: wha...
+managing-director [ruling] +points: It may go on.
+managing-director [event]: the manager took the earlier decision back
+quality-reviewer [confirm] +points: I have it.
+generation-specialist [confirm] +points: I have it.
+state: confirmed, askings of the take-back: 2
+```
+
+## A turn written by code (31 December, stand-in seat)
+
+The real store wrapper on a real talk, no model call: code opens a talk,
+the author's first answer lacks a point, is sent back and answers again.
+The stand-in gives every point there is, so more keys than a question
+needs are filed.
+
+```text
+asking 1 of copywriter: first asking
+asking 2 of copywriter: sent back with 1 reasons
+copywriter [ask]: Which offer leads?
+points filed: piece, why, facts, keep, done, result, material, decided,
+    open, made, choices, checked, doubts, undone, known, tried, missing,
+    ways, waiting, answers, changes, seen, conditions, sides, decision,
+    reason, each, falls, point, ground, harm, instead, happened, asked, way,
+    stops, needs
+piece, filled by code: client cafe, talk walk3 of channel consult
+```
