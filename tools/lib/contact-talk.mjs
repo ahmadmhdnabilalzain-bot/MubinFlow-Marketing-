@@ -8,6 +8,7 @@
 // the ruling closes nothing. A ruling lifts a judgement only: a missing or
 // dead way, or a button that does not lead to the client's own action, is
 // a fact, and no ruling lets it through.
+import { homed } from './talk-home.mjs';
 import { filedWhole } from './talk-points.mjs';
 import { keptRefused } from './lift-gate.mjs';
 import { asRuling } from './ruling-model.mjs';
@@ -97,7 +98,7 @@ export async function ruleAgain({ file, say, work }) {
       const at = new Date().toISOString();
       const ruled = await filedWhole({ ...t, stopped: at, turns: [
         ...t.turns, { by: t.ruler, kind: 'ruling', text: reply.words,
-          at }] }, t);
+          at }] }, homed(t, file));
       changeTalk(file, t.id, () => ruled);
       answered(file, 'rule');
       continue;
@@ -108,7 +109,7 @@ export async function ruleAgain({ file, say, work }) {
     const moved = rules.marketingTalkRuledAgain(reply.takeBack
       ? tookBack(was, at) : was, t.ruler, reply.words, at, reply.takeBack);
     if (!moved.ok) throw new Error(`talk ${t.id}: ${moved.why}`);
-    const again = await filedWhole(moved.talk, t);
+    const again = await filedWhole(moved.talk, homed(t, file));
     changeTalk(file, t.id, () => again);
     answered(file, 'rule');
   }

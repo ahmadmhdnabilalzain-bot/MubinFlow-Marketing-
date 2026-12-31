@@ -15,15 +15,16 @@ import { PNG, verdict } from './lib/preview-testkit.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { pointedText } from './lib/points-testkit.mjs';
 
 const { marketingTalkJudged } = await import(
   '../packages/engine/src/marketing/talk-verdict.ts');
 
 const silent = (_, task) => (/"confirmed"|"takes"/.test(task) ? ''
-  : JSON.stringify({ stands: false, words: 'Cut.' }));
+  : pointedText(JSON.stringify({ stands: false, words: 'Cut.' })));
 const yes = async (_, task) => (/"takes"/.test(task)
   ? '{"takes":true,"words":"Cutting."}'
-  : '{"confirmed":true,"words":"I have it."}');
+  : pointedText('{"confirmed":true,"words":"I have it."}'));
 
 /** A talk ruled and not confirmed, kept where the gate was told to. */
 async function heldTalk(a) {

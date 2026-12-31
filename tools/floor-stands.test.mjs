@@ -11,6 +11,7 @@ import { askedIfStands, holdRuled, piecePrint }
   from './lib/floor-hold.mjs';
 import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { pointedText } from './lib/points-testkit.mjs';
 import { passes } from './lib/talk-state.mjs';
 
 const { marketingTalkJudged } = await import(
@@ -33,8 +34,8 @@ async function judged(kind, said = TIGHT, print = 'A') {
       return mark;
     }
     if (task.includes('"takes"')) return '{"takes":false,"words":"Fine."}';
-    return task.includes('"confirmed"') ? had('I have it.')
-      : ruled('It stands as made.', true);
+    return pointedText(task.includes('"confirmed"') ? had('I have it.')
+      : ruled('It stands as made.', true));
   };
   const seats = judgeSeats({ job: 'INT-x', ask });
   const a = { out, root, job: 'INT-x', kind: 'logo', subject: 'mark' };

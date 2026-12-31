@@ -23,6 +23,7 @@ import { goesOn, owedYes, unasked, unlifted, waits }
 import { refusedWhy } from './lift-words.mjs';
 import { liftFiled } from './talks.mjs';
 import { jobHome } from './job-home.mjs';
+import { SERVICE_OF_KIND } from './service-of-kind.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
@@ -221,12 +222,24 @@ export async function reopenFloor(out, words, seats, { by, clock } = {}) {
   checkOrderFile(out, v.orderFile);
   if (!seats) await checkOrderNumber(out, v.jobNumber);
   const { put } = shelfOf(out);
-  // a "stands" one seat has not answered: the clock asks the two seats again
-  if (clock && t.liftWaits) await askSeats(v, t, seats, shelfOf(out));
-  else if (clock) await comeBack(v, t, seats, put);
-  else await release(v, t, seats, put, words, who);
-  await lookedAt(out, v, t.id, seats);
+  const ask = async () => {
+    // a "stands" one seat has not answered: the clock asks the two again
+    if (clock && t.liftWaits) await askSeats(v, t, seats, shelfOf(out));
+    else if (clock) await comeBack(v, t, seats, put);
+    else await release(v, t, seats, put, words, who);
+    await lookedAt(out, v, t.id, seats);
+  };
+  await (seats ? ask() : underVerdict(v, ask));
   return t.id;
+}
+
+/** A command line has no usage of its own: the seats are asked on the
+ * verdict's job, for its order's service or else its piece kind's. */
+async function underVerdict(v, fn) {
+  const { withUsage } = await import('./usage.mjs');
+  const order = JSON.parse(fs.readFileSync(v.orderFile, 'utf8'));
+  return withUsage({ job: v.jobNumber, service: order.services
+    ?? order.service ?? SERVICE_OF_KIND[v.kind] }, fn);
 }
 
 /** A "stands" a release or the clock reached: the floor has no next run

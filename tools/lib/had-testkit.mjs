@@ -2,15 +2,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { atHome } from './talk-home.mjs';
-import { ALL_POINTS, pointsFor } from './points-testkit.mjs';
+import { ALL_POINTS } from './points-testkit.mjs';
 
 /** A stand-in seat's yes to a ruling, as a real seat is asked to give it. */
-export const had = (words) => JSON.stringify({ confirmed: true, words,
-  points: pointsFor('answer') });
+export const had = (words) => JSON.stringify({ confirmed: true, words });
 
 /** A manager's ruling as a stand-in gives it. */
 export const ruled = (words, stands = true) =>
-  JSON.stringify({ stands, words, points: pointsFor('decision') });
+  JSON.stringify({ stands, words });
 
 /** A manager's answer to the take-back question. */
 export const tookIt = (words, takeBack = true) =>
