@@ -97,6 +97,8 @@ export type MarketingIntakeAgentTurn = {
   /** What this message asks the client's consent for, if anything: a
    * page by its address, a picture by its file name, the list. */
   asks?: { kind: MarketingAskKind; of: string } | undefined;
+  /** The checklist lines this message asks the client for. */
+  asking?: string[] | undefined;
   /** What the client's message said of pictures or pages. */
   consent?: MarketingDeclared | undefined;
   /** The agent saw a password or other secret in the client's words. */

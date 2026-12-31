@@ -219,6 +219,13 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
 
   /** The reply against the files' facts, then against the owner terms. */
   function faults(r: Run, t: Turn, files: MarketingTurnFile[]): Go {
+    const lines = new Set(t.asking);
+    if (lines.size > 1) {
+      r.notice = `ask one line at a time: this reply asks for ${
+        [...lines].join(", ")}. Ask one of them; what you understood may `
+        + "be shown in one list to confirm, which asks none";
+      return "again";
+    }
     const bad = marketingUploadFaults(t.say, files, r.cur.uploads.length,
       undefined, marketingDistinctFiles(r.cur.uploads).length);
     if (bad.length > 0) {
