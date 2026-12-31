@@ -130,12 +130,27 @@ function alarms(src, file, text) {
   })];
 }
 
+/** The agent written by the function of this file that builds `row`. */
+function builtBy(row, text, before) {
+  if (!/^\w+$/.test(row)) return undefined;
+  // the nearest `row` above the call: a file may name many so
+  const re = new RegExp(`\\bconst ${row}\\b[^;]*?\\b(\\w+)\\(`, 'g');
+  const made = [...text.slice(0, before).matchAll(re)].at(-1)?.[1];
+  const at = made ? text.lastIndexOf(`const ${made} = (`) : -1;
+  const open = at < 0 ? -1 : text.indexOf('({', at);
+  if (open < 0) return undefined;
+  const agent = /\bagent:\s*["']([\w-]+)["']/
+    .exec(blockAt(text, open + 1).all)?.[1];
+  return agent ? { owners: [agent] } : undefined;
+}
+
 /** A task record made for an agent. */
 function agentTasks(src, file, text) {
   return calls(text, /\.create\(\s*[^,()]+,\s*["']task["']\s*,/g).map((m) => {
     const row = argsAt(text, text.indexOf('(', m.index))[2] ?? '';
     return task('seat-task', file, lineAt(text, m.index), 'agent of the task',
-      keyed(row, text) ?? { owners: [], per: `the agent of ${row}` });
+      keyed(row, text) ?? builtBy(row.trim(), text, m.index)
+        ?? { owners: [], per: `the agent of ${row}` });
   });
 }
 

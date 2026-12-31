@@ -7,7 +7,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  everyTask, faultOf, rosterOf, runtimeOf,
+  everyTask, faultOf, faults, rosterOf, runtimeOf,
 } from './lib/every-task.mjs';
 import { filedIn, inventory, unlisted } from './lib/every-task-list.mjs';
 
@@ -176,4 +176,33 @@ test('every talk has its ruling, by one manager the engine picks', () => {
   for (const t of rulings) {
     for (const r of ruler(t.name)) assert.ok(managers.has(r), r);
   }
+});
+
+test('a call whose seat is a variable has its row', () => {
+  const calls = everyTask(root, runtime)
+    .filter((t) => t.kind === 'seat-call');
+  for (const file of ['points-seat.ts', 'ads-bidder.ts', 'ads-maker.ts']) {
+    assert.ok(calls.some((t) => t.name.startsWith(`host-prod/${file}`)
+      || t.name.startsWith(`${file}:`)), `no row for ${file}`);
+  }
+});
+
+test('planted: a new call with a variable seat is listed', () => {
+  const { mine } = opened('await ask({ role: who, system: "s" });');
+  assert.ok(mine.some((t) => t.kind === 'seat-call'), 'no seat call');
+});
+
+test('a task a builder of the file makes has that agent', () => {
+  const [legal] = everyTask(root, runtime).filter((t) =>
+    t.kind === 'seat-task' && t.file.endsWith('legal-must-rows.ts'));
+  assert.deepEqual(legal.owners, ['account-manager']);
+});
+
+test('planted: a builder\'s agent off the roster is found', () => {
+  const { tasks } = opened('const made = (c) => ({ id: "t", client: c,\n'
+    + '    agent: "ghost-agent" });\n  const row = made("c");\n'
+    + '  await e.tx.create("c", "task", row);');
+  // the row is named after the builder, the nearest function above it
+  assert.deepEqual(faults(tasks, roster).map((f) => f.why),
+    ['unknown agent ghost-agent']);
 });

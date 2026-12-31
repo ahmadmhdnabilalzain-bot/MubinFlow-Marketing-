@@ -88,15 +88,13 @@
  "/client/piece/[id]":
   ["social-media-manager", "pieceShown"],
  "/client/plan":
-  ["account-manager", "offeredTiers"],
+  ["account-manager", "payableNow"],
  "/client/preview/[job]":
   ["web-developer", "jobHeld"],
  "/client/preview/[job]/tile":
   ["web-developer", "jobHeld"],
  "/client/profile":
   ["client-onboarding", "marketingCardRefusal"],
- "/client/questions":
-  ["client-onboarding", ""],
  "/client/setup":
   ["client-onboarding", "saveChoices"],
  "/client/study":
@@ -114,7 +112,7 @@
  "/client/upload/finish":
   ["client-onboarding", "keepAdFile"],
  "/client/waiting":
-  ["account-manager", "paymentsOn"],
+  ["account-manager", "asksOf"],
  "/decide/lessons":
   ["operations-manager", "retireAsOwner"],
  "/decide/support":

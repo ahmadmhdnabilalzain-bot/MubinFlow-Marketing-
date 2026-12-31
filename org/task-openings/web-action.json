@@ -15,7 +15,6 @@
  "client/actions.ts#askRevision",
  "client/actions.ts#decideDocument",
  "client/actions.ts#disconnectPlatform",
- "client/actions.ts#saveAnswers",
  "client/actions.ts#saveBudgets",
  "client/actions.ts#saveBusiness",
  "client/actions.ts#saveChoices",

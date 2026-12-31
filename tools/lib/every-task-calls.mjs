@@ -50,6 +50,15 @@ export function heldRows(src) {
   });
 }
 
+/** A call whose seat is a variable: the run fills it. */
+function passedSeats(file, text) {
+  return [...text.matchAll(
+    /(?<![\w.])ask\(\{\s*role:\s*([a-z][\w.]*)/gi)].map((m) => task(
+    'seat-call', `${under(file)}:${lineAt(text, m.index)}`, file,
+    lineAt(text, m.index), [], 'the code passes the seat',
+    { per: `the seat passed as ${m[1]}` }));
+}
+
 /** Every file that calls a model (org/action-sites.json, whose own test
  * keeps it whole), and every `ask({ role })` of the packages. */
 export function seatCalls(src) {
@@ -66,7 +75,7 @@ export function seatCalls(src) {
       .filter((m) => m[1] !== 'client-owner' && (listed.includes(file)
         || /ask\(\{\s*$/.test(text.slice(m.index - 12, m.index))));
     if (asked.length) return asked.map((m) => at(m, 'role at the call'));
-    if (!listed.includes(file)) return [];
+    if (!listed.includes(file)) return passedSeats(file, text);
     const named = [...text.matchAll(
       /\bconst \w*(?:ROLE|SEAT|AGENT|MAKER)\s*=\s*["']([a-z-]+)["']/g)];
     if (named.length) {

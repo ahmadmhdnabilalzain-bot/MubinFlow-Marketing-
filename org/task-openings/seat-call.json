@@ -1,6 +1,9 @@
 [
  "e2e-agency/practice/sessions.ts top",
+ "host-prod/ads-bidder.ts capSeatOf",
+ "host-prod/ads-maker.ts panelReadOver",
  "host-prod/model-ask.ts top",
+ "host-prod/points-seat.ts pointsSeatOf",
  "host-prod/search-doors.ts searchDoors",
  "host-prod/search-doors.ts searchDoors #2",
  "host-prod/search-facts.ts answersOf",
@@ -47,6 +50,7 @@
  "tools/lib/social-pictures.mjs refuse",
  "tools/lib/social-pictures.mjs render",
  "tools/lib/study-claude.mjs top",
+ "tools/lib/talk-points.mjs top",
  "tools/lib/talk-shelf.mjs waitFor",
  "tools/lib/voice-cast-seat.mjs pickVoice",
  "tools/lib/website-build-maker.mjs top",
