@@ -21,6 +21,7 @@ import {
   keepOrder, profileRefusals,
 } from "../../../tools/lib/order-profile.mjs";
 import type { ProdHost } from "./build";
+import { heldRow, rowOver } from "./held-row";
 import { pgRecords } from "./kv";
 
 export { storeOlder };
@@ -77,8 +78,9 @@ export function profileHold(file: string): string | null {
 export async function orderProfile(h: ProdHost, client: string,
   file: string, env: Env = process.env): Promise<void> {
   await fileOrder(h, client, file, env);
-  await orderAnswers(h, client, file);
+  // first: what cannot be read stops here with its row
   await orderChat(h, client, file);
+  await orderAnswers(h, client, file);
   const order = JSON.parse(fs.readFileSync(file, "utf8")) as Held;
   if (order.profile && !order.profile.snapshot) return;
   const d = await readDossier(profileRecords(h, env), client,
@@ -106,14 +108,40 @@ export async function orderAnswers(h: ProdHost, client: string,
 }
 
 /** Every chat of the client on the order file, as the ruler of the
- * engine road reads it: the tools road's ruler reads it there (5dp). */
-async function orderChat(h: ProdHost, client: string, file: string) {
-  const said = await marketingChatted(h.ports.store, client);
-  // read after the store: a payment may have been put on the file
+ * engine road reads it: the tools road's ruler reads it there (5dp).
+ * The order is marked the app's own: its ruler reads this chat or stops,
+ * so where the store cannot be read no older one is left standing. */
+export async function orderChat(h: ProdHost, client: string,
+  file: string): Promise<void> {
   const order = JSON.parse(fs.readFileSync(file, "utf8")) as
+    { orderId?: string };
+  const subject = `order-chat ${order.orderId ?? client}`;
+  let said: string[];
+  try {
+    said = await marketingChatted(h.ports.store, client);
+    // a paid client's order came from their chat: none on file is a fault
+    if (!said.length) throw new Error("no chat of the client is on file");
+  } catch (e) {
+    markApp(file);
+    await heldRow(h, client, subject, "your website",
+      "the client's chat could not be written on the order:",
+      (e as Error).message, order.orderId);
+    throw e;
+  }
+  markApp(file, said);
+  await rowOver(h, client, subject, "the chat was written");
+}
+
+/** The app's mark on its order file, with the chat where one was read. */
+export function markApp(file: string, chatSaid?: string[]) {
+  const now = fs.readFileSync(file, "utf8");
+  const { chatSaid: _old, ...order } = JSON.parse(now) as
     { chatSaid?: string[] };
-  if (!said.length || order.chatSaid?.join("\n") === said.join("\n")) return;
-  whole(file, `${JSON.stringify({ ...order, chatSaid: said }, null, 1)}\n`);
+  const next = `${JSON.stringify({ ...order, fromApp: true,
+    ...(chatSaid ? { chatSaid } : {}) }, null, 1)}\n`;
+  if (JSON.stringify(JSON.parse(next)) !== JSON.stringify(JSON.parse(now))) {
+    whole(file, next);
+  }
 }
 
 const whole = (file: string, text: string) => {

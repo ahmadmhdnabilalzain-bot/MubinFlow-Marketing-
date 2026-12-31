@@ -139,3 +139,16 @@ export const post = (id = "5b0b5c58-0a1d-4c1e-8f3a-111111111111") => ({
   platformFields: {} });
 export const consents = [{ wording: "Allow reading my figures.",
   givenAt: START }];
+
+/** A paid order came from the client's chat, which is on file (5dp). */
+export async function chatOnFile(h: { ports: { store: {
+  create: (c: string, k: never, r: never) => Promise<{ ok: boolean;
+    message?: string }> } } }, order: string, client = CLIENT) {
+  const at = START;
+  const r = await h.ports.store.create(client, "intake-chat" as never, {
+    client, order, service: "website", status: "open", scenario: null,
+    turns: [{ from: "client", text: "We need a website.", at }],
+    benchmarks: [], brief: {}, briefVersion: 0, uploads: [], study: null,
+    ready: false, startedAt: at, floor: {} } as never);
+  if (!r.ok) throw new Error(r.message);
+}

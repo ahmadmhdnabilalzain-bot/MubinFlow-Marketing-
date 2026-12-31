@@ -6,7 +6,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { applyPayments, filesIn, recordVerifiedPayment } from "../src";
 import { websiteOrders } from "../src/runner-orders";
-import { freshDb, host } from "./kit";
+import {
+  chatOnFile, freshDb, host,
+} from "./kit";
 
 const at = "2026-12-07T09:00:00.000Z";
 const read = (f: string) => JSON.parse(fs.readFileSync(f, "utf8"));
@@ -19,6 +21,7 @@ describe("a payment while a step runs", () => {
     const f = path.join(dir, "c1", "order.json");
     fs.mkdirSync(path.dirname(f), { recursive: true });
     fs.writeFileSync(f, JSON.stringify({ orderId: "o1" }));
+    await chatOnFile(h, "o1", "c1");
     let release!: () => void;
     let started!: () => void;
     const gate = new Promise<void>((r) => { release = r; });

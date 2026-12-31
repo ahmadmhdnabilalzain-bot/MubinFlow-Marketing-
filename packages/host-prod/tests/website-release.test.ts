@@ -6,7 +6,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { runnerSteps, runnerTick, type OrderDeps } from "../src";
-import { CLIENT, freshDb, hand, host } from "./kit";
+import {
+  chatOnFile, CLIENT, freshDb, hand, host,
+} from "./kit";
 
 const ORDER = "o-1", MATTER = "website-design";
 
@@ -30,6 +32,7 @@ describe("a website order's held row, answered", () => {
     const at = h.time.iso();
     await h.ports.store.create(CLIENT, "client-file", { client: CLIENT,
       number: "C-0012", strict: false, createdAt: at });
+  await chatOnFile(h, ORDER);
     const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "wr-")),
       "order.json");
     fs.writeFileSync(file, JSON.stringify({ orderId: ORDER }));

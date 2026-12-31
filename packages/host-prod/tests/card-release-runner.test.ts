@@ -10,7 +10,9 @@ import { describe, expect, it, vi } from "vitest";
 import { marketingAnswerAlarm, marketingOpenJob }
   from "@payroll/marketing/marketing";
 import { runnerSteps, runnerTick } from "../src";
-import { freshDb, hand, host } from "./kit";
+import {
+  chatOnFile, freshDb, hand, host,
+} from "./kit";
 
 const repo = path.resolve(import.meta.dirname, "../../..");
 const lib = (f: string) => import(path.join(repo, "tools/lib", f));
@@ -51,6 +53,7 @@ async function rig() {
   await h.ports.store.create(C, "client-file", { client: C,
     number: "C-0012", strict: false, createdAt: h.time.iso() } as never);
   await orderOnFile(h.ports.store as never, C);
+  await chatOnFile(h, KIT_ORDER, C);
   await marketingOpenJob({ store: h.ports.store, now: h.time.iso } as never,
     { client: C, kind: "website", title: "Site", order: KIT_ORDER,
       by: { kind: "agent", id: "creative-director" } });
