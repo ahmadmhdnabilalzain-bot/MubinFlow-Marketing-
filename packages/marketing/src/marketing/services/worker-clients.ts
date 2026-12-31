@@ -13,11 +13,21 @@ import type { MarketingWorkerCapability } from "../ports";
 /** The run's own context: the deps, the instant and the day. */
 export type MarketingWorkerToday = MarketingWorkerCtx & { today: string };
 
+/** For what is read over all clients: one whose actions cannot be read
+ * adds nothing and stops no other; its own run throws and tells. */
 async function actionsOf(deps: MarketingWorkerDeps, client: string):
 Promise<MarketingAction[]> {
-  const r = await deps.store.list(client, "action");
-  if (!r.ok) throw new Error(`the actions cannot be read: ${r.code}`);
-  return r.records.map((x) => x.record);
+  const none = (why: unknown): MarketingAction[] => {
+    console.error(`[worker] actions of ${client} unread: ${String(why)}`);
+    return [];
+  };
+  try {
+    const r = await deps.store.list(client, "action");
+    return r.ok ? r.records.map((x) => x.record) : none(r.code);
+  } catch (e) {
+    if ((e as { away?: boolean }).away) throw e;
+    return none(e);
+  }
 }
 
 /** The instant and the Gulf date, or nothing when the clock fails. */
