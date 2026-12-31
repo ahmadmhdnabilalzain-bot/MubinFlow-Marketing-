@@ -16,6 +16,7 @@ import {
   marketingIntakeLine, marketingLineRefusal, marketingLineValue,
   marketingReopened,
 } from "./intake-lines";
+import { marketingSent, marketingSentAgain } from "./intake-ask-once";
 import { marketingPutOff, marketingRetracts } from "./intake-words";
 import { marketingWords } from "./chat-words";
 
@@ -31,13 +32,13 @@ const ASKED = new Set<string>(MARKETING_POSITIONING_FIELDS);
 /** A story is counted in the client's own words (5dv); a thin answer
  * stays open, however often it comes. */
 function closeRefusal(st: MarketingIntakeChatState, field: string,
-  v: string, own: string) {
+  v: string, own: string, kept = false) {
   const q = marketingIntakeLine(st.service, field)!;
   if (ASKED.has(field) && marketingAnswerVague(v)) {
     return `"${field}" is too general: say what you have and ask for `
       + "exactly what is missing, with two answers from research";
   }
-  return marketingLineRefusal(q, q.minWords ? own : v);
+  return marketingLineRefusal(q, q.minWords ? own : v, kept);
 }
 
 type Given = NonNullable<MarketingIntakeAgentTurn["floor"]>[number];
@@ -85,6 +86,7 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   const floor = { ...st.floor };
   const problems: string[] = [];
   const withdrawn: string[] = [];
+  let sentBack = { ...st.sentBack };
   let site: string | null = null;
   // the whole of the client's last word: a long message and a file
   // are kept as several turns
@@ -94,8 +96,10 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   const declined = { ...st.declined };
   for (const f of t.floor ?? []) {
     const known = marketingIntakeKnown(st.service).includes(f.field);
-    const v = marketingLineValue(marketingIntakeLine(st.service, f.field),
-      marketingWords(f.value));
+    const given1 = marketingLineValue(
+      marketingIntakeLine(st.service, f.field), marketingWords(f.value));
+    const again = marketingSentAgain(st, f.field, given1);
+    const v = again ?? given1;
     const from = f.from?.length ? f.from : latest;
     const said = from.join(",");
     const own = from.map((n) => st.turns[n]).filter((x) => x?.from
@@ -132,8 +136,14 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
           if (may === true) floor[f.field] = { value: "no", at, said };
         }
       }
-    } else if (closeRefusal(st, f.field, v, own)) {
-      problems.push(closeRefusal(st, f.field, v, own)!);
+    } else if (closeRefusal(st, f.field, v, own, again !== undefined)) {
+      // refused by a word list alone: held, to be kept if said again
+      const lists = !closeRefusal(st, f.field, v, own, true);
+      if (lists) sentBack = marketingSent(sentBack, st, f.field, v);
+      problems.push(closeRefusal(st, f.field, v, own)!
+        + (lists ? " Tell them plainly what you understood and ask if "
+          + "that is their answer; if they say it again or confirm it, "
+          + "record it." : ""));
       // taken back: the earlier words stay shown, to confirm or change
       const had = floor[f.field];
       if (had && marketingRetracts(own || v)) {
@@ -159,10 +169,15 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   const given = new Set((t.floor ?? []).map((x) => x.field));
   const re = marketingReopened(st.service, st.floor, floor, given);
   const seen = marketingFoundTaken(st, t, re.floor, at);
-  const again = Object.fromEntries(withdrawn
+  for (const f of Object.keys(floor)) {
+    if (floor[f] !== st.floor[f]) delete sentBack[f];
+  }
+  const shown = Object.fromEntries(withdrawn
     .map((f) => [f, "read" as const]));
-  return { floor: seen.floor, prefilled: { ...seen.prefilled, ...again },
+  return { floor: seen.floor, prefilled: { ...seen.prefilled, ...shown },
     readFrom: seen.readFrom, problems: [...problems, ...seen.problems],
+    withdrawn,
+    sentBack: Object.keys(sentBack).length ? sentBack : undefined,
     site, declined: Object.keys(declined).length > 0 || st.declined
       ? declined : undefined };
 }

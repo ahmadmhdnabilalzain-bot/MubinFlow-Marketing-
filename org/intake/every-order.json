@@ -139,7 +139,8 @@
      ]
     },
     {
-     "id": "nameSpelling", "field": "nameSpelling", "required": true,
+     "id": "nameSpelling", "named": true,
+      "field": "nameSpelling", "required": true,
      "en": [
       "How is your business name, and any product name, written",
       "in English and in Arabic?"
@@ -220,7 +221,8 @@
      "ownYes": true
     },
     {
-     "id": "brands", "takesNone": true, "field": "brands", "required": true,
+     "id": "brands", "named": true,
+      "takesNone": true, "field": "brands", "required": true,
      "en": [
       "Which brands or branches are in this order: is there",
       "more than one brand? Name each and what differs, or say", "one only."
@@ -247,7 +249,8 @@
      "inHand": "A name and a backup", "answer": "fact", "ownYes": true
     },
     {
-     "id": "approver", "field": "approver", "required": true,
+     "id": "approver", "named": true,
+      "field": "approver", "required": true,
      "en": [
       "Who is the one person who approves our work, with their",
       "number or email, and who stands in when they are away?"

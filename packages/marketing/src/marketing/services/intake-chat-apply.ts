@@ -203,7 +203,8 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   may: MarketingClaimsChecked = new Map()):
 { ok: true; state: MarketingIntakeChatState; site: string | null;
   wantsReview: boolean }
-| { ok: false; problems: string[] } {
+| { ok: false; problems: string[];
+  kept: Partial<MarketingIntakeChatState> } {
   const f = marketingFloorOf(st, t, at);
   const b = briefOf(st, t);
   const bs = brandOf(st, t);
@@ -226,19 +227,22 @@ export function marketingChatApply(st: MarketingIntakeChatState,
       + "client in `say`, line by line, in the same words (not shown: "
       + `${marketingScopeMissing(t.say, s.deliverables)
         .join(" | ")})`] : [])];
-  if (problems.length > 0) return { ok: false, problems };
+  // a refused turn still keeps what was sent back or taken back
+  if (problems.length > 0) {
+    return { ok: false, problems, kept: heldOver(st, f) };
+  }
   const scenario = marketingChatScenario({ floor: f.floor,
     service: st.service });
   const none = scenario === "new";
   const answered = new Set((t.floor ?? []).map((x) => x.field));
   const left = Object.fromEntries(Object.entries(f.prefilled)
-    .filter(([k]) => !answered.has(k)));
+    .filter(([k]) => !answered.has(k) || f.withdrawn.includes(k)));
   const listed = marketingLogoListed(st.service, s.deliverables, f.floor,
     sec.sector ?? st.sector);
   const next: MarketingIntakeChatState = { ...st,
     floor: marketingExamplesLine(f.floor, s.benchmarks, at),
     ...(f.declined ? { declined: f.declined } : {}),
-    prefilled: left, readFrom: f.readFrom,
+    prefilled: left, readFrom: f.readFrom, sentBack: f.sentBack,
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
       sectorWords: sec.sectorWords ?? "",
@@ -261,6 +265,21 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const kept = withSettle(next);
   return { ok: true, state: kept, site: f.site,
     wantsReview: t.ready === true };
+}
+
+/** What outlives a refused turn: the words a guard sent back, and an
+ * answer the client took back, to confirm. */
+function heldOver(st: MarketingIntakeChatState,
+  f: ReturnType<typeof marketingFloorOf>):
+Partial<MarketingIntakeChatState> {
+  const floor = { ...st.floor };
+  const prefilled = { ...st.prefilled };
+  for (const k of f.withdrawn) {
+    floor[k] = f.floor[k]!;
+    prefilled[k] = "read";
+  }
+  return { ...(f.sentBack ? { sentBack: f.sentBack } : {}),
+    ...(f.withdrawn.length ? { floor, prefilled } : {}) };
 }
 
 /** The client approves what it reads: the difference is read back. */

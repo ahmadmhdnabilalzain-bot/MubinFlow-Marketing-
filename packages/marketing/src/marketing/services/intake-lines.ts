@@ -15,6 +15,7 @@ import {
 } from "./service-order";
 import {
   marketingBareNo, marketingBareNone, marketingBareYes, marketingPutOff,
+  marketingKnowsNone, marketingOnlyPutOff,
   marketingPromised, marketingSaidBare, marketingSaysAll,
   marketingSaysNothing,
 } from "./intake-words";
@@ -62,14 +63,16 @@ function bareRefusal(q: MarketingIntakeAsked, v: string) {
 
 /** A put-off, a pending licence, a word that says nothing, or the
  * choice handed to us. */
-function emptyRefusal(q: MarketingIntakeAsked, v: string) {
+function emptyRefusal(q: MarketingIntakeAsked, v: string,
+  kept: boolean) {
   // a free line has none as an answer: only a promise to send waits
   if (q.free === true) {
     return marketingPromised(v) ? `"${q.field}" stays open: the client `
       + "will send them; say we can also start with our own direction, "
       + 'and if they accept, record "none"' : undefined;
   }
-  if (marketingPutOff(v)) {
+  const off = q.named === true ? marketingOnlyPutOff : marketingPutOff;
+  if (!kept && off(v)) {
     return `"${q.field}" stays open: the client will say later, and the `
       + "order waits for it; say what to come back with";
   }
@@ -77,7 +80,8 @@ function emptyRefusal(q: MarketingIntakeAsked, v: string) {
     return `"licence" stays open: the order waits for the licence; tell the `
       + "client to come back with it";
   }
-  if (q.answer !== "consent" && !q.ruled && marketingSaysNothing(v)) {
+  if (!kept && q.answer !== "consent" && !q.ruled
+    && marketingSaysNothing(v)) {
     return `"${q.field}" is not answered yet: say what is missing and ask `
       + "again";
   }
@@ -91,12 +95,13 @@ function emptyRefusal(q: MarketingIntakeAsked, v: string) {
 
 /** What is stored: no idea where none is an answer is none. */
 export const marketingLineValue = (q: MarketingIntakeAsked | undefined,
-  v: string) => q?.free === true && marketingPutOff(v)
-  && !marketingPromised(v) ? "none" : v;
+  v: string) => q !== undefined && noneFits(q) && (marketingKnowsNone(v)
+    || (q.free === true && marketingPutOff(v) && !marketingPromised(v)))
+  ? "none" : v;
 
 /** Why this answer does not close the line; nothing when it does. */
 export function marketingLineRefusal(q: MarketingIntakeAsked,
-  value: string): string | undefined {
+  value: string, kept = false): string | undefined {
   const v = marketingSaidBare(value);
   if (q.waitsFor !== undefined && marketingSaysNone("logo", v)) {
     return `"${q.field}" stays open. ${marketingOrderAsk(q.waitsFor,
@@ -105,7 +110,7 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
   }
   if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
   if (q.takesAll === true && marketingSaysAll(v)) return undefined;
-  const empty = emptyRefusal(q, v) ?? bareRefusal(q, v);
+  const empty = emptyRefusal(q, v, kept) ?? bareRefusal(q, v);
   if (empty || q.free === true) return empty;
   if (REFUSE.test(v) || (q.answer === "consent" && marketingBareNo(v)
     && q.mayRefuse !== true)) {
@@ -165,12 +170,17 @@ function needed(st: Pick<MarketingIntakeChatState, "service" |
   });
 }
 
+/** The lines a yes is given over. */
+export const marketingLinesAsked = (st: MarketingIntakeChatState) =>
+  needed(st);
+
 /** The lines with no answer and no rule that leaves them out. */
 export function marketingLinesMissing(st: MarketingIntakeChatState):
 string[] {
   return needed(st).filter((f) => st.floor[f] === undefined
-    && !(st.confirmedAt !== undefined
-      && marketingIntakeLine(st.service, f)?.addedLater === true));
+    && !(st.confirmedAt !== undefined && (
+      marketingIntakeLine(st.service, f)?.addedLater === true
+      || st.confirmedLines?.includes(f) === false)));
 }
 
 /** Answers that need the client's own yes and hold no message of

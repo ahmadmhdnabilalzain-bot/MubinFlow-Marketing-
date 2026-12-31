@@ -187,4 +187,37 @@ describe("in the chat", () => {
     const a = await h.chat.reply("demo-bakery", "Here is all of it.");
     expect(a.ok && a.state.ready).toBe(true);
   });
+
+  it("keeps a withdrawn answer marked to confirm", async () => {
+    const gone = { ...ready, ready: false, floor: [{ field: "offer",
+      value: "let me check that again" }] };
+    const h = await chatRig([() => ({ say: "What does the business do?" }),
+      () => ({ ...ready, ready: false }), () => gone, () => gone,
+      () => gone, () => gone, () => ({ say: "Is it still so?" })], []);
+    await h.chat.start({ client: "demo-bakery", order: "o-1",
+      service: "website" });
+    await h.chat.reply("demo-bakery", "Here is all of it.");
+    const a = await h.chat.reply("demo-bakery",
+      "let me check that again");
+    expect(a.ok && a.state.floor["offer"]).toBeDefined();
+    expect(a.ok && a.state.prefilled?.["offer"]).toBe("read");
+  });
+
+  it("keeps across turns what a word guard sent back once", async () => {
+    const turn = (offer: string) => ({ ...ready, ready: false,
+      floor: NEW_FLOOR.map((f) => f.field === "offer"
+        ? { field: f.field, value: offer } : f) });
+    const fine = turn("fine");
+    const yes = turn("yes");
+    const ask = { say: "You said fine: is that your offer?" };
+    const h = await chatRig([() => ({ say: "What is the offer?" }),
+      () => fine, () => ask, () => yes, () => ask, () => ask], []);
+    await h.chat.start({ client: "demo-bakery", order: "o-1",
+      service: "website" });
+    const a = await h.chat.reply("demo-bakery", "fine");
+    expect(a.ok && a.state.floor["offer"]).toBeUndefined();
+    expect(a.ok && a.state.sentBack?.["offer"]?.value).toBe("fine");
+    const b = await h.chat.reply("demo-bakery", "yes, that is right");
+    expect(b.ok && b.state.floor["offer"]?.value).toBe("fine");
+  });
 });

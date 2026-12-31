@@ -75,6 +75,7 @@ const whole = (l: (string | string[])[]) =>
 export const MARKETING_PUT_OFF = {
   begins: whole(putOff.begins), alone: whole(putOff.alone),
   retracts: whole(putOff.retracts),
+  nones: whole(putOff.nones), confirms: whole(putOff.confirms),
   platforms: putOff.platforms.map((p) => ({ base: p.base,
     words: whole(p.words) })),
 };

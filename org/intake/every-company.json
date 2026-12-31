@@ -7,7 +7,8 @@
    "id": "business-goal",
    "questions": [
     {
-     "id": "contact", "field": "contact", "required": true,
+     "id": "contact", "named": true,
+      "field": "contact", "required": true,
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
@@ -18,7 +19,8 @@
      "answer": "fact", "ownYes": false
     },
     {
-     "id": "tradeName", "field": "tradeName", "required": true,
+     "id": "tradeName", "named": true,
+      "field": "tradeName", "required": true,
      "en": [
       "What is the business called, as your customers know it?",
       "Write it in each language you use."
@@ -143,7 +145,8 @@
      "ownYes": false
     },
     {
-     "id": "rivals", "field": "rivals", "required": true,
+     "id": "rivals", "takesNone": true,
+      "field": "rivals", "required": true,
      "en": ["Who are your two or three closest rivals? Name them."],
      "what": "The two or three rivals by name",
      "usedBy": [
@@ -392,7 +395,8 @@
    "id": "local-details",
    "questions": [
     {
-     "id": "legalName", "field": "legalName", "required": true,
+     "id": "legalName", "named": true,
+      "field": "legalName", "required": true,
      "en": ["What is the exact legal name on your trade licence?"],
      "what": "The exact legal name on the trade licence",
      "usedBy": ["all/client-brief", "all/access-checklist", "all/logo-brief"],
@@ -484,7 +488,8 @@
      "touches": ["stamp", "stampYes", "letterhead", "permits"]
     },
     {
-     "id": "billTo", "field": "billTo", "required": true,
+     "id": "billTo", "named": true,
+      "field": "billTo", "required": true,
      "en": [
       "Who do we bill: the name on the invoice, the billing",
       "address and e-mail, who pays, and your TRN if you want", "it printed?"

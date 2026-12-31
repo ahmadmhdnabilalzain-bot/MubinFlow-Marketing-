@@ -14,7 +14,8 @@
    "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact",
+     "id": "contact", "named": true,
+      
      "en": [
       "Who is the one person who approves the logo, and what is",
       "their name and best contact?"
@@ -164,7 +165,8 @@
    "id": "scope", "title": {"en": "Scope"},
    "questions": [
     {
-     "id": "names", "field": "names", "required": true,
+     "id": "names", "named": true,
+      "field": "names", "required": true,
      "en": [
       "Write your business name, tagline and any short form,",
       "letter for letter in English and Arabic, and how it is", "said aloud."
@@ -262,7 +264,8 @@
    "id": "technical-launch", "title": {"en": "Technical and launch"},
    "questions": [
     {
-     "id": "approver",
+     "id": "approver", "named": true,
+      
      "en": [
       "Does anyone besides the approver need to see the routes,",
       "and how fast do you answer?"
@@ -283,7 +286,8 @@
    "id": "local-details", "title": {"en": "Local details"},
    "questions": [
     {
-     "id": "legalName",
+     "id": "legalName", "named": true,
+      
      "en": [
       "What is the exact name on your trade licence, in the",
       "languages you chose? Skip it if it is the same."

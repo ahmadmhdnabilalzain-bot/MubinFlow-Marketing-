@@ -120,6 +120,20 @@
   "بكرة",
   "بكرا"
  ],
+ "nones": [
+  "(i )?(don't|dont|do not) know (of )?(any|anyone|anybody)( of them)?",
+  "no one (that )?i know( of)?",
+  "not that i know( of)?",
+  "ما ?(أعرف|أدري|عندي) (أحد|حد)",
+  "ما ?في(ه)?( أحد| شي)?",
+  "لا أعرف (أحدا|أحد)"
+ ],
+ "confirms": [
+  "(yes|yeah|yep|correct|right|exactly|confirmed)( |,|$)",
+  "(that|this|it)('s| is) (right|correct|it|our name|my answer)",
+  "(نعم|أيوه|أيوا|إي|اي|صح|صحيح|بالضبط)( |،|$)",
+  "هذا (اسمنا|هو|جوابي)"
+ ],
  "retracts": [
   "any ?more",
   "(check|think about) (that|this|it) again",

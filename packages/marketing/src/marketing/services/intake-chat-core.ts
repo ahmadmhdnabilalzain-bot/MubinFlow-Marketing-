@@ -285,6 +285,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const a = marketingChatApply(r.cur, t, at,
       await marketingClaimsChecked(d, r.cur, t.materials ?? [], at));
     if (!a.ok) { r.notice = a.problems.join("; ");
+      r.cur = { ...r.cur, ...a.kept };
       return "again"; }
     // after the address itself is allowed: was it opened, and told?
     const unopened = await marketingExampleFault(d, r.cur, t);

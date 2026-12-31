@@ -38,6 +38,17 @@ const BEGINS = rx(`^(${joined(MARKETING_PUT_OFF.begins)})`
 const ALONE = rx(`^(${joined(MARKETING_PUT_OFF.alone)})$`);
 const RETRACTS = rx(`(${joined(MARKETING_PUT_OFF.retracts)})`);
 
+const NONES = rx(`^(${joined(MARKETING_PUT_OFF.nones)})$`);
+const CONFIRMS = rx(`^(${joined(MARKETING_PUT_OFF.confirms)})`);
+
+/** They know of none, said as not knowing any. */
+export const marketingKnowsNone = (value: string) =>
+  NONES.test(unfilled(marketingSaidBare(value)));
+
+/** The client says it is so. */
+export const marketingConfirms = (text: string) =>
+  CONFIRMS.test(unfilled(marketingSaidPlain(text)));
+
 /** What they say takes back the answer they gave. */
 export const marketingRetracts = (value: string) =>
   RETRACTS.test(marketingSaidPlain(value));
@@ -50,6 +61,18 @@ const off = (c: string) => BEGINS.test(c) || ALONE.test(c);
 /** A clause that gives nothing: a put-off, a when, or an empty word. */
 const hollow = (c: string) => off(c) || WHEN.test(c)
   || SAYS_NOTHING.some((p) => p.test(c));
+
+/** Nothing but a put-off, to the last word: what a name line refuses. */
+export function marketingOnlyPutOff(value: string): boolean {
+  const all = clauses(value);
+  // one beginning after another, until nothing is left
+  const whole = (c: string): boolean => {
+    if (ALONE.test(c) || WHEN.test(c)) return true;
+    const n = BEGINS.exec(c)?.[0].length ?? 0;
+    return n > 0 && (n === c.length || whole(c.slice(n).trim()));
+  };
+  return all.length > 0 && all.every(whole) && all.some(off);
+}
 
 /** The client puts the answer off: a clause begins so, and no other
  * clause says something. */

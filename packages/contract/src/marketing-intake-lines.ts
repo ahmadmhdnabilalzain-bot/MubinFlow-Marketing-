@@ -67,6 +67,8 @@ export const MARKETING_INTAKE_LINE = {
   takesAll: z.boolean().optional(),
   /** "None" is a real answer to this line. */
   takesNone: z.boolean().optional(),
+  /** The answer is a name: only a whole put-off is refused. */
+  named: z.boolean().optional(),
   /** Added to the set after records had been confirmed: a confirmed
    * record is not held for it. */
   addedLater: z.boolean().optional(),

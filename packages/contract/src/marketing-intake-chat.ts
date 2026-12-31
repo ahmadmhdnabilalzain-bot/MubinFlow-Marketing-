@@ -180,6 +180,14 @@ export const MarketingIntakeChatState = z.strictObject({
   assetsMissing: MarketingAssetsMissing.optional(),
   /** The exact list of what will be delivered, and its confirmation. */
   deliverables: MarketingDeliverables.optional(),
+  /** What a word guard sent back, by field: kept when the client says
+   * it again or confirms it. */
+  sentBack: z.record(marketingData(40), z.strictObject({
+    value: marketingData(600),
+    // bound: count: a turn index
+    turn: z.number().int().min(0) })).optional(),
+  /** The lines the client's yes was given over: none is added after. */
+  confirmedLines: z.array(marketingData(40)).max(200).optional(),
   /** The draft brief: the agent's own headings, its own words. */
   brief: DraftBrief,
   /** The order headings and form fields were first recorded in: a
