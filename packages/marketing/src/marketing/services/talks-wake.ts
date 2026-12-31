@@ -1,6 +1,6 @@
 // The one reader of due talks (LEDGER 5dp): the host timer calls it. A
-// talk held by silence is due at its own time; then ONE seat is asked
-// once. It makes nothing and pays for nothing, and no count ends a talk.
+// talk held by silence is due at its own time; then each seat due is
+// asked once. It makes nothing and pays for nothing, and no count ends a talk.
 import {
   marketingTalkNoes, marketingTalkStillAsks, marketingTalkWake,
   marketingTalkWakeAt,
@@ -93,15 +93,17 @@ export async function marketingTalksWake(store: MarketingStore,
       unasked.push(record.id);
       continue;
     }
-    const { talk, who } = marketingTalkWake(record, at);
+    const { talk, who, all } = marketingTalkWake(record, at);
     if (who === undefined) continue;
     const w = await store.replace(client, "consult", talk, version);
     // moved since it was read: the next pass reads it as it now is
     if (!w.ok) continue;
     try {
       await alarmed(store, client, talk, who, at, wentUp(record, talk));
-      await ask(client, talk, who);
-      woken.push({ id: talk.id, who });
+      for (const seat of all) {
+        await ask(client, talk, seat);
+        woken.push({ id: talk.id, who: seat });
+      }
     } catch (e) {
       failed.push({ id: talk.id, why: String(e) });
     }

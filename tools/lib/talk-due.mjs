@@ -9,7 +9,8 @@
 import { ASKINGS } from './talk-ask.mjs';
 import { managerOwes, RULE_AGAIN } from './talk-manager.mjs';
 import { askerOwes } from './talk-asker.mjs';
-import { makerOwes, NOTHING_NEW } from './talk-held.mjs';
+import { heldSides, makerOwes, NOTHING_NEW, sideHeld }
+  from './talk-held.mjs';
 import { reasked } from './talk-ruling.mjs';
 
 /** The come-back rhythm, in minutes after the hold; the last repeats. */
@@ -49,24 +50,22 @@ function silence(t, rerun) {
 
 /** The last turn that ends a silence: a seat confirmed or answered, or
  * the manager first ruled. A silence after it is counted from itself. A
- * question asked again is none, so it never restarts the rhythm. */
-const spokeAt = (turns, held) => {
+ * question asked again is none, so it never restarts the rhythm. A side's
+ * own clock reads its own words alone. */
+const spokeAt = (turns, side) => {
   const ruled = turns.findIndex((x) => x.kind === 'ruling');
-  // a repeated question keeps its own clock while the other side answers
-  const asking = held.text.includes(' still asks: ');
-  return turns.findLastIndex((x, i) => (x.kind === 'confirm' && !asking)
-    || x.kind === 'answer' || i === ruled);
+  return turns.findLastIndex((x, i) => i === ruled
+    || ((x.kind === 'confirm' || x.kind === 'answer')
+      && (!side || x.by === side)));
 };
 
-/** True where the clock asks `t` again at `at`. A new answer since the
- * silence asks at once. */
-export function due(t, at, rerun = false) {
-  const held = silence(t, rerun);
-  if (!held || t.unshown) return false;
+/** Whether the rhythm of the hold `held` has come round at `at`. */
+function ripe(t, held, side, at, rerun) {
   const now = sinceRelease(t);
   if (now.slice(now.lastIndexOf(held) + 1)
     .some((x) => x.kind === 'answer')) return true;
-  const fresh = now.slice(spokeAt(now, held) + 1);
+  const mine = (x) => !side || x.by === side;
+  const fresh = now.slice(spokeAt(now, side) + 1).filter(mine);
   const first = fresh.find((x) => quiet(x) || (rerun && x.refusal)) ?? held;
   const woken = fresh.findLast((x) => x.reasked);
   let n = 0;
@@ -76,7 +75,36 @@ export function due(t, at, rerun = false) {
   return minutes(first.at, at) >= dueAfter(n);
 }
 
-/** `t` woken at `at`: the seat that holds it has exactly one asking. */
-export const woken = (t, at, rerun = false) => (managerOwes(t)
-  ? reasked(t, at) : { ...reasked(t, at),
-    asks: { [silence(t, rerun).by]: ASKINGS - 1 } });
+/** The sides of a ruled talk whose own time has come; undefined where the
+ * talk has one clock, not one a side. */
+function sidesDue(t, at, rerun) {
+  if (t.state === 'confirmed' || t.ruler === undefined || managerOwes(t)
+    || askerOwes(t) || sinceRelease(t).some((x) => x.stays)) return undefined;
+  const sides = heldSides(t).filter((s) => s !== t.ruler);
+  if (!sides.length) return undefined;
+  return sides.filter((s) => {
+    const open = sideHeld(t, s);
+    return (rerun || open.every((x) => x.silent))
+      && ripe(t, open.at(-1), s, at, rerun);
+  });
+}
+
+/** True where the clock asks `t` again at `at`. A new answer since the
+ * silence asks at once. */
+export function due(t, at, rerun = false) {
+  if (t.unshown) return false;
+  const sides = sidesDue(t, at, rerun);
+  if (sides) return sides.length > 0;
+  const held = silence(t, rerun);
+  return held ? ripe(t, held, undefined, at, rerun) : false;
+}
+
+/** `t` woken at `at`: each seat that holds it and is due has exactly one
+ * asking. */
+export function woken(t, at, rerun = false) {
+  if (managerOwes(t)) return reasked(t, at);
+  const sides = sidesDue(t, at, rerun);
+  const who = sides?.length ? sides : [silence(t, rerun).by];
+  return { ...reasked(t, at, sides),
+    asks: Object.fromEntries(who.map((by) => [by, ASKINGS - 1])) };
+}

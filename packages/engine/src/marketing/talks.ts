@@ -166,11 +166,6 @@ function answeredOnce(t: MarketingTalk, x: MarketingTalkTurn) {
     && y.by === x.by && y.text === x.text);
 }
 
-/** When the same question first came back on the ruling in force: every
- * wake for it is counted from then, as a silence's wakes are. */
-export const marketingTalkRepeatSince = (t: MarketingTalk) =>
-  replies(t).find((x) => x.kind === "again" && answeredOnce(t, x))?.at;
-
 /** Who last asked about the ruling in force, woken since or not. */
 export const marketingTalkStillAsks = (t: MarketingTalk) =>
   replies(t).filter((x) => x.kind === "again").at(-1)?.by;

@@ -9,7 +9,7 @@ import { askerOwes, askerSpent, muteKept, owedCheck }
 import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
   tookBack } from './talk-second.mjs';
 import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, PAID_TRIED, reasked,
-  reopen, silent, silentHeld, spent, TRIED } from './talk-held.mjs';
+  reopen, sideHeld, silent, silentHeld, spent, TRIED } from './talk-held.mjs';
 import { askerNo, unasked, unlifted } from './talk-state.mjs';
 import { orderOf } from './ruled-order.mjs';
 import { missingFiles } from './work-read.mjs';
@@ -98,14 +98,13 @@ const answered = (now, spec, shown, file, read = ruleOf, asked) => askUntil(
   (x) => read(x) ?? undefined,
   () => file(now));
 
-/** True where a side's question waited for the talk to come back, and
- * has: asked again and still asking, it is answered now. */
-const cameBack = (t) => {
+/** True where `who`'s time has come since its last question: asked again
+ * and still asking, it is answered now. */
+const cameBack = (t, who) => {
   const turns = sinceRelease(t);
-  const i = turns.findLastIndex((x) => x.kind === 'again'
-    && x.by !== t.ruler);
-  return i > turns.findLastIndex((x) => x.kind === 'ruling')
-    && turns.slice(i + 1).some((x) => x.reasked);
+  const i = turns.findLastIndex((x) => x.kind === 'again' && x.by === who);
+  return i >= 0 && turns.slice(i + 1)
+    .some((x) => x.reasked && x.by === who);
 };
 
 /** One side's word on the ruling. A side does not refuse it: where it does
@@ -116,16 +115,36 @@ const cameBack = (t) => {
  * the third ruling the next waits for the talk to come back. `file` keeps
  * each asking. */
 export async function confirmHad(r, t, spec, at, file) {
-  if (silentHeld(t)) return LATER;
   // whose confirmation, not whose move: a no may be the manager's to answer
-  const who = r.marketingTalkSides(t)[0] ?? r.marketingTalkWaits(t)[0];
+  const owing = r.marketingTalkSides(t);
+  if (!owing.length) {
+    return silentHeld(t) ? LATER
+      : sideHad(r, t, spec, at, file, r.marketingTalkWaits(t)[0]);
+  }
+  // one side held never keeps the other from being asked
+  let out = LATER;
+  for (const who of owing) {
+    const now = out === LATER ? t : out.talk;
+    if (sideHeld(now, who).length
+      || !r.marketingTalkSides(now).includes(who)) continue;
+    const move = await sideHad(r, now, spec, at, file, who);
+    if (move === LATER) return out;
+    if (!move.ok) return move;
+    out = out?.held ? { ...move, held: true } : move;
+    if (!out.held) return out;
+  }
+  return out;
+}
+
+/** The word of the one side `who`. */
+async function sideHad(r, t, spec, at, file, who) {
   let now = structuredClone(t);
   let shown = now;
   const ask = (seen, read, asked) => answered(now, spec, seen, file, read,
     asked);
   const owed = takeBackOwed(now);
   const open = owed ? undefined : openQuestion(now);
-  const back = cameBack(now);
+  const back = cameBack(now, who);
   if (owed || open) {
     let again;
     if (owed) {

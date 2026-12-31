@@ -22,13 +22,16 @@ const refusals = (t) => {
 };
 
 /** The talk with what is missing to be asked afresh by a later run: the
- * confirmation of a side, the silent manager's word (talk-manager) or the
- * maker's work on the ruling. The tries at it stay used. */
-export function reasked(t, at) {
+ * confirmation of the sides `who`, else of every side held, the silent
+ * manager's word (talk-manager) or the maker's work on the ruling. The
+ * tries at it stay used. */
+export function reasked(t, at, who) {
   if (managerOwes(t)) return askManagerAgain(t, at);
   const text = makerOwes(t) ? MAKER_AGAIN : 'The confirmation is asked again.';
-  return { ...t, asks: {}, turns: [...t.turns, { by: t.to, kind: 'event',
-    text, at, reasked: true }] };
+  const sides = who ?? heldSides(t);
+  return { ...t, asks: {}, turns: [...t.turns,
+    ...(sides.length ? sides : [t.to]).map((by) => ({ by, kind: 'event',
+      text, at, reasked: true }))] };
 }
 
 /** A make that failed waits for the clock, so it has its row. The spend
@@ -68,9 +71,21 @@ export function makerOwes(t) {
   return last?.text.startsWith(NOTHING_NEW) ? last : undefined;
 }
 
+/** The hold of one side, open until the clock wakes that side. */
+export function sideHeld(t, side) {
+  const now = sinceRelease(t);
+  const woken = now.findLastIndex((x) => x.reasked && x.by === side);
+  return now.slice(woken + 1)
+    .filter((x) => x.refusal && x.by === side && !askerNo(t, x));
+}
+
+/** The sides of a talk that wait, each by its own hold. */
+export const heldSides = (t) => (t.state === 'confirmed' ? []
+  : [...new Set([t.asker, t.to])].filter((s) => sideHeld(t, s).length));
+
 /** True where a seat refused or confirmed nothing, and the talk is held. */
 export const silentHeld = (t) => t.state !== 'confirmed'
-  && refusals(t).length > 0;
+  && (refusals(t).length > 0 || heldSides(t).length > 0);
 
 /** Held because somebody said nothing: a side gave no confirmation, or
  * the manager no ruling or answer. The clock asks these again; no other
