@@ -1,0 +1,19 @@
+Proof of 34e8e7c494fc3bc2b127b6a1c116cf419ab99712
+Main, after the merge of task 3.
+No model, no paid call: ANTHROPIC_BASE_URL=http://127.0.0.1:9,
+NO_PROXY=127.0.0.1,localhost. Run from the prove work tree, with the
+proof tools and the runner mends.
+
+Part: proof-random-pauses
+Result: PASS. 10 roads, 200 stops, 0 failed, 1773 s.
+
+# PAUSE film-direct: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# PAUSE film-loop: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# PAUSE model3d: 20 trials, 2 paid each, one run not ok in 0, bad 0
+# PAUSE restyle: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# PAUSE logo: 20 trials, 2 paid each, one run not ok in 0, bad 0
+# PAUSE speech: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# PAUSE music: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# PAUSE words: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# PAUSE picture: 20 trials, 1 paid each, one run not ok in 0, bad 0
+# PAUSE site-picture: 20 trials, 1 paid each, one run not ok in 0, bad 0

@@ -1,0 +1,9 @@
+Proof of 34e8e7c494fc3bc2b127b6a1c116cf419ab99712
+Main, after the merge of task 3.
+No model, no paid call: ANTHROPIC_BASE_URL=http://127.0.0.1:9,
+NO_PROXY=127.0.0.1,localhost. Run from the prove work tree, with the
+proof tools and the runner mends.
+
+Part: talk-table
+Result: PASS. 58 kinds of talk, 0 faults, 500 s.
+

@@ -1,0 +1,28 @@
+Proof of 34e8e7c494fc3bc2b127b6a1c116cf419ab99712
+Main, after the merge of task 3.
+No model, no paid call: ANTHROPIC_BASE_URL=http://127.0.0.1:9,
+NO_PROXY=127.0.0.1,localhost. Run from the prove work tree, with the
+proof tools and the runner mends.
+
+Part: proof-rig-social
+Result: PASS. 1097 s.
+
+ok 1 - clean, none: delivered day 2, 2 sends, 0 rows, told 0
+ok 2 - clean, page: delivered day 2, 2 sends, 0 rows, told 0
+ok 3 - clean, tool: delivered day 2, 2 sends, 0 rows, told 0
+ok 4 - writer, none: delivered day 6, 2 sends, 0 rows, told 2
+ok 5 - writer, page: delivered day 6, 2 sends, 0 rows, told 2
+ok 6 - writer, tool: delivered day 6, 2 sends, 0 rows, told 2
+ok 7 - judge, none: delivered day 6, 2 sends, 0 rows, told 2
+ok 8 - judge, page: delivered day 6, 2 sends, 0 rows, told 2
+ok 9 - judge, tool: delivered day 6, 2 sends, 0 rows, told 2
+ok 10 - picture, none: delivered day 0, 2 sends, 4 rows, told 2
+ok 11 - picture, page: delivered day 0, 2 sends, 4 rows, told 2
+ok 12 - picture, tool: delivered day 8, 4 sends, 0 rows, told 2
+ok 13 - down, none: delivered day 6, 2 sends, 0 rows, told 1
+ok 14 - down, page: delivered day 6, 2 sends, 0 rows, told 1
+ok 15 - down, tool: delivered day 6, 2 sends, 0 rows, told 1
+ok 16 - lost, none: delivered day 0, 2 sends, 2 rows, told 2
+ok 17 - lost, page: delivered day 0, 2 sends, 2 rows, told 2
+ok 18 - lost, tool: delivered day 8, 3 sends, 0 rows, told 2
+ORDER CASES 18, FAILED 0
