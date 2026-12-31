@@ -102,7 +102,8 @@ test('4rd: new work, but the maker says it is not done: held, not acted',
       assert.equal(r.status, 'held');
       assert.equal(ruledTalk(talks).acted, undefined);
       const asked = s.asked.filter((i) => i.ruling);
-      assert.equal(asked.length, 'confirmed' in reply ? 1 : 3);
+      // one asking a run, whatever came back
+      assert.equal(asked.length, 1);
       assert.match(taskOf(asked[0], 'd'), /"confirmed"/);
     }
   });
