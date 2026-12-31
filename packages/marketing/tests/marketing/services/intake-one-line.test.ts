@@ -2,6 +2,8 @@
 // that asks for more than one goes back to the agent and is never
 // shown; one list of what was understood, to confirm, is not asking.
 import { describe, expect, it } from "vitest";
+import { marketingIntakeLine } from
+  "../../../src/marketing/services/intake-lines";
 import { chatRig, CLIENT, SECTOR, type Script } from "./intake-chat-kit";
 
 const THREE = "What do you sell? Who buys it? When do you open?";
@@ -47,5 +49,33 @@ describe("one checklist line at a time", () => {
     const { shown } = await talk(hello, () => ({ say: "Tell me what you do.",
       sector: SECTOR, asking: ["offer", "offer"] }));
     expect(shown).toContain("Tell me what you do.");
+  });
+});
+
+// some lines are two or three questions as written (org/intake): one
+// line asked in its own words is one question
+const DOMAIN = [marketingIntakeLine("website", "domain")!.en].flat()
+  .join(" ");
+const own = (say: string, asking = ["domain"]): Script =>
+  () => ({ say, sector: SECTOR, asking });
+
+describe("a line whose own words put more than one question", () => {
+  it("is asked word for word", async () => {
+    expect(DOMAIN.match(/\?/g)!.length).toBeGreaterThan(1);
+    const { shown } = await talk(hello, own(`Next, your domain. ${DOMAIN}`));
+    expect(shown).toContain(DOMAIN);
+  });
+  it("goes back with another question beside it", async () => {
+    const say = `${DOMAIN} And what do you sell?`;
+    const { shown } = await talk(hello, own(say));
+    expect(shown).not.toContain(say);
+  });
+  it("goes back under another line's name", async () => {
+    const { shown } = await talk(hello, own(DOMAIN, ["offer"]));
+    expect(shown).not.toContain(DOMAIN);
+  });
+  it("goes back when two lines are declared", async () => {
+    const { shown } = await talk(hello, own(DOMAIN, ["domain", "offer"]));
+    expect(shown).not.toContain(DOMAIN);
   });
 });

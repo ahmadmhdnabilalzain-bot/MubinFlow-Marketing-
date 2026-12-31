@@ -48,3 +48,30 @@ test('no money limit: the leftover cap goes, the film is not refused',
     // with no rule of the owner's a missing cap still refuses
     assert.match(capRefusal(ctx, 'fal', 5), /holds no cap/);
   });
+
+// the intake names a list of services, before any brief stands
+const intake = { job: 'INT-intake-demo', preBrief: true, step: 'outer',
+  services: ['website', 'paid-social'] };
+const within = (ctx) => withUsage(intake,
+  () => withUsage(ctx, () => usageContext()));
+
+test('the same job keeps its services and that no brief stands', () => {
+  for (const ctx of [{ step: 'talk-points' },
+    { job: intake.job, step: 'talk-points' }]) {
+    const got = within(ctx);
+    assert.deepEqual(got.services, intake.services);
+    assert.equal(got.preBrief, true);
+  }
+});
+
+test('a named service is not overruled by the outer list', () => {
+  const got = within({ step: 's', service: 'website' });
+  assert.equal(got.service, 'website');
+  assert.equal(got.services, undefined);
+});
+
+test('another job keeps neither the list nor the mark', () => {
+  const got = within({ job: 'INT-b', step: 's' });
+  assert.equal(got.services, undefined);
+  assert.equal(got.preBrief, undefined);
+});
