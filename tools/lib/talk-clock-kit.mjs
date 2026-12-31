@@ -187,7 +187,10 @@ export function check(w, owed, bad, cuts = []) {
  * `talk()` and `tick(min)`, one pass of a freshly started process. */
 export async function drive(w, road, until = END) {
   const owed = [], bad = [], cuts = [];
-  let ruler = (await road.talk()).ruler, rulings = 0, from = 0;
+  const start = await road.talk();
+  // rulings of a history are not new at the first pass
+  let ruler = start.ruler, from = 0;
+  let rulings = start.turns.filter((y) => y.kind === 'ruling').length;
   for (let min = 0; min <= until; min += TICK) {
     Object.assign(w.seen, { at: min, dead: false });
     await road.tick(min);

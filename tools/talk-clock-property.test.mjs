@@ -8,6 +8,8 @@ import * as r from '../packages/engine/src/marketing/index.ts';
 import { pointed } from './lib/points-testkit.mjs';
 import { drive, iso, runs, world } from './lib/talk-clock-kit.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
+import { asksNewThenRepeats }
+  from '../packages/marketing/tests/marketing/services/talk-clock-history.ts';
 
 const ASKER = 'quality-reviewer', MAKER = 'generation-specialist';
 
@@ -15,8 +17,8 @@ const opened = () => r.marketingTalkForced(r.marketingTalkOpen({
   id: 'o1:film', client: 'demo', channel: 'consult', opener: ASKER,
   to: MAKER, question: 'The light is cold.' }, iso(0)));
 
-function road(w, said, plant = false) {
-  let filed = JSON.stringify([opened()]);
+function road(w, said, plant = false, start = opened()) {
+  let filed = JSON.stringify([start]);
   const order = { approvals: [] };
   const seat = (who) => (who === ASKER ? 'asker' : 'maker');
   // a dead process asks nobody
@@ -75,3 +77,35 @@ test('a planted second asking breaks a rule, the first round too',
     assert.ok(bad.some((x) => / asked 2 times in one pass at 0$/.test(x)),
       bad.join('; '));
   });
+
+// a history no run of one side's calls leaves: the new question and the
+// repeat of an answered one both still open, in either order
+for (const order of ['the new question first', 'the repeat first']) {
+  test(`a new question and a repeat, ${order}: the manager is asked`,
+    async () => {
+      const w = world(1, { asker: 'yes', maker: 'yes', ruler: 'yes' });
+      const h = asksNewThenRepeats(opened());
+      if (order === 'the repeat first') {
+        h.turns.push(...h.turns.splice(-2).reverse());
+      }
+      const x = road(w, [], false, h);
+      const { bad } = await drive(w, x, 100);
+      assert.ok(w.seen.calls.some((c) => c.who === 'ruler' && c.at === 0),
+        'the manager was not asked at the first pass');
+      assert.equal(x.talk().state, 'confirmed');
+      assert.deepEqual(bad, []);
+    });
+}
+
+// the kit itself, on a road that hands up after the fourth silence
+test('a run from a history counts a silence at its first pass', async () => {
+  const w = world(1, { asker: 'yes', maker: 'yes', ruler: 'mute' });
+  const t = asksNewThenRepeats(opened());
+  const road = { talk: () => t, tick: async (min) => {
+    if (![0, 10, 60, 360].includes(min)) return;
+    w.call('ruler');
+    if (min === 360) t.ruler = 'the seat above';
+  } };
+  const { bad } = await drive(w, road, 360);
+  assert.deepEqual(bad.filter((x) => x.startsWith('handed up')), []);
+});

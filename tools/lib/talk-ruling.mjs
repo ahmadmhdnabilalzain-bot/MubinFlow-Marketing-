@@ -217,12 +217,14 @@ async function sideHad(r, t, spec, at, file, who) {
       + `The manager answers: ${got.words}` };
     return {};
   };
-  // a new question still waiting is ruled on before its side is asked
+  // a new question still waiting is ruled on before its side is asked,
+  // whatever that side said after it
+  const ruled = now.turns.findLastIndex((x) => x.kind === 'ruling');
   const waiting = r.marketingTalkNoes(now).includes(who)
-    && now.turns.findLast((x) => x.kind === 'again' && x.by === who)?.text;
+    && now.turns.slice(ruled + 1).find((x) => x.kind === 'again'
+      && x.by === who && !answeredBefore(now, who, x.text))?.text;
   // where the manager is not to be asked, the side's own turn goes on
-  if (waiting && !answeredBefore(now, who, waiting)
-    && !await stillWaits(now, now.ruler)) {
+  if (waiting && !await stillWaits(now, now.ruler)) {
     const move = await put(waiting);
     if ('end' in move) return move.end;
   }
