@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import { held } from './lib/talk-ruling.mjs';
+import { pointedText } from './lib/points-testkit.mjs';
 
 const { marketingTalkJudged } = await import(
   '../packages/engine/src/marketing/index.ts');
@@ -19,7 +20,7 @@ function floor(t, reply) {
   const asked = [];
   const seats = judgeSeats({ job: 'INT-x', ask: async (role, task) => {
     asked.push({ role, task });
-    return reply(task);
+    return pointedText(reply(task));
   } });
   const judge = (n, open, words, at = `2026-01-0${n}T00:00:00Z`) =>
     marketingTalkJudged(shelf, { id: 'f1', client: 'c',

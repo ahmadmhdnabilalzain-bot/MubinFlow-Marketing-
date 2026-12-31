@@ -51,8 +51,10 @@ test('the engine asks each ruling and receipt under its move', () => {
 
 test('every model door of the app adds the points asked', () => {
   const doors = app().filter((f) => /marketingModelNow\(/.test(read(f)));
-  // the SDK session takes its task from the door session above it
-  const bare = doors.filter((f) => !f.endsWith('sdk-session.ts')
+  // the SDK session takes its task from the door session above it; the
+  // runner only picks the model and hands its task to that session
+  const sends = ['sdk-session.ts', 'runner/src/runner.ts'];
+  const bare = doors.filter((f) => !sends.some((x) => f.endsWith(x))
     && !/marketingPointsNow\(/.test(read(f)));
   assert.ok(doors.length >= 4);
   assert.deepEqual(bare, []);
