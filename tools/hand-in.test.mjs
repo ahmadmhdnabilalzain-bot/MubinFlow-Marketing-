@@ -31,7 +31,8 @@ test('a ruled template waits on one row until a new one is handed in',
     t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
     process.env.MF_JOBS_ROOT = path.join(dir, 'jobs');
     const file = path.join(dir, 'v.json');
-    const held = path.join(dir, 'jobs', 'INT-templates-beat', 'held.json');
+    const held = path.join(dir, 'jobs', 'internal',
+      'INT-templates-beat', 'held.json');
     const rows = () => (fs.existsSync(held)
       ? JSON.parse(fs.readFileSync(held, 'utf8')) : []);
     const flat = (x) => JSON.stringify(x);

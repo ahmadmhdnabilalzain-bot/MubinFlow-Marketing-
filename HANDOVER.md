@@ -1,11 +1,12 @@
 # Handover
 
-Updated: 2026-12-30T19:50Z
+Updated: 2026-12-31T00:20Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
-is on main since 19:49Z. This file is renewed every 2 hours (5en). The owner
-sleeps since 17:45Z (5eo): finish all five tasks, each tested, green, merged
-and proven on main; then save this file and wait for their next word.
+is on main since 19:49Z and proven there. This file is renewed every 2 hours
+(5en). The owner sleeps since 17:45Z (5eo): finish all five tasks, each
+tested, green, merged and proven on main; then save this file and wait for
+their next word.
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
 holds every earlier lead's branch whole, main, and task 3 joined: THIS branch
@@ -34,35 +35,56 @@ in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 20:00Z
+## NOW, 31 DECEMBER, 00:20Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
-- STEP 2 IS ON MAIN: 97cef1d343, merged 19:49Z after its check (78 of 78
-  parts on 998bfc1ea8) and the shared proof were green (A, C, D in
-  `docs/verification/step2-proof/`). The whole proof runs AGAIN on
-  97cef1d343: main's own check (run 52827317121) and A, C, D by their
-  sessions (files main-A, main-C, main-D). Step 2 is called finished only
-  when these are green. Then the lines of `docs/owner-orders.md` and the
-  live page change.
+- STEP 2 IS DONE: 97cef1d343 on main, its own check green in every part
+  (run 52827317121; one midnight test was run again once), A, C and D green
+  again on main (`docs/verification/step2-proof/` main-A, -C, -D).
 - Owed to the owner: main before step 2 had the same website refusal (read
   in code, not run); the earlier walks missed it because their website
   agents were stand-ins behind the paid door.
 - After all builds are merged and green the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
-- Task 3: JOINED on `claude/w-fourth-with-2` 87fa3b8402, every part in,
-  quick checks and typecheck green, and taken into this branch. A draft pull
-  request from here to main runs the whole suites on GitHub: PUSH NOTHING
-  while it runs. Two sessions read the owner's orders point by point in it
-  (`docs/briefs/day-30/11-points.md`). Mends go to the session "join 5". Few
-  sessions can run at once: use them for what GitHub cannot run. 5do stands
-  there as an open order, due 1 January, until the clean-up joins.
-- Task 4: `claude/w-every-task-2` a40a205c92: 905 tasks, each with one
-  agent; takes task 3's version in, then its own pull request.
-- Task 5: `claude/w-clean-own-order`, `claude/w-clean-files` and
-  `claude/w-clean-code`, joined last. UNWIRED goes when it has no live
-  caller, no sold line and no order of the owner; nothing is deleted on main.
+- Task 3, NOT merged: draft pull request 72, from this branch to main. Its
+  first whole check (run 52844591019): 35 parts red, 41 green. Save on
+  `claude/w-closed-loop` (the shared trunk of the workers, newest version);
+  push here only when no check runs, last commit WITHOUT [skip ci]. A second
+  whole check was started about 00:30Z on the joined version, to show every
+  red that is left; the recommendation document is still in the code there.
+- FOUND AND MENDED TONIGHT, on the trunk: (a) after the client's one yes
+  the brief was also "released", so the website and social orders read it
+  as not signed and stopped after payment; there is no release any more.
+  (b) A paid website order's own store never held the signed brief; it does
+  now, with who said yes, to which version, when. The English website path
+  from sign-up to the 30 days passes, and the social paths, 12 of 12.
+- Ruling: the price tiers, the recommendation document, the win plan and
+  the assessments nobody reads after payment leave the code whole; plans of
+  ours are approved and released by nobody; what the client sees or chooses
+  of the work stays theirs.
+- Joined since 23:00Z: a ruling sees the whole case, on the higher model; a
+  tools message with a point missing goes back; no count of rounds ends a
+  talk; every fact a logo needs is asked before payment; the tests order a
+  named service.
+- Still being built, joined as they come: `claude/w-road-new-way` (the tier
+  path out of the sign-up, web and rigs), `claude/w-points-3` (the four
+  documents out, growth targets, the demo seed of the front walks, pilot par
+  test), `claude/w-line-skips` (questions one by one, pinned),
+  `claude/w-host-guide-pdf` (old one-way talks out; the chat's agent asks a
+  colleague), `claude/w-holds-app` (the points of messages in the app).
+- Settled by the lead: a check that reads once and answers nobody is no
+  talk; a reviewer's "later" holds only what no step needs, all else is a
+  gap that stops payment.
+- Task 4: `claude/w-every-task-2` 2581360d8b, running again on the trunk:
+  976 tasks, each with one agent (its own report, not checked by the lead);
+  takes task 3's last version in, then its own pull request.
+- Task 5: `claude/w-clean-code` 14c16bbbb1, running again on the trunk (its
+  lists are made by script; a rehearsal runs on a copy), and
+  `claude/w-clean-own-order` (files), started when task 3 is final. Joined
+  last. UNWIRED goes when it has no live caller, no sold line and no order
+  of the owner; nothing is deleted on main.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 
@@ -74,9 +96,10 @@ their word only. Nothing else is worked on, no service is tested, and
 nothing old is touched.
 
 - 1: DONE, on main, proven before and after.
-- 2: both steps on main; step 2's proof on main is running.
+- 2: both steps on main, proven before and after; the gaps found since are
+  mended with task 3.
 - 3: the five services are on main; the newer orders about the client's
-  checklist and payment wait in the fourth merge.
+  checklist and payment wait in pull request 72.
 - 4: a list on a branch, not on main. 5: prepared, nothing deleted.
 
 Merges: first 75bd4e8a (23 agents), second 030b8e90 (step 1, pull request
@@ -159,7 +182,7 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5en. A push of notes alone: [skip ci].
+- next ledger number: 5ep. A push of notes alone: [skip ci].
 
 ## Rules that are easy to break
 

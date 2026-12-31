@@ -20,7 +20,7 @@ export const ALLOWED = Object.fromEntries([
     lib/result-trait-export lessons-export
     craft-cgi-vfx-dry-run`),
   ...group('names the pool to keep it out or to audit it',
-    `lib/old-pool-cut lib/rule-sections lib/arabic-scope
+    `lib/old-pool-cut lib/rule-sections lib/arabic-scope lib/five-services
     lib/line-audit-data converge-replay lib/gen-loop-record
     lib/gen-loop-pool lead/join.sh`),
   ['packages/studio/ADDING-A-FAMILY.md', 'says what `npm run gen` writes'],

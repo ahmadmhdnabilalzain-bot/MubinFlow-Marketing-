@@ -8,6 +8,10 @@ import { marketingWhole } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingSameWords, marketingSpoken }
   from "./marketing-empty-words";
+import list from "../../../org/talk-content.json";
+import { hollow } from "../../../tools/lib/talk-hollow.mjs";
+
+const WISH = list.wish;
 
 /** A point's id: unique within one document's history. */
 export const MarketingPointId = z.string()
@@ -35,7 +39,7 @@ const part = (holds: string) => marketingWhole().describe(holds);
 
 /** A change asked, in the parts of org/talk-content.json, kind
  * "change": whoever gets it needs to ask nothing more. */
-export const MarketingChange = z.strictObject({
+const changeParts = z.strictObject({
   where: part("exactly where on the piece"),
   wrong: part("what is wrong there, and against what"),
   becomes: marketingWhole()
@@ -44,13 +48,24 @@ export const MarketingChange = z.strictObject({
   how: part("how to do it"),
   stays: part("what stays as it is"),
 });
+
+/** A change as it is written now. A point already filed is read by its
+ * parts alone. */
+export const MarketingChange = changeParts.superRefine(marketingSaidBack);
 export type MarketingChange = z.infer<typeof MarketingChange>;
 
-/** A `becomes` that only says what is wrong, or where, says nothing. */
+/** A `becomes` that only says what is wrong, or where, says nothing; nor
+ * does a wish of taste as what it becomes, or how. */
 export function marketingSaidBack(c: { where?: string | undefined;
-  wrong?: string | undefined; becomes?: string | undefined },
-ctx: z.RefinementCtx): void {
+  wrong?: string | undefined; becomes?: string | undefined;
+  how?: string | undefined }, ctx: z.RefinementCtx): void {
   const { becomes } = c;
+  for (const path of ["becomes", "how"] as const) {
+    const v = c[path];
+    if (v !== undefined && hollow(v)) {
+      ctx.addIssue({ code: "custom", path: [path], message: WISH });
+    }
+  }
   if (becomes !== undefined && [c.where, c.wrong].some((q) =>
     q !== undefined && marketingSameWords(q, becomes))) {
     ctx.addIssue({ code: "custom", path: ["becomes"],
@@ -69,7 +84,7 @@ export function marketingPointWords(p: { [K in keyof MarketingChange
 /** A point as a reviewer raises it. */
 export const MarketingPoint = z.strictObject({
   id: MarketingPointId,
-  ...MarketingChange.shape,
+  ...changeParts.shape,
   rule: marketingWhole(),
   kind: MarketingPointKind,
   ground: MarketingPointGround.optional(),
@@ -92,7 +107,7 @@ export type MarketingPoint = z.infer<typeof MarketingPoint>;
 export const MarketingFiledPoint = z.strictObject({
   ...MarketingPoint.shape,
   text: text(1, 300).optional(),
-  ...MarketingChange.partial().shape,
+  ...changeParts.partial().shape,
 }).refine((p) => p.text !== undefined || p.wrong !== undefined,
   { path: ["wrong"], message: "a point says what is wrong" });
 
@@ -120,7 +135,7 @@ export const MarketingLedgerPoint = z.strictObject({
   version: z.number().int().min(1),
   /** Only on a point stored before the parts: read, never written. */
   text: text(1, 300).optional(),
-  ...MarketingChange.partial().shape,
+  ...changeParts.partial().shape,
   rule: marketingWhole(),
   kind: MarketingPointKind,
   ground: MarketingPointGround.optional(),

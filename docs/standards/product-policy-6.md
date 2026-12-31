@@ -10,7 +10,7 @@ Needs: client-brief.
 
 #### `agency-recommendation`
 Service: always. Cadence: once.
-Client approval: always. Release: yes, by client.
+Client approval: none. Release: no.
 Screen: recommendation.
 Needs: client-brief, assessment-social, assessment-copy, assessment-design,
 assessment-arabic, marketing-strategy, content-calendar, win-plan
@@ -58,7 +58,7 @@ Needs: client-brief, research-dossier.
 Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: client-brief, access-checklist, agency-recommendation.
+Needs: client-brief, access-checklist.
 
 #### `budget-allocation`
 Service: always. Cadence: monthly.
@@ -147,10 +147,9 @@ Service: always. Cadence: per-campaign.
 Client approval: unless-standing, waived by released-content-calendar. Release:
 yes, by client.
 Screen: batch, handover.
-Needs: creative-brief, creative-direction, brand-guidelines,
-agency-recommendation, copy-deliverable (asset-carries-copy), generation-plan
-(piece-is-generated), arabic-brand-sheet (piece-carries-arabic), logo-routes
-(logo-sold-alone).
+Needs: creative-brief, creative-direction, brand-guidelines, copy-deliverable
+(asset-carries-copy), generation-plan (piece-is-generated), arabic-brand-sheet
+(piece-carries-arabic), logo-routes (logo-sold-alone).
 
 #### `video-brief`
 Service: always. Cadence: per-campaign.
@@ -176,8 +175,7 @@ Needs: production-plan, arabic-brand-sheet (piece-carries-arabic).
 Service: always. Cadence: per-campaign.
 Client approval: none. Release: no.
 Screen: none.
-Needs: production-plan, agency-recommendation, generation-plan
-(piece-is-generated).
+Needs: production-plan, generation-plan (piece-is-generated).
 
 #### `grade-pass`
 Service: always. Cadence: per-campaign.

@@ -317,9 +317,13 @@ async function filmed(c: Ctx, p: PieceState) {
       { ...p, script: s.text }, s.text);
     delete s.failed;
     delete s.throws;
+    delete p.reasons;
     return m;
   } catch (e) {
     s.failed = c.at;
+    // nothing stops silently: why it is not made stays on the piece
+    p.reasons = [String((e as Error).message)];
+    await save(c);
     // no answer, a refused key or a hold is no throw of the maker:
     // it is asked again on the clock for as long as the order is open
     if (unanswered(e) || refused(e)) throw e;

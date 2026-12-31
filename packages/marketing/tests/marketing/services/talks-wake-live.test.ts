@@ -25,7 +25,9 @@ import {
 import {
   marketingTaskId,
 } from "../../../src/marketing/services/orchestrator-todo";
-import { CLIENT, DATE, m2aRig, PERIOD, scriptOf } from "./m2a-kit";
+import {
+  CLIENT, DATE, ASKING, askingTask, m2aRig, PERIOD, scriptOf,
+} from "./m2a-kit";
 
 const SEAT = "creative-director", ASKER = "copywriter";
 const USAGE = { inputTokens: 1, outputTokens: 1, cachedTokens: 0 };
@@ -76,9 +78,13 @@ async function world(channel: MarketingTalk["channel"],
     artifact: "consult" as never, version: 1, period: PERIOD,
     by: by as never, key: "talk-1" });
   const open = marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
-    channel, opener: ASKER, to: SEAT, askerTask: taskOf(ASKER),
+    channel, opener: ASKER, to: SEAT, 
+    askerTask: side === "manager" ? ASKING : taskOf(ASKER),
     consultTask: taskOf(boss === mute ? boss : SEAT),
     question: "Which offer?" }, at);
+  if (side === "manager") {
+    await askingTask(r.ports.store, ASKING, ASKER);
+  }
   await r.ports.store.create(CLIENT, "consult",
     side === "manager" ? { ...open, ruler: boss } : open);
   // the first asking, by the product's own asker

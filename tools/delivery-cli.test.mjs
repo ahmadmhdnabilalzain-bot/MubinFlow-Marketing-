@@ -55,6 +55,25 @@ function buildDoc() {
   return f;
 }
 
+/** The store takes a build only when what it cites is on file: the
+ * sources are filed as the client's own, in the order's store. */
+function fileCited(doc) {
+  const r = spawnSync(process.execPath, ['--import', 'tsx', '-e', `
+    Promise.all([import('${root}/packages/host-file/src/index.ts'),
+      import('${root}/tools/lib/made-order.mjs'), import('node:fs')])
+    .then(async ([h, made, fs]) => {
+      const host = await h.openFileHost(${JSON.stringify(`${order}.store`)},
+        { allowInsideRepository: true });
+      if (!host.ok) throw new Error(host.message);
+      try {
+        await made.fileSources({ store: host.host.ports.store,
+          client: 'ownsite' }, JSON.parse(fs.readFileSync(
+          ${JSON.stringify(doc)}, 'utf8')).envelope.builtFrom);
+      } finally { await host.host.close(); }
+    })`], { cwd: root, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+}
+
 test('our own site opens a job; launch lists every open record', () => {
   const brief = path.join(tmp, 'brief.md');
   fs.writeFileSync(brief, '# the lead\'s written brief');
@@ -66,7 +85,9 @@ test('our own site opens a job; launch lists every open record', () => {
   const rec = put('rec.json', { role: 'web-developer', kind: 'make',
     buildDir: path.relative(tmp, site),
     origin: 'https://example.test' });
-  assert.match(run(['build', order, rec, '--doc', buildDoc()]),
+  const doc = buildDoc();
+  fileCited(doc);
+  assert.match(run(['build', order, rec, '--doc', doc]),
     /FILED the build as .*website-build.*v2/);
   const out = run(['launch', order]);
   assert.match(out, /OPEN no hosting record/);

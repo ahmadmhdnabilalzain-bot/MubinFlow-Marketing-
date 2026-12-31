@@ -36,7 +36,8 @@ export const OFFERED = {
   prices: ['social-package-1', 'social-package-2', 'seo-geo',
     'logo-identity', 'website', 'extra-card-name'],
   packages: ['social-package-1', 'social-package-2'],
-  intakes: Object.keys(SERVICE_OF) };
+  intakes: ['website', 'logo-identity', 'organic-social',
+    'search-optimisation', 'paid-social'] };
 
 const extra = (place, ids) => ids.filter((i) => !OFFERED[place].includes(i))
   .map((i) => `${place} offers ${i}`);

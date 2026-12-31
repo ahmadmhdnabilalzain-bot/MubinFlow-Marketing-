@@ -828,7 +828,7 @@ tools:
   - stage onboarding; cadence once
   - reviewed by: `marketing-strategist`
   - signed off by: `managing-director`
-  - client approval: always
+  - client approval: none
   - needs first: `client-brief` (signed-off); `assessment-social` (signed-off);
     `assessment-copy` (signed-off); `assessment-design` (signed-off);
     `assessment-arabic` (signed-off); `marketing-strategy` (signed-off);
@@ -844,7 +844,7 @@ tools:
     other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)
   - feeds: none
-  - released: yes, by the client's own release
+  - released: no, this kind of document is never released
 - `work-request`: Client request turned into an internal brief
   - stage planning; cadence on-event
   - reviewed by: none

@@ -25,6 +25,7 @@ import { byLanguage } from './site-page-text.mjs';
 import { unrepeated } from './rule-binding.mjs';
 import { orderPictures } from './order-pictures.mjs';
 import { briefYesOf } from './file-order-yes.mjs';
+import { fileOrderBrief } from './order-brief-filed.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
@@ -78,6 +79,7 @@ export async function openMakeHost(file, order) {
   // what the client said: the tool host judges a brief against it
   await env.store.create(client, 'intake', intakeRecordOf(order, at));
   await seedAccount(m, env.store, order, at);
+  await fileOrderBrief(env.store, order);
   // the agents look at the client's own site through the site port
   const sl = await import(pkg('site-look/src/index.ts'));
   const ports = { ...host.ports,

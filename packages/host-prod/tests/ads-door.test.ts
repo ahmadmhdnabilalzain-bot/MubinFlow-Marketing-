@@ -12,6 +12,8 @@ import { isSilence } from "../../../tools/lib/seat-silence.mjs";
 import { bidderOf } from "../src/ads-bidder";
 import { adsMaker, panelReadOver } from "../src/ads-maker";
 import { askOf, decideOf, readerOf } from "../src/model-ask";
+import { marketingRuling } from "@payroll/contract/ruling";
+import runtime from "../../../org/runtime.json";
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "ads-door-"));
 const env = { MF_JOBS_ROOT: root };
@@ -51,6 +53,14 @@ describe("the ads seats at the knowledge door", () => {
     expect(got.agent).toBe("ppc-specialist");
     ruled(got);
     expect(got.model).toBe("claude-sonnet-5-6");
+  }, 120_000);
+  it("sends a manager's ruling on the ruling model", async () => {
+    const decide = await decideOf(env, { job: "INT-door-ruled", capEnv: "X",
+      service: "paid-social", decision: "click-cap" });
+    await marketingRuling(() =>
+      bidderOf(decide, async () => form)("c", "o1", line))();
+    expect(usage("INT-door-ruled").at(-1)!.model)
+      .toBe(runtime.rulingModel);
   }, 120_000);
   it("has the copywriter write, with the ads service's rules", async () => {
     const ask = await askOf(env, { job: "INT-door-copy", capEnv: "X",

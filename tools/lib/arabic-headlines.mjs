@@ -4,6 +4,7 @@
 // part is what the gate reads. The approval is filed on the order as
 // `arabicHeadlines` with the hash of the lines it approved, so a
 // headline changed afterwards is no longer approved.
+import { casedSeat } from './ruling-case.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -132,8 +133,9 @@ export function liveGate({ root, jobNumber, jobsRoot }) {
       editor: seat('arabic-editor', 'arabic-editor', rt.editor),
       second: seat('arabic-second', 'arabic-editor', rt.second),
       writer: seat('writer', 'copywriter', rt.editor),
-      ruler: seat('ruler', 'creative-director',
-        g.marketingRulerModel(runtime)),
+      ruler: casedSeat(seat('ruler', 'creative-director',
+        g.marketingRulerModel(runtime)), { job: job,
+        root: jobsRoot ?? process.env.MF_JOBS_ROOT }),
       talks }));
     const models = [...new Set(r.record.rounds.flatMap((x) => x.reviews
       .map((v) => v.model)))];

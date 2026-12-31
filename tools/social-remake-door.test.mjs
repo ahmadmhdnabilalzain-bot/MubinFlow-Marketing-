@@ -12,6 +12,7 @@ import { test } from 'node:test';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { paidCall } from './lib/paid-call.mjs';
+import { standInBriefSeats } from './lib/social-video-brief-standin.mjs';
 import { paidJobsDir } from './lib/paid-jobs.mjs';
 import { placeNow } from './lib/paid-place.mjs';
 
@@ -73,7 +74,8 @@ async function refusedFilm(state = 'refused') {
   const seams = socialSeams({ arabicGate: standInArabic, base,
     platform: 'instagram', jobsRoot: path.join(base, 'jobs'), job: 'gate',
     genPorts: async () => doors(seller, sent),
-    agents: { write: async () => [reel()], seat: async () => SEAT_YES,
+    agents: { ...standInBriefSeats, write: async () => [reel()],
+      seat: async () => SEAT_YES,
       repair: async () => reel(), revise: async () => reel() },
     pictures: async () => ({ bytes: standInPng(), standIn: false }),
     motion: { refusal: async () => [], render: async () => ({ ok: false }) },

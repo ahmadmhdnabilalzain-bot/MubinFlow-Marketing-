@@ -55,3 +55,17 @@ test('each part of the release walk is there once', () => {
   assert.deepEqual(files.sort(), [...parts('card', 4),
     ...parts('concept', 8)]);
 });
+
+test('a paid road dealt over files has each part once', () => {
+  const calls = fs.readdirSync(dir).filter((f) => /^paid-kill-/.test(f))
+    .map((f) => /^killCases\('([\w-]+)'(?:, (\d+), (\d+))?\)/m.exec(
+      fs.readFileSync(path.join(dir, f), 'utf8')));
+  const parts = Object.groupBy(calls, (c) => c[1]);
+  assert.ok(Object.keys(parts).length >= 10);
+  for (const [road, list] of Object.entries(parts)) {
+    const of = Number(list[0][3] ?? 1);
+    assert.deepEqual(list.map((c) => Number(c[2] ?? 0)).sort(),
+      [...Array(of).keys()], road);
+    assert.ok(list.every((c) => Number(c[3] ?? 1) === of), road);
+  }
+});

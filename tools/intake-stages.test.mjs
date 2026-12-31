@@ -19,10 +19,9 @@ import { benchmarkRecords, intakeFields }
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
-const SKIP = ['always', 'agency-only', 'standalone'];
+// the sets the chats start: a signed intake comes from a chat only
 const services = JSON.parse(fs.readFileSync(path.join(root, 'org',
-  'services.json'), 'utf8')).services.map((s) => s.id)
-  .filter((id) => !SKIP.includes(id));
+  'service-chats.json'), 'utf8')).services.map((s) => s.intake);
 const AT = '2026-12-18T09:00:00.000Z';
 
 /** A signed intake of any service, answering every required question. */

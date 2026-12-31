@@ -13,6 +13,9 @@ import { marketingDayPeriodKey } from "@payroll/contract";
 import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingFreeTalkTurn } from "./talk-before-payment";
 import { marketingTalkMoveTask } from "./talks";
+import { MarketingUnshown } from "./talk-ruler-view";
+import { marketingTalkHeldAlarm } from "./talks-held";
+import { MarketingUnread } from "./talks-read";
 import {
   marketingTalksWake, type MarketingTalkAsker, type MarketingTalkAskers,
   type MarketingTalkWoken,
@@ -51,10 +54,21 @@ async function place(store: Store, client: string, id: string,
   const seat = who as MarketingTalk["asker"];
   const task = await marketingTalkMoveTask(store, t, seat,
     { now, period: await periodOf(store, client, t, now) },
-    marketingTalkTodo(t, seat), t.refs ?? (t.ref ? [t.ref] : []));
+    marketingTalkTodo(t, seat), t.refs ?? (t.ref ? [t.ref] : []))
+    .catch(async (e: unknown) => {
+      // not ruled unshown: the account manager hears, the clock asks again
+      if (e instanceof MarketingUnshown && !(e.why instanceof MarketingUnread)
+        && !await marketingTalkHeldAlarm(store, client, t, e.message, now)) {
+        throw new Error(`talk ${id}: nobody was told: ${e.message}`);
+      }
+      throw e;
+    });
   if (task === null) throw new Error(`talk ${id}: no task for ${who}`);
-  if (seat === t.asker) t.askerTask = task;
-  else t.consultTask = task;
+  if (seat === t.asker) {
+    // the work stays the task that asked, not this talk turn
+    t.askedIn ??= t.askerTask;
+    t.askerTask = task;
+  } else t.consultTask = task;
   const w = await store.replace(client, "consult", t, got.version);
   if (!w.ok) throw new Error(w.message);
   return task;

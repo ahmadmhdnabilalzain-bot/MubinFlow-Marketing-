@@ -61,7 +61,7 @@ const NATURAL: [Service, string, string[]][] = [
     "بطاقات وختم", "cards, stamp and the rest", "no stamp"]],
   ["logo-identity", "language", ["both", "الاثنين", "اللغتين", "bilingual",
     "the two", "عربي وانجليزي", "English only, no Arabic", "none"]],
-  ["paid", "channels", ["all platforms", "انستغرام وتيك توك",
+  ["paid-social", "channels", ["all platforms", "انستغرام وتيك توك",
     "social media", "everywhere", "you choose", "search", "insta",
     "كل المنصات", "instagram and the others"]],
   ["organic-social", "package", ["the bigger one", "the large package",
@@ -104,7 +104,7 @@ const CANON: [Service, string, string[]][] = [
     "cards، stamp، letterhead، presentation", "none"]],
   ["logo-identity", "language", ["english", "arabic",
     "English and Arabic", "arabic, english"]],
-  ["paid", "channels", ["instagram, tiktok", "google", "x", "Meta"]],
+  ["paid-social", "channels", ["instagram, tiktok", "google", "x", "Meta"]],
   ["organic-social", "package", ["12", "24"]],
   ["website", "site", ["none", "https://zaytoon.ae/"]],
   ["logo-identity", "website", ["www.zaytoon.ae", "none"]],
@@ -131,7 +131,7 @@ describe("a value on file that is not canonical skips nothing", () => {
     expect(logo("cards, stamp", "letterhead")).toBe(true);
     expect(logo("none", "stampYes")).toBe(true);
     const ads = (v: string, id: string) =>
-      skipped("paid", "channels", v, id);
+      skipped("paid-social", "channels", v, id);
     expect(ads("instagram, x", "metaPage")).toBe(false);
     expect(ads("instagram, x", "xPayment")).toBe(false);
     expect(ads("instagram, x", "tiktokIdentity")).toBe(true);

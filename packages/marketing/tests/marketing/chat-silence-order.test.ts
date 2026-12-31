@@ -10,6 +10,7 @@ import {
 } from "../../src/marketing/services/scene-chat";
 import { marketingEditorSchema } from "../../../site-editor/src/schema";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
+import { fileCited } from "./services/inputs-kit";
 import { C, client, V, world } from "./zip-kit";
 import { UsageRefusal } from "../../../../tools/lib/usage.mjs";
 
@@ -20,6 +21,7 @@ const OK = { say: "What should change?" };
 async function setup() {
   const w = await world();
   const b = loadFixture("website-build");
+  await fileCited(w.store, C, { ...b, jobNumber: w.job } as never);
   await w.store.create(C, "document", { client: C, jobNumber: w.job,
     envelope: { ...b["envelope"] as object, client: C, version: V },
     body: b["body"] } as never);

@@ -28,19 +28,19 @@ describe("the intake chat's lists", () => {
     expect(org.scenarios).toEqual([...MARKETING_INTAKE_SCENARIOS]);
     expect(org.floor).toBeUndefined();
   });
-  it("every service of org/services.json that is ordered "
-    + "has a question set, and nothing else has one", () => {
-    const skip = ["always"];
-    const ids = json("org/services.json").services.map(
-      (s: { id: string }) => s.id).filter((i: string) => !skip.includes(i));
-    expect([...ids].sort()).toEqual([...MARKETING_INTAKE_SERVICES].sort());
+  it("every chat starts one question set, and no other set exists", () => {
+    const chats = json("org/service-chats.json").services.map(
+      (s: { intake: string }) => s.intake).sort();
+    expect([...MARKETING_INTAKE_SERVICES].sort()).toEqual(chats);
     for (const s of MARKETING_SIGNUP_SERVICES) {
       expect(MARKETING_INTAKE_SERVICES).toContain(s);
     }
-    const files = readdirSync(new URL("org/intake/", ROOT))
-      .filter((f) => !f.startsWith("every-"))
-      .map((f) => f.replace(/\.json$/, "")).sort();
-    expect(files).toEqual([...MARKETING_INTAKE_SERVICES].sort());
+    const names = readdirSync(new URL("org/intake/", ROOT))
+      .map((f) => f.replace(/\.json$/, ""));
+    const shared = new Set(names.flatMap(
+      (n) => json(`org/intake/${n}.json`).with ?? []));
+    expect(names.filter((n) => !n.startsWith("every-") && !shared.has(n))
+      .sort()).toEqual(chats);
   });
 });
 
@@ -102,4 +102,13 @@ it("the website asks the owner's questions in the owner's order", () => {
   const feel = marketingIntakeSet("website").stages[1]!.questions
     .find((x) => x.id === "feel")!;
   expect(feel.choices).toHaveLength(3);
+});
+
+// Google search is part of the paid ads service (LEDGER 5dk): its
+// campaign types are asked before payment.
+describe("the paid ads set", () => {
+  it("asks which Google campaign types", () => {
+    const need = marketingIntakeFieldsOf(marketingIntakeSet("paid-social"));
+    expect(need.required).toContain("campaigns");
+  });
 });

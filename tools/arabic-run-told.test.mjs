@@ -14,6 +14,15 @@ import { closeLostRow, releaseRow, releaseTeamRow }
   from './lib/talk-release.mjs';
 
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'arabic-told-'));
+/** A client's job and its one folder under a jobs root. */
+const JOB = 'C-0001-J007';
+const ordered7 = (root) => {
+  const file = path.join(root, 'clients', 'C-0001', 'jobs',
+    `${JOB}-website`, 'order.json');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify({ jobNumber: JOB }));
+  return file;
+};
 const LINES = [{ id: 'a', ar: 'نص', en: 'text' }];
 /** The gate with stand-in seats: `answer()` is what its run comes to. */
 const gate = (answer) => ({ marketingRuntimeSeats: () => ({}),
@@ -49,16 +58,14 @@ const says = (rows, ...parts) => {
 
 test('held for an order: one row on that order, gone once approved',
   async () => {
-    const w = world('J-7');
-    const file = path.join(w.root, 'J-7', 'order.json');
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, '{"jobNumber":"J-7"}');
+    const w = world(JOB);
+    const file = ordered7(w.root);
     assert.equal(await w.go(held), 3);
     assert.equal(await w.go(held), 3);
-    says(openRows(file, 'J-7'), 'the verb is wrong', 'cd ');
+    says(openRows(file, JOB), 'the verb is wrong', 'cd ');
     assert.deepEqual(w.team(), []);
     assert.equal(await w.go(approved), 0);
-    assert.deepEqual(openRows(file, 'J-7'), []);
+    assert.deepEqual(openRows(file, JOB), []);
   });
 
 test('held for no order: one row on the list of all jobs', async () => {
@@ -92,15 +99,13 @@ test('the row\'s command is read as printed, no dot on its last word',
 
 test('an account manager\'s release takes no row the gate still holds',
   async () => {
-    const w = world('J-7');
-    const file = path.join(w.root, 'J-7', 'order.json');
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, '{"jobNumber":"J-7"}');
+    const w = world(JOB);
+    const file = ordered7(w.root);
     await w.go(held);
-    const [row] = openRows(file, 'J-7');
-    await releaseRow(file, 'J-7', { matter: row.matter, words: 'Seen.',
+    const [row] = openRows(file, JOB);
+    await releaseRow(file, JOB, { matter: row.matter, words: 'Seen.',
       by: 'account-manager' });
-    assert.equal(openRows(file, 'J-7').length, 1);
+    assert.equal(openRows(file, JOB).length, 1);
   });
 
 test('on the list of all jobs each job has its own row', async () => {
@@ -131,30 +136,28 @@ const giveUp = (row) => spawnSync('bash', ['-lc', row.why
 for (const [name, ordered] of [['an order', true], ['no order', false]]) {
   test(`a job given up closes its own row only, on record: ${name}`,
     async () => {
-      const w = world('J-7');
-      const file = path.join(w.root, 'J-7', 'order.json');
-      if (ordered) {
-        fs.mkdirSync(path.dirname(file), { recursive: true });
-        fs.writeFileSync(file, '{"jobNumber":"J-7"}');
-      }
-      const rows = () => (ordered ? openRows(file, 'J-7') : w.team());
+      const job = ordered ? JOB : 'J-7';
+      const w = world(job);
+      const file = ordered ? ordered7(w.root) : undefined;
+      const rows = () => (ordered ? openRows(file, JOB) : w.team());
       await w.go(held);
       // another job's row, on the list of all jobs
       await run('plain', { job: 'J-9', 'jobs-root': w.root, out: temp(),
         log: path.join(temp(), 'spend.jsonl') },
       { gate: gate(held), lines: LINES });
-      const got = giveUp(rows().find((r) => r.matter.includes('J-7')));
+      const got = giveUp(rows().find((r) => r.matter.includes(job)));
       assert.equal(got.status, 0, got.stderr);
-      const left = [...(ordered ? openRows(file, 'J-7') : []), ...w.team()]
+      const left = [...(ordered ? openRows(file, JOB) : []), ...w.team()]
         .map((r) => r.matter);
       assert.deepEqual([...new Set(left)], ['arabic-approve/J-9/plain']);
       const kept = JSON.parse(fs.readFileSync(path.join(ordered
         ? path.dirname(file) : w.root, 'given-up.json')));
       assert.deepEqual(kept.map((r) => [r.matter, r.by, r.why]),
-        [['arabic-approve/J-7/plain', 'account-manager',
+        [[`arabic-approve/${job}/plain`, 'account-manager',
           'The client stopped.']]);
       // it approves nothing: the same job asks the gate again
       await w.go(held);
-      assert.ok(rows().some((r) => r.matter === 'arabic-approve/J-7/plain'));
+      assert.ok(rows().some((r) => r.matter
+        === `arabic-approve/${job}/plain`));
     });
 }

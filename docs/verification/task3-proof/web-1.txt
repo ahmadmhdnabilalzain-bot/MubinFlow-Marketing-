@@ -1,0 +1,43 @@
+Share WEB-1, run on 87fa3b8402 in a clean detached tree.
+No model call, no paid call (ANTHROPIC_BASE_URL at a dead port).
+
+apps/web, shard 1/2
+  files: 153 passed, 14 failed, of 167
+  tests: 1191 passed, 2 failed, 56 skipped, of 1249
+  12 of the 14 files fail before their tests run (hence the skips)
+packages/worker-service, whole
+  files: 325 passed, 3 failed, 1 skipped, of 329
+  tests: 2168 passed, 3 failed, 2 skipped, of 2173
+
+Every red below was run again alone and stayed red. The demo, chat,
+first-shot and three worker files were run on 998bfc1ea8: all pass.
+
+Mended after the run
+  worker tests/combo-order-live: the rig's free recommendation filed
+    a stray draft client brief, so two version 1 briefs awaited one
+    yes (packages/signup/tests/kit.ts). Now 2/2; signup suite 206/206.
+  web tests/chat-silent-walk: the concept was filed without what it
+    cites and the client's yes (the test now files both). Now 5/5.
+
+Still red
+  web tests/demo-seed, tests/first-shot and the e2e files sign-orders,
+    figures, ads-cause, launch-walk, journeys, search, ads-account,
+    team-rows, client, production, owner: the demo run stops; the
+    store refuses the study's documents, as they build on a client
+    brief the client has not said yes to.
+  worker tests/calendar-walk: the same refusal.
+  worker tests/service-take-closed: goes red at addc675861, the join
+    of the brief-yes rule; green at e556732e95. Not mended.
+
+Not run
+  The two suites whole again after the two mends.
+
+Second pass, after the brief-yes mends (on dad00c80d8 + 0e3621fedc)
+  packages/worker-service whole: 2171 passed, 2 skipped, of 2173
+  apps/web shard 1/2: 149 files passed; the 18 e2e files did not
+    start (a dev server left from a cut-off run held the folder);
+    run again after stopping it: 18 files, 77 tests, all passed
+  packages/marketing whole: 5186 passed, 5 failed on time limits;
+    the 3 files run alone with a longer limit: 36/36
+  packages/pilot whole: 70 passed, 1 failed (tests/par.test.ts)
+    par passes on 998bfc1ea8 and already fails on e556732e95

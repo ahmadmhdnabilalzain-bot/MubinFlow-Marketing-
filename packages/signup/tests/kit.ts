@@ -37,12 +37,19 @@ export const PERIOD_KEY = "2026-12-20-45d";
 export const keyOf = (o: { period: MarketingPlanPeriod }) =>
   marketingPeriodKey(o.period);
 
+/** What the agency sells in these tests, each at its full price. */
+export const SERVICE = "website";
+export const PRICES: PriceTable = { "organic-social-1": 500_000,
+  "organic-social-2": 800_000, website: 400_000,
+  "paid-social": 300_000, "logo-identity": 200_000 };
 export function world(opts: { strict?: boolean;
   /** LEDGER 4re: what a job order's payment waits on. */
   brief?: { confirmed: boolean }; prices?: PriceTable;
   paymentsOn?: boolean;
   /** LEDGER 5ca: a practice client, and who hears of an unset price. */
-  practice?: boolean; unpriced?: (client: string) => void } = {}) {
+  practice?: boolean; unpriced?: (client: string) => void;
+  /** The key of the period the client entered at set-up. */
+  planned?: string } = {}) {
   const host = marketingMemoryHost({ start: "2026-12-07T09:00:00.000Z" });
   const t = Date.parse("2026-12-07T09:00:00Z");
   const now = () => new Date(t);
@@ -51,24 +58,27 @@ export function world(opts: { strict?: boolean;
   const brief = { confirmed: opts.brief?.confirmed ?? true };
   const book = storeBook(host.ports.store, host.capabilities.billing);
   const texts = loadTexts(path.join(here, "..", "texts"));
+  // the owner's table of this world: a test may change a price
+  const prices = (opts.prices ?? { ...PRICES }) as Record<string, number>;
   const flow = createFlow({ book, proof: proof.port, pay: pay.port,
     supplier, texts, now,
     tiers: storeTiers(host.ports.store, now),
     ...(opts.strict ? { strictJobs: true } : {}),
+    ...(opts.planned ? { planned: async () => opts.planned } : {}),
     // every order is paid for only on a full intake list and a price
     listMissing: async () => brief.confirmed ? [] : ["your brief"],
-    ...(opts.prices ? { prices: opts.prices } : {}),
+    prices,
     ...(opts.practice ? { practice: async () => true } : {}),
     ...(opts.unpriced
       ? { unpriced: async (c: string) => opts.unpriced!(c) } : {}),
     ...(opts.paymentsOn === undefined ? {}
       : { paymentsOn: () => opts.paymentsOn! }) });
-  return { flow, book, proof, pay, texts, supplier, now, host, brief };
+  return { flow, book, proof, pay, texts, supplier, now, host, brief,
+    prices };
 }
 
-/** A new client signed up and holding an order for its period. */
-export async function signedUp(w: ReturnType<typeof world>,
-  service?: string) {
+/** A new client signed up, with nothing else on file. */
+export async function newClient(w: ReturnType<typeof world>) {
   const s = await w.flow.start("Owner@Example.test");
   if (!s.ok) throw new Error(s.message);
   await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
@@ -78,8 +88,15 @@ export async function signedUp(w: ReturnType<typeof world>,
     business: "Rimal Cafe", terms: w.texts.terms.version,
     privacy: w.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
-  await giveRecommendation(w, c.client);
-  const o = await w.flow.choose(c.client, "standard", PERIOD, service);
+  return c.client;
+}
+
+/** A new client signed up and holding an order for its period. */
+export async function signedUp(w: ReturnType<typeof world>,
+  service?: string) {
+  const c = { client: await newClient(w) };
+  const o = await w.flow.choose(c.client, "", PERIOD,
+    service ?? SERVICE);
   if (!o.ok) throw new Error(o.message);
   return { client: c.client, order: o.order };
 }
@@ -100,7 +117,12 @@ export async function giveRecommendation(w: ReturnType<typeof world>,
     "agency-recommendation.json"), "utf8"))) as
     { envelope: object; body: object };
   edit?.(f.body);
-  // what it cites is on file first, as after a real study
+  // what it cites is on file first, as after a real study. A study is
+  // free and runs before any brief: no stray brief stands in for the one
+  // the paid job writes, which the client then says yes to.
+  const env = f.envelope as { builtFrom?: { artifact: string }[] };
+  env.builtFrom = (env.builtFrom ?? []).filter((x) =>
+    x.artifact !== "client-brief");
   const r = await createCited(w.host.ports.store, client, { client,
     envelope: { ...f.envelope, client }, body: f.body } as never);
   if (!r.ok) throw new Error(r.message);

@@ -35,12 +35,15 @@ import { printOf } from './ask-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { fileSaid, onFile } from './work-print.mjs';
 import { readAs, writeRead } from './file-lock.mjs';
+import { FULL } from './talk-hollow.mjs';
+import { Unpointed, withPoints } from './talk-door.mjs';
 import { leaseTalk } from './talk-lease.mjs';
 import { parseJson } from './own-record.mjs';
 import { spokenOf, unsaid } from './said-words.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
+import { rulerAsks } from './talk-manager.mjs';
 import { ruledText, unasked, unlifted, unsettled, waits, replaced,
   stillHolds } from './talk-state.mjs';
 
@@ -70,11 +73,14 @@ export function whole(text, who) {
   return text;
 }
 
-/** What every ask of a seat's words says. */
-export const FULL = 'Give everything the other needs to do the work: each '
-  + 'point, in full.';
+export { FULL };
 
 export { unsettled };
+
+/** Who was asked to rule and gave none, where that is what holds it. */
+const noRuling = (t) => (t.ruler && rulerAsks(t) > 0
+  && !t.turns.some((x) => x.kind === 'ruling')
+  ? ` (${t.ruler} was asked to rule and gave none)` : '');
 
 const heldBy = (t) => {
   // another build is on its way through: that is what is waited for
@@ -83,7 +89,7 @@ const heldBy = (t) => {
   if (unasked(t)) return 'ruled "stands", not yet looked at';
   if (!waits(t)) {
     const why = silentHeld(t) ? ` (${t.turns.findLast((x) => x.refusal)
-      .text})` : '';
+      .text})` : noRuling(t);
     return `${t.state}, not confirmed${why}`;
   }
   if (onFile(t)) return `held: ${fileSaid(t)}`;
@@ -305,6 +311,7 @@ function handedOn(r, t, spec, at) {
 }
 
 async function kept(talks, i, spec) {
+  withPoints(talks[i]);
   if (spec.work) talks[i] = { ...talks[i], work: spec.work() };
   await spec.save?.();
 }
@@ -406,7 +413,10 @@ async function settled(talks, spec, at) {
     await kept(talks, i, spec);
   };
   try {
-    await moves();
+    try { await moves(); } catch (e) {
+      if (!(e instanceof Unpointed)) throw e;
+      await file(leftOut(talks[i], e, at()));
+    }
     // before the row is looked at: what a "stands" did not lift has one
     await liftOn(talks, i, spec, !before);
   } finally {
@@ -443,6 +453,12 @@ async function settled(talks, spec, at) {
     }
   }
 }
+
+/** The talk as it stands, with who left what out: held as for a silent
+ * seat. No round is spent and nothing closes. */
+const leftOut = (t, e, at) => ({ ...t, turns: [...t.turns, {
+  by: onRoster(e.seat) ? e.seat : t.asker, kind: 'event', text: e.message,
+  at, refusal: true, silent: true }] });
 
 function told(t, { nextRun }) {
   if (!unsettled(t)) return rowClosed(t);
