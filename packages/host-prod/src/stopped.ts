@@ -211,6 +211,9 @@ export const unitRan = (h: ProdHost) =>
 
 /** Said on the row where the work may end without a unit that says so. */
 const CLOSED_BY: Record<string, string> = {
+  "finish-act": ". This closes when the same timeline is finished for the "
+    + "same placements; a person closes it where a changed timeline took "
+    + "its place.",
   "website-order-start": ". This closes when a later try starts the order "
     + "or the clock takes a website order forward; for any other order a "
     + "person closes it once it has started, as nothing here can tell.",

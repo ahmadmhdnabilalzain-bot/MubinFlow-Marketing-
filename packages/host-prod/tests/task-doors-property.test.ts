@@ -16,11 +16,13 @@ import type { Hand } from "./kit";
 
 type Work = { kind: string; payload: (n: number) => unknown };
 
-const act = (jobNumber: string) => () => ({
-  job: { piece: "reel-1", act: "grade", engine: "blender" },
-  run: { task: { period: "2026-12", jobNumber } } });
-const sent = (order: string, piece: string) => () => ({ order, piece,
-  platform: "instagram" });
+// two jobs share the piece id and the key; a job has two profiles
+const act = (jobNumber: string, profile: string) => () => ({
+  job: { piece: "reel-1", act: "export", engine: "blender", key: "key-1" },
+  run: { task: { period: "2026-12", jobNumber } },
+  input: { piece: "reel-1", timeline: "c/other/aaaa.json", profile } });
+const sent = (order: string, piece: string, accountId = "a1") => () =>
+  ({ order, piece, platform: "instagram", accountId });
 const day = (platform: string) => (n: number) => ({ platform,
   day: `2026-12-${String(1 + (n % 28)).padStart(2, "0")}` });
 const fixed = (v: unknown) => () => v;
@@ -44,9 +46,10 @@ const WORKS: Work[] = [
   ...W("website-order-start", fixed({ order: "O-1" }),
     fixed({ order: "O-2" })),
   ...W("profile-study", fixed({ order: "O-1" }), fixed({ order: "O-2" })),
-  ...W("finish-act", act("MF-1"), act("MF-2")),
+  ...W("finish-act", act("MF-1", "instagram.reel"),
+    act("MF-2", "instagram.reel"), act("MF-1", "tiktok.video")),
   ...W("social-post", sent("O-1", "p-1"), sent("O-1", "p-2"),
-    sent("O-2", "p-1")),
+    sent("O-2", "p-1"), sent("O-1", "p-1", "a2")),
 ];
 
 const ENDS = ["fail", "out-of-tries", "not-done", "done", "lost-worker",

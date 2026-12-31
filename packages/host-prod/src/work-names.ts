@@ -42,14 +42,24 @@ function paymentOf(body: string): string {
   return field(e.data?.object?.id ?? e.session ?? e.id, "payment");
 }
 
+/** The stored timeline a film was made from, by its file's name. */
+const cutOf = (ref: string) =>
+  ref.slice(ref.lastIndexOf("/") + 1).replace(/\.[a-z0-9]+$/, "");
+
+/** The placements a deliverable is for: one film's, or each picture's. */
+const placed = (i: FinishPayload["input"]) =>
+  [...(i.profile ? [i.profile] : []), ...[...i.profiles ?? []].sort()];
+
 /** What a finishing act makes. A piece's id is its slot in a calendar
  * and comes again in another job or month, so the job (where the task
  * is billed to one) and the period stand before it; a draft is not the
- * deliverable. A fresh try has a new key and the same name. */
+ * deliverable, and each timeline and each profile is a deliverable of
+ * its own. A fresh try has a new key and the same name. */
 const made = (p: FinishPayload): string => [
   ...(p.run?.task?.jobNumber ? [p.run.task.jobNumber] : []),
   field(p.run?.task?.period, "period"),
   field(p.job?.piece, "piece"), field(p.job?.act, "act"),
+  cutOf(field(p.input?.timeline, "timeline")), ...placed(p.input),
   ...(p.job?.engine === "draft" ? ["draft"] : []),
 ].join(".");
 
@@ -67,7 +77,7 @@ export const WORK: { [K in UnitKind]:
   "profile-study": (p) => field(p.order, "order"),
   "finish-act": made,
   "social-post": (p) => [field(p.order, "order"), field(p.piece, "piece"),
-    field(p.platform, "platform")].join("."),
+    field(p.platform, "platform"), field(p.accountId, "account")].join("."),
 };
 
 const isKind = (k: string): k is UnitKind => Object.hasOwn(WORK, k);

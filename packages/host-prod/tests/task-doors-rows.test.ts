@@ -30,8 +30,10 @@ const SAMPLE: { [K in UnitKind]: Payloads[K] } = {
   "website-order-start": { order: "O-1" },
   "profile-study": { order: "O-1" },
   "finish-act": { job: { piece: "reel-1", act: "grade" },
-    run: { task: { period: "2026-12" } } } as never,
-  "social-post": { order: "O-1", piece: "p-1", platform: "x" } as never,
+    run: { task: { period: "2026-12" } },
+    input: { piece: "reel-1", timeline: "c/other/aaaa.json" } } as never,
+  "social-post": { order: "O-1", piece: "p-1", platform: "x",
+    accountId: "a1" } as never,
 };
 
 const clock = (h: H) => h.time.ms as Hand;

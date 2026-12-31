@@ -67,7 +67,7 @@ export type FinishJob = {
 export type FinishPayload = {
   job: FinishJob; run: import("./toolhost-types").MarketingToolRun;
   input: { piece: string; timeline: string; profile?: string;
-    times?: number[] };
+    profiles?: string[]; times?: number[] };
 };
 
 /** The jobs of finishing. The memory one runs the work in the
