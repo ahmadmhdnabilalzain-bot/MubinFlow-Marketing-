@@ -11,6 +11,52 @@ index 61a01f1354..872d75af89 100644
    OUT=$(mktemp -d "${TMPDIR:-/tmp}/proof-XXXXXX")
    echo "results in $OUT"
  }
+diff --git a/tools/lead/proof/rigs/seams.py b/tools/lead/proof/rigs/seams.py
+index a94197d59a..8f1b3c91b8 100644
+--- a/tools/lead/proof/rigs/seams.py
++++ b/tools/lead/proof/rigs/seams.py
+@@ -2,8 +2,8 @@
+ 
+ SEAMS = [
+     ('tools/lib/social-order-vet.mjs',
+-     ': await realPorts(c, o, a.dir) });',
+-     ': Object.assign(await realPorts(c, o, a.dir),'
++     ': await realPorts(c, o, a.dir, a.id) });',
++     ': Object.assign(await realPorts(c, o, a.dir, a.id),'
+      ' globalThis.zzOver ?? {}) });'),
+     ('tools/lib/gen-loop-talk.mjs',
+      "() => ask(ctx, step, model, handed(ctx, 'judge', task)));",
+diff --git a/tools/lead/proof/rigs/seats.mjs b/tools/lead/proof/rigs/seats.mjs
+index 343af79d67..0421368daf 100644
+--- a/tools/lead/proof/rigs/seats.mjs
++++ b/tools/lead/proof/rigs/seats.mjs
+@@ -4,6 +4,7 @@ import fs from 'node:fs';
+ import os from 'node:os';
+ import path from 'node:path';
+ import { withFixed } from './gen-loop-testkit.mjs';
++import { pointedReply } from './points-testkit.mjs';
+ import { standInReading } from './prompt-write.mjs';
+ import { wholeList } from './genfilm-prepared-kit.mjs';
+ 
+@@ -113,9 +114,17 @@ function prompt(t) {
+     + plan.slice(at + 37).trim();
+ }
+ 
++// the request for points comes after the task: the seat is matched on the
++// task alone, and its reply carries the points as the test runs' seats do
++const ASKED = /\n(?=Add a field named |End with one last)/;
++
+ /** `message` of one seat call, answered. */
+ export function answer(message) {
+-  const t = String(message);
++  const all = String(message);
++  return pointedReply(all, own(all.split(ASKED)[0]));
++}
++
++function own(t) {
+   const sp = t.lastIndexOf('square brackets.\n\n');
+   if (/Direct the delivery of this spoken line/.test(t) && sp >= 0
+     && !/--- draft ---/.test(t)) {
 diff --git a/tools/lead/proof/rigs/website-days.ts b/tools/lead/proof/rigs/website-days.ts
 index f26e85df9c..2d703abf4b 100644
 --- a/tools/lead/proof/rigs/website-days.ts
