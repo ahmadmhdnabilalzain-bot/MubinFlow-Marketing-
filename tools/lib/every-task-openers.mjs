@@ -135,7 +135,8 @@ function builtBy(row, text, before) {
   if (!/^\w+$/.test(row)) return undefined;
   // the nearest `row` above the call: a file may name many so
   const re = new RegExp(`\\bconst ${row}\\b[^;]*?\\b(\\w+)\\(`, 'g');
-  const made = [...text.slice(0, before).matchAll(re)].at(-1)?.[1];
+  const made = [...text.matchAll(re)]
+    .filter((m) => m.index + m[0].length <= before).at(-1)?.[1];
   const at = made ? text.lastIndexOf(`const ${made} = (`) : -1;
   const open = at < 0 ? -1 : text.indexOf('({', at);
   if (open < 0) return undefined;
