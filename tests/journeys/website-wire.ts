@@ -37,7 +37,7 @@ const own = (lang: Lang) => [
   { field: "domain", value: "None yet: we will buy demobakery.ae" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "enquiries", value: "WhatsApp, answered by Noor" },
-  { field: "licence", value: "Trade licence number shown as given" }];
+  { field: "licence", value: "Trade licence 1234567, Dubai" }];
 /** The whole list, the walk's own words over the stand-in's. */
 const floor = (lang: Lang) => {
   const mine = own(lang);
@@ -65,6 +65,17 @@ const GUARD = { benchmarks: [{ url: "https://example.com/cakes",
   like: "calm layout" }], assets: { copy: true, photos: true,
   logo: true }, deliverables: LIST };
 
+/** As the seat must: the logo line is recorded from the attached file,
+ * which it names. */
+const named = <T extends { floor?: { field: string }[] }>(t: T,
+  i: unknown): T => {
+  const file = (i as { state: { uploads: { name: string; ref: string }[] } })
+    .state.uploads.find((u) => u.name === "logo.svg")?.ref;
+  return t.floor ? { ...t, floor: file ? t.floor.map((f) =>
+    f.field === "logoFiles" ? { ...f, file } : f)
+    : t.floor.filter((f) => f.field !== "logoFiles") } : t;
+};
+
 /** The chat to the signed intake: start, three client turns, the
  * client's yes, the hand-over. Returns each step's answer. */
 export async function briefChat(w: World, client: string, order: string,
@@ -81,8 +92,8 @@ export async function briefChat(w: World, client: string, order: string,
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     // consent lines stand as ones the client agreed earlier, and each
     // example is opened before it is recorded
-    agent: opening(holding(async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never))),
+    agent: opening(holding(async (i) => named(wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never), i))),
     reviewer: yesReviewer });
   const started = await chat.start({ client, order, service: "website" });
   const said: { ok: boolean }[] = [started];
