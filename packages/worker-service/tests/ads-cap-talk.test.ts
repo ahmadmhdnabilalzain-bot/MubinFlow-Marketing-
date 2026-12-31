@@ -228,15 +228,16 @@ describe("the click cap before the plan", () => {
       expect((await w.talks())[0]).toMatchObject({ stands: false });
     });
 
-  it("a ruling refused holds the plan and calls no seat again",
+  it("a question asked again waits for each side's own time",
     async () => {
       const w = world((a) => a.flag === "stands"
         ? { yes: true, words: "It stands." } : NO);
       await w.r.pay();
       await w.run(1);
       const calls = w.asks.length;
+      // five passes at one hour: one asking a side, not one a pass
       await w.run(5, 1);
-      expect(w.asks).toHaveLength(calls);
+      expect(w.asks).toHaveLength(calls + 2);
       await nothing(w.r);
     });
 

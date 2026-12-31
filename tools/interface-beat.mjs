@@ -75,7 +75,7 @@ export async function oursOf(spec, base, lib = library) {
   for (const call of spec.mcp.calls ?? []) {
     const r = await c.callTool(call);
     out.push(`=== tool ${call.name} ${JSON.stringify(call.arguments)} `
-      + `===\n${clip(r.content[0].text, 5000)}`);
+      + `===\n${r.content[0].text}`);
   }
   await c.close();
   return { text: clip(out.join('\n\n')), version };

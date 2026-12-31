@@ -69,14 +69,15 @@ describe("no word of a talk is filled in", () => {
 });
 
 describe("after a ruling", () => {
-  it("rules again on a no, three times, then calls no one", async () => {
+  it("answers a no once, then the same one calls no one", async () => {
     const talks: MarketingTalk[] = [];
     const no = seats({ have: async () => ({ confirmed: false,
       words: "I cannot do that." }) });
     await expect(run(talks, no.s)).rejects
       .toThrow(/has not confirmed.*I cannot do that/);
     expect(talks[0]!.turns!.filter((t) => t.kind === "confirm")).toEqual([]);
-    expect(no.asked.filter((x) => x === "rule")).toHaveLength(3);
+    // the ruling, and the answer to the one question
+    expect(no.asked.filter((x) => x === "rule")).toHaveLength(2);
     const yes = seats();
     for (let n = 0; n < 10; n += 1) {
       await expect(run(talks, yes.s)).rejects.toThrow(/I cannot do that/);
