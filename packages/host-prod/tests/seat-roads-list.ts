@@ -99,9 +99,6 @@ export const SEAT_ROADS: Record<string, Road> = {
   "worker-service/src/watch-after-hook.ts": { walks: [
     "watch-after watcher",
     "watch-after rewrite"] },
-  "worker-service/src/cli.ts": { walks: [],
-    notWalked: "joins the worker to claudeWatchAfter, walked in "
-      + "watch-seats.ts " },
   "worker-service/src/index.ts": { walks: [],
     notWalked: "exports only " },
   "runner/src/consent-reader.ts": { walks: [

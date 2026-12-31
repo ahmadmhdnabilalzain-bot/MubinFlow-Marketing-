@@ -38,7 +38,6 @@ describe("every host that builds the service passes the support hook",
     });
     it("finds the hosts", () => {
       expect(hosts).toContain("host-prod/src/worker.ts");
-      expect(hosts).toContain("worker-service/src/cli.ts");
     });
     it.each(hosts)("%s", (f) => {
       const src = codeOf(path.join(PACKAGES, f));

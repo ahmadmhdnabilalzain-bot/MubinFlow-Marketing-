@@ -11750,3 +11750,556 @@ docs/briefs/course-upgrade.md | before 25 Dec and nothing reads it | paths in co
 docs/briefs/gulf-reader.md | before 25 Dec and nothing reads it | paths in code, data, checks, guides | 4222 | bf7faf7b187cf4d0
 docs/briefs/s2-d2-policy-corrections.md | before 25 Dec and nothing reads it | paths in code, data, checks, guides | 4651 | 1517d2be888443d8
 lab/w-site-mubinflow/readback-run.txt | website order files nothing reads | path,name,folder in code, tests, data, kept papers (26 Dec, again today); still named in old records only | 3408 | 45e85337e2ad6187
+
+## Third pass, 31 December: files nothing names (551)
+docs/verification/captions/ar-9x16-captions-frame.png | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 48309 | 1100f5db300c73db
+docs/verification/captions/ar-9x16-captions.ass | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 1074 | 384b23e15b3167fd
+docs/verification/captions/ar-9x16-captions.srt | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 259 | a96f1b387bc8688b
+docs/verification/captions/ar-stub-9x16-captions-frame.png | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 31851 | 4d6dca7966496571
+docs/verification/captions/ar-stub-9x16-captions.ass | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 1076 | 65389dafd92af099
+docs/verification/captions/ar-stub-9x16-captions.srt | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 262 | b15073320c2cb6d5
+docs/verification/captions/en-1x1-captions-frame.png | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 49562 | 8fecd859389539f7
+docs/verification/captions/en-1x1-captions.ass | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 1246 | 0a8693ce3cf700ed
+docs/verification/captions/en-1x1-captions.srt | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 393 | be90dd5f9ae4c9f9
+docs/verification/captions/en-4x5-captions-frame.png | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 55490 | 3606a5092e7954c4
+docs/verification/captions/en-4x5-captions.ass | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 1246 | f1ff3997ac4ec874
+docs/verification/captions/en-4x5-captions.srt | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 393 | be90dd5f9ae4c9f9
+docs/verification/captions/en-9x16-captions-frame.png | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 61833 | a28b27716c1497d8
+docs/verification/captions/en-9x16-captions.ass | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 1246 | 10e310d131277ef5
+docs/verification/captions/en-9x16-captions.srt | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 393 | be90dd5f9ae4c9f9
+docs/verification/captions/voice-en.wav | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 623248 | 3d5af11edc1a29f1
+docs/verification/gap-lib-ui/actions-ar-dark.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 107062 | e166d58d4be7c6ef
+docs/verification/gap-lib-ui/actions-en-light.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 120511 | 619cb7d55dda8e87
+docs/verification/gap-lib-ui/feedback-ar-dark.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 165238 | 594142e4ed0413b2
+docs/verification/gap-lib-ui/feedback-en-light.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 185327 | 5503048c4098c80b
+docs/verification/gap-lib-ui/layout-ar-dark.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 288781 | 8ebb2ac1818bd263
+docs/verification/gap-lib-ui/layout-en-light.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 336745 | c2fab16f9014f73f
+docs/verification/reframe/edit-1x1-grab.png | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 235566 | 1930c0d2ad6e1321
+docs/verification/reframe/edit-1x1.mp4 | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 347424 | abae7b9cf652683c
+docs/verification/reframe/edit-1x1.otio | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 11158 | 95b174bf9c9db291
+docs/verification/reframe/edit-4x5-grab.png | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 171728 | 6c74e8f5c6043afe
+docs/verification/reframe/edit-4x5.mp4 | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 345848 | d34a6db9ed1b2b9c
+docs/verification/reframe/edit-4x5.otio | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 11158 | c337e3a284b261a7
+docs/verification/reframe/edit-9x16-grab.png | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 115291 | 187b21e74c88f2ae
+docs/verification/reframe/edit-9x16.mp4 | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 327444 | a6b44a42d75ae371
+docs/verification/reframe/edit-9x16.otio | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 11165 | 74833d4302dc3d27
+docs/verification/reframe/edit-beats.json | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 525 | ef8fdab596bd6b54
+docs/verification/reframe/edit-master.otio | outputs of a run; its .txt record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 14136 | 17fd476c0eaafda7
+lab/gap-ban-fit-b/1440-ltr-beam.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 23024 | b19282ea9e4ca767
+lab/gap-ban-fit-b/1440-ltr-lanyard-dragged.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 34830 | 37b6e8ca64c22700
+lab/gap-ban-fit-b/1440-ltr-lanyard-thrown.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 32578 | 7f3f14d3e09bb166
+lab/gap-ban-fit-b/1440-ltr-lanyard.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 32664 | 1b6326e03225b174
+lab/gap-ban-fit-b/1440-ltr-reduced-beam.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 27363 | 8b09957d4b35507f
+lab/gap-ban-fit-b/1440-ltr-reduced-lanyard.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 29523 | 32bcb601b0a07dfd
+lab/gap-ban-fit-b/1440-rtl-beam.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 23618 | 8fdc75ff84dc4822
+lab/gap-ban-fit-b/1440-rtl-lanyard.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 32420 | fb9d8690b1816144
+lab/gap-ban-fit-b/1440-rtl-reduced-beam.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 25825 | 14974f97d3a89fe1
+lab/gap-ban-fit-b/1440-rtl-reduced-lanyard.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 28684 | 0bea218bb5723971
+lab/gap-ban-fit-b/375-ltr-beam.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 15959 | 4006f59974193817
+lab/gap-ban-fit-b/375-ltr-lanyard-dragged.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 25478 | 6e5b1ef86e1be434
+lab/gap-ban-fit-b/375-ltr-lanyard-thrown.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 21883 | 13831596d2a7481c
+lab/gap-ban-fit-b/375-ltr-lanyard.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 23687 | ae4fd8db28f97edc
+lab/gap-ban-fit-b/375-ltr-reduced-beam.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 16417 | 2df17a89ccf1f684
+lab/gap-ban-fit-b/375-ltr-reduced-lanyard.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 21092 | f317148909b8147f
+lab/gap-ban-fit-b/375-rtl-beam.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 15573 | ff5ce5bd27732e3c
+lab/gap-ban-fit-b/375-rtl-lanyard.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 23414 | a5cc92925928b006
+lab/gap-ban-fit-b/375-rtl-reduced-beam.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 15287 | d33c55ab952fde7c
+lab/gap-ban-fit-b/375-rtl-reduced-lanyard.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 20230 | 358f11073347e50e
+lab/gap-depth-relight/1440-no-script.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 83300 | 6a4f0b571179b62a
+lab/gap-depth-relight/1440-normal.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 110272 | 63c9307de0b3d816
+lab/gap-depth-relight/1440-reduced.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 116756 | d31d29f606b8f15e
+lab/gap-depth-relight/390-no-script.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 21522 | b64323b08a8d2c3a
+lab/gap-depth-relight/390-normal.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 33360 | ee9ffdbf782eeba8
+lab/gap-depth-relight/390-reduced.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 34118 | 88f6f9683f3afbb3
+lab/w-blocks/bento-en-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 106095 | 6eba12ad3ca2e633
+lab/w-blocks/cinematic-ar-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 162625 | 9a3a62153c43ac16
+lab/w-blocks/cinematic-ar-390.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 223137 | fe2b51b049add13e
+lab/w-blocks/compare-en-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 69328 | ee99e490c8c37605
+lab/w-blocks/editorial-ar-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 157548 | b1fc693560dc1f68
+lab/w-blocks/editorial-ar-390.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 219656 | a68267e02aa991e9
+lab/w-blocks/figures-en-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 98418 | 603ac469450a2482
+lab/w-blocks/footer-en-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 33638 | 6fbee59479bef317
+lab/w-blocks/object-en-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 62187 | 38bd5dcb0b991443
+lab/w-blocks/precision-ar-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 142336 | fb79de633a885dae
+lab/w-blocks/precision-ar-390.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 220787 | 653d926945a80ac1
+lab/w-blocks/pricing-en-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 53899 | 78db6acf6eff379e
+lab/w-blocks/proof-en-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 77265 | 946d6d07e2d2fe5c
+lab/w-blocks/story-en-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 78190 | fb96f456793c63ae
+lab/w-blocks/switch-en-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 63767 | 5f1c546a15dbcf19
+lab/w-blocks/timeline-en-1440.jpg | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 88310 | 9bd7bb545c2634a3
+lab/w-gap-image-fx/out/amber-oil.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 67365 | 28623e8e2300121a
+lab/w-gap-image-fx/out/anaglyph-3d.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 111551 | 4f22fd7e5f412e0c
+lab/w-gap-image-fx/out/arena-glyph.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 91821 | 90a7ac23da1aeb31
+lab/w-gap-image-fx/out/ascii-art-generator.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 118372 | f299d1b1d8292cee
+lab/w-gap-image-fx/out/astral-dust.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 75468 | 27f931634617f7cc
+lab/w-gap-image-fx/out/bit-plate.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 184945 | 563bb754abfd8a14
+lab/w-gap-image-fx/out/black-ice.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 63133 | 7756dee009afc7cf
+lab/w-gap-image-fx/out/blueprint.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 117705 | 9f7af2bc77319289
+lab/w-gap-image-fx/out/braille-gradient.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 93279 | e5cb088ff456e2f9
+lab/w-gap-image-fx/out/chroma-shift.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 82334 | 1838bfc80c80ce5d
+lab/w-gap-image-fx/out/chrome-scales-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 147347 | 521251a1b5f7a3db
+lab/w-gap-image-fx/out/code-mist.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 211872 | bb75cace4e55824a
+lab/w-gap-image-fx/out/contour-map-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 57329 | 7729bd6b28f10a2b
+lab/w-gap-image-fx/out/contour-type-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 47435 | c07d283db2e22f5c
+lab/w-gap-image-fx/out/cross-stitch.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 206368 | e52ad45de4efe280
+lab/w-gap-image-fx/out/crt-filter.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 83177 | 419251b64a87a688
+lab/w-gap-image-fx/out/cyanotype-grain.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 117722 | cd0889dd7b9f6d54
+lab/w-gap-image-fx/out/drift-lines-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 80318 | 0899cfd334683fef
+lab/w-gap-image-fx/out/echo-blur.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 53368 | a2ef6409e6a2a53f
+lab/w-gap-image-fx/out/emboss.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 39574 | 1977c663b23feb75
+lab/w-gap-image-fx/out/engraving.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 191510 | 5b14d1a3efe301f4
+lab/w-gap-image-fx/out/fading-blur.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 108167 | 5b2f0ad2659114ad
+lab/w-gap-image-fx/out/film-grain-effect.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 185549 | c95c09d03de33b1f
+lab/w-gap-image-fx/out/flare-stipple.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 187753 | 22866fe3a2542ca9
+lab/w-gap-image-fx/out/fluted-dusk.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 62801 | 2dcb0bee5bfec351
+lab/w-gap-image-fx/out/fluted-glass.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 59379 | 08f13e03369d83e5
+lab/w-gap-image-fx/out/frosted-glass.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 45582 | b53cd04b2b7a3dd5
+lab/w-gap-image-fx/out/gilded-weave.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 114056 | 3afc263cda570557
+lab/w-gap-image-fx/out/glass-block-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 65341 | 5a873525ae57b7d3
+lab/w-gap-image-fx/out/glass-drift-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 79771 | 3f35430dd760b052
+lab/w-gap-image-fx/out/grain-gradient.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 163539 | 91c6c7c7863cb293
+lab/w-gap-image-fx/out/graphite-plate.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 119995 | 400df94ce3a5c167
+lab/w-gap-image-fx/out/grid-signal.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 190081 | 32f310f6c823833c
+lab/w-gap-image-fx/out/halftone-generator.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 136954 | d0802aa49065b3fc
+lab/w-gap-image-fx/out/holo-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 73546 | 64dc57792acffecd
+lab/w-gap-image-fx/out/image-dithering.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 93320 | 810bcf341f9ee287
+lab/w-gap-image-fx/out/infrared.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 145102 | 092baf71b80b2475
+lab/w-gap-image-fx/out/ink-crosshatch.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 189152 | 3c639b3898e724eb
+lab/w-gap-image-fx/out/ivory-melt.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 33078 | ef70a0cbec4f25b4
+lab/w-gap-image-fx/out/jumbotron.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 230915 | acedfdc4f9f59cbb
+lab/w-gap-image-fx/out/knit.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 108023 | f6335165861cba5b
+lab/w-gap-image-fx/out/lantern-grid.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 137315 | d72360a41cc13767
+lab/w-gap-image-fx/out/letterpress.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 181872 | 6b4888e7ae72b0c6
+lab/w-gap-image-fx/out/light-leak.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 83461 | cb98d0c21287237f
+lab/w-gap-image-fx/out/linocut.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 107867 | b269d31c3ce6df8c
+lab/w-gap-image-fx/out/liquid-code.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 100575 | 8b293c358853f248
+lab/w-gap-image-fx/out/liquid-glass-strips.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 40155 | 447792adf37face1
+lab/w-gap-image-fx/out/luminous-surge.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 126354 | e8554839a27401e8
+lab/w-gap-image-fx/out/marquee.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 187495 | 8a5cbc168e3bdb21
+lab/w-gap-image-fx/out/mezzotint.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 84910 | 84120943aabd2798
+lab/w-gap-image-fx/out/nectar-scan.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 204821 | 2d808a57ff34f7eb
+lab/w-gap-image-fx/out/newsprint-type.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 163998 | d30b3a5b0fd67c6d
+lab/w-gap-image-fx/out/numeral-field.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 197936 | fc2ed70aca94a62f
+lab/w-gap-image-fx/out/opaline-echo.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 155576 | 494e80b0c4ae1c0c
+lab/w-gap-image-fx/out/pixel-art-converter.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 89608 | 4884be869a5be3a9
+lab/w-gap-image-fx/out/pixel-sort.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 48826 | 608e7af022808f3b
+lab/w-gap-image-fx/out/pool-light-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 97519 | e52a7182b6f56499
+lab/w-gap-image-fx/out/press-screen.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 29454 | e8fe6a610d427306
+lab/w-gap-image-fx/out/prism-strands.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 88399 | 5644c61c53ed8fb1
+lab/w-gap-image-fx/out/prismatic-veil.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 99256 | 5d14a8b73dc31f28
+lab/w-gap-image-fx/out/rain-reveal-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 153321 | 18f4ca9c3a962e06
+lab/w-gap-image-fx/out/retro-matrix-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 90169 | bc5b71e609545dba
+lab/w-gap-image-fx/out/riso-glow-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 212308 | 6b50cec3d6e9fd98
+lab/w-gap-image-fx/out/riso-offset.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 97029 | 268e03119c5e2ecc
+lab/w-gap-image-fx/out/satin-dots.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 104130 | fb464b7dac83ea13
+lab/w-gap-image-fx/out/screen-print.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 215416 | ed1158876a690320
+lab/w-gap-image-fx/out/silt-grain.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 124387 | 8c6a311604b93b4d
+lab/w-gap-image-fx/out/silver-hound.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 98712 | ab514350e4ff2389
+lab/w-gap-image-fx/out/silver-moire.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 58104 | acb8cb46ae518651
+lab/w-gap-image-fx/out/sky-lattice.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 180763 | 66154354ae677e51
+lab/w-gap-image-fx/out/slit-scan.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 36983 | e6fe77d0bff993a9
+lab/w-gap-image-fx/out/solarize.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 34782 | 5f9f58e6553a57b3
+lab/w-gap-image-fx/out/spectral-split-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 71559 | 976e1a8ef80ec677
+lab/w-gap-image-fx/out/stained-glass.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 68242 | 069abaeff295e19c
+lab/w-gap-image-fx/out/stardust-rim.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 213195 | 9dfcfe141326e0dc
+lab/w-gap-image-fx/out/thermal.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 46371 | cd484d6d61ce595d
+lab/w-gap-image-fx/out/trace-motion-default-look.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 54549 | aed911dd3400f78d
+lab/w-gap-image-fx/out/tulip-study.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 151624 | 0ec0c5f5b8c1ad73
+lab/w-gap-image-fx/out/vhs-tracking.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 107893 | c976d3e9bf5cfcd5
+lab/w-gap-image-fx/out/vignette-bloom.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 81766 | 93981415b6e8cdbb
+lab/w-gap-image-fx/out/wave-lines.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 113724 | 8fc2b98fa3601b6b
+lab/w-gap-image-fx/out/winged-reverie.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 90525 | b2c10fa2cdc8cff8
+lab/w-gap-image-fx/out/xerox.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 87431 | af8d7a41be1d5f18
+lab/w-gap-image-fx/out/zero-bloom.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 140643 | f858ae5424116bf1
+lab/w-gap-image-fx/pairs/amber-oil/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1911 | 1d503cb53ce926f0
+lab/w-gap-image-fx/pairs/anaglyph-3d/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 939 | 0d888a5635b8617c
+lab/w-gap-image-fx/pairs/arena-glyph/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 794 | 56f9f0f5ecd0533f
+lab/w-gap-image-fx/pairs/ascii-art-generator/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 913 | d15d3660186c8812
+lab/w-gap-image-fx/pairs/astral-dust/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 937 | 820fc4b4c32721c4
+lab/w-gap-image-fx/pairs/bit-plate/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 986 | 0720fd2dff19df7e
+lab/w-gap-image-fx/pairs/black-ice/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 901 | 95f6a65e5397c31e
+lab/w-gap-image-fx/pairs/braille-gradient/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 812 | a80e372cb6e4278a
+lab/w-gap-image-fx/pairs/chroma-shift/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1095 | 65c09cbf4e8f36d7
+lab/w-gap-image-fx/pairs/chrome-scales-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 828 | faac314ffb59b748
+lab/w-gap-image-fx/pairs/contour-map-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 993 | dbde12ac05cfbedb
+lab/w-gap-image-fx/pairs/contour-type-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 869 | 216bc4b26f287306
+lab/w-gap-image-fx/pairs/cross-stitch/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1004 | 6cf0757bf0c2fdc4
+lab/w-gap-image-fx/pairs/crt-filter/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 981 | 330faff86099da4d
+lab/w-gap-image-fx/pairs/drift-lines-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1034 | 5a3f72710d906938
+lab/w-gap-image-fx/pairs/echo-blur/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1040 | 8d9d82067ab6e0fd
+lab/w-gap-image-fx/pairs/emboss/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 899 | 126894a17d81818d
+lab/w-gap-image-fx/pairs/engraving/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 939 | abdeef96ed252412
+lab/w-gap-image-fx/pairs/fluted-glass/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 995 | 69d9567adbedf2b6
+lab/w-gap-image-fx/pairs/frosted-glass/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 881 | 349024d1af164627
+lab/w-gap-image-fx/pairs/gilded-weave/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 895 | 28753e792933572e
+lab/w-gap-image-fx/pairs/glass-block-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 856 | afa8db4c597e502b
+lab/w-gap-image-fx/pairs/glass-drift-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1082 | 60496c5b25187c12
+lab/w-gap-image-fx/pairs/halftone-generator/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 862 | 507ed03d52686ad8
+lab/w-gap-image-fx/pairs/holo-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 858 | 6df7c89b68669488
+lab/w-gap-image-fx/pairs/image-dithering/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 902 | cf37a18164e3e953
+lab/w-gap-image-fx/pairs/ink-crosshatch/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 879 | b8070b765424d04e
+lab/w-gap-image-fx/pairs/ivory-melt/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1012 | 810afa13474a0d7a
+lab/w-gap-image-fx/pairs/knit/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 966 | 42030db6528196ba
+lab/w-gap-image-fx/pairs/letterpress/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 897 | 640918c8cbd4d5e5
+lab/w-gap-image-fx/pairs/light-leak/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 896 | 162fc4cdd367814a
+lab/w-gap-image-fx/pairs/liquid-code/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1020 | 899499e10abb1276
+lab/w-gap-image-fx/pairs/luminous-surge/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1003 | 4d5d0f58e9067420
+lab/w-gap-image-fx/pairs/marquee/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 850 | 326d99fe3a5f7458
+lab/w-gap-image-fx/pairs/mezzotint/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 870 | e65dab6cebc871a9
+lab/w-gap-image-fx/pairs/newsprint-type/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 990 | abafc52dee2d94fc
+lab/w-gap-image-fx/pairs/opaline-echo/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 898 | ba23445ab4fb64ba
+lab/w-gap-image-fx/pairs/pixel-art-converter/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 943 | 6f04b35221458909
+lab/w-gap-image-fx/pairs/pixel-sort/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1072 | 55f75a2e045cfd79
+lab/w-gap-image-fx/pairs/pool-light-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 963 | 9bc5c2f4561aa26f
+lab/w-gap-image-fx/pairs/prism-strands/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 977 | c0c1ebf496c31a57
+lab/w-gap-image-fx/pairs/prismatic-veil/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 967 | 389c42a6493dbaf6
+lab/w-gap-image-fx/pairs/rain-reveal-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 872 | e57e54ec8378baed
+lab/w-gap-image-fx/pairs/retro-matrix-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 929 | 32679bb7c832dbc6
+lab/w-gap-image-fx/pairs/riso-glow-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1013 | 5013a4acce1a7ba1
+lab/w-gap-image-fx/pairs/riso-offset/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 936 | 53eebdf3871cdce0
+lab/w-gap-image-fx/pairs/silver-moire/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 917 | 921747889c4ddbb6
+lab/w-gap-image-fx/pairs/slit-scan/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1030 | 7ab2b1a5a033cd73
+lab/w-gap-image-fx/pairs/solarize/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 901 | 402127de82d3302b
+lab/w-gap-image-fx/pairs/spectral-split-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 914 | 31cd2e00a0fe9b97
+lab/w-gap-image-fx/pairs/stained-glass/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1036 | 11ef3d88aa1ff7eb
+lab/w-gap-image-fx/pairs/thermal/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1001 | 7c7241fa00dd6eda
+lab/w-gap-image-fx/pairs/trace-motion-default-look/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 962 | 22744ac693e9f841
+lab/w-gap-image-fx/pairs/vhs-tracking/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 951 | 10a0fb8db35a54d4
+lab/w-gap-image-fx/pairs/vignette-bloom/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1036 | 4615c15ff1bac748
+lab/w-gap-image-fx/pairs/wave-lines/answers-r1.txt | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 896 | bea98d024f729209
+lab/w-gap-image-fx/src/bottle.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 47925 | 1001438f6a85f4bd
+lab/w-gap-image-fx/src/bust.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 45789 | 12c0a1c17832446f
+lab/w-gap-image-fx/src/dunes.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 84169 | ad94291158810391
+lab/w-gap-image-fx/src/eye.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 124038 | 2ff84d234748c19b
+lab/w-gap-image-fx/src/forest.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 251960 | 93fb71397ab15f1d
+lab/w-gap-image-fx/src/heron.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 33568 | 3a35cce9b3d0605b
+lab/w-gap-image-fx/src/portrait.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 43485 | 82c9d185103cd3e4
+lab/w-gap-image-fx/src/redwall.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 49432 | d06d8ca55d1bf6da
+lab/w-gap-image-fx/src/skater.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 44328 | 8d46f27e043bd8c6
+lab/w-gap-image-fx/src/softportrait.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 27991 | df0d3e31ab12538e
+lab/w-gap-image-fx/src/tiger.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 194700 | 9919de00937e675d
+lab/w-gap-image-fx/src/tower.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 103230 | 30e07d5edfd20e91
+lab/w-gap-image-fx/src/tulips.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 67169 | 8605ba60f1517c07
+lab/w-gap-image-fx/src/water.jpg | pictures of a finished run; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 105455 | 752f4af945d985d3
+lab/w-gap-lib-style/captures/scene-abstract-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 26396 | e391c0059c9aefba
+lab/w-gap-lib-style/captures/scene-abstract-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 9658 | 9923fe30b3aef094
+lab/w-gap-lib-style/captures/scene-arcade-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 19290 | 70e41ac9ecfc9be7
+lab/w-gap-lib-style/captures/scene-arcade-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 8036 | fcaf02ea62602616
+lab/w-gap-lib-style/captures/scene-city-reduced.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 12292 | 31c936c1b07fadb5
+lab/w-gap-lib-style/captures/scene-coast-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 15390 | 09d9d8f1e3277e33
+lab/w-gap-lib-style/captures/scene-coast-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 8588 | b9bbeae5548e9c73
+lab/w-gap-lib-style/captures/scene-dunes-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 18846 | 89c653c365562e13
+lab/w-gap-lib-style/captures/scene-dunes-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 8942 | 37ae9c26a6691ec6
+lab/w-gap-lib-style/captures/scene-interior-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 17394 | d4505c5f726e86e4
+lab/w-gap-lib-style/captures/scene-interior-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 8860 | 04d323dba6c023a7
+lab/w-gap-lib-style/captures/scene-sky-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 26768 | e77a73fc5b1427c5
+lab/w-gap-lib-style/captures/scene-sky-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 10296 | e5e87695e39cc427
+lab/w-gap-lib-style/captures/scene-skyline-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 17636 | c417b03d2623a96d
+lab/w-gap-lib-style/captures/scene-skyline-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 9224 | 183ff74073fb6f1a
+lab/w-gap-lib-style/captures/scene-studio-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 14532 | 1409b67e3bf02c3f
+lab/w-gap-lib-style/captures/scene-studio-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 8480 | 4c870240272cafd8
+lab/w-gap-lib-style/captures/scene-terrain-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 17910 | 1816b5002f348b74
+lab/w-gap-lib-style/captures/scene-terrain-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 8784 | 9d4f3413fc988f21
+lab/w-gap-lib-style/captures/shader-lines-1-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 164984 | 7d8c4f8bb6dc45bf
+lab/w-gap-lib-style/captures/shader-lines-1-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 66418 | 05f61fd007637e08
+lab/w-gap-lib-style/captures/shader-lines-2-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 210768 | 89405f89f3308d12
+lab/w-gap-lib-style/captures/shader-lines-2-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 78386 | 9ff902a16c966914
+lab/w-gap-lib-style/captures/shader-lines-3-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 98718 | 260f56956bf54998
+lab/w-gap-lib-style/captures/shader-lines-3-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 43680 | 5088bd3045ef11c7
+lab/w-gap-lib-style/captures/shader-particles-1-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 36390 | 80773b9651dd1840
+lab/w-gap-lib-style/captures/shader-particles-1-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 12842 | 7756a5f0739ac09f
+lab/w-gap-lib-style/captures/shader-particles-2-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 45638 | 2dc9a96b1a5bc7be
+lab/w-gap-lib-style/captures/shader-particles-2-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 14944 | 43655f75c686e92f
+lab/w-gap-lib-style/captures/shader-particles-3-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 29714 | ffaf0f293eebb63e
+lab/w-gap-lib-style/captures/shader-particles-3-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 11422 | 19374bb26b90f352
+lab/w-gap-lib-style/captures/shader-ripples-1-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 21844 | 9c540a6224e98b9a
+lab/w-gap-lib-style/captures/shader-ripples-1-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 11598 | fed3a1d683a7a805
+lab/w-gap-lib-style/captures/shader-ripples-2-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 17352 | e68701eae6e0d081
+lab/w-gap-lib-style/captures/shader-ripples-2-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 10032 | 93de4e8e750dcb7b
+lab/w-gap-lib-style/captures/shader-ripples-3-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 27328 | c827a1a306926193
+lab/w-gap-lib-style/captures/shader-ripples-3-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 14256 | 862b8405063d0c4b
+lab/w-gap-lib-style/captures/shader-waves-1-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 13038 | b07a0660ba9706a0
+lab/w-gap-lib-style/captures/shader-waves-1-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 8634 | 1f41c37d68aa2786
+lab/w-gap-lib-style/captures/shader-waves-2-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 14750 | ab0015b3557e35a6
+lab/w-gap-lib-style/captures/shader-waves-2-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 8956 | 0067f3baa1c0b347
+lab/w-gap-lib-style/captures/shader-waves-3-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 13144 | ac3b2a2f53499ce2
+lab/w-gap-lib-style/captures/shader-waves-3-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 7348 | 7739f071db662fad
+lab/w-gap-lib-style/captures/story-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 46590 | c106e37dadac52d6
+lab/w-gap-lib-style/captures/story-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 28730 | 2210ad6fa1364b81
+lab/w-gap-lib-style/captures/story-noscript.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 93056 | 88c344c9bdff71ea
+lab/w-gap-lib-style/captures/story-reduced.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 14514 | 7267f739a7e4fa50
+lab/w-gap-lib-style/captures/style-atlas-bold-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 51750 | b7b4ce1f07921408
+lab/w-gap-lib-style/captures/style-atlas-bold-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 23342 | 0edbab051a8f4509
+lab/w-gap-lib-style/captures/style-dune-minimal-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 22926 | 8c80a40297cc52c2
+lab/w-gap-lib-style/captures/style-dune-minimal-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 12856 | 63e47764c8da2b91
+lab/w-gap-lib-style/captures/style-gulf-editorial-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 16610 | cc64f033bc118abc
+lab/w-gap-lib-style/captures/style-gulf-editorial-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 10858 | effa7c523fa22ca3
+lab/w-gap-lib-style/captures/style-harbour-navy-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 144656 | 03894b1e2495d3df
+lab/w-gap-lib-style/captures/style-harbour-navy-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 49994 | 16ad6820a9c711a8
+lab/w-gap-lib-style/captures/style-lagoon-clinic-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 18496 | d46ce4fe2827ab5a
+lab/w-gap-lib-style/captures/style-lagoon-clinic-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 12690 | 43168d0b2fb5f9d8
+lab/w-gap-lib-style/captures/style-midnight-atelier-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 42220 | 74301dee1caaf4c2
+lab/w-gap-lib-style/captures/style-midnight-atelier-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 18048 | b82a1114dfcb7d66
+lab/w-gap-lib-style/captures/style-orchard-fresh-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 27186 | 5057eee85d53c67f
+lab/w-gap-lib-style/captures/style-orchard-fresh-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 13890 | af1470a90d9fa284
+lab/w-gap-lib-style/captures/style-quiet-gallery-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 52852 | deae5a326773f1dc
+lab/w-gap-lib-style/captures/style-quiet-gallery-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 21746 | c76952d04ef9a0a8
+lab/w-gap-lib-style/captures/style-rose-salon-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 18164 | 0bda59f451fea5fb
+lab/w-gap-lib-style/captures/style-rose-salon-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 10592 | 0ed2a1a02ed85f54
+lab/w-gap-lib-style/captures/style-souk-ledger-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 143028 | 966c32284ba6737e
+lab/w-gap-lib-style/captures/style-souk-ledger-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 44252 | fd423cc5fefd4df0
+lab/w-gap-lib-style/captures/style-void-signal-1440.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 39360 | b74a1115494be2d0
+lab/w-gap-lib-style/captures/style-void-signal-390.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 17898 | fa60824de3986226
+lab/w-gap-logos/packs-round1.log | round log; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 2214 | cc274534e1e08d02
+lab/w-gap-logos/pairs-packs/mireva-skincare-brand-identity--r1/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1074 | 1853660d479b0788
+lab/w-gap-logos/pairs-packs/mireva-skincare-brand-identity--r1/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 86276 | 0ec18d6bd4516e69
+lab/w-gap-logos/pairs-packs/mireva-skincare-brand-identity--r1/ours-2.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 118699 | f5e4710307d4225b
+lab/w-gap-logos/pairs-packs/mireva-skincare-brand-identity--r1/ours-3.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 179154 | e56ca88a9ea2c0e9
+lab/w-gap-logos/pairs-packs/mr-grahams-bakery-brand-identity--r1/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1166 | fc84a4e7bea99400
+lab/w-gap-logos/pairs-packs/mr-grahams-bakery-brand-identity--r1/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 74045 | 15d21ecf86895fe6
+lab/w-gap-logos/pairs-packs/mr-grahams-bakery-brand-identity--r1/ours-2.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 296576 | 492a769f6d0e8cf3
+lab/w-gap-logos/pairs-packs/mr-grahams-bakery-brand-identity--r1/ours-3.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 111326 | 3b2516800dc908bb
+lab/w-gap-logos/pairs-packs/natur-vitamins-brand-identity--r1/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1426 | 3c4621688f00295a
+lab/w-gap-logos/pairs-packs/natur-vitamins-brand-identity--r1/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 92533 | 570f4a3d1d816985
+lab/w-gap-logos/pairs-packs/natur-vitamins-brand-identity--r1/ours-2.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 186277 | 125cb0e34f56351d
+lab/w-gap-logos/pairs-packs/natur-vitamins-brand-identity--r1/ours-3.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 93266 | e09c1da310c122ae
+lab/w-gap-logos/pairs-packs/orynth-spatial-audio-brand-identity--r1/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1010 | dfe4675a780735b2
+lab/w-gap-logos/pairs-packs/orynth-spatial-audio-brand-identity--r1/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 92915 | 7983125c70f8141f
+lab/w-gap-logos/pairs-packs/orynth-spatial-audio-brand-identity--r1/ours-2.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 132861 | 9b2b0f19ba0d8dd5
+lab/w-gap-logos/pairs-packs/orynth-spatial-audio-brand-identity--r1/ours-3.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 212931 | e1e6ac6253751d6d
+lab/w-gap-logos/pairs-packs/solvra-home-energy-brand-identity--r1/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1190 | 37b03300d44e154f
+lab/w-gap-logos/pairs-packs/solvra-home-energy-brand-identity--r1/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 122875 | ea217aba7e039d13
+lab/w-gap-logos/pairs-packs/solvra-home-energy-brand-identity--r1/ours-2.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 157777 | efcf61f52bb58413
+lab/w-gap-logos/pairs-packs/solvra-home-energy-brand-identity--r1/ours-3.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 201054 | af0594dd670af9c5
+lab/w-gap-logos/pairs-packs/stryx-brand-system--r1/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1055 | cab9168be85ad637
+lab/w-gap-logos/pairs-packs/stryx-brand-system--r1/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 72523 | 3bfae3c1eda0d02c
+lab/w-gap-logos/pairs-packs/stryx-brand-system--r1/ours-2.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 292146 | db2c838f778c62ed
+lab/w-gap-logos/pairs-packs/stryx-brand-system--r1/ours-3.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 163942 | e00975b65057c751
+lab/w-gap-logos/pairs-packs/sunset-skincare-brand-identity--r1/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1116 | a2a590bac775600e
+lab/w-gap-logos/pairs-packs/sunset-skincare-brand-identity--r1/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 70337 | 99ad1ad791881f1e
+lab/w-gap-logos/pairs-packs/sunset-skincare-brand-identity--r1/ours-2.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 246251 | 7d43ed39d914e157
+lab/w-gap-logos/pairs-packs/sunset-skincare-brand-identity--r1/ours-3.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 89427 | 21825a0b0324bc1c
+lab/w-gap-logos/pairs-packs/talvo-urban-mobility-brand-identity--r1/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1153 | 9325f635d245b4ff
+lab/w-gap-logos/pairs-packs/talvo-urban-mobility-brand-identity--r1/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 67806 | 0c1dd62f59f93fd6
+lab/w-gap-logos/pairs-packs/talvo-urban-mobility-brand-identity--r1/ours-2.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 92908 | fb783ce2f903681d
+lab/w-gap-logos/pairs-packs/talvo-urban-mobility-brand-identity--r1/ours-3.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 164505 | b150bf95583b9f21
+lab/w-gap-logos/pairs-packs/tervik-trail-running-brand-identity--r1/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1384 | 28468997233fc0b0
+lab/w-gap-logos/pairs-packs/tervik-trail-running-brand-identity--r1/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 66120 | 35147ad15850d155
+lab/w-gap-logos/pairs-packs/tervik-trail-running-brand-identity--r1/ours-2.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 86946 | aeb0a6997cd70a5e
+lab/w-gap-logos/pairs-packs/tervik-trail-running-brand-identity--r1/ours-3.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 173605 | 7f61c03109d428c9
+lab/w-gap-logos/pairs-packs/vangarde-art-books-brand-identity--r1/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1074 | e4a3640b5b8d6338
+lab/w-gap-logos/pairs-packs/vangarde-art-books-brand-identity--r1/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 80801 | ff6d3f9e3df3ae69
+lab/w-gap-logos/pairs-packs/vangarde-art-books-brand-identity--r1/ours-2.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 303200 | ef90218366c95ebb
+lab/w-gap-logos/pairs-packs/vangarde-art-books-brand-identity--r1/ours-3.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 134688 | 52d17e168a7345e8
+lab/w-gap-logos/pairs/amber-bird--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 901 | 9ae80f66cbb92b62
+lab/w-gap-logos/pairs/amber-bird--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 13012 | e123169a1dc9cfc6
+lab/w-gap-logos/pairs/aqua-infinity--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 959 | 4037802e856cc774
+lab/w-gap-logos/pairs/aqua-infinity--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 11358 | 2d5127e8d04afc0b
+lab/w-gap-logos/pairs/aqua-ripple--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 895 | a5fda3a4feacf066
+lab/w-gap-logos/pairs/aqua-ripple--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 15343 | 09758cb1f2562858
+lab/w-gap-logos/pairs/blue-current--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 860 | 3fb725fdf94e74dc
+lab/w-gap-logos/pairs/blue-current--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 13657 | fdd74659f1c99c29
+lab/w-gap-logos/pairs/blue-loopcross--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 954 | 71c390a54c1fec4a
+lab/w-gap-logos/pairs/blue-loopcross--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14290 | dd8c64381e526308
+lab/w-gap-logos/pairs/blue-orbit--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 919 | 6b1e86fa80b9a89c
+lab/w-gap-logos/pairs/blue-orbit--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12854 | 322e2a793c9e5565
+lab/w-gap-logos/pairs/blue-pinwheel--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 867 | 32945d4824bb012a
+lab/w-gap-logos/pairs/blue-pinwheel--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 13621 | a71b4909a9ed2ee0
+lab/w-gap-logos/pairs/blue-slab--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 969 | ae53299cdaaac5a6
+lab/w-gap-logos/pairs/blue-slab--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12431 | 4448994d89302893
+lab/w-gap-logos/pairs/blue-spiral--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 941 | 6df8655ec4ddc8e7
+lab/w-gap-logos/pairs/blue-spiral--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 18286 | bcc7931e9913217b
+lab/w-gap-logos/pairs/blue-spire--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 866 | be0225969ff9e983
+lab/w-gap-logos/pairs/blue-spire--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14268 | efeba18ff86c8ea3
+lab/w-gap-logos/pairs/blue-swirl-badge--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1105 | fee94ca3812b6567
+lab/w-gap-logos/pairs/blue-swirl-badge--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 13499 | 712c968d00ccf5e2
+lab/w-gap-logos/pairs/blue-waves--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1011 | cef616d07cd65e1f
+lab/w-gap-logos/pairs/blue-waves--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 11184 | 12b28fadd61dcab0
+lab/w-gap-logos/pairs/copper-quarters--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 888 | 2239ac0640ceffd9
+lab/w-gap-logos/pairs/copper-quarters--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 11921 | 7fcb603b22f36693
+lab/w-gap-logos/pairs/copper-script--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 856 | e1d970cfc9e53a44
+lab/w-gap-logos/pairs/copper-script--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 19988 | b10b840fd90da103
+lab/w-gap-logos/pairs/ember-swoosh--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1100 | 78ed9bb49d87a610
+lab/w-gap-logos/pairs/ember-swoosh--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 9680 | 307da406b92a38e6
+lab/w-gap-logos/pairs/folded-layers--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1045 | 1b3ef8e4ecfbfde8
+lab/w-gap-logos/pairs/folded-layers--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12497 | e8d596a8a5a5fe5a
+lab/w-gap-logos/pairs/gold-column--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 911 | 0fc122f634a6226e
+lab/w-gap-logos/pairs/gold-column--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 13046 | 8dd21a7815981ffa
+lab/w-gap-logos/pairs/gold-quill--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 977 | 2bb3408f06d80b60
+lab/w-gap-logos/pairs/gold-quill--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14237 | 15df1bbd818f5b99
+lab/w-gap-logos/pairs/gold-sparkle--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 865 | 59f5cb72051985a8
+lab/w-gap-logos/pairs/gold-sparkle--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 18212 | 5bd1fe16d9ad970f
+lab/w-gap-logos/pairs/green-arrows--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 856 | 564c960f9f06c94f
+lab/w-gap-logos/pairs/green-arrows--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 10168 | 0e67c93b905ec8e5
+lab/w-gap-logos/pairs/green-link--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 904 | 89d2dcd60b1fa5fd
+lab/w-gap-logos/pairs/green-link--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14873 | 15e6dc6f81bcea06
+lab/w-gap-logos/pairs/green-sapling--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 915 | c9511d82dc9607a8
+lab/w-gap-logos/pairs/green-sapling--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14881 | eaf32e73ecff6e08
+lab/w-gap-logos/pairs/hex-cube--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1063 | 11d2a66770df3254
+lab/w-gap-logos/pairs/hex-cube--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12726 | 6937df0053efb654
+lab/w-gap-logos/pairs/leaf-whirl--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1818 | ac9c7533f7c3d6aa
+lab/w-gap-logos/pairs/leaf-whirl--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 19145 | 310320ec54e79861
+lab/w-gap-logos/pairs/lilac-compass--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 948 | 55b93b6f5258c9bf
+lab/w-gap-logos/pairs/lilac-compass--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12234 | 656e493f38055a5f
+lab/w-gap-logos/pairs/lilac-shutter--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 936 | 631d571e10beab09
+lab/w-gap-logos/pairs/lilac-shutter--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 13855 | d375ea59043682ac
+lab/w-gap-logos/pairs/lime-brackets--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 811 | 0f130a4640565e11
+lab/w-gap-logos/pairs/lime-brackets--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 10693 | 3d2769d1a66a99a3
+lab/w-gap-logos/pairs/lime-fold--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1035 | 34b237e23db95f40
+lab/w-gap-logos/pairs/lime-fold--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 9858 | 2828a167f51c18f9
+lab/w-gap-logos/pairs/lime-hub--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 927 | 135ff4c9a6e62212
+lab/w-gap-logos/pairs/lime-hub--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12613 | 82c046e4abea64ec
+lab/w-gap-logos/pairs/lime-molecule--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1019 | a757261df87c6c7e
+lab/w-gap-logos/pairs/lime-molecule--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 16302 | 8ce2d0ca64fd0892
+lab/w-gap-logos/pairs/lime-notch--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 966 | 4043ef374f4277ec
+lab/w-gap-logos/pairs/lime-notch--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 9262 | 465b5ea8e4c49ea7
+lab/w-gap-logos/pairs/lime-starburst--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 826 | 0324ed938c410601
+lab/w-gap-logos/pairs/lime-starburst--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 15418 | ce5c41c0e1b73491
+lab/w-gap-logos/pairs/loop-seal--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 954 | a9f8d78534c4704d
+lab/w-gap-logos/pairs/loop-seal--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 17902 | 39a0efc21095ad5c
+lab/w-gap-logos/pairs/maroon-eight--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 877 | 4a91e5816827e6d4
+lab/w-gap-logos/pairs/maroon-eight--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14398 | 73784b548da8e9ac
+lab/w-gap-logos/pairs/mint-snowflake--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1046 | 7cdd137a16f44730
+lab/w-gap-logos/pairs/mint-snowflake--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 17879 | 4bd72dc3004d6cb0
+lab/w-gap-logos/pairs/node-chain--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 955 | ef2696ab57e134d9
+lab/w-gap-logos/pairs/node-chain--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12255 | 06bf96c461634f4a
+lab/w-gap-logos/pairs/olive-diamonds--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 941 | 45e7d74ad8bf787d
+lab/w-gap-logos/pairs/olive-diamonds--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12212 | c84910ebf324b197
+lab/w-gap-logos/pairs/olive-flourish--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 947 | 220dc644507c156c
+lab/w-gap-logos/pairs/olive-flourish--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 15012 | d1d859931dd22b9a
+lab/w-gap-logos/pairs/olive-lattice--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 892 | ccacc2fac17a6bc3
+lab/w-gap-logos/pairs/olive-lattice--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12846 | 28ae7d35d695a027
+lab/w-gap-logos/pairs/open-cube--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 981 | 1e5b9a5a8bc41fcf
+lab/w-gap-logos/pairs/open-cube--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12424 | 1fe7a66a646b5cce
+lab/w-gap-logos/pairs/orange-core--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 953 | 5ad9bb1541782653
+lab/w-gap-logos/pairs/orange-core--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 18565 | c5bdd99174c0ed35
+lab/w-gap-logos/pairs/orange-loop--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 986 | 00906176ce5469f6
+lab/w-gap-logos/pairs/orange-loop--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14453 | 691418da442eb0d0
+lab/w-gap-logos/pairs/orange-splat--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1021 | e2c3e19cac0e8615
+lab/w-gap-logos/pairs/orange-splat--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 13432 | 12d5518ceb06ea82
+lab/w-gap-logos/pairs/pale-drop--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 992 | eea6ed48e41ee278
+lab/w-gap-logos/pairs/pale-drop--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 13245 | 47c9e0a45676507e
+lab/w-gap-logos/pairs/pink-burst--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1015 | 5b66b931fdeb8394
+lab/w-gap-logos/pairs/pink-burst--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 17912 | 250716cf6a364f65
+lab/w-gap-logos/pairs/pixel-cross--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1032 | 486c607d10e1993b
+lab/w-gap-logos/pairs/pixel-cross--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 11528 | 460299dc06923ce8
+lab/w-gap-logos/pairs/red-blackletter--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1040 | 6909f50c62539e5f
+lab/w-gap-logos/pairs/red-blackletter--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14457 | 7a14991de7894761
+lab/w-gap-logos/pairs/red-bloom--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 882 | 9a5397616b0fd825
+lab/w-gap-logos/pairs/red-bloom--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14685 | 79bf920ab2201abb
+lab/w-gap-logos/pairs/red-bow--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 878 | 664407ef0e3565be
+lab/w-gap-logos/pairs/red-bow--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 15090 | 5fdecd89240344f0
+lab/w-gap-logos/pairs/red-chalice--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 858 | 03da55a51e5bc153
+lab/w-gap-logos/pairs/red-chalice--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14925 | 45a9866880907934
+lab/w-gap-logos/pairs/red-chevrons--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 951 | 8a1942ebb024d131
+lab/w-gap-logos/pairs/red-chevrons--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 11275 | 8802a6ab654a0e16
+lab/w-gap-logos/pairs/red-glitch--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 925 | 9cf4b014a6ced8d6
+lab/w-gap-logos/pairs/red-glitch--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 11837 | 32484a9fb1656149
+lab/w-gap-logos/pairs/red-ribbon-tile--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 978 | 45601f30adabd803
+lab/w-gap-logos/pairs/red-ribbon-tile--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14486 | 1daf1bb22ea4d4c9
+lab/w-gap-logos/pairs/red-tile--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 903 | ddb20524e940b8bb
+lab/w-gap-logos/pairs/red-tile--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 11607 | 9a89a32282235153
+lab/w-gap-logos/pairs/ringed-planet--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 907 | facc5b630b47f1fc
+lab/w-gap-logos/pairs/ringed-planet--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 15152 | 6b11db8ee99575f7
+lab/w-gap-logos/pairs/rust-fox--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 886 | 012e5db218230cf4
+lab/w-gap-logos/pairs/rust-fox--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12981 | 5237201e9d6a6eab
+lab/w-gap-logos/pairs/script-accent--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 913 | 0ab12da1f61c7022
+lab/w-gap-logos/pairs/script-accent--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 15253 | bf1a4e4e71dc16ac
+lab/w-gap-logos/pairs/spark-streak--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 988 | aa4c52d4b62e8ffa
+lab/w-gap-logos/pairs/spark-streak--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 10348 | be56df9a640c0122
+lab/w-gap-logos/pairs/split-ellipse--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 924 | 01b6ff58fd916fc8
+lab/w-gap-logos/pairs/split-ellipse--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 13746 | c57008637448d9fd
+lab/w-gap-logos/pairs/sprout-tile--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 990 | 393dcd2eb781a0b8
+lab/w-gap-logos/pairs/sprout-tile--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 19233 | 831611b53601674f
+lab/w-gap-logos/pairs/stacked-planes--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 979 | ef562bd86ddba4bf
+lab/w-gap-logos/pairs/stacked-planes--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12483 | 9ebf8016ae26a2d6
+lab/w-gap-logos/pairs/striped-globe--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 877 | 3928afc8663536d1
+lab/w-gap-logos/pairs/striped-globe--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14184 | a43f83c6392cb1c2
+lab/w-gap-logos/pairs/tan-crescent--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 956 | 2e7265c734614dfe
+lab/w-gap-logos/pairs/tan-crescent--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14562 | 455e8f285494fd51
+lab/w-gap-logos/pairs/tan-quad--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1039 | 60ef5740811b771c
+lab/w-gap-logos/pairs/tan-quad--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12232 | dac5b297fedf3f9b
+lab/w-gap-logos/pairs/teal-star--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1000 | c41d915d4ea8c5e3
+lab/w-gap-logos/pairs/teal-star--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12911 | c780d0e9e8ea9d4b
+lab/w-gap-logos/pairs/tilted-ring--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 936 | f8f3e637795088b6
+lab/w-gap-logos/pairs/tilted-ring--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14843 | e9ed05aec22b3b7c
+lab/w-gap-logos/pairs/twin-arches--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 859 | 2afcccf2ddbf6703
+lab/w-gap-logos/pairs/twin-arches--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 14234 | 2478af68c38297c6
+lab/w-gap-logos/pairs/violet-arrowhead--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 954 | 6bd5ec9232c51663
+lab/w-gap-logos/pairs/violet-arrowhead--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 10409 | 265d05dd0e44f139
+lab/w-gap-logos/pairs/violet-dragon--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1002 | 99b234ca5cf6abe0
+lab/w-gap-logos/pairs/violet-dragon--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12839 | 23c73366d46f8a7b
+lab/w-gap-logos/pairs/violet-frame--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 990 | e827f51abfd63140
+lab/w-gap-logos/pairs/violet-frame--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12324 | 217454b9a207325e
+lab/w-gap-logos/pairs/violet-gem--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 987 | 9e132fee88d4734f
+lab/w-gap-logos/pairs/violet-gem--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 10733 | ee0e3feaef68a432
+lab/w-gap-logos/pairs/violet-knot-x--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1111 | 182e80ac91ae77a0
+lab/w-gap-logos/pairs/violet-knot-x--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12363 | 6da9c490022d1835
+lab/w-gap-logos/pairs/violet-knots--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 955 | a73882b00da6bb54
+lab/w-gap-logos/pairs/violet-knots--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 16545 | fdea4b5ab92f80b7
+lab/w-gap-logos/pairs/violet-stride--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 957 | adb0a88fb026db69
+lab/w-gap-logos/pairs/violet-stride--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 11848 | 586be91312d8374c
+lab/w-gap-logos/pairs/wire-cube--r5/answers.txt | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 1035 | a77385097526c6fa
+lab/w-gap-logos/pairs/wire-cube--r5/ours-1.png | judge inputs; the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 12985 | c481b12a8244c93f
+lab/w-gap-logos/round1.log | round log; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 8776 | 8c9f3e3240bc7d57
+lab/w-gap-logos/round2.log | round log; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 8812 | ad1b7b6318d2f7b2
+lab/w-gap-logos/round3.log | round log; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 8581 | 84d4d9cdc6bea525
+lab/w-gap-logos/round4.log | round log; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 8446 | f24be6be40bdce05
+lab/w-gap-logos/round5.log | round log; live-run.md and the verdicts stay | path,name,folder in code, tests, data, kept papers (31 Dec) | 8444 | ca0d3317a8f80457
+lab/w-s-support/signed-in-ar-desktop.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 179759 | 9e43e613bd935179
+lab/w-s-support/signed-in-ar-phone.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 148853 | b45b0192f0ab1acc
+lab/w-s-support/signed-in-en-desktop.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 172341 | bda11b77faab765c
+lab/w-s-support/signed-in-en-phone.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 141971 | e7c1bd8b17a7f2d1
+lab/w-s-support/signed-out-ar-desktop.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 165586 | 364489750e54f5c1
+lab/w-s-support/signed-out-ar-phone.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 136979 | 12836a4be0bb1475
+lab/w-s-support/signed-out-en-desktop.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 159671 | c81d5d618a4a06c6
+lab/w-s-support/signed-out-en-phone.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 131233 | 1ac83a66378dbd62
+lab/w-s11-decide/all-answered-desktop.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 174628 | 35e91aca3e9c1a21
+lab/w-s11-decide/approved-desktop.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 231941 | 61a7ade57b9ada24
+lab/w-s11-decide/desk-desktop-ar.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 203627 | 6ef3f8ca9fa77d76
+lab/w-s11-decide/desk-desktop-en.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 195197 | 318bd1ac651da02c
+lab/w-s11-decide/desk-open-desktop.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 282308 | de57df864fe41802
+lab/w-s11-decide/desk-phone-ar.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 185919 | 110fdea7ccfec6ef
+lab/w-s11-decide/desk-phone-en.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 170982 | 7376522d60f0be0f
+lab/w-s11-decide/wrong-word-desktop.png | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 262517 | ff4b13f6374b11e0
+lab/w-texture-pack/contact-sheet.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 141592 | a56f060a461de5b4
+lab/w-texture-pack/covers/aluminium-anodised-ink.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 21522 | 6a49400b42214ccf
+lab/w-texture-pack/covers/brass-brushed.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 16554 | 78eb2274ddc8ca54
+lab/w-texture-pack/covers/carbon-fibre-twill.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 36524 | b2eb7f9885ca8e31
+lab/w-texture-pack/covers/concrete-formwork.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 30992 | d3ed4d58f4178b3f
+lab/w-texture-pack/covers/copper-hammered.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 65686 | 607bad574aa64e3d
+lab/w-texture-pack/covers/cork-granulated.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 109598 | b8eeeb2a3b0a1330
+lab/w-texture-pack/covers/desert-sand-ripples.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 117646 | efcad99df2b5941e
+lab/w-texture-pack/covers/dune-crest-wind.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 74832 | 84e4782cb8b06888
+lab/w-texture-pack/covers/fabric-canvas-ecru.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 182278 | ba0425ba3ad64366
+lab/w-texture-pack/covers/fabric-linen-oat.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 147566 | a32df6b5f5eb9b88
+lab/w-texture-pack/covers/fabric-twill-ink.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 108188 | 9fe928254207ff67
+lab/w-texture-pack/covers/fabric-velvet-ink.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 58656 | 7584eb95d449b87e
+lab/w-texture-pack/covers/glass-fluted.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 37238 | 579eae4726e4e801
+lab/w-texture-pack/covers/glass-frosted.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 40294 | a72464f6401f88f3
+lab/w-texture-pack/covers/granite-grey.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 96068 | 5b1759fc2fd726d9
+lab/w-texture-pack/covers/jebel-rock-face.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 75108 | cc354cfef8be8062
+lab/w-texture-pack/covers/leather-ink-grain.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 120850 | 121d09b98c691196
+lab/w-texture-pack/covers/leather-tan-grain.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 169932 | fb7773c300de5be1
+lab/w-texture-pack/covers/limestone-honed.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 69320 | 0b242d89dfd4bf83
+lab/w-texture-pack/covers/marble-nero-gold.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 47710 | d5b5bce6d3e70a04
+lab/w-texture-pack/covers/marble-white-veined.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 15150 | 779b6dcf80737855
+lab/w-texture-pack/covers/mashrabiya-brass-screen.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 76956 | 7baf45c086285af7
+lab/w-texture-pack/covers/microcement-trowel.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 5834 | f72148056ee059af
+lab/w-texture-pack/covers/plaster-lime-rough.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 53274 | 7dcbf9d7b68e2d34
+lab/w-texture-pack/covers/plaster-tadelakt.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 5918 | 983800598fe576ab
+lab/w-texture-pack/covers/sandstone-strata.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 84342 | 20953dfe185a7e50
+lab/w-texture-pack/covers/steel-brushed.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 14862 | f55ea194ddb349a3
+lab/w-texture-pack/covers/steel-tread-plate.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 58014 | 972125a895c79b63
+lab/w-texture-pack/covers/terrazzo-ink.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 126960 | 005de1bfe4b611b6
+lab/w-texture-pack/covers/terrazzo-paper.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 102634 | c7ecc9b456644bbe
+lab/w-texture-pack/covers/tile-ceramic-paper.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 19462 | e954b5e287634d8a
+lab/w-texture-pack/covers/tile-hexagon-ink.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 97752 | 309e4fe81e9975d4
+lab/w-texture-pack/covers/tile-mosaic-gold-ink.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 167980 | 311db4f5f75d8880
+lab/w-texture-pack/covers/tile-zellige-blue.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 38052 | 66d7107b42b350c6
+lab/w-texture-pack/covers/travertine-banded.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 87752 | 6bd1e6f59b9f0521
+lab/w-texture-pack/covers/wood-date-palm-trunk.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 72660 | d08b5009151282e8
+lab/w-texture-pack/covers/wood-oak-planks.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 31738 | 3899f0f648665695
+lab/w-texture-pack/covers/wood-walnut-planks.webp | screenshots or outputs; the run record stays | path,name,folder in code, tests, data, kept papers (31 Dec) | 25974 | 570732692376c74d
+docs/verification/task3-proof/forty-day-mend.patch | patches files no longer in this tree; the lead ruled it goes | tools/, HANDOVER.md (31 Dec) | 1262 | d74c7784032816f4
+docs/verification/task3-proof/runner-mends.patch | patches files no longer in this tree; the lead ruled it goes | tools/, HANDOVER.md (31 Dec) | 14647 | 44a2b01e3112ec2c

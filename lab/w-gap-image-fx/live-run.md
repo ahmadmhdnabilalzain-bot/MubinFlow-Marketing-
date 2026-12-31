@@ -3,7 +3,7 @@
 Run 2026-12-18T01:55:15.732Z by the real package on our own
 source pictures (Higgsfield Soul, metered, USD 0.04 in all).
 84 pages, 24757 ms of render in all.
-JPEG results: lab/w-gap-image-fx/out/. Judging was held by the
+The JPEG results are not kept. Judging was held by the
 owner (LEDGER 4oj); verdicts come from round 1, filed before.
 
 | page | source | controls | exports | ms | PNG bytes | JPEG bytes |
