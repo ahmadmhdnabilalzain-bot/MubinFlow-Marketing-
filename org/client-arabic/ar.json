@@ -1113,8 +1113,6 @@
   "notices": {
     "conceptsReadyTitle": "تصاميمك جاهزة",
     "conceptsReadyBody": "اطّلع على التصاميم واختر ما يعجبك.",
-    "questionWaitingTitle": "نحتاج إجابة واحدة منك",
-    "questionWaitingBody": "هناك سؤال ينتظرك حتى يستمر العمل.",
     "briefToApproveTitle": "ملخص مشروعك جاهز للاعتماد",
     "briefToApproveBody": "اقرأه وأكّد، ثم نبدأ العمل.",
     "roundDoneTitle": "اكتملت جولة التعديلات",

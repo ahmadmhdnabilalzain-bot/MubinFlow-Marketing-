@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { ArrowRight, Bell, CheckCircle2, CircleHelp } from "lucide-react";
+import { ArrowRight, Bell, CheckCircle2 } from "lucide-react";
 import { Button, Card } from "../app";
 import { bannerOf, type OwedOrder } from "../../lib/home-waits";
 import { AppHome } from "./app-home-line";
@@ -11,10 +11,10 @@ export type OneThing = { title: string; lead?: string | undefined;
 
 /** The home banner. One thing waiting is named, with its own action;
  * only several together read "something waits", and are counted. */
-export async function HomeStatus({ waiting, openQuestions, docs = null,
+export async function HomeStatus({ waiting, docs = null,
   owed = [], one = null, client = "", step = null, steps, closed = null,
-  waitingUs = false, answers = [], studying = false }:
-  { waiting: number; openQuestions: number;
+  waitingUs = false, answers = [] }:
+  { waiting: number;
     docs?: { title: string; action: string } | null;
     owed?: OwedOrder[]; one?: OneThing | null; client?: string;
     /** The client's current step, with its page when it can be done. */
@@ -27,11 +27,8 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
     /** An order is placed and we have not started on it. */
     waitingUs?: boolean;
     /** Orders that wait for answers before they can be paid. */
-    answers?: { count: number; href: string }[];
-    /** A study really runs: only after payment. */
-    studying?: boolean }) {
+    answers?: { count: number; href: string }[] }) {
   const a = await getTranslations("app.home");
-  const q = await getTranslations("me.questions");
   const s = await getTranslations("me.plan.orderState");
   const o = await getTranslations("me.orders");
   const w = await getTranslations("me.waiting");
@@ -39,7 +36,7 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
   const held = (id: string, vars = {}) =>
     <AppHome id={id} lang={lang} vars={vars} />;
   const { kind, things } = bannerOf({ pay: owed.length, asks: waiting,
-    docs: Boolean(docs), questions: openQuestions,
+    docs: Boolean(docs),
     step: Boolean(step), ...(steps ? { steps } : {}),
     closed: Boolean(closed), waitingUs, answers: answers.length });
   const all = { href: "/client/waiting", label: a("needsAction") };
@@ -64,16 +61,12 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
       go: closed!.go }),
     "waiting-us": () => ({ title: a("orderTitle"),
       lead: held("not-started"), go: null }),
-    ask: () => ({ title: q("title"),
-      lead: studying ? q("lead") : held("ask-only"),
-      go: { href: "/client/chat", label: q("open") } }),
     clear: () => ({ title: a("clearTitle"), lead: a("clearLead"),
       go: null }),
   }[kind]();
-  const state = kind === "ask" || kind === "clear" ? kind
-    : kind === "waiting-us" ? "clear" : "needs";
-  const Icon = { needs: Bell, ask: CircleHelp,
-    clear: CheckCircle2 }[state];
+  const state = kind === "waiting-us" || kind === "clear" ? "clear"
+    : "needs";
+  const Icon = { needs: Bell, clear: CheckCircle2 }[state];
   return <Card className="mt-5 flex flex-col gap-4 sm:flex-row
     sm:items-center sm:justify-between" data-testid="home-status"
   data-state={state}>

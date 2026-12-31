@@ -38,10 +38,10 @@
           "proven": true,
           "probes": [
             {
-              "file": "packages/signup/src/order.ts",
-              "fn": "buildOrder",
+              "file": "packages/signup/src/flow-parts.ts",
+              "fn": "serviceDraft",
               "test": "packages/signup/tests/parts.test.ts",
-              "label": "packages/signup/src/order.ts buildOrder",
+              "label": "packages/signup/src/flow-parts.ts serviceDraft",
               "problems": []
             }
           ]
@@ -3076,7 +3076,7 @@
             "proven": true,
             "probes": [
               {
-                "label": "packages/signup/src/order.ts buildOrder",
+                "label": "packages/signup/src/flow-parts.ts serviceDraft",
                 "test": "packages/signup/tests/parts.test.ts",
                 "problems": []
               }

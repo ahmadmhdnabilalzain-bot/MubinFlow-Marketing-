@@ -269,8 +269,7 @@ describe("only what a paid order names", () => {
   });
   it("a paid order that records no platforms opens nothing", async () => {
     w.orders = [{ id: "t1", state: "paid", lines: [
-      { kind: "content", description: "reel on instagram" },
-      { kind: "boosting", description: "Boosting of published pieces" }] }];
+      { kind: "service", description: "Your social, full price" }] }];
     for (const f of WALKED) await walk(f);
     expect(w.asked).toEqual([]);
     expect(await links()).toEqual([]);

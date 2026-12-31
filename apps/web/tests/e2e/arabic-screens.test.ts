@@ -210,8 +210,7 @@ async function phone() {
 
 const PIECE = "/client/piece/[id]";
 // an address kept for old links, not a screen (LEDGER 4br)
-const MOVED: Record<string, string> = {
-  "/client/questions": "/client/setup" };
+const MOVED: Record<string, string> = { };
 
 describe("every client screen in Arabic on a phone", () => {
   it("finds the screens", () => {

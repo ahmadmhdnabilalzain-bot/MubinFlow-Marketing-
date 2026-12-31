@@ -23,6 +23,7 @@ const ONE_PIECE = ['adjust-check', 'app-look/build', 'approval-asks',
   'social-stranger',
   'social-directions', 'social-ideas-first', 'social-rehearsal',
   'strategy-statements', 'talk-ask', 'talk-content',
+  'talk-points',
   'unread-ask',
   'visit/agent/push'].map((n) => `tools/lib/${n}.mjs`);
 

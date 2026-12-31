@@ -9,7 +9,6 @@ import {
 } from "./enter";
 import type { Pilot } from "./host";
 import { noteWalk } from "./ledger";
-import { sendQuestions } from "./questions";
 import { linkReal } from "./link-real";
 import { seedClient } from "./seed";
 import { describeActions, describeStep, heldLines, type Held }
@@ -169,11 +168,8 @@ async function stop(p: Pilot, d: Decisions, state: Stop["state"],
   if (lines.length === 0 && state === "waiting") {
     lines.push("Nothing is open: every step has been taken.");
   }
-  const sent = await sendQuestions(p, d.client);
-  const said = sent === null ? [] : [
-    `The questions for the client are written to ${sent}.`];
   return { state, waiting,
-    lines: [...lines, ...said, ...notes] };
+    lines: [...lines, ...notes] };
 }
 
 /** Tasks an agent could not finish: blocked, failed or waiting. */

@@ -10,8 +10,6 @@ import {
 } from "../../../src/marketing/services/talks-read";
 import { marketingTalksTakeUp }
   from "../../../src/marketing/services/talks-take-up";
-import { marketingBriefFieldIn }
-  from "../../../src/marketing/services/toolhost-misc";
 import { marketingPieceDestinations }
   from "../../../src/marketing/services/toolhost-render-size";
 import { CLIENT, m2aRig } from "./m2a-kit";
@@ -186,11 +184,6 @@ describe("the maker's words over an unread talk", () => {
 describe("tool reads of documents that never answer", () => {
   const down = async () => unreadable((await m2aRig()).ports.store,
     "document", Infinity);
-  it("raises nothing about what the brief may ask", async () => {
-    await expect(marketingBriefFieldIn({ ports: { store: await down() },
-      run: { client: CLIENT } } as never, "the price"))
-      .rejects.toThrow("could not be read");
-  });
   it("renders no size for an unread calendar", async () => {
     await expect(marketingPieceDestinations(await down(), CLIENT, "k1"))
       .rejects.toThrow("could not be read");

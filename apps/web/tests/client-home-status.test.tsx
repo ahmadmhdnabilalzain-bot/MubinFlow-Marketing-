@@ -5,7 +5,7 @@ import { prerender } from "react-dom/static";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const hoisted = vi.hoisted(() => ({
-  lang: { value: "en" as "en" | "ar" }, counts: { waiting: 0, open: 0 },
+  lang: { value: "en" as "en" | "ar" }, counts: { waiting: 0 },
 }));
 
 vi.mock("next-intl/server", async () => {
@@ -55,16 +55,14 @@ vi.mock("../src/server/api-call", async () => {
   return { readApi: async (route: unknown) => ({ ok: true as const,
     value: route === home ? { firstName: "Noor",
       waiting: hoisted.counts.waiting,
-      openQuestions: hoisted.counts.open,
       setup: { done: 6, of: 6 }, targets: [] }
       : { orders: [] } }) };
 });
 import ClientHome from "../src/app/client/page";
 
 /** The banner card alone, as the client reads it. */
-const banner = async (waiting: number, open: number) => {
+const banner = async (waiting: number) => {
   hoisted.counts.waiting = waiting;
-  hoisted.counts.open = open;
   const { prelude } = await prerender((await ClientHome()) as never);
   const html = await new Response(prelude as never).text();
   const from = html.indexOf('data-testid="home-status"');
@@ -74,34 +72,18 @@ const banner = async (waiting: number, open: number) => {
 describe("the home banner and the tiles", () => {
   beforeEach(() => { hoisted.lang.value = "en"; });
   it("says something waits when the tile counts it", async () => {
-    const h = await banner(2, 1);
+    const h = await banner(2);
     expect(h).toContain('data-state="needs"');
     expect(h).toContain("Something waits for you");
     expect(h).toContain('href="/client/waiting"');
   });
-  it.each(["en", "ar"] as const)("names open questions as such (%s)",
+  it.each(["en", "ar"] as const)("asks nothing once nothing is owed (%s)",
     async (lang) => {
       hoisted.lang.value = lang;
-      const h = await banner(0, 3);
-      expect(h).toContain('data-state="ask"');
-      expect(h).toContain(lang === "en" ? "Questions for you" : "أسئلة لك");
-      expect(h).not.toContain(lang === "en" ? "Something waits"
-        : "هناك ما ينتظرك");
-      // the old address only sends on to the set-up, which asks none
-      expect(h).toContain('href="/client/chat"');
+      const h = await banner(0);
+      expect(h).toContain('data-state="clear"');
+      const { prelude } = await prerender(await ClientHome());
+      const page = await new Response(prelude as never).text();
+      expect(page).not.toContain('data-testid="questions-count"');
     });
-  it("leads from the questions tile to the chat", async () => {
-    hoisted.counts.open = 2;
-    const { prelude } = await prerender(await ClientHome());
-    const page = await new Response(prelude as never).text();
-    expect(page).not.toContain('href="/client/questions"');
-    const count = page.indexOf('data-testid="questions-count"');
-    const tile = page.slice(page.lastIndexOf("href=", count), count);
-    expect(tile.startsWith('href="/client/chat"')).toBe(true);
-  });
-  it("is clear with nothing waiting and nothing asked", async () => {
-    const h = await banner(0, 0);
-    expect(h).toContain('data-state="clear"');
-    expect(h).not.toContain("href=");
-  });
 });

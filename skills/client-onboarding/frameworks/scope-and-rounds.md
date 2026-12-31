@@ -29,7 +29,7 @@ and report differences.
 ## The scope grid
 
 One row per service line. Fill every cell from the document named;
-a cell with no source says "Not known:" and who is asked.
+a cell with no source says "Not known:" and why.
 
 | Cell | Source to read | Example (Sahaab) |
 |---|---|---|

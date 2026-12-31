@@ -5505,7 +5505,7 @@ then add the group to `org/client-arabic/gated.json`.
   ثم السعر بالدرهم، مثل: الخدمة: 100 درهم. افصل بين الأسعار بفاصلة منقوطة. إذا
   لم ترد عرضها فقل: لا يوجد.
 
-### invoice (15 lines, gated)
+### invoice (13 lines, gated)
 
 - `invoice.invoice`
   EN: Invoice
@@ -5543,12 +5543,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `invoice.amount-due-aed`
   EN: Amount due (AED)
   AR: المبلغ المستحق بالدرهم
-- `invoice.line-content`
-  EN: Content
-  AR: محتوى
-- `invoice.line-boosting`
-  EN: Boosting
-  AR: ترويج
 - `invoice.line-service`
   EN: Service
   AR: خدمة
@@ -7098,7 +7092,7 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-85 lines sit in gated parts; 1475 lines sit in parts with no gate record at
+82 lines sit in gated parts; 1463 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 69
@@ -7127,7 +7121,7 @@ all and are served as they are. Lines per part:
 - me.kept: 1
 - me.launch: 99
 - me.messages: 32
-- me.money: 22
+- me.money: 11
 - me.orders: 16
 - me.piece: 32
 - me.plan: 7
@@ -7146,7 +7140,7 @@ all and are served as they are. Lines per part:
 - services: 2
 - shell: 9
 - signIn: 26
-- signup: 73
+- signup: 72
 - standing: 12
 - states: 9
 - support: 83
@@ -7194,33 +7188,6 @@ all and are served as they are. Lines per part:
 - `me.questions.groups.access`
   EN: Access and accounts
   AR: الوصول والحسابات
-- `me.money.line.present.picture post`
-  EN: Picture post
-  AR: منشور بصورة
-- `me.money.line.present.carousel post`
-  EN: Carousel post
-  AR: منشور متعدد الصور
-- `me.money.line.present.reel`
-  EN: Reel
-  AR: فيديو قصير (Reels)
-- `me.money.line.present.short film`
-  EN: Short film
-  AR: فيلم قصير
-- `me.money.line.present.story`
-  EN: Story
-  AR: ستوري
-- `me.money.line.present.creator-style film`
-  EN: Creator-style film
-  AR: فيلم بأسلوب صنّاع المحتوى
-- `me.money.line.piece`
-  EN: {present} on {platform}
-  AR: {present} على {platform}
-- `me.money.line.pieceSeconds`
-  EN: {present} on {platform}, {n} seconds
-  AR: {present} على {platform}، {n} ثانية
-- `me.money.line.boosting`
-  EN: Boosting of published pieces
-  AR: ترويج المنشورات المنشورة
 - `me.jobProgress.title`
   EN: Where your site is
   AR: أين وصل موقعك

@@ -52,8 +52,8 @@ vi.mock("../src/server/ads-figures", () => ({
 vi.mock("../src/server/api-call", async () => {
   const { home } = await import("@payroll/marketing-client-api");
   return { readApi: async (route: unknown) => ({ ok: true as const,
-    value: route === home ? { firstName: "Noor", waiting: 0,
-      openQuestions: 0, setup: { done: 1, of: 6 }, targets: [] }
+    value: route === home ? { firstName: "Noor", waiting: 0, setup: { done: 1,
+      of: 6 }, targets: [] }
       : { orders: [] } }) };
 });
 import ClientHome from "../src/app/client/page";

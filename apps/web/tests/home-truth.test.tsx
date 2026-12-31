@@ -59,25 +59,25 @@ describe("1: an order that waits for payment", () => {
 
 describe("2: what waits is named", () => {
   it("names one payment with its own action", async () => {
-    const h = await banner({ waiting: 0, openQuestions: 2, client: "c1",
+    const h = await banner({ waiting: 0, client: "c1",
       owed: [{ id: "o1", failed: false }] });
     expect(h).not.toContain("Something waits");
     expect(h).toContain("Waiting for payment");
     expect(h).toContain('href="/checkout/c1?order=o1"');
   });
   it("counts several, and never says looked at", async () => {
-    const h = await banner({ waiting: 2, openQuestions: 0,
+    const h = await banner({ waiting: 2,
       owed: [{ id: "o1", failed: false }] });
     expect(h).toContain("Something waits for you");
     expect(h).toContain("3 things wait");
     expect(h).not.toMatch(/looked at/);
   });
-  it.each([[0, 1, false, 0, "one"], [0, 0, true, 0, "docs"],
-    [1, 0, false, 3, "pay"], [0, 0, false, 3, "ask"],
-    [0, 0, false, 0, "clear"], [0, 2, false, 0, "several"]] as const)(
-    "pay %i asks %i docs %s questions %i: %s",
-    (pay, asks, docs, questions, kind) => {
-      expect(bannerOf({ pay, asks, docs, questions }).kind).toBe(kind);
+  it.each([[0, 1, false, "one"], [0, 0, true, "docs"],
+    [1, 0, false, "pay"], [0, 0, false, "clear"],
+    [0, 2, false, "several"]] as const)(
+    "pay %i asks %i docs %s: %s",
+    (pay, asks, docs, kind) => {
+      expect(bannerOf({ pay, asks, docs }).kind).toBe(kind);
     });
 });
 

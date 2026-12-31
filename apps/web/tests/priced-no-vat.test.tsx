@@ -7,9 +7,6 @@ vi.mock("next-intl/server", () => ({
   getLocale: async () => "en",
   getTranslations: async () => (k: string) => k,
 }));
-vi.mock("../src/lib/line-text", () => ({
-  lineNamer: async () => (d: string) => d,
-}));
 
 vi.mock("../src/components/client/seo-geo-note", () => ({
   SeoGeoNote: () => null,
@@ -19,7 +16,7 @@ import { PricedLines } from "../src/components/client/priced";
 import * as money from "../src/server/money";
 
 const lines = [{ kind: "service", description: "Search", quantity: 1,
-  unitFils: 10_000, netFils: 10_000, taxNote: false }];
+  unitFils: 10_000, netFils: 10_000 }];
 const html = async (extra: object = {}) => renderToStaticMarkup(
   await PricedLines({ s: { lines, netFils: 10_000, grossFils: 10_000,
     ...extra } as never }));

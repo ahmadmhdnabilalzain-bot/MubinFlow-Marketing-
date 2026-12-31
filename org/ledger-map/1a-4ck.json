@@ -1020,12 +1020,11 @@
    "class": "rule",
    "grade": "enforced",
    "evidence": [
-    "apps/web/tests/setup-screen.test.ts: the questions page is no form",
-    "apps/web/src/app/client/questions/page.tsx"
+    "tools/no-question-after-pay.test.mjs: no road for questions"
    ],
    "fix": [
     "Settled by 4le: section 13 is the working list, not a form.",
-    "The page redirects to the set-up screen."
+    "The questions page is gone (5dq)."
    ]
   },
   {

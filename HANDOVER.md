@@ -1,12 +1,12 @@
 # Handover
 
-Updated: 2026-12-31T02:25Z
+Updated: 2026-12-31T04:10Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 is on main since 19:49Z and proven there. This file is renewed every 2 hours
-(5en). The owner sleeps since 17:45Z (5eo): finish all five tasks, each
-tested, green, merged and proven on main; then save this file and wait for
-their next word.
+(5en). The owner is awake since 02:51Z. Their order of 17:45Z stands (5eo):
+finish all five tasks, each tested, green, merged and proven on main; then
+save this file and wait for their next word.
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
 holds every earlier lead's branch whole, main, and task 3 joined: THIS branch
@@ -35,7 +35,7 @@ in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 31 DECEMBER, 02:25Z
+## NOW, 31 DECEMBER, 04:10Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
@@ -69,19 +69,24 @@ in the files below.
   asked before payment; the tier path is out of the sign-up; the
   recommendation document is out (4at and 4bo marked replaced); after
   payment a missing fact goes to our team, never to the client.
-- Still being built, joined as they come: `claude/w-points-3` (website
-  papers: only the copy waits for the client; 29 tests and the client's page
-  follow), `claude/w-road-new-way` (road 7b, 13, 18, 19; the ads package
-  question and the last tier words out), `claude/w-line-skips` (no open
-  question on a signed brief, none on the portal), `claude/w-holds-app` (the
-  other message kinds of the app), `claude/w-host-guide-pdf` (turns written
-  by code carry their points on the tools road).
-- The walks, 02:10Z: ads, front, logo, sign-up, social pass; the website
-  launch stops at the build until the papers' part is in.
+- Joined since 02:30Z: the client reads and approves the website's copy
+  only, never the brief or the brand sheet; a signed brief asks nobody
+  anything (page, notice and API gone); the last order tiers are out; a turn
+  written by code on the tools road is asked for its points of its author.
+- Still being built, joined as they come: `claude/w-points-3` (a social order
+  counts 12 or 24 and nothing else; the five search parts on a new order),
+  `claude/w-road-new-way` (ads package question, tier words, whole web),
+  `claude/w-holds-app` (points on code-made turns of the app, the guard),
+  `claude/w-host-guide-pdf` (talk-floor-clock, 6 red; then the long tools
+  runs), `claude/w-line-skips` (web suites after its join).
+- Tools tests run ONLY through `node tools/tmp.mjs --tsx node --test ...`:
+  a plain start has no stand-in for the points and is red for nothing.
+- The owner was told at 03:25Z: step 2 is on main, but gaps against the
+  closed-loop order were found since; their mends are in task 3's version.
 - Settled by the lead: a check that reads once and answers nobody is no
   talk; a reviewer's "later" holds only what no step needs, all else is a
   gap that stops payment.
-- Task 4: `claude/w-every-task-2`: 973 tasks, each with one agent (its own
+- Task 4: `claude/w-every-task-2`: 953 tasks, each with one agent (its own
   report, not yet checked by the lead); it takes task 3's last version in,
   then has its own pull request.
 - Task 5: `claude/w-clean-code` f63d4e04a8 (761 files on its list, whole

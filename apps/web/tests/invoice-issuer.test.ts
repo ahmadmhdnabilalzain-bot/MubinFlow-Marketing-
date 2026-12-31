@@ -8,7 +8,7 @@ import { supplierOf } from "../src/server/issuer";
 // LEDGER 4vk, 4ru, 4io: the invoice carries the company's published
 // details, no tax number, no VAT wording, and no placeholder text.
 const order = (client: string) => ({ id: "o1", client, state: "paid",
-  lines: [{ kind: "content", description: "Content package",
+  lines: [{ kind: "service", description: "Content package",
     quantity: 1, unitFils: 250_000, netFils: 250_000 }],
   netFils: 250_000, grossFils: 250_000 }) as never;
 

@@ -20,7 +20,6 @@ import { HomeStatus } from "../../components/client/home-status";
 import { OrderTimeline } from "../../components/client/order-timeline";
 import { timelineOfClient } from "../../server/data/mine-timeline";
 import { range } from "../../lib/format";
-import { answerable } from "../../server/answerable";
 import { AppHome, ServiceNames }
   from "../../components/client/app-home-line";
 import { orderServices } from "../../server/data/order-truth";
@@ -47,7 +46,6 @@ export default async function ClientHome() {
   const r = await readApi<Home>(homeOf, seat);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const { waiting, targets } = r.value;
-  const open = await answerable(seat, r.value.openQuestions);
   const done = r.value.setup.done;
   const n = (x: number) => count(locale, x);
   const first = r.value.firstName;
@@ -86,8 +84,8 @@ export default async function ClientHome() {
   // 5: no dates before payment, the start is not known
   const paid = latest?.state === "paid";
   const unpaid = rows.length > 0 && rows.every((o) => o.state !== "paid");
-  // 2: before payment the one source of questions is the checklist
-  const toAsk = unpaid ? answers[0]?.count ?? 0 : open;
+  // 5dq: questions are the checklist's alone, and only before payment
+  const toAsk = answers[0]?.count ?? 0;
   const closed = shut ? { title: ao("closedNew"),
     go: { href: "/client/plan", label: tOrders("seePlan") } } : null;
   const stages: Record<string, React.ReactNode> = Object.fromEntries(
@@ -119,10 +117,10 @@ export default async function ClientHome() {
     {rows.map((r) => truth.get(r.id)).map((k, i) => k?.held
       ? <Received key={i} why={k.held} href={k.heldHref} /> : null)}
     {unread && waiting === 0 && !docs ? null
-      : <HomeStatus waiting={waiting} openQuestions={toAsk} docs={docs}
+      : <HomeStatus waiting={waiting} docs={docs}
         owed={owed} one={one} client={seat.client} step={step}
         steps={steps.length} closed={closed} waitingUs={waitingUs}
-        answers={answers} studying={paid} />}
+        answers={answers} />}
     <h2 className="app-t-h2 mb-3 mt-8">{a("places")}</h2>
     <div className="grid items-start gap-3 md:grid-cols-2">
       <Tile href="/client/waiting" Icon={Bell} title={t("waiting")}
@@ -130,12 +128,12 @@ export default async function ClientHome() {
         {...(unread ? {} : { badge: <Badge
           tone={onTiles > 0 ? "warn" : "neutral"}
           className="figure">{n(onTiles)}</Badge> })} />
-      <Tile href={unpaid && answers[0] ? answers[0].href : "/client/chat"}
+      {unpaid ? <Tile href={answers[0]?.href ?? "/client/chat"}
         Icon={CircleHelp} title={t("questions")}
         tone={toAsk > 0 ? "alert" : "quiet"}
         badge={<Badge tone={toAsk > 0 ? "warn" : "neutral"}
           data-testid="questions-count" className="figure">{n(toAsk)}</Badge>}
-      />
+      /> : null}
       {/* accounts are connected after payment: nothing to do before */}
       {pay && unpaid ? null
         : <Tile href="/client/setup" Icon={ListChecks} title={t("setup")}

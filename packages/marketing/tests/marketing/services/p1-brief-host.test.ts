@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { marketingFixture } from "@payroll/marketing/marketing";
+import { marketingAsks, marketingFixture } from "@payroll/marketing/marketing";
 import { CLIENT, m2aRig, runFor, said, submission } from "./m2a-kit";
 
 type Rig = Awaited<ReturnType<typeof m2aRig>>;
 const ask = (a: unknown) => a as { ok: boolean; message: string };
-const ASK = { notKnown: "The owner sends it", askedOf: "the owner" };
-const Q = (field: string) => ({ field, group: "money", ask: "Please say.",
-  why: "It sets the plan." });
+const OUT = { notKnown: "The client gave none" };
 
 async function intake(r: Rig, notes: string) {
   const w = await r.ports.store.create(CLIENT, "intake", {
@@ -22,13 +20,6 @@ function brief(edit: (b: any) => void) {
   edit(b);
   return s;
 }
-const open = (b: any, field: string) => {
-  const [sec, key] = field.split(".") as [string, string];
-  b[sec][key] = ASK;
-  b.questionsForClient = { questions: [
-    ...(b.questionsForClient.questions ?? []), Q(field)] };
-};
-
 async function submit(r: Rig, s: unknown) {
   const { host } = await runFor(r, "client-onboarding", "start",
     "client-brief", 2);
@@ -36,35 +27,30 @@ async function submit(r: Rig, s: unknown) {
 }
 
 describe("the brief's own faults, checked at submit", () => {
-  it("lets an honest not known through, with its question", async () => {
+  it.each([
+    ["an asker", (b: any) => { b.snapshot.zone = { ...OUT,
+      askedOf: "the owner" }; }],
+    ["a questions section", (b: any) => { b.questionsForClient =
+      { questions: [] }; }],
+  ])("takes no open question: %s", async (_n, edit) => {
     const r = await m2aRig();
-    const a = await submit(r, brief((b) => {
-      b.questionsForClient = { questions: [] };
-      open(b, "snapshot.zone");
-    }));
-    expect(said(a)).not.toMatch(/snapshot\.zone/);
+    const a = await submit(r, brief(edit));
+    expect(a.ok).toBe(false);
+    expect(said(a)).toMatch(/askedOf|questionsForClient|zone/);
   });
-  it("refuses a missing question", async () => {
+  it("takes a line left out, and tells the team once", async () => {
     const r = await m2aRig();
-    const a = await submit(r, brief((b) => {
-      b.snapshot.zone = ASK;
-    }));
-    expect(said(a)).toMatch(/snapshot\.zone/);
+    const a = await submit(r, brief((b) => { b.snapshot.zone = OUT; }));
+    expect(a.ok, said(a)).toBe(true);
+    const asks = await marketingAsks(r.ports.store, CLIENT);
+    expect(asks.map((x) => x.words)).toEqual([expect.stringContaining(
+      "fault of our checklist: client-brief. Left out of the brief")]);
+    expect(asks[0]!.words).toContain("snapshot.zone");
   });
-  it("refuses a question about what the brief holds", async () => {
-    const r = await m2aRig();
-    const a = await submit(r, brief((b) => {
-      b.questionsForClient = { questions: [Q("snapshot.address")] };
-    }));
-    expect(said(a)).toMatch(/snapshot\.address/);
-  });
-  it("refuses a question the intake already answers", async () => {
+  it("refuses to leave out what the intake already answers", async () => {
     const r = await m2aRig();
     await intake(r, "We are on the mainland.");
-    const a = await submit(r, brief((b) => {
-      b.questionsForClient = { questions: [] };
-      open(b, "snapshot.zone");
-    }));
+    const a = await submit(r, brief((b) => { b.snapshot.zone = OUT; }));
     expect(said(a)).toMatch(/already answer/);
   });
   it("refuses a value stated with no source", async () => {
