@@ -3,7 +3,7 @@
 // records right before each ruling, for all five services.
 import {
   marketingBriefOnFile, marketingHeldAlarm, marketingHeldOver,
-  marketingOrderWords, marketingSaidLine,
+  marketingOrderWords, marketingWordsShown,
 } from "@payroll/marketing/marketing";
 import {
   onLostRuling, requireOrderWords, withOrderWords,
@@ -16,8 +16,8 @@ type Host = Pick<ProdHost, "ports" | "time">;
 /** The brief and words of one order; `of` is its id or one of its job
  * numbers. With no word of the client there is nothing to rule on. */
 async function read(h: Host, client: string, of: string) {
-  const { order = of, said: turns, floors } =
-    await marketingOrderWords(h.ports.store, client, of);
+  const got = await marketingOrderWords(h.ports.store, client, of);
+  const { order = of, said: turns, floors } = got;
   const subject = `no words for order ${order}`;
   if (!turns.some((t) => t.from === "client")) {
     await marketingHeldAlarm(h.ports.store, client, subject, "a ruling",
@@ -31,7 +31,7 @@ async function read(h: Host, client: string, of: string) {
   const brief = await marketingBriefOnFile(h.ports.store, client, order)
     ?? "No signed brief is on file yet. The answers so far: "
     + JSON.stringify(floors);
-  return { brief, words: turns.map(marketingSaidLine) };
+  return { brief, words: marketingWordsShown(got) };
 }
 
 /** A ruling with no order is our fault, not the client's: one row for

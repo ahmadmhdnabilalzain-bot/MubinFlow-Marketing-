@@ -7,7 +7,7 @@ import type { MarketingPorts } from "../ports";
 import { marketingHeldAlarm } from "./talks-held";
 import { MarketingUnread } from "./talks-read";
 import {
-  marketingOrderWords, marketingSaidLine,
+  marketingOrderWords, marketingWordsShown,
 } from "./order-words";
 
 type Store = MarketingPorts["store"];
@@ -18,12 +18,12 @@ type Said = { from: string; text: string; at: string };
  * turns of the chat in hand. */
 export async function marketingChatted(store: Store, client: string,
   of: string | undefined, live: readonly Said[] = []): Promise<string[]> {
-  const { said } = await marketingOrderWords(store, client, of);
+  const { said, loose } = await marketingOrderWords(store, client, of);
   const all = [...said, ...live.filter((t) =>
     !said.some((s) => s.at === t.at && s.text === t.text))]
     .sort((a, b) => a.at.localeCompare(b.at));
-  return all.some((t) => t.from === "client")
-    ? all.map(marketingSaidLine) : [];
+  return loose.length || all.some((t) => t.from === "client")
+    ? marketingWordsShown({ said: all, loose }) : [];
 }
 
 /** One row for the client's missing words: answered with them still

@@ -2,7 +2,7 @@
 // and each order shows its own, service by service.
 import { expect, it } from "vitest";
 import {
-  MARKETING_COLLECTIONS, MARKETING_NO_ORDER_KINDS as NO_ORDER,
+  MARKETING_COLLECTIONS,
   MARKETING_NO_WORD_KINDS as NO_WORDS, MARKETING_WORD_KINDS as WORDS,
   marketingRulerWords,
 } from "@payroll/marketing/marketing";
@@ -11,8 +11,7 @@ import { asRuling } from "../../../tools/lib/ruling-model.mjs";
 import { chatFirst, ruledTask } from "../../../tools/lib/ruling-case.mjs";
 
 it("a new kind of record fails here until it is judged", () => {
-  const judged = [...Object.keys(WORDS), ...Object.keys(NO_ORDER),
-    ...NO_WORDS];
+  const judged = [...Object.keys(WORDS), ...NO_WORDS];
   expect(judged.length).toBe(new Set(judged).size);
   expect([...judged].sort())
     .toEqual(Object.keys(MARKETING_COLLECTIONS).sort());
@@ -92,5 +91,50 @@ it("a second order of the same service never shows the first's words",
         expect(got).toContain(own);
         expect(got).not.toContain(other);
       }
+    }
+  });
+
+// a change hangs on a piece or a document, and so on a job's order
+const CHANGES: Record<string, object[]> = {
+  job: [{ number: "J1", order: "o1" }, { number: "J3", order: "o2" }],
+  action: [{ id: "a1", jobNumber: "J1" }],
+  document: [{ jobNumber: "J3",
+    envelope: { artifact: "content-calendar", version: 2 } }],
+  "intake-chat": [{ order: "o1", service: "website", turns: said("ONE") },
+    { order: "o2", service: "seo-geo", turns: said("TWO") }],
+  "client-change": [
+    { about: { type: "piece", action: "a1" }, wordsData: "PIECE CHANGE", at },
+    { about: { type: "document", artifact: "content-calendar", version: 2 },
+      wordsData: "DOC CHANGE", at }],
+  "revision-order": [{ order: "o2", piece: "p9", wordsData: "REWORK", at }],
+  "client-request": [{ wordsData: "LOOSE ASK", at }],
+  intake: [{ notesData: "LOOSE NOTE" }],
+  "customer-material": [
+    { textData: "LOOSE FILE", givenBy: "client", receivedOn: "2026-12-02" },
+    { textData: "A BUYER", givenBy: "customer", receivedOn: "2026-12-02" }],
+};
+
+it("a change is shown on its order; words naming none, under a heading",
+  async () => {
+    const change = { ...h as object, ports: { store: { ...store,
+      list: async (_c: string, k: string,
+        keep?: (r: never) => boolean) => ({ ok: true,
+        records: (CHANGES[k] ?? []).filter((r) => !keep || keep(r as never))
+          .map((record) => ({ record })) }) } } } as never;
+    const ask = (of: string) => forOrder(change, "c1", of, "website", () =>
+      asRuling(() => chatFirst(async () => ruledTask("q"))));
+    const one = await ask("o1");
+    const two = await ask("o2");
+    expect(one).toContain("PIECE CHANGE");
+    expect(one).not.toContain("DOC CHANGE");
+    expect(one).not.toContain("REWORK");
+    for (const w of ["DOC CHANGE", "REWORK"]) expect(two).toContain(w);
+    expect(two).not.toContain("PIECE CHANGE");
+    for (const got of [one, two]) {
+      const loose = got.split("The client's words that name no order")[1]!;
+      expect(loose).toContain("2026-12-07, client-request: LOOSE ASK");
+      expect(loose).toContain("no date, intake: LOOSE NOTE");
+      expect(loose).toContain("2026-12-02, customer-material: LOOSE FILE");
+      expect(got).not.toContain("A BUYER");
     }
   });

@@ -11,7 +11,14 @@ export type MarketingSaid = { from: string; text: string; at: string;
   service?: string | undefined; order?: string | undefined };
 /** What ties a record to an order, and what was said in it. */
 export type MarketingKind = { order?: string | undefined;
-  job?: string | undefined; said: MarketingSaid[] };
+  job?: string | undefined; said: MarketingSaid[];
+  /** Said where the record names no order: by date and kind. */
+  loose?: { at: string; text: string }[] | undefined };
+
+/** The job a piece's action or a document belongs to. */
+export type MarketingLinks = {
+  action: (id: unknown) => string | undefined;
+  document: (artifact: unknown, version: unknown) => string | undefined };
 
 const s = (v: unknown) => typeof v === "string" ? v : undefined;
 const one = (text: unknown, at: unknown): MarketingSaid[] => s(text)
@@ -36,8 +43,23 @@ const chat = (r: Rec): MarketingKind => {
 const onJob = (text: string, at = "at") => (r: Rec): MarketingKind => ({
   job: s(r["jobNumber"]), said: one(r[text], r[at]) });
 
-/** Kinds that keep a client's words on an order, and how to read them. */
-export const MARKETING_WORD_KINDS: Record<string, (r: Rec) => MarketingKind> = {
+// words on an order, else words that name none
+const tied = (r: Rec, job: string | undefined, text: unknown,
+  at: unknown): MarketingKind => {
+  const order = s(r["order"]);
+  return order || job ? { order, job, said: one(text, at) }
+    : { said: [], loose: one(text, at) };
+};
+const change = (r: Rec, links: MarketingLinks): MarketingKind => {
+  const about = (r["about"] ?? {}) as Record<string, unknown>;
+  const job = about["type"] === "piece" ? links.action(about["action"])
+    : links.document(about["artifact"], about["version"]);
+  return tied(r, job, r["wordsData"], r["at"]);
+};
+
+/** Kinds that keep a client's words, and how to read them. */
+export const MARKETING_WORD_KINDS: Record<string,
+  (r: Rec, links: MarketingLinks) => MarketingKind> = {
   "intake-chat": chat, "adjust-chat": chat, "concept-chat": chat,
   "scene-chat": chat,
   "concept-pick": onJob("comments"),
@@ -51,16 +73,12 @@ export const MARKETING_WORD_KINDS: Record<string, (r: Rec) => MarketingKind> = {
     r["direction"] === "in" ? one(r.text?.en, r["at"]) : [] }),
   "service-order": (r) => ({ order: s(r["id"]),
     said: one(r["inquiry"], r["paidAt"]) }),
-};
-
-/** Kinds with a client's words that name no order: never shown, since
- * they cannot be told apart between two orders. */
-export const MARKETING_NO_ORDER_KINDS: Record<string, string> = {
-  "client-request": "a request of the client, tied to no order",
-  "client-change": "names a monthly piece or document, not an order",
-  "revision-order": "names a monthly piece, not an order",
-  intake: "notes on the client as a whole",
-  "customer-material": "a file of the client as a whole",
+  "client-change": change,
+  "client-request": (r) => tied(r, undefined, r["wordsData"], r["at"]),
+  "revision-order": (r) => tied(r, undefined, r["wordsData"], r["at"]),
+  intake: (r) => tied(r, undefined, r["notesData"], ""),
+  "customer-material": (r) => r["givenBy"] === "client"
+    ? tied(r, undefined, r["textData"], r["receivedOn"]) : { said: [] },
 };
 
 /** Kinds that keep no words of the client, or only a copy of words read
