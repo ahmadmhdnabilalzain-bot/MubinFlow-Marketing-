@@ -10,11 +10,12 @@ import {
   docOf, json, logEvent, openMakeHost, refuse, uae,
 } from './make-util.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
+import { SITE_APPROVED } from './site-approval.mjs';
 import { uaeToday } from './uae-today.mjs';
 import { overName, overNote } from './client-bounds.mjs';
 
-export const CHANGEABLE = ['website-brief', 'arabic-brand-sheet',
-  'website-copy'];
+// what the client approves is what the client may ask to change
+export const CHANGEABLE = SITE_APPROVED;
 
 /** The client's words as kept, whole: no leading dash (it would read as
  * a flag to the command). */

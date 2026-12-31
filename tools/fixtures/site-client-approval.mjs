@@ -1,4 +1,4 @@
-// The stand-in client's approval of the three website documents, so a
+// The stand-in client's approval of the site copy, so a
 // build of a stand-in order may run. Test data: never a real order.
 import { SITE_APPROVED } from '../lib/site-approval.mjs';
 
