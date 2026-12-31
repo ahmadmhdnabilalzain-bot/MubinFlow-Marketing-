@@ -68,11 +68,12 @@ async function world(s: unknown = session([]), now = hand()) {
   return h;
 }
 
-function run(h: Awaited<ReturnType<typeof world>>, s: unknown) {
+function run(h: Awaited<ReturnType<typeof world>>, s: unknown,
+  line = `${LINE} دائماً`) {
   const g = hostGate({ session: s as never, model: "m",
     store: h.ports.store, now: () => new Date(h.time.ms()) });
   return marketingGateActions(h.ports.store, CLIENT, [AID], { ...g,
-    ports: { ...g.ports, rewrite: async () => ({ lines: [`${LINE} دائماً`],
+    ports: { ...g.ports, rewrite: async () => ({ lines: [line],
       words: "I made the greeting warmer." }) } }, START);
 }
 
@@ -119,6 +120,34 @@ describe("the host's gate when the panel never agrees", () => {
         .sort()).toEqual([t.asker, t.to].sort());
     }
     expect(said.filter((s) => s === "creative-director")).toHaveLength(3);
+    await h.close();
+  });
+  it("ends nothing at the rewrite count: the manager rules, and the "
+    + "piece goes out when its wording passes (5dg)", async () => {
+    const h = await world();
+    expect((await run(h, session([]))).ok).toBe(false);
+    await allConfirmed(h);
+    expect((await talks(h)).some((t) => t.turns.some((x) =>
+      x.kind === "ruling"))).toBe(true);
+    const passing = { run: async (r: any) => {
+      const reader = /^Reader: (\S+)/.exec(r.system)?.[1];
+      if (/^Seat: /.test(r.system)) {
+        await r.dispatch("submit_words", { words: "Read and agreed.",
+          confirmed: true });
+      } else if (reader === "compare") {
+        await r.dispatch("submit_comparison", { drift: false, points: [] });
+      } else {
+        await r.dispatch("submit_reading", { verdict: "passed",
+          words: "It reads well.", findings: [],
+          ...(reader === "back-translation"
+            ? { english: ["Welcome to our bakery"] } : {}) });
+      }
+      return USE;
+    } };
+    // the same wording stays refused; new wording goes out
+    expect((await run(h, passing)).ok).toBe(false);
+    const out = await run(h, passing, "أهلاً بالجيران");
+    expect(out.ok, out.ok ? "" : out.message).toBe(true);
     await h.close();
   });
   it("takes a stopped talk up again with no second ruling", async () => {
