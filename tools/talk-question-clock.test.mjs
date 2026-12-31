@@ -233,3 +233,28 @@ test('work: a new question at every asking is paced wider, not re-ruled '
   assert.ok(gaps.slice(-5).every((g) => g === 360), `gaps ${gaps}`);
   assert.ok(ruled.length < 30, `${ruled.length} rulings in five days`);
 });
+
+test('work: a person\'s retry asks the maker at once', async () => {
+  for (const same of [true, false]) {
+    let t = toMake(), min = 0, n = 0, asked = 0;
+    const eng = pointedSeats({ rule: async () => 'Keep it warm.',
+      have: async () => ({ confirmed: true, words: 'Kept.' }) });
+    eng.rule = async () => pointed('ruling',
+      { stands: false, words: `Warmer ${n}.` });
+    eng.take = async () => {
+      asked += 1;
+      return { takes: false, words: same ? 'How warm?' : `Q ${n += 1}?` };
+    };
+    const up = async () => {
+      t = r.marketingTalkEnded(await r.marketingTalkUp(t, eng,
+        () => iso(min), () => undefined), iso(min));
+    };
+    await up();
+    for (let i = 0; i < 4; i += 1) await up();
+    const was = asked;
+    min = 1;
+    t = r.marketingTalkRetry(t, iso(min));
+    await up();
+    assert.ok(asked > was, `same ${same}: ${was} then ${asked}`);
+  }
+});

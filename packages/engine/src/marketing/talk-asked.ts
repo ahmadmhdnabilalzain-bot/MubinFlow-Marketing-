@@ -19,20 +19,28 @@ export function marketingTalkSince(t: MarketingTalk): MarketingTalkTurn[] {
 
 const SPOKEN = ["answer", "ruling", "confirm", "again"];
 
-/** A hold that stands: one for silence is lifted by asking again, and a
- * no never is. */
+/** A person's try again, as the talk records it. */
+export const MARKETING_TALK_RETRY = "another try was asked for";
+
+/** True where the talk is held: a silent hold until a wake or a person's
+ * try again, a no never is. */
 export const marketingTalkStuck = (t: MarketingTalk): boolean =>
   marketingTalkSince(t).some((x, i, all) => x.refusal
-    && !(x.silent && all.slice(i + 1).some((y) => y.reasked)));
+    && !(x.silent && all.slice(i + 1)
+      .some((y) => y.reasked || retried(y))));
+
+const retried = (x: MarketingTalkTurn) =>
+  x.kind === "event" && x.text === MARKETING_TALK_RETRY;
 
 /** Whether `by` may still be asked for `mark`: three times, and once
- * after a wake, until it next speaks. */
+ * after a wake, until it next speaks. A person's try asks it anew. */
 function open(t: MarketingTalk, by: string, mark: string): boolean {
   const turns = marketingTalkSince(t);
-  const from = turns.map((x) => x.by === by
-    && (x.reasked === true || SPOKEN.includes(x.kind))).lastIndexOf(true);
+  const from = turns.map((x) => retried(x) || (x.by === by
+    && (x.reasked === true || SPOKEN.includes(x.kind)))).lastIndexOf(true);
   const woken = from >= 0 && turns[from]!.reasked === true;
-  return turns.slice(woken ? from + 1 : 0)
+  const anew = woken || (from >= 0 && retried(turns[from]!));
+  return turns.slice(anew ? from + 1 : 0)
     .filter((x) => x.text === mark).length < (woken ? 1 : ASKS);
 }
 

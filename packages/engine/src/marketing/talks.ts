@@ -13,6 +13,7 @@ import {
   marketingSpoken, marketingSameWords,
 } from "@payroll/contract";
 
+import { MARKETING_TALK_RETRY as RETRY } from "./talk-asked";
 export type MarketingTalk = MarketingConsult;
 export type MarketingTalkMove =
   { ok: true; talk: MarketingTalk } | { ok: false; why: string };
@@ -335,7 +336,6 @@ export function marketingTalkTakeBackOwed(t: MarketingTalk): boolean {
 const SILENT = "gave no words when asked";
 /** A reply that lacked a point is not silence: it is marked apart. */
 export const MARKETING_SENT_BACK = "was sent back: ";
-const RETRY = "another try was asked for";
 const UNCLEAR = "ruled without saying whether the work stands";
 
 /** The turns since the last answer, ruling, try again or wake of

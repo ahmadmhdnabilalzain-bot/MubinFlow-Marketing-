@@ -6,6 +6,7 @@ import {
 } from "./talks";
 import {
   marketingTalkHold as hold, marketingTalkNote as note,
+  MARKETING_TALK_RETRY as RETRY,
 } from "./talk-asked";
 
 /** Heads the event of a maker's question over the ruled work. */
@@ -31,7 +32,8 @@ export async function marketingTalkQuestioned(t: MarketingTalk,
   if (answered) return rests(true, note(t, t.to, text, at));
   // after three rulings the next waits for the talk to come back
   const since = t.turns!.slice(last + 1);
-  if (marketingTalkSlow(t) && !since.some((x) => x.reasked)) {
+  if (marketingTalkSlow(t) && !since.some((x) => x.reasked
+    || (x.kind === "event" && x.text === RETRY))) {
     return rests(true);
   }
   const asked = note(t, t.to, text, at);
