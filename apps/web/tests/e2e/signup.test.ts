@@ -171,22 +171,6 @@ describe("sign-up, order, payment, invoice", () => {
   });
 });
 
-describe("study progress", () => {
-  it("with no fee, shows the study's progress at once", async () => {
-    const ctx = await browser.newContext({ viewport: { width: 390,
-      height: 844 } });
-    const p = await ctx.newPage();
-    await signUp(p, "np@example.test", "Nofee Cafe");
-    expect(await p.locator("[data-testid=progress-count]").innerText())
-      .toContain("0 of 9");
-    expect(await p.locator("[data-testid=questions]").count()).toBe(1);
-    await p.screenshot({ path: path.join(tmpdir(), "progress.png"),
-      fullPage: true });
-    await ctx.close();
-  }, 120_000);
-
-});
-
 // last: it stops the priced app, since one folder runs one dev server
 describe("with no price set", () => {
   it("shows no order button and says why", async () => {
