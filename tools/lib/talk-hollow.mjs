@@ -45,3 +45,16 @@ export const hollow = (v) => {
     ` ${words(v).join(' ')} `);
   return words(rest).every((w) => forms(w).some((f) => EMPTY.has(f)));
 };
+
+const WHOLES = new Set(wishes.wholes.flatMap(words));
+const ARTICLES = new Set(['a', 'an', 'the', 'this', 'that', 'هذا', 'هذه']
+  .flatMap(words));
+
+/** `hollow` for one part of a point: as the place, the whole piece named
+ * and nothing else is a true answer ("where: the page"). */
+export const hollowAt = (part, v) => {
+  if (part !== 'where' || !said(v)) return hollow(v);
+  const named = words(v).filter((w) => !ARTICLES.has(w));
+  return !(named.length && named.every((w) => forms(w)
+    .some((f) => WHOLES.has(f)))) && hollow(v);
+};

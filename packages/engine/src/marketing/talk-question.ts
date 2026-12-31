@@ -19,19 +19,25 @@ export async function marketingTalkQuestioned(t: MarketingTalk,
   Promise<MarketingTalk> {
   const text = `${ASKS}${words}`;
   const still = `${t.to} still asks: ${words}`;
-  const rests = (silent: boolean) =>
-    hold(t, t.to, still, at, { silent });
-  if (!answer || t.turns!.some((x) => x.text === text)) return rests(false);
+  const rests = (silent: boolean, on = t) =>
+    hold(on, t.to, still, at, { silent });
+  // said before the ruling in force, so the manager has answered it
+  const last = t.turns!.map((x) => x.kind).lastIndexOf("ruling");
+  const answered = t.turns!.slice(0, Math.max(last, 0))
+    .some((x) => x.by === t.to && x.text === text);
+  if (!answer || answered) return rests(false);
   // after three rulings the next waits for the talk to come back
-  const since = t.turns!.slice(t.turns!.map((x) => x.kind)
-    .lastIndexOf("ruling") + 1);
+  const since = t.turns!.slice(last + 1);
   if (marketingTalkSlow(t) && !since.some((x) => x.reasked)) {
     return rests(true);
   }
   const asked = note(t, t.to, text, at);
   const got = await answer({ ...asked,
     answer: `${asked.answer}\n\n${t.to} ${text}` });
-  if (got.words === null) return rests(true);
+  // a silent manager: the question and what was asked stay on the talk
+  if (got.words === null) {
+    return rests(true, { ...asked, turns: got.talk.turns! });
+  }
   const next = marketingTalkRuledAgain(
     { ...asked, turns: got.talk.turns! }, t.ruler!,
     got.words, at, false);

@@ -9,7 +9,7 @@ import { MarketingAgentId } from "./marketing-org";
 import { marketingSameWords, marketingSpoken }
   from "./marketing-empty-words";
 import list from "../../../org/talk-content.json";
-import { hollow } from "../../../tools/lib/talk-hollow.mjs";
+import { hollowAt } from "../../../tools/lib/talk-hollow.mjs";
 
 const WISH = list.wish;
 
@@ -62,7 +62,7 @@ export function marketingSaidBack(c: { where?: string | undefined;
   const { becomes } = c;
   for (const path of ["where", "wrong", "becomes", "how"] as const) {
     const v = c[path];
-    if (v !== undefined && hollow(v)) {
+    if (v !== undefined && hollowAt(path, v)) {
       ctx.addIssue({ code: "custom", path: [path], message: WISH });
     }
   }

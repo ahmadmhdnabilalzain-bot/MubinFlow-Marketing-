@@ -240,6 +240,18 @@ describe("the click cap before the plan", () => {
       await nothing(w.r);
     });
 
+  it("goes on from a record that holds the old word", async () => {
+    const w = world((_a, n) => n === 1 ? { yes: true, words: " " } : YES);
+    await w.r.pay();
+    await w.run(1);
+    const [was] = await w.r.records.list<object>("ads-cap-talk");
+    await w.r.records.put("ads-cap-talk", was!.key,
+      { ...was!.value, held: "did not accept the ruling" });
+    await w.run(5, 1);
+    expect((await w.talks())[0]!.state).toBe("confirmed");
+    expect(w.r.st.shows).toBeGreaterThan(0);
+  });
+
   it("a specialist error during a ruling does not hold for good",
     async () => {
       const w = world((a) => a.flag === "stands"

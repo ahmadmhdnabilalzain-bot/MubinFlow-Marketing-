@@ -31,7 +31,7 @@ const GAP_MS = 60_000;
 type Kept = { talk: MarketingTalk; caps: Record<string, AdsBid>;
   /** When each seat not yet answered was last asked. */
   asked: Record<string, string>;
-  redone?: boolean; held?: string; why?: string };
+  redone?: boolean; why?: string };
 type Run = { r: AdsRun; kept: Kept; lines: AdsPlatformPlan[];
   save: () => Promise<void> };
 
@@ -251,7 +251,6 @@ async function release(o: Run) {
   if (!next || next.turns.length === o.kept.talk.turns.length) return;
   o.kept.talk = next;
   o.kept.asked = {};
-  delete o.kept.held;
   tries(o, 0);
   await o.save();
 }
@@ -303,14 +302,13 @@ Promise<void> {
   await release(o);
   await wake(o);
   try {
-    if (kept.held) throw new Error(kept.held);
     await settle(o);
   } catch (e) {
     // the recorded reason, never a note of waiting
     const { message } = e as Error;
     if (!(e instanceof Waits)) kept.why = message;
     await o.save();
-    if (kept.held || marketingTalkNeedsPerson(kept.talk)) {
+    if (marketingTalkNeedsPerson(kept.talk)) {
       await alarm(o, kept.why ?? message);
     }
     throw e;

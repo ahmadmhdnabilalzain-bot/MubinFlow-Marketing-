@@ -138,7 +138,7 @@ const seatsOf = (o: Signing, { files }: Seen,
     }),
     have: async (who, t) => {
       const r = await reading(o, who, `The manager has ruled. ${STANDS} `
-        + "Say clear with what you now do; stop only to ask that thing.", 
+        + "Say clear with what you now do; stop only to ask that thing.",
         history(t), files);
       return { confirmed: r.yes, words: r.words, points: r.points };
     },
