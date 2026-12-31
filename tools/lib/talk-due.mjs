@@ -16,8 +16,6 @@ import { reasked } from './talk-ruling.mjs';
 // the engine is TypeScript: loaded so that plain node reads it too
 const { marketingTalkParties } = await tsImport(
   '../../packages/engine/src/marketing/talk-calls.ts', import.meta.url);
-const { marketingTalkNoes } = await tsImport(
-  '../../packages/engine/src/marketing/talks.ts', import.meta.url);
 
 /** The come-back rhythm, in minutes after the hold; the last repeats. */
 export const COME_BACK = [10, 60, 360];
@@ -97,13 +95,19 @@ export function due(t, at, rerun = false) {
   return held ? ripe(t, held, undefined, at, rerun) : false;
 }
 
-/** `t` woken at `at`: the holds of the seats that are due are lifted. */
+/** True where a hold of `who`'s own stands on the talk. */
+const holds = (t, who) => (who === t.ruler ? managerOwes(t)
+  : sideHeld(t, who).length > 0);
+
+/** `t` woken at `at`: the holds of the seats that are due are lifted. A
+ * wake lifts a hold; where none stands, the clock of calls does all. */
 export function woken(t, at, rerun = false) {
-  const parties = seats(t) ? partiesDue(t, at) : [];
-  const who = parties.length ? parties : [silence(t, rerun).by];
-  if (managerOwes(t) && who.includes(t.ruler)) return reasked(t, at);
-  // the ruler is woken for a side's question: that side comes back with it
-  const asked = who.includes(t.ruler)
-    ? [...new Set([...who, ...marketingTalkNoes(t)])] : who;
-  return reasked(t, at, asked);
+  if (!seats(t)) {
+    const held = silence(t, rerun);
+    return held ? reasked(t, at, [held.by]) : t;
+  }
+  const who = partiesDue(t, at).filter((x) => holds(t, x));
+  const sides = who.filter((x) => x !== t.ruler);
+  const up = sides.length < who.length ? reasked(t, at, [t.ruler]) : t;
+  return sides.length ? reasked(up, at, sides) : up;
 }
