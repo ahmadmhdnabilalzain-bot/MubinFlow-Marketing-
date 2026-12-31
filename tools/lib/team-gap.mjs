@@ -7,12 +7,11 @@ import { withFile } from './file-lock.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import { teamRoot } from './held-rows.mjs';
-import { NO_JOB } from './job-name.mjs';
 import { heldScope } from './paid-held.mjs';
 
 /** One row for each `matter` of an order; `why` follows the fault's name. */
 export function tellTeam({ matter, seat, order, job, why }) {
-  const of = order?.jobNumber ?? order?.orderId ?? job ?? NO_JOB;
+  const of = order?.jobNumber ?? order?.orderId ?? job;
   const file = path.join(teamRoot(), 'held.json');
   fs.mkdirSync(teamRoot(), { recursive: true });
   withFile(file, () => {
