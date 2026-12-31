@@ -25,6 +25,7 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
+import { runClock } from './talk-ask.mjs';
 import { asTalk, setKeepable } from './paid-held.mjs';
 import { aloneOf, objectOf, settledOf, worded } from './strict-answer.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
@@ -394,7 +395,7 @@ export async function settle(talks, spec,
   const free = leaseTalk(spec.id, at0?.file ?? at0?.rows
     ?? (at0?.dir && path.join(at0.dir, 'order.json')));
   try {
-    return await settled(talks, spec, at);
+    return await runClock.run(at, () => settled(talks, spec, at));
   } finally { free(); }
 }
 

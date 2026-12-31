@@ -1,5 +1,6 @@
 // The one loop that asks a seat until its answer can be read, each asking
 // counted on the talk before it is made.
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { asTalk } from './paid-held.mjs';
 import { LATER } from './talks.mjs';
 import { ASKINGS } from './talk-hollow.mjs';
@@ -17,13 +18,17 @@ const count = (t, who, n) => {
 /** An ask whose call broke: no other follows it before the clock. */
 export const BROKE = Symbol('the call broke');
 
-const clock = () => new Date().toISOString();
+/** The clock of the run that is asking, where it carries its own. */
+export const runClock = new AsyncLocalStorage();
+const clock = () => runClock.getStore()?.() ?? new Date().toISOString();
 const records = () => import(
   '../../packages/engine/src/marketing/talk-calls.ts');
 
 /** One call of `who` on the talk's record, as the engine keeps it: filed
  * before the call, ended after. `end` undefined takes it back. */
 export async function recorded(t, who, at = clock) {
+  // a count kept outside a talk has no record to file the call on
+  if (!t.turns) return () => {};
   const r = await records();
   const what = who === t.ruler ? 'ruling' : 'yes';
   t.calls = r.marketingTalkCalled(t, who, what, at()).calls;
@@ -44,12 +49,15 @@ export const stillWaits = async (t, who, at = clock) => Boolean(t.ruler)
  * a readable answer clears the count. `read` gives undefined for one that
  * is not readable. Undefined once ASKINGS are used; LATER takes none. */
 export async function askUntil(t, who, ask, read, save, at = clock) {
+  // the askings of one call are one time on the clock
+  const instant = at();
+  const now = () => instant;
   while (askedOf(t, who) < ASKINGS) {
     // a seat whose wait is still running is not called
-    if (await stillWaits(t, who, at)) return LATER;
+    if (await stillWaits(t, who, now)) return LATER;
     const was = askedOf(t, who);
     count(t, who, was + 1);
-    const end = await recorded(t, who, at);
+    const end = await recorded(t, who, now);
     await save?.();
     let reply;
     try { reply = await asTalk(ask, t); } catch (e) {

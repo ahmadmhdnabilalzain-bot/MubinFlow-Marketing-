@@ -107,7 +107,9 @@ export function due(t, at, rerun = false) {
  * asking. */
 export function woken(t, at, rerun = false) {
   const parties = partiesDue(t, at, rerun);
-  if (managerOwes(t)) return reasked(t, at);
+  if (managerOwes(t) && (!parties?.length || parties.includes(t.ruler))) {
+    return reasked(t, at);
+  }
   const who = parties?.length ? parties : [silence(t, rerun).by];
   // the ruler is woken for a side's question: that side comes back with it
   const asked = parties?.includes(t.ruler)
