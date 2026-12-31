@@ -87,9 +87,9 @@ export async function askOrSilent(t, who, ask, read, save) {
 }
 
 /** Files `who`'s silence as a fact, so the talk is held: LATER. */
-export async function heldSilent(t, who, save) {
+export async function heldSilent(t, who, save, at = now()) {
   t.turns.push({ by: who, kind: 'event', text: `${who} gave no words.`,
-    at: new Date().toISOString(), refusal: true, silent: true });
+    at, refusal: true, silent: true });
   await save?.();
   return LATER;
 }
