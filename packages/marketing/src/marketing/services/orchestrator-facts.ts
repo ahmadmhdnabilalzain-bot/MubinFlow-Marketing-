@@ -1,6 +1,7 @@
 // What is true of a client now, read from the Store and the Clock:
 // the level and why, the scope, the conditions, the documents that
 // exist. The engine judges these; nothing here is a rule.
+import { marketingLegalWaits } from "./legal-must-rows";
 import {
   MARKETING_ROUTES,
   MarketingPlatform,
@@ -45,6 +46,8 @@ export type MarketingView = {
   regulated: boolean; paidAdvertising: "allowed" | "prohibited" | "unknown";
   /** The fields of the signed client brief still "not known". */
   briefUnknown: string[];
+  /** Legal musts still with our team (legal-must-rows.ts). */
+  legalWaits?: string[];
   /** Promoted products held back by the brief's stock record. */
   stockHolds: StockHold[];
   /** Whether a source can now read public accounts for the client;
@@ -282,6 +285,7 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     regulated: marketingMustReleasePublic(pr.record),
     paidAdvertising: marketingPaidOf(pr.record),
     briefUnknown: marketingBriefUnknownOf(stored),
+    legalWaits: await marketingLegalWaits(ops, client),
     ...marketingStoredFactsOf(stored),
     ...(stored.some(waitsOf) ? { sourceReady: await sourceReadyOf(
       ports, ops, client) } : {}) } });

@@ -22,7 +22,7 @@ const client = { kind: "client", id: "owner" } as const;
 const NEEDS = ["website-copy", "website-visuals", "website-design",
   "measurement-plan", "website-brief", "website-motion-choice",
   "website-motion"];
-const ASKED = ["website-brief", "website-motion-choice"];
+const ASKED = ["website-brief", "website-motion-choice", "website-copy"];
 const SIGNER: Record<string, string> = { "website-copy": "creative-director",
   "website-visuals": "creative-director",
   "website-design": "creative-director",

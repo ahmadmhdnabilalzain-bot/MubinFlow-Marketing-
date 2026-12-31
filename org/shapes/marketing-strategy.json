@@ -1151,13 +1151,29 @@
           "contributionPerSale": {
             "anyOf": [
               {"$ref": "#/$defs/__schema26"},
-              {"$ref": "#/$defs/__schema43"}
+              {
+                "type": "object",
+                "properties": {
+                  "notKnown": {"$ref": "#/$defs/__schema43"},
+                  "askedOf": {"$ref": "#/$defs/__schema3"}
+                },
+                "required": ["notKnown", "askedOf"],
+                "additionalProperties": false
+              }
             ]
           },
           "firstSaleContribution": {
             "anyOf": [
               {"$ref": "#/$defs/__schema26"},
-              {"$ref": "#/$defs/__schema43"}
+              {
+                "type": "object",
+                "properties": {
+                  "notKnown": {"$ref": "#/$defs/__schema43"},
+                  "askedOf": {"$ref": "#/$defs/__schema3"}
+                },
+                "required": ["notKnown", "askedOf"],
+                "additionalProperties": false
+              }
             ]
           },
           "breakEvenReturnOnAdSpend": {
@@ -1174,7 +1190,15 @@
                     "required": ["value", "unit"],
                     "additionalProperties": false
                   },
-                  {"$ref": "#/$defs/__schema43"}
+                  {
+                    "type": "object",
+                    "properties": {
+                      "notKnown": {"$ref": "#/$defs/__schema43"},
+                      "askedOf": {"$ref": "#/$defs/__schema3"}
+                    },
+                    "required": ["notKnown", "askedOf"],
+                    "additionalProperties": false
+                  }
                 ]
               },
               "basis": {
@@ -1190,13 +1214,29 @@
           "targetCostPerCustomer": {
             "anyOf": [
               {"$ref": "#/$defs/__schema26"},
-              {"$ref": "#/$defs/__schema43"}
+              {
+                "type": "object",
+                "properties": {
+                  "notKnown": {"$ref": "#/$defs/__schema43"},
+                  "askedOf": {"$ref": "#/$defs/__schema3"}
+                },
+                "required": ["notKnown", "askedOf"],
+                "additionalProperties": false
+              }
             ]
           },
           "paybackMonths": {
             "anyOf": [
               {"type": "number", "exclusiveMinimum": 0},
-              {"$ref": "#/$defs/__schema43"}
+              {
+                "type": "object",
+                "properties": {
+                  "notKnown": {"$ref": "#/$defs/__schema43"},
+                  "askedOf": {"$ref": "#/$defs/__schema3"}
+                },
+                "required": ["notKnown", "askedOf"],
+                "additionalProperties": false
+              }
             ]
           },
           "basisOfTheUnitEconomics": {
@@ -1248,7 +1288,15 @@
           "rate": {
             "anyOf": [
               {"type": "number", "minimum": 0, "maximum": 100},
-              {"$ref": "#/$defs/__schema43"}
+              {
+                "type": "object",
+                "properties": {
+                  "notKnown": {"$ref": "#/$defs/__schema43"},
+                  "askedOf": {"$ref": "#/$defs/__schema3"}
+                },
+                "required": ["notKnown", "askedOf"],
+                "additionalProperties": false
+              }
             ]
           },
           "source": {
@@ -1263,23 +1311,10 @@
         "additionalProperties": false
       },
       "__schema43": {
-        "type": "object",
-        "properties": {
-          "notKnown": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100000,
-            "aim": 300
-          },
-          "askedOf": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100000,
-            "aim": 160
-          }
-        },
-        "required": ["notKnown", "askedOf"],
-        "additionalProperties": false
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100000,
+        "aim": 300
       },
       "__schema44": {"type": "number"},
       "__schema45": {
@@ -1316,7 +1351,18 @@
           },
           "unit": {"type": "string", "enum": ["aed", "bookings", "jobs"]},
           "amount": {
-            "anyOf": [{"type": "number"}, {"$ref": "#/$defs/__schema43"}]
+            "anyOf": [
+              {"type": "number"},
+              {
+                "type": "object",
+                "properties": {
+                  "notKnown": {"$ref": "#/$defs/__schema43"},
+                  "askedOf": {"$ref": "#/$defs/__schema3"}
+                },
+                "required": ["notKnown", "askedOf"],
+                "additionalProperties": false
+              }
+            ]
           }
         },
         "required": ["scenario", "line", "unit", "amount"],

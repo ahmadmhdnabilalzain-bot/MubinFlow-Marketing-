@@ -22172,7 +22172,7 @@
   },
   {
    "id": "packages/contract/src/marketing-fields.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "// `<id>.patches.json`; the schema stays tight. A section ",
@@ -25473,11 +25473,12 @@
   },
   {
    "id": "packages/engine/src/marketing/lifecycle.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "* `marketingCarriesArabic`): the Arabic editor reviews it ",
-    "only if its"
+    "only if its ⏎ // with a legal must missing nothing is made ",
+    "but the brief"
    ],
    "check": "code",
    "evidence": [
@@ -29575,6 +29576,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/ports/stored-guess.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Who is asked is a seat of ours, never the client ",
+    "(5dq). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/ports/stored-money.ts",
    "rules": 1,
    "kinds": "all",
@@ -31861,12 +31877,11 @@
     "packages/marketing/src/marketing/services/orchestrator-f",
     "acts.ts"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "* set only when a stored dossier waits for one. */ ⏎ // No ",
-    "budget stored is a state of its own, never a budget of ",
-    "zero."
+    "/** Legal musts still with our team (legal-must-rows.ts). ",
+    "*/ ⏎ * set only when a stored dossier waits for one. */"
    ],
    "check": "code",
    "evidence": [
@@ -79771,7 +79786,7 @@
   },
   {
    "id": "skills/marketing-strategist/playbooks/situation-analysis.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "when a reader can see what must change and by how much. If ",
@@ -79926,12 +79941,12 @@
   },
   {
    "id": "skills/marketing-strategist/templates/research-dossier.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "at the matching line of the client brief's questions. ",
-    "Never invent a ⏎ client figure, and never refuse to start ",
-    "for want of one."
+    "(`account-manager`, never the client), and points ⏎ at the ",
+    "matching line of the client brief's questions. Never ",
+    "invent a"
    ],
    "check": "review",
    "reasonKey": "guidance",

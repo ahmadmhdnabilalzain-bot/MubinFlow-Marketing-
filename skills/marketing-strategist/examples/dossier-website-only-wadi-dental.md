@@ -9,16 +9,16 @@
 
 A client who gave only a website. Follows the
 [template](../templates/research-dossier.md). Public research is full;
-what only the client knows is "Not known:", with who is asked and the
+what only the client knows is "Not known:", with the seat of ours asked and the
 question of the brief it points at. Figures marked `[judgment]` are
 planning values to confirm once the client answers.
 
 ## Summary
 - Goal as arithmetic: the goal in the client's words is more booked
-  first visits. Date: Not known: asked of the owner (brief question
+  first visits. Date: Not known: asked of `account-manager` (brief question
   `goalTargetCeilingLeadDefinition.targetValue`). Monthly budget: Not
-  known: asked of the owner (`budget.mediaMonthly`). Run rate: Not
-  known: the booking log, asked of the owner. Gap: Not known.
+  known: asked of `account-manager` (`budget.mediaMonthly`). Run rate: Not
+  known: the booking log, asked of `account-manager`. Gap: Not known.
 - Binding limit: Not known: it is capacity or budget, and neither is
   given. Chair-hours a month (`constraintsAndPermits.capacityLimits`)
   and the budget settle it; until then plan for both.
@@ -38,9 +38,9 @@ planning values to confirm once the client answers.
 | Check-up and clean | Not known: price list | Not known: margin |
 | Whitening | Not known: price list | Not known: margin |
 
-- Capacity: Not known: chair-hours and dentists, asked of the owner
+- Capacity: Not known: chair-hours and dentists, asked of `account-manager`
   (`constraintsAndPermits.capacityLimits`).
-- Sales process: who answers is Not known: asked of the owner. The
+- Sales process: who answers is Not known: asked of `account-manager`. The
   site shows a phone number and opening hours that read as 9 to 9.
 - Strengths proved today: the site lists named dentists and their
   languages. Weaknesses: no booking, no prices, one language.
@@ -55,7 +55,7 @@ planning values to confirm once the client answers.
   known until the log arrives.
 - Owned channels: the site (public, read today); a Business Profile
   with a public rating and review count; two social profiles. Numbers
-  for the last 90 days: Not known: asked of the owner.
+  for the last 90 days: Not known: asked of `account-manager`.
 
 ## Market and demand
 - Served market: private dental care for adults in Dubai. Size, as a
@@ -138,9 +138,9 @@ planning values to confirm once the client answers.
 - Barred: any claim of cure or guaranteed result, by the health
   advertising rules the compliance owner checks.
 - Approval route: Not known: the regulator's route and its lead time,
-  asked of the owner.
-- Who signs off each claim: Not known: asked of the owner. Compliance
-  owner: Not known: asked of the owner.
+  asked of `account-manager`.
+- Who signs off each claim: Not known: asked of `account-manager`. Compliance
+  owner: Not known: asked of `account-manager`.
 
 ## Method and limits
 - Methods: a read of the public pages of the client and two rivals; a

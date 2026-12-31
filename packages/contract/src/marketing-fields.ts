@@ -162,6 +162,13 @@ export function marketingKnownAsked<T extends z.ZodType>(schema: T) {
   return z.union([schema, MarketingNotKnown]);
 }
 
+/** The same where the one asked is a seat of ours and never the client
+ * (5dq): the dossier and the strategy. */
+export function marketingKnownOurs<T extends z.ZodType>(schema: T) {
+  return z.union([schema, MarketingNotKnown.extend({
+    askedOf: MarketingAgentId })]);
+}
+
 /** The value of a field that may be not known, or `undefined`: a
  * missing value is never a zero, so a reader branches on this. */
 export function marketingKnownValue<T>(
@@ -172,9 +179,11 @@ export function marketingKnownValue<T>(
 
 /** A measured value whose unit MarketingUnit lacks, or not known
  * (with who gives it). */
-export const MarketingLooseMeasure = marketingKnownAsked(
-  z.strictObject({ value: z.number(), unit: text(1, 40) }));
+const LooseValue = z.strictObject({ value: z.number(),
+  unit: text(1, 40) });
+export const MarketingLooseMeasure = marketingKnownAsked(LooseValue);
 export type MarketingLooseMeasure = z.infer<typeof MarketingLooseMeasure>;
+export const MarketingLooseOurs = marketingKnownOurs(LooseValue);
 
 /** One line of a budget: where the AED goes. */
 export const MarketingBudgetLine = z.strictObject({

@@ -38,9 +38,12 @@
     "try a fresh browser; no word of a page or a person.",
     "tools/lib/old-ways.mjs: finds replaced orders in our own files.",
     "packages/host-prod/src/job-usage.ts: reads our own door's refusal",
-    "to file a team row; no word of a text."
+    "to file a team row; no word of a text.",
+    "legal-must-rows.ts: reads a licence or permit answer that says",
+    "there is none. It drops nothing: it asks our team, who release it."
   ],
   "files": [
+    "packages/marketing/src/marketing/services/legal-must-rows.ts",
     "packages/host-prod/src/job-usage.ts",
     "packages/marketing/src/marketing/services/figures-learning.ts",
     "packages/worker-service/src/order-held.ts",

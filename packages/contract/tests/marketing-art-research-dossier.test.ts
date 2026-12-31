@@ -48,7 +48,8 @@ describe("research-dossier", () => {
 });
 
 describe("research-dossier: client-only values may be not known", () => {
-  const nk = { notKnown: "The owner states it", askedOf: "the owner" };
+  const nk = { notKnown: "The owner states it",
+    askedOf: "account-manager" };
   const fields = [
     "body.summary.goalArithmetic.date",
     "body.summary.goalArithmetic.monthlyBudget",

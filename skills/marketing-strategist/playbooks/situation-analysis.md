@@ -101,7 +101,8 @@ already ask it, and the account manager is never asked to chase it.
    regulatory frame, and the client's own public footprint (site,
    profiles, reviews). Done when each section that can be public is full.
 2. Write "Not known:" for each value only the client holds, with what
-   would make it known and who is asked, and name the question of the
+   would make it known and the seat of ours asked
+   (`account-manager`, never the client), and name the question of the
    brief it points at. Done when no client figure is invented, however
    plausible, and none is left blank.
 3. State the goal arithmetic as far as it goes: the goal in words, the
