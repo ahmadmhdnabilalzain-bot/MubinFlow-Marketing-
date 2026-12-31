@@ -18,20 +18,21 @@ const count = (t, who, n) => {
 /** An ask whose call broke: no other follows it before the clock. */
 export const BROKE = Symbol('the call broke');
 
-/** The clock of the run that is asking, where it carries its own. */
-export const runClock = new AsyncLocalStorage();
-const clock = () => runClock.getStore()?.() ?? new Date().toISOString();
+/** The instant of the run that is asking: every asking of one run of a
+ * talk is one time on its clock. */
+export const runTime = new AsyncLocalStorage();
+const clock = () => runTime.getStore() ?? new Date().toISOString();
 const records = () => import(
   '../../packages/engine/src/marketing/talk-calls.ts');
 
 /** One call of `who` on the talk's record, as the engine keeps it: filed
  * before the call, ended after. `end` undefined takes it back. */
-export async function recorded(t, who, at = clock) {
+export async function recorded(t, who) {
   // a count kept outside a talk has no record to file the call on
   if (!t.turns) return () => {};
   const r = await records();
   const what = who === t.ruler ? 'ruling' : 'yes';
-  t.calls = r.marketingTalkCalled(t, who, what, at()).calls;
+  t.calls = r.marketingTalkCalled(t, who, what, clock()).calls;
   const before = t.calls.length;
   return (end) => {
     if (t.calls?.length !== before) return;
@@ -41,23 +42,20 @@ export async function recorded(t, who, at = clock) {
 }
 
 /** True where `who`'s wait since its last call is still running. */
-export const stillWaits = async (t, who, at = clock) => Boolean(t.ruler)
-  && (await records()).marketingTalkNotYet(t, who, at());
+export const stillWaits = async (t, who) => Boolean(t.ruler)
+  && (await records()).marketingTalkNotYet(t, who, clock());
 
 /** `read` of `who`'s answer to `ask()`. Each asking is counted on the talk
  * and filed by `save` before it is made, so a run that dies has used it;
  * a readable answer clears the count. `read` gives undefined for one that
  * is not readable. Undefined once ASKINGS are used; LATER takes none. */
-export async function askUntil(t, who, ask, read, save, at = clock) {
-  // the askings of one call are one time on the clock
-  const instant = at();
-  const now = () => instant;
+export async function askUntil(t, who, ask, read, save) {
   while (askedOf(t, who) < ASKINGS) {
     // a seat whose wait is still running is not called
-    if (await stillWaits(t, who, now)) return LATER;
+    if (await stillWaits(t, who)) return LATER;
     const was = askedOf(t, who);
     count(t, who, was + 1);
-    const end = await recorded(t, who, now);
+    const end = await recorded(t, who);
     await save?.();
     let reply;
     try { reply = await asTalk(ask, t); } catch (e) {
@@ -93,13 +91,13 @@ export async function askUntil(t, who, ask, read, save, at = clock) {
  * cannot be read is an unanswered ask. After the last one the silence is
  * filed as a fact and LATER answered, so the talk is held and the clock
  * asks it again. */
-export async function askOrSilent(t, who, ask, read, save, at) {
+export async function askOrSilent(t, who, ask, read, save) {
   const got = await askUntil(t, who, async () => {
     try { return await ask(); } catch (e) {
       if (e instanceof Unpointed) throw e;
       return '';
     }
-  }, read, save, at);
+  }, read, save);
   return got !== undefined ? got : heldSilent(t, who, save);
 }
 

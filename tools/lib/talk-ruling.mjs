@@ -52,12 +52,12 @@ export async function ruling(r, t, spec, at, file) {
     throw new Error(`${stop}; the talk is kept for the clock or a person`);
   }
   // a call that only opens a talk has no one to ask
-  if (!spec.rule || await stillWaits(t, t.ruler, at)) return LATER;
+  if (!spec.rule || await stillWaits(t, t.ruler)) return LATER;
   // one ask a move: the mark is saved before the next is bought
   const work = await workNow(spec);
   // taken before the manager is asked: what they are shown
   const prints = printsOf(await inHand(spec));
-  const end = await recorded(t, t.ruler, at);
+  const end = await recorded(t, t.ruler);
   await file?.(t);
   let reply;
   try {
@@ -107,12 +107,11 @@ const haveRead = (reply) => {
 };
 
 /** The manager's answer to `who`'s question on the ruling, or LATER. */
-const answered = (now, spec, shown, file, read = ruleOf, asked,
-  at = spec.at) => askUntil(
+const answered = (now, spec, shown, file, read = ruleOf, asked) => askUntil(
   now, now.ruler,
   async () => asRuling(() => spec.rule(shown), await workNow(spec), asked),
   (x) => read(x) ?? undefined,
-  () => file(now), at);
+  () => file(now));
 
 /** True where `who`'s time has come since its last question: asked again
  * and still asking, it is answered now. */
@@ -229,7 +228,7 @@ async function sideHad(r, t, spec, at, file, who) {
   }
   for (let n = 0; ; n += 1) {
     const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
-      () => file(now), at);
+      () => file(now));
     if (h === LATER) return LATER;
     if (!h) return holding(now, at, who, `${who} gave no confirmation.`,
       { silent: true });

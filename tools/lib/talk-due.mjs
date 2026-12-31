@@ -115,5 +115,8 @@ export function woken(t, at, rerun = false) {
   const asked = parties?.includes(t.ruler)
     ? [...new Set([...parties, ...marketingTalkNoes(t)])] : parties;
   return { ...reasked(t, at, asked?.length ? asked : undefined),
-    asks: Object.fromEntries(who.map((by) => [by, ASKINGS - 1])) };
+    // one asking for a seat that holds it; a first asking has all its tries
+    asks: Object.fromEntries(who.filter((by) => by === t.ruler
+      || sideHeld(t, by).length)
+      .map((by) => [by, ASKINGS - 1])) };
 }
