@@ -19,7 +19,8 @@ function port(said: { matter: string; words: string }[]) {
       words: string }) => { said.push(s); },
     run: async () => (said.length ? { ok: true }
       : { ok: false, code: "held", message: "held", held: [{ order: ORDER,
-        matter: MATTER, why: "Held.", at: "2026-12-07T09:00:00.000Z" }] }) };
+        matter: MATTER, why: "Held.", at: "2026-12-07T09:00:00.000Z",
+        to: "account-manager" }] }) };
 }
 
 describe("a website order's held row, answered", () => {
