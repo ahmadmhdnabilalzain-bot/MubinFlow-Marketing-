@@ -71,7 +71,12 @@ export function main(root) {
     return 1;
   } else {
     apply(root, result);
-    // files written from the code are written again from what stays
+    // files written from the code are written again from what stays; their
+    // writers read git's list, so the removals are staged first
+    if (conf.after?.length) {
+      execFileSync('git', ['rm', '-q', '-r', '--cached', '--ignore-unmatch',
+        '--', ...result.gone], { cwd: root });
+    }
     for (const line of conf.after ?? []) {
       execFileSync(process.execPath, ['--import', 'tsx',
         ...line.split(' ')], { cwd: root });
