@@ -136,13 +136,5 @@
  "lab/w-gap-logos/live-run.md",
  "lab/w-gap-logos/summary.py",
  "lab/w-hx-c/shots.sha256",
- "lab/w-studies/shots.sha256",
- [
-  "docs/verification/walk-in/folder/screens/",
-  "projects-project-home-phone.webp"
- ],
- [
-  "docs/verification/walk-in/folder/screens/",
-  "projects-project-home.webp"
- ]
+ "lab/w-studies/shots.sha256"
 ]
