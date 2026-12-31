@@ -45563,7 +45563,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/step-seats.test.ts"
+    "packages/worker-service/tests/step-seats.test.ts",
+    "packages/worker-service/tests/undeclared-seat.test.ts"
    ]
   },
   {
@@ -46416,6 +46417,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/step-seats.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* said, never left out: the operations manager's, with ",
+    "why. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/step-seats.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/stops.ts",
    "rules": 1,
    "kinds": "all",
@@ -46472,12 +46486,13 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// up to the manager, never back on the maker that failed ",
+    "// to the manager, never back on the maker that failed ",
     "(5dp)"
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/team-matter.test.ts"
+    "packages/worker-service/tests/team-matter.test.ts",
+    "packages/worker-service/tests/undeclared-seat.test.ts"
    ]
   },
   {
