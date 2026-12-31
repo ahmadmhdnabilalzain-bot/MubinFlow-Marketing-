@@ -13,13 +13,15 @@ const VAGUE = ['make it more luxurious', 'make the design more luxurious',
   'make it look more high-end', 'give it a richer feel',
   'make it feel expensive', 'needs more wow', 'tbd', 'fix it',
   'as discussed', 'Make the page look more premium, please.',
-  'the design', 'make it bolder', 'أكثر فخامة', 'اجعله أفخم', 'اجعل التصميم أكثر فخامة',
+  'the design', 'make it bolder',
+  'أكثر فخامة', 'اجعله أفخم', 'اجعل التصميم أكثر فخامة',
   'أكثرُ فخـامةً', 'اجعلها اكثر اناقه', 'خليه أرقى'];
 const TRUE = ['make the header blue', 'move the price above the button',
   'the second line of the headline', 'at the end', 'the whole page',
   'write "Open daily" under the map', '48px', 'remove the logo',
   'from 10px to 16px', 'the footer', 'fix the broken phone link',
-  'bold', 'make it bold', 'اجعل العنوان باللون الأزرق', 'احذف السطر الثاني', 'تحت الخريطة'];
+  'bold', 'make it bold',
+  'اجعل العنوان باللون الأزرق', 'احذف السطر الثاني', 'تحت الخريطة'];
 
 test('a vague wish says nothing, however it is padded', () => {
   assert.deepEqual(VAGUE.filter((v) => !hollow(v)), []);

@@ -26327,6 +26327,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/engine/tests/marketing/talk-endless-pair.test.ts",
     "packages/engine/tests/marketing/talk-wake.test.ts"
    ]
   },
