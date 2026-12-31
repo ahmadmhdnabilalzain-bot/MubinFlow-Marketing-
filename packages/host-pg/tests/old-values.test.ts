@@ -21,7 +21,7 @@ describe("rows holding removed values", () => {
     const got = await store.get(C, "content-choice", C);
     expect(got.ok && (got.record as { kinds: string[] }).kinds)
       .toEqual(["image"]);
-    const rows = await store.list(C, "service-price");
+    const rows = await store.list(C, "service-price" as never);
     // the price rows went with the tiers: the kind is not read at all
     expect(rows.ok).toBe(false);
     const many = await store.many!(C, ["content-choice"]);

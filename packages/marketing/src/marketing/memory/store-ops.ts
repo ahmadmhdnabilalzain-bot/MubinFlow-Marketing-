@@ -74,7 +74,7 @@ function check(client: string, c: MarketingCollection, value: unknown,
   let r = def.schema.safeParse(value);
   // a write played again is kept as it was made, though a value in it
   // has since been removed, or who may sign it has changed
-  if (!r.success && replayed && (marketingHoldsRemoved(value)
+  if (!r.success && replayed && (marketingHoldsRemoved(value, c)
     || (c === "document"
       && marketingOnlySignerMoved(r.error.issues)))) {
     r = { success: true, data: value };
