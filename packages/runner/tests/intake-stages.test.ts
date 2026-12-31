@@ -151,3 +151,11 @@ describe("the rules", () => {
     expect(d).not.toHaveProperty("directions");
   });
 });
+
+describe("one checklist line at a time", () => {
+  it.each(MARKETING_INTAKE_SERVICES)("stands in the rules of %s", (s) => {
+    const rules = stagedChatRules(s);
+    expect(rules).toContain("one line at a time");
+    expect(rules).toContain("to confirm, asks none");
+  });
+});
