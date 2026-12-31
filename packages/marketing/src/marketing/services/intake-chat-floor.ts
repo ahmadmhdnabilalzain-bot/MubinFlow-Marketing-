@@ -10,6 +10,9 @@ import {
 } from "@payroll/contract";
 import { marketingPlain, marketingRefusalWord } from "./consent-words";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
+import {
+  marketingLogoCandidate, marketingLogoFile, marketingLogoYes,
+} from "./intake-logo-file";
 import { marketingChatAddress } from "./intake-chat-fields";
 import { marketingFoundTaken } from "./intake-chat-found";
 import { marketingIntakeKnown } from "./intake-chat-sets";
@@ -112,6 +115,17 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   const musts = { ...st.musts };
   const facts = marketingMustFacts({ ...st,
     sector: st.sector ?? t.sector?.id });
+  // the logo line's file: the one the seat names, else the one their
+  // plain yes speaks of, else the one it holds
+  const logoYes = marketingLogoYes(st);
+  const named = [...(t.floor ?? []).filter((x) => x.field === "logoFiles")
+    .map((x) => x.file), logoYes, st.floor["logoFiles"]?.file]
+    .find((ref) => marketingLogoFile(st, ref))
+    // a PDF becomes their logo by the yes itself
+    ?? logoYes;
+  const wantsFile = marketingIntakeLine(st.service, "logoFiles")?.waitsFor
+    !== undefined;
+  let askedLogo = st.askedLogo;
   let site: string | null = null;
   // the whole of the client's last word: a long message and a file
   // are kept as several turns
@@ -143,7 +157,9 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       && st.floor[f.field]?.said !== undefined
       && (f.answer ?? "yes") === "yes") continue;
     else if (v === "") problems.push(`"${f.field}" has no value`);
-    else if (marketingIntakeLine(st.service, f.field)?.answer === "consent") {
+    else if (f.field === "logoFiles" && wantsFile && named) {
+      floor[f.field] = { value: v, at, said, file: named };
+    } else if (marketingIntakeLine(st.service, f.field)?.answer === "consent") {
       const c = consentOf(st, f);
       if (!c.ok) { problems.push(c.problem); continue; }
       const may = marketingIntakeLine(st.service, f.field)!.mayRefuse;
@@ -206,6 +222,15 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
         continue;
       }
       if (lists) sentBack = marketingSent(sentBack, st, f.field, v);
+      // a file we cannot tell is the logo is asked about, once
+      const maybe = f.field === "logoFiles" && wantsFile && !askedLogo
+        ? marketingLogoCandidate(st) : undefined;
+      if (maybe) {
+        askedLogo = { ref: maybe.ref, turn: st.turns.length };
+        problems.push(`ask them, in their language, "is this your logo?" `
+          + `of the file ${maybe.name}`);
+        continue;
+      }
       problems.push((closeRefusal(st, f.field, v, own, kept) ?? must!)
         + (lists ? marketingAskBack(sentBack[f.field]!) : ""));
       // taken back: the earlier words stay shown, to confirm or change
@@ -230,6 +255,11 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       }
     } else floor[f.field] = { value: v, at, said };
   }
+  // their yes stands whether or not the seat records it
+  if (logoYes && wantsFile && floor["logoFiles"]?.file === undefined) {
+    floor["logoFiles"] = { value: "the file they confirmed", at,
+      said: String(st.turns.length - 1), file: logoYes };
+  }
   const given = new Set((t.floor ?? []).map((x) => x.field));
   const re = marketingReopened(st.service, st.floor, floor, given);
   const seen = marketingFoundTaken(st, t, re.floor, at);
@@ -242,6 +272,6 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
     readFrom: seen.readFrom, problems: [...problems, ...seen.problems],
     withdrawn, musts: Object.keys(musts).length ? musts : undefined,
     sentBack: Object.keys(sentBack).length ? sentBack : undefined,
-    site, declined: Object.keys(declined).length > 0 || st.declined
+    askedLogo, site, declined: Object.keys(declined).length > 0 || st.declined
       ? declined : undefined };
 }

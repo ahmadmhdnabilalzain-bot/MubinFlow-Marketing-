@@ -66,6 +66,7 @@ const str = { type: "string" };
 const Turn = z.object({
   say: z.string().min(1), words: z.string().optional(),
   floor: z.array(z.object({ field: z.string(), value: z.string(),
+    file: z.string().optional(),
     answer: z.enum(["yes", "no", "unclear"]).optional(),
     question: z.string().optional() }))
     .optional(),
@@ -326,7 +327,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       laterSteps: laterSteps(cfg.root, s.service),
       needs: s.needs, materials: s.materials,
       uploads: marketingDistinctFiles(s.uploads).map((u) => ({
-        name: u.name, read: u.read, summary: u.summary })),
+        ref: u.ref, name: u.name, read: u.read, summary: u.summary })),
       filesOfThisTurn: { count: i.turnFiles.length, files: i.turnFiles },
       siteCouldNotBeRead: i.siteUnread, logoOnSite: i.siteLogo,
       ...(i.notice ? { refusedBecause: i.notice } : {}),

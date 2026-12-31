@@ -38,7 +38,9 @@ export function stagedReplyProps(
       + "web address, or exactly the word none.", items: {
       type: "object", required: ["field", "value"], properties: {
         field: { enum: [...marketingIntakeKnown(service)] },
-        value: str, answer: { enum: ["yes", "no", "unclear"],
+        value: str, file: { type: "string", description: "For `logoFiles`: "
+          + "the `ref` of the upload that is the logo, never another "
+          + "file's." }, answer: { enum: ["yes", "no", "unclear"],
           description: "For a line whose `closes` is consent: yes when "
           + "the client's latest message plainly agrees to exactly this, "
           + "no when it refuses, unclear for anything else (a doubt, a "

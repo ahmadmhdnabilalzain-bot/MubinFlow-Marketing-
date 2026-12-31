@@ -54,7 +54,7 @@ async function door(service: Service, floor: object, closed = false) {
   const client = "noor-oven";
   const st: any = { client, order: "o-1", service, status: "confirmed",
     sector: "food-drink", scenario: null, turns: [], floor,
-    benchmarks: [], brief: {}, briefVersion: 1, uploads: [],
+    benchmarks: [], brief: {}, briefVersion: 1, uploads: [LOGO_FILE],
     assetsMissing: { copy: false, photos: false, logo: false },
     deliverables: { list: ["x"], sha256: HASH, confirmedSha256: HASH,
       confirmedAt: AT }, study: null, ready: true, confirmedAt: AT,
@@ -76,7 +76,8 @@ const state = (service: Service, floor: object, text: string) => ({
   // their logo file is attached: words alone never close that line
   uploads: [LOGO_FILE],
   turns: [{ from: "client", text }] }) as never;
-const held = (value: string) => ({ value, at: AT, said: "0" });
+const held = (value: string, field?: string) => ({ value, at: AT,
+  said: "0", ...(field === "logoFiles" ? { file: LOGO_FILE.ref } : {}) });
 
 describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
   const read = [...new Set(ruled(service).map((r) => r.by))];
@@ -123,7 +124,7 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     const arabic = floor["language"]?.value.includes("arabic");
     for (const f of open) floor[f] = held(floor[f]?.value
       ?? (f === "names" && arabic ? "Noor Oven / فرن نور" : f === "licence"
-        ? "DED trade licence 100200" : valueOf(service, f)));
+        ? "DED trade licence 100200" : valueOf(service, f)), f);
     expect(marketingIntakeOpen(state(service, floor, "") as never)
       .filter((f) => marketingIntakeLine(service, f))).toEqual([]);
     // any one dependent line taken back shuts the door again

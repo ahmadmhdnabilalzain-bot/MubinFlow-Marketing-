@@ -106,8 +106,12 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
     // the client who says their logo is attached has attached it
     if (said.floor?.some((f) => f.field === "logoFiles"
       && f.value.includes("logoFiles"))) attach(i);
-    const out = studied(i, said.floor
-      ? { ...said, floor: heldAlready(i, said.floor) } : said);
+    // and the seat names the file, as it must
+    const filed = said.floor?.map((f) => f.field === "logoFiles"
+      && f.value.includes("logoFiles")
+      ? { ...f, file: i.state.uploads[0]!.ref } : f);
+    const out = studied(i, filed
+      ? { ...said, floor: heldAlready(i, filed) } : said);
     return first && spoke && i.state.sector === undefined
       && out.sector === undefined ? { ...out, sector: SECTOR } : out;
   };

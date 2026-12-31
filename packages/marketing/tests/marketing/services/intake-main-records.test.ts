@@ -71,7 +71,10 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
       && marketingIntakeLine(service, "logoFiles")?.waitsFor !== undefined;
     expect(marketingIntakeOpen(open(st, all, true)))
       .toEqual(waits ? ["logoFiles"] : []);
-    expect(marketingIntakeOpen({ ...open(st, all, true),
+    // a file alone does not: the line names the one that is the logo
+    const named = all["logoFiles"] && { logoFiles: {
+      ...all["logoFiles"], file: LOGO_FILE.ref } };
+    expect(marketingIntakeOpen({ ...open(st, { ...all, ...named }, true),
       uploads: [{ ...LOGO_FILE }] })).toEqual([]);
   });
 });

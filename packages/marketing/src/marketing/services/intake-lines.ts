@@ -2,6 +2,7 @@
 // as in hand, never with a bare yes or no where a fact is needed, never
 // by our taking the client's answer for them. What a line is comes from
 // its file (org/intake); this is only the rule.
+import { marketingLogoFile } from "./intake-logo-file";
 import {
   MARKETING_CHAT_ASKED, MARKETING_SECTORS, type MarketingIntakeChatState,
   type MarketingIntakeQuestion, type MarketingIntakeService,
@@ -121,11 +122,12 @@ function needed(st: Pick<MarketingIntakeChatState, "service" |
 export const marketingLinesAsked = (st: MarketingIntakeChatState) =>
   needed(st);
 
-/** What a chat's musts are judged against. A file that was refused
- * holds nothing. */
+/** What a chat's musts are judged against: the logo line by the file
+ * it names. */
 export const marketingMustFacts = (st: Pick<MarketingIntakeChatState,
-  "sector" | "uploads">): MarketingMustFacts => ({ sector: st.sector,
-  files: (st.uploads ?? []).length > 0 });
+  "sector" | "uploads" | "floor" | "turns" | "askedLogo">):
+MarketingMustFacts => ({ sector: st.sector,
+  files: marketingLogoFile(st, st.floor["logoFiles"]?.file) });
 
 /** A value on the record that its must does not hold, and that our team
  * has not ruled on. */

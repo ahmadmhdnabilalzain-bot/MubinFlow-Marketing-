@@ -127,7 +127,10 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
       return { say: first ? `${open} ${first.ask}` : open,
         asking: first ? [first.field] : [] };
     }
-    const floor = floorOf(service, i.state.turns);
+    // the logo line names the file they attached, as the seat does
+    const file = i.state.uploads.at(-1)?.ref;
+    const floor = floorOf(service, i.state.turns).map((f) =>
+      f.field === "logoFiles" && file ? { ...f, file } : f);
     const next = stillToAsk(service, i.floorMissing ?? [], floor);
     if (next) {
       return { say: next.ask, asking: [next.field], floor, sector: SECTOR };

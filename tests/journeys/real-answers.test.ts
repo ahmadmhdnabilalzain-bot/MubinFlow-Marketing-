@@ -70,6 +70,14 @@ const recorded = async (_c: string, o: { addresses: string[] }) => ({
       read: { ...profileRead("https://instagram.com/x")!, address } }
       : { address, refused: "no answer" }) });
 
+/** As the seat must: the logo line names the file they attached. */
+const named = (t: { floor?: { field: string }[] }, i: unknown) => {
+  const file = (i as { state: { uploads: { ref: string }[] } })
+    .state.uploads.at(-1)?.ref;
+  return t.floor && file ? { ...t, floor: t.floor.map((f) =>
+    f.field === "logoFiles" ? { ...f, file } : f) } : t;
+};
+
 async function talk(service: MarketingIntakeService) {
   const w = await world({ freshSessions: true,
     ads: recordedPlatform().seams });
@@ -110,7 +118,7 @@ async function talk(service: MarketingIntakeService) {
   };
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     agent: opening(holding(async (i) =>
-      wholeTurn(await agent(i as never) as never))),
+      wholeTurn(named(await agent(i as never) as never, i) as never))),
     reviewer: yesReviewer,
     social: socialChatPort(socialFormRecords(w.h)!),
     forms: chatFormsPort(w.h) });

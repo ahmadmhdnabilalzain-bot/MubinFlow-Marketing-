@@ -41,6 +41,10 @@ async function talk(lines: Record<string, string | null>,
   const who = people(lines);
   await chatAct(ports, who, { kind: "start", order, ...at });
   await chatAct(ports, who, { kind: "reply", ...at, text: WORDS });
+  // words alone never close the logo line: the file is attached
+  await chatAct(ports, who, { kind: "upload", ...at, text: "Our logo.",
+    files: [{ name: "logo.svg", bytes: new TextEncoder().encode(
+      "<svg xmlns='http://www.w3.org/2000/svg'/>") }] });
 
   // one question a turn: yes to each consent as it is asked
   for (let n = 0; n < 4; n += 1) {

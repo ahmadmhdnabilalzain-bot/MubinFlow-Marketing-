@@ -58,6 +58,8 @@ export type MarketingIntakeAgentTurn = MarketingChatAsks & {
   /** The held line `say` asks the client to confirm. */
   asksBack?: string | undefined;
   floor?: { field: string; value: string;
+    /** For `logoFiles`: the ref of the upload that is the logo. */
+    file?: string | undefined;
     from?: number[] | undefined;
     answer?: "yes" | "no" | "unclear" | undefined;
     question?: string | undefined }[] | undefined;
@@ -248,6 +250,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     ...(f.declined ? { declined: f.declined } : {}),
     prefilled: left, readFrom: f.readFrom, sentBack: f.sentBack,
     ...(f.musts ? { musts: f.musts } : {}),
+    ...(f.askedLogo ? { askedLogo: f.askedLogo } : {}),
     askedBack: marketingAsking(st, f.sentBack, t.asksBack),
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
@@ -289,6 +292,7 @@ Partial<MarketingIntakeChatState> {
   const askedBack = marketingAsking(st, held, asksBack);
   return { ...(f.sentBack ? { sentBack: held } : {}),
     ...(f.musts ? { musts: f.musts } : {}),
+    ...(f.askedLogo ? { askedLogo: f.askedLogo } : {}),
     ...(askedBack ? { askedBack } : {}),
     ...(f.withdrawn.length ? { floor, prefilled } : {}) };
 }

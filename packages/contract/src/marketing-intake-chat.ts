@@ -59,7 +59,9 @@ const At = z.strictObject({ value: marketingData(600), at: Timestamp,
   /** A held answer the closing read is still to decide (5dq): our
    * question and the client's exact reply. */
   toRead: z.strictObject({ question: marketingData(600),
-    reply: marketingData(600) }).optional() });
+    reply: marketingData(600) }).optional(),
+  /** The uploaded file the answer is, where it is a file. */
+  file: boundedData(200, "id").optional() });
 
 
 /** What the survey of the client's own site gave, kept short. */
@@ -201,6 +203,10 @@ export const MarketingIntakeChatState = z.strictObject({
     ruling: z.strictObject({ row: marketingData(60),
       by: marketingData(40), answer: marketingData(2000) }).optional()
   })).optional(),
+  /** We asked "is this your logo?" of this upload, at this turn. */
+  askedLogo: z.strictObject({ ref: boundedData(200, "id"),
+    // bound: count: a turn index
+    turn: z.number().int().min(0) }).optional(),
   /** The held line our message at this turn asks back. */
   askedBack: z.strictObject({ field: marketingData(40),
     // bound: count: a turn index

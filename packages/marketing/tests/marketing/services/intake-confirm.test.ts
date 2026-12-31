@@ -61,7 +61,8 @@ describe("a yes to the line asked back", () => {
     "خليها بعدين", "ma abi", "what do you mean", "my colour is blue",
     "that is wrong", "not at all", "I did not say that",
     "yes but it is not my answer", "مو هذا قصدي", "إي باجر",
-    "We are in Dubai"])(
+    "We are in Dubai",
+    "It is our van", "this is my cousin"])(
     "leaves to the closing reader: %s", async (v) => {
     for (const recorded of ["yes", "later"]) {
       const say = await held({ offer: "later" }, OFFER,
