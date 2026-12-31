@@ -68,10 +68,12 @@ Built: 2 rows. Partly built: 14. Not built: 1. Rows: 17.
 - State: partly built
 - Backed by: skills/social-media-manager/playbooks/monthly-calendar.md,
   skills/social-media-manager/templates/content-calendar.md,
-  skills/social-media-manager/checklists/calendar-review.md
+  skills/social-media-manager/checklists/calendar-review.md,
+  packages/worker-service/src/social-work-days.ts
 - Gap: the check proves the rules, not that the ideas are strong; no blind
   quality judgement of a calendar. Re-run 2026-12-11: calendar and schedule
-  tests pass. Removed, as no flow called it: gulf-calendar-check.ts,
+  tests pass. In place of gulf-calendar-check.ts: social-work-days.ts does
+  public holidays for deadlines only. Removed, as no flow called it:
   gulf-calendar-check.test.ts, schedule-check.ts.
 
 ### SM03. Hooks and short-video craft
@@ -150,10 +152,12 @@ Built: 2 rows. Partly built: 14. Not built: 1. Rows: 17.
 - Backed by: packages/arabic-check/src/check.ts,
   packages/delivery-profiles/src/copy-check.ts,
   skills/social-media-manager/frameworks/bilingual-posting.md,
-  skills/social-media-manager/frameworks/localisation.md
+  skills/social-media-manager/frameworks/localisation.md,
+  tools/gates/text-hygiene.mjs
 - Gap: the checks run and pass; they find faults, not voice. The panel has run
-  on recorded answers only. Removed, as no flow called it:
-  arabic-copy-check.ts, arabic-copy.test.ts.
+  on recorded answers only. In place of arabic-copy-check.ts: text-hygiene.mjs
+  does digits and text hygiene. Removed, as no flow called it:
+  arabic-copy.test.ts.
 
 ### SM07. Pre-publish gate
 
@@ -171,12 +175,14 @@ Built: 2 rows. Partly built: 14. Not built: 1. Rows: 17.
   packages/marketing/src/marketing/services/prepublish-rules.ts,
   packages/marketing/tests/marketing/services/prepublish.test.ts,
   packages/delivery-profiles/src/copy-check.ts,
-  skills/social-media-manager/checklists/pre-publish.md
+  skills/social-media-manager/checklists/pre-publish.md,
+  tools/lib/social-claims.mjs
 - Gap: the gate runs four rules: AI label, alt text, plan days and slot count,
   and the 30-minute mark. Caption length (copy-check), banned claims
   (preflight), file size and ratio (delivery-profiles) exist but the gate does
   not call them; no credit check. The five-fault proof cannot run through it
-  today. S to M. Removed, as no flow called it: preflight-claims.ts.
+  today. S to M. In place of preflight-claims.ts: social-claims.mjs does
+  figures and best-of claims in social pieces.
 
 ### SM08. Weekly social report with true figures
 

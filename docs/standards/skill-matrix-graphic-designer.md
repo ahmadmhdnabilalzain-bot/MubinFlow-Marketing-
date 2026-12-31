@@ -175,12 +175,14 @@ Built: 0 rows. Partly built: 18. Not built: 0. Rows: 18.
 - Backed by: packages/brand-kit/src/print-pdfx.ts,
   packages/brand-kit/tests/print.test.ts,
   packages/business-kit/src/file-checks.ts,
-  skills/graphic-designer/playbooks/prepare-print-files.md
+  skills/graphic-designer/playbooks/prepare-print-files.md,
+  tools/lib/logo-kit.mjs
 - Gap: Was built. With Ghostscript the preflight reads resolution, ink
   coverage, structure, bleed and marks (18 print tests pass). Its pass line
   also names fonts embedded and a PDF/X profile: text is outlined, so no font
-  check exists; there is no overprint check and no PDF/X validator. Size M.
-  Removed, as no flow called it: print-preflight.ts.
+  check exists; there is no overprint check and no PDF/X validator. Size M. In
+  place of print-preflight.ts: logo-kit.mjs does the card bans, not ppi or
+  bleed of a finished file.
 
 ### G08. Image craft and AI images
 
@@ -197,10 +199,11 @@ Built: 0 rows. Partly built: 18. Not built: 0. Rows: 18.
 - Backed by: skills/graphic-designer/playbooks/ai-images.md,
   skills/graphic-designer/frameworks/photo.md,
   skills/graphic-designer/frameworks/licensing.md,
-  packages/finish/src/picture-check.ts
+  packages/finish/src/picture-check.ts,
+  packages/marketing/src/marketing/services/asset-rights.ts
 - Gap: Picture checks pass (8 tests); asset-pipe keeps licences. No garble
-  detector and no cross-image look check. Size M. Removed, as no flow called
-  it: licences.ts.
+  detector and no cross-image look check. Size M. In place of licences.ts:
+  asset-rights.ts does the licence line of an asset only.
 
 ### G09. Brand systems and templates
 
@@ -285,10 +288,11 @@ Built: 0 rows. Partly built: 18. Not built: 0. Rows: 18.
 - Pass line: All layers, styles and swatches survive; every font is named,
   not embedded.
 - State: partly built
-- Backed by: packages/studio/src/scene.ts, packages/brand-kit/src/svg.ts
-- Gap: SVG masters and IDML (print only) exist; studio scenes are our own
-  format. No layered social file; no design application here to open one. Size
-  L. Removed, as no flow called it: writer.ts.
+- Backed by: packages/studio/src/scene.ts, packages/brand-kit/src/svg.ts,
+  packages/business-kit/src/idml/writer.ts
+- Gap: SVG masters and the IDML business card (print only) exist; studio
+  scenes are our own format. No layered social file; no design application
+  here to open one. Size L.
 
 ### G14. Mandatory marks and disclosures on artwork
 
@@ -354,9 +358,11 @@ Built: 0 rows. Partly built: 18. Not built: 0. Rows: 18.
   cards in the shared taste pack, technique only.
 - State: partly built
 - Backed by: skills/graphic-designer/frameworks/studied-cards.md,
-  skills/graphic-designer/playbooks/small-printed-piece.md
+  skills/graphic-designer/playbooks/small-printed-piece.md,
+  tools/lib/logo-kit.mjs
 - Gap: Preflight reads files, not the feel in the hand; no stock proof. Size
-  M. Removed, as no flow called it: print-preflight.ts.
+  M. In place of print-preflight.ts: logo-kit.mjs does the card bans, not ppi
+  or bleed of a finished file.
 
 ### G18. Pieces with pages
 

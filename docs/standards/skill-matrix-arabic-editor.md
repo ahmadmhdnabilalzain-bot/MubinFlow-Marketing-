@@ -81,10 +81,12 @@ Built: 6 rows. Partly built: 8. Not built: 1. Rows: 15.
   packages/engine/tests/marketing/arabic-text.test.ts,
   packages/arabic-check/src/rules.ts,
   packages/arabic-check/tests/rules.test.ts,
-  skills/arabic-editor/frameworks/numerals-dates-currency.md
+  skills/arabic-editor/frameworks/numerals-dates-currency.md,
+  tools/gates/text-hygiene.mjs
 - Gap: The sheet's chosen rule is the client's. Re-run 2026-12-11: engine and
-  arabic-check tests pass. Removed, as no flow called it:
-  arabic-copy-numerals.ts, arabic-copy.test.ts.
+  arabic-check tests pass. In place of arabic-copy-numerals.ts:
+  text-hygiene.mjs does digits and text hygiene. Removed, as no flow called
+  it: arabic-copy.test.ts.
 
 ### AE03. Direction and mixed lines
 
@@ -121,10 +123,11 @@ Built: 6 rows. Partly built: 8. Not built: 1. Rows: 15.
 - State: partly built
 - Taught in: frameworks/punctuation-and-marks.md, frameworks/diacritics.md
 - Backed by: skills/arabic-editor/frameworks/punctuation-and-marks.md,
-  skills/arabic-editor/frameworks/diacritics.md
+  skills/arabic-editor/frameworks/diacritics.md, tools/gates/text-hygiene.mjs
 - Gap: punctuation is checked (arabic-copy-punct and arabic-check rules);
   diacritic choice is not checked, and the second reader has run on recorded
-  answers only. Removed, as no flow called it: arabic-copy-punct.ts.
+  answers only. In place of arabic-copy-punct.ts: text-hygiene.mjs does digits
+  and text hygiene.
 
 ### AE05. Registers and Gulf dialect by placement
 
@@ -141,10 +144,12 @@ Built: 6 rows. Partly built: 8. Not built: 1. Rows: 15.
 - Taught in: frameworks/registers.md, frameworks/gulf-dialect-by-placement.md,
   frameworks/religious-and-cultural-phrases.md, frameworks/sector-vocabulary.md
 - Backed by: skills/arabic-editor/frameworks/registers.md,
-  skills/arabic-editor/frameworks/gulf-dialect-by-placement.md
+  skills/arabic-editor/frameworks/gulf-dialect-by-placement.md,
+  tools/gates/dialect-markers.mjs
 - Gap: the lexicon is a seed list and every entry is reference only; the Gulf
-  reader of the panel has run on recorded answers only. Removed, as no flow
-  called it: lexicon-check.ts, lexicon.test.ts.
+  reader of the panel has run on recorded answers only. In place of
+  lexicon-check.ts: dialect-markers.mjs does the dialect word list only.
+  Removed, as no flow called it: lexicon.test.ts.
 
 ### AE06. Gender, address and honorifics
 
@@ -230,11 +235,12 @@ Built: 6 rows. Partly built: 8. Not built: 1. Rows: 15.
   packages/engine/src/marketing/arabic-compare.ts,
   packages/arabic-check/src/shape.ts,
   packages/arabic-check/tests/shape.test.ts,
-  packages/studio/src/layout-check.ts
+  packages/studio/src/layout-check.ts, tools/lib/captions-cues.mjs
 - Gap: joined letters and missing glyphs are now checked (arabic-check
   shaping) and caption cues are checked for length and speed. Still open: a
   cut title word on a real render, and a transcript of a generated take, which
-  needs a live speech tool. Removed, as no flow called it: captions-check.ts.
+  needs a live speech tool. In place of captions-check.ts: captions-cues.mjs
+  does caption lines and reading speed as they are cut.
 
 ### AE10. Review, disagreement and the gate
 
@@ -296,9 +302,11 @@ Built: 6 rows. Partly built: 8. Not built: 1. Rows: 15.
 - Taught in: frameworks/arabic-keywords-hashtags-handles.md
 - Backed by: 
   skills/arabic-editor/frameworks/arabic-keywords-hashtags-handles.md,
-  packages/delivery-profiles/src/copy-count.ts
-- Gap: no tool lists spelling variants; the lexicon is a seed list. M.
-  Removed, as no flow called it: lexicon-check.ts.
+  packages/delivery-profiles/src/copy-count.ts,
+  tools/gates/dialect-markers.mjs
+- Gap: no tool lists spelling variants; the lexicon is a seed list. M. In
+  place of lexicon-check.ts: dialect-markers.mjs does the dialect word list
+  only.
 
 ### AE13. Risky wording is avoided
 

@@ -18480,6 +18480,19 @@
    ]
   },
   {
+   "id": "packages/business-kit/src/editable-card.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// Fonts are named and never packed. It has not been ",
+    "opened in InDesign"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/business-kit/tests/editable-card.test.ts"
+   ]
+  },
+  {
    "id": "packages/business-kit/src/gate.ts",
    "rules": 2,
    "kinds": "all",
@@ -18492,6 +18505,20 @@
    "evidence": [
     "packages/business-kit/tests/card-face-plain.test.ts",
     "packages/business-kit/tests/checks.test.ts"
+   ]
+  },
+  {
+   "id": "packages/business-kit/src/idml/xml.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A number as IDML writes it: at most three decimals. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -18590,7 +18617,7 @@
    "check": "code",
    "evidence": [
     "packages/business-kit/tests/checks.test.ts",
-    "packages/business-kit/tests/fixtures-more.ts"
+    "packages/business-kit/tests/editable-card.test.ts"
    ]
   },
   {
@@ -24231,6 +24258,22 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/order-margin.test.ts"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/ai-answer-trend.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "// Rates and the trend over runs. Per language and per ",
+    "product (never ⏎ // blended: a strong English result must ",
+    "not cover an Arabic gap), the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

@@ -265,12 +265,14 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   note names each move and its reason.
 - State: partly built
 - Backed by: packages/engine/src/marketing/gulf-calendar-ramadan.ts,
-  packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts
+  packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts,
+  packages/worker-service/src/social-work-days.ts
 - Taught in: Ramadan
   and payment timing in `uae.md`. A note to the client is not templated.
 - Gap: dates are proven; the note to the client has no scored run; the
-  calendar tool is not offered to the agent as a tool. Removed, as no flow
-  called it: gulf-calendar-check.ts, gulf-calendar-check.test.ts.
+  calendar tool is not offered to the agent as a tool. In place of
+  gulf-calendar-check.ts: social-work-days.ts does public holidays for
+  deadlines only. Removed, as no flow called it: gulf-calendar-check.test.ts.
 
 ### AM13. Pause, cancel and offboarding
 

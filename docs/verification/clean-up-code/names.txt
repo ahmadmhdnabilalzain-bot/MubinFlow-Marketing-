@@ -1,4 +1,4 @@
-# names: 4078
+# names: 4385
 # path | why it is useless | what was searched | size
 ## apps/web/scripts
 apps/web/scripts/make-demo-run.ts#decisions | export nobody imports; used inside its own file | imports by name of every code file | line 21
@@ -221,9 +221,11 @@ apps/web/tests/e2e/home-truth-kit.ts#Seen | export nobody imports; used inside i
 apps/web/tests/e2e/launch.ts#freePort | export nobody imports; used inside its own file | imports by name of every code file | line 8
 apps/web/tests/e2e/launch.ts#Launch | export nobody imports; used inside its own file | imports by name of every code file | line 19
 apps/web/tests/home-orders-kit.tsx#Row | export nobody imports; used inside its own file | imports by name of every code file | line 15
+apps/web/tests/intake-paid-reads.test.ts#C | declared and never used | every name in the file | line 39
 apps/web/tests/job-world.ts#TEST_PRICE | export nobody imports; used inside its own file | imports by name of every code file | line 106
 apps/web/tests/no-mark-paid.test.ts#writesPaid | export nobody imports; used inside its own file | imports by name of every code file | line 45
 apps/web/tests/no-vat.test.ts#vatPaths | export nobody imports; used inside its own file | imports by name of every code file | line 18
+apps/web/tests/notify.test.tsx#sub | declared and never used | every name in the file | line 20
 apps/web/tests/owner-readonly.test.ts#violations | export nobody imports; used inside its own file | imports by name of every code file | line 17
 apps/web/tests/owner-ui-bans.test.ts#breaches | export nobody imports; used inside its own file | imports by name of every code file | line 16
 apps/web/tests/prod-kit.ts#freshDb | export nobody imports; used inside its own file | imports by name of every code file | line 26
@@ -242,8 +244,9 @@ packages/ad-report/src/join.ts#Held | export nobody imports; used inside its own
 packages/ad-report/src/join.ts#Joined | export nobody imports; used inside its own file | imports by name of every code file | line 24
 packages/ad-report/src/join.ts#joinRevenue | only tests use it | imports by name of every code file | line 51
 packages/ad-report/src/join.ts#Revenue | export nobody imports; used inside its own file | imports by name of every code file | line 12
-packages/ad-report/src/schema.ts#accept | only tests use it | imports by name of every code file | line 35
-packages/ad-report/src/schema.ts#emptyMapped | only tests use it | imports by name of every code file | line 42
+packages/ad-report/src/schema.ts#accept | nobody uses it, not even its own file | imports by name of every code file | line 35
+packages/ad-report/src/schema.ts#emptyMapped | nobody uses it, not even its own file | imports by name of every code file | line 42
+packages/ad-report/src/schema.ts#Mapped | export nobody imports; used inside its own file | imports by name of every code file | line 32
 packages/ad-report/src/schema.ts#NotRead | export nobody imports; used inside its own file | imports by name of every code file | line 31
 packages/ad-report/src/winners.ts#AdHeld | export nobody imports; used inside its own file | imports by name of every code file | line 25
 packages/ad-report/src/winners.ts#BriefSeed | export nobody imports; used inside its own file | imports by name of every code file | line 149
@@ -331,6 +334,9 @@ packages/audio-check/src/transcribe.ts#samples16k | export nobody imports; used 
 packages/audio-check/src/transcribe.ts#Transcript | export nobody imports; used inside its own file | imports by name of every code file | line 14
 ## packages/beat-gate/src
 packages/beat-gate/src/bar.ts#Bar | export nobody imports; used inside its own file | imports by name of every code file | line 3
+packages/beat-gate/src/bar.ts#median | export nobody imports; used inside its own file | imports by name of every code file | line 13
+packages/beat-gate/src/bar.ts#topQuarter | export nobody imports; used inside its own file | imports by name of every code file | line 20
+packages/beat-gate/src/types.ts#Evidence | export nobody imports; used inside its own file | imports by name of every code file | line 30
 ## packages/brand-kit/src
 packages/brand-kit/src/app-icons.ts#ANDROID_DP | export nobody imports; used inside its own file | imports by name of every code file | line 18
 packages/brand-kit/src/app-icons.ts#ANDROID_SAFE_DP | export nobody imports; used inside its own file | imports by name of every code file | line 18
@@ -374,6 +380,7 @@ packages/brand-kit/src/pairs.ts#PairRead | export nobody imports; used inside it
 packages/brand-kit/src/pairs.ts#pickText | only tests use it | imports by name of every code file | line 24
 packages/brand-kit/src/pairs.ts#readRamp | nobody uses it, not even its own file | imports by name of every code file | line 33
 packages/brand-kit/src/print-page.ts#PageGeometry | export nobody imports; used inside its own file | imports by name of every code file | line 33
+packages/brand-kit/src/print-page.ts#PrintImage | export nobody imports; used inside its own file | imports by name of every code file | line 14
 packages/brand-kit/src/print-vector.ts#Cmyk4 | export nobody imports; used inside its own file | imports by name of every code file | line 19
 packages/brand-kit/src/print-vector.ts#Ink | export nobody imports; used inside its own file | imports by name of every code file | line 21
 packages/brand-kit/src/print-vector.ts#inkOf | export nobody imports; used inside its own file | imports by name of every code file | line 39
@@ -391,6 +398,7 @@ packages/brand-kit/src/types.ts#shapeSchema | export nobody imports; used inside
 packages/brand-kit/src/webp.ts#WEBP_QUALITY | export nobody imports; used inside its own file | imports by name of every code file | line 13
 ## packages/brand-kit/tests
 packages/brand-kit/tests/brands.ts#faded | only tests use it | imports by name of every code file | line 54
+packages/brand-kit/tests/letterforms.test.ts#signs | declared and never used | every name in the file | line 18
 ## packages/business-kit/src
 packages/business-kit/src/checks.ts#fontIsRegistered | nobody uses it, not even its own file | imports by name of every code file | line 100
 packages/business-kit/src/content.ts#Block | export nobody imports; used inside its own file | imports by name of every code file | line 9
@@ -398,9 +406,11 @@ packages/business-kit/src/content.ts#contactRows | export nobody imports; used i
 packages/business-kit/src/content.ts#Section | export nobody imports; used inside its own file | imports by name of every code file | line 15
 packages/business-kit/src/content.ts#SectionId | export nobody imports; used inside its own file | imports by name of every code file | line 13
 packages/business-kit/src/kit-print.ts#MAX_CARD_QR_MM | export nobody imports; used inside its own file | imports by name of every code file | line 11
-packages/business-kit/src/kit.ts#Input | export nobody imports; used inside its own file | imports by name of every code file | line 32
-packages/business-kit/src/kit.ts#Writer | export nobody imports; used inside its own file | imports by name of every code file | line 31
+packages/business-kit/src/kit.ts#Input | export nobody imports; used inside its own file | imports by name of every code file | line 33
+packages/business-kit/src/kit.ts#Writer | export nobody imports; used inside its own file | imports by name of every code file | line 32
 packages/business-kit/src/labels.ts#L | export nobody imports; used inside its own file | imports by name of every code file | line 10
+packages/business-kit/src/labels.ts#LabelId | export nobody imports; used inside its own file | imports by name of every code file | line 28
+packages/business-kit/src/labels.ts#LABELS | export nobody imports; used inside its own file | imports by name of every code file | line 12
 packages/business-kit/src/page-geom.ts#Box | export nobody imports; used inside its own file | imports by name of every code file | line 5
 packages/business-kit/src/page.ts#extent | nobody uses it, not even its own file | imports by name of every code file | line 92
 packages/business-kit/src/page.ts#opsOf | export nobody imports; used inside its own file | imports by name of every code file | line 61
@@ -440,7 +450,14 @@ packages/captions/src/run.ts#RunOptions | export nobody imports; used inside its
 packages/captions/src/run.ts#speechSpans | only tests use it | imports by name of every code file | line 67
 packages/captions/src/run.ts#TranscribeOptions | export nobody imports; used inside its own file | imports by name of every code file | line 52
 packages/captions/src/run.ts#wordErrorRate | only tests use it | imports by name of every code file | line 73
-packages/captions/src/schema.ts#Cue | only tests use it | imports by name of every code file | line 45
+packages/captions/src/schema.ts#Cue | nobody uses it, not even its own file | imports by name of every code file | line 45
+packages/captions/src/schema.ts#Span | export nobody imports; used inside its own file | imports by name of every code file | line 31
+packages/captions/src/schema.ts#Span | export nobody imports; used inside its own file | imports by name of every code file | line 34
+packages/captions/src/schema.ts#Word | export nobody imports; used inside its own file | imports by name of every code file | line 9
+packages/captions/src/schema.ts#Word | export nobody imports; used inside its own file | imports by name of every code file | line 17
+## packages/captions/tests
+packages/captions/tests/captions.test.ts#ar | declared and never used | every name in the file | line 14
+packages/captions/tests/captions.test.ts#en | declared and never used | every name in the file | line 13
 ## packages/client-api/src
 packages/client-api/src/order-state.ts#OrderNext | export nobody imports; used inside its own file | imports by name of every code file | line 15
 packages/client-api/src/order-state.ts#orderNextHref | only tests use it | imports by name of every code file | line 75
@@ -548,7 +565,7 @@ packages/connect-google/src/gsc-inspect.ts#gscSitemaps | export nobody imports; 
 packages/connect-google/src/gsc-inspect.ts#gscSites | export nobody imports; used inside its own file | imports by name of every code file | line 118
 packages/connect-google/src/gsc-inspect.ts#Inspection | export nobody imports; used inside its own file | imports by name of every code file | line 17
 packages/connect-google/src/gsc-inspect.ts#SitemapRow | export nobody imports; used inside its own file | imports by name of every code file | line 73
-packages/connect-google/src/gsc-limits.ts#GA4_LIMITS | only tests use it | imports by name of every code file | line 50
+packages/connect-google/src/gsc-limits.ts#GA4_LIMITS | nobody uses it, not even its own file | imports by name of every code file | line 50
 packages/connect-google/src/gsc-limits.ts#GA4_REALTIME_ADDRESS | nobody uses it, not even its own file | imports by name of every code file | line 69
 packages/connect-google/src/gsc-limits.ts#GTM_ADDRESS | nobody uses it, not even its own file | imports by name of every code file | line 73
 packages/connect-google/src/gsc-limits.ts#URL_INSPECTION_ADDRESS | nobody uses it, not even its own file | imports by name of every code file | line 77
@@ -577,10 +594,13 @@ packages/connect-google/src/places.ts#toPlace | export nobody imports; used insi
 packages/connect-google/src/relay.ts#RELAY_ENV | export nobody imports; used inside its own file | imports by name of every code file | line 6
 packages/connect-google/src/relay.ts#relayBase | only tests use it | imports by name of every code file | line 11
 ## packages/connect-google/tests
+packages/connect-google/tests/gads-build.test.ts#ctx | declared and never used | every name in the file | line 54
+packages/connect-google/tests/gads-build.test.ts#row | declared and never used | every name in the file | line 51
 packages/connect-google/tests/gads-plan-kit.ts#ad | export nobody imports; used inside its own file | imports by name of every code file | line 4
 packages/connect-google/tests/kit.ts#enc | export nobody imports; used inside its own file | imports by name of every code file | line 11
 packages/connect-google/tests/kit.ts#header | nobody uses it, not even its own file | imports by name of every code file | line 48
 packages/connect-google/tests/oauth-kit.ts#T0 | export nobody imports; used inside its own file | imports by name of every code file | line 12
+packages/connect-google/tests/review-ads-read.test.ts#row | declared and never used | every name in the file | line 61
 ## packages/connect-linkedin/src
 packages/connect-linkedin/src/ads-write.ts#createCampaign | export nobody imports; used inside its own file | imports by name of every code file | line 250
 packages/connect-linkedin/src/ads-write.ts#LiSettings | export nobody imports; used inside its own file | imports by name of every code file | line 35
@@ -741,10 +761,6 @@ packages/connect-tiktok/src/upload.ts#chunkPlan | export nobody imports; used in
 ## packages/connect-tiktok/tests
 packages/connect-tiktok/tests/pkit.ts#BYTES | export nobody imports; used inside its own file | imports by name of every code file | line 79
 packages/connect-tiktok/tests/pkit.ts#Seen | export nobody imports; used inside its own file | imports by name of every code file | line 19
-## packages/connect-wordpress/tests
-packages/connect-wordpress/tests/kit.ts#Fake | export nobody imports; used inside its own file | imports by name of every code file | line 30
-packages/connect-wordpress/tests/kit.ts#START | export nobody imports; used inside its own file | imports by name of every code file | line 19
-packages/connect-wordpress/tests/kit.ts#USER | export nobody imports; used inside its own file | imports by name of every code file | line 20
 ## packages/connect-x/src
 packages/connect-x/src/ads-plan.ts#cents | export nobody imports; used inside its own file | imports by name of every code file | line 21
 packages/connect-x/src/ads-plan.ts#Plan | export nobody imports; used inside its own file | imports by name of every code file | line 69
@@ -826,9 +842,13 @@ packages/contract/tests/support/speed.ts#twice | export nobody imports; used ins
 packages/conversions/src/consent.ts#decide | only tests use it | imports by name of every code file | line 22
 packages/conversions/src/consent.ts#Decision | export nobody imports; used inside its own file | imports by name of every code file | line 17
 packages/conversions/src/consent.ts#fromSiteConsent | only tests use it | imports by name of every code file | line 52
+packages/conversions/src/consent.ts#Platform | export nobody imports; used inside its own file | imports by name of every code file | line 15
 packages/conversions/src/consent.ts#SiteConsent | export nobody imports; used inside its own file | imports by name of every code file | line 45
-packages/conversions/src/meta.ts#META_MAX_AGE_S | only tests use it | imports by name of every code file | line 18
+packages/conversions/src/meta.ts#META_MAX_AGE_S | nobody uses it, not even its own file | imports by name of every code file | line 18
 packages/conversions/src/meta.ts#metaRequest | only tests use it | imports by name of every code file | line 64
+## packages/conversions/tests
+packages/conversions/tests/conversions.test.ts#calls | declared and never used | every name in the file | line 27
+packages/conversions/tests/conversions.test.ts#cfg | declared and never used | every name in the file | line 23
 ## packages/cursor-library/live
 packages/cursor-library/live/page.ts#Key | export nobody imports; used inside its own file | imports by name of every code file | line 11
 packages/cursor-library/live/page.ts#Script | export nobody imports; used inside its own file | imports by name of every code file | line 12
@@ -854,11 +874,15 @@ packages/cursor-library/src/types.ts#MarketingCursorText | export nobody imports
 ## packages/cursor-library/tests
 packages/cursor-library/tests/browser.test.ts#Dom | declared and never used | every name in the file | line 92
 ## packages/delivery-profiles/src
+packages/delivery-profiles/src/build.ts#encodeFor | export nobody imports; used inside its own file | imports by name of every code file | line 55
 packages/delivery-profiles/src/build.ts#row | export nobody imports; used inside its own file | imports by name of every code file | line 77
 packages/delivery-profiles/src/captions-build.ts#groupWords | export nobody imports; used inside its own file | imports by name of every code file | line 26
 packages/delivery-profiles/src/captions-limits.ts#LIMITS_TALL | export nobody imports; used inside its own file | imports by name of every code file | line 43
-packages/delivery-profiles/src/captions-types.ts#CaptionCheck | only tests use it | imports by name of every code file | line 45
+packages/delivery-profiles/src/captions-types.ts#Breach | export nobody imports; used inside its own file | imports by name of every code file | line 38
+packages/delivery-profiles/src/captions-types.ts#CaptionCheck | nobody uses it, not even its own file | imports by name of every code file | line 45
+packages/delivery-profiles/src/check.ts#CheckOptions | export nobody imports; used inside its own file | imports by name of every code file | line 16
 packages/delivery-profiles/src/check.ts#NO_CLASS | export nobody imports; used inside its own file | imports by name of every code file | line 138
+packages/delivery-profiles/src/check.ts#Staleness | export nobody imports; used inside its own file | imports by name of every code file | line 30
 packages/delivery-profiles/src/copy-check.ts#ARABIC_MARGIN | export nobody imports; used inside its own file | imports by name of every code file | line 11
 packages/delivery-profiles/src/copy-check.ts#checkCopy | export nobody imports; used inside its own file | imports by name of every code file | line 86
 packages/delivery-profiles/src/copy-check.ts#CopyRefusal | export nobody imports; used inside its own file | imports by name of every code file | line 20
@@ -870,7 +894,7 @@ packages/delivery-profiles/src/copy-count.ts#X_LINK_WEIGHT | export nobody impor
 packages/delivery-profiles/src/copy-types.ts#CopyField | export nobody imports; used inside its own file | imports by name of every code file | line 9
 packages/delivery-profiles/src/copy-types.ts#CopyField | export nobody imports; used inside its own file | imports by name of every code file | line 13
 packages/delivery-profiles/src/copy-types.ts#CopyRule | export nobody imports; used inside its own file | imports by name of every code file | line 49
-packages/delivery-profiles/src/index.ts#profilesFor | only tests use it | imports by name of every code file | line 42
+packages/delivery-profiles/src/index.ts#profilesFor | only tests use it | imports by name of every code file | line 41
 packages/delivery-profiles/src/measure.ts#AudioFacts | export nobody imports; used inside its own file | imports by name of every code file | line 11
 packages/delivery-profiles/src/ratio.ts#shapesOf | export nobody imports; used inside its own file | imports by name of every code file | line 26
 packages/delivery-profiles/src/ratio.ts#UNSTATED_WIDTH | export nobody imports; used inside its own file | imports by name of every code file | line 10
@@ -894,13 +918,12 @@ packages/depth-relight/src/shade.ts#TRI_MIN_EDGE | export nobody imports; used i
 packages/depth-relight/src/shader.ts#MAX_LIGHTS | export nobody imports; used inside its own file | imports by name of every code file | line 11
 packages/depth-relight/src/shader.ts#Packed | export nobody imports; used inside its own file | imports by name of every code file | line 117
 packages/depth-relight/src/web-blocks.ts#bool | declared and never used | every name in the file | line 11
+## packages/depth-relight/tests
+packages/depth-relight/tests/helpers.ts#lum | export nobody imports; used inside its own file | imports by name of every code file | line 28
 ## packages/domain-connect/src
 packages/domain-connect/src/guide-render.ts#expandSteps | export nobody imports; used inside its own file | imports by name of every code file | line 31
 ## packages/domain-connect/tests
 packages/domain-connect/tests/kit.ts#Fixture | export nobody imports; used inside its own file | imports by name of every code file | line 8
-## packages/edit-remote/tests
-packages/edit-remote/tests/support/fake.ts#fakeBucket | export nobody imports; used inside its own file | imports by name of every code file | line 8
-packages/edit-remote/tests/support/fake.ts#sha | export nobody imports; used inside its own file | imports by name of every code file | line 20
 ## packages/edit/src
 packages/edit/src/audio.ts#alignByEnvelope | only tests use it | imports by name of every code file | line 69
 packages/edit/src/audio.ts#clapOnset | export nobody imports; used inside its own file | imports by name of every code file | line 26
@@ -983,6 +1006,10 @@ packages/edit/src/timeline.ts#soundItemSchema | export nobody imports; used insi
 packages/edit/src/timeline.ts#TimelineIn | only tests use it | imports by name of every code file | line 143
 packages/edit/src/timeline.ts#trackSchema | export nobody imports; used inside its own file | imports by name of every code file | line 105
 ## packages/edit/tests
+packages/edit/tests/resolve.test.ts#film | declared and never used | every name in the file | line 20
+packages/edit/tests/resolve.test.ts#FIX | declared and never used | every name in the file | line 15
+packages/edit/tests/resolve.test.ts#HOME | declared and never used | every name in the file | line 18
+packages/edit/tests/resolve.test.ts#STAND | declared and never used | every name in the file | line 16
 packages/edit/tests/support/footage.ts#Sound | export nobody imports; used inside its own file | imports by name of every code file | line 15
 ## packages/effects-stylise/src
 packages/effects-stylise/src/web-blocks.ts#bool | declared and never used | every name in the file | line 11
@@ -994,10 +1021,14 @@ packages/embed-targets/live/bundle.ts#chromiumFound | only tests use it | import
 ## packages/embed-targets/src
 packages/embed-targets/src/web-blocks.ts#HEX | declared and never used | every name in the file | line 18
 ## packages/engine/src
+packages/engine/src/marketing/arabic-copy-direction.ts#marketingArabicDirection | nobody uses it, not even its own file | imports by name of every code file | line 30
+packages/engine/src/marketing/arabic-copy-terms.ts#MARKETING_COPY_CLAIM_WORDS | export nobody imports; used inside its own file | imports by name of every code file | line 24
 packages/engine/src/marketing/gates-brand.ts#MARKETING_BRAND_CONDITIONS | export nobody imports; used inside its own file | imports by name of every code file | line 10
-packages/engine/src/marketing/preflight-disclosure.ts#MarketingDisclosureRead | export nobody imports; used inside its own file | imports by name of every code file | line 14
 ## packages/engine/tests
+packages/engine/tests/marketing/announcement-guard.test.ts#calendar | declared and never used | every name in the file | line 21
+packages/engine/tests/marketing/announcement-guard.test.ts#WRONG | declared and never used | every name in the file | line 15
 packages/engine/tests/marketing/attempts.test.ts#Auth | declared and never used | every name in the file | line 179
+packages/engine/tests/marketing/audit-time.test.ts#move | declared and never used | every name in the file | line 5
 packages/engine/tests/marketing/change-parts.ts#changed | nobody uses it, not even its own file | imports by name of every code file | line 6
 packages/engine/tests/marketing/e4-kit.ts#artifactsOf | nobody uses it, not even its own file | imports by name of every code file | line 109
 packages/engine/tests/marketing/e4-kit.ts#heldFacts | nobody uses it, not even its own file | imports by name of every code file | line 31
@@ -1005,6 +1036,7 @@ packages/engine/tests/marketing/e6-kit.ts#costRow | export nobody imports; used 
 packages/engine/tests/marketing/outward-kit.ts#agentOf | export nobody imports; used inside its own file | imports by name of every code file | line 51
 packages/engine/tests/marketing/outward-kit.ts#HASH | export nobody imports; used inside its own file | imports by name of every code file | line 20
 packages/engine/tests/marketing/release.test.ts#kindOwner | declared and never used | every name in the file | line 33
+packages/engine/tests/marketing/schedule-plan.test.ts#tasks | declared and never used | every name in the file | line 10
 packages/engine/tests/marketing/walkthrough-kit.ts#START | export nobody imports; used inside its own file | imports by name of every code file | line 56
 packages/engine/tests/marketing/walkthrough-piece.ts#PieceAlter | export nobody imports; used inside its own file | imports by name of every code file | line 26
 packages/engine/tests/marketing/walkthrough-piece.ts#PieceSettings | export nobody imports; used inside its own file | imports by name of every code file | line 29
@@ -1033,10 +1065,11 @@ packages/env-scenes/src/web-blocks.ts#bool | declared and never used | every nam
 packages/env-scenes/tests/helpers.ts#Shot | export nobody imports; used inside its own file | imports by name of every code file | line 10
 packages/env-scenes/tests/helpers.ts#Spec | export nobody imports; used inside its own file | imports by name of every code file | line 8
 ## packages/feed-opt/src
-packages/feed-opt/src/text.ts#arabicShare | only tests use it | imports by name of every code file | line 27
+packages/feed-opt/src/text.ts#arabicShare | nobody uses it, not even its own file | imports by name of every code file | line 27
 packages/feed-opt/src/text.ts#hasArabic | export nobody imports; used inside its own file | imports by name of every code file | line 22
-packages/feed-opt/src/text.ts#latinTokens | only tests use it | imports by name of every code file | line 24
-packages/feed-opt/src/text.ts#numbersIn | only tests use it | imports by name of every code file | line 17
+packages/feed-opt/src/text.ts#latinTokens | nobody uses it, not even its own file | imports by name of every code file | line 24
+packages/feed-opt/src/text.ts#normalise | export nobody imports; used inside its own file | imports by name of every code file | line 4
+packages/feed-opt/src/text.ts#numbersIn | nobody uses it, not even its own file | imports by name of every code file | line 17
 ## packages/field-library/src
 packages/field-library/src/cities.ts#cityIds | nobody uses it, not even its own file | imports by name of every code file | line 41
 packages/field-library/src/client.ts#ClientInput | export nobody imports; used inside its own file | imports by name of every code file | line 6
@@ -1055,8 +1088,8 @@ packages/field-library/src/score.ts#fieldMean | export nobody imports; used insi
 packages/field-library/src/score.ts#MIN_REVIEWS | export nobody imports; used inside its own file | imports by name of every code file | line 3
 packages/field-library/src/score.ts#PRIOR_WEIGHT | export nobody imports; used inside its own file | imports by name of every code file | line 4
 packages/field-library/src/score.ts#scorePlace | export nobody imports; used inside its own file | imports by name of every code file | line 21
-packages/field-library/src/sources.ts#fileReader | only tests use it | imports by name of every code file | line 41
-packages/field-library/src/sources.ts#fileSource | only tests use it | imports by name of every code file | line 27
+packages/field-library/src/sources.ts#fileReader | nobody uses it, not even its own file | imports by name of every code file | line 41
+packages/field-library/src/sources.ts#fileSource | nobody uses it, not even its own file | imports by name of every code file | line 27
 packages/field-library/src/sources.ts#offSource | only tests use it | imports by name of every code file | line 9
 packages/field-library/src/sources.ts#scriptedSource | only tests use it | imports by name of every code file | line 15
 packages/field-library/src/types.ts#Seen | export nobody imports; used inside its own file | imports by name of every code file | line 125
@@ -1223,6 +1256,8 @@ packages/host-prod/tests/kit.ts#KEY | export nobody imports; used inside its own
 packages/host-prod/tests/lost-answer-kit.ts#JOB | export nobody imports; used inside its own file | imports by name of every code file | line 15
 packages/host-prod/tests/lost-answer-kit.ts#Lost | export nobody imports; used inside its own file | imports by name of every code file | line 96
 packages/host-prod/tests/lost-answer-kit.ts#ORDER | export nobody imports; used inside its own file | imports by name of every code file | line 15
+packages/host-prod/tests/search-reach.test.ts#ask | declared and never used | every name in the file | line 23
+packages/host-prod/tests/search-reach.test.ts#set | declared and never used | every name in the file | line 19
 packages/host-prod/tests/seat-chat-clock.test.ts#POINTS | declared and never used | every name in the file | line 66
 packages/host-prod/tests/social-world.ts#Svc | export nobody imports; used inside its own file | imports by name of every code file | line 81
 packages/host-prod/tests/talk-share-had.test.ts#ROUND | declared and never used | every name in the file | line 50
@@ -1257,11 +1292,21 @@ packages/ig-study/tests/fixture.ts#Fixture | export nobody imports; used inside 
 packages/ig-study/tests/fixture.ts#makeVideos | export nobody imports; used inside its own file | imports by name of every code file | line 31
 ## packages/image-effects/src
 packages/image-effects/src/engines/dither.ts#BAYER4 | declared and never used | every name in the file | line 14
+packages/image-effects/src/engines/dither.ts#ditherPlane | export nobody imports; used inside its own file | imports by name of every code file | line 36
+packages/image-effects/src/engines/dither.ts#MARKETING_DITHER_STYLES | nobody uses it, not even its own file | imports by name of every code file | line 86
+packages/image-effects/src/engines/glyph.ts#glyphRamp | export nobody imports; used inside its own file | imports by name of every code file | line 21
+packages/image-effects/src/engines/liquid.ts#liquidSubject | nobody uses it, not even its own file | imports by name of every code file | line 217
 packages/image-effects/src/font.ts#MARKETING_GLYPH_FIRST | export nobody imports; used inside its own file | imports by name of every code file | line 6
 packages/image-effects/src/fx.ts#vignette | nobody uses it, not even its own file | imports by name of every code file | line 66
 packages/image-effects/src/looks.ts#MarketingChoice | export nobody imports; used inside its own file | imports by name of every code file | line 9
 packages/image-effects/src/looks.ts#MarketingControl | export nobody imports; used inside its own file | imports by name of every code file | line 5
 packages/image-effects/src/params.ts#marketingColourKey | nobody uses it, not even its own file | imports by name of every code file | line 35
+packages/image-effects/src/presets.ts#MarketingPreset | export nobody imports; used inside its own file | imports by name of every code file | line 5
+## packages/image-effects/tests
+packages/image-effects/tests/render.test.ts#BIG | declared and never used | every name in the file | line 9
+packages/image-effects/tests/render.test.ts#diff | declared and never used | every name in the file | line 34
+packages/image-effects/tests/render.test.ts#GATES | declared and never used | every name in the file | line 13
+packages/image-effects/tests/render.test.ts#small | declared and never used | every name in the file | line 7
 ## packages/intake-reader/src
 packages/intake-reader/src/answer.ts#Answered | export nobody imports; used inside its own file | imports by name of every code file | line 46
 packages/intake-reader/src/answer.ts#FIELD_NAMES | export nobody imports; used inside its own file | imports by name of every code file | line 7
@@ -1324,10 +1369,11 @@ packages/listening/src/share-of-voice.ts#VoiceRow | export nobody imports; used 
 ## packages/logo-library/src
 packages/logo-library/src/build.ts#MARKETING_PLACEHOLDER_NAME | export nobody imports; used inside its own file | imports by name of every code file | line 13
 packages/logo-library/src/build.ts#marketingLogoColours | export nobody imports; used inside its own file | imports by name of every code file | line 60
+packages/logo-library/src/build.ts#marketingLogoInk | export nobody imports; used inside its own file | imports by name of every code file | line 17
 packages/logo-library/src/catalogue.ts#marketingLogoSvg | only tests use it | imports by name of every code file | line 39
 packages/logo-library/src/colour.ts#hexToHsl | export nobody imports; used inside its own file | imports by name of every code file | line 6
 packages/logo-library/src/colour.ts#hslToHex | export nobody imports; used inside its own file | imports by name of every code file | line 18
-packages/logo-library/src/colour.ts#isDark | only tests use it | imports by name of every code file | line 50
+packages/logo-library/src/colour.ts#isDark | nobody uses it, not even its own file | imports by name of every code file | line 50
 packages/logo-library/src/kit.ts#pt | export nobody imports; used inside its own file | imports by name of every code file | line 7
 packages/logo-library/src/kit.ts#rad | export nobody imports; used inside its own file | imports by name of every code file | line 6
 packages/logo-library/src/lockup.ts#Lockup | export nobody imports; used inside its own file | imports by name of every code file | line 8
@@ -1573,34 +1619,219 @@ packages/marketing/tests/marketing/zip-kit.ts#REPORT_TEXT | export nobody import
 packages/media-gen/src/arabic-guard.ts#isArabicCode | only tests use it | imports by name of every code file | line 16
 packages/media-gen/src/arabic-guard.ts#NO_ARABIC_TRANSCRIBER | only tests use it | imports by name of every code file | line 19
 packages/media-gen/src/ask-limit.ts#Ask | export nobody imports; used inside its own file | imports by name of every code file | line 9
+packages/media-gen/src/catalogue-data.ts#catalogueRow | only tests use it | imports by name of every code file | line 89
+packages/media-gen/src/catalogue-data.ts#flagProblems | only tests use it | imports by name of every code file | line 47
+packages/media-gen/src/catalogue-data.ts#FlagProof | export nobody imports; used inside its own file | imports by name of every code file | line 39
+packages/media-gen/src/catalogue-switch.ts#chooseForFilm | only tests use it | imports by name of every code file | line 74
+packages/media-gen/src/catalogue-switch.ts#ShotChoice | export nobody imports; used inside its own file | imports by name of every code file | line 24
+packages/media-gen/src/catalogue-switch.ts#ShotNeed | export nobody imports; used inside its own file | imports by name of every code file | line 10
+packages/media-gen/src/continuity.ts#CharacterVoice | export nobody imports; used inside its own file | imports by name of every code file | line 55
+packages/media-gen/src/continuity.ts#Look | export nobody imports; used inside its own file | imports by name of every code file | line 56
+packages/media-gen/src/copy-guard.ts#PROMPT_FIELDS | export nobody imports; used inside its own file | imports by name of every code file | line 19
+packages/media-gen/src/dialogue-shot.ts#DialogueArgs | export nobody imports; used inside its own file | imports by name of every code file | line 64
+packages/media-gen/src/dialogue-shot.ts#DialogueModel | export nobody imports; used inside its own file | imports by name of every code file | line 23
+packages/media-gen/src/dialogue-shot.ts#DialoguePlan | export nobody imports; used inside its own file | imports by name of every code file | line 68
+packages/media-gen/src/dialogue-shot.ts#Fit | export nobody imports; used inside its own file | imports by name of every code file | line 35
+packages/media-gen/src/dialogue-shot.ts#runDialogueShot | only tests use it | imports by name of every code file | line 110
+packages/media-gen/src/dialogue-shot.ts#Speaker | export nobody imports; used inside its own file | imports by name of every code file | line 62
 packages/media-gen/src/eleven-models.ts#ELEVEN_READ_ON | nobody uses it, not even its own file | imports by name of every code file | line 10
+packages/media-gen/src/fal-ops.ts#falParamCount | only tests use it | imports by name of every code file | line 127
+packages/media-gen/src/fal-plan.ts#FalPlan | export nobody imports; used inside its own file | imports by name of every code file | line 21
+packages/media-gen/src/fal-run.ts#FalInputs | export nobody imports; used inside its own file | imports by name of every code file | line 30
+packages/media-gen/src/fal-run.ts#PlanOptions | export nobody imports; used inside its own file | imports by name of every code file | line 41
+packages/media-gen/src/fal-sizes.ts#RATIOS | export nobody imports; used inside its own file | imports by name of every code file | line 7
+packages/media-gen/src/fal-sizes.ts#Tier | export nobody imports; used inside its own file | imports by name of every code file | line 5
+packages/media-gen/src/fal-speech.ts#DubArgs | export nobody imports; used inside its own file | imports by name of every code file | line 50
+packages/media-gen/src/fal-speech.ts#DubOp | export nobody imports; used inside its own file | imports by name of every code file | line 52
+packages/media-gen/src/fal-speech.ts#FAL_DUB_ENDPOINT | export nobody imports; used inside its own file | imports by name of every code file | line 27
+packages/media-gen/src/fal-speech.ts#FAL_SPEECH_LANGUAGES | export nobody imports; used inside its own file | imports by name of every code file | line 29
+packages/media-gen/src/fal-speech.ts#FAL_VOICE_MODEL | export nobody imports; used inside its own file | imports by name of every code file | line 26
+packages/media-gen/src/fal-speech.ts#planFalDub | only tests use it | imports by name of every code file | line 56
+packages/media-gen/src/fal-speech.ts#planFalSpeech | only tests use it | imports by name of every code file | line 38
+packages/media-gen/src/fal-speech.ts#runFalDub | only tests use it | imports by name of every code file | line 72
+packages/media-gen/src/fal-speech.ts#SpeechArgs | export nobody imports; used inside its own file | imports by name of every code file | line 32
+packages/media-gen/src/fal-speech.ts#voiceProvider | nobody uses it, not even its own file | imports by name of every code file | line 88
 packages/media-gen/src/fal-types-flux.ts#FalBlackforestlabsFlux31EditImage | export nobody imports; used inside its own file | imports by name of every code file | line 22
 packages/media-gen/src/fal-types-flux.ts#FalBlackforestlabsFlux31TextToImage | export nobody imports; used inside its own file | imports by name of every code file | line 6
+packages/media-gen/src/fal-types-muse.ts#FalMetaMuseVideo2ContinueVideo | export nobody imports; used inside its own file | imports by name of every code file | line 48
+packages/media-gen/src/fal-types-muse.ts#FalMetaMuseVideo2ImageToVideo | export nobody imports; used inside its own file | imports by name of every code file | line 16
+packages/media-gen/src/fal-types-muse.ts#FalMetaMuseVideo2ReferenceToVideo | export nobody imports; used inside its own file | imports by name of every code file | line 25
+packages/media-gen/src/fal-types-muse.ts#FalMetaMuseVideo2TextToVideo | export nobody imports; used inside its own file | imports by name of every code file | line 6
+packages/media-gen/src/fal-types-muse.ts#FalMetaMuseVideo2VideoToVideo | export nobody imports; used inside its own file | imports by name of every code file | line 37
 packages/media-gen/src/fal-types-museimage.ts#FalMetaMuseImage2 | export nobody imports; used inside its own file | imports by name of every code file | line 6
 packages/media-gen/src/fal-types-museimage.ts#FalMetaMuseImage2Edit | export nobody imports; used inside its own file | imports by name of every code file | line 19
+packages/media-gen/src/fal-types-nb3.ts#FalGoogleNanoBanana3 | export nobody imports; used inside its own file | imports by name of every code file | line 6
+packages/media-gen/src/fal-types-nb3.ts#FalGoogleNanoBanana3DensePerception | export nobody imports; used inside its own file | imports by name of every code file | line 100
+packages/media-gen/src/fal-types-nb3.ts#FalGoogleNanoBanana3Edit | export nobody imports; used inside its own file | imports by name of every code file | line 27
+packages/media-gen/src/fal-types-nb3.ts#FalGoogleNanoBanana3LayerDecomposition | export nobody imports; used inside its own file | imports by name of every code file | line 65
+packages/media-gen/src/fal-types-nb3.ts#FalGoogleNanoBanana3Segment | export nobody imports; used inside its own file | imports by name of every code file | line 82
+packages/media-gen/src/fal-types-nb3.ts#FalGoogleNanoBanana3SvgLayering | export nobody imports; used inside its own file | imports by name of every code file | line 117
+packages/media-gen/src/fal-types-nb3.ts#FalGoogleNanoBanana3Upsample | export nobody imports; used inside its own file | imports by name of every code file | line 56
+packages/media-gen/src/fal-types-nb3.ts#FalGoogleNanoBanana3VideoToImage | export nobody imports; used inside its own file | imports by name of every code file | line 133
+packages/media-gen/src/fal-types-wan.ts#FalAlibabaHappyWanEditVideo | export nobody imports; used inside its own file | imports by name of every code file | line 47
+packages/media-gen/src/fal-types-wan.ts#FalAlibabaHappyWanExtendVideo | export nobody imports; used inside its own file | imports by name of every code file | line 59
+packages/media-gen/src/fal-types-wan.ts#FalAlibabaHappyWanImageToVideo | export nobody imports; used inside its own file | imports by name of every code file | line 18
+packages/media-gen/src/fal-types-wan.ts#FalAlibabaHappyWanReferenceToVideo | export nobody imports; used inside its own file | imports by name of every code file | line 32
+packages/media-gen/src/fal-types-wan.ts#FalAlibabaHappyWanTextToVideo | export nobody imports; used inside its own file | imports by name of every code file | line 6
+packages/media-gen/src/fal-upload.ts#UploadKind | export nobody imports; used inside its own file | imports by name of every code file | line 15
+packages/media-gen/src/fault-breaker.ts#BreakerOptions | export nobody imports; used inside its own file | imports by name of every code file | line 7
+packages/media-gen/src/fault-breaker.ts#BreakerState | export nobody imports; used inside its own file | imports by name of every code file | line 6
+packages/media-gen/src/fault-guard.ts#Guarded | export nobody imports; used inside its own file | imports by name of every code file | line 8
+packages/media-gen/src/fault-retry.ts#readable | export nobody imports; used inside its own file | imports by name of every code file | line 85
+packages/media-gen/src/fault-types.ts#FAULT_ACTIONS | export nobody imports; used inside its own file | imports by name of every code file | line 13
+packages/media-gen/src/fault-types.ts#FAULT_KINDS | export nobody imports; used inside its own file | imports by name of every code file | line 7
+packages/media-gen/src/fault-types.ts#FaultAction | nobody uses it, not even its own file | imports by name of every code file | line 16
+packages/media-gen/src/fault-types.ts#FaultKind | nobody uses it, not even its own file | imports by name of every code file | line 9
+packages/media-gen/src/film-chain-guard.ts#ChecksOut | export nobody imports; used inside its own file | imports by name of every code file | line 30
+packages/media-gen/src/film-chain-guard.ts#FilmWarning | export nobody imports; used inside its own file | imports by name of every code file | line 27
+packages/media-gen/src/film-chain.ts#TakeLimits | export nobody imports; used inside its own file | imports by name of every code file | line 12
+packages/media-gen/src/film-chain.ts#toSheet | only tests use it | imports by name of every code file | line 75
+packages/media-gen/src/film-plan.ts#PlannedRef | export nobody imports; used inside its own file | imports by name of every code file | line 28
+packages/media-gen/src/film-voice-join.ts#JoinOptions | export nobody imports; used inside its own file | imports by name of every code file | line 24
+packages/media-gen/src/film-voice-join.ts#JoinOut | export nobody imports; used inside its own file | imports by name of every code file | line 34
+packages/media-gen/src/film-voice-join.ts#joinVoices | only tests use it | imports by name of every code file | line 69
+packages/media-gen/src/film-voice-join.ts#VoicedBoard | export nobody imports; used inside its own file | imports by name of every code file | line 21
+packages/media-gen/src/film-voice-join.ts#VoicedTake | export nobody imports; used inside its own file | imports by name of every code file | line 18
+packages/media-gen/src/first-shot.ts#FirstShotUse | export nobody imports; used inside its own file | imports by name of every code file | line 45
+packages/media-gen/src/gen-models.ts#GenKind | export nobody imports; used inside its own file | imports by name of every code file | line 7
+packages/media-gen/src/hook-receive.ts#HookReply | export nobody imports; used inside its own file | imports by name of every code file | line 26
+packages/media-gen/src/hook-receive.ts#memoryHookStore | only tests use it | imports by name of every code file | line 38
+packages/media-gen/src/hook-receive.ts#Settled | nobody uses it, not even its own file | imports by name of every code file | line 14
+packages/media-gen/src/hook-verify.ts#HOOK_TOLERANCE_SECONDS | export nobody imports; used inside its own file | imports by name of every code file | line 14
+packages/media-gen/src/hook-verify.ts#signHook | only tests use it | imports by name of every code file | line 33
+packages/media-gen/src/hook-verify.ts#Verdict | export nobody imports; used inside its own file | imports by name of every code file | line 17
+packages/media-gen/src/index.ts#MadeExtras | export nobody imports; used inside its own file | imports by name of every code file | line 146
+packages/media-gen/src/job-join.ts#jobGuard | only tests use it | imports by name of every code file | line 40
+packages/media-gen/src/keys.ts#defaultSlotName | nobody uses it, not even its own file | imports by name of every code file | line 24
+packages/media-gen/src/lint-film-rules.ts#bareZoom | export nobody imports; used inside its own file | imports by name of every code file | line 31
+packages/media-gen/src/lint-film-rules.ts#fillerWords | export nobody imports; used inside its own file | imports by name of every code file | line 92
+packages/media-gen/src/lint-film-rules.ts#groupNoCount | export nobody imports; used inside its own file | imports by name of every code file | line 87
+packages/media-gen/src/lint-film-rules.ts#moveNoEndpoint | export nobody imports; used inside its own file | imports by name of every code file | line 72
+packages/media-gen/src/lint-film-rules.ts#negativePhrase | export nobody imports; used inside its own file | imports by name of every code file | line 38
+packages/media-gen/src/lint-film-rules.ts#noCauseChain | export nobody imports; used inside its own file | imports by name of every code file | line 78
+packages/media-gen/src/lint-film-rules.ts#noEndState | export nobody imports; used inside its own file | imports by name of every code file | line 58
+packages/media-gen/src/lint-film-rules.ts#Rule | export nobody imports; used inside its own file | imports by name of every code file | line 18
+packages/media-gen/src/lint-film-rules.ts#shortLine | export nobody imports; used inside its own file | imports by name of every code file | line 48
+packages/media-gen/src/lint-film-rules.ts#stackedMoves | export nobody imports; used inside its own file | imports by name of every code file | line 22
+packages/media-gen/src/lint-film-rules.ts#walkersNoLock | export nobody imports; used inside its own file | imports by name of every code file | line 67
+packages/media-gen/src/lint-film-rules.ts#walkNoCycle | export nobody imports; used inside its own file | imports by name of every code file | line 62
+packages/media-gen/src/lint-film.ts#FilmLint | export nobody imports; used inside its own file | imports by name of every code file | line 8
+packages/media-gen/src/lock-gate.ts#GateOut | export nobody imports; used inside its own file | imports by name of every code file | line 9
+packages/media-gen/src/lock-registry.ts#addDraft | only tests use it | imports by name of every code file | line 23
+packages/media-gen/src/lock-registry.ts#isLocked | only tests use it | imports by name of every code file | line 59
+packages/media-gen/src/lock-registry.ts#lockAsset | only tests use it | imports by name of every code file | line 44
+packages/media-gen/src/lock-registry.ts#newState | only tests use it | imports by name of every code file | line 33
+packages/media-gen/src/lock-stress.ts#CHARACTER_TRIES | export nobody imports; used inside its own file | imports by name of every code file | line 10
+packages/media-gen/src/lock-stress.ts#DIMENSIONS | export nobody imports; used inside its own file | imports by name of every code file | line 11
+packages/media-gen/src/narration-gate.ts#GateOptions | export nobody imports; used inside its own file | imports by name of every code file | line 9
+packages/media-gen/src/narration-gate.ts#GateOut | export nobody imports; used inside its own file | imports by name of every code file | line 20
+packages/media-gen/src/narration-types.ts#Verdict | export nobody imports; used inside its own file | imports by name of every code file | line 42
 packages/media-gen/src/nb3-rule.mjs#NB3_TOKENS | export nobody imports; used inside its own file | imports by name of every code file | line 5
 packages/media-gen/src/nb3-rule.mjs#PICTURE_IN | export nobody imports; used inside its own file | imports by name of every code file | line 8
 packages/media-gen/src/nb3-rule.mjs#picturesIn | export nobody imports; used inside its own file | imports by name of every code file | line 14
 packages/media-gen/src/nb3-rule.mjs#TEXT_ALLOWANCE | export nobody imports; used inside its own file | imports by name of every code file | line 7
 packages/media-gen/src/prepare.ts#ADAPTERS | export nobody imports; used inside its own file | imports by name of every code file | line 25
 packages/media-gen/src/prepare.ts#ChosenBy | export nobody imports; used inside its own file | imports by name of every code file | line 38
+packages/media-gen/src/prices-stt.ts#GEMINI_AUDIO_TOKENS_A_SECOND | only tests use it | imports by name of every code file | line 36
+packages/media-gen/src/prices-stt.ts#GEMINI_STT_PRICES | only tests use it | imports by name of every code file | line 24
+packages/media-gen/src/prices-stt.ts#SCRIBE_TERMS_SURCHARGE | only tests use it | imports by name of every code file | line 38
 packages/media-gen/src/prices-vendors.ts#VendorTable | export nobody imports; used inside its own file | imports by name of every code file | line 10
 packages/media-gen/src/prompt-assemble.ts#Assembled | export nobody imports; used inside its own file | imports by name of every code file | line 18
 packages/media-gen/src/prompt-dialect-muse.ts#MUSE_REALISM | export nobody imports; used inside its own file | imports by name of every code file | line 9
 packages/media-gen/src/prompt-dialect-sheet-b.ts#limbFault | export nobody imports; used inside its own file | imports by name of every code file | line 44
 packages/media-gen/src/prompt-dialect-sheet-b.ts#speechFault | export nobody imports; used inside its own file | imports by name of every code file | line 27
+packages/media-gen/src/prompt-dialects.ts#KINDS | nobody uses it, not even its own file | imports by name of every code file | line 18
+packages/media-gen/src/prompt-film-check.ts#loadScore | export nobody imports; used inside its own file | imports by name of every code file | line 77
+packages/media-gen/src/prompt-grammar-film.ts#windows | export nobody imports; used inside its own file | imports by name of every code file | line 31
+packages/media-gen/src/prompt-grammar-picture.ts#detailText | nobody uses it, not even its own file | imports by name of every code file | line 83
+packages/media-gen/src/prompt-grammar-picture.ts#required | export nobody imports; used inside its own file | imports by name of every code file | line 31
 packages/media-gen/src/prompt-grammar-shot.ts#actionText | export nobody imports; used inside its own file | imports by name of every code file | line 39
 packages/media-gen/src/prompt-grammar-shot.ts#cameraPhrase | export nobody imports; used inside its own file | imports by name of every code file | line 14
 packages/media-gen/src/prompt-grammar-shot.ts#stop | declared and never used | every name in the file | line 22
 packages/media-gen/src/prompt-grammar-sound.ts#soundMarked | nobody uses it, not even its own file | imports by name of every code file | line 6
+packages/media-gen/src/prompt-limits.ts#Limit | export nobody imports; used inside its own file | imports by name of every code file | line 11
+packages/media-gen/src/prompt-lint.ts#PROPERTY | export nobody imports; used inside its own file | imports by name of every code file | line 22
 packages/media-gen/src/prompt-refs.ts#bindAll | nobody uses it, not even its own file | imports by name of every code file | line 112
+packages/media-gen/src/prompt-types.ts#Built | export nobody imports; used inside its own file | imports by name of every code file | line 122
+packages/media-gen/src/prompt-types.ts#Ending | export nobody imports; used inside its own file | imports by name of every code file | line 33
+packages/media-gen/src/prompt-types.ts#Refused | export nobody imports; used inside its own file | imports by name of every code file | line 127
+packages/media-gen/src/prompt-types.ts#Sound | export nobody imports; used inside its own file | imports by name of every code file | line 68
+packages/media-gen/src/prompt-vocab.ts#SAFE_MOVES | nobody uses it, not even its own file | imports by name of every code file | line 92
+packages/media-gen/src/provenance.ts#MadeRecord | export nobody imports; used inside its own file | imports by name of every code file | line 14
 packages/media-gen/src/queue-film.ts#Queued | export nobody imports; used inside its own file | imports by name of every code file | line 53
+packages/media-gen/src/retain-offers.ts#RETAIN_OFFERS | export nobody imports; used inside its own file | imports by name of every code file | line 17
+packages/media-gen/src/retain-record.ts#keptAfter | export nobody imports; used inside its own file | imports by name of every code file | line 18
+packages/media-gen/src/retain-run.ts#copyProblem | export nobody imports; used inside its own file | imports by name of every code file | line 21
+packages/media-gen/src/route-guard.ts#GateFile | export nobody imports; used inside its own file | imports by name of every code file | line 86
+packages/media-gen/src/route-guard.ts#routeGuard | only tests use it | imports by name of every code file | line 20
+packages/media-gen/src/route-guard.ts#RouteUse | export nobody imports; used inside its own file | imports by name of every code file | line 44
+packages/media-gen/src/route-table.ts#Job | export nobody imports; used inside its own file | imports by name of every code file | line 11
+packages/media-gen/src/route-table.ts#RouteChoice | export nobody imports; used inside its own file | imports by name of every code file | line 68
+packages/media-gen/src/rules-types.ts#RulesFields | export nobody imports; used inside its own file | imports by name of every code file | line 14
+packages/media-gen/src/rules-types.ts#RulesMedia | export nobody imports; used inside its own file | imports by name of every code file | line 6
+packages/media-gen/src/runpod-studio-film.ts#FilmAsk | export nobody imports; used inside its own file | imports by name of every code file | line 29
+packages/media-gen/src/runpod-studio-film.ts#FilmCode | export nobody imports; used inside its own file | imports by name of every code file | line 32
+packages/media-gen/src/speech-fit.ts#Fit | export nobody imports; used inside its own file | imports by name of every code file | line 8
+packages/media-gen/src/speech-fit.ts#fitScript | only tests use it | imports by name of every code file | line 15
+packages/media-gen/src/speech-fit.ts#PACE | export nobody imports; used inside its own file | imports by name of every code file | line 50
+packages/media-gen/src/speech-fit.ts#Scene | export nobody imports; used inside its own file | imports by name of every code file | line 7
+packages/media-gen/src/speech-timing.ts#calibrate | only tests use it | imports by name of every code file | line 104
+packages/media-gen/src/speech-timing.ts#SAID_AS_WORDS | export nobody imports; used inside its own file | imports by name of every code file | line 14
+packages/media-gen/src/speech-timing.ts#tokenWords | export nobody imports; used inside its own file | imports by name of every code file | line 46
 packages/media-gen/src/store-pictures.ts#StoredPicture | export nobody imports; used inside its own file | imports by name of every code file | line 8
+packages/media-gen/src/storyboard-batch.ts#Batch | export nobody imports; used inside its own file | imports by name of every code file | line 29
+packages/media-gen/src/storyboard-batch.ts#BatchOut | export nobody imports; used inside its own file | imports by name of every code file | line 35
+packages/media-gen/src/storyboard-batch.ts#Job | export nobody imports; used inside its own file | imports by name of every code file | line 14
+packages/media-gen/src/storyboard-bible.ts#Anchor | export nobody imports; used inside its own file | imports by name of every code file | line 13
+packages/media-gen/src/storyboard-bible.ts#Bible | export nobody imports; used inside its own file | imports by name of every code file | line 14
+packages/media-gen/src/storyboard-bible.ts#Supplied | export nobody imports; used inside its own file | imports by name of every code file | line 17
+packages/media-gen/src/storyboard-camera.ts#ANGLES | export nobody imports; used inside its own file | imports by name of every code file | line 6
+packages/media-gen/src/storyboard-camera.ts#MOVES | export nobody imports; used inside its own file | imports by name of every code file | line 7
+packages/media-gen/src/storyboard-plan.ts#planStoryboard | only tests use it | imports by name of every code file | line 93
+packages/media-gen/src/storyboard-plan.ts#storyboard | only tests use it | imports by name of every code file | line 63
+packages/media-gen/src/storyboard-plan.ts#StoryOptions | export nobody imports; used inside its own file | imports by name of every code file | line 17
+packages/media-gen/src/storyboard-plan.ts#StoryOut | export nobody imports; used inside its own file | imports by name of every code file | line 35
+packages/media-gen/src/storyboard-script.ts#Person | export nobody imports; used inside its own file | imports by name of every code file | line 20
+packages/media-gen/src/storyboard-script.ts#ScriptOut | export nobody imports; used inside its own file | imports by name of every code file | line 24
+packages/media-gen/src/storyboard-script.ts#Time | export nobody imports; used inside its own file | imports by name of every code file | line 13
+packages/media-gen/src/storyboard-voice.ts#findSpeaker | export nobody imports; used inside its own file | imports by name of every code file | line 45
+packages/media-gen/src/storyboard-voice.ts#VoicePlan | export nobody imports; used inside its own file | imports by name of every code file | line 19
+packages/media-gen/src/stt-compare.ts#crossCheck | only tests use it | imports by name of every code file | line 28
+packages/media-gen/src/stt-compare.ts#Disagreement | export nobody imports; used inside its own file | imports by name of every code file | line 7
+packages/media-gen/src/stt-types.ts#SttContext | only tests use it | imports by name of every code file | line 37
+packages/media-gen/src/stt-types.ts#SttOk | export nobody imports; used inside its own file | imports by name of every code file | line 57
+packages/media-gen/src/take-check.ts#CLIP_MAX_SAMPLES | export nobody imports; used inside its own file | imports by name of every code file | line 38
+packages/media-gen/src/take-check.ts#Limits | export nobody imports; used inside its own file | imports by name of every code file | line 16
+packages/media-gen/src/take-check.ts#LIMITS | export nobody imports; used inside its own file | imports by name of every code file | line 27
+packages/media-gen/src/take-check.ts#Measure | export nobody imports; used inside its own file | imports by name of every code file | line 45
+packages/media-gen/src/take-check.ts#TakeKind | export nobody imports; used inside its own file | imports by name of every code file | line 13
+packages/media-gen/src/take-check.ts#TRUE_PEAK_MAX_DBTP | export nobody imports; used inside its own file | imports by name of every code file | line 36
+packages/media-gen/src/take-check.ts#WER_MAX | export nobody imports; used inside its own file | imports by name of every code file | line 42
 packages/media-gen/src/take-measure.ts#CLIP_LEVEL | export nobody imports; used inside its own file | imports by name of every code file | line 14
 packages/media-gen/src/take-measure.ts#MEASURE_RATE | export nobody imports; used inside its own file | imports by name of every code file | line 8
 packages/media-gen/src/take-measure.ts#SampleFacts | export nobody imports; used inside its own file | imports by name of every code file | line 39
 packages/media-gen/src/take-measure.ts#SILENCE_FLOOR_DB | export nobody imports; used inside its own file | imports by name of every code file | line 12
 packages/media-gen/src/take-measure.ts#WINDOW_SECONDS | export nobody imports; used inside its own file | imports by name of every code file | line 10
+packages/media-gen/src/takes-ladder.ts#Budget | export nobody imports; used inside its own file | imports by name of every code file | line 7
+packages/media-gen/src/takes-ladder.ts#Step | export nobody imports; used inside its own file | imports by name of every code file | line 9
+packages/media-gen/src/takes-rate.ts#firstPassReport | only tests use it | imports by name of every code file | line 45
+packages/media-gen/src/takes-rate.ts#MAX_LINE_FACTOR | only tests use it | imports by name of every code file | line 14
+packages/media-gen/src/takes-rate.ts#MIN_ASSETS | export nobody imports; used inside its own file | imports by name of every code file | line 10
+packages/media-gen/src/takes-rate.ts#Rate | export nobody imports; used inside its own file | imports by name of every code file | line 22
+packages/media-gen/src/takes-types.ts#Move | export nobody imports; used inside its own file | imports by name of every code file | line 14
+packages/media-gen/src/takes-types.ts#Move | export nobody imports; used inside its own file | imports by name of every code file | line 16
+packages/media-gen/src/takes-types.ts#Refused | only tests use it | imports by name of every code file | line 40
+packages/media-gen/src/takes-types.ts#TakeIn | only tests use it | imports by name of every code file | line 38
+packages/media-gen/src/takes-types.ts#Verdict | export nobody imports; used inside its own file | imports by name of every code file | line 9
+packages/media-gen/src/takes-types.ts#Verdict | export nobody imports; used inside its own file | imports by name of every code file | line 11
+packages/media-gen/src/types.ts#EstimateEnv | export nobody imports; used inside its own file | imports by name of every code file | line 34
+packages/media-gen/src/types.ts#KeySlot | export nobody imports; used inside its own file | imports by name of every code file | line 62
+packages/media-gen/src/types.ts#ModelChoice | export nobody imports; used inside its own file | imports by name of every code file | line 19
+packages/media-gen/src/types.ts#ModelSettings | export nobody imports; used inside its own file | imports by name of every code file | line 23
+packages/media-gen/src/video-routing.ts#ShotModels | export nobody imports; used inside its own file | imports by name of every code file | line 57
+packages/media-gen/src/video-routing.ts#VIDEO_RULE | only tests use it | imports by name of every code file | line 20
+packages/media-gen/src/video-routing.ts#VideoChoice | export nobody imports; used inside its own file | imports by name of every code file | line 34
+packages/media-gen/src/video-routing.ts#VideoNeed | export nobody imports; used inside its own file | imports by name of every code file | line 28
 ## packages/media-gen/tests
 packages/media-gen/tests/eleven-gaps.test.ts#ctx | export nobody imports; used inside its own file | imports by name of every code file | line 11
 packages/media-gen/tests/kit.ts#Handler | export nobody imports; used inside its own file | imports by name of every code file | line 30
@@ -1685,6 +1916,7 @@ packages/motion-html/tests/seek.ts#Seek | export nobody imports; used inside its
 packages/motion-html/tests/seek.ts#State | export nobody imports; used inside its own file | imports by name of every code file | line 8
 packages/motion-html/tests/walk-fixtures.ts#BANNER | export nobody imports; used inside its own file | imports by name of every code file | line 55
 packages/motion-html/tests/walk-fixtures.ts#brands | nobody uses it, not even its own file | imports by name of every code file | line 107
+packages/motion-html/tests/walkthrough.render.test.ts#WALK_FORMATS | declared and never used | every name in the file | line 33
 ## packages/page-templates/live
 packages/page-templates/live/browser.ts#chromiumFound | only tests use it | imports by name of every code file | line 7
 packages/page-templates/live/browser.ts#PageFacts | export nobody imports; used inside its own file | imports by name of every code file | line 14
@@ -1701,10 +1933,11 @@ packages/page-templates/src/schema.ts#marketingDefaults | export nobody imports;
 packages/page-templates/src/schema.ts#marketingLuminance | export nobody imports; used inside its own file | imports by name of every code file | line 74
 packages/page-templates/src/site-data.ts#SiteBlogData | export nobody imports; used inside its own file | imports by name of every code file | line 25
 packages/page-templates/src/site-data.ts#SiteBookingData | export nobody imports; used inside its own file | imports by name of every code file | line 9
-packages/page-templates/src/site-data.ts#SiteNeeds | only tests use it | imports by name of every code file | line 38
+packages/page-templates/src/site-data.ts#SiteNeeds | nobody uses it, not even its own file | imports by name of every code file | line 38
 packages/page-templates/src/site-data.ts#SiteShopData | export nobody imports; used inside its own file | imports by name of every code file | line 18
 packages/page-templates/src/types.ts#MarketingTemplateFile | only tests use it | imports by name of every code file | line 81
 ## packages/page-templates/tests
+packages/page-templates/tests/commerce-blocks.test.ts#ALL | declared and never used | every name in the file | line 11
 packages/page-templates/tests/site-kit.ts#form | export nobody imports; used inside its own file | imports by name of every code file | line 10
 packages/page-templates/tests/site-kit.ts#policy | export nobody imports; used inside its own file | imports by name of every code file | line 23
 ## packages/particle-form/live
@@ -1768,22 +2001,28 @@ packages/pilot/src/enter.ts#uuidOf | nobody uses it, not even its own file | imp
 packages/pilot/src/host.ts#PILOT_PARALLEL | export nobody imports; used inside its own file | imports by name of every code file | line 125
 packages/pilot/src/host.ts#realClock | export nobody imports; used inside its own file | imports by name of every code file | line 131
 packages/pilot/src/host.ts#ViewerHost | export nobody imports; used inside its own file | imports by name of every code file | line 45
+packages/pilot/src/ledger.ts#Attached | export nobody imports; used inside its own file | imports by name of every code file | line 80
+packages/pilot/src/ledger.ts#FileNote | export nobody imports; used inside its own file | imports by name of every code file | line 67
 packages/pilot/src/ledger.ts#pilotDir | export nobody imports; used inside its own file | imports by name of every code file | line 25
-packages/pilot/src/ledger.ts#readAttached | only tests use it | imports by name of every code file | line 83
-packages/pilot/src/ledger.ts#readReads | only tests use it | imports by name of every code file | line 75
+packages/pilot/src/ledger.ts#readAttached | nobody uses it, not even its own file | imports by name of every code file | line 83
+packages/pilot/src/ledger.ts#readReads | nobody uses it, not even its own file | imports by name of every code file | line 75
 packages/pilot/src/ledger.ts#readViewer | nobody uses it, not even its own file | imports by name of every code file | line 62
-packages/pilot/src/ledger.ts#readWalks | only tests use it | imports by name of every code file | line 55
+packages/pilot/src/ledger.ts#readWalks | nobody uses it, not even its own file | imports by name of every code file | line 55
 packages/pilot/src/ledger.ts#viewerFile | export nobody imports; used inside its own file | imports by name of every code file | line 57
+packages/pilot/src/ledger.ts#WalkNote | export nobody imports; used inside its own file | imports by name of every code file | line 18
 packages/pilot/src/real.ts#tokenOf | export nobody imports; used inside its own file | imports by name of every code file | line 46
-packages/pilot/src/sinks.ts#readRuns | only tests use it | imports by name of every code file | line 28
+packages/pilot/src/sinks.ts#readRuns | nobody uses it, not even its own file | imports by name of every code file | line 28
 packages/pilot/src/sinks.ts#runFile | export nobody imports; used inside its own file | imports by name of every code file | line 12
+packages/pilot/src/waiting.ts#sayOf | export nobody imports; used inside its own file | imports by name of every code file | line 8
 ## packages/pilot/tests
 packages/pilot/tests/kit.ts#answerAll | only tests use it | imports by name of every code file | line 142
 packages/pilot/tests/kit.ts#decisionsOf | only tests use it | imports by name of every code file | line 125
 packages/pilot/tests/kit.ts#pinnedClock | only tests use it | imports by name of every code file | line 31
 packages/pilot/tests/kit.ts#tempRun | only tests use it | imports by name of every code file | line 25
-packages/pilot/tests/kit.ts#writeDecisions | only tests use it | imports by name of every code file | line 136
+packages/pilot/tests/kit.ts#writeDecisions | nobody uses it, not even its own file | imports by name of every code file | line 136
+packages/pilot/tests/p1-kit.ts#fixedClock | nobody uses it, not even its own file | imports by name of every code file | line 26
 packages/pilot/tests/p1-kit.ts#MadePlace | nobody uses it, not even its own file | imports by name of every code file | line 154
+packages/pilot/tests/p1-kit.ts#OWN | export nobody imports; used inside its own file | imports by name of every code file | line 123
 packages/pilot/tests/p1-kit.ts#PERIOD | export nobody imports; used inside its own file | imports by name of every code file | line 30
 packages/pilot/tests/p1-kit.ts#Route | export nobody imports; used inside its own file | imports by name of every code file | line 37
 packages/pilot/tests/par-kit.ts#Watch | export nobody imports; used inside its own file | imports by name of every code file | line 12
@@ -1867,6 +2106,7 @@ packages/queue/src/budget.ts#spendOf | only tests use it | imports by name of ev
 packages/queue/src/choose-session.ts#Chosen | export nobody imports; used inside its own file | imports by name of every code file | line 8
 packages/queue/src/claim.ts#reclaimLapsed | export nobody imports; used inside its own file | imports by name of every code file | line 54
 packages/queue/src/execute.ts#Executed | export nobody imports; used inside its own file | imports by name of every code file | line 74
+packages/queue/src/execute.ts#Plan | export nobody imports; used inside its own file | imports by name of every code file | line 24
 packages/queue/src/execute.ts#SpendAnswer | export nobody imports; used inside its own file | imports by name of every code file | line 52
 packages/queue/src/isolation.ts#asClient | only tests use it | imports by name of every code file | line 64
 packages/queue/src/isolation.ts#CLIENT_TABLES | export nobody imports; used inside its own file | imports by name of every code file | line 18
@@ -1886,6 +2126,9 @@ packages/queue/src/types.ts#UnitState | export nobody imports; used inside its o
 packages/queue/src/units.ts#unitsOf | only tests use it | imports by name of every code file | line 43
 packages/queue/src/worker.ts#WorkerOptions | export nobody imports; used inside its own file | imports by name of every code file | line 10
 packages/queue/src/worker.ts#workRound | only tests use it | imports by name of every code file | line 17
+## packages/queue/tests
+packages/queue/tests/handler.test.ts#plan | declared and never used | every name in the file | line 8
+packages/queue/tests/handler.test.ts#runOf | declared and never used | every name in the file | line 10
 ## packages/reader-panel/src
 packages/reader-panel/src/ask.ts#Asked | export nobody imports; used inside its own file | imports by name of every code file | line 9
 packages/reader-panel/src/panel.ts#MAX_REWRITES | export nobody imports; used inside its own file | imports by name of every code file | line 23
@@ -1900,15 +2143,20 @@ packages/reader-panel/tests/kit.ts#Answer | export nobody imports; used inside i
 ## packages/rival-find/src
 packages/rival-find/src/live-search.ts#API_URL | export nobody imports; used inside its own file | imports by name of every code file | line 11
 packages/rival-find/src/live-search.ts#API_VERSION | export nobody imports; used inside its own file | imports by name of every code file | line 12
+packages/rival-find/src/live-search.ts#hitsOf | export nobody imports; used inside its own file | imports by name of every code file | line 27
 packages/rival-find/src/live-search.ts#Post | export nobody imports; used inside its own file | imports by name of every code file | line 14
 packages/rival-find/src/live-sites.ts#GAP_MS | export nobody imports; used inside its own file | imports by name of every code file | line 8
 packages/rival-find/src/live-sites.ts#lineNames | export nobody imports; used inside its own file | imports by name of every code file | line 16
 packages/rival-find/src/live-sites.ts#SiteOptions | export nobody imports; used inside its own file | imports by name of every code file | line 11
-packages/rival-find/src/live.ts#igFromProvider | only tests use it | imports by name of every code file | line 19
+packages/rival-find/src/live.ts#igFromProvider | nobody uses it, not even its own file | imports by name of every code file | line 19
 packages/rival-find/src/live.ts#PublicAccountPort | export nobody imports; used inside its own file | imports by name of every code file | line 8
-packages/rival-find/src/types.ts#ClientBrief | only tests use it | imports by name of every code file | line 5
-packages/rival-find/src/types.ts#FindOptions | only tests use it | imports by name of every code file | line 80
-packages/rival-find/src/types.ts#RivalResult | only tests use it | imports by name of every code file | line 74
+packages/rival-find/src/types.ts#ClientBrief | nobody uses it, not even its own file | imports by name of every code file | line 5
+packages/rival-find/src/types.ts#FindOptions | nobody uses it, not even its own file | imports by name of every code file | line 80
+packages/rival-find/src/types.ts#IgProfile | export nobody imports; used inside its own file | imports by name of every code file | line 36
+packages/rival-find/src/types.ts#Rejected | export nobody imports; used inside its own file | imports by name of every code file | line 66
+packages/rival-find/src/types.ts#RivalResult | nobody uses it, not even its own file | imports by name of every code file | line 74
+packages/rival-find/src/types.ts#Scored | export nobody imports; used inside its own file | imports by name of every code file | line 53
+packages/rival-find/src/types.ts#UaeSignal | export nobody imports; used inside its own file | imports by name of every code file | line 51
 ## packages/road/src
 packages/road/src/account.ts#AccountBook | nobody uses it, not even its own file | imports by name of every code file | line 52
 packages/road/src/account.ts#Entry | export nobody imports; used inside its own file | imports by name of every code file | line 3
@@ -1973,8 +2221,6 @@ packages/scene-kit/src/render/vec.ts#cross | nobody uses it, not even its own fi
 packages/scene-kit/src/render/vec.ts#dot | export nobody imports; used inside its own file | imports by name of every code file | line 9
 packages/scene-kit/src/render/vec.ts#norm | nobody uses it, not even its own file | imports by name of every code file | line 18
 packages/scene-kit/src/render/vec.ts#sub | only tests use it | imports by name of every code file | line 6
-## packages/scene-kit/tests
-packages/scene-kit/tests/png.ts#Img | export nobody imports; used inside its own file | imports by name of every code file | line 5
 ## packages/scene-sequence/src
 packages/scene-sequence/src/limits.ts#FORMATS | export nobody imports; used inside its own file | imports by name of every code file | line 22
 packages/scene-sequence/src/render.ts#planSequence | export nobody imports; used inside its own file | imports by name of every code file | line 94
@@ -1989,21 +2235,26 @@ packages/scene-sequence/src/types.ts#TransitionKind | export nobody imports; use
 packages/scene-sequence/tests/helpers.ts#COLOURS | export nobody imports; used inside its own file | imports by name of every code file | line 38
 packages/scene-sequence/tests/helpers.ts#flatPng | export nobody imports; used inside its own file | imports by name of every code file | line 25
 ## packages/schema-ld/src
-packages/schema-ld/src/place.ts#address | only tests use it | imports by name of every code file | line 25
+packages/schema-ld/src/place.ts#address | nobody uses it, not even its own file | imports by name of every code file | line 25
 packages/schema-ld/src/place.ts#Day | export nobody imports; used inside its own file | imports by name of every code file | line 21
 packages/schema-ld/src/place.ts#DAYS | export nobody imports; used inside its own file | imports by name of every code file | line 17
 packages/schema-ld/src/place.ts#Emirate | export nobody imports; used inside its own file | imports by name of every code file | line 8
-packages/schema-ld/src/place.ts#hours | only tests use it | imports by name of every code file | line 36
+packages/schema-ld/src/place.ts#hours | nobody uses it, not even its own file | imports by name of every code file | line 36
+packages/schema-ld/src/place.ts#HoursBlock | export nobody imports; used inside its own file | imports by name of every code file | line 23
+packages/schema-ld/src/place.ts#UaeAddress | export nobody imports; used inside its own file | imports by name of every code file | line 10
 packages/schema-ld/src/rules.ts#ARTICLE_TYPES | export nobody imports; used inside its own file | imports by name of every code file | line 56
 packages/schema-ld/src/rules.ts#BUSINESS_TYPES | export nobody imports; used inside its own file | imports by name of every code file | line 52
 packages/schema-ld/src/rules.ts#Rule | export nobody imports; used inside its own file | imports by name of every code file | line 4
 packages/schema-ld/src/rules.ts#RULES | export nobody imports; used inside its own file | imports by name of every code file | line 12
-packages/schema-ld/src/text.ts#inLanguage | only tests use it | imports by name of every code file | line 21
+packages/schema-ld/src/text.ts#inLanguage | nobody uses it, not even its own file | imports by name of every code file | line 21
 packages/schema-ld/src/text.ts#LangValue | export nobody imports; used inside its own file | imports by name of every code file | line 4
-packages/schema-ld/src/text.ts#toScript | only tests use it | imports by name of every code file | line 37
+packages/schema-ld/src/text.ts#toScript | nobody uses it, not even its own file | imports by name of every code file | line 37
 packages/schema-ld/src/validate.ts#Finding | export nobody imports; used inside its own file | imports by name of every code file | line 5
 packages/schema-ld/src/validate.ts#Level | export nobody imports; used inside its own file | imports by name of every code file | line 4
 packages/schema-ld/src/validate.ts#Report | export nobody imports; used inside its own file | imports by name of every code file | line 128
+## packages/scroll-kit/tests
+packages/scroll-kit/tests/film.ts#Films | export nobody imports; used inside its own file | imports by name of every code file | line 7
+packages/scroll-kit/tests/film.ts#makeFilms | nobody uses it, not even its own file | imports by name of every code file | line 14
 ## packages/sdf-solids/live
 packages/sdf-solids/live/bundle.ts#chromiumFound | only tests use it | imports by name of every code file | line 12
 ## packages/sdf-solids/src
@@ -2041,6 +2292,7 @@ packages/shader-library/live/bundle.ts#chromiumFound | only tests use it | impor
 packages/shader-library/src/catalogue.ts#MarketingShaderRow | export nobody imports; used inside its own file | imports by name of every code file | line 7
 packages/shader-library/src/looks/piece.ts#PieceSpec | export nobody imports; used inside its own file | imports by name of every code file | line 4
 packages/shader-library/src/looks/render.ts#MarketingLookRenderer | export nobody imports; used inside its own file | imports by name of every code file | line 9
+packages/shader-library/src/looks/schema.ts#MarketingLookControl | export nobody imports; used inside its own file | imports by name of every code file | line 7
 packages/shader-library/src/looks/schema.ts#marketingLookKey | export nobody imports; used inside its own file | imports by name of every code file | line 24
 packages/shader-library/src/looks/schema.ts#MarketingLookValue | export nobody imports; used inside its own file | imports by name of every code file | line 15
 packages/shader-library/src/looks/types.ts#MarketingLookChoice | export nobody imports; used inside its own file | imports by name of every code file | line 9
@@ -2133,6 +2385,9 @@ packages/site-booking/src/uaetime.ts#Parts | export nobody imports; used inside 
 packages/site-booking/src/uaetime.ts#toIso | only tests use it | imports by name of every code file | line 43
 ## packages/site-check/src
 packages/site-check/src/bar/arabic.mjs#ARABIC_SRC | export nobody imports; used inside its own file | imports by name of every code file | line 8
+packages/site-check/src/bar/index.mjs#BAR_SITES | export nobody imports; used inside its own file | imports by name of every code file | line 121
+packages/site-check/src/bar/index.mjs#runChecks | export nobody imports; used inside its own file | imports by name of every code file | line 103
+packages/site-check/src/bar/index.mjs#runDesign | export nobody imports; used inside its own file | imports by name of every code file | line 85
 packages/site-check/src/bar/measure.mjs#distinctSizes | only tests use it | imports by name of every code file | line 87
 packages/site-check/src/bar/measure.mjs#MIN_SIZE_SHARE | export nobody imports; used inside its own file | imports by name of every code file | line 7
 packages/site-check/src/bar/page-fns.mjs#nearChar | export nobody imports; used inside its own file | imports by name of every code file | line 95
@@ -2200,6 +2455,7 @@ packages/site-deploy/src/golive.ts#Smoke | export nobody imports; used inside it
 packages/site-deploy/src/host-backup.ts#atRisk | export nobody imports; used inside its own file | imports by name of every code file | line 22
 packages/site-deploy/src/host-backup.ts#BackupAsk | export nobody imports; used inside its own file | imports by name of every code file | line 28
 packages/site-deploy/src/host-backup.ts#confirmHostBackup | only tests use it | imports by name of every code file | line 60
+packages/site-deploy/src/host-backup.ts#hostKey | export nobody imports; used inside its own file | imports by name of every code file | line 15
 packages/site-deploy/src/hosts.ts#HOST_TYPES | only tests use it | imports by name of every code file | line 82
 packages/site-deploy/src/hosts.ts#HostFacts | export nobody imports; used inside its own file | imports by name of every code file | line 7
 packages/site-deploy/src/hosts.ts#isHostType | only tests use it | imports by name of every code file | line 83
@@ -2309,13 +2565,18 @@ packages/site-judge/src/sheet.ts#Heading | export nobody imports; used inside it
 packages/site-judge/src/slop.ts#SlopFinding | export nobody imports; used inside its own file | imports by name of every code file | line 27
 packages/site-judge/src/widths.ts#widthScript | export nobody imports; used inside its own file | imports by name of every code file | line 22
 ## packages/site-look/src
-packages/site-look/src/audit-crawl.ts#crawlWith | only tests use it | imports by name of every code file | line 120
+packages/site-look/src/audit-crawl.ts#Crawl | export nobody imports; used inside its own file | imports by name of every code file | line 23
+packages/site-look/src/audit-crawl.ts#CrawlPage | export nobody imports; used inside its own file | imports by name of every code file | line 16
+packages/site-look/src/audit-crawl.ts#crawlWith | nobody uses it, not even its own file | imports by name of every code file | line 120
 packages/site-look/src/audit-crawl.ts#followable | export nobody imports; used inside its own file | imports by name of every code file | line 73
 packages/site-look/src/audit-crawl.ts#Hop | export nobody imports; used inside its own file | imports by name of every code file | line 15
 packages/site-look/src/audit-hreflang.ts#Finding | export nobody imports; used inside its own file | imports by name of every code file | line 14
+packages/site-look/src/audit-hreflang.ts#PageLinks | export nobody imports; used inside its own file | imports by name of every code file | line 11
 packages/site-look/src/audit-jsonld.ts#Block | export nobody imports; used inside its own file | imports by name of every code file | line 12
 packages/site-look/src/audit-jsonld.ts#Issue | export nobody imports; used inside its own file | imports by name of every code file | line 11
 packages/site-look/src/audit-robots.ts#Crawler | export nobody imports; used inside its own file | imports by name of every code file | line 112
+packages/site-look/src/audit-robots.ts#CrawlerRow | export nobody imports; used inside its own file | imports by name of every code file | line 148
+packages/site-look/src/audit-robots.ts#CRAWLERS | export nobody imports; used inside its own file | imports by name of every code file | line 120
 packages/site-look/src/audit-robots.ts#Group | export nobody imports; used inside its own file | imports by name of every code file | line 19
 packages/site-look/src/audit-robots.ts#Rule | export nobody imports; used inside its own file | imports by name of every code file | line 17
 packages/site-look/src/audit-robots.ts#rulesFor | export nobody imports; used inside its own file | imports by name of every code file | line 70
@@ -2487,10 +2748,12 @@ packages/social-chain/src/variants.ts#variantId | export nobody imports; used in
 packages/social-chain/src/variants.ts#VariantLabels | export nobody imports; used inside its own file | imports by name of every code file | line 39
 packages/social-chain/src/variants.ts#VariantSet | export nobody imports; used inside its own file | imports by name of every code file | line 55
 ## packages/social-chain/tests
+packages/social-chain/tests/media.ts#made | nobody uses it, not even its own file | imports by name of every code file | line 60
+packages/social-chain/tests/media.ts#Made | export nobody imports; used inside its own file | imports by name of every code file | line 54
+packages/social-chain/tests/media.ts#makePool | nobody uses it, not even its own file | imports by name of every code file | line 37
+packages/social-chain/tests/media.ts#pattern | nobody uses it, not even its own file | imports by name of every code file | line 94
 packages/social-chain/tests/media.ts#Pool | export nobody imports; used inside its own file | imports by name of every code file | line 15
-packages/social-chain/tests/world.ts#NOW | export nobody imports; used inside its own file | imports by name of every code file | line 18
-packages/social-chain/tests/world.ts#shopFetcher | export nobody imports; used inside its own file | imports by name of every code file | line 38
-packages/social-chain/tests/world.ts#standard | export nobody imports; used inside its own file | imports by name of every code file | line 91
+packages/social-chain/tests/media.ts#Slot | export nobody imports; used inside its own file | imports by name of every code file | line 53
 ## packages/social-templates/src
 packages/social-templates/src/fonts.ts#FONT_FILES | export nobody imports; used inside its own file | imports by name of every code file | line 11
 ## packages/spec-cost/src
@@ -2878,8 +3141,11 @@ packages/ui-motion/src/web-blocks.ts#num | declared and never used | every name 
 packages/vector-kit/src/bidi.ts#DirRun | export nobody imports; used inside its own file | imports by name of every code file | line 4
 packages/vector-kit/src/fonts.ts#FontSource | export nobody imports; used inside its own file | imports by name of every code file | line 16
 packages/vector-kit/src/fonts.ts#SOURCES | export nobody imports; used inside its own file | imports by name of every code file | line 32
+packages/vector-kit/src/paper.ts#Item | export nobody imports; used inside its own file | imports by name of every code file | line 15
 packages/vector-kit/src/render.ts#renderPngWidth | only tests use it | imports by name of every code file | line 25
 packages/vector-kit/src/text.ts#LoadedFont | export nobody imports; used inside its own file | imports by name of every code file | line 11
+packages/vector-kit/src/text.ts#loadFont | export nobody imports; used inside its own file | imports by name of every code file | line 24
+packages/vector-kit/src/text.ts#Outline | export nobody imports; used inside its own file | imports by name of every code file | line 41
 packages/vector-kit/src/text.ts#outlineLetter | only tests use it | imports by name of every code file | line 125
 ## packages/vector-kit/tests
 packages/vector-kit/tests/font-fixtures.ts#default | nobody uses it, not even its own file | imports by name of every code file | line 11
@@ -2893,7 +3159,9 @@ packages/vectorise/src/extrude.ts#ExtrudeReport | export nobody imports; used in
 packages/vectorise/src/fit.ts#corners | export nobody imports; used inside its own file | imports by name of every code file | line 28
 packages/vectorise/src/fit.ts#ringCircle | export nobody imports; used inside its own file | imports by name of every code file | line 17
 packages/vectorise/src/index.ts#countNodes | only tests use it | imports by name of every code file | line 79
+packages/vectorise/src/index.ts#Options | export nobody imports; used inside its own file | imports by name of every code file | line 12
 packages/vectorise/src/index.ts#Report | export nobody imports; used inside its own file | imports by name of every code file | line 25
+packages/vectorise/src/index.ts#Result | export nobody imports; used inside its own file | imports by name of every code file | line 36
 packages/vectorise/src/index.ts#USE_NOTE | export nobody imports; used inside its own file | imports by name of every code file | line 38
 packages/vectorise/src/index.ts#vectorise | only tests use it | imports by name of every code file | line 74
 packages/vectorise/src/mask.ts#Part | export nobody imports; used inside its own file | imports by name of every code file | line 66
@@ -3003,12 +3271,16 @@ packages/vision/src/dims.ts#Size | export nobody imports; used inside its own fi
 ## packages/watch/src
 packages/watch/src/alerts.ts#PassOptions | export nobody imports; used inside its own file | imports by name of every code file | line 75
 packages/watch/src/alerts.ts#PassResult | export nobody imports; used inside its own file | imports by name of every code file | line 79
-packages/watch/src/digest-build.ts#digestAlert | only tests use it | imports by name of every code file | line 33
+packages/watch/src/alerts.ts#SendState | export nobody imports; used inside its own file | imports by name of every code file | line 9
+packages/watch/src/digest-build.ts#digestAlert | nobody uses it, not even its own file | imports by name of every code file | line 33
 packages/watch/src/digest-build.ts#digestId | export nobody imports; used inside its own file | imports by name of every code file | line 12
 packages/watch/src/digest-build.ts#digestMessage | export nobody imports; used inside its own file | imports by name of every code file | line 21
-packages/watch/src/digest-types.ts#DEFAULT_DIGEST_RULES | only tests use it | imports by name of every code file | line 44
+packages/watch/src/digest-build.ts#inDubai | export nobody imports; used inside its own file | imports by name of every code file | line 8
+packages/watch/src/digest-types.ts#DEFAULT_DIGEST_RULES | nobody uses it, not even its own file | imports by name of every code file | line 44
 packages/watch/src/digest-types.ts#DigestRiskKind | export nobody imports; used inside its own file | imports by name of every code file | line 27
-packages/watch/src/digest-types.ts#TaskPort | only tests use it | imports by name of every code file | line 23
+packages/watch/src/digest-types.ts#DigestRules | export nobody imports; used inside its own file | imports by name of every code file | line 37
+packages/watch/src/digest-types.ts#TaskAnswer | export nobody imports; used inside its own file | imports by name of every code file | line 18
+packages/watch/src/digest-types.ts#TaskPort | nobody uses it, not even its own file | imports by name of every code file | line 23
 packages/watch/src/digest-types.ts#TaskState | export nobody imports; used inside its own file | imports by name of every code file | line 6
 packages/watch/src/log.ts#createLogger | only tests use it | imports by name of every code file | line 43
 packages/watch/src/log.ts#Fields | export nobody imports; used inside its own file | imports by name of every code file | line 8
@@ -3025,13 +3297,16 @@ packages/watch/src/notifier.ts#WEBHOOK_KEY_SECRET | export nobody imports; used 
 packages/watch/src/notifier.ts#WEBHOOK_URL_SECRET | export nobody imports; used inside its own file | imports by name of every code file | line 44
 packages/watch/src/notifier.ts#WebhookOptions | export nobody imports; used inside its own file | imports by name of every code file | line 38
 packages/watch/src/types.ts#CostRow | export nobody imports; used inside its own file | imports by name of every code file | line 43
+packages/watch/src/types.ts#Failure | export nobody imports; used inside its own file | imports by name of every code file | line 19
 packages/watch/src/types.ts#GrantRow | export nobody imports; used inside its own file | imports by name of every code file | line 46
 packages/watch/src/types.ts#HealthCode | export nobody imports; used inside its own file | imports by name of every code file | line 78
 packages/watch/src/types.ts#HeldOrder | export nobody imports; used inside its own file | imports by name of every code file | line 55
 packages/watch/src/types.ts#Meter | export nobody imports; used inside its own file | imports by name of every code file | line 26
+packages/watch/src/types.ts#QueueRow | export nobody imports; used inside its own file | imports by name of every code file | line 7
 packages/watch/src/types.ts#ReadRow | export nobody imports; used inside its own file | imports by name of every code file | line 50
 packages/watch/src/types.ts#ReadState | export nobody imports; used inside its own file | imports by name of every code file | line 49
 packages/watch/src/types.ts#RunState | export nobody imports; used inside its own file | imports by name of every code file | line 17
+packages/watch/src/types.ts#VendorRow | export nobody imports; used inside its own file | imports by name of every code file | line 28
 ## packages/web-capture/src
 packages/web-capture/src/brand.ts#hsl | export nobody imports; used inside its own file | imports by name of every code file | line 11
 packages/web-capture/src/glance.ts#GLANCE_NOTE | export nobody imports; used inside its own file | imports by name of every code file | line 17
@@ -3111,7 +3386,7 @@ packages/worker-service/src/clock-time.ts#Local | export nobody imports; used in
 packages/worker-service/src/delay-late.ts#LateOrder | export nobody imports; used inside its own file | imports by name of every code file | line 18
 packages/worker-service/src/figures-after.ts#chosenRows | export nobody imports; used inside its own file | imports by name of every code file | line 17
 packages/worker-service/src/figures-pacing.ts#PacingRead | export nobody imports; used inside its own file | imports by name of every code file | line 16
-packages/worker-service/src/figures-time.ts#gulfHour | only tests use it | imports by name of every code file | line 11
+packages/worker-service/src/figures-time.ts#gulfHour | nobody uses it, not even its own file | imports by name of every code file | line 11
 packages/worker-service/src/first-ask.ts#FirstAsk | export nobody imports; used inside its own file | imports by name of every code file | line 15
 packages/worker-service/src/logo-client.ts#logoDeliveryLink | export nobody imports; used inside its own file | imports by name of every code file | line 31
 packages/worker-service/src/logo-client.ts#logoPieceLink | export nobody imports; used inside its own file | imports by name of every code file | line 29
@@ -3228,6 +3503,7 @@ tools/call-cost.test.mjs#order | declared and never used | every name in the fil
 tools/call-cost.test.mjs#staticPart | declared and never used | every name in the file | line 25
 tools/call-name-scan.test.mjs#unmetered | export nobody imports; used inside its own file | imports by name of every code file | line 85
 tools/call-name-scan.test.mjs#unnamed | export nobody imports; used inside its own file | imports by name of every code file | line 68
+tools/capacity.test.mjs#H | declared and never used | every name in the file | line 8
 tools/card-port.test.mjs#read | declared and never used | every name in the file | line 15
 tools/check-external-skills.mjs#main | export nobody imports; used inside its own file | imports by name of every code file | line 42
 tools/check-external-skills.test.mjs#groupsWithoutExternal | export nobody imports; used inside its own file | imports by name of every code file | line 289
@@ -3247,12 +3523,15 @@ tools/check-seo-geo-all.mjs#GAPS_FILE | export nobody imports; used inside its o
 tools/check-seo-geo-all.mjs#OWN | export nobody imports; used inside its own file | imports by name of every code file | line 16
 tools/check-seo-geo.mjs#parseArgs | export nobody imports; used inside its own file | imports by name of every code file | line 13
 tools/check-visual-evidence.mjs#entryOf | only tests use it | imports by name of every code file | line 54
+tools/client-docs.test.mjs#held | declared and never used | every name in the file | line 20
 tools/client-flow.test.mjs#AR | declared and never used | every name in the file | line 21
 tools/client-material-walk.test.mjs#bypasses | export nobody imports; used inside its own file | imports by name of every code file | line 36
 tools/concept-bench.mjs#main | export nobody imports; used inside its own file | imports by name of every code file | line 46
 tools/concept-preview-flow.test.mjs#AR_MSG | declared and never used | every name in the file | line 42
 tools/concept-preview-flow.test.mjs#deps | declared and never used | every name in the file | line 28
 tools/concept-preview-flow.test.mjs#quiet | declared and never used | every name in the file | line 29
+tools/cursor-library.test.mjs#rows | declared and never used | every name in the file | line 18
+tools/cursor-library.test.mjs#verdicts | declared and never used | every name in the file | line 16
 tools/debt-w1.test.mjs#contactLeaks | export nobody imports; used inside its own file | imports by name of every code file | line 22
 tools/debt-w1.test.mjs#issuerFaults | export nobody imports; used inside its own file | imports by name of every code file | line 29
 tools/debt-w1.test.mjs#privateIgnored | export nobody imports; used inside its own file | imports by name of every code file | line 25
@@ -3283,6 +3562,7 @@ tools/gen-org.mjs#stageFile | export nobody imports; used inside its own file | 
 tools/gen-ui-bans-judge.mjs#ranges | export nobody imports; used inside its own file | imports by name of every code file | line 25
 tools/gen-usage-prices.mjs#build | export nobody imports; used inside its own file | imports by name of every code file | line 33
 tools/gen-web-blocks.mjs#banOf | only tests use it | imports by name of every code file | line 53
+tools/gen-web-blocks.mjs#collect | export nobody imports; used inside its own file | imports by name of every code file | line 20
 tools/guide-scripts.test.mjs#telling | export nobody imports; used inside its own file | imports by name of every code file | line 22
 tools/heldout-leak.test.mjs#leaks | export nobody imports; used inside its own file | imports by name of every code file | line 37
 tools/heldout-leak.test.mjs#prints | export nobody imports; used inside its own file | imports by name of every code file | line 28
@@ -3334,7 +3614,7 @@ tools/no-monthly.test.mjs#messageHits | export nobody imports; used inside its o
 tools/no-monthly.test.mjs#perProblem | export nobody imports; used inside its own file | imports by name of every code file | line 27
 tools/no-monthly.test.mjs#strings | export nobody imports; used inside its own file | imports by name of every code file | line 34
 tools/no-small-limits.test.mjs#hitsIn | export nobody imports; used inside its own file | imports by name of every code file | line 28
-tools/one-model.test.mjs#faults | export nobody imports; used inside its own file | imports by name of every code file | line 36
+tools/one-model.test.mjs#faults | export nobody imports; used inside its own file | imports by name of every code file | line 35
 tools/order-steps-replay.test.mjs#fault | export nobody imports; used inside its own file | imports by name of every code file | line 72
 tools/order-steps-replay.test.mjs#recorded | export nobody imports; used inside its own file | imports by name of every code file | line 55
 tools/order-wiring.test.mjs#chainProblems | export nobody imports; used inside its own file | imports by name of every code file | line 225
@@ -3360,6 +3640,7 @@ tools/packs-match-rules.test.mjs#paragraphs | export nobody imports; used inside
 tools/packs-match-rules.test.mjs#RULESETS | export nobody imports; used inside its own file | imports by name of every code file | line 44
 tools/packs-match-rules.test.mjs#TEACH | export nobody imports; used inside its own file | imports by name of every code file | line 198
 tools/page-seen-moving.test.mjs#PAGES | export nobody imports; used inside its own file | imports by name of every code file | line 22
+tools/pair-unhad.test.mjs#WIN | declared and never used | every name in the file | line 67
 tools/period-model.test.mjs#BANNED | export nobody imports; used inside its own file | imports by name of every code file | line 23
 tools/period-model.test.mjs#CALENDAR | export nobody imports; used inside its own file | imports by name of every code file | line 37
 tools/period-model.test.mjs#CLIENT_FIGURE | export nobody imports; used inside its own file | imports by name of every code file | line 65
@@ -3381,9 +3662,13 @@ tools/publisher-one.test.mjs#roadFaults | export nobody imports; used inside its
 tools/release-old-row.test.mjs#refused | declared and never used | every name in the file | line 90
 tools/release-old-row.test.mjs#times | declared and never used | every name in the file | line 91
 tools/result-lessons-route.test.mjs#routeFaults | export nobody imports; used inside its own file | imports by name of every code file | line 22
-tools/review-talks-oneway.test.mjs#HAD | declared and never used | every name in the file | line 24
+tools/review-arabic-gate.test.mjs#planted | declared and never used | every name in the file | line 103
+tools/review-arabic-gate.test.mjs#prune | declared and never used | every name in the file | line 89
+tools/review-arabic-gate.test.mjs#seatGroups | declared and never used | every name in the file | line 83
+tools/review-talks-oneway.test.mjs#HAD | declared and never used | every name in the file | line 22
+tools/review-talks-oneway.test.mjs#talksIn | declared and never used | every name in the file | line 177
+tools/review-talks-oneway.test.mjs#up | declared and never used | every name in the file | line 179
 tools/review-web-forms.test.mjs#mount | declared and never used | every name in the file | line 33
-tools/review-web-mark.test.mjs#modelOf | declared and never used | every name in the file | line 20
 tools/rival-gaps-intake.mjs#asCapability | export nobody imports; used inside its own file | imports by name of every code file | line 43
 tools/rival-gaps-intake.mjs#PENDING_DIR | export nobody imports; used inside its own file | imports by name of every code file | line 13
 tools/rival-gaps-intake.mjs#plan | export nobody imports; used inside its own file | imports by name of every code file | line 51
@@ -3470,7 +3755,7 @@ tools/rules-u06.test.mjs#subscriptionProblems | export nobody imports; used insi
 tools/rules-u06.test.mjs#toolMapProblems | export nobody imports; used inside its own file | imports by name of every code file | line 174
 tools/rules-u07-b.test.mjs#handoverProblems | export nobody imports; used inside its own file | imports by name of every code file | line 31
 tools/rules-u07-b.test.mjs#NOT_WIRED_INTO_HOST | export nobody imports; used inside its own file | imports by name of every code file | line 83
-tools/rules-u07-b.test.mjs#sittingLeaks | export nobody imports; used inside its own file | imports by name of every code file | line 122
+tools/rules-u07-b.test.mjs#sittingLeaks | export nobody imports; used inside its own file | imports by name of every code file | line 105
 tools/rules-u07-b.test.mjs#wiresChain | export nobody imports; used inside its own file | imports by name of every code file | line 85
 tools/rules-u07.test.mjs#examRows | export nobody imports; used inside its own file | imports by name of every code file | line 80
 tools/rules-u07.test.mjs#indexProblems | export nobody imports; used inside its own file | imports by name of every code file | line 98
@@ -3519,9 +3804,11 @@ tools/step1-ruled-document.test.mjs#answer | declared and never used | every nam
 tools/step1-ruled-document.test.mjs#same | declared and never used | every name in the file | line 39
 tools/store-replay.test.mjs#clientsOf | export nobody imports; used inside its own file | imports by name of every code file | line 35
 tools/store-replay.test.mjs#storesIn | export nobody imports; used inside its own file | imports by name of every code file | line 22
+tools/talk-count.test.mjs#stream | declared and never used | every name in the file | line 16
 tools/talk-points-door.test.mjs#isShelf | export nobody imports; used inside its own file | imports by name of every code file | line 74
 tools/talk-points-door.test.mjs#unguarded | export nobody imports; used inside its own file | imports by name of every code file | line 27
 tools/talk-reopen.mjs#parseArgs | export nobody imports; used inside its own file | imports by name of every code file | line 47
+tools/talk-ruled-rows.test.mjs#lost | declared and never used | every name in the file | line 66
 tools/talk-ruled-seats.test.mjs#moves | declared and never used | every name in the file | line 17
 tools/talk-take-back-roads.test.mjs#onRuled | declared and never used | every name in the file | line 66
 tools/test-leg.mjs#UNMEASURED | export nobody imports; used inside its own file | imports by name of every code file | line 44
@@ -3533,6 +3820,18 @@ tools/visual-flow-conflicts.test.mjs#BANNED | export nobody imports; used inside
 tools/visual-flow-conflicts.test.mjs#blenderProblems | export nobody imports; used inside its own file | imports by name of every code file | line 66
 tools/weak-tests.mjs#filed | export nobody imports; used inside its own file | imports by name of every code file | line 48
 tools/weak-tests.mjs#testFiles | export nobody imports; used inside its own file | imports by name of every code file | line 19
+tools/web-adapters-markup.test.mjs#chromeOf | declared and never used | every name in the file | line 71
+tools/web-adapters-markup.test.mjs#mount | declared and never used | every name in the file | line 18
+tools/web-adapters-markup.test.mjs#tmp | declared and never used | every name in the file | line 17
+tools/web-b-adapters.test.mjs#INNER | declared and never used | every name in the file | line 28
+tools/web-b-adapters.test.mjs#KEYS | declared and never used | every name in the file | line 22
+tools/web-b-adapters.test.mjs#mount | declared and never used | every name in the file | line 20
+tools/web-b-adapters.test.mjs#tmp | declared and never used | every name in the file | line 15
+tools/web-mark-3d.test.mjs#block | declared and never used | every name in the file | line 20
+tools/web-mark-3d.test.mjs#frontArea | declared and never used | every name in the file | line 27
+tools/web-mark-3d.test.mjs#glbOf | declared and never used | every name in the file | line 41
+tools/web-mark-3d.test.mjs#mark | declared and never used | every name in the file | line 18
+tools/web-mark-3d.test.mjs#RING | declared and never used | every name in the file | line 17
 tools/web.mjs#parseArgs | export nobody imports; used inside its own file | imports by name of every code file | line 28
 tools/zernio-connect-doors.test.mjs#outsideCalls | export nobody imports; used inside its own file | imports by name of every code file | line 19
 ## tools/app-judge
@@ -3616,6 +3915,7 @@ tools/lib/chat-final.mjs#wasRead | export nobody imports; used inside its own fi
 tools/lib/chat-talk.mjs#CHAT_ROUNDS | export nobody imports; used inside its own file | imports by name of every code file | line 20
 tools/lib/client-bar.mjs#LOWER_BETTER | export nobody imports; used inside its own file | imports by name of every code file | line 7
 tools/lib/client-dossier-store.mjs#chatsOf | export nobody imports; used inside its own file | imports by name of every code file | line 19
+tools/lib/client-fixture.mjs#FIXTURE | nobody uses it, not even its own file | imports by name of every code file | line 8
 tools/lib/client-flow-commands.mjs#translatorOf | nobody uses it, not even its own file | imports by name of every code file | line 45
 tools/lib/client-novelty.mjs#COPY_SAME | export nobody imports; used inside its own file | imports by name of every code file | line 13
 tools/lib/client-novelty.mjs#HOOK_SAME | export nobody imports; used inside its own file | imports by name of every code file | line 12
@@ -3806,6 +4106,7 @@ tools/lib/logo-correct.mjs#laidOver | export nobody imports; used inside its own
 tools/lib/logo-guide.mjs#BLEED_MM | nobody uses it, not even its own file | imports by name of every code file | line 16
 tools/lib/logo-guide.mjs#CARD_MM | nobody uses it, not even its own file | imports by name of every code file | line 15
 tools/lib/logo-guide.mjs#GUIDE_PATHS | nobody uses it, not even its own file | imports by name of every code file | line 17
+tools/lib/logo-kit.mjs#fitIdentity | export nobody imports; used inside its own file | imports by name of every code file | line 31
 tools/lib/logo-kit.mjs#kitInks | export nobody imports; used inside its own file | imports by name of every code file | line 43
 tools/lib/logo-kit.mjs#MIN_SIZES | export nobody imports; used inside its own file | imports by name of every code file | line 26
 tools/lib/logo-open.mjs#filesUnder | only tests use it | imports by name of every code file | line 32
@@ -3872,6 +4173,7 @@ tools/lib/names.mjs#trackedFiles | export nobody imports; used inside its own fi
 tools/lib/one-product.mjs#TERM | export nobody imports; used inside its own file | imports by name of every code file | line 10
 tools/lib/open-talk-testkit.mjs#barSaid | nobody uses it, not even its own file | imports by name of every code file | line 20
 tools/lib/open-talk-versions.mjs#pieceName | export nobody imports; used inside its own file | imports by name of every code file | line 17
+tools/lib/open-talk.mjs#inviteText | export nobody imports; used inside its own file | imports by name of every code file | line 39
 tools/lib/opening-moments.mjs#CARD_LABELS | export nobody imports; used inside its own file | imports by name of every code file | line 11
 tools/lib/option-keep.mjs#lostShowings | only tests use it | imports by name of every code file | line 25
 tools/lib/order-holds.mjs#heldNow | nobody uses it, not even its own file | imports by name of every code file | line 14
@@ -4012,7 +4314,7 @@ tools/lib/rules-sweep.mjs#perLine | export nobody imports; used inside its own f
 tools/lib/rules-sweep.mjs#sweepProblems | only tests use it | imports by name of every code file | line 111
 tools/lib/rules-sweep.mjs#trackedFiles | export nobody imports; used inside its own file | imports by name of every code file | line 47
 tools/lib/ruling-case.mjs#rulingCase | export nobody imports; used inside its own file | imports by name of every code file | line 37
-tools/lib/scheduler-wiring.mjs#schedulerDeps | only tests use it | imports by name of every code file | line 23
+tools/lib/scheduler-wiring.mjs#schedulerDeps | nobody uses it, not even its own file | imports by name of every code file | line 23
 tools/lib/script-shapes.mjs#shapeOf | export nobody imports; used inside its own file | imports by name of every code file | line 50
 tools/lib/seat-system.mjs#MADE_LOOK | export nobody imports; used inside its own file | imports by name of every code file | line 18
 tools/lib/sector-bar-compare.mjs#SEATS | export nobody imports; used inside its own file | imports by name of every code file | line 20
@@ -4059,7 +4361,7 @@ tools/lib/site-icons.mjs#icoOf | export nobody imports; used inside its own file
 tools/lib/site-images.mjs#IMG_DIR | export nobody imports; used inside its own file | imports by name of every code file | line 14
 tools/lib/site-launch-due.mjs#launchOn | export nobody imports; used inside its own file | imports by name of every code file | line 14
 tools/lib/site-launch-step.mjs#askRollback | only tests use it | imports by name of every code file | line 329
-tools/lib/site-launch-step.mjs#planStep | only tests use it | imports by name of every code file | line 385
+tools/lib/site-launch-step.mjs#planStep | nobody uses it, not even its own file | imports by name of every code file | line 385
 tools/lib/site-launch-step.mjs#rollbackStep | export nobody imports; used inside its own file | imports by name of every code file | line 356
 tools/lib/site-layer-files.mjs#llms | export nobody imports; used inside its own file | imports by name of every code file | line 23
 tools/lib/site-layer-files.mjs#llmsFull | export nobody imports; used inside its own file | imports by name of every code file | line 33
@@ -4110,6 +4412,11 @@ tools/lib/social-genfilm-price.mjs#SECOND | export nobody imports; used inside i
 tools/lib/social-genfilm-record-cases.mjs#recorded | export nobody imports; used inside its own file | imports by name of every code file | line 17
 tools/lib/social-genfilm-refs.mjs#ENDS | export nobody imports; used inside its own file | imports by name of every code file | line 29
 tools/lib/social-genfilm-refs.mjs#TAGS | export nobody imports; used inside its own file | imports by name of every code file | line 22
+tools/lib/social-genfilm-restyle.mjs#estimateMicros | nobody uses it, not even its own file | imports by name of every code file | line 59
+tools/lib/social-genfilm-restyle.mjs#MICROS_A_SECOND | export nobody imports; used inside its own file | imports by name of every code file | line 56
+tools/lib/social-genfilm-restyle.mjs#promptOf | export nobody imports; used inside its own file | imports by name of every code file | line 64
+tools/lib/social-genfilm-restyle.mjs#RESTYLE_MODES | export nobody imports; used inside its own file | imports by name of every code file | line 21
+tools/lib/social-genfilm-restyle.mjs#SLACK | export nobody imports; used inside its own file | imports by name of every code file | line 28
 tools/lib/social-genfilm-takes.mjs#MAX_TAKES | nobody uses it, not even its own file | imports by name of every code file | line 16
 tools/lib/social-genfilm-testtake.mjs#TEST_SECONDS | export nobody imports; used inside its own file | imports by name of every code file | line 17
 tools/lib/social-layers.mjs#footageComposition | export nobody imports; used inside its own file | imports by name of every code file | line 132
@@ -4125,6 +4432,7 @@ tools/lib/social-motion-steps.mjs#LOTTIES | export nobody imports; used inside i
 tools/lib/social-motion-steps.mjs#RIVE_FILES | export nobody imports; used inside its own file | imports by name of every code file | line 30
 tools/lib/social-motion-steps.mjs#riveFrames | export nobody imports; used inside its own file | imports by name of every code file | line 256
 tools/lib/social-motion-steps.mjs#STEP_KEYS | export nobody imports; used inside its own file | imports by name of every code file | line 23
+tools/lib/social-motion.mjs#PLATE | export nobody imports; used inside its own file | imports by name of every code file | line 44
 tools/lib/social-order-form.mjs#basisOf | export nobody imports; used inside its own file | imports by name of every code file | line 19
 tools/lib/social-order-next.mjs#kindFault | export nobody imports; used inside its own file | imports by name of every code file | line 132
 tools/lib/social-order-seams.mjs#gateCopy | export nobody imports; used inside its own file | imports by name of every code file | line 36
@@ -4205,7 +4513,7 @@ tools/lib/app-look/capture.mjs#shotsOf | only tests use it | imports by name of 
 ## tools/lib/asset-3d
 tools/lib/asset-3d/budgets.mjs#budgetFor | export nobody imports; used inside its own file | imports by name of every code file | line 9
 tools/lib/asset-3d/budgets.mjs#checkBudget | only tests use it | imports by name of every code file | line 43
-tools/lib/asset-3d/budgets.mjs#measure | only tests use it | imports by name of every code file | line 16
+tools/lib/asset-3d/budgets.mjs#measure | nobody uses it, not even its own file | imports by name of every code file | line 16
 tools/lib/asset-3d/budgets.mjs#overStart | only tests use it | imports by name of every code file | line 33
 tools/lib/asset-3d/glb-check.mjs#groundGap | only tests use it | imports by name of every code file | line 66
 tools/lib/asset-3d/glb.mjs#addTextures | export nobody imports; used inside its own file | imports by name of every code file | line 69
@@ -4221,6 +4529,7 @@ tools/lib/asset-3d/textures.mjs#MARKETING_TEXTURE_KINDS | nobody uses it, not ev
 ## tools/lib/site-build
 tools/lib/site-build/blocks/bento.mjs#spans | export nobody imports; used inside its own file | imports by name of every code file | line 14
 tools/lib/site-build/blocks/figures.mjs#share | export nobody imports; used inside its own file | imports by name of every code file | line 15
+tools/lib/site-build/blocks/index.mjs#cutOf | export nobody imports; used inside its own file | imports by name of every code file | line 49
 tools/lib/site-build/blocks/parts.mjs#of | nobody uses it, not even its own file | imports by name of every code file | line 5
 tools/lib/site-build/blocks/shots.mjs#tilesOf | export nobody imports; used inside its own file | imports by name of every code file | line 21
 tools/lib/site-build/compose.mjs#siteSpec | export nobody imports; used inside its own file | imports by name of every code file | line 124
@@ -4296,3 +4605,5 @@ tools/lib/web-runtime/media/hero.ts#gradeLut | export nobody imports; used insid
 tools/lib/web-runtime/media/stage.ts#Stage | export nobody imports; used inside its own file | imports by name of every code file | line 11
 tools/lib/web-runtime/media/util.ts#Files | export nobody imports; used inside its own file | imports by name of every code file | line 13
 tools/lib/web-runtime/stage/pic.ts#fitted | export nobody imports; used inside its own file | imports by name of every code file | line 20
+## tools/live/web-blocks
+tools/live/web-blocks/fixtures.mjs#buildFixtures | nobody uses it, not even its own file | imports by name of every code file | line 31

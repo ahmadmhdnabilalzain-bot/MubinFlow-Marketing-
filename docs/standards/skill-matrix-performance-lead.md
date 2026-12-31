@@ -278,10 +278,12 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   frameworks/seasonality-auction.md; uae.md
 - State: partly built
 - Backed by: skills/performance-lead/playbooks/peak-season-plan.md,
-  skills/performance-lead/frameworks/seasonality-auction.md
+  skills/performance-lead/frameworks/seasonality-auction.md,
+  packages/worker-service/src/social-work-days.ts
 - Gap: Dates are checked (19 tests); the budget shape and the auction cost in
-  Ramadan, White Friday and the Eid weeks are not. Removed, as no flow called
-  it: gulf-calendar-check.ts, gulf-calendar-check.test.ts.
+  Ramadan, White Friday and the Eid weeks are not. In place of
+  gulf-calendar-check.ts: social-work-days.ts does public holidays for
+  deadlines only. Removed, as no flow called it: gulf-calendar-check.test.ts.
 
 ### PL12. Daily alarms on spend and cost
 

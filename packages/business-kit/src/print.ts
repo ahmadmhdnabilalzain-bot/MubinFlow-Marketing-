@@ -55,7 +55,9 @@ export function cmykOf(hex: string): number[] {
 }
 
 export type Piece = { page: Page; art: Item[]; trim: [number, number];
-  minTypePt: number; rec?: Rec };
+  minTypePt: number; rec?: Rec;
+  /** A card face without its type: ground, plate, logo and QR. */
+  marks?: Item[] };
 
 const inMm = (items: Item[]): { x: number; y: number; w: number;
   h: number } => {
@@ -150,6 +152,7 @@ export function cardFace(id: Identity, v: View, i: number,
     true).items, x, rtl);
   art.push(...lock);
   rec.boxes.push(boxOf("logo", inMm(lock)));
+  const code: Item[] = [];
   art.push(...put(rec, "name", t.heading, t.heading, p.name, 12, fg, x,
     mm(21), a, v.dir));
   art.push(...put(rec, "title", t.body, t.heading, p.title, rtl ? 8 : 7.5,
@@ -162,7 +165,8 @@ export function cardFace(id: Identity, v: View, i: number,
     const qy = mm(th) - m - side, q = mm(2.5);
     const pl = rect(qx - q, qy - q, side + 2 * q, side + 2 * q, t.paper);
     plate.push(pl);
-    art.push(qrItem(o.qr, qx, qy, side, ink));
+    code.push(qrItem(o.qr, qx, qy, side, ink));
+    art.push(...code);
     rec.boxes.push(boxOf("qr", { x: qx / MM, y: qy / MM, w: side / MM,
       h: side / MM }, ink));
   }
@@ -173,6 +177,7 @@ export function cardFace(id: Identity, v: View, i: number,
   const page: Page = { w: W, h: mm(th), items: [bgFor(ground, tw, th),
     ...plate, ...art], clip: clipOf(tw, th) };
   return { page, art, trim: CARD, rec,
+    marks: [bgFor(ground, tw, th), ...plate, ...lock, ...code],
     minTypePt: Math.min(...rec.lines.map((l) => l.sizePt)) };
 }
 

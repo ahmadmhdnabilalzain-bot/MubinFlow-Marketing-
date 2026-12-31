@@ -322,13 +322,14 @@ Built: 1 row. Partly built: 16. Not built: 1. Rows: 18.
   thin one; a look-alike domain is not counted as the client's own; all named
   tests pass.
 - State: partly built
-- Backed by: skills/ai-search/SKILL.md
+- Backed by: skills/ai-search/SKILL.md, packages/host-prod/src/search-facts.ts
 - Taught in: skills/marketing-strategist/frameworks/media-planning.md,
   ../ai-search/SKILL.md (shared pack),
   skills/marketing-strategist/frameworks/emerging-channels.md
 - Gap: Recorded callers only: no live answer-engine call runs without keys
-  (4eg). The prompt set is the pack's, not read from the client's buyers.
-  Removed, as no flow called it: ai-answer-run.ts, ai-answer-read.ts,
+  (4eg). The prompt set is the pack's, not read from the client's buyers. In
+  place of ai-answer-run.ts, ai-answer-read.ts: search-facts.ts does whether
+  an answer names the brand, not the trend. Removed, as no flow called it:
   ai-answer.test.ts.
 
 ### MS14. The UAE market plan
@@ -343,13 +344,15 @@ Built: 1 row. Partly built: 16. Not built: 1. Rows: 18.
   of licence clearance.
 - State: partly built
 - Backed by: skills/uae-market/SKILL.md,
-  skills/compliance/permit-chain-check.md
+  skills/compliance/permit-chain-check.md,
+  packages/worker-service/src/social-work-days.ts
 - Taught in: skills/marketing-strategist/uae.md,
   ../uae-market/SKILL.md (shared pack),
   skills/marketing-strategist/frameworks/seasonality-planning.md
 - Gap: Dates are code; licence, creator-licence and language rules are text
   with no checker. A request for another country is declined and passed to the
-  account manager. Removed, as no flow called it: gulf-calendar-check.ts,
+  account manager. In place of gulf-calendar-check.ts: social-work-days.ts
+  does public holidays for deadlines only. Removed, as no flow called it:
   gulf-calendar-check.test.ts.
 
 ### MS15. Lifecycle, funnel leaks and redesign choices

@@ -48,3 +48,17 @@ KEEP live tools/lib/pair-talk.mjs
 
 # the only command of an unwired module, and where its held talk is told
 KEEP unwired tools/strategy-statements.mjs
+
+# The editable card (LEDGER 4hy): the business kit writes it as IDML
+KEEP 4hy packages/business-kit/src/idml/model.ts
+KEEP 4hy packages/business-kit/src/idml/parts.ts
+KEEP 4hy packages/business-kit/src/idml/spread.ts
+KEEP 4hy packages/business-kit/src/idml/writer.ts
+KEEP 4hy packages/business-kit/src/idml/xml.ts
+KEEP 4hy packages/business-kit/src/idml/zipw.ts
+
+# held by the sold line "weekly rank and AI-answer analysis"
+# (org/service-scope.json); not wired, the lead puts it to the owner
+KEEP sold packages/engine/src/marketing/ai-answer-trend.ts
+KEEP sold packages/engine/src/marketing/ai-answer-types.ts
+KEEP sold packages/engine/tests/marketing/ai-answer-trend.test.ts

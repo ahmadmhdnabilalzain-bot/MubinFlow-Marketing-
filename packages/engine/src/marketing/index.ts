@@ -113,3 +113,5 @@ export * from "./talk-mark";
 export * from "./talk-verdict";
 export { marketingTalkPointed } from "./talk-asked";
 export * from "./talk-filing";
+export * from "./ai-answer-types";
+export * from "./ai-answer-trend";

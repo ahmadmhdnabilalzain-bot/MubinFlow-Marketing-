@@ -1,0 +1,43 @@
+The editable card (LEDGER 4hy), run live on 31 December 2026.
+The real kit step (tools/lib/logo-kit.mjs makeKit), a stand-in business
+with three made-up people, no paid call, network blocked.
+
+In the client zip (294 files; the 267 logo and social files are not listed):
+  letterhead/letterhead-en.docx
+  deck/deck-en.pptx
+  letterhead/letterhead-ar.docx
+  deck/deck-ar.pptx
+  print/letterhead-en.pdf
+  print/letterhead-ar.pdf
+  signature/email-signature-1.html
+  signature/email-signature-2.html
+  signature/email-signature-3.html
+  signature/install.txt
+  qr/site.svg
+  print/card-1-front-en.pdf
+  print/card-1-back-ar.pdf
+  print/card-2-front-en.pdf
+  print/card-2-back-ar.pdf
+  print/card-3-front-en.pdf
+  print/card-3-back-ar.pdf
+  print/card-editable.idml
+  print/card-editable-how-to.txt
+  data-sheet.json
+  stamp/stamp-round-blue.svg
+  stamp/stamp-round-black.svg
+  stamp/stamp-rect-blue.svg
+  stamp/stamp-rect-black.svg
+  guide/index.html
+  guide/ar/index.html
+  README.txt
+
+Kit checks:
+checks 63, failed 0
+  ok editable-card
+  ok card bans: every card face and signature passes
+
+The IDML opens as a zip (mimetype first), every XML part parses, six
+pages (three people, front and back), 30 text stories.
+Its pages were drawn from its own XML and read by eye: names, titles,
+contacts, logo and QR in place, the Arabic side right to left.
+NOT done: it has not been opened in InDesign or another layout program.

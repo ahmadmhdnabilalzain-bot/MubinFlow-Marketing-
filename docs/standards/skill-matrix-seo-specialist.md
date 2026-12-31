@@ -244,9 +244,11 @@ Built: 0 rows. Partly built: 15. Not built: 8. Rows: 23.
 - Taught in: `frameworks/zero-click-ai.md`, `geo-aeo-strategy.md`, `multi-
   channel-search-alignment.md`; the shared `ai-search` pack.
 - State: partly built
-- Backed by: skills/ai-search/measurement.md
+- Backed by: skills/ai-search/measurement.md,
+  packages/host-prod/src/search-facts.ts
 - Gap: Ran 2026-12-11 (audit 49): ai-answer tests pass. A live model caller is
-  the client's key. Removed, as no flow called it: ai-answer-run.ts,
+  the client's key. In place of ai-answer-run.ts: search-facts.ts does whether
+  an answer names the brand, not the trend. Removed, as no flow called it:
   ai-answer-trend.ts, ai-answer.test.ts.
 - Reference: the public AI visibility methods in the ai-search pack.
 
@@ -322,10 +324,12 @@ Built: 0 rows. Partly built: 15. Not built: 8. Rows: 23.
 - Taught in: `frameworks/crawl-render-index.md` (robots, sitemaps, crawler
   fetch limits), `zero-click-ai.md` (AI crawlers), `tools.md`.
 - State: partly built
-- Backed by: packages/site-look/src/audit-robots.ts
+- Backed by: packages/site-look/src/audit-robots.ts,
+  tools/lib/seo-geo-g-reach.mjs
 - Gap: Ran 2026-12-11 (audit 49): site-look 91 tests pass on a local fixture;
-  no live site, and what AI crawlers do with the answer is not measured.
-  Removed, as no flow called it: audit-llms.ts, audit.test.ts.
+  no live site, and what AI crawlers do with the answer is not measured. In
+  place of audit-llms.ts: seo-geo-g-reach.mjs does the llms files of a site we
+  build only. Removed, as no flow called it: audit.test.ts.
 
 ### S14. JavaScript rendering
 
@@ -339,9 +343,10 @@ Built: 0 rows. Partly built: 15. Not built: 8. Rows: 23.
   rendered, what to list and fix).
 - State: partly built
 - Backed by: packages/web-read/src/render.ts,
-  skills/seo-specialist/playbooks/javascript-rendering-diagnostics.md
-- Gap: both readers exist; no step compares raw with rendered text. Size S.
-  Removed, as no flow called it: browse.ts.
+  skills/seo-specialist/playbooks/javascript-rendering-diagnostics.md,
+  apps/web/src/server/site-reports.ts
+- Gap: both readers exist; no step compares raw with rendered text. Size S. In
+  place of browse.ts: site-reports.ts does the reports of a site we made only.
 
 ### S15. Content briefs and refresh
 

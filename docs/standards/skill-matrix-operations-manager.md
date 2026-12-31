@@ -130,11 +130,13 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
 - State: partly built
 - Backed by: packages/engine/src/marketing/release.ts,
   packages/engine/tests/marketing/release.test.ts,
-  skills/operations-manager/frameworks/client-assurance.md
+  skills/operations-manager/frameworks/client-assurance.md,
+  packages/marketing/src/marketing/services/asset-rights.ts
 - Taught in: `frameworks/client-assurance.md` and
   `playbooks/sign-off-gates.md`; the licence and approval rules also sit in
   the shared compliance pack.
-- Gap: Removed, as no flow called it: rights-gate.ts, rights-gate.test.ts.
+- Gap: In place of rights-gate.ts: asset-rights.ts does the licence line of an
+  asset only. Removed, as no flow called it: rights-gate.test.ts.
 
 ### OM06. SOPs and automation
 

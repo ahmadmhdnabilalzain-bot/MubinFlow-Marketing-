@@ -83,9 +83,10 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - Taught in: frameworks/rate-card.md, playbooks/refresh-rate-card.md
 - Backed by: packages/engine/src/marketing/cost-parts.ts,
   packages/engine/tests/marketing/cost-parts.test.ts,
-  skills/costing/frameworks/rate-card.md
-- Gap: Reading the live price page is row K03. Removed, as no flow called it:
-  rates-table.ts, rates-table.test.ts.
+  skills/costing/frameworks/rate-card.md, tools/cost-report.mjs
+- Gap: Reading the live price page is row K03. In place of rates-table.ts:
+  cost-report.mjs does our own run cost only. Removed, as no flow called it:
+  rates-table.test.ts.
 
 ### K03. Reading a provider price page
 
@@ -191,12 +192,14 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
   log to the micro-dollar; every line over 10 percent is named.
 - State: partly built
 - Taught in: playbooks/monthly-variance-check.md, tools.md
-- Backed by: skills/costing/playbooks/monthly-variance-check.md
+- Backed by: skills/costing/playbooks/monthly-variance-check.md,
+  tools/cost-report.mjs
 - Gap: the tool reads cost; it does not compare with a sheet or flag a 10
   percent move. The marketing meter records each paid call in dirhams once and
   settles a piece to the fil (meter tests pass), so actuals per client exist;
-  no code sets them against the estimate. Removed, as no flow called it:
-  run-costs.mjs, run-costs.test.mjs.
+  no code sets them against the estimate. In place of run-costs.mjs:
+  cost-report.mjs does our own run cost only. Removed, as no flow called it:
+  run-costs.test.mjs.
 
 ### K09. Margin and the owner's view
 
@@ -246,10 +249,11 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - State: partly built
 - Taught in: frameworks/media-rates.md,
   frameworks/pass-through-lines.md
-- Backed by: packages/engine/src/marketing/rates-reach.ts
+- Backed by: packages/engine/src/marketing/rates-reach.ts,
+  tools/cost-report.mjs
 - Gap: the tests pass on fixture rates; no UAE platform rate is read from a
-  live page or quote. Removed, as no flow called it: rates-table.ts,
-  rates-table.test.ts.
+  live page or quote. In place of rates-table.ts: cost-report.mjs does our own
+  run cost only. Removed, as no flow called it: rates-table.test.ts.
 
 ### K12. Agency price benchmarks for the UAE
 

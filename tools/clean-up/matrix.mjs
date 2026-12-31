@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { nameLive } from './live.mjs';
 
 const DIR = 'docs/standards';
 const PACK = { web: 'web-developer', logo: 'logo-designer' };
@@ -72,6 +73,18 @@ export function markRow(row, exists, pack) {
   return `${out.replace(/\n*$/, '')}\n- Gap: ${wrap(said, 7)}\n\n`;
 }
 
+/** A removed proof with a live part names it, among the proofs too. */
+export function liveRow(row) {
+  const gap = field(row, 'Gap');
+  const next = gap && nameLive(gap[2]);
+  if (!next?.files.length) return row;
+  const out = put(row, gap, 'Gap', next.gap);
+  const by = field(out, 'Backed by');
+  const had = by[2].split(',').map((p) => p.trim()).filter(Boolean);
+  return put(out, by, 'Backed by',
+    [...new Set([...had, ...next.files])].join(', '));
+}
+
 /** The pinned built rows, less those no longer built. */
 export function unpin(json, down) {
   return down.reduce((t, id) => t
@@ -86,7 +99,7 @@ const built = (text) => text.split(ROW).slice(1)
 /** The whole matrix, its summary line counted again. */
 export function markMatrix(text, exists, pack, match = exists) {
   const [head, ...rows] = text.split(ROW);
-  const done = rows.map((r) => markRow(r, exists, pack));
+  const done = rows.map((r) => liveRow(markRow(r, exists, pack)));
   const n = (s) => done.filter((r) => field(r, 'State')?.[2] === s).length;
   const sum = `Built: ${n('built')} row${n('built') === 1 ? '' : 's'}. `
     + `Partly built: ${n('partly built')}. Not built: ${n('not built')}.`;

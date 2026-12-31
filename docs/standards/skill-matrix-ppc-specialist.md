@@ -85,11 +85,12 @@ Built: 2 rows. Partly built: 14. Not built: 0. Rows: 16.
 - Backed by: skills/ppc-specialist/playbooks/google-search.md,
   skills/ppc-specialist/frameworks/match-negatives.md,
   skills/ppc-specialist/frameworks/arabic-ad-copy.md,
-  skills/ppc-specialist/frameworks/message-match.md
+  skills/ppc-specialist/frameworks/message-match.md,
+  tools/gates/text-hygiene.mjs
 - Gap: The Google Ads read returns search terms and negatives (tested on
   fakes), but no tool reviews them for waste and no fixture report holds
-  planted waste. Arabic copy is checked as text only. Removed, as no flow
-  called it: arabic-copy-check.ts.
+  planted waste. Arabic copy is checked as text only. In place of
+  arabic-copy-check.ts: text-hygiene.mjs does digits and text hygiene.
 
 ### PP03. Performance Max, Shopping and Demand Gen
 
@@ -109,10 +110,12 @@ Built: 2 rows. Partly built: 14. Not built: 0. Rows: 16.
 - State: partly built
 - Backed by: skills/ppc-specialist/playbooks/pmax-shopping.md,
   skills/ppc-specialist/playbooks/demand-gen-youtube.md,
-  skills/ppc-specialist/frameworks/automation-controls.md
+  skills/ppc-specialist/frameworks/automation-controls.md,
+  packages/worker-service/src/ads-commerce.ts
 - Gap: The feed check is tested (20 tests: AED and SAR, availability, titles,
   images, duplicates). Asset quality, exclusions and brand safety have no
-  tool. Removed, as no flow called it: feed-check.ts, feed-check.test.ts.
+  tool. In place of feed-check.ts: ads-commerce.ts does a catalogue plan from
+  the shop's products only. Removed, as no flow called it: feed-check.test.ts.
 
 ### PP04. Meta campaigns and creative testing
 
@@ -248,11 +251,12 @@ Built: 2 rows. Partly built: 14. Not built: 0. Rows: 16.
 - State: partly built
 - Backed by: packages/engine/tests/marketing/preflight.test.ts,
   skills/ppc-specialist/frameworks/regulated-ads-routing.md,
-  skills/ppc-specialist/playbooks/disapproval.md
+  skills/ppc-specialist/playbooks/disapproval.md, tools/lib/social-claims.mjs
 - Gap: Preflight tests read and pass (claims, offers, endorsements, consent,
   policy; each entry has a source). The pass line's 30-ad fixture is not on
-  file; policy drifts, lists are as read on a date; appeals are text. Removed,
-  as no flow called it: preflight.ts, preflight-claims.ts.
+  file; policy drifts, lists are as read on a date; appeals are text. In place
+  of preflight-claims.ts: social-claims.mjs does figures and best-of claims in
+  social pieces. Removed, as no flow called it: preflight.ts.
 
 ### PP10. Invalid traffic and fake leads
 
@@ -371,10 +375,11 @@ Built: 2 rows. Partly built: 14. Not built: 0. Rows: 16.
   skills/ppc-specialist/uae.md
 - State: partly built
 - Backed by: packages/arabic-check/src/readback.ts,
-  packages/arabic-check/tests/readback.test.ts
+  packages/arabic-check/tests/readback.test.ts, tools/gates/text-hygiene.mjs
 - Gap: Text checks are tested; the render and OCR path is skipped when its
-  tool is missing, and no ad frame from a platform preview is read. Removed,
-  as no flow called it: arabic-copy-check.ts, arabic-copy.test.ts.
+  tool is missing, and no ad frame from a platform preview is read. In place
+  of arabic-copy-check.ts: text-hygiene.mjs does digits and text hygiene.
+  Removed, as no flow called it: arabic-copy.test.ts.
 
 ### PP16. Asset specs per placement
 

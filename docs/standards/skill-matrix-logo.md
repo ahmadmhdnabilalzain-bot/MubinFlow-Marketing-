@@ -136,13 +136,14 @@ the file matrix.
 - Pass line: round forms overshoot by 1 to 3 percent; corrected shapes
   look equal to both readers; no measured size is claimed as proof.
 - State: partly built
-- Backed by: skills/logo-designer/frameworks/marks-that-scale.md
+- Backed by: skills/logo-designer/frameworks/marks-that-scale.md,
+  tools/lib/lettering-weight.mjs
 - Gap: Was marked not built; vector-kit now has overshoot (round 1.5 percent,
   inside the 1 to 3 line), thin-stroke lift, ink traps and visual centring (11
   tests pass, one against a real font). Missing: the equal-looking test by an
   automated viewer, and use on a real mark (brand-kit does not import
-  vector-kit). Size M. Removed, as no flow called it: optical.ts,
-  optical.test.ts.
+  vector-kit). Size M. In place of optical.ts: lettering-weight.mjs does the
+  pairing of two faces only. Removed, as no flow called it: optical.test.ts.
 
 ### L04. Lettering and custom letterforms
 
@@ -157,12 +158,13 @@ the file matrix.
 - Backed by: packages/brand-kit/src/fonts.ts,
   packages/brand-kit/src/shapes.ts,
   skills/logo-designer/frameworks/rights-and-fonts.md,
-  packages/vector-kit/src/text.ts
+  packages/vector-kit/src/text.ts, tools/lib/lettering-weight.mjs
 - Gap: outlineText shapes Latin (kerned) and Arabic (joined); outlineLetter
   draws one Arabic letter in each form; offsetOutline thickens or thins
   outlines; font licences are written to a cache file (tests pass). Missing:
   editing one letter's terminal or join, and the spacing-by-area test. Size M.
-  Removed, as no flow called it: offset.ts.
+  In place of offset.ts: lettering-weight.mjs does the pairing of two faces
+  only.
 
 ### L05. Arabic and Latin pairing
 
@@ -176,11 +178,13 @@ the file matrix.
 - State: partly built
 - Backed by: packages/brand-kit/src/lockups.ts,
   packages/brand-kit/src/fonts.ts,
-  skills/logo-designer/frameworks/arabic-latin-pairing.md
+  skills/logo-designer/frameworks/arabic-latin-pairing.md,
+  tools/lib/lettering-weight.mjs
 - Gap: matchWeights brought Noto Kufi within 5 percent of Noto Sans in its
   test (the line is 10). Missing: the shared-baseline (1 unit) and x-height
-  checks; brand-kit lockups.ts does not call matchWeights. Size M. Removed, as
-  no flow called it: weight.ts, weight.test.ts.
+  checks; brand-kit lockups.ts does not call matchWeights. Size M. In place of
+  weight.ts: lettering-weight.mjs does the pairing of two faces only. Removed,
+  as no flow called it: weight.test.ts.
 
 ### L06. Small sizes
 
@@ -233,11 +237,13 @@ the file matrix.
 - State: partly built
 - Backed by: packages/brand-kit/src/colour.ts,
   packages/brand-kit/src/checks.ts,
-  skills/logo-designer/frameworks/colour-and-print.md
+  skills/logo-designer/frameworks/colour-and-print.md,
+  tools/lib/card-ban-pair.mjs
 - Gap: Contrast pairs and a CMYK build through a profile run (18 print tests
   pass with Ghostscript). Missing: a palette built from a brief with roles,
-  and every one-colour and reversed form checked pair by pair. Size M.
-  Removed, as no flow called it: print-cmyk.ts.
+  and every one-colour and reversed form checked pair by pair. Size M. In
+  place of print-cmyk.ts: card-ban-pair.mjs does one CMYK value a colour
+  across a card.
 
 ### L09. Logo system
 

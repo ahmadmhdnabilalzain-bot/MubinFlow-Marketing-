@@ -286,10 +286,11 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Backed by: packages/site-look/src/shots.ts,
   skills/web-developer/playbooks/pre-launch-qa.md,
   skills/web-developer/playbooks/automated-ux-checks.md,
-  packages/site-judge/src/run.ts
+  packages/site-judge/src/run.ts, apps/web/src/server/site-reports.ts
 - Gap: site-judge shoots 1440 and 390 px, English and Arabic, from a local
   build or local URL. No 768 px, no image diff, so the changed-block proof
-  cannot run. Removed, as no flow called it: audit-run.ts.
+  cannot run. In place of audit-run.ts: site-reports.ts does the reports of a
+  site we made only.
 
 ### W12. Design rules and critique
 
@@ -544,10 +545,12 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Taught in: playbooks/tracking-implementation.md,
   frameworks/consent-and-data-layer.md, frameworks/consent-and-trust-design.md
 - Backed by: skills/web-developer/playbooks/tracking-implementation.md,
-  skills/web-developer/frameworks/consent-and-data-layer.md
+  skills/web-developer/frameworks/consent-and-data-layer.md,
+  tools/gates/check-tracking-plan.mjs
 - Gap: site-look reads the tags of a live site and tests pass; nothing writes
-  them into our builds and no consent banner component exists. Removed, as no
-  flow called it: tags-inspect.ts, tags-rules.ts.
+  them into our builds and no consent banner component exists. In place of
+  tags-inspect.ts, tags-rules.ts: check-tracking-plan.mjs does a tracking plan
+  only.
 
 ### W26. Domains, DNS and migration
 

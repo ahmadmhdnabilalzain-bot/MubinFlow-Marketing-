@@ -57,11 +57,13 @@ Built: 0 rows. Partly built: 12. Not built: 1. Rows: 13.
   checklists/gulf-read-before-release.md (the check that stands in for a
   native reader), tools.md (the lexicon and its limits)
 - State: partly built
-- Backed by: skills/gulf-reader/frameworks/attested-usage.md
+- Backed by: skills/gulf-reader/frameworks/attested-usage.md,
+  tools/gates/dialect-markers.mjs
 - Gap: The seed list is small and every entry is reference only until dated
   sources from two owners are recorded by the system. Re-run 2026-12-11:
-  lexicon tests pass. Removed, as no flow called it: lexicon-attest.ts,
-  lexicon-check.ts, lexicon.test.ts.
+  lexicon tests pass. In place of lexicon-attest.ts, lexicon-check.ts:
+  dialect-markers.mjs does the dialect word list only. Removed, as no flow
+  called it: lexicon.test.ts.
 
 ### GR02. Dialect markers by country
 
@@ -77,9 +79,10 @@ Built: 0 rows. Partly built: 12. Not built: 1. Rows: 13.
   playbooks/read-a-piece.md (the dialect pass)
 - State: partly built
 - Backed by: skills/gulf-reader/frameworks/emirati-markers.md,
-  packages/reader-panel/src/prompts.ts
+  packages/reader-panel/src/prompts.ts, tools/gates/dialect-markers.mjs
 - Gap: the tool judges listed words only; the Gulf reader of the panel has run
-  on recorded answers only. Removed, as no flow called it: lexicon-match.ts,
+  on recorded answers only. In place of lexicon-match.ts: dialect-markers.mjs
+  does the dialect word list only. Removed, as no flow called it:
   lexicon.test.ts.
 
 ### GR03. Register by audience and channel
@@ -163,9 +166,11 @@ Built: 0 rows. Partly built: 12. Not built: 1. Rows: 13.
 - Taught in: frameworks/ramadan-and-eid-tone.md (phase and tone by occasion),
   uae.md (what the UAE calendar changes)
 - State: partly built
-- Backed by: skills/gulf-reader/frameworks/ramadan-and-eid-tone.md
+- Backed by: skills/gulf-reader/frameworks/ramadan-and-eid-tone.md,
+  packages/worker-service/src/social-work-days.ts
 - Gap: dates are checked; tone is not, and the panel has run on recorded
-  answers only. Removed, as no flow called it: gulf-calendar-check.ts,
+  answers only. In place of gulf-calendar-check.ts: social-work-days.ts does
+  public holidays for deadlines only. Removed, as no flow called it:
   gulf-calendar-check.test.ts.
 
 ### GR08. Sensitivities
@@ -182,10 +187,11 @@ Built: 0 rows. Partly built: 12. Not built: 1. Rows: 13.
 - State: partly built
 - Backed by: skills/gulf-reader/frameworks/sensitivities.md,
   packages/engine/tests/marketing/preflight.test.ts,
-  packages/reader-panel/src/risk.ts
+  packages/reader-panel/src/risk.ts, tools/gates/promise-check.mjs
 - Gap: the lists are finite: held words in preflight, refused risk classes in
   the panel (no model call). The proof set of ten drafts has not been written.
-  Removed, as no flow called it: preflight-words.ts.
+  In place of preflight-words.ts: promise-check.mjs does absolute promises in
+  page text only.
 
 ### GR09. Mark findings, mark unsure, work with the editor
 
@@ -221,9 +227,11 @@ Built: 0 rows. Partly built: 12. Not built: 1. Rows: 13.
   playbooks/read-a-piece.md,
   frameworks/words-that-shift-meaning.md, uae.md
 - State: partly built
-- Backed by: skills/gulf-reader/frameworks/emirati-markers.md
+- Backed by: skills/gulf-reader/frameworks/emirati-markers.md,
+  tools/gates/dialect-markers.mjs
 - Gap: the seed list is small; rules beyond words are pack knowledge with no
-  check. M. Removed, as no flow called it: lexicon-check.ts, lexicon.test.ts.
+  check. M. In place of lexicon-check.ts: dialect-markers.mjs does the dialect
+  word list only. Removed, as no flow called it: lexicon.test.ts.
 
 ### GR11. Listening: what a Gulf audience says
 
@@ -270,7 +278,7 @@ Built: 0 rows. Partly built: 12. Not built: 1. Rows: 13.
 - Taught in: frameworks/attested-usage.md (two owners, one country, a recent
   date)
 - State: not built
-- Backed by: packages/listening/src/index.ts
+- Backed by: packages/listening/src/index.ts, tools/gates/dialect-markers.mjs
 - Gap: no job collects dated posts by owner and country into the lexicon;
-  every seed entry stays reference only. M to L. Removed, as no flow called
-  it: lexicon-attest.ts.
+  every seed entry stays reference only. M to L. In place of
+  lexicon-attest.ts: dialect-markers.mjs does the dialect word list only.

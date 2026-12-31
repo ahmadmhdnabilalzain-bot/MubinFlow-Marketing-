@@ -191,13 +191,14 @@ are new. No row moved up; the gaps of F03, F06 and F07 were corrected.
   skills/film-editor/frameworks/reading-time.md,
   packages/edit/src/captions.ts,
   packages/delivery-profiles/tests/captions.test.ts,
-  packages/edit/tests/captions-beat.test.ts
+  packages/edit/tests/captions-beat.test.ts, tools/lib/captions-cues.mjs
 - Taught in: `reading-time.md` (Arabic slower than English);
   `words-and-captions.md`; `auto-captions.md` (speech to timed
   words); `caption-check.md`.
 - Gap: timing rules are tested; captions are not rendered and read back by
-  `arabic-check`, and the automated reader needs the key. Removed, as no flow
-  called it: captions-check.ts.
+  `arabic-check`, and the automated reader needs the key. In place of
+  captions-check.ts: captions-cues.mjs does caption lines and reading speed as
+  they are cut.
 
 ### F08. Picture lock and change control
 
@@ -428,12 +429,13 @@ the audit that runs without a person, and render capacity.
 - Backed by: skills/film-editor/checklists/final-film-audit.md,
   packages/viewer-frames/src/viewer.ts,
   packages/viewer-frames/src/questions.ts,
-  packages/viewer-av/tests/compare.test.ts
+  packages/viewer-av/tests/compare.test.ts, tools/lib/captions-cues.mjs
 - Taught in: `final-film-audit.md`; `rough-cut-check.md`;
   `passes-and-lock-check.md`.
 - Gap: the parts pass on recorded answers; nothing joins them into one
-  blocking gate, and a live call needs the key (4eg). Removed, as no flow
-  called it: captions-check.ts.
+  blocking gate, and a live call needs the key (4eg). In place of
+  captions-check.ts: captions-cues.mjs does caption lines and reading speed as
+  they are cut.
 
 ### F19. Render capacity and turnaround
 

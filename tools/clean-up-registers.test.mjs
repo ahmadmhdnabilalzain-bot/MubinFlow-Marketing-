@@ -1,7 +1,9 @@
 // tools/clean-up/registers.mjs: entries of removed files leave a register.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { markRow } from './clean-up/matrix.mjs';
+import fs from 'node:fs';
+import { liveRow, markRow } from './clean-up/matrix.mjs';
+import { LIVE } from './clean-up/live.mjs';
 import { dropEntries } from './clean-up/registers.mjs';
 
 const gone = new Set(['a/x.ts', 'a/y.ts']);
@@ -35,4 +37,20 @@ test('a matrix row keeps no proof that is gone', () => {
   const bare = markRow(row('partly built'), () => false, 'p.md');
   assert.match(bare, /- State: not built/);
   assert.match(bare, /- Backed by: p\.md/);
+});
+
+test('a removed proof with a live part names it, and stays down', () => {
+  const row = ['### AE05. Words', '', '- State: partly built',
+    '- Backed by: a/kept.md', '- Gap: Removed, as no flow called it:',
+    '  lexicon-check.ts, gone.ts.', ''].join('\n');
+  const out = liveRow(row).replace(/\n {2}/g, ' ');
+  assert.match(out, /In place of lexicon-check\.ts: dialect-markers/);
+  assert.match(out, /Removed, as no flow called it: gone\.ts\./);
+  assert.match(out, /Backed by: a\/kept\.md, tools\/gates\/dialect-markers/);
+  assert.match(out, /State: partly built/);
+  assert.equal(liveRow(liveRow(row)), liveRow(row));
+});
+
+test('every live file a row may name is in the tree', () => {
+  for (const [f] of Object.values(LIVE)) assert.ok(fs.existsSync(f), f);
 });

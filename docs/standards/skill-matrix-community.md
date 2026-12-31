@@ -73,10 +73,12 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - Taught in: frameworks/arabic-english-mixed.md, uae.md,
   playbooks/write-reply-sets-and-holding-line.md
 - Backed by: skills/community/frameworks/arabic-english-mixed.md,
-  packages/arabic-check/src/check.ts, packages/reader-panel/src/panel.ts
+  packages/arabic-check/src/check.ts, packages/reader-panel/src/panel.ts,
+  tools/gates/text-hygiene.mjs
 - Gap: the checks run and pass; the panel has run on recorded answers only.
-  Nothing detects Arabic written in Latin letters (see CM13). Removed, as no
-  flow called it: arabic-copy-check.ts, arabic-copy.test.ts.
+  Nothing detects Arabic written in Latin letters (see CM13). In place of
+  arabic-copy-check.ts: text-hygiene.mjs does digits and text hygiene.
+  Removed, as no flow called it: arabic-copy.test.ts.
 
 ### CM03. Response time and its measure
 

@@ -127,13 +127,14 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   packages/business-kit/tests/takumi.test.ts,
   skills/business-kit/playbooks/make-the-business-card.md,
   skills/business-kit/frameworks/studied-cards.md,
-  skills/business-kit/frameworks/card-library.md
+  skills/business-kit/frameworks/card-library.md, tools/lib/logo-kit.mjs
 - Gap: The code still builds the card at 85 x 55 mm and must move to 90 x 50
   mm with the 6 to 8 mm margin (open). With Ghostscript present, the card (3
   mm bleed, eight marks), the letterhead writing area over 60 percent and the
   ink-in-margin checks pass in tests (96 business-kit and 18 print tests). The
   4 of 5 craft score needs an automated reader (key, 4eg); no printer proof.
-  Size M. Removed, as no flow called it: print-preflight.ts.
+  Size M. In place of print-preflight.ts: logo-kit.mjs does the card bans, not
+  ppi or bleed of a finished file.
 
 ### K04. The usage guide
 
@@ -233,16 +234,18 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   named swatches and styles, fonts by name only, bleed set.
 - Proof task: build the ten IDML templates and open each in a layout
   application.
-- Measured by: business-kit idml tests; an open-and-edit by a
+- Measured by: business-kit editable card tests; an open-and-edit by a
   designer, noted on the review sheet.
 - Pass line: ten templates, well-formed, CMYK swatches and paragraph
   styles named, no font file inside; each opens without a repair.
 - State: partly built
-- Backed by: skills/business-kit/playbooks/deliver-editable-sources.md
-- Gap: The ten templates are five layouts in two languages, well-formed and
-  checked (idml tests pass). No layout application has opened one; that needs
-  an InDesign or Affinity connection. Size M. Removed, as no flow called it:
-  idml, idml.test.ts.
+- Backed by: packages/business-kit/src/editable-card.ts,
+  packages/business-kit/src/idml,
+  packages/business-kit/tests/editable-card.test.ts,
+  skills/business-kit/playbooks/deliver-editable-sources.md
+- Gap: The kit writes one editable file, the business card (LEDGER 4hy), not
+  ten templates. No layout application has opened it; that needs an InDesign
+  or Affinity connection. Size M.
 
 ### K10. Stamp and profile pictures
 

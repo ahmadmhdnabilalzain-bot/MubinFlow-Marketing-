@@ -1,14 +1,14 @@
-tracked files 45906, code files 14996
-files-nothing-reaches: 386 (30789 lines, 1397978 bytes)
-files-only-tests-reach: 1489 (122121 lines, 5139456 bytes)
-test-support: 146 (12026 lines, 552261 bytes)
-tests-of-those-files: 417 (27968 lines, 1162631 bytes)
-names: 4078
-dependencies: 40
-package-scripts: 45
+tracked files 44922, code files 14031
+files-nothing-reaches: 155 (13656 lines, 609346 bytes)
+files-only-tests-reach: 1031 (84346 lines, 3566859 bytes)
+test-support: 144 (11892 lines, 546057 bytes)
+tests-of-those-files: 342 (23425 lines, 974040 bytes)
+names: 4385
+dependencies: 61
+package-scripts: 33
 styles: 27
-messages: 79
-routes: 5
+messages: 80
+routes: 7
 settings: 4
-chart-rows: 8
+chart-rows: 7
 ledger-map: 22

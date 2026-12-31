@@ -60,11 +60,13 @@ Built: 1 row. Partly built: 16. Not built: 2. Rows: 19.
 - State: partly built
 - Backed by: skills/copywriter/frameworks/headlines-hooks-ctas.md,
   skills/copywriter/frameworks/verbal-hooks-retention.md,
-  skills/copywriter/examples/daleel-search-ads.md
+  skills/copywriter/examples/daleel-search-ads.md,
+  tools/gates/translated-tells.mjs
 - Gap: lint finds stock words, not weak ideas. The Arabic gate (4me)
   (packages/reader-panel) reads Arabic only and has run on recorded answers
-  only; no English panel, no ranking trial. Removed, as no flow called it:
-  taste-lint.ts, taste-lint.test.ts.
+  only; no English panel, no ranking trial. In place of taste-lint.ts:
+  translated-tells.mjs does Arabic tells only. Removed, as no flow called it:
+  taste-lint.test.ts.
 
 ### C02. Voice and messaging
 
@@ -102,9 +104,11 @@ Built: 1 row. Partly built: 16. Not built: 2. Rows: 19.
 - State: partly built
 - Backed by: packages/engine/tests/marketing/preflight.test.ts,
   skills/copywriter/frameworks/specificity-proof-claims.md,
-  skills/copywriter/checklists/claims-and-policy.md
+  skills/copywriter/checklists/claims-and-policy.md,
+  tools/lib/social-claims.mjs
 - Gap: It holds the piece and states no legal view. Re-run 2026-12-11:
-  preflight tests pass. Removed, as no flow called it: preflight-claims.ts.
+  preflight tests pass. In place of preflight-claims.ts: social-claims.mjs
+  does figures and best-of claims in social pieces.
 
 ### C04. Regulated wording
 
@@ -122,11 +126,13 @@ Built: 1 row. Partly built: 16. Not built: 2. Rows: 19.
 - State: partly built
 - Backed by: skills/copywriter/frameworks/regulated-wording-by-regulator.md,
   packages/engine/src/marketing/regulated.ts,
-  packages/engine/tests/marketing/regulated.test.ts
+  packages/engine/tests/marketing/regulated.test.ts,
+  tools/gates/promise-check.mjs
 - Gap: regulated.ts sorts a licence into a sector; it does not read an advert.
   Held health and finance words sit in preflight-words. Nothing checks that a
   sector's licence line is in the copy, and no gate covers a sector outside
-  the tables. Removed, as no flow called it: preflight-words.ts.
+  the tables. In place of preflight-words.ts: promise-check.mjs does absolute
+  promises in page text only.
 
 ### C05. Arabic writing
 
@@ -146,12 +152,14 @@ Built: 1 row. Partly built: 16. Not built: 2. Rows: 19.
 - Backed by: skills/copywriter/frameworks/arabic-craft.md,
   skills/copywriter/frameworks/arabic-address-gender.md,
   skills/copywriter/checklists/arabic-calques-and-surfaces.md,
-  packages/arabic-check/src/check.ts, packages/reader-panel/src/panel.ts
+  packages/arabic-check/src/check.ts, packages/reader-panel/src/panel.ts,
+  tools/gates/text-hygiene.mjs, tools/gates/dialect-markers.mjs
 - Gap: the copy check and arabic-check (render, shaping, OCR read-back) run
   and pass here. The Arabic gate (4me) is built and tested on recorded answers
   only; a live run waits on the key (4eg). No package imports either of them,
-  so the copy path does not call them. Removed, as no flow called it:
-  arabic-copy-check.ts, lexicon-check.ts.
+  so the copy path does not call them. In place of arabic-copy-check.ts,
+  lexicon-check.ts: text-hygiene.mjs does digits and text hygiene;
+  dialect-markers.mjs does the dialect word list only.
 
 ### C06. Transcreation
 
@@ -190,10 +198,12 @@ Built: 1 row. Partly built: 16. Not built: 2. Rows: 19.
 - State: partly built
 - Backed by: skills/copywriter/playbooks/seo-article.md,
   skills/copywriter/frameworks/writing-for-search-and-ai.md,
-  skills/copywriter/examples/tharwa-article.md
+  skills/copywriter/examples/tharwa-article.md,
+  apps/web/src/server/site-reports.ts
 - Gap: site-audit reads a live public site and site-judge a built folder;
   neither reads an article draft before it goes live. No English Arabic gate
-  (4me). Removed, as no flow called it: audit-run.ts.
+  (4me). In place of audit-run.ts: site-reports.ts does the reports of a site
+  we made only.
 
 ### C08. Scripts for voice and video
 
@@ -229,9 +239,10 @@ Built: 1 row. Partly built: 16. Not built: 2. Rows: 19.
   marketing content in a service mail.
 - Taught in: `uae.md` (no campaign is sent)
 - State: partly built
-- Backed by: skills/copywriter/uae.md
+- Backed by: skills/copywriter/uae.md, tools/lib/social-claims.mjs
 - Gap: no pack file teaches the service mail, and no service-mail set has been
-  written. Removed, as no flow called it: preflight-claims.ts.
+  written. In place of preflight-claims.ts: social-claims.mjs does figures and
+  best-of claims in social pieces.
 
 ### C10. Microcopy and UX writing
 
@@ -267,10 +278,11 @@ Built: 1 row. Partly built: 16. Not built: 2. Rows: 19.
 - State: partly built
 - Backed by: skills/copywriter/frameworks/editing-passes.md,
   skills/copywriter/playbooks/edit-proof-self-check.md,
-  skills/copywriter/checklists/pre-handoff.md
+  skills/copywriter/checklists/pre-handoff.md,
+  tools/gates/translated-tells.mjs
 - Gap: taste-lint tests cover stock tells; there is no planted-fault drill
-  with an answer key, and no check that a cut keeps the point. Removed, as no
-  flow called it: taste-lint.ts.
+  with an answer key, and no check that a cut keeps the point. In place of
+  taste-lint.ts: translated-tells.mjs does Arabic tells only.
 
 ### C12. Gulf calendar and season
 
@@ -286,9 +298,11 @@ Built: 1 row. Partly built: 16. Not built: 2. Rows: 19.
 - Taught in: uae.md (calendar, price wording), playbooks/seasonal-copy.md
 - State: partly built
 - Backed by: packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts,
-  skills/copywriter/playbooks/seasonal-copy.md
+  skills/copywriter/playbooks/seasonal-copy.md,
+  packages/worker-service/src/social-work-days.ts
 - Gap: Ramadan start is an estimate from a table until the UAE announces it.
-  Removed, as no flow called it: gulf-calendar-check.ts.
+  In place of gulf-calendar-check.ts: social-work-days.ts does public holidays
+  for deadlines only.
 
 ### C13. Brief to message sheet
 
@@ -370,9 +384,11 @@ Built: 1 row. Partly built: 16. Not built: 2. Rows: 19.
 - Taught in: playbooks/press-and-announcements.md;
   frameworks/specificity-proof-claims.md covers the claims in one
 - State: partly built
-- Backed by: packages/engine/src/marketing/arabic-compare.ts
+- Backed by: packages/engine/src/marketing/arabic-compare.ts,
+  tools/lib/social-claims.mjs
 - Gap: no press template; no media list; the gates exist but no proof has been
-  written. S to M. Removed, as no flow called it: preflight-claims.ts.
+  written. S to M. In place of preflight-claims.ts: social-claims.mjs does
+  figures and best-of claims in social pieces.
 
 ### C17. Copy deck for design, web and film
 

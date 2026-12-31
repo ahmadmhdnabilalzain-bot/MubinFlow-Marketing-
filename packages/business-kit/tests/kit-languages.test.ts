@@ -26,7 +26,12 @@ describe.each(["en", "ar"] as const)("a kit in %s only", (lang) => {
       .toEqual([`print/card-1-${lang}.pdf`,
         ...(paths.includes(`print/card-1-${lang}-cmyk-pdfx3.pdf`)
           ? [`print/card-1-${lang}-cmyk-pdfx3.pdf`] : []),
-        ...paths.filter((p) => /^print\/card-[2-9]/.test(p))]);
+        ...paths.filter((p) => /^print\/card-[2-9]/.test(p)),
+        // the editable card of the same faces (LEDGER 4hy)
+        "print/card-editable.idml", "print/card-editable-how-to.txt"]);
+    const how = k.files.find((f) => f.path.endsWith("how-to.txt"))!;
+    expect(how.bytes.toString().trim().split("\n")).toHaveLength(1);
+    expect(AR.test(how.bytes.toString())).toBe(lang === "ar");
     expect(paths.some((p) => new RegExp(`[-/]${other}\\.`).test(p)))
       .toBe(false);
     expect(k.checks.length).toBeGreaterThan(0);

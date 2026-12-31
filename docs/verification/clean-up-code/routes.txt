@@ -1,8 +1,10 @@
-# routes: 5
+# routes: 7
 # path | why it is useless | what was searched | size
 ## apps/web/src
 apps/web/src/app/api/pay/callback/route.ts#/api/pay/callback | route nothing links or calls but tests | its address in every string of the code (an outside caller such as a webhook or a typed address is not seen) | 796 B
 apps/web/src/app/api/shared/[token]/route.ts#/api/shared/[token] | route nothing links or calls | its address in every string of the code (an outside caller such as a webhook or a typed address is not seen) | 1419 B
+apps/web/src/app/api/v1/[...path]/route.ts#/api/v1/[...path] | route nothing links or calls but tests | its address in every string of the code (an outside caller such as a webhook or a typed address is not seen) | 381 B
 apps/web/src/app/client/connect/tiktok-ads-account/return/route.ts#/client/connect/tiktok-ads-account/return | route nothing links or calls but tests | its address in every string of the code (an outside caller such as a webhook or a typed address is not seen) | 1347 B
 apps/web/src/app/client/finish/[job]/page.tsx#/client/finish/[job] | route nothing links or calls | its address in every string of the code (an outside caller such as a webhook or a typed address is not seen) | 6162 B
 apps/web/src/app/client/preview/[job]/page.tsx#/client/preview/[job] | route nothing links or calls but tests | its address in every string of the code (an outside caller such as a webhook or a typed address is not seen) | 2002 B
+apps/web/src/app/gallery/page.tsx#/gallery | route nothing links or calls but tests | its address in every string of the code (an outside caller such as a webhook or a typed address is not seen) | 5592 B
