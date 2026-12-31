@@ -4,6 +4,7 @@
 // A piece the seat returns is made again once with its reasons, then
 // held: the agency is told why, and the seat judges it again each day
 // until it passes, when the piece is released to the client.
+import type { Counted } from "./social-package";
 import { postWords } from "./delay-late";
 import { delayed, delayMatter, delayPassed } from "./delay-lines";
 import { hoursSince } from "./social-order-rules";
@@ -184,7 +185,7 @@ async function makeFailed(c: Ctx, made: MadeSet & { ok: false }):
   return { ok: false, code: "held", message: made.message, held: made.held };
 }
 
-export async function makeFirstSet(c: Ctx, f: SocialFacts):
+export async function makeFirstSet(c: Ctx, f: Counted):
   Promise<JobResult> {
   const { count } = f;
   // pieces kept by an earlier try are not made again
