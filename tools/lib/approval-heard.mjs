@@ -24,18 +24,17 @@ export function saysWhy(run, t, who) {
     || (who === now.ruler && rulerAsks(now) > 0);
 }
 
-/** What `read` takes from the answer to `input`. No words are silence:
- * asked three times in all, then the talk is held. Code never gives a
- * seat a view. */
-export async function askSeat(run, input, read) {
-  let unread = false;
-  for (let n = 0; n < 3; n += 1) {
-    const reply = await heard(run, input, unread);
-    const got = read(reply);
-    if (got) return got;
-    unread = reply === '';
-  }
-  return LATER;
+/** What `read` takes from `who`'s answer to `input`, asked once: LATER
+ * where it cannot be read. On a talk still open the call is timed by the
+ * talk's clock and on its record; the maker's word on ruled work is no turn
+ * of the talk, and its act's own hold times it. */
+export async function askSeat(run, was, who, input, read) {
+  const t = run.open?.(was.id) ?? was;
+  const ask = () => heard(run, input, saysWhy(run, t, who));
+  if (t.state === 'confirmed') return read(await ask()) || LATER;
+  const got = await runTime.run({ instant: run.now(), now: run.now }, () =>
+    askUntil(t, who, ask, read, run.save));
+  return got || LATER;
 }
 
 /** The answerer's own words, one asking a run, each on the talk's record;

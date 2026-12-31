@@ -171,11 +171,11 @@ const heardFrom = (t, records) => (t.channel === 'approval-consult'
 /** The opener reads the work once more, with the answer before it. */
 async function readingOf(run, t) {
   if (t.id.startsWith('approval-consult:') && t.id.includes(':up:')) {
-    return askSeat(run, { kind: 'confirm', seat: t.asker,
+    return askSeat(run, t, t.asker, { kind: 'confirm', seat: t.asker,
       artifact: run.artifact, question: t.question, decision: t.answer },
     (c) => c?.words?.trim() && c);
   }
-  return askSeat(run, { kind: 'review', seat: t.asker,
+  return askSeat(run, t, t.asker, { kind: 'review', seat: t.asker,
     artifact: run.artifact, positions: heardFrom(t, run.records),
     consults: [], closing: true }, verdict);
 }
@@ -187,7 +187,7 @@ export const readOpen = async (run, t) => judged(run, t,
 const answerTo = (run, t, open) => (t.channel === 'approval-consult'
   && !t.id.includes(':up:')
   // a colleague's words are its reasons
-  ? askSeat(run, { kind: 'consult', seat: t.to, asker: t.asker,
+  ? askSeat(run, t, t.to, { kind: 'consult', seat: t.to, asker: t.asker,
     artifact: run.artifact, question: open, positions: run.records },
   (r) => said(r?.reasons))
   : wordOf(run, t, { kind: 'answer', seat: t.to, asker: t.asker,
@@ -217,7 +217,7 @@ const handedIn = (run, t) => step(run, t, { act: async () => {
 } });
 
 /** A ruling's words go to the rework. It is acted only where the work
- * is new and the maker then says so: `confirmed`, asked three times. */
+ * is new and the maker then says so: `confirmed`. */
 export function actOn(run, t) {
   // no maker to call here: the ruled talk is said, never left in silence
   if (!run.work) {
@@ -231,7 +231,7 @@ export function actOn(run, t) {
   const maker = run.maker ?? t.to;
   const act = onNewWork(run.work, async (order, now) => {
     await run.rework(run.artifact, [order], t.asker);
-    const got = await askSeat(run, { kind: 'answer',
+    const got = await askSeat(run, t, maker, { kind: 'answer',
       ruling: true, seat: maker, asker: t.asker, artifact: run.artifact,
       question: order }, (r) => {
       const words = String(r?.words ?? '').trim();
