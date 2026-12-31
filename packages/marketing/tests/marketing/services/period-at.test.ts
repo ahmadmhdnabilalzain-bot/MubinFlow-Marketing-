@@ -12,7 +12,7 @@ const rigged = async () => {
     store: r.host.ports.store as any };
 };
 const order = (client: string, start: string, end: string, days: number) =>
-  ({ id: `${client}-${start}-${days}d`, client, tier: "standard",
+  ({ id: `${client}-${start}-${days}d`, client,
     period: { start, end, days }, lines: [{ kind: "service", quantity: 1,
       description: "x", unitFils: 100, netFils: 100 }], netFils: 100,
     grossFils: 100, 

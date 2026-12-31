@@ -14,8 +14,8 @@ import { world } from "./social-world";
 describe("a client with only a licence who wants a website", () => {
   it("is asked, told the path, held, and woken by the logo", async () => {
     const w = await world({ unasked: true, noLogo: true });
-    const c = await w.s.flow.choose(CLIENT, "standard",
-      { start: "2027-03-01", days: 45 }, "website");
+    const c = await w.s.flow.choose(CLIENT, { start: "2027-03-01", days: 45 },
+      "website");
     if (!c.ok) throw new Error(c.message);
     const seat = scriptedWith(false,
       () => ({ say: "Do you have a website, and a logo?" }),

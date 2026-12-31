@@ -49,8 +49,8 @@ async function documentStages(c: Ctx) {
   "onboarding pack, client brief and access checklist released");
   const sw = await c.p.ports.store.get(CLIENT, "switch", CLIENT);
   t.stage("strategy", has(d, "marketing-strategy", OK) && sw.ok
-    && sw.record.planApproved === true, "driver", "strategy released, "
-    + "order paid, tier chosen");
+    && sw.record.planApproved === true, "driver", "strategy signed off, "
+    + "order paid");
   t.stage("calendar", has(d, "content-calendar", ["released"]), "driver",
     "the calendar of two slots released");
   const piece = (k: string) => ["copy-deliverable", "design-deliverable"]

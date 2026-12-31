@@ -1,6 +1,6 @@
 // The pacing watch's read side: what the plan needs when a figure is
 // behind the previous period at the same day. The computation is the
-// engine's (`marketingPacingRecords`); this reads the days, the chosen
+// engine's (`marketingPacingRecords`); this reads the days, the newest
 // targets' start and the judged posts from the store, and nothing more.
 import {
   MARKETING_DAY_FIGURES, type MarketingDailyReading,
@@ -23,8 +23,8 @@ export type PacingRead = { records: PeriodPacingRecord[];
 export async function pacingFor(d: FigureDeps, client: string,
   today: string): Promise<PacingRead> {
   const t = await d.store.list(client, "targets");
-  const chosen = t.ok ? t.records.map((r) => r.record).filter((g) =>
-    g.chosen).sort((a, b) => a.period < b.period ? 1 : -1)[0] : undefined;
+  const chosen = t.ok ? t.records.map((r) => r.record)
+    .sort((a, b) => a.period < b.period ? 1 : -1)[0] : undefined;
   if (!chosen) return { records: [], channels: [] };
   const linked = await d.store.list(client, "connection",
     (c) => c.state === "linked");

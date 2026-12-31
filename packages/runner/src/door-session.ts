@@ -5,6 +5,7 @@
 // prompt, and the usage line records what the call carried. The caller
 // names its job, step and role with `withUsage`.
 import { marketingModelNow } from "@payroll/contract/ruling";
+import { marketingPointsNow } from "@payroll/contract/holding";
 import { messageOf, runUnits, systemWith }
   from "../../../tools/lib/prompt-cache.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
@@ -44,7 +45,7 @@ export function doorSession(inner: ModelSession,
       const model = marketingModelNow(spec.model ?? r.model);
       end = await leadCache([k.prefix, system], model, (started) =>
         inner.run({ ...r, model, system, started,
-          first: knowledgeMessage(r.first, k) }));
+          first: marketingPointsNow(knowledgeMessage(r.first, k)) }));
       // `images`: the pictures the call carried (fix-seat-sees)
       return { costUsd: end.costMicros / 1e6,
         units: { ...runUnits(end.usage),

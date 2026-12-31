@@ -158,7 +158,10 @@ function signedOff(d: D, e: Entry, r: Row, f: F): Out {
   if (marketingApprovalRequired(e, f.major) && !d.approved && e.approval) {
     return [step(d, "approve", e.approval.by)];
   }
-  return r.release ? release(d, e, r, f) : [];
+  if (r.release) return release(d, e, r, f);
+  // approved and never released: the client's brief
+  return r.clientApproval === "none" || d.clientApproved ? []
+    : [person(d, "client-approve")];
 }
 
 /** What the document would take next, before scope and level. */

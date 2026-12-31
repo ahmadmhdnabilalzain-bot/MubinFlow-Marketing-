@@ -63,6 +63,12 @@ function comparedWith(was: MarketingArabicLine, now: MarketingArabicLine,
   return fix ? { ...was, ar: fix } : was;
 }
 
+/** One fault as the talk carries it: where, what is wrong, and what it
+ * must become. */
+const action = (f: Fault) => `[${f.line}] ${f.fault}`
+  + (f.fix ? ` | Change to: ${f.fix}`
+    : " | Rewrite this line so the fault is gone.");
+
 /** Arabic that opens with a Latin name is set right to left by a mark:
  * code puts it, no round is spent on asking the writer for it. */
 const led = (l: MarketingArabicLine): MarketingArabicLine =>
@@ -111,8 +117,7 @@ export async function marketingArabicApproved(
     rounds.push(r.round);
     for (const v of r.round.reviews) {
       await talks.verdict(v.role, v.verdict === "pass" ? null
-        : v.faults.map((f) => `[${f.line}] ${f.fault}`).join("; "),
-        v.words ?? "");
+        : v.faults.map(action).join("; "), v.words ?? "");
     }
     if (r.unreadable) {
       held = r.unreadable;

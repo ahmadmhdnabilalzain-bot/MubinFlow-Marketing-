@@ -18,7 +18,6 @@ import type { Http } from "../../packages/connect-zernio/src";
 import {
   ENV, FULL, freshDb, hand, host,
 } from "../../packages/host-prod/tests/kit";
-import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
@@ -148,13 +147,10 @@ export async function signUp(w: World, service = "website") {
     business: "Demo Bakery", terms: w.s.texts.terms.version,
     privacy: w.s.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
-  const rig = { host: { ports: { store: w.h.ports.store } } };
-  await giveRecommendation(rig as never, c.client);
   // never a day already past: a walk may run on the machine's own day
   const today = uaeDay(new Date(w.h.time.ms()));
   const start = today > "2026-12-20" ? today : "2026-12-20";
-  const o = await w.s.flow.choose(c.client, "standard",
-    { start, days: 45 }, service);
+  const o = await w.s.flow.choose(c.client, { start, days: 45 }, service);
   if (!o.ok) return { client: c.client, refused: { code: o.code,
     message: o.message } };
   // the form's package names a content order's price (4vf): package 1

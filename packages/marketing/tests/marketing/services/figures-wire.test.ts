@@ -114,8 +114,7 @@ describe("a stated expected range", () => {
       basis: "an estimate from the account's own days", readBy: "daily" };
     const r = await store.create(C, "targets", { client: C,
       period: "2026-12-01-31d", version: 1, startsOn: "2026-12-01",
-      tiers: [{ tier: "standard", rows: [row], noBasisYet: [],
-        workings: w }], computedAt: NOW });
+      rows: [row], noBasisYet: [], workings: w, computedAt: NOW });
     expect(r.ok).toBe(true);
   }
   const withExpected = (e: object) => {

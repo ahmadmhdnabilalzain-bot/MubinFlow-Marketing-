@@ -1,0 +1,83 @@
+# A turn that lacks a point is sent back
+
+A live walk of the Arabic gate's talk (channel `arabic-approve`) with
+stand-in seats. No model was called and nothing was paid for. The engine,
+the gate and the refusal are the real code.
+
+The first reader refuses a line four times, so the talk goes up to the
+creative director. The stand-in seat adds the points list to its task as a
+real model door does (`marketingPointsNow`), so what is shown as asked and
+sent back is what a model would be sent.
+
+Two runs: in the first the ruling lacks its list of changes, then comes
+whole and is filed. In the second it never comes whole: nothing of it is
+filed, the talk stays open and one row says who left what out.
+
+Note: a reply that is sent back is counted as silence, so the talk also
+holds the engine's line "gave no words when asked" for it. The "left out"
+row says what was in fact missing.
+
+```
+=== first reply lacks the list of changes, then whole ===
+> creative-director asked (2037 characters; points list in it: true)
+  replies WITHOUT the list of changes
+> creative-director asked (2182 characters; points list in it: true)
+  Sent back. A decision must say: every change to the piece, or why it has
+      none.
+  replies with the list of changes
+
+The talk as filed:
+  arabic-editor ask: [a] the wording is wrong | Change to: سجّل الدخول إلى
+      حسابك.
+  copywriter answer: I put that line right.
+  arabic-editor again: [a] the wording is wrong | Change to: سجّل الدخول إلى
+      حسابك.
+  copywriter answer: I put that line right.
+  arabic-editor again: [a] the wording is wrong | Change to: سجّل الدخول إلى
+      حسابك.
+  copywriter answer: I put that line right.
+  arabic-editor again: [a] the wording is wrong | Change to: سجّل الدخول إلى
+      حسابك.
+  creative-director event: The manager is asked. 04ab7877ccbc7de0
+  creative-director event: creative-director gave no words when asked
+  creative-director ruling: Rewrite line one in plain words. [points:
+      piece,why,facts,keep,done,sides,changes,decision,reason,each,falls]
+  arabic-editor confirm: I have the ruling and leave it held. [points:
+      piece,why,facts,keep,done,answers]
+  copywriter confirm: I have the ruling and leave it held. [points:
+      piece,why,facts,keep,done,answers]
+state confirmed, stands false, ruler asked 2 time(s), text approved false
+
+=== a manager that never gives the list ===
+> creative-director asked (2037 characters; points list in it: true)
+  replies WITHOUT the list of changes
+> creative-director asked (2182 characters; points list in it: true)
+  Sent back. A decision must say: every change to the piece, or why it has
+      none.
+  replies WITHOUT the list of changes
+> creative-director asked (2248 characters; points list in it: true)
+  Sent back. A decision must say: every change to the piece, or why it has
+      none.
+  replies WITHOUT the list of changes
+
+The talk as filed:
+  arabic-editor ask: [a] the wording is wrong | Change to: سجّل الدخول إلى
+      حسابك.
+  copywriter answer: I put that line right.
+  arabic-editor again: [a] the wording is wrong | Change to: سجّل الدخول إلى
+      حسابك.
+  copywriter answer: I put that line right.
+  arabic-editor again: [a] the wording is wrong | Change to: سجّل الدخول إلى
+      حسابك.
+  copywriter answer: I put that line right.
+  arabic-editor again: [a] the wording is wrong | Change to: سجّل الدخول إلى
+      حسابك.
+  creative-director event: The manager is asked. 04ab7877ccbc7de0
+  creative-director event: creative-director gave no words when asked
+  creative-director event: creative-director gave no words when asked
+  creative-director event: creative-director gave no words when asked
+  creative-director event: creative-director left out: Sent back. A decision
+      must say: every change to the piece, or why it has none.
+  creative-director event: creative-director gave no confirmation.
+state open, stands undefined, ruler asked 3 time(s), text approved false
+```

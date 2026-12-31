@@ -1,5 +1,7 @@
 // A release gate's talk that no further call can move is told to the
 // account manager, once, whatever ran it.
+import { pointed, pointedSeats }
+  from "../../../../../tools/lib/points-testkit.mjs";
 import {
   marketingTalkDue, marketingTalkEvent, marketingTalkForced,
   marketingTalkMemory, marketingTalkOpen, marketingTalkUnheard,
@@ -20,20 +22,21 @@ const SEEN = () => ({ brief: "b", client: "c", work: "w" });
 
 async function sweep(seats: { rule: () => Promise<unknown>;
   have: () => Promise<{ confirmed: boolean; words: string }> }) {
-  Object.assign(seats, { seen: SEEN });
+  const all = { ...pointedSeats(seats), seen: SEEN };
   const store = marketingMemoryStore();
   await marketingStoreTalks(store, C).put(marketingTalkOpen({ id: "g:ed",
     client: C, channel: "reader-panel", opener: "arabic-editor",
     to: "copywriter", question: "The line reads badly." }, AT));
   for (let n = 0; n < 10; n += 1) {
-    await marketingGateTalksTakeUp(store, C, seats as never, LATER)
+    await marketingGateTalksTakeUp(store, C, all as never, LATER)
       .catch(() => 0);
   }
   const l = await store.list(C, "alarm");
   return l.ok ? l.records.map((x) => [x.record.kind, x.record.owner]) : [];
 }
 const TOLD = [["talk-held", "account-manager"]];
-const yes = async () => ({ confirmed: true, words: "Noted." });
+const yes = async () => pointed("receipt",
+  { confirmed: true, words: "Noted." });
 
 describe("a gate talk that cannot move", () => {
   it("is told when a side says nothing", async () => {
@@ -55,7 +58,8 @@ describe("a gate talk that cannot move", () => {
   });
 });
 
-const off = async () => ({ stands: false, words: "Held." });
+const off = async () => pointed("ruling",
+  { stands: false, words: "Held." });
 const told = async (store: ReturnType<typeof marketingMemoryStore>) => {
   const l = await store.list(C, "alarm");
   return l.ok ? l.records.map((x) => [x.record.kind, x.record.owner]) : [];

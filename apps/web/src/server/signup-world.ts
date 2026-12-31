@@ -10,9 +10,8 @@ import {
   buildPdf, closePayPage, createFlow, ensureInvoice, fromFils, handleCallback,
   invoiceRows, loadTexts, marketingPriceOf, marketingPriceShown, maySpendOn,
   priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
-  showAed, storeBook, storeListMissing, storeTiers,
-  studyProgress,
-  tierLinesFrom, uaeDay, type Supplier, type Tiers,
+  showAed, storeBook, storeListMissing,
+  uaeDay, type Supplier,
 } from "@payroll/marketing-signup";
 import { choosePay, livePayOnly } from "@payroll/marketing-pay-stripe";
 import { supplierOf } from "./issuer";
@@ -20,40 +19,6 @@ import { paymentsOn } from "./flags";
 import { paySecret } from "./pay-secret";
 import { priceTable } from "./price-table";
 import type { HostKit } from "./kit";
-
-/** Demonstration tiers, in the shape of the recommendation's tier
- * rows. They stand in only when MARKETING_SIGNUP_DEMO_TIERS=1 and a
- * client has no recommendation yet; a real recommendation wins. */
-const row = (platform: string, presents: string, kind: string,
-  perWeek: number, priceEach: string, lengthSeconds?: number) =>
-  ({ platform, presents, kind, perWeek, priceEach,
-    ...(lengthSeconds ? { lengthSeconds } : {}) });
-const SEARCH = { service: "search", workId: "search-month",
-  name: "SEO, GEO and related services", priceForPeriod: "137.72" };
-const DEMO: unknown[] = [
-  { tier: "lean", boostingForPeriod: "0.00",
-    plan: [row("instagram", "picture-post", "image", 2, "8.03")],
-    services: [] },
-  { tier: "standard", boostingForPeriod: "400.00",
-    plan: [row("instagram", "picture-post", "image", 3, "8.03"),
-      row("instagram", "reel", "short-video", 2, "75.47", 15)],
-    services: [SEARCH] },
-  { tier: "ambitious", boostingForPeriod: "900.00",
-    plan: [row("instagram", "picture-post", "image", 4, "8.03"),
-      row("instagram", "reel", "short-video", 3, "75.47", 15),
-      row("tiktok", "creator-film", "short-video", 1, "210.00", 30)],
-    services: [SEARCH] },
-];
-const demoLines = () => DEMO.flatMap((t) => tierLinesFrom(t) ?? []);
-
-function tiersOf(k: HostKit, now: () => Date): Tiers {
-  const real = storeTiers(k.ports.store, now);
-  if (process.env.MARKETING_SIGNUP_DEMO_TIERS !== "1") return real;
-  return { prices: real.prices, async of(client) {
-    const own = await real.of(client);
-    return own.length > 0 ? own : demoLines();
-  } };
-}
 
 /** Where the payment secrets are: the production host's vault by the
  * names its configuration gives (and only when Stripe is switched
@@ -105,7 +70,7 @@ async function open(k: HostKit) {
   const holds = hooks.checkoutHolds(k.ports.store, k.prod);
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now,
-    tiers: tiersOf(k, now), prices,
+    prices,
     listMissing: storeListMissing(k.ports.store),
     paymentsOn: () => paymentsOn(),
     ...holds });
@@ -138,7 +103,6 @@ async function open(k: HostKit) {
      * day (its plan, budget or order) must be paid. */
     spend: (client: string) => maySpendOn(book, k.ports.store, client,
       uaeDay(now())),
-    progress: (client: string) => studyProgress(k.ports.store, client),
     /** The provider's call-back, verified and acted on once. */
     callback: (body: string, sig: string) => handleCallback({ book,
       pay: chosen.port, supplier: SUPPLIER, now, onPaid,

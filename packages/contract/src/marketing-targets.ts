@@ -1,6 +1,5 @@
 // The growth targets of a client: the machine's record, the rows the
-// measurement plan and each tier of the recommendation show, and the
-// published figures a projection may lean on. A target is a range with
+// measurement plan shows, and the published figures a projection may lean on. A target is a range with
 // its basis, stated as a target; a guarantee is never written.
 import { z } from "zod";
 import { IsoDate, Timestamp, text } from "./primitives";
@@ -99,15 +98,21 @@ export const MarketingTargetWorking = z.strictObject({
 export type MarketingTargetWorking =
   z.infer<typeof MarketingTargetWorking>;
 
-/** What one tier of the recommendation aims at. */
-export const MarketingTierTargets = z.strictObject({
-  tier: z.enum(["lean", "standard", "ambitious"]),
+/** The targets of a client for a period: one set of rows, for the
+ * service ordered. The machine's record, and the measurement plan shows
+ * its rows. Key: the period. */
+export const MarketingGrowthTargets = z.strictObject({
+  client: MarketingClientId,
+  period: MarketingPeriod,
+  version: z.number().int().min(1),
+  startsOn: IsoDate,
   rows: z.array(MarketingTargetRow),
   noBasisYet: z.array(MarketingTargetOpen),
   workings: z.array(MarketingTargetWorking).optional(),
-}).superRefine((t, ctx) => {
+  computedAt: Timestamp,
+}).superRefine((g, ctx) => {
   const seen = new Set<string>();
-  t.rows.forEach((r, i) => {
+  g.rows.forEach((r, i) => {
     const k = `${r.measure}/${r.platform}`;
     if (seen.has(k)) {
       ctx.addIssue({ code: "custom", path: ["rows", i, "measure"],
@@ -115,31 +120,6 @@ export const MarketingTierTargets = z.strictObject({
     }
     seen.add(k);
   });
-});
-export type MarketingTierTargets = z.infer<typeof MarketingTierTargets>;
-
-/** The targets of a client for a period, one set of rows for each tier,
- * and which tier the client chose. The machine's record: the
- * measurement plan and the recommendation show the same rows. Key: the
- * period. */
-export const MarketingGrowthTargets = z.strictObject({
-  client: MarketingClientId,
-  period: MarketingPeriod,
-  version: z.number().int().min(1),
-  startsOn: IsoDate,
-  tiers: z.array(MarketingTierTargets).min(1),
-  chosen: z.enum(["lean", "standard", "ambitious"]).optional(),
-  computedAt: Timestamp,
-}).superRefine((g, ctx) => {
-  const names = g.tiers.map((t) => t.tier);
-  if (new Set(names).size !== names.length) {
-    ctx.addIssue({ code: "custom", path: ["tiers"],
-      message: "one set of rows for each tier" });
-  }
-  if (g.chosen !== undefined && !names.includes(g.chosen)) {
-    ctx.addIssue({ code: "custom", path: ["chosen"],
-      message: "the chosen tier has no rows" });
-  }
 });
 export type MarketingGrowthTargets = z.infer<typeof MarketingGrowthTargets>;
 

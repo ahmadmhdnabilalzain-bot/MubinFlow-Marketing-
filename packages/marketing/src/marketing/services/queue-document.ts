@@ -1,6 +1,5 @@
 // The client's approval and release of a document, through the status
 // machine. The engine judges every move; this applies its answer.
-import { marketingPeriodAt } from "./period-at";
 import type {
   MarketingSigner, MarketingStandingRelease, MarketingVisualEvidence,
 } from "@payroll/contract";
@@ -11,14 +10,10 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingFindDocument, marketingMajorOf } from "./queue-docs";
-import { marketingScopeOf, marketingPaidOf } from "./orchestrator-facts";
 import { marketingVisualDocProblems } from "./floor-gate";
 import {
   marketingAboutDocument, marketingTalkShut,
 } from "./talk-door";
-import {
-  marketingKeepShownOptions, marketingTierChoice,
-} from "./shown-options";
 import {
   marketingActRefuse, type MarketingActAnswer,
 } from "./queue-types";
@@ -28,8 +23,6 @@ export type MarketingDocumentArgs = {
   client: string; signer: MarketingSigner; today: string;
   artifact: string; version: number; proof: string;
   period?: string | undefined; key?: string | undefined;
-  /** The tier the client chose (the recommendation only). */
-  tier?: string | undefined;
   /** The pictures filed per floor reference (LEDGER 4nt). */
   visualEvidence?: MarketingVisualEvidence | undefined;
 };
@@ -127,83 +120,6 @@ export async function marketingReleaseDocument(
     return first;
   }
   return applied(s, a, (d) => [releaseMove(a, d.level, d.records, true)]);
-}
-
-type Tier = { tier: string; contentForPeriod: string;
-  boostingForPeriod: string };
-
-/** The client chooses what to buy: the choice is the approval and the
- * release in one move, and the proof says which tier was chosen. A tier
- * writes the period budget from its two sums in the same transaction and
- * works the stored scope out again; `none` writes nothing; the tier that
- * equals the entered budget changes nothing, and the answer says so. */
-export async function marketingChooseDocument(
-  s: MarketingStoreOps, a: MarketingDocumentArgs,
-): Promise<MarketingActAnswer<{ status: string; note?: string }>> {
-  const doc = await marketingFindDocument(s, a.client, a);
-  // a document the client has already approved is only released
-  const first = await applied(s, a, (d) => [...(d.approved ? []
-    : [approve(a)]), releaseMove(a, d.level, d.records, false)]);
-  if (!first.ok || !doc.ok) return first;
-  const tiers = (doc.found.record.body as { tiers?: Tier[] }).tiers ?? [];
-  const kept = () => marketingKeepShownOptions(s, a.client,
-    marketingTierChoice(`${a.artifact}-v${a.version}`,
-      tiers.map((x) => x.tier), a.tier ?? "none"),
-    `${a.today}T00:00:00Z`);
-  if (a.tier === "none") {
-    const k = await kept();
-    if (!k.ok) return marketingActRefuse("rule-refused", k.message);
-    return marketingOk({ status: first.status,
-      note: "the client chose to buy nothing" });
-  }
-  const t = tiers.find((x) => x.tier === a.tier);
-  if (!t) return marketingActRefuse("rule-refused",
-    `the recommendation has no ${a.tier} tier`);
-  const k = await kept();
-  if (!k.ok) return marketingActRefuse("rule-refused", k.message);
-  const w = await writeBudget(s, a, t);
-  return w.ok ? marketingOk({ status: first.status, ...w.note })
-    : w;
-}
-
-async function writeBudget(s: MarketingStoreOps, a: MarketingDocumentArgs,
-  t: Tier): Promise<MarketingActAnswer<{ note?: { note: string } }>> {
-  const period = await marketingPeriodAt(s, a.client, a.today);
-  if (period === null) return marketingActRefuse("facts-missing",
-    "the client has no period: choose its start and days first");
-  const held = await s.get(a.client, "period-budget", period);
-  const budgets = { contentCreating: t.contentForPeriod,
-    boostingAndOthers: t.boostingForPeriod };
-  if (held.ok && held.record.budgets.contentCreating
-    === budgets.contentCreating && held.record.budgets.boostingAndOthers
-    === budgets.boostingAndOthers) {
-    return marketingOk({ note: { note: "the chosen tier equals the "
-      + "budget entered: nothing changed" } });
-  }
-  const rec = { client: a.client, period, budgets,
-    ...(held.ok && held.record.days ? { days: held.record.days } : {}),
-    enteredAt: `${a.today}T00:00:00Z`, via: "tier-choice" as const };
-  const put = held.ok
-    ? await s.replace(a.client, "period-budget", rec, held.version)
-    : await s.create(a.client, "period-budget", rec);
-  if (!put.ok) return marketingActRefuse("store-failed", put.message);
-  return rescope(s, a, period);
-}
-
-async function rescope(s: MarketingStoreOps, a: MarketingDocumentArgs,
-  period: string): Promise<MarketingActAnswer<{ note?: { note: string } }>> {
-  const pr = await s.get(a.client, "profile", a.client);
-  const scope = pr.ok ? await marketingScopeOf(s, a.client, period,
-    marketingPaidOf(pr.record)) : null;
-  if (!scope) return marketingActRefuse("facts-missing",
-    "the scope cannot be worked out again");
-  const held = await s.get(a.client, "scope", period);
-  const w = held.ok
-    ? await s.replace(a.client, "scope", scope, held.version)
-    : await s.create(a.client, "scope", scope);
-  return w.ok ? marketingOk({ note: { note: "the budget is written from "
-    + "the chosen tier and the scope is worked out again" } })
-    : marketingActRefuse("store-failed", w.message);
 }
 
 /** Released work a sent-back, unpublished post was made from. */

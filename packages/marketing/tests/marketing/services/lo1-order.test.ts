@@ -34,52 +34,38 @@ describe("LO1: the order follows the needs", () => {
   });
   it("keeps the declared order among steps with no need between them",
     () => {
-      const steps = ["assessment-copy", "assessment-social"]
+      const steps = ["access-checklist", "assessment-website"]
         .map((artifact) => ({ artifact }));
       expect(marketingByDependency(steps).map((s) => s.artifact))
-        .toEqual(["assessment-copy", "assessment-social"]);
+        .toEqual(["access-checklist", "assessment-website"]);
     });
 });
 
 describe("LO1: assessments follow the services sold", () => {
   const always = ["always"] as never[];
+  const site = "assessment-website";
   it("a service not in scope has no assessment", () => {
-    expect(marketingAssessmentSold("assessment-paid", always)).toBe(false);
-    expect(marketingAssessmentSold("assessment-social", always)).toBe(false);
-    expect(marketingAssessmentSold("assessment-social",
-      ["always", "organic-social"] as never[])).toBe(true);
+    expect(marketingAssessmentSold(site, always)).toBe(false);
+    expect(marketingAssessmentSold(site,
+      ["always", "website"] as never[])).toBe(true);
   });
-  it("copy, design and Arabic follow any service that makes content",
-    () => {
-      expect(marketingAssessmentSold("assessment-copy", always))
-        .toBe(false);
-      expect(marketingAssessmentSold("assessment-copy",
-        ["always", "paid"] as never[])).toBe(true);
-    });
   it("an artifact that is no assessment is never dropped", () => {
     expect(marketingAssessmentSold("client-brief", always)).toBe(true);
   });
   it("drops the steps of unsold assessments, keeps the rest", () => {
-    const steps = [{ artifact: "assessment-paid" },
-      { artifact: "assessment-social" }, { artifact: "client-brief" }];
-    expect(marketingDropUnsoldSteps(steps,
-      ["always", "organic-social"] as never[]).map((s) => s.artifact))
-      .toEqual(["assessment-social", "client-brief"]);
+    const steps = [{ artifact: site }, { artifact: "client-brief" }];
+    expect(marketingDropUnsoldSteps(steps, always).map((s) => s.artifact))
+      .toEqual(["client-brief"]);
   });
   it("waives an unsold assessment so a plan does not wait on it", () => {
-    const have = marketingWaiveUnsold([],
-      ["always", "organic-social"] as never[]);
-    const waived = have.map((h) => h.artifact);
-    expect(waived).toContain("assessment-paid");
-    expect(waived).not.toContain("assessment-social");
+    const have = marketingWaiveUnsold([], always);
+    expect(have.map((h) => h.artifact)).toEqual([site]);
     expect(have.every((h) => h.status === "signed-off")).toBe(true);
   });
   it("never waives an assessment that is on file", () => {
-    const real = { artifact: "assessment-paid", version: 1,
-      status: "draft" } as never;
-    const have = marketingWaiveUnsold([real], ["always"] as never[]);
-    expect(have.filter((h) => h.artifact === "assessment-paid"))
-      .toHaveLength(1);
+    const real = { artifact: site, version: 1, status: "draft" } as never;
+    const have = marketingWaiveUnsold([real], always);
+    expect(have.filter((h) => h.artifact === site)).toHaveLength(1);
   });
 });
 

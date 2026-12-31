@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "messages:ar:signup.checkout",
  "textHash": [
-  "b7dc85a656e465683de2a9a01ca9a0a511dac8f096f5945d94a5",
-  "307956350bb8"
+  "152e5e922092ab6a082cef93527e619371a47dc41ad2c73598fe",
+  "3264bd6bab41"
  ],
  "lines": [
   {
@@ -146,76 +146,6 @@
    "id": "signup.checkout.study.credit",
    "ar": "تُحتسب الرسوم من طلبك الأول.",
    "en": "The fee is credited to your first order."
-  },
-  {
-   "id": "signup.checkout.progress.title",
-   "ar": "أين وصلت الدراسة",
-   "en": "Where the study stands"
-  },
-  {
-   "id": "signup.checkout.progress.of",
-   "ar": "اكتملت الخطوات: {done} من {all}",
-   "en": "{done} of {all} steps done"
-  },
-  {
-   "id": "signup.checkout.progress.brief",
-   "ar": "الملخص",
-   "en": "Brief"
-  },
-  {
-   "id": "signup.checkout.progress.recommendation",
-   "ar": "التوصية",
-   "en": "Recommendation"
-  },
-  {
-   "id": "signup.checkout.progress.state.waiting",
-   "ar": "بالانتظار",
-   "en": "Waiting"
-  },
-  {
-   "id": "signup.checkout.progress.state.in-progress",
-   "ar": "قيد التنفيذ",
-   "en": "In progress"
-  },
-  {
-   "id": "signup.checkout.progress.state.done",
-   "ar": "مكتملة",
-   "en": "Done"
-  },
-  {
-   "id": "signup.checkout.progress.discipline.social",
-   "ar": "وسائل التواصل",
-   "en": "Social media"
-  },
-  {
-   "id": "signup.checkout.progress.discipline.copy",
-   "ar": "كتابة المحتوى",
-   "en": "Copywriting"
-  },
-  {
-   "id": "signup.checkout.progress.discipline.design",
-   "ar": "التصميم",
-   "en": "Design"
-  },
-  {
-   "id": "signup.checkout.progress.discipline.arabic",
-   "ar": "اللغة العربية",
-   "en": "Arabic language"
-  },
-  {
-   "id": "signup.checkout.progress.discipline.search",
-   "ar": "البحث",
-   "en": "Search"
-  },
-  {
-   "id": "signup.checkout.progress.discipline.paid",
-   "ar": "الإعلانات المدفوعة",
-   "en": "Paid media"
-  },
-  {
-   "id": "signup.checkout.progress.discipline.website",
-   "ar": "الموقع",
-   "en": "Website"
   },
   {
    "id": "signup.checkout.questions.title",

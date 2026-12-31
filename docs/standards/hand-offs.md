@@ -87,8 +87,7 @@ while the client or the managing director has paused the service.
   people goes out. While the client or the managing director has paused the
   service, no new work is started. Before an order is paid, only the
   work that leads to the strategy is started (the documents the
-  recommendation and strategy screens list or the client is shown, and
-  what they need), all of it internal or shown to the client. Shown
+  strategy screen lists or the client is shown, and what they need), all of it internal or shown to the client. Shown
   items and protective actions stay allowed.
 - **Level 1**: agents prepare; a person makes every release. Standing
   releases are allowed where the policy data says `standing` at level

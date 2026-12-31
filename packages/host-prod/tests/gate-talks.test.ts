@@ -10,6 +10,8 @@ import { answerAlarm } from "@payroll/marketing-worker-service";
 import { hostGate } from "../src/gate";
 import { gateTalksStep } from "../src/gate-talks-step";
 import { freshDb, hand, host, CLIENT, START } from "./kit";
+import { pointed }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const ID = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
 const AID = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";
@@ -32,9 +34,11 @@ function session(said: string[], stop?: { at: string }, stands = false,
       }
       said.push(seat);
       if (seat === "creative-director") shown.push(r.first);
-      await r.dispatch("submit_words", { words: `${seat} has said it.`,
+      const move = seat === "creative-director" ? "ruling" : "receipt";
+      await r.dispatch("submit_words", pointed(move, {
+        words: `${seat} has said it.`,
         ...(r.system.includes("Set confirmed") ? { confirmed: true } : {}),
-        ...(seat === "creative-director" ? { stands } : {}) });
+        ...(seat === "creative-director" ? { stands } : {}) }));
       return USE;
     }
     const f = [{ line: 1, span: "مرحباً", problem: "stiff", fix: "f",

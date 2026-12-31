@@ -1,23 +1,22 @@
-// A tier order that names no service: nothing to sell, nothing to start.
+// An order that names no service: nothing to sell, nothing to start.
 import { describe, expect, it } from "vitest";
 import { finishPaid } from "../src";
 import { ordered, URLS } from "./page-kit";
 
-/** A tier order with no services, and money that lands on a page it had
+/** An order with no service, and money that lands on a page it had
  * while it still named one. */
 async function landed() {
   const t = await ordered();
   const session = await t.page();
-  await t.w.book.saveOrder({ ...await t.read(), service: undefined,
-    orderedServices: undefined, pages: {}, session });
+  await t.w.book.saveOrder({ ...await t.read(), service: undefined, pages: {},
+    session });
   return { t, session };
 }
 
-describe("a tier order with no services", () => {
+describe("an order with no service", () => {
   it("gets no payment page", async () => {
     const t = await ordered();
-    await t.w.book.saveOrder({ ...await t.read(), service: undefined,
-      orderedServices: undefined });
+    await t.w.book.saveOrder({ ...await t.read(), service: undefined });
     expect(await t.w.flow.pay(t.client, t.id, URLS))
       .toMatchObject({ ok: false });
     expect(t.w.pay.pending.size).toBe(0);

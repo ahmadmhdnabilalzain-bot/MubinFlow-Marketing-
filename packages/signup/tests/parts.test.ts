@@ -1,11 +1,21 @@
 import { describe, expect, it } from "vitest";
 import {
   buildOrder, piecesIn, scriptedProof, toFils,
-  fromFils,
+  fromFils, tierLinesFrom,
 } from "../src";
 import {
-  BOOSTING_FILS, PERIOD, signedUp, standard, world,
+  PERIOD, signedUp, world,
 } from "./kit";
+
+const standard = tierLinesFrom({
+  tier: "standard", boostingForPeriod: "400.00",
+  plan: [
+    { platform: "instagram", kind: "image", presents: "picture-post",
+      perWeek: 3, priceEach: "8.03" },
+    { platform: "instagram", kind: "short-video", presents: "reel",
+      lengthSeconds: 15, perWeek: 2, priceEach: "75.47" }],
+  services: [{ service: "search", workId: "search-month",
+    name: "SEO, GEO, AEO, AIO and SXO", priceForPeriod: "1500.00" }] })!;
 
 describe("the order", () => {
   it("a period holds a week's pieces times days/7, floored", () => {
@@ -115,7 +125,7 @@ describe("the service picked at sign-up (LEDGER 4lm step 1)", () => {
   it("records the website service on the order", async () => {
     const w = world();
     const { client } = await signedUp(w);
-    const o = await w.flow.choose(client, "", PERIOD, "website");
+    const o = await w.flow.choose(client, PERIOD, "website");
     if (!o.ok) throw new Error(o.message);
     expect(o.order.service).toBe("website");
     expect((await w.book.order(client, o.order.id))?.service)
@@ -124,7 +134,7 @@ describe("the service picked at sign-up (LEDGER 4lm step 1)", () => {
   it("refuses a service the agency does not offer", async () => {
     const w = world();
     const { client } = await signedUp(w);
-    const o = await w.flow.choose(client, "", PERIOD, "pigeon-post");
+    const o = await w.flow.choose(client, PERIOD, "pigeon-post");
     expect(o).toMatchObject({ ok: false, code: "bad-service" });
   });
 });
@@ -133,7 +143,7 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
   it("the pick opens the website job, named by the order", async () => {
     const w = world();
     const { client } = await signedUp(w);
-    const o = await w.flow.choose(client, "", PERIOD, "website");
+    const o = await w.flow.choose(client, PERIOD, "website");
     if (!o.ok) throw new Error(o.message);
     expect(o.job).toMatch(/^C-\d{4,}-J\d{3,}$/);
     const j = await w.host.ports.store.get(client, "job", o.job ?? "");
@@ -143,8 +153,8 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
   it("a second pick of the same period opens no second job", async () => {
     const w = world();
     const { client } = await signedUp(w);
-    const a = await w.flow.choose(client, "", PERIOD, "website");
-    const b = await w.flow.choose(client, "", PERIOD, "website");
+    const a = await w.flow.choose(client, PERIOD, "website");
+    const b = await w.flow.choose(client, PERIOD, "website");
     expect(a.ok && b.ok && a.job === b.job).toBe(true);
     const all = await w.host.ports.store.list(client, "job");
     expect(all.ok && all.records.length).toBe(1);
@@ -154,7 +164,7 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
     const w = world();
     const { client } = await signedUp(w);
     for (const id of ["conversion", "email-and-messaging"]) {
-      expect(await w.flow.choose(client, "", PERIOD, id as never))
+      expect(await w.flow.choose(client, PERIOD, id as never))
         .toMatchObject({ ok: false, code: "bad-service" });
     }
   });

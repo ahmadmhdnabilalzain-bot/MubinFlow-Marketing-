@@ -14,7 +14,7 @@ describe("a content order that asks for a dialect", () => {
   it("is held before payment, with its own reason", async () => {
     const start = new Date(Date.now() + 90 * 86_400_000).toISOString()
       .slice(0, 10);
-    const c = await w.w.flow.choose(CLIENT, "lean", { start, days: 30 },
+    const c = await w.w.flow.choose(CLIENT, { start, days: 30 },
       "organic-social");
     if (!c.ok) throw new Error(c.message);
     const at = "2026-12-21T08:00:00Z";

@@ -67,18 +67,6 @@ describe("a stored document holding a guess", () => {
       .toContain("ideas.0.baseline");
     expect(sound(pillars)).toEqual([]);
   });
-  it("recommendation: the old list becomes questions", () => {
-    const now = read(old("agency-recommendation", (b) => {
-      b.assumed = { assumptions: [{ field: "monthly budget",
-        assumed: "AED 5,000", because: "usual" }] };
-    }));
-    expect(now.body.assumed).toBeUndefined();
-    expect(now.body.openQuestions.at(-1)).toBe("client demo-bakery, order "
-      + "C-0001-J001: what is monthly budget? We had guessed it, and a "
-      + "guess is not read.");
-    expect(JSON.stringify(now)).not.toContain("5,000");
-    expect(sound(now)).toEqual([]);
-  });
   it("leaves a record with no guess, and other kinds, as they are", () => {
     const fine = old("client-brief", () => {});
     expect(read(fine)).toBe(fine);

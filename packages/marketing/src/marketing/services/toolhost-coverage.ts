@@ -83,8 +83,7 @@ function names(text: string, a: MarketingLinkedAccount): boolean {
 }
 
 /** The refusal for an assessment or a brief that says no account is
- * known while the site links one, and for a social assessment that
- * leaves a linked profile out. */
+ * known while the site links one. */
 export async function marketingAccountsCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   const art = i.document.envelope.artifact;
@@ -100,13 +99,6 @@ export async function marketingAccountsCheck(env: MarketingToolEnv,
       + ` (found on ${accounts[0]!.foundOn}): do not write that no `
       + "account is known; read them with `site_survey` (accounts, "
       + "profile)");
-  }
-  const out = art === "assessment-social"
-    ? accounts.find((a) => !names(text, a)) : undefined;
-  if (out !== undefined) {
-    return marketingToolNo("not-ready", `the social assessment leaves `
-      + `out the profile ${out.address} that the site links: cover `
-      + "every linked profile");
   }
   return unlookedNotAssessed(art, i, accounts);
 }

@@ -7119,7 +7119,7 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-99 lines sit in gated parts; 1488 lines sit in parts with no gate record at
+99 lines sit in gated parts; 1487 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 69
@@ -7151,7 +7151,7 @@ all and are served as they are. Lines per part:
 - me.money: 22
 - me.orders: 16
 - me.piece: 32
-- me.plan: 13
+- me.plan: 12
 - me.questions: 14
 - me.revise: 20
 - me.setup: 91
@@ -7242,9 +7242,6 @@ all and are served as they are. Lines per part:
 - `me.money.line.boosting`
   EN: Boosting of published pieces
   AR: ترويج المنشورات المنشورة
-- `me.plan.yours`
-  EN: Your tier
-  AR: باقتك
 - `me.plan.perPackage`
   EN: for one package
   AR: للباقة الواحدة

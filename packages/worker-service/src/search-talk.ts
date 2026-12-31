@@ -162,7 +162,8 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
     rule: marketingRuling(async (t, seen) => {
       const got = await took(o, () => door(p.rule, "rule")
         .call(p, set(), t, seen!, o.client));
-      return { stands: got.stands, words: got.words };
+      return { stands: got.stands, words: got.words,
+        points: (got as { points?: unknown }).points };
     }),
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
     ...(p.takeBack ? { takeBack: (t: MarketingTalk, q: string,

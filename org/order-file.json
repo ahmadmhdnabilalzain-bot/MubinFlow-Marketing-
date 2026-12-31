@@ -16,10 +16,7 @@
     "signed-steps"
   ],
   "assessments": [
-    "assessment-website",
-    "assessment-copy",
-    "assessment-design",
-    "assessment-arabic"
+    "assessment-website"
   ],
   "at-intake": [
     "client-brief",

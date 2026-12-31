@@ -16625,22 +16625,6 @@
    ]
   },
   {
-   "id": "org/shapes/agency-recommendation.json",
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"what it must become, so it can be seen ",
-    "or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/shapes/arabic-brand-sheet.json",
    "rules": 5,
    "kinds": "all",
@@ -16648,96 +16632,6 @@
     "\"description\": \"in full: what, where, what it must become\" ",
     "⏎ \"description\": \"what it must become, so it can be seen ",
     "or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/assessment-arabic.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/assessment-copy.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/assessment-design.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/assessment-paid.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/assessment-search.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/shapes/assessment-social.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"in full: what, where, what it must become\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17877,22 +17771,6 @@
    ]
   },
   {
-   "id": "org/shapes/win-plan.json",
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"in full: what, where, what it must become\" ",
-    "⏎ \"description\": \"what it must become, so it can be seen ",
-    "or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/shapes/work-request.json",
    "rules": 5,
    "kinds": "all",
@@ -18160,12 +18038,11 @@
   },
   {
    "id": "packages/arabic-gate/src/approve.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// English source, is approved only when the engine's ",
-    "checks and the ⏎ // what a ruling says the writer must now ",
-    "do with the text"
+    "checks and the ⏎ * must become. */"
    ],
    "check": "code",
    "evidence": [
@@ -21501,6 +21378,20 @@
    ]
   },
   {
+   "id": "packages/contract/src/holding.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// words and text for a client never come this way."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/index.ts",
    "rules": 1,
    "kinds": "all",
@@ -21583,20 +21474,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/contract/src/marketing-art-agency-recommendation.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** The price of one piece in AED, the owner's (4ml): ",
-    "never its cost ⏎ // Each service apart from content, as a ",
-    "line of its own: never"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/held-service-line.test.ts"
    ]
   },
   {
@@ -21814,8 +21691,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-art-research-dossier.test.ts",
-    "packages/contract/tests/marketing-win-plan.test.ts"
+    "packages/contract/tests/marketing-art-research-dossier.test.ts"
    ]
   },
   {
@@ -21939,19 +21815,6 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-art-website-visuals.test.ts"
-   ]
-  },
-  {
-   "id": "packages/contract/src/marketing-art-win-plan.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "* where and when: never on a figure that was not read. */ ",
-    "⏎ * paper: never shown to a client (LEDGER 4ba). */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-win-plan.test.ts"
    ]
   },
   {
@@ -25235,19 +25098,6 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/cost-spread.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// shown to the operator and never to the client. Whole ",
-    "units only."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/cost-spread.test.ts"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/due.ts",
    "rules": 2,
    "kinds": "all",
@@ -25678,6 +25528,18 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/lifecycle-moves.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// approved and never released: the client's brief"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/fuzz-e4.test.ts"
    ]
   },
   {
@@ -26465,7 +26327,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/arabic-review.test.ts",
-    "packages/engine/tests/marketing/audit-status.test.ts"
+    "packages/engine/tests/marketing/client-return.test.ts"
    ]
   },
   {
@@ -26485,10 +26347,10 @@
   },
   {
    "id": "packages/engine/src/marketing/talk-asked.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* no never is. */"
+    "* no never is. */ ⏎ * words, never in them. */"
    ],
    "check": "code",
    "evidence": [
@@ -29885,6 +29747,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/asked-person.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* payment a missing fact is one our checklist never asked ",
+    "for (5dq). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/asset-derived.ts",
    "rules": 1,
    "kinds": "all",
@@ -31045,6 +30922,26 @@
    ]
   },
   {
+   "id": [
+    "packages/marketing/src/marketing/services/intake-chat-co",
+    "lleague.ts"
+   ],
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// the queue if the client is silent, confirms or refuses. ",
+    "Until then ⏎ /** True where the agent confirms or refuses ",
+    "it in this reply. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-chat-",
+     "colleague.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
    "rules": 4,
    "kinds": "all",
@@ -31998,6 +31895,25 @@
   },
   {
    "id": [
+    "packages/marketing/src/marketing/services/orchestrator-b",
+    "rief-yes.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// is thrown, never taken for \"no yes\"; a refused approval ",
+    "files a row."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/brief-yes-wa",
+     "lk.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": [
     "packages/marketing/src/marketing/services/orchestrator-f",
     "acts.ts"
    ],
@@ -32105,11 +32021,8 @@
    ],
    "check": "code",
    "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/as1-recommen",
-     "dation.test.ts"
-    ],
-    "packages/marketing/tests/marketing/services/lo1-order.test.ts"
+    "packages/marketing/tests/marketing/services/lo1-order.test.ts",
+    "packages/marketing/tests/marketing/services/m2a-proof.test.ts"
    ]
   },
   {
@@ -33332,19 +33245,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/talks-before.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// a confirmation. The old \"answered\" was never confirmed ",
-    "by its asker, so"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/services/hand-up.test.ts"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/talks-c.ts",
    "rules": 3,
    "kinds": "all",
@@ -33384,10 +33284,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-held.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* day and its deadline, or it would never fall overdue. */"
+    "* day and its deadline, or it would never fall overdue. */ ",
+    "⏎ // a seat that never gave every point: the row says who ",
+    "left out what"
    ],
    "check": "code",
    "evidence": [
@@ -33480,12 +33382,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-take-up.ts",
-   "rules": 7,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// an ended, cancelled or finished task never ends or ",
-    "strands a talk. ⏎ /** A question from before the talk ",
-    "rule, never confirmed, asked anew"
+    "strands a talk. ⏎ * none renames it: one row for the ",
+    "account manager, never silence. */"
    ],
    "check": "code",
    "evidence": [
@@ -33945,24 +33847,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/toolhost-prices.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// A recommendation's prices are the owner's (4ml), never ",
-    "the cost of ⏎ // tier that cannot be priced is refused, ",
-    "never shown with prices to"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/services/held-price.test.ts",
-    [
-     "packages/marketing/tests/marketing/services/review-held.",
-     "test.ts"
-    ]
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/toolhost-public.ts",
    "rules": 1,
    "kinds": "all",
@@ -33990,24 +33874,6 @@
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
     "packages/marketing/tests/marketing/services/p2-parts.test.ts"
-   ]
-  },
-  {
-   "id": [
-    "packages/marketing/src/marketing/services/toolhost-recom",
-    "mend.ts"
-   ],
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// Platforms and tools the product works with are never a ",
-    "rival here. ⏎ * regard to case; a platform or tool of the ",
-    "product is never a rival. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json",
-    "packages/marketing/tests/marketing/services/as1-host.test.ts"
    ]
   },
   {
@@ -34094,6 +33960,20 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/toolhost-shown.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// Platforms and tools the product works with are never a ",
+    "rival here. ⏎ * regard to case; a platform or tool of the ",
+    "product is never a rival. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/as1-host.test.ts"
    ]
   },
   {
@@ -38603,12 +38483,12 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
-    "finish must ⏎ /** LEDGER 4re, 5dp: a job order is asked ",
-    "for only when nothing is"
+    "finish must ⏎ /** LEDGER 4re, 5dp: an order is asked for ",
+    "only when nothing is"
    ],
    "check": "code",
    "evidence": [
@@ -38633,8 +38513,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* tier, package, sum) never changes again. A package not ",
-    "yet named may"
+    "* package, sum) never changes again. A package not yet ",
+    "named may"
    ],
    "check": "code",
    "evidence": [
@@ -45274,21 +45154,6 @@
    "evidence": [
     "packages/worker-service/tests/combo-order-live.test.ts",
     "packages/worker-service/tests/combo-order.test.ts"
-   ]
-  },
-  {
-   "id": "packages/worker-service/src/delay-asks.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// side is never silenced. An unread store says there is ",
-    "none."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

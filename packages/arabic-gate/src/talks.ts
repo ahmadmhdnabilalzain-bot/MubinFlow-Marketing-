@@ -10,6 +10,7 @@ import { aloneSaid }
   from "../../../tools/lib/strict-answer.mjs";
 import { MARKETING_ARABIC_RULER_ASKS } from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
+import { marketingPointsIn } from "@payroll/contract/holding";
 import {
   marketingTalkActed, marketingTalkDue, marketingTalkForced,
   marketingTalkHeld, marketingTalkLine, marketingTalkNextId,
@@ -255,7 +256,8 @@ export function rulingOf(text: string): MarketingTalkRuling {
   try {
     const j = aloneSaid(text) as
       MarketingTalkRuling;
-    return { stands: j.stands, words: String(j.words ?? "") };
+    return { stands: j.stands, words: String(j.words ?? ""),
+      points: marketingPointsIn(text) };
   } catch {
     return { words: text } as MarketingTalkRuling;
   }

@@ -99,7 +99,8 @@ async function rowOf(p: ClientApiPorts, s: ApiSeat, c: string,
   const h: Res<HistoryRow[]> = job ? await p.history(s, c, job.number)
     : { ok: true, value: [] };
   const rows = h.ok ? h.value : [];
-  return { row: { id: o.id, tier: o.tier, period: { start:
+  return { row: { id: o.id,
+    ...(o.service ? { service: o.service } : {}), period: { start:
     o.period.start, end: o.period.end }, state: o.state,
   stage: orderNow({ payment: o.state, job: job?.number ?? null,
     kinds: o.ended ? [o.ended] : rows.map((x) => x.kind),
