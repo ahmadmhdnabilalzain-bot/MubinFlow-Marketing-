@@ -4,6 +4,7 @@
  "host-prod/job-usage.ts seatRow",
  "host-prod/job-usage.ts unheardRow",
  "host-prod/order-words.ts read",
+ "host-prod/order-words.ts watchLostRulings",
  "host-prod/plan-held.ts planHeld",
  "host-prod/services-held.ts servicesOrRow",
  "marketing/marketing/services/chat-silence.ts marketingChatSilent",

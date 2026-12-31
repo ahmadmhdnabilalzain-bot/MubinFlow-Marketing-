@@ -26320,20 +26320,6 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/talk-wake.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// a note, not a try a person asked for. A hold for a no ",
-    "is never woken."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/talk-endless-pair.test.ts",
-    "packages/engine/tests/marketing/talk-wake.test.ts"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/talks.ts",
    "rules": 8,
    "kinds": "all",
@@ -33220,7 +33206,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-ask.ts",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// question, and that one task is run. It is never the ",
@@ -33230,12 +33216,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/talks-wake-c",
-     "hannels.test.ts"
+     "packages/marketing/tests/marketing/services/talk-clock-r",
+     "oads.ts"
     ],
     [
      "packages/marketing/tests/marketing/services/talks-wake-c",
-     "lose.test.ts"
+     "hannels.test.ts"
     ]
    ]
   },
