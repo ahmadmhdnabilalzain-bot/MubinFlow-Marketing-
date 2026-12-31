@@ -17,9 +17,15 @@ import { withOrderFile } from "../../../tools/lib/sector-bar-door.mjs";
 /** `work` with the client's website order file named where one stands:
  * the sector guides of a website call are read from it (5af). */
 export function inOrderFile<T>(client: string, work: () => T): T {
+  const file = orderFileOf(client);
+  return file ? withOrderFile(file, work) : work();
+}
+
+/** The client's website order file, where one stands. */
+export function orderFileOf(client: string): string | undefined {
   const dir = process.env["MARKETING_ORDERS_DIR"];
   const file = dir ? resolve(dir, client, "order.json") : "";
-  return file && existsSync(file) ? withOrderFile(file, work) : work();
+  return file && existsSync(file) ? file : undefined;
 }
 
 /** The job's folder on disk, from the store's tree: the folders the

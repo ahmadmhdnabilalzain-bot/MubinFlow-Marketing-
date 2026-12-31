@@ -17,7 +17,10 @@ import {
   buildsOn, syncBuild, tellDiffers, tellWaits, type Doc,
 } from "./build-record";
 import { fileCardDocs } from "./card-filing";
-import { fileOrder, orderProfile, profileHold } from "./client-profile";
+import { withChatWriter } from "../../../tools/lib/ruling-case.mjs";
+import {
+  fileOrder, orderChat, orderProfile, profileHold,
+} from "./client-profile";
 import { eachClient } from "./each-client";
 import { ifOrderFileFree, underOrderFile } from "./order-file-lock";
 import { ensureJobFolder } from "./job-usage";
@@ -111,6 +114,12 @@ WebsiteOrderPorts {
         job: d.tools.jobNumberOf(file, id) });
     }
   };
+  /** `work`, the order's chat written again before each ruling in it. */
+  const chatted = <T>(c: string, id: string, work: () => T) => {
+    const file = d.files(c)[id];
+    return file
+      ? withChatWriter(() => orderChat(h, c, file), work) as T : work();
+  };
   const alone = <T>(c: string, fn: () => Promise<T>) =>
     underOrderFile(h.db, c, fn);
   return { orders: (c) => of(c).orders(c),
@@ -133,15 +142,16 @@ WebsiteOrderPorts {
     },
     // the answer to a held row reaches the order's own tools
     release: (c, id, said) => alone(c, async () => {
-      await of(c).release?.(c, id, said);
+      await chatted(c, id, async () => of(c).release?.(c, id, said));
     }),
     judge: (c, id, step) => alone(c, async () => {
       await jobFolder(c, id);
-      return of(c).judge!(c, id, step);
+      return chatted(c, id, () => of(c).judge!(c, id, step));
     }),
     run: (c, id, step, at) => alone(c, async () => {
       await jobFolder(c, id);
-      const r = await of(c).run(c, id, step, at) as Ran;
+      const r = await chatted(c, id,
+        () => of(c).run(c, id, step, at)) as Ran;
       await built(c, id, r.doc);
       const job = d.tools.jobNumberOf(d.files(c)[id]!, id);
       // what still differs after the repairs, or waits, is told once

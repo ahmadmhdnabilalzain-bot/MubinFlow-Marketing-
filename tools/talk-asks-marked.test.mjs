@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { seatAsk } from './lib/approval-seats.mjs';
 import { readTurn, turnAsked } from './lib/talk-door.mjs';
+import { askFiles, bareAsks } from './lib/talk-asks.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const channels = JSON.parse(fs.readFileSync(
@@ -40,6 +41,39 @@ test('a planted channel with a bare ask is found', () => {
     sites: ['tools/lib/bare.mjs'] }];
   assert.deepEqual(unmarked(planted, () => 'Do you agree?', () => []),
     ['bare']);
+});
+
+// each ask, not each file: a bare one beside a marked one is seen
+const listed = JSON.parse(fs.readFileSync(
+  path.join(ROOT, 'tools/talk-asks.json'), 'utf8'));
+const counts = (found) => Object.fromEntries(found
+  .map((f) => [f.file, f.bare]));
+const pinned = Object.fromEntries(Object.entries(listed)
+  .map(([file, x]) => [file, x.bare]));
+
+test('every ask that names a channel is marked, or its reason is filed',
+  () => {
+    assert.deepEqual(counts(bareAsks(askFiles(ROOT), channels)), pinned);
+    for (const [file, x] of Object.entries(listed)) {
+      assert.ok([x.why].flat().join(' ').length > 20, `${file}: no reason`);
+    }
+  });
+
+const BARE = "\nawait ask({ channel: 'consult', task: 'Do you agree?' });\n";
+for (const [road, file] of [['tools', 'tools/lib/hand-over.mjs'],
+  ['engine', 'packages/engine/src/marketing/talk-filing.ts']]) {
+  test(`a bare ask planted on the ${road} road is found`, () => {
+    const files = askFiles(ROOT, { [file]: read(file) + BARE });
+    const got = counts(bareAsks(files, channels));
+    assert.equal(got[file], (pinned[file] ?? 0) + 1);
+  });
+}
+
+test('the mend after a review talk asks for the maker\'s points', async () => {
+  const src = read('tools/lib/chat-ask.mjs');
+  const said = /const TALK_MEND = '([^']+)'/.exec(src)?.[1];
+  assert.deepEqual(turnAsked({ task: `${said}` }),
+    { json: false, kind: 'work' });
 });
 
 /** What the approval road hands the seat for one step of a talk. */

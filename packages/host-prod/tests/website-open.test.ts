@@ -100,6 +100,8 @@ describe("opening a website order's file", () => {
       expect(on.names).toEqual({ en: "Demo Software",
         ar: "Demo Software" });
       expect(on.jobNumber).toBe("C-0001-J001");
+      // its ruler reads the chat the host writes, or stops (5dp)
+      expect(on.fromApp).toBe(true);
       expect(fs.existsSync(jobDir(jobsRoot, on.jobNumber) ?? "")).toBe(true);
       // the client's files stand where the flow looks for them, by
       // their own name only

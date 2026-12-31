@@ -10,7 +10,7 @@ import { pathToFileURL } from "node:url";
 import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { loadTools, pgRecords, runnerSteps, runnerTick,
   type OrderDeps } from "../src";
-import { CLIENT, freshDb, hand, host } from "./kit";
+import { CLIENT, freshDb, hand, host, chatOnFile } from "./kit";
 
 export const ORDER = "o-lost", JOB = "C-0012-J001";
 const repo = path.resolve(import.meta.dirname, "../../..");
@@ -62,6 +62,7 @@ export async function cardWorld(lose: number[]) {
     order: KIT_ORDER,
     openedBy: { kind: "client", id: "noor" }, openedAt: h.time.iso() });
   await briefOnFile(h.ports.store as never, CLIENT, JOB);
+  await chatOnFile(h, KIT_ORDER);
   const order: OrderDeps = {
     files: (c): Record<string, string> => c === CLIENT ? { [ORDER]: file }
       : {},

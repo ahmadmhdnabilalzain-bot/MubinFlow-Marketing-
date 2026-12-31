@@ -26,8 +26,13 @@ function order(result: { ok: boolean }) {
       return result;
     } }) };
   // 4zq: the client's profile is read before a step; none is filed
-  const store = { get: async () => ({ ok: false }),
-    list: async () => ({ ok: true, records: [] }) };
+  // a paid order's client has a chat on file (5dp)
+  const chat = { client: "c1", service: "website", floor: {}, turns: [
+    { from: "client", text: "We need a website.",
+      at: "2026-12-24T09:00:00.000Z" }] };
+  const store = { get: async () => ({ ok: false, code: "not-found" }),
+    list: async (_c: string, kind: string) => ({ ok: true,
+      records: kind === "intake-chat" ? [{ record: chat }] : [] }) };
   const h = { ports: { store }, time: { iso: () => "" },
     // a write is taken, so the order's lock can be held
     db: { query: async (q: string) =>

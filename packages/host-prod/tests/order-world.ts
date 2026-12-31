@@ -11,7 +11,9 @@ import {
   hostServices, loadTools, machinesOf, orderStarter, type HostDeps,
   type RunnerWiring,
 } from "../src";
-import { CLIENT, freshDb, host } from "./kit";
+import {
+  chatOnFile, CLIENT, freshDb, host,
+} from "./kit";
 
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pr-")),
   "prices.json");
@@ -45,6 +47,7 @@ RunnerWiring | Promise<RunnerWiring>, deps: HostDeps = {},
   const c = await s.flow.choose(CLIENT, { start: "2026-12-20", days: 45 },
     service);
   if (!c.ok) throw new Error(c.message);
+  await chatOnFile(h, c.order.id);
   const { loadFixture } = await import(
     "../../contract/tests/marketing-fixture");
   const f = loadFixture("client-brief");
