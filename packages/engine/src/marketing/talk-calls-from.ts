@@ -13,7 +13,9 @@ export function marketingTalkCallsFrom(t: MarketingTalk): Call[] {
   const calls: Call[] = [];
   const times = new Map<string, { at: string; n: number }>();
   t.turns.forEach((x, i) => {
-    const silent = x.kind === "event" && SILENT.test(x.text);
+    // an old wake was an asking: silent unless the seat's words follow
+    const silent = x.reasked === true
+      || (x.kind === "event" && SILENT.test(x.text));
     if (!silent && !SPOKEN.includes(x.kind)) return;
     const was = times.get(x.by);
     const n = was === undefined ? 1 : was.at === x.at ? was.n : was.n + 1;

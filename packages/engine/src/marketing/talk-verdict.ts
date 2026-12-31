@@ -303,11 +303,11 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
   Promise<{ talk: MarketingTalk; got: T | null }> {
   let talk = was;
   const seat = who as MarketingTalk["asker"];
-  const what = move === "ruling" || move === "takeback" ? "ruling" : "yes";
+  const sort = move === "ruling" || move === "takeback" ? "ruling" : "yes";
   while (!marketingTalkSilent(talk, who)
     && !marketingTalkNotYet(talk, seat, now())) {
     const why = marketingTalkSentWhy(talk, who);
-    talk = marketingTalkCalled(talk, seat, what, now());
+    talk = marketingTalkCalled(talk, seat, sort, now());
     await keep(talk);
     const ended = (t: MarketingTalk, end: "answered" | "silent" | "failed") =>
       marketingTalkCallEnded(t, seat, end);
