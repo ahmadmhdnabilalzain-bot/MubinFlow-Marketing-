@@ -50,12 +50,19 @@ const tied = (r: Rec, job: string | undefined, text: unknown,
   return order || job ? { order, job, said: one(text, at) }
     : { said: [], loose: one(text, at) };
 };
-const change = (r: Rec, links: MarketingLinks): MarketingKind => {
-  const about = (r["about"] ?? {}) as Record<string, unknown>;
-  const job = about["type"] === "piece" ? links.action(about["action"])
-    : links.document(about["artifact"], about["version"]);
-  return tied(r, job, r["wordsData"], r["at"]);
-};
+/** What a change hangs on. */
+export type MarketingChangeAbout = { type?: unknown; action?: unknown;
+  artifact?: unknown; version?: unknown };
+
+/** The job of what a change hangs on, where it can still be found. */
+export const marketingChangeJob = (about: MarketingChangeAbout,
+  links: MarketingLinks): string | undefined => about.type === "piece"
+  ? links.action(about.action)
+  : links.document(about.artifact, about.version);
+
+const change = (r: Rec, links: MarketingLinks): MarketingKind =>
+  tied(r, marketingChangeJob((r["about"] ?? {}) as MarketingChangeAbout,
+    links), r["wordsData"], r["at"]);
 
 /** Kinds that keep a client's words, and how to read them. */
 export const MARKETING_WORD_KINDS: Record<string,

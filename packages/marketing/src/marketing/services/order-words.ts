@@ -2,7 +2,8 @@
 // The host's rulings and the gate's ruler both read it here.
 import type { MarketingStore } from "../ports";
 import {
-  MARKETING_WORD_KINDS, type MarketingLinks, type MarketingSaid,
+  MARKETING_WORD_KINDS, marketingChangeJob, type MarketingChangeAbout,
+  type MarketingLinks, type MarketingSaid,
 } from "./order-words-kinds";
 
 type Read = Pick<MarketingStore, "list">;
@@ -23,12 +24,11 @@ async function links(store: Read, client: string): Promise<MarketingLinks> {
 
 /** The order a change to a piece or a document is on, for its writer. */
 export async function marketingChangeOrder(store: Read, client: string,
-  about: object): Promise<string | undefined> {
-  const of = MARKETING_WORD_KINDS["client-change"]!({ about } as never,
-    await links(store, client));
-  if (!of.job) return undefined;
+  about: MarketingChangeAbout): Promise<string | undefined> {
+  const job = marketingChangeJob(about, await links(store, client));
+  if (!job) return undefined;
   const jobs = await listed<Job>(store, client, "job");
-  return jobs.find((j) => j.number === of.job)?.order;
+  return jobs.find((j) => j.number === job)?.order;
 }
 
 async function listed<T>(store: Read, client: string, kind: string):
@@ -76,14 +76,22 @@ export async function marketingOrderWords(store: Read, client: string,
         const line = { ...t,
           service: t.service ?? serviceOf.get(got.job ?? "") };
         all.push(line);
-        const at = t.order ?? got.order;
+        const at = t.order ?? got.order
+          ?? jobs.find((j) => j.number === got.job)?.order;
         if (own || (order !== undefined && at === order)) said.push(line);
+        // tied to nothing that has an order: every order reads it
+        else if (at === undefined && t.from === "client") {
+          loose.push({ kind, at: t.at, text: t.text });
+        }
       }
       if (r["floor"] && got.order === order) floors.push(r["floor"]);
     }
   }
-  const picked = unnamed && orders.size < 2 ? all : said;
-  return { order, floors, loose: loose.sort((a, b) =>
+  const whole = unnamed && orders.size < 2;
+  const picked = whole ? all : said;
+  const apart = whole ? loose.filter((l) =>
+    !all.some((t) => t.at === l.at && t.text === l.text)) : loose;
+  return { order, floors, loose: apart.sort((a, b) =>
     a.at.localeCompare(b.at)),
     said: picked.sort((a, b) => a.at.localeCompare(b.at)) };
 }
