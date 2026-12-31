@@ -81,3 +81,21 @@ The talk as filed:
   creative-director event: creative-director gave no confirmation.
 state open, stands undefined, ruler asked 3 time(s), text approved false
 ```
+
+## The manager's take-back (31 December, stand-in seats)
+
+The real engine on a real talk, no model call: the manager first answers
+with no points, is sent back with the reasons and answers again.
+
+```text
+asking 1: seat answers with no points
+asking 2: seat answers with every point
+managing-director [event]: managing-director was sent back: Sent back. A
+    decision must say: the client, order, piece and version it is about.
+    Sent back. A decision must say: wha...
+managing-director [ruling] +points: It may go on.
+managing-director [event]: the manager took the earlier decision back
+quality-reviewer [confirm] +points: I have it.
+generation-specialist [confirm] +points: I have it.
+state: confirmed, askings of the take-back: 2
+```
