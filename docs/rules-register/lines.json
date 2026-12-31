@@ -41340,6 +41340,21 @@
    ]
   },
   {
+   "id": "org/unused-files-allow.json:30",
+   "file": "org/unused-files-allow.json",
+   "line": 30,
+   "words": [
+    "\"docs/verification/legal-must.md\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/verdict-void.json:7",
    "file": "org/verdict-void.json",
    "line": 7,
