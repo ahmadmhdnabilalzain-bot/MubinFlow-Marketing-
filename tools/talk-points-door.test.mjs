@@ -1,6 +1,7 @@
 // Every app file that asks a seat for a ruling or its "I have it" hands
-// the seat's points to the door, and every counted asking says which move
-// it is or is named here as still open (org/talk-content.json).
+// the seat's points to the door, or is named here as still open
+// (org/talk-content.json). The refusal itself is run in the marketing
+// package's talk-points-row test.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,12 +42,6 @@ test('a planted seat that drops the points goes red', () => {
   assert.equal(unguarded(
     'have: marketingRuling(async () => ({ confirmed: true, words }))'),
   true);
-});
-
-test('the engine asks each ruling and receipt under its move', () => {
-  const engine = read('packages/engine/src/marketing/talk-verdict.ts');
-  assert.match(engine, /now, keep, "ruling"\)/);
-  assert.match(engine, /now, keep,\s*"receipt"\)/);
 });
 
 test('every model door of the app adds the points asked', () => {

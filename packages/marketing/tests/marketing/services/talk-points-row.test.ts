@@ -7,15 +7,36 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingTalksHeldTold } from "../../../src/marketing";
 import { marketingMemoryStore } from "../../../src/marketing/memory";
+import { pointed } from "../../../../../tools/lib/points-testkit.mjs";
 
 const AT = "2026-12-30T09:00:00.000Z", C = "demo";
 
+const opened = () => marketingTalkForced(marketingTalkOpen({
+  id: "g:ed", client: C, channel: "reader-panel",
+  opener: "arabic-editor", to: "copywriter",
+  question: "The line reads badly." }, AT));
+
+describe("a receipt that lacks a point, every time", () => {
+  it("files no confirmation and says what was left out", async () => {
+    let t: MarketingTalk = opened();
+    let asked = 0;
+    await expect(marketingTalkUp(t, {
+      rule: async () => pointed("ruling",
+        { stands: true, words: "It stands." }),
+      have: async () => { asked += 1;
+        return { confirmed: true, words: "I have it." }; },
+    }, () => AT, (x) => { t = x; })).resolves.toMatchObject({
+      state: "answered" });
+    expect(asked).toBeGreaterThan(0);
+    expect(t.turns.filter((x) => x.kind === "confirm")).toEqual([]);
+    expect(t.turns.some((x) => x.text.includes(
+      "left out: Sent back. An answer must say"))).toBe(true);
+  });
+});
+
 describe("a ruling that lacks a point, every time", () => {
   it("files no ruling and tells the team once, with what", async () => {
-    let t: MarketingTalk = marketingTalkForced(marketingTalkOpen({
-      id: "g:ed", client: C, channel: "reader-panel",
-      opener: "arabic-editor", to: "copywriter",
-      question: "The line reads badly." }, AT));
+    let t: MarketingTalk = opened();
     let asked = 0;
     await expect(marketingTalkUp(t, {
       rule: async () => { asked += 1;
