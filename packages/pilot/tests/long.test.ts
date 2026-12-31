@@ -32,9 +32,5 @@ describe("a long walk", () => {
       "Nothing is open: every step has been taken.");
     const kinds = readEntered(folder).map((e) => e.kind);
     expect(kinds).toContain("approve-document");
-    console.info("ZZ");
-    (await import("node:fs")).writeFileSync(
-      "/tmp/claude-0/s/876783934813/scratchpad/kinds.json", JSON.stringify(
-        readEntered(folder).map((e) => e.id)));
   }, 240_000);
 });

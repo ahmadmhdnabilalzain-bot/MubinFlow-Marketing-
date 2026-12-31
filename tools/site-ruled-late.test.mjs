@@ -57,13 +57,13 @@ test('the ruled change still unmet: the site is not built again',
 
 test('a document the client approved: shown to them before the build',
   async () => {
-    const o = await ruledOrder();
+    const o = await ruledOrder('website-copy');
     built(o.file);
-    const got = run(o, 'yes', 'arabic-brand-sheet', 'walk');
+    const got = run(o, 'yes', 'website-copy', 'walk');
     assert.equal(of(got, 'build').length, 0);
     assert.ok(got.order.awaiting.some((a) =>
-      a.artifact === 'arabic-brand-sheet' && a.version === 2));
-    assert.match(got.step.ran.message, /arabic-brand-sheet/);
+      a.artifact === 'website-copy' && a.version === 2));
+    assert.match(got.step.ran.message, /website-copy/);
   });
 
 for (const [name, more] of [['delivered', { delivered: true }],

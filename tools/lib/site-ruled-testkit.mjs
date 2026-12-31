@@ -30,6 +30,7 @@ const seat = async (s) => {
     if (mode !== 'same') change(was);
     return JSON.stringify({ body: was });
   }
+  if (/^edits-v\d+$/.test(s.step) && mode !== 'same') return edited(s.task);
   if (s.step === 'used-check') {
     if (mode === 'die') throw new Error('the line dropped');
     return JSON.stringify({ settled: mode !== 'no',
@@ -48,6 +49,16 @@ function change(body) {
     return;
   }
   lengthen(body);
+}
+
+/** The copy's writer: the ruled point done by one exact edit. */
+function edited(task) {
+  const texts = JSON.parse(task.split('[TEXTS]\n')[1]
+    .split('\n[END TEXTS]')[0]);
+  const { at, text } = texts.find((t) => /^[ -~]+ [ -~]+ [ -~]+$/
+    .test(t.text));
+  return JSON.stringify({ edits: [{ point: 'ruled', at, from: text,
+    to: `${text} today` }] });
 }
 
 /** The first run of words anywhere in the body gets the sentence. */

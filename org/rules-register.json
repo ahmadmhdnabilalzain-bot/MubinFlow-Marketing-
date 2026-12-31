@@ -16121,7 +16121,7 @@
    ],
    "check": "code",
    "evidence": [
-    "apps/web/tests/setup-screen.test.ts"
+    "tools/no-question-after-pay.test.mjs"
    ],
    "kinds": "all"
   },

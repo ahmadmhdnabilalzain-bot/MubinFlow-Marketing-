@@ -50,14 +50,9 @@ export const NO_SEAMS: SocialSeams = {
     + "connected on this host"] }),
   repair: async (_c, _o, p) => p, revise: async (_c, _o, p) => p };
 
-/** The pieces of a paid order: its `content` lines when the tier priced
- * them; else the smallest package, twice a week (4ci), over the days of
- * the order's period, and never fewer than one. */
-export function piecesOf(o: { lines: { kind: string; quantity: number }[];
-  period: { days: number } }): number {
-  const n = o.lines.filter((l) => l.kind === "content")
-    .reduce((t, l) => t + l.quantity, 0);
-  if (n > 0) return n;
+/** The pieces of a paid order: the smallest package, twice a week (4ci),
+ * over the days of the order's period, and never fewer than one. */
+export function piecesOf(o: { period: { days: number } }): number {
   return Math.max(1, Math.floor(2 * o.period.days / 7));
 }
 

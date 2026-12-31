@@ -82,11 +82,7 @@ function settle(artifact: string, body: any) {
     body.customers.sourceOfClaims = seen(body.customers.sourceOfClaims);
     for (const c of body.competitors) c.evidence = seen(c.evidence);
     body.budget.mediaMonthly = { notKnown: "The owner enters the sums "
-      + "at set-up", askedOf: "the owner" };
-    const q = body.questionsForClient?.questions ?? [];
-    body.questionsForClient = { questions: [...q, { field:
-      "budget.mediaMonthly", group: "money", ask: "How much a month can "
-      + "go on advertising?", why: "It sets the size of every plan." }] };
+      + "at set-up" };
   }
   if (artifact === "research-dossier" && body.summary) unsaid(body);
 }

@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { MARKETING_SHOWN } from "@payroll/contract";
+import { MARKETING_LIFECYCLE, MARKETING_SHOWN } from "@payroll/contract";
 import { marketingQueue } from "../../../src/marketing";
 import { action, uid } from "../kit";
 import {
   PLAN_DOCS, peopleRig, plannedRig, setSwitch, storePlanDocs, storePost,
 } from "./people-kit";
 
-const PLAN = MARKETING_SHOWN as readonly string[];
+// of the papers a client may read, those our manager's step releases
+const PLAN = MARKETING_SHOWN.filter((a) =>
+  MARKETING_LIFECYCLE[a].release) as readonly string[];
 const list = async (r: any, c: string) =>
   ((await r.host.ports.store.list(r.client, c)) as any).records
     .map((x: any) => x.record);

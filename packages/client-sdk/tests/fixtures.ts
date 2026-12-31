@@ -3,7 +3,7 @@
 export const FIXTURES: Record<string, unknown> = {
   me: { client: "olive-cafe", name: "Sara Khan", role: "owner",
     business: "Olive Cafe", email: "owner@olive.example", phone: null },
-  home: { firstName: "Sara", waiting: 1, openQuestions: 2,
+  home: { firstName: "Sara", waiting: 1,
     setup: { done: 3, of: 5 }, targets: [] },
   orders: { orders: [{ id: "ord-1", service: "website",
     period: { start: "2026-12-01", end: "2026-12-31" },
@@ -12,8 +12,6 @@ export const FIXTURES: Record<string, unknown> = {
     period: { start: "2026-12-01", end: "2026-12-31" }, state: "paid",
     stage: "in-progress", job: "job-1", title: "December",
     openedAt: "2026-12-01T08:00:00Z", timeline: [] },
-  questions: { brief: null },
-  answer: { ok: true },
   reports: { today: "2026-12-20", span: 30, targets: [], posts: [],
     alarms: [], learning: null },
   accounts: { accounts: [], links: [] },

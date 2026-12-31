@@ -40,13 +40,12 @@ export async function pieceChain(r: Road) {
   expect(st.steps).toHaveLength(0);
   const made = { pieces: await n("piece"), mediaJobs: await n("media-job"),
     posts: await n("post"), actions: await n("action") };
-  // the only actions are the report and the weekly update shown to the
-  // client (the account manager's `show` step); no piece is acted on
-  const acts: any = await r.w.ports.store.list(r.client, "action" as never);
-  expect(acts.records.map((x: any) => x.record.classId).sort())
-    .toEqual(["send-client-update", "send-client-update"]);
+  // no report and no update yet: a social order's report is written from
+  // what was published, and nothing is; no piece is acted on either
+  expect(Object.keys(count).filter((k) => /report:|client-update:/.test(k)
+    && !k.startsWith("status-report:"))).toEqual([]);
   expect(made).toMatchObject({ pieces: 3, mediaJobs: 3, posts: 0,
-    actions: 2 });
+    actions: 0 });
   // the service's own step: each released piece with a rendered file
   // becomes a post at its slot and an action that waits for the client
   const posted = await storeApprovedPosts(r.w.ports.store, r.client,
@@ -57,7 +56,7 @@ export async function pieceChain(r: Road) {
   expect(posted.filter((x) => x.state === "left")).toHaveLength(4);
   Object.assign(made, { posts: await n("post"),
     actions: await n("action") });
-  expect(made).toMatchObject({ posts: 3, actions: 5 });
+  expect(made).toMatchObject({ posts: 3, actions: 3 });
   r.acct.add("The piece chain", "Creative direction starts by itself; the "
     + "seven pieces' briefs, copy, plans, cuts, grades and sounds were "
     + "made by the agents through the queue; 3 films were rendered "

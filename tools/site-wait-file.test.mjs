@@ -45,7 +45,7 @@ test('an approval on a copy writes the copy alone', async () => {
     const own = path.join(path.dirname(file), 'docs', 'website-copy.json');
     assert.ok(JSON.parse(fs.readFileSync(own, 'utf8')).envelope
       .clientApproval);
-    assert.equal(siteDocsView(file).docs[2].state, 'approved');
+    assert.equal(siteDocsView(file).docs[0].state, 'approved');
   } finally { done(); }
 });
 

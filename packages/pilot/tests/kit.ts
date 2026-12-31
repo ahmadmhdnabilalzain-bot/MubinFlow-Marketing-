@@ -103,15 +103,12 @@ export function scripted(seen: MarketingTask[] = []):
       }
       // the media budget of the brief is the boosting sum the client
       // entered at set-up, where it entered one
-      const bb = doc?.body as { budget?: Record<string, unknown>;
-        questionsForClient?: { questions?: { field: string }[] } } | undefined;
+      const bb = doc?.body as { budget?: Record<string, unknown> }
+        | undefined;
       if (t.artifact === "client-brief" && bb?.budget) {
         const cap = await ceilings(r);
         if (cap) {
           bb.budget["mediaMonthly"] = cap.boostingAndOthers;
-          bb.questionsForClient = { questions: (bb.questionsForClient
-            ?.questions ?? []).filter((q) =>
-            q.field !== "budget.mediaMonthly") };
         }
       }
       await dispatched(t, r, c.tool, c.input);

@@ -15,7 +15,6 @@ import { askLabel } from "../../../lib/ask-label";
 import { noticeLines } from "../../../lib/notice-lines";
 import { PayStep } from "../../../components/signup/pay-step";
 import { SeoGeoNote } from "../../../components/client/seo-geo-note";
-import { lineNamer } from "../../../lib/line-text";
 import { waitingFor } from "../../../server/data/waiting";
 import { clientWorld } from "../../../server/signup";
 import { seatForClient } from "../../../server/signup-seat";
@@ -70,7 +69,6 @@ export default async function Checkout({ params, searchParams }: {
   const chosen = serviceChat(q["service"] ?? "website")?.intake
     ?? "website";
   const locale = isLocale(raw) ? raw : "en";
-  const name = await lineNamer();
   return <Frame title={a?.business ? t("title", { business: a.business })
       : t("titleNoName")}
     lead={t("lead")}>
@@ -131,7 +129,7 @@ export default async function Checkout({ params, searchParams }: {
       : <table className="mt-3 w-full text-sm"><tbody>
         {order.lines.map((l, i) => <tr key={i}
           className="border-t border-line">
-          <td className="py-1.5">{name(l.description)}
+          <td className="py-1.5">{l.description}
             <SeoGeoNote description={l.description} /></td>
           <td className="text-end" dir="ltr">
             {num(locale, l.quantity)} × {aed(l.unitFils)}

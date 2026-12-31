@@ -17,16 +17,6 @@
    "en": "Have a look and pick the one you like."
   },
   {
-   "id": "client.notices.questionWaitingTitle",
-   "ar": "نحتاج إجابة واحدة منك",
-   "en": "We need one answer from you"
-  },
-  {
-   "id": "client.notices.questionWaitingBody",
-   "ar": "هناك سؤال ينتظرك حتى يستمر العمل.",
-   "en": "A question is waiting so your work can go on."
-  },
-  {
    "id": "client.notices.briefToApproveTitle",
    "ar": "ملخص مشروعك جاهز للاعتماد",
    "en": "Your brief is ready to approve"

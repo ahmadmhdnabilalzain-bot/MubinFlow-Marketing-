@@ -1140,6 +1140,10 @@
    "files": ["packages/marketing/src/marketing/services/asked-person.ts"]
   },
   {
+   "why": "files one row to the team for a missed line; it asks nobody",
+   "files": ["packages/marketing/src/marketing/services/asked-gap.ts"]
+  },
+  {
    "why": "one reading of a client's change against a closed list of pictures",
    "files": ["tools/lib/change-picture.mjs"]
   },
@@ -1194,7 +1198,7 @@
   {
     "why": "what a message must hold; its caller's channel does the asking",
     "files": ["packages/contract/src/marketing-talk-content.ts",
-      "tools/lib/unread-ask.mjs"]
+      "tools/lib/talk-points.mjs", "tools/lib/unread-ask.mjs"]
   },
   {
    "why": "reads a seat's verdict into the engine's moves for the channels",
@@ -1317,7 +1321,6 @@
     "packages/vision/src/index.ts",
     "apps/web/src/app/client/piece/[id]/page.tsx",
     "apps/web/src/components/client/job-cards.tsx",
-    "apps/web/src/server/open-question.ts",
     "apps/web/src/server/profile-node.ts",
     "packages/intake-reader/src/session.ts",
     "packages/marketing/src/marketing/services/intake-chat-profile.ts",

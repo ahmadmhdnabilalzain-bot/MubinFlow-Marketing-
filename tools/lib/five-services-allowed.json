@@ -738,33 +738,11 @@
     ");"],
    ["guard","const r = await open(await journalled({ cameBy: \"proposal\" }));"]
   ],
-  "apps/web/src/lib/new-work.ts": [
-   ["refused",
-    "const EN_UNSOLD = en(\"app|menu|flyer|bro",
-    "chure|leaflet|poster|banner\""],
-   ["refused",
-    "+ \"|signage|sign ?board|packaging\");"]
-  ],
   "apps/web/src/messages/en.json": [
    ["the brochure or about-us paper a client gives us, not a service",
     "\"profile\": \"Company profile\","],
    ["the brochure or about-us paper a client gives us, not a service",
     "\"profileHint\": \"A brochure or about-us paper.\","]
-  ],
-  "apps/web/tests/new-work.test.ts": [
-   ["refused",
-    "it.each([\"a flyer please\", \"Can you also",
-    " design a menu?\","],
-   ["refused",
-    "\"Please make us a brochure too\", \"We als",
-    "o need an app\","],
-   ["refused",
-    "\"Shop sign, boxes and the delivery van\",",
-    " \"We hand out flyers\","]
-  ],
-  "apps/web/tests/open-question-answer.test.ts": [
-   ["refused",
-    "expect(await answer(\"a flyer please\"))"]
   ],
   "clean-pool/websites/cases/bbf.md": [
    ["feature",

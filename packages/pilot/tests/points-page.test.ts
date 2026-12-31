@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { pointsBlock } from "../src/page-docs";
 
 const point = { id: "ops-1", by: "operations-manager", version: 1,
-  kind: "blocking", ground: "fact", text: "A <figure> with no basis",
+  kind: "blocking", ground: "fact", wrong: "A <figure> with no basis",
   rule: "a figure has a basis", state: "fixed",
   closedBy: "operations-manager", closedIn: 2, notFixed: 1 };
 

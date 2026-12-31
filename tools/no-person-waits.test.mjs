@@ -43,7 +43,7 @@ test('4qp: planted violations are caught (the check can fail)', () => {
   for (const f of fs.readdirSync(LIFE)) {
     fs.copyFileSync(path.join(LIFE, f), path.join(d, f));
   }
-  const p = path.join(d, 'onboarding.json');
+  const p = path.join(d, 'production.json');
   fs.writeFileSync(p, fs.readFileSync(p, 'utf8')
     .replace('"releasedBy": "client"', '"releasedBy": "person"'));
   assert.equal(lifecycleViolations(d, ARTS).length, 1);

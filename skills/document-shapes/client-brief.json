@@ -15,8 +15,7 @@
     {"heading": "9. Brand and assets", "key": "brandAndAssets"},
     {"heading": "10. Channels and history", "key": "channelsAndHistory"},
     {"heading": "11. Baseline", "key": "baseline"},
-    {"heading": "12. Constraints and permits", "key": "constraintsAndPermits"},
-    {"heading": "13. Questions for the client", "key": "questionsForClient"}
+    {"heading": "12. Constraints and permits", "key": "constraintsAndPermits"}
   ],
   "headerKeys": ["sectorWords", "sector", "sectorNew", "positioning"],
   "body": {
@@ -1128,35 +1127,6 @@
           "blackoutDates"
         ],
         "additionalProperties": false
-      },
-      "questionsForClient": {
-        "anyOf": [
-          {
-            "type": "object",
-            "properties": {
-              "questions": {
-                "minItems": 1,
-                "type": "array",
-                "items": {"$ref": "#/$defs/__schema71"}
-              }
-            },
-            "required": ["questions"],
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "properties": {
-              "notApplicable": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 100000,
-                "aim": 300
-              }
-            },
-            "required": ["notApplicable"],
-            "additionalProperties": false
-          }
-        ]
       }
     },
     "required": [
@@ -1173,8 +1143,7 @@
       "brandAndAssets",
       "channelsAndHistory",
       "baseline",
-      "constraintsAndPermits",
-      "questionsForClient"
+      "constraintsAndPermits"
     ],
     "additionalProperties": false,
     "$defs": {

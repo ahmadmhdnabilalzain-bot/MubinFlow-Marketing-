@@ -7,7 +7,6 @@ import type {
   MarketingTaskUpdateInput,
 } from "@payroll/contract";
 import { marketingTalkOpen } from "@payroll/engine/marketing";
-import { marketingBriefAsks } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
 } from "../ports";
@@ -27,7 +26,6 @@ import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 import { marketingTalkCancelled } from "./talks";
-import { marketingKeptAll } from "./talks-read";
 
 const STATE = { started: "running", blocked: "waiting-for-person",
   done: "done" } as const;
@@ -194,7 +192,6 @@ export async function marketingToAgent(env: MarketingToolEnv,
     replay: r.replay } }) : marketingToolNo("store-failed", r.message);
 }
 
-const SIGNED = ["signed-off", "released"];
 const SOURCE_WORDS = /source|reading|figure|post|connected|not read|leader/i;
 
 /** A missing source is a state, not a fault: where a platform of the
@@ -211,38 +208,6 @@ async function lacksSource(env: MarketingToolEnv,
   return can.some((c) => !c);
 }
 
-/** The field of the signed brief's questions that the summary names as
- * missing, or null: a field already asked of the client is no reason
- * to escalate. The summary names a field by its path or its last word. */
-async function askedField(env: MarketingToolEnv, i: MarketingEscalateInput):
-  Promise<string | null> {
-  return i.reason !== "missing-input" ? null
-    : marketingBriefFieldIn(env, i.summary);
-}
-
-/** The field of the signed brief's questions that `said` names, or
- * null: `escalate` and `consult` both refuse what is already asked. */
-export async function marketingBriefFieldIn(env: MarketingToolEnv,
-  said: string): Promise<string | null> {
-  const { run, ports } = env;
-  const l = await marketingKeptAll(ports.store, run.client, "document",
-    (d) => d.envelope.artifact === "client-brief"
-    && SIGNED.includes(d.envelope.status));
-  // what the brief already asks is not known: nothing is raised
-  if (l.is === "unread") throw new Error(l.why);
-  const top = l.records.map((r) => r.record).sort((a, b) =>
-    b.envelope.version - a.envelope.version)[0];
-  if (top === undefined) return null;
-  const low = said.toLowerCase();
-  const hit = marketingBriefAsks(top.body).find((a) => {
-    const last = a.field.split(".").filter((x) => !/^\d+$/.test(x))
-      .at(-1) ?? a.field;
-    return low.includes(a.field.toLowerCase())
-      || low.includes(last.toLowerCase());
-  });
-  return hit?.field ?? null;
-}
-
 /** `escalate`: a task to an agent, or an inbox item to a person; never
  * both, and never for another client. */
 export async function marketingToolEscalate(env: MarketingToolEnv,
@@ -256,13 +221,6 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
   if (marketingOnlyPointer(i.summary)) {
     return marketingToolNo("bad-input", "say what happened, on which piece "
       + "and what you ask: a pointer to a document alone is not a matter");
-  }
-  const asked = await askedField(env, i);
-  if (asked !== null) {
-    return marketingToolNo("not-ready", `${asked} is already asked of the `
-      + "client in the signed brief's questions: a missing answer is a "
-      + 'state, not a fault. Write "not known" with who is asked, and go '
-      + "on with the rest of your document");
   }
   if (await lacksSource(env, i)) {
     return marketingToolNo("not-ready", "a source that is not connected "

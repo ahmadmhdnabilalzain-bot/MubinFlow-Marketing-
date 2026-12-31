@@ -67,16 +67,6 @@
    "en": "Amount due (AED)"
   },
   {
-   "id": "client.invoice.line-content",
-   "ar": "محتوى",
-   "en": "Content"
-  },
-  {
-   "id": "client.invoice.line-boosting",
-   "ar": "ترويج",
-   "en": "Boosting"
-  },
-  {
    "id": "client.invoice.line-service",
    "ar": "خدمة",
    "en": "Service"

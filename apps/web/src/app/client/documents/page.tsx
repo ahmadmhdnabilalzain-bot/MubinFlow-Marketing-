@@ -15,8 +15,7 @@ export const dynamic = "force-dynamic";
 
 const ERRORS = ["wrong-word", "changed", "no-note", "not-ready"];
 
-/** The website brief, the Arabic brand sheet and the site copy, approved
- * together with the client's confirming word. */
+/** The site copy, approved with the client's confirming word. */
 export default async function Documents({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>> }) {
   const seat = await requireClientPerson();

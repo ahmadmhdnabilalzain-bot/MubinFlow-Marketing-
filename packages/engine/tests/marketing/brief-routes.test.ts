@@ -6,9 +6,6 @@ import {
   marketingBriefRoute, marketingPlanLanguages,
 } from "../../src/marketing/brief-routes";
 import { marketingBriefReview } from "../../src/marketing/brief-review";
-import {
-  marketingQuestionRefusal, marketingQuestionsView,
-} from "../../src/marketing/brief-standing";
 
 /* The open fields of the brief, found from its own schema: a field
  * whose value may be "not known". A new one without a route fails. */
@@ -73,56 +70,16 @@ describe("every open field of the brief has a route to its answer", () => {
   });
 });
 
-describe("the host refuses a question already answered (4bp)", () => {
-  const body = { snapshot: { legalName: "Sample Trading LLC",
-    phone: { notKnown: "x", askedOf: "owner" } } };
-  it("refuses a field recorded from the site, profiles or licence", () => {
-    expect(marketingQuestionRefusal("snapshot.address", body,
-      ["snapshot.address"])).toMatch(/recorded/);
-  });
-  it("refuses a field the brief already holds", () => {
-    expect(marketingQuestionRefusal("snapshot.legalName", body))
-      .toMatch(/known/);
-  });
-  it("refuses a field set on the set-up screen", () => {
-    for (const f of ["settings.messages", "settings.considerArabic"]) {
-      expect(marketingQuestionRefusal(f, body), f).toMatch(/set-up/);
-    }
-  });
-  it("lets the interview ask for business facts (5by)", () => {
-    for (const f of ["settings.offers", "settings.leads",
-      "settings.focus"]) {
-      expect(marketingQuestionRefusal(f, body), f).toBeNull();
-    }
-  });
-  it("lets a field nothing has answered through", () => {
-    expect(marketingQuestionRefusal("snapshot.phone", body)).toBeNull();
-  });
-  it("leaves a refused question out of the view", () => {
-    const q = (field: string) => ({ field, group: "business",
-      ask: "a", why: "b" });
-    const b = { ...body, questionsForClient: { questions:
-      [q("snapshot.legalName"), q("snapshot.phone")] } };
-    const out = marketingQuestionsView(b, []).flatMap((g) =>
-      g.questions.map((x) => x.field));
-    expect(out).toEqual(["snapshot.phone"]);
-  });
-});
-
-describe("a brief that asks what was read is returned (4bp)", () => {
-  const NK = { notKnown: "x", askedOf: "owner" };
-  const brief = { snapshot: { phone: NK }, questionsForClient: {
-    questions: [{ field: "snapshot.phone", group: "business",
-      ask: "a", why: "b" }] } };
+describe("leaving out what was read is returned (4bp)", () => {
   const read = (recorded: string[]) => marketingBriefReview({
-    body: brief, stated: "", observed: "",
-    recorded });
+    body: { snapshot: { phone: { notKnown: "x" } } }, stated: "",
+    observed: "", recorded });
   it("returns it when the field was read from the licence", () => {
     const r = read(["snapshot.phone"]);
     expect(r.ok ? [] : r.faults.map((f) => f.code))
-      .toEqual(["recorded-question"]);
+      .toEqual(["already-answered"]);
   });
-  it("lets the question through when nothing was read", () => {
+  it("lets it be left out when nothing was read", () => {
     expect(read([]).ok).toBe(true);
   });
 });

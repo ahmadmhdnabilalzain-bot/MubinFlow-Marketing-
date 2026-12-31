@@ -1,7 +1,6 @@
 // Wires the client API's ports to the loaders the pages already use.
 import type { ClientApiPorts } from "@payroll/marketing-client-api";
 import { asksOf } from "./data/mine-ask";
-import { saveAnswersOf } from "./data/mine-answers";
 import { figuresOf } from "./data/mine-figures";
 import { accountOf, historyOf, jobsOf, notesOf } from "./data/mine-api";
 import { briefOf } from "./data/mine-brief";
@@ -12,7 +11,6 @@ import { conceptChatOf, sayConcepts } from
 import { moneyOf } from "./data/mine-money";
 import { truthOf } from "./data/order-truth";
 import { paymentsOn } from "./flags";
-import { questionsOf } from "./data/mine-questions";
 import { setupOf } from "./data/mine-setup";
 import { runChat, viewChat } from "./chat";
 import { sayNow } from "./chat-desk-post";
@@ -44,13 +42,6 @@ const orderRows = async (s: Seat, c: string) => {
 /** The ports of the client API over this process's host. */
 export const apiPorts: ClientApiPorts = {
   account: w(accountOf), setup: w(setupOf), asks: w(asksOf),
-  questions: w(questionsOf),
-  saveAnswers: w(async (s, c, a: Record<string, string>) => {
-    const r = await saveAnswersOf(s, c, a);
-    return r.ok ? { ok: true as const, value: true as const }
-      : { ok: false as const, code: r.code ?? "refused",
-        message: r.message ?? "not saved" };
-  }),
   figures: w(figuresOf), orders: w(orderRows),
   jobs: w(jobsOf), history: w(historyOf),
   chat: async (_s, c, service) => viewChat(c, service),
