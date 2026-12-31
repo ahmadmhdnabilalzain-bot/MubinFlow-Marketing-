@@ -3,7 +3,9 @@
 // tries and a clock step that keeps failing
 // are alerted to our team once, with the reason; and a client who waits
 // for the work reads that we are on it, never that it goes on.
-import { rowSeat, type MarketingAgentId } from "@payroll/contract";
+import {
+  rowSeat, TEAM_QUEUE, type MarketingAgentId,
+} from "@payroll/contract";
 import { marketingPeriodAt } from "@payroll/marketing/marketing";
 import {
   clearMatter, delayed, delayMatter, delayPassed, fileMatter,
@@ -12,6 +14,7 @@ import {
 import type { Unit } from "@payroll/marketing-queue";
 import type { ProdHost } from "./build";
 import { agentOfUnit } from "./config";
+import { GIVEN_UP } from "./day-reads";
 import { rowNameOf } from "./work-names";
 import { pgRecords } from "./kv";
 import { serviceHost } from "./service-host";
@@ -175,10 +178,14 @@ export async function readBlocked(h: ProdHost, client: string,
  * unit declares; `client` is "host" where it is no one client's. */
 async function toAgent(h: ProdHost, key: string, client: string,
   seat: string | undefined, why: string): Promise<void> {
-  await fileMatter({ records: pgRecords(h.db, h.time.iso) } as never,
-    `${client}/stopped/${key}`, { client, kind: "triage",
-      at: h.time.iso(), seat: rowSeat(seat, `the stopped ${key}`),
-      reasons: [why] });
+  const records = pgRecords(h.db, h.time.iso);
+  const at = `${client}/stopped/${key}`;
+  // the days a platform was given up on stay written on its row
+  const had = await records.get<{ reasons: string[] }>(TEAM_QUEUE, at);
+  const given = had?.reasons.filter((r) => r.endsWith(GIVEN_UP)) ?? [];
+  await fileMatter({ records } as never, at, { client, kind: "triage",
+    at: h.time.iso(), seat: rowSeat(seat, `the stopped ${key}`),
+    reasons: [why, ...given.slice(-30)] });
 }
 
 /** It ran again: its agent's row is over. */

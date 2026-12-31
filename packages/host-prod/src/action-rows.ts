@@ -2,7 +2,7 @@
 // tells an agent of has its own row, under the action's id. A post that
 // ends unsent has its row already (worker-finish.ts). The row closes
 // when a later pass finds that action done.
-import { rowSeat } from "@payroll/contract";
+import { rowSeat, TEAM_QUEUE } from "@payroll/contract";
 import { clearMatter, fileMatter } from "@payroll/marketing-worker-service";
 import type {
   MarketingStore, MarketingWorkerResult,
@@ -22,12 +22,19 @@ export function actionRows(store: MarketingStore, env: Env,
   at: () => string): ActionRows {
   const key = (client: string, id: string) =>
     `${client}/stopped/action-${id}`;
-  /** Rows of actions that have since been done are over. */
+  /** Rows of actions that have since been done are over. Only the
+   * actions of the client's open rows are read. */
   async function closeDone(client: string) {
-    const all = await store.list(client, "action", (a) => a.state === "done");
-    if (!all.ok) throw new Error(`the actions cannot be read: ${all.code}`);
-    for (const { record } of all.records) {
-      await clearMatter(env, key(client, record.id));
+    const prefix = key(client, "");
+    const rows = await env.records.list<{ status: string }>(TEAM_QUEUE,
+      prefix);
+    for (const row of rows.filter((r) => r.value.status === "open")) {
+      const a = await store.get(client, "action",
+        row.key.slice(prefix.length));
+      // an action that is gone is a person's to close
+      if (!a.ok && a.code === "not-found") continue;
+      if (!a.ok) throw new Error(`the action cannot be read: ${a.code}`);
+      if (a.record.state === "done") await clearMatter(env, row.key);
     }
   }
   async function file(client: string, r: MarketingWorkerResult) {

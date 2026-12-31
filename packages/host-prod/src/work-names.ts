@@ -42,10 +42,15 @@ function paymentOf(body: string): string {
   return field(e.data?.object?.id ?? e.session ?? e.id, "payment");
 }
 
-/** What a finishing act makes: of its order or job, the piece and the
- * act. A fresh try has a new key and the same name. */
+/** What a finishing act makes. A piece's id is its slot in a calendar
+ * and comes again in another job or month, so the job (where the task
+ * is billed to one) and the period stand before it; a draft is not the
+ * deliverable. A fresh try has a new key and the same name. */
 const made = (p: FinishPayload): string => [
+  ...(p.run?.task?.jobNumber ? [p.run.task.jobNumber] : []),
+  field(p.run?.task?.period, "period"),
   field(p.job?.piece, "piece"), field(p.job?.act, "act"),
+  ...(p.job?.engine === "draft" ? ["draft"] : []),
 ].join(".");
 
 export const WORK: { [K in UnitKind]:
