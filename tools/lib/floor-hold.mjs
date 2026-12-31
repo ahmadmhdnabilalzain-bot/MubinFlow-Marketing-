@@ -188,7 +188,7 @@ async function comeBack(v, t, seats, put) {
   const s = seats ?? judgeSeats({ job: v.jobNumber });
   const at = new Date().toISOString();
   put(await withOrderFile(v.orderFile,
-    () => askAgain(v.jobNumber, s)(t, at)));
+    () => askAgain(v.jobNumber, s)(t, at, put)));
 }
 
 /** The person's release: their words are filed, then whoever is still
