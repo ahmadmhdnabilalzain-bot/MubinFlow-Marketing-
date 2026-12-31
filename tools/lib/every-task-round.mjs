@@ -49,7 +49,7 @@ const HELD_WRITERS = ['floor-hold', 'held-file', 'held-list', 'held-rows',
 function heldRows(file, text) {
   const lists = /\bwriteList\b[^;]*from\s+['"][^'"]*held-list\.mjs/
     .test(text) && !HELD_WRITERS.includes(file)
-    ? [...text.matchAll(/\bwriteList\b/g)].slice(0, 1) : [];
+    ? [/\bwriteList\b/.exec(text)].filter(Boolean) : [];
   const pushed = file === 'tools/lib/held-row.mjs' ? []
     : [...text.matchAll(/approvals[^;]{0,80}kind:\s*['"]held['"]/g)];
   return [...lists, ...pushed].map((m) => ['the held rows', m.index]);

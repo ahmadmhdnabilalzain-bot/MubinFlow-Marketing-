@@ -1,6 +1,7 @@
 // The spend gate refused a make (LEDGER 5dp): held at once with one row
 // that says the cap and the sum, and not tried on every run. It is looked
 // at again when the row is answered, the cap changes, or after 6 hours.
+import { seatsOf } from './gen-loop-talk.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { rowsFor } from './gen-loop-part.mjs';
@@ -50,7 +51,7 @@ export async function gated(ctx, shelf, fn) {
     if (!(e instanceof UsageRefusal)) throw e;
     console.error(e.message);
     kept.put({ at: Date.now(), cap: capNow(dir), why: e.message });
-    const row = { order: at.order, matter, seat: ctx.job.madeBy,
+    const row = { order: at.order, matter, seat: seatsOf(ctx).maker,
       why: e.message };
     if (dir) fileHeldIn(dir, row);
     else rowOn(at.on, row);

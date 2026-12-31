@@ -151,3 +151,15 @@ test('nobody goes round a door, at any depth', () => {
   assert.ok(files.includes('tools/lib/visit/rental.mjs'));
   assert.deepEqual(goneRound(src, files), []);
 });
+
+test('a live run files a stranger\'s held row for the manager', () => {
+  const had = process.env.NODE_TEST_CONTEXT;
+  delete process.env.NODE_TEST_CONTEXT;
+  try {
+    const row = heldRow({ order: 'J1', matter: 'm', seat: 'gateway',
+      why: 'it is held' });
+    assert.equal(row.seat, 'account-manager');
+  } finally {
+    process.env.NODE_TEST_CONTEXT = had;
+  }
+});

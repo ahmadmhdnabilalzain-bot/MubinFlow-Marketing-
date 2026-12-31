@@ -4,6 +4,7 @@
 // named fault makes it again, two at most, and the judge who named it
 // reads the new one (made-talk.mjs). The count is written before
 // each call, and what is on file is judged or taken, never bought again.
+import { seatsOf } from './gen-loop-talk.mjs';
 import { judgedOnClock } from "./first-judging.mjs";
 import { gated } from "./make-gate.mjs";
 import { rowsFor } from "./gen-loop-part.mjs";
@@ -256,7 +257,7 @@ async function passes(ctx, shelf, at, steps) {
 /** Files that `ctx`'s made thing is held, with why; answers `why`. */
 function held(ctx, shelf, why) {
   const { order, dir, on } = rowsFor(ctx);
-  const row = { order, matter: madeTalkId(ctx.job), seat: ctx.job.madeBy,
+  const row = { order, matter: madeTalkId(ctx.job), seat: seatsOf(ctx).maker,
     why };
   if (dir ?? shelf.dir) fileHeldIn(dir ?? shelf.dir, row);
   else rowOn(on, row);

@@ -18,6 +18,8 @@ export function sourceOf(root, overlay = {}) {
       && fs.statSync(path.join(root, rel)).isFile());
   const walk = (dir, skip = /(^|\/)node_modules\//) => fs.readdirSync(
     path.join(root, dir), { withFileTypes: true }).flatMap((e) => {
+    // a hidden folder is a run's scratch, gone before it is read
+    if (e.name.startsWith('.')) return [];
     const at = `${dir}/${e.name}`;
     if (e.isDirectory()) return skip.test(`${at}/`) ? [] : walk(at, skip);
     return e.isFile() && !skip.test(at) && !e.name.includes('.test.')
