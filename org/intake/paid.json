@@ -29,6 +29,16 @@
      "ownYes": true, "usedBy": ["all/client-brief"]
     },
     {
+     "id": "socialPages", "field": "socialPages", "required": true,
+     "en": [
+      "Which social pages of yours are not on your website? Send",
+      "their addresses; with no website, send them all, or say none."
+     ],
+     "what": "Their social pages not on the website",
+     "usedBy": ["all/client-brief"], "readFrom": ["site-text"],
+     "inHand": "The addresses, or none", "answer": "fact", "ownYes": true
+    },
+    {
      "id": "offer", "field": "offer", "required": true,
      "en": [
       "What is the offer, its dates and conditions, and is",
@@ -245,13 +255,6 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "tier", "field": "tier", "required": true,
-     "en": ["Which of our ad packages do you take?"],
-     "what": "Which ad package they take", "usedBy": ["paid/ads-order"],
-     "readFrom": [], "inHand": "The package named", "answer": "fact",
-     "ownYes": true
-    },
-    {
      "id": "runDates", "field": "runDates", "required": true,
      "en": ["How long should the ads run: the start and end date?"],
      "what": "Start and end of the run", "usedBy": ["paid/ads-order"],
@@ -261,8 +264,8 @@
     {
      "id": "identity", "field": "identity", "required": true,
      "en": [
-      "Which identity do ads come from: your Facebook page and",
-      "Instagram, TikTok, Snapchat, LinkedIn page, X, Reddit,",
+      "Which of your pages should the ads come from: Facebook,",
+      "Instagram, TikTok, Snapchat, LinkedIn, X, Reddit or",
       "YouTube, and who owns the Meta business account?"
      ],
      "what": "Identity per platform and Meta owner",
@@ -424,12 +427,12 @@
      "id": "metaPage", "field": "metaPage", "required": false,
      "en": [
       "Which Facebook Page do you manage, and is your Instagram",
-      "account linked to it? Send the address."
+      "account linked to it?"
      ],
      "what": "The Facebook page the client manages",
      "usedBy": ["paid/ads-order", "paid/access-checklist"],
      "readFrom": ["social"],
-     "inHand": "The page address and that they manage it", "answer": "fact",
+     "inHand": "Which page, and that they manage it", "answer": "fact",
      "ownYes": true, "notNeeded": "Facebook and Instagram are not chosen",
      "skipIf": {
       "line": "channels", "lacks": ["facebook", "instagram", "meta"]

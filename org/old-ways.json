@@ -281,13 +281,15 @@
            "words": ["\\bADS_TIERS\\b", "CHOOSE_PACKAGE",
                      "bad-tier", "noTiers", "choose a tier",
                      "(checkout|me)\\.tier\\b",
-                     "ServicePrice\\b"],
+                     "ServicePrice\\b", "\\bad packages?\\b",
+                     "\"(id|field)\": *\"tier\"", "\\bq\\.tier\\b"],
            "only": ["^packages/[^/]+/src/",
                     "^apps/[^/]+/src/(?!messages/arabic-records/)",
                     "^apps/web/scripts/", "^tools/(?!.*test)", "^agents/",
-                    "^org/client-arabic/groups/"],
-           "plant": {"file": "apps/web/src/a.ts",
-                     "text": "error: \"bad-tier\""}
+                    "^org/client-arabic/groups/",
+                    "^org/client-arabic/held", "^org/intake/"],
+           "plant": {"file": "org/intake/a.json",
+                     "text": "Which of our ad packages do you take?"}
           },
           {
            "id": "5dj",
