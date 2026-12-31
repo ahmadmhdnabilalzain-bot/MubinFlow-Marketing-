@@ -13,6 +13,10 @@
    1,
    "thrown after its tries as SeatDown, the error kept as cause"
   ],
+  "packages/edit-remote/src/gateway.ts": [
+   1,
+   "storage, no seat is asked"
+  ],
   "packages/intake-reader/src/session.ts": [
    1,
    "a client chat turn: the client is told, no step counts a try"

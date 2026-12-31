@@ -114,7 +114,7 @@ jobs:
           - part: gates
             command: npm run test:gates
           - part: engines
-            command: npm run test:py
+            command: npm run test:files && npm run test:py
           - part: validate
             command: npm run validate
     steps:

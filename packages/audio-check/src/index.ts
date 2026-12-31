@@ -7,3 +7,5 @@ export { asciiDigits, foldArabic, normalise, type Lang } from "./normalise";
 export { CACHE, DEFAULT_MODEL, weightsPresent, whisper,
   type Transcriber, type Transcript } from "./transcribe";
 export { duck, duckFilter, type DuckOptions } from "./duck";
+export { changedStems, equalLoudness, freezeStems, type EqualLoudness,
+  type StemFiles, type StemLock } from "./stems";

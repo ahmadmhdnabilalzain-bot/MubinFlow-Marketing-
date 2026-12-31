@@ -75,6 +75,7 @@
     "packages/contract/src/marketing-promises.ts",
     "packages/contract/src/marketing-site-accounts.ts",
     "packages/contract/src/marketing-standards.ts",
+    "packages/edit-remote/src/runpod.ts",
     "packages/edit/src/web-alpha.ts",
     "packages/engine/src/marketing/preflight-terms.ts",
     "packages/engine/src/marketing/utm-events.ts",

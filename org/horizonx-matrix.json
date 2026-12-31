@@ -79,7 +79,7 @@
   { "id": "business-understanding",
     "ours": ["skills/client-onboarding/SKILL.md"] },
   { "id": "content-quality",
-    "ours": ["packages/copy-lint/src/index.ts"] },
+    "ours": ["packages/arabic-gate/src/judge.ts"] },
   { "id": "ux-information-architecture",
     "ours": ["skills/website-guide/SKILL.md"] },
   { "id": "visual-distinctiveness",

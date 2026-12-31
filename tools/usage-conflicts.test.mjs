@@ -21,6 +21,7 @@ const RAW = [/(^|[^.\w])fetch\((?!\w+\??:)/, /globalThis\.fetch/,
 const GATE = /lib\/usage\.mjs"/;
 // The default seams of the paid adapters, which must be the gateway.
 const SEAMS = ["packages/media-gen/src/http.ts",
+  "packages/edit-remote/src/runpod.ts",
   "packages/studio/three-d/src/blender-runpod.ts"];
 
 function walk(dir, out = []) {

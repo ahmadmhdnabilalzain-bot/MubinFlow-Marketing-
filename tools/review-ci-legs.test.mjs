@@ -56,7 +56,7 @@ test('a leg outside the split is refused', () => {
 test('no part of the checks can be left out quietly', () => {
   assert.match(ci, /fail-fast: false/);
   for (const c of ['npm run test:packs',
-    'npm run test:py', 'npm run validate']) {
+    'npm run test:files && npm run test:py', 'npm run validate']) {
     assert.ok(ci.includes(`command: ${c}\n`), c);
   }
 });

@@ -18181,6 +18181,21 @@
    ]
   },
   {
+   "id": "packages/audio-check/src/stems.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// loudness, by gain only: the louder is brought down, ",
+    "never the quieter"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/audio-check/src/transcribe.ts",
    "rules": 1,
    "kinds": "all",
@@ -23798,6 +23813,36 @@
    "check": "code",
    "evidence": [
     "packages/e2e-agency/tests/agency.test.ts"
+   ]
+  },
+  {
+   "id": "packages/edit-remote/src/remote.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** Whose edit it is: one client never collects another's. ",
+    "*/ ⏎ // A finished film is never thrown away because the ",
+    "pod would not end:"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/edit-remote/tests/audit-pod-render.test.ts",
+    "packages/edit-remote/tests/audit-unstage.test.ts"
+   ]
+  },
+  {
+   "id": "packages/edit-remote/src/runpod.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** NVIDIA cards with at least `gb`, cheapest first. */ ⏎ ",
+    "* first: a second paid machine is never started beside the ",
+    "first. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/edit-remote/tests/audit-pod-start.test.ts",
+    "packages/edit-remote/tests/audit-pod.test.ts"
    ]
   },
   {
@@ -35835,7 +35880,7 @@
    "check": "code",
    "evidence": [
     "packages/pilot/tests/before.test.ts",
-    "packages/pilot/tests/child.ts"
+    "packages/pilot/tests/costs.test.ts"
    ]
   },
   {
@@ -35864,7 +35909,7 @@
    "check": "code",
    "evidence": [
     "packages/pilot/tests/before.test.ts",
-    "packages/pilot/tests/child.ts"
+    "packages/pilot/tests/costs.test.ts"
    ]
   },
   {
@@ -37068,6 +37113,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/schema-ld/src/builders.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// WithContext also admits a string form; the builders ",
+    "never return it."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/schema-ld/tests/fixtures.ts"
    ]
   },
   {

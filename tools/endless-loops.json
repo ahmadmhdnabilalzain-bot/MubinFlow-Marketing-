@@ -11,6 +11,9 @@
   "packages/arabic-gate/src/approve.ts": [
     "n >= MARKETING_ARABIC_MAX_REWRITES"
   ],
+ "packages/edit-remote/src/collect.ts": ["if (now() - t0 > limit)"],
+ "packages/edit-remote/src/results.ts": ["if (i >= 3) throw e"],
+ "packages/edit-remote/src/runpod.ts": ["if (!cursor) return null"],
  "packages/connect-crm/src/http.ts": ["if (n > max) { await reader?.cancel()"],
  "packages/connect-gbp/src/http.ts": ["if (n > max) { await reader?.cancel()"],
  "packages/connect-google/src/http.ts":

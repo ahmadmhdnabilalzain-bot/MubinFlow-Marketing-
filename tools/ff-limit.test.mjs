@@ -64,7 +64,7 @@ test('a program that hangs is ended at its limit', async () => {
 });
 
 const PACKAGES = ['media-gen', 'media-studio', 'audio-check', 'beat-gate',
-  'captions', 'edit', 'finish', 'finish-editor',
+  'captions', 'edit', 'edit-remote', 'finish', 'finish-editor',
   'layer-stack', 'lift', 'motion-html', 'reader-panel',
   'social-chain', 'social-templates', 'video-fx', 'video-tools', 'vision',
   'watch', 'asset-pipe', 'stranger-test'];

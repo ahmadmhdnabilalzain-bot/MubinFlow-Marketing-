@@ -1,8 +1,5 @@
-// The Resolve engine against a recorded stand-in. The transcript was
-// made by running the real bridge script against a stand-in for
-// Resolve's scripting module (engines/resolve/stand-in): it proves the
-// engine's calls and the bridge's mapping, not Resolve. The live proof
-// (a GPU machine and a licence) is MARKETING_RESOLVE_LIVE=1.
+// The Resolve engine against a recorded transcript: it proves the
+// engine's calls, in order, not Resolve. No bridge is built.
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -13,7 +10,6 @@ import { readTimeline } from "../src/timeline";
 import { work } from "./support/env";
 
 const FIX = path.join(__dirname, "fixtures/resolve-transcript.json");
-const STAND = path.join(__dirname, "../engines/resolve/stand-in");
 // the work folder's name inside the transcript; each run has its own
 const HOME = "/tmp/edit-proof-out/resolve-engine";
 
@@ -49,7 +45,3 @@ describe("the Resolve engine", () => {
   });
 
 });
-
-// The live proof: a machine with a GPU, a licence and Resolve started
-// with -nogui; the lead runs it, with RESOLVE_BRIDGE (the command that
-// starts the bridge beside Resolve, e.g. "python3 bridge.py").

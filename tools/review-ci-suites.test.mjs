@@ -8,10 +8,12 @@ const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url),
 const scripts = (f) => JSON.parse(read(f)).scripts;
 const ci = read('.github/workflows/check.yml');
 
-test('the two images run in the quick job', () => {
+test('the gateway and the two images run in the quick job', () => {
   const s = scripts('package.json');
   assert.match(s.test, /npm run test:node/);
+  assert.match(s['test:node'], /npm run test:files/);
   assert.match(s.test, /npm run test:py/);
+  assert.match(s['test:files'], /engines\/files-gateway\/\*\.test\.mjs/);
   assert.match(s['test:py'], /test:gpu.*test:blender/);
   assert.match(s['test:gpu'], /engines\/gpu-studio/);
   assert.match(s['test:blender'], /engines\/blender-image/);

@@ -343,7 +343,7 @@
    "status": "partial",
    "where": [
     "packages/arabic-gate",
-    "packages/copy-lint", "packages/audio-check"
+    "packages/audio-check"
    ],
    "gap": [
     "Claims, rights, Arabic and format gates run. Sound is",
@@ -503,8 +503,7 @@
    "title": "Engineering requirements",
    "status": "partial",
    "where": [
-    "packages/site-runtime", "packages/connect-wordpress",
-    "packages/host-pg"
+    "packages/site-runtime", "packages/host-pg"
    ],
    "gap": [
     "Static and WordPress paths. No dynamic site backend with",
@@ -1040,8 +1039,7 @@
    "title": "Phase 4 — Web Studio",
    "status": "partial",
    "where": [
-    "packages/site-runtime", "packages/site-deploy", "packages/site-check",
-    "packages/connect-wordpress"
+    "packages/site-runtime", "packages/site-deploy", "packages/site-check"
    ],
    "gap": [
     "First phase by owner order (4lh). Quality gate and rollback",

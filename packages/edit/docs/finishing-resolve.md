@@ -3,13 +3,11 @@
 `resolveEngine({ session })` (`src/resolve.ts`) is a `FinishingEngine`
 that answers `engine: resolve-studio`, tier `professional`,
 `draft: false`. It is written against `ResolveSession`
-(`src/resolve-api.ts`), an interface of our own; `engines/resolve/
-bridge.py` maps each method to Resolve's scripting calls and runs
-beside the application. **It has not run against Resolve.** What is
-proved here is the engine's calls, in order, and the bridge's mapping,
-against a recorded stand-in; the live proof is
-`MARKETING_RESOLVE_LIVE=1` (`tests/resolve.test.ts`) and is for a
-machine with a GPU and a licence.
+(`src/resolve-api.ts`), an interface of our own. **It has not run
+against Resolve, and no bridge to the application is built.** What is
+proved here is the engine's calls, in order, against a recorded
+transcript. A bridge would map each method to Resolve's scripting
+calls below.
 
 ## What was read
 

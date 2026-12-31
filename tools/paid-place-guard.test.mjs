@@ -50,6 +50,9 @@ const PROVED = {
     'keyed by the source: media-gen/tests/matte.test.ts',
   'packages/media-gen/src/runpod-studio-film.ts':
     'keyed by the page: media-gen/tests/runpod-studio-film.test.ts',
+  'packages/edit-remote/src/remote.ts':
+    'keyed by the timeline: edit-remote/tests/remote.test.ts',
+  'packages/edit-remote/src/open-pods.ts': 'ends pods only, never sends',
 };
 const DOOR = /\b(paidCall|queuedOnce|claim)\b[^;]*?from\s*['"][^'"]*paid-/;
 

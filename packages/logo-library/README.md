@@ -58,12 +58,6 @@ row of the catalogue. No photograph and no generated picture is used.
   uses every colour role, recolours, moves and stops; the controls; the
   faces and their licences; the judge with the real floor comparison; the
   packs (counts, sizes, pdf, pptx, zip round trip, hashes, same bytes).
-- `node --import tsx tools/logo-beat.mjs`: each logo beside its HorizonX
-  page, judged blind (the floor's scale and margin). `tools/pack-beat.mjs`
-  does the same for the packs. `node tools/logo-rows.mjs` moves the
-  catalogue rows by the verdict files.
-- `pnpm --filter @payroll/marketing-logo-library sheet <out.png> [ids]`
-  draws a contact sheet; `live/packs.ts` builds the ten packs.
 
 ## Starting geometry only (LEDGER 4ta, ruling 4)
 

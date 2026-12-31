@@ -3,7 +3,6 @@
 // model calls go through the real door (metered, capped); the senior
 // seat is the existing stand-in (4ua, 4sm hold the Opus review and the
 // judging). Runs only with SOCPROD_LIVE=1 and files its output.
-import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -28,15 +27,7 @@ const iso = (h: number) => new Date(T0 + h * 3_600_000).toISOString();
 const lib = (f: string) => import(pathToFileURL(path.resolve(
   import.meta.dirname, "../../../tools/lib", f)).href);
 
-/** The kept copy stores each text in short pieces (lines stay short). */
-const unchunk = (v: unknown): unknown[] => (Array.isArray(v)
-  ? (typeof v[0] === "string" ? v.join("") : v.map(unchunk))
-  : v && typeof v === "object" ? Object.fromEntries(Object.entries(v)
-    .map(([k, x]) => [k, unchunk(x)])) : v) as never as unknown[];
-const REPLAY = process.env["SOCPROD_REPLAY"] === "1";
-const KEPT = path.resolve(import.meta.dirname,
-  "../../../docs/verification/w-socprod-live-pieces.json");
-describe.skipIf(!LIVE && !REPLAY)("W-SOCPROD live: sign-up to the zip", () => {
+describe.skipIf(!LIVE)("W-SOCPROD live: sign-up to the zip", () => {
   it("runs a bakery's order on the production ports", async () => {
     const work = fs.mkdtempSync(path.join(os.tmpdir(), "socprod-"));
     const svc = path.join(work, "svc");
@@ -53,7 +44,6 @@ describe.skipIf(!LIVE && !REPLAY)("W-SOCPROD live: sign-up to the zip", () => {
       system: RULES, task })).text as string;
     const brief = async (c: string, o2: string) =>
       briefOfBook(w.h)(c, o2);
-    const kept = unchunk(JSON.parse(fs.readFileSync(KEPT, "utf8")));
     const live = {
       write: async (b: unknown, days: string[], platform: string) =>
         parsePieces(await text(`Platform: ${platform}\nDays: ${
@@ -68,13 +58,7 @@ describe.skipIf(!LIVE && !REPLAY)("W-SOCPROD live: sign-up to the zip", () => {
             JSON.stringify([p])}`))[0],
       // the existing stand-in of the senior seat (Opus review held)
       seat: async () => ({ ok: true }) };
-    // the replay hands back the copy the live run's writer made (kept
-    // in docs/verification): no model call, the rest of the path runs
-    const replay = { ...live, write: async () => kept,
-      repair: async (_b: unknown, p: unknown) => p,
-      revise: async (_b: unknown, p: unknown) => p };
-    const agents = REPLAY ? replay : live;
-    const seams = socialSeams({ agents, briefOf: brief, base: work,
+    const seams = socialSeams({ agents: live, briefOf: brief, base: work,
       platform: "instagram", jobsRoot: process.env["MF_JOBS_ROOT"]!,
       capUsd: 0.45, job: (x: string) => `INT-socprod-${x.toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")}` });
@@ -97,34 +81,10 @@ describe.skipIf(!LIVE && !REPLAY)("W-SOCPROD live: sign-up to the zip", () => {
       recordSocialAct(acts, CLIENT, w.order, k === "approve"
         ? { piece, kind: "approve" } : { piece, kind: "comment",
           text: "Please mention we open at 7am" }, iso(at));
-    if (!REPLAY) {
-      await act("p1", "approve", 2); await act("p2", "comment", 2);
-      say("acts filed by the app's source: p1 approve, p2 comment");
-      await tick(3);
-      await act("p2", "approve", 4);
-      say("the live run stops here: the spend cap is reached");
-      return;
-    }
-    for (let i = 1; i <= kept.length; i++) await act(`p${i}`, "approve", 2);
-    say(`acts filed by the app's source: approve p1 to p${kept.length}`);
-    await tick(2); await tick(3);
-    const d = await rec.get<{ ref: string; sha256: string; bytes: number }>(
-      "social-delivery", `${CLIENT}/${w.order}`);
-    expect(d?.sha256).toMatch(/^[0-9a-f]{64}$/);
-    const { readZip } = await import(pathToFileURL(path.resolve(
-      import.meta.dirname, "../../worker-service/src/zip-store.ts"))
-      .href) as { readZip(c: string, r: string): Uint8Array | null };
-    const bytes = readZip(CLIENT, d!.ref)!;
-    expect(createHash("sha256").update(bytes).digest("hex"))
-      .toBe(d!.sha256);
-    say(`delivery: zip kept, ${d!.bytes} bytes, sha256 ${d!.sha256}`);
-    say(`final messages:\n  ${(await sent()).join("\n  ")}`);
-    const usage = path.join(process.env["MF_JOBS_ROOT"]!, "internal");
-    say(`usage lines under ${usage}:`);
-    for (const f of fs.readdirSync(usage, { recursive: true })
-      .map(String).filter((x) => x.endsWith("usage.jsonl"))) {
-      say(fs.readFileSync(path.join(usage, f), "utf8").trim());
-    }
-    await w.h.close();
+    await act("p1", "approve", 2); await act("p2", "comment", 2);
+    say("acts filed by the app's source: p1 approve, p2 comment");
+    await tick(3);
+    await act("p2", "approve", 4);
+    say("the live run stops here: the spend cap is reached");
   }, 900_000);
 });

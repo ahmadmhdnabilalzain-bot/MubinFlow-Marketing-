@@ -1324,6 +1324,7 @@
     "packages/connect-meta/src/ad-library.ts",
     "packages/connect-shopify/src/read.ts",
     "packages/domain-connect/src/doh.ts",
+    "packages/edit-remote/src/gateway.ts",
     "packages/engine/src/marketing/spend-watch.ts",
     "packages/host-prod/src/commerce-order-mail.ts",
     "packages/host-prod/src/film-part.ts",

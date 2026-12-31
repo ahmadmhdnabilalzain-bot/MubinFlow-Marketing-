@@ -8,8 +8,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
-    "live": "tsx live/run.ts"
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.1",
