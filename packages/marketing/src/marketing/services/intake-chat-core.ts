@@ -3,6 +3,7 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
+import { marketingStudyFault } from "./intake-study-gate";
 import { marketingLineMarks } from "./intake-ask-marks";
 import { marketingIntakeLine } from "./intake-lines";
 import { marketingRowsKept } from "./intake-chat-brief";
@@ -313,6 +314,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const owed = marketingActionsFault(r.cur)
       ?? await marketingFormFault(d.forms, r.cur);
     if (owed) { r.notice = `not ready: ${owed}`; return "again"; }
+    const unstudied = await marketingStudyFault({ ports: d.ports,
+      client: r.cur.client, order: r.cur.order }, r.cur,
+    marketingChatBrowser(d, r.cur));
+    if (unstudied) { r.notice = `not ready: ${unstudied}`;
+      return "again"; }
     const v = await review(r.cur, at, t.words);
     const ruled = () => marketingIntakeRuled(d.ports.store, r.cur.client,
       r.cur.order);

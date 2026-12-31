@@ -241,6 +241,7 @@ export * from "./examples-of";
 export {
   marketingAgreedPlatforms, type MarketingAgreedForm,
 } from "./agreed-platforms";
+export { MARKETING_UNDERSTOOD } from "./intake-study-gate";
 export { marketingBriefHash, marketingBriefShown }
   from "./intake-chat-brief";
 export type { MarketingFormGuide, MarketingFormPort,

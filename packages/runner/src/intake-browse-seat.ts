@@ -1,13 +1,22 @@
 // The browser of the chat's agent (LEDGER 5dq): two tools of its own
 // over the host's browsing port, and the model's web search. It
 // decides where to look; the chat says what must be learnt.
-import type { MarketingBrowser } from "@payroll/marketing/marketing";
+import {
+  MARKETING_UNDERSTOOD, type MarketingBrowser,
+} from "@payroll/marketing/marketing";
 import type { RunnerExtra } from "./intake-agents";
 
 export const BROWSE_RULES = "You have your own browser. When the client "
   + "names a website, a page or a company, look for yourself before you "
   + "ask: open the page, follow the links that matter, look at the main "
   + "pages on phone and computer, and search the web for the company. "
+  + "Study every website and social page they named as theirs: how it "
+  + "looks on a phone and a computer, how old it seems (only what the "
+  + "page shows: its last dated content, copyright year and software "
+  + "hints; say you cannot tell, never guess), its services and its "
+  + "sector. Keep this in a brief section headed "
+  + `"${MARKETING_UNDERSTOOD}", each page by its address, and tell the `
+  + "client what you understood before asking only what is missing. "
   + "Open only an address the client wrote, a page linked or a search "
   + "found, exactly as written. Search by the business's public name, "
   + "trade and place only. A client with no website is normal: still "
