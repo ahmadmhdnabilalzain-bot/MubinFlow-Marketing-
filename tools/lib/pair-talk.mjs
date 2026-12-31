@@ -18,6 +18,7 @@ import { jobDir } from './usage.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { keepJson, LATER, readKept, unsettled } from './talks.mjs';
+import { oldNo } from './talk-question.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 import { AGAIN } from './strict-answer.mjs';
 import { jobHome } from './job-home.mjs';
@@ -35,9 +36,11 @@ export const versionOf = (...parts) => parts.reduce((h, p) => h
 /** `rec.ruledOn` keeps what was ruled on and what the maker answered.
  * `check(t, work)` is the judge's own reading of the new version. */
 function onNewPiece({ rec, base, version, maker, say, check, save,
-  pictures }) {
+  pictures, asked }) {
   let seen = rec.ruledOn?.[base]?.version;
   return onNewWork(() => seen, async (order, t) => {
+    const old = asked();
+    if (old) throw new Asked(old);
     let had = rec.ruledOn?.[base];
     const first = had?.talk !== t.id;
     // each release of a hold brings words the maker has not yet heard
@@ -145,7 +148,8 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   const had = latestTalk(rec.talks, base);
   // a ruling covers the points it was given: a win or the same points
   // filed again need no talk, new points are a new one
-  const ruled = had?.ruler && !unsettled(had);
+  let old = oldNo(had);
+  const ruled = had?.ruler && !unsettled(had) && !old;
   if (ruled && (passed || had.turns.some((x) => x.text === words))) {
     // a run that died after closing left the row
     handInRow(had, maker, job);
@@ -158,7 +162,9 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
         { pictures, text: pieceText }, rival) })
     : JSON.stringify({ settled: false, words })), work, save);
   const up = upSeats(say, onNewPiece({ rec, base, version: v.version, maker,
-    say, check, save, pictures }));
+    say, check, save, pictures,
+    // the old words, put to the manager in place of a first asking
+    asked: () => { const words = old; old = ''; return words; } }));
   // a verdict filed with no sentence is asked of the judge
   const look = async () => (words ? { settled: passed, words }
     : up.reread(latestTalk(rec.talks, base)));

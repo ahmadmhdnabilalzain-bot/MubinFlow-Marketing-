@@ -8,6 +8,20 @@ export const ASKS = 'Asks about the ruling: ';
 
 const lastRuling = (t) => t.turns.findLastIndex((x) => x.kind === 'ruling');
 
+/** A record from before a "no" was a question: the maker's own words were
+ * filed as a hold only a person lifted. It is a question already asked:
+ * the hold mark goes, and the words are returned for the manager's one
+ * answer. '' where the talk holds no such record. */
+export function oldNo(t) {
+  if (t?.state !== 'confirmed' || !t.ruler) return '';
+  const x = t.turns.slice(t.turns.findLastIndex((y) => y.kind === 'ruling')
+    + 1).find((y) => y.kind === 'event' && y.by === t.to && y.refusal
+    && !y.silent && !y.stays);
+  if (!x) return '';
+  delete x.refusal;
+  return x.text;
+}
+
 /** True where `by` said this very thing before the ruling in force, so
  * the manager has answered it. */
 export const answeredBefore = (t, by, text) => {
