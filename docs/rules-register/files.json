@@ -33440,42 +33440,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/talks-held.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "* day and its deadline, or it would never fall overdue. */ ",
-    "⏎ // a seat that never gave every point: the row says who ",
-    "left out what"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/run-row-words.test.ts",
-    [
-     "packages/marketing/tests/marketing/services/alarm-one-ta",
-     "sk.test.ts"
-    ]
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/talks-held.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "* day and its deadline, or it would never fall overdue. */ ",
-    "⏎ // a seat that never gave every point: the row says who ",
-    "left out what"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/run-row-words.test.ts",
-    [
-     "packages/marketing/tests/marketing/services/alarm-one-ta",
-     "sk.test.ts"
-    ]
-   ]
-  },
-  {
    "id": [
     "packages/marketing/src/marketing/services/talks-meeting-",
     "redo.ts"
