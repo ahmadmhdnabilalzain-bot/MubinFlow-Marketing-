@@ -244,7 +244,7 @@ search-optimisation, search-keywords, website.
 
 #### `client-brief`
 Service: always. Cadence: once.
-Client approval: always. Release: yes, by client.
+Client approval: always. Release: no.
 Screen: intake.
 Needs: none.
 
