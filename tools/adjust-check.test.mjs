@@ -45,6 +45,7 @@ async function checkedWith(t, text) {
 }
 
 const YES = JSON.stringify({ pass: true, words: 'The headline reads well.' });
+import { deciding, workDecided } from './lib/ruling-model.mjs';
 
 test('a pass hands on the reviewer\'s own words', async (t) => {
   for (const text of [YES, `\`\`\`json\n${YES}\n\`\`\``]) {
@@ -103,11 +104,13 @@ test('a ruler that never says whether it stands is asked twice', async (t) => {
   }
   let rulings = 0;
   const marks = [];
+  const ruled = [];
   const reply = (step) => (step === 'adjust-rule'
     ? (rulings += 1, JSON.stringify({ words: 'Add the price.' }))
     : JSON.stringify({ pass: false, words: 'No price on the page.' }));
   const ask = async ({ step }) => {
     marks.push([step, inTalk()]);
+    if (step === 'adjust-rule') ruled.push([deciding(), workDecided()?.text]);
     return { text: reply(step) };
   };
   const w = { client: C, job, env: { now: () => now }, store,
@@ -128,6 +131,9 @@ test('a ruler that never says whether it stands is asked twice', async (t) => {
   await run();
   await run();
   assert.equal(rulings, 2);
+  // each asking is a ruling, with the pages in front of it (5dp, 5dh)
+  assert.deepEqual(ruled, [[true, 'The pages as built.'],
+    [true, 'The pages as built.']]);
   // the manager's question is a talk's: never answered from the store
   assert.deepEqual(marks.filter(([step, marked]) => step === 'adjust-rule'
     && !marked), []);
