@@ -1,7 +1,7 @@
-// A made-up order whose site copy waits for the client, with the brief
-// and the brand sheet signed by our seats: the documents built by the
-// real builders with stand-in seats, filed signed off in the order's
-// own product store. No model call, USD 0.
+// A made-up order whose site copy waits for the client, with the brief and
+// the brand sheet signed by our seats: the documents built by the real
+// builders with stand-in seats, filed signed off in the order's own
+// product store. No model call, USD 0.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

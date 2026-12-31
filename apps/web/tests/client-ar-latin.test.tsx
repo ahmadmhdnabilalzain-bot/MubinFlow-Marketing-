@@ -67,16 +67,12 @@ vi.mock("../src/app/client/actions", () => Object.fromEntries(
     "decideDocument", "sayNo",
     "askRevision", "approvePiece", "disconnectPlatform", "sendHelp"].map((n) =>
     [n, async () => undefined])));
-vi.mock("../src/lib/line-text", () => ({
-  lineNamer: async () => (d: string) => d,
-}));
 
 const piece = { id: "P-1", platform: "instagram", kind: "image",
   words: "Fresh bread every morning.", media: [], dueAt: "2026-12-20",
   state: "waiting", version: 1, returned: [] };
 const line = (description: string, kind = "content") => ({ kind,
-  description, quantity: 12, unitFils: 4_000, netFils: 48_000,
-  taxNote: false });
+  description, quantity: 12, unitFils: 4_000, netFils: 48_000 });
 const order = { id: "o-1", tier: "standard",
   period: { start: "2026-12-20", end: "2027-02-02", days: 45 },
   state: "paid", lines: [line("picture post on instagram")],

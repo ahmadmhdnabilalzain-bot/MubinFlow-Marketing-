@@ -27,7 +27,7 @@ export const REQS = {
       'mobile-gate.test.ts')] },
     { id: 'signup-order', ledger: '4lm 1, 4lt', text: 'sign-up turns ' +
       'the choice into an order with lines and a price',
-    probes: [fn('packages/signup/src/order.ts', 'buildOrder',
+    probes: [fn('packages/signup/src/flow-parts.ts', 'serviceDraft',
       'packages/signup/tests/parts.test.ts')] },
     { id: 'signup-service', ledger: '4lm 1', text: 'the client picks the ' +
       'service and the pick opens the website job, once a month; a ' +
