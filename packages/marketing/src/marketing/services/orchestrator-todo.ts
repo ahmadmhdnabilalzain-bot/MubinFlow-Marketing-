@@ -5,6 +5,7 @@ import {
   marketingTalkTakeBackQuestion, type MarketingStep, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
+import { marketingTalkAnswers } from "./talk-dial";
 
 /** The id of the task for a step of a client: the same step, the same
  * id, so a second orchestrator makes the same task, never another. */
@@ -209,8 +210,7 @@ export function marketingTalkTodo(t: {
   }
   // the manager answers first, and again each question back
   const since = turns.slice(t.cancelled?.after ?? 0).map((x) => x.kind);
-  const answers = t.state === "open" || (who === t.ruler
-    && since.lastIndexOf("again") >= since.lastIndexOf("ruling"));
+  const answers = marketingTalkAnswers(t as unknown as MarketingTalk, who);
   const head = answers
     ? `A talk waits for your answer. Answer it with `
       + `\`consult_answer\` (consult "${t.id}")`

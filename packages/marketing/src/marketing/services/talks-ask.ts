@@ -2,9 +2,8 @@
 // seat gets a talk task of its own, with the matter and the missing
 // question, and that one task is run. It is never the seat's work task,
 // so nothing is made again; an unpaid step stays held.
-import {
-  type MarketingTalk,
-} from "@payroll/engine/marketing";
+import { marketingTalkSentWhy, type MarketingTalk }
+  from "@payroll/engine/marketing";
 import { marketingTalkTodo } from "./orchestrator-todo";
 import { marketingExecuteStep, marketingStepPaid } from "./orchestrator-run";
 import type { MarketingWalk } from "./orchestrator";
@@ -57,7 +56,15 @@ async function place(store: Store, client: string, id: string,
     seat === t.asker ? t.askerTask : t.consultTask);
   if (placed.ok && placed.record.agent === seat
     && placed.record.state === "queued" && placed.record.key === t.id
-    && placed.record.artifact === "consult") return placed.record.id;
+    && placed.record.artifact === "consult") {
+    // queued again after its run: what was sent back joins its words
+    if (marketingTalkSentWhy(t, seat).length) {
+      const w = await store.replace(client, "task", { ...placed.record,
+        todo: marketingTalkTodo(t, seat) }, placed.version);
+      if (!w.ok) throw new Error(w.message);
+    }
+    return placed.record.id;
+  }
   const task = await marketingTalkMoveTask(store, t, seat,
     { now, period: await periodOf(store, client, t, now) },
     marketingTalkTodo(t, seat), t.refs ?? (t.ref ? [t.ref] : []))
