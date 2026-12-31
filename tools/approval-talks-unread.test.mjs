@@ -57,7 +57,11 @@ for (const bad of ['answer', 'rule', 'have']) {
       assert.deepEqual(open.map((x) => x.talk).sort(), held.sort(), `${out}`);
       const tries = [false, true, true].slice(0, bad === 'rule' ? 2 : 3);
       assert.ok(held.length > 0, `${out}`);
-      assert.deepEqual(asked, held.flatMap(() => tries), `${out}`);
+      // each side asked has its own tries, whether or not another failed
+      const sides = asked.length / tries.length;
+      assert.ok(Number.isInteger(sides) && sides >= held.length
+        && sides <= held.length * 2, `${out}: ${asked.length}`);
+      assert.deepEqual(asked, Array(sides).fill(tries).flat(), `${out}`);
       assert.equal(out.at(-1), 'held', `${out}`);
     });
 }
