@@ -60,7 +60,7 @@ export function marketingSaidBack(c: { where?: string | undefined;
   wrong?: string | undefined; becomes?: string | undefined;
   how?: string | undefined }, ctx: z.RefinementCtx): void {
   const { becomes } = c;
-  for (const path of ["becomes", "how"] as const) {
+  for (const path of ["where", "wrong", "becomes", "how"] as const) {
     const v = c[path];
     if (v !== undefined && hollow(v)) {
       ctx.addIssue({ code: "custom", path: [path], message: WISH });

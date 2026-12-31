@@ -59,3 +59,18 @@ test('no change point in the repository is refused as a wish', () => {
   assert.ok(n > 200, `only ${n} change points read`);
   assert.deepEqual(bad, []);
 });
+
+test('a change is refused when any of its points is only a wish', async () => {
+  const { MarketingChange } = await import(
+    '../packages/contract/src/index.ts');
+  const good = { where: 'the header', wrong: 'the header text is small',
+    becomes: 'the header text at 48px', how: 'set the header size to 48px',
+    stays: 'the colour' };
+  assert.equal(MarketingChange.safeParse(good).success, true);
+  for (const part of ['where', 'wrong', 'becomes', 'how']) {
+    const got = MarketingChange.safeParse({ ...good,
+      [part]: 'make the design more luxurious' });
+    assert.equal(got.success, false, part);
+    assert.deepEqual(got.error.issues.map((i) => i.path[0]), [part]);
+  }
+});
