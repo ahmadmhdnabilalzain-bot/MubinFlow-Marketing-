@@ -10,6 +10,7 @@ import {
   type MarketingTalk,
   type MarketingTalkSeats,
   marketingTalkPointed, marketingTalkSentBack, marketingTalkSentWhy,
+  marketingTalkCalled, marketingTalkCallEnded, marketingTalkNotYet,
 } from "@payroll/engine/marketing";
 import {
   marketingHolding, marketingPointsAsk, marketingPointsHoles,
@@ -65,6 +66,23 @@ async function askSide(t: MarketingTalk, who: string,
     : marketingTalkUnheard(t, who, now);
 }
 
+/** The silent side asked once, its call on file before it. */
+async function calledSide(t: MarketingTalk, who: MarketingTalk["asker"],
+  seats: MarketingTalkSeats, now: string,
+  put: (t: MarketingTalk) => void | Promise<void>) {
+  if (marketingTalkNotYet(t, who, now)) return;
+  const called = marketingTalkCalled(t, who, "yes", now);
+  await put(called);
+  try {
+    const got = await askSide(called, who, seats, now);
+    await put(marketingTalkCallEnded(got, who, got.turns.slice(t.turns.length)
+      .some((x) => x.kind !== "event") ? "answered" : "silent"));
+  } catch (e) {
+    await put(marketingTalkCallEnded(called, who, "failed"));
+    throw e;
+  }
+}
+
 /** Whose word is owed before the manager may be called: the seat just
  * woken, or the reader after a woken writer answered. */
 function owedSide(t: MarketingTalk, woke: boolean) {
@@ -113,12 +131,15 @@ export async function marketingGateTalksTakeUp(
         const who = owedSide(t, t !== held);
         // a disagreement goes to the manager in one go: each call there
         // is the next step, not the same asking again
-        await shelf.put(who !== undefined
-          ? await askSide(t, who, shown, now)
-          : await marketingTalkUp(marketingTalkForced(t),
+        if (who !== undefined) {
+          await calledSide(t, who as MarketingTalk["asker"], shown, now,
+            shelf.put);
+        } else {
+          await shelf.put(await marketingTalkUp(marketingTalkForced(t),
             t === held ? shown : once(shown, t.turns.slice(held.turns.length)
               .filter((x) => x.reasked).map((x) => x.by)),
             () => now, shelf.put));
+        }
         done += 1;
       }
       return true;

@@ -173,16 +173,6 @@ function answeredOnce(t: MarketingTalk, x: MarketingTalkTurn) {
 export const marketingTalkStillAsks = (t: MarketingTalk) =>
   replies(t).filter((x) => x.kind === "again").at(-1)?.by;
 
-/** When the talk turned slow: the ruling that used up the rounds. A
- * paced talk's wakes are all counted from it, so each wait is longer. */
-export const marketingTalkSlowSince = (t: MarketingTalk) => {
-  const now = since(t);
-  const retried = now.map((x) => freed(x)
-    || (x.kind === "event" && x.text === RETRY)).lastIndexOf(true);
-  return now.slice(retried + 1).filter((x) => x.kind === "ruling")
-    [MARKETING_TALK_ROUNDS - 1]?.at;
-};
-
 /** A side's yes is kept while the other still asks: every ruling since it
  * only answered the other side's question. */
 function keptYes(t: MarketingTalk, side: string): boolean {
@@ -388,7 +378,8 @@ function sinceAsked(t: MarketingTalk, who: string) {
   let from = -1, woken = false, asked = 0;
   now.forEach((x, i) => {
     const quiet = asked >= (woken ? 1 : MARKETING_TALK_ASKS);
-    if (mine(x) || x.kind === "answer" || freed(x)
+    // a wake gives one more asking only once the allowance is used
+    if (mine(x) && quiet || x.kind === "answer" || freed(x)
       || (x.kind === "event" && x.text === RETRY)
       || (x.kind === "ruling" && !quiet)) {
       from = i;
@@ -412,15 +403,6 @@ function spent(t: MarketingTalk, who: string, fact: string,
  * talk is woken or tried again. */
 export const marketingTalkSilent = (t: MarketingTalk, who: string) =>
   spent(t, who, SILENT, MARKETING_TALK_ASKS);
-
-/** When the silence now on the talk began: its first mark since the last
- * answer, ruling, release or try. Every wake is counted from it. */
-export function marketingTalkHeldSince(
-  t: MarketingTalk): string | undefined {
-  return marketingTalkAfterWord(t).find((x) => x.silent
-    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`)
-    || x.text.includes(` ${MARKETING_SENT_BACK}`))?.at;
-}
 
 /** The turns since the last answer, ruling, release or try. */
 export function marketingTalkAfterWord(t: MarketingTalk) {
@@ -452,8 +434,11 @@ export const marketingTalkUnheard = (t: MarketingTalk, who: string,
 /** The call of `who` still open, if any, ended as `end`. */
 function endOpen(t: MarketingTalk, who: string,
   end: "answered" | "silent"): MarketingTalk {
-  return !t.calls ? t : { ...t, calls: t.calls.map((c) => c.by === who
-    && c.end === undefined ? { ...c, end } : c) };
+  if (!t.calls) return t;
+  // only the call now ending: an older one left open died with its run
+  const now = t.calls.map((c) => c.by === who).lastIndexOf(true);
+  return { ...t, calls: t.calls.map((c, i) => c.by !== who
+    || c.end !== undefined ? c : { ...c, end: i === now ? end : "failed" }) };
 }
 
 /** One ruling that did not say whether the work stands, on record. */

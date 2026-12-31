@@ -2,7 +2,6 @@
 // talk held by silence is due at its own time; then each seat due is
 // asked once. It makes nothing and pays for nothing, and no count ends a talk.
 import {
-  marketingTalkCallEnded,
   marketingTalkNoes, marketingTalkStillAsks,
   marketingTalkWake,
   marketingTalkWakeAt,
@@ -11,13 +10,16 @@ import {
 import type { MarketingStore } from "../ports/store";
 import { marketingTellHandUps } from "./talks-told";
 import {
+  marketingTalkDial, marketingTalkHangUp, type MarketingTalkCall,
+} from "./talk-dial";
+import {
   marketingAboutHeld, marketingHeldAlarm, marketingHeldToldUp,
   marketingTalkHeldSubject,
 } from "./talks-held";
 
 /** How one channel asks one seat, once. */
-export type MarketingTalkAsker =
-  (client: string, t: MarketingTalk, who: string) => Promise<void>;
+export type MarketingTalkAsker = (client: string, t: MarketingTalk,
+  who: string, call: MarketingTalkCall) => Promise<void>;
 
 export type MarketingTalkAskers =
   Partial<Record<MarketingTalk["channel"], MarketingTalkAsker>>;
@@ -73,19 +75,9 @@ export async function marketingTalkWoken(store: MarketingStore,
   client: string, t: MarketingTalk, at: string): Promise<MarketingTalk> {
   if (!isDue(t, at)) return t;
   const { talk, who } = marketingTalkWake(t, at);
-  if (who === undefined) return t;
+  if (who === undefined || talk === t) return t;
   await alarmed(store, client, talk, who, at, wentUp(t, talk));
   return talk;
-}
-
-/** An asking that threw ends its record as failed. */
-async function failedCall(store: MarketingStore, client: string, id: string,
-  seat: MarketingTalk["asker"]) {
-  const got = await store.get(client, "consult", id);
-  if (!got.ok) throw new Error(got.message);
-  const w = await store.replace(client, "consult", marketingTalkCallEnded(
-    got.record as MarketingTalk, seat, "failed"), got.version);
-  if (!w.ok) console.error(`talk ${id}: ${w.message}`);
 }
 
 /** Asks every due talk of `client` once. The wake is stored before the
@@ -107,24 +99,31 @@ export async function marketingTalksWake(store: MarketingStore,
     }
     const { talk, who, all } = marketingTalkWake(record, at);
     if (who === undefined) continue;
-    const w = await store.replace(client, "consult", talk, version);
+    const noted = talk !== record;
     // moved since it was read: the next pass reads it as it now is
-    if (!w.ok) continue;
+    if (noted && !(await store.replace(client, "consult", talk,
+      version)).ok) continue;
     const fail = (e: unknown) =>
       failed.push({ id: talk.id, why: String(e) });
     try {
-      await alarmed(store, client, talk, who, at, wentUp(record, talk));
+      if (noted) {
+        await alarmed(store, client, talk, who, at, wentUp(record, talk));
+      }
     } catch (e) {
       fail(e);
     }
     // each asking stands alone: one that throws stops no other
     for (const seat of all) {
       try {
-        await ask(client, talk, seat);
+        const call = await marketingTalkDial(store, client, [talk.id], seat,
+          at);
+        if (call === "wait") continue;
+        await ask(client, talk, seat, call);
         woken.push({ id: talk.id, who: seat });
       } catch (e) {
         fail(e);
-        await failedCall(store, client, talk.id, seat);
+        await marketingTalkHangUp(store, client, [talk.id], seat, "failed",
+          at);
       }
     }
   }

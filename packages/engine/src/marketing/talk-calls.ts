@@ -4,10 +4,13 @@
 import {
   marketingTalkNoes, marketingTalkRepeats, marketingTalkRuled,
   marketingTalkSides, marketingTalkSlow, marketingTalkTakeBackOwed,
-  marketingTalkRulings, type MarketingTalk,
+  marketingTalkRulings, marketingTalkDue, marketingTalkFiled,
+  marketingTalkSilent, marketingTalkWaits, marketingTalkAskedAgain,
+  type MarketingTalk,
 } from "./talks";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import { marketingTalkCallsFrom } from "./talk-calls-from";
+import { marketingTalkSince, marketingTalkStuck } from "./talk-asked";
 
 export type MarketingTalkCall = NonNullable<MarketingTalk["calls"]>[number];
 type Agent = MarketingTalk["asker"];
@@ -31,11 +34,35 @@ const freed = (t: MarketingTalk) => t.turns.map((x) => x.released === true
   || (x.kind === "event" && x.text === "another try was asked for"))
   .lastIndexOf(true);
 
+/** After a ruling that stops the work: the asker who has a new version
+ * to read, and the maker who was silent about acting on it. */
+function afterEnd(t: MarketingTalk, who: Agent): number | undefined {
+  if (!marketingTalkDue(t)) return undefined;
+  const owes = who === t.asker ? marketingTalkFiled(t)
+    : who === t.to && marketingTalkSilent(t, who);
+  return owes ? t.turns.map((x) => x.by !== who).lastIndexOf(true)
+    : undefined;
+}
+
+/** On a talk not gone up: the last word said to `who`. */
+function asked(t: MarketingTalk, who: Agent): number | undefined {
+  if (!marketingTalkWaits(t).includes(who)) return undefined;
+  return Math.max(0, freed(t), t.turns.map((x) => x.by !== who
+    && x.kind !== "event").lastIndexOf(true));
+}
+
 /** The turn that gave `who` something new to answer; undefined where it
  * owes nothing. */
 function given(t: MarketingTalk, who: Agent): number | undefined {
-  if (t.ruler === undefined || t.state === "confirmed"
-    || t.turns.some((x) => x.refusal && !x.silent)) return undefined;
+  if (t.state === "confirmed") return afterEnd(t, who);
+  if (t.turns.some((x) => x.refusal && !x.silent)) return undefined;
+  // held by a seat's silence on a judge's shelf: that seat alone
+  if (marketingTalkStuck(t) && !marketingTalkAskedAgain(t)) {
+    const i = marketingTalkSince(t).some((x) => x.refusal && x.by === who);
+    return i ? t.turns.map((x) => x.refusal === true && x.by === who)
+      .lastIndexOf(true) : undefined;
+  }
+  if (t.ruler === undefined) return asked(t, who);
   const kinds = t.turns.map((x) => x.kind);
   const ruled = kinds.lastIndexOf("ruling");
   const ruling = Math.max(ruled, freed(t));
@@ -95,9 +122,8 @@ export function marketingTalkParties(t: MarketingTalk):
 export function marketingTalkNotYet(t: MarketingTalk, who: Agent,
   at: string): boolean {
   const last = mine(t, who).at(-1);
-  // the askings of one instant are one time; a seat woken or released
-  // since its last call is due by that wake
-  if (!last || last.at === at || t.turns.slice(last.seen + 1)
+  // a seat woken or released since its last call is due by that wake
+  if (!last || t.turns.slice(last.seen + 1)
     .some((x) => x.reasked && ((x as { wakes?: string }).wakes ?? x.by)
       === who)) return false;
   const due = marketingTalkDueAt(t, who);
@@ -119,8 +145,10 @@ export function marketingTalkCalled(t: MarketingTalk, who: Agent,
     || last.end !== "answered"
     || (who !== t.ruler && marketingTalkRepeats(t, who)));
   const n = !same ? 1 : last.at === at ? last.n : last.n + 1;
-  return { ...t, calls: [...calls,
-    { by: who, at, what, seen: t.turns.length, n }] };
+  // a call left open by a run that died is read as failed
+  return { ...t, calls: [...calls.map((c) => c.by === who
+    && c.end === undefined ? { ...c, end: "failed" as const } : c),
+  { by: who, at, what, seen: t.turns.length, n }] };
 }
 
 /** How the last call of `who` ended. */

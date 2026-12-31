@@ -32,6 +32,7 @@ import {
   marketingTellBound, marketingTellStopped,
 } from "./orchestrator-opening";
 import { marketingFinishKept } from "./orchestrator-kept";
+import { marketingTalkTaskDial, type MarketingTalkCall } from "./talk-dial";
 import { marketingKeptAll, marketingUnreadTell } from "./talks-read";
 import { marketingTalksOwed, marketingTellUnclosed } from "./talks-unclosed";
 
@@ -299,8 +300,12 @@ async function judged(p: Ports, d: Deps, r: MarketingReady,
 
 /** Runs a step made ready, and notes it in the walk with its times. */
 export async function marketingExecuteStep(p: Ports, d: Deps,
-  r: MarketingReady, w: MarketingWalk, batch = 1): Promise<string> {
+  r: MarketingReady, w: MarketingWalk, batch = 1,
+  call?: MarketingTalkCall): Promise<string> {
   const from = await p.clock.now();
+  // a talk's turn is run only where its call is due and on file
+  if ((call ?? (from.ok ? await marketingTalkTaskDial(p.store, r.task,
+    from.instant) : "wait")) === "wait") return "pending";
   const state = await judged(p, d, r, w,
     await run(p, d, r.step, r.task));
   if (state === "pending") return state;

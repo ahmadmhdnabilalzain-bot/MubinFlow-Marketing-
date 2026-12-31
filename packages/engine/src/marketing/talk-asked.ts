@@ -3,6 +3,9 @@
 import type { MarketingTalkPoints } from "@payroll/contract";
 import type { MarketingTalk } from "./talks";
 import { marketingSaid } from "./talk-verdict";
+import {
+  marketingTalkCalled, marketingTalkCallEnded, marketingTalkNotYet,
+} from "./talk-calls";
 
 export type MarketingTalkTurn = NonNullable<MarketingTalk["turns"]>[number]
   & { released?: boolean; refusal?: boolean; reasked?: boolean };
@@ -68,10 +71,21 @@ export async function marketingTalkAsked<T>(was: MarketingTalk,
   Promise<{ t: MarketingTalk; got: T | null }> {
   const mark = `Asked for ${what}.`;
   let t = was;
-  while (open(t, by, mark)) {
-    t = marketingTalkNote(t, by, mark, at);
+  const who = by as MarketingTalk["asker"];
+  // one asking a call, filed before it is made
+  if (open(t, by, mark) && !marketingTalkNotYet(t, who, at)) {
+    t = marketingTalkCalled(marketingTalkNote(t, by, mark, at), who, "yes",
+      at);
     await keep(t);
-    const got = await ask(t);
+    let got: T;
+    try {
+      got = await ask(t);
+    } catch (e) {
+      await keep(marketingTalkCallEnded(t, who, "failed"));
+      throw e;
+    }
+    t = marketingTalkCallEnded(t, who, ok(got) ? "answered" : "silent");
+    await keep(t);
     if (ok(got)) return { t, got };
   }
   return { t, got: null };
