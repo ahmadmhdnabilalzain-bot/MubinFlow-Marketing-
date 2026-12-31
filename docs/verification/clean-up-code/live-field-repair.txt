@@ -1,0 +1,25 @@
+head 64d67a7990, 2026-12-31T23:48:13Z. Real LanguageTool and CAMeL Tools (tools/
+arabic-tools-setup.sh); every model reply is a stand-in; no paid call.
+$ node --import tsx tools/site-field-repair.mjs <order.json> <ask.json>
+FILED
+## Who plans
+
+word word word word word word word word word word word word word word word word 
+word word word word word word word word word
+
+## من يخطط
+
+مدير تسويق واحد مع تطبيقنا.
+
+
+exit=0
+talk state: confirmed | turns with points: 3
+wording filed: [{"from":{"en":"## Old\n\nThe screens show a calendar.","ar":"## 
+قديم\n\nتعرض الشاشات تقويمًا."},"to":{"en":"## Who plans\n
+\nword word word word word word word word word word word word word word word wor
+d word word word word word word word word word","ar":"## من يخطط\n\nمدي
+ر تسويق واحد مع تطبيقنا."},"by":"gulf-reader","said":"mend it
+","on":"2027-01-01","models":["claude-sonnet-5-6","claude-opus-5-6"]}]
+usage lines: INT-repair talk-points ok; INT-repair talk-points ok; INT-repair ta
+lk-points ok
+script exit=0

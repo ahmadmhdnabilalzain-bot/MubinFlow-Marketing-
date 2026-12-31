@@ -19,7 +19,9 @@ const run = () => done ??= (() => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'logo-run-'));
   return { out, ...spawnSync(process.execPath, ['--import', 'tsx',
     new URL('./logo-live-run.mjs', import.meta.url).pathname, '--dry',
-    '--out', out], { encoding: 'utf8' }) };
+    '--out', out], { encoding: 'utf8',
+    // as run by hand: without the test runner's preloaded stand-ins
+    env: { ...process.env, NODE_OPTIONS: '' } }) };
 })();
 
 const REQUIRED = ['logo/favicon.svg', 'logo/app-icon.svg',
