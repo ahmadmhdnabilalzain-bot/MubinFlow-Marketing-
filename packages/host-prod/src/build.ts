@@ -277,7 +277,7 @@ Promise<ProdHost> {
   const share = { master: masterKey(env[config.database.secretsKeyEnv]),
     nowMs: d.time.ms, ...(config.app ? { origin: config.app.origin } : {}) };
   // every talk this host files is held to its points, its author asked
-  joinPointsSeat(env);
+  joinPointsSeat(env, pg.ports.store);
   const base = { ...pg.ports,
     store: marketingPointedStore(pg.ports.store),
     secrets: secretsOf(config, db, env, parts,

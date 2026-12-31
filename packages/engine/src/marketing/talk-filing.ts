@@ -13,7 +13,8 @@ import { marketingTalkSentBack } from "./talks";
 import type { MarketingTalk } from "./talks";
 
 export type MarketingPointsSeat = (a: { agent: string; task: string;
-  client: string; id: string; channel: string }) => Promise<string>;
+  client: string; id: string; channel: string;
+  job?: string | undefined }) => Promise<string>;
 
 let seat: MarketingPointsSeat | undefined;
 export const marketingPointsSeated = () => seat !== undefined;
@@ -81,7 +82,7 @@ async function pointsOf(ask: MarketingPointsSeat, t: MarketingTalk,
   let why: string[] = [];
   for (let n = 0; n < MARKETING_TALK_ASKS; n += 1) {
     const reply = await ask({ agent: x.by, task: taskOf(t, x, i, why),
-      client: t.client, id: t.id, channel: t.channel });
+      client: t.client, id: t.id, channel: t.channel, job: t.jobNumber });
     const points = { ...marketingPointsIn(reply), ...held };
     why = marketingHoles(kindOf(t, x, i), points);
     if (!why.length) return { points: points as Turn["points"] };

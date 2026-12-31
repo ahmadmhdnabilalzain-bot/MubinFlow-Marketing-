@@ -57,7 +57,8 @@ test('every model door of the app adds the points asked', () => {
 const FILED = [
   ['packages/host-prod/src/build.ts',
     /store: marketingPointedStore\(pg\.ports\.store\)/],
-  ['packages/host-prod/src/build.ts', /joinPointsSeat\(env\)/],
+  ['packages/host-prod/src/build.ts',
+    /joinPointsSeat\(env, pg\.ports\.store\)/],
   ['packages/host-prod/src/kv.ts', /marketingPointedRecords\(/],
   ['packages/worker-service/src/records.ts',
     /return marketingPointedRecords\(records\)/],
