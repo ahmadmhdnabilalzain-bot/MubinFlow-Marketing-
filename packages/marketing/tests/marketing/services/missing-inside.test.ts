@@ -9,9 +9,9 @@ const AGENT = "copywriter";
 async function rig(field: string) {
   const r = await m2aRig();
   const run = await runFor(r, AGENT, "start", "copy-deliverable");
-  const call = async (name: string, i: object) => (await run.host.call(name,
-    { client: CLIENT, ...i })) as { ok: boolean; message?: string;
-      output?: any };
+  const call = async (name: Parameters<typeof run.host.call>[0],
+    i: object) => (await run.host.call(name, { client: CLIENT,
+    ...i })) as { ok: boolean; message?: string; output?: any };
   const miss = () => call("escalate", { to: "person", field, urgent: false,
     reason: "missing-input", summary: "The page needs it." });
   const say = (status: string) => call("task_update",

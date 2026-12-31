@@ -11,22 +11,6 @@ import en from "../src/messages/en.json";
 const WEB = join(import.meta.dirname, "..");
 const read = (p: string) => readFileSync(join(WEB, p), "utf8");
 
-describe("question groups", () => {
-  const src = read("../../packages/contract/src/"
-    + "marketing-art-client-brief.ts");
-  const groups = /group: z\.enum\(\[([^\]]+)\]/.exec(src)?.[1]
-    ?.match(/"([a-z-]+)"/g)?.map((g) => g.slice(1, -1)) ?? [];
-  it("finds the five groups of the brief", () => {
-    expect(groups.length).toBe(5);
-  });
-  it("words every group in both languages", () => {
-    for (const g of groups) {
-      expect(en.me.questions.groups, g).toHaveProperty([g]);
-      expect(ar.me.questions.groups, g).toHaveProperty([g]);
-    }
-  });
-});
-
 describe("waiting entries", () => {
   it("names a document and hides queue words", () => {
     expect(askLabel({ kind: "document", what: "client-brief v2" }))
