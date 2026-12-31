@@ -12,6 +12,7 @@ import { marketingTalksTakeUp } from
 import {
   CLIENT, m2aRig, runFor, submission, walkAll,
 } from "./m2a-kit";
+import { laterBy } from "./talk-hour-kit";
 import { rule } from "./refused-kit";
 import { answer, asked, close, talkOf, type Rig } from "./talk-kit";
 
@@ -69,7 +70,11 @@ describe("the documents cannot be listed", () => {
     const { r, id } = await ruled();
     failing(r, 1000);
     for (let n = 0; n < 3; n += 1) await close(r, id, TO, true);
-    await walkAll(r, {}, false);
+    // three turns at the task, each when the seat is next due
+    for (let n = 0; n < 3; n += 1) {
+      await walkAll(r, {}, false);
+      await laterBy(r);
+    }
     expect((await talkOf(r, id)).acted).toBeUndefined();
     expect(await marketingTalkHold(r.ports.store, CLIENT)).toContain(id);
     // one cause, one open row: the talk's, naming what cannot be read

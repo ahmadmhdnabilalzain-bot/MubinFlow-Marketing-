@@ -2,7 +2,7 @@
 // talk held by silence is due at its own time; then each seat due is
 // asked once. It makes nothing and pays for nothing, and no count ends a talk.
 import {
-  marketingTalkNoes, marketingTalkStillAsks,
+  marketingTalkNeedsPerson, marketingTalkNoes, marketingTalkStillAsks,
   marketingTalkWake,
   marketingTalkWakeAt,
   type MarketingTalk,
@@ -65,6 +65,10 @@ async function alarmed(store: MarketingStore, client: string,
   await marketingTellHandUps(store, client, t, subject, at);
 }
 
+/** With no manager over it one silence tells nobody: a held talk does. */
+const toTell = (was: MarketingTalk) => was.ruler !== undefined
+  || marketingTalkNeedsPerson(was);
+
 /** Whether this wake took the matter to a manager higher than before. */
 const wentUp = (was: MarketingTalk, now: MarketingTalk) =>
   was.ruler !== undefined && now.ruler !== was.ruler;
@@ -76,7 +80,9 @@ export async function marketingTalkWoken(store: MarketingStore,
   if (!isDue(t, at)) return t;
   const { talk, who } = marketingTalkWake(t, at);
   if (who === undefined || talk === t) return t;
-  await alarmed(store, client, talk, who, at, wentUp(t, talk));
+  if (toTell(t)) {
+    await alarmed(store, client, talk, who, at, wentUp(t, talk));
+  }
   return talk;
 }
 
@@ -106,7 +112,7 @@ export async function marketingTalksWake(store: MarketingStore,
     const fail = (e: unknown) =>
       failed.push({ id: talk.id, why: String(e) });
     try {
-      if (noted) {
+      if (noted && toTell(record)) {
         await alarmed(store, client, talk, who, at, wentUp(record, talk));
       }
     } catch (e) {

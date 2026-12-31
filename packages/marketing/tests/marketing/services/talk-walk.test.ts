@@ -1,6 +1,7 @@
 // The open talk through the real orchestrator, the agents played by a
 // script: a talk of two, one of them asks on, that one asks back to the
 // first asker (a ring), and every talk ends confirmed with no hand.
+import { laterBy } from "./talk-hour-kit";
 import { marketingAnswerAlarm } from
   "../../../src/marketing/services/figures-learning";
 import { writeFileSync } from "node:fs";
@@ -94,13 +95,21 @@ describe("a run that ends without its answer", () => {
         { to: "copywriter", question: "Warm?" })] } as never;
     } });
     await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
-    const w = await r.make().runClient({ client: CLIENT,
+    // three turns, each when the seat is next due
+    const stopped: string[] = [];
+    let w = await r.make().runClient({ client: CLIENT,
       period: "2026-12-01-31d" });
+    for (let n = 0; n < 3; n += 1) {
+      if (w.ok) stopped.push(...w.walk.stopped.map((x) => x.task));
+      await laterBy(r);
+      w = await r.make().runClient({ client: CLIENT,
+        period: "2026-12-01-31d" });
+    }
+    if (w.ok) stopped.push(...w.walk.stopped.map((x) => x.task));
     const l = await r.ports.store.list(CLIENT, "consult");
     const open = l.ok ? l.records.map((x) => x.record)
       .filter((t) => t.channel === "consult") : [];
     expect(open.length).toBeGreaterThan(0);
-    const stopped = w.ok ? w.walk.stopped.map((x) => x.task) : [];
     for (const t of open) expect(stopped).toContain(t.consultTask);
     // a held talk's row never begets a chain of further rows
     expect(w.ok && w.walk.boundReached).toBe(false);
@@ -112,8 +121,13 @@ describe("a run that ends without its answer", () => {
           { to: "copywriter", question: "Warm?" })] } as never;
       } });
       await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
-      const w = await r.make().runClient({ client: CLIENT,
+      let w = await r.make().runClient({ client: CLIENT,
         period: "2026-12-01-31d" });
+      for (let n = 0; n < 3; n += 1) {
+        await laterBy(r);
+        w = await r.make().runClient({ client: CLIENT,
+          period: "2026-12-01-31d" });
+      }
       expect(w.ok && w.walk.boundReached).toBe(false);
       const l = await r.ports.store.list(CLIENT, "consult");
       const tasks = await r.ports.store.list(CLIENT, "task",

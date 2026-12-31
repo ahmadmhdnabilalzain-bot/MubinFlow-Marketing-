@@ -47,8 +47,10 @@ function afterEnd(t: MarketingTalk, who: Agent): number | undefined {
 /** On a talk not gone up: the last word said to `who`. */
 function asked(t: MarketingTalk, who: Agent): number | undefined {
   if (!marketingTalkWaits(t).includes(who)) return undefined;
+  // a note is no word, but work handed over is what there is to read
   return Math.max(0, freed(t), t.turns.map((x) => x.by !== who
-    && x.kind !== "event").lastIndexOf(true));
+    && (x.kind !== "event" || (t.handed === true && x.text === t.answer)))
+    .lastIndexOf(true));
 }
 
 /** The turn that gave `who` something new to answer; undefined where it

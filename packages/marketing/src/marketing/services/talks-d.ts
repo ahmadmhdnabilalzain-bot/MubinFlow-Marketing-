@@ -230,8 +230,8 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       if (marketingTalkNotYet(t, seat, now)) continue;
       if (!await keep(marketingTalkCalled(t, seat,
         seat === t.ruler ? "ruling" : "yes", now))) break;
-      const who = seat;
-      const failed = () => keep(marketingTalkCallEnded(t, who, "failed"));
+      const rang = seat;
+      const failed = () => keep(marketingTalkCallEnded(t, rang, "failed"));
       const m = await moveOf(t, seat, seats, now);
       if (m === "undone" || m === "held" || m === "key" || m === "failed") {
         if (m === "key") await keyRefused(store, client, t, seat, now);
