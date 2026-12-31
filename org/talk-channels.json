@@ -1387,7 +1387,6 @@
     "packages/site-look/src/read.ts",
     "packages/worker-service/src/figures-jobs.ts",
     "tools/lib/actions-scan.mjs",
-    "tools/lib/client-questions.mjs",
     "tools/lib/make-concept.mjs",
     "tools/lib/order-call-sites.mjs",
     "tools/lib/plan-picture.mjs",

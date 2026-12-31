@@ -1,24 +1,13 @@
 // How many of the open questions the client can answer on the web: the
 // brief's are answered in the intake chat, so none once it takes no
-// reply; what our work asks is always answered on the thread.
-import { marketingAsks } from "@payroll/marketing/marketing";
+// reply.
 import { threadOf } from "./data/mine-thread";
-import { kit } from "./host";
 import { openQuestionFor } from "./open-question";
 import type { Seat } from "./seat";
 
-async function asked(client: string): Promise<number> {
-  try {
-    const l = await marketingAsks((await kit()).ports.store, client);
-    return l.filter((a) => a.say !== undefined).length;
-  } catch (e) {
-    console.error("the questions could not be read", e);
-    return 0;
-  }
-}
-
-async function briefs(seat: Seat & { client: string }, open: number):
-  Promise<number> {
+export async function answerable(seat: Seat & { client: string },
+  open: number): Promise<number> {
+  if (open <= 0) return 0;
   try {
     const t = await threadOf(seat, seat.client);
     // after sign-off the thread still takes them, one at a time
@@ -29,10 +18,4 @@ async function briefs(seat: Seat & { client: string }, open: number):
     console.error("the chat could not be read", e);
     return open;
   }
-}
-
-export async function answerable(seat: Seat & { client: string },
-  open: number): Promise<number> {
-  const own = await asked(seat.client);
-  return (open > 0 ? await briefs(seat, open) : 0) + own;
 }

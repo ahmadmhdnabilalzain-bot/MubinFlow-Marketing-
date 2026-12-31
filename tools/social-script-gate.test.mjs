@@ -141,7 +141,7 @@ for (const [name, agents, why] of [
     reasons: ['It drops the script.'] }) }, /video-brief|the talk is kept/],
   ['while a question waits', { videoBrief: async () => ({
     questions: ['Who may approve the price claim?'] }) },
-  /Who may approve the price claim/]]) {
+  /fault of our checklist.*Who may approve the price claim/]]) {
   test(`no film ${name}`, async () => {
     const { seams, paid, base, p } = await planned({ agents });
     await assert.rejects(seams.makeVideo('c', 'o1', p, p.script), why);

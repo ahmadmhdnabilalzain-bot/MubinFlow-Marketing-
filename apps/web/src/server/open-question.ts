@@ -1,40 +1,26 @@
 // The team's open question a client can answer on the message thread
-// once the intake is signed: what our work
-// needs from them (in the account manager's words, never an agent's),
-// then the signed brief's unanswered questions. A brief answer is kept
-// with the business facts and its date; more work is a new order, not an
-// answer, and a thing we do not make is said so. An agent's answer goes
-// back to the agent.
+// once the intake is signed: the signed brief's unanswered questions. An
+// answer is kept with the business facts and its date; more work is a
+// new order, not an answer, and a thing we do not make is said so.
 import { tooLong } from "@payroll/marketing-client-api/limits";
-import { marketingAskAnswer, marketingAsks, marketingCardRefusal }
-  from "@payroll/marketing/marketing";
+import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { asksNewWork, asksUnsold } from "../lib/new-work";
 import { withinScope } from "./scope-guard";
 import { saveAnswersOf } from "./data/mine-answers";
 import { questionsOf } from "./data/mine-questions";
 import { seatFor } from "./data/common";
-import { kit } from "./host";
 import { profileStoreForSeat } from "./profile-view";
 import { remember } from "../../../../tools/lib/client-dossier.mjs";
 import type { Seat } from "./seat";
 
 export type OpenQuestion = { job: string;
   /** The words of the question. */
-  ask: string;
-  /** The account manager's words for a question of our own work, and
-   * their Arabic: the answer goes back to the work that waits. */
-  asked?: true; askAr?: string };
+  ask: string };
 
 export async function openQuestionFor(seat: Seat, client: string):
 Promise<OpenQuestion | null> {
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return null;
-  const mine = (await marketingAsks((await kit()).ports.store, client))
-    .find((a) => a.say !== undefined);
-  if (mine) {
-    return { job: mine.id, ask: mine.say!.en, askAr: mine.say!.ar,
-      asked: true };
-  }
   const qs = await questionsOf(seat, client);
   const next = qs.ok ? qs.value?.groups.flatMap((g) => g.questions)
     .find((q) => q.answer === "") : undefined;
@@ -49,7 +35,6 @@ export async function answerQuestion(seat: Seat, client: string,
   if (!text.trim()) return "say-what";
   if (tooLong(text)) return "too-long";
   if (marketingCardRefusal(text)) return "card";
-  if (q.asked) return answerAgent(client, job, text);
   // outside the five services: said so, and nothing of it is kept
   let code = "not-offered";
   const r = await withinScope(client, job, text, async (words) => {
@@ -58,12 +43,6 @@ export async function answerQuestion(seat: Seat, client: string,
   });
   // the rest was kept, and the sentence is still owed
   return "note" in r ? "not-offered" : code;
-}
-
-async function answerAgent(client: string, id: string,
-  text: string): Promise<string> {
-  return await marketingAskAnswer((await kit()).ports.store, client, id,
-    text) ? "ok" : "not-open";
 }
 
 async function keepAnswer(seat: Seat, client: string, q: OpenQuestion,
