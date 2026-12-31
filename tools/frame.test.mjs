@@ -98,6 +98,21 @@ test('frame: a template for an unknown artifact fails', () => {
   assertFails(out, 'frame', 'no artifact "ghost"');
 });
 
+test('frame: the old template of a document that is gone stays', () => {
+  const list = (k, id) => k.write('org/old-pool-templates.json',
+    JSON.stringify({ gone: [id] }));
+  const gone = withBreak(ROLE, (k) => {
+    list(k, 'ghost');
+    k.write('skills/role-pack/templates/ghost.md', frame('ghost', null));
+  });
+  assert.doesNotMatch(gone.out.stdout, /no artifact "ghost"/);
+  const made = withBreak(ROLE, (k) => {
+    list(k, 'other');
+    k.write('skills/role-pack/templates/other.md', frame('other', null));
+  });
+  assertFails(made.out, 'frame', 'calls it gone');
+});
+
 test('frame: a review template is not a catalogued document', () => {
   const { out } = withBreak(ROLE, (k) => k.write(
     'skills/role-pack/templates/review-ghost.md', '# A review\n'));
