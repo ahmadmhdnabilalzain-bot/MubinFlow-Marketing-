@@ -90,7 +90,7 @@ async function yesToEach(p: Page) {
     const said = await p.locator("main").innerText();
     await p.fill("textarea[name=text]", "Yes.");
     await reply.locator("form button").first().click();
-    await p.waitForFunction((was) => document.querySelector("main")
+    await p.waitForFunction((was: string) => document.querySelector("main")
       ?.innerText !== was, said, { timeout: 60_000 });
   }
   await approve.waitFor({ timeout: 60_000 });
