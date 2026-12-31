@@ -8,7 +8,8 @@ import {
 } from "@payroll/contract";
 import { marketingLineNames } from "./intake-canon";
 import {
-  marketingGuarded, marketingNoneFits, type MarketingIntakeAsked,
+  marketingGuarded, marketingMust, MARKETING_OUR_LOGO, marketingNoneFits,
+  type MarketingMustFacts, type MarketingIntakeAsked,
 } from "./intake-guards";
 import {
   marketingIntakeFieldsFor, marketingIntakeSet,
@@ -57,8 +58,8 @@ export const marketingLineValue = (q: MarketingIntakeAsked | undefined,
 
 /** Why this answer does not close the line; nothing when it does. */
 export function marketingLineRefusal(q: MarketingIntakeAsked,
-  value: string, kept = false,
-  chat = false): string | undefined {
+  value: string, kept = false, chat = false,
+  facts?: MarketingMustFacts): string | undefined {
   const v = marketingSaidBare(value);
   if (q.waitsFor !== undefined && marketingSaysNone("logo", v)) {
     return `"${q.field}" stays open. ${marketingOrderAsk(q.waitsFor,
@@ -67,7 +68,7 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
   }
   if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
   if (q.takesAll === true && marketingSaysAll(v)) return undefined;
-  return bareYes(q, v)
+  return bareYes(q, v) ?? marketingMust(q, v, value, facts)
     ?? (kept ? undefined : marketingGuarded(q, v, value, chat));
 }
 
@@ -116,10 +117,30 @@ function needed(st: Pick<MarketingIntakeChatState, "service" |
 export const marketingLinesAsked = (st: MarketingIntakeChatState) =>
   needed(st);
 
+/** What a chat's musts are judged against. A file that was refused
+ * holds nothing. */
+export const marketingMustFacts = (st: Pick<MarketingIntakeChatState,
+  "sector" | "uploads">): MarketingMustFacts => ({ sector: st.sector,
+  files: (st.uploads ?? []).length > 0 });
+
+/** A value on the record that its must does not hold, and that our team
+ * has not ruled on. */
+function marketingUnmet(st: MarketingIntakeChatState, field: string) {
+  const q = marketingIntakeLine(st.service, field);
+  const at = st.floor[field];
+  return q !== undefined && at !== undefined
+    && !st.musts?.[field]?.ruling
+    // our own approval wrote it, with no message of theirs
+    && !(at.said === undefined && at.value === MARKETING_OUR_LOGO)
+    && marketingMust(q, marketingSaidBare(at.value), at.value,
+      marketingMustFacts(st)) !== undefined;
+}
+
 /** The lines with no answer and no rule that leaves them out. */
 export function marketingLinesMissing(st: MarketingIntakeChatState):
 string[] {
-  return needed(st).filter((f) => st.floor[f] === undefined
+  return needed(st).filter((f) => (st.floor[f] === undefined
+      || st.confirmedAt === undefined && marketingUnmet(st, f))
     && !(st.confirmedAt !== undefined && (
       marketingIntakeLine(st.service, f)?.addedLater === true
       || st.confirmedLines?.includes(f) === false)));

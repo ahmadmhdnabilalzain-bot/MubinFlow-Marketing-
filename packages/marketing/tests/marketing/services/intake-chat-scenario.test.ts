@@ -41,7 +41,7 @@ describe("a Dubai clinic start-up", () => {
       (i) => ({ say: `Here is what we deliver: ${READBACK} Press Approve `
         + "or say yes.",
       floor: allOf("website", FLOOR([["licence",
-        "DHA licence shown as given"]])).filter((f) => !i.state.floor[
+        "DHA licence 100200, shown as given"]])).filter((f) => !i.state.floor[
         f.field]),
       brief: BRIEF, brandSource: BRAND_NONE, assets: { copy: true,
         photos: true, logo: true }, deliverables: LIST, ready: true }),

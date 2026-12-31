@@ -54,6 +54,14 @@ export const holding = (agent: MarketingIntakeAgent): MarketingIntakeAgent =>
     return t.floor ? { ...t, floor: heldAlready(i, t.floor) } : t;
   };
 
+export const LOGO_FILE = { name: "logo.png", ref: "evidence/logo.png",
+  read: true, summary: "Their logo.", at: "2026-12-06T09:00:00Z" };
+
+/** One logo file on the record, as an upload leaves it. */
+function attach(i: MarketingIntakeAgentInput) {
+  if (i.state.uploads.length === 0) i.state.uploads = [{ ...LOGO_FILE }];
+}
+
 /** An agent that answers each call from the next script entry. */
 export function scripted(...steps: Script[]) {
   return scriptedWith(true, ...steps);
@@ -95,6 +103,9 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
       ? { ...t, needs: NEEDS } : t);
     const said = { consent: [{ picture: "*",
       says: "not_mentioned" as const }], ...n2 };
+    // the client who says their logo is attached has attached it
+    if (said.floor?.some((f) => f.field === "logoFiles"
+      && f.value.includes("logoFiles"))) attach(i);
     const out = studied(i, said.floor
       ? { ...said, floor: heldAlready(i, said.floor) } : said);
     return first && spoke && i.state.sector === undefined
@@ -189,7 +200,7 @@ const SPOKEN = [{ field: "contact", value: "Mariam, 0501234567" },
   { field: "domain", value: "None yet: we buy mimi.ae before launch" },
   { field: "launch", value: "1 February" },
   { field: "enquiries", value: "WhatsApp, answered by Mariam" },
-  { field: "licence", value: "Trade licence number shown as given" }];
+  { field: "licence", value: "DED trade licence 100200, shown as given" }];
 /** Every line of a service's list: those spoken, then the rest. */
 const CANONICAL: Record<string, string> = { pieces: "none",
   language: "english", channels: "instagram", package: "12" };
@@ -199,6 +210,8 @@ export function inFull(service: MarketingIntakeService, field: string,
   const line = marketingIntakeLine(service, field);
   // a line a skip rule reads takes only its canonical names
   if (line?.ruled) return CANONICAL[field] ?? "none";
+  // a licence has its number
+  if (field === "licence") return `DED licence 100200, ${said}`;
   const words = line?.minWords ?? 0;
   const times = 1 + Math.floor(words / said.split(" ").length);
   return Array.from({ length: times }, () => said).join(", ");

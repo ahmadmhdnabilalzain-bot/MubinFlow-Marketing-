@@ -25,6 +25,8 @@ import { answersOf, turnsOf, walkBrief, yesStands }
   from "./signed-intake";
 import { openAsApp, signUp, world } from "./world";
 
+const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 1">'
+  + '<rect width="4" height="1" fill="#C9A227"/></svg>';
 const SERVICES = ["website", "logo-identity", "organic-social",
   "search-optimisation", "paid-social"] as const;
 const SITE = "flourandfig.ae";
@@ -120,10 +122,12 @@ async function talk(service: MarketingIntakeService) {
       : `shut: ${r.message.slice(0, 300)}`}`);
     return r.ok;
   };
-  const say = async (words: string) => {
+  const say = async (words: string, logo = false) => {
     round += 1;
-    log(`CLIENT: ${words}`);
-    const r = await chat.reply(ref, words);
+    log(`CLIENT: ${words}${logo ? " [attaches logo.svg]" : ""}`);
+    const r = logo ? await chat.upload(ref, [{ name: "logo.svg",
+      bytes: new TextEncoder().encode(LOGO) }], words)
+      : await chat.reply(ref, words);
     log(r.ok ? `AGENT: ${r.value?.say ?? r.say}`
       : `  [not taken] ${r.message}`);
     return r;
@@ -151,7 +155,7 @@ describe.each(SERVICES)("%s", (service) => {
       expect(await t.pay("after that")).toBe(false);
     }
     const said = await t.say(`${t.full.floor.map((f) => f.value)
-      .join(". ")}. Like @flourandfig.`);
+      .join(". ")}. Like @flourandfig.`, service !== "logo-identity");
     expect(said.ok).toBe(true);
     expect(await t.pay("before the yes")).toBe(false);
     const yes = await t.chat.approve(t.ref, MARKETING_NO_LIST_SHOWN);

@@ -22313,7 +22313,7 @@
   },
   {
    "id": "packages/contract/src/marketing-intake-chat.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* logo is never read as the client's material. */ ⏎ /** ",
@@ -31000,11 +31000,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-floor.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// a plain yes to what we never asked says nothing of this ",
-    "line"
+    "/** The must this answer to this line does not meet. */ ⏎ ",
+    "// a must given twice without the thing goes to our team, ",
+    "once"
    ],
    "check": "code",
    "evidence": [
@@ -31326,6 +31327,23 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-guards.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// closing read. A must is the thing itself: no repeat and ",
+    "no yes keeps ⏎ /** What a must is judged against: the ",
+    "sector, and whether a file of"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-guard",
+     "s.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-join-guard.ts",
    "rules": 2,
    "kinds": "all",
@@ -31359,7 +31377,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-lines.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// as in hand, never with a bare yes or no where a fact is ",
@@ -31727,7 +31745,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/legal-must-rows.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// A legal must the client has none of (5dq): \"we have ",
@@ -31821,8 +31839,8 @@
      "walk.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/list-example",
-     "s-door.test.ts"
+     "packages/marketing/tests/marketing/services/intake-musts",
+     ".test.ts"
     ]
    ]
   },

@@ -1,6 +1,9 @@
 // Chats written by main (34e8e7c494), for each service: they load, and
 // each goes on. A confirmed one keeps the lines it was confirmed with;
 // one still open is asked a line added since.
+import { LOGO_FILE } from "./intake-chat-kit";
+import { marketingIntakeLine }
+  from "../../../src/marketing/services/intake-lines";
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_INTAKE_SERVICES, marketingChatKey, MarketingIntakeChatState,
@@ -51,6 +54,12 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     const at = st.floor["offer"]!;
     const all = service === "paid-social"
       ? { ...st.floor, socialPages: { ...at, value: "none" } } : st.floor;
-    expect(marketingIntakeOpen(open(st, all, true))).toEqual([]);
+    // words for logo files hold no logo: an open chat asks for the file
+    const waits = all["logoFiles"] !== undefined
+      && marketingIntakeLine(service, "logoFiles")?.waitsFor !== undefined;
+    expect(marketingIntakeOpen(open(st, all, true)))
+      .toEqual(waits ? ["logoFiles"] : []);
+    expect(marketingIntakeOpen({ ...open(st, all, true),
+      uploads: [{ ...LOGO_FILE }] })).toEqual([]);
   });
 });

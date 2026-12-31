@@ -19,6 +19,7 @@ import {
 import { marketingBriefHash }
   from "../../../src/marketing/services/intake-chat-brief";
 import { SHAPED } from "./list-kit";
+import { LOGO_FILE } from "./intake-chat-kit";
 import { t9Rig } from "./t9-kit";
 
 type Service = (typeof MARKETING_INTAKE_SERVICES)[number];
@@ -72,7 +73,9 @@ async function door(service: Service, floor: object, closed = false) {
     "o-1") };
 }
 const state = (service: Service, floor: object, text: string) => ({
-  service, floor, sector: "food-drink", benchmarks: [], uploads: [],
+  service, floor, sector: "food-drink", benchmarks: [],
+  // their logo file is attached: words alone never close that line
+  uploads: [LOGO_FILE],
   turns: [{ from: "client", text }] }) as never;
 const held = (value: string) => ({ value, at: AT, said: "0" });
 
@@ -120,7 +123,8 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
 
     const arabic = floor["language"]?.value.includes("arabic");
     for (const f of open) floor[f] = held(floor[f]?.value
-      ?? (f === "names" && arabic ? "Noor Oven / فرن نور" : SHAPED[f])
+      ?? (f === "names" && arabic ? "Noor Oven / فرن نور" : f === "licence"
+        ? "DED trade licence 100200" : SHAPED[f])
       ?? "Said by the client");
     expect(marketingIntakeOpen(state(service, floor, "") as never)
       .filter((f) => marketingIntakeLine(service, f))).toEqual([]);

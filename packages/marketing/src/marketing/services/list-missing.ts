@@ -8,6 +8,7 @@ import { marketingLogoLacks } from "./logo-lacks";
 import type { MarketingStore } from "../ports";
 import { marketingReadLines } from "./intake-chat-read";
 import { marketingIntakeLine, marketingIntakeOpen } from "./intake-lines";
+import { marketingMustRuled } from "./legal-must-rows";
 import { marketingOrderAsk } from "./service-order";
 
 const RECORD: Record<string, string> = {
@@ -35,7 +36,8 @@ export async function marketingListMissing(
   if (!r.ok || (order !== undefined && r.record.order !== order)) {
     return [`the ${name} questions, not yet answered`];
   }
-  const out = marketingIntakeOpen(r.record).map((f) => {
+  const record = await marketingMustRuled(s, r.record);
+  const out = marketingIntakeOpen(record).map((f) => {
     const q = marketingIntakeLine(service, f);
     const what = RECORD[f] ?? q?.what ?? f;
     // a line that waits for a logo says the way there, told at once
@@ -56,7 +58,7 @@ export async function marketingListMissing(
     out.push("your yes to the monthly ad budget");
   }
   // no money without the closing reader's yes to each value as it is
-  if (out.length === 0 && marketingReadLines(r.record).length > 0) {
+  if (out.length === 0 && marketingReadLines(record).length > 0) {
     out.push("our check of your latest answers");
   }
   return out;

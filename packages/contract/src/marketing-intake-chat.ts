@@ -192,11 +192,21 @@ export const MarketingIntakeChatState = z.strictObject({
     turn: z.number().int().min(0),
     // bound: count: times a guard sent this line back
     times: z.number().int().min(1).optional() })).optional(),
+  /** A must that came twice without the thing: their words and our
+   * question, for our team's row; `ruling` once the row is answered. */
+  musts: z.record(marketingData(40), z.strictObject({
+    words: marketingData(600), question: marketingData(600),
+    // bound: id: a turn index
+    said: z.string().max(60),
+    ruling: z.strictObject({ row: marketingData(60),
+      by: marketingData(40), answer: marketingData(2000) }).optional()
+  })).optional(),
   /** The held line our message at this turn asks back. */
   askedBack: z.strictObject({ field: marketingData(40),
     // bound: count: a turn index
     turn: z.number().int().min(0) }).optional(),
   /** The lines the client's yes was given over: none is added after. */
+  // bound: count: one entry for each line of the list
   confirmedLines: z.array(marketingData(40)).max(200).optional(),
   /** The draft brief: the agent's own headings, its own words. */
   brief: DraftBrief,

@@ -3,6 +3,7 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
+import { marketingMustRows, marketingMustRuled } from "./legal-must-rows";
 import { marketingStudyFault } from "./intake-study-gate";
 import { marketingLineMarks } from "./intake-ask-marks";
 import { marketingIntakeLine } from "./intake-lines";
@@ -153,6 +154,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
           + "read it again and say it once more");
     });
     // what the client just wrote counts at once, a no above all
+    if (kept.ok && !await marketingMustRows(d.ports.store, st,
+      st.turns.at(-1)?.at ?? new Date(0).toISOString())) {
+      return marketingRefuse("store-failed", "our team's row was not "
+        + "saved: say it again");
+    }
     if (kept.ok) {
       await marketingConsentSettle(d.ports.store, st.client);
       await marketingOrderPicturesRows(d.ports.store, st.client);
@@ -495,7 +501,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const held = st2.orderForm ? undefined
       : await d.forms?.held?.(st2.client, st2.order, st2.service);
     const st1 = held ? { ...st2, orderForm: held } : st2;
-    const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw,
+    const r: Run = { was: st0,
+      cur: await marketingMustRuled(d.ports.store, st1),
+      notice: st0.notice, sa: sw,
       refused: 0,
       form: await d.form?.(st1.client, st1.order) ?? [] };
     await read(r, fault);

@@ -114,10 +114,11 @@ CLIENT: We say zqcontactzq here. none. Custom birthday cakes and dessert
     here. We say zqreportszq here. We say zqdateagreedzq here. We say
     zqlegalnamezq here. We say zqpublicphonezq here. We say zqpublicwhatsappzq
     here. We say zqpublicemailzq here. We say zqpublicaddresszq here. We say
-    zqhourszq here. We say zqzonezq here. We say zqlicencezq here. We say
-    zqbilltozq here. We say zqclosedzq here. We say zqchangezq here. We say
-    zqservicedetailzq here. We say zqoldaddresseszq here. We say zqarabiccheckzq
-    here. We say zqpermitszq here. Like @flourandfig.
+    zqhourszq here. We say zqzonezq here. DED licence 100200, We say zqlicencezq
+    here. We say zqbilltozq here. We say zqclosedzq here. We say zqchangezq
+    here. We say zqservicedetailzq here. We say zqoldaddresseszq here. We say
+    zqarabiccheckzq here. We say zqpermitszq here. Like @flourandfig. [attaches
+    logo.svg]
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
   [the system to the agent] not ready:
@@ -262,13 +263,13 @@ CLIENT: We say zqcontactzq here. Custom birthday cakes and dessert boxes,
     Demo Bakery / مخبز ديمو. We say zqpublicaddresszq here. +971 4 000 0000.
     hello@demo-bakery.example. none. We say zqaboutzq here. We say zqtrademarkzq
     here. We say zqpublicwhatsappzq here. We say zqhourszq here. We say zqzonezq
-    here. We say zqlicencezq here. We say zqbilltozq here. We say zqclosedzq
-    here. We say zqarabiccheckzq here. We say zqlicencenumberzq here. مخبز منزلي
-    للكعك المخصص. كعك مخصص، كب كيك. القوز، دبي. We say zqauthorityarzq here. We
-    say zqstampyeszq here. We say zqwordingapprovedzq here. We say zqcardszq
-    here. We say zqemailsignaturezq here. We say zqstampzq here. We say
-    zqletterheadzq here. We say zqpresentationzq here. We say zqpermitszq here.
-    Like @flourandfig.
+    here. DED licence 100200, We say zqlicencezq here. We say zqbilltozq here.
+    We say zqclosedzq here. We say zqarabiccheckzq here. We say
+    zqlicencenumberzq here. مخبز منزلي للكعك المخصص. كعك مخصص، كب كيك. القوز،
+    دبي. We say zqauthorityarzq here. We say zqstampyeszq here. We say
+    zqwordingapprovedzq here. We say zqcardszq here. We say zqemailsignaturezq
+    here. We say zqstampzq here. We say zqletterheadzq here. We say
+    zqpresentationzq here. We say zqpermitszq here. Like @flourandfig.
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
   [the system to the agent] not ready:
@@ -413,9 +414,10 @@ CLIENT: We say zqcontactzq here. flourandfig.ae. Custom birthday cakes and
     We say zqtermzq here. We say zqcalendarzq here. We say zqlegalnamezq here.
     We say zqpublicphonezq here. We say zqpublicwhatsappzq here. We say
     zqpublicemailzq here. We say zqpublicaddresszq here. We say zqhourszq here.
-    We say zqzonezq here. We say zqlicencezq here. We say zqbilltozq here. We
-    say zqclosedzq here. We say zqvideosplitzq here. We say zqarabiccheckzq
-    here. We say zqpermitszq here. Like @flourandfig.
+    We say zqzonezq here. DED licence 100200, We say zqlicencezq here. We say
+    zqbilltozq here. We say zqclosedzq here. We say zqvideosplitzq here. We say
+    zqarabiccheckzq here. We say zqpermitszq here. Like @flourandfig. [attaches
+    logo.svg]
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
   [the system to the agent] not ready: https://flourandfig.ae had not been
@@ -552,9 +554,9 @@ CLIENT: We say zqcontactzq here. Custom birthday cakes and dessert boxes,
     zqdateagreedzq here. We say zqtermzq here. We say zqcalendarzq here. We say
     zqlegalnamezq here. We say zqpublicphonezq here. We say zqpublicwhatsappzq
     here. We say zqpublicemailzq here. We say zqpublicaddresszq here. We say
-    zqhourszq here. We say zqzonezq here. We say zqlicencezq here. We say
-    zqbilltozq here. We say zqclosedzq here. We say zqarabiccheckzq here. We say
-    zqpermitszq here. Like @flourandfig.
+    zqhourszq here. We say zqzonezq here. DED licence 100200, We say zqlicencezq
+    here. We say zqbilltozq here. We say zqclosedzq here. We say zqarabiccheckzq
+    here. We say zqpermitszq here. Like @flourandfig. [attaches logo.svg]
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
   [the system to the agent] not ready: https://flourandfig.ae,
@@ -697,13 +699,13 @@ CLIENT: We say zqcontactzq here. Custom birthday cakes and dessert boxes,
     here. We say zqtrackingzq here. We say zqadaccountszq here. We say
     zqadapproverzq here. We say zqlegalnamezq here. We say zqpublicphonezq here.
     We say zqpublicwhatsappzq here. We say zqpublicemailzq here. We say
-    zqpublicaddresszq here. We say zqhourszq here. We say zqzonezq here. We say
-    zqlicencezq here. We say zqbilltozq here. We say zqclosedzq here. We say
-    zqarabiccheckzq here. We say zqmetapagezq here. We say zqtiktokidentityzq
-    here. We say zqsnapchatprofilezq here. We say zqlinkedinpagezq here. We say
-    zqyoutubefilmzq here. We say zqyoutubefilmsamezq here. We say zqxpaymentzq
-    here. We say zqredditsetupzq here. We say zqpermitszq here. Like
-    @flourandfig.
+    zqpublicaddresszq here. We say zqhourszq here. We say zqzonezq here. DED
+    licence 100200, We say zqlicencezq here. We say zqbilltozq here. We say
+    zqclosedzq here. We say zqarabiccheckzq here. We say zqmetapagezq here. We
+    say zqtiktokidentityzq here. We say zqsnapchatprofilezq here. We say
+    zqlinkedinpagezq here. We say zqyoutubefilmzq here. We say
+    zqyoutubefilmsamezq here. We say zqxpaymentzq here. We say zqredditsetupzq
+    here. We say zqpermitszq here. Like @flourandfig. [attaches logo.svg]
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
   [the system to the agent] not ready: https://flourandfig.ae,

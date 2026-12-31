@@ -247,6 +247,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     floor: marketingExamplesLine(f.floor, s.benchmarks, at),
     ...(f.declined ? { declined: f.declined } : {}),
     prefilled: left, readFrom: f.readFrom, sentBack: f.sentBack,
+    ...(f.musts ? { musts: f.musts } : {}),
     askedBack: marketingAsking(st, f.sentBack, t.asksBack),
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
@@ -287,6 +288,7 @@ Partial<MarketingIntakeChatState> {
   const held = { ...st.sentBack, ...f.sentBack };
   const askedBack = marketingAsking(st, held, asksBack);
   return { ...(f.sentBack ? { sentBack: held } : {}),
+    ...(f.musts ? { musts: f.musts } : {}),
     ...(askedBack ? { askedBack } : {}),
     ...(f.withdrawn.length ? { floor, prefilled } : {}) };
 }

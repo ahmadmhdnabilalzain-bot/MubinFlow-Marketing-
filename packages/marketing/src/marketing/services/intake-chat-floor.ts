@@ -1,6 +1,8 @@
 // The answers one turn of the intake agent records (LEDGER 4le, 5dq):
 // each against its line of the list, closed only with what counts as in
 // hand, and what a changed line touches opened again.
+import { marketingSaidBare } from "./intake-words";
+import { marketingMust, type MarketingMustFacts } from "./intake-guards";
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -10,7 +12,8 @@ import { marketingChatAddress } from "./intake-chat-fields";
 import { marketingFoundTaken } from "./intake-chat-found";
 import { marketingIntakeKnown } from "./intake-chat-sets";
 import {
-  marketingIntakeLine, marketingLineRefusal, marketingLineValue,
+  marketingIntakeLine, marketingLineRefusal, marketingMustFacts,
+  marketingLineValue,
   marketingReopened,
 } from "./intake-lines";
 import {
@@ -32,7 +35,8 @@ export const marketingIntakeSpoke = (st: MarketingIntakeChatState) =>
 function closeRefusal(st: MarketingIntakeChatState, field: string,
   v: string, own: string, kept = false) {
   const q = marketingIntakeLine(st.service, field)!;
-  return marketingLineRefusal(q, q.minWords ? own : v, kept, true);
+  // a story held and agreed to is judged as held, not as their yes
+  return marketingLineRefusal(q, q.minWords && !kept ? own : v, kept, true);
 }
 
 type Given = NonNullable<MarketingIntakeAgentTurn["floor"]>[number];
@@ -74,6 +78,13 @@ function consentOf(st: MarketingIntakeChatState, f: Given) {
   return { ok: true as const, answer, words: x.said.join(" ") };
 }
 
+/** The must this answer to this line does not meet. */
+function unmet(st: MarketingIntakeChatState, field: string, v: string,
+  facts: MarketingMustFacts) {
+  const q = marketingIntakeLine(st.service, field)!;
+  return marketingMust(q, marketingSaidBare(v), v, facts);
+}
+
 /** The answers of one turn, checked against their lines. */
 export function marketingFloorOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, at: string) {
@@ -81,6 +92,9 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   const problems: string[] = [];
   const withdrawn: string[] = [];
   let sentBack = { ...st.sentBack };
+  const musts = { ...st.musts };
+  const facts = marketingMustFacts({ ...st,
+    sector: st.sector ?? t.sector?.id });
   let site: string | null = null;
   // the whole of the client's last word: a long message and a file
   // are kept as several turns
@@ -131,11 +145,22 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
           if (may === true) floor[f.field] = { value: "no", at, said };
         }
       }
-    } else if (again && "read" in again) {
+    } else if (again && "read" in again && !unmet(st, f.field, v, facts)) {
       floor[f.field] = { value: v, at, said, toRead: again.read };
-    } else if (closeRefusal(st, f.field, v, own, kept)) {
+    } else if (unmet(st, f.field, v, facts)
+      || closeRefusal(st, f.field, v, own, kept)) {
+      const must = unmet(st, f.field, v, facts);
       // refused by a word list alone: held, to be kept if said again
-      const lists = !closeRefusal(st, f.field, v, own, true);
+      const lists = !must && !closeRefusal(st, f.field, v, own, true);
+      // a must given twice without the thing goes to our team, once
+      const twice = must ? marketingExchange(st, f.field) : undefined;
+      if (must) sentBack = marketingSent(sentBack, st, f.field, v);
+      if (twice && !musts[f.field]) {
+        musts[f.field] = { words: twice.reply, question: twice.question
+          || "(asked in the chat)", said };
+        problems.push(`"${f.field}" is with our account manager now: tell `
+          + "the client, once, that we look at it with them");
+      }
       // a held line answered in other words: the closing read's to judge
       const x = lists ? marketingExchange(st, f.field) : undefined;
       // a plain yes to what we never asked says nothing of this line
@@ -145,7 +170,7 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
         continue;
       }
       if (lists) sentBack = marketingSent(sentBack, st, f.field, v);
-      problems.push(closeRefusal(st, f.field, v, own, kept)!
+      problems.push((closeRefusal(st, f.field, v, own, kept) ?? must!)
         + (lists ? marketingAskBack(sentBack[f.field]!) : ""));
       // taken back: the earlier words stay shown, to confirm or change
       const had = floor[f.field];
@@ -179,7 +204,7 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
     .map((f) => [f, "read" as const]));
   return { floor: seen.floor, prefilled: { ...seen.prefilled, ...shown },
     readFrom: seen.readFrom, problems: [...problems, ...seen.problems],
-    withdrawn,
+    withdrawn, musts: Object.keys(musts).length ? musts : undefined,
     sentBack: Object.keys(sentBack).length ? sentBack : undefined,
     site, declined: Object.keys(declined).length > 0 || st.declined
       ? declined : undefined };

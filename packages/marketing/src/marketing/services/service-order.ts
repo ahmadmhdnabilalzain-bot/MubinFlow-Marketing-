@@ -1,6 +1,7 @@
 // What must exist before each service (LEDGER 4lu, 5dq): read from the
 // one table, org/service-order.json, by the talk (which lines close),
 // the client's list and the payment door.
+import { MARKETING_OUR_LOGO as OURS } from "./intake-guards";
 import {
   marketingChatKey, type MarketingSignupService,
 } from "@payroll/contract";
@@ -71,7 +72,7 @@ export async function marketingClientHas(
   return has;
 }
 
-const OURS = "our logo, which you approved";
+
 type Stored = Pick<MarketingStore, "get" | "transaction">;
 
 /** What the chat's agent is told about the order of work (LEDGER 4lu):

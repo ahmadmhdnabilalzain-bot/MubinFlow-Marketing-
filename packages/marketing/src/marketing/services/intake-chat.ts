@@ -9,7 +9,8 @@ const UPLOADS_HELD = 40;
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
 import { marketingLinesAsked } from "./intake-lines";
-import { marketingLegalRows } from "./legal-must-rows";
+import { marketingLegalRows, marketingMustRuled }
+  from "./legal-must-rows";
 import { marketingHolding } from "./chat-once";
 import { marketingLogoHoldsOf } from "./intake-logo";
 import { marketingCardRefusal } from "./card-words";
@@ -218,7 +219,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const held = await load(client);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
-      const st = held.record;
+      const st = await marketingMustRuled(d.ports.store, held.record);
       if (st.safeRoad) {
         return marketingRefuse("safe-road", MARKETING_SAFE_ROAD);
       }
@@ -274,7 +275,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         briefYes: { order: st.order, ...yes },
         deliverables: { ...list, confirmedAt: at,
           confirmedSha256: marketingDeliverablesHash(list.list) },
-        turns: [...st.turns, { from: "client", text: said, at }] }, st);
+        turns: [...st.turns, { from: "client", text: said, at }] },
+      held.record);
     },
     /** One click on Approve: the same as typing yes. */
     approve(client: string, shown?: MarketingShownList,

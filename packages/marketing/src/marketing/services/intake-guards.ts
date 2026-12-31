@@ -1,6 +1,7 @@
-// Every word guard of the chat, in one list (LEDGER 5dq): each may send
-// an answer back once, and the same answer said again or confirmed is
-// kept for the closing read to judge by meaning. None can lock a line.
+// Every guard of the chat, in one list (LEDGER 5dq). One about wording
+// sends an answer back once; said again or confirmed it is kept for the
+// closing read. A must is the thing itself: no repeat and no yes keeps
+// it, and the second time it is our team's row. None locks a line.
 import {
   marketingAnswerVague, MARKETING_POSITIONING_FIELDS,
   type MarketingIntakeQuestion,
@@ -22,15 +23,24 @@ export const marketingNoneFits = (q: MarketingIntakeAsked) =>
   q.free === true || q.takesNone === true || q.field === "assets"
   || q.records === "assets";
 
+/** What a must is judged against: the sector, and whether a file of
+ * theirs arrived. */
+export type MarketingMustFacts = { sector?: string | undefined;
+  files: boolean };
+
+/** The logo files line's value once our logo is approved. */
+export const MARKETING_OUR_LOGO = "our logo, which you approved";
+
 type Guard = {
   name: string;
+  kind: "wording" | "must";
   /** Read on a line that holds a name, and on a free line. */
   onNames?: boolean; onFree?: boolean;
   /** Read only on what the chat records, not on a line by itself. */
   chatOnly?: boolean;
   /** `v` is the bare answer, `value` as it was given. */
-  refuses: (q: MarketingIntakeAsked, v: string, value: string) =>
-    string | undefined;
+  refuses: (q: MarketingIntakeAsked, v: string, value: string,
+    facts?: MarketingMustFacts) => string | undefined;
 };
 
 const PENDING = new RegExp("\\b(in (the )?process|applied|pending|not "
@@ -42,57 +52,84 @@ const REFUSE = /^((i|we) )?(refuse|won't|will not)\b/;
 const ASKED = new Set<string>(MARKETING_POSITIONING_FIELDS);
 
 export const MARKETING_GUARDS: readonly Guard[] = [
-  { name: "vague", chatOnly: true,
+  { name: "licence-held", kind: "must", refuses: (q, v, _value, f) =>
+    q.field === "licence" && f?.sector !== undefined
+    && q.requiredFor?.includes(f.sector) && !/\p{Nd}/u.test(v)
+      ? '"licence" stays open: your sector needs it, so give its number, '
+        + "authority and end date; applied for is not issued" : undefined },
+  { name: "logo-file", kind: "must", refuses: (q, _v, _value, f) =>
+    q.field === "logoFiles" && q.waitsFor !== undefined && f !== undefined
+    && !f.files
+      ? '"logoFiles" stays open: only the files themselves close it; ask '
+        + "them to attach the logo here" : undefined },
+  { name: "consent", kind: "must", refuses: (q, v) => q.answer === "consent"
+    && (REFUSE.test(v) || marketingBareNo(v) && q.mayRefuse !== true)
+      ? `"${q.field}": the client has not agreed: it stays open; say why `
+        + "it is needed" : undefined },
+  { name: "vague", kind: "wording", chatOnly: true,
     refuses: (q, _v, value) => ASKED.has(q.field!)
     && marketingAnswerVague(value) ? `"${q.field}" is too general: say `
       + "what you have and ask for exactly what is missing, with two "
       + "answers from research" : undefined },
-  { name: "promised", onFree: true, refuses: (q, v) => q.free === true
+  { name: "promised", kind: "wording", onFree: true,
+    refuses: (q, v) => q.free === true
     && marketingPromised(v) ? `"${q.field}" stays open: the client will `
       + "send them; say we can also start with our own direction, and if "
       + 'they accept, record "none"' : undefined },
-  { name: "put-off", onNames: true, refuses: (q, v) =>
+  { name: "put-off", kind: "wording", onNames: true, refuses: (q, v) =>
     (q.named === true ? marketingOnlyPutOff : marketingPutOff)(v)
       ? `"${q.field}" stays open: the client will say later, and the `
         + "order waits for it; say what to come back with" : undefined },
-  { name: "none", onNames: true, refuses: (q, v) => q.answer !== "consent"
+  { name: "none", kind: "wording", onNames: true,
+    refuses: (q, v) => q.answer !== "consent"
     && !marketingNoneFits(q) && (marketingBareNo(v) || marketingBareNone(v)
       || q.named === true && marketingKnowsNone(v))
     ? `"${q.field}" needs ${String(q.inHand)}; a yes or no alone is `
       + "not it" : undefined },
-  { name: "pending", refuses: (q, v) => q.field === "licence"
+  { name: "pending", kind: "wording", refuses: (q, v) => q.field === "licence"
     && PENDING.test(v) ? `"licence" stays open: the order waits for the `
       + "licence; tell the client to come back with it" : undefined },
-  { name: "says-nothing", refuses: (q, v) => q.answer !== "consent"
+  { name: "says-nothing", kind: "wording",
+    refuses: (q, v) => q.answer !== "consent"
     && !q.ruled && marketingSaysNothing(v) ? `"${q.field}" is not `
       + "answered yet: say what is missing and ask again" : undefined },
-  { name: "you-decide", refuses: (q, v) => !DECIDE.test(v) ? undefined
+  { name: "you-decide", kind: "wording",
+    refuses: (q, v) => !DECIDE.test(v) ? undefined
     : q.answer === "taste" ? `"${q.field}": make the choice, tell the `
       + "client, and record the choice they confirm"
       : `"${q.field}": "you decide" never settles this; ask for it` },
-  { name: "refusal", refuses: (q, v) => REFUSE.test(v)
-    || (q.answer === "consent" && marketingBareNo(v) && q.mayRefuse !== true)
+  { name: "refusal", kind: "wording", refuses: (q, v) => REFUSE.test(v)
     ? `"${q.field}": the client has not agreed: it stays open; say why `
       + "it is needed" : undefined },
-  { name: "one-of", refuses: (q, v) => {
+  { name: "one-of", kind: "wording", refuses: (q, v) => {
     const dashed = v.replace(/\s+/g, "-");
     return q.oneOf && q.oneOf.filter((c) => dashed.includes(c)).length !== 1
       ? `"${q.field}" is one of ${q.oneOf.join(", ")}: say which you `
         + "recommend and why, and record their pick" : undefined;
   } },
-  { name: "too-short", refuses: (q, v) =>
+  { name: "too-short", kind: "wording", refuses: (q, v) =>
     v.split(/\s+/).length < (q.minWords ?? 0) ? `"${q.field}" needs the `
       + "whole story: ask deeper until a stranger could write that page "
       + "from it" : undefined },
-  { name: "names", refuses: (q, _v, value) => q.ruled
+  { name: "names", kind: "wording", refuses: (q, _v, value) => q.ruled
     ? marketingNamesRefusal(q.field!, value) : undefined },
 ];
 
-/** The first guard that sends this answer back, if any. */
+/** The must this value does not meet, if any. */
+export function marketingMust(q: MarketingIntakeAsked, v: string,
+  value: string, facts?: MarketingMustFacts): string | undefined {
+  for (const g of MARKETING_GUARDS) {
+    const why = g.kind === "must" && g.refuses(q, v, value, facts);
+    if (why) return why;
+  }
+  return undefined;
+}
+
+/** The first wording guard that sends this answer back, if any. */
 export function marketingGuarded(q: MarketingIntakeAsked,
   v: string, value: string, chat: boolean): string | undefined {
   for (const g of MARKETING_GUARDS) {
-    if (g.chatOnly === true && !chat) continue;
+    if (g.kind !== "wording" || g.chatOnly === true && !chat) continue;
     if (q.free === true && g.onFree !== true) continue;
     if (q.named === true && g.onNames !== true) continue;
     const why = g.refuses(q, v, value);

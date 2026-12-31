@@ -39,7 +39,7 @@ const FLOOR = allOf("organic-social", [
   { field: "access", value: "Admin login held, partner access agreed" },
   { field: "approvals", value: "Mariam approves within a day" },
   { field: "launch", value: "Sunday 3 January" },
-  { field: "licence", value: "Trade licence number shown as given" }]);
+  { field: "licence", value: "DED trade licence 100200, shown as given" }]);
 const LIST = ["4 posts a week", "stories for every piece"];
 const FIN: Turn = { say: `We deliver: ${LIST.join(", ")}. Shall I send?`,
   floor: FLOOR, brief: [{ heading: "The business",

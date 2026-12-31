@@ -33,7 +33,10 @@ export function marketingReadLines(st: State): MarketingClosingLine[] {
   const whole = new Set(st.review?.whole ?? []);
   return Object.entries(st.floor).flatMap(([field, at]) => {
     const q = marketingIntakeLine(st.service, field);
-    if (!q || whole.has(mark(field, at))) return [];
+    // our team's ruling is not the reader's to take back
+    if (!q || whole.has(mark(field, at)) || st.musts?.[field]?.ruling) {
+      return [];
+    }
     return [{ field, holds: `${q.what} In hand: ${q.inHand}`,
       said: words(st, at.said), saved: at.value,
       ...(at.toRead ? { asked: at.toRead.question,

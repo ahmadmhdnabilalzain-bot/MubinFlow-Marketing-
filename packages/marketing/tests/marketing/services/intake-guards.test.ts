@@ -1,6 +1,8 @@
 // No guard in code can lock a line (LEDGER 5dq): each may send an
 // answer back once, and the same answer given again is kept for the
 // closing read to judge. A name is taken at once.
+import { marketingSaidBare }
+  from "../../../src/marketing/services/intake-words";
 import {
   MARKETING_INTAKE_SERVICES, type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -26,6 +28,14 @@ function says(st: State, field: string, text: string) {
 }
 
 /** For each guard, an answer it sends back. */
+/** Guards on the thing itself: each refuses, again and again. */
+const MUSTS: Record<string, [string, string][]> = {
+  "licence-held": [["licence", "in process"], ["licence", "none"]],
+  "logo-file": [["logoFiles", "we haven't got one"],
+    ["logoFiles", "mafi logo"]],
+  "consent": [["proofRights", "no"], ["proofRights", "I refuse"]],
+};
+
 const CASES: Record<string, [string, string][]> = {
   "none": [["offer", "no"], ["offer", "none"]],
   "promised": [["pictures", "I'll send them"]],
@@ -48,9 +58,20 @@ const serviceOf = (field: string) => MARKETING_INTAKE_SERVICES.find(
 
 describe("every guard", () => {
   it("has a case here: a new one is added with its own", () => {
-    expect(MARKETING_GUARDS.map((g) => g.name).sort())
-      .toEqual(Object.keys(CASES).sort());
+    const of = (kind: string) => MARKETING_GUARDS
+      .filter((g) => g.kind === kind).map((g) => g.name).sort();
+    expect(of("wording")).toEqual(Object.keys(CASES).sort());
+    expect(of("must")).toEqual(Object.keys(MUSTS).sort());
   });
+  it.each(Object.entries(MUSTS).flatMap(([name, list]) =>
+    list.map(([field, value]) => [name, field, value] as const)))(
+    "%s is met by no saying of %s: %s", (name, field, value) => {
+      const q = MARKETING_INTAKE_SERVICES.map((s) =>
+        marketingIntakeLine(s, field)).find((x) => x !== undefined)!;
+      const guard = MARKETING_GUARDS.find((g) => g.name === name)!;
+      expect(guard.refuses(q, marketingSaidBare(value), value,
+        { sector: "food-drink", files: false })).toBeDefined();
+    });
   it.each(Object.entries(CASES).flatMap(([name, list]) =>
     list.map(([field, value]) => [name, field, value] as const)))(
     "%s sends %s back once, then keeps %s", (_n, field, value) => {
