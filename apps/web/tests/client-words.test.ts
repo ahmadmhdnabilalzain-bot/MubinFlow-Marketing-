@@ -82,11 +82,6 @@ vi.mock("../src/server/data/mine-ask", () => ({
   ]),
   pieceShown: async () => ok({ post: piece, paid: true }),
 }));
-vi.mock("../src/server/data/mine-questions", () => ({
-  questionsOf: async () => ok({ version: 1, unanswered: 1,
-    groups: [{ group: "business", questions: [{ field: "f", ask: "What do"
-      + " you sell?", why: "So the plan fits.", waits: [], answer: "" }] }] }),
-}));
 vi.mock("../src/server/data/mine-figures", () => ({
   figuresOf: async () => ok({ targets: [] }),
 }));

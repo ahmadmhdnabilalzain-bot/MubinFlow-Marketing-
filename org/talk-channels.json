@@ -1317,7 +1317,6 @@
     "packages/vision/src/index.ts",
     "apps/web/src/app/client/piece/[id]/page.tsx",
     "apps/web/src/components/client/job-cards.tsx",
-    "apps/web/src/server/open-question.ts",
     "apps/web/src/server/profile-node.ts",
     "packages/intake-reader/src/session.ts",
     "packages/marketing/src/marketing/services/intake-chat-profile.ts",

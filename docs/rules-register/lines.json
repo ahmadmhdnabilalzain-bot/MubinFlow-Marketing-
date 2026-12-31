@@ -29965,9 +29965,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-app.md:134",
+   "id": "docs/standards/skill-matrix-app.md:118",
    "file": "docs/standards/skill-matrix-app.md",
-   "line": 134,
+   "line": 118,
    "words": [
     "failure, and refuses a forged call-back."
    ],
@@ -29980,9 +29980,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-app.md:303",
+   "id": "docs/standards/skill-matrix-app.md:287",
    "file": "docs/standards/skill-matrix-app.md",
-   "line": 303,
+   "line": 287,
    "words": [
     "- Pass line: zero horizontal scroll on every page; every ",
     "tap target at least 44"
@@ -29996,9 +29996,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-app.md:370",
+   "id": "docs/standards/skill-matrix-app.md:354",
    "file": "docs/standards/skill-matrix-app.md",
-   "line": 370,
+   "line": 354,
    "words": [
     "- Proof task: scan every message and page text for banned ",
     "words and claims; a"
@@ -30012,9 +30012,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-app.md:374",
+   "id": "docs/standards/skill-matrix-app.md:358",
    "file": "docs/standards/skill-matrix-app.md",
-   "line": 374,
+   "line": 358,
    "words": [
     "- Pass line: zero banned words or claims on the scan; the ",
     "reader names the next"
@@ -41968,8 +41968,7 @@
    "file": "skills/account-manager/checklists/onboarding-review.md",
    "line": 20,
    "words": [
-    "is an honest \"Not known:\" with who is asked, never a ",
-    "fault."
+    "is an honest \"Not known:\", never a fault."
    ],
    "kinds": "all",
    "check": "review",

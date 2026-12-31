@@ -2,7 +2,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { MARKETING_ROUNDS_TEXT } from "@payroll/contract";
 import { MessagesSquare, Paperclip } from "lucide-react";
 import { Notice } from "../../../components/client/notice";
-import { openQuestionFor } from "../../../server/open-question";
 import { PieceReview, type ReviewWords }
   from "../../../components/client/piece-review";
 import { Thread } from "../../../components/client/thread";
@@ -55,9 +54,7 @@ export default async function Messages({ searchParams }: {
   const r = await threadOf(seat, seat.client, sid,
     (talk) => chats.asides(seat.client, talk));
   const th = r.ok ? r.value : null;
-  const teamQ = await openQuestionFor(seat, seat.client);
-  const asks = teamQ?.ask;
-  const other = th && !th.reply && !teamQ
+  const other = th && !th.reply
     ? await elsewhereChat(seat, seat.client, sid) : null;
   // what was unread is shown as new now, and is read from here on
   if (th && th.unread > 0) await markThreadRead(seat, seat.client);
@@ -119,7 +116,7 @@ export default async function Messages({ searchParams }: {
         aria-current={x.id === (asked?.id ?? "website") ? "page"
           : undefined}>{shortName(x.name[lang])}</Link>)}
     </nav>
-    <div className="mt-4"><Notice q={q.e === "new-order" ? {} : q} />
+    <div className="mt-4"><Notice q={q} />
     </div>
     <div className="grid gap-4">
       {shown?.ok ? <PieceReview piece={shown.value} order={order!}
@@ -147,24 +144,6 @@ export default async function Messages({ searchParams }: {
           <Button type="submit">{c("start")}</Button></form>}
         <LiveTalk talk={sid} first={live} page={lang} compose={false} />
       </Card> : null}
-      {teamQ ? <Card className="grid gap-3 p-3" data-testid="question">
-        <p lang="en" dir="auto" className="font-medium">
-          {appLine("app-client-chat", "team-question", lang)}</p>
-        {asks ? <p dir="auto" lang={ARABIC.test(asks) ? "ar" : "en"}
-          className="whitespace-pre-line">{asks}</p> : null}
-        {q.e === "new-order" ? <p role="alert" data-testid="new-order"
-          lang="en" dir="auto" className="text-app-bad">
-          {appLine("app-client-chat", "new-order", lang)}{" "}
-          <Link href="/start" className="underline">
-            {appLine("app-client-chat", "new-order-link", lang)}
-          </Link></p> : null}
-        <form action={sendThread} className="grid gap-2">{svcField}
-          <input type="hidden" name="chat" value="facts" />
-          <input type="hidden" name="job" value={teamQ.job} />
-          <Textarea name="text" dir="auto" required
-            aria-label={t("say")} placeholder={t("say")} />
-          <Button type="submit">{t("sendIntake")}</Button>
-        </form></Card> : null}
       {intake && talk !== sid ? <LiveTalk talk={sid} first={live}
         page={lang} compose={false} /> : null}
       {th?.reply ? <Card className="grid gap-3 p-3" data-testid="reply">
@@ -193,7 +172,7 @@ export default async function Messages({ searchParams }: {
           <TalkFiles talk={sid} words={TALK_WORDS[lang]} labels={{
             files: c("files"), say: c("say"), upload: c("upload") }} />
         </details> : null}</Card>
-        : th && th.entries.length > 0 && !teamQ ? <p className="app-t-small"
+        : th && th.entries.length > 0 ? <p className="app-t-small"
           data-testid="no-reply">{t("noReply")}</p> : null}
       {other ? <Link href={other.service.route!} data-testid="write-there"
         className="app-focus inline-flex min-h-11 items-center underline">
@@ -227,7 +206,6 @@ export default async function Messages({ searchParams }: {
   </div>;
 }
 
-const ARABIC = /\p{Script=Arabic}/u;
 
 /** The name before its parenthesis, for a short link. */
 const shortName = (n: string) => n.replace(/\s*[(（].*$/, "");

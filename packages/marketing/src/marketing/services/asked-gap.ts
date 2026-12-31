@@ -1,4 +1,4 @@
-// A fact our checklist never asked for, found after payment (5dq): the
+// A fact our checklist never asked for, met once work runs (5dq): the
 // team gets one row for each order and line, which holds no work. Only a
 // legal must, without which nothing may be made, holds the step.
 import type { MarketingTask } from "@payroll/contract";

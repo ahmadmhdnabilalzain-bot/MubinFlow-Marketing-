@@ -30,7 +30,8 @@ describe("a stored document holding a guess", () => {
     });
     const kept = JSON.stringify(was);
     const now = read(was);
-    expect(now.body.budget.mediaMonthly).toEqual({ notKnown: "client demo-bakery, order C-0001-J001: the figure "
+    expect(now.body.budget.mediaMonthly).toEqual({ notKnown: "client
+      demo-bakery, order C-0001-J001: the figure "
         + "stored at budget.mediaMonthly was a guess and is not read" });
     expect(now.body[G].baselineValue.notKnown).toContain("baselineValue");
     expect(JSON.stringify(now)).not.toContain("5000.00");

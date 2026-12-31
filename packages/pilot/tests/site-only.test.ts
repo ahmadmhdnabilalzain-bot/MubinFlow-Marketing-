@@ -39,11 +39,11 @@ describe("a website-only client, walked with no model", () => {
       const all = docs.ok ? docs.records.map((r) => r.record) : [];
       const of = (id: string) => all.find((x) =>
         x.envelope.artifact === id);
-      // the brief is awaiting the client, with its questions
+      // the brief leaves lines out, and asks the client nothing
       const brief = of("client-brief");
       expect(brief && marketingBriefAsks(brief.body).length)
         .toBeGreaterThan(5);
-      expect(JSON.stringify(brief?.body)).toContain("questionsForClient");
+      expect(JSON.stringify(brief?.body)).not.toContain("askedOf");
       // the dossier says not known where only the client knows
       const dossier = JSON.stringify(of("research-dossier")?.body);
       expect(dossier).toContain("The owner sends the price list");
@@ -51,9 +51,12 @@ describe("a website-only client, walked with no model", () => {
       // the media budget is the sum the client entered at set-up
       expect((of("client-brief")?.body as any).budget.mediaMonthly)
         .toBe("800.00");
-      // nobody is asked to chase a missing answer
-      expect(tasks.ok && tasks.records.filter((t) =>
-        t.record.artifact === "escalation")).toHaveLength(0);
+      // what was left out is one row for our team (5dq), nothing more
+      const rows = tasks.ok ? tasks.records.filter((t) =>
+        t.record.artifact === "escalation") : [];
+      expect(rows.map((t) => t.record.todo.split(": ")[1])).toEqual(
+        ["fault of our checklist"]);
+      expect(rows[0]!.record.todo).toContain("Left out of the brief");
       expect(stop.state).toBe("waiting");
     }, 240_000);
 });

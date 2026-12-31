@@ -20,7 +20,7 @@ const big = { "content-length": String(2 * MB) };
 
 describe("the request limit", () => {
   it("is small for a form and for the API", () => {
-    for (const p of ["/support", "/client/questions", "/api/v1/auth/code",
+    for (const p of ["/support", "/client/chat", "/api/v1/auth/code",
       "/client/upload", "/client/job/j1", "/client/setup-other"]) {
       expect(send(p, big), p).toBe(413);
     }

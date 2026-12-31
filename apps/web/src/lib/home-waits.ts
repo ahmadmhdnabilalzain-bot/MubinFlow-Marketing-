@@ -40,12 +40,11 @@ export function dueSteps(rows: readonly { id: string }[],
 }
 
 export type BannerKind = "several" | "pay" | "answers" | "docs" | "one" | "step"
-  | "closed" | "ask" | "waiting-us" | "clear";
+  | "closed" | "waiting-us" | "clear";
 
-/** Which banner the home shows. Questions have their own tile: they
- * take the banner only when nothing else waits. */
+/** Which banner the home shows. */
 export function bannerOf(f: { pay: number; asks: number;
-  docs: boolean; questions: number; step?: boolean;
+  docs: boolean; step?: boolean;
   /** Steps a page takes now; a step with none only names itself. */
   steps?: number; closed?: boolean; waitingUs?: boolean;
   /** Orders that wait for answers before they can be paid. */
@@ -57,6 +56,6 @@ export function bannerOf(f: { pay: number; asks: number;
   const kind: BannerKind = f.pay ? "pay" : f.answers ? "answers"
     : f.docs ? "docs"
     : f.asks ? "one" : f.step ? "step" : f.closed ? "closed"
-      : f.questions > 0 ? "ask" : f.waitingUs ? "waiting-us" : "clear";
+      : f.waitingUs ? "waiting-us" : "clear";
   return { kind, things };
 }

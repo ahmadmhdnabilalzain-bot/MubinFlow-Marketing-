@@ -70,7 +70,7 @@ vi.mock("../src/server/api-call", async () => {
   const { home, orders } = await import("@payroll/marketing-client-api");
   return { readApi: async (run: unknown) => run === home
     ? { ok: true as const, value: { firstName: "Noor", waiting: 1,
-      openQuestions: 1, setup: { done: 2, of: 6 }, targets: [] } }
+      setup: { done: 2, of: 6 }, targets: [] } }
     : run === orders ? { ok: true as const, value: { orders: [{
       id: "o-1", tier: "standard", period: { start: "2026-12-20",
         end: "2027-02-02" }, state: "paid", stage: "in-progress",
@@ -85,8 +85,8 @@ vi.mock("../src/server/data/mine-money", () => ({
 vi.mock("../src/server/api-call", () => ({
   readApi: async (route: unknown) => ({ ok: true as const,
     value: route === (await import("@payroll/marketing-client-api")).home
-      ? { firstName: "Noor", waiting: 0,
-      openQuestions: 0, setup: { done: 1, of: 4 }, targets: [] }
+      ? { firstName: "Noor", waiting: 0, setup: { done: 1, of: 4 },
+        targets: [] }
       : { orders: [{ id: "o-1", tier: "standard",
         period: { start: "2026-12-20", end: "2027-02-02" },
         state: "paid", stage: "in-progress", job: null }] } }),
@@ -100,11 +100,6 @@ vi.mock("../src/server/data/mine-ask", () => ({
       date: "2026-12-10", why: "", body: { summary: "Three options." } },
   ]),
   pieceShown: async () => ok({ post: piece, paid: true }),
-}));
-vi.mock("../src/server/data/mine-questions", () => ({
-  questionsOf: async () => ok({ version: 1, unanswered: 1,
-    groups: [{ group: "business", questions: [{ field: "f", ask: "What do"
-      + " you sell?", why: "So the plan fits.", waits: [], answer: "" }] }] }),
 }));
 vi.mock("../src/server/data/mine-figures", () => ({
   figuresOf: async () => ok({ targets: [] }),

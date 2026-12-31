@@ -93,22 +93,6 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   has been linked from the app. Ran 2026-12-11 (audit 49): apps/web 24 test
   files, 132 tests pass, browser tests among them.
 
-### A04. Questions for the client
-
-- Mastery: the few questions that block work are grouped, worded plainly, kept
-  when answered and shown in the client's language.
-- Proof task: list the questions, answer one, switch language, and paste a card
-  number into an answer.
-- Measured by: the journey and plain-words tests.
-- Pass line: five groups, each worded in both languages; the answer is kept; the
-  card number is refused; zero queue words shown.
-- State: built
-- Backed by: apps/web/src/server/data/mine-questions.ts,
-  apps/web/src/components/client/form.tsx, apps/web/tests/e2e/journeys.test.ts,
-  apps/web/tests/plain-words.test.ts
-- Gap: None for function. Ran 2026-12-11 (audit 49): apps/web 24 test files, 132
-  tests pass, browser tests among them. Wording quality is rows A13 and A19.
-
 ### A05. Plan, tiers and price lines
 
 - Mastery: the client sees what each tier buys in plain lines and chooses or

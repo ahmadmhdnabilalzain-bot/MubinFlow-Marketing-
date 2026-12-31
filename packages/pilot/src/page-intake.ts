@@ -4,7 +4,6 @@
 import type { FileNote } from "./ledger";
 import type { RunData } from "./page-data";
 import { esc, kv, section } from "./page-html";
-import { questionsLine } from "./questions";
 
 type Rec = Record<string, any>;
 
@@ -76,17 +75,4 @@ export function expertUseCards(d: RunData): string {
     + `of ${esc(u.restsOn?.name)} (${esc(u.restsOn?.role)}). Given as `
     + `${esc(u.givenAs?.name)}, ${esc(u.givenAs?.role)}. Why:`
     + `${kv(u.why)}Who took part:${kv(u.chain)}</div>`).join("");
-}
-
-/** One line on what the client was asked of the newest signed brief. */
-export function questionsSection(d: RunData): string {
-  const top = d.docs.filter((x) => x.record.envelope.artifact
-    === "client-brief" && x.record.envelope.status === "signed-off")
-    .sort((a, b) =>
-    b.record.envelope.version - a.record.envelope.version)[0];
-  const line = top ? questionsLine(top.record.body,
-    top.record.envelope.version) : "";
-  return line === "" ? "" : section("questions", "Questions for the client",
-    "Asked once, in the client's words. The file names what waits for "
-    + "each answer.", `<p>${esc(line)}</p>`);
 }

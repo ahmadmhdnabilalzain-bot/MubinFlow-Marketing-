@@ -107,7 +107,8 @@ describe("an old guess in any field that no longer takes one", () => {
       .toContain("was a guess");
   });
 
-  it("a brief row marked assumed is left out, and nobody is asked", async () => {
+  it("a brief row marked assumed is left out, and nobody is asked",
+    async () => {
     let name = "", rows = 0, was: unknown;
     const r = await reopen("client-brief", (body) => {
       name = body.competitors[0].name;

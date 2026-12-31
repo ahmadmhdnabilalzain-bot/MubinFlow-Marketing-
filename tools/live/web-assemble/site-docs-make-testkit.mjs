@@ -35,23 +35,15 @@ function maker(flow, makeDispatch, file, jobNumber) {
   };
 }
 
-/** The fixture's answers are not this client's: the brief asks for the
- * budget, and states the phone the stand-in intake states. */
+/** The fixture's answers are not this client's: the brief leaves the
+ * budget out, and states the phone the stand-in intake states. */
 const unsaid = (input) => (order) => {
   const made = input(order);
-  const ask = { notKnown: 'The client has not said it yet',
-    askedOf: 'the decision-maker' };
+  const left = { notKnown: 'The client has not said it' };
   const { body } = made.document;
-  const q = { field: 'budget.mediaMonthly', group: 'business',
-    ask: 'What do you spend on media a month?',
-    why: 'It sets what we can plan.' };
-  const questions = body.questionsForClient.questions
-    .filter((x) => x.field !== 'snapshot.phone');
   made.document.body = { ...body,
     snapshot: { ...body.snapshot, phone: '+971 4 000 0000' },
-    budget: { ...body.budget, mediaMonthly: ask },
-    questionsForClient: { ...body.questionsForClient,
-      questions: [...questions, q] } };
+    budget: { ...body.budget, mediaMonthly: left } };
   return made;
 };
 

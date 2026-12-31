@@ -43,12 +43,6 @@ export type ClientApiPorts = {
       lapsesOn?: string | undefined }[];
     links: { platform: string; url: string }[] }>;
   asks(seat: ApiSeat, client: string): Rd<unknown[]>;
-  questions(seat: ApiSeat, client: string): Rd<{ version: number;
-    unanswered: number; groups: { group: string; questions: {
-      field: string; ask: string; why: string; answer: string;
-      waits: string[] }[] }[] } | null>;
-  saveAnswers(seat: ApiSeat, client: string,
-    answers: Record<string, string>): Rd<true>;
   figures(seat: ApiSeat, client: string, span: 30 | 90): Rd<{
     today: string; span: 30 | 90;
     targets: { key: string; platform: string; measure: string;

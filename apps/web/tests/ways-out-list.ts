@@ -204,8 +204,6 @@ export const NO_WORK: Record<string, string> = {
     "the client's own details and answers",
   "apps/web/src/app/client/setup/page.tsx":
     "the client's own details and answers",
-  "apps/web/src/app/client/questions/page.tsx":
-    "the client's own details and answers",
   "apps/web/src/app/client/brief/page.tsx":
     "the client's own details and answers",
   "apps/web/src/app/client/connect/[id]/go/route.ts":

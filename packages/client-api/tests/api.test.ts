@@ -44,12 +44,6 @@ describe("every endpoint", () => {
       .timeline.map((t) => t.kind);
     expect(kinds).toEqual(["opened", "delivered"]);
   });
-  it("answers: 200, 400 on a bad field", async () => {
-    expect((await call("answer", A, { body: { answers: { a: "x" } } }))
-      .status).toBe(200);
-    expect((await call("answer", A, { body: { answers: { "a b": "x" } } }))
-      .status).toBe(400);
-  });
   it("messages: one thread in time order, in both languages", async () => {
     const o = await call("messages", A);
     const b = o.body as { entries: { at: string; text: { en: string;
@@ -245,13 +239,11 @@ describe("concepts, pick and brief (LEDGER 4qp)", () => {
 
 describe("seat isolation", () => {
   it("a client never reads another's: ids come from the seat", async () => {
-    const a = await call("questions", A);
-    const b = await call("questions", B);
-    expect(JSON.stringify(a.body)).toContain("f-a");
-    expect(JSON.stringify(a.body)).not.toContain("f-b");
-    expect(JSON.stringify(b.body)).toContain("f-b");
-    const me = await call("me", B);
-    expect(me.body).toMatchObject({ client: "b", business: "Biz b" });
+    const a = await call("me", A);
+    const b = await call("me", B);
+    expect(JSON.stringify(a.body)).toContain("Biz a");
+    expect(JSON.stringify(a.body)).not.toContain("Biz b");
+    expect(b.body).toMatchObject({ client: "b", business: "Biz b" });
   });
   it("a seat can take no client from the input", async () => {
     const o = await call("orders", A, { id: "b", body: { client: "b" } });
