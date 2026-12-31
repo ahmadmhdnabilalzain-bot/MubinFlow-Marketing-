@@ -39,7 +39,8 @@ async function live({ agent, task, channel, client, id }) {
     : client);
   return withUsage({ actions: ACTIONS, job, step: 'talk-points',
     role: agent }, () => claudeAsk({ channel, model: models[agent],
-    system: buildSystem(agent).text, task, pointsOnly: true }));
+    system: buildSystem(agent).text, task, pointsOnly: true,
+    pieceId: id }));
 }
 
 let seat;
