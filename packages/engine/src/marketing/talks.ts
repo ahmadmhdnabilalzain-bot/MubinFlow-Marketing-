@@ -116,21 +116,25 @@ export const marketingTalkSlow = (t: MarketingTalk) =>
  * MARKETING_TALK_ROUNDS rulings the next is not asked at once: it waits
  * for the talk to come back, as a silence does. */
 export const marketingTalkPaced = (t: MarketingTalk) => {
-  if (marketingTalkNoes(t).length === 0
-    || !(marketingTalkSlow(t) || askedAgain(t))) {
-    return false;
-  }
+  if (marketingTalkNoes(t).length === 0) return false;
+  if (marketingTalkAskedAgain(t)) return true;
+  if (!marketingTalkSlow(t)) return false;
   const now = since(t);
   return !now.slice(now.map((x) => x.kind).lastIndexOf("again") + 1)
     .some((x) => x.reasked);
 };
 
-/** The very same question after the manager's answer to it. */
-const askedAgain = (t: MarketingTalk) => {
-  const now = since(t);
-  const at = now.map((x) => x.kind).lastIndexOf("ruling");
-  return now.slice(at + 1).some((x) => x.kind === "again"
-    && now.slice(0, Math.max(at, 0)).some((y) => y.kind === "again"
+/** The very same question on a ruling, asked again after the manager's
+ * answer to it: it rests until a person frees the talk; no clock asks. */
+export const marketingTalkAskedAgain = (t: MarketingTalk) => {
+  const all = since(t);
+  const freedAt = all.map((x) => freed(x)
+    || (x.kind === "event" && x.text === RETRY)).lastIndexOf(true);
+  const now = all.slice(freedAt + 1);
+  const first = now.findIndex((x) => x.kind === "ruling");
+  const last = now.map((x) => x.kind).lastIndexOf("ruling");
+  return first >= 0 && now.slice(last + 1).some((x) => x.kind === "again"
+    && now.slice(first, last).some((y) => y.kind === "again"
       && y.by === x.by && y.text === x.text));
 };
 
