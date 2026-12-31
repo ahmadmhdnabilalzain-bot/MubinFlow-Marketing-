@@ -1,7 +1,8 @@
 // An action that waits for a person shows nothing to the client, and
 // an action whose flags cannot be read waits for a person.
 import { describe, expect, it } from "vitest";
-import { marketingToolHost } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import {
   CLIENT, RIG, m2aRig, runFor, storeDoc, getDoc,
 } from "./m2a-kit";

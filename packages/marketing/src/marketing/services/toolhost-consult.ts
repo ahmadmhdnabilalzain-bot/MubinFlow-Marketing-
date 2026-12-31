@@ -27,6 +27,9 @@ import {
 } from "./support-words";
 import { marketingMeetingRefiled } from "./talks-meeting-again";
 import { refusal } from "./toolhost-refusal";
+import {
+  marketingToolLacks, marketingToolSentBack, type MarketingLack,
+} from "./talk-points-tool";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingEffortBook } from "./effort";
 import { marketingConsultTodo, marketingTaskId } from "./orchestrator-todo";
@@ -124,6 +127,7 @@ async function make(tx: Tx, env: MarketingToolEnv, i: MarketingConsultInput,
     builtFrom: rec.refs ?? (rec.ref ? [rec.ref] : []),
     period: run.task.period, state: "queued", createdAt: now,
     ...(p.jobNumber === undefined ? {} : { jobNumber: p.jobNumber }) };
+  if (i.points) rec.turns = rec.turns.map((t) => ({ ...t, points: i.points! }));
   const a = await tx.create(run.client, "consult", rec);
   const b = a.ok ? await tx.create(run.client, "task", task) : a;
   return b.ok ? null : marketingRefuse("store-failed", b.message);
@@ -180,6 +184,8 @@ export async function marketingToolConsult(env: MarketingToolEnv,
   const to = [...new Set(Array.isArray(i.to) ? i.to : [i.to])];
   const early = refusedAtOnce(env, to);
   if (early !== null) return no(early);
+  const lack = marketingToolLacks("opening", {}, i.points);
+  if (lack !== null) return marketingToolSentBack(env, lack);
   const held = to.length === 1
     ? await marketingHeldTalkJoined(ports.store, run.task, to[0]!) : null;
   if (held !== null) {
@@ -208,6 +214,7 @@ async function logMove(env: MarketingToolEnv, id: string,
 }
 
 type Rule = (t: MarketingTalk) => MarketingTalkMove;
+type Points = MarketingTalk["turns"][number]["points"];
 
 /** A talk's own task is closed by this move, unless another talk on
  * it still waits for its agent (`marketingTalkFollow` looks). */
@@ -217,7 +224,7 @@ const madeFor = (task: MarketingTask, ids: readonly string[]) =>
 
 /** One move on one record: apply the rule, make the next tasks. */
 async function apply(tx: Tx, env: MarketingToolEnv, id: string, now: string,
-  ids: readonly string[], rule: Rule,
+  ids: readonly string[], rule: Rule, points: Points,
   more: Partial<MarketingTalk> = {}): Step {
   const { run } = env;
   const c = await tx.get(run.client, "consult", id);
@@ -233,7 +240,10 @@ async function apply(tx: Tx, env: MarketingToolEnv, id: string, now: string,
   const m = rule(r);
   if (!m.ok) return marketingRefuse("already-decided", `${m.why} (already)`);
   // asked back: the receiver's task it asked from waits for the answer
-  const next = { ...m.talk, ...more, ...(handed && m.talk.state === "open"
+  const turns = m.talk.turns.map((x, k) => points && k >= r.turns.length
+    && x.by === run.agent && x.kind !== "event" ? { ...x, points } : x);
+  const next = { ...m.talk, turns, ...more,
+    ...(handed && m.talk.state === "open"
     ? { askerTask: run.task.id } : {}) };
   const bad = await marketingTalkFollow(tx, next, c.version, { now,
     period: run.task.period,
@@ -291,6 +301,7 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
     return marketingToolNo("other-client", "not the task's client");
   }
   let unacted: MarketingTalk | undefined;
+  let lack: MarketingLack | null = null;
   const answer = await moved(env, i.consult, async (tx, now) => {
     const got = await tx.get(run.client, "consult", i.consult);
     if (!got.ok) return marketingRefuse("no-such-document", "no such talk");
@@ -337,14 +348,18 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
     if (said === null) {
       return marketingRefuse("bad-input", MARKETING_SUPPORT_FORM);
     }
+    lack = marketingToolLacks(back ? "takeback" : rules ? "ruling"
+      : "answering", { takeBack: i.takeBack, stands: i.stands }, i.points);
+    if (lack !== null) return marketingRefuse("bad-input", "points missing");
     return apply(tx, env, i.consult, now, [i.consult], (t) => back
         ? marketingTalkTakeBack(t, run.agent,
           { takeBack: i.takeBack!, words: i.answer }, now)
         : rules
         ? marketingTalkRule(t, run.agent, i.answer, now, i.stands)
-        : marketingTalkAnswer(t, run.agent, said, now),
+        : marketingTalkAnswer(t, run.agent, said, now), i.points,
     i.choice === undefined ? {} : { choice: i.choice });
   });
+  if (lack !== null) return marketingToolSentBack(env, lack, i.consult);
   // refused as no act: told outside the move that was not stored
   if (unacted !== undefined) {
     const at = await env.ports.clock.now();
@@ -355,7 +370,8 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
 
 /** The opener ends a talk of several once, with every answer in. */
 async function closeAll(tx: Tx, env: MarketingToolEnv,
-  parts: readonly MarketingTalk[], now: string, rule: Rule): Step {
+  parts: readonly MarketingTalk[], now: string, rule: Rule,
+  points: Points): Step {
   const { run } = env;
   if (!parts.some((p) => p.askerTask === run.task.id)) return notYours();
   const late = parts.filter((p) => p.state !== "confirmed"
@@ -370,7 +386,7 @@ async function closeAll(tx: Tx, env: MarketingToolEnv,
     "nothing is answered to confirm (already)");
   for (const p of parts) {
     if (!marketingTalkWaits(p).includes(run.agent)) continue;
-    last = await apply(tx, env, p.id, now, ids, rule);
+    last = await apply(tx, env, p.id, now, ids, rule, points);
     if (!last.ok) return last;
   }
   return last;
@@ -383,7 +399,8 @@ export async function marketingToolTalkClose(env: MarketingToolEnv,
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
   }
-  return moved(env, i.talk, async (tx, now) => {
+  let lack: MarketingLack | null = null;
+  const answer = await moved(env, i.talk, async (tx, now) => {
     const got = await tx.get(run.client, "consult", i.talk);
     if (!got.ok) return marketingRefuse("no-such-document", "no such talk");
     // a no to a ruling is filed and goes back to the manager who ruled
@@ -394,12 +411,18 @@ export async function marketingToolTalkClose(env: MarketingToolEnv,
       : marketingTalkRuled(t)
         ? marketingTalkRefused(t, run.agent, i.words, now)
         : marketingTalkAgain(t, run.agent, i.words, now);
+    // a reading of filed work passes or returns it; else it takes a
+    // ruling or an answer, and a no to either is a question
+    lack = marketingToolLacks(marketingTalkFiled(got.record) ? "read"
+      : "reply", { settled: i.settled }, i.points);
+    if (lack !== null) return marketingRefuse("bad-input", "points missing");
     const parts = await partsOf(tx, got.record);
     if (parts.length > 1 && got.record.asker === run.agent
       && !marketingTalkFiled(got.record)) {
-      return closeAll(tx, env, parts, now, rule);
+      return closeAll(tx, env, parts, now, rule, i.points);
     }
     if (!here(env, got.record)) return notYours();
-    return apply(tx, env, i.talk, now, [i.talk], rule);
+    return apply(tx, env, i.talk, now, [i.talk], rule, i.points);
   });
+  return lack === null ? answer : marketingToolSentBack(env, lack, i.talk);
 }

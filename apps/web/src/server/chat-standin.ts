@@ -44,8 +44,9 @@ const consents = (service: MarketingIntakeService) =>
     const line = marketingIntakeLine(service, field);
     if (line?.answer !== "consent") return [];
     const en = line.en as string | string[];
-    return [{ field,
-      ask: typeof en === "string" ? en : marketingIntakeText(en) }];
+    const text = typeof en === "string" ? en : marketingIntakeText(en);
+    // the agent words it as one question: a turn puts one (5dq)
+    return [{ field, ask: text.replace(/[?؟](?=[\s\S]*[?؟])/g, ".") }];
   });
 
 type Turn = { from: string; text: string };
@@ -84,6 +85,7 @@ const floorOf = (service: MarketingIntakeService, turns: Turn[]) => {
 };
 
 const DIFFERENCE = "Baked the same day";
+const SECTOR = { words: "A home bakery", id: "food-drink" };
 const line = (say: string, field: string) =>
   ({ say, source: `client:${field}` });
 const POSITIONING = {
@@ -94,7 +96,14 @@ const POSITIONING = {
   difference: [line(DIFFERENCE, "whyUs")],
   proof: [line("Regular weekly orders", "proof")], notYet: [] };
 
-/** The agent asks once, then reads the brief back with its list. */
+/** The first consent still open that this reply did not give. */
+const stillToAsk = (service: MarketingIntakeService, missing: string[],
+  given: { field: string }[]) => consents(service).find((c) =>
+  missing.includes(c.field) && !given.some((g) => g.field === c.field
+    && (g as { answer?: string }).answer === "yes"));
+
+/** The agent asks one consent at a time, then reads the brief back
+ * with its list. */
 function agent(seconds: number, hang: number): MarketingIntakeAgent {
   let left = hang;
   return async (i) => {
@@ -114,8 +123,14 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
       const open = i.profile?.includes("Earlier talks")
         ? "I have what you told us before. What is new this time?"
         : "Tell me about your business.";
-      return { say: [open, ...consents(service).map((c) => c.ask)]
-        .join(" ") };
+      const first = consents(service)[0];
+      return { say: first ? `${open} ${first.ask}` : open,
+        asking: first ? [first.field] : [] };
+    }
+    const floor = floorOf(service, i.state.turns);
+    const next = stillToAsk(service, i.floorMissing ?? [], floor);
+    if (next) {
+      return { say: next.ask, asking: [next.field], floor, sector: SECTOR };
     }
     // as the real agent does, each example is opened first (5dv)
     const page = await i.browse?.open(service === "organic-social"
@@ -124,11 +139,11 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
       ...(page && !page.text.includes('"refused"')
         ? { saw: "what the page shows", dislikes: "nothing" } : {}) };
     return { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
-      + "as agreed.", ready: true, floor: floorOf(service, i.state.turns),
+      + "as agreed.", ready: true, floor,
       needs: NEEDS, positioning: POSITIONING,
       ...(service === "website" ? { actions: [{ action: "Order a cake",
         target: "WhatsApp 0501234567" }] } : {}),
-      sector: { words: "A home bakery", id: "food-drink" },
+      sector: SECTOR,
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" },
       ...(service === "organic-social" ? { benchmarks: [{

@@ -295,7 +295,7 @@ export const RULES = [
     'packages/studio/src/components/counter.ts',
     'packages/marketing/src/marketing/services/gate-arabic.ts',
     'packages/marketing/src/marketing/services/intake-',
-    'packages/marketing/src/marketing/services/toolhost-recommend.ts',
+    'packages/marketing/src/marketing/services/toolhost-shown.ts',
     'packages/marketing/src/marketing/services/survey-map.ts',
     'apps/web/src/client/figures.ts', 'apps/web/src/lib/change-rules.ts',
     'apps/web/src/server/data/mine-brief.ts'], 'detectors and word lists'),
@@ -370,8 +370,6 @@ export const RULES = [
     'made-up pages of the section tests and the live proof'),
   M('tools/lib/site-faq.mjs',
     'a phrase the writer is told never to use; never shown'),
-  M('apps/web/src/lib/new-work.ts',
-    'question and work words matched in a client\'s message; never shown'),
   M('packages/contract/src/marketing-arabic-variety.ts',
     'the one variety name refused (a white dialect); never shown'),
   M('tools/lib/captions-script.mjs',
@@ -383,6 +381,10 @@ export const RULES = [
     'tools/lib/media-withdrawal.mjs'],
   'the Arabic question mark a text is split into sentences by; never '
     + 'shown'),
+  M('packages/marketing/src/marketing/services/legal-must-rows.ts',
+    'words a client says "we have none" with; never shown'),
+  S('apps/web/src/server/chat-standin.ts',
+    'stand-in seats of the browser walks; refused in production'),
   M('packages/marketing/src/marketing/services/consent-words.ts',
     'refusal and person words a client\'s message is read by; they only '
     + 'hold a use for the second seat, never grant one; never shown'),

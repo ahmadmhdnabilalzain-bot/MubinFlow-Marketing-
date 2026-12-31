@@ -21,7 +21,7 @@ export type PostView = {
 
 export type AskDoc = {
   type: "document"; id: string; artifact: string; name: string;
-  version: number; move: string; tier: boolean; period?: string;
+  version: number; move: string; period?: string;
   key?: string; date: string; body: Record<string, unknown>;
   why: string;
 };
@@ -37,15 +37,6 @@ export type AskOther = {
 };
 
 export type Ask = AskDoc | AskPiece | AskOther;
-
-/** One kind of content and how many of it a tier buys each week. */
-export type Tier = {
-  tier: "lean" | "standard" | "ambitious"; contentForPeriod: string;
-  boostingForPeriod: string; buys?: { kind: string; perWeek: number }[];
-  /** A tier is a plan: the pieces a week for each platform. */
-  plan?: { kind: string; perWeek: number }[];
-  leavesOut: string[];
-};
 
 export type StepState = {
   business: boolean; files: boolean; platforms: boolean;

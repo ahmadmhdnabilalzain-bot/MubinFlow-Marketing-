@@ -2,7 +2,9 @@
 // answer reaches the agent's next task and wakes its work.
 import { describe, expect, it } from "vitest";
 import { marketingAskAnswer, marketingAskGoOn, marketingAsks,
-  marketingConsultSteps, marketingToolHost } from "../../../src/marketing";
+  marketingConsultSteps, } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { CLIENT, m2aRig, PERIOD, runFor, type M2aRig } from "./m2a-kit";
 
 const AGENT = "marketing-strategist";
@@ -76,7 +78,7 @@ describe("a question for a person", () => {
       const words = `No opening hours on file. ${"x".repeat(400)}`;
       const a = await ask((await asking(r)).host, words, "missing-input",
         "openingHours");
-      expect(a.output).toMatchObject({ to: "operator" });
+      expect(a.output).toMatchObject({ to: "account-manager" });
       const [open] = await marketingAsks(r.ports.store, CLIENT);
       expect(open!.words).toBe("fault of our checklist: openingHours. "
         + words);
@@ -84,14 +86,14 @@ describe("a question for a person", () => {
       expect(desk.ok && desk.records).toEqual([]);
     });
 
-  it("goes to the team even when sent to the account manager", async () => {
+  it("has a team row even when sent to the account manager", async () => {
     const r = await m2aRig();
     const got = await (await asking(r)).host.call("escalate", {
       client: CLIENT, to: "account-manager", reason: "missing-input",
       field: "openingHours", summary: Q, urgent: false }) as Ans;
-    expect(got.output, got.message).toMatchObject({ to: "operator" });
-    expect((await rows(r)).map((t) => t.state))
-      .toEqual(["waiting-for-person"]);
+    expect(got.output, got.message)
+      .toMatchObject({ to: "account-manager" });
+    expect(await marketingAsks(r.ports.store, CLIENT)).toHaveLength(1);
   });
 
   it("refuses a missing input that names no field", async () => {

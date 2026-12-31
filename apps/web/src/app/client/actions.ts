@@ -16,7 +16,6 @@ import { marketingRequestRevision } from
   "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { composeNotes, parseNotes } from "../../server/data/mine-notes";
-import { saveAnswersOf } from "../../server/data/mine-answers";
 import { heldIntake } from "../../server/data/held-intake";
 import { helpRaise } from "../../server/data/help";
 import { kit } from "../../server/host";
@@ -106,17 +105,6 @@ export async function saveFiles(f: FormData) {
   back(to, a);
 }
 
-/** The answers to the questions for the client, kept in the intake. */
-export async function saveAnswers(f: FormData) {
-  const { seat } = await seatOf();
-  const changes: Record<string, string> = {};
-  for (const [k, v] of f.entries()) {
-    if (k.startsWith("q:") && typeof v === "string") changes[k.slice(2)] = v;
-  }
-  back("/client/questions",
-    await saveAnswersOf(seat, seat.client, changes));
-}
-
 /** Step 3: the platforms ticked, each with the account's address. */
 export async function savePlatforms(f: FormData) {
   const { s, base } = await seatOf();
@@ -179,16 +167,13 @@ export async function saveChoices(f: FormData) {
     considerArabic: text(f, "considerArabic") === "yes" }));
 }
 
-/** Approves or releases a document as shown (a tier for the
- * recommendation). */
+/** Approves or releases a document as shown. */
 export async function decideDocument(f: FormData) {
   const { s, base } = await seatOf();
   const releasing = text(f, "move") === "release";
-  const tier = text(f, "tier");
   const input = { ...base, artifact: text(f, "artifact"),
     version: Number(text(f, "version")),
-    ...(text(f, "period") ? { period: text(f, "period") } : {}),
-    ...(tier ? { tier } : {}) };
+    ...(text(f, "period") ? { period: text(f, "period") } : {}) };
   back("/client/waiting", await (releasing ? s.queue.releaseDocument(input)
     : s.queue.approveDocument(input)));
 }

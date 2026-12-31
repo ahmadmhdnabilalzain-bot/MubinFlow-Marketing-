@@ -3,9 +3,6 @@
 // use, and what the work that makes no piece costs for each client.
 // Only the operator reads it. Dollar costs are millionths of a dollar.
 import {
-  marketingSpreadByCost, type MarketingSpreadLine,
-} from "@payroll/engine/marketing";
-import {
   marketingAccountCosts, marketingObservedCost,
   type MarketingObservedCost,
 } from "@payroll/marketing/records";
@@ -36,10 +33,6 @@ export type ClientCosts = {
   studyByDocument: { document: string; micros: number }[];
   months: { period: string; micros: number }[];
   unlinked: number;
-  /** The latest month spread over the standard tier's lines, in
-   * proportion to each line's own cost: the operator's, never shown to
-   * the client. */
-  spread: { line: string; micros: number }[];
 };
 export type CostsView = { rows: CostRowView[]; works: WorkView[];
   clients: ClientCosts[]; tableOf: string | null };
@@ -73,48 +66,18 @@ async function latestTable(k: HostKit, ids: string[]) {
   return null;
 }
 
-async function linesOf(k: HostKit, client: string,
-  table: MarketingCostTable): Promise<MarketingSpreadLine[]> {
-  const d = await k.ports.store.list(client, "document",
-    (x) => x.envelope.artifact === "agency-recommendation");
-  const doc = d.ok ? d.records.map((r) => r.record)
-    .sort((a, b) => b.envelope.version - a.envelope.version)[0] : null;
-  const tiers = (doc?.body as { tiers?: { tier: string; plan: {
-    kind: string; perWeek: number; lengthSeconds?: number;
-    presents: string }[]; services?: { workId: string }[] }[] })?.tiers;
-  const t = tiers?.find((x) => x.tier === "standard");
-  const lines: MarketingSpreadLine[] = [];
-  for (const p of t?.plan ?? []) {
-    const row = table.rows.find((r) => r.kind === p.kind);
-    if (!row) continue;
-    const units = row.per === "second" ? (p.lengthSeconds
-      ?? row.defaultLength) : row.defaultLength;
-    lines.push({ id: `${p.presents} ${p.perWeek} a week`,
-      cost: Math.round(total(row) * units * p.perWeek * 30 / 7) });
-  }
-  for (const s of t?.services ?? []) {
-    const w = table.works?.find((x) => x.id === s.workId);
-    if (w) lines.push({ id: w.name, cost: total(w) });
-  }
-  return lines;
-}
-
 async function clientCosts(k: HostKit, client: string,
   table: MarketingCostTable | null): Promise<ClientCosts> {
   const s = k.ports.store;
   const [a, pr] = await Promise.all([marketingAccountCosts(s, client),
     s.get(client, "profile", client)]);
-  const last = a.months.at(-1);
-  const lines = table ? await linesOf(k, client, table) : [];
   return { client, name: pr.ok ? pr.record.names.en : client,
     studyMicros: a.study.total,
     studyByDocument: Object.entries(a.study.byDocument)
       .map(([document, micros]) => ({ document, micros }))
       .sort((x, y) => y.micros - x.micros),
     months: a.months.map((m) => ({ period: m.period, micros: m.total })),
-    unlinked: a.unlinked,
-    spread: last ? marketingSpreadByCost(last.total, lines)
-      .map((x) => ({ line: x.id, micros: x.share })) : [] };
+    unlinked: a.unlinked };
 }
 
 /** The screen's facts, from a host's kit. */

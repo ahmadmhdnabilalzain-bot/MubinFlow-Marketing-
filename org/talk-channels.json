@@ -1132,12 +1132,29 @@
  ],
  "noTalk": [
   {
+   "why": "a turn another road wrote is filled by its own author",
+   "files": ["tools/lib/talk-points.mjs"]
+  },
+  {
    "why": "names the points a turn's ask carries; the model doors send it",
    "files": ["packages/contract/src/holding.ts"]
   },
   {
    "why": "an agent asks a person; the answer goes to its own work",
    "files": ["packages/marketing/src/marketing/services/asked-person.ts"]
+  },
+  {
+   "why": "a turn code wrote is filled by its own author before it is filed",
+   "files": ["packages/engine/src/marketing/talk-filing.ts",
+    "packages/host-prod/src/points-seat.ts"]
+  },
+  {
+   "why": "files one row to the team for a legal must; it asks no agent",
+   "files": ["packages/marketing/src/marketing/services/legal-must-rows.ts"]
+  },
+  {
+   "why": "files one row to the team for a missed line; it asks nobody",
+   "files": ["packages/marketing/src/marketing/services/asked-gap.ts"]
   },
   {
    "why": "one reading of a client's change against a closed list of pictures",
@@ -1317,7 +1334,6 @@
     "packages/vision/src/index.ts",
     "apps/web/src/app/client/piece/[id]/page.tsx",
     "apps/web/src/components/client/job-cards.tsx",
-    "apps/web/src/server/open-question.ts",
     "apps/web/src/server/profile-node.ts",
     "packages/intake-reader/src/session.ts",
     "packages/marketing/src/marketing/services/intake-chat-profile.ts",

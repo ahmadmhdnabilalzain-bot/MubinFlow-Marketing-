@@ -1,6 +1,6 @@
-// `targets_project`: the rows one tier aims at, projected by the
+// `targets_project`: the rows a plan aims at, projected by the
 // engine from inputs the host gathers, kept as the client's targets
-// record for the tier, and answered with the rows and the workings.
+// record, and answered with the rows and the workings.
 // A row with no basis comes back as "no basis yet", with no number.
 import {
   MARKETING_TARGETS_CALLERS, MarketingGrowthTargets,
@@ -17,7 +17,7 @@ import {
 
 const NOTICE = "These are targets, not promises: ranges with their "
   + "basis. A row with no basis yet holds no number; say so, and never "
-  + "fill it in. Show a tier's rows unchanged in the documents.";
+  + "fill it in. Show the rows unchanged in the documents.";
 
 async function reachByKind(env: MarketingToolEnv,
   i: MarketingTargetsProjectInput, own: Own | undefined) {
@@ -29,18 +29,25 @@ async function reachByKind(env: MarketingToolEnv,
   return out;
 }
 
-async function keep(env: MarketingToolEnv, tier: object, startsOn: string,
-  at: string) {
+type Set = Pick<MarketingGrowthTargets, "rows" | "noBasisYet"
+  | "workings">;
+
+/** Keeps the rows: those of this platform replace what it had, those of
+ * the others stand. */
+async function keep(env: MarketingToolEnv, platform: string, made: Set,
+  startsOn: string, at: string) {
   const { run, ports } = env;
   const held = await ports.store.get(run.client, "targets",
     run.task.period);
   const prior = held.ok ? held.record : undefined;
-  const tiers = [...(prior?.tiers ?? []).filter((t) =>
-    t.tier !== (tier as { tier: string }).tier), tier];
+  const others = <T extends { platform: string }>(x: readonly T[] = []) =>
+    x.filter((r) => r.platform !== platform);
   const next = MarketingGrowthTargets.safeParse({ client: run.client,
     period: run.task.period, version: (prior?.version ?? 0) + 1,
     startsOn: prior?.startsOn ?? startsOn,
-    ...(prior?.chosen ? { chosen: prior.chosen } : {}), tiers,
+    rows: [...others(prior?.rows), ...made.rows],
+    noBasisYet: [...others(prior?.noBasisYet), ...made.noBasisYet],
+    workings: [...others(prior?.workings), ...(made.workings ?? [])],
     computedAt: at });
   if (!next.success) return "the rows did not fit the record";
   const w = held.ok
@@ -73,10 +80,11 @@ export async function marketingToolTargets(env: MarketingToolEnv,
     costPerThousand: await costOfThousand(env, i.platform, day.date),
     visitRatio: own?.visitRatio, baselines: own?.baselines ?? {},
     readBy: "the analyst, from the platform's results each week" });
-  const tier = { tier: i.tier, rows: p.rows, noBasisYet: p.noBasisYet,
+  const made = { rows: p.rows, noBasisYet: p.noBasisYet,
     workings: p.workings };
-  const why = await keep(env, tier, i.startsOn ?? day.date, now.instant);
+  const why = await keep(env, i.platform, made, i.startsOn ?? day.date,
+    now.instant);
   if (why !== null) return marketingToolNo("store-failed", why);
-  return marketingOk({ output: { asData: true, notice: NOTICE, ...tier,
+  return marketingOk({ output: { asData: true, notice: NOTICE, ...made,
     readings: own ? own.said : read.said } });
 }

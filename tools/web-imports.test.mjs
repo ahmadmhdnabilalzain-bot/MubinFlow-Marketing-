@@ -65,10 +65,12 @@ function importsOf(f) {
   return specs;
 }
 
-function walkApp(from = APP) {
-  const todo = fs.readdirSync(from, { recursive: true })
+const walkApp = (from = APP) => walkFrom(
+  fs.readdirSync(from, { recursive: true })
     .filter((f) => CODE.test(f) && !/\.test\./.test(f))
-    .map((f) => path.join(from, f));
+    .map((f) => path.join(from, f)));
+
+function walkFrom(todo) {
   const via = new Map(todo.map((f) => [f, null]));
   const bad = [];
   const road = (f) => (via.get(f) ? [...road(via.get(f)), f] : [f])
@@ -90,7 +92,9 @@ function walkApp(from = APP) {
     const text = fs.readFileSync(f, 'utf8').replace(COMMENTS, '$1');
     return AT_LOAD.test(text) || FOLDER_URL.test(text);
   }).map((f) => road(f).join(' > '));
-  return { bad, atLoad, seen: via.size };
+  return { bad, atLoad, seen: via.size,
+    roadTo: (f) => via.has(path.join(ROOT, f))
+      && road(path.join(ROOT, f)).join(' > ') };
 }
 
 test('the app\'s server graph holds no run-time loader', () => {
@@ -102,4 +106,14 @@ test('the app\'s server graph holds no run-time loader', () => {
 test('no bundled tools module asks its folder as next build cannot', () => {
   // from the routes: what is only loaded by file address is not bundled
   assert.deepEqual(walkApp(path.join(APP, 'app')).atLoad, []);
+});
+
+// the picture workshop's screens are no part of a server page (seen
+// failing `next build`): a talk loads the paid door by file address
+test('a talk in the app does not bring the paid door with it', () => {
+  const { roadTo } = walkFrom([path.join(ROOT,
+    'tools/lib/talk-due.mjs')]);
+  assert.equal(roadTo('tools/lib/claude-ask.mjs'), false);
+  assert.equal(roadTo('tools/media-review.mjs'), false);
+  assert.ok(roadTo('tools/lib/talk-points.mjs'));
 });

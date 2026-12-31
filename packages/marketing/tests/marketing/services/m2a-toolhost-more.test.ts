@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingPayloadHash } from "@payroll/contract";
-import { marketingToolHost } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import {
   CLIENT, m2aRig, runFor, said, storeDoc, submission,
   getDoc,
@@ -29,8 +30,9 @@ describe("tool host: release_request", () => {
       expect(a.output.shown).toBe(true);
       const g = await r.ports.store.get(CLIENT, "action", a.output.action);
       if (!g.ok) throw new Error(g.message);
-      expect(g.record.state).toBe("stored");
-      expect(g.record.attempts).toBe(0);
+      // shown to the client: the release is the act
+      expect(g.record.state).toBe("done");
+      expect(g.record.attempts).toBe(1);
       expect(g.record.payload.hash).toBe(marketingPayloadHash("report",
         { type: "report", client: CLIENT, artifact: "client-update",
           version: 1 }));
@@ -140,10 +142,10 @@ describe("tool host: escalate", () => {
     const r = await m2aRig();
     const { host } = await runFor(r, "copywriter", "start",
       "copy-deliverable");
-    const a = ASK(await host.call("escalate", { ...body,
-      to: "creative-director" }));
-    const b = ASK(await host.call("escalate", { ...body,
-      to: "creative-director" }));
+    // a missing fact is the team's alone (asked-person.test.ts)
+    const matter = { ...body, reason: "conflict", to: "creative-director" };
+    const a = ASK(await host.call("escalate", matter));
+    const b = ASK(await host.call("escalate", matter));
     expect(b.output.task).toBe(a.output.task);
     const l = await r.ports.store.list(CLIENT, "task",
       (t) => t.agent === "creative-director");
@@ -168,8 +170,9 @@ describe("tool host: escalate", () => {
         { agent: "copywriter", state: "waiting-for-person" }]);
       const talks = await r.ports.store.list(CLIENT, "consult");
       expect(talks.ok && talks.records).toEqual([]);
-      const m = ASK(await host.call("escalate", { ...body, to: "person" }));
-      expect(m.output.to).toBe("user");
+      const m = ASK(await host.call("escalate", { ...body, to: "person",
+        field: "logo" }));
+      expect(m.output.to).toBe("creative-director");
     });
   it("never reaches another client", async () => {
     const r = await m2aRig();

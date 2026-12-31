@@ -121,7 +121,7 @@ describe("the host's gate by default (4fj, 4bt)", () => {
     .filter((x) => f(x.record)) }) }) as never;
   it("gives the newest signed client brief as the brief id", async () => {
     const b = briefBook(store([doc("signed-off", 1), doc("draft", 3),
-      doc("released", 2)]));
+      doc("signed-off", 2)]));
     await b.load("C-0001");
     expect(b.get("C-0001")).toBe("C-0001/C-0001-J001/client-brief-v2");
   });

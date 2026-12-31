@@ -55,6 +55,10 @@ export const SEAT_ROADS: Record<string, Road> = {
     notWalked: "no model call of its own: releases held pieces " },
   "host-prod/src/release-hold.ts": { walks: [],
     notWalked: "no model call of its own: compares the built files " },
+  "host-prod/src/points-seat.ts": { walks: [],
+    notWalked: "no door of its own: asks through readerOf of model-ask; "
+      + "walked on its own in points-seat.test.ts, through the real "
+      + "door with the model command stood in" },
   "host-prod/src/search-doors.ts": { walks: [],
     notWalked: "no door of its own: asks through askOf of model-ask, "
       + "handed to it by runner-wiring" },

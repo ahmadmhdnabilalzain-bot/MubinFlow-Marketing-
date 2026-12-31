@@ -134,10 +134,17 @@ describe("the service takes every client forward", () => {
     expect(held1).toBeGreaterThan(0);
     for (const c of CLIENTS) {
       const h = await held(p, c);
-      expect(h.runs).toBe(h.tasks.length);
+      // 5dq: what the brief leaves out is one row for our team, which
+      // is no step and never runs
+      const l = await p.ports.store.list(c, "task", (x) =>
+        x.todo.includes("fault of our checklist"));
+      const gaps = l.ok ? l.records.map((r) => r.record.id) : [];
+      expect(gaps.length).toBe(1);
+      const steps = h.tasks.filter((x) => !gaps.includes(x.split(" ")[0]!));
+      expect(h.runs).toBe(steps.length);
       // 4qp: no step waits on a person of ours; a release goes to its
       // seat, so every task ends done
-      expect(h.tasks.filter((x) => !x.endsWith(" done"))).toEqual([]);
+      expect(steps.filter((x) => !x.endsWith(" done"))).toEqual([]);
     }
     const beats = await rec.list("heartbeat");
     expect(beats.length).toBe(2);

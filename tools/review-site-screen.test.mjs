@@ -53,7 +53,7 @@ hole('the screen headline differs from the page', (s) => {
 test('the client reads the first screen before approving it', () => {
   const body = byLanguage('website-copy', JSON.parse(fs.readFileSync(
     'lab/w-site-docs/samples/website-copy.json', 'utf8')).body);
-  const [first] = contentOf('website-copy', body).pages;
+  const [first] = contentOf(body).pages;
   assert.equal(first.heading, 'First screen');
   const s = body.firstScreen;
   for (const line of [s.headline, s.lead, s.demoLabel, s.menu[1],

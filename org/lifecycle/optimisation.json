@@ -9,7 +9,10 @@
   ],
   "artifacts": {
     "performance-dashboard": {
-      "needs": [{ "artifact": "measurement-plan", "status": "signed-off" }],
+      "needs": [
+        { "artifact": "measurement-plan", "status": "signed-off",
+          "version": "v2" }
+      ],
       "cadence": "once",
       "clientApproval": "none",
       "release": false

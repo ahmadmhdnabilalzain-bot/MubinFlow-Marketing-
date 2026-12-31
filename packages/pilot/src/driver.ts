@@ -1,6 +1,9 @@
 // The walk: the orchestrator again and again until every open step
 // waits for a person or a bound is reached; then the decisions on
 // file; then on. It never makes a decision of its own.
+import {
+  marketingAskKind, marketingAskTask,
+} from "@payroll/marketing/marketing";
 import { pilotPaidOrder } from "./enter-pay";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import type { Decisions } from "./decisions";
@@ -9,7 +12,6 @@ import {
 } from "./enter";
 import type { Pilot } from "./host";
 import { noteWalk } from "./ledger";
-import { sendQuestions } from "./questions";
 import { linkReal } from "./link-real";
 import { seedClient } from "./seed";
 import { describeActions, describeStep, heldLines, type Held }
@@ -153,25 +155,6 @@ function leftLines(d: Decisions, left: readonly MarketingStep[]) {
     names.join(", ")}.`];
 }
 
-/** What the client's choice of a tier came to, in plain words. */
-async function choiceLines(p: Pilot, d: Decisions): Promise<string[]> {
-  const l = await p.ports.store.list(d.client, "document", (x) =>
-    x.envelope.artifact === "agency-recommendation"
-    && x.envelope.clientApproval !== undefined);
-  const proof = l.ok ? l.records.at(-1)?.record.envelope.clientApproval
-    ?.proof : undefined;
-  if (!proof) return [];
-  const tier = /^Tier chosen: (\w+)\./.exec(proof)?.[1];
-  if (tier === "none") {
-    return ["The client chose to buy nothing: no budget was written, and "
-      + "the strategy does not start."];
-  }
-  const b = await p.ports.store.get(d.client, "period-budget", d.period);
-  return b.ok ? [`The client chose the ${tier} tier: the budget is AED ${
-    b.record.budgets.contentCreating} for content and AED ${
-    b.record.budgets.boostingAndOthers} for boosting.`] : [];
-}
-
 const refused = (m: string): Stop => ({ state: "refused", waiting: [],
   lines: [m] });
 
@@ -188,11 +171,8 @@ async function stop(p: Pilot, d: Decisions, state: Stop["state"],
   if (lines.length === 0 && state === "waiting") {
     lines.push("Nothing is open: every step has been taken.");
   }
-  const sent = await sendQuestions(p, d.client);
-  const said = sent === null ? [] : [
-    `The questions for the client are written to ${sent}.`];
   return { state, waiting,
-    lines: [...lines, ...await choiceLines(p, d), ...said, ...notes] };
+    lines: [...lines, ...notes] };
 }
 
 /** Tasks an agent could not finish: blocked, failed or waiting. */
@@ -203,9 +183,11 @@ async function stuckTasks(p: Pilot, d: Decisions): Promise<string[]> {
   const a = await p.ports.store.list(d.client, "alarm", (x) =>
     x.subject.startsWith("run ") && !x.closedAt);
   const rows = new Set(a.ok ? a.records.map((r) => r.record.subject) : []);
+  // a line our checklist missed is a note to the team: it holds no work
   return l.records.map((r) => r.record).filter((t) =>
-    t.state === "blocked" || t.state === "failed"
-    || t.state === "waiting-for-person").map((t) => `The ${t.agent}'s `
+    !(marketingAskTask(t) && marketingAskKind(t) === "gap")
+    && (t.state === "blocked" || t.state === "failed"
+      || t.state === "waiting-for-person")).map((t) => `The ${t.agent}'s `
     + `task "${t.step} ${t.artifact} version ${t.version}" is ${t.state}`
     + `${t.blockedReason ? `: ${t.blockedReason}` : ""}. `
     + (rows.has(`run ${t.id}`)

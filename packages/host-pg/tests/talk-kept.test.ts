@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingTalkForced, marketingTalkOpen, marketingTalkUp,
 } from "../../engine/src/marketing";
+import { pointedSeats } from "../../../tools/lib/points-testkit.mjs";
 import {
   marketingMemoryStore, type MarketingStore,
 } from "../../marketing/src/marketing";
@@ -14,8 +15,9 @@ const AT = "2026-12-21T09:00:00.000Z";
 const ruled = () => marketingTalkUp(marketingTalkForced(marketingTalkOpen({
   id: "g:ed", client: C, channel: "reader-panel", opener: "arabic-editor",
   to: "copywriter", question: "The line reads badly." }, AT)),
-{ rule: async () => ({ stands: false, words: "Say it plainly." }),
-  have: async () => ({ confirmed: true, words: "I have it." }) },
+pointedSeats({
+  rule: async () => ({ stands: false, words: "Say it plainly." }),
+  have: async () => ({ confirmed: true, words: "I have it." }) }),
 () => AT, () => undefined);
 
 const STORES: [string, () => Promise<MarketingStore>][] = [

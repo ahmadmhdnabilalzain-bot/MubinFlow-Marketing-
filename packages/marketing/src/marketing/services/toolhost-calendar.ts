@@ -29,7 +29,7 @@ async function noteBefore(tx: MarketingStoreOps, client: string,
 async function targetsOf(tx: MarketingStoreOps, client: string,
   period: string) {
   const t = await tx.get(client, "targets", period);
-  return t.ok ? t.record.tiers.flatMap((x) => x.workings ?? []) : [];
+  return t.ok ? t.record.workings ?? [] : [];
 }
 
 function rangeProblem(b: Body, workings: Awaited<ReturnType<

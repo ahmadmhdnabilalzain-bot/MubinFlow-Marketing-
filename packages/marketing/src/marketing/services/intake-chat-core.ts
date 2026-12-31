@@ -3,6 +3,8 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
+import { marketingLineMarks } from "./intake-ask-marks";
+import { marketingIntakeLine } from "./intake-lines";
 import { marketingRowsKept } from "./intake-chat-brief";
 import { marketingPictureNames } from "./consent-pictures";
 import { marketingPicturesMissed, marketingReadSaid }
@@ -224,10 +226,17 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** The reply against the files' facts, then against the owner terms. */
   function faults(r: Run, t: Turn, files: MarketingTurnFile[]): Go {
     const lines = new Set(t.asking);
-    if (lines.size > 1) {
-      r.notice = `ask one line at a time: this reply asks for ${
-        [...lines].join(", ")}. Ask one of them; what you understood may `
-        + "be shown in one list to confirm, which asks none";
+    // its own list is not taken on trust: the marks shown are counted too
+    const [only] = lines;
+    const q = lines.size === 1
+      ? marketingIntakeLine(r.cur.service, only!) : undefined;
+    const marks = marketingLineMarks(t.say,
+      q ? [q.en, q.ar].map((w) => [w].flat().join(" ")) : []);
+    if (lines.size > 1 || marks > 1) {
+      r.notice = `ask one line at a time: this reply ${lines.size > 1
+        ? `asks for ${[...lines].join(", ")}` : `puts ${marks} questions`
+      }. Ask one of them; what you understood may be shown in one list `
+        + "to confirm, which asks none";
       return "again";
     }
     const bad = marketingUploadFaults(t.say, files, r.cur.uploads.length,

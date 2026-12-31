@@ -20,12 +20,17 @@ const big = { "content-length": String(2 * MB) };
 
 describe("the request limit", () => {
   it("is small for a form and for the API", () => {
-    for (const p of ["/support", "/client/questions", "/api/v1/auth/code",
+    for (const p of ["/support", "/client/orders", "/api/v1/auth/code",
       "/client/upload", "/client/job/j1", "/client/setup-other"]) {
       expect(send(p, big), p).toBe(413);
     }
     expect(send("/support", { "content-length": "900" })).toBe(200);
     expect(send("/support", {}, "GET")).toBe(200);
+  });
+  it("is large on the chat, whose talk window sends files", () => {
+    expect(send("/client/chat", big)).toBe(200);
+    expect(send("/client/chat", { "content-length": String(101 * MB) }))
+      .toBe(413);
   });
   it("lets the largest honest form and call-back through", async () => {
     const f = new FormData();

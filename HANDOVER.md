@@ -1,12 +1,12 @@
 # Handover
 
-Updated: 2026-12-31T00:20Z
+Updated: 2026-12-31T12:33Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
-is on main since 19:49Z and proven there. This file is renewed every 2 hours
-(5en). The owner sleeps since 17:45Z (5eo): finish all five tasks, each
-tested, green, merged and proven on main; then save this file and wait for
-their next word.
+is on main since 19:49Z; it is NOT fully done (see NOW). This file is
+renewed every 2 hours (5en). The owner is awake since 02:51Z. Their order of
+17:45Z stands (5eo): finish all five tasks, each tested, green, merged and
+proven on main; then save this file and wait for their next word.
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
 holds every earlier lead's branch whole, main, and task 3 joined: THIS branch
@@ -35,11 +35,14 @@ in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 31 DECEMBER, 00:20Z
+## NOW, 31 DECEMBER, 12:33Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
-- STEP 2 IS DONE: 97cef1d343 on main, its own check green in every part
+- STEP 2 IS NOT FULLY DONE, as the owner was told at 03:25Z: gaps against
+  the closed-loop order are mended only in task 3's version. It is done when
+  that is on main and proven there, the 40-day website walk included.
+  What is on main: 97cef1d343, its own check green in every part
   (run 52827317121; one midnight test was run again once), A, C and D green
   again on main (`docs/verification/step2-proof/` main-A, -C, -D).
 - Owed to the owner: main before step 2 had the same website refusal (read
@@ -49,11 +52,16 @@ in the files below.
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
 - Task 3, NOT merged: draft pull request 72, from this branch to main. Its
-  first whole check (run 52844591019): 35 parts red, 41 green. Save on
-  `claude/w-closed-loop` (the shared trunk of the workers, newest version);
-  push here only when no check runs, last commit WITHOUT [skip ci]. A second
-  whole check was started about 00:30Z on the joined version, to show every
-  red that is left; the recommendation document is still in the code there.
+  check on 4165e32c28 (run 52956485104) had 73 parts green, 3 running and
+  1 red: the strands test measured too late on a slow machine, and wind
+  alone passed it. The test is mended on `claude/w-closed-loop` (wind off,
+  the largest move counts); the product was right. That one job is run once
+  more on 4165e32c28; green, and the website proof in, that version merges
+  and the mended test travels with task 4.
+- The proof before the merge (`docs/verification/task3-proof/before-main-*`,
+  on `claude/w-closed-loop`): 40 days of social and website orders and the
+  real server passed; the website order and its rig are running on
+  4165e32c28. After the merge the same commands are run on main.
 - FOUND AND MENDED TONIGHT, on the trunk: (a) after the client's one yes
   the brief was also "released", so the website and social orders read it
   as not signed and stopped after payment; there is no release any more.
@@ -65,26 +73,42 @@ in the files below.
   ours are approved and released by nobody; what the client sees or chooses
   of the work stays theirs.
 - Joined since 23:00Z: a ruling sees the whole case, on the higher model; a
-  tools message with a point missing goes back; no count of rounds ends a
-  talk; every fact a logo needs is asked before payment; the tests order a
-  named service.
-- Still being built, joined as they come: `claude/w-road-new-way` (the tier
-  path out of the sign-up, web and rigs), `claude/w-points-3` (the four
-  documents out, growth targets, the demo seed of the front walks, pilot par
-  test), `claude/w-line-skips` (questions one by one, pinned),
-  `claude/w-host-guide-pdf` (old one-way talks out; the chat's agent asks a
-  colleague), `claude/w-holds-app` (the points of messages in the app).
+  message with a point missing goes back (tools road; rulings and receipts
+  in the app); no count of rounds ends a talk; every fact a logo needs is
+  asked before payment; the tier path is out of the sign-up; the
+  recommendation document is out (4at and 4bo marked replaced); after
+  payment a missing fact goes to our team, never to the client.
+- Joined since 02:30Z: the client reads and approves the website's copy
+  only, never the brief or the brand sheet; a signed brief asks nobody
+  anything (page, notice and API gone); the last order tiers are out; a turn
+  written by code on the tools road is asked for its points of its author.
+- Joined since 04:10Z: a turn the app's own code writes is filed only with
+  its points, its author asked; the live Arabic gate asks for them too (its
+  rulings would have been refused); the ads package question and the last
+  tier words are gone; a search order shows its five parts; the website
+  build waits for the client's yes to the words of the site (4jq).
+- Joined since 06:04Z: a store written by the version on main opens and
+  reads (278 rows of all its collections, file and database); a side silent
+  after a ruling keeps its row and is asked again; the points of a turn are
+  paid in the talk's own job and service; a client update is done once
+  released; a person's release works from the command line.
+- Joined since 07:58Z: a file or link sent in the first chat is read (its
+  reading was refused before); the chat asks one line of the checklist a
+  turn; a licence or permit left out keeps payment shut, and "we have none"
+  gives our team one row, which holds all but the brief. Nothing else is
+  open for task 3 but the whole check, the merge and the proof on main.
+- Tools tests run ONLY through `node tools/tmp.mjs --tsx node --test ...`:
+  a plain start has no stand-in for the points and is red for nothing.
 - Settled by the lead: a check that reads once and answers nobody is no
   talk; a reviewer's "later" holds only what no step needs, all else is a
   gap that stops payment.
-- Task 4: `claude/w-every-task-2` 2581360d8b, running again on the trunk:
-  976 tasks, each with one agent (its own report, not checked by the lead);
-  takes task 3's last version in, then its own pull request.
-- Task 5: `claude/w-clean-code` 14c16bbbb1, running again on the trunk (its
-  lists are made by script; a rehearsal runs on a copy), and
-  `claude/w-clean-own-order` (files), started when task 3 is final. Joined
-  last. UNWIRED goes when it has no live caller, no sold line and no order
-  of the owner; nothing is deleted on main.
+- Task 4: `claude/w-every-task-2`: 953 tasks, each with one agent (its own
+  report, not yet checked by the lead); it is taking task 3's version in,
+  then has its own pull request.
+- Task 5: `claude/w-clean-code` 369faba121 (code) and `claude/w-clean-own-
+  order` 352bbdb125 (files: 45,635 to 35,128). Joined last, after task 4.
+  UNWIRED goes only with no live caller, no sold line and no order of the
+  owner; nothing is deleted on main.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 
@@ -106,8 +130,8 @@ Merges: first 75bd4e8a (23 agents), second 030b8e90 (step 1, pull request
 70), third 97cef1d343 (step 2, pull request 71). MAIN IS 97cef1d343. Then
 task 3, task 4, the clean-up.
 
-- DEPLOY NOTHING over an old store: records saved by older code do not open.
-  The mend is in `w-agent-lines` 1f4ca134. No client exists yet.
+- DEPLOY NOTHING over an old store until task 3 is on main: only its version
+  reads the records of older code. No client exists yet.
 - Main's own check goes red by date from 27 December on (12 ledger rows
   dated 26 December). The merge of step 2 mends that; it is no new fault.
 

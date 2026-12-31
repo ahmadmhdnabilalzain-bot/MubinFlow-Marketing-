@@ -97,7 +97,7 @@ describe("S3, S5: a step is offered only when its page takes it", () => {
 describe("S4: the client's own step is named", () => {
   it("never says all caught up over it", async () => {
     const h = renderToStaticMarkup(await HomeStatus({ waiting: 0,
-      openQuestions: 0, step: { title: "Choose the concept",
+      step: { title: "Choose the concept",
         href: "/client/job/J1/concepts" } }));
     expect(h).not.toContain(en.app.home.clearTitle);
     expect(h).toContain("Choose the concept");

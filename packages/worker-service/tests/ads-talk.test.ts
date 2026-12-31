@@ -10,7 +10,7 @@ import { adsPreviewOver } from "../src/ads-preview";
 import type { AdsCreative, AdsPlan } from "../src/ads-ports";
 import { queuedMessages } from "../src/client-messages";
 import { C, ORDER, rig, START } from "./ads-kit";
-import { pointedRead }
+import { ALL_POINTS, pointedRead }
   from "../../../tools/lib/points-testkit.mjs";
 
 const PLAN: AdsPlan = { id: `${ORDER}-plan1`, monthlyAed: 3001,
@@ -338,7 +338,7 @@ describe("the manager's \"stands\" after \"does not stand\"", () => {
       async () => [ad(BAD)], pointedRead(read), yesSigner, FORM,
       () => START, async (_role, q, material) => {
         asked.push(`${q}\n${material}`);
-        return { takeBack: false, words: "Cut the claim." };
+        return { takeBack: false, words: "Cut the claim.", points: ALL_POINTS };
       }), () => START);
     await preview.show(C, ORDER, PLAN);
     expect(asked).toHaveLength(1);
@@ -371,7 +371,9 @@ describe("a hard rule under a take-back", () => {
       const preview = adsPreviewOver(r.e as never, preflightMaker(
         r.e as never, async () => [ad(BAD)], pointedRead(read), yesSigner,
         FORM, () => START,
-        async () => ({ takeBack: true, words: "Show it." })), () => START);
+        async () => (
+          { takeBack: true, words: "Show it.", points: ALL_POINTS })),
+        () => START);
       await preview.show(C, ORDER, PLAN);
       const advice = await r.records.get<{
         creatives: { held: boolean }[] }>("ads-preflight",

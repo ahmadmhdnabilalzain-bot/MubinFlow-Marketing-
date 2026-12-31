@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { marketingToolHost } from "../../../src/marketing/services";
+import { marketingToolHost }
+  from "./pointed-host";
 import { marketingApplyPatches } from
   "../../../src/marketing/services/toolhost-docs-patch";
 import { CLIENT, m2aRig, runFor, said, submission } from "./m2a-kit";

@@ -18,8 +18,7 @@ type Row = Record<string, any>;
 /** The documents that make up a job's order file, by artifact. */
 export const MARKETING_ORDER_FILE_ARTIFACTS = [
   "client-brief", "research-dossier", "competitor-watch",
-  "assessment-social", "assessment-copy", "assessment-design",
-  "assessment-arabic", "onboarding-pack", "brand-guidelines",
+  "onboarding-pack", "brand-guidelines",
 ] as const;
 
 /** The same value with its keys in order, so a record reads the same

@@ -10,7 +10,7 @@ const HASH = "a".repeat(64);
 /** The lines a maker reads by their shape; the rest are words. */
 const SHAPED: Readonly<Record<string, string>> = {
   names: "Noor Oven", language: "english",
-  publicPhone: "+971 4 555 0182", publicEmail: "hello@noor-oven.ae" };
+  publicPhone: "+971 4 555 0182", publicEmail: "hello@noor-oven.example" };
 
 export async function giveList(store: MarketingStore, client: string,
   order: string, service: string, without: string[] = [],

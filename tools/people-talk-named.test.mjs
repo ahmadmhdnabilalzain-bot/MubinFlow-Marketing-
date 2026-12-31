@@ -8,13 +8,16 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { peopleTalks } from './lib/people-talk.mjs';
+import { ALL_POINTS } from './lib/points-testkit.mjs';
 
+const SAID = JSON.stringify(JSON.stringify({ settled: true,
+  words: 'It reads as a person.', points: ALL_POINTS }));
 const STAND_IN = `#!/usr/bin/env node
 const model = process.argv[process.argv.indexOf('--model') + 1];
 process.stdin.on('data', () => {}).on('end', () => {
   console.log(JSON.stringify({ type: 'result', usage: {}, is_error: false,
     total_cost_usd: 0, session_id: 's', modelUsage: { [model]: {} },
-    result: '{"settled":true,"words":"It reads as a person."}' }));
+    result: ${SAID} }));
 });
 `;
 

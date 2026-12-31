@@ -51,11 +51,6 @@ export const MET_BY = {
       holds: (o) => list(o.picks).length > 0
         || list(o.ownerPick?.ids).length > 0 }],
   'access-checklist': [floor('domain'), floor('enquiries')],
-  'agency-recommendation': [
-    { source: 'confirmed deliverables', field: 'deliverables.confirmedAt',
-      holds: (_o, i) => said(i?.deliverables?.confirmedAt) },
-    { source: 'confirmed deliverables', field: 'deliverables.list',
-      holds: (_o, i) => list(i?.deliverables?.list).length > 0 }],
 };
 
 /** The services whose orders buy those documents themselves. */

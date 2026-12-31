@@ -116,14 +116,8 @@ function withNotRead(input: unknown) {
  * the brief the stand-in submits, so the budget step can open. */
 function withBudget(input: unknown) {
   const b = (input as { document?: { body?: { budget?:
-    Record<string, unknown>; questionsForClient?: { questions?:
-    { field: string }[] } } } })?.document?.body;
-  if (b?.budget) {
-    b.budget["mediaMonthly"] = "500.00";
-    if (b.questionsForClient) b.questionsForClient.questions =
-      (b.questionsForClient.questions ?? []).filter((q) =>
-        q.field !== "budget.mediaMonthly");
-  }
+    Record<string, unknown> } } })?.document?.body;
+  if (b?.budget) b.budget["mediaMonthly"] = "500.00";
   return input;
 }
 
@@ -207,8 +201,7 @@ async function answering(h: ProdHost, svc: {
         : undefined;
     if (!call) continue;
     const a = await call({ session, client, artifact: s.artifact,
-      version: s.version, ...(s.artifact === "agency-recommendation"
-        ? { tier: "standard" } : {}),
+      version: s.version,
       ...(s.period ? { period: s.period } : {}),
       ...(s.key ? { key: s.key } : {}) });
     if (a.ok) n += 1;

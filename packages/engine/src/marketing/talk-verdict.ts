@@ -4,6 +4,8 @@
 // only the judge's next verdict confirms it; the third refusal goes to
 // the manager above both, whose ruling both sides confirm. The callers
 // give every seat's words; none is written for an agent.
+import { marketingPointsSeated, marketingTalkFiledWhole }
+  from "./talk-filing";
 import {
   MARKETING_RUNAWAY_CHARS, marketingSpoken, type MarketingTalkChannel,
 } from "@payroll/contract";
@@ -17,7 +19,8 @@ import {
   marketingTalkRule, marketingTalkRuled, marketingTalkSides, marketingTalkRuler,
   marketingTalkTakeBackOwed, marketingTalkSaysNothing,
   marketingTalkSilenced, marketingTalkSilent,
-  marketingTalkUnclear, marketingTalkUnheard,
+  marketingTalkUnclear, marketingTalkSentBack, marketingTalkSentWhy,
+  marketingTalkUnheard,
   marketingTalkVague,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
@@ -100,12 +103,18 @@ export type MarketingTalkHave = { confirmed: boolean; words: string;
 export function marketingTalkMemory(): MarketingTalkShelf {
   const kept = new Map<string, MarketingTalk>();
   const taken = new Set<string>();
+  // what each talk held when filed: the turns already on record
+  const filed = new Map<string, MarketingTalk>();
+  const keep = (t: MarketingTalk) => {
+    marketingTalkKeeps(kept.get(t.id), t);
+    kept.set(t.id, t);
+    filed.set(t.id, { ...t, turns: [...t.turns ?? []] });
+  };
   return { get: (id) => kept.get(id),
     claim: (key) => !taken.has(key) && Boolean(taken.add(key)),
-    put: (t) => {
-      marketingTalkKeeps(kept.get(t.id), t);
-      kept.set(t.id, t);
-    } };
+    put: (t) => marketingPointsSeated()
+      ? marketingTalkFiledWhole(t, filed.get(t.id)).then(keep)
+      : keep(t) };
 }
 
 /** Whether `next` would write over what a ruled talk already says. */
@@ -272,17 +281,18 @@ export function marketingTalkNeedsPerson(t: MarketingTalk): boolean {
  * lack a point of their kind are sent back the same way: nothing of
  * them is filed, and a row says who left out what. */
 export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
-  call: () => Promise<T>, spoken: (got: T) => boolean,
+  call: (talk: MarketingTalk) => Promise<T>, spoken: (got: T) => boolean,
   now: () => string, keep: MarketingTalkShelf["put"],
   move?: MarketingMove):
   Promise<{ talk: MarketingTalk; got: T | null }> {
   let talk = was;
-  let why: string[] = [];
   while (!marketingTalkSilent(talk, who)) {
+    const why = marketingTalkSentWhy(talk, who);
     let got: T;
     try {
+      // the talk as it stands: an asking may have noted itself on it
       got = move ? await marketingHolding(marketingPointsAsk(move, why),
-        call) : await call();
+        () => call(talk)) : await call(talk);
     } catch (e) {
       // a broken answer is an unanswered ask: counted, not bought again
       // in this pass
@@ -293,15 +303,12 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
     const said = spoken(got);
     const lacks = said && move ? marketingPointsHoles(move, got) : [];
     if (said && !lacks.length) return { talk, got };
-    why = lacks.length ? lacks : why;
-    const next = marketingTalkUnheard(talk, who, now());
+    const next = lacks.length
+      ? marketingTalkSentBack(talk, who, lacks, now())
+      : marketingTalkUnheard(talk, who, now());
     // a talk that takes no note cannot count: no second call on it
     if (next === talk) break;
     talk = next;
-    await keep(talk);
-  }
-  if (why.length && marketingTalkSilent(talk, who)) {
-    talk = note(talk, who, `${who} left out: ${why.join(" ")}`, now());
     await keep(talk);
   }
   return { talk, got: null };
@@ -319,7 +326,7 @@ async function rule(was: MarketingTalk, by: string,
   let talk = was;
   const seen = await shownTo(seats);
   while (!marketingTalkUnclear(talk, by)) {
-    const a = await marketingTalkAsk(talk, by, () => seats.rule(talk, seen),
+    const a = await marketingTalkAsk(talk, by, (u) => seats.rule(u, seen),
       // an echo of the question is no ruling: counted like silence
       (r) => spoke(said(r)) && !marketingTalkSaysNothing(talk, said(r)),
       now, keep, "ruling");
@@ -346,12 +353,13 @@ async function takeBack(was: MarketingTalk, by: string,
   seats: MarketingTalkSeats, now: () => string,
   keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
   const ask = seats.takeBack, seen = await shownTo(seats);
-  const { talk, got } = await marketingTalkAsk(was, by, async () => ask
-    ? marketingTakeBackRead(await ask(was,
-      marketingTalkTakeBackQuestion(was), seen)) : null,
-  (x) => x !== null, now, keep);
+  const { talk, got } = await marketingTalkAsk(was, by, async (u) => ask
+    ? marketingTakeBackRead(await ask(u,
+      marketingTalkTakeBackQuestion(u), seen)) : null,
+  (x) => x !== null, now, keep, "takeback");
   if (got === null) throw new Error(`talk ${was.id}: ${by} gave no words`);
-  const next = took(marketingTalkTakeBack(talk, by, got, now()));
+  const next = marketingTalkPointed(
+    took(marketingTalkTakeBack(talk, by, got, now())), by, got);
   await keep(next);
   return next;
 }
@@ -385,7 +393,7 @@ export async function marketingTalkUp(was: MarketingTalk,
     for (const who of marketingTalkSides(t)) {
       if (noes.includes(who)) continue;
       const { talk, got } = await marketingTalkAsk(t, who,
-        () => seats.have(who, t), (x) => spoke(x.words), now, keep,
+        (u) => seats.have(who, u), (x) => spoke(x.words), now, keep,
         "receipt");
       t = talk;
       if (got === null) continue;

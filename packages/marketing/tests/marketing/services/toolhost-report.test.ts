@@ -3,10 +3,11 @@
 // that differ refused, and the spend alarms raised with their figures.
 import { describe, expect, it } from "vitest";
 import { MARKETING_TOOLS } from "@payroll/contract";
-import {
-  marketingToolHost, marketingFlagger,
+import { marketingFlagger,
   marketingScriptedClassifier, marketingTaskId, marketingTodoOf,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { CLIENT, PERIOD, m2aRig } from "./m2a-kit";
 import {

@@ -14,8 +14,7 @@
         { "artifact": "roadmap-90d", "status": "signed-off" },
         {
           "artifact": "marketing-strategy",
-          "status": "signed-off",
-          "clientApproved": true
+          "status": "signed-off"
         },
         { "artifact": "client-brief", "status": "signed-off" },
         { "artifact": "onboarding-pack", "status": "signed-off" },
@@ -58,9 +57,8 @@
       ],
       "needsWhen": [],
       "cadence": "on-event",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
+      "clientApproval": "none",
+      "release": false
     }
   }
 }

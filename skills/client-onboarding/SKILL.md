@@ -77,7 +77,7 @@ Open the file the client's words point to, and read it to its end:
 0. No work for a client before its business read; see
    [know the business](../industry-playbooks/know-the-business.md).
 1. A goal without a number is not a goal: baseline, target and date,
-   or "Not known:" with who is asked. An open brief is signed, not held.
+   or "Not known:" and why. Such a brief is signed, not held.
 2. Judge a budget against the goal: compute the cost per result
    first ([ratios](frameworks/qualification-and-budget-ratios.md)).
 3. Never receive, store or repeat a password; route every access

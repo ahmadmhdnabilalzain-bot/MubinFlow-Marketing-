@@ -12,16 +12,13 @@ import { MARKETING_URL_CHARS, boundedText } from "./marketing-bounds";
 
 const Fils = z.number().int().min(0).max(99_999_999_999);
 
-/** One line of an order or an invoice. A boosting line is money the
- * product passes to a platform: its tax treatment is not decided by
- * the product, and the line says so (`taxNote`). */
+/** One line of an order or an invoice: a service at its price. */
 export const MarketingSignupLine = z.strictObject({
-  kind: z.enum(["content", "boosting", "service"]),
+  kind: z.literal("service"),
   description: text(1, 250),
   quantity: z.number().int().min(1).max(100_000),
   unitFils: Fils,
   netFils: Fils,
-  taxNote: z.literal("to-be-confirmed-by-accountant").optional(),
 }).refine((l) => l.unitFils * l.quantity === l.netFils,
   { message: "the line is the unit price times the quantity",
     path: ["netFils"] });
@@ -82,7 +79,7 @@ const SignupOrderBase = z.strictObject({
   /** Payment pages closed with the provider when the client changed the
    * plan: money that lands on one opens nothing. */
   closedPages: z.array(text(1, 200)).optional(),
-  /** What each payment page was made for: service, tier and package. */
+  /** What each payment page was made for: service and package. */
   pages: z.record(text(1, 200), text(1, 300)).optional(),
   /** Money taken for a page that no longer matches the order: kept, and
    * no work starts. `missing`: it starts by itself once nothing is. */

@@ -27,7 +27,7 @@ function form(order: string) {
   const f = new FormData();
   for (const [k, v] of Object.entries({ order, platform: "meta",
     "meta-page": "yes", goal: "bookings", emirate: "dubai", language: "english",
-    budget: "6000", tier: "",
+    budget: "6000",
     // the destination the goal needs (the page, its form, the pixel)
     "lead-page": "100200300", "lead-form": "400500600",
     "lead-link": "https://bakery.example/enquire",

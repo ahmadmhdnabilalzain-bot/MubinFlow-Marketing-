@@ -16,7 +16,7 @@ const WHAT: Readonly<Record<string, [field: string, words: string]>> = {
   "public email": ["publicEmail", "your public e-mail address, or just "
     + "\"none\""],
   "about the business": ["about", "a few words about the business"],
-  services: ["services", "the list of your services"],
+  "services": ["services", "the list of your services"],
 };
 
 /** Only lines already answered: an unanswered one is owed by name. */

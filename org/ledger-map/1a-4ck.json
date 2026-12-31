@@ -941,14 +941,12 @@
   {
    "id": "4at",
    "title": "The whole agency recommends before content",
-   "class": "rule",
-   "grade": "enforced",
-   "evidence": [
-    "packages/contract/tests/marketing-assessments.test.ts",
-    "packages/marketing/tests/marketing/services/as1-recommendation.test.ts",
-    "org/lifecycle/onboarding.json"
-   ],
-   "fix": []
+   "class": "superseded",
+   "grade": "n/a",
+   "why": "replaced by 5de and 5di: the order is agreed in the chat",
+   "evidence": [],
+   "fix": [],
+   "supersededBy": "5di"
   },
   {
    "id": "4au",
@@ -1022,12 +1020,11 @@
    "class": "rule",
    "grade": "enforced",
    "evidence": [
-    "apps/web/tests/setup-screen.test.ts: the questions page is no form",
-    "apps/web/src/app/client/questions/page.tsx"
+    "tools/no-question-after-pay.test.mjs: no road for questions"
    ],
    "fix": [
     "Settled by 4le: section 13 is the working list, not a form.",
-    "The page redirects to the set-up screen."
+    "The questions page is gone (5dq)."
    ]
   },
   {
@@ -1036,7 +1033,7 @@
    "class": "rule",
    "grade": "enforced",
    "evidence": [
-    "packages/marketing/src/marketing/services/toolhost-recommend.ts",
+    "packages/marketing/src/marketing/services/toolhost-shown.ts",
     "packages/engine/src/marketing/preflight-offers.ts",
     "packages/marketing/tests/marketing/services/as1-host.test.ts",
     "apps/web/tests/client.test.ts",
@@ -1129,7 +1126,7 @@
     "packages/engine/tests/marketing/proposal.test.ts",
     "packages/contract/tests/marketing-product-ids.test.ts",
     "packages/contract/tests/marketing-hidden-names.test.ts",
-    "packages/marketing/src/marketing/services/toolhost-prices.ts",
+    "packages/marketing/src/marketing/services/toolhost-client-words.ts",
     "apps/web/tests/client-words.test.ts"
    ],
    "fix": [],
@@ -1224,14 +1221,12 @@
   {
    "id": "4bo",
    "title": "Every option carries its total price",
-   "class": "rule",
-   "grade": "enforced",
-   "evidence": [
-    "packages/contract/src/marketing-art-agency-recommendation.ts",
-    "packages/contract/tests/marketing-assessments.test.ts",
-    "packages/marketing/tests/marketing/services/as1-host.test.ts"
-   ],
-   "fix": []
+   "class": "superseded",
+   "grade": "n/a",
+   "why": "replaced by 5de and 5di; prices are told as 4ro and 4vf say",
+   "evidence": [],
+   "fix": [],
+   "supersededBy": "5di"
   },
   {
    "id": "4bp",

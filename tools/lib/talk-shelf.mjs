@@ -2,6 +2,7 @@
 // (channel `floor-judge`), and the seats of one that goes up: the
 // managing director rules, then the judge and the maker each say they
 // have the ruling.
+import { silentHeld } from './talk-ruling.mjs';
 import { createHash } from 'node:crypto';
 import { atHome } from './talk-home.mjs';
 import { withFile } from './file-lock.mjs';
@@ -177,7 +178,7 @@ export function judgeSeats({ job, ask, models, service }) {
   const seat = ask ?? (async (role, task, channel) => {
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
-    const { buildSystem } = await import('../media-review.mjs');
+    const { buildSystem } = await import('./seat-system.mjs');
     const rt = models ?? JSON.parse(fs.readFileSync(new URL(
       '../../org/runtime.json', import.meta.url), 'utf8')).models;
     const r = await withUsage({ actions: ACTIONS, job, service,
@@ -239,11 +240,17 @@ async function askRuled(t, at, seats) {
 const forSeat = (t) => t.ruler !== undefined && (t.state === 'confirmed'
   || !t.turns.some((x) => x.kind === 'ruling'));
 
+/** A silence the engine counted: its notes are no refusals, so only its
+ * own wake asks that side again. */
+const engineSilent = async (t) => !silentHeld(t) && (await import(
+  '../../packages/engine/src/marketing/index.ts'))
+  .marketingTalkSilenced(t).length > 0;
+
 /** The held talk asked again now, through the helper every unfinished talk
  * goes through. The floor files its own row (floor-hold.mjs), with its
  * verdict file. */
 export const askAgain = (job, seats) => async (t, at) => {
-  if (forSeat(t)) return askRuled(t, at, seats);
+  if (forSeat(t) || await engineSilent(t)) return askRuled(t, at, seats);
   const { unfinished } = await import('./talk-unfinished.mjs');
   // the floor's own row is the one kept; this list's is let go
   const talks = atHome([t], { on: { approvals: [] }, job });

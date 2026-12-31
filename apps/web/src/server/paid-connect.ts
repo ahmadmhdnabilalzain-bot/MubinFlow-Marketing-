@@ -30,7 +30,7 @@ async function namedBy(client: string, order: string,
 }
 
 /** What the client's paid orders name, or one order's alone. An order
- * that records no platforms (a tier's) opens nothing: never guessed. */
+ * that records no platforms opens nothing: never guessed. */
 async function named(seat: Ask, order?: string): Promise<Set<string>> {
   const m = await moneyOf(seat, seat.client);
   const paid = m.ok ? m.value.orders.filter((o) => o.state === "paid"

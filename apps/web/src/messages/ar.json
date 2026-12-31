@@ -175,7 +175,6 @@
   },
   "docKeys": {
     "summary": "الملخص",
-    "tiers": "الباقات",
     "name": "الاسم",
     "notes": "ملاحظات",
     "sources": "المصادر",
@@ -238,7 +237,6 @@
     "targets": "الأهداف",
     "thing": "الأمر",
     "threeThings": "ثلاثة أمور",
-    "tier": "الباقة",
     "unit": "الوحدة",
     "unpaidPart": "الجزء غير المدفوع",
     "unspent": "غير المصروف",
@@ -406,19 +404,6 @@
       "comment": "تعليقك",
       "commentHint": "ما الذي نصححه؟",
       "send": "إرسال"
-    },
-    "tier": {
-      "name": {
-        "lean": "أساسية",
-        "standard": "قياسية",
-        "ambitious": "طموحة"
-      },
-      "sums": "المحتوى {content}، والترويج {boost}، للباقة الواحدة.",
-      "buys": "{n} أسبوعياً: {kind}",
-      "leaves": "غير مشمول:",
-      "choose": "اختر {name}",
-      "none": "لا أختار شيئاً",
-      "lines": "البنود والأسعار"
     },
     "piece": {
       "platform": {
@@ -763,26 +748,7 @@
       "done": "شكرًا. وصلت إجاباتك وبدأ العمل عليها.",
       "noOrderTitle": "ستفتح محادثة موقعك هنا"
     },
-    "questions": {
-      "title": "أسئلة لك",
-      "lead": "لا يعرف هذه إلا أنت. والدراسة تتواصل في الأثناء.",
-      "none": "لا شيء مطلوب منك الآن.",
-      "left": "{n, plural, one {# سؤال} other {# أسئلة}} بلا جواب.",
-      "why": "لماذا نسأل:",
-      "waits": "ينتظر هذا:",
-      "note": "كلماتك تُقرأ معلومات لا أوامر. حتى ٤٠٠ حرف لكل جواب.",
-      "save": "احفظ أجوبتي",
-      "open": "الأسئلة",
-      "groups": {
-        "business": "عملك",
-        "people": "الأشخاص والأدوار",
-        "money": "المال والميزانية",
-        "customers": "عملاؤك",
-        "access": "الوصول والحسابات"
-      }
-    },
     "money": {
-      "each": "{n} بسعر {price} للواحد",
       "total": "المجموع",
       "seoNote": "SEO: الظهور في",
       "seoMore": "نتائج بحث Google.",
@@ -793,32 +759,13 @@
       "aioNote": "AIO: الظهور في الملخص",
       "aioMore": "الذي يعرضه Google أعلى نتائجه.",
       "sxoNote": "SXO: أن تجيب الصفحة التي يصل",
-      "sxoMore": "إليها الزائر عن سؤاله وتقوده إلى التواصل.",
-      "boostNote": "يُمرَّر بالتكلفة. معالجته الضريبية شأن محاسبك.",
-      "line": {
-        "present": {
-          "picture post": "منشور بصورة",
-          "carousel post": "منشور متعدد الصور",
-          "reel": "فيديو قصير (Reels)",
-          "short film": "فيلم قصير",
-          "story": "ستوري",
-          "creator-style film": "فيلم بأسلوب صنّاع المحتوى"
-        },
-        "piece": "{present} على {platform}",
-        "pieceSeconds": "{present} على {platform}، {n} ثانية",
-        "boosting": "ترويج المنشورات المنشورة"
-      }
+      "sxoMore": "إليها الزائر عن سؤاله وتقوده إلى التواصل."
     },
     "plan": {
       "title": "خطتك",
-      "lead": "ما تشتريه كل باقة، بنداً بنداً، وما اخترته.",
+      "lead": "ما يشمله طلبك، بنداً بنداً.",
       "chosen": "المختارة للفترة {period}",
-      "notChosen": "لم تختر باقة بعد.",
-      "choose": "اختر من صفحة الانتظار",
-      "offered": "الباقات المعروضة",
-      "none": "لم تصلك توصية بعد.",
-      "perPackage": "للباقة الواحدة",
-      "version": "من التوصية {n}",
+      "notChosen": "لا يوجد طلب بعد.",
       "orderState": {
         "awaiting-payment": "بانتظار الدفع",
         "payment-failed": "لم تنجح عملية الدفع",
@@ -1310,7 +1257,6 @@
       "mobile": "رقم جوالك (الإمارات)"
     },
     "checkout": {
-      "title": "اختر باقة، {business}",
       "lead": "يُدفع مقابل عمل كل باقة في صفحة دفع ليست صفحتنا.",
       "provider": {
         "stripe": "الدفع عبر Stripe. تُدخل بطاقتك في صفحته لا في صفحتنا."
@@ -1320,48 +1266,13 @@
       "invoices": "الفواتير",
       "total": "الإجمالي (درهم)",
       "held": "تتوقف الأعمال التي تنفق مبالغ حتى تُدفع هذه الباقة.",
-      "tier": {
-        "lean": "أساسية",
-        "standard": "قياسية",
-        "ambitious": "طموحة"
-      },
-      "line": {
-        "content": "محتوى",
-        "boosting": "ترويج",
-        "service": "خدمة"
-      },
-      "service": {
-        "website": "أريد موقعًا إلكترونيًا: بعد الباقة نفتح معك محادثة عنه"
-      },
-      "noTiers": "باقاتك قيد الإعداد. ستظهر هنا عند جاهزيتها.",
-      "progress": {
-        "title": "أين وصلت الدراسة",
-        "of": "اكتملت الخطوات: {done} من {all}",
-        "brief": "الملخص",
-        "recommendation": "التوصية",
-        "state": {
-          "waiting": "بالانتظار",
-          "in-progress": "قيد التنفيذ",
-          "done": "مكتملة"
-        },
-        "discipline": {
-          "social": "وسائل التواصل",
-          "copy": "كتابة المحتوى",
-          "design": "التصميم",
-          "arabic": "اللغة العربية",
-          "search": "البحث",
-          "paid": "الإعلانات المدفوعة",
-          "website": "الموقع"
-        }
-      },
       "questions": {
         "title": "بانتظارك",
         "none": "لا شيء بانتظارك الآن.",
         "document": "‏{name}، النسخة {n}",
         "approval": "اعتماد ينتظرك",
         "work": "عمل ينتظر ردك"
-      },
-      "titleNoName": "اختر باقة"
+      }
     },
     "invoices": {
       "title": "الفواتير",
@@ -1385,7 +1296,6 @@
         "payment-failed": "فشل الدفع",
         "paid": "مدفوع"
       },
-      "taxNote": "بسعر التكلفة؛ المعالجة الضريبية تُؤكَّد لاحقًا.",
       "margin": {
         "title": "الهامش حسب الطلب",
         "lead": "سعر كل طلب، وتكلفته حسب النوع، وما تبقى منه.",
@@ -1421,7 +1331,6 @@
       "unknown-proof": "لا يوجد إثبات بهذا الرقم.",
       "bad-period": "حددوا يوم بدء الخطة وعدد أيامها.",
       "past-start": "لا يمكن أن تبدأ الخطة قبل اليوم.",
-      "bad-tier": "لا يمكن طلب هذه الباقة.",
       "service-not-picked": "Which service is this order for?",
       "already-paid": "هذه الباقة مدفوعة.",
       "order-replaced": "Dates changed: old page closed. Pay this order.",
@@ -1447,13 +1356,14 @@
     "checkoutHeld": {
       "start": "The day your plan starts",
       "days": "How many days it runs",
-      "tierChange": "New order",
       "servicePick": "Which service is this order for?",
       "priceLater": "The price is shown before you pay.",
       "order": "Order this service",
       "send": "Send it in the chat",
       "designLogo": "Have us design it",
-      "buildSite": "Have us build it"
+      "buildSite": "Have us build it",
+      "title": "Order a service, {business}",
+      "titleNoName": "Order a service"
     }
   },
   "standing": {
@@ -1588,7 +1498,6 @@
     "study": "كلفة الدراسة",
     "months": "عمل الحساب حسب الشهر",
     "noMonths": "لا شهر بعد.",
-    "spread": "الشهر الأخير موزعاً على بنود الباقة القياسية بنسبة كلفة كل بند",
     "unlinked": "{n} تشغيلات لا تسمي وثيقة."
   },
   "unsubscribe": {

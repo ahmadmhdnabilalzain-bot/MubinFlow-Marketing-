@@ -12,3 +12,7 @@ Entries dated before 25 December that stay, and what keeps each:
   other record of the same run.
 - lab/cap-imagery: tools/site-rounds.test.mjs reads every lab/cap-*
   folder by pattern.
+
+Waiting for the lead's ruling (the trunk's proof papers of 31 December):
+docs/verification/brief-asks-nothing-walk.txt, inside-and-one-mark-walk.txt,
+legal-must.md, one-line.md, paid-reads.md and task3-proof/.

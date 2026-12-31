@@ -1,6 +1,7 @@
-// A made-up order whose three website documents wait for the client:
-// the documents built by the real builders with stand-in seats, filed
-// signed off in the order's own product store. No model call, USD 0.
+// A made-up order whose site copy waits for the client, with the brief and
+// the brand sheet signed by our seats: the documents built by the real
+// builders with stand-in seats, filed signed off in the order's own
+// product store. No model call, USD 0.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -9,6 +10,7 @@ import { arabicSheet } from '../lib/site-sheet-doc.mjs';
 import { websiteCopy } from '../lib/site-copy-doc.mjs';
 import { openMakeHost } from '../lib/make-host.mjs';
 import { SIGNER } from '../lib/site-doc-frame.mjs';
+import { SITE_APPROVED } from '../lib/site-approval.mjs';
 import { ARABIC_SETTLED, formSaid }
   from '../lib/site-testkit.mjs';
 import { createCited } from
@@ -43,7 +45,7 @@ const seat = async ({ step, task }) => {
 
 export const WORD = 'confirm';
 
-/** <dir>/<client>/order.json with the three documents waiting. */
+/** <dir>/<client>/order.json with the copy waiting. */
 export async function approvalOrder(client = 'demo-bakery') {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'approve-'));
   const home = path.join(dir, client);
@@ -77,8 +79,10 @@ export async function approvalOrder(client = 'demo-bakery') {
       if (!made.ok) throw new Error(made.message);
       const at = path.join(home, 'docs', `${artifact}.json`);
       fs.writeFileSync(at, JSON.stringify(doc));
-      order.awaiting.push({ artifact, version: 1, doc: at,
-        since: '2026-12-20T10:00:00+04:00' });
+      if (SITE_APPROVED.includes(artifact)) {
+        order.awaiting.push({ artifact, version: 1, doc: at,
+          since: '2026-12-20T10:00:00+04:00' });
+      } else order.signed.push(artifact);
     }
   } finally { await w.close(); }
   fs.writeFileSync(file, JSON.stringify(order, null, 2));

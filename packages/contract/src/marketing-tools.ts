@@ -409,8 +409,8 @@ export const MARKETING_TOOLS = {
       + "a task of the client, with a reason." },
   escalate: { input: MarketingEscalateInput,
     description: "Hand a matter to an agent or a person, with the reason. "
-      + "A missing fact (`missing-input`, with its `field`) goes to our "
-      + "team, never to the client." },
+      + "A missing fact (`missing-input`, with its `field`) is answered "
+      + "inside from what is signed, never by the client." },
   consult: { input: MarketingConsultInput,
     description: "Ask one colleague, or several, before you guess; your "
       + "task waits. Never in place of a review, sign-off or release." },
@@ -451,11 +451,11 @@ export const MARKETING_TOOLS = {
       + "the strategist, the analyst, the social media manager and the "
       + "PPC specialist may." },
   targets_project: { input: MarketingTargetsProjectInput,
-    description: "Project the rows one tier aims at: unpaid and paid "
+    description: "Project the rows a plan aims at: unpaid and paid "
       + "reach and profile visits, as ranges with their arithmetic, from "
       + "the client's own readings, the leaders' median and the "
       + "operator's published figures. The host gathers the inputs; you "
-      + "name the tier's plan. A row with no basis says so and holds no "
+      + "name the plan. A row with no basis says so and holds no "
       + "number. Only the performance lead and the analyst may." },
   site_check: { input: MarketingSiteCheckInput,
     description: "Run the never-list and minimum-bar checks on your own "

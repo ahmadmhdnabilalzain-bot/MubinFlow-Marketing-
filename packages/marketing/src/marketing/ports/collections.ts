@@ -44,7 +44,7 @@ import {
   MarketingExpertChoice, MarketingExpertUse,
   MarketingConnectorLedger, MarketingMediaAttempt,
   MarketingFirstShotRecord,
-  MarketingFinishingAct, MarketingServicePrice, MarketingServiceOrder,
+  MarketingFinishingAct, MarketingServiceOrder,
   MarketingPaidRequest,
   MarketingConsult,
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
@@ -211,15 +211,13 @@ export const MARKETING_COLLECTIONS = {
   // A standalone service paid in advance (LEDGER 4dw, 4ea).
   "service-order": def(MarketingServiceOrder, (r) => r.id),
   "paid-request": def(MarketingPaidRequest, (r) => r.order, true),
-  "service-price": def(MarketingServicePrice,
-    (r) => `${r.period}/${r.service}`),
   // A reading of a public account for a day, a reading of a public
   // post for a day, and what each task has read (its limits).
   "public-account": def(MarketingPublicAccount,
     marketingPublicAccountKey),
   "public-post": def(MarketingPublicPost, marketingPublicPostKey),
   "public-use": def(MarketingPublicUse, (r) => r.task),
-  // The machine's targets for a period: the plan and the tiers show
+  // The machine's targets for a period: the measurement plan shows
   // these rows. Published figures: operator data, like the cost table.
   targets: def(MarketingGrowthTargets, (r) => r.period),
   "published-figures": def(MarketingPublishedFigures,

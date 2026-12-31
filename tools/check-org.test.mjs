@@ -69,7 +69,7 @@ const PRODUCT = {
     creates: 'reply-rules', when: 'agents', note: 'None until chosen.' },
   arabicCheck: { options: ['on', 'off'], default: 'on', note: 'Shown.' } },
   screens: {
-    intake: shot(), recommendation: shot(),
+    intake: shot(),
     setup: shot(), terms: SIMPLE, strategy: shot(),
     batch: shot({ actions: ['launch'] }),
     campaign: shot({ actions: ['launch'] }),

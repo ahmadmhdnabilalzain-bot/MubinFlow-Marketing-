@@ -3,8 +3,10 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingMemoryStore, marketingTeamTalkId, marketingTeamTalkOpen,
-  marketingTeamTalkRun, type MarketingTeamSeats,
+  type MarketingTeamSeats,
 } from "../../../src/marketing";
+import { marketingTeamTalkRun }
+  from "./pointed-host";
 import { accountFault } from "../../../../../tools/lib/seat-silence.mjs";
 
 const CLIENT = "cafe", KEY = "cafe/launch/J1";
