@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-30T22:58Z
+Updated: 2026-12-31T00:20Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 is on main since 19:49Z and proven there. This file is renewed every 2 hours
@@ -35,7 +35,7 @@ in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 23:00Z
+## NOW, 31 DECEMBER, 00:20Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
@@ -49,36 +49,42 @@ in the files below.
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
 - Task 3, NOT merged: draft pull request 72, from this branch to main. Its
-  first whole check (run 52844591019) ended 22:56Z: 35 parts red, 41 green,
-  one stopped while installing. Every red has a cause and an owner; most
-  had one: a paid order's brief never got the client's yes. That is mended
-  and joined. Save on `claude/w-closed-loop` (the shared trunk of the
-  workers); push here only when no check runs, last commit WITHOUT
-  [skip ci].
-- FOUND TODAY, being mended: a new client could not order, because the
-  order page waited for the agency's old recommendation with its three
-  price tiers. An order of a named service now needs neither. Ruling: the
-  tiers, the recommendation document, the win plan and the assessments
-  nobody reads after payment leave the code whole; plans of ours are
-  approved and released by nobody; what the client sees or chooses of the
-  work stays theirs.
-- Task 3's branches still being built, joined as they come:
-  `claude/w-road-new-way` (order page and road tests without tiers),
-  `claude/w-points-3` (the documents above, growth targets, the brief's
-  yes, pilot par test), `claude/w-line-skips` (after payment no missing
-  fact is asked of the client: a team row "fault of our checklist"),
-  `claude/w-host-guide-pdf` then `claude/w-talk-noend` (no count ends a
-  talk), `claude/w-ruler-case` (a ruling sees the whole case),
-  `claude/w-holds-app` and `claude/w-holds-tools` (a message between agents
-  with a point missing goes back; text to a client is not covered).
+  first whole check (run 52844591019): 35 parts red, 41 green. Save on
+  `claude/w-closed-loop` (the shared trunk of the workers, newest version);
+  push here only when no check runs, last commit WITHOUT [skip ci]. A second
+  whole check was started about 00:30Z on the joined version, to show every
+  red that is left; the recommendation document is still in the code there.
+- FOUND AND MENDED TONIGHT, on the trunk: (a) after the client's one yes
+  the brief was also "released", so the website and social orders read it
+  as not signed and stopped after payment; there is no release any more.
+  (b) A paid website order's own store never held the signed brief; it does
+  now, with who said yes, to which version, when. The English website path
+  from sign-up to the 30 days passes, and the social paths, 12 of 12.
+- Ruling: the price tiers, the recommendation document, the win plan and
+  the assessments nobody reads after payment leave the code whole; plans of
+  ours are approved and released by nobody; what the client sees or chooses
+  of the work stays theirs.
+- Joined since 23:00Z: a ruling sees the whole case, on the higher model; a
+  tools message with a point missing goes back; no count of rounds ends a
+  talk; every fact a logo needs is asked before payment; the tests order a
+  named service.
+- Still being built, joined as they come: `claude/w-road-new-way` (the tier
+  path out of the sign-up, web and rigs), `claude/w-points-3` (the four
+  documents out, growth targets, the demo seed of the front walks, pilot par
+  test), `claude/w-line-skips` (questions one by one, pinned),
+  `claude/w-host-guide-pdf` (old one-way talks out; the chat's agent asks a
+  colleague), `claude/w-holds-app` (the points of messages in the app).
 - Settled by the lead: a check that reads once and answers nobody is no
   talk; a reviewer's "later" holds only what no step needs, all else is a
   gap that stops payment.
-- Task 4: `claude/w-every-task-2` a40a205c92: 905 tasks, each with one
-  agent; takes task 3's version in, then its own pull request.
-- Task 5: `claude/w-clean-own-order`, `claude/w-clean-files` and
-  `claude/w-clean-code`, joined last. UNWIRED goes when it has no live
-  caller, no sold line and no order of the owner; nothing is deleted on main.
+- Task 4: `claude/w-every-task-2` 2581360d8b, running again on the trunk:
+  976 tasks, each with one agent (its own report, not checked by the lead);
+  takes task 3's last version in, then its own pull request.
+- Task 5: `claude/w-clean-code` 14c16bbbb1, running again on the trunk (its
+  lists are made by script; a rehearsal runs on a copy), and
+  `claude/w-clean-own-order` (files), started when task 3 is final. Joined
+  last. UNWIRED goes when it has no live caller, no sold line and no order
+  of the owner; nothing is deleted on main.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 

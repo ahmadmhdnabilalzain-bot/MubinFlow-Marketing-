@@ -9,7 +9,7 @@ import { marketingIntakeTalk, MARKETING_TALK_TURN_STEP }
 import { MARKETING_TALK_ROUNDS, type MarketingTask }
   from "@payroll/contract";
 import {
-  marketingTalkBefore, marketingTalkCancel, marketingTalkDue,
+  marketingTalkCancel, marketingTalkDue,
   marketingTalkDropped,
   marketingTalkFiled, marketingTalkUnmet,
   marketingTalkNoDue, marketingTalkNoes, marketingTalkRuled,
@@ -32,7 +32,6 @@ import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
 import { MARKETING_TALK_WAIT } from "./talks-confirm-wait";
-import { marketingTalkOldPast } from "./talks-before";
 import { marketingKeptAll } from "./talks-read";
 import {
   MARKETING_ORDER_UNKNOWN, marketingTalkDeliveryRule,
@@ -74,8 +73,7 @@ export async function marketingTalkGate(ops: MarketingStore,
 }
 
 /** The answer or the ruling is still awaited. */
-const out = (t: MarketingTalk) => !marketingTalkBefore(t)
-  && t.state !== "confirmed"
+const out = (t: MarketingTalk) => t.state !== "confirmed"
   && (t.ruler === undefined ? t.state === "open" : !marketingTalkRuled(t));
 
 /** An opener ending its task while its talk is out: the task is held
@@ -111,12 +109,8 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
   if (holds === null) return UNREAD;
   const all = await ops.list(client, "consult");
   if (!all.ok) return UNREAD;
-  // an old question holds until it is asked anew; then that talk does
-  const past = await marketingTalkOldPast(ops,
-    all.records.map((r) => r.record), job);
-  const l = { records: all.records.filter(({ record: c }) => !past.has(c.id)
-    && (marketingTalkBefore(c) || c.state !== "confirmed"
-      || marketingTalkDue(c))
+  const l = { records: all.records.filter(({ record: c }) =>
+    (c.state !== "confirmed" || marketingTalkDue(c))
     && (holds(c) || (got?.ok === false
       && c.jobNumber === undefined))) };
   if (l.records.length === 0) return null;
@@ -126,10 +120,7 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
       + `${marketingTalkWaits(r.record).join(", ")
         || (marketingTalkFiled(r.record)
           ? `${r.record.asker} to read what was filed`
-          : marketingTalkDue(r.record)
-          ? `${r.record.to} to act on the ruling` : r.record.was
-        ? `nobody: ${Object.values(r.record.was)} left the roster`
-        : `${r.record.asker} to ask it anew`)})`).join("; ");
+          : `${r.record.to} to act on the ruling`)})`).join("; ");
 }
 
 /** The task for `who` to make its move of a talk, made once. The ruler's

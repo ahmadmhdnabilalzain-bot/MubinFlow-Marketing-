@@ -14,6 +14,7 @@ import { jobHome } from './job-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { asTalk } from './paid-held.mjs';
+import { pointsFor } from './talk-door.mjs';
 import { HAVE_ASK, haveOf, keepJson, readKept }
   from './talks.mjs';
 import { RULE_ASK, ruleOf } from './talks.mjs';
@@ -164,10 +165,11 @@ const ACTIONS = ['judge:page-layout'];
 
 /** The live seats; `ask` and `models` may be given (tests). With no
  * `service` the caller's usage context gives it, as for its judging. */
-/** `got` with the points the reply holds beside its words: the engine
- * files no ruling or receipt without them. */
+/** `got` with its points, from the reply or from the tools door, which
+ * takes them off it: the engine files no ruling or receipt without. */
 const pointsWith = (got, reply) => {
-  const points = objectOf(String(reply ?? '')).value?.points;
+  const points = objectOf(String(reply ?? '')).value?.points
+    ?? pointsFor(got.words);
   return points ? { ...got, points } : got;
 };
 

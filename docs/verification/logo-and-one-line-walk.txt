@@ -1,0 +1,14 @@
+== logo order, invented client Noor Oven ==
+client, public e-mail: none, we use WhatsApp
+  payment door: shut, owes your public e-mail address, or just "none"
+client, public e-mail: none
+  payment door: nothing owed
+fact sheet: ok=true, sector food-drink -> hospitality, has email=false, address=false, phones=0
+
+== one line at a time, scripted agent, real chat loop ==
+agent tried: What do you sell? Who buys it? When do you open?
+  sent back with: ask one line at a time: this reply asks for offer, whyUs, launch. Ask one of them; what you understood may be shown in one list to confirm, which asks none
+what the client saw:
+  agent: Tell me about your business.
+  client: I sell cakes.
+  agent: What do you sell?

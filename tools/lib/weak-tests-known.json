@@ -573,9 +573,6 @@
  "packages/rival-find/tests/find.test.ts": [
   "every:7b7e4fb1ca"
  ],
- "packages/road/tests/road.test.ts": [
-  "no-assertion:cb763c0833"
- ],
  "packages/runner/tests/council-members.test.ts": [
   "loop-only:115c0cbe8f"
  ],

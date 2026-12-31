@@ -53,6 +53,20 @@ const run = (o: object, p: object) => seniorApproval(o as never,
   p as never, AT, { seat: "senior-seat" } as never);
 
 describe("a ruling on the search change set", () => {
+  it("is put as a take-back with the whole case", async () => {
+    const p = ports(false), put: unknown[] = [];
+    let noes = 0, rulings = 0;
+    // a "stands" after "does not stand" is what goes to the take-back
+    await run(order(), { ...p, rule: async () => ({ drop: [],
+      words: "Ruled.", stands: (rulings += 1) > 1 }),
+    have: async () => (noes += 1) === 1
+      ? { confirmed: false, words: "Which title?" }
+      : { confirmed: true, words: "Accepted." },
+    takeBack: async (...a: unknown[]) => { put.push(a[3]);
+      return '{"takeBack":true,"words":"It may go on."}'; } });
+    expect(put[0]).toMatchObject({ brief: "the signed brief",
+      client: "the client's words" });
+  });
   it("approves the set the ruling lets stand", async () => {
     const o = order(), p = ports(true);
     await run(o, p);

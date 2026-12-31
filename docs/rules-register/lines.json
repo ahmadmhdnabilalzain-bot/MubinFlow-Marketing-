@@ -2744,6 +2744,21 @@
    ]
   },
   {
+   "id": "agents/client-onboarding/agent.md:830",
+   "file": "agents/client-onboarding/agent.md",
+   "line": 830,
+   "words": [
+    "- released: no, this kind of document is never released"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "agents/client-onboarding/agent.md:889",
    "file": "agents/client-onboarding/agent.md",
    "line": 889,
@@ -39752,9 +39767,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:510",
+   "id": "org/old-ways.json:532",
    "file": "org/old-ways.json",
-   "line": 510,
+   "line": 532,
    "words": [
     "\"do not hold the order\","
    ],
@@ -39767,9 +39782,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:526",
+   "id": "org/old-ways.json:548",
    "file": "org/old-ways.json",
-   "line": 526,
+   "line": 548,
    "words": [
     "\"text\": \"Do not hold the order on it.\""
    ],
@@ -39782,9 +39797,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:537",
+   "id": "org/old-ways.json:559",
    "file": "org/old-ways.json",
-   "line": 537,
+   "line": 559,
    "words": [
     "\"text\": \"I don't know gets your recommended choice\""
    ],
@@ -39797,9 +39812,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:562",
+   "id": "org/old-ways.json:584",
    "file": "org/old-ways.json",
-   "line": 562,
+   "line": 584,
    "words": [
     "\"id\": \"5dp-refuse\","
    ],
@@ -39812,9 +39827,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:567",
+   "id": "org/old-ways.json:589",
    "file": "org/old-ways.json",
-   "line": 567,
+   "line": 589,
    "words": [
     "\"(may|can) (refuse|reject|overrule) (the )?(manager|\","
    ],
@@ -39827,9 +39842,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:583",
+   "id": "org/old-ways.json:605",
    "file": "org/old-ways.json",
-   "line": 583,
+   "line": 605,
    "words": [
     "\"text\": \"A maker may refuse the manager's decision.\""
    ],
@@ -39842,9 +39857,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:645",
+   "id": "org/old-ways.json:667",
    "file": "org/old-ways.json",
-   "line": 645,
+   "line": 667,
    "words": [
     "\"old\": \"a must the order goes on without, to be settled ",
     "later\","
@@ -39858,9 +39873,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:647",
+   "id": "org/old-ways.json:669",
    "file": "org/old-ways.json",
-   "line": 647,
+   "line": 669,
    "words": [
     "\"a detail of the later build[^.]{0,80}is not such a must\","
    ],
@@ -39873,9 +39888,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:648",
+   "id": "org/old-ways.json:670",
    "file": "org/old-ways.json",
-   "line": 648,
+   "line": 670,
    "words": [
     "\"must stays `?open`? only when no concept\""
    ],
@@ -39888,9 +39903,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:662",
+   "id": "org/old-ways.json:684",
    "file": "org/old-ways.json",
-   "line": 662,
+   "line": 684,
    "words": [
     "\"A must stays `open` only when no concept co\","
    ],
@@ -39903,9 +39918,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:787",
+   "id": "org/old-ways.json:809",
    "file": "org/old-ways.json",
-   "line": 787,
+   "line": 809,
    "words": [
     "\"old\": \"an intake that never asks for examples, or drops ",
     "one\","

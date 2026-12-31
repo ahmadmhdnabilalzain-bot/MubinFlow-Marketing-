@@ -49,11 +49,12 @@ test('the routes reach the client with their pictures', async () => {
   }
 });
 
-test('a missing fact is asked for and nothing is made', async () => {
+test('a missing fact is our fault and nothing is made', async () => {
   const w = world({ ok: false, missing: ['address', 'services'] });
   const r = await w.m.routes('cafe', 'l1', 1);
   assert.equal(r.ok, false);
-  assert.match(r.message, /ask the client for: address, services/);
+  assert.match(r.message,
+    /fault of our checklist, the intake lacks: address, services/);
   assert.equal(await w.records.get('logo-work', 'cafe/l1'), undefined);
 });
 

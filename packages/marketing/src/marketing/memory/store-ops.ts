@@ -10,8 +10,8 @@ import {
   marketingBriefYesRule, marketingBuiltFromNew, marketingBuiltFromRule,
   marketingJobRule, marketingOk, marketingRefuse, marketingHoldsRemoved,
   marketingReadStored, marketingOnlySignerMoved,
-  marketingTalkNamed, MARKETING_TALK_UNHELD, marketingTalkEmpty,
-  MARKETING_TALK_EMPTY, marketingUpgradeStored, marketingTalkDropped,
+  marketingTalkNamed, MARKETING_TALK_UNHELD,
+ marketingUpgradeStored, marketingTalkDropped,
   MARKETING_TALK_KEPT,
   type MarketingCollection, type MarketingStoreCode,
   type MarketingStoreOps, marketingValidRange,
@@ -125,9 +125,6 @@ export function marketingStoreOps(
     if (why) return no("invalid-record", why);
     // a write played again was accepted when it was made
     const live = !replaying();
-    if (live && marketingTalkEmpty(c, k.record, version !== null)) {
-      return no("invalid-record", MARKETING_TALK_EMPTY);
-    }
     const talk = live && version === null
       ? marketingTalkNamed(c, k.record) : undefined;
     if (talk !== undefined && !d.get("consult")?.has(talk)) {

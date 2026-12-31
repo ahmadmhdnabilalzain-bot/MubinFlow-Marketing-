@@ -43,13 +43,15 @@ export const sheetSchema = z.object({
   licence: z.object({ number: fact, authority: bothFact,
     expiry: fact.optional() }).strict().optional(),
   trn: fact.optional(),
-  address: bothFact,
+  /** Absent where the client has none to show; the e-mail and the
+   * phones likewise. */
+  address: bothFact.optional(),
   /** A shop or clinic that people visit: only then may a card, a
    * signature show the street address (card ban 43). */
   store: z.boolean().default(false),
-  phones: z.array(text).min(1),
+  phones: z.array(text),
   whatsapp: text.optional(),
-  email: z.string().email(),
+  email: z.string().email().optional(),
   web: z.string().url().regex(/^https?:\/\//i).optional(),
   social: z.array(z.object({ network: text, handle: text }).strict())
     .default([]),

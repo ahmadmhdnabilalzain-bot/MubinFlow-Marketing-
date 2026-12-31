@@ -59,7 +59,9 @@ export function linkCheck(v: View): Check {
   if (v.web && !/^https:\/\/[^\s/]+\.[^\s/]+/.test(v.web)) {
     bad.push(`web address "${v.web}" is not https`);
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) bad.push("email is bad");
+  if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) {
+    bad.push("email is bad");
+  }
   const tels = [...v.phones, v.whatsapp, ...v.people.map((p) => p.phone)];
   for (const p of tels.filter((x): x is string => !!x)) {
     try { telUri(p); } catch (e) { bad.push((e as Error).message); }

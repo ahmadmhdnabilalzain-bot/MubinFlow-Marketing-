@@ -66,22 +66,6 @@ describe("the logo screen's seat", () => {
   });
 });
 
-describe("a fact asked on the thread", () => {
-  it("takes the answer there, and the owner's words are kept", async () => {
-    const r = serviceRecords()!;
-    const events = logoEvents(r);
-    await events.add(CLIENT, order, { kind: "facts-asked",
-      fact: "public phone", at: new Date().toISOString() });
-    expect(await openQuestionFor(w.owner, CLIENT))
-      .toEqual({ job: order, ask: null });
-    expect(await threadSay(w.owner, CLIENT, { chat: "facts", job: order },
-      "+971 4 555 0182")).toMatchObject({ ok: true });
-    expect((await events.list(CLIENT, order)).at(-1)).toMatchObject({
-      kind: "facts-given", text: "+971 4 555 0182" });
-    expect((await openQuestionFor(w.owner, CLIENT))?.job).not.toBe(order);
-  });
-});
-
 describe("a question of the signed brief", () => {
   it("is answered on the thread and kept with its date", async () => {
     const q = await openQuestionFor(w.owner, CLIENT);

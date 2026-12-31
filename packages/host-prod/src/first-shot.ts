@@ -82,8 +82,7 @@ export function briefBook(store: MarketingPorts["store"]) {
     async load(client: string): Promise<void> {
       const r = await store.list(client, "document", (d) =>
         d.envelope.artifact === "client-brief"
-        && (d.envelope.status === "signed-off"
-          || d.envelope.status === "released"));
+        && d.envelope.status === "signed-off");
       if (!r.ok) throw new Error(`briefs not read: ${r.message}`);
       const v = r.records.map((x) => x.record)
         .sort((a, b) => a.envelope.version - b.envelope.version).pop();

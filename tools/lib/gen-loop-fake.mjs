@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
 import { had, ruled } from './had-testkit.mjs';
+import { pointedReply } from './points-testkit.mjs';
 
 /** The words a task says the prompt must hold, as a writer that does as
  * told appends them to what it wrote. */
@@ -85,7 +86,10 @@ export function fakeClaude(log) {
         : args[at + 1] ?? "";
       const step = stepOf(sys);
       log.push({ model, step });
-      const result = obeyed(step, task, ANSWER[step](task));
+      let said = task;
+      try { said = saidIn(task); } catch { /* a plain task */ }
+      const result = pointedReply(said,
+        obeyed(step, task, ANSWER[step](task)));
       const body = { result, total_cost_usd: 0.01, session_id: "fake",
         modelUsage: { [model]: {} }, usage: { input_tokens: 10,
           output_tokens: 10 } };

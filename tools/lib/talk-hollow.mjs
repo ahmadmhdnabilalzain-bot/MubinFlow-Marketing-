@@ -3,6 +3,14 @@
 // here; it imports the list alone, as the web app bundles it.
 import DATA from '../../org/talk-content.json' with { type: 'json' };
 
+/** How often a seat is asked for what can be taken, in all. H's ASKS in
+ * the contract takes this constant's place once it is joined. */
+export const ASKINGS = 3;
+
+/** What every ask of a seat's words says. */
+export const FULL = 'Give everything the other needs to do the work: each '
+  + 'point, in full.';
+
 const bare = (v) => v.trim().toLowerCase().replace(/[.!]+$/, '');
 
 /** Words, and none of the stand-ins for none. */

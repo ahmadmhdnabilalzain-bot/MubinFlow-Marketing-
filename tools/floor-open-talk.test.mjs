@@ -8,9 +8,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import { held } from './lib/talk-ruling.mjs';
-import { pointedText } from './lib/points-testkit.mjs';
+import { pointedReply, pointedText } from './lib/points-testkit.mjs';
+import { pointed } from './lib/talk-door.mjs';
 
-const { marketingTalkJudged } = await import(
+const { marketingTalkForced, marketingTalkJudged, marketingTalkOpen,
+  marketingTalkUp } = await import(
   '../packages/engine/src/marketing/index.ts');
 
 function floor(t, reply) {
@@ -126,3 +128,25 @@ test('every tool that keeps a floor talk gives it a maker\'s seat', () => {
   assert.deepEqual(bare, []);
   assert.equal(typeof judgeSeats({ job: 'INT-x' }).answer, 'function');
 });
+
+test('a ruling through the tools door is filed with its points',
+  async (t) => {
+    const door = pointed(async (o) => ({ text: pointedReply(o.task,
+      o.task.includes('did not agree')
+        ? '{"stands":true,"words":"It stays as it is."}'
+        : '{"confirmed":true,"words":"I have it."}') }));
+    const s = floor(t, () => '');
+    const seats = judgeSeats({ job: 'INT-x',
+      ask: async (role, task) => (await door({ task })).text });
+    s.shelf.put({ ...marketingTalkForced(marketingTalkOpen({ id: 'f2',
+      client: 'c', channel: 'floor-judge', opener: 'creative-director',
+      to: 'web-developer', question: 'Too crowded.' },
+    '2026-01-01T00:00:00Z')) });
+    const got = await marketingTalkUp(s.shelf.get('f2'), seats,
+      () => '2026-01-02T00:00:00Z', s.shelf.put);
+    assert.equal(got.state, 'confirmed');
+    const filed = got.turns.filter((x) => x.kind === 'ruling'
+      || x.kind === 'confirm');
+    assert.equal(filed.length, 3);
+    assert.ok(filed.every((x) => x.points));
+  });
