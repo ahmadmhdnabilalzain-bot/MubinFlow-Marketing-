@@ -103,5 +103,5 @@ export async function signOrder(seat: Seat, id: string,
   if (r.ok) return { ok: true, value: true };
   const why = r.lines.join(" ");
   return no(/confirming word/i.test(why) ? "wrong-word" : "not-ready",
-    why.replace(/^REFUSED\s*/i, "").slice(0, 200));
+    why.replace(/^REFUSED\s*/i, ""));
 }

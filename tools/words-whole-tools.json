@@ -107,19 +107,9 @@
     ]
   },
   {
-    "who": ["the client dossier holds say 4000, notes 400, name 200;",
-      "a seat reading the profile"],
+    "who": ["a document's file name holds 200; a title for a screen"],
     "files": [
-      "lib/client-dossier-acts.mjs",
-      "lib/order-profile.mjs",
       "lib/document-sheet.mjs"
-    ]
-  },
-  {
-    "who": ["a lesson holds evidence 160, the comment stays whole; a",
-      "seat reading lessons"],
-    "files": [
-      "lib/app-lessons.mjs"
     ]
   },
   {
@@ -170,13 +160,6 @@
     "files": [
       "lib/site-standins-testkit.mjs",
       "lib/site-build-fixture.mjs"
-    ]
-  },
-  {
-    "who": ["the short printed refusal, which names the file holding",
-      "every reason whole (4mq); the run's operator"],
-    "files": [
-      "lib/make-concept-run.mjs"
     ]
   }
 ]

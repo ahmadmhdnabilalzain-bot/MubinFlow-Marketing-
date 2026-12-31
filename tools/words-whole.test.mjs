@@ -27,7 +27,7 @@ function* files(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) yield* files(p);
-    else if (/\.tsx?$/.test(e.name)) yield p;
+    else if (/\.(tsx?|mjs)$/.test(e.name)) yield p;
   }
 }
 
@@ -72,6 +72,33 @@ const open = (found, rows) => found.filter((f) => !rows.some((r) =>
 
 test('nothing in the packages shortens a text a seat said', () =>
   assert.deepEqual(open(cuts(), ALLOWED.cuts), []));
+
+// tools/ and apps/ are read the same way. A file already reasoned in
+// words-whole-tools.json is not listed twice, and a printed line is a log.
+const LOG = /console\.|\bsay\(|new Error|\bcut\((out|file|q|bytes|from)/;
+const reasoned = new Set(JSON.parse(fs.readFileSync(path.join(ROOT,
+  'tools/words-whole-tools.json'), 'utf8'))
+  .flatMap((r) => r.files.map((f) => `tools/${f}`)));
+const SKIPPED = /\.test\.|web-runtime|testkit|fixture|words-whole|limits-allow/;
+const outside = () => ['tools', 'apps/web/src'].flatMap((d) =>
+  [...files(path.join(ROOT, d))])
+  .map((f) => path.relative(ROOT, f))
+  .filter((f) => !SKIPPED.test(f)
+    && !reasoned.has(f))
+  .filter((f) => fs.readFileSync(path.join(ROOT, f), 'utf8').split('\n')
+    .some((l) => CUT.test(l) && !LOG.test(l)
+      && !/^\s*(\/\/|\*|\/\*|import)/.test(l)));
+
+test('tools and apps shorten no words; each file kept says why', () => {
+  assert.ok([...files(path.join(ROOT, 'tools/lib'))]
+    .some((f) => f.endsWith('.mjs')), 'the tools are read');
+  const kept = ALLOWED.outside.flatMap((r) => r.files);
+  const found = outside();
+  assert.ok(ALLOWED.outside.every((r) => r.why.length > 20));
+  assert.deepEqual(found.filter((f) => !kept.includes(f)), []);
+  assert.deepEqual(kept.filter((f) => !found.includes(f)), [],
+    'a row no line needs is deleted');
+});
 
 test('no ask in the packages tells a seat to be short', () =>
   assert.deepEqual(open(asks(), ALLOWED.asks), []));

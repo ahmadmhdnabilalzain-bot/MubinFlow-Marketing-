@@ -70,10 +70,6 @@ export const ALLOW = [
     ['seo-geo-g-content.mjs', 'f.text'], ['seo-geo-g-intl.mjs', 'f.text'],
     ['ui-bans.mjs', 't.slice(0, 87)'],
     ['word-notes.mjs', 'l.trim().slice(0, 80)'],
-    // the comment is kept whole; a lesson's field holds 160
-    ['app-lessons.mjs', 'scrub(comment, terms)'],
-    // the profile's `why` field holds 400; a longer one is refused there
-    ['document-sheet.mjs', 'why.slice(0, 400)'],
   ]),
   ...stays('our own tools: a report of ours, no order or client', [
     ['bar-fresh.mjs', 'FRESH_TASK_CAP'],
@@ -94,6 +90,8 @@ export const ALLOW = [
     // which lines are long enough to be missed, none refused
     ['client-docs.mjs', 'wordsOf(l).length > 2'],
   ]),
+  ...stays('where a call was made: the last match before it, no words '
+    + 'cut', [['every-task-openers.mjs', 'text.slice(0, before)']]),
   ...stays('a search query: a long description is shortened to what a '
     + 'search carries; the order keeps it whole', [
     ['concept-rivals.mjs', 'MAX_WORDS'],

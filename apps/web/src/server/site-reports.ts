@@ -66,7 +66,7 @@ const langOf = (html: string): "en" | "ar" =>
 export function scanMarkdown(name: string, run: SiteCheckRun): string {
   const n = (s: string) => run.checks.filter((c) => c.status === s).length;
   const rows = run.checks.map((c) => `| ${c.id} | ${c.status} | `
-    + `${c.evidence.replace(/\|/g, "/").replace(/\s+/g, " ").slice(0, 160)}`
+    + `${c.evidence.replace(/\|/g, "/").replace(/\s+/g, " ")}`
     + ` | ${c.never.join(", ") || "-"} |`);
   return [`# Scan report: ${name}`, "",
     "The site was opened in a browser on this machine at a phone and a "
