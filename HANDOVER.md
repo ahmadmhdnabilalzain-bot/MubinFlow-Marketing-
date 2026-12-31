@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-31T06:04Z
+Updated: 2026-12-31T07:58Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 is on main since 19:49Z; it is NOT fully done (see NOW). This file is
@@ -35,7 +35,7 @@ in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 31 DECEMBER, 06:04Z
+## NOW, 31 DECEMBER, 07:58Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
@@ -52,8 +52,9 @@ in the files below.
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
 - Task 3, NOT merged: draft pull request 72, from this branch to main. Its
-  fourth whole check (run 52909661160, on aeaa4cef49) is running. The newest
-  version is `claude/w-closed-loop`, the shared trunk of the workers. Push
+  fourth whole check (run 52909661160, on aeaa4cef49) ended red: 60 parts
+  green, 17 red, each read to its cause. No check runs now; the fifth starts
+  when the pieces below are in. The newest version is `claude/w-closed-loop`, the shared trunk of the workers. Push
   HERE only when no check runs, last commit WITHOUT [skip ci].
 - FOUND AND MENDED TONIGHT, on the trunk: (a) after the client's one yes
   the brief was also "released", so the website and social orders read it
@@ -80,12 +81,17 @@ in the files below.
   rulings would have been refused); the ads package question and the last
   tier words are gone; a search order shows its five parts; the website
   build waits for the client's yes to the words of the site (4jq).
-- Still being built, each holds the merge: `claude/w-points-3` (a social
-  order with no package makes nothing), `claude/w-road-new-way` (a client
-  update is done once released; whole web and host-prod runs),
-  `claude/w-holds-app` (points paid in the client's own job; calendar walk),
-  `claude/w-host-guide-pdf` (floor tests, long tools runs),
-  `claude/w-line-skips` (audit and chat tests of the web).
+- Joined since 06:04Z: a store written by the version on main opens and
+  reads (278 rows of all its collections, file and database); a side silent
+  after a ruling keeps its row and is asked again; the points of a turn are
+  paid in the talk's own job and service; a client update is done once
+  released; a person's release works from the command line.
+- Still open, each holds the merge: `claude/w-line-skips` (a file sent in
+  the first chat must be read: reported, not seen by the lead; a legal must
+  left out keeps payment shut), `claude/w-road-new-way` (browser walks of
+  the web, worker-service whole), `claude/w-holds-app` (host-prod and road
+  whole), `claude/w-host-guide-pdf` (long tools runs), `claude/w-points-3`
+  (dress rehearsal of the check: all 14 tools parts, the other packages).
 - Tools tests run ONLY through `node tools/tmp.mjs --tsx node --test ...`:
   a plain start has no stand-in for the points and is red for nothing.
 - Settled by the lead: a check that reads once and answers nobody is no
@@ -94,9 +100,8 @@ in the files below.
 - Task 4: `claude/w-every-task-2`: 953 tasks, each with one agent (its own
   report, not yet checked by the lead); it takes task 3's last version in,
   then has its own pull request.
-- Task 5: `claude/w-clean-code` f63d4e04a8 (761 files on its list, whole
-  check on a copy running) and `claude/w-clean-own-order` d98b6921b9 (files:
-  45,635 to 35,007). Joined last, after task 4. UNWIRED goes only with no
+- Task 5: `claude/w-clean-code` e99beaa81e (code) and `claude/w-clean-own-order` 352bbdb125 (files:
+  45,635 to 35,128). Joined last, after task 4. UNWIRED goes only with no
   live caller, no sold line and no order of the owner; nothing is deleted
   on main.
 
@@ -120,8 +125,8 @@ Merges: first 75bd4e8a (23 agents), second 030b8e90 (step 1, pull request
 70), third 97cef1d343 (step 2, pull request 71). MAIN IS 97cef1d343. Then
 task 3, task 4, the clean-up.
 
-- DEPLOY NOTHING over an old store: records saved by older code do not open.
-  The mend is in `w-agent-lines` 1f4ca134. No client exists yet.
+- DEPLOY NOTHING over an old store until task 3 is on main: only its version
+  reads the records of older code. No client exists yet.
 - Main's own check goes red by date from 27 December on (12 ledger rows
   dated 26 December). The merge of step 2 mends that; it is no new fault.
 
