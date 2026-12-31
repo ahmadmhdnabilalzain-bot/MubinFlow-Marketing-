@@ -1,0 +1,12 @@
+# The allow list, second pass (31 December)
+
+Entries dated before 25 December that stay, and what keeps each:
+
+- docs/briefs/corrections-2026-12-06.md: tools/rules-u01.test.mjs reads it.
+- docs/references/owner-heroes: the judges' reference pictures.
+- lab/landing-concepts/SPEND.md: the only record of that spend.
+- lab/w-app-visual-2/refs.sha256, lab/w-capture-fixes/shots.sha256,
+  lab/w-studies/shots.sha256: the only record, by hash, of rival pictures
+  that are kept out of the repository (.gitignore says so).
+- docs/verification/meaning-search.md, w-door-ab.txt: run records with no
+  other record of the same run.

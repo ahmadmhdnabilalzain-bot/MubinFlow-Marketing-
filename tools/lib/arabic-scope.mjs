@@ -51,6 +51,8 @@ export const RULES = [
     'the Arabic colon and comma that part a title; never shown'),
   M('tools/lib/site-build/face-width.mjs',
     'letters counted to measure how wide a typeface runs; never shown'),
+  I('org/own-site/arabic-brand-sheet.json',
+    'our own brand sheet, read by the Arabic gate seats'),
   F('org/own-site/source.js',
     'our product names, written once, as every text writes them'),
   F('tools/lib/site-build/ui-words.mjs',

@@ -7,9 +7,6 @@
  "docs/briefs/site-v3-client/brand/app-icon-180.png",
  "docs/briefs/site-v3-client/brand/favicon-32.png",
  "docs/verification/pool-reach/unreached.txt",
- "internal/INT-a2-art/order-file/cap.json",
- "jobs/fixtures/made-order-awaiting-brief/order.json.store/format.json",
- "jobs/fixtures/made-order-awaiting-brief/order.json.store/ids.jsonl",
  "lab/cap-domgl/assets/generated/.gitkeep",
  "lab/cap-kinetic/public/assets/generated/.gitkeep",
  "lab/cap-map/video-a/portrait.png",
@@ -121,11 +118,12 @@
  "lab/gaps/U03/business-read.md",
  "lab/gaps/U03/jobs/internal/INT-u03-flow-gates/order-file/cap.json",
  "lab/gaps/U03/task.md",
+ "lab/lead-family-council/jobs/internal/INT-council/order-file/cap.json",
+ "lab/lead-family-council3/jobs/internal/INT-council/order-file/cap.json",
  "lab/lead-family-council3/run/order.json",
- "lab/lead-neon/jobs/internal/INT-lead-neon/order-file/cap.json",
  "lab/w-app-visual-2/jobs/internal/INT-app-art/order-file/cap.json",
  "lab/w-card-redesign/jobs/internal/INT-card-samples/order-file/cap.json",
- "lab/w-cd-gemini/jobs/internal/INT-cd-gemini/order-file/cap.json",
+ "lab/w-claude-only/council4/jobs/internal/INT-council/order-file/cap.json",
  "lab/w-claude-only/council4/order.json",
  "lab/w-converge/fixture/jobs/mubinflow-ae-site/docs/client-brief.json",
  "lab/w-converge/fixture/jobs/mubinflow-ae-site/docs/concept-preview.json",
@@ -135,6 +133,11 @@
  ],
  "lab/w-converge/fixture/jobs/mubinflow-ae-site/docs/website-concept.json",
  "lab/w-converge/fixture/lab/w-site-mubinflow/council12/council-run.json",
+ [
+  "lab/w-council/jobs/clients/C-0001/jobs/C-0001-J001-website/order-file/",
+  "cap.json"
+ ],
+ "lab/w-council/jobs/internal/INT-council/order-file/cap.json",
  "lab/w-counted-gate/order.json.store/format.json",
  "lab/w-effects-beat/jobs/internal/INT-card-art/order-file/cap.json",
  "lab/w-effects-beat/pairs/chroma--horizonx--home-gallery--r7/ours-2.png",
@@ -169,6 +172,10 @@
  [
   "lab/w-effects-beat/pairs/tunnel--horizonx--tools-tunnel-fold--r8/ours-",
   "2.png"
+ ],
+ [
+  "lab/w-effects-imagery/jobs/internal/INT-effects-imagery-judge/order-",
+  "file/cap.json"
  ],
  "lab/w-floor-gate/jobs/internal/INT-floor-gate/order-file/cap.json",
  "lab/w-gap-templates/jobs/internal/INT-template-art/order-file/cap.json",
