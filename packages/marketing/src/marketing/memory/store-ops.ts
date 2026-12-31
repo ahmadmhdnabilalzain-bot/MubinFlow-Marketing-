@@ -9,7 +9,7 @@ import {
   MARKETING_COLLECTIONS, marketingCopy, marketingJobNamed,
   marketingBriefYesRule, marketingBuiltFromNew, marketingBuiltFromRule,
   marketingJobRule, marketingOk, marketingRefuse, marketingHoldsRemoved,
-  marketingReadStored, marketingOnlySignerMoved,
+  marketingReadStored, marketingUnreadWhy, marketingOnlySignerMoved,
   marketingTalkNamed, MARKETING_TALK_UNHELD,
  marketingUpgradeStored, marketingTalkDropped,
   MARKETING_TALK_KEPT,
@@ -165,7 +165,8 @@ export function marketingStoreOps(
       if (!defOf(c)) return no("invalid-record", "no such collection");
       const e = data(client).get(c)?.get(key);
       const read = e && marketingReadStored(c, e.record);
-      return read === undefined ? no("not-found", "no such record")
+      return read === undefined
+        ? no("not-found", marketingUnreadWhy(c, e?.record))
         : marketingOk({ record: marketingCopy(read) as never,
           version: e!.version });
     },

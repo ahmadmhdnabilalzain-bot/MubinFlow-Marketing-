@@ -5,6 +5,9 @@
 import { describe, expect, it } from "vitest";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import type { MarketingJudged, MarketingWalk } from "../../../src/marketing";
+import { marketingAnswerAlarm } from "../../../src/marketing";
+import { marketingEnsureTask }
+  from "../../../src/marketing/services/orchestrator-tasks";
 import {
   marketingExecuteStep,
 } from "../../../src/marketing/services/orchestrator-run";
@@ -71,6 +74,29 @@ describe("the judge's loop in the flow", () => {
       const t = await f.r.ports.store.get(CLIENT, "task", f.task.id);
       expect(t.ok && t.record.state).toBe("blocked");
       expect(t.ok && t.record.blockedNote).toContain("held for the operator");
+    });
+  it("round three raises a team row; its goOn has it judged again (5dg)",
+    async () => {
+      const f = await flow([BACK, BACK, BACK]);
+      const subject = `held ${f.task.id}`;
+      const row = async () => {
+        const l = await f.r.ports.store.get(CLIENT, "alarm",
+          `talk-held/${subject}`);
+        return l.ok ? l.record : undefined;
+      };
+      expect((await row())?.closedAt).toBeUndefined();
+      expect((await row())?.figures).toContain("held for the operator");
+      const at = await f.r.ports.clock.now();
+      const out = await marketingAnswerAlarm(f.r.ports.store, CLIENT,
+        "talk-held", subject, at.ok ? at.instant : "", "account-manager",
+        { kind: "action", words: "Make it again.", goOn: true });
+      expect(out).toMatchObject({ ok: true });
+      const t = await f.r.ports.store.get(CLIENT, "task", f.task.id);
+      expect(t.ok && t.record.state).toBe("queued");
+      // its rounds are bought again: the next claim runs it
+      const claim = await marketingEnsureTask(f.r.ports.store, CLIENT,
+        DESIGN, {} as never, at.ok ? at.instant : "");
+      expect(claim).toMatchObject({ outcome: { kind: "run" } });
     });
   it("does not judge a step on a piece the judge does not score",
     async () => {

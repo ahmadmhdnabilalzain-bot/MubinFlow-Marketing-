@@ -147,12 +147,6 @@ export function answerAll(waiting: readonly { kind: string;
   have: Decisions["decisions"]): Decisions["decisions"] {
   const out = [...have];
   for (const s of waiting) {
-    // the owner pays once the brief is approved: the one yes
-    if (s.artifact === "client-brief"
-      && !out.some((d) => d.kind === "pay")) {
-      out.push({ kind: "pay", id: "pay-1", by: "owner",
-        at: new Date().toISOString() });
-    }
     const kind = s.kind === "release" ? "release-document"
       : s.kind === "client-approve" ? "approve-document" : undefined;
     if (!kind) continue;

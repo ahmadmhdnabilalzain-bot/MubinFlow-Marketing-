@@ -5,7 +5,7 @@ import type { MarketingStoreOps } from "../ports";
 import { marketingEventTodo } from "./hand-up";
 import {
   marketingPointWords,
-  marketingVisualKindOf,
+  marketingVisualKindOf, MARKETING_FLOOR_ROUNDS_MAX,
   type MarketingAgentId,
   type MarketingTask,
 } from "@payroll/contract";
@@ -177,7 +177,10 @@ export async function marketingEnsureTask(store: MarketingStore,
       if (!which.ok) return marketingRefuse("store-failed", which.message);
       // after a go-on, an answer's work counts its runs anew
       const since = marketingAskTask(got.record) ? got.record.createdAt : "";
-      const more = await marketingHeldMore(tx, client, id);
+      // a judged piece's go-on buys its rounds again, not one run
+      const more = await marketingHeldMore(tx, client, id)
+        * (marketingVisualKindOf(got.record.artifact) === null ? 1
+          : MARKETING_FLOOR_ROUNDS_MAX);
       return decide(tx, client, got.record, got.version, Math.max(0,
         runs.records.filter((r) => r.record.startedAt >= since).length
         - given - which.records.length), retries + more, now);

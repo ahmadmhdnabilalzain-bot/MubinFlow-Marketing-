@@ -115,7 +115,8 @@ async function heldByClient(tx: MarketingStoreOps, client: string) {
 
 /** The documents a client reads: no leader or rival is ever named in
  * them. */
-const CLIENT_SEES = ["client-update", "status-report", "performance-report", "client-report", "social-report",
+const CLIENT_SEES = ["client-update", "status-report",
+  "performance-report", "client-report", "social-report",
   "paid-report", "ranking-report", "roadmap-90d"];
 
 /** The refusal for an assessment or a client's document that shows a

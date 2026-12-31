@@ -85,7 +85,7 @@ function assumedBrief(record: unknown): boolean {
 
 /** Whether a record holds anything that has been removed. */
 export function marketingHoldsRemoved(record: unknown): boolean {
-  return removed(record, []) !== null || oneWay("consult", record)
+  return removed(record, []) !== null
     || assumedChain("document", record) || assumedBrief(record)
     || JSON.stringify(seated(record)) !== JSON.stringify(record);
 }
@@ -122,7 +122,13 @@ function assumedChain(collection: string, record: unknown): boolean {
     && hops.some((h) => isHeld(h) && h["howKnown"] === "assumed");
 }
 
-/** A one-way talk: a consult with no turns (5dg). Work no longer done. */
+/** Why a get of this stored record is refused. A one-way talk, a consult
+ * with no turns (5dg), is work no longer done. */
+export const marketingUnreadWhy = (collection: string, stored: unknown) =>
+  oneWay(collection, stored)
+    ? "a talk with no turn was one-way: it is not read (5dg)"
+    : "no such record";
+
 function oneWay(collection: string, record: unknown): boolean {
   if (collection !== "consult" || !isHeld(record)) return false;
   const { turns, question } = record;

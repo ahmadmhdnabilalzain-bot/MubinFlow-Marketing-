@@ -1,4 +1,6 @@
 // One step: its task, the budget rule, the run, the cost and the stop.
+import { marketingClientRow } from "./consent-row";
+import { MARKETING_HELD, marketingHeldReopened } from "./held-again";
 import { marketingAlarmTask } from "./orchestrator-figures";
 import type { MarketingTask } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
@@ -243,6 +245,19 @@ const judgedMake = (s: MarketingStep) => (s.kind === "start"
   || s.kind === "submit") && s.by !== "person" && s.by !== "client"
   && marketingVisualKindOf(s.artifact) !== null;
 
+/** The rounds used up end nothing (5dg): a team row, whose goOn has
+ * the maker work and be judged again. */
+async function heldRow(p: Ports, r: MarketingReady, why: string,
+  reasons: string[]) {
+  await marketingHeldReopened(p.store, r.task.client, r.task.id);
+  const at = await marketingRunInstant(p);
+  if (!await marketingClientRow(p.store, r.task.client,
+    `${MARKETING_HELD}${r.task.id}`, `${r.step.artifact}: ${why}. `
+    + reasons.join("; ").slice(0, 200), at)) {
+    throw new Error(`nobody was told of the held piece ${r.task.id}`);
+  }
+}
+
 /** A piece the judge did not pass: told to the operator with every
  * round's verdict, and the task stopped. Never silent (LEDGER 4oi). */
 async function stopPiece(p: Ports, r: MarketingReady, w: MarketingWalk,
@@ -256,6 +271,9 @@ async function stopPiece(p: Ports, r: MarketingReady, w: MarketingWalk,
   await marketingSetTask(p.store, r.task.client, r.task.id, "blocked",
     { reason: "no-progress", at, note: why });
   await tellOnce(p, r.task.client, r.task.id, "judge-held", at);
+  if (out.status === "held") {
+    await heldRow(p, r, why, out.rounds.at(-1)?.reasons ?? []);
+  }
   w.held = [...(w.held ?? []), { artifact: s.artifact,
     version: s.version, ...(s.key === undefined ? {} : { key: s.key }),
     why, verdicts: out.rounds.map((x) => x.verdict) }];

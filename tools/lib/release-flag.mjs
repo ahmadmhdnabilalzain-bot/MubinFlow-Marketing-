@@ -6,12 +6,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fencedBlocks, splitLines } from './util.mjs';
 
+// Approved by the client's one yes typed in the chat, before payment:
+// no release follows it.
+export const APPROVED_BY_YES = ['client-brief'];
+
 function hasReleaseLine(file) {
   const blocks = fencedBlocks(splitLines(fs.readFileSync(file, 'utf8')));
   return blocks.some((b) => b.lines.some((l) => /^- Release:/.test(l.text)));
 }
 
-function rowProblems(at, row, found) {
+function rowProblems(at, row, found, byYes) {
   const out = [];
   if (typeof row.release !== 'boolean') {
     return [`${at}: release is missing or not true or false`];
@@ -22,7 +26,7 @@ function rowProblems(at, row, found) {
     out.push(`${at}: release is false but the template has a Release line`);
   }
   if (row.clientApproval && row.clientApproval !== 'none'
-    && !row.release) {
+    && !row.release && !byYes) {
     out.push(`${at}: clientApproval "${row.clientApproval}" needs `
       + 'release true');
   }
@@ -42,7 +46,8 @@ export function checkReleaseFlag(root, arts, lifecycle, packs = {}) {
     const wait = packs[a.producer]?.awaitingPack === true;
     if (!exists && !wait) out.push(`${at}: template ${rel} is missing`);
     const found = exists && !wait ? hasReleaseLine(file) : null;
-    out.push(...rowProblems(at, row, found));
+    out.push(...rowProblems(at, row, found,
+      APPROVED_BY_YES.includes(a.id)));
   }
   return out;
 }

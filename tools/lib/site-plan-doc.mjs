@@ -114,7 +114,7 @@ function openOf(f) {
 export const planBody = (f) => ({ baselineAudit: baselineAudit(f),
     decisions: DECISIONS.map((d) => ({ ...d })),
     kpiMap: kpiRows(f),
-    growthTargets: { tier: 'standard', rows: [], noBasisYet: [] },
+    growthTargets: { rows: [], noBasisYet: [] },
     events: events(f), utmRules: utmRules(f),
     dataSources: dataSources(f.host),
     attributionStance: { outcomeQuestion: 'How many contact requests?',

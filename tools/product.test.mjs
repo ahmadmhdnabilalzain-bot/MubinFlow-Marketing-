@@ -39,8 +39,7 @@ const good = () => ({
   arabicCheck: { options: ['on', 'off'], default: 'on', note: 'Shown.' } },
   shown: ['calendar'],
   screens: {
-    intake: scr(), recommendation: scr({ verb: 'approve',
-      documents: [doc('post')] }), setup: scr(),
+    intake: scr(), setup: scr(),
     terms: { person: 'client' },
     strategy: scr({ verb: 'approve', documents: [doc('post')] }),
     batch: scr({ documents: [doc('post')], actions: ['publish'] }),
@@ -48,7 +47,7 @@ const good = () => ({
     queue: { person: 'named-on-class', persons: ['client'] },
     grant: { person: 'named-on-grant',
       grants: [{ standing: 'mandate', person: 'client' }] },
-    change: scr({ verb: 'approve', documents: [doc('post')] }),
+    change: { person: 'client' },
     library: { person: 'client', shows: ['preview'], leaves: 'posted' },
     flagged: { person: 'named-on-item', holds: ['never-automatic'] },
     link: { person: 'client' },
@@ -102,10 +101,10 @@ test('a document is known, in the product, released, with a when', () => {
 });
 
 test('an approve gesture needs a document that is approved', () => {
-  has(run((s) => { s.change.documents = [doc('brief')]; }),
+  has(run((s) => { s.strategy.documents = [doc('brief')]; }),
     'is approved on the screen but needs no approval');
   has(run((s) => {
-    s.change.documents = [doc('price')];
+    s.strategy.documents = [doc('price')];
   }), 'is not released');
 });
 

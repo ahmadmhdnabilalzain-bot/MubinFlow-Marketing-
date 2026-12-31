@@ -1,6 +1,6 @@
 // A fact our checklist never asked for is our fault (5dq): a row on the
-// team's list, which tells the Account Manager and holds no order. Nobody
-// asks the client after payment.
+// team's list, which tells the Account Manager and holds no order. A paid
+// order puts no question to the client.
 import fs from 'node:fs';
 import path from 'node:path';
 import { withFile } from './file-lock.mjs';

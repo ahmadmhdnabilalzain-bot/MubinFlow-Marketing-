@@ -41,7 +41,7 @@
         "rule": "Scrub rule 2; rule 3 (log completeness only)",
         "section": "findings F1 evidence",
         "status": "open",
-        "text": "Finding 0 evidence lost the sentence 'Gap: what it says is not what the product does'. It is a weakness narrative, so dropping it fits rule 2; the scrub log does not list it."
+        "wrong": "Finding 0 evidence lost the sentence 'Gap: what it says is not what the product does'. It is a weakness narrative, so dropping it fits rule 2; the scrub log does not list it."
       },
       {
         "id": "P2",
@@ -51,7 +51,7 @@
         "rule": "Scrub rule 3",
         "section": "findings F4",
         "status": "open",
-        "text": "Finding 3 gained '11 product images'. It is not invented: the same count is in the signed evidence line. No fault."
+        "wrong": "Finding 3 gained '11 product images'. It is not invented: the same count is in the signed evidence line. No fault."
       }
     ],
     "returns": 0,

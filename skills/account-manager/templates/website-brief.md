@@ -20,7 +20,6 @@ Operations Manager, then approved by the client before the build
 - Reviews: `marketing-strategist`: agree | change | object, YYYY-MM-DD
 - Sign-off: `operations-manager`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
-- Release: who, YYYY-MM-DD, level <n>, standing release name
 
 ## Goals
 One to three goals, each naming: what the site must do; the measure; target;
