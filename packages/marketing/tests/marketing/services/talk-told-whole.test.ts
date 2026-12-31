@@ -2,7 +2,7 @@
 // of what Operations answers: no length shortens either.
 import { expect, it } from "vitest";
 import {
-  marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt,
+  marketingTalkOpen, marketingTalkUnheard, marketingTalkNeedsPerson, marketingTalkWakeAt,
 } from "@payroll/engine/marketing";
 import { marketingTeamTalkRun }
   from "./pointed-host";
@@ -19,7 +19,7 @@ it("cuts neither the matter nor the answer", async () => {
     channel: "team-queue", opener: "arabic-editor", to: "copywriter",
     askerTask: "a1", consultTask: "c1", question: LONG }, AT);
   t = { ...t, ruler: "account-manager" };
-  while (!marketingTalkWakeAt(t)) {
+  while (!marketingTalkNeedsPerson(t)) {
     t = marketingTalkUnheard(t, "account-manager", AT);
   }
   await store.create(CLIENT, "consult", t);

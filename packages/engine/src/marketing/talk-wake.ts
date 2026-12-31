@@ -46,9 +46,10 @@ export function marketingTalkWake(t: MarketingTalk, at: string):
       ? marketingSeatsAbove(c.who)[0] as Agent | undefined : undefined;
     const by = up ?? c.who;
     if (!all.includes(by)) all.push(by);
-    // with no manager to tell, a first call is not "asked again"
-    if (t.ruler === undefined
-      && !talk.calls!.some((x) => x.by === by)) continue;
+    // "asked again" is said of a seat that said nothing: not of a call
+    // that failed, nor of a first call where no manager is to be told
+    const last = talk.calls!.filter((x) => x.by === by).at(-1);
+    if (last ? last.end === "failed" : t.ruler === undefined) continue;
     // a question that waited is opened to the manager for its side
     const sides = t.ruler !== undefined && by === (up ?? t.ruler)
       ? marketingTalkNoes(t) as Agent[] : [];

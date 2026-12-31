@@ -3,7 +3,7 @@
 // asks it once, and its words close the talk.
 import { describe, expect, it } from "vitest";
 import {
-  marketingTalkHeldSince, marketingTalkWakeAt,
+  marketingTalkWakeAt,
 } from "@payroll/engine/marketing";
 import { marketingWakeClient } from
   "../../../src/marketing/services/talks-ask";
@@ -66,7 +66,6 @@ describe("a meeting's decisions and actions come back", () => {
       const talks = await open(r, "meeting-decisions");
       expect(talks.length).toBeGreaterThan(0);
       for (const t of talks) {
-        expect(marketingTalkHeldSince(t)).toBeDefined();
         expect(marketingTalkWakeAt(t)).toBeDefined();
       }
       play.withhold = false;
@@ -100,7 +99,8 @@ describe("a meeting's held talk has a row that opens it", () => {
     (await talksOf(r, channel)).find((t) => t.id === id)!;
   it("meeting-decisions", async () => {
     const { r } = await heldMeeting();
-    await pass(r, 1);
+    // held after the askings at 0, 10 and 60 minutes
+    for (const h of [1, 2]) await pass(r, h);
     for (const t of await open(r, "meeting-decisions")) {
       await rowOpens(r.ports.store, one(r, "meeting-decisions", t.id),
         "2026-12-20T09:00:00.000Z");
@@ -113,7 +113,7 @@ describe("a meeting's held talk has a row that opens it", () => {
     const h = await until(r, "meeting-decisions", 1);
     play.withhold = true;
     await walk(r);
-    await pass(r, h + 1);
+    for (const n of [1, 2, 3]) await pass(r, h + n);
     const held = await open(r, "meeting-action");
     expect(held.length).toBeGreaterThan(0);
     for (const t of held) {

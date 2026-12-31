@@ -2,7 +2,7 @@
 // asking a wake allows keeps what the ruler is shown (5dp).
 import {
   marketingTalkForced, marketingTalkOpen, marketingTalkUnheard,
-  marketingTalkUp, marketingTalkWakeAt, type MarketingSeen,
+  marketingTalkUp, marketingTalkNeedsPerson, marketingTalkWakeAt, type MarketingSeen,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
@@ -28,7 +28,7 @@ describe("a gate talk the ruler was silent on", () => {
       rule: async () => ({ words: "" }) as never,
       have: async () => ({ confirmed: true, words: "Noted." }) },
     () => AT, async (x) => { t = x; }).catch(() => undefined);
-    while (!marketingTalkWakeAt(t)) {
+    while (!marketingTalkNeedsPerson(t)) {
       t = marketingTalkUnheard(t, t.ruler!, AT);
     }
     await shelf.put(t);
