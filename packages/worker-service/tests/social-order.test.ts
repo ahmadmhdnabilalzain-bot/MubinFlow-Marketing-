@@ -32,7 +32,9 @@ function stub(o: { facts?: Partial<SocialFacts>; count?: number;
     regulated: false, count: o.count ?? 3, business: "Kestrel Bakery",
     ...o.facts };
   // the pieces here are posts: the order bought says so (5dj)
-  facts.perPeriod ??= { static: facts.count };
+  if (facts.count !== undefined) {
+    facts.perPeriod ??= { static: facts.count };
+  }
   const calls = { make: 0, senior: 0, repair: 0, revise: 0, deliver: 0 };
   const acts: ClientAct[] = [];
   let fails = o.deliverFails ?? 0;

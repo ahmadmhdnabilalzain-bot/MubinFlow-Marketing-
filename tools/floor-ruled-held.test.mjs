@@ -9,6 +9,7 @@ import path from 'node:path';
 import { finish } from './floor-gate.mjs';
 import { reopenAny } from './talk-reopen.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { pointedText } from './lib/points-testkit.mjs';
 import { passes } from './lib/talk-state.mjs';
 
 const { marketingTalkHeld, marketingTalkJudged } = await import(
@@ -30,8 +31,8 @@ async function ruled(t, takes = false) {
       return JSON.stringify({ takes, words: 'Cutting it.' });
     }
     return task.includes('did not agree')
-      ? '{"stands": false, "words": "Cut the second panel."}'
-      : '{"confirmed": true, "words": "I have it."}';
+      ? pointedText('{"stands": false, "words": "Cut the second panel."}')
+      : pointedText('{"confirmed": true, "words": "I have it."}');
   } });
   const judge = (n, more) => marketingTalkJudged(shelf, { id: 'f1',
     client: 'c', channel: 'floor-judge', opener: 'creative-director',

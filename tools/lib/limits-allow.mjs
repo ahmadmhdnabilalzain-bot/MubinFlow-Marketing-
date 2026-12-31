@@ -111,6 +111,9 @@ export const ALLOW = [
     ['card-prompt-write.mjs', 'lines.slice(0, 3)'],
     ['prompt-write.mjs', 'l.length > 40'],
   ]),
+  ...stays('not a limit: every turn before the one asked about, whole', [
+    ['talk-points.mjs', 't.turns.slice(0, i)'],
+  ]),
   ...stays('not a limit: a date, a hash or a binary file header', [
     ['social-order-wiring.mjs', 'toISOString().slice(0, 10)'],
     ['web-shader-kept.mjs', ".digest('hex').slice(0, 24)"],
