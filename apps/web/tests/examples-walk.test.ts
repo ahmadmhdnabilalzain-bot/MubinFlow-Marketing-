@@ -38,6 +38,17 @@ function people(examples: Example[], references?: string) {
   return { who: { agent, reviewer: s.reviewer }, seen };
 }
 
+/** One question a turn: yes to each consent as it is asked. */
+async function yesToTheRest(ports: Parameters<typeof chatAct>[0],
+  who: Parameters<typeof chatAct>[1],
+  at: { client: string; service: string }) {
+  for (let n = 0; n < 4; n += 1) {
+    if ((await chatView(ports, C, at.service as never))?.ready) return;
+    await chatAct(ports, who, { kind: "reply", ...at,
+      text: "Yes." } as never);
+  }
+}
+
 async function talk(service: string, words: string, p:
   ReturnType<typeof people>) {
   const ports = marketingMemoryHost({
@@ -45,6 +56,7 @@ async function talk(service: string, words: string, p:
   const at = { client: C, service };
   await chatAct(ports, p.who, { kind: "start", order: "o-1", ...at });
   await chatAct(ports, p.who, { kind: "reply", ...at, text: words });
+  await yesToTheRest(ports, p.who, at);
   const confirmed = await chatAct(ports, p.who, { kind: "confirm", ...at,
     text: "Confirmed", shown: MARKETING_NO_LIST_SHOWN });
   return { ports, confirmed, view: await chatView(ports, C, service),
@@ -129,11 +141,12 @@ describe.each(MARKETING_SIGNUP_SERVICES)("%s: an example already given",
       const ports = world();
       const at = { client: C, service };
       const p = scripted(says("Tell me about your business."),
-        asksConsent("And what else?", { benchmarks: [ATLAS] }), brief);
+        asksConsent("Tell us more.", { benchmarks: [ATLAS] }), brief);
       await chatAct(ports, p.who, { kind: "start", order: "o-1", ...at });
       await chatAct(ports, p.who, { kind: "reply", ...at, text: NAMES });
       await chatAct(ports, p.who, { kind: "reply", ...at, text: WORDS });
       expect(p.seen[2]!.floorMissing).not.toContain("references");
+      await yesToTheRest(ports, p.who, at);
       expect(await chatAct(ports, p.who, { kind: "confirm", ...at,
         text: "Confirmed", shown: MARKETING_NO_LIST_SHOWN }))
         .toMatchObject({ ok: true });

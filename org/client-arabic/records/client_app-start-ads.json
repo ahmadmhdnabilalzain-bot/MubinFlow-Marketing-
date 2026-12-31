@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:app-start-ads",
  "textHash": [
-  "fcf6d774ee35e4eedb60110bbe835f64bb4537d20b90ee34a537",
-  "4487b86ec305"
+  "bf18232b8cc057fb5c15e17f289e000acb61f68736d7b499ded0",
+  "e2feee1577b5"
  ],
  "lines": [
   {
@@ -109,11 +109,6 @@
     "Enquiries and bookings: the page people go to ",
     "(https://)"
    ]
-  },
-  {
-   "id": "client.app-start-ads.tier",
-   "ar": "الباقة",
-   "en": "Package"
   },
   {
    "id": "client.app-start-ads.save",
@@ -232,21 +227,6 @@
    "id": "client.app-start-ads.languages.emirati-arabic",
    "ar": "العربية الإماراتية",
    "en": "Emirati Arabic"
-  },
-  {
-   "id": "client.app-start-ads.tiers.start",
-   "ar": "البداية",
-   "en": "Start"
-  },
-  {
-   "id": "client.app-start-ads.tiers.grow",
-   "ar": "النمو",
-   "en": "Grow"
-  },
-  {
-   "id": "client.app-start-ads.tiers.everywhere",
-   "ar": "في كل مكان",
-   "en": "Everywhere"
   }
  ],
  "date": "2026-12-21T03:11:54.620Z",
@@ -690,6 +670,18 @@
    },
    {
     "mark": "74e2bae0d560f513"
+   },
+   {
+    "mark": "a60aae98ae59f907"
+   },
+   {
+    "mark": "5cb349e90c497a18"
+   },
+   {
+    "mark": "2605f495455a388b"
+   },
+   {
+    "mark": "ac8f81789a30d237"
    }
   ]
  }
