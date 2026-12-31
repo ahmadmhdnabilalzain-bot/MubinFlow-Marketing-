@@ -15586,6 +15586,21 @@
    ]
   },
   {
+   "id": "org/own-site/arabic-brand-sheet.json",
+   "rules": 16,
+   "kinds": "website",
+   "words": [
+    "\"accurate and in context, never in a headline idea, as\", ⏎ ",
+    "\"where accurate and in context, never in a headline idea\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/owner-noes/client.json",
    "rules": 2,
    "kinds": "all",

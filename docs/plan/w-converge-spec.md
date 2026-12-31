@@ -1,7 +1,7 @@
 # W-CONVERGE: state and the spec of what is left
 
 Branch `claude/w-converge` (from `origin/claude/w-own-site-3`), head
-3b40c33f plus this file. Report: `docs/verification/w-converge.txt`.
+3b40c33f plus this file. Report: (removed record).
 
 ## 1. Root cause, with evidence
 
@@ -209,5 +209,5 @@ Re-run the replay and file its output in
 in contract, marketing, runner; `node tools/check-lines.mjs`;
 `npm run gen:agents`, `npm run gen:flow`,
 `node tools/rules-register.mjs build`, `node tools/build-pool.mjs`;
-update `docs/verification/w-converge.txt`. The live paid run of
+update (removed record). The live paid run of
 the order stays with the lead.

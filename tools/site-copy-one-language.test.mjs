@@ -1,5 +1,6 @@
 // LEDGER 5bf: the writer writes the chosen languages only. An English-only
 // order makes no Arabic call and its copy holds no Arabic.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -46,7 +47,7 @@ test('5bf: English-only asks nothing about the Arabic legal text',
 
 test('5bf: the facts and the brief name the chosen language', async () => {
   const order = { ...JSON.parse(fs.readFileSync(
-    'jobs/fixtures-own-site/order.json', 'utf8')), languages: ['en'] };
+    `${FROZEN}/order.json`, 'utf8')), languages: ['en'] };
   const facts = factsOf(order);
   assert.deepEqual(facts.languages, ['en']);
   const { document } = await websiteBrief(order, facts);

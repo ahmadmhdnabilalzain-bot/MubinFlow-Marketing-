@@ -19886,7 +19886,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs",
+    "tools/own-site-source.test.mjs",
     "tools/family-suite.test.mjs"
    ],
    "kinds": "all"
@@ -19905,7 +19905,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs"
+    "tools/own-site-source.test.mjs"
    ],
    "kinds": "all"
   },
@@ -19949,7 +19949,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs"
+    "tools/own-site-source.test.mjs"
    ],
    "kinds": "all"
   },
@@ -20031,8 +20031,7 @@
    "check": "code",
    "evidence": [
     "tools/services.test.mjs",
-    "apps/web/tests/plain-words.test.ts",
-    "site-v2/tests/site.test.mjs"
+    "apps/web/tests/plain-words.test.ts"
    ],
    "kinds": "seo-geo"
   },
@@ -20075,7 +20074,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs",
+    "tools/own-site-source.test.mjs",
     "tools/family-suite.test.mjs"
    ],
    "kinds": "all"
@@ -20099,7 +20098,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs",
+    "tools/own-site-source.test.mjs",
     "tools/family-suite.test.mjs"
    ],
    "kinds": "all"
@@ -21095,8 +21094,7 @@
    "check": "code",
    "evidence": [
     "tools/services.test.mjs",
-    "apps/web/tests/plain-words.test.ts",
-    "site-v2/tests/site.test.mjs"
+    "apps/web/tests/plain-words.test.ts"
    ],
    "kinds": "seo-geo"
   },
@@ -21301,8 +21299,7 @@
    "check": "code",
    "evidence": [
     "tools/services.test.mjs",
-    "apps/web/tests/plain-words.test.ts",
-    "site-v2/tests/site.test.mjs"
+    "apps/web/tests/plain-words.test.ts"
    ],
    "kinds": "all"
   },
@@ -27831,11 +27828,13 @@
     "\"brief is fine\""
    ],
    "applies": [
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/own-site-brief-signoff.test.mjs"
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): one sign-off of our own old order, ",
+    "which is gone with it"
    ],
    "kinds": "all"
   },
@@ -28099,7 +28098,6 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/own-site-brief-v9.test.mjs",
     "tools/concept-gate-wiring.test.mjs"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
@@ -28126,7 +28124,6 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/own-site-brief-v9.test.mjs",
     "tools/review-own-site-4.test.mjs"
    ],
    "kinds": "all"
@@ -28601,7 +28598,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/site-social-links.test.mjs"
+    "tools/site-build-social.test.mjs"
    ],
    "kinds": "all"
   },

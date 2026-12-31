@@ -38,7 +38,7 @@ test('budget: environments start larger; an empty model fails', () => {
 
 test('palette: hex values equal the site tokens', () => {
   const css = fs.readFileSync(
-    path.join(ROOT, 'site-v2/src/css/tokens.css'),
+    path.join(ROOT, 'org/own-site/tokens.css'),
     'utf8',
   );
   for (const [name, key] of [

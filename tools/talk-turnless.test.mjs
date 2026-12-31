@@ -1,6 +1,7 @@
 // LEDGER 5dg: a talk is two ways, so it is written with its turns. A
 // consult without any is refused, in words that say why, and the owner's
 // own site order holds none.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ const at = (p) => import(path.join(root, 'packages', p));
 const { openFileHost } = await at('host-file/src/index.ts');
 const { MarketingConsult } = await at('contract/src/index.ts');
 
-const SITE = path.join(root, 'jobs/mubinflow-ae-site/order.json.store');
+const SITE = path.join(root, LIVE, 'order.json.store');
 const CLIENT = 'mubinflow-ae-site';
 const oneWay = { id: 'c-1', client: CLIENT, channel: 'consult', n: 1,
   asker: 'copywriter', to: 'creative-director', askerTask: 'a',

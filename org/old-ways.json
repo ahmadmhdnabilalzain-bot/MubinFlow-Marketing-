@@ -389,19 +389,7 @@
            "id": "5do",
            "order": "5do",
            "old": "old trials, their logs, pictures and his website order",
-           "open": {
-            "due": "2027-01-01",
-            "words": [
-             "Still in the tree until claude/w-clean-files is joined: the ",
-             "website order's folders in jobs/mubinflow-ae-site/ and ",
-             "jobs/fixtures-own-site/, lab/w-site-mubinflow/; the trial ",
-             "orders in jobs/mubinflow-social-1/, jobs/mubinflow-app-look/, ",
-             "jobs/internal/, lab/w-flow-make/; screenshots and runs under ",
-             "lab/ and docs/briefs/site-v3-client/screens/marketing/. That ",
-             "branch takes them out and turns this row into one held by ",
-             "tools/gone-by-owner.test.mjs."
-            ]
-           }
+           "held": ["tools/gone-by-owner.test.mjs"]
           },
           {
            "id": "5dp-short",

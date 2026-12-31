@@ -2,6 +2,7 @@
 // Marketing screens had no proof, legal sections said "as filed" alone,
 // one matter stood twice in the open items, hand-off rows had no date,
 // and writers were not shown the envelope.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,9 +15,11 @@ import { pageRows } from './lib/site-rows.mjs';
 import { websiteBrief } from './lib/site-brief-doc.mjs';
 import { revised } from './lib/site-revise.mjs';
 import { readinessFaults } from './lib/readiness-mark.mjs';
+import { plantScreens } from './lib/planted-screens.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const order = () => read('jobs/fixtures-own-site/order.json');
+const order = () =>
+  plantScreens(read(`${FROZEN}/order.json`));
 const V2 = read('lab/w-site-docs/test/website-brief-v2.json');
 const MARKETING = 'MubinFlow - Marketing';
 

@@ -1,6 +1,7 @@
 // Plain page text carries no made-up quotation and no made-up result: a
 // quotation with a person or role attached, a percentage or a count
 // claimed as a result, each must be on the order's file word for word.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -56,7 +57,7 @@ test('a result the client filed passes; other figures are not claims', () => {
 
 test('no false hit on our seven built pages in both languages', () => {
   for (const lang of ['en', 'ar']) {
-    const dir = `jobs/mubinflow-ae-site/build/${lang}`;
+    const dir = `${LIVE}/build/${lang}`;
     const pages = fs.readdirSync(dir).filter((f) => f.endsWith('.html'));
     assert.equal(pages.length, 7, lang);
     for (const f of pages) {

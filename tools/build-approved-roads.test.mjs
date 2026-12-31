@@ -1,6 +1,7 @@
 // The approved words on both roads to a design, from orders the journey
 // itself filed: the list is never empty, and an empty one on an approved
 // design is no answer, never a pass. USD 0.
+import { FROZEN } from './lib/website-order.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -11,7 +12,7 @@ import { put, read, world } from './lib/build-match-testkit.mjs';
 import { approvedWords, missingWords } from './lib/build-words.mjs';
 import { filed, previewed } from './lib/preview-flowkit.mjs';
 
-const OWN = new URL('../jobs/fixtures-own-site/', import.meta.url).pathname;
+const OWN = new URL(`../${FROZEN}/`, import.meta.url).pathname;
 const CARD = 'See complete business systems built for the work you do.';
 
 /** Our own site's card order as its journey left it, beside a built page. */

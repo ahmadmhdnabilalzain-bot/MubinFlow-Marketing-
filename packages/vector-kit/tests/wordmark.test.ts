@@ -60,7 +60,7 @@ describe("Arabic wordmark", () => {
 // The wordmark the app ships (LEDGER 4ej): the parent brand's ink on
 // paper, one fill each, and no accent colour (the owner has not chosen
 // one). The same two files are the client's hand-over brand files.
-const BRAND = join(import.meta.dirname, "../../../site-v2/public/brand");
+const BRAND = join(import.meta.dirname, "../../../org/own-site/brand");
 const HAND = join(import.meta.dirname,
   "../../../docs/briefs/site-v3-client/brand");
 const APP_INK = "#10151c", APP_PAPER = "#f4f6f8";

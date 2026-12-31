@@ -21,7 +21,7 @@ test('4vj: no trade licence document is tracked in the repository', () => {
 
 test('planted 4vj: a licence scan or PDF is found, other files not', () => {
   const paths = ['docs/trade-licence.pdf', 'x/DET-1633275.jpg',
-    'docs/licence-text.md', 'site-v2/public/brand/logo.png'];
+    'docs/licence-text.md', 'org/own-site/brand/logo.png'];
   assert.deepEqual(licenceFiles(paths),
     ['docs/trade-licence.pdf', 'x/DET-1633275.jpg']);
 });

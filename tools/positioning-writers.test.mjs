@@ -1,5 +1,6 @@
 // Every writer is told who buys and why the client is stronger (LEDGER
 // 4zd): the social guides, the website facts and copy rules.
+import { LIVE } from './lib/website-order.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -23,7 +24,7 @@ test('the website copy seat is told to write for the buyer', () => {
 
 test('our own site is written from the filed positioning', () => {
   const order = JSON.parse(fs.readFileSync(new URL(
-    '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));
+    `../${LIVE}/order.json`, import.meta.url), 'utf8'));
   const f = factsOf(order);
   assert.match(f.positioning.buyer.who, /UAE business/);
 });

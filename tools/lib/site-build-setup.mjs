@@ -1,5 +1,6 @@
 // A whole-site build with no browser and no model, for the tests of its
 // money rules: scripted seats, and `qa(name, n)` answers for the gates.
+import './own-site-live.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { workCache } from './site-build/work-cache.mjs';

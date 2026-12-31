@@ -1,7 +1,7 @@
 # Coverage: performance-lead against its senior bar
 
 Bar: `docs/assessment/bars/performance-lead.md`. Assessor's rating:
-`docs/assessment/rating-performance-lead.md`. Statuses are my own
+(removed record). Statuses are my own
 reading of the pack. Eval ids: S = scenario in
 `evals/performance-lead/scenarios-bar.md` (rubric in `rubric-bar.md`),
 Q = `questions-bar.md`; (rubric.md) = the original rubric.

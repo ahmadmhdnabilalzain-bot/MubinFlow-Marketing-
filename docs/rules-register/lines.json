@@ -35328,12 +35328,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3417",
+   "id": "org/knowledge-map.json:3297",
    "file": "org/knowledge-map.json",
-   "line": 3417,
+   "line": 3297,
    "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
+    "\"why\": \"files the owner said are never deleted, not ",
+    "guidance\""
    ],
    "kinds": "all",
    "check": "code",
@@ -35376,6 +35376,21 @@
    "id": "org/knowledge-map.json:3429",
    "file": "org/knowledge-map.json",
    "line": 3429,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3433",
+   "file": "org/knowledge-map.json",
+   "line": 3433,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -37054,9 +37069,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:444",
+   "id": "org/ledger-debt.json:441",
    "file": "org/ledger-debt.json",
-   "line": 444,
+   "line": 441,
    "words": [
     "\"Built: catalogue, recount, never-sold test, verdicts ",
     "void.\","
@@ -37069,9 +37084,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:596",
+   "id": "org/ledger-debt.json:593",
    "file": "org/ledger-debt.json",
-   "line": 596,
+   "line": 593,
    "words": [
     "\"plan\": \"drop 4K from the export question and refuse 4K ",
     "bakes\","
@@ -37084,9 +37099,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:903",
+   "id": "org/ledger-debt.json:900",
    "file": "org/ledger-debt.json",
-   "line": 903,
+   "line": 900,
    "words": [
     "\"A check that refuses a study with an unanswered point, ",
     "recordings\","
@@ -37099,9 +37114,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1280",
+   "id": "org/ledger-debt.json:1277",
    "file": "org/ledger-debt.json",
-   "line": 1280,
+   "line": 1277,
    "words": [
     "\"File the choice on the order; the build refuses another ",
     "depth\","
@@ -37114,9 +37129,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1416",
+   "id": "org/ledger-debt.json:1413",
    "file": "org/ledger-debt.json",
-   "line": 1416,
+   "line": 1413,
    "words": [
     "\"a test refuses an opening shown without that comparison ",
     "on file.\""
@@ -37129,9 +37144,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1431",
+   "id": "org/ledger-debt.json:1428",
    "file": "org/ledger-debt.json",
-   "line": 1431,
+   "line": 1428,
    "words": [
     "\"opening; a test refuses a concept or a build that lacks ",
     "one.\""
@@ -37144,9 +37159,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1446",
+   "id": "org/ledger-debt.json:1443",
    "file": "org/ledger-debt.json",
-   "line": 1446,
+   "line": 1443,
    "words": [
     "\"refuses a screen set of our own whose examples are one ",
     "trade.\""
@@ -37159,9 +37174,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1506",
+   "id": "org/ledger-debt.json:1503",
    "file": "org/ledger-debt.json",
-   "line": 1506,
+   "line": 1503,
    "words": [
     "\"of files; a test refuses an Arabic screen of our apps in ",
     "it.\""
@@ -37174,9 +37189,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1849",
+   "id": "org/ledger-debt.json:1846",
    "file": "org/ledger-debt.json",
-   "line": 1849,
+   "line": 1846,
    "words": [
     "\"Every line a must: early answers count, partial ones go ",
     "deeper.\""
@@ -37189,9 +37204,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1921",
+   "id": "org/ledger-debt.json:1918",
    "file": "org/ledger-debt.json",
-   "line": 1921,
+   "line": 1918,
    "words": [
     "\"Payment only when every line is closed.\""
    ],
@@ -37203,9 +37218,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1936",
+   "id": "org/ledger-debt.json:1933",
    "file": "org/ledger-debt.json",
-   "line": 1936,
+   "line": 1933,
    "words": [
     "\"No payment while a must from the client is missing.\""
    ],
@@ -37217,9 +37232,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2037",
+   "id": "org/ledger-debt.json:2034",
    "file": "org/ledger-debt.json",
-   "line": 2037,
+   "line": 2034,
    "words": [
     "\"The page plan step holds each prompt for his yes and ",
     "refuses a\","
@@ -37232,9 +37247,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2082",
+   "id": "org/ledger-debt.json:2079",
    "file": "org/ledger-debt.json",
-   "line": 2082,
+   "line": 2079,
    "words": [
     "\"a check that refuses a replacement whose old part is ",
     "still there.\""
@@ -37247,9 +37262,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2127",
+   "id": "org/ledger-debt.json:2124",
    "file": "org/ledger-debt.json",
-   "line": 2127,
+   "line": 2124,
    "words": [
     "\"and the check refuses any face that was not picked.\""
    ],
@@ -37261,9 +37276,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2142",
+   "id": "org/ledger-debt.json:2139",
    "file": "org/ledger-debt.json",
-   "line": 2142,
+   "line": 2139,
    "words": [
     "\"and a check that refuses anything else.\""
    ],
@@ -37275,9 +37290,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2157",
+   "id": "org/ledger-debt.json:2154",
    "file": "org/ledger-debt.json",
-   "line": 2157,
+   "line": 2154,
    "words": [
     "\"A check that refuses a clean pool file without its ",
     "record: tried, used,\","
@@ -37290,9 +37305,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2221",
+   "id": "org/ledger-debt.json:2218",
    "file": "org/ledger-debt.json",
-   "line": 2221,
+   "line": 2218,
    "words": [
     "\"The gateway refuses every paid picture and film while the ",
     "audit is\","
@@ -39701,9 +39716,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:547",
+   "id": "org/old-ways.json:535",
    "file": "org/old-ways.json",
-   "line": 547,
+   "line": 535,
    "words": [
     "\"do not hold the order\","
    ],
@@ -39716,9 +39731,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:563",
+   "id": "org/old-ways.json:551",
    "file": "org/old-ways.json",
-   "line": 563,
+   "line": 551,
    "words": [
     "\"text\": \"Do not hold the order on it.\""
    ],
@@ -39731,9 +39746,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:574",
+   "id": "org/old-ways.json:562",
    "file": "org/old-ways.json",
-   "line": 574,
+   "line": 562,
    "words": [
     "\"text\": \"I don't know gets your recommended choice\""
    ],
@@ -39746,9 +39761,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:599",
+   "id": "org/old-ways.json:587",
    "file": "org/old-ways.json",
-   "line": 599,
+   "line": 587,
    "words": [
     "\"id\": \"5dp-refuse\","
    ],
@@ -39761,9 +39776,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:604",
+   "id": "org/old-ways.json:592",
    "file": "org/old-ways.json",
-   "line": 604,
+   "line": 592,
    "words": [
     "\"(may|can) (refuse|reject|overrule) (the )?(manager|\","
    ],
@@ -39776,9 +39791,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:620",
+   "id": "org/old-ways.json:608",
    "file": "org/old-ways.json",
-   "line": 620,
+   "line": 608,
    "words": [
     "\"text\": \"A maker may refuse the manager's decision.\""
    ],
@@ -39791,9 +39806,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:682",
+   "id": "org/old-ways.json:670",
    "file": "org/old-ways.json",
-   "line": 682,
+   "line": 670,
    "words": [
     "\"old\": \"a must the order goes on without, to be settled ",
     "later\","
@@ -39807,9 +39822,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:684",
+   "id": "org/old-ways.json:672",
    "file": "org/old-ways.json",
-   "line": 684,
+   "line": 672,
    "words": [
     "\"a detail of the later build[^.]{0,80}is not such a must\","
    ],
@@ -39822,9 +39837,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:685",
+   "id": "org/old-ways.json:673",
    "file": "org/old-ways.json",
-   "line": 685,
+   "line": 673,
    "words": [
     "\"must stays `?open`? only when no concept\""
    ],
@@ -39837,9 +39852,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:699",
+   "id": "org/old-ways.json:687",
    "file": "org/old-ways.json",
-   "line": 699,
+   "line": 687,
    "words": [
     "\"A must stays `open` only when no concept co\","
    ],
@@ -39852,9 +39867,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:826",
+   "id": "org/old-ways.json:814",
    "file": "org/old-ways.json",
-   "line": 826,
+   "line": 814,
    "words": [
     "\"old\": \"an intake that never asks for examples, or drops ",
     "one\","
@@ -41031,8 +41046,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 48,
    "words": [
-    "\"reason\": \"worker study of motion, email and visual ",
-    "checks; never shipped\""
+    "\"reason\": \"capability study of page transitions; never ",
+    "shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41047,7 +41062,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 53,
    "words": [
-    "\"reason\": \"capability study of page transitions; never ",
+    "\"reason\": \"capability study of DOM and WebGL; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -41063,8 +41078,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 58,
    "words": [
-    "\"reason\": \"capability study of DOM and WebGL; never ",
-    "shipped\""
+    "\"reason\": \"capability study of accessibility techniques; ",
+    "never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41079,8 +41094,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 63,
    "words": [
-    "\"reason\": \"capability study of accessibility techniques; ",
-    "never shipped\""
+    "\"reason\": \"capability study of physics motion; never ",
+    "shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41095,7 +41110,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 68,
    "words": [
-    "\"reason\": \"capability study of physics motion; never ",
+    "\"reason\": \"capability study of camera moves; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -41111,7 +41126,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 73,
    "words": [
-    "\"reason\": \"capability study of camera moves; never ",
+    "\"reason\": \"worker study of brand pictures and pages; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -41127,8 +41142,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 78,
    "words": [
-    "\"reason\": \"worker study of brand pictures and pages; never ",
-    "shipped\""
+    "\"reason\": \"capability study of GPU compute; never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41143,7 +41157,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 83,
    "words": [
-    "\"reason\": \"capability study of GPU compute; never shipped\""
+    "\"reason\": \"capability study of scroll sequences; never ",
+    "shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41154,12 +41169,11 @@
    ]
   },
   {
-   "id": "org/ui-bans-fixtures.json:88",
+   "id": "org/ui-bans-fixtures.json:93",
    "file": "org/ui-bans-fixtures.json",
-   "line": 88,
+   "line": 93,
    "words": [
-    "\"reason\": \"capability study of scroll sequences; never ",
-    "shipped\""
+    "\"reason\": \"worker gap study of shaders; never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41174,7 +41188,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 98,
    "words": [
-    "\"reason\": \"worker gap study of shaders; never shipped\""
+    "\"reason\": \"capability study of smart-product patterns; ",
+    "never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41189,8 +41204,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 103,
    "words": [
-    "\"reason\": \"capability study of smart-product patterns; ",
-    "never shipped\""
+    "\"reason\": \"capability study of Blender output; never ",
+    "shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41205,7 +41220,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 108,
    "words": [
-    "\"reason\": \"capability study of Blender output; never ",
+    "\"reason\": \"capability study of depth effects; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -41221,7 +41236,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 113,
    "words": [
-    "\"reason\": \"capability study of depth effects; never ",
+    "\"reason\": \"capability study of performance budgets; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -41237,8 +41252,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 118,
    "words": [
-    "\"reason\": \"capability study of performance budgets; never ",
-    "shipped\""
+    "\"reason\": \"worker study of domain connection screens; ",
+    "never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41253,8 +41268,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 123,
    "words": [
-    "\"reason\": \"worker study of domain connection screens; ",
-    "never shipped\""
+    "\"reason\": \"worker gap study of 3D props; never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41269,21 +41283,6 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 128,
    "words": [
-    "\"reason\": \"worker gap study of 3D props; never shipped\""
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/ui-bans-fixtures.json:133",
-   "file": "org/ui-bans-fixtures.json",
-   "line": 133,
-   "words": [
     "\"reason\": \"worker study of the editor; never shipped\""
    ],
    "kinds": "all",
@@ -41295,12 +41294,28 @@
    ]
   },
   {
-   "id": "org/ui-bans-fixtures.json:143",
+   "id": "org/ui-bans-fixtures.json:138",
    "file": "org/ui-bans-fixtures.json",
-   "line": 143,
+   "line": 138,
    "words": [
     "\"reason\": \"worker study of the adjust guide; never ",
     "shipped\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/ui-bans-fixtures.json:148",
+   "file": "org/ui-bans-fixtures.json",
+   "line": 148,
+   "words": [
+    "\"reason\": \"rival site captures and proof pages, never ",
+    "client output\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41315,7 +41330,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 153,
    "words": [
-    "\"reason\": \"rival site captures and proof pages, never ",
+    "\"reason\": \"proof pages of the web blocks: a study, never ",
     "client output\""
    ],
    "kinds": "all",
@@ -41327,12 +41342,11 @@
    ]
   },
   {
-   "id": "org/ui-bans-fixtures.json:158",
-   "file": "org/ui-bans-fixtures.json",
-   "line": 158,
+   "id": "org/unused-files-allow.json:30",
+   "file": "org/unused-files-allow.json",
+   "line": 30,
    "words": [
-    "\"reason\": \"proof pages of the web blocks: a study, never ",
-    "client output\""
+    "\"docs/verification/legal-must.md\","
    ],
    "kinds": "all",
    "check": "review",

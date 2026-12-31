@@ -1,6 +1,7 @@
 // The owner's positioning of our brand (LEDGER 4zf) and of the Marketing
 // product (4zg): filed, held in our client profile that every service
 // reads, and public words that break it are refused.
+import { LIVE } from './lib/website-order.mjs';
 import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
@@ -20,8 +21,8 @@ const { MarketingPositioning, marketingPositioningFaults } = await import(
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../${f}`,
   import.meta.url), 'utf8'));
-const profile = () => read('jobs/mubinflow-ae-site/client-profile.json');
-const site = () => read('jobs/mubinflow-ae-site/order.json');
+const profile = () => read(`${LIVE}/client-profile.json`);
+const site = () => read(`${LIVE}/order.json`);
 const says = (p) => [p.buyer.who, ...['today', 'cost', 'difference',
   'notYet'].flatMap((k) => p[k].map((l) => l.say))];
 
@@ -96,7 +97,7 @@ test('4zf: our social pieces and site copy meet the same check', () => {
 });
 
 test('4zf 4zg: the signed copy of our site holds them', () => {
-  const doc = read('jobs/mubinflow-ae-site/docs/website-copy.json');
+  const doc = read(`${LIVE}/docs/website-copy.json`);
   for (const p of (doc.body ?? doc).pages) {
     assert.deepEqual(brandFaults(`${p.english}\n${p.arabic}`), [], p.path);
   }

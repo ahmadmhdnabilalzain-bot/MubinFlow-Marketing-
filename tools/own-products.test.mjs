@@ -1,6 +1,7 @@
 // 5bi, 5bj: our own site holds three live products, and the owner's go
 // for paid pictures covers Nano Banana 3 on this order only. Each
 // refusal is shown with a planted fault. Nothing is sent.
+import { FROZEN } from './lib/website-order.mjs';
 import { withSectorBar } from './lib/sector-bar-door.mjs';
 import './lib/gate-testkit.mjs';
 import assert from 'node:assert/strict';
@@ -22,7 +23,7 @@ import { gatedFetch, readUsage, withUsage } from './lib/usage.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 
 const ORDER = JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8'));
+  `${FROZEN}/order.json`, 'utf8'));
 const LIVE = ['MubinFlow - Insurance Brokers', 'MubinFlow - Marketing',
   'MubinFlow - Projects'];
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'own-'));
@@ -179,7 +180,7 @@ const flow = (...args) => spawnSync(process.execPath,
   ['tools/visual-flow.mjs', ...args], { encoding: 'utf8' });
 const orderCopy = () => {
   const dir = tmp();
-  fs.cpSync('jobs/fixtures-own-site', dir, { recursive: true });
+  fs.cpSync(FROZEN, dir, { recursive: true });
   return path.join(dir, 'order.json');
 };
 

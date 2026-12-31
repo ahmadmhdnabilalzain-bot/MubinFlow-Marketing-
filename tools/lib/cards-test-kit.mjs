@@ -1,11 +1,13 @@
 // Shared set-up of the card path's tests: the stored own-site order and
 // a made-up order of another business (the path is never special to one
 // order), both read from files, never invented inline.
+import { LIVE } from './website-order.mjs';
 import './sector-bar-testkit.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { plantScreens } from './planted-screens.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(
   import.meta.url)), '..', '..');
@@ -27,8 +29,8 @@ export function tempDir(prefix) {
 /** The stored own-site order, read from the repository root. */
 export function ownOrder() {
   process.chdir(ROOT);
-  return JSON.parse(fs.readFileSync(path.join(ROOT,
-    'jobs/mubinflow-ae-site/order.json'), 'utf8'));
+  return plantScreens(JSON.parse(fs.readFileSync(path.join(ROOT,
+    `${LIVE}/order.json`), 'utf8')));
 }
 
 /** A made-up order of three live products and its own colours, patterns

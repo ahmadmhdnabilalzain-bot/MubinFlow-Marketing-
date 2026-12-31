@@ -1,5 +1,6 @@
 // The walked site step: the one module a built page needs is written,
 // reviewed and filed. Only the browser check of the page is a stand-in.
+import { LIVE } from '../lib/website-order.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,7 +27,7 @@ export default async function site({ root }) {
   }
   // the sector guides of this order
   process.env.MF_ORDER_FILE = path.join(root, 'order.json');
-  fs.copyFileSync(new URL('../../jobs/mubinflow-ae-site/order.json',
+  fs.copyFileSync(new URL(`../../${LIVE}/order.json`,
     import.meta.url), process.env.MF_ORDER_FILE);
   const c = loopConfig();
   const faults = await checkWithModules({ jobNumber: 'INT-walk', order: {} },

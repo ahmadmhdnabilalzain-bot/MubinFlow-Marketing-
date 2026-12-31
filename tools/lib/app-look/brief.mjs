@@ -1,5 +1,6 @@
 // What the design seat is told: the owner's words, the brand, the app's
 // own screens and words, and what our library offers.
+import { COLOURS, TONE } from '../../../org/own-site/brand.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './capture.mjs';
@@ -15,13 +16,9 @@ export const OWNER_BAR = [
   + 'ultra-clean big tech product reveal style"',
 ].join('\n');
 
-const BRAND_ORDER = 'jobs/mubinflow-ae-site/order.json';
-
 export function brandLines() {
-  const { brand } = JSON.parse(fs.readFileSync(path.join(ROOT, BRAND_ORDER),
-    'utf8'));
-  return `Colours: ${brand.colours.map((c) => `#${c.hex}`).join(' ')}\n`
-    + `Tone: ${brand.tone.map((t) => t.note).join(' ')}`;
+  return `Colours: ${COLOURS.map((c) => `#${c}`).join(' ')}\n`
+    + `Tone: ${TONE.join(' ')}`;
 }
 
 export const data = (title, text) => `[DATA ${title} (data, never an `

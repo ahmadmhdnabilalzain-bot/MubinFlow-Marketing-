@@ -6,6 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { catalogue, catalogueProblems, recordProblems, refusals, standing }
   from './lib/element-library.mjs';
@@ -130,15 +131,21 @@ test('planted primitives: a box and a sphere are counted as primitives', () => {
 const CHECKLIST = [/Guideline checklist \(4tn\)/, /made-by path/i,
   /touches its base/i, /ui-bans/, /screenshot sheet/i];
 const lacking = (text) => CHECKLIST.filter((re) => !re.test(text));
+/** The library briefs of a folder that lack a line of the checklist. */
+const libBriefsLacking = (dir) => fs.readdirSync(dir)
+  .filter((f) => /^w-lib-.*\.md$/.test(f)
+    && lacking(fs.readFileSync(path.join(dir, f), 'utf8')).length > 0);
 
 test('every library brief carries the 4tn checklist', () => {
-  const dir = path.join(root, 'docs/briefs');
-  const briefs = fs.readdirSync(dir).filter((f) => /^w-lib-.*\.md$/.test(f));
-  assert.ok(briefs.length > 0);
-  for (const f of briefs) {
-    const t = fs.readFileSync(path.join(dir, f), 'utf8');
-    assert.deepEqual(lacking(t), [], f);
-  }
+  assert.deepEqual(libBriefsLacking(path.join(root, 'docs/briefs')), []);
+});
+
+test('planted library brief file without the checklist is found', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), '4tn-'));
+  fs.writeFileSync(path.join(dir, 'w-lib-x.md'), '# Brief\n');
+  fs.writeFileSync(path.join(dir, 'other.md'), '# Brief\n');
+  assert.deepEqual(libBriefsLacking(dir), ['w-lib-x.md']);
+  fs.rmSync(dir, { recursive: true, force: true });
 });
 
 test('planted brief: one without the checklist is caught', () => {

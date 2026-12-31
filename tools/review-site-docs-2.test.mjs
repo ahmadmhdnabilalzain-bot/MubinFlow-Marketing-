@@ -1,3 +1,4 @@
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import { pageRows } from './lib/site-rows.mjs';
 import { envelopeOf } from './lib/site-doc-frame.mjs';
 import { termFaults } from './lib/website-build-maker.mjs';
 
-const ORDER = 'jobs/mubinflow-ae-site/order.json';
+const ORDER = `${LIVE}/order.json`;
 const LINE = 'MubinFlow is made by QuotesDone Technologies, Dubai, United '
   + 'Arab Emirates.';
 const facts = { footer: { lines: ['DET Licence', LINE] } };

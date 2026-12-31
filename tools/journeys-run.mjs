@@ -59,8 +59,6 @@ const STEPS = [
     cmd: ['node', '--import', 'tsx', '--test', 'tools/pick-lock.test.mjs',
       'tools/approval-run.test.mjs', 'tools/website-steps.test.mjs',
       'tools/site-rounds.test.mjs'] },
-  { title: 'mubinflow.ae', cwd: '.',
-    cmd: ['node', '--test', 'site-v2/tests/site.test.mjs'] },
   { title: 'the gap tool and the done gate', cwd: '.',
     cmd: ['node', '--import', 'tsx', '--test', 'tools/workflow-gaps.test.mjs',
       'tools/done-gate.test.mjs'] },

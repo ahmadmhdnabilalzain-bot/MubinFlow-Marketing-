@@ -1,5 +1,6 @@
 // A comparison in a page's words builds as a real table, never as raw
 // "|" marks; and a reviewer's words reach the page they are about.
+import { LIVE } from './lib/website-order.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
@@ -17,7 +18,7 @@ test('lines that make no table are a fault', () => {
 
 test('the filed pages build their comparisons as tables', () => {
   const { pages } = JSON.parse(fs.readFileSync(
-    'jobs/mubinflow-ae-site/docs/website-copy-pages.json', 'utf8'));
+    `${LIVE}/docs/website-copy-pages.json`, 'utf8'));
   assert.equal(pages.length, 3);
   for (const p of pages) assert.deepEqual(tableFaults(p.en.english), []);
 });

@@ -3,11 +3,11 @@
 ROLE: WORKER
 
 Branch `claude/p5-worker`. Time limit 180 minutes.
-`docs/briefs/p-common.md` binds you (how you work, checks, rules,
+(removed record) binds you (how you work, checks, rules,
 report). Report to the lead (the session named in your kickoff
 message).
 
-Read first: `docs/briefs/p-common.md` and what it names;
+Read first: (removed record) and what it names;
 `LEDGER.md` 4k, 4an, 4az, 4bd, 4be; `packages/pilot/` whole (its
 README, `driver.ts`, `host.ts`, `enter.ts`, the tests): the driver
 that takes one client as far as a decisions file allows;
@@ -21,7 +21,7 @@ that takes one client as far as a decisions file allows;
 A fully automated agency works without anyone starting it. Today
 a person runs the pilot's driver for one client and one folder,
 and a client's decisions come from a file. With the application
-(`docs/briefs/p4-client-app.md`) people decide in the product;
+((removed record)) people decide in the product;
 something must do everything else, for every client, all the time.
 
 ## Goal

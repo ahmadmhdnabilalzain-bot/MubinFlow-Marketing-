@@ -121,7 +121,7 @@ global brand asks), **Not yet** (absent). Cost bands are rough
 - Evidence: `skills/out-of-home` (specs, approvals and permits,
   bilingual lockups); `skills/compliance/outdoor-and-site-permits.md`.
 - Gap: the agent plans and specifies; people book, print, install
-  and attend (`docs/assessment/breakdown/README.md`, "Route").
+  and attend ((removed record), "Route").
 - Closes it: partner vendors per job, at cost on the quote line.
 
 ## B. Media, measurement and channels
@@ -132,8 +132,8 @@ global brand asks), **Not yet** (absent). Cost bands are rough
   campaigns, limits, spend), proved on stand-ins; connectors for
   TikTok, YouTube, Snapchat, LinkedIn, X publish and read.
 - Gap: no Google Ads, TikTok Ads or Snap Ads writing connector;
-  Meta app review and Google developer-token review are pending
-  (`docs/owner/platform-applications.md`); no live call yet.
+  Meta app review and Google developer-token review are pending;
+  no live call yet.
 - Closes it: the reviews (no fee stated; weeks), then build units
   for Google, TikTok and Snap ads.
 

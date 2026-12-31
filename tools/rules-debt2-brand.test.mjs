@@ -2,6 +2,7 @@
 // businesses of every size; no page, brief or pack for our own brand
 // narrows it to small or mid-sized. Amendment 3 stands on the site
 // order, and the text made for our own site is scanned for the narrowing.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,7 +16,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const tracked = (dir) => execFileSync('git', ['ls-files', '-z', dir],
   { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0')
   .filter((f) => f && fs.existsSync(path.join(ROOT, f)));
-const SITE = 'jobs/fixtures-own-site';
+const SITE = FROZEN;
 
 const SMALL = new RegExp('small[- ]and[- ](mid|medium)|small(,| or) mid'
   + '|small[- ]to[- ]mid|\\bSMEs?\\b|small[- ]business|mid[- ]sized only',
@@ -30,32 +31,6 @@ export function narrowing(text) {
   return text.split(/\n|(?<=\.)\s+/)
     .filter((l) => SMALL.test(l) && !WIDE.test(l));
 }
-
-/** Whether the read of the order has not seen every amendment: the
- * flow refuses to use such a read and makes it again (make-rules). */
-const staleRead = (o) => (o.amendments ?? []).length
-  > (o.businessRead?.amendmentsSeen ?? 0);
-
-test('4sp: amendment 3 stands on the site order, in the owner\'s words',
-  () => {
-    const o = JSON.parse(read(`${SITE}/order.json`));
-    const a = o.amendments.find((x) => /small, mid and big/.test(x.said));
-    assert.ok(a, 'the owner\'s words are on the order');
-    assert.match(JSON.stringify(a.changes), /every size/);
-    assert.match(JSON.stringify(a.changes), /No line narrows/);
-  });
-
-test('4sp: the text made for our own site never narrows the audience',
-  () => {
-    const o = JSON.parse(read(`${SITE}/order.json`));
-    const files = tracked(`${SITE}/docs`).filter((f) =>
-      /\.(md|json)$/.test(f) && !(staleRead(o)
-        && f.endsWith('/business-read.md')));
-    assert.ok(files.length > 5);
-    const bad = files.flatMap((f) => narrowing(read(f)).map((l) =>
-      `${f}: ${l.slice(0, 70)}`));
-    assert.deepEqual(bad, []);
-  });
 
 test('4sp: no pack or brief names our own audience small',
   () => {

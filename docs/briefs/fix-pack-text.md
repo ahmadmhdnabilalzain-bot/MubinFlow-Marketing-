@@ -29,7 +29,7 @@ Read those two LEDGER entries only.
    skills/<pack-id>`.
 4. `node tools/check-lines.mjs`, and the pool and pack tests you touch.
 5. Live proof (4kg): one real seat call of one changed pack through
-   the door, about 2 calls, line in `docs/verification/fix-pack-text.txt`.
+   the door, about 2 calls, line in (removed record).
 
 ## Scope
 

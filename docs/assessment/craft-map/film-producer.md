@@ -216,7 +216,7 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   this agent.
   Now: film-producer/library/m10/sector-plans.md.
 - T73 Documentary, event and live coverage: HELD.
-  video-production/format-methods-stories.md, live.md; no multi-camera event
+  video-production/format-methods-stories.md; no multi-camera event
   plan.
 - T74 Animation and motion-led production planning: HELD. motion-design pack not
   loaded; no planning method for 2D/3D animation.

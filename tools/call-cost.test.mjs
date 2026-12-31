@@ -1,6 +1,7 @@
 process.env.MF_USAGE_SERVICE ??= 'website';
 // call-cost: the text that repeats is cached, ordered and sent once, and
 // an estimate counts what is sent. No model call is made here.
+import { LIVE } from './lib/website-order.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -19,7 +20,7 @@ import { preflight } from './lib/cards-run.mjs';
 import { MODELS, ownOrder } from './lib/cards-test-kit.mjs';
 
 const order = JSON.parse(fs.readFileSync(new URL(
-  '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));
+  `../${LIVE}/order.json`, import.meta.url), 'utf8'));
 const call = () => assemble('creative-director', undefined,
   { service: 'website', step: 'concept-cards' });
 const staticPart = (s) => s.slice(0, s.indexOf(CACHE_BOUNDARY));

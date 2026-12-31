@@ -1,6 +1,7 @@
 // Every step our two orders recorded opens the guides of its own work
 // (LEDGER 4zx, 4zt): replayed by step and role alone, none by the
 // role's nearest action. A new step with no row fails here.
+import { LIVE } from './lib/website-order.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import { ROOT } from './lib/actions.mjs';
 
 const FILES = {
   'mubinflow-ae-site': ['jobs/internal/INT-mubinflow-ae-site/usage.jsonl',
-    'jobs/mubinflow-ae-site/internal/INT-mubinflow-ae-site/usage.jsonl'],
+    `${LIVE}/internal/INT-mubinflow-ae-site/usage.jsonl`],
   'mubinflow-social-1': ['jobs/mubinflow-social-1/work/jobs/internal/'
     + 'INT-social-mubinflow-social-1/usage.jsonl'],
 };

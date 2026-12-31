@@ -17,12 +17,6 @@ test('the two images run in the quick job', () => {
   assert.match(s['test:blender'], /engines\/blender-image/);
 });
 
-test('the site has its own job', () => {
-  assert.match(scripts('site-v2/package.json').test, /tests\/\*\.test\.mjs/);
-  assert.match(ci, /working-directory: site-v2\n\s+run: npm ci/);
-  assert.match(ci, /working-directory: site-v2\n\s+run: npm test/);
-});
-
 test('every Python suite of a package is a leg of the matrix', () => {
   const root = new URL('../packages/', import.meta.url);
   const holds = (dir) => fs.existsSync(dir) && fs.readdirSync(dir,

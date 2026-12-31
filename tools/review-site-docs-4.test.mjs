@@ -1,5 +1,6 @@
 // The last look at the copy guard: sections, the contact goal, Home,
 // and nothing filed on a review that did not run.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +10,7 @@ import { guardFaults } from './lib/site-guard.mjs';
 import { makeSiteDoc } from './lib/make-site-docs.mjs';
 import { byLanguage } from './lib/site-page-text.mjs';
 
-const ORDER = 'jobs/mubinflow-ae-site/order.json';
+const ORDER = `${LIVE}/order.json`;
 const refused = (cut) => {
   const order = JSON.parse(fs.readFileSync(ORDER, 'utf8'));
   const doc = JSON.parse(fs.readFileSync(

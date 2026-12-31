@@ -1,5 +1,6 @@
 // The gate in the flow's real path: makeSiteDoc files no website document
 // while a talk about it is not confirmed by the seat that opened it.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +10,7 @@ import { makeSiteDoc } from './lib/make-site-docs.mjs';
 import { REVIEWERS } from './lib/site-doc-frame.mjs';
 import { settledSaid } from './lib/site-testkit.mjs';
 
-const ORDER = 'jobs/mubinflow-ae-site/order.json';
+const ORDER = `${LIVE}/order.json`;
 
 const run = async (t, seat) => {
   const record = { envelope: { artifact: 'website-copy', version: 2,

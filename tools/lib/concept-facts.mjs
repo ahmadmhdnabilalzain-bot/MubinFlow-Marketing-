@@ -1,11 +1,11 @@
 // The fixed facts of the idea stage (LEDGER 4lk, 4ll, 4le): true product
-// names and status per site-v2/src/content/source.js, the suite shown (not
+// names and status per org/own-site/source.js, the suite shown (not
 // one product), UAE only, no compliance claim, no "AI" in page copy. These
 // are the only things checked on a concept's content before it is chosen;
 // build rules (a real screen, the swap test, stock looks) are not.
 import { aiFaults } from './ai-word.mjs';
-import { PRODUCTS } from '../../site-v2/src/content/products.js';
-import { SOURCE } from '../../site-v2/src/content/source.js';
+import { PRODUCTS } from '../../org/own-site/products.js';
+import { SOURCE } from '../../org/own-site/source.js';
 import { norm } from './concept-breadth.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);

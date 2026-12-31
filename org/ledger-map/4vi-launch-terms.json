@@ -559,11 +559,9 @@
  },
  {
   "id": "4xo",
-  "class": "rule",
+  "class": "fact",
   "grade": "enforced",
-  "evidence": [
-   "tools/own-site-brief-signoff.test.mjs"
-  ]
+  "why": "one sign-off of our own old order, which is gone with it"
  },
  {
   "id": "4xp",
@@ -668,7 +666,6 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/own-site-brief-v9.test.mjs",
    "tools/concept-gate-wiring.test.mjs"
   ]
  },
@@ -677,7 +674,6 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/own-site-brief-v9.test.mjs",
    "tools/review-own-site-4.test.mjs"
   ]
  },
@@ -879,9 +875,9 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/site-social-links.test.mjs"
+   "tools/site-build-social.test.mjs"
   ],
-  "why": "the order files all five accounts; the build links only those"
+  "why": "the build links only the accounts the order files"
  },
  {
   "id": "4yx",

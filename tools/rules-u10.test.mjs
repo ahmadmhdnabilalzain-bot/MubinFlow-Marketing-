@@ -137,21 +137,6 @@ test('4kg: a new landed test names a lab/ run file that exists', () => {
   assert.deepEqual(missingRuns('x', 'lab/w-rules-u10/README.md', has), []);
 });
 
-test('4kl: the site tests hold their three named checks, none skipped', () => {
-  const t = read('site-v2/tests/site.test.mjs');
-  for (const n of ['copy has no AI, in either language',
-    'footer links lead to built pages',
-    'after the build, every internal link has a built file']) {
-    assert.match(t, new RegExp(`test\\("4kl: ${n}", \\(\\) =>`), n);
-  }
-  const env = { ...process.env };
-  delete env.NODE_TEST_CONTEXT;
-  const ran = spawnSync(process.execPath, ['--test', '--test-name-pattern',
-    '4kl: (copy has no AI|footer links)', 'site-v2/tests/site.test.mjs'],
-  { cwd: ROOT, encoding: 'utf8', env });
-  assert.match(ran.stdout, /# pass 2\n# fail 0/, ran.stdout.slice(-300));
-});
-
 const W = ['amber', 'birch', 'cedar', 'dune', 'ember', 'fjord', 'glade',
   'harbor'];
 const concept = (i, over = {}) => ({ id: `c${i}`, centralIdea: `idea ${W[i]}`,

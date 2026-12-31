@@ -149,14 +149,6 @@
     "ads that need the client's tracking code; organic Pinter",
     "est posting;"]
   ],
-  "docs/plan/gaps-units.md": [
-   ["record",
-    "- **gu-ads-x-pinterest** (about 3 h) closes CAM-28. Crea",
-    "tes"],
-   ["record",
-    "**gu-soc-guard**, **gu-ads-snap-linkedin**, **gu-ads-x-p",
-    "interest**."]
-  ],
   "packages/host-prod/tests/ads-platforms.test.ts": [
    ["guard",
     "// Paid ads management runs on eight platforms and never",

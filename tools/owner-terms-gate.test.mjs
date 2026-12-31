@@ -51,6 +51,7 @@ test('Arabic and English forms of each term are caught', () => {
     ['4sv', 'Kind regards, MubinFlow'],
     ['4sv', 'The team at Mubinflow - Marketing'],
     ['4pu', 'مع تحيات فريق موبين فلو.'],
+    ['4kl', 'Our AI tools will write the captions for you.'],
   ];
   for (const [id, line] of more) {
     assert.ok(idsOf(line).includes(id), `${id}: ${line}`);

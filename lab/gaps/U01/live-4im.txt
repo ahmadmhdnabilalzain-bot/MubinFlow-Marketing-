@@ -1,3 +1,0 @@
-signed up, unpaid: {"ok":false,"code":"unpaid","message":"The month is not paid yet. Spending work waits."}
-mark on unpaid order: {"ok":false,"code":"unpaid","message":"The month is not paid yet. Spending work waits."}
-operator marks paid: {"ok":true,"by":"operator"}
