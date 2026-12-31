@@ -44,10 +44,17 @@ describe("writers of the order file", () => {
     expect(r.after).toContain("brandDir");
   });
 
-  it("waits to mark it delivered", async () => {
-    const r = await whileHeld((h, _dir, file) =>
-      markDelivered(h, "c1", file, iso()));
-    expect(r.early).toBe(STANDS);
-    expect(r.after).toContain("delivered");
+  // a timed pass never waits for a held file: it writes nothing then,
+  // and the next pass marks it (delivery-busy.test.ts)
+  it("marks it delivered only once the file is free", async () => {
+    let again!: () => Promise<unknown>, at = "";
+    const r = await whileHeld((h, _dir, file) => {
+      at = file;
+      again = () => markDelivered(h, "c1", file, iso());
+      return again();
+    });
+    expect([r.early, r.after]).toEqual([STANDS, STANDS]);
+    await again();
+    expect(fs.readFileSync(at, "utf8")).toContain("delivered");
   });
 });

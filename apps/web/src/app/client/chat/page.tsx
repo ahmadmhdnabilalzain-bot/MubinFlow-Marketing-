@@ -47,6 +47,7 @@ export default async function Messages({ searchParams }: {
   // the intake set (and the order's service) this chat is for
   const sid = asked?.intake ?? "website";
   const t = await getTranslations("me.thread");
+  const words = await getTranslations("me.messages");
   const c = await getTranslations("me.chat");
   const sv = await getTranslations("appServiceChat");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
@@ -55,7 +56,7 @@ export default async function Messages({ searchParams }: {
     (talk) => chats.asides(seat.client, talk));
   const th = r.ok ? r.value : null;
   const teamQ = await openQuestionFor(seat, seat.client);
-  const asks = (lang === "ar" && teamQ?.askAr) || teamQ?.ask;
+  const asks = teamQ?.ask;
   const other = th && !th.reply && !teamQ
     ? await elsewhereChat(seat, seat.client, sid) : null;
   // what was unread is shown as new now, and is read from here on
@@ -72,7 +73,8 @@ export default async function Messages({ searchParams }: {
   const labels = { kind: { ...(t.raw("kind") as Record<string, string>),
     ...kindWords(lang), thread: t("thread") }, open: uiWords(lang)["open"]!,
   from: t.raw("from") as Record<string, string>,
-  fresh: t("new"), download: t("download"),
+  fresh: t("new"), download: {
+    website: t("download"), files: words("download") },
   meta: (name: string, size: string) => t("downloadMeta", { name, size }),
   job: (job: string) => t("job", { job }) };
   const intake = th?.intake;

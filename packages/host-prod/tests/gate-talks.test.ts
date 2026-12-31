@@ -10,6 +10,8 @@ import { answerAlarm } from "@payroll/marketing-worker-service";
 import { hostGate } from "../src/gate";
 import { gateTalksStep } from "../src/gate-talks-step";
 import { freshDb, hand, host, CLIENT, START } from "./kit";
+import { pointed }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const ID = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
 const AID = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";
@@ -20,7 +22,8 @@ const USE = { reason: "finished" as const, turns: 1, costMicros: 1,
 /** Every reader fails the piece; the ruler and the parties say their
  * words. `stop` names a seat call that dies once; `stands` is the ruler's
  * answer on the work. */
-function session(said: string[], stop?: { at: string }, stands = false) {
+function session(said: string[], stop?: { at: string }, stands = false,
+  shown: string[] = []) {
   return { run: async (r: any) => {
     const reader = /^Reader: (\S+)/.exec(r.system)?.[1];
     const seat = /^Seat: (\S+)/.exec(r.system)?.[1];
@@ -30,9 +33,12 @@ function session(said: string[], stop?: { at: string }, stands = false) {
         throw new Error("the run stopped");
       }
       said.push(seat);
-      await r.dispatch("submit_words", { words: `${seat} has said it.`,
+      if (seat === "creative-director") shown.push(r.first);
+      const move = seat === "creative-director" ? "ruling" : "receipt";
+      await r.dispatch("submit_words", pointed(move, {
+        words: `${seat} has said it.`,
         ...(r.system.includes("Set confirmed") ? { confirmed: true } : {}),
-        ...(seat === "creative-director" ? { stands } : {}) });
+        ...(seat === "creative-director" ? { stands } : {}) }));
       return USE;
     }
     const f = [{ line: 1, span: "مرحباً", problem: "stiff", fix: "f",
@@ -53,6 +59,13 @@ async function world(s: unknown = session([]), now = hand()) {
     builtFrom: [{ artifact: "client-brief", version: 1 }], media: [],
     words: LINE, dueAt: START, state: "ready", platformFields: {} };
   await h.ports.store.create(CLIENT, "post", post as never);
+  const chat = await h.ports.store.create(CLIENT, "intake-chat", {
+    client: CLIENT, order: "o-1", service: "organic-social",
+    status: "open", scenario: null, turns: [{ from: "client",
+      text: "Sound like a neighbour.", at: START }], benchmarks: [],
+    brief: {}, floor: {}, briefVersion: 0, uploads: [], study: null,
+    ready: false, startedAt: START } as never);
+  if (!chat.ok) throw new Error(chat.message);
   await h.ports.store.create(CLIENT, "action", { ...marketingFixture(
     "action"), id: AID, client: CLIENT, carriesArabic: true, platform: "x",
   payload: { type: "post", ref: ID, hash: "a".repeat(64) } } as never);
@@ -81,11 +94,25 @@ async function allConfirmed(h: Parameters<typeof talks>[0]) {
   expect(states).toEqual(states.map(() => "confirmed"));
 }
 
+/** What the manager rules on beside the talk. */
+function seesAll(shown: string[]) {
+  expect(shown.length).toBeGreaterThan(0);
+  for (const first of shown) {
+    for (const part of ["No order is tied to this.",
+      "Sound like a neighbour.", LINE, "The talk:"]) {
+      expect(first).toContain(part);
+    }
+  }
+}
+
 describe("the host's gate when the panel never agrees", () => {
   it("has the manager above both rule, and both confirm", async () => {
     const h = await world();
     const said: string[] = [];
-    expect((await run(h, session(said))).ok).toBe(false);
+    const shown: string[] = [];
+    expect((await run(h, session(said, undefined, false, shown))).ok)
+      .toBe(false);
+    seesAll(shown);
     const all = await talks(h);
     expect(all).toHaveLength(3);
     for (const t of all) {
@@ -113,7 +140,8 @@ describe("the host's gate when the panel never agrees", () => {
   it("is finished by the runner though the piece is never gated again",
     async () => {
       const said: string[] = [];
-      const s = session(said, { at: "creative-director" }, true);
+      const shown: string[] = [];
+      const s = session(said, { at: "creative-director" }, true, shown);
       const clock = hand();
       const h = await world(s, clock);
       await run(h, s).catch(() => undefined);
@@ -122,6 +150,7 @@ describe("the host's gate when the panel never agrees", () => {
       clock.add(31 * 60_000);
       await gateTalksStep(h).run();
       await allConfirmed(h);
+      seesAll(shown);
       expect(await hold()).toBeNull();
       await h.close();
     });
@@ -141,8 +170,11 @@ describe("the host's gate when the panel never agrees", () => {
       .toContain("act on the ruling");
     const alarms = await h.ports.store.list(CLIENT, "alarm",
       (a) => a.kind === "talk-held");
-    const subjects = alarms.ok
+    const all = alarms.ok
       ? alarms.records.map((r) => r.record.subject) : [];
+    // the ruler is silent: the gate did not run, one row says so
+    expect(all.filter((n) => n.startsWith("gate "))).toHaveLength(1);
+    const subjects = all.filter((n) => !n.startsWith("gate "));
     expect(subjects).toHaveLength((await talks(h)).length);
     expect(new Set(subjects).size).toBe(subjects.length);
     // each row carries its talk's own name, and answering it is taken

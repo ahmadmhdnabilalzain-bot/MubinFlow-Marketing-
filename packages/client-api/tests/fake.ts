@@ -12,7 +12,7 @@ const deny = { ok: false as const, code: "not-permitted",
   message: "not your client" };
 
 const data = (c: string) => ({
-  order: { id: `ord-${c}`, tier: "lean", state: "paid",
+  order: { id: `ord-${c}`, service: "website", state: "paid",
     period: { start: "2026-12-01", end: "2026-12-31" } },
   job: { number: `J-${c}`, order: `ord-${c}`, title: "Website",
     openedAt: "2026-12-02T08:00:00Z" } });
@@ -152,7 +152,7 @@ export const fakePorts = (): ClientApiPorts & { said: string[];
         job: `J-${c}`, unread: true, link: null, download: { job: `J-${c}`,
           version: 1, name: `J-${c}-v1.zip`, bytes: 10,
           sha256: "a".repeat(64),
-          url: `/client/messages/download/J-${c}/1` } }] })),
+          url: `/client/messages/download/J-${c}/1`, of: "website" } }] })),
     reply: async (s, c, to, text) => (said.push(`${to.chat}:${text}`),
       mine(s, c) ? ok(true as const) : deny),
     markThreadRead: guard(() => ({ marked: 2 })),

@@ -31,8 +31,8 @@ let w: Awaited<ReturnType<typeof jobWorld>>;
 beforeAll(async () => {
   w = await jobWorld({ brief: false });
   // the client has a logo and a site: no order here waits for one (4lu)
-  const store = w.kit.ports.store, key = `${CLIENT}/paid-search`;
-  await giveList(store, CLIENT, "earlier", "paid-search");
+  const store = w.kit.ports.store, key = `${CLIENT}/paid-social`;
+  await giveList(store, CLIENT, "earlier", "paid-social");
   const r = await store.get(CLIENT, "intake-chat", key);
   if (!r.ok) throw new Error(r.message);
   const at = new Date().toISOString();
@@ -82,7 +82,7 @@ it("with no service named the link is the chat that asks which", () => {
 describe("answers still owed show the line and a working link", () => {
   it.each(["website", "logo-identity", "organic-social",
     "search-optimisation", "paid-social"])("%s", async (service) => {
-    const chosen = await w.w.flow.choose(CLIENT, "lean",
+    const chosen = await w.w.flow.choose(CLIENT,
       { start: uaeDayAt(), days: 45 }, service);
     if (!chosen.ok || !chosen.job) throw new Error("no order or job");
     const id = chosen.order.id;

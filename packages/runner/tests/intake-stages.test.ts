@@ -128,8 +128,8 @@ describe("the rules", () => {
   });
   it("ask the reviewer for the list and the assets", () => {
     expect(stagedReviewRules("website")).toMatch(/upgrade/);
-    expect(stagedReviewRules("paid-search")).not.toMatch(/upgrade/);
-    expect(stagedReviewRules("paid-search")).toMatch(/deliverable list/);
+    expect(stagedReviewRules("paid-social")).not.toMatch(/upgrade/);
+    expect(stagedReviewRules("paid-social")).toMatch(/deliverable list/);
   });
   it("reach the reviewer's run", async () => {
     const seen: SessionRequest[] = [];
@@ -149,5 +149,13 @@ describe("the rules", () => {
     expect(q.find((x) => x.id === "contact")!.answered).toBe(true);
     expect(q.find((x) => x.id === "offer")!.answered).toBe(false);
     expect(d).not.toHaveProperty("directions");
+  });
+});
+
+describe("one checklist line at a time", () => {
+  it.each(MARKETING_INTAKE_SERVICES)("stands in the rules of %s", (s) => {
+    const rules = stagedChatRules(s);
+    expect(rules).toContain("one line at a time");
+    expect(rules).toContain("to confirm, asks none");
   });
 });

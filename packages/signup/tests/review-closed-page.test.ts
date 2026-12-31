@@ -2,7 +2,7 @@
 // closed with the provider, and money on it never opens a second order.
 import { describe, expect, it } from "vitest";
 import { handleCallback, type PayEvent } from "../src";
-import { PERIOD, signedUp, world } from "./kit";
+import { PERIOD, SERVICE, signedUp, world } from "./kit";
 
 const URLS = { success: "/ok", cancel: "/no" };
 
@@ -11,7 +11,9 @@ async function changed() {
   const { client, order } = await signedUp(w);
   await w.flow.pay(client, order.id, URLS);
   const old = (await w.book.order(client, order.id))!;
-  const next = await w.flow.choose(client, "ambitious", PERIOD);
+  // the owner's price changed: the same order is now another sum
+  w.prices[SERVICE] = 600_000;
+  const next = await w.flow.choose(client, PERIOD, SERVICE);
   const send = (session: string, amount: number,
     kind: PayEvent["kind"] = "paid", id = `evt-${session}-${kind}`) => {
     const c = w.pay.call({ id, kind, session, client, period: order.id,
@@ -27,14 +29,15 @@ describe("changing the plan after leaving the payment page", () => {
   it("is taken at once, the old page closed", async () => {
     const t = await changed();
     expect(t.next).toMatchObject({ ok: true,
-      order: { tier: "ambitious", state: "awaiting-payment" } });
+      order: { grossFils: 600_000, state: "awaiting-payment" } });
     expect((await t.get()).closedPages).toEqual([t.old.session]);
     expect(t.w.pay.pending.has(t.old.session!)).toBe(false);
   });
   it("gives a new page, also on going back to the old sum", async () => {
     const t = await changed();
     await t.w.flow.pay(t.client, t.order.id, URLS);
-    await t.w.flow.choose(t.client, "standard", PERIOD);
+    t.w.prices[SERVICE] = 400_000;
+    await t.w.flow.choose(t.client, PERIOD, SERVICE);
     await t.w.flow.pay(t.client, t.order.id, URLS);
     expect((await t.get()).session).not.toBe(t.old.session);
   });
@@ -62,7 +65,8 @@ describe("changing the plan after leaving the payment page", () => {
     await w.flow.pay(client, order.id, URLS);
     w.pay.port.expire = async () => ({ ok: false, code: "timeout",
       message: "no answer" });
-    expect(await w.flow.choose(client, "ambitious", PERIOD))
+    w.prices[SERVICE] = 600_000;
+    expect(await w.flow.choose(client, PERIOD, SERVICE))
       .toMatchObject({ ok: false, code: "payment-page-open" });
   });
 });

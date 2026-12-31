@@ -112,7 +112,7 @@ describe("from the chat to a started search order", () => {
         "a change set in English and Arabic"];
       const fields = allOf("search-optimisation", [
         { field: "site", value: "example.ae" },
-        { field: "language", value: "both" }]);
+        { field: "language", value: "english, arabic" }]);
       let n = 0;
       const turn = async () => (n++ === 0 ? { say: "Tell me more." }
         : { say: `Shall I send this? ${DIFFERENCE}. We deliver: `

@@ -1,0 +1,44 @@
+A film's silent seat, 2026-12-30. Version before: 0ba5f9887d.
+
+Found by the silent-seat walk (tools of claude/w-silent-social-rig):
+  silent.mjs film.portrait@nobody film.compareBar@nobody
+  film.castVoice@nobody: the approved video was held for good after three
+  unanswered asks, though the seat came back.
+Test first (tests/booked-day.test.ts, "a video whose seat gives no
+answer"): red on 0ba5f9887d, 3 asks where 6 were due.
+Mend: packages/worker-service/src/social-script.ts, filmed(): no answer, a
+refused key or a hold is not counted as a failed make.
+After: 12 files of films and scripts, 102 tests, all pass; types clean.
+
+A silent seat nobody is told of, 2026-12-30.
+Found by proof A on 0ba5f9887d: a logo seat silent for 30 days raised no
+row for the team; the client did get the delay lines.
+Test first (tests/order-net-silent.test.ts): 4 of 6 red before.
+Mend: packages/worker-service/src/order-net.ts: after a step's third
+silence its next try no longer counts as care, so the net files its one
+row, says since when, and closes it when the agent is back.
+After: 34 of 34 (order-net, order-net-silent); types clean.
+
+The button of a delivered content order said "Download your website"
+(proof C, in the real chat page, 2026-12-30). Each delivery now says
+whether it is the website or files; the page, the app's interface and its
+published description carry it. thread-download.test.tsx, social-view,
+thread-world, client-api 77 of 77, client-sdk 44 of 44.
+
+A silent writer of a changed ad (found by reading, proof B, 2026-12-30):
+three silences ended the asking until a person marked the row done. Now
+no try is counted: 10 minutes, 1 hour, then every 6 hours, one row after
+the third, closed when the change is written. ads-rewrite-held 2 of 2;
+ads, search, booked-day and order-net-silent: 76 files, 715 pass. A
+silence wrapped in another error is read as silence too.
+Support answers were on the same list: read, and they go on by their own
+clock after the row (support-reask.ts), so nothing was changed.
+
+7. A logo order that only waits for the client (its facts, its brief, its
+   review) was told to the team as standing still, and to the client as
+   late, from the first day: the watch read the website's list of client
+   steps. It reads the logo's own now. Test order-net-client-turn: 3 of 21
+   red before, 21 of 21 after; every client step of a website, a logo and
+   an ads order is walked for 40 days.
+8. Readers of a verdict that took one quoted by a seat that saw nothing:
+   mended in tools and packages; a test refuses a new one.

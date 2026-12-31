@@ -62,27 +62,9 @@ async function spendRaises(
   store: Store, client: string, a: MarketingAction, today: string,
 ): Promise<MarketingRaise[]> {
   const period = await marketingPeriodAt(store, client, today) ?? "";
-  const base = { amount: a.amount,
-    remaining: await remainingOf(store, client, a, period) };
-  if (a.allowedBy.by !== "standing") {
-    return marketingRaisesOf(marketingFlagSpend(base),
-      "spend-above-a-limit");
-  }
-  const rec = await store.get(client, "standing-release",
-    a.allowedBy.record);
-  const use = await store.get(client, "standing-usage",
-    `${a.allowedBy.record}/${period}`);
-  const limits = rec.ok ? rec.record.limits : undefined;
-  // A record not active, or not in its dates on the due day, cannot be
-  // relied on for its limits.
-  const usable = rec.ok && rec.record.status === "active"
-    && rec.record.start <= today && today <= rec.record.end;
-  return marketingRaisesOf(marketingFlagSpend({ ...base,
-    perActionCap: limits?.perActionCap, budgetCap: limits?.budgetCap,
-    spent: use.ok ? use.record.amountSpent : undefined,
-    usageRowMissing: !use.ok && use.code === "not-found",
-    // A record that cannot be read has limits that cannot be read.
-    ...(usable ? {} : { perActionCap: "0.00" }) }), "spend-above-a-limit");
+  return marketingRaisesOf(marketingFlagSpend({ amount: a.amount,
+    remaining: await remainingOf(store, client, a, period) }),
+  "spend-above-a-limit");
 }
 
 async function advertRaises(

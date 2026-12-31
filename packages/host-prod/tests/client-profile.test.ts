@@ -16,7 +16,8 @@ const nothing = async () => ({ ok: false as const });
 // a host whose database must not be asked for the profile here
 const host = { time: { iso: () => "2026-12-22T10:00:00.000Z" },
   db: { query: async () => { throw new Error("the wrong store"); } },
-  ports: { store: { get: nothing, list: nothing } },
+  ports: { store: { get: nothing,
+    list: async () => ({ ok: true as const, records: [] }) } },
 } as unknown as ProdHost;
 
 describe("the profile store", () => {

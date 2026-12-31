@@ -6,10 +6,14 @@
 // through the knowledge door, each by the seat the machine names. Nothing
 // here is scripted: a seat's answer that is not what was asked for is
 // refused and the step is tried again by the next tick.
+import { marketingPointsIn } from "@payroll/contract/holding";
+import { aloneOf, aloneSaid, madeOf, unlabelled }
+  from "../../../tools/lib/strict-answer.mjs";
 import { marketingJobSeen } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import path from "node:path";
+import { publicDoor } from "./public-door";
 import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import { audit } from "@payroll/marketing-site-audit";
 import { sectionOf } from "@payroll/marketing-site-audit";
@@ -112,10 +116,8 @@ const shown = (set: ChangeSet) => ({ site: set.site,
 const turnsOf = (t: MarketingTalk) =>
   (t.turns ?? []).map((x) => ({ by: x.by, kind: x.kind, text: x.text }));
 
-export function replyOf(text: string): { words: string; drop: string[] } {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const j = m ? JSON.parse(m[0]) as { words?: unknown; drop?: unknown }
-    : null;
+function replyFrom(got: unknown): { words: string; drop: string[] } {
+  const j = got as { words?: unknown; drop?: unknown } | null;
   if (!j || typeof j.words !== "string" || !j.words.trim()
     || !Array.isArray(j.drop) || j.drop.some((d) => typeof d !== "string")) {
     throw new Error("the seat's answer is not a reply");
@@ -123,15 +125,18 @@ export function replyOf(text: string): { words: string; drop: string[] } {
   return { words: j.words, drop: j.drop as string[] };
 }
 
+/** The maker's reply: made content, which the approver judges next. */
+export const replyOf = (text: string) => replyFrom(madeOf(text));
+
 /** The ruler's answer: a reply that says whether the set stands. */
-function rulingOf(text: string) {
-  const got = replyOf(text);
-  const { stands } = JSON.parse(/\{[\s\S]*\}/.exec(text)![0]) as
-    { stands?: unknown };
+export function rulingOf(text: string) {
+  const said = aloneSaid(text);
+  const got = replyFrom(said);
+  const { stands } = said as { stands?: unknown };
   if (typeof stands !== "boolean") {
     throw new Error("the ruling does not say whether the set stands");
   }
-  return { ...got, stands };
+  return { ...got, stands, points: marketingPointsIn(text) };
 }
 
 const SYSTEM = "You are the senior seat that approves a change set for a "
@@ -151,8 +156,8 @@ const SYSTEM = "You are the senior seat that approves a change set for a "
 /** The seat's answer, or a refusal: nothing else is taken as a verdict. */
 export function verdictOf(text: string): { verdict: "approved" | "returned";
   notes: string[] } {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const j = m ? JSON.parse(m[0]) as { verdict?: unknown; notes?: unknown }
+  const m = aloneOf(unlabelled(text));
+  const j = m ? m as { verdict?: unknown; notes?: unknown }
     : null;
   if (!j || (j.verdict !== "approved" && j.verdict !== "returned")
     || !Array.isArray(j.notes)
@@ -178,9 +183,12 @@ export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
   wordpress?: (client: string) =>
   Promise<{ wp: FixDoor & PageReader; log?: FixLog } | null>;
   /** The client's profile (4zq) as the block a writer's task carries. */
-  profile?: ProfileOf };
+  profile?: ProfileOf;
+  /** What the client called public: the pack's files pass it (5dq). */
+  publicOf?: (client: string) => Promise<string[]> };
 
-export type ProfileOf = (client: string) => Promise<string>;
+export type ProfileOf = (client: string, order?: string) =>
+  Promise<string>;
 
 /** The fix lane of the order over the client's own WordPress: the
  * changes are worked out by reading it, and written only after their yes
@@ -212,6 +220,7 @@ export function searchDoors(o: DoorOpts): SearchPorts {
   const fixes = fixesOf(o);
   return {
     ...(fixes ? { fixes } : {}),
+    ...(o.publicOf ? { publicOf: o.publicOf } : {}),
     audit: async (step, site) => {
       const a = await read(site);
       if (step === "audit-technical") {
@@ -241,13 +250,17 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       await o.ask({ role: talk.ruler!, system: RULING,
         task: JSON.stringify({ ...shown(set), seen,
           turns: turnsOf(talk) }) + await knownOf(o, client) }))),
-    takeBack: marketingRuling(async (set, talk, question, client) => o.ask({
-      role: talk.ruler!, system: question,
-      task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) })
-        + await knownOf(o, client) })),
+    takeBack: marketingRuling(async (set, talk, question, seen, client) =>
+      o.ask({ role: talk.ruler!, system: question,
+        task: JSON.stringify({ ...shown(set), seen, turns: turnsOf(talk) })
+          + await knownOf(o, client) })),
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE_FORM, task: talk.answer! })),
-    store: folderStore(path.join(o.out, "pack")),
+    store: async (order: SearchOrder, files) => {
+      publicDoor(Object.values(files), await o.publicOf?.(order.client)
+        ?? []);
+      await folderStore(path.join(o.out, "pack"))(order, files);
+    },
     storeZip: keepSearchZip,
     facts: reportFacts({ ask: o.ask, now: o.now
       ?? (() => new Date().toISOString()),
@@ -257,7 +270,7 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       ?? (() => new Date().toISOString()),
     ...(o.gsc ? { gsc: o.gsc } : {}) }),
     report: async (order) => {
-      const known = await o.profile?.(order.client) ?? "";
+      const known = await o.profile?.(order.client, order.id) ?? "";
       // the client's languages only, never one more (5bf)
       const said = languagesOf(order).map((l) => l === "ar"
         ? "Arabic" : "English").join(" then ");

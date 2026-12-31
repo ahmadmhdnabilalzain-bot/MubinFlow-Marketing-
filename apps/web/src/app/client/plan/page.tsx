@@ -30,7 +30,7 @@ export default async function Plan() {
   if (!tiers.ok) return <Refusal code={tiers.code} message={tiers.message} />;
   if (!money.ok) return <Refusal code={money.code} message={money.message} />;
   const today = uaeDayAt();
-  const mine = money.value.orders.filter((o) => o.tier !== "study");
+  const mine = money.value.orders;
   const order = mine.find((o) => today >= o.period.start
     && today <= o.period.end) ?? mine[0];
   const o = await getTranslations("me.orders");
@@ -53,7 +53,7 @@ export default async function Plan() {
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-lg font-semibold">{named.length
             ? <ServiceNames of={named} lang={lang} />
-            : name(order.tier)}</h2>
+            : t("title")}</h2>
           {paymentsOn() && (order.state === "paid" || owed)
             ? <Badge tone={order.state === "paid" ? "accent"
             : "warn"}>{t(`orderState.${order.state}` as never)}</Badge>
@@ -91,14 +91,10 @@ export default async function Plan() {
           {t("version", { n: tiers.value.version })}</p>
         <div className="grid items-start gap-3 lg:grid-cols-3">
           {tiers.value.tiers.map((x) => {
-            const mine = order?.tier === x.tier;
-            return <Card key={x.tier} data-testid={`tier-${x.tier}`}
-              className={mine ? "border-accent ring-2 ring-accent/20"
-                : ""}>
+            return <Card key={x.tier} data-testid={`tier-${x.tier}`}>
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <h3 className="text-base font-semibold">{name(x.tier)}
                 </h3>
-                {mine ? <Badge tone="accent">{t("yours")}</Badge> : null}
               </div>
               {paymentsOn() && !x.unpriced ? <p className="mb-3 flex
                 flex-wrap items-baseline

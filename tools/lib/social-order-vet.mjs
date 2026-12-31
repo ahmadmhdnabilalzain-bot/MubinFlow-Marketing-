@@ -13,7 +13,7 @@ import {
 import { sameScript } from './social-order-script.mjs';
 import { keptBytes } from './needed-file.mjs';
 import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
-import { assertApproved } from './social-script-approval.mjs';
+import { assertMayMake, signedBody } from './social-video-brief.mjs';
 import { assertWritten } from './social-writer-seat.mjs';
 import { heldFile } from './talk-say.mjs';
 import { settleWishes } from './wish-checks.mjs';
@@ -68,15 +68,16 @@ export function vettingDoors(k) {
   // `filmOf` has already asserted the script's approval
   const gen = (c, o) => async (a) => makeGenFilm({ ...a, approved: true,
     d: genPorts
-    ? await genPorts(c, o, a.dir) : await realPorts(c, o, a.dir) });
-  const realPorts = async (c, o, d) => (await import(
+    ? await genPorts(c, o, a.dir) : await realPorts(c, o, a.dir, a.id) });
+  const realPorts = async (c, o, d, id) => (await import(
     './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,
     dir: d, via: 'loop',
-    brief: { ...await briefOf(c, o), order: o } });
+    brief: { ...await briefOf(c, o), order: o,
+      videoBrief: signedBody(dir(c, o), id) } });
   // the one door to a video's voice and film
   const filmOf = async (c, o, id, w, plate) => {
     assertWritten(id, w);
-    assertApproved(dir(c, o), id, w);
+    assertMayMake(dir(c, o), id, w);
     return makeFilm({ w, id, mp: motion, plate: plate
       ?? await plateOf(c, o, id, w), dir: dir(c, o), gen: gen(c, o),
     files: await clientFiles(c, o) });

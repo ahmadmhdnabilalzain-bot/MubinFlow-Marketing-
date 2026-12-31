@@ -39,7 +39,7 @@ a cell with no source says "Not known:" and who is asked.
 | Rounds per deliverable | proposal | social 1 round, free |
 | Round clock | preview email | approved after 48 h silence |
 | Approver and turnaround | set-up screen | Dr Reem, 24 h |
-| Term and start date | terms record | 6 months from plan approval |
+| Term and start date | terms record | 6 months from payment |
 | Media budget and cap | set-up screen | AED 25,000, owner Faisal |
 | Exclusions | proposal | no video shoots, no influencer fees |
 | Assets the client supplies | brief | logo masters, photos by day 5 |

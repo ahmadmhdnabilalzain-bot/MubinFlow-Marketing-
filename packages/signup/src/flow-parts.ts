@@ -31,3 +31,10 @@ export function atJobPrice(o: Order, netFils: number): Order {
     description: `Your ${o.service}, full price`, quantity: 1,
     unitFils: netFils, netFils }], netFils, grossFils: netFils };
 }
+
+/** The order of a named service: one line at its full price. */
+export function serviceDraft(service: NonNullable<Order["service"]>,
+  netFils: number) {
+  const { lines, grossFils } = atJobPrice({ service } as Order, netFils);
+  return { service, lines, netFils, grossFils };
+}

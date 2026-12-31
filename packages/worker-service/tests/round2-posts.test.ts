@@ -8,6 +8,7 @@ import { AT, store } from "./posts-kit";
 const HASH = "ab".repeat(32);
 const doc = (artifact: string, key: string | undefined, body: object,
   status = "released") => ({ key, period: "2026-12", body,
+  jobNumber: "C-0001-J001",
   envelope: { artifact, version: 1, status } });
 const ids = ["rim_202612_001", "rim_202612_002"];
 const calendar = doc("content-calendar", undefined, {
@@ -25,18 +26,22 @@ const copy = doc("copy-deliverable", "rim-202612-001", { assets: [
 
 describe("an approved piece", () => {
   it("becomes a post at its slot, held for the client", async () => {
-    const x = store([calendar, copy, film("rim-202612-001")]);
+    const x = store([calendar, copy,
+      { ...film("rim-202612-001"), jobNumber: "C-0001-J001" }]);
     const got = await storeApprovedPosts(x.s, "acme", AT);
     expect(got).toMatchObject([{ piece: "rim-202612-001",
       state: "stored" }]);
     const post = MarketingPost.parse([...x.all["post"]!.values()][0]);
+    // the job it was made in travels with it
     expect(post).toMatchObject({ platform: "instagram",
+      jobNumber: "C-0001-J001",
       // a film names its frame-rate class, or no platform takes it
       kind: "short-video", rateClass: "film",
       dueAt: "2026-12-28T15:30:00.000Z",
       words: "Fresh today.\n\nطازج اليوم." });
     const action = MarketingAction.parse(
       [...x.all["action"]!.values()][0]);
+    expect(action.jobNumber).toBe("C-0001-J001");
     expect(action).toMatchObject({ state: "held", carriesArabic: true,
       allowedBy: { by: "awaiting", person: "client" } });
     // the slot is written as its documents are filed: one spelling

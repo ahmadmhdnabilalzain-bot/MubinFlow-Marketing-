@@ -21,7 +21,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement,
     className={cn(field, "min-h-28 py-3 leading-6", className)} {...p} />);
 Textarea.displayName = "Textarea";
 
-type FieldProps = { label: string; hint?: string; error?: string;
+type FieldProps = { label: React.ReactNode; hint?: string; error?: string;
   id: string; children: React.ReactElement<Record<string, unknown>> };
 
 /** Label above, hint below; an error replaces the hint, with an icon

@@ -1,6 +1,7 @@
 // The runner: runs the task's agent against a model session, with
 // only its own prompt and tools, and records the run.
 import { longWatch, past, type LongRun } from "./long-run";
+import { endFault } from "../../../tools/lib/seat-silence.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -17,6 +18,9 @@ import { lifecycleOf } from "../../../tools/lib/gen-loop-lifecycle.mjs";
 import { Budget, costFlag } from "./budget";
 import { readAgentFile, type AgentFile } from "./definition";
 import { asData, buildSystemPrompt } from "./prompt";
+import {
+  marketingAsRuling, marketingModelNow,
+} from "@payroll/contract/ruling";
 import { buildFirstMessage } from "./standards";
 import { scrub, scrubText } from "./scrub";
 import { toolNamesFor, loopOf } from "./subsets";
@@ -49,6 +53,9 @@ export type RunnerConfig = {
   /** The jobs folder of the usage gateway (LEDGER 4la): every paid
    * call a run makes is metered under the task's job and step. */
   jobsRoot?: string;
+  /** The client's own confirmed answers this task's seat reads; the
+   * host gives `storedAnswers`. */
+  answers?: (t: MarketingTask) => Promise<string>;
   /** The services of the job (`org/services.json` ids), or a lookup
    * of them for a task (LEDGER 4on). */
   services?: readonly string[]
@@ -86,9 +93,7 @@ export function sessionFor(model: string, cfg: RunnerConfig): ModelSession {
   throw new Error(`no model session for the model "${model}"`);
 }
 
-function why(e: SessionEnd, ok: boolean, stop?: string):
-  string | undefined {
-  if (stop) return stop;
+function why(e: SessionEnd, ok: boolean): string | undefined {
   if (e.reason === "aborted") return "the run was stopped";
   if (e.reason === "error") return `model session: ${e.error ?? "failed"}`;
   return ok ? undefined : "the run did not finish";
@@ -149,9 +154,13 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
         return marketingRefuse("unavailable", "review held (4ua): the "
           + "document waits for its review, nothing is signed off");
       }
-      agent = { ...agent, model: lc.modelFor(agent.model) };
-      const run = await one({ ...cfg, preamble: lc.block }, stamp, agent, t,
-        tools, services);
+      // a task that asks a ruling goes out, whole, as a ruling (5dh)
+      const asked = <T>(work: () => T) => t.ruling
+        ? marketingAsRuling(work) : work();
+      agent = { ...agent,
+        model: asked(() => marketingModelNow(lc.modelFor(agent.model))) };
+      const run = await asked(() => one({ ...cfg, preamble: lc.block },
+        stamp, agent, t, tools, services));
       cfg.onLoop?.(lc.record({ ok: run.state === "done",
         model: run.model }));
       return marketingOk({ run });
@@ -159,6 +168,11 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
   };
   return marketingGuard(port, "unavailable");
 }
+
+const answersOf = async (cfg: RunnerConfig, t: MarketingTask) => {
+  const said = await cfg.answers?.(t);
+  return said ? `\n\n${said}` : "";
+};
 
 async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   agent: AgentFile, t: MarketingTask,
@@ -177,7 +191,8 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const ruled = cfg.talks ? await marketingRuledBeside(cfg.talks, t) : "";
   const first = `${cfg.preamble ? `${cfg.preamble}\n\n` : ""}${
     buildFirstMessage(cfg.root, t)}${
-    ruled ? `\n\n${asData("the talk on file", ruled)}` : ""}`;
+    ruled ? `\n\n${asData("the talk on file", ruled)}` : ""}${
+    await answersOf(cfg, t)}`;
   const only = toolNamesFor(cfg.root, agent.id, t);
   const tools = sessionTools(agent, only);
   // a talk turn reaches no paid search either
@@ -188,8 +203,6 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     model: agent.model, limits: cfg.limits,
     tools: [...tools.map((x) => x.name), ...native] });
   const ctl = new AbortController();
-  // the first limit to stop a run is the one it is reported as ended by
-  let stop: string | undefined;
   const long = longWatch({ client: t.client, run: t.id,
     jobNumber: t.jobNumber, agent: t.agent }, cfg.onLong);
   const inner = makeDispatch({ agent, host, record,
@@ -203,7 +216,6 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   };
   let end: SessionEnd;
   try {
-    if (stop) throw new Error(stop);
     const session = sessionFor(agent.model, cfg);
     end = await withUsage({ job: t.jobNumber, step: t.artifact,
       role: t.agent, root: cfg.jobsRoot,
@@ -252,9 +264,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   }
   long.done();
   const secs = (Date.now() - t0) / 1000;
-  if (stop) end = { ...end, costMicros: Math.max(end.costMicros,
-    budget.spentMicros()), usage: end.usage };
-  const reason = why(end, end.reason === "finished", stop);
+  const reason = why(end, end.reason === "finished");
   const over = past(end.turns, secs, cfg.limits);
   const endedAt = await stamp();
   const flag = costFlag(budget.expectedMicros(), end.costMicros, end.turns,
@@ -270,6 +280,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     seconds: secs });
   await chain;
   if (!lost) await end.recorded?.().catch(() => {});
+  // a seat not reached is no run: the fault goes on to who keeps the clock
+  const unheard = endFault(end);
+  if (unheard) throw unheard;
   return MarketingAgentRun.parse({ id: cfg.ids(), client: t.client,
     task: t.id, agent: t.agent, model: agent.model.slice(0, 80),
     state: reason ? "failed" : "done", usage: { inputTokens:

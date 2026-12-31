@@ -4,7 +4,8 @@ import type { MarketingNeverId } from "@payroll/contract";
 import { marketingMayCarryOut } from "../../src/marketing/carry-out";
 import type { MarketingCarryInput } from "../../src/marketing/carry-out";
 import {
-  action, classBy, HASH2, operatorRelease, release, request, uid,
+  action, classBy, paidByPerson, HASH2, operatorRelease, release, request, uid,
+  spendFacts,
 } from "./outward-kit";
 import type { Class } from "./outward-kit";
 
@@ -176,9 +177,8 @@ describe("what is not carried out", () => {
       .toBe("invalid-request");
   });
   it("a limit is not answered by a release", () => {
-    const p = classBy((x) => x.kind === "paid" && x.level2 === "standing"
-      && x.owner !== "all");
-    const i = input(p, {}, { level: 2, amount: "100.01" });
-    expect(code({ ...i, releases: [release()] })).toBe("spend-above-limit");
+    const i = input(paidByPerson(), {}, { amount: "100.01",
+      spend: spendFacts({ budget: "100.00" }) });
+    expect(code({ ...i, releases: [release()] })).toBe("above-budget");
   });
 });

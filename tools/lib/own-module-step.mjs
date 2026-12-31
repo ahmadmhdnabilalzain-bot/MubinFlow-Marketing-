@@ -11,7 +11,7 @@ import { atHome } from './talk-home.mjs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels, reviewHeld } from './gen-loop-config.mjs';
-import { jsonOf, parseReview } from './gen-loop-record.mjs';
+import { parseReview, madeJson } from './gen-loop-record.mjs';
 import { judgeTalk, latestTalk, meteredSay, ruledMet, ruledStop,
   talksAt, upSeats }
   from './judge-talk.mjs';
@@ -66,9 +66,9 @@ async function written(ctx, deps, plan, need, faults, models) {
     .filter(Boolean).join('\n\n');
   const said = await asked(ctx, deps, 'web-developer', models.draft,
     ['live-3d-scene', 'opening-interaction'], task);
-  const code = String(jsonOf(said.text, 'the module').code ?? '');
+  const code = String(madeJson(said.text, 'the module').code ?? '');
   const built = await bundle(code, deps);
-  const words = String(jsonOf(said.text, 'the module').words ?? '').trim();
+  const words = String(madeJson(said.text, 'the module').words ?? '').trim();
   return { id: slug(need.what), need, code, words,
     costUsd: said.costUsd ?? 0, ...built };
 }
@@ -150,7 +150,7 @@ async function wordsOf({ ctx, deps, models, silence }, faults, made) {
   const said = await asked(ctx, deps, 'web-developer', models.draft,
     ['live-3d-scene'], `${SAY_TASK}\n\n${faults.join('\n')}\n\n${
       made.code}`);
-  const words = String(jsonOf(said.text, 'the answer').words ?? '').trim();
+  const words = String(madeJson(said.text, 'the answer').words ?? '').trim();
   if (words) return words;
   await silence('web-developer');
   throw new Error('talk: web-developer gave no words, asked twice');

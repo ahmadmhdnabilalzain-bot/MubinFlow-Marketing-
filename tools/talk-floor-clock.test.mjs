@@ -38,7 +38,8 @@ async function unanswered() {
 
 async function filed() {
   const w = world({});
-  const out = path.join(w.jobs, 'WL-15', 'floor', 'logo.verdict.json');
+  const out = path.join(w.jobs, 'internal', 'WL-15', 'floor',
+    'logo.verdict.json');
   keepJson(out, { jobNumber: 'WL-15', talk: { id: ID },
     orderFile: w.order });
   const shelf = talkShelf(path.dirname(out));
@@ -84,7 +85,8 @@ const REFUSES = async () => ({ lifted: false, why: 'a hard matter' });
 /** Three refusals take it up; the manager then says nothing. */
 async function muteRuler(lift = LIFTS) {
   const w = world({});
-  const out = path.join(w.jobs, 'WL-15', 'floor', 'logo.verdict.json');
+  const out = path.join(w.jobs, 'internal', 'WL-15', 'floor',
+    'logo.verdict.json');
   const shelf = talkShelf(path.dirname(out));
   const asked = [];
   const seats = { rule: async (t) => { asked.push(t.ruler); return ''; },

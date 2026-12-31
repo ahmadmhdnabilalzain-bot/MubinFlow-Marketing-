@@ -13,7 +13,9 @@ const GONE = '\\bapp[-_ ]?(install|promotion)|OUTCOME_APP|goals\\.installs'
 const GUARD = ['packages/engine/src/marketing/flags.ts',
   'packages/engine/src/marketing/flags-routes.ts',
   'packages/engine/src/marketing/utm-events.ts',
-  'packages/contract/src/marketing-policy.ts'];
+  'packages/contract/src/marketing-policy.ts',
+  // reads an old stored document without the field that left
+  'packages/marketing/src/marketing/ports/stored-upgrade.ts'];
 
 const hits = () => {
   try {

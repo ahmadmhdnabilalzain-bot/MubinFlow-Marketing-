@@ -21,6 +21,10 @@ export function stagedReplyProps(
   service: MarketingIntakeChatState["service"]) {
   const set = marketingIntakeSet(service);
   return {
+    asking: { type: "array", items: { enum:
+      [...marketingIntakeKnown(service)] }, description: "The `field` "
+      + "of each line `say` asks the client for; empty when it asks for "
+      + "none (an answer, or a list to confirm)." },
     sector: { type: "object", required: ["words", "id"], description:
       "Set from the client's first answer about what the business does: "
       + "`words` is the client's own words, `id` the sector they match "
@@ -217,8 +221,10 @@ export function stagedChatRules(
     + "the host sent your last try back: put its gaps to the client in "
     + "your own words, as a person would.",
     "Ask one question after the other, in plain words, with everything "
-    + "the client needs to answer it. Keep the draft brief itself in "
-    + "`brief`, not in `say`. "
+    + "the client needs to answer it: one line at a time, named in "
+    + "`asking` (a reply that asks for more is sent back). One list of "
+    + "what you understood, to confirm, asks none. Keep the draft brief "
+    + "itself in `brief`, not in `say`. "
     + "Never write a \"Still to settle\" section: the system lists what "
     + "is unanswered. "
     + "When the client will check something, record it in the brief "

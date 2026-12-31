@@ -1,6 +1,8 @@
 // A seat's turn holds only words that seat said. Where it said none the
 // call is refused and nothing moves; what code measured is an event
 // beside the words, never the words themselves.
+import { pointedSeats }
+  from "../../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingAdjustmentReviewed, marketingIntakeAsked,
@@ -65,14 +67,14 @@ describe("the reading of a draft brief", () => {
     "2026-12-26T09:00:00.000Z", enough: false, gaps: [] };
   it("opens no talk on a refusal with no words", async () => {
     const r = await m2aRig();
-    await expect(marketingIntakeJudged(r.ports.store, at))
+    await expect(marketingIntakeJudged(r.ports.store, { ...at, draft: "{}" }))
       .rejects.toThrow("gave no words");
     expect(await talks(r.ports.store, "intake-review")).toEqual([]);
   });
   it("files the reviewer's words where it listed no gap", async () => {
     const r = await m2aRig();
     await marketingIntakeJudged(r.ports.store,
-      { ...at, words: "Who is it for?" });
+      { draft: "{}", ...at, words: "Who is it for?" });
     const [t] = await talks(r.ports.store, "intake-review");
     expect(spoken(t)).toEqual(["Who is it for?"]);
   });
@@ -101,17 +103,24 @@ describe("the manager's ruling on a draft brief", () => {
   const ruled = async (enough: boolean) => {
     const r = await m2aRig();
     const store = r.ports.store;
-    const ruler = {
-      rule: async () => ({ enough, words: "Name who it is for." }),
-      have: async () => ({ confirmed: true, words: "Understood." }) };
+    const shown: unknown[] = [];
+    const ruler = pointedSeats({
+      rule: async (_t: unknown, seen: unknown) => {
+        shown.push(seen);
+        return { enough, words: "Name who it is for." };
+      },
+      have: async () => ({ confirmed: true, words: "Understood." }) });
     let j = { enough: false, held: null as string | null };
     for (let n = 1; n <= 4; n += 1) {
       await marketingIntakeAsked(store,
         { ...at, work: 1, words: `Draft ${n}.` });
       j = await marketingIntakeJudged(store, { ...at, enough: false,
-        work: 1, gaps: ["no audience"], words: "Still none." }, ruler);
+        work: 1, gaps: ["no audience"], words: "Still none.",
+        draft: "THE DRAFT", form: { goal: "more walk-ins" } }, ruler);
     }
     const talk = async () => (await talks(store, "intake-review"))[0];
+    expect(shown[0]).toMatchObject({ work: "THE DRAFT",
+      client: expect.stringContaining("more walk-ins") });
     return { store, j, talk };
   };
   it("files the ruling in the manager's words, with what stands",
@@ -133,7 +142,8 @@ describe("the manager's ruling on a draft brief", () => {
       { ...at, work: 2, words: "I named who it is for." });
     expect(asked).toEqual({ open: ["Name who it is for."], silent: false });
     expect((await no.talk()).acted).toBeUndefined();
-    const j = await marketingIntakeJudged(no.store, { ...at, enough: true,
+    const j = await marketingIntakeJudged(no.store, { draft: "{}", ...at,
+      enough: true,
       gaps: [], words: "Named now.", work: 2,
       made: "I named who it is for." });
     expect(j).toEqual({ enough: true, held: null });

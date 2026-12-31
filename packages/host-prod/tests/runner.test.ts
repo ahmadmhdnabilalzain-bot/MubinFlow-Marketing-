@@ -36,7 +36,7 @@ async function world() {
     business: "Demo Bakery", email: OWNER, createdAt: at });
   await s.create(CLIENT, "signup-order", { id: "o1", client: CLIENT,
     period: { start: "2026-12-07", end: "2027-01-05", days: 30 },
-    tier: "website", lines: [{ kind: "service", description: "Site",
+    lines: [{ kind: "service", description: "Site",
       quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
     grossFils: 100, 
     state: "awaiting-payment", notices: [], createdAt: at });
@@ -92,7 +92,8 @@ describe("three days of the clock's work, by two runners", () => {
       const stepsA = runnerSteps(w.a, w.wiring(w.a), "a");
       const stepsB = runnerSteps(w.b, w.wiring(w.b), "b");
       const sched = (ss: RunnerStep[]) => ss.map((s) => s.id);
-      expect(sched(stepsA)).toEqual(["scheduler", "paid", "jobs",
+      // the order rules after the order jobs: one reminder a day
+      expect(sched(stepsA)).toEqual(["paid", "jobs", "scheduler",
         "tool-wait",
         "lessons-export", "site-bar", "delivery", "mail-outbox",
         "commerce-release",

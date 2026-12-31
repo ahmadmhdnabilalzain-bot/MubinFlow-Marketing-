@@ -12,7 +12,7 @@ import { serveWorker } from "../../packages/host-prod/src/worker";
 import { handInAdFiles } from "./ad-files";
 import { recordedPlatform } from "./ads-drive";
 import { signedPaid } from "./kit";
-import { clientYes, signedChat, walkBrief } from "./signed-intake";
+import { signedChat, walkBrief, yesStands } from "./signed-intake";
 import { openAsApp, SECRET, signUp, world, type World } from "./world";
 
 const SERVICES = ["website", "logo-identity", "organic-social",
@@ -29,13 +29,7 @@ async function toTheLink(w: World, service: (typeof SERVICES)[number]) {
   }
   await signedChat(w, up.client, up.order.id, service);
   await walkBrief(w, up.client);
-  const briefs = await w.h.ports.store.list(up.client, "document",
-    (d) => d.envelope.artifact === "client-brief"
-      && d.envelope.status === "signed-off");
-  if (!briefs.ok) throw new Error(briefs.message);
-  for (const r of briefs.records) {
-    await clientYes(w, up.client, r.record.envelope.version);
-  }
+  expect(await yesStands(w, up.client)).toBe(1);
   const asked = await w.s.flow.pay(up.client, up.order.id,
     { success: "/ok", cancel: "/no" });
   expect(asked.ok, JSON.stringify(asked)).toBe(true);
@@ -45,7 +39,7 @@ async function toTheLink(w: World, service: (typeof SERVICES)[number]) {
 async function pay(w: World, client: string, order: string) {
   const kept = (await w.s.book.order(client, order))!;
   const ev = signedPaid({ session: kept.session!, client, order,
-    amount: (kept.grossFils ?? kept.netFils) - (kept.creditFils ?? 0),
+    amount: kept.grossFils ?? kept.netFils,
     secret: SECRET, nowMs: w.h.time.ms(), id: `j-${order}` });
   expect((await w.s.callback(ev.body, ev.header)).ok).toBe(true);
 }

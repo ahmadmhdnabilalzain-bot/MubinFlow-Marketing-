@@ -7,6 +7,7 @@ import { marketingFormChanged } from "@payroll/marketing/marketing";
 import {
   parseMarketingAdsForm, type MarketingAdsForm,
 } from "@payroll/contract";
+import { formInForce, keepAgreed, waitsForYes } from "./ads-agreed";
 import { adsFieldsOf } from "./ads-checkout";
 import { adsFormStore } from "./ads-form";
 import type { ProdHost } from "./build";
@@ -34,11 +35,15 @@ async function lowered(h: ProdHost, client: string, order: string,
  * is written, so a failure leaves the form as it was and the next save
  * does it all again. */
 async function changed(h: ProdHost, client: string, order: string,
-  next: MarketingAdsForm, close: ClosePage) {
+  was: MarketingAdsForm, next: MarketingAdsForm, close: ClosePage) {
   const r = await orderOf(h, client, order);
   if (!r) return undefined;
   const aed = next.adBudget.monthlyAed;
-  if (r.record.state === "paid") await lowered(h, client, order, aed);
+  if (r.record.state === "paid") {
+    // what they agreed is kept before the form is written over
+    if (r.record.briefYes) await keepAgreed(h, was);
+    await lowered(h, client, order, aed);
+  }
   else if (r.record.session !== undefined) {
     const shut = await close(client, order);
     if (!shut.ok) {
@@ -89,7 +94,7 @@ export async function adsFormSaved(h: ProdHost, client: string,
   const next = was?.client === client
     ? formOfFields(was, fields) : undefined;
   if (next && !isDeepStrictEqual(adsFieldsOf(was!), adsFieldsOf(next))) {
-    const refused = await changed(h, client, order, next, close);
+    const refused = await changed(h, client, order, was!, next, close);
     if (refused) return refused;
   } else if (!was) await unseen(h, client, order, fields);
   return forms.save(client, order, fields);
@@ -103,6 +108,11 @@ export async function adsBudgetStanding(h: ProdHost, client: string,
   if (!r || form?.client !== client) return undefined;
   const typed = form.adBudget.monthlyAed;
   const agreed = r.record.adYes?.aed;
+  if (r.record.state === "paid" && agreed !== undefined) {
+    const inForce = await formInForce(h, form, !!r.record.briefYes);
+    if (waitsForYes(form, inForce)) return { say: "waits" as const,
+      aed: Math.min(agreed, typed, inForce.adBudget.monthlyAed), typed };
+  }
   if (r.record.state !== "paid") {
     return { say: r.record.briefYes ? "agreed" as const
       : "notAgreed" as const, aed: typed, typed };

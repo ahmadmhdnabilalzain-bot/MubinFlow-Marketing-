@@ -10,7 +10,9 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 test('a rule changed in the ledger needs its digest written again', () => {
-  for (const d of digestFiles(ROOT)) {
+  const digests = digestFiles(ROOT);
+  assert.ok(digests.length > 0);
+  for (const d of digests) {
     assert.equal(read(d.file), d.text, `${d.file} is stale: run `
       + 'node tools/rules-digest.mjs');
   }

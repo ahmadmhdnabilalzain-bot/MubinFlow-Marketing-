@@ -65,7 +65,7 @@ describe("the logo order's stand-in machine", () => {
       const z = (await workOf(r, "c", "o")).zip!;
       expect(z.paths.some((p) => p.startsWith("stamp/"))).toBe(true);
       expect(z.paths.some((p) => /guide/i.test(p))).toBe(true);
-      expect(deliveryZip(files).sha256).toHaveLength(64);
+      expect((await deliveryZip(files)).sha256).toHaveLength(64);
     });
   it("the spend rule asks for payment only", async () => {
     const r = memoryRecords();

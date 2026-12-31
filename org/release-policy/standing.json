@@ -44,55 +44,6 @@
       "inProduct": true
     },
     {
-      "id": "budget-and-bid-limits",
-      "name": "Budget and bid limits",
-      "owner": "ppc-specialist",
-      "basedOn": "budget-allocation",
-      "mustState": [
-        "budget limits",
-        "bid limits",
-        "test reserve",
-        "platforms",
-        "campaigns",
-        "owner",
-        "end date"
-      ],
-      "fromLevel": 1,
-      "inProduct": true
-    },
-    {
-      "id": "budget-move-limits",
-      "name": "Budget move limits",
-      "owner": "performance-lead",
-      "basedOn": "budget-allocation",
-      "mustState": [
-        "channels",
-        "platforms",
-        "campaigns",
-        "step size",
-        "envelope",
-        "owner",
-        "end date"
-      ],
-      "fromLevel": 1,
-      "inProduct": true
-    },
-    {
-      "id": "released-paid-plan",
-      "name": "Released paid plan",
-      "owner": "ppc-specialist",
-      "basedOn": "paid-media-plan",
-      "mustState": [
-        "platforms",
-        "campaigns",
-        "limits",
-        "owner",
-        "end date"
-      ],
-      "fromLevel": 2,
-      "inProduct": true
-    },
-    {
       "id": "routine-client-updates",
       "name": "Routine client updates",
       "owner": "account-manager",

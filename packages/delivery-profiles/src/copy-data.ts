@@ -116,14 +116,4 @@ export const COPY_LIMITS: readonly CopyLimit[] = [
       + "may reach 500 sooner than this count shows; one topic tag, "
       + "1 to 50 characters; at most 5 links"],
     facts: { max: pub("threads-posts"), hashtagsMax: pub("threads-posts") } }),
-  L({ id: "pinterest.title", platform: "pinterest", placement: "pin",
-    field: "title", paid: false, counting: "codepoints", max: 100,
-    recommendedMax: 25,
-    notes: ["only the first 20 to 25 characters may show, 30 in "
-      + "Arabic: put the point first"],
-    facts: { max: pub("pin-specs"), recommendedMax: pub("pin-ad-specs") } }),
-  L({ id: "pinterest.description", platform: "pinterest",
-    placement: "pin", field: "description", paid: false,
-    counting: "codepoints", max: 800,
-    facts: { max: pub("pin-specs") } }),
 ];

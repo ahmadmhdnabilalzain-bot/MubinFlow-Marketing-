@@ -195,6 +195,20 @@ describe("a build with no known end", () => {
 });
 
 describe("a delivered order", () => {
+  it("stays running when silence meets a late ad", async () => {
+    const r = await started();
+    await days(r, 0, 5);
+    const key = `${C}/${ORDER}`;
+    await r.records.put("ads-order", key,
+      { ...await r.state(), late: ["tiktok"] });
+    r.ports.maySpend = async () => {
+      throw Object.assign(new Error("no answer"), { held: true });
+    };
+    await r.tick(at(6 * 24));
+    expect((await r.state()).held.launch).toEqual(["no answer"]);
+    expect((await r.state()).step).toBe("running");
+  });
+
   it("has no row of this kind", async () => {
     const r = await started();
     await days(r, 0, 5);

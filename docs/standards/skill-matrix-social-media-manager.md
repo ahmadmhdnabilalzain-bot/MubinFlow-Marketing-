@@ -220,7 +220,6 @@ Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
   packages/connect-x/tests/publish.test.ts,
   packages/connect-youtube/tests/publish.test.ts,
   packages/connect-threads/tests/publish.test.ts,
-  packages/connect-pinterest/tests/publish.test.ts,
   packages/connect-snapchat/tests/publish.test.ts,
   packages/connect-gbp/tests/publish.test.ts,
   skills/social-media-manager/playbooks/schedule-and-publish.md

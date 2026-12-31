@@ -7,6 +7,8 @@
 // capture's own measures, never from the model. Code compares (the
 // contract), so the verdict is the same whoever reads it. Everything
 // paid or live is a port: the capture and the judge are given in.
+import { aloneOf }
+  from "../../../../../tools/lib/strict-answer.mjs";
 import { EYE_QUESTION }
   from "../../../../../tools/lib/eye-question.mjs";
 import {
@@ -180,9 +182,9 @@ type Absent = Partial<Record<MarketingFloorCriterion, string>>;
 
 /** The judge's scores by letter; throws when one is missing or wrong. */
 export function marketingFloorParse(answer: string): Judged {
-  const m = /\{[\s\S]*\}/.exec(answer);
+  const m = aloneOf(answer);
   if (!m) throw new Error("floor judge: the answer had no scores");
-  const j = JSON.parse(m[0]) as Judged;
+  const j = m as unknown as Judged;
   for (const l of LABELS) {
     for (const c of MARKETING_FLOOR_JUDGED) {
       const v = j[l]?.[c];

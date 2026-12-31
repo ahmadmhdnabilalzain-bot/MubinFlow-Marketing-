@@ -23,7 +23,7 @@ beforeAll(async () => {
   w = await jobWorld();
   const start = new Date(Date.now() + 90 * 86_400_000).toISOString()
     .slice(0, 10);
-  const c = await w.w.flow.choose(CLIENT, "lean", { start, days: 30 },
+  const c = await w.w.flow.choose(CLIENT, { start, days: 30 },
     "logo-identity");
   if (!c.ok) throw new Error(c.message);
   order = c.order.id;
@@ -63,22 +63,6 @@ describe("the logo screen's seat", () => {
       { kind: "pick", concept: "c1-1" }, { kind: "accept" }] as const) {
       expect(await logoDo(w.member, CLIENT, order, a)).toBe("owner-only");
     }
-  });
-});
-
-describe("a fact asked on the thread", () => {
-  it("takes the answer there, and the owner's words are kept", async () => {
-    const r = serviceRecords()!;
-    const events = logoEvents(r);
-    await events.add(CLIENT, order, { kind: "facts-asked",
-      fact: "public phone", at: new Date().toISOString() });
-    expect(await openQuestionFor(w.owner, CLIENT))
-      .toEqual({ job: order, ask: null });
-    expect(await threadSay(w.owner, CLIENT, { chat: "facts", job: order },
-      "+971 4 555 0182")).toMatchObject({ ok: true });
-    expect((await events.list(CLIENT, order)).at(-1)).toMatchObject({
-      kind: "facts-given", text: "+971 4 555 0182" });
-    expect((await openQuestionFor(w.owner, CLIENT))?.job).not.toBe(order);
   });
 });
 

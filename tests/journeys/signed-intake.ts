@@ -20,8 +20,6 @@ import { allOf, holding, inFull, opening, yesReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { loadFixture } from
   "../../packages/contract/tests/marketing-fixture";
-import { marketingApproveDocument } from
-  "../../packages/marketing/src/marketing/services/queue-document";
 import { POSITIONING, wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 import { spendGates } from "../../packages/worker-service/src";
@@ -40,7 +38,8 @@ const SITE = "flourandfig.ae";
 const PRINTED: Record<string, string> = {
   names: "Demo Bakery / مخبز ديمو", legalName: "Demo Bakery / مخبز ديمو",
   services: "Custom cakes, Cupcakes", servicesAr: "كعك مخصص، كب كيك",
-  aboutAr: "مخبز منزلي للكعك المخصص", addressAr: "القوز، دبي" };
+  aboutAr: "مخبز منزلي للكعك المخصص", addressAr: "القوز، دبي",
+  publicPhone: "+971 4 000 0000", publicEmail: "hello@demo-bakery.example" };
 
 /** What the client answers, line by line, in the words they say it. */
 export const answersOf = (s: MarketingIntakeService, site = SITE) =>
@@ -182,17 +181,25 @@ async function agentStep(task: Task, tools: Tools,
   const known = [...(first.message ?? "").matchAll(
     /snapshot\.(\w+): the client's own notes already answer/g)]
     .map((m) => m[1]!);
-  return known.length === 0 ? first : submit(answered(body, known));
+  // an ads client's budget on the form is theirs: the sum they gave
+  const spend = /budget\.mediaMonthly: the client's own notes already/
+    .test(first.message ?? "")
+    ? /AED\s?(\d+)/.exec(JSON.stringify(read.output))?.[1] : undefined;
+  return known.length === 0 && !spend ? first
+    : submit(answered(body, known, spend));
 }
 
 /** As the real agent does on that return: what the client has told is
  * written down, and not asked for again. */
-function answered(body: any, fields: string[]) {
+function answered(body: any, fields: string[], spend?: string) {
   const told = Object.fromEntries(fields.map((f) =>
     [f, "As the client gave it in the intake."]));
   const asked = body.questionsForClient.questions.filter((q: any) =>
-    !fields.includes(q.field.replace("snapshot.", "")));
+    !fields.includes(q.field.replace("snapshot.", ""))
+    && !(spend && q.field === "budget.mediaMonthly"));
   return { ...body, snapshot: { ...body.snapshot, ...told },
+    budget: spend ? { ...body.budget, mediaMonthly: `${spend}.00` }
+      : body.budget,
     questionsForClient: { ...body.questionsForClient, questions: asked } };
 }
 
@@ -217,19 +224,9 @@ export async function walkBrief(w: World, client: string,
     maySpend: spendGates(ports.store, w.h.time.ms).walk },
   { only: ["client-brief"], retries: 0, parallel: 1 });
   const done = await o.runClient({ client,
-    period: `${w.h.time.iso().slice(0, 10)}-1d` });
+    period: `${w.h.time.day()}-1d` });
   if (!done.ok) throw new Error(done.message);
   return { walk: done.walk, problems, seen };
-}
-
-/** The client says yes to the signed brief of `version`. */
-export async function clientYes(w: World, client: string,
-  version: number) {
-  const r = await w.h.ports.store.transaction(client, (s) =>
-    marketingApproveDocument(s, { client, artifact: "client-brief",
-      version, today: w.h.time.iso().slice(0, 10), proof: "typed yes",
-      signer: { userId: "u-1", name: "Noor", role: "client-owner" } }));
-  if (!r.ok) throw new Error(r.message);
 }
 
 /** A signed-up client's whole road to the link, as the door wants it: a
@@ -252,13 +249,26 @@ export async function saidYes(w: World, client: string,
   if (!(await w.s.book.order(client, order.id))?.briefYes) {
     await signedChat(w, client, order.id, service, site);
   }
-  await walkBrief(w, client);
-  const briefs = await w.h.ports.store.list(client, "document",
-    (d) => d.envelope.artifact === "client-brief"
-      && d.envelope.status === "signed-off" && !d.envelope.clientApproval);
-  if (!briefs.ok) throw new Error(briefs.message);
-  for (const r of briefs.records) {
-    await clientYes(w, client, r.record.envelope.version);
-  }
+  await briefApproved(w, client);
 }
 
+/** How many signed briefs hold the client's one yes from the chat. The
+ * walk puts it there by itself: nobody says yes a second time. */
+export async function yesStands(w: World, client: string) {
+  const briefs = await w.h.ports.store.list(client, "document",
+    (d) => d.envelope.artifact === "client-brief"
+      && d.envelope.status === "signed-off");
+  if (!briefs.ok) throw new Error(briefs.message);
+  for (const { record: { envelope: e } } of briefs.records) {
+    if (!e.clientApproval?.proof.startsWith("yes to the brief ")) {
+      throw new Error(`brief v${e.version} does not hold the client's yes`);
+    }
+  }
+  return briefs.records.length;
+}
+
+/** The brief is written from the signed chat and holds the yes. */
+export async function briefApproved(w: World, client: string) {
+  await walkBrief(w, client);
+  if (await yesStands(w, client) === 0) throw new Error("no signed brief");
+}

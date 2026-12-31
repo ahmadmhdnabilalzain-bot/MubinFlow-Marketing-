@@ -46,13 +46,27 @@ describe("the seat's answer", () => {
       .toBe("returned");
     for (const bad of ["fine", '{"verdict":"yes","notes":[]}',
       '{"verdict":"approved"}',
-      '{"verdict":"approved","notes":[1]}']) {
+      '{"verdict":"approved","notes":[1]}',
+      'I could not see the set. The form is: '
+        + '{"verdict":"approved","notes":[]}']) {
       expect(() => verdictOf(bad)).toThrow();
     }
   });
 });
 
 describe("the ruler's answer on a change set", () => {
+  it("is asked for a take-back with the whole case", async () => {
+    let task = "";
+    const doors = searchDoors({ ask: async (a: { task: string }) => {
+      task = a.task; return "{}"; }, store: {} as never,
+    out: mkdtempSync(path.join(tmpdir(), "sd9-")) } as never);
+    await doors.takeBack!({ items: [], arabicShown: false } as never,
+      { ruler: "managing-director", turns: [] } as never, "Take it back?",
+      { brief: "THE BRIEF", client: "THE WORDS", work: "THE SET" });
+    for (const part of ["THE BRIEF", "THE WORDS", "THE SET"]) {
+      expect(task).toContain(part);
+    }
+  });
   const set = { items: [], arabicShown: false, site: "s" } as never;
   const talk = { ruler: "managing-director", turns: [] } as never;
   const seen = { brief: "b", client: "c", work: "w" };

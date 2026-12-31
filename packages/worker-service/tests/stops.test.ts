@@ -186,11 +186,4 @@ describe("after the senior seat's second read (4er)", () => {
       .toEqual(["ALARM, second stop: o1 website-copy"]);
     expect(r.mailed[0]!.text).toContain("Nothing has been sent");
   });
-  it("a question only the client can answer reaches them", async () => {
-    const q = { en: "Which day are you closed?", ar: "في أي يوم تغلقون؟" };
-    const r = await stop(`make-asks-client: ${JSON.stringify(q)}`);
-    expect((await queuedMessages(r.records)).filter((m) =>
-      m.kind === "question").map((m) => [m.en, m.ar]))
-      .toEqual([[q.en, q.ar]]);
-  });
 });

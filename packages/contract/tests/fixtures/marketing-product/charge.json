@@ -5,9 +5,9 @@
   "amount": "1500.00",
   "state": "succeeded",
   "for": {
-    "kind": "plan",
-    "planApproval": "00000000-0000-4000-8000-000000000001",
-    "contentCreatingBudget": "1500.00"
+    "kind": "top-up",
+    "topUp": "00000000-0000-4000-8000-000000000001",
+    "topUpAmount": "1500.00"
   },
   "invoice": {
     "number": "INV-2026-0001",

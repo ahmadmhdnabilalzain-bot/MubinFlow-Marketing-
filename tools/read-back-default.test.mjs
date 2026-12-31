@@ -84,3 +84,10 @@ test('the one yes to the whole brief stands as the read-back', () => {
   assert.match(readBackHolds({ ...yes, languages: ['en', 'ar'] },
     'concepts')[0], /changed since/);
 });
+
+test('the one yes keeps the read-back talks already on file', () => {
+  const talks = [{ id: 'read-back:1', state: 'open' }];
+  const yes = { by: 'Sara', at: '2026-12-30T10:00:00+04:00', hash: 'h' };
+  const out = briefYesReadBack({ client: 'c', readBack: { talks } }, yes);
+  assert.deepEqual(out.readBack.talks, talks);
+});

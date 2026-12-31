@@ -1,0 +1,37 @@
+Whole suites on main at 97cef1d343 (30 December 2026).
+Clean detached tree; model address pointed at a closed port;
+six-orders.test.ts left out; at most two suites at once.
+
+== host-prod
+ Test Files  291 passed | 4 skipped (295)
+      Tests  1504 passed | 4 skipped (1508)
+
+== worker-service
+ Test Files  324 passed | 1 skipped (325)
+      Tests  2161 passed | 2 skipped (2163)
+
+== marketing
+ Test Files  532 passed (532)
+      Tests  4988 passed (4988)
+
+== contract
+ Test Files  182 passed (182)
+      Tests  3815 passed (3815)
+
+== engine
+ Test Files  182 passed (182)
+      Tests  3039 passed (3039)
+
+== arabic-gate
+ Test Files  23 passed (23)
+      Tests  235 passed | 1 skipped (236)
+
+== mockup-studio
+ Test Files  8 passed (8)
+      Tests  176 passed (176)
+
+== viewer-av
+ Test Files  6 passed (6)
+      Tests  36 passed (36)
+
+No red.

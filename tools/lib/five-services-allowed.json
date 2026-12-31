@@ -1,5 +1,7 @@
 {
  "reasons": {
+  "pool":
+   "names a file of the old pool, the owner's to change",
   "part":
    "a part of a website",
   "guard":
@@ -90,6 +92,55 @@
    "an approved Arabic line, hidden until its set is judged again"
  },
  "files": {
+  "docs/cost/sources.md": [
+   ["record",
+    "Pinterest, Threads, TikTok, Snapchat, LinkedIn, WordPres",
+    "s, Shopify, CRM"]
+  ],
+  "docs/handover/2026-12-26-decisions.md": [
+   ["record",
+    "ads that need the client's tracking code; organic Pinter",
+    "est posting;"]
+  ],
+  "docs/plan/gaps-units.md": [
+   ["record",
+    "- **gu-ads-x-pinterest** (about 3 h) closes CAM-28. Crea",
+    "tes"],
+   ["record",
+    "**gu-soc-guard**, **gu-ads-snap-linkedin**, **gu-ads-x-p",
+    "interest**."]
+  ],
+  "packages/host-prod/tests/ads-platforms.test.ts": [
+   ["guard",
+    "// Paid ads management runs on eight platforms and never",
+    " on Pinterest"],
+   ["guard",
+    "describe(\"Pinterest ads are gone and stay gone\", () => {"],
+   ["guard",
+    "expect(all.filter((p) => /pinterest/i.test(p))).toEqual(",
+    "[]);"],
+   ["guard",
+    "expect(statusPlatformOf(\"pinterestads\")).toBeNull();"],
+   ["guard",
+    "expect(() => adsConnectIn({ platform: \"pinterest\", profi",
+    "leId: \"pr\","],
+   ["guard",
+    "expect(files.filter((f) => /pinterest/i.test(readFileSyn",
+    "c(at(f),"]
+  ],
+  "tools/owner-noes-week.test.mjs": [
+   ["guard",
+    "test('no 5dk: a Pinterest ad platform is named', async (",
+    ") => {"],
+   ["guard",
+    "assert.equal(MarketingAdPlatformId.safeParse('pinterest-",
+    "ads').success,"],
+   ["guard",
+    "test('no 5dk: an agent is told of Pinterest', () => {"],
+   ["guard",
+    "assert.doesNotMatch(readFileSync(file, 'utf8'), /pintere",
+    "st/i, file);"]
+  ],
   "agents/web-developer/agent.md": [
    ["sense",
     "or kept in code (4pa, 4pc, 4zm). The two video models ar",
@@ -212,6 +263,12 @@
     "their own',"]
   ],
   "packages/marketing/tests/marketing/stored-retired.test.ts": [
+   ["guard",
+    "(r) => r.links.push({ platform: \"pinterest-ads\","],
+   ["guard",
+    "url: \"https://pinterest.com/demo\" }), \"pinterest-ads\"],"],
+   ["guard",
+    "(r) => { r.platform = \"pinterest-ads\"; }],"],
    ["guard","const DOC = { artifact: \"account-plan\", version: 1 };"],
    ["guard","{ service: \"email-and-messaging\", reason: \"Not sold\" }),"],
    ["guard","\"email-and-messaging\"],"],
@@ -222,6 +279,9 @@
    ["guard","it.each([\"talent\", \"ugc-request\", \"ugc-strike\"])("]
   ],
   "packages/marketing/src/marketing/ports/stored-retired.ts": [
+   ["guard",
+    "+ \"owner-scorecard-release pause-own-sends pinterest pin",
+    "terest-ads \""],
    ["data",
     "+ \"compositor costing-analyst crm-email-specialist sound",
     "-designer \""],
@@ -286,6 +346,8 @@
      "Two services at once."]
   ],
   "docs/owner-orders.md": [
+   ["record",
+    "- **5.5** No Pinterest ads"],
     ["owner",
      "- **5.6** No email marketing, no email campaigns, no billboards"]
   ],
@@ -594,6 +656,10 @@
    ["subset","/** The two services sold alone. */"]
   ],
   "org/workflow-gaps.json": [
+   ["record",
+    "\"live\": \"docs/verification/gu-ads-x-pinterest.txt\","],
+   ["record",
+    "\"unit\": \"gu-ads-x-pinterest\","],
    ["subset",
     "\"campaign management\\\"; 4un makes two services. Ads knowledge is\","]
   ],
@@ -637,6 +703,11 @@
     " and"]
   ],
   "docs/plan/workflow-gaps.md": [
+   ["record",
+    "- **CAM-28** campaign writer: X: proven, unit gu-ads-x-p",
+    "interest"],
+   ["record",
+    "- live: docs/verification/gu-ads-x-pinterest.txt"],
    ["subset",
     "campaign management\"; 4un makes two services. Ads knowledge is spr",
     "ead over"]
@@ -662,6 +733,9 @@
    ["guard","for (const cameBy of [\"self-serve\", \"proposal\"]) {"]
   ],
   "packages/host-file/tests/retired-keys.test.ts": [
+   ["guard",
+    "\"pinterest-ads\", url: \"https://pinterest.com/demo\" }] })",
+    ");"],
    ["guard","const r = await open(await journalled({ cameBy: \"proposal\" }));"]
   ],
   "apps/web/src/lib/new-work.ts": [
@@ -1375,6 +1449,8 @@
     "\"fix\": \"None needed; the test fails when a sixth service returns\""]
   ],
   "org/ledger-scope.json": [
+   ["record",
+    "\"paused. No Pinterest ads.\""],
    ["ruling",
     "\"Offer no email marketing; reply to comm",
     "ents and DMs the moment\","],
@@ -1440,7 +1516,20 @@
     "nge livery accents\","]
   ],
   "org/old-ways.json": [
+   ["guard",
+    "\"old\": \"Pinterest ads\","],
+   ["guard",
+    "\"pinterest[ _-]?ads?\\\\b\","],
+   ["guard",
+    "\"plant\": {\"file\":\"skills/a.md\",\"text\":\"Set up Pinterest ",
+    "ads.\"}"],
    ["guard","\"tools/no-email-marketing.test.mjs\""]
+  ],
+  "org/owner-noes/week-work.json": [
+   ["owner","\"test\": \"planted: a sixth serv","ice or route\""],
+   ["owner","\"words\": [\"We dont do email market","ing\"],"],
+   ["owner","\"file\": \"tools/lib/no-email-marketing.mj","s\","],
+   ["owner","\"file\": \"tools/no-email-marketing.test.mj","s\","]
   ],
   "org/owner-noes/client.json": [
    ["owner","\"We dont have that service: email market","ing campaigns\""],
@@ -1450,6 +1539,14 @@
    ["owner","\"clients cant use ugc or shoots yet, sig","n up only\""],
    ["owner","\"talent sign-up\""],
    ["owner","\"logo service: no names, strategy, packaging or digital cards\""]
+  ],
+  "org/owner-noes/week-work.json": [
+   ["guard",
+    "\"words\": [\"exclude pinterest\"],"],
+   ["nosixth", "\"test\": \"planted: a sixth service or route\""],
+   ["ruling", "\"words\": [\"We dont do email marketing\"],"],
+   ["ruling", "\"file\": \"tools/lib/no-email-marketing.mjs\","],
+   ["ruling", "\"file\": \"tools/no-email-marketing.test.mjs\","]
   ],
   "org/pool-baseline.json": [
    ["generated","\"uae-print-vendors.md\": \"005e4b99c583257","a\""],
@@ -1503,6 +1600,10 @@
    ["third","\"gap\": \"Not ours: wallet passes.\","]
   ],
   "org/rival-gaps/social-campaigns.json": [
+   ["record",
+    "\"Pinterest\""],
+   ["record",
+    "\"Instagram, Facebook, LinkedIn, X, Pinterest, TikTok,\","],
    ["third",
     "\"  strategy, analytics, influencer marke",
     "ting, social at the\","],
@@ -1589,6 +1690,15 @@
     "ting, social at the\","]
   ],
   "org/rival-gaps/social-content.json": [
+   ["record",
+    "\"Instagram, X, LinkedIn and Pinterest.\""],
+   ["record",
+    "\"YouTube, Pinterest\""],
+   ["record",
+    "\"posts to: Instagram, Facebook, LinkedIn, X, Pinterest,\"",
+    ","],
+   ["record",
+    "\"Instagram, LinkedIn, X, Pinterest, TikTok, Google).\""],
    ["third",
     "\"  strategy, analytics, influencer marke",
     "ting, social at the\","],
@@ -1754,6 +1864,10 @@
     "\"20M influencer profile database\","]
   ],
   "org/social-rivals.json": [
+   ["record",
+    "\"Pinterest\""],
+   ["record",
+    "\"Pinterest\","],
    ["third",
     "\"video\": \"short-form videos, UGC videos ",
     "by vetted creators\","],
@@ -4395,6 +4509,9 @@
     "\"tools/lib/no-email-marketing.mjs\","]
   ],
   "tools/landed-depth-d1.test.mjs": [
+   ["guard",
+    "\"playbooks/platform-pinterest.md\", \"playbooks/platform-f",
+    "acebook.md\","],
    ["fixture",
     "// cut (5di): S12017, LinkedIn newslette",
     "rs"]

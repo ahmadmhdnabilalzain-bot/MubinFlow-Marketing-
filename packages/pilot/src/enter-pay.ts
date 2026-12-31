@@ -28,7 +28,7 @@ async function payOrder(p: Pilot, d: Decisions, fils: number,
   if (had?.state === "paid") return { ok: true };
   // the door's own save records what the page was made for
   if (!had) await book.saveOrder({
-    id, client: d.client, period, tier: "standard",
+    id, client: d.client, period,
     service: "organic-social",
     lines: [{ kind: "service", description: "Practice plan", quantity: 1,
       unitFils: fils, netFils: fils }],

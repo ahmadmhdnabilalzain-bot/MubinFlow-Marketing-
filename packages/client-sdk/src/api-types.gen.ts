@@ -30,7 +30,7 @@ export interface Responses {
   "orders": {
     orders: Array<{
       id: string;
-      tier: string;
+      service?: string;
       period: {
         start: string;
         end: string;
@@ -42,7 +42,7 @@ export interface Responses {
   };
   "order": {
     id: string;
-    tier: string;
+    service?: string;
     period: {
       start: string;
       end: string;
@@ -166,6 +166,7 @@ export interface Responses {
         bytes: number;
         sha256: string;
         url: string;
+        of: "website" | "files";
       }
         | null;
     }>;

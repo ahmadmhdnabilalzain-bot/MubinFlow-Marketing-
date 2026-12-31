@@ -22,7 +22,8 @@ import {
   marketingSupportRead, marketingSupportSay,
 } from "./support-words";
 import {
-  marketingSupportAsked as asked, marketingSupportLine as line,
+  marketingSupportAsked as asked, marketingSupportKeyed as keyed,
+  marketingSupportLine as line, marketingSupportNotAsked as notAsked,
   marketingSupportSaid as said,
 } from "./support-asked";
 import {
@@ -46,7 +47,8 @@ import { marketingSupportTell as tell } from "./support-tell";
 
 /** What a seat is asked to settle. */
 export type MarketingSupportAsk = { seat: string; round: number;
-  matter: string; topic: string; lang: "en" | "ar"; email: string;
+  client: string; matter: string; topic: string; lang: "en" | "ar";
+  email: string;
   order?: string | undefined; message: string; from?: string;
   /** The last seat: nobody above it, so a matter it cannot settle goes
    * to the owner. */
@@ -85,12 +87,13 @@ const none = (): MarketingSupportPass => ({ answered: 0, escalated: 0,
 export async function marketingAnswerSupport(env: Env,
   draft: MarketingSupportDrafter): Promise<MarketingSupportPass> {
   const out = none();
+  const seat = keyed(env, draft);
   const all = await env.store.operatorViewClientIds();
   if (!all.ok) return out;
   let left = MAX_PER_PASS;
   const at = (client: string, id: string, work: () => Promise<unknown>) =>
     marketingApart({ store: env.store, now: env.now, holder: client },
-      client, { kind: "support", id }, work);
+      client, { kind: "support", id }, () => work().catch(notAsked));
   for (const client of all.clients) {
     await at(client, client, async () => {
     const es = await env.store.list(client, "support-entry");
@@ -112,7 +115,7 @@ export async function marketingAnswerSupport(env: Env,
       if (no(said)) {
         // a draft stopped leaves one row; anything else ends the matter
         const ok = said!.drafted
-          ? await release(env, draft, e, prior) && await closeAll(env, e)
+          ? await release(env, seat, e, prior) && await closeAll(env, e)
           : await end(env, e, said!);
         if (!ok) out.failed += 1;
         return;
@@ -121,16 +124,16 @@ export async function marketingAnswerSupport(env: Env,
         if (!await ownReply(env, e, prior, said)) out.failed += 1;
         return;
       }
-      await marketingSupportReask(env, draft, e);
-      await marketingSupportRewrite(env, draft, e, prior);
-      if (!await release(env, draft, e, prior)) out.failed += 1;
+      await marketingSupportReask(env, seat, e);
+      await marketingSupportRewrite(env, seat, e, prior);
+      if (!await release(env, seat, e, prior)) out.failed += 1;
       if (prior.some((r) => ["answered", "held", "owner"]
         .includes(r.outcome))) return;
       const waits = prior.filter((r) => r.outcome === "deferred")
         .map((r) => r.until ?? "").sort().at(-1);
       if (waits && waits > env.now()) return;
       left -= 1;
-      await settle(env, draft, e, prior, out);
+      await settle(env, seat, e, prior, out);
       });
     }
     });
@@ -150,7 +153,8 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
   let seat: string | null = round === 1 ? e.seat : e.escalatesTo;
   while (seat !== null && round <= 2) {
     const last = round === 2 || e.escalatesTo === null;
-    const d = await asked(draft, { seat, round, matter: e.matter,
+    const d = await asked(draft, { seat, round, client: e.client,
+      matter: e.matter,
       topic: e.topic, lang: e.lang, email: e.email, order: e.order,
       message: e.message, ...(round > 1 ? { from: e.seat } : {}),
       ...(last ? { final: true } : {}) });

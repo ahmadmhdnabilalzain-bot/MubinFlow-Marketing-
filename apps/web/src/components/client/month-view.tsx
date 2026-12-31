@@ -21,7 +21,7 @@ const TONE = { waiting: "mark", approved: "ok", revising: "info",
   held: "neutral" } as const;
 const NAMES: Record<string, string> = { instagram: "Instagram",
   tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn", x: "X",
-  youtube: "YouTube", snapchat: "Snapchat", pinterest: "Pinterest",
+  youtube: "YouTube", snapchat: "Snapchat",
   threads: "Threads" };
 const w = (l: L, k: string, v: Record<string, string | number> = {}) =>
   appLine("social", `month.${k}`, l, v);

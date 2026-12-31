@@ -14,7 +14,6 @@ import { jobsOf } from "./mine-api";
 import { no, seatFor, yes, type Result } from "./common";
 
 type Say = typeof import("../concept-say");
-const sayer = () => loadServer<Say>("concept-say.ts");
 type Body = Parameters<Say["conceptSay"]>[5];
 type Doc = { jobNumber?: string; envelope: { artifact: string;
   version: number }; body: Body & Record<string, unknown> };
@@ -82,20 +81,41 @@ export async function sayConcepts(seat: Seat, client: string,
   if (!k.ok) return k;
   const job = await orderOfJobId(seat, client, order);
   if (!job) return no("not-found", "there is no such order");
-  const paid = await k.value.ports.store.get(client, "signup-order", order);
+  const store = k.value.ports.store;
+  const paid = await store.get(client, "signup-order", order);
   if (!paid.ok || paid.record.state !== "paid") {
     return no("unpaid", "concepts start once the order is paid");
   }
   const body = await conceptsBody(k.value as never, client, job);
   if (!body) return no("no-concepts", "no concepts are ready yet");
-  const locked = await lockedPick(k.value, client, job);
-  try {
-    const r = await (await sayer()).conceptSay(k.value, seat, client, job,
-      words, limitedTo(body, locked), locked ?? undefined);
-    return r.ok ? yes({ say: r.say, ...(r.adjustment
-      ? { adjustment: r.adjustment } : {}) })
-      : no(r.code, r.message);
-  } catch {
-    return no("unavailable", "the chat is not available just now");
+  return onDesk(store, seat, client, job, order, words);
+}
+
+/** The words go by the desk, as the page's do: kept, and asked again by
+ * themselves where no answer can be had now. */
+async function onDesk(store: HostKit["ports"]["store"], seat: Seat,
+  client: string, job: string, order: string, words: string):
+  Promise<Result<{ say: string; adjustment?: number }>> {
+  const made = async () => {
+    const l = await store.list(client, "concept-adjustment");
+    return l.ok ? l.records.map((x) => x.record.n) : [];
+  };
+  const before = new Set(await made());
+  const talk = `concept:${job}:${order}`;
+  const { sayNow } = await import("../chat-desk-post");
+  const sent = await sayNow({ ...seat, client }, talk, words);
+  if (!sent.ok) {
+    return no(sent.cause ?? sent.code ?? "refused", sent.message ?? "");
   }
+  const g = await store.get(client, "concept-chat", job);
+  const mark = `${client}/${talk}/${sent.id}`;
+  const answer = g.ok ? g.record.turns.find((t) => t.from === "agent"
+    && t.answers?.includes(mark)) : undefined;
+  if (!answer) {
+    return no("agent-silent",
+      "your words are kept and will be answered here");
+  }
+  const adjustment = (await made()).find((n) => !before.has(n));
+  return yes({ say: answer.text,
+    ...(adjustment ? { adjustment } : {}) });
 }

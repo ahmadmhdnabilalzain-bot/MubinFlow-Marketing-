@@ -38,8 +38,8 @@ const stranger = (c: Class) =>
   (c.owner === "account-manager" ? "copywriter" : "account-manager") as
   MarketingAgentId;
 
-const standingClass = () => cls((c) => c.kind === "paid"
-  && c.level2 === "standing");
+const standingClass = () => cls((c) => c.kind === "public"
+  && c.level2 === "standing" && !/reply/.test(c.id));
 const record = (c: Class, over: object = {}) => kitRecord(c as never, over);
 const used = (r?: MarketingStandingRelease) => r === undefined ? {} : {
   usage: { record: r.id, client: r.client,
@@ -130,10 +130,17 @@ describe("rule 4: the cell", () => {
     const r = req(s, { level: 1, record: record(s, { level: 1 }) });
     expect(marketingDecideAction(r).ok).toBe(true);
   });
-  it("level 0 asks a person for a paid action", () => {
-    const s = standingClass();
-    expect(code(marketingDecideAction(req(s, { level: 0,
-      record: record(s) })))).toBe("needs-person");
+  it("a paid action asks a person at every level (5dw)", () => {
+    const paid = classes.filter((c) => c.kind === "paid"
+      && (c as { inProduct?: boolean }).inProduct);
+    expect(paid.length).toBeGreaterThan(0);
+    for (const c of paid) {
+      expect(c.standing, c.id).toBeNull();
+      for (const level of [0, 1, 2] as const) {
+        expect(code(marketingDecideAction(req(c, { level }))), c.id)
+          .toBe("needs-person");
+      }
+    }
   });
 });
 
@@ -181,14 +188,6 @@ describe("rule 5: the record", () => {
     expect(at("100.00")).toBe("ok");
     expect(at("0.00")).toBe("ok");
   });
-  it("refuses a paid action with no amount when the record has a cap", () => {
-    const { amount: _a, ...bare } = req(s, { record: record(s) });
-    expect(code(marketingDecideAction(bare as MarketingActionRequest)))
-      .toBe("amount-missing");
-    const noCaps = record(s, { limits: undefined });
-    expect(code(marketingDecideAction({ ...bare, record: noCaps } as
-      MarketingActionRequest))).toBe("no-budget-limit");
-  });
   it("refuses an amount above a cap with the spend code", () => {
     const rec = record(s);
     const r = marketingDecideAction(req(s, { record: rec,
@@ -198,13 +197,10 @@ describe("rule 5: the record", () => {
     expect(code(marketingDecideAction(req(s, { record: rec2,
       amount: "50.01" })))).toBe("spend-above-limit");
   });
-  it("a record without caps accepts any amount, but not for paid", () => {
-    const n = cls((x) => x.kind !== "paid" && x.level2 === "standing"
-      && x.owner !== "all");
-    const at = (c: Class) => code(marketingDecideAction(req(c, {
-      record: record(c, { limits: undefined }), amount: "999999.00" })));
-    expect(at(n)).toBe("ok");
-    expect(at(s)).toBe("no-budget-limit");
+  it("a record without caps accepts any amount", () => {
+    expect(code(marketingDecideAction(req(s, {
+      record: record(s, { limits: undefined }), amount: "999999.00" }))))
+      .toBe("ok");
   });
 });
 

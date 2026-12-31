@@ -7,7 +7,10 @@
 // door, no signed brief, or an answer that cannot be read the maker
 // throws, and the machine holds the order under that reason and tries
 // again.
-import { unlessSilent } from "../../../tools/lib/seat-silence.mjs";
+import { marketingPointsIn } from "@payroll/contract/holding";
+import { aloneSaid, madeOf }
+  from "../../../tools/lib/strict-answer.mjs";
+import { noTry } from "../../../tools/lib/seat-silence.mjs";
 import { createHash } from "node:crypto";
 import { marketingSpoken } from "@payroll/contract";
 import { ALWAYS_CAPPED, CAP, ONE_EACH } from "./ads-zernio-words";
@@ -25,9 +28,12 @@ import {
 } from "@payroll/marketing-worker-service";
 import { seatModel } from "./model-ask";
 import type { Ask } from "./search-doors";
+import { publicDoor, wordsOf } from "./public-door";
 
 export type Brief = { business: string; sector: string; goals: string;
   tone: string; positioning?: MarketingPositioning;
+  /** The client's own answers, whole (5dq). */
+  clientAnswers?: string;
   /** From the client's profile (4zq): what they gave, what they refuse. */
   clientFacts?: { about: string; say: string }[];
   mustNotSay?: string[];
@@ -48,7 +54,9 @@ export type MakerDeps = { ask: Ask | null;
   /** The client's own film file for their film link, newest first. */
   film?(client: string): Promise<string | undefined>;
   brief(client: string, order: string): Promise<Brief>;
-  form(order: string): Promise<MarketingAdsForm | undefined> };
+  form(order: string): Promise<MarketingAdsForm | undefined>;
+  /** What the client called public: each ad passes it (5dq). */
+  allowed?(client: string): Promise<string[]> };
 
 const SYSTEM = "You write one paid social ad for each platform, for a "
   + "business in the UAE, from the brief you are given. The brief is "
@@ -86,9 +94,8 @@ function tooLong(platform: string, en: string, ar: string) {
 export function creativesFrom(text: string, plan: AdsPlan,
   never: readonly string[], chosen: readonly MarketingLang[]):
 { ok: true; creatives: AdsCreative[] } | { ok: false; why: string } {
-  const json = /\{[\s\S]*\}/.exec(text)?.[0];
   let ads: Record<string, unknown>[] = [];
-  try { ads = (JSON.parse(json ?? "") as { ads: typeof ads }).ads; }
+  try { ads = (madeOf(text) as { ads: typeof ads }).ads; }
   catch { return { ok: false, why: "the creative maker's answer was not "
     + "the ads asked for" }; }
   const out: AdsCreative[] = [];
@@ -144,6 +151,7 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
       + plan.platforms.map((p) => p.platform).join(", ")
       + marketingPositioningBlock(b.positioning) + profileLines(b)
       + (b.clientExamples ? `\n\n${b.clientExamples}` : "")
+      + (b.clientAnswers ? `\n\n${b.clientAnswers}` : "")
       + (change ? `\n\nWrite this ad again. It reads now: `
         + `${[change.old.text.en, change.old.text.ar].filter(Boolean)
           .join(" / ")}\n${change.from === "reader"
@@ -156,6 +164,10 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
     if (!text.trim()) throw new AdsSilent("the maker's answer is empty");
     const made = creativesFrom(text, plan, b.mustNotSay ?? [],
       marketingAdLanguages(form.languages));
+    if (made.ok) {
+      publicDoor(wordsOf(made.creatives),
+        await d.allowed?.(client) ?? []);
+    }
     if (!made.ok) throw new Error(made.why);
     return Promise.all(made.creatives.map(async (c) => {
       const media = await d.media?.(client, c.platform);
@@ -186,16 +198,19 @@ export function panelReadOver(ask: Ask, seat = "gulf-reader",
         system: `${brief}\n${q.role}`,
         task: `${q.question}\n\nAd:\n${q.material}`,
         ...(q.files?.length ? { files: q.files } : {}) });
-      const a = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "") as {
+      const a = aloneSaid(text) as {
         verdict?: string; why?: string };
       const why = String(a.why ?? "");
       // a verdict with no reason is no reading
       return (a.verdict === "clear" || a.verdict === "stop"
         || a.verdict === "unsure") && marketingSpoken(why)
-        ? { verdict: a.verdict, why, costMicros: 0 } : none;
+        ? { verdict: a.verdict, why, costMicros: 0,
+          points: marketingPointsIn(text) } : none;
     } catch (e) {
-      // silence is thrown on; any other loss is a failed reading
-      return { ...unlessSilent(none)(e), why: lost((e as Error).message) };
+      // a call that is no try is thrown on; any other loss is a failed
+      // reading
+      if (noTry(e)) throw e;
+      return { ...none, why: lost((e as Error).message) };
     }
   };
   // what a kept reading was made by: these instructions on this model

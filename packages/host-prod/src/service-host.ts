@@ -4,6 +4,7 @@
 // all units of the queue; the service only decides what is due.
 import type { FilmCheck } from "@payroll/marketing-worker-service";
 import { profileCheck } from "./check";
+import { orderFileBusy } from "./order-file-lock";
 import {
   marketingBilling, marketingMeter, marketingOrchestrator,
 } from "@payroll/marketing/marketing";
@@ -103,6 +104,7 @@ export function serviceHost(h: ProdHost, site = h.launch):
       + "'running') or (state = 'held' and "
       + "held_reason like 'payment:%'))"))
       .rows.map((x) => String(x.client)),
+    fileBusy: (client) => orderFileBusy(h.db, client),
     runDue: async () => {
       const all = await h.ports.store.operatorViewClientIds();
       if (!all.ok) return { ok: false, message: all.message };

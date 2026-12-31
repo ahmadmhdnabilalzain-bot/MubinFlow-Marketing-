@@ -18,6 +18,9 @@ import type { MarketingDeclared } from "@payroll/contract";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import {
+  marketingChatHeard, marketingChatSilent, marketingNoTry,
+} from "./chat-silence";
+import {
   MARKETING_ROUNDS_TEXT, marketingClientBoth, marketingClientLine,
   marketingRoundLine,
 } from "@payroll/contract";
@@ -96,6 +99,8 @@ export type SceneChatRecord = {
   turns: { from: "client" | "agent"; text: string; at: string;
     answers?: string[] | undefined }[];
   pending?: { at: string; changes: SceneSettings; request: string };
+  /** Times in a row the seat gave no answer. */
+  silences?: number | undefined;
 };
 /** Where the chat's turns and pending request are kept. */
 export type SceneChatState = {
@@ -116,12 +121,14 @@ SceneChatState {
     get: async (client, job) => {
       const g = await store.get(client, "scene-chat", job);
       return g.ok ? { turns: g.record.turns,
+        ...(g.record.silences ? { silences: g.record.silences } : {}),
         ...(g.record.pending ? { pending: g.record.pending } : {}) }
         : null;
     },
     set: async (client, job, r) => {
       const had = await store.get(client, "scene-chat", job);
       const rec = { client, jobNumber: job, turns: r.turns,
+        ...(r.silences ? { silences: r.silences } : {}),
         ...(r.pending ? { pending: r.pending } : {}) };
       const w = had.ok
         ? await store.replace(client, "scene-chat", rec, had.version)
@@ -195,9 +202,11 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     d.schema.controls.map((c) => [c.key, c.default as SceneValue]));
   const finish = async (client: string, job: string, r: SceneChatRecord,
     text: string, at: string, extra: object = {}): Promise<SceneAnswer> => {
-    const next = { ...r, turns: marketingAnsweringTurns([...r.turns,
+    const { silences, ...was } = r;
+    const next = { ...was, turns: marketingAnsweringTurns([...r.turns,
       { from: "agent" as const, text, at }], d.answers?.()) };
     await d.state.set(client, job, next);
+    await marketingChatHeard(store, client, `scene/${job}`, silences, at);
     return marketingOk({ say: text, ...extra });
   };
 
@@ -221,6 +230,12 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     let notice: string | undefined;
     for (let i = 0; i < (d.tries ?? 3); i++) {
       const t = await ask(client, job, st, notice);
+      if (t instanceof Error && marketingNoTry(t)) {
+        const s = await marketingChatSilent(store, client, `scene/${job}`,
+          st.silences, t, n.instant);
+        await d.state.set(client, job, { ...st, silences: s.silences });
+        return s.refusal;
+      }
       if (t instanceof Error) return refuse(client, job, st, t.message);
       await marketingReadSaid({ ...d.ports, second: d.second },
         { client: client, chat: `scene-chat/${job}`, at: n.instant,

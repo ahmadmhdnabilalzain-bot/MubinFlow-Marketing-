@@ -1,0 +1,50 @@
+Worker D, version 0ba5f9887d, 30 December 2026 (container clock, UTC)
+
+website rig, CASES=judge CLOSES="none page", 08:34 to 08:59, 25 min
+  END case=judge close=none delivered=0 alarms=3 told=2 at=build-match
+  END case=judge close=page delivered=9 alarms=2 told=3 at=hosting
+  result: both pass (held with the client told; delivered day 9)
+
+judge/none again with open rows printed, 09:00 to 09:09
+  same END line; 3 rows are 3 matters, the judge's hold has one row
+
+prove.mjs 0ba5f9887d --jobs 1 --only proof-real-server,
+  proof-social-forty,proof-rig-social
+  proof-real-server   PASS  32 cases, 0 failed, 668 s
+  proof-social-forty  PASS  10 cases, 0 failed, 333 s
+  proof-rig-social    PASS  18 cases, 0 failed, 1412 s
+
+silent 5 days, then back, nobody acts (294a787b81, seat marked silent)
+  maker PASS delivered=8; builder PASS delivered=8; judge PASS delivered=8
+  judge run 10:11 to 10:52, with the rig's limit raised
+
+missed asks on the order's clock: test red, mended, tests/order-held-clock
+  related tests 88 files, 807 passed; typecheck and line length passed
+  whole worker-service suite: 300 files passed, 1 skipped;
+  2064 tests passed, 2 skipped, 0 failed (44 min)
+
+client acts 5, 9, 10: tests red on the lead's head, green after
+  worker-service client-act, logo, order-net   17 files, 121 passed
+  marketing act-5, launch, zip, adjust,
+    approval, website, delivery                14 files, 114 passed
+  marketing client-act-5, both ways             2 passed
+  worker-service client-act-11                  1 passed
+  apps/web timeline                            12 files, 97 passed
+  host-prod logo, website, order-net           10 files, 66 passed
+  journeys logo, website                        9 files, 30 passed
+  typecheck of the three packages and line length passed
+
+rows a done step left open: 3 tests red, then green (15dbb205b7)
+  whole worker-service suite, before the lead merge: 320 files
+  passed, 1 skipped; 2143 tests passed, 2 skipped
+  journeys website, social-content, logo: 10 files, 37 passed
+
+FREEZE 8d18d3b410, no red
+  node tools/lead/prove.mjs 8d18d3b410 --jobs 1 --only
+  proof-real-server,proof-social-forty,proof-rig-social
+  real-server 32 cases, 0 failed (712 s)
+  social-forty 10 cases, 0 failed (291 s)
+  rig-social 18 cases, 0 failed (1255 s)
+  packages/queue: 25 files passed, 1 skipped; 95 tests, 2 skipped
+  packages/worker-service: 324 files passed, 1 skipped;
+  2161 tests passed, 2 skipped

@@ -53,8 +53,9 @@ async function open(tx: Tx, a: MarketingAlarm, at: string) {
   const t = marketingTalkOpen({ id, client: a.client,
     channel: "escalation", opener: "account-manager",
     to: "operations-manager",
-    question: `${marketingAlarmKey(a)}: ${a.figures}`,
-    jobNumber: a.jobNumber }, at);
+    question: `${marketingAlarmKey(a)}: ${a.figures} The client sees it `
+      + `in these words: "${a.clientWords}"`,
+    event: "answerer", jobNumber: a.jobNumber }, at);
   // an old price list is ours to read again, and no client's wait
   const w = await tx.create(a.client, "consult", { ...t,
     ...(a.piece ? { piece: a.piece } : {}),
@@ -91,14 +92,11 @@ export const marketingTalkStuckId = (client: string, stuck: string) =>
 
 /** A talk that holds an order by damage goes up to the operations
  * manager on the same road, once, with its task. It holds the order of
- * the talk it tells of. Where that manager's word `releases`, it is the
- * one who confirms: the facts are the code's event, and its confirmation
- * is its own. */
+ * the talk it tells of. */
 export async function marketingTalkStuck(store: MarketingStore,
   client: string, stuck: string, says: string,
   at: { now: string; period: string | undefined;
-    jobNumber?: string | undefined },
-  releases = false): Promise<boolean> {
+    jobNumber?: string | undefined }): Promise<boolean> {
   const id = marketingTalkStuckId(client, stuck);
   const period = at.period;
   const r = await store.transaction(client, async (tx) => {
@@ -106,9 +104,7 @@ export async function marketingTalkStuck(store: MarketingStore,
     // no period, no task: left for the pass that has one
     if (period === undefined) return marketingOk({});
     const t = marketingTalkOpen({ id, client, channel: "escalation",
-      ...(releases ? { opener: "operations-manager",
-        to: "account-manager", event: "opener" as const }
-        : { opener: "account-manager", to: "operations-manager" }),
+      opener: "account-manager", to: "operations-manager",
       question: says, jobNumber: at.jobNumber },
     at.now);
     const w = await tx.create(client, "consult", t);
@@ -118,26 +114,6 @@ export async function marketingTalkStuck(store: MarketingStore,
     }
     return await marketingTalkFollow(tx as Tx, got.record, got.version,
       { now: at.now, period }) ?? marketingOk({});
-  });
-  return r.ok;
-}
-
-/** Marks an old talk settled, once the operations manager has confirmed
- * the talk that told it. Nothing else settles one. */
-export async function marketingTalkSettle(store: MarketingStore,
-  old: MarketingTalk): Promise<boolean> {
-  const by = marketingTalkStuckId(old.client, old.id);
-  const r = await store.transaction(old.client, async (tx) => {
-    const told = await tx.get(old.client, "consult", by);
-    const said = told.ok && told.record.state === "confirmed"
-      && told.record.turns.some((x) =>
-        x.kind === "confirm" && x.by === "operations-manager");
-    const got = await tx.get(old.client, "consult", old.id);
-    if (!said || !got.ok) return marketingRefuse("store-failed", "not yet");
-    const w = await tx.replace(old.client, "consult",
-      { ...got.record, settledBy: by }, got.version);
-    return w.ok ? marketingOk({}) : marketingRefuse("store-failed",
-      w.message);
   });
   return r.ok;
 }

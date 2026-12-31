@@ -5,6 +5,7 @@ import { marketingExamplesOf } from "@payroll/marketing/marketing";
 import {
   profileStore, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
+import { answersFor } from "@payroll/marketing-runner";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -41,7 +42,10 @@ export async function profiled<B extends ProfileBrief>(
     { task, older: storeOlder(store), ...(product ? { product } : {}) });
   const clientExamples = order
     ? await marketingExamplesOf(store, client, { order }) : undefined;
-  return clientExamples ? { ...made, clientExamples } : made;
+  // every writer reads the client's own answers, whole (5dq)
+  const said = await answersFor(store, client, order, null);
+  return { ...made, ...(clientExamples ? { clientExamples } : {}),
+    ...(said ? { clientAnswers: said } : {}) };
 }
 
 const SNAPSHOT = "client-profile.json";
@@ -71,6 +75,7 @@ export function profileHold(file: string): string | null {
 export async function orderProfile(h: ProdHost, client: string,
   file: string, env: Env = process.env): Promise<void> {
   await fileOrder(h, client, file, env);
+  await orderAnswers(h, client, file);
   const order = JSON.parse(fs.readFileSync(file, "utf8")) as Held;
   if (order.profile && !order.profile.snapshot) return;
   const d = await readDossier(profileRecords(h, env), client,
@@ -80,6 +85,21 @@ export async function orderProfile(h: ProdHost, client: string,
   whole(at, JSON.stringify(d));
   whole(file, `${JSON.stringify({ ...order,
     profile: { file: at, client, snapshot: true } }, null, 1)}\n`);
+}
+
+/** The client's own answers written on the order file, where the flow's
+ * model calls read them (5dq). */
+export async function orderAnswers(h: ProdHost, client: string,
+  file: string): Promise<void> {
+  const read = () => JSON.parse(fs.readFileSync(file, "utf8")) as
+    { orderId?: string; clientSaid?: string };
+  const said = await answersFor(h.ports.store, client, read().orderId,
+    null);
+  // read again: a payment may have been put on the file meanwhile
+  const order = read();
+  if (!said || order.clientSaid === said) return;
+  whole(file, `${JSON.stringify({ ...order, clientSaid: said },
+    null, 1)}\n`);
 }
 
 const whole = (file: string, text: string) => {
@@ -95,14 +115,17 @@ export function profileDoors(h: ProdHost, env: Env = process.env) {
     giveFacts(records, client, { task, older });
   const brief = async (client: string) => JSON.stringify(await profiled(
     records, h.ports.store, client, { languages: ["en"] }));
-  const block = async (client: string) =>
-    (await facts(client, "write")).block;
+  const block = async (client: string, order?: string) => [
+    (await facts(client, "write")).block,
+    await answersFor(h.ports.store, client, order, null),
+  ].filter(Boolean).join("\n\n");
   return { records, facts, block, services: {
     website: async (client: string) => JSON.stringify(dossierFacts(
       dossierOfOrder({ client }, env))),
     "organic-social": brief,
     paid: brief,
-    "search-optimisation": async (client: string) => [await block(client),
+    "search-optimisation": async (client: string, order?: string) => [
+      await block(client, order),
       await marketingExamplesOf(h.ports.store, client,
         { service: "search-optimisation" })].filter(Boolean).join("\n"),
     "logo-identity": async (client: string) => JSON.stringify(

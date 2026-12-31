@@ -7,7 +7,7 @@ import { maySpend } from "../src/gate";
 
 const PLANNED = "2026-12-01-30d", PAID = "2026-12-10-30d";
 const order = (start: string, more = {}) => ({ id: start, client: "c",
-  tier: "standard", state: "paid",
+  state: "paid",
   period: { start, end: start, days: 30 }, ...more });
 const book = (...o: object[]) =>
   ({ orders: async () => o }) as unknown as Book;

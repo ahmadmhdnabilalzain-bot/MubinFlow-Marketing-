@@ -16,6 +16,7 @@ import { questionsOf } from "./data/mine-questions";
 import { setupOf } from "./data/mine-setup";
 import { runChat, viewChat } from "./chat";
 import { sayNow } from "./chat-desk-post";
+import { unrecorded } from "./chat-desk-host";
 import { fileSupport } from "./data/support";
 import { notifyApiPorts } from "./notify-api";
 import { markThreadRead, threadOf, threadSay }
@@ -34,7 +35,8 @@ const orderRows = async (s: Seat, c: string) => {
   if (!r.ok) return r;
   const truth = await truthOf(s, c, r.value.orders);
   return { ok: true as const, value: r.value.orders.map((o) => ({
-    id: o.id, tier: o.tier, state: o.state, period: o.period,
+    id: o.id, state: o.state, period: o.period,
+    ...(o.service ? { service: o.service } : {}),
     paymentsOn: paymentsOn(), payable: truth.get(o.id)?.payable,
     ended: truth.get(o.id)?.ended })) };
 };
@@ -69,7 +71,9 @@ export const apiPorts: ClientApiPorts = {
         message: "the agency's chat is not available just now" };
     }
   },
-  thread: w(threadOf), reply: w(threadSay),
+  // with what still waits its turn: the app has no live panel for it
+  thread: w((s, c, service?: string) => threadOf(s, c, service,
+    (talk) => unrecorded(c, talk))), reply: w(threadSay),
   markThreadRead: w(markThreadRead),
   notes: w(notesOf), concepts: w(conceptsOf), pickConcept: w(pickConcept),
   moreConcepts: w(moreConcepts),

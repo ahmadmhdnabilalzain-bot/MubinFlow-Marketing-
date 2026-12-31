@@ -67,13 +67,15 @@ describe("search follows the chosen languages", () => {
 });
 
 describe("the delivery zip", () => {
-  it("holds guide pages and pack sheets of the chosen language only", () => {
+  it("holds the guide and pack sheets of the chosen language only",
+    async () => {
     const pack = packFiles(set(["ar"]));
-    const z = deliveryZip(pack, ["ar"]);
-    expect(z.paths.filter((p) => /^guide\//.test(p)
-      && !p.startsWith("guide/ar/"))).toEqual([]);
+    const z = await deliveryZip(pack, ["ar"]);
+    expect(z.paths.filter((p) => p.startsWith("guide/")))
+      .toEqual(["guide/website-guide-ar.pdf"]);
     expect(z.paths.some((p) => p.endsWith(".en.md"))).toBe(false);
-    const en = deliveryZip(packFiles(set(["en"])), ["en"]);
-    expect(en.paths.some((p) => p.includes("/ar/"))).toBe(false);
-  });
+    const en = await deliveryZip(packFiles(set(["en"])), ["en"]);
+    expect(en.paths.filter((p) => p.startsWith("guide/")))
+      .toEqual(["guide/website-guide-en.pdf"]);
+  }, 60_000);
 });

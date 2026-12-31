@@ -12,6 +12,7 @@ import { z } from "zod";
 import { jsonOf } from "./council-prompts";
 import { each, type CouncilRun } from "./council-round";
 import type { MarketingCouncilMember } from "./council-types";
+import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
 
 export const DISTINCT_SYSTEM = [
   "You judge whether landing-page concepts are totally different.",
@@ -60,7 +61,7 @@ export function distinctPrompt(five: MarketingCouncilDraft[],
 export function readPairs(text: string, n: number, scoped = false):
   { pairs: [number, number][]; why: string;
     scope?: { n: number; holds: boolean; why: string }[] | undefined } {
-  const said = Said.parse(jsonOf(text));
+  const said = Said.parse(aloneOf(text));
   // a verdict with no words is no answer: nothing passes on it
   if (![said, ...said.scope ?? []].every((x) => marketingSpoken(x.why))) {
     throw new Error("the judge gave no words for its verdict");

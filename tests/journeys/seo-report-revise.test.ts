@@ -77,7 +77,7 @@ const recorded = () => {
 
 /** The same client chooses the service again, for the next month. */
 async function orderAgain(w: World, client: string, start: string) {
-  const o = await w.s.flow.choose(client, "standard", { start, days: 30 },
+  const o = await w.s.flow.choose(client, { start, days: 30 },
     "search-optimisation");
   if (!o.ok) return { client, refused: { code: o.code,
     message: o.message } };

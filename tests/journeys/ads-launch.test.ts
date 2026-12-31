@@ -5,6 +5,7 @@
 // campaign writers, spend, figures), the creative maker and the readers.
 // No account is real, nothing is published, nobody is contacted.
 import fs from "node:fs";
+import { briefApproved } from "./signed-intake";
 import { describe, expect, it } from "vitest";
 import { marketingClientLine } from "../../packages/contract/src";
 import { actAds, allOrderWatch } from "../../packages/host-prod/src";
@@ -20,7 +21,7 @@ import {
   preflightMaker,
 } from "../../packages/worker-service/src/ads-preflight";
 import {
-  approvePlan, briefChat, D0, DAY, formOf, maker, note, PLATFORMS,
+  briefChat, D0, DAY, formOf, maker, note, PLATFORMS,
   platforms, reader, reads, said, story,
 } from "./ads-launch-kit";
 import { shownMark } from "./ads-drive";
@@ -105,7 +106,8 @@ async function brief(c: C) {
   const f = (await allOrderWatch(w.h, w.wiring)!.facts(client))
     .find((x) => x.order === order);
   expect(f).toMatchObject({ paid: true });
-  await approvePlan(w, client, order);
+  // the brief's own approval: the ads seats read the signed brief
+  await briefApproved(w, client);
 }
 
 /** Accounts asked for, a stranger's account refused, then linked. */
@@ -213,8 +215,8 @@ async function report(c: C) {
 async function renew(c: C, end: number) {
   const { w, env, client, order, lang, tick, records, forms, p } = c;
   w.clock.set(end + 2 * 36e5);
-  const again = await w.s.flow.choose(client, "standard",
-    { start: "2027-02-04", days: 30 }, "paid-social");
+  const again = await w.s.flow.choose(client, { start: "2027-02-04", days: 30 },
+    "paid-social");
   expect(again.ok).toBe(true);
   const { order: o, job } = again as unknown as { order: { id: string };
     job: string };

@@ -54,6 +54,17 @@ describe("the fact sheet from the intake", () => {
       "public email", "services"] });
   });
 
+  it("makes the set without what the client has none of", () => {
+    const r = made({ publicEmail: "none", publicPhone: "none",
+      publicAddress: "None." });
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    if (!r.ok) return;
+    const s = parseSheet(r.sheet);
+    expect([s.email, s.address, s.phones]).toEqual([undefined, undefined,
+      []]);
+    expect(JSON.stringify(r.sheet).toLowerCase()).not.toContain("none");
+  });
+
   it("asks which language rather than assuming one", () => {
     expect(made({ language: "not sure yet" })).toEqual({ ok: false,
       missing: ["language"] });

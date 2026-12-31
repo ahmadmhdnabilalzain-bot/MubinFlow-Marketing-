@@ -1,6 +1,8 @@
 // A built website waiting on its client, over the real host and the real
 // order port: the client asks for a change by the app's own function and
 // only the runner's ticks move it.
+import { createCited }
+  from "../../marketing/tests/marketing/services/inputs-kit";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -29,8 +31,16 @@ function orderFile(paid: boolean) {
   fs.mkdirSync(path.join(dir, "site"));
   fs.writeFileSync(path.join(dir, "site", "index.html"),
     "<h1>Demo Bakery</h1><p>Fresh bread.</p>");
+  // the judge scores only by the signed concept and the client's words
+  const concept = path.join(dir, "concept.json");
+  fs.writeFileSync(concept, JSON.stringify({ body: { landingConcepts:
+    [{ id: "a", layout: "bread first" }] } }));
+  const intake = path.join(dir, "intake.json");
+  fs.writeFileSync(intake, JSON.stringify({ brief: "Fresh bread daily." }));
   fs.writeFileSync(file, JSON.stringify({ client: CLIENT, orderId: "o-1",
-    jobNumber: JOB, records: [BUILD], signed: ["website-build"],
+    jobNumber: JOB, records: [{ artifact: "website-concept",
+      files: [concept] }, BUILD], signed: ["website-build"],
+    intake: { file: intake },
     payments: paid ? [{ order: "o-1", paid: true }] : [] }));
   return file;
 }
@@ -50,7 +60,7 @@ export async function changeWorld(makers: object = {}, flow?: unknown,
   const { loadFixture } = await import(
     "../../contract/tests/marketing-fixture");
   const f = loadFixture("website-build");
-  const put = await s.create(CLIENT, "document", { client: CLIENT,
+  const put = await createCited(s, CLIENT, { client: CLIENT,
     jobNumber: JOB, envelope: { ...f["envelope"] as object, client: CLIENT,
       version: 1, builtFrom: [{ artifact: "client-brief", version: 1 }] },
     body: f["body"] } as never);

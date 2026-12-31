@@ -1,6 +1,8 @@
 // Made work is shown to nobody while its order waits for payment: every
 // page and file route that hands it out, shown on the paid order first
 // and then asked again on the same order unpaid.
+import { createCited }
+  from "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync }
   from "node:fs";
@@ -94,8 +96,8 @@ beforeAll(async () => {
   // one month of posts, made by the real job
   const rec = fileRecords(path.join(folder, "service"));
   await w.kit.ports.store.create(CLIENT, "signup-order", {
-    ...(await order(w.orderId)), id: SOCIAL, service: "organic-social",
-    orderedServices: ["organic-social"] } as never);
+    ...(await order(w.orderId)), id: SOCIAL,
+      service: "organic-social" } as never);
   await openSocialOrder(rec, { client: CLIENT, order: SOCIAL,
     business: "Kestrel Bakery", count: 1, regulated: false });
   await confirmSocialBrief(rec, CLIENT, SOCIAL, { business: "K",
@@ -147,13 +149,13 @@ async function seed() {
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
   const s = w.kit.ports.store;
-  await s.create(CLIENT, "document", { client: CLIENT, jobNumber: w.job,
+  await createCited(s, CLIENT,
+      { client: CLIENT, jobNumber: w.job,
     envelope: { ...base, client: CLIENT, version: 40,
       status: "signed-off", signOff: { by: "operations-manager",
         date: "2027-07-01" } }, body: f["body"] } as never);
   await s.create(CLIENT, "signup-order", { ...(await order(w.orderId)),
-    id: LOGO, service: "logo-identity",
-    orderedServices: ["logo-identity"] } as never);
+    id: LOGO, service: "logo-identity" } as never);
   const r = serviceRecords()!;
   await r.put("logo-work", `${CLIENT}/${LOGO}`, { adjusted: 0, sets: [
     { set: 1, concepts: [{ id: "c1-1", name: "One",
@@ -165,7 +167,8 @@ async function seed() {
     "marketing-product", "post.json"), "utf8"));
   const cal = loadFixture("content-calendar");
   const { release: _c, ...env } = cal["envelope"] as { release?: unknown };
-  const doc = await s.create(CLIENT, "document", { client: CLIENT,
+  const doc = await createCited(s, CLIENT,
+      { client: CLIENT,
     jobNumber: w.job, period: "2026-12-01-31d",
     envelope: { ...env, client: CLIENT, version: 2, status: "released",
       release: { by: "operations-manager", date: "2027-07-02",

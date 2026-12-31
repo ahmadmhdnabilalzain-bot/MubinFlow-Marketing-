@@ -27,10 +27,10 @@ export async function world(jobOf = (o: string) =>
   const order = async (id: string) => {
     const at = h.time.iso();
     const made = await h.ports.store.create(CLIENT, "signup-order", {
-      id, client: CLIENT, tier: "standard", service: "organic-social",
+      id, client: CLIENT, service: "organic-social",
       lines: [{ kind: "service", description: "Posts", quantity: 1,
         unitFils: 100, netFils: 100 }], netFils: 100, grossFils: 100,
-      creditFils: 0, state: "paid", paidAt: at, notices: [], createdAt: at,
+      state: "paid", paidAt: at, notices: [], createdAt: at,
       period: { start: "2026-12-08", end: "2027-01-06", days: 30 },
     } as never);
     if (!made.ok) throw new Error(made.message);

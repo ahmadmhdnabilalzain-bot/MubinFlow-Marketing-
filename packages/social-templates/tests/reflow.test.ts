@@ -45,8 +45,8 @@ const FULL_AR: SlideCopy = {
       }
     });
 
-    it("the four extra shapes are the ones the networks need", () => {
-      expect(EXTRA.sort()).toEqual(["1.91:1", "16:9", "2:3", "4:3"]);
+    it("the three extra shapes are the ones the networks need", () => {
+      expect(EXTRA.sort()).toEqual(["1.91:1", "16:9", "4:3"]);
     });
 
     it("each shape's size equals the profile it is taken from", () => {
@@ -74,9 +74,9 @@ const FULL_AR: SlideCopy = {
       }
     });
 
-    it("the six placements name one profile each and six shapes", () => {
-      expect(REFLOW_PLACEMENTS).toHaveLength(6);
-      expect(new Set(REFLOW_PLACEMENTS.map((p) => p.shape)).size).toBe(6);
+    it("the five placements name one profile each and five shapes", () => {
+      expect(REFLOW_PLACEMENTS).toHaveLength(5);
+      expect(new Set(REFLOW_PLACEMENTS.map((p) => p.shape)).size).toBe(5);
       for (const p of REFLOW_PLACEMENTS) {
         expect(REFLOW_SHAPES[p.shape].profiles).toContain(p.profile);
       }
@@ -95,7 +95,7 @@ const FULL_AR: SlideCopy = {
     });
 
     it("keeps the copy word for word and in Arabic digits for ar", () => {
-      const en = reflowPage({ ...base, shape: "2:3" });
+      const en = reflowPage({ ...base, shape: "4:5" });
       expect(en).toContain("Afternoon tea, the slow way");
       const ar = reflowPage({ shape: "16:9", lang: "ar", brand: BRAND,
         copy: AR });
@@ -105,7 +105,7 @@ const FULL_AR: SlideCopy = {
 
     it("shows no run mark in a reflowed headline (cm-ss-runs)", () => {
       const copy = { ...EN, headline: "A **slow** ==afternoon== ~tea~" };
-      const html = reflowPage({ ...base, shape: "2:3", copy });
+      const html = reflowPage({ ...base, shape: "4:5", copy });
       expect(html).toContain("A slow afternoon tea");
       const h1 = /<h1>(.*?)<\/h1>/s.exec(html)![1]!;
       expect(h1).toBe("A slow afternoon tea");
@@ -128,26 +128,26 @@ const FULL_AR: SlideCopy = {
       };
       expect(at("1.91:1")).toBe(true);
       expect(at("16:9")).toBe(true);
-      for (const s of ["1:1", "4:5", "2:3", "4:3"] as const) {
+      for (const s of ["1:1", "4:5", "4:3"] as const) {
         expect(at(s)).toBe(false);
       }
     });
 
     it("draws brand art when there is no picture", () => {
-      expect(reflowPage({ ...base, shape: "2:3" }))
+      expect(reflowPage({ ...base, shape: "4:5" }))
         .toContain("radial-gradient");
     });
 
     it("refuses what a family layout refuses", () => {
       const long = { ...EN, headline: "x".repeat(71) };
-      expect(() => reflowPage({ ...base, shape: "2:3", copy: long }))
+      expect(() => reflowPage({ ...base, shape: "4:5", copy: long }))
         .toThrow(/headline is 71/);
-      expect(() => reflowPage({ ...base, shape: "2:3",
+      expect(() => reflowPage({ ...base, shape: "4:5",
         brand: { ...BRAND, colours: { ...BRAND.colours, ink: "red" } } }))
         .toThrow(/ink is not a hex/);
-      expect(() => reflowPage({ ...base, shape: "2:3", lang: "ar" }))
+      expect(() => reflowPage({ ...base, shape: "4:5", lang: "ar" }))
         .toThrow(/not in Arabic/);
-      expect(() => reflowPage({ ...base, shape: "2:3", brand: { ...BRAND,
+      expect(() => reflowPage({ ...base, shape: "4:5", brand: { ...BRAND,
         logoSvg: "<svg><script>1</script></svg>" } }))
         .toThrow(/script/);
     });
@@ -155,13 +155,13 @@ const FULL_AR: SlideCopy = {
     it("refuses a picture made for another business", () => {
       const dir = tmp("reflow-tag");
       const f = photo(dir);
-      expect(() => reflowPage({ ...base, shape: "2:3", photo: f,
+      expect(() => reflowPage({ ...base, shape: "4:5", photo: f,
         business: "Majlis Tea House" })).toThrow(/no business tag/);
       tagPicture(f, "A Dental Clinic");
-      expect(() => reflowPage({ ...base, shape: "2:3", photo: f,
+      expect(() => reflowPage({ ...base, shape: "4:5", photo: f,
         business: "Majlis Tea House" })).toThrow(/not for/);
       tagPicture(f, "Majlis Tea House");
-      expect(reflowPage({ ...base, shape: "2:3", photo: f,
+      expect(reflowPage({ ...base, shape: "4:5", photo: f,
         business: "Majlis Tea House" })).toContain("data:image/png");
     });
   });
@@ -230,7 +230,7 @@ describe("every shape, both languages, at the copy limits", () => {
   it("the audit catches a spill (copy forced past its box)", async () => {
     const { REFLOW_AUDIT } = await import("../src/reflow-css");
     const page = await b.newPage({ viewport: { width: 1000, height: 1500 } });
-    await page.setContent(reflowPage({ shape: "2:3", lang: "en",
+    await page.setContent(reflowPage({ shape: "4:5", lang: "en",
       brand: BRAND, copy: FULL_EN }));
     await page.addStyleTag({ content: ".b{font-size:90px!important}" });
     const out = await page.evaluate(REFLOW_AUDIT) as string[];
@@ -276,7 +276,7 @@ describe("one post, six sizes, measured against the profiles", () => {
     const dir = tmp("reflow-six");
     const rendered = await reflowSet({ lang: "en", brand: BRAND,
       copy: FULL_EN }, REFLOW_PLACEMENTS.map((p) => p.shape), dir);
-    expect(rendered).toHaveLength(6);
+    expect(rendered).toHaveLength(5);
     for (const p of REFLOW_PLACEMENTS) {
       const prof = PROFILES.find((x) => x.id === p.profile)!;
       const file = path.join(dir, `reflow-${slug(p.shape)}.jpg`);

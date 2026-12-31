@@ -7,7 +7,7 @@ import { marketingPaidOrder, marketingPaidOrders }
 
 const P = "2026-12-01-31d";
 const order = (id: string, over: object = {}) => ({ id, client: "c",
-  tier: "standard", service: "organic-social", state: "paid",
+  service: "organic-social", state: "paid",
   period: { start: "2026-12-01", days: 31 }, paidAt: id, ...over });
 const store = (rows: object[], ok = true) => ({ list: async (
   _c: string, _k: string, keep: (x: any) => boolean) => ok
@@ -19,7 +19,7 @@ describe("the paid order", () => {
     const s = store([order("o1"), order("o2"),
       order("o3", { service: "website" }),
       order("o4", { state: "awaiting-payment" }),
-      order("o5", { replacedBy: "o2" }), order("o6", { tier: "study" }),
+      order("o5", { replacedBy: "o2" }),
       order("o7", { period: { start: "2027-01-01", days: 31 } })]);
     const got = await marketingPaidOrder(s, "c",
       { period: P, service: "organic-social" });

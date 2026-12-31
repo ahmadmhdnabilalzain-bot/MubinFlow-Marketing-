@@ -3,6 +3,7 @@
 // answer sets the cap and the order goes on, nobody acting. An answer
 // that cannot be used stays a person's after the tries. Stand-ins only.
 import { describe, expect, it, vi } from "vitest";
+import { noAnswer } from "../../../tools/lib/seat-silence.mjs";
 import { at, FORM, own, rig } from "./ads-kit";
 
 const youtube = () => {
@@ -18,7 +19,7 @@ describe("a silent click-cap seat", () => {
     const r = youtube();
     let back = false;
     const bid = vi.fn(async () => {
-      if (!back) throw new Error("no answer");
+      if (!back) throw noAnswer("no answer");
       return { aed: 3, why: "the usual cost of a click here" };
     });
     r.ports.bid = bid;

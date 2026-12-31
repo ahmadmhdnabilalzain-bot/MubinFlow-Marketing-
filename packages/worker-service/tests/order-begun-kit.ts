@@ -31,7 +31,7 @@ export async function orderWorld(service: string) {
   await made(s.create(CLIENT, "signup-order", { id: "order-2",
     client: CLIENT, service, paidAt: "2026-12-06T08:30:00.000Z",
     period: { start: "2026-12-01", end: "2026-12-31", days: 31 },
-    tier: "standard", lines: [line], netFils: 100, grossFils: 100,
+    lines: [line], netFils: 100, grossFils: 100,
     state: "paid", notices: [], createdAt: AT } as never));
   const rows = async () => {
     const l = await s.list(CLIENT, "alarm");

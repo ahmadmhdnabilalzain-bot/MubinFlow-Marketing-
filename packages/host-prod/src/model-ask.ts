@@ -4,6 +4,7 @@
 // and the ads order's creative maker share it, each under a job of its
 // own with its own cap.
 import { marketingModelNow } from "@payroll/contract/ruling";
+import { marketingPointsNow } from "@payroll/contract/holding";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -62,7 +63,8 @@ async function metered(env: Env, o: Metered) {
   const u = await load<Usage>("tools/lib/usage.mjs");
   const c = await load<Claude>("tools/lib/claude-ask.mjs");
   const job = o.job ?? env.MARKETING_SEARCH_JOB ?? "INT-search-orders";
-  const dir = path.join(root, "internal", job);
+  const dir = u.jobDir(root, job);
+  if (!dir) throw new Error(`${job}: no job folder under ${root}`);
   if (u.readCap(dir) === null) {
     u.writeCap(dir, Number(env[o.capEnv ?? "MARKETING_SEARCH_CAP_USD"]
       ?? "1"));
@@ -94,9 +96,14 @@ Promise<Ask | null> {
         service: o.service }, () =>
         c.claudeAsk({ ...q,
           model: marketingModelNow(q.model as string),
-          system: q.system as string, task: q.task as string })),
+          system: q.system as string,
+          task: marketingPointsNow(q.task as string) })),
     { folder: { job, root } });
-    if (r.held) throw new Error("review held (4ts): the draft is not final");
+    // held: no try on the step; heldDraft: its row says why it waits
+    if (r.held) {
+      throw Object.assign(new Error("review held (4ts): the draft is not "
+        + "final"), { held: true, heldDraft: true });
+    }
     return r.content;
   };
 }
@@ -113,7 +120,8 @@ Promise<Ask | null> {
     try {
       return (await u.withUsage({ job, step: role, role, root,
         service: o.service }, () => c.claudeAsk({ channel: o.channel,
-        model: marketingModelNow(seatModel(role)), system, task,
+        model: marketingModelNow(seatModel(role)), system,
+        task: marketingPointsNow(task),
         ...(files?.length ? { files } : {}),
         ...(notesRoot ? { notesRoot } : {}) }))).text;
     } finally {
@@ -166,8 +174,9 @@ export function filmWatchOf(env: Env, o: AskOpts) {
 }
 
 /** A decision a specialist takes, not a text: one metered call on the
- * seat's own model (org/runtime.json), with the pages its action opens
- * from that seat's packs. No writing loop. */
+ * seat's own model (org/runtime.json), or the ruling model where it is a
+ * ruling (5dh), with the pages its action opens from that seat's packs.
+ * No writing loop. */
 export async function decideOf(env: Env, o: AskOpts &
 { decision: keyof typeof DECISIONS }): Promise<Ask | null> {
   const m = await metered(env, o);
@@ -176,6 +185,7 @@ export async function decideOf(env: Env, o: AskOpts &
   return async ({ role, system, task }) => (await u.withUsage({ job,
     step: role, role, root, service: o.service }, () => c.claudeAsk({
     // the cap is what the lead confirms on that channel
-    channel: "click-cap", model: seatModel(role), system, task,
+    channel: "click-cap", model: marketingModelNow(seatModel(role)),
+    system, task,
     actions: DECISIONS[o.decision] }))).text;
 }

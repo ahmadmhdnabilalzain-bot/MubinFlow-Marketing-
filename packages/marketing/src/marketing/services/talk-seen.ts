@@ -1,8 +1,10 @@
 // What the ruling manager reads of a client's job besides the talk and
-// the work (engine MarketingSeen), from the store. Where the store holds
-// none, this refuses aloud: nothing stands in for the client.
+// the work (engine MarketingSeen), from the store: every door reads here.
+// Where the store holds none, or cannot be read, this refuses aloud, with
+// one alarm: nothing stands in for the client.
 import type { MarketingPorts } from "../ports";
 import { marketingHeldAlarm } from "./talks-held";
+import { MarketingUnread } from "./talks-read";
 
 type Store = MarketingPorts["store"];
 type Said = { from: string; text: string; at: string };
@@ -10,7 +12,8 @@ const CHATS = ["intake-chat", "adjust-chat", "concept-chat",
   "scene-chat"] as const;
 
 /** Every message the client wrote, in every chat. */
-async function chatted(store: Store, client: string): Promise<string[]> {
+export async function marketingChatted(store: Store, client: string,
+  live: readonly Said[] = []): Promise<string[]> {
   const said: Said[] = [];
   for (const kind of CHATS) {
     const got = await store.list(client, kind);
@@ -21,12 +24,15 @@ async function chatted(store: Store, client: string): Promise<string[]> {
       said.push(...x.turns.filter((t) => t.from === "client"));
     }
   }
+  for (const t of live.filter((x) => x.from === "client")) {
+    if (!said.some((s) => s.at === t.at && s.text === t.text)) said.push(t);
+  }
   return said.sort((a, b) => a.at.localeCompare(b.at)).map((t) => t.text);
 }
 
 /** One row for the client's missing words: answered with them still
  * missing, it opens again and says how often it was answered. */
-async function missing(store: Store, client: string) {
+async function noWords(store: Store, client: string) {
   const subject = `no words of client ${client}`;
   const got = await store.get(client, "alarm", `talk-held/${subject}`);
   const times = !got.ok ? 0 : [...got.record.history ?? [], got.record]
@@ -35,47 +41,131 @@ async function missing(store: Store, client: string) {
     ? ` Answered ${times} time(s), and they are still missing.` : "" };
 }
 
-/** The client's own words, whole: what they typed in a form, question
- * beside answer, and every chat message, oldest first. */
-export async function marketingClientWords(store: Store, client: string,
-  form: object = {}): Promise<string> {
-  const filled = Object.entries(form).map(([q, a]) =>
-    `${q}: ${typeof a === "string" ? a : JSON.stringify(a)}`);
-  const said = await chatted(store, client);
-  if (!filled.length && !said.length) {
-    const { subject, note } = await missing(store, client);
-    const why = `client ${client} has no form answers and no chat message `
-      + "on record: the account manager must get the client's words "
-      + `before this is ruled${note}`;
-    // the next pass reads the store again: this shelf keeps the answer
-    if (!await marketingHeldAlarm(store, client, subject,
-      `no words of client ${client}`, why, new Date().toISOString(),
-      "client-words")) {
+/** The alarm of this miss. One that was answered with the part still
+ * unreadable is done with: the next miss has its own, `#n`. */
+async function missing(store: Store, client: string,
+  name: string): Promise<string> {
+  for (let n = 1; ; n += 1) {
+    const subject = n > 1 ? `${name} #${n}` : name;
+    const got = await store.get(client, "alarm", `talk-held/${subject}`);
+    if (!got.ok || !got.record.answer) return subject;
+  }
+}
+
+/** `read`, or the refusal told: the next pass reads again. */
+async function told<T>(store: Store, client: string, what: string,
+  read: () => Promise<T>): Promise<T> {
+  try {
+    return await read();
+  } catch (e) {
+    const why = (e as Error).message;
+    const subject = await missing(store, client, what);
+    if (!await marketingHeldAlarm(store, client, subject, what, why,
+      new Date().toISOString(), "client-words")) {
       throw new Error(`no alarm could be raised: ${why}`);
     }
-    throw new Error(why);
+    throw new MarketingUnread(why);
   }
+}
+
+export const MARKETING_NO_WORDS = "The client has written nothing in "
+  + "the chat; their answers stand in the brief.";
+
+/** The client's own words, whole: what they typed in a form, question
+ * beside answer, and every chat message, oldest first; null where there
+ * are none. `live`: the turns of a chat in hand. */
+async function words(store: Store, client: string, form: object,
+  live: readonly Said[]): Promise<string | null> {
+  const filled = Array.isArray(form) ? form.map(String)
+    : Object.entries(form).map(([q, a]) =>
+      `${q}: ${typeof a === "string" ? a : JSON.stringify(a)}`);
+  const said = await told(store, client, `words of ${client} unread`,
+    () => marketingChatted(store, client, live));
+  if (!filled.length && !said.length) return null;
   return [...filled.length
     ? ["The form, as the client filled it:", ...filled] : [],
   ...said.length ? ["The client's messages:", ...said] : []].join("\n");
 }
 
+/** The words as a manager's ruling task holds them: a client who wrote
+ * nothing is said to have, so no talk waits on words that never come. */
+export async function marketingRulerWords(store: Store, client: string,
+  form: object = {}, live: readonly Said[] = []): Promise<string> {
+  return await words(store, client, form, live) ?? MARKETING_NO_WORDS;
+}
+
+/** The words where a search, ads or read-back ruling needs them. Where
+ * the store holds none this refuses aloud, with one alarm: nothing
+ * stands in for the client. */
+export async function marketingClientWords(store: Store, client: string,
+  form: object = {}, live: readonly Said[] = []): Promise<string> {
+  const got = await words(store, client, form, live);
+  if (got !== null) return got;
+  const { subject, note } = await noWords(store, client);
+  const why = `client ${client} has no form answers and no chat message `
+    + "on record: the account manager must get the client's words "
+    + `before this is ruled${note}`;
+  // the next pass reads the store again: this shelf keeps the answer
+  if (!await marketingHeldAlarm(store, client, subject,
+    `no words of client ${client}`, why, new Date().toISOString(),
+    "client-words")) {
+    throw new Error(`no alarm could be raised: ${why}`);
+  }
+  throw new MarketingUnread(why);
+}
+
+const SIGNED = ["signed-off", "released"];
+
 /** The newest version of the job's brief the client signed, whole. `of`
  * is the job's number, or the order the job was opened for. */
-export async function marketingSignedBrief(store: Store, client: string,
-  of: string): Promise<string> {
+export async function marketingBriefOnFile(store: Store, client: string,
+  of: string): Promise<string | null> {
   const jobs = await store.list(client, "job", (j) => j.order === of);
   if (!jobs.ok) throw new Error(`the signed brief: ${jobs.message}`);
   const job = jobs.records[0]?.record.number ?? of;
   const got = await store.list(client, "document", (d) =>
     d.jobNumber === job && d.envelope.artifact === "client-brief");
   if (!got.ok) throw new Error(`the signed brief: ${got.message}`);
+  // released comes after signed off: the client's yes still stands
   const signed = got.records.map((r) => r.record).filter((r) =>
-    r.envelope.status === "signed-off"
+    SIGNED.includes(r.envelope.status)
     && r.envelope.clientApproval !== undefined)
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
-  if (!signed) throw new Error(`${of} has no signed brief on record`);
-  return JSON.stringify(signed.body);
+  return signed ? JSON.stringify(signed.body) : null;
+}
+
+/** The signed brief where one must stand. */
+export const marketingSignedBrief = (store: Store, client: string,
+  of: string): Promise<string> =>
+  told(store, client, `brief of ${of} unread`, async () => {
+    const brief = await marketingBriefOnFile(store, client, of);
+    if (brief === null) {
+      throw new Error(`${of} has no signed brief on record`);
+    }
+    return brief;
+  });
+
+export const MARKETING_NO_ORDER = "No order is tied to this.";
+
+/** `of` where something was sold under it: a job is opened or a signed
+ * brief stands. A matter from before that has no brief to wait for. */
+export async function marketingSoldOrder(store: Store, client: string,
+  of: string | undefined): Promise<string | undefined> {
+  if (of === undefined) return undefined;
+  const jobs = await store.list(client, "job", (j) => j.order === of
+    || j.number === of);
+  if (!jobs.ok) throw new Error(`the order's job: ${jobs.message}`);
+  if (jobs.records.length) return of;
+  return await marketingBriefOnFile(store, client, of) === null
+    ? undefined : of;
+}
+
+/** The ruler's view of a matter that may have no order. */
+export async function marketingMatterSeen(store: Store, client: string,
+  of: string | undefined, work: string) {
+  return { brief: of === undefined ? MARKETING_NO_ORDER
+    : await marketingSignedBrief(store, client, of),
+  client: await marketingRulerWords(store, client), work };
 }
 
 /** The ruler's view of a job whose work is `work` (with its versions).

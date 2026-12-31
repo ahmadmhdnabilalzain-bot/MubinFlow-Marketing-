@@ -11,7 +11,7 @@ import {
   fromFils, handleCallback,
   closePayPage, invoiceRows, loadPriceTable, loadTexts, maySpendOn, scriptedPay,
   scriptedProof, showAed, storeBook, storeListMissing,
-  storeTiers, studyProgress, supplierOf, uaeDay,
+  studyProgress, supplierOf, uaeDay,
   type PayEvent, type Supplier,
 } from "@payroll/marketing-signup";
 import { livePayOnly } from "@payroll/marketing-pay-stripe";
@@ -25,7 +25,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 
 export type SignupOptions = { supplier?: Supplier; textsDir?: string;
   now?: () => Date; payHook?: string; pricesFile?: string;
-  paymentsOn?: () => boolean };
+  paymentsOn?: () => boolean;
+  /** False for a reader: the pay call-back stays as it is. */
+  listen?: boolean };
 
 /** The sign-up world over a host. */
 export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
@@ -51,8 +53,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
     },
     ...holds,
     paymentsOn: o.paymentsOn ?? (() => paymentsOn()),
-    onPaid: (order) => onPaid(order),
-    tiers: storeTiers(h.ports.store, now) });
+    onPaid: (order) => onPaid(order) });
   // LEDGER 4rp: the verified payment puts a unit that starts the order
   // at once, so the concept run waits for no tick and no person
   const onPaid = async (order: { client: string; id: string; service?:
@@ -67,7 +68,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
     onThirdFailure: cardFailedOf(h) };
   const callback = (body: string, sig: string) =>
     handleCallback(paidWorld, body, sig);
-  h.useCallback(callback);
+  if (o.listen !== false) h.useCallback(callback);
   return { flow, book, proof, texts, now, showAed, fromFils,
     provider: chosen.name, pending: scripted.pending,
     closePage: (client: string, id: string) =>

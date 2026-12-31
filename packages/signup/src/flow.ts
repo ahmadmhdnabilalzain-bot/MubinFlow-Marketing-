@@ -1,5 +1,5 @@
 // The flow of a new client: prove an e-mail, give the business name
-// and accept the terms, choose a tier, pay on the hosted page. The
+// and accept the terms, order a service, pay on the hosted page. The
 // client is made in the Store; its owner's session is the host's.
 import {
   marketingOrderPlanKey, marketingPeriodKey, marketingPeriodOrderId,
@@ -9,15 +9,15 @@ import {
 } from "@payroll/marketing/marketing";
 import type { Book, Order } from "./book";
 import {
-  atJobPrice, BUSINESS_NAME_MAX, normalMobile, serviceOf, slug,
+  atJobPrice, BUSINESS_NAME_MAX, normalMobile, serviceDraft, serviceOf,
+  slug,
 } from "./flow-parts";
 import type { EmailProof } from "./email-proof";
 import type { Supplier } from "./invoice";
-import { buildOrder } from "./order";
 import { settleFree, startPaid, stillOwed } from "./settle-free";
-import { type ListMissing, tierServices } from "./list-door";
+import type { ListMissing } from "./list-door";
 import { changedOrder, replaceOrder, unclaim } from "./replace";
-import { marketingPayAsk } from "./pay-ask";
+import { marketingPayAsk, priceNow } from "./pay-ask";
 import { keyed, openPages, pageKey } from "./held";
 import { closePages } from "./close-page";
 import { stampPackage } from "./package";
@@ -25,21 +25,18 @@ import {
   isMonthly, periodOfChoice, uaeDay, type PeriodChoice,
 } from "./period";
 import {
-  MARKETING_PRICE_TABLE, marketingPriceOf, priceKeyOf, type PriceTable,
+  MARKETING_PRICE_TABLE, type PriceTable,
 } from "./prices";
 import type { PayPort } from "./pay";
 import { refuse, type R } from "./result";
 import type { Text } from "./terms";
 import { marketingTermsPlainProblems } from "./terms-plain";
-import type { Tiers } from "./tiers";
 
 export type FlowDeps = {
   /** As the call-back's: hands a paid order's work to the host. */
   onPaid?: (order: Order) => Promise<void>;
   book: Book; proof: EmailProof; pay: PayPort; supplier: Supplier;
   texts: Record<Text["id"], Text>; now: () => Date;
-  /** The client's tiers, and the service prices a choice writes. */
-  tiers: Tiers;
   /** With true, the folder of a new client is strict: every record
    * of a job names its job (LEDGER 4ki). Off by default, until the
    * ongoing work opens a job as well. */
@@ -87,16 +84,15 @@ export function createFlow(d: FlowDeps) {
    * name the proof, so no one finishes for an address another proved. */
   const verified = new Map<string, string>();
   const openFree = settleFree(d);
-  /** LEDGER 4re, 5dp: a job order is asked for only when nothing is
+  /** LEDGER 4re, 5dp: an order is asked for only when nothing is
    * owed, and for its full price from the table (no deposit):
-   * the order is rewritten to that one line. Other orders: as is. */
+   * the order is rewritten to that one line. */
   async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
     const owed = await stillOwed(d, o);
     if (owed) {
       return { ...refuse(owed.code, owed.message),
         ...(owed.short ? { short: owed.short } : {}) };
     }
-    if (o.service === undefined) return unsetTier(o);
     const ask = marketingPayAsk(o, {
       paymentsOn: d.paymentsOn?.() ?? true,
       prices: d.prices ?? MARKETING_PRICE_TABLE,
@@ -104,22 +100,14 @@ export function createFlow(d: FlowDeps) {
     if (!ask.ok) return ask;
     return { ok: true, order: atJobPrice(o, ask.netFils) };
   }
-  /** A tier order (no service) is not charged while the owner's table
-   * holds no price at all (5ca). */
-  async function unsetTier(o: Order): Promise<R<{ order: Order }>> {
-    if (!d.prices
-      || Object.keys(d.prices).length > 0) return { ok: true, order: o };
-    if (await d.practice?.(o.client)) {
-      return { ok: true, order: atJobPrice(o, 0) };
-    }
-    return refuse("no-price",
-      "The price is not set yet. Your order waits at payment.");
-  }
-  /** The plan the client filed for an earlier start, unless it has been
-   * paid for already. */
-  async function movedPlan(client: string, start: string, id: string) {
+  /** The plan the client filed for this start or an earlier one (a
+   * month from a day is not always its 30 days), unless it is the
+   * order's own period or has been paid for already. */
+  async function movedPlan(client: string, id: string,
+    period: { start: string; end: string; days: number }) {
     const key = await d.planned?.(client);
-    if (!key || key.slice(0, 10) >= start) return {};
+    if (!key || key.slice(0, 10) > period.start
+      || key === marketingPeriodKey(period)) return {};
     const paid = (await d.book.orders(client)).some((o) => o.id !== id
       && o.state === "paid"
       && marketingOrderPlanKey(o) === key);
@@ -128,9 +116,6 @@ export function createFlow(d: FlowDeps) {
 
   return {
     start: (email: string) => d.proof.start(email),
-    /** The tiers a client may choose, by name. */
-    tierNames: async (client: string) =>
-      (await d.tiers.of(client)).map((t) => t.tier),
     async confirm(proof: string, code: string):
     Promise<R<{ email: string }>> {
       const r = await d.proof.check(proof, code);
@@ -189,10 +174,12 @@ export function createFlow(d: FlowDeps) {
         owner: { userId: `owner-${i.email}`.slice(0, 80),
           name: business }, receivedBy: marketingStepAgent("sign-up") };
     },
-    /** The order of a chosen tier for the period the client chose (a
-     * start and its days); not once it is paid. */
-    async choose(client: string, tier: string, choice: PeriodChoice,
-      service?: string, changes?: string):
+    /** The order of a service for the period the client chose (a
+     * start and its days); not once it is paid. It needs no study and
+     * no recommendation (5dw): one line at the service's own price, 0
+     * until that price is known. */
+    async choose(client: string, choice: PeriodChoice,
+      service: string, changes?: string):
     Promise<R<{ order: Order; job?: string;
       watchedBy: MarketingStepAgent }>> {
       // a social service is a month in full whatever days came with it
@@ -205,26 +192,13 @@ export function createFlow(d: FlowDeps) {
       if (period.start < today()) return refuse("past-start",
         "The plan cannot start before today.");
       const picked = serviceOf(service);
-      if (picked === "bad") return refuse("bad-service",
+      if (picked === undefined || picked === "bad") return refuse("bad-service",
         "That service cannot be ordered.");
       if (!(await d.book.account(client))) {
         return refuse("no-client", "No such client.");
       }
-      const t = (await d.tiers.of(client)).find((x) => x.tier === tier);
-      const services = t && await d.tiers.prices(client,
-        marketingPeriodKey(period), t);
-      const tiered = t && services
-        && buildOrder({ ...t, services }, period.days);
-      if (!tiered) return refuse("bad-tier",
-        "That tier cannot be ordered.");
-      // a job is for its own price at every step, never the tier's
-      // lines (a content order is priced by its package, later)
-      const jobKey = priceKeyOf({ service: picked });
-      const jobNet = jobKey
-        && marketingPriceOf(d.prices ?? MARKETING_PRICE_TABLE, jobKey);
-      const draft = picked && jobNet
-        ? atJobPrice({ ...tiered, service: picked } as Order, jobNet)
-        : tiered;
+      const draft = serviceDraft(picked,
+        priceNow(d.prices, picked));
       const id = marketingPeriodOrderId(client, period);
       const had = await d.book.order(client, id);
       if (had?.state === "paid" || had?.held) {
@@ -240,10 +214,9 @@ export function createFlow(d: FlowDeps) {
       }
       // a payment page already made for the same sum stays this order's:
       // a payment on it must still find the order
-      const carried = picked && picked === had?.service
-        && had.package ? { package: had.package } : {};
-      const next = { ...draft, ...carried, ...(picked
-        ? { service: picked } : tierServices(t!)) } as Order;
+      const carried = picked === had?.service && had.package
+        ? { package: had.package } : {};
+      const next: Order = { ...had!, ...draft, ...carried };
       const samePage = had?.session
         && had.grossFils === draft.grossFils
         && had.pages?.[had.session] === pageKey(next);
@@ -263,11 +236,10 @@ export function createFlow(d: FlowDeps) {
       const open = had?.session && samePage
         ? { session: had.session } : {};
       const order: Order = { ...draft, id, client, period, ...open,
-        ...(picked ? { service: picked } : tierServices(t!)),
         ...(closed.length ? { closedPages: closed } : {}),
         ...carried, ...(made?.pages ? { pages: made.pages } : {}),
         ...(had?.differs ? { differs: had.differs } : {}),
-        ...await movedPlan(client, period.start, id),
+        ...await movedPlan(client, id, period),
         state: "awaiting-payment", notices: had?.notices ?? [],
         createdAt: d.now().toISOString() };
       // chosen elsewhere meanwhile: its page must not be written over
@@ -282,16 +254,9 @@ export function createFlow(d: FlowDeps) {
         throw e;
       });
       await d.opened?.(client, order);
-      // nothing starts while something of the client's is owed
-      const free = order.grossFils === 0
-        && !(await stillOwed(d, order));
-      if (free) await openFree(client, id);
       // the pick opens the matching job, named by this order (4lm)
-      const job = picked ? await d.book.openJob(client, id, picked,
-        `Your ${picked}`) : null;
-      // opened at 0: its work starts as a verified payment's does, once
-      // its job stands; a failed start is made good by the runner
-      if (free) await startPaid(d, client, id);
+      const job = await d.book.openJob(client, id, picked,
+        `Your ${picked}`);
       return { ok: true, order: (await d.book.order(client, id))!,
         ...(job ? { job } : {}), watchedBy: marketingStepAgent("payment") };
     },

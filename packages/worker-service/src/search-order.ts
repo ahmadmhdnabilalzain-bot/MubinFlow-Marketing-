@@ -6,6 +6,7 @@
 // 4rz), and a monthly report when it was sold. Every step is the
 // client's or an agent seat's; none waits on a person of ours. The
 // machine is pure over its ports, so a test plants every fault.
+import type { Nudge } from "./silence-nudge";
 import type { MarketingStore } from "@payroll/marketing/marketing";
 import type { MarketingLang } from "@payroll/contract";
 import type { MarketingSeen } from "@payroll/engine/marketing";
@@ -34,7 +35,7 @@ import {
   changeSetOf, inLanguages, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
 } from "./search-set";
-import { quietDue, quieted, refused, unanswered, type Quiet }
+import { quietDue, quieted, refused, heldDraft, unanswered, type Quiet }
   from "./search-quiet";
 
 export type Who = "client" | "agent";
@@ -139,6 +140,9 @@ export type Reply = { words: string; drop: string[] };
 
 /** What the machine calls. Each audit gives its findings. */
 export interface SearchPorts {
+  /** What the client called public and filed as private: a change to
+   * their site passes the same door as any output (5dq). */
+  publicOf?(client: string): Promise<string[] & { known?: readonly string[] }>;
   audit(step: string, site: string): Promise<FindingIn[]>;
   /** The pages the AI reading saw; the geo files come only from them. */
   geoRead?(site: string): Promise<GeoRead>;
@@ -160,7 +164,7 @@ export interface SearchPorts {
   have?(who: string, talk: MarketingTalk): Promise<TalkReceipt>;
   /** The manager's raw reply to the take-back question. */
   takeBack?(set: ChangeSet, talk: MarketingTalk, question: string,
-    client?: string): Promise<unknown>;
+    seen: MarketingSeen, client?: string): Promise<unknown>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide where the client can
    * download it, and answers its reference. */
@@ -175,6 +179,13 @@ export interface SearchPorts {
    * nothing. */
   heard?(order: SearchOrder, key: string, shownAt: string, now: string):
   Promise<{ window: number; since: string } | null>;
+  /** The reminder silence stands on (silence-nudge.ts); absent: silence
+   * approves nothing. */
+  nudge?: {
+    reminded(order: SearchOrder, base: string, end: number, now: string):
+    Promise<boolean>;
+    sent(order: SearchOrder, base: string, n: Nudge): Promise<unknown>;
+  };
   /** Writes the set again from the client's own request; absent: the set
    * is made again from the findings. */
   revise?(set: ChangeSet, notes: string[]): Promise<ChangeSet>;
@@ -304,7 +315,7 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     o.pack = inLanguages({ ...packFiles(o.set as ChangeSet, o.geo),
       ...placementFiles(places), ...themeFiles(o.themes, langs) }, langs);
     await p.store(o, o.pack);
-    const z = deliveryZip(o.pack, langs);
+    const z = await deliveryZip(o.pack, langs);
     const ref = await p.storeZip(o, z.name, z.bytes);
     o.zip = { name: z.name, paths: z.paths, ref };
     o.handedAt = at;
@@ -369,6 +380,7 @@ export async function tick(o: SearchOrder, p: SearchPorts, at: string,
     } catch (e) {
       if (unanswered(e)) {
         o.quiet = quieted(o.quiet, s.id, at);
+        if (heldDraft(e)) o.quiet.held = true;
         o.log.push(`${s.id}: no answer: ${(e as Error).message}`);
         break;
       }

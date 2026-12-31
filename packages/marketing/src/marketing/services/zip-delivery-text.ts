@@ -9,6 +9,7 @@ import {
 export type ZipFile = { path: string; bytes: number };
 
 const line = (k: string) => marketingClientLine(`zip.${k}`);
+const guide = (k: string) => marketingClientLine(`guide-more.${k}`);
 const EN_LINE = line("line").en;
 const AR_LINE = line("line").ar;
 
@@ -18,15 +19,16 @@ export function marketingZipReadme(name: string,
   const list = files.map((f) => `  ${f.path}`).join("\n");
   const english = [`${name}`, "", EN_LINE, "", line("inside").en,
     `  ${line("index").en}`, `  ${line("assets").en}`,
-    `  ${line("guide").en}`, `  ${line("readme").en}`, "", "Files:", list,
+    `  ${guide("readme_guide").en}`, `  ${line("readme").en}`, "",
+    "Files:", list,
     "",
-    line("upload").en, ""];
+    guide("readme_upload").en, ""];
   if (!marketingClientArabicShown("zip")) return english.join("\n");
   return [...english, "=".repeat(40), "", AR_LINE, "",
     line("inside").ar, `  ${line("index").ar}`,
-    `  ${line("assets").ar}`, `  ${line("guide").ar}`,
+    `  ${line("assets").ar}`, `  ${guide("readme_guide").ar}`,
     `  ${line("readme").ar}`, "",
-    line("upload").ar, ""].join("\n");
+    guide("readme_upload").ar, ""].join("\n");
 }
 
 /** The message that carries the download. */
@@ -36,7 +38,7 @@ export function marketingDeliveryText(name: string) {
     ar: marketingClientLine("zip.delivery", { name, line: AR_LINE }).ar };
 }
 
-/** A friendly reminder that offers help with the link-up. */
+/** A friendly reminder that points to the guide in the zip. */
 export function marketingReminderText(name: string, days: number) {
   return marketingClientLine("zip.reminder", { name, days });
 }

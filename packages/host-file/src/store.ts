@@ -8,7 +8,7 @@ import { mkdir, readdir } from "node:fs/promises";
 import {
   marketingMemoryStore, marketingOk, marketingRefuse,
   type MarketingAnswer, type MarketingClock, type MarketingStore,
-  type MarketingStoreOps,
+  type MarketingStoreOps, type MarketingOrderYes,
 } from "@payroll/marketing/marketing";
 import { sortedKeys } from "./canon";
 import { EMPTY, openJournal, type Journal } from "./journal";
@@ -24,6 +24,8 @@ export type FileStoreDeps = {
   transactionMs?: number;
   /** The most bytes a journal part holds. */
   partBytes?: number;
+  /** For an order given as a file: the yes to its brief, or null. */
+  orderYes?: () => MarketingOrderYes | null;
 };
 
 /** An open file Store. */
@@ -48,6 +50,7 @@ MarketingAnswer<{ store: FileStore }, "damaged">> {
     } };
   let loading = true;
   const mem = marketingMemoryStore({ clock, replaying: () => loading,
+    ...(deps.orderYes ? { orderYes: deps.orderYes } : {}),
     ...(deps.transactionMs === undefined ? {}
       : { transactionMs: deps.transactionMs }) });
   const pinned = <T>(at: string | undefined, fn: () => Promise<T>) =>

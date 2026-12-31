@@ -3,7 +3,7 @@ import {
   MarketingPeriodBudget, MarketingExpectation,
 } from "../src/marketing-product-money";
 import {
-  MarketingPlanApproval, MarketingTopUp,
+  MarketingTopUp,
 } from "../src/marketing-product-billing";
 import { MarketingServicePrice } from "../src/marketing-product-records";
 import { MarketingSignupOrder } from "../src/marketing-product-signup";
@@ -19,7 +19,6 @@ const ok = (s: { safeParse(v: unknown): { success: boolean } }, v: unknown) =>
   s.safeParse(v).success;
 
 const KEYED = [
-  ["the plan approval", MarketingPlanApproval, "plan-approval"],
   ["the top-up", MarketingTopUp, "top-up"],
   ["the period budget", MarketingPeriodBudget, "period-budget"],
   ["the expectation", MarketingExpectation, "expectation"],

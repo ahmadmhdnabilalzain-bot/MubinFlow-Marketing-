@@ -2,6 +2,8 @@
 // the guide is refused, an agent drafts from the provider's own help
 // pages, a second checks every step, three rounds at most, and only a
 // checked guide is served. Faults are planted in lab/w-adjust-guide.
+import { pointed, pointedSeats }
+  from "../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingMemoryStore, marketingOpenJob, type MarketingJobEnv,
@@ -76,10 +78,10 @@ const run = (w: Awaited<ReturnType<typeof world>>, d: GuideDrafter,
   c: GuideChecker, arabic?: (en: string, ar: string) => Promise<boolean>) =>
   marketingBuildGuide(w.env, { operator: OP, drafter: d, checker: c,
     seats: SEATS, ...(arabic ? { arabic } : {}) }, C, w.job, "zedhosting");
-const SEATS = {
+const SEATS = pointedSeats({
   rule: async () => "Hold it: the page does not show the step.",
   have: async (who: string) => ({ confirmed: true,
-    words: `${who}: I have the ruling and leave the guide held.` }) };
+    words: `${who}: I have the ruling and leave the guide held.` }) });
 const taskOf = async (w: Awaited<ReturnType<typeof world>>) => {
   const t = await w.store.get(C, "guide-task", `${w.job}/zedhosting`);
   if (!t.ok) throw new Error("no task");
@@ -273,6 +275,24 @@ describe("the check of a guide is a talk (build-review)", () => {
       expect((await taskOf(w)).talk?.turns.at(-1)?.text)
         .toBe("Every step is on the page.");
     });
+  it("shows the manager the pages, the guide and why no client",
+    async () => {
+      const w = await world();
+      const shown: { brief: string; client: string; work: string }[] = [];
+      const seats = { ...SEATS, rule: async (_t: unknown,
+        seen?: (typeof shown)[number]) => {
+        shown.push(seen!);
+        return pointed("ruling", "Hold it.");
+      } };
+      await marketingBuildGuide(w.env, { operator: OP, seats,
+        drafter: drafting([draft()]), checker: checking([false]) },
+      C, w.job, "zedhosting");
+      expect(shown).toHaveLength(1);
+      expect(shown[0]!.brief).toContain(PAGE.url);
+      expect(shown[0]!.brief).toContain("Zed Hosting");
+      expect(shown[0]!.client).toContain("no client's words");
+      expect(shown[0]!.work).toContain(draft().steps[0]!.text.en);
+    });
   it("three refusals go to the manager above both, and both confirm",
     async () => {
       const w = await world();
@@ -289,8 +309,8 @@ describe("the check of a guide is a talk (build-review)", () => {
     const w = await world();
     const r = await marketingBuildGuide(w.env, { operator: OP,
       drafter: drafting([draft()]), checker: checking([false]),
-      seats: { rule: async () => ({ stands: true,
-        words: "The page shows the step." }), have: SEATS.have } },
+      seats: pointedSeats({ rule: async () => ({ stands: true,
+        words: "The page shows the step." }), have: SEATS.have }) },
     C, w.job, "zedhosting");
     expect(r.ok && r.task.state).toBe("checked");
     expect((await taskOf(w)).state).toBe("checked");

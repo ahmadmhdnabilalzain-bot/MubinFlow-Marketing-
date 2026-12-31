@@ -21944,15 +21944,14 @@
     "the layout, colors combination, menus, animation,,etc\""
    ],
    "applies": [
-    "process"
+    "picture"
    ],
-   "check": "n/a",
-   "reasonKey": "fact",
-   "reason": [
-    "fact (ledger map): superseded by 5dt: studies and ",
-    "guidelines were pool text"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-floor.test.ts",
+    "packages/marketing/tests/marketing/floor-judge.test.ts"
    ],
-   "kinds": "all"
+   "kinds": "social-content social-campaigns pictures-and-video"
   },
   {
    "id": "L-4mj",
@@ -31985,12 +31984,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The zip goes to every client; then the guide in it is also ",
-    "a PDF."
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/zip-guide.test.ts",
+    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts",
+    "apps/web/tests/job-guide.test.ts"
    ],
    "kinds": "all"
   },
@@ -32088,6 +32086,52 @@
     "Workers prepare the fourth merge, task 4 and the clean-up ",
     "beside the proof of step 2; each goes to main in its order ",
     "with its own proof."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5en",
+   "source": {
+    "ledger": "5en",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"you don't need to update the [handover] every half an ",
+    "hour. You can do it every 2 hours for now.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/check-handover-fresh.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5eo",
+   "source": {
+    "ledger": "5eo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"you can open as many subsessions as you need ... I'm ",
+    "hoping that I'm gonna wake up and all these tasks are ",
+    "done. So as soon as you finish task 5, you can save a ",
+    "handover and wait for the next instruction. Of course, ",
+    "when I say you finish, I mean green, tested, merge, ",
+    "proven, everything.\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Each task is merged with its proof on main; after task 5 ",
+    "the handover is saved and the lead waits for the owner's ",
+    "next word."
    ],
    "kinds": "all"
   },

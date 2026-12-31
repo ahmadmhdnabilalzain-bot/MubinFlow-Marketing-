@@ -19,7 +19,7 @@ export async function logoWorld(w: World, folder: string) {
   const choose = async (inDays: number) => {
     const start = new Date(Date.now() + inDays * 86_400_000)
       .toISOString().slice(0, 10);
-    const c = await w.w.flow.choose(CLIENT, "lean", { start, days: 30 },
+    const c = await w.w.flow.choose(CLIENT, { start, days: 30 },
       "logo-identity");
     if (!c.ok) throw new Error(c.message);
     return c.order.id;

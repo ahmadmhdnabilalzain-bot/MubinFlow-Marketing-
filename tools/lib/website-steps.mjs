@@ -13,7 +13,6 @@ import path from 'node:path';
 import { orderIsPaid } from './order-wiring.mjs';
 import { payHolds } from './pay-first.mjs';
 import { readBackHolds } from './read-back.mjs';
-import { questionHolds } from './client-questions.mjs';
 import { limitsOf } from './spend-rule.mjs';
 import { config as premakeConfig, premake } from './pre-make.mjs';
 import { stateOf } from './website-state.mjs';
@@ -66,9 +65,8 @@ export function allowance(order, step, o = {}) {
   { config: o.premake }) : [];
   if (refused.length > 0) return { ok: false, reason: `premake: ${refused
     .map((r) => `${r.rule}: ${r.why}`).join('; ')}` };
-  // the one list of holds (order-holds): pay-first, read-back, questions
-  const held = [...payHolds(order, step), ...readBackHolds(order, step),
-    ...questionHolds(order, step)];
+  // the one list of holds (order-holds): pay-first, read-back
+  const held = [...payHolds(order, step), ...readBackHolds(order, step)];
   if (held.length > 0) return { ok: false, reason: held.join('; ') };
   return order.spend || orderIsPaid(order) || order.ownSite
     ? { ok: true }

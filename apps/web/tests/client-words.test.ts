@@ -61,7 +61,7 @@ const piece = { id: "P-1", platform: "instagram", kind: "image",
 const line = (description: string, kind = "content") => ({ kind,
   description, quantity: 12, unitFils: 4_000, netFils: 48_000,
   taxNote: false });
-const order = { id: "o-1", tier: "standard",
+const order = { id: "o-1",
   period: { start: "2026-12-20", end: "2027-02-02", days: 45 },
   state: "paid", lines: [line("picture post on instagram")],
   netFils: 48_000, grossFils: 48_000 };
@@ -173,11 +173,11 @@ describe("the host's words for how the work was made", () => {
   it("refuses a client document that says it, and not an internal one",
     () => {
       const body = { summary: "Seven agents worked on this." };
-      expect(marketingNamesCheck("agency-recommendation", body))
+      expect(marketingNamesCheck("marketing-strategy", body))
         .toMatch(/agents worked/);
-      expect(marketingNamesCheck("agency-recommendation",
+      expect(marketingNamesCheck("marketing-strategy",
         { summary: "It cost us AED 40 to make." })).toMatch(/cost us/);
-      expect(marketingNamesCheck("agency-recommendation",
+      expect(marketingNamesCheck("marketing-strategy",
         { summary: "Three options, priced in AED." })).toBeNull();
       expect(marketingNamesCheck("effort-log", body)).toBeNull();
     });

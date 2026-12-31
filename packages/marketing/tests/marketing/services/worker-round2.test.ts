@@ -5,8 +5,8 @@ import { fx, uid } from "../kit";
 import { marketingStoreFlag }
   from "../../../src/marketing/services/flagger-store";
 import {
-  boostAction, DUE, postAction, publicPost, release, setBudget, standing,
-  stored, workerHost, levelTwo,
+  boostAction, calendarPost, calendarRelease, DUE, postAction, publicPost,
+  release, setBudget, stored, workerHost, levelTwo,
 } from "./worker-kit";
 
 const out = (r: any) => r.results.map((x: any) =>
@@ -129,27 +129,16 @@ describe("one run per client, and usage that adds", () => {
   it("two workers on one client pass a standing cap together never",
     async () => {
       const h = await workerHost();
-      const post = await publicPost(h, 5);
-      await levelTwo(h);
-      await h.s.create(h.client, "standing-release",
-        standing("released-paid-plan", h.client, { level: 2,
-          limits: { perActionCap: "50.00", budgetCap: "20.00" } }));
-      await h.s.create(h.client, "standing-usage", { record: "rec-1",
-        client: h.client, period: "2026-12-01-31d", amountSpent: "0.00",
-        actionsPerDay: [] });
-      const mk = (n: number) => boostAction(h, n, post, "15.00", {
-        classId: "send-boost-brief", agent: "social-media-manager",
-        item: { type: "campaign", id: uid(77) },
-        allowedBy: { by: "standing", record: "rec-1" } });
-      await mk(1); await mk(2);
+      await calendarRelease(h, { perDay: 1 });
+      await calendarPost(h, 1); await calendarPost(h, 2);
       const other = marketingWorker(h.host.ports,
         h.host.capabilities.worker);
       await Promise.all([run(h), run(h, other)]);
       const u = await h.s.get(h.client, "standing-usage",
         "rec-1/2026-12-01-31d") as any;
-      expect(u.record).toMatchObject({ amountSpent: "15.00" });
-      expect(h.conn.callLog().filter((l: any) => l.op === "boost"))
-        .toHaveLength(1);
+      expect(u.record.actionsPerDay).toEqual([
+        { day: "2026-12-06", count: 1 }]);
+      expect(h.conn.actedCount()).toBe(1);
     });
 });
 
@@ -327,18 +316,9 @@ describe("what a claim took is given back", () => {
   type Code = "rate-limited" | "platform-error" | "token-lapsed";
   async function claimed(code: Code) {
     const h = await workerHost();
-    const post = await publicPost(h, 5);
-    await levelTwo(h);
-    await h.s.create(h.client, "standing-release",
-      standing("released-paid-plan", h.client, { level: 2 }));
-    await h.s.create(h.client, "standing-usage", { record: "rec-1",
-      client: h.client, period: "2026-12-01-31d", amountSpent: "0.00",
-      actionsPerDay: [] });
-    const a = await boostAction(h, 1, post, "15.00", {
-      classId: "send-boost-brief", agent: "social-media-manager",
-      item: { type: "campaign", id: uid(77) },
-      allowedBy: { by: "standing", record: "rec-1" } });
-    h.conn.failNext({ platform: "meta-ads", op: "boost", code });
+    await calendarRelease(h, { perDay: 5 });
+    const a = await calendarPost(h, 1);
+    h.conn.failNext({ platform: "instagram", op: "publish", code });
     return { h, a };
   }
   const usage = async (h: any) => ((await h.s.get(h.client,
@@ -347,8 +327,7 @@ describe("what a claim took is given back", () => {
     "returns the usage after a %s past the claim", async (code) => {
       const { h, a } = await claimed(code);
       expect(out(await run(h))[0]).toMatch(/^(put-back|held)/);
-      expect(await usage(h)).toMatchObject({ amountSpent: "0.00",
-        actionsPerDay: [] });
+      expect(await usage(h)).toMatchObject({ actionsPerDay: [] });
       expect((await stored(h, a.id)).state).not.toBe("done");
     });
   it("keeps the usage when the action goes out", async () => {
@@ -356,7 +335,7 @@ describe("what a claim took is given back", () => {
     await run(h);
     h.host.test.clock.advance(16 * MIN);
     expect(out(await run(h))).toEqual(["done"]);
-    expect(await usage(h)).toMatchObject({ amountSpent: "15.00" });
+    expect((await usage(h)).actionsPerDay).toMatchObject([{ count: 1 }]);
   });
 });
 

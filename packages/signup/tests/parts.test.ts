@@ -1,11 +1,21 @@
 import { describe, expect, it } from "vitest";
 import {
   buildOrder, piecesIn, scriptedProof, toFils,
-  fromFils,
+  fromFils, tierLinesFrom,
 } from "../src";
 import {
-  BOOSTING_FILS, giveRecommendation, PERIOD, signedUp, standard, world,
+  PERIOD, signedUp, world,
 } from "./kit";
+
+const standard = tierLinesFrom({
+  tier: "standard", boostingForPeriod: "400.00",
+  plan: [
+    { platform: "instagram", kind: "image", presents: "picture-post",
+      perWeek: 3, priceEach: "8.03" },
+    { platform: "instagram", kind: "short-video", presents: "reel",
+      lengthSeconds: 15, perWeek: 2, priceEach: "75.47" }],
+  services: [{ service: "search", workId: "search-month",
+    name: "SEO, GEO, AEO, AIO and SXO", priceForPeriod: "1500.00" }] })!;
 
 describe("the order", () => {
   it("a period holds a week's pieces times days/7, floored", () => {
@@ -111,62 +121,20 @@ describe("sign-up refusals", () => {
     });
 });
 
-describe("the tiers of a client", () => {
-  it("come from its recommendation, and prices go to records",
-    async () => {
-      const w = world();
-      const { client, order } = await signedUp(w);
-      expect(await w.flow.tierNames(client))
-        .toEqual(["lean", "standard", "ambitious"]);
-      const prices = await w.host.ports.store.list(client,
-        "service-price");
-      expect(prices.ok && prices.records.map((r) => r.record.service))
-        .toEqual(["search"]);
-      const svc = order.lines.find((l) => l.kind === "service")!;
-      expect(svc.unitFils).toBe(150_000);
-      const boost = order.lines.find((l) => l.kind === "boosting")!;
-      expect(boost.netFils).toBeGreaterThan(0);
-      expect("vat" in order).toBe(false);
-      expect(order.grossFils).toBe(order.netFils);
-    });
-  it("none for a client with no recommendation", async () => {
-    const w = world();
-    const s = await w.flow.start("z@example.test");
-    if (!s.ok) throw new Error();
-    await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
-    const c = await w.flow.complete({
-      mobile: "0500000001",
-      email: "z@example.test", proof: s.proof,
-      business: "Zed Shop", terms: w.texts.terms.version,
-      privacy: w.texts.privacy.version });
-    if (!c.ok) throw new Error();
-    expect(await w.flow.tierNames(c.client)).toEqual([]);
-    expect(await w.flow.choose(c.client, "standard", PERIOD))
-      .toMatchObject({ code: "bad-tier" });
-    await giveRecommendation(w, c.client);
-    expect((await w.flow.choose(c.client, "lean", PERIOD)).ok).toBe(true);
-  });
-});
-
 describe("the service picked at sign-up (LEDGER 4lm step 1)", () => {
   it("records the website service on the order", async () => {
     const w = world();
     const { client } = await signedUp(w);
-    const o = await w.flow.choose(client, "standard", PERIOD, "website");
+    const o = await w.flow.choose(client, PERIOD, "website");
     if (!o.ok) throw new Error(o.message);
     expect(o.order.service).toBe("website");
     expect((await w.book.order(client, o.order.id))?.service)
       .toBe("website");
   });
-  it("records no service when none is picked", async () => {
-    const w = world();
-    const { order } = await signedUp(w);
-    expect(order.service).toBeUndefined();
-  });
   it("refuses a service the agency does not offer", async () => {
     const w = world();
     const { client } = await signedUp(w);
-    const o = await w.flow.choose(client, "standard", PERIOD, "pigeon-post");
+    const o = await w.flow.choose(client, PERIOD, "pigeon-post");
     expect(o).toMatchObject({ ok: false, code: "bad-service" });
   });
 });
@@ -175,7 +143,7 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
   it("the pick opens the website job, named by the order", async () => {
     const w = world();
     const { client } = await signedUp(w);
-    const o = await w.flow.choose(client, "standard", PERIOD, "website");
+    const o = await w.flow.choose(client, PERIOD, "website");
     if (!o.ok) throw new Error(o.message);
     expect(o.job).toMatch(/^C-\d{4,}-J\d{3,}$/);
     const j = await w.host.ports.store.get(client, "job", o.job ?? "");
@@ -185,24 +153,18 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
   it("a second pick of the same period opens no second job", async () => {
     const w = world();
     const { client } = await signedUp(w);
-    const a = await w.flow.choose(client, "standard", PERIOD, "website");
-    const b = await w.flow.choose(client, "lean", PERIOD, "website");
+    const a = await w.flow.choose(client, PERIOD, "website");
+    const b = await w.flow.choose(client, PERIOD, "website");
     expect(a.ok && b.ok && a.job === b.job).toBe(true);
     const all = await w.host.ports.store.list(client, "job");
     expect(all.ok && all.records.length).toBe(1);
-  });
-  it("no service picked opens no job", async () => {
-    const w = world();
-    const { client } = await signedUp(w);
-    const all = await w.host.ports.store.list(client, "job");
-    expect(all.ok && all.records.length).toBe(0);
   });
   // 5di: nothing is "coming"; a removed service is no service at all
   it("a removed service is not orderable", async () => {
     const w = world();
     const { client } = await signedUp(w);
     for (const id of ["conversion", "email-and-messaging"]) {
-      expect(await w.flow.choose(client, "standard", PERIOD, id as never))
+      expect(await w.flow.choose(client, PERIOD, id as never))
         .toMatchObject({ ok: false, code: "bad-service" });
     }
   });

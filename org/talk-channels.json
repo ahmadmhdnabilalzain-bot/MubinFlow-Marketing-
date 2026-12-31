@@ -356,7 +356,8 @@
     "tools/lib/logo-ports-order.mjs",
     "tools/lib/logo-run.mjs",
     "tools/lib/approval-gate.mjs",
-    "tools/lib/approval-talks.mjs"
+    "tools/lib/approval-talks.mjs",
+    "tools/lib/social-video-brief-step.mjs"
    ]
   },
   {
@@ -577,7 +578,8 @@
     "tools/lib/card-preview-command.mjs",
     "tools/lib/social-genfilm-draw.mjs",
     "tools/lib/picture-remake.mjs",
-    "tools/lib/picture-talk.mjs"
+    "tools/lib/picture-talk.mjs",
+    "tools/talk-probes/ruled-preview.mjs"
    ]
   },
   {
@@ -1020,7 +1022,8 @@
    "sites": [
     "packages/marketing/src/marketing/services/intake-watch-talk.ts",
     "packages/marketing/src/marketing/services/intake-watch-after.ts",
-    "packages/marketing/src/marketing/services/intake-chat-core.ts"
+    "packages/marketing/src/marketing/services/intake-chat-core.ts",
+    "packages/worker-service/src/watch-seats.ts"
    ]
   },
   {
@@ -1129,6 +1132,10 @@
  ],
  "noTalk": [
   {
+   "why": "names the points a turn's ask carries; the model doors send it",
+   "files": ["packages/contract/src/holding.ts"]
+  },
+  {
    "why": "an agent asks a person; the answer goes to its own work",
    "files": ["packages/marketing/src/marketing/services/asked-person.ts"]
   },
@@ -1168,7 +1175,8 @@
   {
     "why": "asks a judge again through the caller's own door",
     "files": ["tools/lib/unread-ask.mjs",
-      "tools/lib/social-order-judge.mjs", "tools/judge-walk-testkit.mjs"]
+      "tools/lib/social-order-judge.mjs", "tools/judge-walk-testkit.mjs",
+      "tools/judge-walk-cut-testkit.mjs"]
   },
   {
     "why": "the walks' stand-in for the model: it refuses or passes a call",
@@ -1383,7 +1391,6 @@
     "packages/site-look/src/read.ts",
     "packages/worker-service/src/figures-jobs.ts",
     "tools/lib/actions-scan.mjs",
-    "tools/lib/client-questions.mjs",
     "tools/lib/make-concept.mjs",
     "tools/lib/order-call-sites.mjs",
     "tools/lib/plan-picture.mjs",

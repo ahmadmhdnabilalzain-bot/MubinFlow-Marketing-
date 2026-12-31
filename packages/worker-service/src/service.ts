@@ -54,6 +54,9 @@ export type ServiceOptions = {
   support?: (at: string) => Promise<unknown>;
   /** The watch's ruled talks, once a tick, over every client. */
   watched?: (at: string) => Promise<unknown>;
+  /** The clients' kept approvals our gate check could not finish, asked
+   * again when due, once a tick (gate-kept.ts). */
+  kept?: () => Promise<unknown>;
 };
 
 /** What one tick did. */
@@ -195,10 +198,13 @@ export function createService(o: ServiceOptions) {
     at: string; date: string }, report: TickReport, busy: Set<string>) {
     // consent's clock runs first: nothing later may skip it
     await consentDue(client, now.at);
-    if (busy.has(client)) {
-      // its runs are in the queue: nothing to take up or to place yet
-      await keep.client(client, now.at, { state: "waiting", why:
-        "its agent runs are in the queue", open: 0 });
+    const held = busy.has(client) ? "its agent runs are in the queue"
+      : await host.fileBusy?.(client) ? "a step is at work on its order"
+        : null;
+    if (held) {
+      // nothing to take up or to place yet
+      await keep.client(client, now.at, { state: "waiting", why: held,
+        open: 0 });
       return undefined;
     }
     await host.collect?.(client, period);
@@ -301,6 +307,7 @@ export function createService(o: ServiceOptions) {
     await dueActions(now.at);
     await hooked("support-answer", o.support, now.at);
     await hooked("watch-after", o.watched, now.at);
+    await hooked("kept-approvals", o.kept, now.at);
     keep.hb.waiting = report.waiting.map((x) => ({ ...x, since: now.at }));
     await keep.beat(new Date().toISOString(), { state: "idle" });
     return report;
@@ -329,8 +336,19 @@ export function createService(o: ServiceOptions) {
         : { lastError: r.message, state: "retrying" }) });
   }
 
+  /** What is due is asked for on a timer of its own, so that a tick held
+   * up by one client's long step holds up no one's posts. */
+  async function dueByClock(signal: AbortSignal) {
+    while (!signal.aborted) {
+      await nowOf().then((now) => now && dueActions(now.at))
+        .catch((x) => log(`actions due: ${String(x)}`));
+      await idle(settings.idleSeconds * 1000, signal);
+    }
+  }
+
   /** Ticks until told to stop; when a tick did nothing, waits. */
   async function run(signal: AbortSignal) {
+    const due = host.runDue ? dueByClock(signal) : undefined;
     while (!signal.aborted) {
       // a tick that fails is logged and the next one runs
       // a long job beats too: working is not "not heard from"
@@ -350,6 +368,7 @@ export function createService(o: ServiceOptions) {
       if (r && r.ran + r.silence.length > 0) continue;
       await idle(settings.idleSeconds * 1000, signal);
     }
+    await due;
     await keep.beat(new Date().toISOString(), { state: "stopped",
       running: [] });
   }

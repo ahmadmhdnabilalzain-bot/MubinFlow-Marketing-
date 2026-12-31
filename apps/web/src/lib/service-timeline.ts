@@ -92,6 +92,10 @@ const count = (e: LogoEvent[], ...k: string[]) =>
 const last = (e: LogoEvent[], ...k: string[]) =>
   e.reduce((n, x, i) => k.includes(x.kind) ? i : n, -1);
 
+/** Feedbacks a making has read; one making may read several. */
+const taken = (e: LogoEvent[]) => e.reduce((n, x) =>
+  x.kind === "adjusted" ? x.through ?? n + 1 : n, 0);
+
 export function logoView(r: LogoRaw): ServiceView {
   const e = r.events;
   const facts = e.flatMap((x): TimelineFact[] => {
@@ -101,7 +105,7 @@ export function logoView(r: LogoRaw): ServiceView {
     const step = LOGO_STEP[x.kind];
     return step && "at" in x ? fact(step, x.at) : [];
   });
-  const withUs = count(e, "feedback") > count(e, "adjusted")
+  const withUs = count(e, "feedback") > taken(e)
     || count(e, "revision-asked") > count(e, "revision-made", "fixed");
   const kit = last(e, "kit");
   const changed = last(e, "revision-made", "fixed", "adjusted");

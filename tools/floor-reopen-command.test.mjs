@@ -18,6 +18,8 @@ const SEAT = JSON.parse(fs.readFileSync(path.join(root, 'org/runtime.json'),
 const CRITERIA = ['type', 'colour', 'layout', 'navigation', 'imagery',
   'motion', 'interaction', 'clarity', 'phone', 'originality'];
 
+const KIT = new URL('./lib/points-testkit.mjs', import.meta.url)
+  .pathname;
 const STAND_IN = `#!/usr/bin/env node
 const fs = require('fs');
 const a = process.argv;
@@ -44,7 +46,9 @@ process.stdin.on('data', (d) => { got += d; }).on('end', () => {
       ? ': yes - nothing in a confirmation breaks it'
       : ': it does not apply to a confirmation')).join('\\n')
     + '\\n</bar>' : '';
-  console.log(JSON.stringify({ type: 'result', result: text + bar, usage: {},
+  const pointsKit = require(${JSON.stringify(KIT)});
+  console.log(JSON.stringify({ type: 'result', result: pointsKit
+      .pointedReply(task, text) + bar, usage: {},
     is_error: false, total_cost_usd: 0, session_id: 's',
     modelUsage: { [model]: {} } }));
 });
@@ -83,7 +87,7 @@ test('talk-reopen releases a floor piece the judge ruled', async (t) => {
     MF_JOBS_ROOT: path.join(tmp, 'jobs'),
     MF_CAPTURE_CACHE: path.join(tmp, 'cache') });
   // neither run is told the order: it is the job's, and the verdict says so
-  const order = path.join(tmp, 'jobs', 'INT-cmd', 'order.json');
+  const order = path.join(tmp, 'jobs', 'internal', 'INT-cmd', 'order.json');
   fs.mkdirSync(path.dirname(order), { recursive: true });
   fs.writeFileSync(order, JSON.stringify({ business: 'Test Desk',
     sector: 'software' }));

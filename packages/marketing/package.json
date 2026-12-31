@@ -31,6 +31,7 @@
     "@payroll/marketing-web-capture": "workspace:*",
     "@payroll/marketing-web-read": "workspace:*",
     "@payroll/video-tools": "workspace:*",
+    "takumi-pdf": "0.22.0",
     "zod": "4.6.7"
   },
   "devDependencies": {

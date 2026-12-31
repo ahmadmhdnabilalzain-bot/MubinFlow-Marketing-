@@ -4,6 +4,7 @@
 // page-parameter blocks read in the page. Numbers only; no look is
 // judged here (4tr). Run:
 //   node --import tsx tools/live/web-reach-stage/proof.mjs <out-dir>
+import 'tsx';
 import { emptyDir } from '../empty-dir.mjs';
 import fs from 'node:fs';
 import path from 'node:path';

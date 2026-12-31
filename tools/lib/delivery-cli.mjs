@@ -190,11 +190,9 @@ export async function deliveryCommand(cmd, file, arg, opts) {
 
 /** Where the client is pointed (LEDGER 4rz): we never choose, sell or
  * host; the zip's guide shows how, for the provider they chose. */
-const GUIDE_PAGE = { cloudflare: 'cloudflare', 'uae-registrar': 'ae',
-  godaddy: 'godaddy' };
-const guideFor = (host) => `guide/${GUIDE_PAGE[host] ?? 'index'}.html in `
-  + 'the zip shows, step by step, how to connect your own domain name '
-  + 'and hosting; you buy them from the provider you choose';
+const GUIDE = 'guide/website-guide-en.pdf and -ar.pdf in the zip show, '
+  + 'step by step, how to connect your own domain name and hosting; you '
+  + 'buy them from the provider you choose';
 
 /** Records the hosting answer and says where the zip's guide is. No
  * record of ours is given: we never host (4qt). */
@@ -203,7 +201,7 @@ async function hosting(w, h) {
     own, h);
   say(r, `RECORDED hosting ${h.host}`);
   for (const s of r.steps ?? []) console.log(`STEP ${s.en}`);
-  if (r.ok) console.log(`GUIDE ${guideFor(h.host)}`);
+  if (r.ok) console.log(`GUIDE ${GUIDE}`);
 }
 
 async function liveCheck(w, o) {

@@ -50,10 +50,8 @@ async function world() {
   await store.create(CLIENT, "signup-account", { client: CLIENT,
     business: "Demo Bakery", email: "o@demo.example",
     mobile: "+971500000000", createdAt: at });
-  const { giveRecommendation } = await import("../../signup/tests/kit");
-  await giveRecommendation({ host: { ports: { store } } } as never, CLIENT);
   const choose = async (start: string) => {
-    const c = await s.flow.choose(CLIENT, "standard", { start, days: 30 },
+    const c = await s.flow.choose(CLIENT, { start, days: 30 },
       "paid-social");
     if (!c.ok) throw new Error(c.message);
     return c;
@@ -139,7 +137,7 @@ describe("WLA-06 and WLA-05: the form at the till, and on a renewal", () => {
     });
   it("leaves a content order alone", async () => {
     const w = await world();
-    const c = await w.s.flow.choose(CLIENT, "standard", { start:
+    const c = await w.s.flow.choose(CLIENT, { start:
       "2026-12-21", days: 30 }, "organic-social");
     if (!c.ok) throw new Error(c.message);
     // its own form is filed: the ads form is what is not asked of it

@@ -4,6 +4,7 @@
 // coverage 40, rubric criteria 40, persona expectations 20; a chat
 // passes with no code fault, a score of 90 or more (4uc) and no
 // criterion under 6.
+import { aloneSaid } from './lib/strict-answer.mjs';
 import { checkChat } from "./social-briefing-check.mjs";
 import { EXTRACT_SYSTEM, GRADE_SYSTEM, gradeTask } from
   "./social-briefing-prompts.mjs";
@@ -65,7 +66,7 @@ export async function gradeChat(s, chat, asks) {
   const gr = await asks.plain("grade", GRADE_SYSTEM, gradeTask(s, chat,
     checks.faults, brief));
   costs.push({ kind: "grade", usd: gr.costUsd });
-  const g = jsonOf(gr.text);
+  const g = aloneSaid(gr.text);
   const part = scoreOf(s, g);
   const pass = checks.ok && part.score >= PASS_MARK && part.low.length === 0;
   return { pass, ...part, checks, brief, grade: g, costs };

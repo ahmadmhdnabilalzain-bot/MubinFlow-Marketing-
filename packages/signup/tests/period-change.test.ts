@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { handleCallback } from "../src";
-import { keyOf, payByEvent, signedUp, world } from "./kit";
+import {
+  keyOf, payByEvent, SERVICE, signedUp, world,
+} from "./kit";
 
 const LATER = { start: "2027-02-05", days: 45 };
 
@@ -11,8 +13,8 @@ async function changed() {
     { success: "/ok", cancel: "/no" });
   if (!paid.ok) throw new Error(paid.message);
   const old = (await w.book.order(a.client, a.order.id))!;
-  const next = await w.flow.choose(a.client, "standard", LATER,
-    undefined, a.order.id);
+  const next = await w.flow.choose(a.client, LATER,
+    SERVICE, a.order.id);
   if (!next.ok) throw new Error(next.message);
   return { w, client: a.client, old, next: next.order };
 }
@@ -56,8 +58,8 @@ describe("a changed period closes the old payment page", () => {
       { success: "/ok", cancel: "/no" });
     w.pay.port.expire = async () => ({ ok: false, code: "timeout",
       message: "no answer" });
-    const n = await w.flow.choose(a.client, "standard", LATER,
-      undefined, a.order.id);
+    const n = await w.flow.choose(a.client, LATER,
+    SERVICE, a.order.id);
     expect(!n.ok && n.code).toBe("payment-page-open");
     expect(await w.book.orders(a.client)).toHaveLength(1);
   });
@@ -70,7 +72,7 @@ describe("orders that are not a change of dates, and two tabs", () => {
     const w = world();
     const a = await signedUp(w);
     await w.flow.pay(a.client, a.order.id, urls);
-    await w.flow.choose(a.client, "standard", LATER);
+    await w.flow.choose(a.client, LATER, SERVICE);
     const first = (await w.book.order(a.client, a.order.id))!;
     expect(first.replacedBy).toBeUndefined();
     expect(w.pay.pending.has(first.session!)).toBe(true);
@@ -85,7 +87,7 @@ describe("orders that are not a change of dates, and two tabs", () => {
       const r = await create(i);
       if (r.ok && !page) {
         page = r.session;
-        await w.flow.choose(a.client, "standard", LATER, undefined,
+        await w.flow.choose(a.client, LATER, SERVICE,
           a.order.id);
       }
       return r;
@@ -103,7 +105,7 @@ describe("orders that are not a change of dates, and two tabs", () => {
     const a = await signedUp(w);
     const other = { start: "2027-04-01", days: 45 };
     const both = await Promise.all([LATER, other].map((p) =>
-      w.flow.choose(a.client, "standard", p, undefined, a.order.id)));
+      w.flow.choose(a.client, p, SERVICE, a.order.id)));
     const old = (await w.book.order(a.client, a.order.id))!;
     const winners = both.filter((r) => r.ok && r.order.id
       === old.replacedBy);

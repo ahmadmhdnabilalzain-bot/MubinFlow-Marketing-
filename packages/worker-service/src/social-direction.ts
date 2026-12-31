@@ -4,6 +4,7 @@
 // order's one reminder; unanswered for the client's window, the
 // recommended one is used and said plainly. A client who chose that
 // silence never approves is asked and waited for.
+import { noteNudge, reminded } from "./silence-nudge";
 import { MARKETING_REMINDER_HOURS } from "@payroll/engine/marketing";
 import {
   marketingShownOptions, marketingShownOptionsKey,
@@ -94,7 +95,14 @@ async function watch(c: Ctx, d: Direction) {
   const held = await promised(c, d, later(d.shownAt, told), c.hours);
   const hours = hoursSince(held?.since ?? later(d.shownAt, told), c.at);
   await ideaWaiting(c, hours);
+  const base = `social/${c.order}/direction`;
   if (held && hours >= held.hours) {
+    if (!await reminded(c.e, c.client, { base, scope: `social/${c.order}`,
+      now: c.at,
+      end: Date.parse(held.since) + held.hours * 3_600_000 })) {
+      d.reminded = true;
+      return save(c);
+    }
     await choose(c, d, d.options[d.pick]!.say, "silence");
   } else if (hours >= MARKETING_REMINDER_HOURS && !d.reminded
     && !c.unread) {
@@ -104,6 +112,13 @@ async function watch(c: Ctx, d: Direction) {
       ? lineFor(null, "direction-reminder")
       : socialLine("direction-reminder", { left: Math.max(1,
         Math.round((held?.hours ?? c.hours) - hours)) }), link(c));
+    if (held) await noteNudge(c.e.records, c.client, base, { at: c.at,
+      key: `${base}/reminder`, rel: true, until: new Date(Date.parse(
+        held.since) + held.hours * 3_600_000).toISOString() });
+  } else if (held) {
+    await reminded(c.e, c.client, { base, scope: `social/${c.order}`,
+      now: c.at,
+      end: Date.parse(held.since) + held.hours * 3_600_000 });
   }
 }
 

@@ -267,7 +267,7 @@ describe("every refusal route, once", () => {
     });
   it("another platform is not offered", async () => {
     const r = await call(await open({ ...keys, provider: { env: "K" } }),
-      read("pinterest"));
+      read("whatsapp-channel"));
     expect(r.ok).toBe(false);
     expect(r.message).toMatch(/not-offered|no source serves/);
   });

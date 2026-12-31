@@ -46,6 +46,11 @@ const folderOf = (file: string) => {
 const ordered = (file: string) =>
   fs.existsSync(path.join(folderOf(file), "order.json"));
 
+/** The job number a folder is named for: a client's job folder carries
+ * its kind after the number (`C-0001-J001-site`). */
+const jobOfFolder = (dir: string) =>
+  /^(C-\d{4}-J\d{3})-/.exec(path.basename(dir))?.[1] ?? path.basename(dir);
+
 /** Every held list under `root` that no order's run reads: not one
  * beside an order, nor one of a job an order of the host runs (`run`). */
 const lists = (root: string, run: ReadonlySet<string>): string[] =>
@@ -53,7 +58,7 @@ const lists = (root: string, run: ReadonlySet<string>): string[] =>
     ? fs.readdirSync(root, { recursive: true }).map(String)
       .filter((f) => path.basename(f) === "held.json")
       .filter((f) => !ordered(path.join(root, f))
-        && !run.has(path.basename(folderOf(path.join(root, f)))))
+        && !run.has(jobOfFolder(folderOf(path.join(root, f)))))
     : [];
 
 /** The job numbers the host's own order files run. */
@@ -79,6 +84,9 @@ function rowsIn(file: string): Row[] {
 const printOf = (file: string) => createHash("sha256").update(file)
   .digest("hex").slice(0, 12);
 const prefixOf = (file: string) => `unread ${printOf(file)} `;
+/** A subject this step filed: other rules file "unread …" rows too, and
+ * a row closes only by the rule that filed it. */
+const OWN_ROW = /^(list|unread) [0-9a-f]{12} /;
 /** How the alarm of a row of the list `file` begins. */
 const rowsPrefix = (file: string) => `list ${printOf(file)} `;
 
@@ -223,8 +231,8 @@ async function closeGone(h: ProdHost, live: Set<string>) {
   for (const client of all.clients) {
     await apart(h, client, { kind: "job-rows", id: client }, async () => {
       const got = await h.ports.store.list(client, "alarm", (a) =>
-        a.kind === "talk-held" && !a.closedAt && /^(list|unread) /
-          .test(a.subject) && !live.has(`${client} ${a.subject}`)
+        a.kind === "talk-held" && !a.closedAt && OWN_ROW.test(a.subject)
+        && !live.has(`${client} ${a.subject}`)
         && !kept.some((p) => a.subject.startsWith(p)));
       if (!got.ok) throw new Error(got.message);
       for (const { record, version } of got.records) {

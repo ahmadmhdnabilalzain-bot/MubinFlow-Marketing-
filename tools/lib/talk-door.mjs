@@ -1,0 +1,183 @@
+// The door a turn from one agent to another passes on the tools road: an
+// ask for such a turn also asks for the points of its kind
+// (org/talk-content.json), and a reply that lacks one goes back whole, to
+// the same seat. The points come beside the words, never inside them.
+// The client's roads (chat and support replies, notices) ask for no turn
+// of a talk, so they pass as they are.
+import { CONTENT, holes, pointsOf } from './talk-content.mjs';
+import { ASKINGS, FULL } from './talk-hollow.mjs';
+import { objectOf } from './strict-answer.mjs';
+
+/** A seat that never held the points: nothing of it is filed. */
+export class Unpointed extends Error {
+  constructor(seat, why) {
+    super(`${seat} left out: ${why.join(' ')}`);
+    this.name = 'Unpointed';
+    this.seat = seat;
+    this.why = why;
+  }
+}
+
+// what only an ask for a turn of a talk says
+const VERDICT = ['"settled":true|false', '"confirmed": true or false',
+  '"confirmed":true|false', '"stands": true or false',
+  '"stands":true|false'];
+const WORKED = 'You were asked to mend these points';
+const HOLDS = 'Your check of the work still finds the points';
+const PLAIN = [FULL, HOLDS, WORKED, '"SETTLED: "'];
+// an answer that is itself asked as data, with no verdict in it
+const WORDED = 'In "words", each in';
+
+/** How the turn asked for by `o` is answered, or nothing where `o` asks
+ * for no turn: `json` with a verdict field, or plain words. */
+export function turnAsked(o) {
+  const asked = `${o.system ?? ''}\n${o.task}`;
+  if (o.work) return undefined;
+  // some asks already have a "points" field of their own, a list of checks
+  const field = /"points"\s*:\s*\[/.test(asked) ? 'message' : 'points';
+  if (VERDICT.some((m) => asked.includes(m))) return { json: true, field };
+  if (asked.includes(WORDED)) {
+    return { json: true, kind: 'answer', field };
+  }
+  if (!PLAIN.some((m) => asked.includes(m))) return undefined;
+  const kind = asked.includes(WORKED) ? 'work'
+    : asked.includes(HOLDS) ? 'change'
+      : asked.includes('"SETTLED: "') ? 'approval' : 'answer';
+  return { json: false, kind };
+}
+
+// no quote marks in the ask: the seat's own ask names its fields by them,
+// and what reads an ask must not take one of these for one of those
+const entry = (points) => `[{${points.map((p) => `${p.id}: ${p.holds}`)
+  .join(', ')}}]`;
+
+/** The fields of `points` for a message of `kind`. */
+function fields(kind) {
+  const { each } = CONTENT.kinds[kind];
+  return [...pointsOf(kind).map((p) => `${p.id}: ${p.as
+    ? `${p.holds}: ${entry(CONTENT.kinds[p.as].each.points)} or None: `
+      + 'and why' : p.holds}`),
+  ...each ? [`${each.field}: ${entry(each.points)}`] : []].join('; ');
+}
+
+const RULES = `${CONTENT.empty.rule} ${CONTENT.wish}`;
+
+/** The words that ask for the points beside the reply. */
+export function pointsAsk({ json, kind, field: name = 'points' }) {
+  if (!json) {
+    return 'End with one last line, after all else: POINTS: {one JSON '
+      + `object holding ${fields(kind)}}. ${RULES}`;
+  }
+  const { moves } = CONTENT;
+  const shapes = Object.values(moves).slice(0, 3).map(({ field, of }) =>
+    Object.entries(of).map(([yes, k]) => `Where ${field} is ${yes}, `
+      + `${name} holds ${fields(k)}.`).join(' '));
+  return `Add a field named ${name} to the JSON object (to each entry, `
+    + 'where it lists several), an object with each point its own field. '
+    + `Your words stay as long as they are. ${
+      [...new Set(shapes)].join(' ')} `
+    + (kind ? `With no such field, ${name} holds ${fields(kind)}. ` : '')
+    + RULES;
+}
+
+/** The kind of the turn an object with a verdict in it makes. */
+function kindOf(v) {
+  for (const { field, of } of Object.values(CONTENT.moves)) {
+    if (typeof v?.[field] === 'boolean') return of[v[field]];
+  }
+  return undefined;
+}
+
+/** Every object in `v` that holds a verdict. */
+function verdicts(v) {
+  if (!v || typeof v !== 'object') return [];
+  if (kindOf(v)) return [v];
+  return Object.values(v).flatMap(verdicts);
+}
+
+const isText = (v) => typeof v === 'string';
+const texts = (v) => isText(v) || (Array.isArray(v) && v.every((e) => e
+  && typeof e === 'object' && Object.values(e).every(isText)));
+/** Only what a turn may hold (MarketingTalkPoints). */
+const clean = (p) => Object.fromEntries(Object.entries(p ?? {})
+  .filter(([, v]) => texts(v)));
+
+const heard = new Map();
+/** The points the seat gave with `words`, for the turn that files them. */
+export const pointsFor = (words) => heard.get(String(words).trim());
+
+/** Each turn of `t` gets the points given with its words. */
+export function withPoints(t) {
+  for (const x of t?.turns ?? []) {
+    if (x.points || x.kind === 'event') continue;
+    const got = pointsFor(x.text);
+    if (got) x.points = got;
+  }
+  return t;
+}
+
+const POINTS = /(?:^|\n)[\s*`]*POINTS:\s*(\{[\s\S]*\})[\s`*]*$/;
+
+/** The plain reply without its points line, and what is missing. */
+function readPlain(text, kind) {
+  const m = POINTS.exec(text);
+  const points = m ? objectOf(m[1])?.value : undefined;
+  const words = (m ? text.slice(0, m.index) : text).trim();
+  return { text: words, why: holes(kind, points ?? {}),
+    turns: [{ words, points }] };
+}
+
+/** The JSON reply without its points, and what is missing. */
+function readJson(text, kind = 'answer', name = 'points') {
+  const got = objectOf(text);
+  const value = got?.value;
+  const listed = verdicts(value);
+  const turns = (listed.length ? listed : [value]).map((v) => ({
+    words: v?.words ?? value?.words, points: v?.[name], v }));
+  const why = turns.flatMap(({ points, v }) => holes(kindOf(v) ?? kind,
+    points && !Array.isArray(points) ? points : {}));
+  if (why.length || !value) return { text, why, turns };
+  for (const { v } of turns) if (v) delete v[name];
+  return { text: got.beside ? text : JSON.stringify(value), why, turns };
+}
+
+/** A colleague's question in place of the work: a turn of its own. */
+const asks = (text) => /^\s*(```(json)?\s*)?\{\s*"ask"/.test(text);
+
+/** `text` read as the reply to the turn `how` asked for. */
+export function readTurn(how, text) {
+  // no verdict where one was asked: no turn is made of it, and the talk's
+  // own asking again takes it from here
+  if (how.json && !how.kind && !verdicts(objectOf(text).value).length) {
+    return { text, why: [], turns: [] };
+  }
+  if (how.json) return readJson(text, how.kind, how.field);
+  return readPlain(text, asks(text) ? 'question' : how.kind);
+}
+
+/** `send` behind the door: `send(o)` is one call giving { text };
+ * `seat()` names who is being asked. */
+export const pointed = (send, seat = () => undefined) => async (o) => {
+  const how = turnAsked(o);
+  if (!how) return send(o);
+  let why = [];
+  let spent = 0;
+  for (let n = 0; n < ASKINGS; n += 1) {
+    const task = [o.task, pointsAsk(how), ...why].join('\n');
+    // an answer that lacks a point is never kept as paid for
+    const read = (text) => {
+      const got = readTurn(how, text);
+      return !got.why.length && (o.read ? o.read(got.text) : true);
+    };
+    const r = await send({ ...o, task, read });
+    spent += r.costUsd ?? 0;
+    const got = readTurn(how, r.text);
+    why = got.why;
+    if (why.length) continue;
+    for (const { words, points } of got.turns) {
+      if (isText(words) && points) heard.set(words.trim(), clean(points));
+    }
+    return { ...r, text: got.text, ...(n && { costUsd: spent }) };
+  }
+  throw new Unpointed(seat() ?? o.channel ?? 'the seat', why);
+};

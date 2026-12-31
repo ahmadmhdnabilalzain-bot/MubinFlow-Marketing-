@@ -12,17 +12,15 @@ import { alike, ruledWork } from './talk-baseline.mjs';
 import { ruledStop, upSeats } from './judge-talk.mjs';
 import { filedAs } from './talk-seats.mjs';
 import { seatTalk } from './talk-say.mjs';
+import { aloneOf } from './strict-answer.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 export const SEATS = { choose: 'creative-director',
   read: 'quality-reviewer', check: 'marketing-strategist' };
 
 const list = (v) => (Array.isArray(v) ? v : []);
-const json = (text) => {
-  try { return JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]); } catch {
-    return {};
-  }
-};
+/** The answer's object said alone, else nothing: a quoted form is none. */
+const json = (text) => aloneOf(String(text)) ?? {};
 
 const chooseTask = (p, back) => `Look at every screen of ${p.name}. It `
   + `${p.does}. Choose one view, or up to three shown in turn, from which `

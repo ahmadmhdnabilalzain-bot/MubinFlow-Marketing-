@@ -8,6 +8,7 @@ import { marketingMarkOf, marketingTalkActed, marketingTalkActStuck,
   marketingTalkDue,
   marketingTalkOnRuling, marketingTalkOpen,
   type MarketingTalk } from "@payroll/engine/marketing";
+import type { MarketingSeen } from "@payroll/engine/marketing";
 import { firstAsk } from "./first-ask";
 import { ownWords } from "./own-words";
 import type { Reply, Rules, SearchOrder, SearchPorts } from "./search-order";
@@ -161,11 +162,13 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
     rule: marketingRuling(async (t, seen) => {
       const got = await took(o, () => door(p.rule, "rule")
         .call(p, set(), t, seen!, o.client));
-      return { stands: got.stands, words: got.words };
+      return { stands: got.stands, words: got.words,
+        points: (got as { points?: unknown }).points };
     }),
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
-    ...(p.takeBack ? { takeBack: (t: MarketingTalk, q: string) =>
-      p.takeBack!(set(), t, q, o.client) } : {}),
+    ...(p.takeBack ? { takeBack: (t: MarketingTalk, q: string,
+      seen?: MarketingSeen) =>
+      p.takeBack!(set(), t, q, seen!, o.client) } : {}),
   }, () => at);
   // a set ruled against is approved by the senior alone, on reading it
   const read = marketingTalkDue(talk)

@@ -35,7 +35,8 @@ Keep the whole read to one screen: about 20 lines, one line a field.
    doctor, reorder, call).
 7. **What would look wrong for the category.** Two or three things
    a buyer would find odd or distrust: a look, a claim, a channel.
-8. **Open fields.** Each field not known, with the person asked.
+8. **Open fields.** Each field not known, for our team: the client
+   is not asked.
 
 ## Where each answer comes from
 
@@ -54,9 +55,9 @@ Keep the whole read to one screen: about 20 lines, one line a field.
 
 ## A field you do not know
 
-Never guess it. Write `Not known:` and name who is asked. Send the
-question to the account manager; the agent does not ask the client.
-Work that depends on the field waits; work that does not goes on.
+Never guess it. Write `Not known:` under Open fields. It goes to our
+team as a gap in the checklist; nobody asks the client. The work
+leaves it out and goes on.
 Mark a field `Assumed:` only when a senior in the role would
 proceed on it and the cost of being wrong is small, and say what
 would change it.

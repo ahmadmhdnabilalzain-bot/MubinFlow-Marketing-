@@ -4,6 +4,8 @@
 // worker-service jobs table (website orders now, the rest as they are
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
+import { ownerSiteGate } from "./owner-site";
+import { lockedOut } from "./stopped";
 import { paidUnread } from "./unread-rows";
 import { socialActRecords } from "./social-ports";
 import {
@@ -19,7 +21,7 @@ import {
   type SocialOrderPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
-import { eachClient } from "./each-client";
+import { eachFreeClient } from "./order-file-lock";
 import type { OrderMachine, SearchWiring } from "./order-machines";
 import {
   applyPayments, deliverDue, loadTools, websiteOrders, type Deliver,
@@ -177,7 +179,20 @@ Pick<JobPorts, "clientAnswered"> => ({
 
 export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
-    ports: jobPorts(h, w), settings: serviceSettings(), owner };
+    ports: jobPorts(h, w), settings: serviceSettings(), owner,
+    locked: (client: string) => lockedPaid(h, client) };
+}
+
+/** The launch lock (4cg) over the clock's jobs: a paid client's order
+ * reaches no machine while it stands, and it is said. A list that
+ * cannot be read counts as paid. */
+async function lockedPaid(h: ProdHost, client: string) {
+  if (ownerSiteGate(client, h.launch).ok) return false;
+  const paid = await h.ports.store.list(client, "signup-payment",
+    (x) => x.kind === "paid");
+  if (paid.ok && paid.records.length === 0) return false;
+  await lockedOut(h, client);
+  return true;
 }
 
 /** One client's jobs. A job that threw is kept by the table for the
@@ -196,7 +211,7 @@ function jobsStep(h: ProdHost, w: RunnerWiring, owner: string):
 RunnerStep {
   return { id: "jobs", everyMs: 5 * MIN, run: async () => {
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
-    await eachClient(await clientsOf(h)(), async (c) => {
+    await eachFreeClient(h.db, await clientsOf(h)(), async (c) => {
       out.push(...await ranOrThrow(env, c, h.time.iso()));
     });
     return out;
@@ -222,7 +237,7 @@ RunnerStep {
   return { id: "paid", everyMs: MIN, run: async () => {
     if (!w.order) return [];
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
-    await eachClient(await applyPayments(h, w.order.files),
+    await eachFreeClient(h.db, await applyPayments(h, w.order.files),
       async (c) => {
         out.push(...await ranOrThrow(env, c, h.time.iso()));
       });
@@ -236,7 +251,7 @@ function toolWaitStep(h: ProdHost, w: RunnerWiring, owner: string):
 RunnerStep {
   return { id: "tool-wait", everyMs: MIN, run: async () => {
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
-    await eachClient(await clientsOf(h)(), async (c) => {
+    await eachFreeClient(h.db, await clientsOf(h)(), async (c) => {
       const held = await env.records.list<{ waits: boolean }>("tool-wait",
         `${c}/`);
       const jobs = await env.records.list<{ lastError?: string }>(
@@ -277,8 +292,10 @@ function mailStep(h: ProdHost, w: RunnerWiring): RunnerStep {
 export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   owner = "runner"): RunnerStep[] {
   const nd = notifyDepsOf(h, w);
-  return [schedulerStep(h, w, nd), paidStep(h, w, owner),
-    jobsStep(h, w, owner), toolWaitStep(h, w, owner),
+  // the order rules run after the order jobs, so an order's own reminder
+  // is already kept when the daily one is judged: one wait, one a day
+  return [paidStep(h, w, owner), jobsStep(h, w, owner),
+    schedulerStep(h, w, nd), toolWaitStep(h, w, owner),
     ...(w.teamSeat ? [teamDecideStep(h, () => jobsEnv(h, w, owner),
       w.teamSeat)] : []),
     lessonsExportStep(h), siteBarStep(h, w),

@@ -3,13 +3,16 @@
 // metered under the order's job (4me, 4mn). For our own order the signed
 // brand sheet of our site goes before every seat's task, and the brand
 // stays in Latin letters (4pu).
+import { casedSeat } from './ruling-case.mjs';
 import fs from 'node:fs';
 import { liveSay } from './arabic-say.mjs';
 import { OWN } from './social-own-order.mjs';
 import { onGateShelf } from './talk-shelf.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
-const SHEET = 'jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json';
+const SHEET = 'org/own-site/arabic-brand-sheet.json';
+// its long texts are filed as split lines
+const joined = (k, v) => (v?.$lines ? v.$lines.join(' ') : v);
 const OUR_BRAND = 'MubinFlow';
 
 /** The seat, told the client's signed Arabic register first. */
@@ -32,7 +35,7 @@ const liveGateOf = ({ jobsRoot, jobOf, repo }) => async (lines, { o, id }) => {
     `${root}org/runtime.json`, 'utf8'));
   const rt = g.marketingRuntimeSeats(runtime);
   const sheet = ours(o) ? JSON.stringify(JSON.parse(fs.readFileSync(
-    `${root}${SHEET}`, 'utf8')).body) : '';
+    `${root}${SHEET}`, 'utf8'), joined).body) : '';
   const seat = (name, role, model) => withSheet(g.marketingClaudeSeat(
     name, { repo, role, job: jobOf(o), jobsRoot,
       service: 'social-content', order: o,
@@ -43,8 +46,9 @@ const liveGateOf = ({ jobsRoot, jobOf, repo }) => async (lines, { o, id }) => {
     editor: seat('arabic-editor', 'arabic-editor', rt.editor),
     second: seat('arabic-second', 'arabic-editor', rt.second),
     writer: seat('writer', 'copywriter', rt.editor),
-    ruler: seat('ruler', 'creative-director',
-      g.marketingRulerModel(runtime)),
+    ruler: casedSeat(seat('ruler', 'creative-director',
+      g.marketingRulerModel(runtime)), { job: jobOf(o),
+      root: jobsRoot ?? process.env.MF_JOBS_ROOT }),
     talks })).then((r) => ({ approved: r.approved, lines: r.lines,
       record: r.record, heldBecause: r.record.heldBecause }));
 };

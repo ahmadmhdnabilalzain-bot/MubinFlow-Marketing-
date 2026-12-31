@@ -10,20 +10,24 @@ type Rig = { client: string; host: { ports: { store: Store } } };
 /** A paid order of this client, the yes given by `by`. */
 export async function paidOrder(r: Rig, o: { service?: string;
   start?: string; days?: number; by?: string; id?: string;
-  package?: 1 | 2 } = {}) {
+  package?: 1 | 2;
+  /** The client's own yes to a monthly ad budget, AED. */
+  adAed?: number } = {}) {
   const period = marketingPeriodFrom(o.start ?? "2026-12-01",
     o.days ?? 31)!;
   const at = "2026-12-01T09:00:00.000Z";
   const by = o.by ?? "u-owner-1";
   const made = await r.host.ports.store.create(r.client, "signup-order", {
     id: o.id ?? `${r.client}-${period.start}-${period.days}d`,
-    client: r.client, period, tier: "standard",
+    client: r.client, period,
     service: o.service ?? "organic-social",
     ...(o.package ? { package: o.package } : {}),
     lines: [{ kind: "service", description: "Plan", quantity: 1,
       unitFils: 100_000, netFils: 100_000 }],
     netFils: 100_000, grossFils: 100_000, state: "paid",
     briefYes: { at, by, hash: "a".repeat(64) }, paidAt: at,
+    ...(o.adAed ? { adYes: { aed: o.adAed, at, by,
+      hash: "b".repeat(64) } } : {}),
     notices: [], createdAt: at } as never);
   if (!made.ok) throw new Error(made.message);
   return `${period.start}-${period.days}d`;

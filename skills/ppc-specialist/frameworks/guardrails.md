@@ -6,15 +6,13 @@ person's written limits in the plan override them if they are tighter.
 
 ## The rules
 
-Release levels and standing releases are defined in the agency's
-hand-off standard: level 1 is the default; level 2 allows a standing
-release signed per client. The limits below are defaults the client
-sets as the standing release "budget and bid limits" when approving
-the plan; the client's written limits override them if tighter.
+Release levels are defined in the agency's hand-off standard. Every
+launch, unpause and budget or bid change is the client's release, at
+either level. The limits below are defaults; the client's written
+limits override them if tighter.
 
 1. Launch only a `campaign-build` that the performance lead signed off
-   and the client released on the campaign screen (at level 2, the
-   released paid plan names it), after a passed
+   and the client released on the campaign screen, after a passed
    [pre-launch checklist](../checklists/pre-launch.md).
 2. Never exceed the approved monthly budget or daily cap. A daily
    budget is the monthly cap divided by the days in flight (30.4 on
@@ -24,10 +22,8 @@ the plan; the client's written limits override them if tighter.
    set budgets so the platform day maximum stays under it. Spend above
    the platform maximum is an incident [judgment].
 3. Budget changes: up to 20% of a campaign's daily budget, no more
-   than once in 7 days, never above the plan total [judgment]. Inside
-   the standing release "budget and bid limits" the agent makes them,
-   at level 1 and level 2; above it, it prepares them for the client's
-   release.
+   than once in 7 days, never above the plan total [judgment]. The
+   agent prepares each one for the client's release.
 4. Bid or target changes: up to 15%, once per learning period; never
    loosen a target cost beyond break-even cost
    ([break-even](break-even.md)) [judgment]. Same rule as rule 3.
@@ -36,9 +32,8 @@ the plan; the client's written limits override them if tighter.
    above plan, tracking breaks, a disapproval makes the ad unsafe, a
    sector rule is breached, or the client says to stop. Log it and tell
    the performance lead and account manager at once. Starting again is
-   a release: the client's on the campaign screen, or at level 2 the
-   released paid plan. Never pause another role's channel: ask its
-   owner.
+   a release: the client's on the campaign screen. Never pause another
+   role's channel: ask its owner.
 6. Never change conversion actions, attribution settings or account
    billing without the client's approval.
 7. Never add audiences built from customer lists unless consent for

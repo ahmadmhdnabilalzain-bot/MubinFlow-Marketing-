@@ -29,7 +29,7 @@ describe("review: Friday prayer is kept clear", () => {
     () => {
       const fri = "2026-12-25";
       for (const p of ["instagram", "linkedin", "x", "facebook",
-        "tiktok", "youtube", "snapchat", "pinterest", "threads"]) {
+        "tiktok", "youtube", "snapchat", "threads"]) {
         for (let i = 0; i < 10; i++) {
           const t = timeFor(p, fri, i);
           expect(mins(t) >= 750 && mins(t) < 840, `${p} ${i} ${t}`)

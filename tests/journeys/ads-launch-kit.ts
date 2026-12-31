@@ -5,7 +5,7 @@
 import { expect } from "vitest";
 import { type AdsSeams } from "../../packages/host-prod/src";
 import {
-  marketingFixture, marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
+  marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
 } from "../../packages/marketing/src/marketing";
 import {
   queuedMessages, standInCreatives, type AdsPlatform, type JobEnv,
@@ -65,11 +65,20 @@ export function platforms() {
   return { seams, log, linked, setSpend };
 }
 
+/** What each seat of the ad's talk says, asked about the claim it could
+ * not settle. A ruling never lifts the claims gate. */
+const TALK: [RegExp, string][] = [
+  [/^You are the manager/, "Hold the line that promises the best bread; "
+    + "show the client the ads that claim nothing."],
+  [/^You (write|read) paid/, "I accept the ruling: the promising line "
+    + "stays held and the other ads go to the client."]];
+
 /** The readers' stand-in: an ad that promises results fails the gate. */
 export const reader: Parameters<typeof preflightMaker>[2] = async (q) => ({
   verdict: q.question.startsWith("Does the ad promise")
     && /guaranteed|مضمون/.test(q.material) ? "stop" : "clear",
-  why: "recorded reader", costMicros: 0 });
+  why: TALK.find(([seat]) => seat.test(q.role))?.[1] ?? "recorded reader",
+  costMicros: 0 });
 
 /** A maker with two Meta ads, one of them making a claim. */
 export const maker: Parameters<typeof preflightMaker>[1] = async (c, o,
@@ -91,19 +100,6 @@ export function reads(lang: Lang, step: string, text: string | undefined) {
   expect(ARABIC.test(text!), `${lang} ${step}: wrong script`)
     .toBe(lang === "ar");
   note(lang, step, text!);
-}
-
-/** The plan's approval and its paid charge: the lifecycle's own step. */
-export async function approvePlan(w: World, client: string, order: string) {
-  const period = /\d{4}-\d{2}-\d{2}-\d+d$/.exec(order)![0];
-  const charge = "00000000-0000-4000-8000-00000000d002";
-  const made = await w.h.ports.store.create(client, "charge", {
-    ...marketingFixture("charge"), client, id: charge,
-    state: "succeeded" } as never);
-  const plan = await w.h.ports.store.create(client, "plan-approval", {
-    ...marketingFixture("plan-approval"), client, period, charge,
-    id: "00000000-0000-4000-8000-00000000d001", packageSize: 1 } as never);
-  if (!made.ok || !plan.ok) throw new Error("the plan could not be kept");
 }
 
 export const formOf = (lang: Lang) => ({ platforms: PLATFORMS.map(
@@ -161,5 +157,8 @@ export async function briefChat(w: World, client: string, order: string,
   const yes = await chat.confirm(ref, "yes", false,
     MARKETING_NO_LIST_SHOWN);
   if (!yes.ok) throw new Error(yes.message);
+  // as the app does: the signed intake is filed
+  const hand = await chat.handOver(ref);
+  if (!hand.ok) throw new Error(hand.message);
   return { st, a, b };
 }

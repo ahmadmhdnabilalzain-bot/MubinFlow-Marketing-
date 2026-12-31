@@ -22,9 +22,6 @@ const now = vi.hoisted(() => ({ lang: "en" as "en" | "ar",
   unread: false, months: [] as unknown[] }));
 // the platforms' group has its Arabic and no gate record yet: read as
 // gated, as the other client screens' Arabic test does
-// a paid client (the unpaid one is unpaid-connect.test)
-vi.mock("../src/server/paid-connect", () => ({
-  mayConnect: async () => true }));
 vi.mock("../../../org/client-arabic/gated.json", async (orig) => {
   const o = (await orig()) as { default: { gated: string[] } };
   return { default: { ...o.default,
@@ -57,7 +54,15 @@ const world = vi.hoisted(() => ({ view: undefined as unknown,
 vi.mock("../src/app/ads-preview/[order]/[plan]/door", () => ({
   adsDoor: async () => ({ view: async () => world.view,
     causes: async () => world.causes }) }));
-vi.mock("../src/server/host", () => ({ kit: async () => ({ connect: {
+// an account connects only for a paid order that names its platform
+// (LEDGER 5dq, 5dw): the client here paid for Google ads
+vi.mock("../src/server/data/mine-money", () => ({ moneyOf: async () => ({
+  ok: true, value: { invoices: [], orders: [
+    { id: "o1", state: "paid", service: "paid-social" }] } }) }));
+vi.mock("../src/server/host", () => ({ kit: async () => ({ ports: {
+  store: { get: async (_c: string, kind: string) => kind === "signup-order"
+    ? { ok: true, record: { briefYes: { at: "2026-12-21T10:00:00.000Z",
+      platforms: ["google"] } } } : { ok: false } } }, connect: {
   why: () => null, unnamed: () => false, gads: { view: async () => ({
     ok: true, unread: now.unread, customer: "1", accounts: [{ id: "1",
       name: "Demo Bakery", currency: "AED" }] }) } } }) }));
@@ -86,6 +91,7 @@ beforeAll(async () => {
     descriptions: ["خبز"] };
   first!.creative.media = { kind: "image", file: "a.png" };
   first!.creative.film = FILM;
+  first!.refused = "empty";
   second!.status = "rewriting";
   s.plan!.wholeUae = true;
   await r.records.put(ADS_ORDER_STATE, key, s);

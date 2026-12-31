@@ -3,6 +3,7 @@
 // signed-in model client, and the intake reader for uploads. Loaded
 // by Node as it is (see `loadServer`), never bundled.
 import path from "node:path";
+import { MARKETING_SIGNUP_SERVICES } from "@payroll/contract";
 import { createIntakeReader, sdkSee } from "@payroll/marketing-intake-reader";
 import {
   runnerAdjustAgent, runnerConceptAgent, runnerIntakeSeats,
@@ -52,11 +53,14 @@ const POOLS: [RegExp, string][] = [[/^logo/, "logo-and-identity"],
 /** The two seats of a document's fact sheet (4zq). */
 export const runnerSheetAsk: SheetAsk = async ({ role, system, task,
   service: from, work }) => {
-  const service = POOLS.find(([re]) => re.test(from ?? ""))?.[1]
-    ?? "website";
+  // before a service is known, every one the client may be asking for
+  const pool = POOLS.find(([re]) => re.test(from ?? ""))?.[1];
+  const services = pool ? [pool] : [...MARKETING_SIGNUP_SERVICES];
   // a question is named as one, so that a no is never kept as work
   const asked = { model: modelOfAgent(role), system, task };
-  return withUsage({ role, step: "fact-sheet", service }, () => work
+  // a sheet is read in the intake, before any brief (4su)
+  return withUsage({ role, step: "fact-sheet", services,
+    preBrief: true }, () => work
     ? claudeAsk({ work, ...asked })
     : claudeAsk({ channel: "document-sheet", ...asked }));
 };

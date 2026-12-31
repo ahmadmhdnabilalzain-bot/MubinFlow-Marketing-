@@ -58,6 +58,7 @@ async function drafted(env: Env, draft: MarketingSupportDrafter,
   e: MarketingSupportEntry, prior: readonly MarketingSupportReply[],
   t: MarketingTalk, version: number): Promise<boolean> {
   const d = await marketingSupportAsked(draft, { seat: t.to, round: 2,
+    client: e.client,
     matter: e.matter, topic: e.topic, lang: e.lang, email: e.email,
     order: e.order, message: e.message, from: t.asker, final: true,
     note: noted(t) });

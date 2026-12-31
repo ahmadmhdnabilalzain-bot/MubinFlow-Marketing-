@@ -40,7 +40,7 @@ export const OrderStage = z.enum(["received", "in-progress", "delivered",
 export const OrderState = z.enum(["awaiting-payment", "payment-failed",
   "paid"]);
 export const Order = z.strictObject({
-  id: z.string(), tier: z.string(),
+  id: z.string(), service: z.string().optional(),
   period: z.strictObject({ start: Day, end: Day }),
   state: OrderState, stage: OrderStage, job: z.string().nullable(),
 });
@@ -120,7 +120,9 @@ export const ThreadEntry = z.strictObject({
     bytes: z.number().int(), sha256: z.string(),
     /** Fetch it with the same bearer token (or the web cookie); only
      * the client the zip was delivered to is given it. */
-    url: z.string() })),
+    url: z.string(),
+    /** What is in it: the website, or files such as posts. */
+    of: z.enum(["website", "files"]) })),
 });
 export type ThreadEntry = z.infer<typeof ThreadEntry>;
 export const ReplyTo = z.strictObject({

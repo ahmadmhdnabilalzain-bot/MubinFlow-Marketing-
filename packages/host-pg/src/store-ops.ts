@@ -3,8 +3,10 @@
 // handle of a transaction (the transaction's connection, the lock
 // already held). Each decision is the in-memory Store's.
 import {
+  marketingBriefYesRule, marketingBuiltFromNew, marketingBuiltFromRule,
+  marketingJobNamed,
   marketingCopy, marketingOk, marketingReadStored, marketingTalkNamed,
-  MARKETING_TALK_UNHELD, marketingTalkEmpty, MARKETING_TALK_EMPTY,
+  MARKETING_TALK_UNHELD,
   marketingTalkDropped, MARKETING_TALK_KEPT,
   marketingUpgradeStored,
   type MarketingCollection,
@@ -83,14 +85,29 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
       return row ? asRecord(row.record) : null;
     });
     if (bad2) return bad2;
-    if (marketingTalkEmpty(c, k.record, version !== null)) {
-      return no("invalid-record", MARKETING_TALK_EMPTY);
-    }
     const talk = version === null
       ? marketingTalkNamed(c, k.record) : undefined;
     if (talk !== undefined
       && !(await db.run(S.recGet, "consult", talk)).rows[0]) {
       return no("invalid-record", MARKETING_TALK_UNHELD);
+    }
+    const before = c !== "document" ? undefined
+      : (await db.run(S.recGet, c, k.key)).rows[0];
+    // a create on a taken key writes nothing: it answers "exists" below
+    const refs = version === null && before ? [] : marketingBuiltFromNew(c,
+      k.record, before ? asRecord(before.record) : undefined);
+    if (refs.length > 0) {
+      const rows = async (coll: "document" | "signup-order") =>
+        (await db.run(S.recList, coll)).rows.map((r) => asRecord(r.record));
+      const held = await rows("document");
+      const named = marketingJobNamed(k.record);
+      const job = named === undefined ? undefined
+        : (await db.run(S.recGet, "job", named)).rows[0];
+      const unheld = marketingBuiltFromRule(refs, k.record, held)
+        ?? marketingBriefYesRule(refs, held,
+          job ? asRecord(job.record) as never : undefined,
+          await rows("signup-order"));
+      if (unheld) return no("invalid-record", unheld);
     }
     // read first: the write below is pinned to the version read here
     if (c === "consult" && version !== null) {

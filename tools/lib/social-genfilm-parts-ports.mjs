@@ -13,13 +13,15 @@ import { pictureModel } from './people-render.mjs';
 import { seatOf, takeOf } from './people-take.mjs';
 import { QUESTION } from './people-judge.mjs';
 import { renderBlocking } from './social-genfilm-block.mjs';
+import { aloneOf } from './strict-answer.mjs';
 
 const SHEET_QUESTION = 'This is one casting picture of one person on '
   + 'plain grey, the reference for later shots. ';
 const NONE = 'No national dress and no flag may be seen: answer no if one '
   + 'is. ';
 
-const json = (text) => JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
+/** A judge's object said alone, else empty: a quoted form is no verdict. */
+export const partsSaid = (text) => aloneOf(String(text)) ?? {};
 
 async function models() {
   const { loopConfig, loopModels } = await import('./gen-loop-config.mjs');
@@ -38,7 +40,7 @@ async function scene(seat, a) {
       + '{"position", "lookAt"}, "to": {"position", "lookAt"}, "seconds"}. '
       + `Metres, z up. Shot: ${a.action}. Camera: ${a.camera}. It must `
       + `show: ${a.clip}.` });
-  const got = await renderBlocking({ kit, move: json(r.text), dir: a.dir,
+  const got = await renderBlocking({ kit, move: partsSaid(r.text), dir: a.dir,
     name: `${a.id}-block-${a.shot}.mp4` });
   return { file: got.file };
 }
@@ -95,7 +97,7 @@ export function partsPorts(o, judges = filmJudges(o)) {
           + 'from 0 in the order of the pictures.',
         files: pictures.map((bytes, i) => ({ name: `sheet-${i}.png`,
           bytes })) });
-      return json(r.text).pick;
+      return partsSaid(r.text).pick;
     },
     async verdict({ takes, refs, shot }) {
       const seen = [];
@@ -111,7 +113,7 @@ export function partsPorts(o, judges = filmJudges(o)) {
           + ' Answer {"pass": true|false, "judged": why, "moreReal": one of '
           + `${names}} only.`,
         files: refs.map((bytes, i) => ({ name: `ref-${i}.png`, bytes })) });
-      return json(r.text);
+      return partsSaid(r.text);
     },
     scene: (a) => scene(seat, a),
   });

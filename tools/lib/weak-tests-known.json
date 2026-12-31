@@ -177,7 +177,6 @@
   "every:832c8d604a"
  ],
  "packages/contract/tests/marketing-product.test.ts": [
-  "loop-only:c3f53a65dd",
   "loop-only:3451ff3960"
  ],
  "packages/contract/tests/marketing-registry.test.ts": [
@@ -271,11 +270,6 @@
  ],
  "packages/engine/tests/marketing/standing-cover.test.ts": [
   "loop-only:781a8897e7"
- ],
- "packages/engine/tests/marketing/standing-plan.test.ts": [
-  "every:d4bedc8b98",
-  "every:2ac8b8f8cc",
-  "every:5fff99bcfd"
  ],
  "packages/engine/tests/marketing/triggers.test.ts": [
   "loop-only:07d904f3ce"
@@ -397,12 +391,8 @@
  "packages/marketing/tests/marketing/services/as1-recommendation.test.ts": [
   "every:3fb17a484a"
  ],
- "packages/marketing/tests/marketing/services/billing-claim.test.ts": [
-  "every:4f0f37b258"
- ],
  "packages/marketing/tests/marketing/services/billing.test.ts": [
   "every:f8b15468c1",
-  "every:239be85151",
   "every:1670c064b0"
  ],
  "packages/marketing/tests/marketing/services/effects-beat.test.ts": [
@@ -462,9 +452,6 @@
  "packages/marketing/tests/marketing/services/par-walk.test.ts": [
   "every:aea207ba25"
  ],
- "packages/marketing/tests/marketing/services/plan.test.ts": [
-  "every:bbbecc126f"
- ],
  "packages/marketing/tests/marketing/services/prepublish-schedule.test.ts": [
   "every:6b49e2501e"
  ],
@@ -472,7 +459,6 @@
   "every:c2b16e0258"
  ],
  "packages/marketing/tests/marketing/services/proof-m2b.test.ts": [
-  "every:246a7fcd46",
   "every:b13a929323"
  ],
  "packages/marketing/tests/marketing/services/queue-batch.test.ts": [
@@ -491,9 +477,6 @@
  "packages/marketing/tests/marketing/services/round4.test.ts": [
   "every:b0a7417b80"
  ],
- "packages/marketing/tests/marketing/services/round5.test.ts": [
-  "every:e93a7cd131"
- ],
  "packages/marketing/tests/marketing/services/survey.test.ts": [
   "every:d40a63ba14"
  ],
@@ -508,10 +491,6 @@
  ],
  "packages/marketing/tests/marketing/services/w1-piece.test.ts": [
   "every:7a315fa0d8"
- ],
- "packages/marketing/tests/marketing/zip-guide.test.ts": [
-  "loop-only:3290b17c58",
-  "loop-only:53a5b002e8"
  ],
  "packages/media-gen/tests/cost-parts.test.ts": [
   "loop-only:00d0aef5c2"
@@ -593,9 +572,6 @@
  ],
  "packages/rival-find/tests/find.test.ts": [
   "every:7b7e4fb1ca"
- ],
- "packages/road/tests/road.test.ts": [
-  "no-assertion:cb763c0833"
  ],
  "packages/runner/tests/council-members.test.ts": [
   "loop-only:115c0cbe8f"
@@ -966,9 +942,6 @@
  "skills/ppc-specialist/scripts/check-meta-build.test.mjs": [
   "loop-only:9b4aa46855"
  ],
- "tools/gates/check-meta-build.test.mjs": [
-  "loop-only:9b4aa46855"
- ],
  "skills/web-developer/scripts/review-starter-form.test.mjs": [
   "source-search:355d184cff"
  ],
@@ -1100,6 +1073,9 @@
  "tools/flow-map.test.mjs": [
   "loop-only:a57f4bdd28",
   "every:8da51c7ae8"
+ ],
+ "tools/gates/check-meta-build.test.mjs": [
+  "loop-only:9b4aa46855"
  ],
  "tools/hand-edit.test.mjs": [
   "no-assertion:84efd14f3c"

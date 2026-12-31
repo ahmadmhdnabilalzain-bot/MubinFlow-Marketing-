@@ -109,7 +109,8 @@ describe("the thread over the flow's records", () => {
       expectServedArabic(live[0]!.text);
       expect(t.entries.filter((e) => e.kind === "delivery")).toHaveLength(1);
       expect(t.entries.find((e) => e.kind === "delivery")!.download)
-        .toMatchObject({ version: 1, sha256: seeded.delivery.sha256 });
+        .toMatchObject({ version: 1, of: "website",
+          sha256: seeded.delivery.sha256 });
     });
   it("counts unread, and opening the thread reads it", async () => {
     const before = await threadOf(w.owner, CLIENT);
@@ -326,11 +327,44 @@ describe("ninety thousand characters in a chat", () => {
     const p = await call("POST", "/messages", token,
       { text: `api: ${long}` });
     expect(p.status, JSON.stringify(p.body)).toBe(200);
-    expect(await kept("api: ")).toBe(true);
+    // the upload above may still be answering: words sent meanwhile wait
+    // their turn beside the chat, and join it when that run ends
+    await vi.waitFor(async () =>
+      expect(await kept("api: ")).toBe(true), { timeout: 20_000 });
     // the file sent just before reached the adjust chat by name
     const g = await w.kit.ports.store.get(CLIENT, "adjust-chat", w.job);
     expect(g.ok && g.record.turns.some((t) =>
       t.text.includes("note.txt"))).toBe(true);
+  });
+  it("is listed by the API while it still waits its turn", async () => {
+    const token = await tokenFor("owner@kestrel.example");
+    const later = () => {
+      let resolve = () => {};
+      const promise = new Promise<void>((r) => { resolve = r; });
+      return { promise, resolve };
+    };
+    const gate = later();
+    const running = later();
+    setAdjustAgent(async () => {
+      running.resolve();
+      await gate.promise;
+      return { say: "I will make it larger. Shall I?" };
+    });
+    const first = call("POST", "/messages", token,
+      { text: "Please make the heading warmer." });
+    await running.promise;
+    const second = "Please make the logo a little bigger too.";
+    await call("POST", "/messages", token, { text: second });
+    const got = await call("GET", "/messages", token);
+    gate.resolve();
+    await first;
+    expect(got.status, JSON.stringify(got.body)).toBe(200);
+    const listed = (r: { body: any }) => r.body.entries.filter(
+      (e: any) => e.text.en === second).length;
+    expect(listed(got)).toBe(1);
+    // once answered it is in the record, and still listed once
+    const after = await call("GET", "/messages", token);
+    expect(listed(after)).toBe(1);
   });
   it("is kept whole in the intake chat", async () => {
     const st = w.kit.ports.store;

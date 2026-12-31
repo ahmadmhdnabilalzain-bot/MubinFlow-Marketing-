@@ -3,6 +3,8 @@
 // is there or it is not: nothing is counted, cut or summed up.
 import list from "../../../org/talk-content.json";
 import { MARKETING_TALK_ASKS } from "./marketing-rounds";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
+import { hollow } from "../../../tools/lib/talk-hollow.mjs";
 
 type Point = { id: string; holds: string; as?: string };
 type Kind = { is: string; points: Point[];
@@ -50,27 +52,20 @@ export function marketingAskOf(kind: string): string {
     list.empty.rule, list.wish].join("\n");
 }
 
-const said = (v: unknown) => typeof v === "string"
-  && !list.empty.words.includes(v.trim().toLowerCase()
-    .replace(/[.!]+$/, ""));
 const refusal = (kind: string, holds: string) => list.refusal
   .replace("{kind}", kindOf(kind).is.replace(/^./, (c) => c.toUpperCase()))
   .replace("{holds}", holds);
 
 function parsed(reply: unknown): MarketingMessage {
   if (typeof reply !== "string") return (reply ?? {}) as MarketingMessage;
-  try {
-    return JSON.parse(/\{[\s\S]*\}/.exec(reply)![0]) as MarketingMessage;
-  } catch {
-    return {};
-  }
+  return aloneOf(reply) ?? {};
 }
 
 /** The holes of the list `v`; an empty or missing list is one hole. */
 function entryHoles(kind: string, v: unknown, none: string): string[] {
   if (!Array.isArray(v) || !v.length) return [refusal(kind, none)];
   return v.flatMap((entry: MarketingMessage, i) => entryPoints(kind)
-    .filter((p) => !said(entry?.[p.id]))
+    .filter((p) => hollow(entry?.[p.id]))
     .map((p) => `${refusal(kind, p.holds)} (entry ${i + 1})`));
 }
 
@@ -83,7 +78,8 @@ export function marketingHoles(kind: string, message: unknown,
   const own = pointsOf(kind).flatMap((p) => {
     const v = m[p.id];
     if (p.as && Array.isArray(v)) return entryHoles(p.as, v, p.holds);
-    return said(v) ? [] : [refusal(kind, p.holds)];
+    // "None: " and why is no wish: a list point may say it
+    return hollow(v) ? [refusal(kind, p.holds)] : [];
   });
   if (!each) return own;
   const got = m[each.field];

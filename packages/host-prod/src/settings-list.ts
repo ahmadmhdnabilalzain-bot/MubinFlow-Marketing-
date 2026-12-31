@@ -172,7 +172,6 @@ const WEB = rows("optional", [
   ["MARKETING_PAY_SECRET", "secret of the scripted payment (test)",
     "a test value"],
   ["MARKETING_SIGNUP", "`scripted` sign-up (test)", "the real one"],
-  ["MARKETING_SIGNUP_DEMO_TIERS", "demo tiers (test)", "real tiers"],
   ["MARKETING_AUTH", "`scripted` sign-in, refused in production",
     "the real sign-in"],
   ["MARKETING_DEV_SIGNIN", "development sign-in, refused in production",

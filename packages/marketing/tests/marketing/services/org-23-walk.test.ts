@@ -34,7 +34,9 @@ async function act(r: Awaited<ReturnType<typeof m2aRig>>, by: string,
   kind: string, artifact: string, key?: string) {
   const { host, task } = await runFor(r, by, kind, artifact, 1,
     key ? { key } : {});
-  const calls = scriptOf(task).calls;
+  // this task is made by hand, naming no input: the sample's own
+  // citations stand, which `runFor` has filed
+  const calls = scriptOf(task, true).calls;
   expect(calls.length, `${kind} by ${by}`).toBeGreaterThan(0);
   const done = [];
   for (const c of calls) {

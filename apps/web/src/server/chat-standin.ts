@@ -17,6 +17,10 @@ type Env = Record<string, string | undefined>;
 const ANSWERS: Record<string, string> = { site: "none",
   notReady: "nothing", testimonials: "none" };
 
+/** A line a skip rule reads takes only its canonical names. */
+const NAMES: Record<string, string> = { pieces: "none",
+  language: "english", channels: "google", package: "12" };
+
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
   way: "known" as const, status: "met" as const }];
@@ -69,6 +73,8 @@ const floorOf = (service: MarketingIntakeService, turns: Turn[]) => {
     const question = asks.get(field);
     if (question === undefined) {
       return [{ field, value: ANSWERS[field]
+        ?? (marketingIntakeLine(service, field)?.ruled
+          ? NAMES[field] ?? "none" : undefined)
         ?? (field === "motion" && service === "website"
           ? "film" : told(service, field)) }];
     }

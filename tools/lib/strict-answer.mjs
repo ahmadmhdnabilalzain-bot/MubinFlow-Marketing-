@@ -125,8 +125,14 @@ function twice(text) {
 /** The tag pairs an answer may stand in; any other is something beside. */
 const TAGS = /^<(answer|verdict|result|output|json)>\s*([\s\S]*?)\s*<\/\1>$/i;
 
-/** `s` without the fence and the one pair of tags it may stand in. */
-const unwrapped = (s) => s.trim().replace(FENCE, '').trim()
+/** The one line every role file has an agent end its answer with
+ * (build-role.mjs): the files it opened, never words on the work. */
+const OPENED = /\n[ \t]*[*`]*Opened for this task:[^\n{}]*$/i;
+
+/** `s` without that line, the fence and the one pair of tags it may stand
+ * in. */
+const unwrapped = (s) => s.trim().replace(OPENED, '').trim()
+  .replace(FENCE, '').trim()
   .replace(TAGS, '$2')
   .replace(FENCE, '').trim();
 
@@ -308,4 +314,33 @@ export function readSaid(answer, { key = 'settled', piece,
   }
   return judged(got, flag ? 'pass' : 'fault', [key, 'words', ...keys])
     ?? { kind: flag ? 'passed' : 'no', words, value: got.value };
+}
+
+/** `aloneOf`, for a reader that throws where there is nothing to read. */
+export function aloneSaid(answer) {
+  const got = aloneOf(answer);
+  if (got) return got;
+  throw new SyntaxError('the answer is not one JSON object said alone');
+}
+
+/** `text` without a label of one word before its object ("ok", "Here:"):
+ * one word quotes no form; anything longer stays beside the object. */
+export const unlabelled = (text) => String(text)
+  .replace(/^\s*\p{L}+:?\s*(?=\{)/u, '');
+
+/** The object in an answer that is made content, words beside it allowed:
+ * a paid draft is never thrown away for its preamble. Never a verdict's
+ * reader (host-prod's greedy-reader.test.ts lists every caller). */
+export function madeOf(answer) {
+  const t = String(answer ?? '');
+  // the whole span first: a string inside may hold a code fence
+  const fenced = /```(?:json)?\s*([\s\S]*?)```/.exec(t)?.[1];
+  for (const body of [t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1),
+    fenced]) {
+    try {
+      const v = JSON.parse(body);
+      if (v && typeof v === 'object') return v;
+    } catch { /* the next form */ }
+  }
+  return null;
 }

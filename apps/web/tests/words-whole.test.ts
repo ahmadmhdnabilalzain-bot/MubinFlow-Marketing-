@@ -67,9 +67,11 @@ describe("every box a client types in", () => {
   it("is under the guard that keeps the words and says what to do", () => {
     const src = resolve(import.meta.dirname, "../src");
     const dirs = ["components/client", "app/client", "app/support"];
-    const bare = dirs.flatMap((d) => (readdirSync(join(src, d),
+    const all = dirs.flatMap((d) => (readdirSync(join(src, d),
       { recursive: true }) as string[]).filter((f) => f.endsWith(".tsx"))
-      .map((f) => `${d}/${f}`)).filter((f) => {
+      .map((f) => `${d}/${f}`));
+    expect(all.length).toBeGreaterThan(20);
+    const bare = all.filter((f) => {
       const t = readFileSync(join(src, f), "utf8");
       const count = (x: string) => t.split(x).length - 1;
       return count("<Textarea") > count("<WordGuard>")

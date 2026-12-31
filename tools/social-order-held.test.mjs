@@ -1,5 +1,7 @@
 // A video whose words claim what nothing on file holds is held for our
 // team or goes back with the reason; it never turns into a plain post.
+import { standInBriefSeats }
+  from './lib/social-video-brief-standin.mjs';
 import { SEAT_YES } from './lib/seat-yes.mjs';
 import './lib/ts-load.mjs';
 import test from 'node:test';
@@ -24,7 +26,8 @@ function rig(writes, revised) {
   const drawn = [];
   const seams = socialSeams({ arabicGate: standInArabic, base,
     platform: 'instagram', jobsRoot: path.join(base, 'jobs'), job: 'held',
-    agents: { write: async () => [writes], repair: async (_b, p) => p,
+    agents: { ...standInBriefSeats,
+      write: async () => [writes], repair: async (_b, p) => p,
       revise: async () => revised, seat: async () => SEAT_YES },
     pictures: async () => { drawn.push(1);
       return { bytes: standInPng(), standIn: true }; },

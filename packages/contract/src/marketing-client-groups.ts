@@ -35,6 +35,12 @@ import gHttps from
   "../../../org/client-arabic/groups/guide-https.json";
 import gCheck from
   "../../../org/client-arabic/groups/guide-check.json";
+import gAny from
+  "../../../org/client-arabic/groups/guide-any.json";
+import gBack from
+  "../../../org/client-arabic/groups/guide-back.json";
+import gMore from
+  "../../../org/client-arabic/groups/guide-more.json";
 
 import gSocial from
   "../../../org/client-arabic/groups/social.json";
@@ -74,8 +80,6 @@ import gLogoReadme from
   "../../../org/client-arabic/groups/logo-readme.json";
 import gSocialReportRoi from
   "../../../org/client-arabic/groups/social-report-roi.json";
-import gClientQuestions from
-  "../../../org/client-arabic/groups/client-questions.json";
 import gWatermark from
   "../../../org/client-arabic/groups/watermark.json";
 import gSupportAnswer from
@@ -100,10 +104,6 @@ import gIntakePaid from
   "../../../org/client-arabic/groups/intake-paid.json";
 import gIntakePaidSocial from
   "../../../org/client-arabic/groups/intake-paid-social.json";
-import gIntakePaidSearch from
-  "../../../org/client-arabic/groups/intake-paid-search.json";
-import gIntakeSearchKeywords from
-  "../../../org/client-arabic/groups/intake-search-keywords.json";
 import gIntakeSearchOptimisation from
   "../../../org/client-arabic/groups/intake-search-optimisation.json";
 import gIntakeLogoIdentity from
@@ -171,6 +171,9 @@ const FILES: Readonly<Record<string, File>> = {
   "guide-dns": gDns,
   "guide-https": gHttps,
   "guide-check": gCheck,
+  "guide-any": gAny,
+  "guide-back": gBack,
+  "guide-more": gMore,
   social: gSocial,
   "ads-order": gAdsOrder,
   "order-notes": gOrderNotes,
@@ -184,7 +187,6 @@ const FILES: Readonly<Record<string, File>> = {
   "scene-chat-ui": gSceneChatUi,
   "logo-readme": gLogoReadme,
   "social-report-roi": gSocialReportRoi,
-  "client-questions": gClientQuestions,
   "watermark": gWatermark,
   "support-answer": gSupportAnswer,
   "support-decide": gSupportDecide,
@@ -203,8 +205,6 @@ const FILES: Readonly<Record<string, File>> = {
   "intake-organic-social": gIntakeOrganicSocial,
   "intake-paid": gIntakePaid,
   "intake-paid-social": gIntakePaidSocial,
-  "intake-paid-search": gIntakePaidSearch,
-  "intake-search-keywords": gIntakeSearchKeywords,
   "intake-search-optimisation": gIntakeSearchOptimisation,
   "intake-logo-identity": gIntakeLogoIdentity,
   "service-chats": gServiceChats,

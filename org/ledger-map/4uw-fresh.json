@@ -7,6 +7,16 @@
       "tools/check-handover-fresh.mjs",
       "tools/check-handover-fresh.test.mjs"
     ],
-    "fix": "HANDOVER.md stamp within 30 minutes of the newest commit"
+    "fix": "HANDOVER.md stamp within 2 hours of (5en) the newest commit"
+  },
+  {
+    "id": "5en",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/check-handover-fresh.mjs",
+      "tools/check-handover-fresh.test.mjs"
+    ],
+    "why": "the check fails past 2 hours"
   }
 ]

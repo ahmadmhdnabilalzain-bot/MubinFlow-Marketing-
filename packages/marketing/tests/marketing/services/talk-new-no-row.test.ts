@@ -83,5 +83,58 @@ describe("a talk not yet given a task", () => {
       expect(await rowsOf(r.ports.store)).toBe(before + 1);
     });
   }
-});
 
+  it("a held row answered while its talk is taskless: a task, no row",
+    async () => {
+      const r = await m2aRig();
+      await r.ports.store.create(CLIENT, "alarm", held);
+      await marketingAlarmUp(r.ports.store, held, AT);
+      const got = await r.ports.store.list(CLIENT, "alarm");
+      if (!got.ok) throw new Error("unread");
+      await r.ports.store.replace(CLIENT, "alarm", { ...held,
+        answer: { by: "account-manager", at: later(1), kind: "reason",
+          words: "Taken up." } }, got.records[0]!.version);
+      for (let pass = 2; pass <= 9; pass += 1) {
+        await marketingTalksTakeUp(r.ports.store, CLIENT, later(pass));
+      }
+      expect(await rowsOf(r.ports.store)).toBe(1);
+      const tasks = await r.ports.store.list(CLIENT, "task",
+        (t) => t.agent === "operations-manager");
+      expect(tasks.ok && tasks.records.length).toBe(1);
+    });
+
+  it("a seat that had a turn, its task gone, raises the row", async () => {
+    const r = await m2aRig();
+    await r.ports.store.create(CLIENT, "alarm", A);
+    await marketingAlarmUp(r.ports.store, A, AT);
+    const got = await r.ports.store.list(CLIENT, "consult");
+    if (!got.ok) throw new Error("unread");
+    const { record, version } = got.records[0]!;
+    await r.ports.store.replace(CLIENT, "consult", { ...record, turns: [
+      ...record.turns, { by: "operations-manager", kind: "event",
+        text: "operations-manager gave no words when asked",
+        at: later(1) }] }, version);
+    await marketingTalksTakeUp(r.ports.store, CLIENT, later(2));
+    expect(await rowsOf(r.ports.store)).toBe(2);
+  });
+
+  it("closes that row once the task is placed", async () => {
+    const r = await m2aRig();
+    await r.ports.store.create(CLIENT, "alarm", held);
+    await marketingAlarmUp(r.ports.store, held, AT);
+    const open = async () => {
+      const got = await r.ports.store.list(CLIENT, "alarm",
+        (a) => !a.closedAt);
+      return got.ok ? got.records.length : -1;
+    };
+    for (let pass = 1; pass <= 3; pass += 1) {
+      await marketingTalksTakeUp(noTask(r.ports.store), CLIENT,
+        later(pass));
+    }
+    expect(await open()).toBe(2);
+    for (let pass = 4; pass <= 5; pass += 1) {
+      await marketingTalksTakeUp(r.ports.store, CLIENT, later(pass));
+    }
+    expect(await open()).toBe(1);
+  });
+});

@@ -2,6 +2,7 @@
 // order holds that every agent of it shares, and the one line each
 // artifact adds to its task. The agents decide the content; these words
 // say what is asked and in which shape the code can take it.
+import { pointWords } from './point-words.mjs';
 import { usableUploads } from './client-pictures.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -72,8 +73,9 @@ const WORDS = {
     + 'buyer and the user); Revenue event and decision time; How the '
     + 'category\'s leaders present themselves; What the work must make '
     + 'true; What would look wrong for the category; Open fields. Write '
-    + '`Not known:` and who is asked for what the '
-    + 'intake does not say. Then at least five statements for the '
+    + '`Not known:` for what the intake does not '
+    + 'say: our team is told, the client is asked nothing. Then at '
+    + 'least five statements for the '
     + 'creative council, each its own paragraph starting S1, S2, S3, S4, '
     + 'S5 in plain letters (no bold, no list mark, no heading before it): '
     + 'what the work must make true, each a vision of the result. Put the '
@@ -156,7 +158,7 @@ export function intakeRecordOf(order, at) {
 export function ownOf(envelope, by) {
   const own = (envelope.ledger ?? [])
     .filter((p) => p.state === 'open' && p.by === by)
-    .map((p) => `${p.id}: ${p.text}`);
+    .map((p) => `${p.id}: ${pointWords(p)}`);
   return own.length === 0 ? undefined : { openItems: [], back: {
     status: envelope.status, by: [], notes: [], own } };
 }
@@ -172,5 +174,6 @@ export function returnedOf(envelope, signOff) {
     notes: envelope.reviews.filter((r) => r.verdict !== 'agree')
       .map((r) => `${r.by} said ${r.verdict}`
         + (r.note ? `: ${r.note}` : '')),
-    blocking: open.map((p) => `${p.id} (${p.by}): ${p.text}`) } };
+    blocking: open.map((p) =>
+      `${p.id} (${p.by}): ${pointWords(p)}`) } };
 }

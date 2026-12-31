@@ -1,5 +1,7 @@
 // A part of a post that cannot go back as the post names it: the signed
 // version that replaced it goes back to its maker, with the words.
+import { createCited }
+  from "../../marketing/tests/marketing/services/inputs-kit";
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
@@ -19,8 +21,9 @@ describe("a post whose copy was replaced since", () => {
       const { record, version } = found.records[0]!;
       await m.store.replace(CLIENT, "document", { ...record,
         envelope: { ...record.envelope, status: "superseded" } }, version);
-      await m.store.create(CLIENT, "document", { ...record,
-        envelope: { ...record.envelope, version: 2 } });
+      await createCited(m.store, CLIENT,
+      { ...record,
+        envelope: { ...record.envelope, version: 2 } } as never);
       const period = (await marketingPeriodAt(m.store, CLIENT,
         "2026-12-07"))!;
       const from = m.prompts.length;

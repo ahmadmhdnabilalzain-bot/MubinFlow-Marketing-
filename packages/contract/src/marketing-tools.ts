@@ -246,6 +246,12 @@ export const MarketingSignoffDecideInput = z.strictObject({
   if (v.decision === "return" && v.openItems.length === 0) {
     fail(ctx, ["openItems"], "a return lists at least one open item");
   }
+  v.openItems.forEach((o, i) => {
+    if (v.decision === "return" && o.change === undefined) {
+      fail(ctx, ["openItems", i, "change"], "say where, what is wrong, "
+        + "what it must become, how and what stays");
+    }
+  });
   if (v.kind === "release" && v.decision !== "pass") {
     fail(ctx, ["decision"], "a seat releases a document or leaves it; "
       + "a return is a sign-off's");
@@ -335,6 +341,8 @@ export const MarketingEscalateInput = z.strictObject({
   to: z.union([MarketingAgentId, z.literal("person")]),
   reason: MarketingEscalateReason,
   summary: note,
+  /** A missing input: the fact that is missing, by its field. */
+  field: text(1, 100).optional(),
   ref: MarketingRef.optional(),
   urgent: z.boolean(),
 });
@@ -400,7 +408,9 @@ export const MARKETING_TOOLS = {
       + "The project manager and operations manager may also cancel "
       + "a task of the client, with a reason." },
   escalate: { input: MarketingEscalateInput,
-    description: "Hand a matter to an agent or a person, with the reason." },
+    description: "Hand a matter to an agent or a person, with the reason. "
+      + "A missing fact (`missing-input`, with its `field`) goes to our "
+      + "team, never to the client." },
   consult: { input: MarketingConsultInput,
     description: "Ask one colleague, or several, before you guess; your "
       + "task waits. Never in place of a review, sign-off or release." },

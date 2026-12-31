@@ -22,7 +22,7 @@ describe("off unless a key is stored", () => {
     for (const p of ["tiktok", "facebook", "instagram"] as const) {
       expect(await on.provider.can("c", p)).toBe(true);
     }
-    expect(await on.provider.can("c", "pinterest")).toBe(false);
+    expect(await on.provider.can("c", "whatsapp-channel")).toBe(false);
     expect(await (await rig({ token: false })).provider.can("c", "tiktok"))
       .toBe(false);
   });
@@ -389,7 +389,7 @@ describe("bounds", () => {
 describe("other refusals", () => {
   it("not-offered for a platform it does not serve", async () => {
     const r = await rig();
-    expect(await r.provider.account("c", { platform: "pinterest",
+    expect(await r.provider.account("c", { platform: "whatsapp-channel",
       handle: "x" })).toMatchObject({ ok: false, code: "not-offered" });
   });
   it("invalid-input for an odd handle or date, nothing sent", async () => {

@@ -36,7 +36,7 @@ function routeRow(r) {
 
 function screensRow(p) {
   const s = p.screens ?? {};
-  for (const k of ['intake', 'setup', 'terms', 'strategy', 'plan', 'batch',
+  for (const k of ['intake', 'setup', 'terms', 'strategy', 'batch',
     'campaign', 'queue', 'grant', 'change', 'library', 'flagged', 'link',
     'switch', 'order', 'concepts', 'handover']) {
     need(s[k] !== undefined, `screen ${k} is missing`);
@@ -69,6 +69,8 @@ export function generateProduct(services, product, artifactIds) {
     constant('MARKETING_ROUTES', (services.routes ?? []).map(routeRow)),
     '/** The client\'s screens and what one gesture on each performs. */',
     constant('MARKETING_SCREENS', screensRow(product)),
+    '/** Documents a client may see that no screen asks about. */',
+    constant('MARKETING_SHOWN', product.shown ?? []),
     '/** Settings the client chooses; replies has no default, Arabic is on. */',
     constant('MARKETING_SETTINGS', product.settings ?? {}),
   ].join('\n');

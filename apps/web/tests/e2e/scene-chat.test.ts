@@ -3,6 +3,8 @@
 // the rounds left go down; a signed-out visitor is sent to sign in. The
 // seat is the recorded stand-in (tests only); the live seat's run is
 // filed in docs/verification/cap-scene-chat.txt.
+import { createCited } from
+  "../../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -27,8 +29,8 @@ async function seed(): Promise<{ folder: string; tune: string }> {
   const w = await jobWorld();
   const later = new Date(Date.now() + 90 * 864e5).toISOString()
     .slice(0, 10);
-  const second = await w.w.flow.choose(CLIENT, "lean",
-    { start: later, days: 45 }, "website");
+  const second = await w.w.flow.choose(CLIENT, { start: later, days: 45 },
+    "website");
   if (!second.ok || !second.job) throw new Error("no second order");
   jobs["en"] = w.job;
   jobs["ar"] = second.job;
@@ -45,7 +47,7 @@ async function seed(): Promise<{ folder: string; tune: string }> {
     writeFileSync(path.join(tune, CLIENT, job, "tune.json"),
       JSON.stringify({ preset: "beams",
         tokens: ["#0b6e4f", "#f2e8dc", "#c9803a"] }));
-    const put = await w.kit.ports.store.create(CLIENT, "document", {
+    const put = await createCited(w.kit.ports.store, CLIENT, {
       client: CLIENT, jobNumber: job, envelope: { ...base, client: CLIENT,
         version: 40, status: "signed-off", signOff: {
           by: "operations-manager", date: "2027-07-01" } },

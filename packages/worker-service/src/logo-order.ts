@@ -20,17 +20,14 @@ export type LogoEvent =
   | ({ kind: "intake" | "brief-confirmed" | "paid" } & Dated)
   | { kind: "routes"; set: number; routes: number; at: string }
   | { kind: "more-asked"; at: string }
-  /** A fact the kit needs and the intake lacks, and the client's own
-   * answer to it. */
-  | { kind: "facts-asked"; fact: string; at: string }
-  | { kind: "facts-given"; fact: string; text: string; at: string }
   /** The logo brief the onboarding agent wrote and the account manager
    * passed, and the client's own words approving it. */
   | { kind: "brief-written"; text: string; by: string; at: string }
   | { kind: "brief-approved"; said: string; at: string }
   | { kind: "picked"; concept: string; at: string }
   | { kind: "feedback"; at: string; text?: string; concept?: string }
-  | { kind: "adjusted"; at: string }
+  /** `through`: how many feedbacks the making had read. */
+  | { kind: "adjusted"; at: string; through?: number }
   | { kind: "fixed"; at: string } | { kind: "accepted"; at: string }
   | { kind: "revision-asked"; matter: "taste" | "fact"; at: string;
     piece?: string; text?: string }
@@ -40,7 +37,7 @@ export type LogoEvent =
 
 /** Steps only the client moves. */
 export const CLIENT_STEPS = ["intake", "brief-confirm", "payment",
-  "facts", "pick", "review"] as const;
+  "pick", "review"] as const;
 /** Steps that spend on a paid call: held until the order is paid. */
 export const PAID_STEPS = ["brief", "routes", "routes-more", "adjust",
   "revise", "kit"] as const;
@@ -76,13 +73,6 @@ export type Refusal = { ok: false; code: string; message: string };
 const no = (code: string, message: string): Refusal =>
   ({ ok: false, code, message });
 
-/** The fact the client has been asked for and not yet given. */
-export function openFact(ev: LogoEvent[]): string | undefined {
-  const asks = all(ev, "facts-asked");
-  return asks.length > all(ev, "facts-given").length
-    ? asks.at(-1)!.fact : undefined;
-}
-
 /** May the client take this action now? */
 export function mayAsk(ev: LogoEvent[], now: string,
   what: "more" | "pick" | "revision-taste" | "revision-fact",
@@ -109,6 +99,10 @@ const idx = (ev: LogoEvent[], ...k: LogoEvent["kind"][]) =>
 const count = (ev: LogoEvent[], k: LogoEvent["kind"]) =>
   ev.filter((e) => e.kind === k).length;
 
+/** Feedbacks a making has read, in order: each is taken once. */
+export const feedbackTaken = (ev: LogoEvent[]) =>
+  all(ev, "adjusted").reduce((n, e) => e.through ?? n + 1, 0);
+
 /** Where the order stands: the next step, and the steps ahead of it.
  * The first unmet step wins, so a change after the kit sends the order
  * back to rebuild it, and the gates, approval and review run again. */
@@ -125,13 +119,12 @@ export function logoState(ev: LogoEvent[], now: string): OrderState {
     [!has(ev, "intake"), "intake"],
     [!has(ev, "brief-confirmed"), "brief-confirm"],
     [!has(ev, "paid"), "payment"],
-    [openFact(ev) !== undefined, "facts"],
     // no design call before the brief, which their yes approved (5dw)
     [sets === 0 && !has(ev, "brief-written"), "brief"],
     [sets === 0, "routes"],
     // a different name: the job never runs the same slot twice in a row
     [owed, "routes-more"],
-    [count(ev, "feedback") > count(ev, "adjusted"), "adjust"],
+    [count(ev, "feedback") > feedbackTaken(ev), "adjust"],
     // the window is a wait for the client's pick: no work starts on a
     // pick before its five minutes are over (4rn)
     [p.picked === null || p.open, "pick"],

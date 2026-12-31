@@ -2,7 +2,6 @@
 // not end. It waits, with no run; the seat that owes the word gives it on
 // a talk task (the take-up); once both sides have confirmed, it ends.
 import type { MarketingTask } from "@payroll/contract";
-import { marketingTalkBefore } from "@payroll/engine/marketing";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 import type { MarketingOrchestratorPorts } from "./orchestrator";
 import { marketingSetTask } from "./orchestrator-tasks";
@@ -23,7 +22,7 @@ async function unsettled(ops: MarketingStoreOps, task: MarketingTask) {
     r.task === task.id
     && r.errorData?.startsWith(MARKETING_TALK_UNCLOSED) === true);
   const l = await ops.list(task.client, "consult", (c) =>
-    c.state !== "confirmed" && !marketingTalkBefore(c));
+    c.state !== "confirmed");
   if (!l.ok || !runs.ok) {
     throw new Error("the talks between agents could not be read");
   }

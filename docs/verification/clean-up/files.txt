@@ -11644,3 +11644,69 @@ docs/assessment/confirmation/tasks/social-media-manager.md | task sheets of the 
 docs/assessment/confirmation/tasks/sound-design.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 5148 | 353f1588e83ae359
 docs/assessment/confirmation/tasks/trends.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 3742 | 1d6e38a5204b0272
 docs/assessment/confirmation/tasks/web-developer.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 7509 | 9d247cc7826da1c6
+
+## the lead's rulings of 30 December
+docs/briefs/w-pool-exam.md | a brief, ruled out (lead 30 Dec) | name in code, data, packs, tests | 2792 | c4dc10a9abd59d0f
+docs/verification/plan-approve-rules.md | a list or a suite or review log that proves no rule | name in code, data, packs, tests | 1428 | 72dbe2827eeb805c
+docs/verification/tiers-readers.md | a list or a suite or review log that proves no rule | name in code, data, packs, tests | 10369 | 3dc12d90456d5fcb
+docs/verification/removed-tests-paid-order.md | a list or a suite or review log that proves no rule | name in code, data, packs, tests | 998 | 31e0999b1cb6cd1e
+docs/verification/removed-tests-tiers.md | a list or a suite or review log that proves no rule | name in code, data, packs, tests | 3258 | 8812a5dc1175454f
+docs/verification/intake-browser-reds.md | a list or a suite or review log that proves no rule | name in code, data, packs, tests | 4085 | a33d7765aee97ba4
+docs/verification/review-3-web.txt | a list or a suite or review log that proves no rule | name in code, data, packs, tests | 1436 | eb1fc826bf8be8d2
+docs/verification/review-w-3-late.txt | a list or a suite or review log that proves no rule | name in code, data, packs, tests | 1381 | 102099a5362b8b46
+docs/verification/review-w3-chats.txt | a list or a suite or review log that proves no rule | name in code, data, packs, tests | 542 | 3f33a4a2cc5766b0
+docs/verification/task3-proof/web-1.txt | a list or a suite or review log that proves no rule | name in code, data, packs, tests | 2068 | bf794e8245f9fcca
+docs/verification/retrieval.txt | a trial record from before 25 Dec | name in code, data, packs, tests | 14326 | 87c50f894c887f42
+docs/verification/craft-sfx-music.txt | a trial record from before 25 Dec | name in code, data, packs, tests | 3617 | 5a852cfa0d3c087b
+docs/verification/w-answers-reach-run.txt | replaced by w-answers-reach-3-run.txt | name in code, data, packs, tests | 1352 | cdb8f7b16178e422
+jobs/fixtures/made-order-awaiting-brief/README.md | a fixture no test reads | name in code, data, packs, tests | 336 | b32282f304a9f736
+jobs/fixtures/made-order-awaiting-brief/order.json.store/format.json | a fixture no test reads | name in code, data, packs, tests | 35 | ec5d1ebd5c44f93b
+jobs/fixtures/made-order-awaiting-brief/order.json.store/ids.jsonl | a fixture no test reads | name in code, data, packs, tests | 0 | e69de29bb2d1d643
+jobs/fixtures/made-order-awaiting-brief/order.json.store/store/nakhla-site.jsonl | a fixture no test reads | name in code, data, packs, tests | 12890 | b753fb9471329943
+jobs/fixtures/made-order-awaiting-brief/order.json.store/store/operator-own.jsonl | a fixture no test reads | name in code, data, packs, tests | 184 | 5b9f7c122358ec2c
+lab/w-client-references/ads-laptop.png | lab files nothing names (lead 30 Dec) | name in code, data, packs, tests | 756006 | adf8e5cfd0fbb7c8
+lab/w-client-references/ads-phone.png | lab files nothing names (lead 30 Dec) | name in code, data, packs, tests | 627262 | 755b8c51c5b278b7
+lab/w-payment-door/pay-starts.txt | lab files nothing names (lead 30 Dec) | name in code, data, packs, tests | 458 | e8c194f504477ac5
+lab/cap-imagery/.gitignore | a lab folder that nothing reads or names | name in code, data, packs, tests | 14 | c2658d7d1b31848c
+lab/cap-imagery/README.md | a lab folder that nothing reads or names | name in code, data, packs, tests | 225 | 8a80d234204bd046
+lab/cap-imagery/shots/1440-fold.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 224671 | 4958511d3ff55d9f
+lab/cap-imagery/shots/1440-full.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 433374 | b904ad5a44635bb6
+lab/cap-imagery/shots/375-fold.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 195417 | 21d872741cbfc322
+lab/cap-imagery/shots/375-full.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 526769 | f7d27249b8999bd1
+lab/cap-imagery/shots/rm-1440-fold.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 224671 | 4958511d3ff55d9f
+lab/cap-imagery/shots/rm-1440-full.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 433374 | b904ad5a44635bb6
+lab/cap-imagery/shots/rm-375-fold.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 195417 | 21d872741cbfc322
+lab/cap-imagery/shots/rm-375-full.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 526769 | f7d27249b8999bd1
+lab/lead-family-council2/jobs/internal/INT-council/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 16 | eafdc45e1daf3a7d
+lab/lead-family-council4/jobs/internal/INT-council/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 14 | c2594169ebda2d01
+lab/lead-floor-guide/jobs/internal/INT-floor-guide/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 15 | 73aa1f67a9bf0b27
+lab/lead-neon/jobs/internal/INT-lead-neon/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 15 | f52d7a6b529810ff
+lab/usage-ledger/jobs-host/clients/C-9999/jobs/C-9999-J001-lab/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 16 | 33745229060d8e0b
+lab/usage-ledger/jobs/internal/INT-usage-ledger-lab/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 15 | b1f8bcbd960646d4
+lab/usage-ledger/jobs/internal/INT-usage-ledger-tiny/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 18 | f6322c12da060a2e
+lab/usage-ledger/usage-report.md | a lab folder that nothing reads or names | name in code, data, packs, tests | 2612 | e46d0f07d0815414
+lab/w-b3-run/run.ts | a lab folder that nothing reads or names | name in code, data, packs, tests | 5356 | b661835a0e69ed8a
+lab/w-cd-gemini/jobs/internal/INT-cd-gemini/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 13 | 4da2f5be0ab6abfd
+lab/w-effects-fix-1/rivals.sha256 | a lab folder that nothing reads or names | name in code, data, packs, tests | 9186 | 5b13c04b8786570c
+lab/w-effects-fix-1/side-by-side.sha256 | a lab folder that nothing reads or names | name in code, data, packs, tests | 539 | a26bb6d20e5551a2
+lab/w-family-fit/jobs/internal/INT-council/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 14 | f1488ca119bc657e
+lab/w-floor-converge/jobs/internal/INT-floor-guide/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 15 | 73aa1f67a9bf0b27
+lab/w-floor-guide/README.md | a lab folder that nothing reads or names | name in code, data, packs, tests | 3971 | 513bd2f03dfbda31
+lab/w-floor-guide/attempts/1-relay-524-on-round-2/live-output.txt | a lab folder that nothing reads or names | name in code, data, packs, tests | 256 | 04b54ce1a5438077
+lab/w-floor-guide/attempts/1-relay-524-on-round-2/run.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 6291 | e0f81c92ddd896a0
+lab/w-floor-guide/attempts/2-relay-524-on-round-2-after-retry/live-output.txt | a lab folder that nothing reads or names | name in code, data, packs, tests | 434 | f42536d090c13dd5
+lab/w-floor-guide/attempts/2-relay-524-on-round-2-after-retry/run.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 3381 | a0d5f5918483b8a6
+lab/w-floor-guide/jobs/internal/INT-floor-guidelines-2/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 16 | 12440a8a082c9430
+lab/w-floor-guide/jobs/internal/INT-floor-guidelines-3/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 16 | 12440a8a082c9430
+lab/w-floor-guide/jobs/internal/INT-floor-guidelines/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 15 | 71edb2747af4fbc7
+lab/w-floor-guide/live/RESULT.md | a lab folder that nothing reads or names | name in code, data, packs, tests | 704 | fd94de0a9f246a18
+lab/w-floor-guide/live/output.txt | a lab folder that nothing reads or names | name in code, data, packs, tests | 80 | 0c2f9f264409f8d7
+lab/w-floor-guide/live/run.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 286 | 05d62a2684b4b521
+lab/w-floor-guide/plan-calls.ts | a lab folder that nothing reads or names | name in code, data, packs, tests | 1525 | d7652478016e8c6e
+lab/w-floor-guide/plan-calls.txt | a lab folder that nothing reads or names | name in code, data, packs, tests | 1367 | 45fff277ee2864da
+lab/w-floor-guide/planted-faults.md | a lab folder that nothing reads or names | name in code, data, packs, tests | 7521 | 610b22b8efef0a02
+lab/w-floor-guide/rehearsal.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 651 | 0d7b69c516411fdb
+lab/w-motion-phone-judge/jobs/internal/INT-motion-phone-judge/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 14 | 394cdf6b68b61e07
+lab/w-no-operator/live.txt | a lab folder that nothing reads or names | name in code, data, packs, tests | 5078 | 9f233ca60d257a38
+lab/w-positioning/live/insurance-brokers/cost.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 76 | cbb813bf1c35f0e3
+lab/w-positioning/live/invented-workshop/cost.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 76 | d371af79201ad2a7

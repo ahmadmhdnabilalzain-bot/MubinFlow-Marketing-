@@ -242,6 +242,8 @@
  ],
  "packages/worker-service/src/service.ts": [
   {"loop": "!signal.aborted",
+   "ends": ["the due clock: it ends with the service's stop signal"]},
+  {"loop": "!signal.aborted",
    "ends": ["a service: it runs until it is told to stop"]}
  ],
  "packages/worker-service/src/talk-run.ts": [

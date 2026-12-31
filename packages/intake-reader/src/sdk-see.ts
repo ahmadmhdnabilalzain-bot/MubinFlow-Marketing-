@@ -10,7 +10,7 @@ import {
 } from "@anthropic-ai/claude-agent-sdk";
 import { heardFrom } from "../../../tools/lib/seat-silence.mjs";
 import { randomUUID } from "node:crypto";
-import { cleanEnv, knowledgeMessage, knowledgeSystem }
+import { asIntake, cleanEnv, knowledgeMessage, knowledgeSystem }
   from "@payroll/marketing-runner";
 import { CACHE_ENV, claudeUnits, sdkSystem }
   from "../../../tools/lib/prompt-cache.mjs";
@@ -57,7 +57,9 @@ export function sdkSee(model: string = SONNET, exe?: string): See {
   // through the knowledge door (LEDGER 4sk): the call names its job, step
   // and role with `withUsage`; its rules and brief go into the system
   // one turn, no tools: kept once the reader can read it
-  return (r) => keptAnswer({ client: r.client, seat: "see", model,
+  return (r) => asIntake({ client: r.client, step: "intake-see",
+    role: "client-onboarding" }, () => keptAnswer({ client: r.client,
+    seat: "see", model,
     system: r.system, prompt: r.prompt, parts: r.parts },
   () => gatedCommand({ provider: "anthropic", model, query: r.prompt,
     estimateUsd: 0.15 }, async (k) => {
@@ -66,7 +68,7 @@ export function sdkSee(model: string = SONNET, exe?: string): See {
       prompt: knowledgeMessage(r.prompt, k) });
     return { costUsd: got.costMicros / 1_000_000,
       requestId: randomUUID(), ...got };
-  }), r.takes);
+  }), r.takes));
   async function seeOnce(r: SeeRequest):
   Promise<SeeReply & { units: Record<string, number> }> {
     const home = mkdtempSync(path.join(tmpdir(), "reader-home-"));

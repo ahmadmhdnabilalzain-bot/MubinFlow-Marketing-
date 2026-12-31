@@ -16,8 +16,7 @@ const Fils = z.number().int().min(0).max(99_999_999_999);
  * product passes to a platform: its tax treatment is not decided by
  * the product, and the line says so (`taxNote`). */
 export const MarketingSignupLine = z.strictObject({
-  // "study": on a record of the fee that once was; never written now
-  kind: z.enum(["content", "boosting", "service", "study"]),
+  kind: z.enum(["content", "boosting", "service"]),
   description: text(1, 250),
   quantity: z.number().int().min(1).max(100_000),
   unitFils: Fils,
@@ -49,7 +48,6 @@ const SignupOrderBase = z.strictObject({
    * the start at payment: what was filed under it is what they pay
    * for. */
   planned: z.string().regex(/^\d{4}-\d\d-\d\d-\d+d$/).optional(),
-  tier: text(1, 40),
   /** The service the client picked at sign-up (LEDGER 4lm step 1). */
   service: MarketingSignupService.optional(),
   /** The content package the client picked (1 or 2, LEDGER 4uk): it
@@ -58,8 +56,6 @@ const SignupOrderBase = z.strictObject({
   lines: z.array(MarketingSignupLine).min(1),
   netFils: Fils,
   grossFils: Fils,
-  /** A tier's services, as the intake list knows them (LEDGER 5dq). */
-  orderedServices: z.array(MarketingSignupService).optional(),
   state: z.enum(["awaiting-payment", "payment-failed", "paid"]),
   /** The client's yes to the whole brief of this order, and the hash
    * of the brief as shown (5dw). Gone when the brief is reopened. */
@@ -107,17 +103,7 @@ const SignupOrderBase = z.strictObject({
     at: Timestamp })),
   createdAt: Timestamp,
 });
-/** The credit of the study fee that once was (LEDGER 5dq): a record
- * that holds it still reads, without it. */
-const dropOld = (v: unknown) => {
-  const read = dropVat(v);
-  if (!read || typeof read !== "object") return read;
-  const { creditFils: _a, creditFrom: _b, creditedTo: _c, ...rest } =
-    read as Record<string, unknown>;
-  return rest;
-};
-
-export const MarketingSignupOrder = z.preprocess(dropOld,
+export const MarketingSignupOrder = z.preprocess(dropVat,
   SignupOrderBase.superRefine((o, ctx) => {
   const net = o.lines.reduce((a, l) => a + l.netFils, 0);
   if (net !== o.netFils) {
@@ -169,7 +155,7 @@ const SignupInvoiceBase = z.strictObject({
   currency: z.literal("AED"),
   title: z.literal("Invoice"),
 });
-export const MarketingSignupInvoice = z.preprocess(dropOld,
+export const MarketingSignupInvoice = z.preprocess(dropVat,
   SignupInvoiceBase);
 export type MarketingSignupInvoice =
   z.infer<typeof MarketingSignupInvoice>;

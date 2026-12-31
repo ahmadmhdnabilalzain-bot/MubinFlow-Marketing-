@@ -11,8 +11,10 @@ import {
   marketingServiceOf, type MarketingHave, type MarketingJobFacts,
   type MarketingStartResult,
 } from "@payroll/engine/marketing";
-import { marketingClientLine, marketingModelOf, type MarketingServiceId }
-  from "@payroll/contract";
+import {
+  marketingClientLine, marketingModelOf, MARKETING_HOST_ANSWERS,
+  type MarketingHostAnswer, type MarketingServiceId,
+} from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingStoreOps } from "../ports/store";
@@ -100,20 +102,19 @@ export async function marketingMayBuild(s: Reads, client: string,
 }
 
 /** The hosts a client may name, and what to do when there is none yet. */
-export const MARKETING_HOST_CHOICES = ["cloudflare", "uae-registrar",
-  "godaddy", "other", "none-yet"] as const;
-export type MarketingHostChoice = (typeof MARKETING_HOST_CHOICES)[number];
+export const MARKETING_HOST_CHOICES = MARKETING_HOST_ANSWERS;
+export type MarketingHostChoice = MarketingHostAnswer;
 
 /** What a client with no host is told (LEDGER 4qt): we never host the
  * site; it comes as a zip, and the link-up comes when they have a host. */
 export const MARKETING_NONE_YET_STEPS = [
   { id: "zip", ...marketingClientLine("hosting.zip") },
-  { id: "link-up", ...marketingClientLine("hosting.link-up") },
+  { id: "link-up", ...marketingClientLine("guide-more.link_up") },
 ] as const;
 
 export type MarketingHostingAnswer = { host: MarketingHostChoice;
-  registrar: string; domain?: string; dnsHolder: MarketingJobHosting[
-    "dnsHolder"] };
+  registrar: string; domain?: string; hostedWith?: string;
+  hasWebsite?: boolean; dnsHolder: MarketingJobHosting["dnsHolder"] };
 
 /** Files the client's hosting answer on the job. With "none yet" it
  * files the domain when one is named (the handover waits for it) and
@@ -134,6 +135,8 @@ export async function marketingHostingAnswered(env: Env, client: string,
     // a client with no host may still name the domain the site will use:
     // the handover needs it (4tc), the host comes later
     ...(a.domain ? { domain: a.domain } : {}),
+    ...(a.hostedWith ? { hostedWith: a.hostedWith } : {}),
+    ...(a.hasWebsite === undefined ? {} : { hasWebsite: a.hasWebsite }),
     dnsHolder: a.dnsHolder, at: env.now(), by });
   return r.ok ? marketingOk({ steps: none ? MARKETING_NONE_YET_STEPS : [],
     receivedBy: marketingStepAgent("hosting-answer") }) : r;

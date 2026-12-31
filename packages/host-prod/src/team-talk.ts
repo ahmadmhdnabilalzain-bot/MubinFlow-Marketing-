@@ -2,14 +2,19 @@
 // not decide it, so it confirms the decision, or says what is still open
 // and is answered again; the third round goes to the manager above both.
 // Matters nobody raised, or decided by their own seat, open no talk.
+import { aloneOf }
+  from "../../../tools/lib/strict-answer.mjs";
 import { marketingApart } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingKeyedId, marketingTeamTalkId, marketingTeamTalkOpen,
   marketingTeamTalkRun,
-  MarketingTeamActFailed, type MarketingTeamSeats,
+  MarketingTeamActFailed, type MarketingTeamSeats, marketingMatterSeen,
+  marketingSoldOrder,
 } from "@payroll/marketing/marketing";
-import { marketingTalkRuled } from "@payroll/engine/marketing";
+import {
+  marketingSeenText, marketingTalkRuled,
+} from "@payroll/engine/marketing";
 import {
   carryOut, choiceOf, type DecideDeps,
 } from "./team-decide";
@@ -72,15 +77,44 @@ async function tell(d: DecideDeps, client: string, t: Pick<Talk, "id">,
   if (sent.ok) await d.records.put(TOLD, key, { at: d.at });
 }
 
+/** A seat's word on a talk: settled or not, with its words. */
+export function confirmationOf(text: string) {
+  const got = aloneOf(text) as
+    { settled?: unknown; words?: unknown } | null;
+  return typeof got?.settled === "boolean" && got.words
+    ? { settled: got.settled, words: String(got.words) } : null;
+}
+
+/** What the manager who rules reads ahead of the talk: the order's signed
+ * brief, the client's words and the matter as it stands. */
+async function caseOf(d: DecideDeps, client: string, t: Talk,
+  found: Matter | undefined): Promise<string> {
+  const m = found?.value;
+  const waits = found && await waitingMessage(d, found.key, found.value);
+  const work = m ? JSON.stringify({ matter: m, decisionWaiting:
+    waits?.choice ?? "none" }) : `The matter, as it was raised: ${t.question}`;
+  // an order nothing was sold under has no brief to wait for
+  const of = await marketingSoldOrder(d.store, client,
+    m ? m.order : t.order);
+  return `${marketingSeenText(await marketingMatterSeen(d.store, client,
+    of, work))}\nThe talk, as data:\n`;
+}
+
 type Ask = NonNullable<Awaited<ReturnType<DecideDeps["seat"]>>>;
 
 function seats(d: DecideDeps, client: string, ask: Ask,
   byTalk: Map<string, Matter>): MarketingTeamSeats {
-  const say = async (seat: string, system: string, t: Talk) =>
-    (await ask({ seat, system, task: turns(t),
+  const say = async (seat: string, system: string, t: Talk,
+    before = "") => (await ask({ seat, system, task: before + turns(t),
       actions: ["client-comms"] })).text;
+  // a case that cannot be read is no try: the next pass asks again
+  const ruling = marketingRuling(async (seat: string, system: string,
+    t: Talk) => say(seat, system, t, await caseOf(d, client, t,
+    byTalk.get(t.id)).catch((e: Error) => {
+    throw Object.assign(e, { held: true });
+  })));
   return {
-    takeBack: marketingRuling((t, question) => say(t.ruler!, question, t)),
+    takeBack: (t, question) => ruling(t.ruler!, question, t),
     async decide(t, seat) {
       const found = byTalk.get(t.id);
       const rules = t.ruler !== undefined;
@@ -89,7 +123,7 @@ function seats(d: DecideDeps, client: string, ask: Ask,
       const retry = waits?.choice.act === "retry";
       const system = AGAIN + (retry ? RETRY : "")
         + (rules ? STANDS : "");
-      const c = choiceOf(await say(seat, system, t),
+      const c = choiceOf(await (rules ? ruling : say)(seat, system, t),
         retry ? [...ACTS, "retry"] : ACTS);
       if (c === null) return null;
       const { stands } = c as { stands?: unknown };
@@ -108,15 +142,7 @@ function seats(d: DecideDeps, client: string, ask: Ask,
     async confirm(t, seat) {
       const text = await say(seat, marketingTalkRuled(t) ? RULED : CONFIRM,
         t);
-      try {
-        const got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "null") as
-          { settled?: unknown; words?: unknown } | null;
-        return typeof got?.settled === "boolean" && got.words
-          ? { settled: got.settled, words: String(got.words) } : null;
-      } catch (x) {
-        console.warn(`a seat's confirmation could not be read: ${x}`);
-        return null;
-      }
+      return confirmationOf(text);
     },
   };
 }

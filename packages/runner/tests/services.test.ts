@@ -11,8 +11,10 @@ describe("the services of a task", () => {
       ? { ok: true as const, record: { inScope: WEBSITE }, version: 1 }
       : { ok: false as const, message: "no" } };
     expect(await storedServices(store as never)(TASK)).toEqual(WEBSITE);
+    // and nothing bought: no order and no intake chat
     const none = { get: async () => ({ ok: false as const,
-      message: "not found" }) };
+      message: "not found" }),
+    list: async () => ({ ok: true as const, records: [] }) };
     await expect(storedServices(none as never)(TASK)).rejects
       .toThrow(/no scope stored/);
   });

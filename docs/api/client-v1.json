@@ -345,7 +345,7 @@
                           "id": {
                             "type": "string"
                           },
-                          "tier": {
+                          "service": {
                             "type": "string"
                           },
                           "period": {
@@ -392,7 +392,6 @@
                         },
                         "required": [
                           "id",
-                          "tier",
                           "period",
                           "state",
                           "stage",
@@ -513,7 +512,7 @@
                     "id": {
                       "type": "string"
                     },
-                    "tier": {
+                    "service": {
                       "type": "string"
                     },
                     "period": {
@@ -595,7 +594,6 @@
                   },
                   "required": [
                     "id",
-                    "tier",
                     "period",
                     "state",
                     "stage",
@@ -1661,6 +1659,13 @@
                                   },
                                   "url": {
                                     "type": "string"
+                                  },
+                                  "of": {
+                                    "type": "string",
+                                    "enum": [
+                                      "website",
+                                      "files"
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -1669,7 +1674,8 @@
                                   "name",
                                   "bytes",
                                   "sha256",
-                                  "url"
+                                  "url",
+                                  "of"
                                 ],
                                 "additionalProperties": false
                               },

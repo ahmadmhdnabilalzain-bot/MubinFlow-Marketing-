@@ -198,6 +198,28 @@
                     }
           },
           {
+           "id": "5dg-one-way",
+           "order": "5dg",
+           "old": "consults with no turns let through or settled by code",
+           "words": [
+                     "marketingTalk(Before|Old|Settle|Empty)",
+                     [
+                      "a talk from before the ",
+                      "talk rule"
+                     ]
+                    ],
+           "paths": ["talks-before\\.ts$", "old-consult[^/]*\\.mjs$"],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/"
+                   ],
+           "plant": {
+                     "file": "packages/marketing/src/x.ts",
+                     "text": "if (marketingTalkBefore(t)) return true;"
+                    }
+          },
+          {
            "id": "5dg",
            "order": "5dg",
            "old": [
@@ -289,27 +311,8 @@
              ]
             ],
                     [
-                     "packages/delivery-profiles/src/data-pinterest.ts",
-                     "says that we run none",
-                     "we run no Pinterest ads"
-                    ],
-                    [
-                     "packages/delivery-profiles/src/copy-sources.ts",
-                     [
-                      "the name of the page an ordinary Pin title length w",
-                      "as read on"
-                     ],
-                     "pin-ad-specs"
-                    ],
-                    [
-                     "packages/delivery-profiles/src/copy-data.ts",
-                     "the source of an ordinary Pin title length",
-                     "pinterest.title"
-                    ],
-                    [
-                     "packages/delivery-profiles/src/copy-data.ts",
-                     "the source of an ordinary Pin title length",
-                     "pin-ad-specs"
+                     "tools/lib/five-services-allowed.json",
+                     "lists the lines that keep it out or record it"
                     ],
                     [
                      "org/settled/RULINGS.md",
@@ -534,6 +537,17 @@
                     }
           },
           {
+           "id": "5dp-answer-held",
+           "order": "5dp",
+           "old": "a test that holds a guide to filling in the answer",
+           "words": ["gets your recommended choice"],
+           "only": ["^tools/"],
+           "plant": {
+            "file": "tools/a.test.mjs",
+            "text": "I don't know gets your recommended choice"
+           }
+          },
+          {
            "id": "5dp-nothing",
            "order": "5dp",
            "old": "a stop named \"no usable answer\"",
@@ -674,6 +688,9 @@
                     "^evals/",
                     "^org/"
                    ],
+           "keep": [["skills/document-shapes/agency-recommendation.json",
+                     "the old pool: no agent reads it (5dt)",
+                     "What we assumed"]],
            "plant": {
                      "file": "skills/account-manager/a.md",
                      "text": "## What we assumed"
@@ -715,6 +732,37 @@
            "plant": {
                      "file": "skills/a.md",
                      "text": "Connect the accounts before payment."
+                    }
+          },
+          {
+           "id": "5dq-study-fee",
+           "order": "5dq",
+           "old": "a fee for studying the client's business",
+           "words": [
+                     "study[ ._-]?fee(?!d)",
+                     "رسوم الدراسة"
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "keep": [
+                    [
+                     [
+                      "apps/web/src/messages/arabic-records/messages_",
+                      "ar_signup.checkout.json"
+                     ],
+                     "judged record (4me): the next gate run replaces it"
+                    ]
+                   ],
+           "plant": {
+                     "file": "org/a.json",
+                     "text": "Credit for the study fee paid"
                     }
           },
           {
@@ -838,6 +886,18 @@
    "id": "5em",
    "order": "5em",
    "old": "finished sub-sessions",
-   "nothing": "an order of work: archive them, open what is needed"}
+   "nothing": "an order of work: archive them, open what is needed"},
+  {
+   "id": "5en",
+   "order": "5en",
+   "old": "the handover renewed every half hour",
+   "held": ["tools/check-handover-fresh.test.mjs"]
+  },
+  {
+   "id": "5eo",
+   "order": "5eo",
+   "old": "a word asked for between the tasks",
+   "nothing": "an order of work: finish task 5, hand over, wait"
+  }
  ]
 }

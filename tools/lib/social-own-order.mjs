@@ -62,7 +62,7 @@ function offerOf(body) {
   return { offer: `${OWN.business}: ${said}`.replace(': covers', ' covers') };
 }
 
-const BRIEF = 'signed client brief: jobs/mubinflow-ae-site';
+const briefOf = () => `signed client brief: ${ownSite()}`;
 const WHOLE = /each product is a complete system for one sector[^.(]*/;
 
 // what each product covers, in the signed brief's own words: its own
@@ -74,10 +74,10 @@ function covers(body) {
   return [...(body.snapshot?.business ?? '').matchAll(named)]
     .flatMap(([, name, what]) => [
       { say: `${name}: ${what}`.replace(': covers', ' covers'),
-        source: `${BRIEF}, snapshot.business` },
+        source: `${briefOf()}, snapshot.business` },
       ...(what.startsWith('covers') || !all ? [] : [{
         say: `${name}: ${all}`,
-        source: `${BRIEF}, offerAndSalesProcess.competitivePosition` }])]);
+        source: `${briefOf()}, offerAndSalesProcess.competitivePosition` }])]);
 }
 
 // a promise of one product is not said of the other
@@ -88,7 +88,7 @@ const MARKETING_ONLY = /;? ?the client approves every piece of work[^.;]*/g;
 export function ownFacts(facts, body, languages) {
   const { audience } = setOf(OWN.product);
   return { ...facts,
-    audience: [{ say: audience, source: `${BRIEF}, products` }],
+    audience: [{ say: audience, source: `${briefOf()}, products` }],
     pain: (facts.pain ?? []).map((p) => ({ ...p,
       say: p.say.replace(MARKETING_ONLY, '') })),
     offers: covers(body)
