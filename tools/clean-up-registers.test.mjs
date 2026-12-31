@@ -1,6 +1,7 @@
 // tools/clean-up/registers.mjs: entries of removed files leave a register.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { markRow } from './clean-up/matrix.mjs';
 import { dropEntries } from './clean-up/registers.mjs';
 
 const gone = new Set(['a/x.ts', 'a/y.ts']);
@@ -21,4 +22,17 @@ test('a list or object may be left empty, and the rest is as it was', () => {
     { g: [{ files: [] }] });
   const text = '{\n "keep": [1, 2],\n "a/x.ts": {"n": ["}"]}\n}\n';
   assert.equal(dropEntries(text, gone), '{\n "keep": [1, 2]\n}\n');
+});
+
+test('a matrix row keeps no proof that is gone', () => {
+  const row = (state) => ['### C01. Lines', '', `- State: ${state}`,
+    '- Backed by: a/kept.md,', '  b/gone.ts', '- Gap: none for it.', '']
+    .join('\n');
+  const marked = markRow(row('built'), (p) => p === 'a/kept.md', 'p.md');
+  assert.match(marked, /- State: partly built/);
+  assert.match(marked, /- Backed by: a\/kept\.md\n/);
+  assert.match(marked, /- Gap: Removed, as no flow called it: gone\.ts\./);
+  const bare = markRow(row('partly built'), () => false, 'p.md');
+  assert.match(bare, /- State: not built/);
+  assert.match(bare, /- Backed by: p\.md/);
 });

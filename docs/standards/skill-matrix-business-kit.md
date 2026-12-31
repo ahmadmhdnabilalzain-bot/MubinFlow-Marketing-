@@ -43,13 +43,17 @@ a person checked anything.
 
 - The idea, the default and the two builds: `SKILL.md`,
   `playbooks/find-the-direction.md` (rows K17, K11).
+  Removed: no flow called it.
 - Reading the studied library: `frameworks/studied-profiles.md`,
   `frameworks/studied-cards.md` (K12, K18).
+  Removed: no flow called it.
 - The card as an object: `playbooks/make-the-business-card.md`
   (K03). The old card libraries stay as production notes for stock,
   finish and print lines, read after the direction (K03, K14).
+  Removed: no flow called it.
 - Arabic set as Arabic and justified by kashida:
   `frameworks/arabic-setting-and-kashida.md` (K04, K18).
+  Removed: no flow called it.
 - Everything else (sheet, gate, QR, stationery, deck,
   signature, stamp, sources, hand-off, changes) is as
   version 1; the rows below keep it.
@@ -119,18 +123,17 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - State: partly built
 - Backed by: packages/business-kit/src/kit-print.ts,
   packages/business-kit/tests/outputs.test.ts,
-  packages/brand-kit/src/print-preflight.ts,
   packages/business-kit/src/takumi-cards.ts,
   packages/business-kit/tests/takumi.test.ts,
   skills/business-kit/playbooks/make-the-business-card.md,
   skills/business-kit/frameworks/studied-cards.md,
   skills/business-kit/frameworks/card-library.md
-- Gap: The code still builds the card at 85 x 55 mm and must move to
-  90 x 50 mm with the 6 to 8 mm margin (open). With Ghostscript present,
-  the card (3 mm bleed, eight marks), the letterhead writing area over
-  60 percent and the ink-in-margin checks pass in tests (96 business-kit
-  and 18 print tests). The 4 of 5 craft
-  score needs an automated reader (key, 4eg); no printer proof. Size M.
+- Gap: The code still builds the card at 85 x 55 mm and must move to 90 x 50
+  mm with the 6 to 8 mm margin (open). With Ghostscript present, the card (3
+  mm bleed, eight marks), the letterhead writing area over 60 percent and the
+  ink-in-margin checks pass in tests (96 business-kit and 18 print tests). The
+  4 of 5 craft score needs an automated reader (key, 4eg); no printer proof.
+  Size M. Removed, as no flow called it: print-preflight.ts.
 
 ### K04. The usage guide
 
@@ -164,13 +167,12 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   skills/business-kit/playbooks/set-the-bilingual-editions.md,
   skills/business-kit/frameworks/bilingual-options.md,
   skills/business-kit/frameworks/arabic-setting-and-kashida.md,
-  packages/business-kit/tests/takumi-readback.test.ts,
   packages/arabic-check/src/check.ts
 - Gap: The HTML writer shapes Arabic and a test reads a rendered page back
   with arabic-check. Round 49 read the card back at 1 of 2 words (unsure);
-  that case is not re-run here. The kit's own writers do not call
-  arabic-check or reader-panel; every Arabic line stays
-  attested-usage-pending in the manifest. Size M.
+  that case is not re-run here. The kit's own writers do not call arabic-check
+  or reader-panel; every Arabic line stays attested-usage-pending in the
+  manifest. Size M. Removed, as no flow called it: takumi-readback.test.ts.
 
 ### K06. Slide deck
 
@@ -236,12 +238,11 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: ten templates, well-formed, CMYK swatches and paragraph
   styles named, no font file inside; each opens without a repair.
 - State: partly built
-- Backed by: packages/business-kit/src/idml,
-  packages/business-kit/tests/idml.test.ts,
-  skills/business-kit/playbooks/deliver-editable-sources.md
+- Backed by: skills/business-kit/playbooks/deliver-editable-sources.md
 - Gap: The ten templates are five layouts in two languages, well-formed and
   checked (idml tests pass). No layout application has opened one; that needs
-  an InDesign or Affinity connection. Size M.
+  an InDesign or Affinity connection. Size M. Removed, as no flow called it:
+  idml, idml.test.ts.
 
 ### K10. Stamp and profile pictures
 
@@ -306,11 +307,11 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - State: partly built
 - Backed by: packages/arabic-check/src/check.ts,
   packages/reader-panel/src/panel.ts, packages/business-kit/src/labels.ts,
-  packages/business-kit/tests/takumi-readback.test.ts,
   skills/business-kit/frameworks/arabic-setting-and-kashida.md
 - Gap: Both tools run alone; one test reads a rendered page back, but the kit
-  calls neither on every file, and rasterising a PDF page for arabic-check
-  is done by hand (Ghostscript). Size M.
+  calls neither on every file, and rasterising a PDF page for arabic-check is
+  done by hand (Ghostscript). Size M. Removed, as no flow called it:
+  takumi-readback.test.ts.
 
 ### K14. Stock, finish and the printer request
 
@@ -405,9 +406,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: zero kashida in a name; zero stripe flagged in the result at the
   tested widths; the read-back passes at 90 percent or more.
 - State: partly built
-- Backed by: packages/business-kit/src/kashida.ts,
-  packages/business-kit/tests/kashida.test.ts,
-  packages/business-kit/tests/takumi-readback.test.ts,
-  skills/business-kit/frameworks/arabic-setting-and-kashida.md
+- Backed by: skills/business-kit/frameworks/arabic-setting-and-kashida.md
 - Gap: Tested in code on fixtures. It runs only where a writer calls it. No
-  printed-page review. Size M.
+  printed-page review. Size M. Removed, as no flow called it: kashida.ts,
+  kashida.test.ts, takumi-readback.test.ts.

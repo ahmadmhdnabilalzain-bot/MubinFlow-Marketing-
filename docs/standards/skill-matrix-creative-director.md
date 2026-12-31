@@ -42,7 +42,7 @@ a person checked anything.
 
 ## Summary of state
 
-Built: 1 row. Partly built: 8. Not built: 0. Rows: 9.
+Built: 0 rows. Partly built: 9. Not built: 0. Rows: 9.
 These are rows CD01 to CD09.
 Part 2 (CD10 to CD18): Built: 1, partly built 7, not built 1.
 All 18 rows: Built: 2. Partly built: 15. Not built: 1.
@@ -124,9 +124,8 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
 - Pass line: the score tool accepts the sheet (written figures equal the
   computed ones, no maker-scored sheet); lint finds zero stock tells in
   the final copy. Reference: Cannes Lions and D&AD published criteria.
-- State: built
+- State: partly built
 - Backed by: packages/engine/src/marketing/taste-score.ts,
-  packages/engine/src/marketing/taste-lint.ts,
   packages/engine/tests/marketing/taste-score.test.ts,
   skills/creative-director/frameworks/critique-method.md
 - Taught in: naming lines and phrasing a note in
@@ -134,8 +133,8 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
   `checklists/signoff-review.md`; the decision record in
   `playbooks/review-decision.md` and `templates/review-decision.md`;
   chairing in `playbooks/meeting-creative-review.md`.
-- Gap: None for the mechanics (taste-score and taste-lint tests pass). Whether
-  scores match a jury is not measured. A scorer model waits for the key.
+- Gap: Whether scores match a jury is not measured. A scorer model waits for
+  the key. Removed, as no flow called it: taste-lint.ts.
 
 ### CD05. Art direction of generated images
 
@@ -172,9 +171,7 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
   the published practice of regional agencies, technique only.
 - State: partly built
 - Backed by: skills/creative-director/frameworks/ramadan-phases.md,
-  skills/creative-director/checklists/cultural-review.md,
-  packages/engine/src/marketing/gulf-calendar-check.ts,
-  packages/engine/src/marketing/taste-entries-gulf.ts
+  skills/creative-director/checklists/cultural-review.md
 - Taught in: phase tone in `frameworks/ramadan-phases.md`, with
   `ramadan-copy.md`, `ramadan-image.md`, `ramadan-sound.md` and
   `playbooks/ramadan-and-eid-creative.md`; faith, symbols and representation
@@ -182,7 +179,8 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
   `checklists/cultural-review.md`; `uae.md`.
 - Gap: Calendar and Gulf cliche checks pass (gulf-calendar, taste lint). Tone
   and image are not checked; the Gulf reader is a model on recorded answers.
-  Size M.
+  Size M. Removed, as no flow called it: gulf-calendar-check.ts,
+  taste-entries-gulf.ts.
 
 ### CD07. Typography in two scripts
 
@@ -197,13 +195,13 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
   Network and Khatt Foundry, technique only.
 - State: partly built
 - Backed by: skills/creative-director/frameworks/typography-arabic-latin.md,
-  packages/studio/src/layout-check.ts, packages/brand-kit/src/lockups.ts,
-  packages/vector-kit/src/weight.ts
+  packages/studio/src/layout-check.ts, packages/brand-kit/src/lockups.ts
 - Taught in: pairing and sizes in `frameworks/typography-arabic-latin.md`;
   logo marks in `frameworks/logo-identity.md`; colour in
   `frameworks/colour-accessibility.md`.
 - Gap: Layout is measured; vector-kit matchWeights now measures the stroke
-  match between scripts but nothing calls it from this role. Size S.
+  match between scripts but nothing calls it from this role. Size S. Removed,
+  as no flow called it: weight.ts.
 
 ### CD08. Campaign system
 

@@ -73,12 +73,10 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - Taught in: frameworks/arabic-english-mixed.md, uae.md,
   playbooks/write-reply-sets-and-holding-line.md
 - Backed by: skills/community/frameworks/arabic-english-mixed.md,
-  packages/engine/src/marketing/arabic-copy-check.ts,
-  packages/engine/tests/marketing/arabic-copy.test.ts,
-  packages/arabic-check/src/check.ts,
-  packages/reader-panel/src/panel.ts
+  packages/arabic-check/src/check.ts, packages/reader-panel/src/panel.ts
 - Gap: the checks run and pass; the panel has run on recorded answers only.
-  Nothing detects Arabic written in Latin letters (see CM13).
+  Nothing detects Arabic written in Latin letters (see CM13). Removed, as no
+  flow called it: arabic-copy-check.ts, arabic-copy.test.ts.
 
 ### CM03. Response time and its measure
 
@@ -120,10 +118,10 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
   playbooks/handle-praise-and-mentions.md
 - Backed by: skills/community/frameworks/intent-classes.md,
   skills/community/playbooks/triage-the-shift.md,
-  packages/engine/src/marketing/community-check.ts,
   packages/marketing/src/marketing/services/toolhost-community.ts
-- Gap: no labelled set of 100 messages and no scoring script. toolhost-community
-  sends replies and moderates under the signed rules; it does not sort an inbox.
+- Gap: no labelled set of 100 messages and no scoring script.
+  toolhost-community sends replies and moderates under the signed rules; it
+  does not sort an inbox. Removed, as no flow called it: community-check.ts.
 
 ### CM05. Moderation, spam and abuse
 

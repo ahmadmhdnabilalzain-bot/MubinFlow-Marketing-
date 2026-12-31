@@ -38,7 +38,7 @@ has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
+Built: 6 rows. Partly built: 8. Not built: 1. Rows: 15.
 
 ## Rows
 
@@ -75,17 +75,16 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
 - Pass line: every planted digit fault is found with its place; a clean line
   passes; a number inside a name or link is left alone. Reference: CLDR number
   and date patterns for ar-AE, as read on a stated date.
-- State: built
+- State: partly built
 - Taught in: frameworks/numerals-dates-currency.md, uae.md
-- Backed by: packages/engine/src/marketing/arabic-copy-numerals.ts,
-  packages/engine/src/marketing/arabic-text-numerals.ts,
-  packages/engine/tests/marketing/arabic-copy.test.ts,
+- Backed by: packages/engine/src/marketing/arabic-text-numerals.ts,
   packages/engine/tests/marketing/arabic-text.test.ts,
   packages/arabic-check/src/rules.ts,
   packages/arabic-check/tests/rules.test.ts,
   skills/arabic-editor/frameworks/numerals-dates-currency.md
-- Gap: none for the mechanics. The sheet's chosen rule is the client's. Re-run
-  2026-12-11: engine and arabic-check tests pass.
+- Gap: The sheet's chosen rule is the client's. Re-run 2026-12-11: engine and
+  arabic-check tests pass. Removed, as no flow called it:
+  arabic-copy-numerals.ts, arabic-copy.test.ts.
 
 ### AE03. Direction and mixed lines
 
@@ -121,12 +120,11 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   Language Academy punctuation rules.
 - State: partly built
 - Taught in: frameworks/punctuation-and-marks.md, frameworks/diacritics.md
-- Backed by: packages/engine/src/marketing/arabic-copy-punct.ts,
-  skills/arabic-editor/frameworks/punctuation-and-marks.md,
+- Backed by: skills/arabic-editor/frameworks/punctuation-and-marks.md,
   skills/arabic-editor/frameworks/diacritics.md
 - Gap: punctuation is checked (arabic-copy-punct and arabic-check rules);
   diacritic choice is not checked, and the second reader has run on recorded
-  answers only.
+  answers only. Removed, as no flow called it: arabic-copy-punct.ts.
 
 ### AE05. Registers and Gulf dialect by placement
 
@@ -143,11 +141,10 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
 - Taught in: frameworks/registers.md, frameworks/gulf-dialect-by-placement.md,
   frameworks/religious-and-cultural-phrases.md, frameworks/sector-vocabulary.md
 - Backed by: skills/arabic-editor/frameworks/registers.md,
-  skills/arabic-editor/frameworks/gulf-dialect-by-placement.md,
-  packages/engine/src/marketing/lexicon-check.ts,
-  packages/engine/tests/marketing/lexicon.test.ts
+  skills/arabic-editor/frameworks/gulf-dialect-by-placement.md
 - Gap: the lexicon is a seed list and every entry is reference only; the Gulf
-  reader of the panel has run on recorded answers only.
+  reader of the panel has run on recorded answers only. Removed, as no flow
+  called it: lexicon-check.ts, lexicon.test.ts.
 
 ### AE06. Gender, address and honorifics
 
@@ -233,12 +230,11 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   packages/engine/src/marketing/arabic-compare.ts,
   packages/arabic-check/src/shape.ts,
   packages/arabic-check/tests/shape.test.ts,
-  packages/delivery-profiles/src/captions-check.ts,
   packages/studio/src/layout-check.ts
-- Gap: joined letters and missing glyphs are now checked (arabic-check shaping)
-  and caption cues are checked for length and speed. Still open: a cut title
-  word on a real render, and a transcript of a generated take, which needs a
-  live speech tool.
+- Gap: joined letters and missing glyphs are now checked (arabic-check
+  shaping) and caption cues are checked for length and speed. Still open: a
+  cut title word on a real render, and a transcript of a generated take, which
+  needs a live speech tool. Removed, as no flow called it: captions-check.ts.
 
 ### AE10. Review, disagreement and the gate
 
@@ -300,9 +296,9 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
 - Taught in: frameworks/arabic-keywords-hashtags-handles.md
 - Backed by: 
   skills/arabic-editor/frameworks/arabic-keywords-hashtags-handles.md,
-  packages/engine/src/marketing/lexicon-check.ts,
   packages/delivery-profiles/src/copy-count.ts
 - Gap: no tool lists spelling variants; the lexicon is a seed list. M.
+  Removed, as no flow called it: lexicon-check.ts.
 
 ### AE13. Risky wording is avoided
 
@@ -314,15 +310,14 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   and royal tests.
 - Pass line: all four planted terms refused without a model call; zero ordinary
   lines refused; a fixed ordinary phrase passes.
-- State: built
+- State: partly built
 - Taught in: frameworks/religious-and-cultural-phrases.md,
   frameworks/sector-vocabulary.md, uae.md
 - Backed by: packages/reader-panel/src/risk.ts,
   packages/reader-panel/tests/panel.test.ts,
-  packages/engine/src/marketing/lexicon-sensitive.ts,
   skills/arabic-editor/frameworks/religious-and-cultural-phrases.md
-- Gap: the list is finite; wording near it is judged by the readers on recorded
-  answers only.
+- Gap: the list is finite; wording near it is judged by the readers on
+  recorded answers only. Removed, as no flow called it: lexicon-sensitive.ts.
 
 ### AE14. Arabic on the web page
 

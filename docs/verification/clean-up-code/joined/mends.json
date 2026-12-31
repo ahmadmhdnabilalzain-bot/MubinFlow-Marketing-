@@ -916,7 +916,8 @@
   "tools/flow-map.mjs",
   "tools/flow-map-html.mjs",
   "tools/rules-register.mjs build",
-  "tools/clean-up/weak-known.mjs"
+  "tools/clean-up/weak-known.mjs",
+  "tools/clean-up/matrix.mjs"
  ],
  "registers": [
   "tools/fixtures/browser-starts.json",

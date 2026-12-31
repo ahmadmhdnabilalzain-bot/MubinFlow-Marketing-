@@ -34,7 +34,7 @@ Tools named: **the engine checks** (`packages/engine`) and **listening**
 
 ## Summary of state
 
-Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
+Built: 2 rows. Partly built: 9. Not built: 2. Rows: 13.
 
 ## Rows
 
@@ -51,12 +51,11 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   the large flat topic returns about 1; the 4-post topic is refused.
 - Taught in: frameworks/what-rising-means.md, frameworks/reading-public-
   figures.md, playbooks/weekly-trend-watch.md, playbooks/daily-scan.md.
-- State: built
-- Backed by: packages/engine/src/marketing/trend-rate.ts,
-  packages/engine/tests/marketing/trend-rate.test.ts,
-  skills/trends/frameworks/what-rising-means.md
+- State: partly built
+- Backed by: skills/trends/frameworks/what-rising-means.md
 - Gap: Six tests read and pass (ratio with counts and span, too few, new from
   nothing, repeats and the client dropped). Never run on live public posts.
+  Removed, as no flow called it: trend-rate.ts, trend-rate.test.ts.
 
 ### TA02. Sensitivity and fit screen
 
@@ -71,14 +70,12 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - Taught in: frameworks/sensitivity-screen.md, frameworks/fit-and-risk.md,
   frameworks/luxury-and-hospitality-fit.md, uae.md.
 - State: partly built
-- Backed by: packages/engine/src/marketing/trend-screen.ts,
-  packages/engine/src/marketing/trend-screen-data.ts,
-  packages/engine/tests/marketing/trend-screen.test.ts,
-  skills/trends/frameworks/sensitivity-screen.md,
+- Backed by: skills/trends/frameworks/sensitivity-screen.md,
   skills/trends/frameworks/fit-and-risk.md
-- Gap: Twenty-three tests read and pass, about 16 labelled cases in English and
-  Arabic, not 40; the labels and word lists are the pack's own; no outside
-  review.
+- Gap: Twenty-three tests read and pass, about 16 labelled cases in English
+  and Arabic, not 40; the labels and word lists are the pack's own; no outside
+  review. Removed, as no flow called it: trend-screen.ts,
+  trend-screen-data.ts, trend-screen.test.ts.
 
 ### TA03. Query building and testing
 
@@ -157,14 +154,12 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   rides.md, playbooks/review-ride-retention.md, playbooks/brief-
   sites-72-hours.md.
 - State: partly built
-- Backed by: packages/engine/src/marketing/trend-call.ts,
-  packages/engine/src/marketing/trend-check.ts,
-  skills/trends/playbooks/ride-a-trend.md,
+- Backed by: skills/trends/playbooks/ride-a-trend.md,
   skills/trends/playbooks/when-not-to-follow.md,
-  skills/trends/frameworks/trend-life.md,
-  packages/engine/tests/marketing/trend-rules.test.ts
+  skills/trends/frameworks/trend-life.md
 - Gap: trend-rules tests cover the call and its stop; no planner panel exists
-  and, under 4er, none can be paid.
+  and, under 4er, none can be paid. Removed, as no flow called it:
+  trend-call.ts, trend-check.ts, trend-rules.test.ts.
 
 ### TA07. Sound and rights in trends
 
@@ -179,12 +174,11 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   for a brand account.
 - Taught in: playbooks/vet-a-sound.md, frameworks/rights-in-trends.md.
 - State: partly built
-- Backed by: packages/engine/src/marketing/rights-check.ts,
-  packages/engine/tests/marketing/rights-gate.test.ts,
-  skills/trends/playbooks/vet-a-sound.md,
+- Backed by: skills/trends/playbooks/vet-a-sound.md,
   skills/trends/frameworks/rights-in-trends.md
 - Gap: The check covers permits and renewal dates (11 tests), not sound
   licences; terms drift and are read by hand; no TikTok sound library is read.
+  Removed, as no flow called it: rights-check.ts, rights-gate.test.ts.
 
 ### TA08. Ad library reading
 
@@ -217,14 +211,13 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   one-day note; the list covers 100 percent of the dated entries in the table.
 - Taught in: playbooks/moments-next-30-days.md, playbooks/calendar-slots.md,
   uae.md.
-- State: built
+- State: partly built
 - Backed by: packages/engine/src/marketing/gulf-calendar-dates.ts,
   packages/engine/src/marketing/gulf-calendar-moving.ts,
-  packages/engine/tests/marketing/gulf-calendar-check.test.ts,
   skills/trends/playbooks/moments-next-30-days.md
 - Gap: Table and moving-date tests read and pass; the index runs over any date
   range. It covers dated moments only; search-interest reading is not wired
-  (Google Trends).
+  (Google Trends). Removed, as no flow called it: gulf-calendar-check.test.ts.
 
 ### TA10. The weekly trend watch judged blind
 
@@ -294,8 +287,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   caption passes with a note that it is no clearance.
 - Taught in: frameworks/language-and-search.md, frameworks/sensitivity-
   screen.md, frameworks/social-search.md.
-- State: partly built
-- Backed by: packages/engine/src/marketing/trend-screen.ts,
-  packages/engine/tests/marketing/trend-screen.test.ts
+- State: not built
+- Backed by: skills/trends/SKILL.md
 - Gap: Word lists only; no dialect label set; sentiment is not read in Arabic
-  dialect (see TA04).
+  dialect (see TA04). Removed, as no flow called it: trend-screen.ts,
+  trend-screen.test.ts.

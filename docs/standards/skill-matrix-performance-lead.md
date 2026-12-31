@@ -143,12 +143,11 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
 - Taught in: skills/performance-lead/playbooks/kpis-and-guardrails.md;
   frameworks/risk-controls.md
 - State: partly built
-- Backed by: packages/engine/src/marketing/kpi-tree.ts,
-  packages/engine/tests/marketing/kpi-tree.test.ts,
-  skills/performance-lead/playbooks/kpis-and-guardrails.md
-- Gap: Seven tests read and pass, but the tree has no guardrail on a branch and
-  no test shows a broken leaf changing the top by the computed amount. Fixture
-  goals only.
+- Backed by: skills/performance-lead/playbooks/kpis-and-guardrails.md
+- Gap: Seven tests read and pass, but the tree has no guardrail on a branch
+  and no test shows a broken leaf changing the top by the computed amount.
+  Fixture goals only. Removed, as no flow called it: kpi-tree.ts,
+  kpi-tree.test.ts.
 
 ### PL06. Budget allocation across channels
 
@@ -279,11 +278,10 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   frameworks/seasonality-auction.md; uae.md
 - State: partly built
 - Backed by: skills/performance-lead/playbooks/peak-season-plan.md,
-  skills/performance-lead/frameworks/seasonality-auction.md,
-  packages/engine/src/marketing/gulf-calendar-check.ts,
-  packages/engine/tests/marketing/gulf-calendar-check.test.ts
+  skills/performance-lead/frameworks/seasonality-auction.md
 - Gap: Dates are checked (19 tests); the budget shape and the auction cost in
-  Ramadan, White Friday and the Eid weeks are not.
+  Ramadan, White Friday and the Eid weeks are not. Removed, as no flow called
+  it: gulf-calendar-check.ts, gulf-calendar-check.test.ts.
 
 ### PL12. Daily alarms on spend and cost
 

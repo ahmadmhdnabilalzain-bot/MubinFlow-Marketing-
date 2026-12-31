@@ -50,7 +50,7 @@ recorded answers (`LEDGER.md` 4er), so no row claims more than
 
 ## Summary of state
 
-Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
+Built: 0 rows. Partly built: 18. Not built: 0. Rows: 18.
 
 ## Rows
 
@@ -120,13 +120,11 @@ Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
 - Pass line: every text pair 4.5 to 1; every graphic pair 3 to 1;
   zero pairs judged by the mean of the pixels behind. Reference:
   WCAG 2.2 success criteria 1.4.3 and 1.4.11.
-- State: built
+- State: partly built
 - Backed by: packages/brand-kit/src/colour.ts,
-  packages/brand-kit/src/safe-contrast.ts,
-  packages/brand-kit/tests/safe-check.test.ts,
   skills/graphic-designer/frameworks/colour.md
-- Gap: None for contrast (safe-check tests pass). Colour for colour-blind
-  readers is not simulated.
+- Gap: Colour for colour-blind readers is not simulated. Removed, as no flow
+  called it: safe-contrast.ts, safe-check.test.ts.
 
 ### G05. Social and ad sets
 
@@ -142,11 +140,10 @@ Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
 - Backed by: skills/graphic-designer/playbooks/social-carousel.md,
   skills/graphic-designer/frameworks/studied-social.md,
   skills/graphic-designer/playbooks/paid-ads.md,
-  packages/brand-kit/src/safe-zone.ts,
-  packages/brand-kit/src/safe-check.ts,
   skills/platform-specs/SKILL.md
 - Gap: Safe zones and avatars are checked as listed; the lists are kept by
-  hand and dated; no first-frame test. Size M.
+  hand and dated; no first-frame test. Size M. Removed, as no flow called it:
+  safe-zone.ts, safe-check.ts.
 
 ### G06. Data charts and infographics
 
@@ -175,8 +172,7 @@ Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
   PDF/X profile recorded; every font embedded. Reference: ISO 15930
   (PDF/X) and the Fogra print standards.
 - State: partly built
-- Backed by: packages/brand-kit/src/print-preflight.ts,
-  packages/brand-kit/src/print-pdfx.ts,
+- Backed by: packages/brand-kit/src/print-pdfx.ts,
   packages/brand-kit/tests/print.test.ts,
   packages/business-kit/src/file-checks.ts,
   skills/graphic-designer/playbooks/prepare-print-files.md
@@ -184,6 +180,7 @@ Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
   coverage, structure, bleed and marks (18 print tests pass). Its pass line
   also names fonts embedded and a PDF/X profile: text is outlined, so no font
   check exists; there is no overprint check and no PDF/X validator. Size M.
+  Removed, as no flow called it: print-preflight.ts.
 
 ### G08. Image craft and AI images
 
@@ -200,10 +197,10 @@ Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
 - Backed by: skills/graphic-designer/playbooks/ai-images.md,
   skills/graphic-designer/frameworks/photo.md,
   skills/graphic-designer/frameworks/licensing.md,
-  packages/finish/src/picture-check.ts,
-  packages/asset-pipe/src/licences.ts
+  packages/finish/src/picture-check.ts
 - Gap: Picture checks pass (8 tests); asset-pipe keeps licences. No garble
-  detector and no cross-image look check. Size M.
+  detector and no cross-image look check. Size M. Removed, as no flow called
+  it: licences.ts.
 
 ### G09. Brand systems and templates
 
@@ -237,10 +234,10 @@ Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
 - State: partly built
 - Backed by: skills/graphic-designer/frameworks/wcag-22-design.md,
   skills/graphic-designer/frameworks/accessibility.md,
-  skills/graphic-designer/playbooks/usability-check.md,
-  packages/brand-kit/src/safe-contrast.ts
+  skills/graphic-designer/playbooks/usability-check.md
 - Gap: Contrast and size are measured for designs. site-judge reads alt text
   and motion on web pages only; for designs they stay by hand. Size M.
+  Removed, as no flow called it: safe-contrast.ts.
 
 ### G11. Logo and identity work
 
@@ -288,11 +285,10 @@ Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
 - Pass line: All layers, styles and swatches survive; every font is named,
   not embedded.
 - State: partly built
-- Backed by: packages/studio/src/scene.ts, packages/brand-kit/src/svg.ts,
-  packages/business-kit/src/idml/writer.ts
+- Backed by: packages/studio/src/scene.ts, packages/brand-kit/src/svg.ts
 - Gap: SVG masters and IDML (print only) exist; studio scenes are our own
   format. No layered social file; no design application here to open one. Size
-  L.
+  L. Removed, as no flow called it: writer.ts.
 
 ### G14. Mandatory marks and disclosures on artwork
 
@@ -304,11 +300,10 @@ Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
 - Pass line: The missing mark is held with its place; present marks are at the
   stated size; no claim of legal compliance.
 - State: partly built
-- Backed by: packages/engine/src/marketing/preflight-consent.ts,
-  packages/engine/src/marketing/preflight-endorsement.ts,
-  skills/graphic-designer/frameworks/consent-and-disclosure-design.md
+- Backed by: skills/graphic-designer/frameworks/consent-and-disclosure-design.md
 - Gap: The gates read copy; nothing measures a mark's size or place on the
-  artwork. Size M.
+  artwork. Size M. Removed, as no flow called it: preflight-consent.ts,
+  preflight-endorsement.ts.
 
 ### G15. Batch production with automated checks
 
@@ -319,10 +314,10 @@ Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
 - Pass line: Every piece is rendered and checked; one report lists faults by
   piece; none leaves with a fault.
 - State: partly built
-- Backed by: packages/studio/src/measure.ts,
-  packages/brand-kit/src/safe-check.ts, packages/studio/src/cli.ts
+- Backed by: packages/studio/src/measure.ts, packages/studio/src/cli.ts
 - Gap: Each check runs on one piece; no runner found that applies layout,
-  safe-zone and contrast over a set and writes one report. Size M.
+  safe-zone and contrast over a set and writes one report. Size M. Removed, as
+  no flow called it: safe-check.ts.
 
 ### G16. One idea, routes and a reasoned pick
 
@@ -359,10 +354,9 @@ Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
   cards in the shared taste pack, technique only.
 - State: partly built
 - Backed by: skills/graphic-designer/frameworks/studied-cards.md,
-  skills/graphic-designer/playbooks/small-printed-piece.md,
-  packages/brand-kit/src/print-preflight.ts
-- Gap: Preflight reads files, not the feel in the hand; no stock
-  proof. Size M.
+  skills/graphic-designer/playbooks/small-printed-piece.md
+- Gap: Preflight reads files, not the feel in the hand; no stock proof. Size
+  M. Removed, as no flow called it: print-preflight.ts.
 
 ### G18. Pieces with pages
 

@@ -190,14 +190,14 @@ are new. No row moved up; the gaps of F03, F06 and F07 were corrected.
 - Backed by: skills/film-editor/checklists/caption-check.md,
   skills/film-editor/frameworks/reading-time.md,
   packages/edit/src/captions.ts,
-  packages/delivery-profiles/src/captions-check.ts,
   packages/delivery-profiles/tests/captions.test.ts,
   packages/edit/tests/captions-beat.test.ts
 - Taught in: `reading-time.md` (Arabic slower than English);
   `words-and-captions.md`; `auto-captions.md` (speech to timed
   words); `caption-check.md`.
-- Gap: timing rules are tested; captions are not rendered and read back
-  by `arabic-check`, and the automated reader needs the key.
+- Gap: timing rules are tested; captions are not rendered and read back by
+  `arabic-check`, and the automated reader needs the key. Removed, as no flow
+  called it: captions-check.ts.
 
 ### F08. Picture lock and change control
 
@@ -428,12 +428,12 @@ the audit that runs without a person, and render capacity.
 - Backed by: skills/film-editor/checklists/final-film-audit.md,
   packages/viewer-frames/src/viewer.ts,
   packages/viewer-frames/src/questions.ts,
-  packages/viewer-av/tests/compare.test.ts,
-  packages/delivery-profiles/src/captions-check.ts
+  packages/viewer-av/tests/compare.test.ts
 - Taught in: `final-film-audit.md`; `rough-cut-check.md`;
   `passes-and-lock-check.md`.
 - Gap: the parts pass on recorded answers; nothing joins them into one
-  blocking gate, and a live call needs the key (4eg).
+  blocking gate, and a live call needs the key (4eg). Removed, as no flow
+  called it: captions-check.ts.
 
 ### F19. Render capacity and turnaround
 
@@ -446,12 +446,11 @@ the audit that runs without a person, and render capacity.
   the GPU host's published pricing page.
 - State: partly built
 - Backed by: skills/film-editor/frameworks/nle-seats-and-routes.md,
-  packages/edit-remote/src/runpod.ts,
-  packages/edit-remote/tests/remote.test.ts,
   packages/edit/src/resolve.ts
 - Taught in: `nle-seats-and-routes.md`; `drive-the-edit-suite.md`; `tools.md`.
-- Gap: tests pass on stand-ins (12 passed); no render has run on a
-  rented GPU and no time budget is checked.
+- Gap: tests pass on stand-ins (12 passed); no render has run on a rented GPU
+  and no time budget is checked. Removed, as no flow called it: runpod.ts,
+  remote.test.ts.
 
 ## Rows added in round 58
 

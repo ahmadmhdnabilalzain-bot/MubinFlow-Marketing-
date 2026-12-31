@@ -36,7 +36,7 @@ and no row has been run on a paid generation.
 
 ## Summary of state
 
-Built: 6 rows. Partly built: 11. Not built: 2. Rows: 19.
+Built: 5 rows. Partly built: 12. Not built: 2. Rows: 19.
 
 Re-marked on 2026-12-11 (round 49). The proofs re-run: media-gen (635
 passed, 7 skipped; the skipped ones need a live key), viewer-av (53
@@ -332,13 +332,12 @@ references turned into ideas and a script turned into a plan.
 - Pass line: no delete before the copy matches; a provider with no read
   page gets no claim of deletion; the record holds no prompt or key.
   Reference: the providers' published retention pages.
-- State: built
+- State: partly built
 - Taught in: playbooks/after-a-refusal.md, queues-and-limits.md, tools.md
 - Backed by: skills/generation-specialist/playbooks/after-a-refusal.md,
   packages/media-gen/src/retain-run.ts,
-  packages/media-gen/src/retain-offers.ts,
-  packages/media-gen/tests/retain.test.ts
-- Gap: none for the logic (11 tests pass). No live delete was made.
+  packages/media-gen/src/retain-offers.ts
+- Gap: No live delete was made. Removed, as no flow called it: retain.test.ts.
 
 ### G15. A blind bench for model choice
 

@@ -35,7 +35,7 @@ adverts (4vi) and creator campaigns (4so) are not sold: advice only.
 
 ## Summary of state
 
-Built: 4 rows. Partly built: 13. Not built: 1. Rows: 18.
+Built: 1 row. Partly built: 16. Not built: 1. Rows: 18.
 
 ## Rows
 
@@ -99,16 +99,16 @@ Built: 4 rows. Partly built: 13. Not built: 1. Rows: 18.
 - State: partly built
 - Backed by: skills/marketing-strategist/playbooks/positioning-messaging.md,
   skills/marketing-strategist/frameworks/motivation-and-message.md,
-  packages/engine/tests/marketing/taste-lint.test.ts,
-  packages/reader-panel/src/panel.ts, packages/reader-panel/tests/panel.test.ts
+  packages/reader-panel/src/panel.ts,
+  packages/reader-panel/tests/panel.test.ts
 - Taught in: skills/marketing-strategist/playbooks/positioning-messaging.md,
   skills/marketing-strategist/frameworks/motivation-and-message.md,
   skills/marketing-strategist/frameworks/behavioural-science.md,
   skills/marketing-strategist/playbooks/win-plan.md
 - Gap: Lint is proven (21 tests). The recall trial needs blind automated
-  readers:
-  packages/reader-panel runs on recorded answers only; no live readers until the
-  key under 4eg.
+  readers: packages/reader-panel runs on recorded answers only; no live
+  readers until the key under 4eg. Removed, as no flow called it:
+  taste-lint.test.ts.
 - Reference: Ries and Trout positioning; Dunford, Obviously Awesome.
 
 ### MS04. Objectives and the KPI tree
@@ -121,16 +121,15 @@ Built: 4 rows. Partly built: 13. Not built: 1. Rows: 18.
 - Pass line: all named tests pass, and: a consistent tree adds up; a stated
   figure that does not follow is named; targets below break-even are marked; a
   missing rate stops the tree and says where.
-- State: built
-- Backed by: packages/engine/src/marketing/kpi-tree.ts,
-  packages/engine/tests/marketing/kpi-tree.test.ts,
-  skills/marketing-strategist/playbooks/objectives-kpi-tree.md,
+- State: partly built
+- Backed by: skills/marketing-strategist/playbooks/objectives-kpi-tree.md,
   skills/marketing-strategist/frameworks/kpi-targets.md
 - Taught in: skills/marketing-strategist/playbooks/objectives-kpi-tree.md,
   skills/marketing-strategist/frameworks/kpi-targets.md,
   skills/marketing-strategist/frameworks/growth-models.md
-- Gap: Seven tests read and pass; arithmetic only: whether a target is sensible
-  is judgement and untested.
+- Gap: Seven tests read and pass; arithmetic only: whether a target is
+  sensible is judgement and untested. Removed, as no flow called it:
+  kpi-tree.ts, kpi-tree.test.ts.
 
 ### MS05. Budget and forecast
 
@@ -301,16 +300,15 @@ Built: 4 rows. Partly built: 13. Not built: 1. Rows: 18.
 - Pass line: the path is 91 daily lines; a day not read is left out of the rate
   and shown as not read; a week under the low line is found; 3 days not read in
   a row are seen; all named tests pass.
-- State: built
+- State: partly built
 - Backed by: packages/engine/src/marketing/figures-path.ts,
-  packages/engine/src/marketing/figures-read.ts,
   packages/engine/tests/marketing/figures.test.ts
 - Taught in: skills/marketing-strategist/playbooks/review-refresh.md,
   skills/marketing-strategist/frameworks/kpi-targets.md,
   skills/marketing-strategist/frameworks/funnel-conversion-diagnosis.md
-- Gap: Fixture days only: no daily read through a client's live platform access
-  has run, so the owner's profile visits per dirham view is not shown on real
-  data.
+- Gap: Fixture days only: no daily read through a client's live platform
+  access has run, so the owner's profile visits per dirham view is not shown
+  on real data. Removed, as no flow called it: figures-read.ts.
 
 ### MS13. Visibility in AI answers
 
@@ -323,15 +321,15 @@ Built: 4 rows. Partly built: 13. Not built: 1. Rows: 18.
   language is reported apart with counts; no trend is called from 1 run or a
   thin one; a look-alike domain is not counted as the client's own; all named
   tests pass.
-- State: built
-- Backed by: packages/engine/src/marketing/ai-answer-run.ts,
-  packages/engine/src/marketing/ai-answer-read.ts,
-  packages/engine/tests/marketing/ai-answer.test.ts, skills/ai-search/SKILL.md
+- State: partly built
+- Backed by: skills/ai-search/SKILL.md
 - Taught in: skills/marketing-strategist/frameworks/media-planning.md,
   ../ai-search/SKILL.md (shared pack),
   skills/marketing-strategist/frameworks/emerging-channels.md
 - Gap: Recorded callers only: no live answer-engine call runs without keys
   (4eg). The prompt set is the pack's, not read from the client's buyers.
+  Removed, as no flow called it: ai-answer-run.ts, ai-answer-read.ts,
+  ai-answer.test.ts.
 
 ### MS14. The UAE market plan
 
@@ -344,15 +342,15 @@ Built: 4 rows. Partly built: 13. Not built: 1. Rows: 18.
   named cites a source in the uae-market or compliance sources file; 0 claims
   of licence clearance.
 - State: partly built
-- Backed by: packages/engine/src/marketing/gulf-calendar-check.ts,
-  packages/engine/tests/marketing/gulf-calendar-check.test.ts,
-  skills/uae-market/SKILL.md, skills/compliance/permit-chain-check.md
+- Backed by: skills/uae-market/SKILL.md,
+  skills/compliance/permit-chain-check.md
 - Taught in: skills/marketing-strategist/uae.md,
   ../uae-market/SKILL.md (shared pack),
   skills/marketing-strategist/frameworks/seasonality-planning.md
-- Gap: Dates are code; licence, creator-licence and language rules are text with
-  no checker. A request for another country is declined and passed to the
-  account manager.
+- Gap: Dates are code; licence, creator-licence and language rules are text
+  with no checker. A request for another country is declined and passed to the
+  account manager. Removed, as no flow called it: gulf-calendar-check.ts,
+  gulf-calendar-check.test.ts.
 
 ### MS15. Lifecycle, funnel leaks and redesign choices
 

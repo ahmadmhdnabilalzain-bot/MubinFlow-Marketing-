@@ -125,13 +125,12 @@ Built: 0 rows. Partly built: 19. Not built: 3. Rows: 22.
 - Pass line: every seeded text fault caught; contrast at least 4.5:1
   on body text; zero Arabic line passed that is unattested.
 - State: partly built
-- Backed by: packages/brand-kit/src/safe-check.ts,
-  packages/brand-kit/src/safe-contrast.ts,
-  skills/quality-reviewer/frameworks/words-on-screen-and-captions.md,
+- Backed by: skills/quality-reviewer/frameworks/words-on-screen-and-captions.md,
   skills/quality-reviewer/playbooks/check-contact-points.md
-- Gap: Geometry and contrast checks run on code, not on frames from a viewer; no
-  seeded Arabic faults; arabic-check can read a rendered page but was not run on
-  frames.
+- Gap: Geometry and contrast checks run on code, not on frames from a viewer;
+  no seeded Arabic faults; arabic-check can read a rendered page but was not
+  run on frames. Removed, as no flow called it: safe-check.ts,
+  safe-contrast.ts.
 
 ### Q06. Brand conformance
 
