@@ -95,7 +95,8 @@ const WORDS = {
     + 'nothing else; submit no document.',
   'client-brief': 'Build the client brief from the signed intake and the '
     + 'business read in the shared material (they hold what the client '
-    + 'said; do not invent figures: write not known and who is asked). '
+    + 'said; do not invent figures, and ask nobody anything: a line with '
+    + 'no answer says not known and why). '
     + 'Submit it for review (`as` for-review), not as a draft.',
   'assessment-website': 'Assess the client\'s current website for this '
     + 'order: read the signed client brief with `artifact_read`, look at '

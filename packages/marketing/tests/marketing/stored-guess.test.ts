@@ -1,5 +1,4 @@
 import { MarketingStoredDocument } from "@payroll/contract";
-import { marketingQuestionsView } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 import { marketingUpgradeStored }
@@ -31,16 +30,10 @@ describe("a stored document holding a guess", () => {
     });
     const kept = JSON.stringify(was);
     const now = read(was);
-    expect(now.body.budget.mediaMonthly).toEqual({ askedOf: "the client",
-      notKnown: "client demo-bakery, order C-0001-J001: the figure "
+    expect(now.body.budget.mediaMonthly).toEqual({ notKnown: "client demo-bakery, order C-0001-J001: the figure "
         + "stored at budget.mediaMonthly was a guess and is not read" });
     expect(now.body[G].baselineValue.notKnown).toContain("baselineValue");
     expect(JSON.stringify(now)).not.toContain("5000.00");
-    const asked = marketingQuestionsView(now.body)
-      .flatMap((g) => g.questions);
-    expect(asked.find((q) => q.field === "budget.mediaMonthly")?.ask)
-      .toBe("What is your own figure for: Monthly media budget?");
-    expect(asked.map((q) => q.field)).toContain(`${G}.baselineValue`);
     expect(sound(now)).toEqual([]);
     expect(JSON.stringify(was)).toBe(kept);
   });

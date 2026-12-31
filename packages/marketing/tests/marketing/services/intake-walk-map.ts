@@ -167,5 +167,4 @@ export const BRIEF: Walk = {
   "constraintsAndPermits.seasonality": line("launch"),
   "constraintsAndPermits.capacityLimits": paid("capacity"),
   "constraintsAndPermits.blackoutDates": line("launch"),
-  questionsForClient: mine("must end empty: every line is in hand first"),
 };

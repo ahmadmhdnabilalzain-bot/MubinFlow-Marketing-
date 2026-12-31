@@ -107,7 +107,7 @@ describe("an old guess in any field that no longer takes one", () => {
       .toContain("was a guess");
   });
 
-  it("a brief row marked assumed is left out, and asked", async () => {
+  it("a brief row marked assumed is left out, and nobody is asked", async () => {
     let name = "", rows = 0, was: unknown;
     const r = await reopen("client-brief", (body) => {
       name = body.competitors[0].name;
@@ -120,9 +120,8 @@ describe("an old guess in any field that no longer takes one", () => {
     const body = r.got!.ok ? (r.got!.record.body as any) : {};
     expect(body.competitors.length).toBe(rows - 1);
     expect(body.competitors.map((c: any) => c.name)).not.toContain(name);
-    expect(body.questionsForClient.questions.map((q: any) => q.field))
-      .toEqual(expect.arrayContaining(
-        ["competitors", "customers.sourceOfClaims"]));
+    expect(body).not.toHaveProperty("questionsForClient");
+    expect(JSON.stringify(body)).not.toContain("askedOf");
     // replayed even once the word is no longer allowed at all
     expect(marketingHoldsRemoved({ envelope: { artifact: "client-brief" },
       body: was })).toBe(true);

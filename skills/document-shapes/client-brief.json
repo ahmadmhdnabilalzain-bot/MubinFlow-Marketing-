@@ -1128,35 +1128,6 @@
           "blackoutDates"
         ],
         "additionalProperties": false
-      },
-      "questionsForClient": {
-        "anyOf": [
-          {
-            "type": "object",
-            "properties": {
-              "questions": {
-                "minItems": 1,
-                "type": "array",
-                "items": {"$ref": "#/$defs/__schema71"}
-              }
-            },
-            "required": ["questions"],
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "properties": {
-              "notApplicable": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 100000,
-                "aim": 300
-              }
-            },
-            "required": ["notApplicable"],
-            "additionalProperties": false
-          }
-        ]
       }
     },
     "required": [
