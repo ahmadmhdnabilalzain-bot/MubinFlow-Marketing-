@@ -11,6 +11,12 @@ export const ASKINGS = 3;
 export const FULL = 'Give everything the other needs to do the work: each '
   + 'point, in full.';
 
+/** What every ask of the one who acts on a point says of a vague one. The
+ * same words as MARKETING_ASK_UNCLEAR in the contract. */
+export const UNCLEAR_ASK = 'If a point does not tell you which part, what '
+  + 'is wrong there and what it becomes, do not guess: ask about that one '
+  + 'thing.';
+
 const bare = (v) => v.trim().toLowerCase().replace(/[.!]+$/, '');
 
 /** Words, and none of the stand-ins for none. */
@@ -36,15 +42,20 @@ const EMPTY = new Set([...wishes.words, ...wishes.arabic, ...wishes.wholes]
   .flatMap(words));
 const PHRASES = wishes.phrases.map((p) => words(p).join(' '));
 
-const QUOTED = /^["“«][^"”»]*[\p{L}\p{N}][^"”»]*["”»][.!]?$/u;
+// words in quotes of any kind are exact words; an apostrophe inside a
+// word ("don't") opens none
+const DOUBLE = String.raw`["“”„«‹][^"“”„«»‹›]*[\p{L}\p{N}][^"“”„«»‹›]*["“”»›]`;
+const EDGE = String.raw`[\p{L}\p{N}]`;
+const SINGLE = String.raw`(?<!${EDGE})['‘][^'‘’]*${EDGE}[^'‘’]*['’](?!${EDGE})`;
+const QUOTED = new RegExp(`${DOUBLE}|${SINGLE}`, 'u');
 
 /** True where a value says nothing to act on: empty, or nothing left
  * once wish and filler words and the bare name of the whole piece are
  * taken out, so no part, value, place or act is named. */
 export const hollow = (v) => {
   if (!said(v)) return true;
-  // a value that is one quoted word is the word to put there
-  if (QUOTED.test(v.trim())) return false;
+  // a value with quoted words names the words
+  if (QUOTED.test(v)) return false;
   const rest = PHRASES.reduce((s, p) => s.replaceAll(` ${p} `, ' '),
     ` ${words(v).join(' ')} `);
   return words(rest).every((w) => forms(w).some((f) => EMPTY.has(f)));

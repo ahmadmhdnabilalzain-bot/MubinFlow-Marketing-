@@ -4,10 +4,11 @@ export const TAKE_ASK = 'The manager ruled on your piece. The ruling '
   + 'stands: work on it once more now. Reply with one JSON object only: '
   + '{"takes": true or false, "words": "what you are changing, or the one '
   + 'thing that is unclear to you"}. false asks it, and the manager '
-  + 'answers in full.';
+  + `answers in full. ${UNCLEAR_ASK}`;
 
 import { AGAIN, aloneOf } from './strict-answer.mjs';
 import { sinceRelease } from './talk-manager.mjs';
+import { UNCLEAR_ASK } from './talk-hollow.mjs';
 
 /** What a later asking for the work adds: why it is asked again. The mark
  * is the engine's note of each asking (talk-asked.ts). */

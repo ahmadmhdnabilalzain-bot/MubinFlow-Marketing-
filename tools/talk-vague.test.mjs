@@ -17,7 +17,7 @@ const VAGUE = ['make it more luxurious', 'make the design more luxurious',
   'أكثر فخامة', 'اجعله أفخم', 'اجعل التصميم أكثر فخامة',
   'أكثرُ فخـامةً', 'اجعلها اكثر اناقه', 'خليه أرقى',
   'redo it', 'try again', 'do better', 'tweak it', 'change it',
-  'more exciting', 'something different', 'make it beautiful',
+  'something different', 'make it beautiful',
   "I don't like it", 'عدله', 'غيره', 'ضبطه', 'سوه أحسن', 'مو عاجبني',
   'محتاج تعديل', 'حاول مرة ثانية', 'a7san'];
 const TRUE = ['make the header blue', 'move the price above the button',
@@ -25,6 +25,9 @@ const TRUE = ['make the header blue', 'move the price above the button',
   'write "Open daily" under the map', '48px', 'remove the logo',
   'from 10px to 16px', 'the footer', 'fix the broken phone link',
   'bold', 'make it bold', '"Premium"', '"Better"', '«أفضل»', '"فخم"',
+  "'Premium'", '‘Better’', '„أفضل“', 'make it "Premium"',
+  // vague, yet for the one who receives it to ask about, not for code
+  'make it more exciting',
   'change the logo', 'try the blue one', 'غير اللون', 'عدل السعر',
   'اجعل العنوان باللون الأزرق', 'احذف السطر الثاني', 'تحت الخريطة'];
 

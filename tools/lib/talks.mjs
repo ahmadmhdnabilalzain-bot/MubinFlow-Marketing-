@@ -35,7 +35,7 @@ import { printOf } from './ask-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { fileSaid, onFile } from './work-print.mjs';
 import { readAs, writeRead } from './file-lock.mjs';
-import { FULL } from './talk-hollow.mjs';
+import { FULL, UNCLEAR_ASK } from './talk-hollow.mjs';
 import { Unpointed } from './talk-door.mjs';
 import { copyOf, leftOut, onRecord, onRoster, pointTurns, unfiled }
   from './talk-points.mjs';
@@ -138,7 +138,7 @@ export const HAVE_ASK = 'Reply with one JSON object only: {"confirmed": '
   + 'do this without guessing? The ruling stands; you do not refuse it. '
   + '"confirmed": true only if you can. "confirmed": false means the ruling '
   + 'does not tell you: put your question in "words", and the manager '
-  + `answers it in full. ${FULL}`;
+  + `answers it in full. ${UNCLEAR_ASK} ${FULL}`;
 /** What the manager above both is asked, after what was said. */
 export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'false, "words": "your ruling; where it does not stand, what the maker '
