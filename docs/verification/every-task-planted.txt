@@ -1,4 +1,4 @@
-Planted faults and list checks, merged trunk c6014f32eb, 2026-12-31 10:18 UTC.
+Planted faults and list checks, merged trunk 4165e32c28, 2026-12-31 11:58 UTC.
 ok 1 - planted: a new team-row is listed, and the filed list lacks it
 ok 2 - planted: a new team-row is listed, and the filed list lacks it
 ok 3 - planted: a new team-row is listed, and the filed list lacks it
@@ -15,82 +15,92 @@ ok 13 - a row only brought up to date opens no task
 ok 14 - every row says where it starts, who checks it and where it ends
 ok 15 - no two tasks share a kind and a name
 ok 16 - the filed list of openings holds what the code opens
-ok 17 - a comma inside a quoted line does not move the alarm's owner
-ok 18 - planted: an alarm that names no owner is a fault
-ok 19 - planted: a filed matter that names no seat is a fault
-ok 20 - a task in an arrow with a parameter object takes its name
-ok 21 - a task that rests on a later gate or a named signer says so
-ok 22 - every gate named is a later step of the same order
-ok 23 - every talk has its ruling, by one manager the engine picks
-ok 24 - a call whose seat is a variable has its row
-ok 25 - planted: a new call with a variable seat is listed
-ok 26 - a task a builder of the file makes has that agent
-ok 27 - planted: a builder's agent off the roster is found
-ok 28 - a row written straight into raiseHeld is listed with its `to`
-ok 29 - planted: a raiseHeld row with no `to` is a fault
-ok 30 - planted: a job with no agent is found
-ok 31 - planted: a job with an unknown agent is found
-ok 32 - planted: a job with two owners is found
-ok 33 - planted: a job with one rostered agent passes
-ok 34 - planted: a runner step with no agent is found
-ok 35 - planted: a talk answered by an unknown agent is found
-ok 36 - planted: a talk with no answerer is found
-ok 37 - planted: a document with two producers is found
-ok 38 - planted: a step declared for an unknown agent is found
-ok 39 - planted: a step nobody declared is found
-ok 40 - planted: a tool nobody holds is found
-ok 41 - planted: a tool held by an unknown agent is found
-ok 42 - planted: a talk value off the roster is found
-ok 43 - planted: a door with no agent is found
-ok 44 - every kind of source is read
-ok 45 - every task has exactly one agent of the roster
-ok 46 - live in a harmless sense stands in every service
-ok 47 - live as a readiness mark is returned, mended, read again
-ok 48 - set aside only by the reader, with its reason on record
-ok 49 - a finding still open blocks the piece in the loop
-ok 50 - a note the reader upholds is never dropped
-ok 51 - the reader is refused: an unanswered note, a made-up line, a writer's model
-ok 52 - a section not sent whole is refused
-ok 53 - the moved checks drop nothing by a word
-ok 54 - the tree scan: no unclassed word check beside a fault
-ok 55 - planted: a new check that drops by a word is found
-ok 56 - every order of the ledger from 5db on has a row
-ok 57 - planted: an order with no row is seen
-ok 58 - every row has a search that is there to be run
-ok 59 - planted: a row with no search and no reason is seen
-ok 60 - planted: an open order is red with no date or a passed one
-ok 61 - every row that searches here catches its planted line
-ok 62 - a row that waits for a task fails only once it is done
-ok 63 - planted: the five services search catches a sixth
-ok 64 - a phrase is found over a wrapped line and an added string
-ok 65 - 5db: nothing of "sub-sessions given work the owner did not ask for"
-ok 66 - 5dc: nothing of "done said on unit tests or before proof on main"
-ok 67 - 5dd: nothing of "a guide of its own for every kind of website page"
-ok 68 - 5df-loop: nothing of "a talk that ends with no confirmation"
-ok 69 - 5dg-one-way: nothing of "consults with no turns let through or settled by code"
-ok 70 - 5dg: nothing of "a cap on what agents talk about, or old records let through"
-ok 71 - 5dh: nothing of "the strategist, reviewer or film editor on Sonnet"
-ok 72 - 5di-tiers: nothing of "a tier or package asked for, kept or priced by tier"
-ok 73 - 5dk-pins: nothing of "Pinterest ads"
-ok 74 - 5dk-name: nothing of "the fifth service under another name"
-ok 75 - 5dn: nothing of "an old run or walk-through taken as proof"
-ok 76 - 5dp-short: nothing of "words between agents asked to be short"
-ok 77 - 5dp-cut: nothing of "words between agents cut to a length"
-ok 78 - 5dp-told: nothing of "an agent's words shortened with a "cut" mark"
-ok 79 - 5dp-room: nothing of "a cap on the lines of a judge's reason"
-ok 80 - 5dp-answer: nothing of "an answer taken for a client who is silent or later"
-ok 81 - 5dp-answer-held: nothing of "a test that holds a guide to filling in the answer"
-ok 82 - 5dp-nothing: nothing of "a stop named "no usable answer""
-ok 83 - 5dp-refuse: nothing of "an agent refusing its manager's decision"
-ok 84 - 5dq-later: nothing of "something left to be asked after payment"
-ok 85 - 5dq-motion: nothing of "the website's motion choice asked after payment"
-ok 86 - 5dq-open: nothing of "a must the order goes on without, to be settled later"
-ok 87 - 5dq-assumed: nothing of "the agency assuming what the client did not say"
-ok 88 - 5dq-yesno: nothing of "intake closing a line on a yes-or-no question"
-ok 89 - 5dq-accounts: nothing of "accounts connected before payment"
-ok 90 - 5dq-study-fee: nothing of "a fee for studying the client's business"
-ok 91 - 5dw-recommendation: nothing of "a tier chosen in an agency recommendation"
-ok 92 - 5dq-brief-questions: nothing of "a signed brief with open questions, answered after it"
-# tests 92
-# pass 92
+ok 17 - planted: a filed task the code no longer opens is found
+ok 18 - a comma inside a quoted line does not move the alarm's owner
+ok 19 - planted: an alarm that names no owner is a fault
+ok 20 - planted: a filed matter that names no seat is a fault
+ok 21 - a task in an arrow with a parameter object takes its name
+ok 22 - a task that rests on a later gate or a named signer says so
+ok 23 - every gate named is a later step of the same order
+ok 24 - every talk has its ruling, by one manager the engine picks
+ok 25 - a call whose seat is a variable has its row
+ok 26 - planted: a new call with a variable seat is listed
+ok 27 - a task a builder of the file makes has that agent
+ok 28 - planted: a builder's agent off the roster is found
+ok 29 - a row written straight into raiseHeld is listed with its `to`
+ok 30 - planted: a raiseHeld row with no `to` is a fault
+ok 31 - every website-client-step has an agent by every slot name
+ok 32 - every website-step has an agent by every slot name
+ok 33 - every website-held-step has an agent by every slot name
+ok 34 - every logo-step has an agent by every slot name
+ok 35 - every search-step has an agent by every slot name
+ok 36 - every schedule-step has an agent by every slot name
+ok 37 - every ads-step has an agent by every slot name
+ok 38 - every clock job has an agent, or is an order whose steps do
+ok 39 - a step or job nobody declared gets none
+ok 40 - planted: a job with no agent is found
+ok 41 - planted: a job with an unknown agent is found
+ok 42 - planted: a job with two owners is found
+ok 43 - planted: a job with one rostered agent passes
+ok 44 - planted: a runner step with no agent is found
+ok 45 - planted: a talk answered by an unknown agent is found
+ok 46 - planted: a talk with no answerer is found
+ok 47 - planted: a document with two producers is found
+ok 48 - planted: a step declared for an unknown agent is found
+ok 49 - planted: a step nobody declared is found
+ok 50 - planted: a tool nobody holds is found
+ok 51 - planted: a tool held by an unknown agent is found
+ok 52 - planted: a talk value off the roster is found
+ok 53 - planted: a door with no agent is found
+ok 54 - every kind of source is read
+ok 55 - every task has exactly one agent of the roster
+ok 56 - live in a harmless sense stands in every service
+ok 57 - live as a readiness mark is returned, mended, read again
+ok 58 - set aside only by the reader, with its reason on record
+ok 59 - a finding still open blocks the piece in the loop
+ok 60 - a note the reader upholds is never dropped
+ok 61 - the reader is refused: an unanswered note, a made-up line, a writer's model
+ok 62 - a section not sent whole is refused
+ok 63 - the moved checks drop nothing by a word
+ok 64 - the tree scan: no unclassed word check beside a fault
+ok 65 - planted: a new check that drops by a word is found
+ok 66 - every order of the ledger from 5db on has a row
+ok 67 - planted: an order with no row is seen
+ok 68 - every row has a search that is there to be run
+ok 69 - planted: a row with no search and no reason is seen
+ok 70 - planted: an open order is red with no date or a passed one
+ok 71 - every row that searches here catches its planted line
+ok 72 - a row that waits for a task fails only once it is done
+ok 73 - planted: the five services search catches a sixth
+ok 74 - a phrase is found over a wrapped line and an added string
+ok 75 - 5db: nothing of "sub-sessions given work the owner did not ask for"
+ok 76 - 5dc: nothing of "done said on unit tests or before proof on main"
+ok 77 - 5dd: nothing of "a guide of its own for every kind of website page"
+ok 78 - 5df-loop: nothing of "a talk that ends with no confirmation"
+ok 79 - 5dg-one-way: nothing of "consults with no turns let through or settled by code"
+ok 80 - 5dg: nothing of "a cap on what agents talk about, or old records let through"
+ok 81 - 5dh: nothing of "the strategist, reviewer or film editor on Sonnet"
+ok 82 - 5di-tiers: nothing of "a tier or package asked for, kept or priced by tier"
+ok 83 - 5dk-pins: nothing of "Pinterest ads"
+ok 84 - 5dk-name: nothing of "the fifth service under another name"
+ok 85 - 5dn: nothing of "an old run or walk-through taken as proof"
+ok 86 - 5dp-short: nothing of "words between agents asked to be short"
+ok 87 - 5dp-cut: nothing of "words between agents cut to a length"
+ok 88 - 5dp-told: nothing of "an agent's words shortened with a "cut" mark"
+ok 89 - 5dp-room: nothing of "a cap on the lines of a judge's reason"
+ok 90 - 5dp-answer: nothing of "an answer taken for a client who is silent or later"
+ok 91 - 5dp-answer-held: nothing of "a test that holds a guide to filling in the answer"
+ok 92 - 5dp-nothing: nothing of "a stop named "no usable answer""
+ok 93 - 5dp-refuse: nothing of "an agent refusing its manager's decision"
+ok 94 - 5dq-later: nothing of "something left to be asked after payment"
+ok 95 - 5dq-motion: nothing of "the website's motion choice asked after payment"
+ok 96 - 5dq-open: nothing of "a must the order goes on without, to be settled later"
+ok 97 - 5dq-assumed: nothing of "the agency assuming what the client did not say"
+ok 98 - 5dq-yesno: nothing of "intake closing a line on a yes-or-no question"
+ok 99 - 5dq-accounts: nothing of "accounts connected before payment"
+ok 100 - 5dq-study-fee: nothing of "a fee for studying the client's business"
+ok 101 - 5dw-recommendation: nothing of "a tier chosen in an agency recommendation"
+ok 102 - 5dq-brief-questions: nothing of "a signed brief with open questions, answered after it"
+# tests 102
+# pass 102
 # fail 0
