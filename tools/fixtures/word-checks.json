@@ -149,6 +149,7 @@
     "tools/lib/app-look/css.mjs",
     "tools/lib/app-visuals.mjs",
     "tools/lib/arabic-scope.mjs",
+    "tools/lib/asset-3d/props/classify.mjs",
     "tools/lib/bar-judge.mjs",
     "tools/lib/brand-rules.mjs",
     "tools/lib/build-needs.mjs",

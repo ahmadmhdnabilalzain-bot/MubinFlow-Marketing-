@@ -188,7 +188,7 @@ export const NOT_ON_AN_ORDER = [
     why: 'the film prompt writer is given the prompt its caller built '
       + 'from the confirmed brief and the one character; the order is '
       + 'only an id here, never the order itself (4vy)' },
-  ...['effects-beat',
-    'effects-imagery-judge'].map((n) => ({
+  ...['effects-beat', 'effects-imagery-judge', 'logo-beat', 'mockup-beat',
+    'pack-beat'].map((n) => ({
     file: `tools/${n}.mjs`, why: LIB })),
 ];

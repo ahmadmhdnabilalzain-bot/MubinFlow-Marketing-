@@ -22,8 +22,11 @@
     "packages/studio/src/rive/render-rive.ts",
     "packages/studio/src/scenes/session.ts",
     "packages/studio/three-d/src/threejs.ts",
+    "tools/lib/asset-3d/render.mjs",
+    "tools/lib/cursor-shoot.mjs",
     "tools/lib/effects-shoot.mjs",
-    "tools/lib/preview-image.mjs"
+    "tools/lib/preview-image.mjs",
+    "tools/lib/scenes/shoot.mjs"
    ]
   },
   {
