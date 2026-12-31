@@ -3,6 +3,7 @@
 // or commented. Every comment so far is handed to the maker. A video
 // is shown as its script first and made only once that is approved
 // (4xa); no step waits on a clock.
+import type { Counted } from "./social-package";
 import { runSlot } from "./jobs";
 import { save, type Ctx, tellPromise } from "./social-order-ctx";
 import { makingLine, socialLine } from "./social-order-lines";
@@ -16,7 +17,7 @@ import type { PieceState, SocialFacts } from "./social-order-types";
 import { settleFirstDay } from "./social-first-day";
 import { madeSoFar, showNext, turnTaken } from "./social-turns";
 
-async function makeOne(c: Ctx, n: number, f: SocialFacts) {
+async function makeOne(c: Ctx, n: number, f: Counted) {
   const comments = c.rec.pieces.flatMap((p) => p.request ?? []);
   // the first day is settled once, so each piece keeps its own day
   c.rec.firstDay ??= settleFirstDay(f.firstDay, f.paidAt ?? c.at).day;
@@ -70,7 +71,7 @@ export const makeScripted = (c: Ctx) => makeApproved(c, carryAndShow);
 /** Makes the next piece once the client's word is in on every piece
  * shown. With no one-piece maker the order waits: it is never made in
  * bulk. */
-export async function makeNextPiece(c: Ctx, f: SocialFacts) {
+export async function makeNextPiece(c: Ctx, f: Counted) {
   await showNext(c);
   const n = madeSoFar(c);
   const { count } = f;

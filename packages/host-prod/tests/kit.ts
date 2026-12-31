@@ -1,6 +1,7 @@
 // Shared by the tests: an in-process PostgreSQL (one schema for each
 // test), a configuration with every part named, scripted vendors, and
 // made-up clients. Nothing here makes a live call.
+import "../../../tools/lib/points-stand-in.mjs";
 import { BUILD_DONE } from "../src/owner-site";
 import { PGlite } from "@electric-sql/pglite";
 import { afterAll } from "vitest";

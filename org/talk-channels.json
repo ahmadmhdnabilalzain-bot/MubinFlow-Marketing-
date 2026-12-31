@@ -1144,6 +1144,11 @@
    "files": ["packages/marketing/src/marketing/services/asked-person.ts"]
   },
   {
+   "why": "a turn code wrote is filled by its own author before it is filed",
+   "files": ["packages/engine/src/marketing/talk-filing.ts",
+    "packages/host-prod/src/points-seat.ts"]
+  },
+  {
    "why": "files one row to the team for a missed line; it asks nobody",
    "files": ["packages/marketing/src/marketing/services/asked-gap.ts"]
   },

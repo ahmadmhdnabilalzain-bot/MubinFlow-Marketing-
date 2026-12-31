@@ -3,6 +3,7 @@
 // at once (one email with the preview link) so every piece's 48-hour
 // review clock starts together, and a piece not approved by its slot
 // is not published but moves to the next free slot.
+import type { Counted } from "./social-package";
 import { pieceTurn } from "./social-turn";
 import { timedLine } from "./social-film-watch";
 import { faceAsked } from "./social-order-held";
@@ -30,7 +31,7 @@ export const monthLink = (c: Ctx) => `/client/month/${c.order}`;
 
 /** On payment: the whole month queued, the deadline recorded, the
  * first day settled against the real floor, the client told. */
-export async function startMaking(c: Ctx, f: SocialFacts) {
+export async function startMaking(c: Ctx, f: Counted) {
   if (c.rec.making) return;
   const paidAt = f.paidAt ?? c.at;
   const mix = mixOf(f.count, f.perPeriod);
