@@ -11667,16 +11667,6 @@ jobs/fixtures/made-order-awaiting-brief/order.json.store/store/operator-own.json
 lab/w-client-references/ads-laptop.png | lab files nothing names (lead 30 Dec) | name in code, data, packs, tests | 756006 | adf8e5cfd0fbb7c8
 lab/w-client-references/ads-phone.png | lab files nothing names (lead 30 Dec) | name in code, data, packs, tests | 627262 | 755b8c51c5b278b7
 lab/w-payment-door/pay-starts.txt | lab files nothing names (lead 30 Dec) | name in code, data, packs, tests | 458 | e8c194f504477ac5
-lab/cap-imagery/.gitignore | a lab folder that nothing reads or names | name in code, data, packs, tests | 14 | c2658d7d1b31848c
-lab/cap-imagery/README.md | a lab folder that nothing reads or names | name in code, data, packs, tests | 225 | 8a80d234204bd046
-lab/cap-imagery/shots/1440-fold.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 224671 | 4958511d3ff55d9f
-lab/cap-imagery/shots/1440-full.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 433374 | b904ad5a44635bb6
-lab/cap-imagery/shots/375-fold.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 195417 | 21d872741cbfc322
-lab/cap-imagery/shots/375-full.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 526769 | f7d27249b8999bd1
-lab/cap-imagery/shots/rm-1440-fold.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 224671 | 4958511d3ff55d9f
-lab/cap-imagery/shots/rm-1440-full.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 433374 | b904ad5a44635bb6
-lab/cap-imagery/shots/rm-375-fold.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 195417 | 21d872741cbfc322
-lab/cap-imagery/shots/rm-375-full.jpg | a lab folder that nothing reads or names | name in code, data, packs, tests | 526769 | f7d27249b8999bd1
 lab/lead-family-council2/jobs/internal/INT-council/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 16 | eafdc45e1daf3a7d
 lab/lead-family-council4/jobs/internal/INT-council/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 14 | c2594169ebda2d01
 lab/lead-floor-guide/jobs/internal/INT-floor-guide/order-file/cap.json | a lab folder that nothing reads or names | name in code, data, packs, tests | 15 | 73aa1f67a9bf0b27

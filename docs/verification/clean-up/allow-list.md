@@ -10,3 +10,5 @@ Entries dated before 25 December that stay, and what keeps each:
   that are kept out of the repository (.gitignore says so).
 - docs/verification/meaning-search.md, w-door-ab.txt: run records with no
   other record of the same run.
+- lab/cap-imagery: tools/site-rounds.test.mjs reads every lab/cap-*
+  folder by pattern.

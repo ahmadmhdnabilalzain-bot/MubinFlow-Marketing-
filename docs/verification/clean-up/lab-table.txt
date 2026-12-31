@@ -2,9 +2,10 @@ The lab table (lead, 27 December). Per folder: files | a program reads,
 writes only, or does neither | where (file:line). "neither, named" is named
 by code, data or ledger evidence though no program opens it. Ruled
 30 December: the folders marked deleted are gone. Kept of the 18: two that
-hold the only record of their spend, and one that org/ names.
-Totals: neither, named: 56 folders, 1615 files; read: 51 folders, 5298 files;
-  neither: 18 folders, 48 files; write only: 12 folders, 808 files
+hold the only record of their spend, one that org/ names, and one that a
+check reads by folder pattern.
+Totals: neither, named: 56 folders, 1615 files; read: 52 folders, 5298 files;
+  neither: 17 folders, 48 files; write only: 12 folders, 808 files
 
 app-directions | 16 | neither, named
 cap | 306 | read
@@ -20,7 +21,8 @@ cap-depth | 80 | neither, named
 cap-domgl | 58 | neither, named
 cap-gpgpu | 82 | read
   tools/props-rows.mjs:154
-cap-imagery | 10 | neither, deleted
+cap-imagery | 10 | read
+  tools/site-rounds.test.mjs:18 (every lab/cap-* folder)
 cap-kinetic | 159 | neither, named
 cap-layoutsys | 61 | neither, named
 cap-map | 39 | read
