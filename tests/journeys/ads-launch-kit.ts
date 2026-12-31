@@ -15,6 +15,7 @@ import type {
 } from "../../packages/worker-service/src/ads-preflight";
 import { chatFormsPort } from
   "../../packages/host-prod/src/chat-forms";
+import { pointedRead } from "../../tools/lib/points-testkit.mjs";
 import { ARABIC, type Lang } from "./kit";
 import type { World } from "./world";
 import { wholeTurn } from
@@ -74,11 +75,12 @@ const TALK: [RegExp, string][] = [
     + "stays held and the other ads go to the client."]];
 
 /** The readers' stand-in: an ad that promises results fails the gate. */
-export const reader: Parameters<typeof preflightMaker>[2] = async (q) => ({
+export const reader: Parameters<typeof preflightMaker>[2] = pointedRead(
+  async (q) => ({
   verdict: q.question.startsWith("Does the ad promise")
     && /guaranteed|مضمون/.test(q.material) ? "stop" : "clear",
   why: TALK.find(([seat]) => seat.test(q.role))?.[1] ?? "recorded reader",
-  costMicros: 0 });
+  costMicros: 0 }));
 
 /** A maker with two Meta ads, one of them making a claim. */
 export const maker: Parameters<typeof preflightMaker>[1] = async (c, o,

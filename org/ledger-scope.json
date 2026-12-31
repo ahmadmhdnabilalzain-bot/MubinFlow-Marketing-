@@ -113,11 +113,7 @@
    "social-content",
    "pictures-and-video"
   ],
-  "4at": [
-   "social-content",
-   "social-campaigns",
-   "pictures-and-video"
-  ],
+  "4at": "lead",
   "4au": [
    "social-content",
    "pictures-and-video"
@@ -1421,9 +1417,6 @@
   ],
   "4as": [
    "Set the bar for film at a studio's trailer."
-  ],
-  "4at": [
-   "Have the whole agency recommend before any content is made."
   ],
   "4au": [
    "Edit film; never ship raw generated footage alone."
@@ -4172,6 +4165,7 @@
   "4ue": "rival-comparison exceptions, carded as 4so",
   "4vu": "a method on trial for concepts; 4yg holds",
   "4wn": "replaced by 5dj",
+  "4at": "replaced by 5de and 5di",
   "3a": "a lead's build call on the module or its packs, held in code",
   "3b": "a lead's build call on the module or its packs, held in code",
   "3c": "a lead's build call on the module or its packs, held in code",

@@ -11,7 +11,6 @@ import {
   invoiceRows, loadTexts, marketingPriceOf, marketingPriceShown, maySpendOn,
   priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
   showAed, storeBook, storeListMissing,
-  studyProgress,
   uaeDay, type Supplier,
 } from "@payroll/marketing-signup";
 import { choosePay, livePayOnly } from "@payroll/marketing-pay-stripe";
@@ -104,7 +103,6 @@ async function open(k: HostKit) {
      * day (its plan, budget or order) must be paid. */
     spend: (client: string) => maySpendOn(book, k.ports.store, client,
       uaeDay(now())),
-    progress: (client: string) => studyProgress(k.ports.store, client),
     /** The provider's call-back, verified and acted on once. */
     callback: (body: string, sig: string) => handleCallback({ book,
       pay: chosen.port, supplier: SUPPLIER, now, onPaid,

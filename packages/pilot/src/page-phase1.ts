@@ -139,18 +139,17 @@ function rowText(r: Rec): string {
     + `</td><td class=n>${esc(r.basis)}</td></tr>`;
 }
 
-/** The targets of each tier: rows and what has no basis yet. */
+/** The targets: rows and what has no basis yet. */
 export function targetsBlock(d: RunData): string {
   const t = d.figures.targets;
   if (!t) return "<p class=n>No targets were made yet.</p>";
-  return (t.tiers as Rec[]).map((x) => `<div class=card><b>${esc(x.tier)}`
-    + `${t.chosen === x.tier ? " (chosen)" : ""}</b><table><tr>`
+  return "<div class=card><table><tr>"
     + "<th>Measure</th><th>Platform</th><th>Baseline</th><th>Low "
     + "30/60/90</th><th>High 30/60/90</th><th>Basis</th></tr>"
-    + `${(x.rows as Rec[]).map(rowText).join("")}</table>`
-    + `${((x.noBasisYet ?? []) as Rec[]).map((o) => `<p class=n>${esc(
+    + `${(t.rows as Rec[]).map(rowText).join("")}</table>`
+    + `${((t.noBasisYet ?? []) as Rec[]).map((o) => `<p class=n>${esc(
       o.measure)}: ${esc(o.says)}: ${esc(o.missing)}</p>`).join("")}`
-    + "</div>").join("");
+    + "</div>";
 }
 
 /** The operator's section. */
@@ -162,7 +161,7 @@ export function phaseOneSection(d: RunData): string {
     + "never shown to the client.", `<h3>Where the client stands</h3>`
     + `${standing(d, until)}<h3>The leaders of its field</h3>`
     + `${leaders(d, until)}<h3>The gap</h3>${gap(d, until)}`
-    + `<h3>Targets by tier</h3>${targetsBlock(d)}`);
+    + `<h3>Targets</h3>${targetsBlock(d)}`);
 }
 
 /** The client's own page: where it stands and its targets; no leader,

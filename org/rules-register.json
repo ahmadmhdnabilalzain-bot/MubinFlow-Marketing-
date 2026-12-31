@@ -16013,12 +16013,13 @@
     "`docs/history/chat-owner-2026-12-06-39.md`."
    ],
    "applies": [
-    "copy"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-assessments.test.ts",
-    "packages/marketing/tests/marketing/services/as1-recommendation.test.ts"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): replaced by 5de and 5di: the ",
+    "order is agreed in the chat"
    ],
    "kinds": "all"
   },
@@ -16429,12 +16430,13 @@
     "\"prices to follow\""
    ],
    "applies": [
-    "copy"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-assessments.test.ts",
-    "packages/marketing/tests/marketing/services/as1-host.test.ts"
+   "check": "n/a",
+   "reasonKey": "superseded",
+   "reason": [
+    "superseded (ledger map): replaced by 5de and 5di; prices ",
+    "are told as 4ro and 4vf say"
    ],
    "kinds": "all"
   },

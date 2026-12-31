@@ -14,7 +14,7 @@ export const { chromium } = require("playwright") as
 
 const WEB = path.resolve(import.meta.dirname, "../..");
 
-/** A run folder for the made-up bakery, walked to the recommendation. */
+/** A run folder for the made-up bakery, walked to the paid order. */
 export function makeRun(): string {
   const folder = mkdtempSync(path.join(tmpdir(), "web-run-"));
   const r = spawnSync("npx", ["tsx", "scripts/make-demo-run.ts", folder],

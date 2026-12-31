@@ -139,7 +139,7 @@ describe("right first time: the read part", () => {
 describe("right first time: before delivery", () => {
   const doc = (verdict: string, points: string[] = []) => ({ envelope: {
     reviews: [{ by: "quality-reviewer", verdict, date: "2026-12-11",
-      points: points.map((text, i) => ({ id: `p${i}`, text })) }] },
+      points: points.map((wrong, i) => ({ id: `p${i}`, wrong })) }] },
   body: {} }) as never;
   it("sends a returned document back with the reviewer's points", () => {
     expect(marketingDeliveryBlock(doc("agree"))).toBeNull();

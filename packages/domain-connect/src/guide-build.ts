@@ -2,8 +2,9 @@
 // drafts it from the provider's own help pages; a second agent, the
 // roster's reviewer of a build, checks every step against the page it
 // cites, as a talk (guide-talk.ts): a failed check goes back to the
-// drafter for three rounds, then the manager above both rules and the
-// task is held. Only a checked guide is kept, and it is then served by
+// drafter; after three rounds the manager above both rules and the team
+// gets a row. No count ends it (5dg): building again goes on from the
+// ruling. Only a checked guide is kept, and it is then served by
 // `marketingSetupGuide`.
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import type {
@@ -13,7 +14,8 @@ import type {
   MarketingTalk, MarketingTalkSeats,
 } from "@payroll/engine/marketing";
 import {
-  marketingOk, marketingRefuse, MARKETING_BUILD_MAKER,
+  marketingOk, marketingRefuse, marketingClientRow, marketingHeldOver,
+  MARKETING_BUILD_MAKER,
   MARKETING_BUILD_REVIEWER, type MarketingAnswer, type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import { marketingGuideProblems, type GuidePage } from "./guide-check";
@@ -71,8 +73,11 @@ async function arabicOk(d: BuildGuideDeps, g: MarketingGuideDraft) {
   return true;
 }
 
-/** Runs the task's rounds until a guide passes or the rounds are
- * used. The draft and each check are kept on the task as they come. */
+const rowOf = (key: string) => `guide ${key}`;
+
+/** Runs rounds until a guide passes or the manager has ruled. A held
+ * task goes on from that ruling, with a talk of its own. The draft and
+ * the last checks are kept on the task as they come. */
 export async function marketingBuildGuide(env: MarketingJobEnv,
   d: BuildGuideDeps, client: string, job: string, providerId: string):
   Promise<MarketingAnswer<Out, string>> {
@@ -80,7 +85,7 @@ export async function marketingBuildGuide(env: MarketingJobEnv,
   const got = await env.store.get(client, "guide-task", key);
   if (!got.ok) return marketingRefuse("no-task", "no guide task for that");
   let task: Task = got.record, version = got.version;
-  if (task.state !== "drafting") return marketingRefuse("not-open",
+  if (task.state === "checked") return marketingRefuse("not-open",
     `the task is ${task.state}`);
   const keep = async (t: Task) => {
     const w = await env.store.replace(client, "guide-task", t, version);
@@ -91,8 +96,15 @@ export async function marketingBuildGuide(env: MarketingJobEnv,
     .map((s) => `${s.id}: ${s.note}`) ?? [];
   const id = { id: `guide:${client}:${key}`.slice(0, 120), client };
   let talk: MarketingTalk | undefined = task.talk;
+  if (task.state === "held") {
+    findings = [task.heldBecause ?? "", ...findings].filter(Boolean);
+    talk = undefined;
+    const { talk: _t, heldBecause: _h, closedAt: _c, ...open } = task;
+    const w = await keep({ ...open, state: "drafting" });
+    if (!w.ok) return w;
+  }
   let pages: GuidePage[] = [];
-  while (task.rounds < MARKETING_TALK_ROUNDS) {
+  for (let n = 0; n < MARKETING_TALK_ROUNDS; n += 1) {
     const round = task.rounds + 1;
     const made = await guideSaid("web developer", () => d.drafter({
       provider: task.provider, providerId, domain: task.domain, round,
@@ -132,7 +144,8 @@ export async function marketingBuildGuide(env: MarketingJobEnv,
     const check: MarketingGuideCheck = { round, by: MARKETING_BUILD_REVIEWER,
       passed, steps, at: env.now() };
     const w = await keep({ ...task, rounds: round, ...(talk ? { talk } : {}),
-      ...(draft ? { draft } : {}), checks: [...task.checks, check] });
+      ...(draft ? { draft } : {}),
+      checks: [...task.checks, check].slice(-MARKETING_TALK_ROUNDS) });
     if (!w.ok) return w;
     if (talk?.state === "confirmed" && passed && draft) {
       return finish(env, d, client, task, draft, keep);
@@ -158,7 +171,14 @@ export async function marketingBuildGuide(env: MarketingJobEnv,
   const why = [...(ruling ? [ruling] : []), findings.join("; ")];
   const held = await keep({ ...task, state: "held", closedAt: env.now(),
     heldBecause: note(why.join(" | ")) });
-  return held.ok ? marketingOk({ task }) : held;
+  if (!held.ok) return held;
+  if (!await marketingClientRow(env.store, client, rowOf(key),
+    `The set-up guide of ${task.provider} did not pass after ${
+      task.rounds} rounds. Build it again to go on from the ruling.`,
+    env.now())) {
+    return marketingRefuse("store-failed", "nobody was told");
+  }
+  return marketingOk({ task });
 }
 
 async function finish(env: MarketingJobEnv, d: BuildGuideDeps, client: string,
@@ -171,7 +191,11 @@ async function finish(env: MarketingJobEnv, d: BuildGuideDeps, client: string,
   if (!kept.ok && kept.code !== "exists") return kept;
   const w = await keep({ ...task, state: "checked", draft: guide,
     closedAt: env.now() });
-  return w.ok ? marketingOk({ task: { ...task, state: "checked" } }) : w;
+  if (!w.ok) return w;
+  await marketingHeldOver(env.store, client,
+    rowOf(`${task.jobNumber}/${task.providerId}`), "the guide passed",
+    env.now());
+  return marketingOk({ task: { ...task, state: "checked" } });
 }
 
 /** Who drafts and who checks, by the roster. */

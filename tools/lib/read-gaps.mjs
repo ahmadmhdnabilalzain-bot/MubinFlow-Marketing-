@@ -1,7 +1,7 @@
 // The business read lists what it could not state ("8. Open fields:").
-// Each that waited on a fact of the client's goes to our team, whole: the
-// client is asked nothing after payment (5dq). A field that is ours (fonts
-// we choose, the strategist's scan) is no gap.
+// Each that waited on a fact of the client's goes to our team, whole:
+// a paid order puts no question to the client (5dq). A field that is ours
+// (fonts we choose, the strategist's scan) is no gap.
 import { tellTeam } from './team-gap.mjs';
 
 const SECTION = /^\s*\d+\.\s*Open fields:?\s*$/im;

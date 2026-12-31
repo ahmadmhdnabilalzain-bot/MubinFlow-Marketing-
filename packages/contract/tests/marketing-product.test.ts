@@ -35,7 +35,7 @@ describe("generated screens", () => {
     expect(Object.keys(MARKETING_SCREENS).sort()).toEqual(
       ["batch", "campaign", "change", "concepts", "flagged", "grant",
         "handover", "intake", "library", "link", "order", "queue",
-        "recommendation", "setup", "strategy", "switch", "terms"]);
+        "setup", "strategy", "switch", "terms"]);
     const named: Record<string, string> = { flagged: "named-on-item",
       queue: "named-on-class", grant: "named-on-grant" };
     for (const [id, s] of Object.entries(MARKETING_SCREENS)) {

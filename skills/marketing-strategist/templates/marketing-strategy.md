@@ -23,7 +23,6 @@ bridge per scenario. At most three objectives.
 - Sign-off: `account-manager`, YYYY-MM-DD
 - Approval: `managing-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
-- Release: who, YYYY-MM-DD, level <n>, standing release name if any
 
 ## Page one: the strategy on a page
 - Situation: two sentences and the key number.

@@ -144,14 +144,3 @@ describe("the leaders in the research dossier", () => {
     expect(said(c)).toMatch(/not among the stored posts/);
   });
 });
-
-describe("the win plan is the agency's own", () => {
-  it("is never released to a client", async () => {
-    const r = await publicRig();
-    const h = await as(r, "marketing-strategist", "research-dossier");
-    const a = ask(await h.call("release_request", { client: CLIENT,
-      action: "send-client-update", summary: "Send the win plan",
-      ref: { artifact: "win-plan", version: 1 } }));
-    expect(said(a)).toMatch(/^action-refused: the win plan is the agency/);
-  });
-});

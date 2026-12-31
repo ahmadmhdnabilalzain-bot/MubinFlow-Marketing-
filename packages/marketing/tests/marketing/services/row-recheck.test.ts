@@ -21,8 +21,7 @@ const holding = (records: Record<string, object>, list: object[] = []) => ({
     ({ record, version: 1 })) }) });
 
 const targets = (platform: string) => [{ period: "2026-12",
-  chosen: "standard", tiers: [{ tier: "standard",
-    rows: [{ platform }] }] }];
+  rows: [{ platform }], noBasisYet: [] }];
 const lapse = "instagram/2026-12-12";
 
 describe("a lapse with no link", () => {
@@ -62,9 +61,8 @@ describe("a post's row", () => {
 const FLAT = { d30: 9000, d60: 9000, d90: 9000 };
 /** A target of 9000 reach in 30 days, from 1 December, held flat. */
 const reach = [{ period: "2026-12", startsOn: "2026-12-01",
-  chosen: "standard", tiers: [{ tier: "standard", rows: [{
-    platform: "instagram", measure: "Reach", baseline: { value: 9000 },
-    low: FLAT, high: FLAT }] }] }];
+  rows: [{ platform: "instagram", measure: "Reach",
+    baseline: { value: 9000 }, low: FLAT, high: FLAT }] }];
 /** A store with the targets and a reading of `reached` on each day. */
 const read = (days: string[], reached: number, standing: string) => ({
   get: async () => ({ ok: true, record: { standing }, version: 1 }),

@@ -19,7 +19,6 @@
         "escalation",
         "work-request",
         "request-routing",
-        "agency-recommendation",
         "website-brief",
         "website-motion-choice"
       ]
@@ -47,8 +46,7 @@
         "competitor-watch",
         "marketing-strategy",
         "roadmap-90d",
-        "content-pillars",
-        "win-plan"
+        "content-pillars"
       ]
     },
     "project-manager": {
@@ -100,7 +98,6 @@
       "minSources": 22,
       "templates": [
         "copy-deliverable",
-        "assessment-copy",
         "website-copy"
       ]
     },
@@ -112,7 +109,6 @@
       "minSources": 22,
       "templates": [
         "design-deliverable",
-        "assessment-design",
         "website-design"
       ]
     },
@@ -123,8 +119,7 @@
       "minExamples": 3,
       "minSources": 22,
       "templates": [
-        "arabic-brand-sheet",
-        "assessment-arabic"
+        "arabic-brand-sheet"
       ]
     },
     "costing": {
@@ -154,8 +149,7 @@
         "content-calendar",
         "video-brief",
         "publishing-log",
-        "social-report",
-        "assessment-social"
+        "social-report"
       ]
     },
     "performance-lead": {
@@ -179,8 +173,7 @@
         "seo-audit",
         "keyword-map",
         "seo-change-set",
-        "ranking-report",
-        "assessment-search"
+        "ranking-report"
       ]
     },
     "ppc-specialist": {
@@ -192,8 +185,7 @@
       "templates": [
         "paid-media-plan",
         "campaign-build",
-        "paid-report",
-        "assessment-paid"
+        "paid-report"
       ]
     },
     "cro-specialist": {

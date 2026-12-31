@@ -92,3 +92,20 @@ test('the client-approval rule holds for every row', () => {
   r.log.clientApproval = 'always';
   has(run(r), 'artifact log: clientApproval "always" needs release');
 });
+
+test('the brief is approved by the chat\'s yes, with no release', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'flag-'));
+  fs.mkdirSync(path.join(root, 'skills/worker/templates'),
+    { recursive: true });
+  const rows = {};
+  for (const id of ['client-brief', 'plan']) {
+    fs.writeFileSync(path.join(root, `skills/worker/templates/${id}.md`),
+      tpl(false));
+    rows[id] = row({ release: false, clientApproval: 'always' });
+  }
+  const out = checkReleaseFlag(root, [...ARTS,
+    { id: 'client-brief', producer: 'worker' }], { artifacts: rows });
+  fs.rmSync(root, { recursive: true, force: true });
+  assert.equal(out.length, 1);
+  has(out, 'artifact plan: clientApproval "always" needs release true');
+});

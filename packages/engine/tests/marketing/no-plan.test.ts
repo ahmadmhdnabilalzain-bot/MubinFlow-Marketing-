@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { marketingLifecycleRow } from "../../src/marketing/common";
 import fc from "fast-check";
 import { MARKETING_SCREENS } from "@payroll/contract";
 import type { MarketingArtifactId } from "@payroll/contract";
@@ -143,7 +144,9 @@ describe("a brief alone leads to an approved plan", () => {
     }
     for (const id of listed.filter((x) => closure.has(x))) {
       const d = have.find((x) => x.artifact === id);
-      expect(d?.status, id).toBe("released");
+      // our own plans and the brief are never released
+      expect(d?.status, id).toBe(marketingLifecycleRow(id)?.release
+        ? "released" : "signed-off");
     }
   }, 120_000);
 });

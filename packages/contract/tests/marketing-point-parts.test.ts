@@ -39,11 +39,18 @@ describe("a signer's return", () => {
   });
 });
 
-describe("a point stored before the parts", () => {
+describe("a kept point", () => {
   const old = { id: "s1-1", by: "account-manager", version: 1,
-    text: "Fix the price.", rule: "the signer's return",
+    wrong: "Fix the price.", rule: "the signer's return",
     kind: "blocking", state: "open" };
-  it("is read as it stands", () => {
+  it("has no `text`: it says what is wrong (5dg)", () => {
+    const { wrong: _w, ...rest } = old;
+    expect(MarketingLedgerPoint.safeParse({ ...rest, text: "Fix it." })
+      .success).toBe(false);
+    expect(MarketingLedgerPoint.safeParse({ ...old, text: "Fix it." })
+      .success).toBe(false);
+  });
+  it("saying only what is wrong reads as that", () => {
     expect(MarketingLedgerPoint.parse(old)).toEqual(old);
     expect(marketingPointWords(MarketingLedgerPoint.parse(old)))
       .toBe("Fix the price.");

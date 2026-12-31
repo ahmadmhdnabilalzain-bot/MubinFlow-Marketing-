@@ -412,13 +412,7 @@
         "lean": "Lean",
         "standard": "Standard",
         "ambitious": "Ambitious"
-      },
-      "sums": "Content {content}, boosting {boost}, for one package.",
-      "buys": "{n} a week: {kind}",
-      "leaves": "Left out:",
-      "choose": "Choose {name}",
-      "none": "Choose none",
-      "lines": "Lines and prices"
+      }
     },
     "piece": {
       "platform": {
@@ -811,14 +805,9 @@
     },
     "plan": {
       "title": "Your plan",
-      "lead": "What each tier buys, line by line, and what you have chosen.",
+      "lead": "What your order covers, line by line.",
       "chosen": "Chosen for {period}",
-      "notChosen": "You have not chosen a tier yet.",
-      "choose": "Choose on the waiting page",
-      "offered": "The tiers on offer",
-      "none": "No recommendation has reached you yet.",
-      "perPackage": "for one package",
-      "version": "From recommendation {n}",
+      "notChosen": "You have no order yet.",
       "orderState": {
         "awaiting-payment": "Waiting for payment",
         "payment-failed": "Payment did not go through",
@@ -1334,26 +1323,6 @@
         "website": "I want a website: after the tier, we open a chat about it"
       },
       "noTiers": "Your tiers are being prepared. They appear here when ready.",
-      "progress": {
-        "title": "Where the study stands",
-        "of": "{done} of {all} steps done",
-        "brief": "Brief",
-        "recommendation": "Recommendation",
-        "state": {
-          "waiting": "Waiting",
-          "in-progress": "In progress",
-          "done": "Done"
-        },
-        "discipline": {
-          "social": "Social media",
-          "copy": "Copywriting",
-          "design": "Design",
-          "arabic": "Arabic language",
-          "search": "Search",
-          "paid": "Paid ads management",
-          "website": "Website"
-        }
-      },
       "questions": {
         "title": "Waiting for you",
         "none": "Nothing waits for you now.",
@@ -1588,7 +1557,6 @@
     "study": "Study cost",
     "months": "Account work by month",
     "noMonths": "No month yet.",
-    "spread": "The latest month, by each standard line's own cost",
     "unlinked": "{n} runs name no document."
   },
   "unsubscribe": {
