@@ -46,7 +46,8 @@ async function live({ agent, task, channel, client, id }) {
   const job = usageContext().job ?? (client === 'us' ? id.split('/')[0]
     : client);
   return withUsage({ actions: ACTIONS, job, step: 'talk-points',
-    role: agent, service: usageContext().service }, () => claudeAsk({ channel, model: models[agent],
+    role: agent,
+    service: usageContext().service }, () => claudeAsk({ channel, model: models[agent],
     system: buildSystem(agent).text, task, pointsOnly: true }));
 }
 
