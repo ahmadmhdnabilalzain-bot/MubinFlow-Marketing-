@@ -1,0 +1,23 @@
+docs/proof/w-two-orders-run.mjs on commit 72dd3bbe54, PostgreSQL 16, 2026-12-31
+[model] no jobs folder is named: a run that dies would be asked again
+1. the calendar door
+  C-0001-J001: filed
+  C-0001-J002: not-ready: held: already used by another calendar or plan of 
+this client: rim_202702_001 (use rim_202702_008), rim_202702_002 (use 
+rim_202702_009), rim_202702_003 (use rim_202702_010), rim_202702_004 (use 
+rim_202702_011), rim_202702_005 (use rim_202702_012), rim_202702_006 (use 
+rim_202702_013), rim_202702_007 (use rim_202702_014). An id is given once, for 
+ever; file it again with the free ones in every table
+2. calendars as records filed before the rule, with the same ids
+  C-0001-J001 export: done
+  C-0001-J001 making: post made
+  C-0001-J002 export: done
+  C-0001-J002 making: post made
+3. the client releases each post and the worker sends it
+  release: 2 actions
+  worker: ["done","done"]
+4. what each order's post carries
+  C-0001-J001: post e3ece36f, piece dc5ef325, state public, file holds "picture 
+of C-0001-J001 1"
+  C-0001-J002: post bd6893c7, piece 2134d0f6, state public, file holds "picture 
+of C-0001-J002 2"
