@@ -25,7 +25,8 @@ describe("the kept copies and the team's notices", () => {
     await kept.put("demo/J-1/k1", "not json");
     await kept.put("retired/demo/J-1/k1", "not a date");
     await w.records.put("senior-queue", "demo/J-1/launch", { client: "demo",
-      kind: "launch-stuck", status: "open", at: w.h.time.iso() });
+      kind: "launch-stuck", status: "open", seat: "account-manager",
+      at: w.h.time.iso() });
     await w.run("notify-watch");
     expect(await w.records.get("team-told", "demo/J-1/launch"))
       .toBeDefined();
