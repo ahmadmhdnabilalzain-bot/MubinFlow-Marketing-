@@ -11,10 +11,13 @@ import { freshDb, host } from "./kit";
 import { DOOR_SEATS, doorSeat } from
   "../../../apps/web/src/server/door-seats";
 import { tellDoor } from "../../../apps/web/src/server/door-told";
+import { ALL_POINTS } from "../../../tools/lib/points-testkit.mjs";
 
+// a decision told to another agent carries the points of an answer
 const decide = JSON.stringify({ act: "hold",
-  words: "the record shows it clears by itself" });
-const yes = JSON.stringify({ settled: true, words: "I have it" });
+  words: "the record shows it clears by itself", points: ALL_POINTS });
+const yes = JSON.stringify({ settled: true, words: "I have it",
+  points: ALL_POINTS });
 
 const AGENTS = (JSON.parse(readFileSync(new URL("../../../org/org.json",
   import.meta.url), "utf8")) as { agents: { id: string }[] }).agents
