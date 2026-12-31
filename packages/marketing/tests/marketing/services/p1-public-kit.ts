@@ -3,9 +3,11 @@
 import type { MarketingStep } from "@payroll/engine/marketing";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingScriptedPublic,
-  marketingTaskId, marketingTodoOf, marketingToolHost,
+  marketingTaskId, marketingTodoOf,
   type MarketingScriptedPublic,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { CLIENT, PERIOD, m2aRig } from "./m2a-kit";
 
 export { CLIENT };

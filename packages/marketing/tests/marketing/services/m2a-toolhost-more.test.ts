@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingPayloadHash } from "@payroll/contract";
-import { marketingToolHost } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import {
   CLIENT, m2aRig, runFor, said, storeDoc, submission,
   getDoc,

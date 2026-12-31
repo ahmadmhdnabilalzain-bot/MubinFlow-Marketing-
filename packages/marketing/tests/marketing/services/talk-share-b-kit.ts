@@ -1,8 +1,8 @@
 // Shared by the tests of the review point, override and return talks:
 // a strategy under review, and the real tool host driven seat by seat.
 import { change } from "../change-parts";
-import { marketingToolHost, marketingTalkHold }
-  from "../../../src/marketing";
+import { marketingTalkHold } from "../../../src/marketing";
+import { marketingToolHost } from "./pointed-host";
 import {
   CLIENT, docOf, m2aRig, runFor, storeDoc, submission,
 } from "./m2a-kit";

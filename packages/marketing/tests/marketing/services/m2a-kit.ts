@@ -18,10 +18,12 @@ import {
 import {
   marketingFixture, marketingFlagger, marketingMemoryHost, marketingMeter,
   marketingReadView, marketingTaskId, marketingTodoOf,
-  marketingOrchestrator, marketingScriptedClassifier, marketingSeedClient,
-  marketingToolHost, type MarketingOrchestratorOptions,
+marketingOrchestrator, marketingScriptedClassifier, marketingSeedClient, type
+  MarketingOrchestratorOptions,
   type MarketingScript,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { withUsed } from "./used-kit";
 
 export const DATE = "2026-12-06";

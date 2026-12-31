@@ -9,7 +9,11 @@ import {
   marketingTalkUp, marketingTalkWakeAt, type MarketingSeen,
   type MarketingTalk,
   type MarketingTalkSeats,
+  marketingTalkPointed, marketingTalkSentBack, marketingTalkSentWhy,
 } from "@payroll/engine/marketing";
+import {
+  marketingHolding, marketingPointsAsk, marketingPointsHoles,
+} from "@payroll/contract/holding";
 import type { MarketingPorts } from "../ports";
 import { marketingGateSeen } from "./gate-seen";
 import {
@@ -44,14 +48,21 @@ function once(seats: MarketingTalkSeats): MarketingTalkSeats {
 async function askSide(t: MarketingTalk, who: string,
   seats: MarketingTalkSeats, now: string): Promise<MarketingTalk> {
   if (!seats.word) throw new Error(`no seat can ask ${who}`);
-  const got = await seats.word(who, t);
+  const got = await marketingHolding(marketingPointsAsk("receipt",
+    marketingTalkSentWhy(t, who)), () => seats.word!(who, t));
   const words = got.words;
   if (!marketingSpoken(words)) return marketingTalkUnheard(t, who, now);
-  if (who === t.to) return marketingTalkMended(t, words, now);
+  // a word that lacks a point is sent back, and asked at the next wake
+  const lacks = marketingPointsHoles("receipt", got);
+  if (lacks.length) return marketingTalkSentBack(t, who, lacks, now);
+  if (who === t.to) {
+    return marketingTalkPointed(marketingTalkMended(t, words, now), who, got);
+  }
   const move = (got.confirmed ? marketingTalkConfirm : marketingTalkAgain)(
     t, t.asker, words, now);
   // a move the talk will not take is noted, so the asking is counted
-  return move.ok ? move.talk : marketingTalkUnheard(t, who, now);
+  return move.ok ? marketingTalkPointed(move.talk, who, got)
+    : marketingTalkUnheard(t, who, now);
 }
 
 /** Whose word is owed before the manager may be called: the seat just

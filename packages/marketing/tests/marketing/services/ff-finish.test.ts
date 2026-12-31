@@ -3,8 +3,10 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost, type FinishRunner,
+  marketingTodoOf, type FinishRunner,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { fakeViewer } from "../media-fake";
 import { CLIENT, PERIOD, m2aRig, said, storeDoc } from "./m2a-kit";

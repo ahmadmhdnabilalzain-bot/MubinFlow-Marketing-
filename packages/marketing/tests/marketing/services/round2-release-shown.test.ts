@@ -3,8 +3,10 @@
 // that normally acts alone can be released.
 import { describe, expect, it } from "vitest";
 import {
-  marketingFixture, marketingQueue, marketingToolHost,
+  marketingFixture, marketingQueue,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { MarketingOperatorSettings } from "@payroll/contract";
 import {
   CLIENT, getDoc, m2aRig, runFor, storeDoc,

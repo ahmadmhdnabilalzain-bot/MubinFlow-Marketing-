@@ -4,10 +4,11 @@
 import { fileInputs } from "./inputs-kit";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingScriptedMedia,
-  marketingMemoryMakeAttempts, marketingStoreMakeAttempts,
-  marketingToolHost, marketingTaskId,
+  marketingMemoryMakeAttempts, marketingStoreMakeAttempts, marketingTaskId,
   marketingTodoOf,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { fakeViewer, type FakeViewerOptions } from "../media-fake";
 import { CLIENT, PERIOD, m2aRig, storeDoc } from "./m2a-kit";
