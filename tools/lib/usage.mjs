@@ -89,7 +89,8 @@ export const lastRefusal = () => refusal;
 /** What a call inside a job keeps from the call around it. */
 export const READER_KIND = "search-reader";
 const READER_ESTIMATE_USD = 0.1;
-const JOB_KEYS = ["root", "dir", "service", "order", "spend", "reader"];
+const JOB_KEYS = ["root", "dir", "service", "services", "preBrief",
+  "order", "spend", "reader"];
 
 /** Runs `fn` with a caller: { job, step, role, root?, dir? }. A call made
  * inside the same job inherits where its records are, its service and
@@ -101,6 +102,9 @@ export function withUsage(ctx, fn) {
     ? Object.fromEntries(["job", ...JOB_KEYS]
       .filter((k) => outer[k] !== undefined).map((k) => [k, outer[k]]))
     : {};
+  // a caller that names a service of its own is not overruled
+  if (ctx.service !== undefined) delete kept.services;
+  if (ctx.services !== undefined) delete kept.service;
   return store.run({ ...kept, ...defined(ctx) }, fn);
 }
 
