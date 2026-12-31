@@ -36,6 +36,12 @@ const MUSTS: Record<string, [string, string][]> = {
   "consent": [["proofRights", "no"], ["proofRights", "I refuse"]],
 };
 
+/** Guards on a line's own names: nothing else is ever stored. */
+const LISTED: Record<string, [string, string][]> = {
+  "one-of": [["motion", "something that moves"]],
+  "names": [["pieces", "the usual things"]],
+};
+
 const CASES: Record<string, [string, string][]> = {
   "none": [["offer", "no"], ["offer", "none"]],
   "promised": [["pictures", "I'll send them"]],
@@ -46,9 +52,7 @@ const CASES: Record<string, [string, string][]> = {
   "refusal": [["never", "We will not show our staff's faces"],
     ["payHow", "We won't take cash, only cards"],
     ["guarantee", "We refuse refunds but we remake the cake"]],
-  "one-of": [["motion", "something that moves"]],
   "too-short": [["storyStart", "I just started baking"]],
-  "names": [["pieces", "the usual things"]],
   "vague": [["whyUs", "quality and service"]],
 };
 
@@ -58,11 +62,20 @@ const serviceOf = (field: string) => MARKETING_INTAKE_SERVICES.find(
 
 describe("every guard", () => {
   it("has a case here: a new one is added with its own", () => {
-    const of = (kind: string) => MARKETING_GUARDS
-      .filter((g) => g.kind === kind).map((g) => g.name).sort();
+    const of = (kind: string, byReader = false) => MARKETING_GUARDS
+      .filter((g) => g.kind === kind && !!g.byReader === byReader)
+      .map((g) => g.name).sort();
     expect(of("wording")).toEqual(Object.keys(CASES).sort());
     expect(of("must")).toEqual(Object.keys(MUSTS).sort());
+    expect(of("must", true)).toEqual(Object.keys(LISTED).sort());
   });
+  it.each(Object.entries(LISTED).flatMap(([name, list]) =>
+    list.map(([field, value]) => [name, field, value] as const)))(
+    "%s never settles %s on its own: %s", (_n, field, value) => {
+      const first = says(chat(serviceOf(field)), field, value);
+      expect(first.floor[field]).toBeUndefined();
+      expect(says(first, field, value).floor[field]?.toRead).toBeDefined();
+    });
   it.each(Object.entries(MUSTS).flatMap(([name, list]) =>
     list.map(([field, value]) => [name, field, value] as const)))(
     "%s is met by no saying of %s: %s", (name, field, value) => {

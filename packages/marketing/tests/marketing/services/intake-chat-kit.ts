@@ -210,6 +210,7 @@ export function inFull(service: MarketingIntakeService, field: string,
   const line = marketingIntakeLine(service, field);
   // a line a skip rule reads takes only its canonical names
   if (line?.ruled) return CANONICAL[field] ?? "none";
+  if (line?.oneOf) return line.oneOf[0]!;
   // a licence has its number
   if (field === "licence") return `DED licence 100200, ${said}`;
   const words = line?.minWords ?? 0;

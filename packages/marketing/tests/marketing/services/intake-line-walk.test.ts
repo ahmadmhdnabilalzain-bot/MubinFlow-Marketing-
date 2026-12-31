@@ -1,7 +1,7 @@
 // A walk of one invented client per service, with no model: the real
 // turn checker, the real list and the real payment door on a store.
 // LINE_WALK_OUT=<file> files the walk.
-import { readWhole } from "./list-kit";
+import { readWhole, valueOf } from "./list-kit";
 import { writeFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
 import {
@@ -18,7 +18,6 @@ import {
 } from "../../../src/marketing/services/intake-lines";
 import { marketingBriefHash }
   from "../../../src/marketing/services/intake-chat-brief";
-import { SHAPED } from "./list-kit";
 import { LOGO_FILE } from "./intake-chat-kit";
 import { t9Rig } from "./t9-kit";
 
@@ -124,8 +123,7 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     const arabic = floor["language"]?.value.includes("arabic");
     for (const f of open) floor[f] = held(floor[f]?.value
       ?? (f === "names" && arabic ? "Noor Oven / فرن نور" : f === "licence"
-        ? "DED trade licence 100200" : SHAPED[f])
-      ?? "Said by the client");
+        ? "DED trade licence 100200" : valueOf(service, f)));
     expect(marketingIntakeOpen(state(service, floor, "") as never)
       .filter((f) => marketingIntakeLine(service, f))).toEqual([]);
     // any one dependent line taken back shuts the door again

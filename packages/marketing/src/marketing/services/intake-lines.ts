@@ -8,7 +8,8 @@ import {
 } from "@payroll/contract";
 import { marketingLineNames } from "./intake-canon";
 import {
-  marketingGuarded, marketingMust, MARKETING_OUR_LOGO, marketingNoneFits,
+  marketingGuarded, marketingListed, marketingMust,
+  MARKETING_OUR_LOGO, marketingNoneFits,
   type MarketingMustFacts, type MarketingIntakeAsked,
 } from "./intake-guards";
 import {
@@ -71,6 +72,7 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
   if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
   if (q.takesAll === true && marketingSaysAll(v)) return undefined;
   return bareYes(q, v, kept) ?? marketingMust(q, v, value, facts)
+    ?? marketingListed(q, v, value)
     ?? (kept ? undefined : marketingGuarded(q, v, value, chat));
 }
 

@@ -48,7 +48,8 @@ const YES = only({ offer: "yes" });
 describe("a yes to the line asked back", () => {
   it.each(["yes", "Yes, that is my offer.", "yes please", "نعم صح",
     "eh akeed", "ok", "تمام", "اوكي", "هيه", "ايه والله", "أكيد طبعا",
-    "yes it is", "yes 👍", "Yes I confirm", "later", "thanks, later"])(
+    "yes it is", "صح", "correct",
+    "yes 👍", "Yes I confirm", "later", "thanks, later"])(
     "keeps it: %s", async (v) => {
     const say = await held({ offer: "later" }, OFFER,
       v.includes("later") ? only({ offer: "later" }) : YES);
@@ -57,7 +58,10 @@ describe("a yes to the line asked back", () => {
   it.each(["yes but I will tell you later", "correct, not now",
     "صح بس بعدين", "نعم، لحظة", "no", "why?", "no that's wrong", "nah",
     "wrong", "that's not it", "مو هذا", "لا مو صحيح", "غلط", "مو أكيد",
-    "خليها بعدين", "ma abi", "what do you mean", "my colour is blue"])(
+    "خليها بعدين", "ma abi", "what do you mean", "my colour is blue",
+    "that is wrong", "not at all", "I did not say that",
+    "yes but it is not my answer", "مو هذا قصدي", "إي باجر",
+    "We are in Dubai"])(
     "leaves to the closing reader: %s", async (v) => {
     for (const recorded of ["yes", "later"]) {
       const say = await held({ offer: "later" }, OFFER,

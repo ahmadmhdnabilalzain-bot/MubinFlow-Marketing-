@@ -4,7 +4,10 @@
 // is not read again until it changes.
 import { createHash } from "node:crypto";
 import type { MarketingIntakeChatState } from "@payroll/contract";
+import { marketingNamesRefusal } from "./intake-canon";
+import { marketingListed } from "./intake-guards";
 import { marketingIntakeLine } from "./intake-lines";
+import { marketingSaidBare } from "./intake-words";
 
 type State = MarketingIntakeChatState;
 
@@ -37,7 +40,10 @@ export function marketingReadLines(st: State): MarketingClosingLine[] {
     if (!q || whole.has(mark(field, at)) || st.musts?.[field]?.ruling) {
       return [];
     }
-    return [{ field, holds: `${q.what} In hand: ${q.inHand}`,
+    const names = q.oneOf?.join(", ") ?? (q.ruled
+      ? marketingNamesRefusal(field, "?") : undefined);
+    return [{ field, holds: `${q.what} In hand: ${q.inHand}${
+      names ? `. Only: ${names}` : ""}`,
       said: words(st, at.said), saved: at.value,
       ...(at.toRead ? { asked: at.toRead.question,
         reply: at.toRead.reply } : {}) }];
@@ -52,6 +58,15 @@ export function marketingReadApply(st: State,
   | { state: State; short: string[]; whole: string[] } {
   const sent = marketingReadLines(st);
   const by = new Map(answers.map((a) => [a.field, a]));
+  // a list's line is whole only with one of its names
+  for (const l of sent) {
+    const a = by.get(l.field);
+    const q = marketingIntakeLine(st.service, l.field)!;
+    const final = a?.value?.trim() || l.saved;
+    const why = a?.whole
+      ? marketingListed(q, marketingSaidBare(final), final) : undefined;
+    if (why) by.set(l.field, { field: l.field, whole: false, missing: why });
+  }
   const bad = sent.filter((l) => {
     const a = by.get(l.field);
     return !a || (!a.whole && !a.missing?.trim());

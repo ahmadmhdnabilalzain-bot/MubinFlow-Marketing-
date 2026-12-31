@@ -11,7 +11,7 @@ import {
   BRAND_NONE, BRIEF, chatRig, GUARD, inFull, NEW_FLOOR, READBACK, YES,
 } from "./intake-chat-kit";
 import { rig } from "./kit.js";
-import { giveList, SHAPED } from "./list-kit";
+import { valueOf, giveList, SHAPED } from "./list-kit";
 
 const stored = async (service: never) => {
   const { host } = await rig();
@@ -36,8 +36,7 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     for (const l of lines) {
       expect(l.holds, l.field).not.toBe("");
       expect(l.said, l.field).toEqual(["I said it all here"]);
-      expect(l.saved, l.field).toBe(SHAPED[l.field]
-        ?? "Said by the client");
+      expect(l.saved, l.field).toBe(valueOf(service, l.field));
     }
   });
 

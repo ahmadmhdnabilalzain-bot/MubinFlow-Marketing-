@@ -31000,11 +31000,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-floor.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** The must this answer to this line does not meet. */ ⏎ ",
-    "// refused again: our team's row, as for any must"
+    "* yes to a line we never named says nothing of it. */"
    ],
    "check": "code",
    "evidence": [
@@ -31328,7 +31328,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-guards.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// closing read. A must is the thing itself: no repeat and ",

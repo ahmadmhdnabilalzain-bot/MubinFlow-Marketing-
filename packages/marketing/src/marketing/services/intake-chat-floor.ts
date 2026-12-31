@@ -3,7 +3,7 @@
 // hand, and what a changed line touches opened again.
 import { marketingSaidBare } from "./intake-words";
 import {
-  marketingLegalNameDodged, marketingMust, type MarketingMustFacts,
+  marketingDodged, marketingListed, marketingMust, type MarketingMustFacts,
 } from "./intake-guards";
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
@@ -87,6 +87,21 @@ function unmet(st: MarketingIntakeChatState, field: string, v: string,
   return marketingMust(q, marketingSaidBare(v), v, facts);
 }
 
+/** Why this value is none of its line's names. */
+function outside(st: MarketingIntakeChatState, field: string, v: string) {
+  const q = marketingIntakeLine(st.service, field)!;
+  return marketingListed(q, marketingSaidBare(v), v);
+}
+
+/** Outside the names again, after the client answered our asking. A bare
+ * yes to a line we never named says nothing of it. */
+function listedAgain(st: MarketingIntakeChatState, field: string,
+  v: string) {
+  const x = marketingExchange(st, field);
+  return x !== undefined && outside(st, field, v) !== undefined
+    && (x.asked || !marketingConfirms(x.reply));
+}
+
 /** The answers of one turn, checked against their lines. */
 export function marketingFloorOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, at: string) {
@@ -153,8 +168,13 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
           if (may === true) floor[f.field] = { value: "no", at, said };
         }
       }
-    } else if (kept && marketingLegalNameDodged(f.field,
+    } else if (kept && marketingDodged(f.field,
       marketingSaidBare(v))) {
+      const x = marketingExchange(st, f.field)!;
+      floor[f.field] = { value: v, at, said,
+        toRead: { question: x.question, reply: x.reply } };
+    } else if (listedAgain(st, f.field, v)) {
+      // outside the line's names: the closing read maps it, or not
       const x = marketingExchange(st, f.field)!;
       floor[f.field] = { value: v, at, said,
         toRead: { question: x.question, reply: x.reply } };
@@ -167,7 +187,10 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       const lists = !must && !closeRefusal(st, f.field, v, own, true);
       // a must given twice without the thing goes to our team, once
       const twice = must ? marketingExchange(st, f.field) : undefined;
-      if (must) sentBack = marketingSent(sentBack, st, f.field, v);
+      // a list's line is marked sent back too: the next time is read
+      if (must || outside(st, f.field, v)) {
+        sentBack = marketingSent(sentBack, st, f.field, v);
+      }
       if (twice && !musts[f.field]) {
         musts[f.field] = { words: twice.reply, question: twice.question
           || "(asked in the chat)", said };

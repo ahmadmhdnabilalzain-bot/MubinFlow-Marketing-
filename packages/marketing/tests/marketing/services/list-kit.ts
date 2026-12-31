@@ -4,6 +4,9 @@ import {
   marketingBriefHash, marketingIntakeOpen, marketingReadApply,
   marketingReadLines, type MarketingStore,
 } from "../../../src/marketing";
+import { marketingIntakeLine }
+  from "../../../src/marketing/services/intake-lines";
+import { inFull } from "./intake-chat-kit";
 
 const AT = "2026-12-07T09:00:00.000Z";
 const RECORDS = ["assets", "deliverables"];
@@ -12,6 +15,13 @@ const HASH = "a".repeat(64);
 export const SHAPED: Readonly<Record<string, string>> = {
   names: "Noor Oven", language: "english",
   publicPhone: "+971 4 555 0182", publicEmail: "hello@noor-oven.example" };
+
+/** A value a line may hold: a line with a list takes one of its names. */
+export function valueOf(service: any, field: string): string {
+  const q = marketingIntakeLine(service, field);
+  return SHAPED[field] ?? q?.oneOf?.[0]
+    ?? (q?.ruled ? inFull(service, field) : "Said by the client");
+}
 
 /** The closing reader's yes to every line, as each value stands. */
 export function readWhole(st: any) {
@@ -34,7 +44,7 @@ export async function giveList(store: MarketingStore, client: string,
     startedAt: AT };
   for (const f of marketingIntakeOpen(st)) {
     if (!RECORDS.includes(f) && !without.includes(f)) {
-      st.floor[f] = { value: SHAPED[f] ?? "Said by the client", at: AT,
+      st.floor[f] = { value: valueOf(st.service, f), at: AT,
         ...(unsaid.includes(f) ? {} : { said: "0" }) };
     }
   }

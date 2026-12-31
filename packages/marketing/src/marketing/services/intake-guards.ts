@@ -1,7 +1,9 @@
 // Every guard of the chat, in one list (LEDGER 5dq). One about wording
 // sends an answer back once; said again or confirmed it is kept for the
 // closing read. A must is the thing itself: no repeat and no yes keeps
-// it, and the second time it is our team's row. None locks a line.
+// it, and the second time it is our team's row. A line with a list of
+// names stores only those: said again, the closing read maps the
+// client's words to one or leaves the line open. None locks a line.
 import {
   marketingAnswerVague, MARKETING_POSITIONING_FIELDS,
   type MarketingIntakeQuestion,
@@ -36,6 +38,8 @@ type Guard = {
   kind: "wording" | "must";
   /** Read on a line that holds a name, and on a free line. */
   onNames?: boolean; onFree?: boolean;
+  /** A must on what may be stored, decided by the closing read. */
+  byReader?: boolean;
   /** Read only on what the chat records, not on a line by itself. */
   chatOnly?: boolean;
   /** `v` is the bare answer, `value` as it was given. */
@@ -104,7 +108,7 @@ export const MARKETING_GUARDS: readonly Guard[] = [
     refuses: (q, v) => REFUSE.test(v)
     ? `"${q.field}": the client has not agreed: it stays open; say why `
       + "it is needed" : undefined },
-  { name: "one-of", kind: "wording", refuses: (q, v) => {
+  { name: "one-of", kind: "must", byReader: true, refuses: (q, v) => {
     const dashed = v.replace(/\s+/g, "-");
     return q.oneOf && q.oneOf.filter((c) => dashed.includes(c)).length !== 1
       ? `"${q.field}" is one of ${q.oneOf.join(", ")}: say which you `
@@ -114,7 +118,8 @@ export const MARKETING_GUARDS: readonly Guard[] = [
     v.split(/\s+/).length < (q.minWords ?? 0) ? `"${q.field}" needs the `
       + "whole story: ask deeper until a stranger could write that page "
       + "from it" : undefined },
-  { name: "names", kind: "wording", refuses: (q, _v, value) => q.ruled
+  { name: "names", kind: "must", byReader: true,
+    refuses: (q, _v, value) => q.ruled
     ? marketingNamesRefusal(q.field!, value) : undefined },
 ];
 
@@ -122,16 +127,28 @@ export const MARKETING_GUARDS: readonly Guard[] = [
 export function marketingMust(q: MarketingIntakeAsked, v: string,
   value: string, facts?: MarketingMustFacts): string | undefined {
   for (const g of MARKETING_GUARDS) {
-    const why = g.kind === "must" && g.refuses(q, v, value, facts);
+    const why = g.kind === "must" && !g.byReader
+      && g.refuses(q, v, value, facts);
     if (why) return why;
   }
   return undefined;
 }
 
-/** A name that is a legal fact: "you decide" or a refusal is never kept
- * by repeating it; the closing read decides what it was. */
-export const marketingLegalNameDodged = (field: string, v: string) =>
-  (field === "legalName" || field === "approver")
+/** Why this value is none of the names its line may hold, if so. */
+export function marketingListed(q: MarketingIntakeAsked, v: string,
+  value: string): string | undefined {
+  if (q.free === true || q.named === true) return undefined;
+  for (const g of MARKETING_GUARDS) {
+    const why = g.byReader && g.refuses(q, v, value);
+    if (why) return why;
+  }
+  return undefined;
+}
+
+/** A legal name, the approver or the opening hours left to us, or
+ * refused: never kept by repeating it; the closing read decides. */
+export const marketingDodged = (field: string, v: string) =>
+  (field === "legalName" || field === "approver" || field === "hours")
   && (DECIDE.test(v) || REFUSE.test(v));
 
 /** The first wording guard that sends this answer back, if any. */

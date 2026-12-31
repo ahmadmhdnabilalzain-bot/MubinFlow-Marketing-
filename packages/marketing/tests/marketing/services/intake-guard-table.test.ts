@@ -4,7 +4,7 @@
 // team; and the door is shut on whatever is not kept.
 import { describe, expect, it } from "vitest";
 import { MARKETING_INTAKE_SERVICES } from "@payroll/contract";
-import { marketingReadLines }
+import { marketingReadApply, marketingReadLines }
   from "../../../src/marketing/services/intake-chat-read";
 import { marketingFloorOf }
   from "../../../src/marketing/services/intake-chat-floor";
@@ -90,14 +90,19 @@ describe("the table of guards and answers", () => {
         name === "none" ? undefined : name === "this" ? field : "goal",
         // where a licence is required, its must speaks first
         guard === "pending" ? "retail" : "food-drink");
-      const must = MARKETING_GUARDS
-        .find((g) => g.name === guard)!.kind === "must";
+      const g = MARKETING_GUARDS.find((x) => x.name === guard)!;
+      // a list's line waits for the reader, with no row of our team's
+      const must = g.kind === "must" && !g.byReader;
       const at = st.floor[field];
       const got = !at ? "open" : at.toRead ? "read" : "kept";
       // the words again close a wording guard; a real answer closes
       // anything but the logo files; a must is met no other way
+      // a list's line holds only its names: said again, the closing
+      // read maps their words to one or leaves it open
+      const listed = guard === "one-of" || guard === "names";
       const want = how === "another answer"
         ? guard === "logo-file" ? "open" : "kept"
+        : listed ? how === "yes" && name !== "this" ? "open" : "read"
         : must ? "open" : how === "same words" ? "kept"
         // a yes counts only for the line our message named; any other
         // reply on a held line is the closing read's, whatever we asked
@@ -136,5 +141,42 @@ describe("a consent refused", () => {
     expect(twice.floor[field]).toBeUndefined();
     expect(twice.musts?.[field]?.words).toBe("no");
     expect(marketingIntakeOpen(twice)).toContain(field);
+  });
+});
+
+// a value outside a line's list is never stored, however often said
+describe.each([["language", "Urdu"], ["motion", "both"],
+  ["package", "lots"]])("%s said as %s", (field, words) => {
+  const twice = () => run(field, words, words, "same words", field,
+    "food-drink");
+  it("waits for the closing read", () => {
+    const st = twice();
+    expect(st.floor[field]?.toRead?.reply).toBe(words);
+    expect(marketingReadLines(st)[0]!.holds).toContain("Only:");
+  });
+  it.each([[undefined], ["neither"]])(
+    "stays open where the reader maps it to %s", (value) => {
+      const r = marketingReadApply(twice(), [{ field, whole: true,
+        ...(value ? { value } : {}) }]);
+      expect("state" in r && r.state.floor[field]).toBeFalsy();
+      expect("state" in r && r.short[0]).toContain(field);
+    });
+});
+describe("a listed name the reader gives", () => {
+  it("is what is stored", () => {
+    const st = run("motion", "both", "both", "same words", "motion",
+      "food-drink");
+    const one = marketingIntakeLine(serviceOf("motion"), "motion")!
+      .oneOf![0]!;
+    const r = marketingReadApply(st, [{ field: "motion", whole: true,
+      value: one }]);
+    expect("state" in r && r.state.floor["motion"]?.value).toBe(one);
+  });
+});
+describe("opening hours left to us", () => {
+  it("are the closing read's when said again", () => {
+    const v = "you decide";
+    const st = run("hours", v, v, "same words", "hours", "food-drink");
+    expect(st.floor["hours"]?.toRead?.reply).toBe(v);
   });
 });
