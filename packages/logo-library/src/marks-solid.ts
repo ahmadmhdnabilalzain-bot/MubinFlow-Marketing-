@@ -1,10 +1,17 @@
 // Marks that suggest solids: cubes, stacked planes and a spire.
-import { n, part, path, poly, polar, stroke, type P }
+import { line, n, part, path, poly, polar, stroke, type P }
   from "./kit";
 import type { MarketingMark } from "./types";
 
 const HEX = (r: number): P[] => Array.from({ length: 6 }, (_, i) =>
   polar(50, 50, r, -90 + i * 60));
+const mix = (a: P, b: P, t: number): P => [a[0] + (b[0] - a[0]) * t,
+  a[1] + (b[1] - a[1]) * t];
+
+/** An edge drawn only near its two ends. */
+function ends(a: P, b: P, w: number, c: string, t = 0.3): string {
+  return line(a, mix(a, b, t), w, c) + line(b, mix(b, a, t), w, c);
+}
 
 const hexCube: MarketingMark = { id: "hex-cube", name: "Hex cube",
   family: "solid", motion: "turn", rows: ["hex-cube"],

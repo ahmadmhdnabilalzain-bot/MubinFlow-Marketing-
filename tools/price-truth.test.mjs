@@ -155,6 +155,13 @@ test('planted: a price computed from cost x a constant fails', () => {
 });
 
 
+test('planted: a settings field named multiplier fails in price code', () => {
+  assert.ok(codeProblems('packages/contract/src/marketing-product-x.ts',
+    'multiplier: z.number().int().min(1).default(5),').length);
+  assert.deepEqual(codeProblems('packages/studio/src/fonts.ts',
+    'const multiplier = 2;'), []);
+});
+
 test('planted: text that prices by cost times a number fails', () => {
   for (const line of ['Price is the cost sheet x 5, rounded up to AED 10.',
     'The price is the sheet times five.', 'Price = AED total × 5',

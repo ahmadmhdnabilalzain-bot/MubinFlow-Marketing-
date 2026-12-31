@@ -57,6 +57,7 @@ const irisSix: MarketingMark = { id: "iris-six", name: "Iris six",
   size: [100, 100], draw: (c) => spin(6, 50, 50, (k) => T(50, 50,
     path("M-2-45Q30-44 41-20L10-6Q8-26-2-45Z", k % 2 ? c[1]! : c[0]!))) };
 
+const BURST = [44, 30, 46, 28, 40, 32, 47, 29, 42, 31, 45];
 const northStar: MarketingMark = { id: "north-star", name: "North star",
   family: "radial", motion: "turn", rows: ["teal-star"],
   about: "A four-point star with sharp tips and a small glint.",

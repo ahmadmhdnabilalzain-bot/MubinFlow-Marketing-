@@ -136,16 +136,5 @@
  "lab/w-gap-logos/live-run.md",
  "lab/w-gap-logos/summary.py",
  "lab/w-hx-c/shots.sha256",
- "lab/w-hx-d/README.md",
- "lab/w-hx-d/build-catalogue.mjs",
- "lab/w-hx-d/extract.mjs",
- "lab/w-hx-d/probe.mjs",
- "lab/w-hx-d/readme.mjs",
- "lab/w-hx-d/run-log.txt",
- "lab/w-hx-d/shots.sha256",
- "lab/w-studies/shots.sha256",
- "lab/w-texture-pack/README.md",
- "lab/w-texture-pack/manifest.json",
- "lab/w-texture-pack/maps-sha256.txt",
- "lab/w-texture-pack/run-log.txt"
+ "lab/w-studies/shots.sha256"
 ]

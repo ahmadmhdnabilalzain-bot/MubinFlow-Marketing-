@@ -4,10 +4,10 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_FONT_FILES, MARKETING_KIT_LOGOS,
-  MARKETING_LOGOS,
-  marketingLogo, marketingLogoCss, marketingLogoRoles,
-  marketingLogoSvg,
+  MARKETING_FONTS, MARKETING_FONT_FILES, MARKETING_KIT_LOGOS,
+  MARKETING_LAYOUTS, MARKETING_LOGOS,
+  marketingLogo, marketingLogoCss, marketingLogoNormalise, marketingLogoRoles,
+  marketingLogoSchema, marketingLogoSvg,
 } from "../src/index";
 
 const pkg = path.resolve(__dirname, "..");
@@ -132,7 +132,42 @@ describe("movement", () => {
   });
 });
 
+describe("the controls", () => {
+  it("offers a colour per role, the name, layout, face and motion", () => {
+    const s = marketingLogoSchema("finch");
+    expect(s.filter((c) => c.kind === "colour").length)
+      .toBe(marketingLogoRoles(marketingLogo("finch")).length);
+    expect(s.map((c) => c.key)).toEqual(expect.arrayContaining(["name",
+      "layout", "font", "animate"]));
+  });
+  it("reads settings and throws on what it does not know", () => {
+    const o = marketingLogoNormalise("finch", { colour0: "#abcdef",
+      name: "Acme", layout: "stack", font: "poppins", animate: false });
+    expect(o.colours![0]).toBe("#abcdef");
+    expect(o.layout).toBe("stack");
+    expect(() => marketingLogoNormalise("finch", { speed: 2 }))
+      .toThrow(/no control "speed"/);
+    expect(() => marketingLogoNormalise("finch", { layout: "up" }))
+      .toThrow(/not offered/);
+    expect(() => marketingLogoNormalise("finch", { font: "comic" }))
+      .toThrow(/not offered/);
+    expect(() => marketingLogoNormalise("finch", { animate: "yes" }))
+      .toThrow(/true or false/);
+  });
+});
 
+describe("the faces", () => {
+  it("every face is on disk with its licence beside it", () => {
+    expect(MARKETING_FONTS.length).toBe(8);
+    expect(MARKETING_LAYOUTS.length).toBe(5);
+    for (const [id, file] of Object.entries(MARKETING_FONT_FILES)) {
+      expect(existsSync(file), id).toBe(true);
+      const lic = file.replace(/-(Bold|Regular)\.(ttf|otf)$/, "-OFL.txt");
+      expect(existsSync(lic), `${id}: ${lic}`).toBe(true);
+      expect(readFileSync(lic, "utf8")).toContain("Open Font License");
+    }
+  });
+});
 
 describe("the marks drawn for the kit", () => {
   it("holds 12 plain filled marks beside the catalogue's 75", () => {

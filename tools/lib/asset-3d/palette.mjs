@@ -1,4 +1,4 @@
-// The fixed MubinFlow palette (org/own-site/tokens.css, LEDGER 4if),
+// The fixed MubinFlow palette (site-v2/src/css/tokens.css, LEDGER 4if),
 // converted from OKLCH to sRGB hex so models and renders carry it.
 
 function toLinear(l, c, h) {
@@ -44,3 +44,7 @@ export const MARKETING_NATURALS = Object.freeze({
   coral: oklchHex(0.66, 0.14, 35),
   cream: oklchHex(0.93, 0.03, 85),
 });
+
+export const MARKETING_BASE_COLOURS = Object.freeze(
+  Object.values({ ...MARKETING_PALETTE, ...MARKETING_NATURALS }),
+);

@@ -12,6 +12,22 @@ export function budgetFor(item) {
     : MARKETING_BUDGETS.model;
 }
 
+/** Triangles, materials and bounding box of a built scene. */
+export function measure(root) {
+  let triangles = 0;
+  const mats = new Set();
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const g = o.geometry;
+    triangles += (g.index ? g.index.count : g.attributes.position.count) / 3;
+    mats.add(o.material);
+  });
+  root.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(root);
+  const size = b.getSize(new THREE.Vector3()).toArray();
+  return { triangles: Math.round(triangles), materials: mats.size, size };
+}
+
 /** Where an asset goes past the starting figures: said, never refused.
  * The figures are where a build starts, not a ceiling. */
 export function overStart(item, stats, bytes) {
