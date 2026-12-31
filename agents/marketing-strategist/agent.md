@@ -278,8 +278,8 @@ tools:
   - type: custom
     name: escalate
     description: "Hand a matter to an agent or a person, with the reason. A \
-      missing fact (`missing-input`, with its `field`) goes to our team, never \
-      to the client."
+      missing fact (`missing-input`, with its `field`) is answered inside from \
+      what is signed, never by the client."
     input_schema: {type: object,properties:{client: *s1,to:{anyOf:[*s6,{type:
       string,const: person}]},reason:{type: string,enum:[stop-rule,complaint,
       regulated-question,outside-policy,conflict,missing-input,

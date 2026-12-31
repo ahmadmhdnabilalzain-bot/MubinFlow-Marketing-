@@ -29747,12 +29747,28 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/asked-gap.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// A fact our checklist never asked for, found after ",
+    "payment (5dq): the ⏎ // legal must, without which nothing ",
+    "may be made, holds the step."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/asked-person.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* payment a missing fact is one our checklist never asked ",
-    "for (5dq). */"
+    "* missing fact comes here only where it is a legal must. ",
+    "*/"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33760,13 +33776,28 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/toolhost-matter.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* not ended. An ended talk is kept, never taken for a new ",
+    "escalation. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/toolhost-misc.ts",
    "rules": 6,
    "kinds": "all",
    "words": [
-    "* reason; a cancelled task is never reopened. */ ⏎ /** The ",
-    "effort row of the task just done; the host's, never an ",
-    "agent's. */"
+    "* reason; a cancelled task is never reopened. */ ⏎ // a ",
+    "legal must still missing: the step is not done, the team ",
+    "has it"
    ],
    "check": "code",
    "evidence": [
@@ -33778,6 +33809,22 @@
      "packages/marketing/tests/marketing/services/unread-rows.",
      "test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/toolhost-missing.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// what nobody has is left out, and the team gets one row. ",
+    "A legal must ⏎ /** Whether a legal must that `task` met ",
+    "still waits for the team. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -79912,7 +79959,7 @@
   },
   {
    "id": "skills/marketing-strategist/submitting.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "same rule. Never submit a signer's document `draft`, and ",

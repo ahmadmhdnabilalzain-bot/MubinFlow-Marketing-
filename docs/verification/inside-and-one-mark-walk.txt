@@ -1,0 +1,15 @@
+Walk, no model: a fact our list missed after payment (invented client),
+and a reply with two questions (scripted agent, real chat loop).
+
+field openingHours: escalate goes to creative-director; the step is queued
+  team: fault of our checklist: openingHours. The page needs it.
+  matters put to the client: 0
+field licenceNumber: escalate goes to operator; the step is waiting-for-person
+  team: fault of our checklist: licenceNumber. LEGAL MUST, nothing is made without it: the step waits. The page needs it.
+  matters put to the client: 0
+agent tried: What do you sell? Who buys it?
+  sent back with: ask one line at a time: this reply puts 2 questions. Ask one of them; what you understood may be shown in one list to confirm, which asks none
+  shown to the client: false
+agent tried: ماذا تبيعون؟ ومن يشتري منكم؟
+  sent back with: ask one line at a time: this reply puts 2 questions. Ask one of them; what you understood may be shown in one list to confirm, which asks none
+  shown to the client: false

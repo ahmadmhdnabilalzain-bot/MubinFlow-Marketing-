@@ -56,12 +56,11 @@
    ]
   },
   {
-   "id": "agents/account-manager/agent.md:281",
+   "id": "agents/account-manager/agent.md:282",
    "file": "agents/account-manager/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "all",
    "check": "review",
@@ -1240,12 +1239,11 @@
    ]
   },
   {
-   "id": "agents/arabic-editor/agent.md:281",
+   "id": "agents/arabic-editor/agent.md:282",
    "file": "agents/arabic-editor/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "all",
    "check": "review",
@@ -2284,12 +2282,11 @@
    ]
   },
   {
-   "id": "agents/client-onboarding/agent.md:281",
+   "id": "agents/client-onboarding/agent.md:282",
    "file": "agents/client-onboarding/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "all",
    "check": "review",
@@ -3422,12 +3419,11 @@
    ]
   },
   {
-   "id": "agents/copywriter/agent.md:281",
+   "id": "agents/copywriter/agent.md:282",
    "file": "agents/copywriter/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "website social-content seo-geo",
    "check": "review",
@@ -4514,12 +4510,11 @@
    ]
   },
   {
-   "id": "agents/creative-director/agent.md:281",
+   "id": "agents/creative-director/agent.md:282",
    "file": "agents/creative-director/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "all",
    "check": "review",
@@ -5651,12 +5646,11 @@
    ]
   },
   {
-   "id": "agents/cro-specialist/agent.md:281",
+   "id": "agents/cro-specialist/agent.md:282",
    "file": "agents/cro-specialist/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "website",
    "check": "review",
@@ -6743,12 +6737,11 @@
    ]
   },
   {
-   "id": "agents/film-editor/agent.md:281",
+   "id": "agents/film-editor/agent.md:282",
    "file": "agents/film-editor/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "pictures-and-video",
    "check": "review",
@@ -7832,12 +7825,11 @@
    ]
   },
   {
-   "id": "agents/film-producer/agent.md:281",
+   "id": "agents/film-producer/agent.md:282",
    "file": "agents/film-producer/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "pictures-and-video",
    "check": "review",
@@ -8876,12 +8868,11 @@
    ]
   },
   {
-   "id": "agents/generation-specialist/agent.md:281",
+   "id": "agents/generation-specialist/agent.md:282",
    "file": "agents/generation-specialist/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "social-content pictures-and-video",
    "check": "review",
@@ -9980,12 +9971,11 @@
    ]
   },
   {
-   "id": "agents/graphic-designer/agent.md:281",
+   "id": "agents/graphic-designer/agent.md:282",
    "file": "agents/graphic-designer/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "all",
    "check": "review",
@@ -11057,12 +11047,11 @@
    ]
   },
   {
-   "id": "agents/gulf-reader/agent.md:281",
+   "id": "agents/gulf-reader/agent.md:282",
    "file": "agents/gulf-reader/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "all",
    "check": "review",
@@ -12102,12 +12091,11 @@
    ]
   },
   {
-   "id": "agents/logo-designer/agent.md:281",
+   "id": "agents/logo-designer/agent.md:282",
    "file": "agents/logo-designer/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "logo-and-identity",
    "check": "review",
@@ -13163,12 +13151,11 @@
    ]
   },
   {
-   "id": "agents/managing-director/agent.md:281",
+   "id": "agents/managing-director/agent.md:282",
    "file": "agents/managing-director/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "all",
    "check": "review",
@@ -14284,12 +14271,11 @@
    ]
   },
   {
-   "id": "agents/marketing-analyst/agent.md:281",
+   "id": "agents/marketing-analyst/agent.md:282",
    "file": "agents/marketing-analyst/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "all",
    "check": "review",
@@ -15421,12 +15407,11 @@
    ]
   },
   {
-   "id": "agents/marketing-strategist/agent.md:281",
+   "id": "agents/marketing-strategist/agent.md:282",
    "file": "agents/marketing-strategist/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "all",
    "check": "review",
@@ -16620,12 +16605,11 @@
    ]
   },
   {
-   "id": "agents/operations-manager/agent.md:281",
+   "id": "agents/operations-manager/agent.md:282",
    "file": "agents/operations-manager/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "all",
    "check": "review",
@@ -17757,12 +17741,11 @@
    ]
   },
   {
-   "id": "agents/performance-lead/agent.md:281",
+   "id": "agents/performance-lead/agent.md:282",
    "file": "agents/performance-lead/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -18849,12 +18832,11 @@
    ]
   },
   {
-   "id": "agents/ppc-specialist/agent.md:281",
+   "id": "agents/ppc-specialist/agent.md:282",
    "file": "agents/ppc-specialist/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -19926,12 +19908,11 @@
    ]
   },
   {
-   "id": "agents/project-manager/agent.md:281",
+   "id": "agents/project-manager/agent.md:282",
    "file": "agents/project-manager/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "all",
    "check": "review",
@@ -21093,12 +21074,11 @@
    ]
   },
   {
-   "id": "agents/quality-reviewer/agent.md:281",
+   "id": "agents/quality-reviewer/agent.md:282",
    "file": "agents/quality-reviewer/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "all",
    "check": "review",
@@ -22185,12 +22165,11 @@
    ]
   },
   {
-   "id": "agents/seo-specialist/agent.md:281",
+   "id": "agents/seo-specialist/agent.md:282",
    "file": "agents/seo-specialist/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "seo-geo",
    "check": "review",
@@ -23291,12 +23270,11 @@
    ]
   },
   {
-   "id": "agents/social-media-manager/agent.md:281",
+   "id": "agents/social-media-manager/agent.md:282",
    "file": "agents/social-media-manager/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "social-content",
    "check": "review",
@@ -24427,12 +24405,11 @@
    ]
   },
   {
-   "id": "agents/web-developer/agent.md:281",
+   "id": "agents/web-developer/agent.md:282",
    "file": "agents/web-developer/agent.md",
-   "line": 281,
+   "line": 282,
    "words": [
-    "missing fact (`missing-input`, with its `field`) goes to ",
-    "our team, never \\"
+    "what is signed, never by the client.\""
    ],
    "kinds": "website",
    "check": "review",
@@ -43050,8 +43027,8 @@
    "file": "skills/copywriter/checklists/close-and-escalate.md",
    "line": 29,
    "words": [
-    "named in `field` (it goes to our team, never to the ",
-    "client);"
+    "named in `field` (answered inside from what is signed, ",
+    "never by the"
    ],
    "kinds": "website social-content seo-geo",
    "check": "review",
@@ -43062,9 +43039,9 @@
    ]
   },
   {
-   "id": "skills/copywriter/checklists/close-and-escalate.md:30",
+   "id": "skills/copywriter/checklists/close-and-escalate.md:31",
    "file": "skills/copywriter/checklists/close-and-escalate.md",
-   "line": 30,
+   "line": 31,
    "words": [
     "`outside-policy` for a never item or a limit reached; ",
     "`conflict`"
@@ -43078,9 +43055,9 @@
    ]
   },
   {
-   "id": "skills/copywriter/checklists/close-and-escalate.md:37",
+   "id": "skills/copywriter/checklists/close-and-escalate.md:38",
    "file": "skills/copywriter/checklists/close-and-escalate.md",
-   "line": 37,
+   "line": 38,
    "words": [
     "`copy-deliverable`), never to what it read."
    ],
@@ -43093,9 +43070,9 @@
    ]
   },
   {
-   "id": "skills/copywriter/checklists/close-and-escalate.md:38",
+   "id": "skills/copywriter/checklists/close-and-escalate.md:39",
    "file": "skills/copywriter/checklists/close-and-escalate.md",
-   "line": 38,
+   "line": 39,
    "words": [
     "- It carries a `note`. For a never item the note gives the ",
     "one"
