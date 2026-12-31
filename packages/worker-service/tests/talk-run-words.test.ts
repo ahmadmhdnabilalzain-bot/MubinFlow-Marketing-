@@ -6,6 +6,7 @@ import type { MarketingTalk } from "@payroll/engine/marketing";
 import { runTalk, type TalkSeats } from "../src/talk-run";
 import { pointedSeats }
   from "../../../tools/lib/points-testkit.mjs";
+import { passClock } from "./pass-clock-kit";
 
 const AT = "2026-12-25T00:00:00Z";
 const START = { id: "o/1", client: "c1", channel: "search-change-set" as
@@ -25,8 +26,8 @@ function seats(more: Partial<TalkSeats> = {}) {
     ...more };
   return { s: pointedSeats(s), asked };
 }
-const run = (talks: MarketingTalk[], s: TalkSeats, start = START) =>
-  runTalk(talks, start, s, () => AT);
+const run = (talks: MarketingTalk[], s: TalkSeats, start = START,
+  now = () => AT) => runTalk(talks, start, s, now);
 const texts = (t: MarketingTalk) => t.turns!.map((x) => x.text);
 
 describe("no word of a talk is filled in", () => {
@@ -34,8 +35,14 @@ describe("no word of a talk is filled in", () => {
     it(`asks again, then leaves it, when ${part} says nothing`, async () => {
       const talks: MarketingTalk[] = [];
       let n = 0;
-      await expect(run(talks, seats({ [part]: async () => {
-        n += 1; return "  "; } }).s)).rejects.toThrow(/gave no words/);
+      const quiet = seats({ [part]: async () => { n += 1; return "  "; } });
+      // one asking a pass: at 0, 10 and 60 minutes
+      const clock = passClock(AT);
+      for (let i = 0; i < 3; i += 1) {
+        await expect(run(talks, quiet.s, START, clock.now)).rejects
+          .toThrow(/gave no words/);
+        clock.next();
+      }
       expect(n).toBe(3);
       expect(texts(talks[0]!)).not.toContain("(no words)");
       expect(talks[0]!.state).not.toBe("confirmed");
@@ -55,8 +62,11 @@ describe("no word of a talk is filled in", () => {
     const talks: MarketingTalk[] = [];
     let n = 0;
     const quiet = seats({ again: async () => { n += 1; return " "; } });
+    const clock = passClock(AT);
     for (let i = 0; i < 10; i += 1) {
-      await expect(run(talks, quiet.s)).rejects.toThrow(/gave no words/);
+      await expect(run(talks, quiet.s, START, clock.now)).rejects
+        .toThrow(/gave no words/);
+      clock.next();
     }
     expect(n).toBe(3);
   });
@@ -93,7 +103,9 @@ describe("after a ruling", () => {
         return { confirmed: true, words: `${who} has it.` };
       } }).s)).rejects.toThrow("stopped");
       const next = seats();
-      expect((await run(talks, next.s)).state).toBe("confirmed");
+      // the call that broke waits its ten minutes
+      expect((await run(talks, next.s, START,
+        () => "2026-12-25T00:10:00Z")).state).toBe("confirmed");
       expect(next.asked).toHaveLength(1);
     });
 });

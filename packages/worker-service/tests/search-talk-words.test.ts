@@ -26,15 +26,18 @@ function ports(notes: string[][], coded = false) {
   return { approve, answer: async () => ({ words: "Mended.", drop: [] }),
     asked: () => asked };
 }
-const run = (o: object, p: object) => seniorApproval(o as never,
-  p as never, "2026-12-25T00:00:00Z", RULES as never);
+const run = (o: object, p: object, at = "2026-12-25T00:00:00Z") =>
+  seniorApproval(o as never, p as never, at, RULES as never);
+/** The pass at which a seat that said nothing is due again. */
+const NEXT = "2026-12-25T00:10:00Z";
 const confirmed = (o: ReturnType<typeof order>) =>
   o.talks![0]!.turns!.filter((t) => t.kind === "confirm");
 
 describe("the search talk holds only a seat's own words", () => {
   it("asks again for a pass with no words", async () => {
     const o = order(), p = ports([[], ["Title is right now."]]);
-    await run(o, p);
+    await expect(run(o, p)).rejects.toThrow(/no words of its own/);
+    await run(o, p, NEXT);
     expect(p.asked()).toBe(3);
     expect(confirmed(o).map((t) => t.text))
       .toEqual(["Title is right now."]);
@@ -53,8 +56,10 @@ describe("the search talk holds only a seat's own words", () => {
   it("asks the maker again for an empty answer", async () => {
     const o = order(), p = ports([["Right."]]);
     let n = 0;
-    await run(o, { ...p, answer: async () => ({
-      words: (n += 1) === 1 ? "" : "Mended.", drop: [] }) });
+    const q = { ...p, answer: async () => ({
+      words: (n += 1) === 1 ? "" : "Mended.", drop: [] }) };
+    await expect(run(o, q)).rejects.toThrow();
+    await run(o, q, NEXT);
     expect(n).toBe(2);
     expect(o.talks![0]!.answer).toBe("Mended.");
   });

@@ -10,6 +10,7 @@ import type { AdsPlan } from "../src/ads-ports";
 import { ADS_TALKS } from "../src/ads-talk";
 import { C, ORDER, rig, START } from "./ads-kit";
 import { yesSigner } from "./ads-sign-kit";
+import { passClock } from "./pass-clock-kit";
 
 /** Each raiser of a talk row, and how many arguments name its order. */
 const RAISERS: [RegExp, number][] = [
@@ -80,15 +81,17 @@ describe("an ad held on its reader's talk", () => {
       await put(k, key, v);
       if (k === ADS_TALKS && mended) down = true;
     };
+    const clock = passClock(START);
     const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
       async (_c, _o, _p, change) => {
         if (change) mended = true;
         return [{ id: "cr-meta", platform: "meta", text: {
           en: change ? "Fresh bread." : "The best bread.", ar: "" } }];
       }, read, yesSigner,
-    async () => ({ goal: "more walk-ins" }), () => START),
-    () => START);
-    await expect(preview.show(C, ORDER, plan)).rejects.toThrow();
+    async () => ({ goal: "more walk-ins" }), clock.now), clock.now);
+    const show = clock.pass(() => preview.show(C, ORDER, plan));
+    // one asking a pass: held, and its row raised, at the third
+    for (let i = 0; i < 3; i += 1) await expect(show()).rejects.toThrow();
     const rows = await r.e.host.ports.store.list(C, "alarm",
       (a) => a.kind === "talk-held");
     if (!rows.ok) throw new Error(rows.message);
