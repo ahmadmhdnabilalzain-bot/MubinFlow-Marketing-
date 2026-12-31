@@ -12,13 +12,16 @@ import { asTalk } from './lib/paid-held.mjs';
 import { HAVE_ASK } from './lib/talks.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
 import { tempDir } from './lib/cards-test-kit.mjs';
+import { ALL_POINTS } from './lib/points-testkit.mjs';
 
 const dir = tempDir('paid-turn-');
 const calls = path.join(dir, 'calls');
 const say = path.join(dir, 'say');
+const YES = JSON.stringify({ confirmed: true, words: 'I have it.',
+  points: ALL_POINTS });
 fs.mkdirSync(path.join(dir, 'bin'));
 fs.writeFileSync(calls, '');
-fs.writeFileSync(say, '{"confirmed":true,"words":"I have it."}');
+fs.writeFileSync(say, YES);
 fs.writeFileSync(path.join(dir, 'bin', 'claude'), `#!/usr/bin/env node
 const fs = require("fs");
 const a = process.argv.slice(2);
@@ -60,7 +63,8 @@ test('a question is given back for the same turn, asked for a new one',
 
 test('a no, or words that cannot be read, are never given back',
   async () => {
-    fs.writeFileSync(say, '{"confirmed":false,"words":"I do not."}');
+    fs.writeFileSync(say, JSON.stringify({ confirmed: false,
+      words: 'I do not.', points: ALL_POINTS }));
     assert.equal(await spent(question(4)), 1);
     assert.equal(await spent(question(4)), 1);
     fs.writeFileSync(say, 'something else');
@@ -81,7 +85,7 @@ test('work declared inside a talk is kept; a remake that carries the '
 
 test('two orders of one client with the same talk id and turn never share',
   async () => {
-    fs.writeFileSync(say, '{"confirmed":true,"words":"I have it."}');
+    fs.writeFileSync(say, YES);
     const at = (job) => () => withUsage({ job, step: 'turn',
       role: 'logo-designer', service: 'logo-and-identity' }, () => asTalk(
       () => claudeAsk({ model: 'claude-sonnet-5-6', system: 'You answer.',
