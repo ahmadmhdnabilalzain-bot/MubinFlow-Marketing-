@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import {
   marketingMixArgs, marketingPlaceCues, marketingRenderWalkthrough,
-  formats, type Format,
+  probe, formats, type Format,
 } from "../src";
 import { mixCues } from "../src/walkthrough/mix";
 import { brand } from "./fixtures";
@@ -33,6 +33,13 @@ const hashes = (file: string): string => execFileSync("ffmpeg",
 const WALK_FORMATS: Format[] = ["16:9", "9:16", "1:1"];
 
 describe("a six-second walkthrough in each format", () => {
+  it.each(WALK_FORMATS)("%s has 180 frames, 6 s and its size", async (f) => {
+    const info = probe(await render(`wt-${f.replace(":", "x")}`, f));
+    expect(info.frames).toBe(180);
+    expect(info.duration).toBeCloseTo(6, 1);
+    expect([info.width, info.height]).toEqual(
+      [formats[f].w, formats[f].h]);
+  }, 240_000);
 
   it("two renders match frame for frame", async () => {
     const a = await render("wt-a", "9:16");
@@ -69,4 +76,23 @@ describe("the sound cues are mixed at their times", () => {
     expect(args).toContain("adelay=1200|1200");
   });
 
+  it("is silent until the first cue and sounds after it", () => {
+    const silent = join(dir, "silent.mp4");
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i",
+      "color=c=black:s=64x64:d=6:r=30", "-pix_fmt", "yuv420p", silent]);
+    const out = join(dir, "mixed.mp4");
+    mixCues(silent, snd, [{ at: 1.2, cue: "click" },
+      { at: 4, cue: "whoosh" }], 6, out);
+    const r = spawnSync("ffmpeg", ["-i", out, "-af",
+      "silencedetect=n=-50dB:d=0.3", "-f", "null", "-"],
+    { encoding: "utf8" });
+    const ends = [...r.stderr.matchAll(/silence_end: ([\d.]+)/g)]
+      .map((m) => Number(m[1]));
+    const starts = [...r.stderr.matchAll(/silence_start: ([\d.]+)/g)]
+      .map((m) => Number(m[1]));
+    expect(probe(out).duration).toBeCloseTo(6, 1);
+    expect(ends[0]).toBeCloseTo(1.2, 1);
+    expect(starts[1]).toBeCloseTo(1.4, 1);
+    expect(ends[1]).toBeCloseTo(4, 1);
+  });
 });

@@ -13,3 +13,5 @@ export { marketingPalette } from "./colour";
 export * from "./export";
 export { marketingHtmlToJsx } from "./jsx";
 export { MARKETING_ART, marketingArtId } from "./art";
+export { SITE_BLOCK_IDS, marketingLayoutFor,
+  marketingSiteBlocksFor } from "./needs";

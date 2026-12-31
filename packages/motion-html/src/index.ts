@@ -32,3 +32,4 @@ export {
   type NoteCheck as MarketingNoteCheck,
 } from "./walkthrough/notes";
 export { postLoop, type PostLoopInput } from "./templates/post-loop";
+export { probe, sample, diff, saveFrame } from "./probe";

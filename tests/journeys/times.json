@@ -13,6 +13,7 @@
   "tests/journeys/seo-geo.test.ts": 4,
   "tests/journeys/seo-geo-live.test.ts": 1,
   "tests/journeys/seo-launch.test.ts": 4,
+  "tests/journeys/seo-reach.test.ts": 20,
   "tests/journeys/seo-report-revise.test.ts": 4,
   "tests/journeys/site.test.ts": 1,
   "tests/journeys/social-campaigns.test.ts": 11,

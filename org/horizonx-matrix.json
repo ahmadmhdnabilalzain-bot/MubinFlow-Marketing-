@@ -53,11 +53,11 @@
       "packages/marketing/src/marketing/services/council-run.ts"] },
   { "id": "existing-project-safety",
     "what": "Project inspection, safe diffs, tests, rollback",
-    "ours": ["packages/site-workspace/src/confine.ts"
-      ] },
+    "ours": ["packages/site-workspace/src/confine.ts",
+      "packages/connect-wordpress/src/rollback.ts"] },
   { "id": "functional-integrations",
     "what": "Real CMS, forms, booking, CRM, commerce adapters",
-    "ours": [
+    "ours": ["packages/connect-wordpress/src/index.ts",
       "packages/connect-crm/src/index.ts",
       "packages/connect-shopify/src/index.ts"] },
   { "id": "visual-qa",

@@ -1524,7 +1524,6 @@ docs/verification/social-calendar-390.png | the Marketing app's screenshots leav
 docs/verification/social-calendar.txt | unused files of docs/verification go | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 9104 | 95b8e64014592324
 docs/verification/social-listening.md | unused files of docs/verification go | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 1920 | 18a438a7eeb0c413
 docs/verification/social-media-manager.md | old run record or report | path,name,folder in code, tests, data, kept papers | 6706 | bb34d5b585d8ca9a
-docs/verification/social-study-bakeoff.md | old trial records and the tests that only read them go | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 16986 | 7cacd26ad444e7cb
 docs/verification/sound-design.md | old run record or report | path,name,folder in code, tests, data, kept papers | 3940 | 60a3f77e837c46e3
 docs/verification/stock-words-live.txt | unused files of docs/verification go | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 546 | 2412c2122cc9bb52
 docs/verification/studies-choice-run.md | unused files of docs/verification go | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 13985 | 47ac1e49aa97a206
@@ -1681,7 +1680,6 @@ docs/verification/w-s9-checks.txt | unused files of docs/verification go | path,
 docs/verification/w-s9-refund-draft.txt | unused files of docs/verification go | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 1299 | 78101b830f9000a1
 docs/verification/w-services-packages.txt | old run record or report | path,name,folder in code, tests, data, kept papers | 8646 | 085b88641c10c86b
 docs/verification/w-socpack-live-run.txt | unused files of docs/verification go | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 24802 | 7a7f47c7641d22a4
-docs/verification/w-socprod-live-pieces.json | old run record or report | path,name,folder in code, tests, data, kept papers | 8590 | af308f19d0d4daef
 docs/verification/w-spend-log.txt | old run record or report | path,name,folder in code, tests, data, kept papers | 1342 | 0a16e3cf6a8d4b8e
 docs/verification/w-suite-6-run.txt | unused files of docs/verification go | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 853 | b25cf2433f6d00fd
 docs/verification/w-t3-same-brief.txt | old run record or report | path,name,folder in code, tests, data, kept papers | 1723 | 91e31bc685f28ff7

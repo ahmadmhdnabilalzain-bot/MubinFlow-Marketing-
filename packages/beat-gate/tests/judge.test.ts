@@ -20,6 +20,19 @@ const GOOD = { sharpness: 0.6 };
 
 
 describe("the measured score is a floor", () => {
+  it("does not ask the judge when the score is at or under the bar",
+    async () => {
+      let asked = 0;
+      const spy: Judge = { compare: async () => {
+        asked += 1;
+        return "first";
+      } };
+      const r = await gate(ours("reel", 8, GOOD), field("reel"), spy, O);
+      expect(asked).toBe(0);
+      expect(r.cannotPass).toBeNull();
+      expect(r.dimensions.every((d) => !d.judged && !d.pass)).toBe(true);
+      expect(r.dimensions[0]?.fix).toContain("raise the score");
+    });
   it("cannot be lifted by a judge that likes the piece", async () => {
     const always: Judge = { compare: async () => "first" };
     const r = await gate(ours("reel", 7, GOOD), field("reel"), always, O);

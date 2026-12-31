@@ -48,11 +48,9 @@ stands here or in the files below.
   beside the others. All green: tell the owner step 2 and task 3 are done.
 - How to run them: `docs/briefs/next-lead/2-proof.md`, with
   `claude/w-prove` a15e6052e4, then step 2's `proof-tools.patch`, then
-  `runner-mends.patch`, now removed; read it from history at commit
-  783e564d98 under `docs/verification/task3-proof/`. The rigs were out
-  of date, not the product: a stand-in seat gives its points, a silent
-  one carries the mark `noAnswer`, an order is placed without the old
-  tiers.
+  `docs/verification/task3-proof/runner-mends.patch`. The rigs were out of
+  date, not the product: a stand-in seat gives its points, a silent one
+  carries the mark `noAnswer`, an order is placed without the old tiers.
 - Task 4: `claude/w-every-task-2` 920c6363e8, the trunk in it: 960 tasks,
   none without exactly one agent; read by the lead, its four mends accepted;
   its own suites pass by its report. Its whole check is started by hand on

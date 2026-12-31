@@ -3,7 +3,7 @@
 // VTT in English and Arabic. No live call, no real key.
 import { describe, expect, it } from "vitest";
 import {
-  buildCues, LIMITS_WIDE, 
+  buildCues, LIMITS_WIDE,
 } from "../../delivery-profiles/src/index";
 import {
   crossCheck, geminiTranscribe, scribeTranscribe, speechToText,
@@ -288,3 +288,21 @@ describe("through the host's keys", () => {
   });
 });
 
+describe("a Scribe answer as caption cues", () => {
+  const cuesOf = async (answer: object, lang: "en" | "ar") => {
+    const r: any = await scribeTranscribe(
+      { key: "k", http: scripted(ok(answer)).http }, AUDIO, { language: lang });
+    return buildCues(r.transcript.words, lang, LIMITS_WIDE[lang]);
+  };
+  it("gives English cues with the times in the answer", async () => {
+    const cues = await cuesOf(EN_ANSWER, "en");
+    expect(cues.map((c) => [c.start, c.end, c.lines.join(" ")])).toEqual([
+      [0.1, 1.5, "Fresh bread daily."], [2.2, 3.4, "Baked at dawn."]]);
+  });
+  it("gives Arabic cues, right to left, in order", async () => {
+    const cues = await cuesOf(AR_ANSWER, "ar");
+    expect(cues.every((c) => c.direction === "rtl")).toBe(true);
+    expect(cues.map((c) => c.lines.join(" ")).join(" ")).toBe(AR_TEXT);
+    expect(cues[0]?.start).toBe(0.2);
+  });
+});

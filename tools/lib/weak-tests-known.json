@@ -119,6 +119,9 @@
  "packages/connect-tiktok/tests/ads-write.test.ts": [
   "loop-only:62b0d341c2"
  ],
+ "packages/connect-wordpress/tests/rollback.test.ts": [
+  "every:a48f5d5918"
+ ],
  "packages/connect-x/tests/ads-write.test.ts": [
   "every:ef388346db"
  ],
@@ -1318,5 +1321,8 @@
  ],
  "tools/rules-u03c.test.mjs": [
   "source-search:942e4aae56"
+ ],
+ "packages/worker-service/tests/search-fixes.test.ts": [
+  "every:fdb8eb73bd"
  ]
 }

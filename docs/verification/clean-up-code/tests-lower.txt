@@ -1,0 +1,231 @@
+Test files of the whole clean-up with fewer cases or assertions than
+main 34e8e7c494. Columns: cases before>after, assertions before>after,
+then why. Deleted test files are not here (files.txt has them).
+
+apps/web/tests/team-launch.test.ts
+  cases 4>3, expects 11>7: drove removed: server/host-backup-node.ts
+packages/audio-check/tests/separate.test.ts
+  cases 6>2, expects 8>2: tested removed code: the voice-free check
+packages/beat-gate/tests/judge.test.ts
+  cases 9>3, expects 22>6: tested removed code: the recorded and live judge
+    adapters
+packages/brand-kit/tests/guide.test.ts
+  cases 12>11, expects 24>22: drove removed: letterforms.ts
+packages/brand-kit/tests/letterforms.test.ts
+  cases 7>2, expects 13>3: drove removed: letterforms-data.ts,
+    letterforms.ts
+packages/brand-kit/tests/print.test.ts
+  cases 18>9, expects 41>22: tested removed code: PDF print preflight, CMYK
+    and ink
+packages/business-kit/tests/settled-card.test.ts
+  cases 4>3, expects 8>5: drove removed: idml/index.ts
+packages/captions/tests/captions.test.ts
+  cases 13>4, expects 21>6: tested removed code: SRT/VTT writers, cue
+    joining, cuts
+packages/connect-youtube/tests/quota.test.ts
+  cases 3>1, expects 8>4: tested removed code: the publish estimate
+packages/conversions/tests/conversions.test.ts
+  cases 11>6, expects 43>26: tested removed code: GA4 and conversion sending
+packages/delivery-profiles/tests/captions.test.ts
+  cases 24>11, expects 54>24: tested removed code: caption check, plan and
+    writers
+packages/delivery-profiles/tests/copy.test.ts
+  cases 22>21, expects 45>41: tested removed code: the copy sources list
+packages/delivery-profiles/tests/data.test.ts
+  cases 8>7, expects 19>18: tested removed code: display data
+packages/edit/tests/resolve.test.ts
+  cases 3>1, expects 8>2: drove removed:
+    packages/edit/engines/resolve/bridge.py, resolve-bridge.ts
+packages/engine/tests/marketing/announcement-guard.test.ts
+  cases 7>1, expects 15>3: tested removed code: the month calendar plan
+    check
+packages/engine/tests/marketing/audit-arabic.test.ts
+  cases 6>4, expects 8>5: drove removed: marketing/arabic-copy-numerals.ts,
+    marketing/preflight-claims.ts
+packages/engine/tests/marketing/audit-gates.test.ts
+  cases 5>4, expects 8>7: drove removed: marketing/preflight.ts
+packages/engine/tests/marketing/audit-time.test.ts
+  cases 6>1, expects 7>1: drove removed: marketing/agency-flow.ts,
+    marketing/agency-items.ts, marketing/agency-load.ts, marketing/schedule-
+    back.ts
+packages/engine/tests/marketing/community-metrics.test.ts
+  cases 14>11, expects 34>30: drove removed: marketing/community-check.ts
+packages/engine/tests/marketing/figures.test.ts
+  cases 20>18, expects 61>53: tested removed code: day and post from a typed
+    answer
+packages/engine/tests/marketing/gulf-calendar-work.test.ts
+  cases 23>22, expects 45>43: tested removed code: the key dates list
+packages/engine/tests/marketing/preflight-terms.test.ts
+  cases 15>13, expects 37>34: tested removed code: the claim preflight
+    runner
+packages/engine/tests/marketing/preflight.test.ts
+  cases 44>13, expects 74>18: tested removed code: claim, consent and word-
+    list preflight
+packages/engine/tests/marketing/round2-engine-feed-spike.test.ts
+  cases 6>5, expects 9>7: tested removed code: the product feed check
+packages/engine/tests/marketing/round2-engine-holidays.test.ts
+  cases 5>4, expects 12>10: tested removed code: the back schedule
+packages/engine/tests/marketing/schedule-plan.test.ts
+  cases 12>2, expects 39>7: tested removed code: back schedule, levelling,
+    slip forecast
+packages/field-library/tests/library.test.ts
+  cases 25>19, expects 89>64: tested removed code: the record writer and due
+    list
+packages/host-prod/tests/wiring-scan.test.ts
+  cases 3>3, expects 7>6: its sample was the removed worker-service cli.ts
+packages/image-effects/tests/render.test.ts
+  cases 4>1, expects 11>2: tested removed code: control acts and exports
+packages/logo-library/tests/library.test.ts
+  cases 15>12, expects 53>40: tested removed code: logo normalise, schema
+    and layouts
+packages/media-gen/tests/stt.test.ts
+  cases 22>22, expects 80>76: SRT/VTT writer removed; the cue assertions
+    stay
+packages/motion-html/tests/post-loop.test.ts
+  cases 14>9, expects 38>25: tested removed code: GIF and capped loop MP4
+packages/motion-html/tests/review-cap-social.test.ts
+  cases 5>3, expects 8>4: tested removed code: GIF and capped loop MP4
+packages/page-templates/tests/review-blocks.test.ts
+  cases 3>2, expects 4>2: tested removed code: site block layout for a ready
+    template
+packages/pilot/tests/p1-join.test.ts
+  cases 21>21, expects 73>72: the record check function is removed
+packages/pilot/tests/par-page.test.ts
+  cases 3>1, expects 6>2: drove removed: page-beside.ts, page.ts
+packages/pilot/tests/pw-expert.test.ts
+  cases 3>2, expects 11>3: drove removed: page.ts
+packages/proof-gpu/tests/site.test.ts
+  cases 7>6, expects 15>14: drove removed: contrast.ts
+packages/queue/tests/handler.test.ts
+  cases 3>1, expects 7>3: tested removed code: the agent run handler
+packages/queue/tests/isolation.test.ts
+  cases 6>4, expects 19>9: tested removed code: prefixed blobs
+packages/scene-kit/tests/spawn-fail.test.ts
+  cases 3>1, expects 3>1: drove removed: terrain/render.ts,
+    textures/blender.ts
+packages/scene-kit/tests/textures.test.ts
+  cases 21>4, expects 42>6: drove removed: textures/generate.ts,
+    textures/media-port.ts, textures/pbr.ts, textures/prompt.ts,
+    textures/seamless.ts
+packages/shader-library/tests/audit-fallback.test.ts
+  cases 4>2, expects 6>4: drove removed: looks/export.ts
+packages/shader-library/tests/context.test.ts
+  cases 6>5, expects 19>16: drove removed: looks/export.ts
+packages/shader-library/tests/library.test.ts
+  cases 15>13, expects 42>38: tested removed code: the shader list export
+packages/shader-library/tests/looks-browser.test.ts
+  cases 10>5, expects 13>7: drove removed: looks/export.ts
+packages/shader-library/tests/looks.test.ts
+  cases 14>11, expects 41>33: drove removed: looks/export.ts
+packages/site-look/tests/audit-parse.test.ts
+  cases 12>10, expects 36>32: tested removed code: the llms.txt parser
+packages/ui-library/tests/style-systems.test.ts
+  cases 15>14, expects 49>46: drove removed: tools/lib/texture/recipes.mjs
+packages/vectorise/tests/vectorise.test.ts
+  cases 12>11, expects 28>26: drove removed: kit.ts
+packages/watch/tests/watch.test.ts
+  cases 12>10, expects 31>25: tested removed code: queue view, vendor use
+    and lapsing lists
+packages/worker-service/tests/figures-proof.test.ts
+  cases 5>3, expects 49>35: tested removed code: learning note and hour to
+    post
+packages/worker-service/tests/support-hosts.test.ts
+  cases 2>2, expects 3>2: its sample was the removed worker-service cli.ts
+tools/approval-wiring.test.mjs
+  cases 9>8, expects 28>23: drove removed: tools/approvals-live.mjs
+tools/arabic-writer-gate.test.mjs
+  cases 11>10, expects 24>23: drove removed: tools/site-field-repair.mjs
+tools/asset-3d.test.mjs
+  cases 11>5, expects 34>10: drove removed: css/tokens.css,
+    tools/asset-3d.mjs, tools/lib/asset-3d/pipeline.mjs
+tools/audit-spend.test.mjs
+  cases 9>7, expects 13>11: drove removed: tools/usage-report.mjs
+tools/capacity.test.mjs
+  cases 12>8, expects 17>13: drove removed: tools/lib/capacity-orders.mjs
+tools/case-study.test.mjs
+  cases 10>9, expects 10>6: drove removed: tools/case-study.mjs,
+    tools/proof-wall.mjs
+tools/client-docs.test.mjs
+  cases 4>1, expects 10>4: drove removed: tools/lib/client-docs.mjs
+tools/client-profile-order.test.mjs
+  cases 9>8, expects 26>25: drove removed: jobs/mubinflow-ae-site/client-
+    profile.json, jobs/mubinflow-ae-site/order.json
+tools/cursor-library.test.mjs
+  cases 12>1, expects 41>4: drove removed: tools/cursors-beat.mjs,
+    tools/cursors-rows.mjs, tools/lib/cursor-rows.mjs, tools/lib/cursor-
+    shoot.mjs
+tools/effects-imagery.test.mjs
+  cases 11>6, expects 26>13: drove removed: tools/effects-imagery.mjs
+tools/floors.test.mjs
+  cases 4>3, expects 8>7: drove removed: tools/pages-gone.mjs
+tools/frame-cap.test.mjs
+  cases 5>4, expects 3>3: drove removed: looks/export.ts
+tools/makers-own.test.mjs
+  cases 4>3, expects 11>10: drove removed: tools/rule-reach.mjs
+tools/named-calls.test.mjs
+  cases 10>9, expects 8>7: drove removed: tools/lib/document-read.mjs
+tools/one-model.test.mjs
+  cases 4>3, expects 7>5: drove removed: tools/lib/document-read.mjs
+tools/own-site-owner-judge.test.mjs
+  cases 8>7, expects 33>32: drove removed: jobs/mubinflow-ae-site/order.json
+tools/package-suites.test.mjs
+  cases 11>11, expects 31>28: named the deleted image-score package
+tools/paid-sheet-work.test.mjs
+  cases 2>1, expects 4>3: drove removed: tools/lib/document-read.mjs
+tools/pair-talk-ruled.test.mjs
+  cases 14>12, expects 39>35: drove removed: tools/interface-beat.mjs
+tools/pair-unhad.test.mjs
+  cases 5>4, expects 18>10: drove removed: tools/lib/interface-beat.mjs,
+    tools/lib/logo-rows.mjs
+tools/pre-make.test.mjs
+  cases 20>19, expects 52>50: drove removed: tools/asset-3d.mjs
+tools/price-truth.test.mjs
+  cases 8>7, expects 12>10: drove removed: fonts.ts
+tools/review-arabic-gate.test.mjs
+  cases 11>4, expects 28>10: drove removed: tools/arabic-extract-groups.mjs,
+    tools/lib/arabic-apply-record.mjs, tools/lib/arabic-apply-source.mjs
+tools/review-ci-suites.test.mjs
+  cases 3>2, expects 12>9: drove removed: site-v2/package.json
+tools/review-talks-oneway.test.mjs
+  cases 15>11, expects 52>35: drove removed: tools/interface-beat.mjs,
+    tools/templates-beat.mjs
+tools/review-wire-green.test.mjs
+  cases 2>1, expects 6>4: drove a removed tool: tools/order-timing.mjs
+tools/rule-hunt-words.test.mjs
+  cases 3>2, expects 8>6: drove removed: tools/rule-hunt-words-find.mjs
+tools/rules-4rb.test.mjs
+  cases 12>11, expects 31>30: held our own old site order's concept (owner:
+    it goes)
+tools/rules-debt2-brand.test.mjs
+  cases 5>3, expects 16>11: held our own old site order text (owner: it
+    goes)
+tools/rules-u07-b.test.mjs
+  cases 7>6, expects 17>14: drove removed: chain.ts, packages/social-
+    chain/tests/chain.test.ts, packages/social-chain/tests/ez.test.ts
+tools/rules-u10.test.mjs
+  cases 12>11, expects 51>49: drove removed: site-v2/tests/site.test.mjs
+tools/seo-geo-all.test.mjs
+  cases 6>6, expects 13>10: held mubinflow.ae's shipped gaps file (owner: it
+    goes)
+tools/site-basics.test.mjs
+  cases 12>11, expects 10>7: drove removed: tools/site-basics.mjs
+tools/site-launch.test.mjs
+  cases 6>5, expects 16>14: drove removed: tools/site-launch-scenario.mjs
+tools/site-provenance.test.mjs
+  cases 3>2, expects 7>4: drove removed: tools/site-provenance-kit.mjs
+tools/social-order-rehearsal.test.mjs
+  cases 5>4, expects 16>11: drove removed: tools/social-order-rehearsal.mjs
+tools/talk-act-null.test.mjs
+  cases 4>3, expects 2>2: held beat tools that are removed
+tools/talk-count.test.mjs
+  cases 5>1, expects 5>1: drove removed: tools/lib/talk-count.mjs
+tools/talk-ruled-rows.test.mjs
+  cases 4>2, expects 7>2: drove removed: tools/lib/interface-beat.mjs,
+    tools/lib/logo-rows.mjs, tools/templates-beat.mjs
+tools/verdict-void.test.mjs
+  cases 17>16, expects 72>67: drove removed: packages/image-
+    effects/live/rows.mjs, tools/props-rows.mjs
+tools/video-paths.test.mjs
+  cases 8>7, expects 13>11: drove removed: tools/pack-beat.mjs
+tools/w-door-batch.test.mjs
+  cases 22>21, expects 61>57: drove removed: tools/cursors-beat.mjs

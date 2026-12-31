@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import {
-  compose, formatNames, formats, postLoop,
-  renderPiece,
+  compose, diff, formatNames, formats, postLoop, probe,
+  renderPiece, sample,
 } from "../src";
 import { arabicLine, brand, brandAr } from "./fixtures";
 import { seeker } from "./seek";
@@ -65,6 +65,21 @@ describe("Arabic reveals right to left", () => {
     expect(compose(p, brandAr, "1:1").html).toContain('class="rtl"');
   });
 
+  it("puts the first ink on the right half of the frame", async () => {
+    const out = join(dir, "ar.mp4");
+    await renderPiece(p, brandAr, { out, format: "1:1", quality: "draft" });
+    const w = 64;
+    const g = sample(out, 0.95, w, w);
+    const half = (from: number): number => {
+      let s = 0;
+      for (let y = 0; y < w; y++) {
+        for (let x = from; x < from + w / 2; x++) s += g[y * w + x]!;
+      }
+      return s;
+    };
+    expect(half(w / 2)).toBeGreaterThan(half(0));
+  }, 120_000);
+
 });
 
 describe("a 4:5 loop (1080x1350)", () => {
@@ -79,5 +94,34 @@ describe("a 4:5 loop (1080x1350)", () => {
     expect([c.width, c.height]).toEqual([1080, 1350]);
   });
 
+  it("renders at 1080x1350 and the loop is seamless", async () => {
+    await renderPiece(p(), brand, { out: mp4, format: "4:5",
+      quality: "draft" });
+    const info = probe(mp4);
+    expect([info.width, info.height]).toEqual([1080, 1350]);
+    expect(info.frames).toBe(90);
+    const first = sample(mp4, 0);
+    const last = sample(mp4, (info.frames - 1) / 30);
+    expect(diff(first, last)).toBeLessThan(1.5);
+    expect(diff(first, sample(mp4, 1.5))).toBeGreaterThan(2);
+  }, 120_000);
 });
 
+describe("a rendered loop", () => {
+  const img = (): string => slide();
+  const p = () => postLoop(brand, { headline: "Fresh roast daily",
+    accentWords: [1], image: img(), duration: 3 });
+  const mp4 = join(dir, "loop.mp4");
+
+  it("renders with its first and last frames matching", async () => {
+    await renderPiece(p(), brand, { out: mp4, format: "1:1",
+      quality: "draft" });
+    const info = probe(mp4);
+    expect(info.frames).toBe(90);
+    const first = sample(mp4, 0);
+    const last = sample(mp4, (info.frames - 1) / 30);
+    const mid = sample(mp4, 1.5);
+    expect(diff(first, last)).toBeLessThan(1.5);
+    expect(diff(first, mid)).toBeGreaterThan(2);
+  }, 120_000);
+});

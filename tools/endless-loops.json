@@ -29,6 +29,8 @@
   ["if (n > max) { await reader?.cancel()"],
  "packages/connect-tiktok/src/http.ts":
   ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-wordpress/src/http.ts":
+  ["if (n > max) { await reader?.cancel()"],
  "packages/connect-x/src/http.ts": ["if (n > max) { await reader?.cancel()"],
  "packages/connect-youtube/src/http.ts":
   ["if (n > max) { await reader?.cancel()"],

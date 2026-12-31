@@ -503,7 +503,8 @@
    "title": "Engineering requirements",
    "status": "partial",
    "where": [
-    "packages/site-runtime", "packages/host-pg"
+    "packages/site-runtime", "packages/connect-wordpress",
+    "packages/host-pg"
    ],
    "gap": [
     "Static and WordPress paths. No dynamic site backend with",
@@ -517,7 +518,8 @@
    "status": "partial",
    "where": [
     "packages/site-check", "packages/site-audit", "packages/arabic-check",
-    "packages/stranger-test", "packages/site-judge"
+    "packages/stranger-test", "packages/site-judge",
+    "packages/connect-wordpress/src/rollback.ts"
    ],
    "gap": [
     "Browser, contrast, Arabic and re-skin gates run. No WCAG 2.2",
@@ -1039,7 +1041,8 @@
    "title": "Phase 4 — Web Studio",
    "status": "partial",
    "where": [
-    "packages/site-runtime", "packages/site-deploy", "packages/site-check"
+    "packages/site-runtime", "packages/site-deploy", "packages/site-check",
+    "packages/connect-wordpress"
    ],
    "gap": [
     "First phase by owner order (4lh). Quality gate and rollback",
