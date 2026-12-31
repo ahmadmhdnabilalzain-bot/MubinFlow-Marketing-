@@ -1,7 +1,6 @@
 [
  "host-prod/ads-replies-door.ts digest",
  "host-prod/google-ads-doors.ts wireGoogleAds",
- "host-prod/logo-host.ts askForFact",
  "host-prod/order-received.ts tellReceived",
  "host-prod/team-decide.ts actNow",
  "host-prod/threads-renew.ts renewPass",
@@ -26,7 +25,6 @@
  "worker-service/delay-lines.ts send",
  "worker-service/logo-acts.ts say",
  "worker-service/logo-acts.ts say #2",
- "worker-service/logo-acts.ts say #3",
  "worker-service/logo-client.ts logoWake",
  "worker-service/logo-client.ts sayer",
  "worker-service/order-kind.ts tell",
