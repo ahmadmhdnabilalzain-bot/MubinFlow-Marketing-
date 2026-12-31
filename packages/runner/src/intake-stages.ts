@@ -30,6 +30,9 @@ export function stagedReplyProps(
       + "`words` is the client's own words, `id` the sector they match "
       + "from `sectorsWeHold`, or a new kebab-case id when none fits "
       + "(never \"general\").", properties: { words: str, id: str } },
+    asksBack: { enum: [...marketingIntakeKnown(service)], description: "The "
+      + "one line `say` asks the client to confirm, when an answer was "
+      + "sent back to you." },
     floor: { type: "array", description: "The answers the client just "
       + "gave, each against the `field` of its question. `site` is a "
       + "web address, or exactly the word none.", items: {
@@ -122,10 +125,11 @@ export function stagedChatRules(
     + "say what is missing and ask again. Judge by meaning: a name that "
     + "holds such a word is an answer, and what they say again or "
     + "confirm when asked is recorded in their words. To ask whether "
-    + "words sent back are their answer, ask about it alone, "
-    + "quoting their words exactly, one line to a message; their yes "
-    + "counts for that line only. When the client changes an answer, "
-    + "the lines it touches open again.",
+    + "words sent back are their answer, ask about one line to a "
+    + "message and name it in `asksBack`; their yes counts for that "
+    + "line only, so while another is still held, ask it next and name "
+    + "it. Record a yes only when the client confirms. When the client "
+    + "changes an answer, the lines it touches open again.",
     "There is no fixed order and no scripted question: ask whichever "
     + "open line of `questionSet` fits what the client has just said, "
     + "one after another, in your own words and the client's language "
@@ -247,7 +251,8 @@ export function stagedChatRules(
 /** What a client says that is no answer, with what each looks like. */
 const NON_ANSWERS = ["These are no answer to a line, in any wording or "
   + "language:",
-  `- puts it off: "I'll send it later", "بعدين أخبرك", "ba3deen"`,
+  `- puts it off: "I'll send it later", "بعدين أخبرك", "ba3deen", `
+  + `"أشوف وأرد عليك", "I'll tell you after Eid", "ba3dain"`,
   `- hands it to someone else: "my accountant knows", "اسأل أبوي", `
   + `"as2al abooy"`,
   `- asks us back: "what do you think?", "شو رأيكم؟", "enta shu taba?"`,

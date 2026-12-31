@@ -2,9 +2,6 @@
 // each against its line of the list, closed only with what counts as in
 // hand, and what a changed line touches opened again.
 import {
-  MARKETING_POSITIONING_FIELDS, marketingAnswerVague,
-} from "@payroll/contract";
-import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
 } from "@payroll/contract";
 import { marketingPlain, marketingRefusalWord } from "./consent-words";
@@ -16,7 +13,9 @@ import {
   marketingIntakeLine, marketingLineRefusal, marketingLineValue,
   marketingReopened,
 } from "./intake-lines";
-import { marketingSent, marketingSentAgain } from "./intake-ask-once";
+import {
+  marketingAskBack, marketingSent, marketingSentAgain,
+} from "./intake-ask-once";
 import { marketingPutOff, marketingRetracts } from "./intake-words";
 import { marketingWords } from "./chat-words";
 
@@ -27,18 +26,11 @@ export const tooLong = (what: string, max: number) =>
 export const marketingIntakeSpoke = (st: MarketingIntakeChatState) =>
   st.turns.some((t) => t.from === "client");
 
-const ASKED = new Set<string>(MARKETING_POSITIONING_FIELDS);
-
-/** A story is counted in the client's own words (5dv); a thin answer
- * stays open, however often it comes. */
+/** A story is counted in the client's own words (5dv). */
 function closeRefusal(st: MarketingIntakeChatState, field: string,
   v: string, own: string, kept = false) {
   const q = marketingIntakeLine(st.service, field)!;
-  if (ASKED.has(field) && marketingAnswerVague(v)) {
-    return `"${field}" is too general: say what you have and ask for `
-      + "exactly what is missing, with two answers from research";
-  }
-  return marketingLineRefusal(q, q.minWords ? own : v, kept);
+  return marketingLineRefusal(q, q.minWords ? own : v, kept, true);
 }
 
 type Given = NonNullable<MarketingIntakeAgentTurn["floor"]>[number];
@@ -141,10 +133,7 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       const lists = !closeRefusal(st, f.field, v, own, true);
       if (lists) sentBack = marketingSent(sentBack, st, f.field, v);
       problems.push(closeRefusal(st, f.field, v, own)!
-        + (lists ? " Tell them plainly what you understood and ask if "
-          + "that is their answer, about this one line, quoting their "
-          + "words exactly; if they say it again or confirm it, record "
-          + "it." : ""));
+        + (lists ? marketingAskBack(sentBack[f.field]!) : ""));
       // taken back: the earlier words stay shown, to confirm or change
       const had = floor[f.field];
       if (had && marketingRetracts(own || v)) {

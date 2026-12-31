@@ -25,8 +25,9 @@ type State = MarketingIntakeChatState;
 const chat = (service: Service) => ({ service, floor: {}, turns: [] }) as
   unknown as State;
 /** We ask back, quoting the words held for this line. */
-const asked = (st: State, field: string): State => ({ ...st, turns:
-  [...st.turns, { from: "agent" as const, at: "2026-12-31",
+const asked = (st: State, field: string): State => ({ ...st,
+  askedBack: { field, turn: st.turns.length },
+  turns: [...st.turns, { from: "agent" as const, at: "2026-12-31",
     text: `You said "${st.sentBack?.[field]?.value}": is that it?` }] });
 /** The client says `text` and the agent records `value`. */
 function says(st: State, field: string, text: string, value = text) {

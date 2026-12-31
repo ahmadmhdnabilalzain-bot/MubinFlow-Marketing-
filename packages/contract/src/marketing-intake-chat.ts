@@ -185,7 +185,13 @@ export const MarketingIntakeChatState = z.strictObject({
   sentBack: z.record(marketingData(40), z.strictObject({
     value: marketingData(600),
     // bound: count: a turn index
-    turn: z.number().int().min(0) })).optional(),
+    turn: z.number().int().min(0),
+    // bound: count: times a guard sent this line back
+    times: z.number().int().min(1).optional() })).optional(),
+  /** The held line our message at this turn asks back. */
+  askedBack: z.strictObject({ field: marketingData(40),
+    // bound: count: a turn index
+    turn: z.number().int().min(0) }).optional(),
   /** The lines the client's yes was given over: none is added after. */
   confirmedLines: z.array(marketingData(40)).max(200).optional(),
   /** The draft brief: the agent's own headings, its own words. */

@@ -4,6 +4,7 @@
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
 import type { MarketingChatAsks } from "./intake-chat-colleague";
+import { marketingAsking, marketingSaidTwice } from "./intake-ask-once";
 import { MARKETING_SETTLE } from "./intake-chat-brief";
 import type { MarketingDeclared } from "@payroll/contract";
 import type { MarketingSaidYes } from "./intake-chat-examples";
@@ -54,6 +55,8 @@ export type MarketingIntakeAgentTurn = MarketingChatAsks & {
   /** Lines filled from what was read, to be shown to the client. */
   found?: { field: string; value: string; from: string[] }[]
     | undefined;
+  /** The held line `say` asks the client to confirm. */
+  asksBack?: string | undefined;
   floor?: { field: string; value: string;
     from?: number[] | undefined;
     answer?: "yes" | "no" | "unclear" | undefined;
@@ -227,9 +230,10 @@ export function marketingChatApply(st: MarketingIntakeChatState,
       + "client in `say`, line by line, in the same words (not shown: "
       + `${marketingScopeMissing(t.say, s.deliverables)
         .join(" | ")})`] : [])];
+  problems.push(...marketingSaidTwice(st, t.say));
   // a refused turn still keeps what was sent back or taken back
   if (problems.length > 0) {
-    return { ok: false, problems, kept: heldOver(st, f) };
+    return { ok: false, problems, kept: heldOver(st, f, t.asksBack) };
   }
   const scenario = marketingChatScenario({ floor: f.floor,
     service: st.service });
@@ -243,6 +247,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     floor: marketingExamplesLine(f.floor, s.benchmarks, at),
     ...(f.declined ? { declined: f.declined } : {}),
     prefilled: left, readFrom: f.readFrom, sentBack: f.sentBack,
+    askedBack: marketingAsking(st, f.sentBack, t.asksBack),
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
       sectorWords: sec.sectorWords ?? "",
@@ -270,7 +275,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
 /** What outlives a refused turn: the words a guard sent back, and an
  * answer the client took back, to confirm. */
 function heldOver(st: MarketingIntakeChatState,
-  f: ReturnType<typeof marketingFloorOf>):
+  f: ReturnType<typeof marketingFloorOf>, asksBack: string | undefined):
 Partial<MarketingIntakeChatState> {
   const floor = { ...st.floor };
   const prefilled = { ...st.prefilled };
@@ -279,8 +284,10 @@ Partial<MarketingIntakeChatState> {
     prefilled[k] = "read";
   }
   // a line confirmed in a refused turn is not recorded: it stays held
-  return { ...(f.sentBack ? { sentBack: { ...st.sentBack, ...f.sentBack } }
-    : {}),
+  const held = { ...st.sentBack, ...f.sentBack };
+  const askedBack = marketingAsking(st, held, asksBack);
+  return { ...(f.sentBack ? { sentBack: held } : {}),
+    ...(askedBack ? { askedBack } : {}),
     ...(f.withdrawn.length ? { floor, prefilled } : {}) };
 }
 

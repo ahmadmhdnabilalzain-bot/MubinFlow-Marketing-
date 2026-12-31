@@ -30825,12 +30825,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-ask-once.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// A word guard may ask again, it may never lock (LEDGER ",
-    "5dq): what it ⏎ // a bare yes or no is never the fact ",
-    "itself"
+    "5dq): what it"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31340,11 +31339,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-lines.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// as in hand, never with a bare yes or no where a fact is ",
-    "needed, never"
+    "needed, never ⏎ /** A bare yes is never the fact; on a ",
+    "line that holds a name, \"تمام\""
    ],
    "check": "code",
    "evidence": [

@@ -1,5 +1,6 @@
-// On the real chat (LEDGER 5dq): a confirmation is the whole message,
-// and it confirms only the one line asked just before it.
+// On the real chat (LEDGER 5dq): the record says which held line our
+// message asked back; a yes to it keeps that one, unless the message
+// also puts off, says no or asks.
 import { describe, expect, it } from "vitest";
 import {
   BRAND_NONE, BRIEF, chatRig, GUARD, NEW_FLOOR, READBACK,
@@ -13,9 +14,12 @@ const turn = (over: Record<string, string>) => ({ ...base,
     ? { field: f.field, value: over[f.field]! } : f) });
 /** A later turn: only these lines. */
 const only = (over: Record<string, string>) => ({ ...base,
-  floor: Object.entries(over).map(([field, value]) => ({ field, value })) });
+  floor: Object.entries(over).map(([field, value]) => ({ field, value })),
+  ...{} as { asksBack?: string } });
 /** Our question; as the retry after a refusal, it records the rest. */
-const asks = (say: string, held: string[] = ["offer"]) => ({ ...base, say,
+const asks = (say: string, held: string[] = ["offer"],
+  asksBack?: string) => ({ ...base, say,
+  ...(asksBack ? { asksBack } : {}) as { asksBack?: string },
   floor: NEW_FLOOR.filter((f) => !held.includes(f.field)) });
 /** Words of ours alone. */
 const talks = (say: string) => ({ say } as ReturnType<typeof only>);
@@ -32,19 +36,19 @@ async function held(sent: Record<string, string>, question: Turn,
   await h.chat.start({ client: "demo-bakery", order: "o-1",
     service: "website" });
   await h.chat.reply("demo-bakery", "Here it is.");
-  let kept: string[] = [];
   return Object.assign(async (words: string) => {
     const r = await h.chat.plain("demo-bakery", words);
     if (!r.ok) throw new Error(r.message);
-    kept = Object.keys(r.state.sentBack ?? {}).sort();
     return r.state.floor;
-  }, { sentBack: () => kept });
+  }, { notices: () => h.seen.map((x: any) => x.notice ?? "").join(" ") });
 }
 const YES = only({ offer: "yes" });
 
-describe("the confirmation is the whole message", () => {
+describe("a yes to the line asked back", () => {
   it.each(["yes", "Yes, that is my offer.", "yes please", "نعم صح",
-    "eh akeed", "later", "thanks, later"])("keeps it: %s", async (v) => {
+    "eh akeed", "ok", "تمام", "اوكي", "هيه", "ايه والله", "أكيد طبعا",
+    "yes it is", "yes 👍", "Yes I confirm", "later", "thanks, later"])(
+    "keeps it: %s", async (v) => {
     const say = await held({ offer: "later" }, OFFER,
       v.includes("later") ? only({ offer: "later" }) : YES);
     expect((await say(v))["offer"]?.value).toBe("later");
@@ -58,51 +62,53 @@ describe("the confirmation is the whole message", () => {
       expect((await say(v))["offer"]).toBeUndefined();
     }
   });
+  it("takes another answer in the held one's place", async () => {
+    const say = await held({ offer: "later" }, OFFER,
+      only({ offer: "Cakes for offices" }));
+    expect((await say("no, cakes for offices"))["offer"]?.value)
+      .toBe("Cakes for offices");
+  });
+  it.each(["Is 'later' your offer?", "So *later* is it?", "[later]?",
+    "Is that all right?"])("reads the record, not our marks: %s",
+    async (question) => {
+      const say = await held({ offer: "later" }, asks(question), YES);
+      expect((await say("yes, that's right"))["offer"]?.value)
+        .toBe("later");
+    });
 });
 
 describe("it counts for the line last asked, and one only", () => {
-  const two = { offer: "later", goal: "no idea" };
-  const both = only({ offer: "yes", goal: "yes" });
-  const HELD = ["offer", "goal"];
-  it("records neither on one yes to two", async () => {
-    const say = await held(two, asks('Is "later" your offer, and "no '
-      + 'idea" your audience?', HELD), both);
+  const HELD = ["offer", "payHow"];
+  const two = { offer: "normal", payHow: "normal" };
+  const both = only({ offer: "yes", payHow: "yes" });
+  it("keeps the one the record says this message asks", async () => {
+    const say = await held(two, asks("Normal is how you take payment?",
+      HELD, "payHow"), both, only({ payHow: "yes" }));
     const floor = await say("yes");
+    expect(floor["payHow"]?.value).toBe("normal");
     expect(floor["offer"]).toBeUndefined();
-    expect(floor["goal"]).toBeUndefined();
-    // each was held: its own words given again keep it
-    expect(say.sentBack()).toEqual(["goal", "offer"]);
   });
-  it("records only the asked one, the other after its own yes",
-    async () => {
-      const say = await held(two,
-        asks('You said "later": is that your offer?', HELD),
-        only({ offer: "yes", goal: "yes" }),
-        { ...only({ offer: "yes" }),
-          say: 'And "no idea": is that your goal?' },
-        only({ goal: "yes" }));
-      const first = await say("yes");
-      expect(first["offer"]?.value).toBe("later");
-      expect(first["goal"]).toBeUndefined();
-      expect((await say("yes"))["goal"]?.value).toBe("no idea");
-    });
+  it("asks the other after, each on its own yes", async () => {
+    const say = await held(two, asks("Your offer: normal?", HELD), both,
+      { ...only({ offer: "yes" }), say: "And to pay: normal?",
+        asksBack: "payHow" }, only({ payHow: "yes" }));
+    const first = await say("yes");
+    expect(first["offer"]?.value).toBe("normal");
+    expect(first["payHow"]).toBeUndefined();
+    expect((await say("yes"))["payHow"]?.value).toBe("normal");
+  });
   it("confirms nothing after a turn about something else", async () => {
     const say = await held({ offer: "later" }, OFFER,
       talks("And what colours do you like?"), YES);
     await say("blue and cream");
     expect((await say("yes"))["offer"]).toBeUndefined();
   });
-  it("does not confirm a line the question never named", async () => {
-    const say = await held({ offer: "later" },
-      asks("Is that all right?"), YES);
-    expect((await say("yes"))["offer"]).toBeUndefined();
-  });
-  it("records one line on one yes to the same words twice", async () => {
-    const say = await held({ offer: "later", goal: "later" },
-      asks('You said "later": is that your offer?', ["offer", "goal"]),
-      only({ offer: "yes", goal: "yes" }), only({ offer: "yes" }));
-    const floor = await say("yes");
-    expect(floor["offer"]?.value).toBe("later");
-    expect(floor["goal"]).toBeUndefined();
+  it("never puts a question a third time in the same words", async () => {
+    const same = talks("Is that your offer?");
+    const say = await held({ offer: "later" }, asks(same.say), same, same,
+      talks("For example: cakes to order. Is yours like that?"));
+    await say("hm, one thing");
+    await say("and another");
+    expect(say.notices()).toMatch(/another way/);
   });
 });

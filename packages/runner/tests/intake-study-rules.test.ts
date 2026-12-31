@@ -34,8 +34,8 @@ it.each(MARKETING_INTAKE_SERVICES)(
     expect(stagedChatRules(service)).toContain("A put-off, a non-answer "
       + "or \"look at my page\" is never saved as an answer: save "
       + "nothing, say what is missing and ask again.");
-    expect(stagedChatRules(service)).toContain("ask about it alone, "
-      + "quoting their words exactly, one line to a message");
+    expect(stagedChatRules(service)).toContain("ask about one line to "
+      + "a message and name it in `asksBack`");
   });
 
 it.each([/for a page, open it and propose what you read for their yes/,
@@ -59,4 +59,6 @@ it.each(MARKETING_INTAKE_SERVICES)(
       expect(rules).toContain(example);
     }
     expect(rules).toContain("A true name may look like one of these");
+    for (const later of ["أشوف وأرد عليك", "I'll tell you after Eid",
+      "ba3dain"]) expect(rules).toContain(later);
   });

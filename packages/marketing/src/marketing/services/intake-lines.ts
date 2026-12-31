@@ -6,7 +6,10 @@ import {
   MARKETING_CHAT_ASKED, MARKETING_SECTORS, type MarketingIntakeChatState,
   type MarketingIntakeQuestion, type MarketingIntakeService,
 } from "@payroll/contract";
-import { marketingLineNames, marketingNamesRefusal } from "./intake-canon";
+import { marketingLineNames } from "./intake-canon";
+import {
+  marketingGuarded, marketingNoneFits, type MarketingIntakeAsked,
+} from "./intake-guards";
 import {
   marketingIntakeFieldsFor, marketingIntakeSet,
 } from "./intake-chat-sets";
@@ -14,16 +17,11 @@ import {
   marketingOrderAsk, marketingSaysNone, marketingServiceWaits,
 } from "./service-order";
 import {
-  marketingBareNo, marketingBareNone, marketingBareYes, marketingPutOff,
-  marketingKnowsNone, marketingOnlyPutOff,
-  marketingPromised, marketingSaidBare, marketingSaysAll,
-  marketingSaysNothing,
+  marketingBareYes, marketingPutOff, marketingKnowsNone, marketingPromised,
+  marketingSaidBare, marketingSaysAll,
 } from "./intake-words";
 
-/** A line that a "none" cannot close: the service needs the thing; and
- * one a skip rule reads, which holds only canonical names. */
-export type MarketingIntakeAsked = MarketingIntakeQuestion
-  & { waitsFor?: string; ruled?: boolean };
+export type { MarketingIntakeAsked };
 
 const NOTHING = { logo: false, site: false };
 
@@ -41,67 +39,26 @@ export function marketingIntakeLine(service: MarketingIntakeService,
     ...(waits ? { waitsFor: service } : {}) };
 }
 
-const PENDING = new RegExp("\\b(in (the )?process|applied|pending|not "
-  + "(yet )?(issued|received)|being (issued|processed))\\b");
-const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
-  + "(choice|call)|whatever you (think|like|want|prefer)|as you (like|"
-  + "wish))\\b");
-const REFUSE = /^((i|we) )?(refuse|won't|will not)\b/;
-
-/** Lines where having none is a real answer: the list says which. */
-const noneFits = (q: MarketingIntakeAsked) => q.free === true
-  || q.takesNone === true || q.field === "assets" || q.records === "assets";
-
-/** A bare yes, or a no or none where none is no answer. */
-function bareRefusal(q: MarketingIntakeAsked, v: string) {
-  if (q.answer === "consent") return undefined;
-  const no = marketingBareNo(v) || marketingBareNone(v);
-  const short = marketingBareYes(v) || (no && !noneFits(q));
-  return short ? `"${q.field}" needs ${String(q.inHand)}; a `
-    + "yes or no alone is not it" : undefined;
-}
-
-/** A put-off, a pending licence, a word that says nothing, or the
- * choice handed to us. */
-function emptyRefusal(q: MarketingIntakeAsked, v: string,
-  kept: boolean) {
-  // a free line has none as an answer: only a promise to send waits
-  if (q.free === true) {
-    return marketingPromised(v) ? `"${q.field}" stays open: the client `
-      + "will send them; say we can also start with our own direction, "
-      + 'and if they accept, record "none"' : undefined;
-  }
-  const off = q.named === true ? marketingOnlyPutOff : marketingPutOff;
-  if (!kept && off(v)) {
-    return `"${q.field}" stays open: the client will say later, and the `
-      + "order waits for it; say what to come back with";
-  }
-  if (q.field === "licence" && PENDING.test(v)) {
-    return `"licence" stays open: the order waits for the licence; tell the `
-      + "client to come back with it";
-  }
-  if (!kept && q.answer !== "consent" && !q.ruled
-    && marketingSaysNothing(v)) {
-    return `"${q.field}" is not answered yet: say what is missing and ask `
-      + "again";
-  }
-  if (DECIDE.test(v)) {
-    return q.answer === "taste" ? `"${q.field}": make the choice, tell the `
-      + "client, and record the choice they confirm"
-      : `"${q.field}": "you decide" never settles this; ask for it`;
-  }
-  return undefined;
+/** A bare yes is never the fact; on a line that holds a name, "تمام"
+ * may be the name itself. */
+function bareYes(q: MarketingIntakeAsked, v: string) {
+  return q.answer !== "consent" && marketingBareYes(v)
+    && !(q.named === true && v === "تمام")
+    ? `"${q.field}" needs ${String(q.inHand)}; a yes or no alone is `
+      + "not it" : undefined;
 }
 
 /** What is stored: no idea where none is an answer is none. */
 export const marketingLineValue = (q: MarketingIntakeAsked | undefined,
-  v: string) => q !== undefined && noneFits(q) && (marketingKnowsNone(v)
+  v: string) => q !== undefined && marketingNoneFits(q)
+  && (marketingKnowsNone(v)
     || (q.free === true && marketingPutOff(v) && !marketingPromised(v)))
   ? "none" : v;
 
 /** Why this answer does not close the line; nothing when it does. */
 export function marketingLineRefusal(q: MarketingIntakeAsked,
-  value: string, kept = false): string | undefined {
+  value: string, kept = false,
+  chat = false): string | undefined {
   const v = marketingSaidBare(value);
   if (q.waitsFor !== undefined && marketingSaysNone("logo", v)) {
     return `"${q.field}" stays open. ${marketingOrderAsk(q.waitsFor,
@@ -110,23 +67,8 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
   }
   if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
   if (q.takesAll === true && marketingSaysAll(v)) return undefined;
-  const empty = emptyRefusal(q, v, kept) ?? bareRefusal(q, v);
-  if (empty || q.free === true) return empty;
-  if (REFUSE.test(v) || (q.answer === "consent" && marketingBareNo(v)
-    && q.mayRefuse !== true)) {
-    return `"${q.field}": the client has not agreed: it stays open; say `
-      + "why it is needed";
-  }
-  const dashed = v.replace(/\s+/g, "-");
-  if (q.oneOf && q.oneOf.filter((c) => dashed.includes(c)).length !== 1) {
-    return `"${q.field}" is one of ${q.oneOf.join(", ")}: say which you `
-      + "recommend and why, and record their pick";
-  }
-  if (v.split(/\s+/).length < (q.minWords ?? 0)) {
-    return `"${q.field}" needs the whole story: ask deeper until a `
-      + "stranger could write that page from it";
-  }
-  return q.ruled ? marketingNamesRefusal(q.field!, value) : undefined;
+  return bareYes(q, v)
+    ?? (kept ? undefined : marketingGuarded(q, v, value, chat));
 }
 
 /** A profile, a chat link or a map is not a website of their own. */

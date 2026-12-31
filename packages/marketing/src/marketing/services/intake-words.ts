@@ -39,10 +39,9 @@ const ALONE = rx(`^(${joined(MARKETING_PUT_OFF.alone)})$`);
 const RETRACTS = rx(`(${joined(MARKETING_PUT_OFF.retracts)})`);
 
 const NONES = rx(`^(${joined(MARKETING_PUT_OFF.nones)})$`);
-const YESES = joined(MARKETING_PUT_OFF.confirms);
-const POLITE = joined(MARKETING_PUT_OFF.politeness);
-const CONFIRMS = rx(`^((${POLITE}) )*(${YESES})( (${YESES}|${POLITE}))*$`);
-const AROUND = rx(`^((${POLITE}) )+|( (${POLITE}))+$`);
+/** The words with the please and thanks around them left off. */
+export const marketingSaidAlone = (text: string) =>
+  unfilled(marketingSaidWords(text));
 
 /** They know of none, said as not knowing any. */
 export const marketingKnowsNone = (value: string) =>
@@ -51,14 +50,6 @@ export const marketingKnowsNone = (value: string) =>
 /** The words alone: no punctuation between them. */
 export const marketingSaidWords = (text: string) => marketingSaidPlain(text)
   .replace(/[.,!?:;…"“”«»()،؛؟-]+/gu, " ").replace(/\s+/g, " ").trim();
-
-/** The words with a please or thanks around them left off. */
-export const marketingUnpolite = (text: string) =>
-  marketingSaidWords(text).replace(new RegExp(AROUND, "gu"), "");
-
-/** The whole message says it is so, and nothing else. */
-export const marketingConfirms = (text: string) =>
-  CONFIRMS.test(marketingSaidWords(text));
 
 /** What they say takes back the answer they gave. */
 export const marketingRetracts = (value: string) =>
@@ -145,6 +136,11 @@ const YES = rx(`^(${YES_ONE}|no)([ ,،]+(we|they|i|it|do|does|is|are|have|`
   + `has|of course|please|thanks?|${YES_ONE}))*$`);
 const NO = rx("^(no|nope|no thanks|لا|لأ|كلا)$");
 const NONE = rx("^(none|nothing|لا شي|لا شيء|ولا شي|ما في|لا يوجد)$");
+
+/** What no yes outweighs: a put-off, a no or a question anywhere in
+ * the message. */
+export const marketingVetoed = (text: string) => /[?\u061f]\s*$/u.test(text)
+  || clauses(text).some((c) => off(c) || WHEN.test(c) || NO.test(c));
 
 /** A yes and nothing else. */
 export const marketingBareYes = (value: string) =>

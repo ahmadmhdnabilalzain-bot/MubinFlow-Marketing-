@@ -188,6 +188,27 @@ describe("in the chat", () => {
     expect(a.ok && a.state.ready).toBe(true);
   });
 
+  // a put-off no word list knows is the reader's to catch (5dq)
+  it.each(["أشوف وأرد عليك", "I'll tell you after Eid", "ba3dain"])(
+    "reopens the line by name when the reader says no: %s", async (v) => {
+      const sent = { ...ready, floor: NEW_FLOOR.map((f) =>
+        f.field === "offer" ? { field: "offer", value: v } : f) };
+      const no = { ...YES, lines: NEW_FLOOR.map((f) =>
+        f.field === "offer" ? { field: f.field, whole: false,
+          missing: "what they sell" } : { field: f.field, whole: true }) };
+      const h = await chatRig([() => ({ say: "What do you sell?" }),
+        () => sent, () => ({ say: "What do you sell?" })], [no, no]);
+      await h.chat.start({ client: "demo-bakery", order: "o-1",
+        service: "website" });
+      const a = await h.chat.reply("demo-bakery", v);
+      expect(a.ok && a.state.floor["offer"]).toBeUndefined();
+      expect(a.ok && a.state.ready).toBeFalsy();
+      expect(h.seen.map((x: any) => x.notice ?? "").join(" "))
+        .toContain("offer: missing what they sell");
+      expect(await marketingListMissing(h.r.ports.store, "demo-bakery",
+        "website", "o-1")).not.toEqual([]);
+    });
+
   it("keeps a withdrawn answer marked to confirm", async () => {
     const gone = { ...ready, ready: false, floor: [{ field: "offer",
       value: "let me check that again" }] };
