@@ -3,7 +3,7 @@
 // job's order record is written to `order-file/cap.json`, where the
 // usage gateway reads it. A job with no cap refuses its paid calls at
 // the gateway; nothing here invents one.
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import {
@@ -12,13 +12,18 @@ import {
   type MarketingFolderFile, type MarketingRunner,
   type MarketingStore, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
+import { forOrder } from "./order-words";
 import { withOrderFile } from "../../../tools/lib/sector-bar-door.mjs";
 
 /** `work` with the client's website order file named where one stands:
- * the sector guides of a website call are read from it (5af). */
-export function inOrderFile<T>(client: string, work: () => T): T {
+ * the sector guides of a website call are read from it (5af). A `job`
+ * that is not the file's own never reads it. */
+export function inOrderFile<T>(client: string, work: () => T,
+  job?: string): T {
   const file = orderFileOf(client);
-  return file ? withOrderFile(file, work) : work();
+  const own = file && job ? (JSON.parse(readFileSync(file, "utf8")) as
+    { jobNumber?: string }).jobNumber : undefined;
+  return file && (!own || own === job) ? withOrderFile(file, work) : work();
 }
 
 /** The client's website order file, where one stands. */
@@ -113,7 +118,14 @@ export const unheardRow = (store: MarketingStore, at: () => string) =>
 export function withJobCap(runner: MarketingRunner,
   store: MarketingStore, jobsRoot: string): MarketingRunner {
   const run: MarketingRunner["run"] = async (client, ask) => {
-    const out = await inOrderFile(client, () => runner.run(client, ask));
+    const job = ask.task.jobNumber;
+    const call = () => runner.run(client, ask);
+    const host = { ports: { store } as never,
+      time: { iso: () => new Date().toISOString() } as never };
+    // an internal job of ours serves no client's order
+    const out = await inOrderFile(client, () => !job
+      || job.startsWith("INT-") ? call()
+      : forOrder(host, client, job, "job", call), job);
     if (out.ok) await seatRow(store, client, ask.task, out.run);
     return out;
   };

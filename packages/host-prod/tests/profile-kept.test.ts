@@ -18,17 +18,11 @@ import {
 } from "../src/client-profile";
 import type { ProdHost } from "../src/build";
 
-const nothing = async () =>
-  ({ ok: false as const, code: "not-found" });
+const nothing = async () => ({ ok: false as const });
 const host = { time: { iso: () => "2026-12-24T10:00:00.000Z" },
   db: { query: async () => { throw new Error("the wrong store"); } },
   ports: { store: { get: nothing,
-    // a paid order's client has a chat on file (5dp)
-    list: async (client: string, kind: string) => ({ ok: true as const,
-      records: kind !== "intake-chat" ? [] : [{ record: { client,
-        service: "website", floor: {}, turns: [
-        { from: "client", text: "a website for my lockers",
-          at: "2026-12-24T09:00:00.000Z" }] } }] }) } },
+    list: async () => ({ ok: true as const, records: [] }) } },
 } as unknown as ProdHost;
 const tmp = () => mkdtempSync(path.join(tmpdir(), "kept-"));
 const PICKS = ["c1", "c2", "c3", "c4", "c5"];

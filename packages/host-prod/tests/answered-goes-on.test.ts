@@ -7,9 +7,7 @@ import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { runnerSteps, runnerTick, type OrderDeps } from "../src";
-import {
-  chatOnFile, CLIENT, freshDb, hand, host,
-} from "./kit";
+import { CLIENT, freshDb, hand, host } from "./kit";
 
 vi.spyOn(console, "warn").mockImplementation(() => {});
 vi.spyOn(console, "error").mockImplementation(() => {});
@@ -42,7 +40,6 @@ async function walk(throws: number) {
   const h = await host(await freshDb(), { now: clock });
   await h.ports.store.create(CLIENT, "client-file", { client: CLIENT,
     number: "C-0012", strict: false, createdAt: h.time.iso() });
-  await chatOnFile(h, ORDER);
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "wr-")),
     "order.json");
   fs.writeFileSync(file, JSON.stringify({ orderId: ORDER }));

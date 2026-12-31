@@ -53,5 +53,5 @@ export const gateSeat = (store: MarketingStore) =>
     const call = () => withUsage({ ...SEAT, ...(job ? { job } : {}),
       ...(order ? { order } : {}),
       ...(services ? { services } : {}) }, work);
-    return inOrderFile(p.client, call);
+    return inOrderFile(p.client, call, job);
   };

@@ -1,8 +1,9 @@
 [
- "host-prod/chat-talk-clock.ts run",
+ "host-prod/chat-talk-clock.ts settle",
  "host-prod/job-rows-step.ts raise",
  "host-prod/job-usage.ts seatRow",
  "host-prod/job-usage.ts unheardRow",
+ "host-prod/order-words.ts read",
  "host-prod/plan-held.ts planHeld",
  "host-prod/services-held.ts servicesOrRow",
  "marketing/marketing/services/chat-silence.ts marketingChatSilent",

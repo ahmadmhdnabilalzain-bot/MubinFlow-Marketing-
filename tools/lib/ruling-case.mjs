@@ -22,24 +22,42 @@ const briefSaid = (job, dir) => {
   }
 };
 
-const writers = new AsyncLocalStorage();
+// one for the process, however this module was loaded
+const HELD = Symbol.for('mf.order-words');
+globalThis[HELD] ??= { order: new AsyncLocalStorage(),
+  said: new AsyncLocalStorage(), strict: false };
+const held = globalThis[HELD];
+const SERVED =
+  /^(website|organic-social|social-content|logo-|seo-geo|search|paid-)/;
 
-/** `work()`, the app's chat written again right before each ruling. */
-export const withChatWriter = (write, work) => writers.run(write, work);
+/** `work()` on one client's order: `read()` gives that order's
+ * { brief, words } right before each ruling in it. */
+export const withOrderWords = (of, read, work) =>
+  held.order.run({ ...of, read }, work);
 
-/** `ask()`, after the chat is written where a writer is in hand. */
+/** The app's switch: a service's ruling with no order in hand stops. */
+export const requireOrderWords = () => { held.strict = true; };
+
+/** `ask()`, after the order's words are read where an order is in hand. */
 export const chatFirst = (ask) => {
-  const write = writers.getStore();
-  return write ? Promise.resolve(write()).then(ask) : ask();
+  const of = held.order.getStore();
+  return of ? Promise.resolve(of.read())
+    .then((got) => held.said.run(got, ask)) : ask();
 };
 
-/** The chat the app wrote on its order; with none it is not ruled on. */
-function appChat({ chatSaid }) {
-  if (!chatSaid?.length) {
-    throw new Error('no ruling: the app started this order and the '
-      + 'client\'s chat is not written on it');
+// what a ruling is shown of the order in hand, or a stop
+function caseInHand(at) {
+  const got = held.said.getStore();
+  if (got?.words?.length) {
+    return ['--- the client\'s brief ---', got.brief,
+      '--- the client\'s own words ---', got.words.join('\n')].join('\n\n');
   }
-  return chatSaid.join('\n');
+  if (held.order.getStore() || (held.strict && SERVED.test(at.service ?? '')
+    && at.step !== 'chat-talk')) {
+    throw new Error(`no ruling: no order in hand, or no words of the client `
+      + `on it (job ${at.job ?? 'none'})`);
+  }
+  return null;
 }
 
 const NONE = 'The client\'s own words are not attached: ';
@@ -53,8 +71,8 @@ function wordsSaid(dir, job) {
   }
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   const { amendments } = contextParts(order);
-  // the transcript serves only an order that never had the app behind it
-  const talk = order.fromApp ? appChat(order) : chatOf(order);
+  // every chat of the client, where the host wrote them on the order
+  const talk = order.chatSaid?.join('\n') || chatOf(order);
   const said = [talk, amendments].filter((x) => x && x !== 'none recorded');
   if (said.length) return said.join('\n\n');
   // a client's order is never ruled on without the client's words
@@ -67,6 +85,8 @@ function wordsSaid(dir, job) {
 
 /** The brief and the words of the order `at` = { job, root } works on. */
 export function rulingCase(at = usageContext()) {
+  const inHand = caseInHand(at);
+  if (inHand) return inHand;
   const dir = at.job && at.root ? jobDir(at.root, at.job) : null;
   const none = 'this call runs outside an order\'s folder';
   return ['--- the client\'s brief ---',

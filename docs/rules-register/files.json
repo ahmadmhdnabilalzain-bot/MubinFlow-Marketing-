@@ -26321,12 +26321,11 @@
   },
   {
    "id": "packages/engine/src/marketing/talk-wake.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// a note, not a try a person asked for. A hold for a no ",
-    "is never woken. ⏎ /** What follows a wake whose asking ",
-    "never reached its seat. */"
+    "is never woken."
    ],
    "check": "code",
    "evidence": [
@@ -27814,11 +27813,12 @@
   },
   {
    "id": "packages/host-prod/src/job-usage.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// usage gateway reads it. A job with no cap refuses its ",
-    "paid calls at"
+    "paid calls at ⏎ * that is not the file's own never reads ",
+    "it. */"
    ],
    "check": "code",
    "evidence": [
