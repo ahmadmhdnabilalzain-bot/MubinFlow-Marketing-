@@ -9,6 +9,7 @@ import { costTruth, renderCost } from "./lib/spend-cost-report.mjs";
 import { missing } from "./lib/spend-report.mjs";
 import { estimateCall, readAnswer, readRequest }
   from "./lib/usage-meter.mjs";
+import { renderReport } from "./usage-report.mjs";
 import { spendProblems } from "./lib/spend-rule.mjs";
 
 const x = (path, method, body) => readRequest(`https://api.x.com/2/${path}`,
@@ -56,8 +57,19 @@ test("a call with only its pending spend line is still missing", () => {
 const u = (o) => ({ at: "2026-12-16T10:00:00.000+04:00", job: "INT-t",
   step: "a", role: "r", provider: "google", model: "m", costUsd: 0.01,
   outcome: "ok", status: 200, requestId: "q", ...o });
+const report = (lines, cap) => renderReport({ job: "INT-t",
+  at: "delivery", balance: false }, lines, cap);
 
+test("a job with no cap is not over its cap", async () => {
+  assert.match(await report([u({})], null), /Within cap: yes/);
+});
 
+test("a call that may have been charged counts against the cap",
+  async () => {
+    const lost = u({ costUsd: "unknown", outcome: "timeout",
+      estimateUsd: 5, status: null });
+    assert.match(await report([lost], 1), /Within cap: no/);
+  });
 
 test("a cap flag with no figure sets no cap", () => {
   const bad = spendProblems({ cap: true, by: "a", said: "b" });

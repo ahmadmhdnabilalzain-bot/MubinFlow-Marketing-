@@ -78,3 +78,8 @@ test('4ot: a planted new frame-cutting file is caught', () => {
   assert.equal(have.has(hit[0]), false); // unlisted: the first test fails
 });
 
+test('4ox: the notes rows really route (planted: a frame path)', () => {
+  const src = fs.readFileSync('tools/pack-beat.mjs', 'utf8');
+  assert.doesNotMatch(src, /frames:v/);
+  assert.match(src, /scroll\.webm/);
+});

@@ -402,6 +402,26 @@
    "path": "tools/talk-probes/card-preview.mjs",
    "status": "not-claude",
    "why": "draws a one-colour stand-in picture with ffmpeg; no model call"
+  },
+  {
+    "path": "packages/motion-html/src/probe.ts",
+    "status": "not-claude",
+    "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+    "path": "tools/lib/export-probe.mjs",
+    "status": "not-claude",
+    "why": "reads a frame header of an export; no model call"
+  },
+  {
+    "path": "tools/lib/pace-review.mjs",
+    "status": "not-claude",
+    "why": "measures frame change in code; no model call"
+  },
+  {
+    "path": "tools/props-3d.mjs",
+    "status": "not-claude",
+    "why": "ffmpeg or pixel work; no model call"
   }
  ]
 }

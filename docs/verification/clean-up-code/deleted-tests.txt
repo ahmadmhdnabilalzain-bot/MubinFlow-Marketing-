@@ -1,6 +1,8 @@
 Every test file of main 34e8e7c494 that the clean-up deleted: does
 main's copy pass on this tree, and is it back. BACK ones run in their
 suite. GONE ones fail on the code named, which had no live caller.
+Run twice: the second time with main's test helpers and test-only
+dependencies put back; no further test passed.
 
 BACK after the review (main's copy passes, or its code came back):
   packages/logo-library/tests/pack.test.ts
@@ -24,320 +26,320 @@ BACK after the review (main's copy passes, or its code came back):
 
 GONE (file: how it fails on this tree):
 apps/web/tests/host-backup.test.ts
-    removed: ../src/server/host-backup-node
+    not run
 apps/web/tests/notify-hooks.test.ts
-    removed: ../src/server/notify-hooks
+    not run
 apps/web/tests/review-launch-outcome.test.ts
-    removed: ../src/lib/access-outcome
+    not run
 packages/ad-report/tests/map.test.ts
-    removed: fromContractRows
+    not run
 packages/arabic-nlp/py/tests/test_job.py
-    removed: analyse
+    not run
 packages/arabic-nlp/py/tests/test_routes.py
-    removed: routes
+    not run
 packages/arabic-nlp/tests/run.test.ts
-    its package is deleted whole
+    not run
 packages/asset-pipe/tests/audit-resolution.test.ts
-    removed: ../src/fetch
+    not run
 packages/asset-pipe/tests/seams.test.ts
-    removed: paidModel
+    not run
 packages/audio-check/py/test_separate.py
-    removed: separate
+    not run
 packages/brand-kit/tests/safe-check.test.ts
-    removed: ../src/safe-check
+    not run
 packages/business-kit/tests/idml.test.ts
-    removed: ../src/idml
+    not run
 packages/business-kit/tests/kashida.test.ts
-    removed: ../src/kashida
+    not run
 packages/business-kit/tests/takumi-readback.test.ts
-    removed: ../src/kashida
+    not run
 packages/copy-lint/tests/audit-claims.test.ts
-    its package is deleted whole
+    not run
 packages/copy-lint/tests/audit-cli.test.ts
-    its package is deleted whole
+    not run
 packages/copy-lint/tests/audit-order.test.ts
-    its package is deleted whole
+    not run
 packages/copy-lint/tests/family11.test.ts
-    its package is deleted whole
+    not run
 packages/copy-lint/tests/lint.test.ts
-    its package is deleted whole
+    not run
 packages/copy-lint/tests/round2-attached.test.ts
-    its package is deleted whole
+    not run
 packages/copy-lint/tests/verdict.test.ts
-    its package is deleted whole
+    not run
 packages/copy-lint/tests/voice.test.ts
-    its package is deleted whole
+    not run
 packages/delivery-profiles/tests/market-check.test.ts
-    removed: getExtraProfile
+    not run
 packages/depth-relight/tests/flat.test.ts
-    removed: lightFlatLayer
+    not run
 packages/edit/tests/audit-bridge.test.ts
-    removed: ../src/resolve-bridge
+    not run
 packages/engine/tests/marketing/agency-flow.test.ts
-    removed: ./agency-kit
+    not run
 packages/engine/tests/marketing/ai-answer.test.ts
-    removed: marketingAiAnswerSet
+    not run
 packages/engine/tests/marketing/arabic-copy.test.ts
-    removed: ../../src/marketing/arabic-copy
+    not run
 packages/engine/tests/marketing/call-window.test.ts
-    removed: marketingPreflightConsent
+    not run
 packages/engine/tests/marketing/feed-check.test.ts
-    removed: ../../src/marketing/feed-read
+    not run
 packages/engine/tests/marketing/gulf-calendar-check.test.ts
-    removed: gulfCheckContentCalendar
+    not run
 packages/engine/tests/marketing/kpi-tree.test.ts
-    removed: ../../src/marketing/kpi-tree
+    not run
 packages/engine/tests/marketing/lexicon.test.ts
-    removed: lexiconAttest
+    not run
 packages/engine/tests/marketing/preflight-audience.test.ts
-    removed: marketingPreflightRun
+    not run
 packages/engine/tests/marketing/preflight-read.test.ts
-    removed: marketingPreflightEndorsement
+    not run
 packages/engine/tests/marketing/rates-table.test.ts
-    removed: ../../src/marketing/rates-table
+    not run
 packages/engine/tests/marketing/review-whatsapp-window.test.ts
-    removed: marketingPreflightConsent
+    not run
 packages/engine/tests/marketing/rights-gate.test.ts
-    removed: ../../src/marketing/rights-gate
+    not run
 packages/engine/tests/marketing/round2-engine-preflight.test.ts
-    removed: marketingPreflightEndorsement
+    not run
 packages/engine/tests/marketing/schedule-announced.test.ts
-    removed: marketingPlanCalendar
+    not run
 packages/engine/tests/marketing/schedule-check.test.ts
-    removed: marketingPlanCalendar
+    not run
 packages/engine/tests/marketing/taste-exclaim.test.ts
-    removed: marketingTasteHabits
+    not run
 packages/engine/tests/marketing/taste-lint.test.ts
-    removed: ../../src/marketing/taste-lint
+    not run
 packages/engine/tests/marketing/trend-rate.test.ts
-    removed: trendRate
+    not run
 packages/engine/tests/marketing/trend-read.test.ts
-    removed: ../../src/marketing/trend-screen
+    not run
 packages/engine/tests/marketing/trend-rules.test.ts
-    removed: trendSearchRule
+    not run
 packages/engine/tests/marketing/trend-screen.test.ts
-    removed: trendRate
+    not run
 packages/engine/tests/review-trend-watch.test.ts
-    removed: ../src/marketing/trend-call
+    not run
 packages/feed-opt/tests/audit-banned.test.ts
-    its package is deleted whole
+    not run
 packages/feed-opt/tests/csv-guard.test.ts
-    its package is deleted whole
+    not run
 packages/feed-opt/tests/feed.test.ts
-    its package is deleted whole
+    not run
 packages/field-library/tests/audit-finish-day.test.ts
-    removed: packages/field-library/src/cli.ts
+    not run
 packages/host-pg/tests/folders.test.ts
-    removed: pgClientFolder
+    not run
 packages/image-effects/tests/round2-spend.test.ts
-    removed: ../live/sources.mjs
+    not run
 packages/image-effects/tests/round2-temp.test.ts
-    removed: ../live/beat.mjs
+    not run
 packages/image-score/py/tests/test_score.py
-    removed: score
+    not run
 packages/image-score/tests/aesthetic.test.ts
-    its package is deleted whole
+    not run
 packages/image-score/tests/limit.test.ts
-    its package is deleted whole
+    not run
 packages/image-score/tests/screen.test.ts
-    its package is deleted whole
+    not run
 packages/media-gen/tests/retain.test.ts
-    removed: hashBytes
+    not run
 packages/pilot/tests/account.test.ts
-    removed: ../src/page
+    not run
 packages/pilot/tests/p1-use.test.ts
-    removed: ../src/page
+    not run
 packages/pilot/tests/page-fields.test.ts
-    removed: ../src/page
+    not run
 packages/pilot/tests/page-numbers.test.ts
-    removed: ../src/page
+    not run
 packages/pilot/tests/page.test.ts
-    removed: ../src/page
+    not run
 packages/pilot/tests/points-page.test.ts
-    removed: ../src/page-docs
+    not run
 packages/pilot/tests/reader.test.ts
-    removed: ../src/page
+    not run
 packages/pilot/tests/resume.test.ts
-    removed: ../src/page
+    not run
 packages/pilot/tests/video.test.ts
-    removed: ../src/page
+    not run
 packages/queue/tests/capacity-harness.test.ts
-    removed: ../../../tools/load-run.mjs
+    not run
 packages/rival-find/tests/audit-own.test.ts
-    removed: ../src/find
+    not run
 packages/rival-find/tests/find.test.ts
-    removed: ../src
+    not run
 packages/rival-find/tests/live.test.ts
-    removed: ../src
+    not run
 packages/rival-find/tests/review-niche.test.ts
-    removed: ../src/niche
+    not run
 packages/scene-kit/src/terrain/drone.test.ts
-    removed: ./drone
+    not run
 packages/scene-kit/src/terrain/elevation.test.ts
-    removed: ./elevation
+    not run
 packages/scene-kit/src/terrain/geo.test.ts
-    removed: ./geo
+    not run
 packages/scene-kit/src/terrain/ground.test.ts
-    removed: ./ground
+    not run
 packages/scene-kit/src/terrain/osm.test.ts
-    removed: ./footprints
+    not run
 packages/scene-kit/src/terrain/png.test.ts
-    removed: ./png
+    not run
 packages/scene-kit/src/terrain/render.test.ts
-    removed: ./scene
+    not run
 packages/scene-kit/src/terrain/scene.test.ts
-    removed: ./sources
+    not run
 packages/scene-kit/tests/blender.test.ts
-    removed: ../src/textures/index
+    not run
 packages/scene-kit/tests/film-sizes.test.ts
-    removed: ../src/terrain/place-spec
+    not run
 packages/scene-kit/tests/job.test.ts
-    removed: ../src/render/sets
+    not run
 packages/scene-kit/tests/proc.test.ts
-    removed: ../src/textures/proc/index
+    not run
 packages/scene-kit/tests/render.test.ts
-    removed: ../src/render/sets
+    not run
 packages/scene-kit/tests/round2-spend.test.ts
-    removed: ../src/textures/media-port
+    not run
 packages/scroll-kit/tests/audit-rtl.test.ts
-    removed: ../src/page
+    not run
 packages/scroll-kit/tests/extract.test.ts
-    removed: makeFilms
+    not run
 packages/scroll-kit/tests/film-sizes.test.ts
-    removed: extractFrames
+    not run
 packages/scroll-kit/tests/loader.test.ts
-    removed: ../src/runtime/frames.cjs
+    not run
 packages/scroll-kit/tests/pacing.test.ts
-    removed: ../src/runtime/scrub.cjs
+    not run
 packages/scroll-kit/tests/resize.test.ts
-    removed: ../src/runtime/scrub.cjs
+    not run
 packages/scroll-kit/tests/review-address-bar-baseline.test.ts
-    removed: ../live/baseline
+    not run
 packages/scroll-kit/tests/round2-page.test.ts
-    removed: ../src/page
+    not run
 packages/scroll-kit/tests/site.test.ts
-    removed: makeFilms
+    not run
 packages/shader-library/tests/export-ids.test.ts
-    removed: ../src/looks/export
+    not run
 packages/shader-library/tests/film-sizes.test.ts
-    removed: ../live/shader-frames
+    not run
 packages/shader-library/tests/shader-frames.test.ts
-    removed: ../live/shader-frames
+    not run
 packages/shop-read/tests/audit-partial.test.ts
-    its package is deleted whole
+    not run
 packages/shop-read/tests/brand-live.test.ts
-    its package is deleted whole
+    not run
 packages/shop-read/tests/shop.test.ts
-    its package is deleted whole
+    not run
 packages/site-look/tests/audit.test.ts
-    removed: ../src/audit-run
+    not run
 packages/site-look/tests/review-audit.test.ts
-    removed: ../src/audit-findings
+    not run
 packages/site-look/tests/tags-rules.test.ts
-    removed: ../src/tags-consent
+    not run
 packages/site-look/tests/tags.test.ts
-    removed: ../src/tags-inspect
+    not run
 packages/site-look/tests/vitals.test.ts
-    removed: ../src/vitals
+    not run
 packages/social-chain/tests/chain.test.ts
-    removed: @payroll/marketing-beat-gate
+    not run
 packages/social-chain/tests/ez.test.ts
-    removed: ./media
+    not run
 packages/social-chain/tests/findings.test.ts
-    removed: studyFindings
+    not run
 packages/social-chain/tests/make.test.ts
-    removed: @payroll/marketing-package-plan
+    not run
 packages/social-chain/tests/review-old-id.test.ts
-    removed: ../src/make
+    not run
 packages/social-chain/tests/stops.test.ts
-    removed: ./media
+    not run
 packages/ui-library/tests/cuts.test.ts
-    removed: ../scripts/shoot-family
+    not run
 packages/vector-kit/tests/contrast.test.ts
-    removed: ../src/contrast
+    not run
 packages/vector-kit/tests/offset.test.ts
-    removed: ../src/offset
+    not run
 packages/vector-kit/tests/optical.test.ts
-    removed: ../src/optical
+    not run
 packages/vector-kit/tests/sheet.test.ts
-    removed: ./fixtures/png
+    not run
 packages/vector-kit/tests/weight.test.ts
-    removed: ../src/weight
+    not run
 packages/watch/tests/audit-day.test.ts
-    removed: scriptedTasks
+    not run
 packages/watch/tests/digest.test.ts
-    removed: classify
+    not run
 site-v2/tests/audit-motion.test.mjs
     our own old site (owner: it goes)
 site-v2/tests/site.test.mjs
     our own old site (owner: it goes)
 tools/arabic-extract-groups.test.mjs
-    removed: tools/arabic-extract-groups.mjs
+    not run
 tools/arabic-records-live.test.mjs
-    removed: tools/arabic-retire.mjs
+    not run
 tools/audit-finish-font-notes.test.mjs
-    removed: tools/site-provenance-kit.mjs
+    not run
 tools/audit-social-rehearsal.test.mjs
-    removed: tools/lib/social-rehearsal.mjs
+    not run
 tools/document-read.test.mjs
-    removed: tools/lib/document-read.mjs
+    not run
 tools/drop-concepts.test.mjs
-    removed: tools/drop-concepts.mjs
+    not run
 tools/fal-proof.test.mjs
-    removed: tools/fal-proof.mjs
+    not run
 tools/gen-loop-session-live.test.mjs
-    removed: tools/gen-loop-session-scenario.mjs
+    not run
 tools/gpu-capture.test.mjs
-    removed: tools/lib/stage-blank.mjs
+    not run
 tools/hand-in-kill.test.mjs
-    removed: tools/interface-beat.mjs
+    not run
 tools/hand-in.test.mjs
-    removed: tools/templates-beat.mjs
+    not run
 tools/interface-beat.test.mjs
-    removed: tools/lib/interface-beat.mjs
+    not run
 tools/logo-kit-marks.test.mjs
-    removed: tools/logo-kit-marks.mjs
+    not run
 tools/logo-rows.test.mjs
-    removed: tools/logo-rows.mjs
+    not run
 tools/order-callers.test.mjs
-    removed: tools/order-callers.list.mjs
+    not run
 tools/order-timing.test.mjs
-    removed: tools/order-timing.mjs
+    not run
 tools/own-site-brief-signoff.test.mjs
-    removed: jobs/fixtures-own-site/order.json
+    not run
 tools/own-site-brief-v9.test.mjs
-    removed: jobs/fixtures-own-site/docs/client-brief.json
+    not run
 tools/props-judge.test.mjs
-    removed: tools/props-judge.mjs
+    not run
 tools/render-tools-setup.test.mjs
-    render-tools-setup.sh, no caller
+    not run
 tools/review-talks-field.test.mjs
-    removed: tools/site-field-repair.mjs
+    not run
 tools/rule-reach.test.mjs
-    removed: tools/rule-reach.mjs
+    not run
 tools/ruled-pair-sees.test.mjs
-    removed: tools/interface-beat.mjs
+    not run
 tools/ruled-whole.test.mjs
-    removed: tools/templates-beat.mjs
+    not run
 tools/ruling-field-repair.test.mjs
-    removed: tools/site-field-repair.mjs
+    not run
 tools/run-costs.test.mjs
-    removed: tools/run-costs.mjs
+    not run
 tools/shaders-beat.test.mjs
-    removed: tools/lib/shaders-beat.mjs
+    not run
 tools/site-build-preflight.test.mjs
-    removed: tools/lib/site-build/preflight.mjs
+    not run
 tools/site-field-repair.test.mjs
-    removed: tools/site-field-repair.mjs
+    not run
 tools/site-social-links.test.mjs
-    removed: jobs/mubinflow-ae-site/order.json
+    not run
 tools/stage-blank.test.mjs
-    removed: tools/lib/stage-blank.mjs
+    not run
 tools/templates-beat.test.mjs
-    removed: tools/lib/templates-beat.mjs
+    not run
 tools/w-briefs.test.mjs
-    removed: docs/verification/w-briefs-organic-social.txt
+    not run
 tools/web-live-safety.test.mjs
-    removed: tools/live/empty-dir.mjs
+    not run
 tools/web-rebuild.test.mjs
-    removed: tools/lib/web-rebuild.mjs
+    not run

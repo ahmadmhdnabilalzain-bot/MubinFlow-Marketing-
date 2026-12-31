@@ -8,6 +8,7 @@ import path from 'node:path';
 import { checkSiteBasics } from './lib/site-basics.mjs';
 import { readPage } from './lib/site-page.mjs';
 import { makeSite, ORIGIN, pageHtml } from './lib/site-fixture.mjs';
+import { main } from './site-basics.mjs';
 
 const check = (root) => checkSiteBasics({ root, origin: ORIGIN });
 const broken = (mut) => {
@@ -122,3 +123,14 @@ test('an empty folder fails; the page reader reads the facts', () => {
   assert.equal(p.ld.length, 2);
 });
 
+test('the command line exits 0 on pass, 1 on a fault, 2 on usage', () => {
+  const log = console.log; console.log = () => {};
+  try {
+    const root = makeSite();
+    assert.equal(main([root, '--origin', ORIGIN]), 0);
+    fs.rmSync(path.join(root, 'llms.txt'));
+    assert.equal(main([root, '--origin', ORIGIN, '--json']), 1);
+    console.error = () => {};
+    assert.equal(main([root]), 2);
+  } finally { console.log = log; }
+});
