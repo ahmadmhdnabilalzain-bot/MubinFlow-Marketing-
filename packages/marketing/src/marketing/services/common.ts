@@ -17,6 +17,13 @@ export function marketingKeyedId(...parts: string[]): string {
     + `8${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
+/** The work a task belongs to: its job, where it is billed to one, and
+ * its period. A piece id and a key of an agent's choosing both come
+ * again in another job or month. */
+export const marketingWorkScope = (t: { jobNumber?: string;
+  period: string }) =>
+  t.jobNumber ? `${t.jobNumber}/${t.period}` : t.period;
+
 /** A read that failed, as apart from one that found nothing kept. A
  * failed read is never taken for an empty answer (nothing saved may be
  * written over on the strength of it). */

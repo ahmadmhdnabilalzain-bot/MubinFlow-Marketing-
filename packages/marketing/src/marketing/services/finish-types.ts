@@ -53,6 +53,9 @@ export type FinishJob = {
   id: string; client: string; piece: string; key: string;
   act: FinishAct; engine: FinishEngineId; state: FinishState;
   at: string; message?: string; out?: FinishOutput;
+  /** The job and period that asked (`marketingWorkScope`); a job kept
+   * before this was written has none. */
+  scope?: string;
   /** What the viewer made of an exported file. */
   looked?: "usable" | "problem" | "not-available"; found?: string[];
 };
@@ -71,7 +74,7 @@ export type FinishPayload = {
  * process; a queue-backed one holds `again` as a unit and the work is
  * done by a worker (`marketingFinishAct`), once and only once. */
 export interface FinishJobs {
-  byKey(client: string, piece: string, key: string):
+  byKey(client: string, piece: string, key: string, scope: string):
   Promise<FinishJob | null>;
   byId(client: string, id: string): Promise<FinishJob | null>;
   /** Holds the job and starts its work; the work settles it. */
@@ -87,8 +90,9 @@ export function marketingMemoryFinishJobs(): FinishJobs {
   const running = new Map<string, Promise<void>>();
   const k = (c: string, id: string) => `${c}/${id}`;
   return {
-    byKey: async (c, p, key) => [...jobs.values()].find((j) =>
-      j.client === c && j.piece === p && j.key === key) ?? null,
+    byKey: async (c, p, key, scope) => [...jobs.values()].find((j) =>
+      j.client === c && j.piece === p && j.key === key
+      && j.scope === scope) ?? null,
     byId: async (c, id) => jobs.get(k(c, id)) ?? null,
     async start(job, work) {
       jobs.set(k(job.client, job.id), job);

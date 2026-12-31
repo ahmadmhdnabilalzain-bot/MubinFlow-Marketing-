@@ -4,6 +4,7 @@
 // the attempt it replaces and why. Operator-only: no client sees one.
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports";
+import { marketingKeyedId, marketingWorkScope } from "./common";
 
 /** Where an attempt stands. `pending` is claimed, not yet answered;
  * `made` waits for the reviewer. */
@@ -71,4 +72,23 @@ export function marketingMemoryMakeAttempts(): MakeAttempts {
         .map((b) => ({ ...b }));
     },
   };
+}
+
+/** The key an attempt is kept under: the agent's word within its work. */
+export const marketingAttemptKey = (task: { jobNumber?: string;
+  period: string }, key: string) =>
+  marketingKeyedId("attempt", marketingWorkScope(task), key);
+
+/** The attempt the agent's key already made for this task's work. One
+ * kept under the bare key names no work: it is this task's only where
+ * it was made after the task was. */
+export async function marketingAttemptByKey(attempts: MakeAttempts,
+  task: { jobNumber?: string; period: string; createdAt: string },
+  client: string, piece: string, key: string) {
+  const own = await attempts.byKey(client, piece,
+    marketingAttemptKey(task, key));
+  if (own) return own;
+  const bare = await attempts.byKey(client, piece, key);
+  return bare && Date.parse(bare.at) >= Date.parse(task.createdAt)
+    ? bare : null;
 }

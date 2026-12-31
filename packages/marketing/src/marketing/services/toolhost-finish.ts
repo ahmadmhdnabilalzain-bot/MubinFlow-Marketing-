@@ -7,7 +7,7 @@ import {
   type MarketingFilmFinishInput,
 } from "@payroll/contract";
 import { marketingFileThere, marketingOk } from "../ports";
-import { marketingKeyedId } from "./common";
+import { marketingKeyedId, marketingWorkScope } from "./common";
 import { marketingFinishGate } from "./finish-gate";
 import { marketingKeepPictures, marketingPictureAsk } from "./finish-picture";
 import {
@@ -56,7 +56,8 @@ export async function marketingToolFinish(env: MarketingToolEnv,
 async function begin(env: MarketingToolEnv, i: Input):
   Promise<MarketingToolAnswer> {
   const jobs = jobsOf(env);
-  const old = await jobs.byKey(env.run.client, i.piece, i.key!);
+  const old = await jobs.byKey(env.run.client, i.piece, i.key!,
+    marketingWorkScope(env.run.task));
   if (old) {
     return old.act === i.act ? answer(old, true) : marketingToolNo(
       "key-used", "the key made another call");
@@ -86,8 +87,9 @@ async function start(env: MarketingToolEnv, i: Input):
   const act = i.act as Exclude<Input["act"], "wait">;
   const engine = marketingFinishEngine(act, i.draft === true,
     env.opts.finish);
+  const scope = marketingWorkScope(env.run.task);
   const job: FinishJob = { id: marketingKeyedId("finish", env.run.client,
-    i.piece, i.key!), client: env.run.client, piece: i.piece, key: i.key!,
+    scope, i.piece, i.key!), scope, client: env.run.client, piece: i.piece, key: i.key!,
   act, engine, state: "running", at: at.instant };
   const again: FinishPayload = { job, run: env.run, input: {
     piece: i.piece, timeline: i.timeline!,
@@ -148,7 +150,9 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   const pass = MARKETING_FINISH_PASS[j.act];
   const had = (await marketingActsOf(env.ports.store, client, id))
     .filter((a) => a.pass === pass);
-  if (had.some((a) => a.key === j.key)) return { ok: true as const };
+  // a job of before the scope was kept is recorded under the bare key
+  const once = j.scope ? j.id : j.key;
+  if (had.some((a) => a.key === once)) return { ok: true as const };
   const n = had.length + 1;
   if (j.act === "export-picture") {
     return marketingKeepPictures(env, j, id, n, marketingRecordAct,
@@ -158,7 +162,7 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   const file = j.out?.file ?? j.out?.frames[0]?.ref;
   return marketingRecordAct(env.ports.store, { client, piece: id, pass,
     n, act: j.act, engine: j.engine, device: j.out?.device ?? "none",
-    machineMs: j.out?.machineMs ?? 0, key: j.key,
+    machineMs: j.out?.machineMs ?? 0, key: once,
     ...(file && !bad ? { file } : {}), ...madeFrom(env),
     ...(j.act === "export" && j.out?.delivered
       ? { profile: j.out.delivered } : {}),
@@ -188,11 +192,12 @@ async function waitFor(env: MarketingToolEnv, i: Input):
   Promise<MarketingToolAnswer> {
   const jobs = jobsOf(env);
   const j = await jobs.wait(env.run.client, i.job!);
-  if (!j || j.piece !== i.piece) {
+  if (!j || j.piece !== i.piece
+    || j.scope !== marketingWorkScope(env.run.task)) {
     return marketingToolNo("bad-input", "no such job of this piece");
   }
   const a = await marketingAuditMove(env.ports, env.run.client,
-    env.run.agent, ["finish", j.key]);
+    env.run.agent, ["finish", j.id]);
   return a.ok ? answer(j, false) : marketingToolNo("store-failed",
     a.message);
 }

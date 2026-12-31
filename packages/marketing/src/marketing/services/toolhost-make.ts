@@ -21,7 +21,9 @@ import {
 import {
   marketingMakeProfile, marketingMakeSeed, marketingMakeSheet, settingOf,
 } from "./make-sheet";
-import type { MakeAttempt } from "./make-attempts";
+import {
+  marketingAttemptByKey, marketingAttemptKey, type MakeAttempt,
+} from "./make-attempts";
 import { marketingToolFilm } from "./toolhost-make-film";
 import { marketingToolJudge } from "./toolhost-make-judge";
 import {
@@ -87,7 +89,8 @@ const FILM_ELSEWHERE = "a film is made in the film flow, with its "
 async function make(env: MarketingToolEnv, i: Input,
   view: MarketingGenerationPlanView): Promise<MarketingToolAnswer> {
   const { attempts, routes } = makeKit(env);
-  const old = await attempts.byKey(env.run.client, i.piece, i.key!);
+  const old = await marketingAttemptByKey(attempts, env.run.task,
+    env.run.client, i.piece, i.key!);
   const rows = await attempts.list(env.run.client, i.piece);
   if (old) {
     return old.piece === i.piece && old.asset === i.asset
@@ -247,7 +250,8 @@ async function spend(c: Ctx, req: MarketingMediaRequest,
   const row: MakeAttempt = { client: env.run.client, piece: i.piece,
     asset: asset.id, kind: route.makes,
     attempt: c.rows.filter((a) => a.asset === asset.id)
-      .length + 1, key: i.key!, provider: route.provider,
+      .length + 1, key: marketingAttemptKey(env.run.task, i.key!),
+    provider: route.provider,
     model: route.model, prompt: sheet.prompt, seed: sheet.seed, estimate,
     cost: 0, state: "pending", ...redo, at: at.instant,
     by: env.run.agent };
