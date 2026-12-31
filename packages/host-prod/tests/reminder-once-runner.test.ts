@@ -19,7 +19,7 @@ process.env["MF_JOBS_ROOT"] ??= fs.mkdtempSync(path.join(os.tmpdir(), "j-"));
 const HOUR = 3_600_000, DAY = 24 * HOUR;
 const ADS = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 3000, tier: null,
+  monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };

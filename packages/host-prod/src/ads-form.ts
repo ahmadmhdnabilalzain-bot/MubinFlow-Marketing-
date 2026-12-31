@@ -1,7 +1,7 @@
 // The ads order form's record (CAM-03), kept in the host's database
 // area `ads-form`: one record for each order, whatever the number of
 // times the client saves the form before payment. The record holds the
-// client's own ad budget apart from our fee, and no price (4ro).
+// client's own ad budget, and no price of ours (4ro).
 import {
   clearMatter, fileMatter, type JobEnv,
 } from "@payroll/marketing-worker-service";
@@ -30,8 +30,10 @@ AdsFormStore {
   const kv = pgKeyValue(db, "ads-form", now);
   const read = async (order: string) => {
     const v = await kv.get(order);
-    return v === undefined ? undefined
-      : MarketingAdsForm.parse(JSON.parse(v));
+    if (v === undefined) return undefined;
+    // paid ads had packages once (5di): a kept one is not read
+    const { package: _gone, ...kept } = JSON.parse(v);
+    return MarketingAdsForm.parse(kept);
   };
   const team = { records: pgRecords(db, now) } as never as JobEnv;
   /** A lower budget refused leaves the old one running: the team is told. */
@@ -68,7 +70,6 @@ AdsFormStore {
         goal: i.goal, emirates: i.emirates, languages: i.languages,
         adBudget: { monthlyAed: i.monthlyAdBudgetAed,
           paidTo: "platforms" },
-        package: { tier: i.tier, price: null },
         ...(i.destination ? { destination: i.destination } : {}),
         ...(i.accounts ? { accounts: i.accounts } : {}) });
       const body = JSON.stringify(record);

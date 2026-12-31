@@ -44,6 +44,7 @@ test('a planted cut is found', () => {
 
 test('the client\'s order page gives a long document whole', () => {
   const long = `${'x'.repeat(90_000)}END-OF-DOCUMENT`;
-  const { text } = contentOf('website-brief', { summary: long });
-  assert.ok(text.includes(long));
+  const { pages } = contentOf({ pages: [{ path: '/', heading: 'Home',
+    text: { en: { body: long } } }] });
+  assert.equal(pages[0].english, long);
 });

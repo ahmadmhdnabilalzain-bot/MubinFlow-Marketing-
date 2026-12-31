@@ -12,7 +12,7 @@ import { zernioCampaignPort, type ZernioPortDeps }
 const C = "demo-bakery";
 const FORM = { order: "o1", client: C, goal: "visits",
   emirates: ["dubai"], languages: ["english"], platforms: [],
-  savedAt: "2026-12-01T00:00:00Z", package: { tier: null, price: null },
+  savedAt: "2026-12-01T00:00:00Z",
   adBudget: { monthlyAed: 3000, paidTo: "platforms" } } as never;
 
 type Answer = "made" | "silent" | "refused" | "busy";

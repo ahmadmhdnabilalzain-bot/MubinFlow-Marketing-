@@ -179,14 +179,3 @@ export const MarketingServiceName = z.enum([
   "content", "search", "website",
 ]);
 
-/** What a client pays for one service for its period, and the tier
- * chosen, written beside the two budgets. Key: `period/service`. */
-export const MarketingServicePrice = z.strictObject({
-  client: MarketingClientId,
-  period: MarketingPeriod,
-  service: MarketingServiceName,
-  priceForPeriod: Money,
-  tier: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/),
-  writtenAt: Timestamp,
-});
-export type MarketingServicePrice = z.infer<typeof MarketingServicePrice>;

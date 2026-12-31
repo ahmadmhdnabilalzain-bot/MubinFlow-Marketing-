@@ -74,7 +74,7 @@ export type LockBook = ReturnType<typeof lockBook>;
 
 /** The signed client brief of each client, read from the Store before
  * a gate looks at it (4bt): the id of the newest `client-brief` that is
- * signed off or released. A client with none has no brief id, so no
+ * signed off. A client with none has no brief id, so no
  * paid job runs for it. */
 export function briefBook(store: MarketingPorts["store"]) {
   const seen = new Map<string, string>();

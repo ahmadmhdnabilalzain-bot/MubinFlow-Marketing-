@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { isLocale } from "../../../i18n/config";
 import { DOT, num, range } from "../../../lib/format";
 import { uaeDayAt } from "../../../lib/uae-day";
-import { SERVICE_CHATS, serviceChat } from
+import { lineWords, SERVICE_CHATS, serviceChat } from
   "../../../lib/service-chats";
 import { heldMend, payMend } from "../../../lib/pay-mend";
 import Link from "next/link";
@@ -69,8 +69,8 @@ export default async function Checkout({ params, searchParams }: {
   const chosen = serviceChat(q["service"] ?? "website")?.intake
     ?? "website";
   const locale = isLocale(raw) ? raw : "en";
-  return <Frame title={a?.business ? t("title", { business: a.business })
-      : t("titleNoName")}
+  return <Frame title={a?.business
+      ? held("title", { business: a.business }) : held("titleNoName")}
     lead={t("lead")}>
     {q.error ? <Problem code={q.error} /> : null}
     {asked !== undefined && asked !== q.order
@@ -129,8 +129,10 @@ export default async function Checkout({ params, searchParams }: {
       : <table className="mt-3 w-full text-sm"><tbody>
         {order.lines.map((l, i) => <tr key={i}
           className="border-t border-line">
-          <td className="py-1.5">{l.description}
-            <SeoGeoNote description={l.description} /></td>
+          <td className="py-1.5">
+            {lineWords(order.service, l.description, locale)}
+            <SeoGeoNote {...(order.service
+              ? { service: order.service } : {})} /></td>
           <td className="text-end" dir="ltr">
             {num(locale, l.quantity)} × {aed(l.unitFils)}
           </td>

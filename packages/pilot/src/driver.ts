@@ -1,6 +1,9 @@
 // The walk: the orchestrator again and again until every open step
 // waits for a person or a bound is reached; then the decisions on
 // file; then on. It never makes a decision of its own.
+import {
+  marketingAskKind, marketingAskTask,
+} from "@payroll/marketing/marketing";
 import { pilotPaidOrder } from "./enter-pay";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import type { Decisions } from "./decisions";
@@ -180,9 +183,11 @@ async function stuckTasks(p: Pilot, d: Decisions): Promise<string[]> {
   const a = await p.ports.store.list(d.client, "alarm", (x) =>
     x.subject.startsWith("run ") && !x.closedAt);
   const rows = new Set(a.ok ? a.records.map((r) => r.record.subject) : []);
+  // a line our checklist missed is a note to the team: it holds no work
   return l.records.map((r) => r.record).filter((t) =>
-    t.state === "blocked" || t.state === "failed"
-    || t.state === "waiting-for-person").map((t) => `The ${t.agent}'s `
+    !(marketingAskTask(t) && marketingAskKind(t) === "gap")
+    && (t.state === "blocked" || t.state === "failed"
+      || t.state === "waiting-for-person")).map((t) => `The ${t.agent}'s `
     + `task "${t.step} ${t.artifact} version ${t.version}" is ${t.state}`
     + `${t.blockedReason ? `: ${t.blockedReason}` : ""}. `
     + (rows.has(`run ${t.id}`)

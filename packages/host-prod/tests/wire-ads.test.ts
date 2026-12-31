@@ -3,6 +3,7 @@
 // till, and rides on a renewal; one Zernio profile for a client; the
 // crisis hold and the ads jobs are joined. Recorded doors only: no real
 // ad account, no model, nobody is contacted.
+import { ALL_POINTS } from "../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it, vi } from "vitest";
 import { queuedMessages } from "@payroll/marketing-worker-service";
 import {
@@ -18,13 +19,12 @@ import { haveLogo } from "./logo-in-hand-kit";
 import { signBrief } from "./social-world";
 import { socialFormRecords, writeSocialForm } from "../src/social-form";
 import { chatted } from "./signed-store";
-import { ALL_POINTS } from "../../../tools/lib/points-testkit.mjs";
 
 const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"],
   languages: ["english", "modern-standard-arabic"],
-  monthlyAdBudgetAed: 3000, tier: "start",
+  monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };

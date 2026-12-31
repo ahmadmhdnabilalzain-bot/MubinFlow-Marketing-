@@ -6,7 +6,7 @@ export const MARKETING_LIFECYCLE = {
   "website-build": {
     stage: "execution",
     needs: [
-      { artifact: "website-copy", status: "signed-off" },
+      { artifact: "website-copy", status: "signed-off", clientApproved: true },
       { artifact: "website-visuals", status: "signed-off" },
       { artifact: "website-design", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },

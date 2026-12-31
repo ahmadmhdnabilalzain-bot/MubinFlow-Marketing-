@@ -46,7 +46,9 @@ test('a client approves their documents by their seat\'s id', async () => {
     const r = await approveSiteDocs(file, { ...act, client });
     assert.equal(r.ok, false, String(client));
   }
-  assert.deepEqual(orderOf(file).signed, ['measurement-plan']);
+  // the team's own papers, signed by their seats; the copy is not
+  assert.deepEqual(orderOf(file).signed, ['measurement-plan',
+    'website-brief', 'arabic-brand-sheet']);
   const r = await approveSiteDocs(file, { ...act,
     client: 'demo-bakery' });
   assert.deepEqual(r, { ok: true });

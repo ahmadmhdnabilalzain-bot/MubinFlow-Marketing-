@@ -14,8 +14,11 @@ const SEATS = words("business-kit-designer colourist community-manager "
   + "compositor costing-analyst crm-email-specialist sound-designer "
   + "trend-analyst");
 /** Every other value a stored field could hold and no longer can. */
-const VALUES = words("account-plan agency-only agency-scorecard "
-  + "assessment-conversion assessment-lifecycle authorised card-page "
+const VALUES = words("account-plan agency-only agency-recommendation "
+  + "agency-scorecard assessment-arabic assessment-conversion "
+  + "assessment-copy assessment-design assessment-lifecycle "
+  + "assessment-paid assessment-search assessment-social authorised "
+  + "card-page "
   + "build-flows-and-segments-in-draft change-claim-price-or-legal-wording "
   + "conversion cost-model customer-content effectiveness-case email "
   + "email-and-messaging experiment-plan landing-page-build "
@@ -28,9 +31,11 @@ const VALUES = words("account-plan agency-only agency-scorecard "
   + "security-questionnaire-answers send-creator-brief "
   + "send-monthly-scorecard-to-owner send-survey-or-message service-plan "
   + "service-update show-service-update signage spend-extra-for-tests "
-  + "standalone status stop-own-running-test test-programme vehicle");
+  + "standalone status stop-own-running-test test-programme vehicle "
+  + "win-plan write-copy-inside-released-paid-plan");
 /** Collections that are gone whole. */
-const GONE = words("talent ugc-request ugc-strike");
+const GONE = words("plan-approval plan-shown service-price "
+  + "talent ugc-request ugc-strike");
 /** Keys that are gone and held nothing anything reads. */
 const KEYS: Record<string, string> = { profile: "cameBy" };
 

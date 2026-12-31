@@ -23038,9 +23038,11 @@
    "words": [
     "* `piece/pass/n`. A draft is never a deliverable. */"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-period-model.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -26285,6 +26287,21 @@
    ]
   },
   {
+   "id": "packages/engine/src/marketing/talk-filing.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// point left out goes back to the same seat, and a seat ",
+    "that never gives"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/engine/src/marketing/talk-verdict.ts",
    "rules": 4,
    "kinds": "all",
@@ -28369,7 +28386,7 @@
   },
   {
    "id": "packages/host-prod/src/social-ports.ts",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// verified payment event) and the client-brief document, ",
