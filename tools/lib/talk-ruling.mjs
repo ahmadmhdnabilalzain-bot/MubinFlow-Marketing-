@@ -143,7 +143,10 @@ async function sideHad(r, t, spec, at, file, who) {
   const ask = (seen, read, asked) => answered(now, spec, seen, file, read,
     asked);
   const owed = takeBackOwed(now);
-  const open = owed ? undefined : openQuestion(now);
+  const unread = owed ? undefined : openQuestion(now);
+  // another side's question is the manager's own matter: this side is due
+  const open = unread?.startsWith(`${NO_ANSWER}${who}: `) ? unread
+    : undefined;
   const back = cameBack(now, who);
   if (owed || open) {
     let again;

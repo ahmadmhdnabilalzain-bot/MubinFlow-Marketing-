@@ -3,7 +3,8 @@
 import { ASKS } from './talk-question.mjs';
 import { onFile, TRIED } from './work-print.mjs';
 import { askerOwes } from './talk-asker.mjs';
-import { askManagerAgain, managerOwes, sinceRelease }
+import { askManagerAgain, managerOwes, marked,
+  NO_ANSWER, sinceRelease }
   from './talk-manager.mjs';
 import { askerNo, waits } from './talk-state.mjs';
 
@@ -75,8 +76,12 @@ export function makerOwes(t) {
 export function sideHeld(t, side) {
   const now = sinceRelease(t);
   const woken = now.findLastIndex((x) => x.reasked && x.by === side);
+  // what waited for the manager is lifted by the manager's own wake
+  const manager = now.findLast(marked);
   return now.slice(woken + 1)
-    .filter((x) => x.refusal && x.by === side && !askerNo(t, x));
+    .filter((x) => x.refusal && x.by === side && !askerNo(t, x)
+      && !(x.text.startsWith(NO_ANSWER) && manager
+        && now.indexOf(manager) > now.indexOf(x)));
 }
 
 /** The sides of a talk that wait, each by its own hold. */

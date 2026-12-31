@@ -24,7 +24,8 @@ const above = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8')).agents
 export const sinceRelease = (t) => (t.turns ?? []).slice((t.turns ?? [])
   .findLastIndex((x) => x.released) + 1);
 
-const marked = (x) => x.reasked
+/** True where `x` is a wake of what the manager owes. */
+export const marked = (x) => x.reasked
   && (x.text === AGAIN || x.text.endsWith(HANDED));
 const unanswered = (x) => x.refusal && (x.text.startsWith(NO_ANSWER)
   || x.text.startsWith(NO_WORD_ON_WORK));
