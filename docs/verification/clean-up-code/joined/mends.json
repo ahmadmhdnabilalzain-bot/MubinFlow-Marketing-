@@ -373,6 +373,389 @@
     ".ts\"\n   ],\n   \"kinds\": \"social-content social-campaigns pict",
     "ures-and-video\""
    ]
+  },
+  {
+   "file": ".github/workflows/check.yml",
+   "find": [
+    "      # image-score's tests run its Python ones too, with -I: the ",
+    "libraries\n      # must be the system's, not the runner user's\n  ",
+    "    # only the shard that holds image-score pays for its libraries",
+    "\n      - id: python\n        if: ${{ !cancelled() && steps.setup.",
+    "outcome == 'success' }}\n        run: |\n          units=$(node to",
+    "ols/package-suites.mjs ${{ matrix.shard }}/20 --list)\n          c",
+    "ase \"$units\" in *marketing-image-score*)\n            echo \"nee",
+    "ded=yes\" >> \"$GITHUB_OUTPUT\" ;;\n          esac\n      - if: ${",
+    "{ !cancelled() && steps.python.outputs.needed == 'yes' }}\n       ",
+    " run: >-\n          sudo python3 -m pip install --break-system-pac",
+    "kages\n          -r packages/image-score/py/requirements.txt\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/package-suites.test.mjs",
+   "find": [
+    "test('the job installs the Python a package test runs', () => {\n ",
+    " assert.match(job, /case \"\\$units\" in \\*marketing-image-score",
+    "\\*\\)/);\n  assert.match(job, /steps\\.python\\.outputs\\.needed ",
+    "== 'yes'/);\n  assert.ok(job.includes('-r packages/image-score/py/",
+    "requirements.txt'));\n  const python = uncovered().filter((name) =",
+    "> {\n    const dir = `packages/${name.replace('@payroll/marketing-",
+    "', '')}`;\n    return fs.existsSync(`${dir}/package.json`) && /tes",
+    "t:py/.test(JSON\n      .parse(fs.readFileSync(`${dir}/package.json",
+    "`, 'utf8')).scripts.test);\n  });\n  assert.deepEqual(python, ['@p",
+    "ayroll/marketing-image-score']);\n});\n\n"
+   ],
+   "replace": [
+    "test('the job installs the Python a package test runs', () => {\n ",
+    " const python = uncovered().filter((name) => {\n    const dir = `p",
+    "ackages/${name.replace('@payroll/marketing-', '')}`;\n    return f",
+    "s.existsSync(`${dir}/package.json`) && /test:py/.test(JSON\n      ",
+    ".parse(fs.readFileSync(`${dir}/package.json`, 'utf8')).scripts.tes",
+    "t);\n  });\n  assert.deepEqual(python, []);\n});\n\n"
+   ]
+  },
+  {
+   "file": "package.json",
+   "find": [
+    "    \"test:files\": \"node --test engines/files-gateway/*.test.mjs",
+    "\",\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/package-suites-seconds.json",
+   "find": [
+    "\n    \"@payroll/marketing-arabic-nlp\": 1,"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/package-suites-seconds.json",
+   "find": [
+    "\n    \"@payroll/marketing-connect-wordpress\": 12,"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/package-suites-seconds.json",
+   "find": [
+    "\n    \"@payroll/marketing-edit-remote\": 11,"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/package-suites-seconds.json",
+   "find": [
+    "\n    \"@payroll/marketing-image-score\": 1,"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/package-suites-seconds.json",
+   "find": [
+    "\n    \"@payroll/marketing-shop-read\": 53,"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/ff-limit.test.mjs",
+   "find": [
+    "'edit', 'edit-remote', 'finish'"
+   ],
+   "replace": [
+    "'edit', 'finish'"
+   ]
+  },
+  {
+   "file": "tools/ff-limit.test.mjs",
+   "find": [
+    "  'image-score', 'layer-stack'"
+   ],
+   "replace": [
+    "  'layer-stack'"
+   ]
+  },
+  {
+   "file": "apps/web/arabic-attest.md",
+   "find": [
+    "\n  (`tools/arabic-retire.mjs`, which records it as retired)."
+   ],
+   "replace": [
+    "."
+   ]
+  },
+  {
+   "file": "apps/web/scripts/add-pieces.ts",
+   "find": [
+    "/** Our own sample picture n (tools/app-art.mjs), or"
+   ],
+   "replace": [
+    "/** Our own sample picture n, or"
+   ]
+  },
+  {
+   "file": "org/cursor-pairs.json",
+   "find": [
+    "The cursor beat check (tools/cursors-beat.mjs): one"
+   ],
+   "replace": [
+    "The cursor beat check: one"
+   ]
+  },
+  {
+   "file": "org/interface-pairs.json",
+   "find": [
+    " tools/interface-beat.mjs\",\n  \"judges two"
+   ],
+   "replace": [
+    "\",\n  \"A check judges two"
+   ]
+  },
+  {
+   "file": "packages/cursor-library/README.md",
+   "find": [
+    "- `node --import tsx tools/cursors-beat.mjs`: each family's cursor",
+    "\n  beside the HorizonX one, judged blind (`org/cursor-verdicts.js",
+    "on`)."
+   ],
+   "replace": [
+    "- Each family's cursor was judged blind beside the HorizonX one\n ",
+    " (`org/cursor-verdicts.json`)."
+   ]
+  },
+  {
+   "file": "packages/host-prod/scripts/host-smoke-seed.ts",
+   "find": [
+    "host smoke run (tools/host-smoke.mjs)"
+   ],
+   "replace": [
+    "host smoke run"
+   ]
+  },
+  {
+   "file": "tools/lib/host-smoke-phases.mjs",
+   "find": [
+    "host smoke run proves (tools/host-smoke.mjs), each"
+   ],
+   "replace": [
+    "host smoke run proves, each"
+   ]
+  },
+  {
+   "file": "tools/lib/host-smoke-world.mjs",
+   "find": [
+    "host smoke run (tools/host-smoke.mjs): a"
+   ],
+   "replace": [
+    "host smoke run: a"
+   ]
+  },
+  {
+   "file": "packages/host-prod/scripts/scope-alert-seed.ts",
+   "find": [
+    "no-scope run (tools/scope-alert-run.mjs):"
+   ],
+   "replace": [
+    "no-scope run:"
+   ]
+  },
+  {
+   "file": "packages/library-mcp/README.md",
+   "find": [
+    "`. Judged\nbeside the rival's pieces by `node --import tsx tools/i",
+    "nterface-beat.mjs`."
+   ],
+   "replace": [
+    "`."
+   ]
+  },
+  {
+   "file": "packages/page-templates/src/art.ts",
+   "find": [
+    "(made by tools/template-art.mjs, listed with the"
+   ],
+   "replace": [
+    "(listed with the"
+   ]
+  },
+  {
+   "file": "packages/shader-library/README.md",
+   "find": [
+    "The beat check against the held captures is `tools/shaders-beat.mj",
+    "s`;\nwhat it found is in"
+   ],
+   "replace": [
+    "What the beat check against the held captures found is in"
+   ]
+  },
+  {
+   "file": "packages/site-check/README.md",
+   "find": [
+    " Plain modules: `tools/site-bar-check.mjs` is a thin CLI\n  over `",
+    "src/bar/index.mjs`, and the CLI tests import from here."
+   ],
+   "replace": [
+    " Plain modules under `src/bar/`."
+   ]
+  },
+  {
+   "file": "packages/site-check/README.md",
+   "find": [
+    "- `node tools/site-bar-check.mjs <url> [--lang ar] [--json]`.\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "packages/site-shaders/tests/measures.test.ts",
+   "find": [
+    "measured (tools/effects-measure.mjs) and filed"
+   ],
+   "replace": [
+    "measured and filed"
+   ]
+  },
+  {
+   "file": "packages/site-shop/README.md",
+   "find": [
+    ", and the live run:\n`node --import tsx packages/site-shop/scripts",
+    "/live-run.ts`."
+   ],
+   "replace": [
+    "."
+   ]
+  },
+  {
+   "file": "packages/ui-library/src/style-systems.ts",
+   "find": [
+    "A material of tools/texture-pack.mjs and"
+   ],
+   "replace": [
+    "A material of the texture pack and"
+   ]
+  },
+  {
+   "file": "tools/NOTICE",
+   "find": [
+    ", tools/export-review.mjs\nand tools/lib/export-*.mjs are"
+   ],
+   "replace": [
+    "\nand tools/lib/export-*.mjs are"
+   ]
+  },
+  {
+   "file": "tools/asset-3d.test.mjs",
+   "find": [
+    "Tests for tools/asset-3d.mjs (LEDGER 4oa):"
+   ],
+   "replace": [
+    "Tests for tools/lib/asset-3d/ (LEDGER 4oa):"
+   ]
+  },
+  {
+   "file": "tools/lib/logo-routes.mjs",
+   "find": [
+    "(tools/logo-kit-marks.mjs keeps the list; a test keeps it true)."
+   ],
+   "replace": [
+    "(a test keeps the list true)."
+   ]
+  },
+  {
+   "file": "tools/lib/site-vitals.mjs",
+   "find": [
+    "// Same bands as packages/site-look/src/vitals.ts (good thresholds",
+    ");\n"
+   ],
+   "replace": [
+    "// The bands are Google's good thresholds;\n"
+   ]
+  },
+  {
+   "file": "tools/lib/social-genfilm-ports.mjs",
+   "find": [
+    "(tools/fal-proof.mjs) and sends the"
+   ],
+   "replace": [
+    "and sends the"
+   ]
+  },
+  {
+   "file": "tools/lib/social-pictures.mjs",
+   "find": [
+    "the refusal is returned so the run can file it. `--pictures` of\n/",
+    "/ tools/social-order-scenario.mjs runs this step again on its own."
+   ],
+   "replace": [
+    "the refusal is returned so the run can file it."
+   ]
+  },
+  {
+   "file": "tools/lib/talk-calls-intro.md",
+   "find": [
+    " Made by\n`node tools/count-talk-calls.mjs <new-empty-folder>`."
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/talk-probes/calls.mjs",
+   "find": [
+    "Under\n// tools/collect-talks.mjs each"
+   ],
+   "replace": [
+    "While\n// talks are collected each"
+   ]
+  },
+  {
+   "file": "tools/web-b-reach.test.mjs",
+   "find": [
+    "The assembler is the real one; the proof in Chromium is\n// tools/",
+    "live/web-b-reach/prove.mjs."
+   ],
+   "replace": [
+    "The assembler is the real one."
+   ]
+  },
+  {
+   "file": ".gitignore",
+   "find": [
+    "they are cut again from the held captures by\n# tools/logo-beat.mj",
+    "s."
+   ],
+   "replace": [
+    "they are cut again from the held captures."
+   ]
+  },
+  {
+   "file": "packages/logo-library/README.md",
+   "find": [
+    "- `node --import tsx tools/logo-beat.mjs`: each logo beside its Ho",
+    "rizonX\n  page, judged blind (the floor's scale and margin). `tool",
+    "s/pack-beat.mjs`\n  does the same for the packs. `node tools/logo-",
+    "rows.mjs` moves the\n  catalogue rows by the verdict files."
+   ],
+   "replace": [
+    "- Logos and packs were judged blind beside their HorizonX pages\n ",
+    " (the floor's scale and margin). `node tools/logo-rows.mjs` moves ",
+    "the\n  catalogue rows by the verdict files."
+   ]
   }
  ],
  "rowFiles": [
@@ -391,7 +774,8 @@
  ],
  "after": [
   "tools/flow-map.mjs",
-  "tools/flow-map-html.mjs"
+  "tools/flow-map-html.mjs",
+  "tools/rules-register.mjs build"
  ],
  "registers": [
   "tools/fixtures/browser-starts.json",
@@ -401,6 +785,7 @@
   "tools/flag-loops.json",
   "tools/org-23-software.json",
   "tools/talk-guard-allowed.json",
-  "packages/marketing/tests/limits/allowed-cuts.json"
+  "packages/marketing/tests/limits/allowed-cuts.json",
+  "tools/lib/weak-tests-known.json"
  ]
 }

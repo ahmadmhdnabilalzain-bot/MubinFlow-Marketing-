@@ -72,8 +72,9 @@ export function main(root) {
   } else {
     apply(root, result);
     // files written from the code are written again from what stays
-    for (const f of conf.after ?? []) {
-      execFileSync(process.execPath, ['--import', 'tsx', f], { cwd: root });
+    for (const line of conf.after ?? []) {
+      execFileSync(process.execPath, ['--import', 'tsx',
+        ...line.split(' ')], { cwd: root });
     }
   }
   return result.problems.length ? 1 : 0;
