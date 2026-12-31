@@ -101,8 +101,13 @@ function oldNameProblems(lines, bad) {
 
 /** Documents no longer made whose old pool template stays on disk. */
 function goneOf(root) {
-  const f = path.join(root, 'org/old-pool-templates.json');
-  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).gone : [];
+  try {
+    return JSON.parse(fs.readFileSync(
+      path.join(root, 'org/old-pool-templates.json'), 'utf8')).gone;
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+    return [];
+  }
 }
 
 function fileProblems(ctx, f, art, id) {
