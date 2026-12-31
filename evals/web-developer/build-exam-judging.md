@@ -6,12 +6,8 @@ a build that cannot pass.
 
 ## Gate 1: the mechanical checker
 
-Run on both pages, with the build served locally:
-
-```
-node tools/site-bar-check.mjs http://127.0.0.1:<port>/en/
-node tools/site-bar-check.mjs http://127.0.0.1:<port>/ar/ --lang ar
-```
+Run the bar (`runBar`, `packages/site-check/src/bar/index.mjs`) on
+both pages, English and Arabic, with the build served locally.
 
 Every check must report PASS: voids, font sizes, type ratio, overflow,
 states, covered controls and placeholders, and on the Arabic page the
@@ -77,7 +73,7 @@ fail note with, for each failed item:
 - the missing knowledge, stated as a rule the pack can hold: a
   number, a decision rule or a procedure;
 - the check that would catch it earlier (a line for
-  `tools/site-bar-check.mjs` when the failure is measurable).
+  `packages/site-check/src/bar/` when the failure is measurable).
 
 The pack is fixed from the note. The exam is then re-sat on a
 different brief from `build-exam.md`, with a fresh builder and fresh

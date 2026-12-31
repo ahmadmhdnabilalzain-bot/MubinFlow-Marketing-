@@ -35,6 +35,4 @@ Splitting uses the site runtime's `split-text` (read only).
 
 ## Check
 
-`pnpm --filter @payroll/marketing-text-presets test`, then
-`pnpm --filter @payroll/marketing-text-presets prove` for the live run
-(forty clips, filed in `lab/cap-map/web-a/cap-text-presets/`).
+`pnpm --filter @payroll/marketing-text-presets test`.

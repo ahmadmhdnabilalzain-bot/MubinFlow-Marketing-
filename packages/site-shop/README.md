@@ -52,5 +52,4 @@ the owner (4uo); `recorded-door.ts` is the recorded stand-in (4sm).
 
 ## Run it
 
-`pnpm --filter @payroll/marketing-site-shop test`, and the live run:
-`node --import tsx packages/site-shop/scripts/live-run.ts`.
+`pnpm --filter @payroll/marketing-site-shop test`.

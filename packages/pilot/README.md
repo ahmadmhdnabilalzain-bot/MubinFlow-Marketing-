@@ -16,17 +16,8 @@ started again.
 
 ## Commands
 
-- `pnpm --filter @payroll/marketing-pilot pilot run <folder>`: drives
-  the client as far as the decisions file allows, prints in plain words
-  what waits (for whom, and what the document says), builds the page.
-  `MARKETING_PILOT_MAX_RUNS` bounds the agent runs in one go;
-  `MARKETING_PILOT_CLAUDE` names the model client if it is not on the
-  path. Sign-in from the environment (`CLAUDE_CODE_OAUTH_TOKEN`)
-  reaches the client through the runner's short allowlist.
-- `... pilot page <folder>`: builds the page only (the driver must not
-  hold the folder).
-- `pnpm --filter @payroll/marketing-pilot test`: scripted proofs, no
-  model.
+`pnpm --filter @payroll/marketing-pilot test`: scripted proofs, no
+model.
 
 ## Steps side by side
 

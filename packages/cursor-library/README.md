@@ -82,8 +82,6 @@ no request, no library but React. The settings are checked first.
 - `pnpm --filter @payroll/marketing-cursor-library live`: the live run
   (every cursor through the real runtime with a real mouse; pictures to
   `lab/w-gap-cursors/`).
-- `node --import tsx tools/cursors-beat.mjs`: each family's cursor
-  beside the HorizonX one, judged blind (`org/cursor-verdicts.json`).
 
 ## Limits
 

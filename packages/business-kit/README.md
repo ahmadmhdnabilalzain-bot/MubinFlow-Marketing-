@@ -75,10 +75,6 @@ and writes a vector PDF with embedded fonts or a PNG. No browser.
   pdf-lib keeps the print step (3 mm bleed in the ground colour and
   crop marks). No CMYK file comes from this path; the outline
   pieces keep the Ghostscript branch.
-- Read-back: `tests/takumi-readback.test.ts` runs arabic-check on the
-  justified lines (shaping rules, then OCR when its data is fetched
-  with `pnpm --filter ./packages/arabic-check data`; skipped
-  without the data).
 
 Limits found: one Latin face and one Arabic face per piece (Takumi
 falls back by script; naming several families did not resolve in the

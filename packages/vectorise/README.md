@@ -16,8 +16,6 @@ the grid (the logo pack's rule); never publish a traced mark.
   `circles`, `straightened`, `merged`, `snapped` and a `use` note.
 - `simplifySvg(svg)` cleans an SVG that is already traced;
   `countNodes(svg)` counts any path-and-circle SVG.
-- `vectoriseForKit` (`src/kit.ts`) hands the result to vector-kit's
-  `cleanSvg`, ready for its small-size check.
 
 Reading the result: a low node count with sharp corners is a good
 sketch. Many nodes left means a rough source; raise `speckle` or
