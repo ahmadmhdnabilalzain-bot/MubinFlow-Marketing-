@@ -99,6 +99,11 @@ const verdicts = (v) => {
     === 'boolean') ? [v] : Object.values(v).flatMap(verdicts);
 };
 
+/** `task` without the ask for points the door put after it, for a
+ * stand-in that knows an ask by its last lines. */
+export const bare = (task) => String(task)
+  .split(/\n(?=Add a field named |End with one last line, after)/)[0];
+
 /** `reply` with the points `task` asks for, else as it is. */
 export function pointedReply(task, reply) {
   if (String(task).includes('End with one last line, after all else')) {

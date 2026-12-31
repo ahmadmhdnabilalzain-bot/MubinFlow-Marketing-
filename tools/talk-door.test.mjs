@@ -65,6 +65,14 @@ test('a seat that never holds them is refused', async () => {
   assert.equal(d.tasks.length, 3);
 });
 
+test('a reply that is no verdict at all files nothing and passes on',
+  async () => {
+    const d = door(['I cannot say.']);
+    const got = await d.send({ system: FORM.confirm, task: 'x' });
+    assert.equal(got.text, 'I cannot say.');
+    assert.equal(d.tasks.length, 1);
+  });
+
 test('plain words carry their points on one last line', async () => {
   const task = 'You were asked to mend these points.';
   const d = door([WORDS, `${WORDS}\nPOINTS: ${
