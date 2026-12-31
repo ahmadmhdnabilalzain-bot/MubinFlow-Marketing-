@@ -3,12 +3,16 @@
 // one row; the client's file, value or our ruling closes it.
 import { describe, expect, it } from "vitest";
 import { marketingAskAnswer, marketingAsks } from "../../../src/marketing";
+import { marketingChatKey } from "@payroll/contract";
+import { marketingMustRows, marketingMustRuled }
+  from "../../../src/marketing/services/must-rulings";
 import { marketingListMissing }
   from "../../../src/marketing/services/list-missing";
 import {
   BRAND_NONE, BRIEF, chatRig, CLIENT, GUARD, NEW_FLOOR, READBACK,
 } from "./intake-chat-kit";
 
+const AT = "2026-12-07T09:00:00.000Z";
 const base = { say: `Noted. ${READBACK}`, brief: BRIEF,
   brandSource: BRAND_NONE, ...GUARD };
 const only = (field: string, value: string) =>
@@ -66,24 +70,69 @@ describe("a licence the sector requires", () => {
     expect(st.floor["licence"]?.value).toBe("DED 4432");
     expect(await say.rows()).toEqual([]);
   });
-  it("closes on the account manager's ruling, kept on the record",
+});
+
+/** The chat at the row of an unheld licence, and the team's answer. */
+async function ruled(answer: string, words = "in process") {
+  const say = await chat("licence", words, only("licence", words),
+    { say: "Thank you." } as ReturnType<typeof only>);
+  await say(words);
+  const [row] = await say.rows();
+  expect(row!.words).toContain('"settled: ');
+  expect(await marketingAskAnswer(say.store, CLIENT, row!.id, answer))
+    .toBe(true);
+  const door = async () => (await marketingListMissing(say.store,
+    CLIENT, "website")).join(" | ");
+  const last = async () => {
+    const r = await say.store.get(CLIENT, "intake-chat",
+      marketingChatKey(CLIENT, "website"));
+    if (!r.ok) throw new Error(r.message);
+    return r.record.turns.at(-1)!;
+  };
+  return { say, row: row!, door, last };
+}
+
+describe("the account manager's ruling on a must's row", () => {
+  it("closes the line only as settled, on the value it names",
     async () => {
-      const say = await chat("licence", "in process",
-        only("licence", "in process"), { say: "Thank you." } as
-          ReturnType<typeof only>);
-      await say("in process");
-      const [row] = await say.rows();
-      const door = async () => (await marketingListMissing(say.store,
-        CLIENT, "website")).join(" | ");
-      expect(await door()).toContain("trade licence");
-      expect(await marketingAskAnswer(say.store, CLIENT, row!.id,
-        "Applied, we take it.")).toBe(true);
+      const { say, row, door } = await ruled("settled: DED 4432");
       expect(await door()).not.toContain("trade licence");
       const st = await say("Any news?");
-      expect(st.floor["licence"]?.value).toBe("in process");
-      expect(st.musts?.["licence"]?.ruling).toMatchObject({ row: row!.id,
+      expect(st.floor["licence"]?.value).toBe("DED 4432");
+      expect(st.musts?.["licence"]?.ruling).toMatchObject({ row: row.id,
         by: "account-manager" });
     });
+  it.each(["not settled", "Applied, we take it.", "no", "ok", "settled:",
+    "not settled: they have applied"])(
+    "leaves it open and tells the client: %s", async (answer) => {
+      const { say, door, last } = await ruled(answer);
+      expect(await door()).toContain("trade licence");
+      expect(await last()).toMatchObject({ from: "agent" });
+      expect((await last()).text).toContain("We still need");
+      expect((await last()).text).toContain("Which is it, exactly?");
+      const st = await say("Any news?");
+      expect(st.floor["licence"]).toBeUndefined();
+      expect(st.musts?.["licence"]?.ruling).toBeUndefined();
+    });
+  it("tells a client who writes Arabic in Arabic", async () => {
+    const { last } = await ruled("not settled", "قيد الإصدار");
+    expect((await last()).text).toContain("ما زلنا نحتاج");
+  });
+  it("never gives a client's consent", async () => {
+    const h = await chatRig([], []);
+    const store = h.r.ports.store;
+    const st: any = { client: CLIENT, order: "o-1", service: "website",
+      floor: {}, turns: [], musts: { proofRights: { words: "no",
+        question: "May we show their names?", said: "1" } } };
+    expect(await marketingMustRows(store, st, AT)).toBe(true);
+    const [row] = await marketingAsks(store, CLIENT);
+    expect(row!.words).not.toContain('"settled: ');
+    expect(row!.words).toContain("their own yes");
+    await marketingAskAnswer(store, CLIENT, row!.id, "settled: yes");
+    const after = await marketingMustRuled(store, st);
+    expect(after.floor["proofRights"]).toBeUndefined();
+    expect(after.musts?.["proofRights"]?.ruling).toBeUndefined();
+  });
 });
 
 describe("logo files we wait for", () => {

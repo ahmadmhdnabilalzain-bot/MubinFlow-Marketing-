@@ -230,7 +230,10 @@ export * from "./consent-due";
 export * from "./consent-job";
 export { marketingClientRow } from "./consent-row";
 export { marketingHeldOver } from "./talks-held";
-export { marketingAskAnswer, marketingAskClose, marketingAskGoOn,
+// a team answer is read for what it settles of a must
+export { marketingRowAnswer as marketingAskAnswer }
+  from "./must-rulings";
+export { marketingAskClose, marketingAskGoOn,
   marketingAsks, marketingAskKind, marketingAskTask,
   type MarketingAsk }
   from "./asked-row";

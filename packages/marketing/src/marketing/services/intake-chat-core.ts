@@ -3,7 +3,7 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
-import { marketingMustRows, marketingMustRuled } from "./legal-must-rows";
+import { marketingMustRows, marketingMustRuled } from "./must-rulings";
 import { marketingStudyFault } from "./intake-study-gate";
 import { marketingLineMarks } from "./intake-ask-marks";
 import { marketingIntakeLine } from "./intake-lines";

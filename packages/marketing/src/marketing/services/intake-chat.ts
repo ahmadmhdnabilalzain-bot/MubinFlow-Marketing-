@@ -9,8 +9,8 @@ const UPLOADS_HELD = 40;
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
 import { marketingLinesAsked } from "./intake-lines";
-import { marketingLegalRows, marketingMustRuled }
-  from "./legal-must-rows";
+import { marketingLegalRows } from "./legal-must-rows";
+import { marketingMustRuled } from "./must-rulings";
 import { marketingHolding } from "./chat-once";
 import { marketingLogoHoldsOf } from "./intake-logo";
 import { marketingCardRefusal } from "./card-words";

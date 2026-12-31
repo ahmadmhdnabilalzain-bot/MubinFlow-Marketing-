@@ -8,7 +8,7 @@ import { marketingLogoLacks } from "./logo-lacks";
 import type { MarketingStore } from "../ports";
 import { marketingReadLines } from "./intake-chat-read";
 import { marketingIntakeLine, marketingIntakeOpen } from "./intake-lines";
-import { marketingMustRuled } from "./legal-must-rows";
+import { marketingMustRuled } from "./must-rulings";
 import { marketingOrderAsk } from "./service-order";
 
 const RECORD: Record<string, string> = {
