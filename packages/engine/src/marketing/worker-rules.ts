@@ -38,6 +38,13 @@ export function marketingLevelStops(level: unknown, kind: string): boolean {
   return level !== 1 && level !== 2 && kind !== "protective";
 }
 
+/** The state an action takes once it is allowed. A class shown to the
+ * client has no platform to carry it, so its release is its act. */
+export function marketingAllowedState(classId: string): "done" | "stored" {
+  return MARKETING_ACTION_CLASSES.find((c) => c.id === classId)?.kind
+    === "shown-to-client" ? "done" : "stored";
+}
+
 /** True when a class is protective, by the policy data. */
 export function marketingClassIsProtective(classId: string): boolean {
   return MARKETING_ACTION_CLASSES.find((c) => c.id === classId)?.kind

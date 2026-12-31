@@ -1,10 +1,12 @@
 // What a person's release does to the action itself: in the caller's
 // transaction, an action the engine now finds released is allowed by
 // that person, naming the release; a withdrawn release puts it back to
-// awaiting. The worker then carries it out once.
+// awaiting. The worker then carries it out once; a class shown to the
+// client is done by the release itself.
 import {
   MARKETING_ACTION_CLASSES, type MarketingAction, type MarketingRelease,
 } from "@payroll/contract";
+import { marketingAllowedState } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import {
   marketingActRefuse, type MarketingActAnswer,
@@ -32,8 +34,11 @@ export async function marketingAllowByRelease(
     const r = namingOf(a, releases);
     if (!OPEN.includes(a.state) || !r) continue;
     if (a.allowedBy.by === "person" && a.allowedBy.release === r.id) continue;
-    const put = await s.replace(client, "action", { ...a,
-      state: a.state === "held" ? "stored" : a.state,
+    const state = a.state === "held"
+      ? marketingAllowedState(a.classId) : a.state;
+    const put = await s.replace(client, "action", { ...a, state,
+      ...(state === "done" ? { attempts: 1,
+        answerData: { at: r.at, outcome: "done" } } : {}),
       allowedBy: { by: "person", release: r.id } }, got.version);
     if (!put.ok) return marketingActRefuse("store-failed", put.message);
   }
