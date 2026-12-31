@@ -29523,9 +29523,9 @@
    ]
   },
   {
-   "id": "docs/standards/product-policy-4.md:145",
+   "id": "docs/standards/product-policy-4.md:147",
    "file": "docs/standards/product-policy-4.md",
-   "line": 145,
+   "line": 147,
    "words": [
     "Release or refuse one held item, as the named person."
    ],
@@ -29538,9 +29538,9 @@
    ]
   },
   {
-   "id": "docs/standards/product-policy-4.md:146",
+   "id": "docs/standards/product-policy-4.md:148",
    "file": "docs/standards/product-policy-4.md",
-   "line": 146,
+   "line": 148,
    "words": [
     "Held by: never-automatic, platform-rule."
    ],
@@ -40284,9 +40284,9 @@
    ]
   },
   {
-   "id": "org/product.json:118",
+   "id": "org/product.json:117",
    "file": "org/product.json",
-   "line": 118,
+   "line": 117,
    "words": [
     "\"gesture\": \"Release or refuse prepared actions, one by one ",
     "or all.\","
@@ -40299,9 +40299,9 @@
    ]
   },
   {
-   "id": "org/product.json:168",
+   "id": "org/product.json:174",
    "file": "org/product.json",
-   "line": 168,
+   "line": 174,
    "words": [
     "\"gesture\": \"Release or refuse one held item, as the named ",
     "person.\","
@@ -40314,9 +40314,9 @@
    ]
   },
   {
-   "id": "org/product.json:170",
+   "id": "org/product.json:176",
    "file": "org/product.json",
-   "line": 170,
+   "line": 176,
    "words": [
     "\"never-automatic\","
    ],
