@@ -14,9 +14,11 @@ import {
   marketingReopened,
 } from "./intake-lines";
 import {
-  marketingAskBack, marketingSent, marketingSentAgain,
+  marketingAskBack, marketingExchange, marketingSent, marketingSentAgain,
 } from "./intake-ask-once";
-import { marketingPutOff, marketingRetracts } from "./intake-words";
+import {
+  marketingConfirms, marketingPutOff, marketingRetracts,
+} from "./intake-words";
 import { marketingWords } from "./chat-words";
 
 export const tooLong = (what: string, max: number) =>
@@ -91,7 +93,8 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
     const given1 = marketingLineValue(
       marketingIntakeLine(st.service, f.field), marketingWords(f.value));
     const again = marketingSentAgain(st, f.field, given1);
-    const v = again ?? given1;
+    const kept = again !== undefined && "keep" in again;
+    const v = again ? "keep" in again ? again.keep : again.held : given1;
     const from = f.from?.length ? f.from : latest;
     const said = from.join(",");
     const own = from.map((n) => st.turns[n]).filter((x) => x?.from
@@ -128,11 +131,21 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
           if (may === true) floor[f.field] = { value: "no", at, said };
         }
       }
-    } else if (closeRefusal(st, f.field, v, own, again !== undefined)) {
+    } else if (again && "read" in again) {
+      floor[f.field] = { value: v, at, said, toRead: again.read };
+    } else if (closeRefusal(st, f.field, v, own, kept)) {
       // refused by a word list alone: held, to be kept if said again
       const lists = !closeRefusal(st, f.field, v, own, true);
+      // a held line answered in other words: the closing read's to judge
+      const x = lists ? marketingExchange(st, f.field) : undefined;
+      // a plain yes to what we never asked says nothing of this line
+      if (x && !marketingConfirms(x.reply)) {
+        floor[f.field] = { value: x.held, at, said,
+          toRead: { question: x.question, reply: x.reply } };
+        continue;
+      }
       if (lists) sentBack = marketingSent(sentBack, st, f.field, v);
-      problems.push(closeRefusal(st, f.field, v, own)!
+      problems.push(closeRefusal(st, f.field, v, own, kept)!
         + (lists ? marketingAskBack(sentBack[f.field]!) : ""));
       // taken back: the earlier words stay shown, to confirm or change
       const had = floor[f.field];

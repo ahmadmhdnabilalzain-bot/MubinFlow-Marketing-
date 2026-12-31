@@ -30999,6 +30999,26 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-chat-floor.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a plain yes to what we never asked says nothing of this ",
+    "line"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-ask-o",
+     "nce.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-chat-",
+     "found.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-chat-guard.ts",
    "rules": 2,
    "kinds": "all",

@@ -232,7 +232,7 @@ describe("in the chat", () => {
     const yes = { ...ready, ready: false,
       floor: [{ field: "offer", value: "yes" }] };
     const ask = { ...ready, ready: false,
-      say: "You said fine: is that your offer?",
+      say: "You said fine: is that your offer?", asksBack: "offer",
       floor: NEW_FLOOR.filter((f) => f.field !== "offer") };
     const h = await chatRig([() => ({ say: "What is the offer?" }),
       () => fine, () => ask, () => yes, () => ask, () => ask], []);
@@ -244,4 +244,30 @@ describe("in the chat", () => {
     const b = await h.chat.plain("demo-bakery", "yes, that is right");
     expect(b.ok && b.state.floor["offer"]?.value).toBe("fine");
   });
+});
+
+// an answer the client did not plainly agree to is the reader's (5dq)
+describe("a held answer left to the reader", () => {
+  const read = (verdict?: { whole: boolean; value?: string }) => {
+    const st = { service: "website", review: undefined, turns: [
+      { from: "client" as const, text: "nah", at: "2026-12-31" }],
+    floor: { offer: { value: "later", at: "2026-12-31", said: "0",
+      toRead: { question: "Is later your offer?", reply: "nah" } } } } as
+      never;
+    return { st, lines: marketingReadLines(st), got: verdict
+      && marketingReadApply(st, [{ field: "offer", missing: "the offer",
+        ...verdict }]) };
+  };
+  it("gets the words held, our question and their reply", () => {
+    expect(read().lines).toMatchObject([{ field: "offer", saved: "later",
+      asked: "Is later your offer?", reply: "nah" }]);
+  });
+  it.each([[{ whole: true }, "later"],
+    [{ whole: true, value: "Cakes" }, "Cakes"],
+    [{ whole: false }, undefined]])("lays %j on the line",
+    (verdict, value) => {
+      const got = read(verdict).got as { state: { floor: any } };
+      expect(got.state.floor.offer?.value).toBe(value);
+      expect(got.state.floor.offer?.toRead).toBeUndefined();
+    });
 });

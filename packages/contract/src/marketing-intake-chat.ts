@@ -55,7 +55,11 @@ export type MarketingIntakeScenario = z.infer<typeof MarketingIntakeScenario>;
  * stands in, filed by code; an entry without it is not the client's. */
 const At = z.strictObject({ value: marketingData(600), at: Timestamp,
   // bound: id: a turn index
-  said: z.string().max(60).optional() });
+  said: z.string().max(60).optional(),
+  /** A held answer the closing read is still to decide (5dq): our
+   * question and the client's exact reply. */
+  toRead: z.strictObject({ question: marketingData(600),
+    reply: marketingData(600) }).optional() });
 
 
 /** What the survey of the client's own site gave, kept short. */

@@ -43,13 +43,22 @@ const NONES = rx(`^(${joined(MARKETING_PUT_OFF.nones)})$`);
 export const marketingSaidAlone = (text: string) =>
   unfilled(marketingSaidWords(text));
 
+/** The whole message is a plain yes. */
+export const marketingConfirms = (text: string) =>
+  CONFIRMS.test(marketingSaidWords(text));
+
 /** They know of none, said as not knowing any. */
 export const marketingKnowsNone = (value: string) =>
   NONES.test(unfilled(marketingSaidBare(value)));
 
-/** The words alone: no punctuation between them. */
+const YESES = joined(MARKETING_PUT_OFF.confirms);
+const POLITE = joined(MARKETING_PUT_OFF.politeness);
+const CONFIRMS = rx(`^((${POLITE}) )*(${YESES})( (${YESES}|${POLITE}))*$`);
+
+/** The words alone: no punctuation or emoji between them. */
 export const marketingSaidWords = (text: string) => marketingSaidPlain(text)
-  .replace(/[.,!?:;…"“”«»()،؛؟-]+/gu, " ").replace(/\s+/g, " ").trim();
+  .replace(/[.,!?:;…"“”«»()،؛؟-]+|\p{Extended_Pictographic}|\ufe0f/gu, " ")
+  .replace(/\s+/g, " ").trim();
 
 /** What they say takes back the answer they gave. */
 export const marketingRetracts = (value: string) =>
@@ -136,11 +145,6 @@ const YES = rx(`^(${YES_ONE}|no)([ ,،]+(we|they|i|it|do|does|is|are|have|`
   + `has|of course|please|thanks?|${YES_ONE}))*$`);
 const NO = rx("^(no|nope|no thanks|لا|لأ|كلا)$");
 const NONE = rx("^(none|nothing|لا شي|لا شيء|ولا شي|ما في|لا يوجد)$");
-
-/** What no yes outweighs: a put-off, a no or a question anywhere in
- * the message. */
-export const marketingVetoed = (text: string) => /[?\u061f]\s*$/u.test(text)
-  || clauses(text).some((c) => off(c) || WHEN.test(c) || NO.test(c));
 
 /** A yes and nothing else. */
 export const marketingBareYes = (value: string) =>

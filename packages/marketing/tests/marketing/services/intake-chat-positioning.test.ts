@@ -88,10 +88,10 @@ describe("the research step", () => {
 });
 
 describe("a vague answer", () => {
-  it("is sent back once, then kept for the closing read", async () => {
+  it("is sent back once, then left to the closing read", async () => {
     const vague = { field: "buyer", value: "everyone" };
     const ask = say("Is it families or offices? Pick one or say it your "
-      + "way.");
+      + "way.", { asksBack: "buyer" });
     const x = await rig([say("Hi"),
       say("Noted", { floor: [offer, vague] }), ask,
       say("Noted", { floor: [vague] })]);
@@ -101,7 +101,8 @@ describe("a vague answer", () => {
     expect(x.seen.at(-1)!.notice).toContain("too general");
     expect(first.ok && first.state.floor["buyer"]).toBeUndefined();
     const again = await x.chat.reply(ref, "Everyone really");
-    expect(again.ok && again.state.floor["buyer"]?.value).toBe("everyone");
+    expect(again.ok && again.state.floor["buyer"]).toMatchObject({
+      value: "everyone", toRead: {} });
   });
 });
 

@@ -10,13 +10,18 @@ type State = MarketingIntakeChatState;
 
 /** One line as the reader gets it. */
 export type MarketingClosingAnswer = { field: string; whole: boolean;
-  missing?: string | undefined };
+  missing?: string | undefined;
+  /** The answer the reply gives in place of the saved one. */
+  value?: string | undefined };
 export type MarketingClosingLine = { field: string; holds: string;
-  said: string[]; saved: string };
+  said: string[]; saved: string;
+  /** Our question and their reply, where no plain yes followed. */
+  asked?: string; reply?: string };
 
-type Held = { value: string; said?: string | undefined };
+type Held = State["floor"][string];
 const mark = (field: string, at: Held) => `${field}:${createHash("sha256")
-  .update(JSON.stringify([at.value, at.said ?? ""])).digest("hex")}`;
+  .update(JSON.stringify([at.value, at.said ?? "",
+    ...(at.toRead ? [at.toRead.reply] : [])])).digest("hex")}`;
 
 /** The client's messages a line was taken from, in full. */
 const words = (st: State, said: string | undefined) => (said ?? "")
@@ -30,7 +35,9 @@ export function marketingReadLines(st: State): MarketingClosingLine[] {
     const q = marketingIntakeLine(st.service, field);
     if (!q || whole.has(mark(field, at))) return [];
     return [{ field, holds: `${q.what} In hand: ${q.inHand}`,
-      said: words(st, at.said), saved: at.value }];
+      said: words(st, at.said), saved: at.value,
+      ...(at.toRead ? { asked: at.toRead.question,
+        reply: at.toRead.reply } : {}) }];
   });
 }
 
@@ -56,7 +63,14 @@ export function marketingReadApply(st: State,
   const short: string[] = [];
   for (const l of sent) {
     const a = by.get(l.field)!;
-    if (a.whole) { whole.push(mark(l.field, floor[l.field]!)); continue; }
+    if (a.whole) {
+      const { toRead, ...was } = floor[l.field]!;
+      // decided: the question and reply have served
+      if (toRead) floor[l.field] = a.value?.trim()
+        ? { ...was, value: a.value.trim().slice(0, 600) } : was;
+      whole.push(mark(l.field, floor[l.field]!));
+      continue;
+    }
     short.push(`${l.field}: missing ${a.missing!.trim()} (you had saved: ${
       l.saved})`);
     delete floor[l.field];

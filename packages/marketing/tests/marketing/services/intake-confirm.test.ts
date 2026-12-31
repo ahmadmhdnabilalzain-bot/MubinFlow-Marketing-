@@ -23,7 +23,8 @@ const asks = (say: string, held: string[] = ["offer"],
   floor: NEW_FLOOR.filter((f) => !held.includes(f.field)) });
 /** Words of ours alone. */
 const talks = (say: string) => ({ say } as ReturnType<typeof only>);
-const OFFER = asks('You said "later": is that your offer?');
+const OFFER = asks('You said "later": is that your offer?', ["offer"],
+  "offer");
 
 type Turn = ReturnType<typeof only>;
 /** The chat after "later" was sent back and asked about. */
@@ -54,27 +55,47 @@ describe("a yes to the line asked back", () => {
     expect((await say(v))["offer"]?.value).toBe("later");
   });
   it.each(["yes but I will tell you later", "correct, not now",
-    "صح بس بعدين", "نعم، لحظة", "no", "why?"])(
-    "confirms nothing: %s", async (v) => {
+    "صح بس بعدين", "نعم، لحظة", "no", "why?", "no that's wrong", "nah",
+    "wrong", "that's not it", "مو هذا", "لا مو صحيح", "غلط", "مو أكيد",
+    "خليها بعدين", "ma abi", "what do you mean", "my colour is blue"])(
+    "leaves to the closing reader: %s", async (v) => {
     for (const recorded of ["yes", "later"]) {
       const say = await held({ offer: "later" }, OFFER,
         only({ offer: recorded }));
-      expect((await say(v))["offer"]).toBeUndefined();
+      const offer = (await say(v))["offer"];
+      expect(offer?.value).toBe("later");
+      expect(offer?.toRead).toEqual({ reply: v,
+        question: 'You said "later": is that your offer?' });
     }
   });
+  it("takes another wording of a held line to the reader too",
+    async () => {
+      const say = await held({ offer: "later" }, OFFER,
+        only({ offer: "fine" }));
+      const offer = (await say("fine, I suppose"))["offer"];
+      expect(offer?.value).toBe("later");
+      expect(offer?.toRead?.reply).toBe("fine, I suppose");
+    });
   it("takes another answer in the held one's place", async () => {
     const say = await held({ offer: "later" }, OFFER,
       only({ offer: "Cakes for offices" }));
     expect((await say("no, cakes for offices"))["offer"]?.value)
       .toBe("Cakes for offices");
   });
-  it.each(["Is 'later' your offer?", "So *later* is it?", "[later]?",
-    "Is that all right?"])("reads the record, not our marks: %s",
-    async (question) => {
-      const say = await held({ offer: "later" }, asks(question), YES);
+  it.each(["Is 'later' your offer?", "So *later* is it?", "[later]?"])(
+    "reads the record, not our marks: %s", async (question) => {
+      const say = await held({ offer: "later" },
+        asks(question, ["offer"], "offer"), YES);
       expect((await say("yes, that's right"))["offer"]?.value)
         .toBe("later");
     });
+  it.each([undefined, "colours"])("asks nothing back unless the seat "
+    + "names a held line (%s), and tells it so", async (name) => {
+    const what = asks("What colours do you like?", ["offer"], name);
+    const say = await held({ offer: "later" }, what, what, YES);
+    expect((await say("yes"))["offer"]).toBeUndefined();
+    expect(say.notices()).toMatch(/name it in `asksBack`/);
+  });
 });
 
 describe("it counts for the line last asked, and one only", () => {
@@ -89,7 +110,8 @@ describe("it counts for the line last asked, and one only", () => {
     expect(floor["offer"]).toBeUndefined();
   });
   it("asks the other after, each on its own yes", async () => {
-    const say = await held(two, asks("Your offer: normal?", HELD), both,
+    const say = await held(two, asks("Your offer: normal?", HELD, "offer"),
+      both,
       { ...only({ offer: "yes" }), say: "And to pay: normal?",
         asksBack: "payHow" }, only({ payHow: "yes" }));
     const first = await say("yes");
@@ -105,7 +127,8 @@ describe("it counts for the line last asked, and one only", () => {
   });
   it("never puts a question a third time in the same words", async () => {
     const same = talks("Is that your offer?");
-    const say = await held({ offer: "later" }, asks(same.say), same, same,
+    const say = await held({ offer: "later" },
+      asks(same.say, ["offer"], "offer"), same, same,
       talks("For example: cakes to order. Is yours like that?"));
     await say("hm, one thing");
     await say("and another");

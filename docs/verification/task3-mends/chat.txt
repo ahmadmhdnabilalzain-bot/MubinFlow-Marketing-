@@ -15,6 +15,8 @@ CLIENT: Honestly, no idea. fine. everyone
     plainly what you understood and ask if that is their answer, about one line
     to a message, and name it in `asksBack`; if they say it again or confirm it,
     record it.
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs
@@ -22,18 +24,15 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     one? Send it to us in the chat and we go on. If not, we design it first;
     this order stays saved, with nothing to pay until then.
 CLIENT: yes. normal prices. سأرسله غدا
-  [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again Tell them plainly what you understood and ask if that is their
-    answer, about one line to a message, and name it in `asksBack`; if they say
-    it again or confirm it, record it. You have asked before: ask it another
-    way, with an example, and say they may simply tell us it is theirs.; "whyUs"
-    needs The reasons, in the client's words; a yes or no alone is not it;
-    "goal" stays open: the client will say later, and the order waits for it;
-    say what to come back with Tell them plainly what you understood and ask if
-    that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it.; "references"
-    needs Two or three, with what they like, or a chosen direction; a yes or no
-    alone is not it
+  [the system to the agent] "whyUs" needs The reasons, in the client's
+    words; a yes or no alone is not it; "goal" stays open: the client will say
+    later, and the order waits for it; say what to come back with Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.; "references" needs Two or three, with what they like, or a
+    chosen direction; a yes or no alone is not it
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, whyUs, goal, references
@@ -41,131 +40,36 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     one? Send it to us in the chat and we go on. If not, we design it first;
     this order stays saved, with nothing to pay until then.
 CLIENT: بعدين. عادي. I will get back to you
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
   [not taken] you have put this twice in the same words: ask it another way,
@@ -255,6 +159,8 @@ CLIENT: Honestly, no idea. fine. everyone
     plainly what you understood and ask if that is their answer, about one line
     to a message, and name it in `asksBack`; if they say it again or confirm it,
     record it.
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs
@@ -264,18 +170,15 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     and who decides; What buyers use or do before they come to the client; What
     annoys buyers about that way; Proof we
 CLIENT: yes. normal prices. سأرسله غدا
-  [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again Tell them plainly what you understood and ask if that is their
-    answer, about one line to a message, and name it in `asksBack`; if they say
-    it again or confirm it, record it. You have asked before: ask it another
-    way, with an example, and say they may simply tell us it is theirs.; "whyUs"
-    needs The reasons, in the client's words; a yes or no alone is not it;
-    "goal" stays open: the client will say later, and the order waits for it;
-    say what to come back with Tell them plainly what you understood and ask if
-    that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it.; "references"
-    needs Two or three, with what they like, or a chosen direction; a yes or no
-    alone is not it
+  [the system to the agent] "whyUs" needs The reasons, in the client's
+    words; a yes or no alone is not it; "goal" stays open: the client will say
+    later, and the order waits for it; say what to come back with Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.; "references" needs Two or three, with what they like, or a
+    chosen direction; a yes or no alone is not it
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, whyUs, goal, references
@@ -285,131 +188,36 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     and who decides; What buyers use or do before they come to the client; What
     annoys buyers about that way; Proof we
 CLIENT: بعدين. عادي. I will get back to you
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
   [not taken] you have put this twice in the same words: ask it another way,
@@ -504,6 +312,8 @@ CLIENT: Honestly, no idea. fine. everyone
     plainly what you understood and ask if that is their answer, about one line
     to a message, and name it in `asksBack`; if they say it again or confirm it,
     record it.
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs
@@ -511,18 +321,15 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     one? Send it to us in the chat and we go on. If not, we design it first;
     this order stays saved, with nothing to pay until then.
 CLIENT: yes. normal prices. سأرسله غدا
-  [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again Tell them plainly what you understood and ask if that is their
-    answer, about one line to a message, and name it in `asksBack`; if they say
-    it again or confirm it, record it. You have asked before: ask it another
-    way, with an example, and say they may simply tell us it is theirs.; "whyUs"
-    needs The reasons, in the client's words; a yes or no alone is not it;
-    "goal" stays open: the client will say later, and the order waits for it;
-    say what to come back with Tell them plainly what you understood and ask if
-    that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it.; "references"
-    needs Two or three, with what they like, or a chosen direction; a yes or no
-    alone is not it
+  [the system to the agent] "whyUs" needs The reasons, in the client's
+    words; a yes or no alone is not it; "goal" stays open: the client will say
+    later, and the order waits for it; say what to come back with Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.; "references" needs Two or three, with what they like, or a
+    chosen direction; a yes or no alone is not it
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, whyUs, goal, references
@@ -530,131 +337,36 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     one? Send it to us in the chat and we go on. If not, we design it first;
     this order stays saved, with nothing to pay until then.
 CLIENT: بعدين. عادي. I will get back to you
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
   [not taken] you have put this twice in the same words: ask it another way,
@@ -744,155 +456,59 @@ CLIENT: Honestly, no idea. fine. everyone
     plainly what you understood and ask if that is their answer, about one line
     to a message, and name it in `asksBack`; if they say it again or confirm it,
     record it.
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs
   [payment page, after that] shut: Your search order needs its form first:
     your site, sector, areas, goals and languages. Fill it in, then pay.
 CLIENT: yes. normal prices. سأرسله غدا
-  [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again Tell them plainly what you understood and ask if that is their
-    answer, about one line to a message, and name it in `asksBack`; if they say
-    it again or confirm it, record it. You have asked before: ask it another
-    way, with an example, and say they may simply tell us it is theirs.; "whyUs"
-    needs The reasons, in the client's words; a yes or no alone is not it;
-    "goal" stays open: the client will say later, and the order waits for it;
-    say what to come back with Tell them plainly what you understood and ask if
-    that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it.; "references"
-    needs Two or three, with what they like, or a chosen direction; a yes or no
-    alone is not it
+  [the system to the agent] "whyUs" needs The reasons, in the client's
+    words; a yes or no alone is not it; "goal" stays open: the client will say
+    later, and the order waits for it; say what to come back with Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.; "references" needs Two or three, with what they like, or a
+    chosen direction; a yes or no alone is not it
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, whyUs, goal, references
   [payment page, after that] shut: Your search order needs its form first:
     your site, sector, areas, goals and languages. Fill it in, then pay.
 CLIENT: بعدين. عادي. I will get back to you
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
   [not taken] you have put this twice in the same words: ask it another way,
@@ -979,6 +595,8 @@ CLIENT: Honestly, no idea. fine. everyone
     plainly what you understood and ask if that is their answer, about one line
     to a message, and name it in `asksBack`; if they say it again or confirm it,
     record it.
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, buyer, whyUs
@@ -986,18 +604,15 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     Send it to us in the chat and we go on. If not, we design it first; this
     order stays saved, with nothing to pay until then.
 CLIENT: yes. normal prices. سأرسله غدا
-  [the system to the agent] "offer" is not answered yet: say what is missing
-    and ask again Tell them plainly what you understood and ask if that is their
-    answer, about one line to a message, and name it in `asksBack`; if they say
-    it again or confirm it, record it. You have asked before: ask it another
-    way, with an example, and say they may simply tell us it is theirs.; "whyUs"
-    needs The reasons, in the client's words; a yes or no alone is not it;
-    "goal" stays open: the client will say later, and the order waits for it;
-    say what to come back with Tell them plainly what you understood and ask if
-    that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it.; "references"
-    needs Two or three, with what they like, or a chosen direction; a yes or no
-    alone is not it
+  [the system to the agent] "whyUs" needs The reasons, in the client's
+    words; a yes or no alone is not it; "goal" stays open: the client will say
+    later, and the order waits for it; say what to come back with Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.; "references" needs Two or three, with what they like, or a
+    chosen direction; a yes or no alone is not it
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
 AGENT: That does not tell me enough yet. What exactly do you offer, and to
     whom?
   [lines not closed] offer, whyUs, goal, references
@@ -1005,131 +620,36 @@ AGENT: That does not tell me enough yet. What exactly do you offer, and to
     Send it to us in the chat and we go on. If not, we design it first; this
     order stays saved, with nothing to pay until then.
 CLIENT: بعدين. عادي. I will get back to you
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
   [the system to the agent] you have put this twice in the same words: ask
     it another way, with an example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
-  [the system to the agent] "offer" stays open: the client will say later,
-    and the order waits for it; say what to come back with Tell them plainly
-    what you understood and ask if that is their answer, about one line to a
-    message, and name it in `asksBack`; if they say it again or confirm it,
-    record it. You have asked before: ask it another way, with an example, and
-    say they may simply tell us it is theirs.; "buyer" is not answered yet: say
-    what is missing and ask again Tell them plainly what you understood and ask
-    if that is their answer, about one line to a message, and name it in
-    `asksBack`; if they say it again or confirm it, record it. You have asked
-    before: ask it another way, with an example, and say they may simply tell us
-    it is theirs.; "whyUs" is not answered yet: say what is missing and ask
-    again Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "goal" stays open:
-    the client will say later, and the order waits for it; say what to come back
-    with Tell them plainly what you understood and ask if that is their answer,
-    about one line to a message, and name it in `asksBack`; if they say it again
-    or confirm it, record it. You have asked before: ask it another way, with an
-    example, and say they may simply tell us it is theirs.; "feel" is not
-    answered yet: say what is missing and ask again Tell them plainly what you
-    understood and ask if that is their answer, about one line to a message, and
-    name it in `asksBack`; if they say it again or confirm it, record it.
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
 you have put this twice in the same words: ask it another way, with an
     example
   [not taken] you have put this twice in the same words: ask it another way,

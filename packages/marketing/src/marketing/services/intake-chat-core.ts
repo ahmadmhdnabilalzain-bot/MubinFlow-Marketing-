@@ -45,6 +45,7 @@ import {
 } from "./intake-chat-social";
 import { marketingTestimonialsSaid } from "./testimonial-form";
 import { marketingWordTurns } from "./chat-words";
+import { marketingUnnamed } from "./intake-ask-once";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingStudyOf } from "./intake-chat-study";
 import { marketingChatBrowser, marketingTurnFault }
@@ -99,6 +100,7 @@ type Run = { was: State; cur: State; notice: string | undefined;
   refused: number;
   /** The consent field was asked for once more. */
   consentAsked?: boolean;
+  nameAsked?: boolean;
   /** A seat gave no answer: the turn is no try (chat-silence.ts). */
   fault?: unknown;
   /** The watch, already reading beside the final review. */
@@ -287,6 +289,12 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (!a.ok) { r.notice = a.problems.join("; ");
       r.cur = { ...r.cur, ...a.kept };
       return "again"; }
+    const unnamed = marketingUnnamed(r.cur, a.state);
+    if (unnamed && !r.nameAsked) {
+      r.nameAsked = true;
+      r.notice = unnamed;
+      return "again";
+    }
     // after the address itself is allowed: was it opened, and told?
     const unopened = await marketingExampleFault(d, r.cur, t);
     if (unopened) { r.notice = unopened; return "again"; }

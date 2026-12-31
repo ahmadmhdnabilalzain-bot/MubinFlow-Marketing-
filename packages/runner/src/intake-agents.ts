@@ -110,6 +110,7 @@ const Verdict = z.object({ enough: z.boolean(),
   words: z.string().optional(),
   gaps: z.array(z.string()), later: z.array(z.string()).optional(),
   lines: z.array(z.object({ field: z.string(), whole: z.boolean(),
+    value: z.string().optional(),
     missing: z.string().optional() })).optional() });
 
 const PAIR = { type: "object", required: ["action", "target"],
@@ -200,7 +201,7 @@ const VERDICT: SessionTool = { name: "verdict", description: "Your "
   properties: { lines: { type: "array", description: "One entry for "
     + "every line of `lines` in the brief.", items: { type: "object",
     required: ["field", "whole"], properties: { field: str,
-      whole: { type: "boolean" }, missing: str } } },
+      whole: { type: "boolean" }, missing: str, value: str } } },
     enough: { type: "boolean" }, words: { type: "string", description:
       "Your own words on this verdict, in full; where earlier "
       + "points of yours are listed as open, say how they stand." },

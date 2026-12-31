@@ -81,8 +81,9 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     const same = marketingFloorOf(first,
       { say: "", floor: [{ field: "offer", value: "later" }] }, "x");
     expect(same.floor["offer"]).toBeUndefined();
+    // any other reply is the closing read's: the door waits for it
     expect(says(first, "offer", "what do you mean?", "later")
-      .floor["offer"]).toBeUndefined();
+      .floor["offer"]?.toRead?.reply).toBe("what do you mean?");
   });
   it("never keeps a bare yes as the fact", () => {
     const first = says(chat(service), "offer", "yes");
