@@ -1,8 +1,7 @@
 // The points a stand-in seat gives beside its words, every one of them,
 // read from the list itself (org/talk-content.json) so a new point needs
 // no test changed.
-import list from '../../org/talk-content.json' with { type: 'json' };
-import { CONTENT } from './talk-content.mjs';
+import { CONTENT as list } from './talk-content.mjs';
 
 const one = (p) => [p.id, p.as
   ? 'None: nothing on the piece changes here.'
@@ -80,18 +79,8 @@ export const pointedCap = (seat) => async (c, o, a) => {
 
 // The same for a tools seat, whose ask names the field it wants: every
 // point of every kind, so one object serves whichever turn is made.
-
-const said = (id) => `the second panel of version 2 (${id})`;
-const entry = (points) => [Object.fromEntries(points
-  .map((p) => [p.id, said(p.id)]))];
-
-export const ALL_POINTS = Object.fromEntries([
-  ...[...CONTENT.every, ...Object.values(CONTENT.kinds)
-    .flatMap((k) => k.points)].map((p) => [p.id, p.as
-    ? entry(CONTENT.kinds[p.as].each.points) : said(p.id)]),
-  ...Object.values(CONTENT.kinds).flatMap((k) => (k.each
-    ? [[k.each.field, entry(k.each.points)]] : [])),
-]);
+export const ALL_POINTS = Object.assign({},
+  ...Object.keys(list.kinds).map(pointsFor));
 
 const verdicts = (v) => {
   if (!v || typeof v !== 'object') return [];
