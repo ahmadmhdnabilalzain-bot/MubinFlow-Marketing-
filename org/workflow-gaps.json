@@ -1933,7 +1933,7 @@
    "journey": "site",
    "step": "contact, terms and privacy pages exist in both languages",
    "code": null,
-   "test": [],
+   "test": null,
    "live": null,
    "unit": "mubinflow.ae site order (brief v7)",
    "status": "open",

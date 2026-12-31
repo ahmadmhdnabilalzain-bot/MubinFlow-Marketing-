@@ -722,7 +722,7 @@ All journeys: 22 open, 102 proven.
 - **SITE-07** contact, terms and privacy pages exist in both languages: open,
     unit mubinflow.ae site order (brief v7)
   - code: none found
-  - test: 
+  - test: none found
   - gap: waits for owner sign-off of brief v7: the Privacy, Terms and
     Contact pages belong to the mubinflow.ae site order and are made by that
     order, not by hand (4ky, 4lc)
