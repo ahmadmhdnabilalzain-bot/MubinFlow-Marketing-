@@ -23,6 +23,7 @@ describe("the shelf's come-back", () => {
       get: async (id: string) => id === "f1"
         ? JSON.parse(filed) as MarketingTalk : undefined,
       put: async (t: MarketingTalk) => { filed = JSON.stringify(t); },
+      claim: () => true,
     };
     let asked = 0;
     const seats = pointedSeats({
