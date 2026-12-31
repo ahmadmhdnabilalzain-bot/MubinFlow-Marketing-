@@ -1,4 +1,4 @@
-Planted faults and list checks, merged trunk 9b661176bf, 2026-12-31 09:47 UTC.
+Planted faults and list checks, merged trunk c6014f32eb, 2026-12-31 10:18 UTC.
 ok 1 - planted: a new team-row is listed, and the filed list lacks it
 ok 2 - planted: a new team-row is listed, and the filed list lacks it
 ok 3 - planted: a new team-row is listed, and the filed list lacks it
