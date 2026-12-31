@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-31T07:58Z
+Updated: 2026-12-31T09:58Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 is on main since 19:49Z; it is NOT fully done (see NOW). This file is
@@ -35,7 +35,7 @@ in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 31 DECEMBER, 07:58Z
+## NOW, 31 DECEMBER, 09:58Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
@@ -51,12 +51,12 @@ in the files below.
 - After all builds are merged and green the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
-- Task 3, NOT merged: draft pull request 72, from this branch to main. Its
-  fourth whole check (run 52909661160, on aeaa4cef49) ended red: 60 parts
-  green, 17 red, each read to its cause. No check runs now; the fifth starts
-  when the pieces below are in. The newest version is `claude/w-closed-loop`,
-  the shared trunk of the workers. Push HERE only when no check runs, last
-  commit WITHOUT [skip ci].
+- Task 3, NOT merged: draft pull request 72, from this branch to main. The
+  whole check run 52933978904 (on 036eeac1d0) has 71 parts green, 4 red,
+  each mended since, 2 still running at 09:56Z. Every worker's piece is in
+  this branch; the next whole check is on the final version: push HERE only
+  when no check runs, last commit WITHOUT [skip ci]. Green: proof, merge,
+  proof on main.
 - FOUND AND MENDED TONIGHT, on the trunk: (a) after the client's one yes
   the brief was also "released", so the website and social orders read it
   as not signed and stopped after payment; there is no release any more.
@@ -87,21 +87,20 @@ in the files below.
   after a ruling keeps its row and is asked again; the points of a turn are
   paid in the talk's own job and service; a client update is done once
   released; a person's release works from the command line.
-- Still open, each holds the merge: `claude/w-line-skips` (a file sent in
-  the first chat must be read: reported, not seen by the lead; a legal must
-  left out keeps payment shut), `claude/w-road-new-way` (browser walks of
-  the web, worker-service whole), `claude/w-holds-app` (host-prod and road
-  whole), `claude/w-host-guide-pdf` (long tools runs), `claude/w-points-3`
-  (dress rehearsal of the check: all 14 tools parts, the other packages).
+- Joined since 07:58Z: a file or link sent in the first chat is read (its
+  reading was refused before); the chat asks one line of the checklist a
+  turn; a licence or permit left out keeps payment shut, and "we have none"
+  gives our team one row, which holds all but the brief. Nothing else is
+  open for task 3 but the whole check, the merge and the proof on main.
 - Tools tests run ONLY through `node tools/tmp.mjs --tsx node --test ...`:
   a plain start has no stand-in for the points and is red for nothing.
 - Settled by the lead: a check that reads once and answers nobody is no
   talk; a reviewer's "later" holds only what no step needs, all else is a
   gap that stops payment.
 - Task 4: `claude/w-every-task-2`: 953 tasks, each with one agent (its own
-  report, not yet checked by the lead); it takes task 3's last version in,
+  report, not yet checked by the lead); it is taking task 3's version in,
   then has its own pull request.
-- Task 5: `claude/w-clean-code` e99beaa81e (code) and `claude/w-clean-own-
+- Task 5: `claude/w-clean-code` 369faba121 (code) and `claude/w-clean-own-
   order` 352bbdb125 (files: 45,635 to 35,128). Joined last, after task 4.
   UNWIRED goes only with no live caller, no sold line and no order of the
   owner; nothing is deleted on main.
