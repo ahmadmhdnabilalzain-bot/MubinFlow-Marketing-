@@ -77,7 +77,9 @@ export function marketingPointedStore(store: MarketingStore):
         throw new Error(`the talk ${run.owes[0]!.t.id} is another at every `
           + "run of its step: its points are asked no more");
       }
-      for (const w of run.owes) await marketingTalkPointsAsked(w.t, w.before, got);
+      for (const w of run.owes) {
+        await marketingTalkPointsAsked(w.t, w.before, got);
+      }
     }
   };
   const one = (name: "create" | "replace") => (client: string, of: string,
