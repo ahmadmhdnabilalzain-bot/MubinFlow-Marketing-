@@ -21,6 +21,7 @@ import "../../../tools/lib/gate-testkit.mjs";
 import { marketingTalkHold } from "@payroll/marketing/marketing";
 import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
+import { pointedReply } from "../../../tools/lib/points-testkit.mjs";
 
 const HOUR = 3_600_000;
 /** The agents' model too is a stand-in: asked to research it finds
@@ -77,7 +78,7 @@ beforeAll(() => {
   // to work from, as a seat does, and refuses to make anything
   useSpawn(fakeSeat((m: string) => { asked += 1;
     return m.includes("Say whether you received it")
-      ? '{"settled":true,"words":"I work from it."}'
+      ? pointedReply(m, '{"settled":true,"words":"I work from it."}')
       : "I cannot do this in this run."; }));
   vi.stubGlobal("fetch", async (u: unknown) => {
     reached.push(String(u));
