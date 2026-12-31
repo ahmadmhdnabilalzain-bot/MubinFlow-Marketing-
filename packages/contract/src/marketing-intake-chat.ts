@@ -13,7 +13,7 @@ import {
   MarketingIntakeService,
 } from "./marketing-intake-stages";
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
-import { Timestamp } from "./primitives";
+import { MARKETING_RUNAWAY_CHARS, Timestamp } from "./primitives";
 import { MarketingSector } from "./marketing-reference-index";
 import { boundedData } from "./marketing-product-ids";
 import { MARKETING_RUNAWAY_ITEMS } from "./marketing-bounds";
@@ -51,6 +51,10 @@ export type MarketingIntakeScenario = z.infer<typeof MarketingIntakeScenario>;
  * fields and which are required come from the service's question set
  * (marketing-intake-stages.ts, LEDGER 4pj). */
 
+/** The client's or our team's words, never cut (4za). */
+// bound: rule: the runaway stop every text of a chat stands under
+const WHOLE = marketingData(MARKETING_RUNAWAY_CHARS);
+
 /** `said` is the index in `turns` of the client's message the answer
  * stands in, filed by code; an entry without it is not the client's. */
 const At = z.strictObject({ value: marketingData(600), at: Timestamp,
@@ -58,8 +62,7 @@ const At = z.strictObject({ value: marketingData(600), at: Timestamp,
   said: z.string().max(60).optional(),
   /** A held answer the closing read is still to decide (5dq): our
    * question and the client's exact reply. */
-  toRead: z.strictObject({ question: marketingData(600),
-    reply: marketingData(600) }).optional(),
+  toRead: z.strictObject({ question: WHOLE, reply: WHOLE }).optional(),
   /** The uploaded file the answer is, where it is a file. */
   file: boundedData(200, "id").optional() });
 
@@ -197,7 +200,7 @@ export const MarketingIntakeChatState = z.strictObject({
   /** A must that came twice without the thing: their words and our
    * question, for our team's row; `ruling` once the row is answered. */
   musts: z.record(marketingData(40), z.strictObject({
-    words: marketingData(600), question: marketingData(600),
+    words: WHOLE, question: WHOLE,
     // bound: id: a turn index
     said: z.string().max(60),
     /** Which opening of the line, on this order, the row is for. */
@@ -205,8 +208,11 @@ export const MarketingIntakeChatState = z.strictObject({
     opening: z.number().int().min(0).optional(),
     /** The line closed since: opening again files a new row. */
     closed: z.literal(true).optional(),
+    /** They have none: the client is told what is waited for. */
+    lack: z.literal(true).optional(),
+    told: z.literal(true).optional(),
     ruling: z.strictObject({ row: marketingData(60),
-      by: marketingData(40), answer: marketingData(2000) }).optional()
+      by: marketingData(40), answer: WHOLE }).optional()
   })).optional(),
   /** We asked "is this your logo?" of this upload, at this turn. */
   askedLogo: z.strictObject({ ref: boundedData(200, "id"),

@@ -85,7 +85,8 @@ export function marketingReadApply(st: State,
       const { toRead, ...was } = floor[l.field]!;
       // decided: the question and reply have served
       if (toRead) floor[l.field] = a.value?.trim()
-        ? { ...was, value: a.value.trim().slice(0, 600) } : was;
+        && a.value.trim().length <= 600
+        ? { ...was, value: a.value.trim() } : was;
       whole.push(mark(l.field, floor[l.field]!));
       continue;
     }

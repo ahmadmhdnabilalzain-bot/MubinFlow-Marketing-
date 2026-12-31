@@ -106,6 +106,7 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s name lines", (service) => {
   });
   it.each(["later", "I don't know", "ما أعرف", "yes"])(
     "sends %s back", (v) => {
+      expect(named.length).toBeGreaterThan(0);
       for (const f of named) {
         expect(says(chat(service), f, v).floor[f]?.value, f)
           .not.toBe(v);

@@ -26,8 +26,8 @@ export function marketingExchange(st: State, field: string) {
   const text = (from: number, to: number) => st.turns.slice(from, to)
     .map((t) => t.text).filter((t) => !t.startsWith("[")).join("\n");
   const reply = text(Math.max(start, held.turn + 1), st.turns.length);
-  return reply ? { held: held.value, reply: reply.slice(0, 600),
-    question: text(ours, start).slice(0, 600),
+  return reply ? { held: held.value, reply,
+    question: text(ours, start),
     asked: st.askedBack?.field === field && st.askedBack.turn === ours }
     : undefined;
 }

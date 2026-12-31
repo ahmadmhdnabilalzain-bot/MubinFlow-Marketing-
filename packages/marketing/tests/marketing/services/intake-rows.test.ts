@@ -1,11 +1,13 @@
 // A given answer is not replaced by a weaker one, a must's row is one
-// for each order and opening, and an unmet value said again is the
-// second time (LEDGER 5dq).
+// for each order and opening, an unmet value said again is the second
+// time, and "we have no licence" goes to our team at once (LEDGER 5dq).
 import { describe, expect, it } from "vitest";
 import type { MarketingIntakeChatState } from "@payroll/contract";
 import { marketingFloorOf }
   from "../../../src/marketing/services/intake-chat-floor";
-import { marketingMustRows, marketingMustRuled }
+import { marketingMustRows, marketingWaitTold }
+  from "../../../src/marketing/services/legal-must-rows";
+import { marketingMustRuled }
   from "../../../src/marketing/services/must-rulings";
 import { marketingAskAnswer, marketingAsks }
   from "../../../src/marketing";
@@ -80,5 +82,33 @@ describe("a must's row", () => {
     st = turn(st, "licence", "none");
     expect(st.musts?.["licence"]?.opening).toBe(1);
     expect(st.musts?.["licence"]?.closed).toBeUndefined();
+  });
+});
+
+describe("we have no licence", () => {
+  it.each(["None.", "We have none yet.", "No, we don't have one.",
+    "No licence.", "لا يوجد"])("goes to our team at once: %s", (words) => {
+    const st = turn(chat(), "licence", words);
+    expect(st.floor["licence"]).toBeUndefined();
+    expect(st.musts?.["licence"]?.lack).toBe(true);
+    const told = marketingWaitTold(st);
+    const lines = told.turns.length - st.turns.length;
+    expect(lines).toBe(1);
+    expect(marketingWaitTold(told)).toBe(told);
+  });
+
+  it.each(["no", "لا", "in process", "applied, not issued",
+    "no, I will send it tomorrow"])("is not said by: %s", (words) => {
+    expect(turn(chat(), "licence", words).musts?.["licence"])
+      .toBeUndefined();
+  });
+
+  it("is told in the client's language, before our question", () => {
+    const st = turn(chat(), "licence", "ما عندنا رخصة");
+    const asked = { ...st, turns: [...st.turns,
+      { from: "agent" as const, text: "And your offer?", at: AT }] };
+    const told = marketingWaitTold(asked).turns;
+    expect(told.at(-1)?.text).toBe("And your offer?");
+    expect(told.at(-2)?.text).toContain("رخصتك");
   });
 });

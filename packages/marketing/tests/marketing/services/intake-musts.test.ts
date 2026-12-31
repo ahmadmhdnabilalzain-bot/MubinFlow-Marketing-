@@ -4,7 +4,9 @@
 import { describe, expect, it } from "vitest";
 import { marketingAskAnswer, marketingAsks } from "../../../src/marketing";
 import { marketingChatKey } from "@payroll/contract";
-import { marketingMustRows, marketingMustRuled }
+import { marketingMustRows }
+  from "../../../src/marketing/services/legal-must-rows";
+import { marketingMustRuled }
   from "../../../src/marketing/services/must-rulings";
 import { marketingListMissing }
   from "../../../src/marketing/services/list-missing";
@@ -41,8 +43,8 @@ async function chat(field: string, words: string,
 }
 
 const UNHELD = ["applied, still being processed", "in process",
-  "قيد الإصدار", "no", "none", "We have none.",
-  "applied, application 5567", "طلب 5567 قيد الإصدار"];
+  "قيد الإصدار", "no", "applied, application 5567",
+  "طلب 5567 قيد الإصدار"];
 
 describe("a licence the sector requires", () => {
   it.each(UNHELD)("is not kept by saying it again: %s", async (v) => {
@@ -56,6 +58,19 @@ describe("a licence the sector requires", () => {
     expect(say.notices().filter((n) => n.includes("look at it with them")))
       .toHaveLength(1);
   });
+  it.each(["none", "We have none."])("goes to our team at once: %s",
+    async (v) => {
+      const say = await chat("licence", v, only("licence", v));
+      const st = await say(v);
+      expect(st.floor["licence"]).toBeUndefined();
+      const [row, ...more] = await say.rows();
+      expect(more).toEqual([]);
+      expect(row!.words).toContain(v);
+      expect(say.notices().filter((n) => n.includes("do not ask it again")))
+        .toHaveLength(1);
+      expect(st.turns.filter((x) => x.text.includes("We still need your "
+        + "trade licence"))).toHaveLength(1);
+    });
   it.each(["ok", "yes", "نعم"])("is not kept by a %s", async (yes) => {
     const say = await chat("licence", "in process",
       only("licence", yes));

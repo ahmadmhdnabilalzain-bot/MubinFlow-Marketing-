@@ -1,24 +1,31 @@
-// A legal must the client has none of (5dq): "we have none" closes the
-// chat's line and is written on the brief, and our team gets one row.
-// While that row waits, nothing is made but the brief.
-import { marketingPeriodFrom, marketingPeriodKey, type MarketingTask,
-  type MarketingIntakeChatState } from "@payroll/contract";
-import { marketingOk, marketingRefuse, type MarketingStore,
-  type MarketingStoreOps } from "../ports";
-import {
-  marketingAskKind, marketingAskRowKey, marketingAskTask,
-} from "./asked-row";
+// A must a chat could not close (5dq): one row for our team, before
+// payment, with their words and our question. "We have none" to the
+// licence goes at once, and the client is told what is waited for.
+import { marketingPeriodFrom, marketingPeriodKey,
+  type MarketingIntakeChatState, type MarketingTask }
+  from "@payroll/contract";
+import { marketingOk, marketingRefuse, type MarketingStore }
+  from "../ports";
+import { marketingAskRowKey } from "./asked-row";
 import { marketingKeyedId } from "./common";
+import { MARKETING_PENDING } from "./intake-guards";
+import { marketingIntakeLine, marketingLinesMissing }
+  from "./intake-lines";
+import { marketingPromised } from "./intake-words";
 
-const LINES = ["licence", "permits"] as const;
-const NONE = [/^(no|none|nothing|nope|nil)\b/i,
-  /^(we )?(have (none|no )|do not have|don'?t have|haven'?t (got )?)/i,
+// a bare no is not here: it may only be turning the question down
+const NO_LICENCE = [/^(none|nothing|nil)\b/,
+  /^(no,? )?(we )?(have (none|no )|do not have|don't have|haven't )/,
+  /^no (trade )?licen[cs]e\b/,
   /^(لا يوجد|لا توجد|ما عند|ليس لدي|لا نملك|ما في)/u];
 
-/** Whether the answer says there is none: a number is never that. */
-export const marketingSaysNoLegal = (value: string): boolean => {
-  const v = value.normalize("NFC").trim();
-  return !/\p{Nd}/u.test(v) && NONE.some((p) => p.test(v));
+/** A plain "we have none" to the licence: not one still coming. It is
+ * an answer and not the thing, so our team has it at once. */
+export const marketingPlainNone = (field: string, value: string) => {
+  const v = value.normalize("NFC").trim().toLowerCase();
+  return field === "licence" && !/\p{Nd}/u.test(v)
+    && !MARKETING_PENDING.test(v) && !marketingPromised(v)
+    && NO_LICENCE.some((p) => p.test(v));
 };
 
 /** One row for each order, line and opening of the line. */
@@ -26,73 +33,87 @@ export const marketingLegalRowId = (client: string, order: string,
   line: string, opening = 0) =>
   marketingKeyedId("legal-lack", client, order, line, String(opening));
 
-type Said = { client: string; order: string;
-  floor: Record<string, { value: string } | undefined>;
-  musts?: MarketingIntakeChatState["musts"] };
+/** Their words, whole or not at all (4za). */
+const quoted = (value: string) => value.length <= 600
+  ? JSON.stringify(value) : "(too long for this row: read the chat)";
 
-/** The team's rows for what this signed chat answered: one opened for a
- * must the client has none of, closed once they give it. False where
- * that could not be saved. */
-export async function marketingLegalRows(store: MarketingStore,
-  said: Said, at: string): Promise<boolean> {
-  const { client } = said;
-  const r = await store.transaction(client, async (tx) => {
-    for (const line of LINES) {
-      const value = said.floor[line]?.value;
-      if (value === undefined || said.musts?.[line]?.ruling) continue;
-      const id = marketingLegalRowId(client, said.order, line,
-        said.musts?.[line]?.opening);
+const rowOf = (client: string, id: string, at: string, todo: string,
+  job: string | undefined): MarketingTask => ({ id, client,
+  ...(job === undefined ? {} : { jobNumber: job }),
+  agent: "account-manager", artifact: "escalation", step: "start",
+  version: 1, key: marketingAskRowKey("legal", id), builtFrom: [],
+  period: marketingPeriodKey(marketingPeriodFrom(at.slice(0, 10), 30)!),
+  state: "waiting-for-person", createdAt: at, todo });
+
+/** What a client who has no licence is told, once, in their language. */
+const WAITED = {
+  en: "We still need your trade licence before payment. Our account "
+    + "manager has your answer, and nothing is charged.",
+  ar: "ما زلنا نحتاج رخصتك التجارية قبل الدفع. مدير حسابك استلم ردك، "
+    + "ولن يُخصم أي مبلغ.",
+};
+
+/** The chat with the client told of each must that waits on our team
+ * and was not yet said. The line goes before our own last message, so
+ * that message's question stays last. */
+export function marketingWaitTold(st: MarketingIntakeChatState):
+  MarketingIntakeChatState {
+  const due = Object.entries(st.musts ?? {})
+    .filter(([, m]) => m.lack && !m.told && !m.closed);
+  if (due.length === 0) return st;
+  const at = st.turns.at(-1)?.at ?? new Date(0).toISOString();
+  const lines = due.map(([, m]) => ({ from: "agent" as const, at,
+    text: WAITED[/\p{Script=Arabic}/u.test(m.words) ? "ar" : "en"] }));
+  const cut = st.turns.at(-1)?.from === "agent"
+    ? st.turns.length - 1 : st.turns.length;
+  return { ...st, musts: { ...st.musts, ...Object.fromEntries(due
+    .map(([line, m]) => [line, { ...m, told: true as const }])) },
+  turns: [...st.turns.slice(0, cut), ...lines, ...st.turns.slice(cut)] };
+}
+
+export const marketingMustConsent = (st: MarketingIntakeChatState,
+  line: string) =>
+  marketingIntakeLine(st.service, line)?.answer === "consent";
+
+/** What the row asks of the account manager. */
+const asked = (st: MarketingIntakeChatState, line: string) =>
+  marketingMustConsent(st, line)
+    ? " Talk to the client: only their own yes closes this line."
+    : ' Answer "settled: <the value or file it stands on>" or "not '
+      + 'settled": anything else leaves the line open.';
+
+/** One row for each must a chat could not close, with their words and
+ * our question; done once they give the thing. */
+export async function marketingMustRows(store: MarketingStore,
+  st: MarketingIntakeChatState, at: string): Promise<boolean> {
+  const { client, order } = st;
+  for (const [line, m] of Object.entries(st.musts ?? {})) {
+    if (m.ruling) continue;
+    const given = st.floor[line] !== undefined
+      && !marketingLinesMissing(st).includes(line);
+    const r = await store.transaction(client, async (tx) => {
+      const id = marketingLegalRowId(client, order, line,
+        m.opening);
       const was = await tx.get(client, "task", id);
       if (!was.ok && was.code !== "not-found") {
         return marketingRefuse("store-failed", was.message);
       }
-      const none = marketingSaysNoLegal(value);
-      const waits = was.ok && was.record.state === "waiting-for-person";
-      if (none ? waits : !waits) continue;
-      const jobs = await tx.list(client, "job",
-        (j) => j.order === said.order);
+      if (was.ok) {
+        return !given || was.record.state !== "waiting-for-person" ? was
+          : tx.replace(client, "task", { ...was.record,
+            state: "done" as const }, was.version);
+      }
+      if (given || m.closed) return marketingOk({});
+      const jobs = await tx.list(client, "job", (j) => j.order === order);
       if (!jobs.ok) return marketingRefuse("store-failed", jobs.message);
-      const job = jobs.records[0]?.record.number;
-      const row = none ? marketingLegalRowOf(said, line, id, value, at, job)
-        : { ...(was as { record: MarketingTask }).record,
-          state: "done" as const };
-      const w = was.ok
-        ? await tx.replace(client, "task", row, was.version)
-        : await tx.create(client, "task", row);
-      if (!w.ok) return marketingRefuse("store-failed", w.message);
-    }
-    return marketingOk({});
-  });
-  return r.ok;
-}
-
-export const marketingLegalRowOf = (said: Said, line: string,
-  id: string, value: string, at: string,
-  job: string | undefined): MarketingTask => ({ id,
-  client: said.client, ...(job === undefined ? {} : { jobNumber: job }),
-  agent: "account-manager", artifact: "escalation", step: "start",
-  version: 1, key: marketingAskRowKey("legal", id), builtFrom: [],
-  period: marketingPeriodKey(marketingPeriodFrom(at.slice(0, 10), 30)!),
-  state: "waiting-for-person", createdAt: at,
-  todo: `Legal must missing (order ${said.order}): the client has no `
-    + `${line}. Nothing but the brief is made until you answer this row. `
-    + marketingQuotedWords(value) });
-
-/** Their words, whole or not at all (4za): a long answer is read on the
- * signed brief. */
-export const marketingQuotedWords = (value: string) => value.length <= 600
-  ? `Their words: ${JSON.stringify(value)}`
-  : "Their words are on the signed brief.";
-
-/** The musts whose row still waits for the team. */
-export async function marketingLegalWaits(store:
-  Pick<MarketingStoreOps, "list">, client: string): Promise<string[]> {
-  const l = await store.list(client, "task",
-    (t) => t.state === "waiting-for-person"
-      && marketingAskTask(t) && marketingAskKind(t) === "legal");
-  if (!l.ok) throw new Error(l.message);
-  const open = l.records.map((r) => r.record.todo);
-  return LINES.filter((line) => open.some((todo) => todo.includes(
-    `the client has no ${line}.`) || todo.includes(
-    `the client's ${line} is `)));
+      const row = rowOf(client, id, at,
+        `Legal must missing (order ${order}): the client's ${line} is `
+        + `not in hand. We asked ${quoted(m.question)} Their words: `
+        + quoted(m.words) + asked(st, line),
+      jobs.records[0]?.record.number);
+      return tx.create(client, "task", row);
+    });
+    if (!r.ok) return false;
+  }
+  return true;
 }

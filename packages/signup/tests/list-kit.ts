@@ -4,15 +4,12 @@ import {
   marketingBriefHash, marketingIntakeOpen, marketingReadApply,
   marketingReadLines, type MarketingStore,
 } from "@payroll/marketing/marketing";
+import { valueOf }
+  from "../../marketing/tests/marketing/services/list-kit";
 
 const AT = "2026-12-07T09:00:00.000Z";
 const RECORDS = ["assets", "deliverables"];
 const HASH = "a".repeat(64);
-/** The lines a maker reads by their shape; the rest are words. */
-const SHAPED: Readonly<Record<string, string>> = {
-  names: "Noor Oven", language: "english",
-  publicPhone: "+971 4 555 0182", publicEmail: "hello@noor-oven.example" };
-
 export async function giveList(store: MarketingStore, client: string,
   order: string, service: string, without: string[] = [],
   unsaid: string[] = [], yes = true) {
@@ -26,7 +23,7 @@ export async function giveList(store: MarketingStore, client: string,
     startedAt: AT };
   for (const f of marketingIntakeOpen(st)) {
     if (!RECORDS.includes(f) && !without.includes(f)) {
-      st.floor[f] = { value: SHAPED[f] ?? "Said by the client", at: AT,
+      st.floor[f] = { value: valueOf(service, f), at: AT,
         ...(unsaid.includes(f) ? {} : { said: "0" }) };
     }
   }

@@ -22313,11 +22313,11 @@
   },
   {
    "id": "packages/contract/src/marketing-intake-chat.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "* logo is never read as the client's material. */ ⏎ /** ",
-    "Nice to have, never blocking. */"
+    "/** The client's or our team's words, never cut (4za). */ ",
+    "⏎ * logo is never read as the client's material. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -25490,12 +25490,11 @@
   },
   {
    "id": "packages/engine/src/marketing/lifecycle.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "* `marketingCarriesArabic`): the Arabic editor reviews it ",
-    "only if its ⏎ // with a legal must missing nothing is made ",
-    "but the brief"
+    "only if its"
    ],
    "check": "code",
    "evidence": [
@@ -30949,7 +30948,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* is ours to try again: the client is never told it is not ",
@@ -31013,7 +31012,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-floor.ts",
-   "rules": 8,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "/** The must this answer to this line does not meet. */ ⏎ ",
@@ -31766,15 +31765,20 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "// A legal must the client has none of (5dq): \"we have ",
-    "none\" closes the ⏎ /** Whether the answer says there is ",
-    "none: a number is never that. */"
+    "// A must a chat could not close (5dq): one row for our ",
+    "team, before ⏎ /** The chat with the client told of each ",
+    "must that waits on our team"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-musts",
+     ".test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-rows.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -31975,12 +31979,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/must-rulings.ts",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// A must a chat could not close (5dq) has one row for our ",
-    "team. Its answer ⏎ /** One row for each must a chat could ",
-    "not close, with their words and"
+    "// The team's answer to a must's row (5dq). It closes the ",
+    "line only as ⏎ * client's own words are never the value. ",
+    "*/"
    ],
    "check": "code",
    "evidence": [
@@ -32035,11 +32039,12 @@
     "packages/marketing/src/marketing/services/orchestrator-f",
     "acts.ts"
    ],
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "/** Legal musts still with our team (legal-must-rows.ts). ",
-    "*/ ⏎ * set only when a stored dossier waits for one. */"
+    "* set only when a stored dossier waits for one. */ ⏎ // No ",
+    "budget stored is a state of its own, never a budget of ",
+    "zero."
    ],
    "check": "code",
    "evidence": [

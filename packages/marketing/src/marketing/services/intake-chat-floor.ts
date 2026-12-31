@@ -5,6 +5,7 @@ import { marketingSaidBare } from "./intake-words";
 import {
   marketingDodged, marketingListed, marketingMust, type MarketingMustFacts,
 } from "./intake-guards";
+import { marketingPlainNone } from "./legal-must-rows";
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -109,8 +110,8 @@ function listedAgain(st: MarketingIntakeChatState, field: string,
 function lastSaid(st: MarketingIntakeChatState) {
   const x = latestExchange(st);
   const last = st.turns.map((t) => t.from).lastIndexOf("agent");
-  return { question: (st.turns[last]?.text ?? "(asked in the chat)")
-    .slice(0, 600), reply: x.said.join("\n").slice(0, 600) };
+  return { question: st.turns[last]?.text ?? "(asked in the chat)",
+    reply: x.said.join("\n") };
 }
 
 /** True where the line holds an answer that passed its guards and `v`,
@@ -134,15 +135,28 @@ function weaker(st: MarketingIntakeChatState, field: string, v: string,
 const openingOf = (was: { opening?: number | undefined } | undefined) =>
   was ? { opening: (was.opening ?? 0) + 1 } : {};
 
-/** A must whose line now holds its thing: that opening is over. */
+/** True where this value adds nothing to the line's open must: "we have
+ * none" again while our team has it, or a value short of the must on a
+ * line the team settled. */
+function answered(st: MarketingIntakeChatState,
+  m: NonNullable<MarketingIntakeChatState["musts"]>[string] | undefined,
+  field: string, v: string, facts: MarketingMustFacts) {
+  if (!m || m.closed) return false;
+  return m.ruling ? st.floor[field]?.said !== undefined
+    && Boolean(unmet(st, field, v, facts))
+    : Boolean(m.lack) && marketingPlainNone(field, v);
+}
+
+/** A must whose line now holds its thing, or lost what the team settled:
+ * that opening is over. */
 function closeMusts(st: MarketingIntakeChatState,
   floor: MarketingIntakeChatState["floor"],
   musts: NonNullable<MarketingIntakeChatState["musts"]>,
   facts: MarketingMustFacts) {
   for (const [field, m] of Object.entries(musts)) {
     const at = floor[field];
-    if (at?.said !== undefined && !m.closed
-      && (m.ruling || !unmet(st, field, at.value, facts))) {
+    const met = at?.said !== undefined && !unmet(st, field, at.value, facts);
+    if (!m.closed && (met || m.ruling && at?.said === undefined)) {
       musts[field] = { ...m, closed: true };
     }
   }
@@ -202,6 +216,8 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       // an unmet value said again is the second time, never skipped
       && !unmet(st, f.field, v, facts)) continue;
     else if (v === "") problems.push(`"${f.field}" has no value`);
+    // with our team, or settled by it: the same "none" changes nothing
+    else if (answered(st, musts[f.field], f.field, v, facts)) continue;
     else if (f.field === "logoFiles" && wantsFile && named) {
       floor[f.field] = { value: v, at, said, file: named };
     } else if (marketingIntakeLine(st.service, f.field)?.answer === "consent") {
@@ -222,8 +238,8 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
           if (may !== true && st.declined?.[f.field]
             && (!musts[f.field] || musts[f.field]!.closed)
             && st.declined[f.field]!.said !== said) {
-            musts[f.field] = { words: c.words.slice(0, 600),
-              question: f.question!.slice(0, 600), said,
+            musts[f.field] = { words: c.words,
+              question: f.question!, said,
               ...openingOf(musts[f.field]) };
           }
           declined[f.field] = { value: c.words, at, said };
@@ -255,18 +271,22 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       // a must given twice without the thing goes to our team, once
       // for each opening of the line; a record that holds it unmet has
       // had it once
-      const twice = must ? marketingExchange(st, f.field)
-        ?? (st.floor[f.field]?.value === v ? lastSaid(st) : undefined)
-        : undefined;
+      // a plain "we have none" is not asked twice
+      const lack = Boolean(must) && marketingPlainNone(f.field, v);
+      const twice = !must ? undefined : lack ? lastSaid(st)
+        : marketingExchange(st, f.field)
+          ?? (st.floor[f.field]?.value === v ? lastSaid(st) : undefined);
       // a list's line is marked sent back too: the next time is read
       if (must || outside(st, f.field, v)) {
         sentBack = marketingSent(sentBack, st, f.field, v);
       }
       if (twice && (!musts[f.field] || musts[f.field]!.closed)) {
         musts[f.field] = { words: twice.reply, question: twice.question
-          || "(asked in the chat)", said, ...openingOf(musts[f.field]) };
-        problems.push(`"${f.field}" is with our account manager now: tell `
-          + "the client, once, that we look at it with them");
+          || "(asked in the chat)", said, ...openingOf(musts[f.field]),
+        ...(lack ? { lack } : {}) };
+        problems.push(`"${f.field}" is with our account manager now: `
+          + (lack ? "they are told so for you; do not ask it again"
+            : "tell the client, once, that we look at it with them"));
       }
       // a held line answered in other words: the closing read's to judge
       const x = lists ? marketingExchange(st, f.field) : undefined;

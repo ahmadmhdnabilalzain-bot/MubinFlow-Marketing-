@@ -10,7 +10,7 @@ import { marketingAsking }
 import { marketingIntakeLine }
   from "../../../src/marketing/services/intake-lines";
 import { marketingMustRows }
-  from "../../../src/marketing/services/must-rulings";
+  from "../../../src/marketing/services/legal-must-rows";
 import { chatRig, CLIENT } from "./intake-chat-kit";
 import { valueOf } from "./list-kit";
 

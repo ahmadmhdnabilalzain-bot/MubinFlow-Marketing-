@@ -47,7 +47,8 @@ type Guard = {
     facts?: MarketingMustFacts) => string | undefined;
 };
 
-const PENDING = new RegExp("\\b(in (the )?process|applied|pending|not "
+export const MARKETING_PENDING = new RegExp("\\b(in (the )?process|"
+  + "applied|pending|not "
   + "(yet )?(issued|received)|being (issued|processed))\\b"
   + "|قيد ال?(إصدار|اصدار|إجراء|اجراء)");
 const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
@@ -60,7 +61,7 @@ export const MARKETING_GUARDS: readonly Guard[] = [
   { name: "licence-held", kind: "must", refuses: (q, v, _value, f) =>
     q.field === "licence" && f?.sector !== undefined
     && q.requiredFor?.includes(f.sector)
-    && (!/\p{Nd}/u.test(v) || PENDING.test(v))
+    && (!/\p{Nd}/u.test(v) || MARKETING_PENDING.test(v))
       ? '"licence" stays open: your sector needs it, so give its number, '
         + "authority and end date; applied for is not issued" : undefined },
   { name: "logo-file", kind: "must", refuses: (q, _v, _value, f) =>
@@ -93,8 +94,9 @@ export const MARKETING_GUARDS: readonly Guard[] = [
     ? `"${q.field}" needs ${String(q.inHand)}; a yes or no alone is `
       + "not it" : undefined },
   { name: "pending", kind: "wording", refuses: (q, v) => q.field === "licence"
-    && PENDING.test(v) ? `"licence" stays open: the order waits for the `
-      + "licence; tell the client to come back with it" : undefined },
+    && MARKETING_PENDING.test(v) ? `"licence" stays open: the order `
+      + "waits for the licence; tell the client to come back with it"
+      : undefined },
   { name: "says-nothing", kind: "wording",
     refuses: (q, v) => q.answer !== "consent"
     && !q.ruled && marketingSaysNothing(v) ? `"${q.field}" is not `
