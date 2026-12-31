@@ -45,8 +45,9 @@ test('both clocks have the same minutes', () => {
 test('silent: one asking a wake, and no count ends it', async () => {
   const s = talk({ words: '' });
   await s.run(0);
-  // three tries for each side: one held side never stops the other
-  assert.equal(s.asked, 6);
+  // one asking for each of the two sides: one never stops the other
+  assert.equal(s.asked, 2);
+  // then 10, 60, 360 and 720 minutes after, and every 360 from there
   const minutes = [1, 5, 9, 11, 30, 61, 200, 361, 700, 721, 1081, 1441,
     1801, 2161, 2521, 2881, 3241];
   assert.deepEqual(await asksAt(s, minutes), [11, 61, 361, 721, 1081,

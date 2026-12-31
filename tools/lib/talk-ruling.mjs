@@ -16,7 +16,7 @@ import { orderOf } from './ruled-order.mjs';
 import { missingFiles } from './work-read.mjs';
 import { changedSays, changedSince, heldOnFile, notRulable, printsOf,
   releasedSince, rulable } from './work-print.mjs';
-import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
+import { NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
   from './talk-manager.mjs';
 import { watch } from './usage-watch.mjs';
@@ -41,14 +41,13 @@ export { held, makerOwes, NOTHING_NEW, reasked, reopen, silent, silentHeld,
 export const keepsRow = (t) => held(t) || unlifted(t) || unasked(t);
 export { PERSON_ASKS } from './talk-manager.mjs';
 
-/** The manager's ruling, asked once more where it does not say whether
- * the work stands. Each such answer is filed: two in all, over every run,
- * and after them nothing more is bought until a person asks again. */
+/** The manager's ruling, asked once a move. An answer that does not say
+ * whether the work stands is filed and holds the talk: the clock's wake,
+ * or a person, has it asked again. */
 export async function ruling(r, t, spec, at) {
-  const limit = askLimit(t);
   const stop = `talk ${spec.id}: ${t.ruler} gave no ruling of stands or `
     + 'not';
-  if (rulerAsks(t) >= limit) {
+  if (rulerAsks(t)) {
     throw new Error(`${stop}; the talk is kept for the clock or a person`);
   }
   // a call that only opens a talk has no one to ask
@@ -84,8 +83,7 @@ export async function ruling(r, t, spec, at) {
     }
   }
   const now = r.marketingTalkEvent(t, t.ruler, RULE_AGAIN, at());
-  return { ok: true, talk: now,
-    ...(rulerAsks(now) >= limit ? { stop: `${stop}; the talk is kept` } : {}) };
+  return { ok: true, talk: now, stop: `${stop}; the talk is kept` };
 }
 
 /** The work as it stands now, as the channel holds it. A ruling is never
