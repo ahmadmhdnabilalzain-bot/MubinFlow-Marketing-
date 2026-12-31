@@ -66,6 +66,7 @@ export function pointedText(text) {
   }
   try {
     const got = JSON.parse(text);
+    if (typeof got?.takeBack === 'boolean') return withAll(text);
     const move = typeof got?.stands === 'boolean' ? 'ruling'
       : typeof got?.confirmed === 'boolean' ? 'receipt' : null;
     return move ? JSON.stringify(pointed(move, got)) : text;
