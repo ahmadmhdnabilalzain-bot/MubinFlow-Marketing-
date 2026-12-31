@@ -1,0 +1,84 @@
+// A given answer is not replaced by a weaker one, a must's row is one
+// for each order and opening, and an unmet value said again is the
+// second time (LEDGER 5dq).
+import { describe, expect, it } from "vitest";
+import type { MarketingIntakeChatState } from "@payroll/contract";
+import { marketingFloorOf }
+  from "../../../src/marketing/services/intake-chat-floor";
+import { marketingMustRows, marketingMustRuled }
+  from "../../../src/marketing/services/must-rulings";
+import { marketingAskAnswer, marketingAsks }
+  from "../../../src/marketing";
+import { chatRig, CLIENT } from "./intake-chat-kit";
+
+const AT = "2026-12-07T09:00:00.000Z";
+type St = MarketingIntakeChatState;
+const chat = (floor = {}, order = "o-1") => ({ client: CLIENT, order,
+  service: "website", sector: "food-drink", floor, turns: [],
+  uploads: [], benchmarks: [] }) as never as St;
+
+/** The client says `words`; the seat records `value` on `field`. */
+function turn(st: St, field: string, words: string, value = words) {
+  const turns = [...st.turns,
+    { from: "agent" as const, text: `About ${field}?`, at: AT },
+    { from: "client" as const, text: words, at: AT }];
+  const r = marketingFloorOf({ ...st, turns },
+    { say: "", floor: [{ field, value }] } as never, AT);
+  return { ...st, turns, floor: r.floor, sentBack: r.sentBack,
+    ...(r.musts ? { musts: r.musts } : {}) } as St;
+}
+const held = (value: string) => ({ value, at: AT, said: "0" });
+
+describe("a given answer", () => {
+  it.each(["no, keep what I said", "no", "ok", "what do you mean?"])(
+    "is not replaced by a put-off the seat records: %s", (words) => {
+      let st = chat({ offer: held("Custom cakes") });
+      for (let n = 0; n < 2; n += 1) {
+        st = turn(st, "offer", words, "later");
+        expect(st.floor["offer"]?.value).toBe("Custom cakes");
+        expect(st.floor["offer"]?.toRead?.reply).toBe(words);
+      }
+    });
+});
+
+describe("a must's row", () => {
+  const rows = async (st: St, store: never) => {
+    expect(await marketingMustRows(store, st, AT)).toBe(true);
+    return marketingAsks(store, CLIENT);
+  };
+  const store = async () => (await chatRig([], [])).r.ports.store as never;
+
+  it("is filed for a value a record already holds, said again",
+    async () => {
+      for (const [field, value] of [["licence", "none"],
+        ["logoFiles", "we will send it"]] as const) {
+        const st = turn(chat({ [field]: held(value) }), field, value);
+        expect(await rows(st, await store())).toHaveLength(1);
+      }
+    });
+
+  it("is one for each order, and each opening of the line", async () => {
+    const s = await store();
+    const unheld = (order: string) => turn(turn(chat({}, order),
+      "licence", "in process"), "licence", "in process");
+    const first = unheld("o-1");
+    const [row] = await rows(first, s);
+    expect(await rows(first, s)).toHaveLength(1);
+    await marketingAskAnswer(s, CLIENT, row!.id, "settled: DED 4432");
+    // the other order's line is not closed by this ruling
+    const other = unheld("o-2");
+    expect(await rows(other, s)).toHaveLength(1);
+    expect((await marketingMustRuled(s, other)).floor["licence"])
+      .toBeUndefined();
+    // given, taken back, then none: a new row
+    let st = turn(chat(), "licence", "in process");
+    st = turn(st, "licence", "in process");
+    st = turn(st, "licence", "DED licence 100200");
+    st = turn(st, "licence", "scratch that");
+    expect(st.floor["licence"]?.said).toBeUndefined();
+    st = turn(st, "licence", "none");
+    st = turn(st, "licence", "none");
+    expect(st.musts?.["licence"]?.opening).toBe(1);
+    expect(st.musts?.["licence"]?.closed).toBeUndefined();
+  });
+});

@@ -5,7 +5,9 @@ import { marketingPeriodFrom, marketingPeriodKey, type MarketingTask,
   type MarketingIntakeChatState } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingStore,
   type MarketingStoreOps } from "../ports";
-import { marketingAskRowKey } from "./asked-row";
+import {
+  marketingAskKind, marketingAskRowKey, marketingAskTask,
+} from "./asked-row";
 import { marketingKeyedId } from "./common";
 
 const LINES = ["licence", "permits"] as const;
@@ -19,8 +21,10 @@ export const marketingSaysNoLegal = (value: string): boolean => {
   return !/\p{Nd}/u.test(v) && NONE.some((p) => p.test(v));
 };
 
-export const marketingLegalRowId = (client: string, line: string) =>
-  marketingKeyedId("legal-lack", client, line);
+/** One row for each order, line and opening of the line. */
+export const marketingLegalRowId = (client: string, order: string,
+  line: string, opening = 0) =>
+  marketingKeyedId("legal-lack", client, order, line, String(opening));
 
 type Said = { client: string; order: string;
   floor: Record<string, { value: string } | undefined>;
@@ -36,7 +40,8 @@ export async function marketingLegalRows(store: MarketingStore,
     for (const line of LINES) {
       const value = said.floor[line]?.value;
       if (value === undefined || said.musts?.[line]?.ruling) continue;
-      const id = marketingLegalRowId(client, line);
+      const id = marketingLegalRowId(client, said.order, line,
+        said.musts?.[line]?.opening);
       const was = await tx.get(client, "task", id);
       if (!was.ok && was.code !== "not-found") {
         return marketingRefuse("store-failed", was.message);
@@ -83,8 +88,11 @@ export const marketingQuotedWords = (value: string) => value.length <= 600
 export async function marketingLegalWaits(store:
   Pick<MarketingStoreOps, "list">, client: string): Promise<string[]> {
   const l = await store.list(client, "task",
-    (t) => t.state === "waiting-for-person");
+    (t) => t.state === "waiting-for-person"
+      && marketingAskTask(t) && marketingAskKind(t) === "legal");
   if (!l.ok) throw new Error(l.message);
-  const open = new Set(l.records.map((r) => r.record.id));
-  return LINES.filter((line) => open.has(marketingLegalRowId(client, line)));
+  const open = l.records.map((r) => r.record.todo);
+  return LINES.filter((line) => open.some((todo) => todo.includes(
+    `the client has no ${line}.`) || todo.includes(
+    `the client's ${line} is `)));
 }

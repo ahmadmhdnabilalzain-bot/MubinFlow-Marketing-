@@ -141,10 +141,6 @@
   "نعم|أيوه|أيوا|إي|اي|ايه|صح|صحيح|بالضبط|أكيد",
   "هذا (اسمنا|عرضنا|عرضي|هو|جوابي|الصحيح)"
  ],
- "politeness": [
-  "please|pls|thanks|thank you|shukran|yeslamo",
-  "من فضلك|لو سمحت|شكرا|يسلمو"
- ],
  "retracts": [
   "any ?more",
   "(check|think about) (that|this|it) again",

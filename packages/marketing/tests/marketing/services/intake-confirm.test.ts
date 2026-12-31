@@ -46,10 +46,8 @@ async function held(sent: Record<string, string>, question: Turn,
 const YES = only({ offer: "yes" });
 
 describe("a yes to the line asked back", () => {
-  it.each(["yes", "Yes, that is my offer.", "yes please", "نعم صح",
-    "eh akeed", "ok", "تمام", "اوكي", "هيه", "ايه والله", "أكيد طبعا",
-    "yes it is", "صح", "correct",
-    "yes 👍", "Yes I confirm", "later", "thanks, later"])(
+  it.each(["yes", "ok", "تمام", "صح", "correct", "yes 👍", "later",
+    "thanks, later"])(
     "keeps it: %s", async (v) => {
     const say = await held({ offer: "later" }, OFFER,
       v.includes("later") ? only({ offer: "later" }) : YES);
@@ -62,7 +60,11 @@ describe("a yes to the line asked back", () => {
     "that is wrong", "not at all", "I did not say that",
     "yes but it is not my answer", "مو هذا قصدي", "إي باجر",
     "We are in Dubai",
-    "It is our van", "this is my cousin"])(
+    "It is our van", "this is my cousin",
+    // a question is never a yes, and a yes is the whole message
+    "eh?", "ah?", "sah?", "اي؟", "later?", "that's the problem",
+    "this is my question", "Yes, that is my offer.", "yes please",
+    "نعم صح", "eh akeed", "yes it is", "Yes I confirm"])(
     "leaves to the closing reader: %s", async (v) => {
     for (const recorded of ["yes", "later"]) {
       const say = await held({ offer: "later" }, OFFER,
@@ -91,7 +93,7 @@ describe("a yes to the line asked back", () => {
     "reads the record, not our marks: %s", async (question) => {
       const say = await held({ offer: "later" },
         asks(question, ["offer"], "offer"), YES);
-      expect((await say("yes, that's right"))["offer"]?.value)
+      expect((await say("that's right"))["offer"]?.value)
         .toBe("later");
     });
   it.each([undefined, "colours"])("asks nothing back unless the seat "

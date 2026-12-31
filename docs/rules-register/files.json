@@ -30846,11 +30846,9 @@
     "// A word guard may ask again, it may never lock (LEDGER ",
     "5dq): what it"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/random-chat-kit.ts"
    ]
   },
   {
@@ -31015,7 +31013,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-floor.ts",
-   "rules": 5,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "/** The must this answer to this line does not meet. */ ⏎ ",
@@ -31989,6 +31987,10 @@
     [
      "packages/marketing/tests/marketing/services/intake-musts",
      ".test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-rows.",
+     "test.ts"
     ]
    ]
   },

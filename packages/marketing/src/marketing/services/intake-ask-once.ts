@@ -43,7 +43,9 @@ export function marketingSentAgain(st: State, field: string,
   if (!x) return undefined;
   const plain = marketingSaidWords(x.held);
   const same = marketingSaidWords(value) === plain;
-  if (same && marketingSaidAlone(x.reply) === plain) return { keep: x.held };
+  // the same words asked back as a question confirm nothing
+  if (same && !/[?؟]/u.test(x.reply)
+    && marketingSaidAlone(x.reply) === plain) return { keep: x.held };
   if (!x.asked || !(same || marketingBareYes(value))) return undefined;
   return marketingConfirms(x.reply) ? { keep: x.held }
     : { read: { question: x.question, reply: x.reply }, held: x.held };

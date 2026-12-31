@@ -5,7 +5,8 @@ import { MARKETING_INTAKE_SERVICES, marketingChatKey,
   type MarketingIntakeChatState } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import { marketingAskAnswer, marketingAskGiven } from "./asked-row";
-import { marketingIntakeLine } from "./intake-lines";
+import { marketingIntakeLine, marketingLinesMissing }
+  from "./intake-lines";
 import { marketingLegalRowId, marketingLegalRowOf, marketingQuotedWords }
   from "./legal-must-rows";
 
@@ -26,9 +27,10 @@ export async function marketingMustRows(store: MarketingStore,
   const { client, order } = st;
   for (const [line, m] of Object.entries(st.musts ?? {})) {
     if (m.ruling) continue;
-    const given = st.floor[line] !== undefined;
+    const given = st.floor[line] !== undefined
+      && !marketingLinesMissing(st).includes(line);
     const r = await store.transaction(client, async (tx) => {
-      const id = marketingLegalRowId(client, line);
+      const id = marketingLegalRowId(client, order, line, m.opening);
       const was = await tx.get(client, "task", id);
       if (!was.ok && was.code !== "not-found") {
         return marketingRefuse("store-failed", was.message);
@@ -38,7 +40,7 @@ export async function marketingMustRows(store: MarketingStore,
           : tx.replace(client, "task", { ...was.record,
             state: "done" as const }, was.version);
       }
-      if (given) return marketingOk({});
+      if (given || m.closed) return marketingOk({});
       return tx.create(client, "task", { ...marketingLegalRowOf({ client,
         order, floor: {} }, line, id, m.words, at, undefined),
       todo: `Legal must missing (order ${order}): the client's ${line} is `
@@ -66,10 +68,9 @@ export async function marketingMustRuled(store:
   Promise<MarketingIntakeChatState> {
   let next = st;
   for (const [line, m] of Object.entries(st.musts ?? {})) {
-    if (m.ruling || st.floor[line] !== undefined || consent(st, line)) {
-      continue;
-    }
-    const id = marketingLegalRowId(st.client, line);
+    if (m.ruling || m.closed || st.floor[line] !== undefined
+      || consent(st, line)) continue;
+    const id = marketingLegalRowId(st.client, st.order, line, m.opening);
     const row = await store.get(st.client, "task", id);
     if (!row.ok && row.code !== "not-found") throw new Error(row.message);
     const answer = row.ok ? marketingAskGiven(row.record) : null;
@@ -99,8 +100,8 @@ async function tell(store: MarketingStore, client: string, id: string,
     const had = await store.get(client, "intake-chat", key);
     if (!had.ok) continue;
     const st = had.record;
-    const hit = Object.entries(st.musts ?? {}).find(([line]) =>
-      marketingLegalRowId(client, line) === id);
+    const hit = Object.entries(st.musts ?? {}).find(([line, m]) =>
+      marketingLegalRowId(client, st.order, line, m.opening) === id);
     if (!hit || st.floor[hit[0]] !== undefined) continue;
     const now = await marketingMustRuled(store, st);
     if (now.floor[hit[0]] !== undefined) continue;

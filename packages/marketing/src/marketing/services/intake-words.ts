@@ -43,17 +43,17 @@ const NONES = rx(`^(${joined(MARKETING_PUT_OFF.nones)})$`);
 export const marketingSaidAlone = (text: string) =>
   unfilled(marketingSaidWords(text));
 
-/** The whole message is a plain yes. */
+const ASKS = /[?؟]/u;
+/** The whole message is one plain yes of the list, and no question. */
 export const marketingConfirms = (text: string) =>
-  CONFIRMS.test(marketingSaidWords(text));
+  !ASKS.test(text) && CONFIRMS.test(marketingSaidWords(text));
 
 /** They know of none, said as not knowing any. */
 export const marketingKnowsNone = (value: string) =>
   NONES.test(unfilled(marketingSaidBare(value)));
 
 const YESES = joined(MARKETING_PUT_OFF.confirms);
-const POLITE = joined(MARKETING_PUT_OFF.politeness);
-const CONFIRMS = rx(`^((${POLITE}) )*(${YESES})( (${YESES}|${POLITE}))*$`);
+const CONFIRMS = rx(`^(${YESES})$`);
 
 /** The words alone: no punctuation or emoji between them. */
 export const marketingSaidWords = (text: string) => marketingSaidPlain(text)

@@ -105,6 +105,49 @@ function listedAgain(st: MarketingIntakeChatState, field: string,
     && (x.asked || !marketingConfirms(x.reply));
 }
 
+/** Our last message and the client's words since. */
+function lastSaid(st: MarketingIntakeChatState) {
+  const x = latestExchange(st);
+  const last = st.turns.map((t) => t.from).lastIndexOf("agent");
+  return { question: (st.turns[last]?.text ?? "(asked in the chat)")
+    .slice(0, 600), reply: x.said.join("\n").slice(0, 600) };
+}
+
+/** True where the line holds an answer that passed its guards and `v`,
+ * which one refuses, would stand in its place. A taking back is theirs
+ * to make; a consent is read on its own. */
+function weaker(st: MarketingIntakeChatState, field: string, v: string,
+  own: string, facts: MarketingMustFacts) {
+  const was = st.floor[field];
+  const q = marketingIntakeLine(st.service, field)!;
+  if (was?.said === undefined || was.value === v || q.answer === "consent"
+    || !latestExchange(st).said.length
+    || marketingRetracts(own || v)) return false;
+  return !unmet(st, field, was.value, facts)
+    && !outside(st, field, was.value)
+    && !closeRefusal(st, field, was.value, was.value, true)
+    // a question answers nothing
+    && Boolean(/[?؟]/u.test(v) || unmet(st, field, v, facts)
+      || outside(st, field, v) || closeRefusal(st, field, v, own));
+}
+
+const openingOf = (was: { opening?: number | undefined } | undefined) =>
+  was ? { opening: (was.opening ?? 0) + 1 } : {};
+
+/** A must whose line now holds its thing: that opening is over. */
+function closeMusts(st: MarketingIntakeChatState,
+  floor: MarketingIntakeChatState["floor"],
+  musts: NonNullable<MarketingIntakeChatState["musts"]>,
+  facts: MarketingMustFacts) {
+  for (const [field, m] of Object.entries(musts)) {
+    const at = floor[field];
+    if (at?.said !== undefined && !m.closed
+      && (m.ruling || !unmet(st, field, at.value, facts))) {
+      musts[field] = { ...m, closed: true };
+    }
+  }
+}
+
 /** The answers of one turn, checked against their lines. */
 export function marketingFloorOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, at: string) {
@@ -155,7 +198,9 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
     // again. A later no or doubt on a consent is no repeat: it is read
     else if (st.floor[f.field]?.value === v
       && st.floor[f.field]?.said !== undefined
-      && (f.answer ?? "yes") === "yes") continue;
+      && (f.answer ?? "yes") === "yes"
+      // an unmet value said again is the second time, never skipped
+      && !unmet(st, f.field, v, facts)) continue;
     else if (v === "") problems.push(`"${f.field}" has no value`);
     else if (f.field === "logoFiles" && wantsFile && named) {
       floor[f.field] = { value: v, at, said, file: named };
@@ -174,16 +219,22 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
         delete floor[f.field];
         if (c.answer === "no") {
           // refused again: our team's row, as for any must
-          if (may !== true && st.declined?.[f.field] && !musts[f.field]
+          if (may !== true && st.declined?.[f.field]
+            && (!musts[f.field] || musts[f.field]!.closed)
             && st.declined[f.field]!.said !== said) {
             musts[f.field] = { words: c.words.slice(0, 600),
-              question: f.question!.slice(0, 600), said };
+              question: f.question!.slice(0, 600), said,
+              ...openingOf(musts[f.field]) };
           }
           declined[f.field] = { value: c.words, at, said };
           // a line the client may turn down closes as the no it is
           if (may === true) floor[f.field] = { value: "no", at, said };
         }
       }
+    } else if (weaker(st, f.field, v, own, facts)) {
+      // the answer in hand stays; the closing read judges their reply
+      floor[f.field] = { ...st.floor[f.field]!,
+        toRead: lastSaid(st) };
     } else if (kept && marketingDodged(f.field,
       marketingSaidBare(v))) {
       const x = marketingExchange(st, f.field)!;
@@ -202,14 +253,18 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       // refused by a word list alone: held, to be kept if said again
       const lists = !must && !closeRefusal(st, f.field, v, own, true);
       // a must given twice without the thing goes to our team, once
-      const twice = must ? marketingExchange(st, f.field) : undefined;
+      // for each opening of the line; a record that holds it unmet has
+      // had it once
+      const twice = must ? marketingExchange(st, f.field)
+        ?? (st.floor[f.field]?.value === v ? lastSaid(st) : undefined)
+        : undefined;
       // a list's line is marked sent back too: the next time is read
       if (must || outside(st, f.field, v)) {
         sentBack = marketingSent(sentBack, st, f.field, v);
       }
-      if (twice && !musts[f.field]) {
+      if (twice && (!musts[f.field] || musts[f.field]!.closed)) {
         musts[f.field] = { words: twice.reply, question: twice.question
-          || "(asked in the chat)", said };
+          || "(asked in the chat)", said, ...openingOf(musts[f.field]) };
         problems.push(`"${f.field}" is with our account manager now: tell `
           + "the client, once, that we look at it with them");
       }
@@ -260,6 +315,7 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
     floor["logoFiles"] = { value: "the file they confirmed", at,
       said: String(st.turns.length - 1), file: logoYes };
   }
+  closeMusts(st, floor, musts, facts);
   const given = new Set((t.floor ?? []).map((x) => x.field));
   const re = marketingReopened(st.service, st.floor, floor, given);
   const seen = marketingFoundTaken(st, t, re.floor, at);

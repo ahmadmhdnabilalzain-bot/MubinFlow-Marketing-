@@ -200,6 +200,11 @@ export const MarketingIntakeChatState = z.strictObject({
     words: marketingData(600), question: marketingData(600),
     // bound: id: a turn index
     said: z.string().max(60),
+    /** Which opening of the line, on this order, the row is for. */
+    // bound: count: times the line opened again
+    opening: z.number().int().min(0).optional(),
+    /** The line closed since: opening again files a new row. */
+    closed: z.literal(true).optional(),
     ruling: z.strictObject({ row: marketingData(60),
       by: marketingData(40), answer: marketingData(2000) }).optional()
   })).optional(),
