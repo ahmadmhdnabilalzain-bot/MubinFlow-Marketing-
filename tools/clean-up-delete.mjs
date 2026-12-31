@@ -7,6 +7,7 @@
 // LEDGER.md is never edited.
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { plan } from './clean-up/plan.mjs';
 
@@ -55,7 +56,13 @@ export function main(root) {
   } else if (result.problems.length) {
     console.log('refused: nothing written');
     return 1;
-  } else apply(root, result);
+  } else {
+    apply(root, result);
+    // files written from the code are written again from what stays
+    for (const f of conf.after ?? []) {
+      execFileSync(process.execPath, ['--import', 'tsx', f], { cwd: root });
+    }
+  }
   return result.problems.length ? 1 : 0;
 }
 

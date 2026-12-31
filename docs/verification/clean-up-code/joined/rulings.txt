@@ -36,3 +36,9 @@ KEEP 5ei tools/domain-connect.test.mjs
 KEEP 4zz packages/image-effects/tests/round2-spend.test.ts
 KEEP 4zz packages/scene-kit/tests/round2-spend.test.ts
 KEEP plan-row packages/engine/src/marketing/health-score.ts
+
+# a ledger order with no caller yet (the drafter of a client's set-up guide)
+KEEP 4mb packages/runner/src/guide-agents.ts
+
+# hand helpers the lead runs (tools/lead/README.md); doubtful, lead to rule
+KEEP live tools/lead/

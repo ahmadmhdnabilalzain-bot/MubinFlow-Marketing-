@@ -327,7 +327,6 @@ packages/rival-find/src/niche.ts
 packages/rival-find/src/queries.ts
 packages/rival-find/src/uae.ts
 packages/runner/scripts/probe.ts
-packages/runner/src/guide-agents.ts
 packages/runner/tests/guide-seats.test.ts
 packages/scene-kit/src/checks/index.ts
 packages/scene-kit/src/index.ts
@@ -534,18 +533,6 @@ tools/interface-beat.mjs
 tools/interface-rows.mjs
 tools/launch-run.mjs
 tools/lead-checks.sh
-tools/lead/fold.cjs
-tools/lead/made.mjs
-tools/lead/offscreen.cjs
-tools/lead/peek.sh
-tools/lead/push.sh
-tools/lead/replay.mjs
-tools/lead/sheet.py
-tools/lead/shot.cjs
-tools/lead/types-reach.mjs
-tools/lead/vitals.mjs
-tools/lead/weigh.cjs
-tools/lead/wide.cjs
 tools/lib/arabic-apply-record.mjs
 tools/lib/arabic-apply-source.mjs
 tools/lib/asset-3d/pipeline.mjs
