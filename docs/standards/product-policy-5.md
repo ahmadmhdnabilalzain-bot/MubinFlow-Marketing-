@@ -2,36 +2,6 @@
 
 Part 5 of 7.
 
-#### `channel-runs-paid`
-Row: performance-report needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
-#### `channel-runs-organic-social`
-Row: performance-report needs social-report (draft).
-When: the client runs that channel.
-Holds when in scope: organic-social.
-
-#### `channel-runs-organic-search`
-Row: performance-report needs ranking-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: search-optimisation.
-
-#### `channel-runs-paid`
-Row: optimisation-plan needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
-#### `channel-runs-organic-search`
-Row: optimisation-plan needs ranking-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: search-optimisation.
-
-#### `channel-runs-paid`
-Row: learning-log needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
 #### `site-is-upgrade`
 Row: council-record needs assessment-website (signed-off).
 When: the job upgrades an existing website.
@@ -244,7 +214,7 @@ search-optimisation, search-keywords, website.
 
 #### `client-brief`
 Service: always. Cadence: once.
-Client approval: always. Release: yes, by client.
+Client approval: always. Release: no.
 Screen: intake.
 Needs: none.
 
@@ -262,24 +232,55 @@ Needs: client-brief, access-checklist.
 
 #### `arabic-brand-sheet`
 Service: always. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: strategy.
+Client approval: none. Release: no.
+Screen: none; the client sees it.
 Needs: client-brief, marketing-strategy (logo-not-sold-alone).
 
-#### `assessment-social`
+#### `research-dossier`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
 Needs: client-brief.
 
-#### `assessment-copy`
-Service: always. Cadence: once.
+#### `competitor-watch`
+Service: always. Cadence: monthly.
 Client approval: none. Release: no.
 Screen: none.
-Needs: client-brief.
+Needs: research-dossier, client-brief.
 
-#### `assessment-design`
+#### `marketing-strategy`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none; the client sees it.
+Needs: client-brief, research-dossier.
+
+#### `roadmap-90d`
+Service: always. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: marketing-strategy, measurement-plan.
+
+#### `content-pillars`
+Service: always. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: marketing-strategy, client-brief, research-dossier.
+
+#### `measurement-plan`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: client-brief.
+Needs: marketing-strategy, client-brief, access-checklist.
+
+#### `budget-allocation`
+Service: always. Cadence: monthly.
+Client approval: none. Release: yes, by agent (managing-director).
+Screen: none; the client sees it.
+Needs: marketing-strategy.
+
+#### `project-plan`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: roadmap-90d, marketing-strategy, client-brief, onboarding-pack,
+content-pillars.

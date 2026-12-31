@@ -100,8 +100,6 @@ describe("the mock server is the route table", () => {
     const calls: Record<string, () => Promise<unknown>> = {
       me: () => client.me(), home: () => client.home(),
       orders: () => client.orders(), order: () => client.order(ID),
-      questions: () => client.questions(),
-      answer: () => client.answer({ name: "x" }),
       reports: () => client.reports(90), accounts: () => client.accounts(),
       messages: () => client.thread(), say: () => client.reply("hi"),
       read: () => client.markThreadRead(),

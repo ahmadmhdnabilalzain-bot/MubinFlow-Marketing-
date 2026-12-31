@@ -19,7 +19,7 @@ export const CALLERS = {
   'lib/change-asks.mjs': [1, OWN],
   'lib/change-owed.mjs': [1, OWN],
   'lib/change-round.mjs': [2, OWN],
-  'lib/client-flow-commands.mjs': [7, FLOW],
+  'lib/client-flow-commands.mjs': [3, FLOW],
   'lib/concept-flow-kit.mjs': [1, 'the flow handed in by a test or a live run'],
   'lib/compare-held.mjs': [3, 'read from the file in the same go'],
   'lib/contact-check.mjs': [2, OWN],
@@ -44,7 +44,7 @@ export const CALLERS = {
   'lib/page-review.mjs': [1, OWN],
   'lib/picture-outage.mjs': [1, OWN],
   'lib/picture-remake.mjs': [3, OWN],
-  'lib/second-read.mjs': [4, STEP],
+  'lib/second-read.mjs': [3, STEP],
   'lib/sector-bar-command.mjs': [1, FLOW],
   'lib/sector-bar-step.mjs': [1, OWN],
   'lib/silent-judge.mjs': [1, OWN],
@@ -62,5 +62,4 @@ export const CALLERS = {
   'lib/visual-flow-new-concepts.mjs': [1, FLOW],
   'lib/visual-flow-screens.mjs': [1, FLOW],
   'lib/visual-flow-send.mjs': [1, FLOW],
-  'lib/website-order-port.mjs': [1, OWN],
 };

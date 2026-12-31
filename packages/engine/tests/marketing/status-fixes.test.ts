@@ -102,11 +102,8 @@ describe("dates against every earlier step", () => {
     const m = { kind: "approve", by: approver(e), date: D0 };
     expect(code(run(e, "signed-off", m, f, sOff(e)))).toBe("date-too-early");
   });
-  it("a client approval is not before the approval or sign-off", () => {
+  it("a client approval is not before the sign-off", () => {
     const m = { kind: "client-approve", ...ca, date: D1 };
-    const have = { ...sOff(e, D0),
-      approval: { by: approver(e), date: D2 } };
-    expect(code(run(e, "signed-off", m, f, have))).toBe("date-too-early");
     const c = clientOwned();
     expect(code(run(c, "signed-off", { ...m, date: D0 }, {}, sOff(c))))
       .toBe("date-too-early");

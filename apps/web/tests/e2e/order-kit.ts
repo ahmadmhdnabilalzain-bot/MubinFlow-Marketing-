@@ -48,7 +48,7 @@ export async function orderService(p: Page, url: string, client: string,
   await p.check(`input[name=service][value=${service}]`);
   const more = p.locator("input[name=changes][value=new]");
   if (await more.count()) await more.check();
-  await p.locator("button[name=tier]").first().click();
+  await p.click("[data-testid=order-service]");
   if (service === "organic-social") await fileSocialForm(p);
   await p.waitForURL(/\/client\/chat/, { timeout: 90_000 });
   await mainText(p);

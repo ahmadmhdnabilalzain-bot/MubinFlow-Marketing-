@@ -16,7 +16,7 @@ export type Res<T> =
 
 type Rd<T> = Promise<Res<T>>;
 
-export type OrderRow = { id: string; tier: string; state: string;
+export type OrderRow = { id: string; service?: string; state: string;
   period: { start: string; end: string };
   /** What the app knows: payments on, the checkout's own answer, and
    * how the order ended, from the service's records. */
@@ -43,12 +43,6 @@ export type ClientApiPorts = {
       lapsesOn?: string | undefined }[];
     links: { platform: string; url: string }[] }>;
   asks(seat: ApiSeat, client: string): Rd<unknown[]>;
-  questions(seat: ApiSeat, client: string): Rd<{ version: number;
-    unanswered: number; groups: { group: string; questions: {
-      field: string; ask: string; why: string; answer: string;
-      waits: string[] }[] }[] } | null>;
-  saveAnswers(seat: ApiSeat, client: string,
-    answers: Record<string, string>): Rd<true>;
   figures(seat: ApiSeat, client: string, span: 30 | 90): Rd<{
     today: string; span: 30 | 90;
     targets: { key: string; platform: string; measure: string;

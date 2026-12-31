@@ -91,7 +91,7 @@ export async function asksOf(seat: Seat, client: string):
       const held = p.document as { body?: Record<string, unknown> } | null;
       out.push({ type: "document", id: e.id, artifact: p.artifact,
         name: catalogue(p.artifact).name, version: p.version,
-        move: String(p.move), tier: p.artifact === "agency-recommendation",
+        move: String(p.move),
         ...(p.period ? { period: p.period } : {}),
         date: dates.get(e.id) ?? "", body: held?.body ?? {},
         why: e.why.message, sort: dates.get(e.id) ?? "" });

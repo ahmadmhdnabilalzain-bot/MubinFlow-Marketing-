@@ -6,10 +6,9 @@ import type { PayEvent } from "./pay";
 
 /** What a page is made for; its sum is compared beside it. */
 export const pageKey = (o: Order) =>
-  [o.service ?? (o.orderedServices ?? []).join("+"), o.tier,
-    o.package ?? 0].join("|");
+  [o.service ?? "", o.package ?? 0].join("|");
 
-/** The order has another service, tier or package than the page. */
+/** The order has another service or package than the page. */
 export const pageDiffers = (o: Order, session: string) => {
   const made = o.pages?.[session];
   return made !== undefined && made !== pageKey(o);
@@ -22,7 +21,7 @@ export const isCurrent = (o: Order, session: string) =>
   && o.pages?.[session] === pageKey(o);
 
 /** Money taken for an order, paid or held: what it bought (service,
- * tier, package, sum) never changes again. A package not yet named may
+ * package, sum) never changes again. A package not yet named may
  * be named once. */
 export function changesBought(was: Order, to: Order): boolean {
   if (was.state !== "paid" && !was.held) return false;
@@ -87,8 +86,8 @@ export function holding(o: Order, e: PayEvent, at: string,
 
 const aed = (fils: number) => `AED ${(fils / 100).toFixed(2)}`;
 
-type Money = Pick<Order, "held" | "pages" | "service" | "tier"
-  | "orderedServices" | "grossFils" | "differs">;
+type Money = Pick<Order, "held" | "pages" | "service"
+  | "grossFils" | "differs">;
 
 /** Payments taken on top of the one the order stands on. */
 export const secondsOf = (o: Pick<Order, "differs">) =>
@@ -99,9 +98,9 @@ export const secondsOf = (o: Pick<Order, "differs">) =>
 export function heldReasons(o: Money): string[] {
   if (!o.held) return secondsOf(o).map((x) => secondReason(o, x));
   const was = o.pages?.[o.held.session]?.split("|")[0];
-  const now = o.service ?? (o.orderedServices ?? []).join("+");
+  const now = o.service ?? "";
   return [o.held.why, `${aed(o.held.amountFils)} was paid; the order now `
-    + `stands at ${aed(o.grossFils)} for ${o.tier} ${now}.`
+    + `stands at ${aed(o.grossFils)} for ${now}.`
     + (was && was !== now ? ` The page was made for ${was}.` : "")];
 }
 

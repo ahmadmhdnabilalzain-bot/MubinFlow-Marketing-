@@ -1,5 +1,5 @@
 // A live run of the period model (LEDGER 4nr, unit w-period-model): a
-// client signs up, chooses a tier for a 45-day period, pays on the
+// client signs up, orders a service for a 45-day period, pays on the
 // scripted provider, the payment gate opens for that period and no
 // other day, and the plan is sized for the 45 days (no month anywhere).
 // Real flow, real store (in memory), real gate, real sizing rule.
@@ -79,26 +79,17 @@ async function main() {
   console.log(out.join("\n"));
 }
 
-// A re-choice that changes the sum while a payment page is open is
-// refused; once that page has failed, the client may choose again.
+// Ordering another service while a payment page is open closes that
+// page first, so that no old page can take money for the old order.
 async function reChoice() {
   const w = world();
   const { client, order } = await signedUp(w);
   await w.flow.pay(client, order.id, { success: "/ok", cancel: "/no" });
   const open = (await w.book.order(client, order.id))!;
-  say("8 page open", { session: open.session, state: open.state });
-  const r = await w.flow.choose(client, "lean", PERIOD);
-  say("8 other tier while open", r.ok ? "ACCEPTED (wrong)"
-    : `${r.code}: ${r.message}`);
-  const kept = (await w.book.order(client, order.id))!;
-  say("8 session kept", kept.session === open.session);
-  const c = w.pay.call({ id: "evt-live-2", kind: "failed",
-    session: open.session!, client, period: order.id,
-    amount: open.grossFils, currency: "AED" });
-  await handleCallback({ book: w.book, pay: w.pay.port,
-    supplier: w.supplier, now: w.now }, c.body, c.signature);
-  const again = await w.flow.choose(client, "lean", PERIOD);
-  say("8 other tier after the page failed", again.ok
-    ? `ok, gross ${again.order.grossFils}` : again.code);
+  say("8 page open", { session: open.session, gross: open.grossFils });
+  const r = await w.flow.choose(client, PERIOD, "logo-identity");
+  say("8 another service while open", r.ok
+    ? `taken, gross ${r.order.grossFils}` : `${r.code}: ${r.message}`);
+  say("8 old page still takes money", w.pay.pending.has(open.session!));
 }
 main().catch((e) => { console.error(e); process.exit(1); });

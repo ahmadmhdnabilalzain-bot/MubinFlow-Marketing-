@@ -1,17 +1,17 @@
-// The priced lines of a tier or an order: what each line is, how many
+// The priced lines of an order: what each line is, how many
 // a month, the price of each, its net; then the total. The agency
 // charges no VAT, so no VAT line shows unless a VAT amount is set.
-// Money is shown in the reader's form; a line's words are the
-// agency's own (data), shown as written.
+// Money is shown in the reader's form; a line reads as its service's
+// name to an Arabic reader.
 import { getLocale, getTranslations } from "next-intl/server";
 import { aed } from "../../lib/format";
-import { lineNamer } from "../../lib/line-text";
 import { paymentsOn } from "../../server/flags";
 import { SeoGeoNote } from "./seo-geo-note";
+import { lineWords } from "../../lib/service-chats";
 import { isLocale } from "../../i18n/config";
 import type { PricedLine } from "../../server/data/mine-money";
 
-type Sums = { lines: PricedLine[]; netFils: number;
+type Sums = { service?: string; lines: PricedLine[]; netFils: number;
   grossFils: number; unpriced?: boolean };
 
 export async function PricedLines({ s }: { s: Sums }) {
@@ -23,7 +23,6 @@ export async function PricedLines({ s }: { s: Sums }) {
       {held("priceLater")}</p>;
   }
   const t = await getTranslations("me.money");
-  const name = await lineNamer();
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const m = (fils: number) => aed(locale, fils / 100);
@@ -34,16 +33,12 @@ export async function PricedLines({ s }: { s: Sums }) {
         data-testid="priced-line">
         <div className="flex items-start justify-between gap-3">
           <span dir="auto" className="text-app-ink">
-            {name(l.description)}</span>
+            {lineWords(s.service, l.description, locale)}</span>
           <span dir="ltr" className={"figure shrink-0 font-medium "
             + "text-app-ink"}>
             {m(l.netFils)}</span>
         </div>
-        {l.kind === "content" ? <p className="app-t-caption">
-          {t("each", { n: l.quantity, price: m(l.unitFils) })}</p> : null}
-        <SeoGeoNote description={l.description} />
-        {l.taxNote ? <p className="text-xs text-ink-3"
-          data-testid="tax-note">{t("boostNote")}</p> : null}
+        <SeoGeoNote {...(s.service ? { service: s.service } : {})} />
       </li>)}
     </ul>
     <dl className="app-t-small mt-2 grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">

@@ -12,7 +12,6 @@ export interface Responses {
   "home": {
     firstName: string;
     waiting: number;
-    openQuestions: number;
     setup: {
       done: number;
       of: number;
@@ -30,7 +29,7 @@ export interface Responses {
   "orders": {
     orders: Array<{
       id: string;
-      tier: string;
+      service?: string;
       period: {
         start: string;
         end: string;
@@ -42,7 +41,7 @@ export interface Responses {
   };
   "order": {
     id: string;
-    tier: string;
+    service?: string;
     period: {
       start: string;
       end: string;
@@ -57,27 +56,6 @@ export interface Responses {
       kind: string;
       label: string;
     }>;
-  };
-  "questions": {
-    brief: 
-      | {
-      version: number;
-      unanswered: number;
-      groups: Array<{
-        group: string;
-        questions: Array<{
-          field: string;
-          ask: string;
-          why: string;
-          answer: string;
-          waits: Array<string>;
-        }>;
-      }>;
-    }
-      | null;
-  };
-  "answer": {
-    ok: true;
   };
   "reports": {
     today: string;
@@ -335,9 +313,6 @@ export interface Responses {
 }
 
 export interface Bodies {
-  "answer": {
-    answers: Record<string, string>;
-  };
   "say": {
     text: string;
     chat?: "intake" | "adjust" | "order";

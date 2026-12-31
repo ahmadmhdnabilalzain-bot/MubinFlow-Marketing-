@@ -41,19 +41,9 @@ export function marketingByDependency<T extends { artifact: string }>(
     .sort((x, y) => x.d - y.d || x.i - y.i).map((x) => x.s);
 }
 
-const CONTENT: readonly MarketingServiceId[] = ["organic-social", "paid",
-  "website", "search-optimisation"] as MarketingServiceId[];
-
-/** The services that make an assessment worth making: one of them in
- * scope is enough. */
+/** The service that makes an assessment worth making. */
 const SOLD_BY: Record<string, readonly MarketingServiceId[]> = {
-  "assessment-social": ["organic-social"] as MarketingServiceId[],
-  "assessment-paid": ["paid"] as MarketingServiceId[],
-  "assessment-search": ["search-optimisation", "search-keywords",
-    "paid-search"] as MarketingServiceId[],
   "assessment-website": ["website"] as MarketingServiceId[],
-  "assessment-copy": CONTENT, "assessment-design": CONTENT,
-  "assessment-arabic": CONTENT,
 };
 
 /** False for an assessment of a service the client has not bought. A

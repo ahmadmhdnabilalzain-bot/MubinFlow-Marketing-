@@ -1,5 +1,7 @@
 // The probes of the ad reading and the intake watch: each runs its
 // channel blocked, confirmed and past the third round.
+import { pointsFor }
+  from "../../../../../tools/lib/points-testkit.mjs";
 import {
   marketingIntakeChat, marketingTalkHold,
 } from "../../../src/marketing";
@@ -33,7 +35,9 @@ function adDoor(versions: string[], down = () => false) {
       // both accept a ruling they are shown; the history says "best"
       : q.question.startsWith("The manager has ruled") ? "clear"
         : q.material.includes("best") ? "stop" : "clear",
-    why: `read ${read += 1}`, costMicros: 0 }), yesSigner,
+    why: `read ${read += 1}`, costMicros: 0,
+      points: pointsFor(q.question.startsWith("The manager has ruled")
+        ? "answer" : "decision") }), yesSigner,
     async () => undefined, () => START), () => START);
   const talk = async () => (await a.records.get<{ talks: unknown[] }>(
     ADS_TALKS, `${ADS_CLIENT}/${ORDER}/${PLAN.id}`))!.talks[0];

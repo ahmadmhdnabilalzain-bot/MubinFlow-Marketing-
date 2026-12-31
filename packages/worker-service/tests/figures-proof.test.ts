@@ -95,8 +95,8 @@ async function setup() {
     basis: "an estimate from the account's own 28 days",
     readBy: "daily reach" };
   await put("targets", { client: C, period: "2026-11-01-30d", version: 1,
-    startsOn: "2026-11-01", tiers: [{ tier: "standard", rows: [row],
-      noBasisYet: [] }], chosen: "standard",
+    startsOn: "2026-11-01", rows: [row],
+      noBasisYet: [],
     computedAt: "2026-11-01T06:00:00.000Z" });
   for (let i = 0; i < 12; i++) {
     await put("post", { id: uid(i + 1), client: C, platform: "instagram",

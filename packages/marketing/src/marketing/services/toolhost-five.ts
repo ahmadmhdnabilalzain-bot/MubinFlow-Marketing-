@@ -48,28 +48,13 @@ async function lookedAt(env: MarketingToolEnv, tx: MarketingStoreOps,
   return null;
 }
 
-/** The checks of the leaders, for a dossier going into review and a
- * win plan. */
+/** The checks of the leaders, for a dossier going into review. */
 export async function marketingFiveCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
-  const art = i.document.envelope.artifact;
+  if (i.document.envelope.artifact !== "research-dossier") return null;
   const body = i.document.body as Record<string, any>;
-  if (art === "research-dossier") {
-    const L: Leaders | undefined = body?.competitors?.leaders;
-    const no = i.as === "for-review" ? marketingFiveRefusal(L) : null;
-    const bad = no ?? await lookedAt(env, tx, (L ?? {}) as never);
-    return bad === null ? null : marketingToolNo("not-ready", bad);
-  }
-  if (art !== "win-plan" || (body?.field?.leaders ?? FIVE) >= FIVE) {
-    return null;
-  }
-  const d = await tx.list(env.run.client, "document", (x) =>
-    x.envelope.artifact === "research-dossier");
-  const top = (d.ok ? d.records.map((r) => r.record) : []).sort((a, b) =>
-    b.envelope.version - a.envelope.version)[0];
-  const trail = (top?.body as any)?.competitors?.leaders?.trail ?? [];
-  return trail.length >= TRAIL ? null : marketingToolNo("not-ready",
-    `the win plan studies ${body.field.leaders} leaders: five are `
-    + `studied unless the dossier's trail shows at least ${TRAIL} `
-    + "businesses considered");
+  const L: Leaders | undefined = body?.competitors?.leaders;
+  const no = i.as === "for-review" ? marketingFiveRefusal(L) : null;
+  const bad = no ?? await lookedAt(env, tx, (L ?? {}) as never);
+  return bad === null ? null : marketingToolNo("not-ready", bad);
 }

@@ -3,6 +3,7 @@
 // till, and rides on a renewal; one Zernio profile for a client; the
 // crisis hold and the ads jobs are joined. Recorded doors only: no real
 // ad account, no model, nobody is contacted.
+import { ALL_POINTS } from "../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it, vi } from "vitest";
 import { queuedMessages } from "@payroll/marketing-worker-service";
 import {
@@ -23,7 +24,7 @@ const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"],
   languages: ["english", "modern-standard-arabic"],
-  monthlyAdBudgetAed: 3000, tier: "start",
+  monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
@@ -50,10 +51,8 @@ async function world() {
   await store.create(CLIENT, "signup-account", { client: CLIENT,
     business: "Demo Bakery", email: "o@demo.example",
     mobile: "+971500000000", createdAt: at });
-  const { giveRecommendation } = await import("../../signup/tests/kit");
-  await giveRecommendation({ host: { ports: { store } } } as never, CLIENT);
   const choose = async (start: string) => {
-    const c = await s.flow.choose(CLIENT, "standard", { start, days: 30 },
+    const c = await s.flow.choose(CLIENT, { start, days: 30 },
       "paid-social");
     if (!c.ok) throw new Error(c.message);
     return c;
@@ -139,7 +138,7 @@ describe("WLA-06 and WLA-05: the form at the till, and on a renewal", () => {
     });
   it("leaves a content order alone", async () => {
     const w = await world();
-    const c = await w.s.flow.choose(CLIENT, "standard", { start:
+    const c = await w.s.flow.choose(CLIENT, { start:
       "2026-12-21", days: 30 }, "organic-social");
     if (!c.ok) throw new Error(c.message);
     // its own form is filed: the ads form is what is not asked of it
@@ -259,9 +258,10 @@ describe("WLA-01: the creative maker of a paid order", () => {
       chatted(w.h.ports.store, "no promises");
       const ads = await adsDoorsOf(w.h, { ask: async () => ANSWER,
         sign: async () => '{"verdict":"clear","why":"signed"}',
-        read: async (a) => JSON.stringify(/promise results/.test(a.task)
-          ? { verdict: "stop", why: "a claim" }
-          : { verdict: "clear", why: "plain" }) });
+        read: async (a) => JSON.stringify({ points: ALL_POINTS,
+          ...(/promise results/.test(a.task)
+            ? { verdict: "stop", why: "a claim" }
+            : { verdict: "clear", why: "plain" }) }) });
       await ads.ports.preview.show(CLIENT, c.order.id, PLAN);
       const advice = await pgRecords(w.h.db, w.h.time.iso).get<{
         creatives: { held: boolean }[] }>("ads-preflight",

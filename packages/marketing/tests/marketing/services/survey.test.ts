@@ -108,7 +108,7 @@ describe("site_survey: what the agents are given", () => {
   it("answers the coverage, the pages and the accounts to any agent",
     async () => {
       const { r } = await rig();
-      const { host } = await r.run("copywriter", "assessment-copy", null);
+      const { host } = await r.run("web-developer", "assessment-website", null);
       const c = ask(await host.call("site_survey", { part: "coverage" }));
       expect(c.ok, c.message).toBe(true);
       expect(c.output.coverage).toMatchObject({ total: 30, read: 30 });
@@ -124,7 +124,7 @@ describe("site_survey: what the agents are given", () => {
 
   it("gives a reading and a profile by address", async () => {
     const { r } = await rig();
-    const { host } = await r.run("copywriter", "assessment-copy", null);
+    const { host } = await r.run("web-developer", "assessment-website", null);
     const rd = ask(await host.call("site_survey", { part: "reading",
       address: `${ORIGIN}/services/s3` }));
     expect(rd.output.reading.headings[0].text).toBe("service /services/s3");

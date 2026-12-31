@@ -14,7 +14,7 @@ export const { chromium } = require("playwright") as
 
 const WEB = path.resolve(import.meta.dirname, "../..");
 
-/** A run folder for the made-up bakery, walked to the recommendation. */
+/** A run folder for the made-up bakery, walked to the paid order. */
 export function makeRun(): string {
   const folder = mkdtempSync(path.join(tmpdir(), "web-run-"));
   const r = spawnSync("npx", ["tsx", "scripts/make-demo-run.ts", folder],
@@ -80,14 +80,13 @@ export async function mainText(page: import("playwright").Page):
   return page.locator("main").innerText();
 }
 
-/** Chooses a tier for 30 days for one service and returns to the order
- * at checkout (a pick opens the job and lands in its intake chat). */
-export async function pickTierForOrder(page: import("playwright").Page,
-  tier: string): Promise<void> {
+/** Orders paid ads for 30 days and returns to the order at checkout
+ * (a pick opens the job and lands in its intake chat). */
+export async function orderAdsAtCheckout(page: import("playwright").Page) {
   const checkout = page.url();
   await page.fill("input[name=days]", "30");
   await page.check("input[name=service][value=paid-social]");
-  await page.click(`button[name=tier][value=${tier}]`);
+  await page.click("[data-testid=order-service]");
   await page.waitForURL(/\/client\/chat/, { timeout: 90_000 });
   await page.goto(checkout);
 }

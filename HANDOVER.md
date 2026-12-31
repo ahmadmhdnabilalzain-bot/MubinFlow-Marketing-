@@ -1,12 +1,12 @@
 # Handover
 
-Updated: 2026-12-30T22:58Z
+Updated: 2026-12-31T09:58Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
-is on main since 19:49Z and proven there. This file is renewed every 2 hours
-(5en). The owner sleeps since 17:45Z (5eo): finish all five tasks, each
-tested, green, merged and proven on main; then save this file and wait for
-their next word.
+is on main since 19:49Z; it is NOT fully done (see NOW). This file is
+renewed every 2 hours (5en). The owner is awake since 02:51Z. Their order of
+17:45Z stands (5eo): finish all five tasks, each tested, green, merged and
+proven on main; then save this file and wait for their next word.
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
 holds every earlier lead's branch whole, main, and task 3 joined: THIS branch
@@ -35,11 +35,14 @@ in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 23:00Z
+## NOW, 31 DECEMBER, 09:58Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
-- STEP 2 IS DONE: 97cef1d343 on main, its own check green in every part
+- STEP 2 IS NOT FULLY DONE, as the owner was told at 03:25Z: gaps against
+  the closed-loop order are mended only in task 3's version. It is done when
+  that is on main and proven there, the 40-day website walk included.
+  What is on main: 97cef1d343, its own check green in every part
   (run 52827317121; one midnight test was run again once), A, C and D green
   again on main (`docs/verification/step2-proof/` main-A, -C, -D).
 - Owed to the owner: main before step 2 had the same website refusal (read
@@ -48,37 +51,59 @@ in the files below.
 - After all builds are merged and green the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
-- Task 3, NOT merged: draft pull request 72, from this branch to main. Its
-  first whole check (run 52844591019) ended 22:56Z: 35 parts red, 41 green,
-  one stopped while installing. Every red has a cause and an owner; most
-  had one: a paid order's brief never got the client's yes. That is mended
-  and joined. Save on `claude/w-closed-loop` (the shared trunk of the
-  workers); push here only when no check runs, last commit WITHOUT
-  [skip ci].
-- FOUND TODAY, being mended: a new client could not order, because the
-  order page waited for the agency's old recommendation with its three
-  price tiers. An order of a named service now needs neither. Ruling: the
-  tiers, the recommendation document, the win plan and the assessments
-  nobody reads after payment leave the code whole; plans of ours are
-  approved and released by nobody; what the client sees or chooses of the
-  work stays theirs.
-- Task 3's branches still being built, joined as they come:
-  `claude/w-road-new-way` (order page and road tests without tiers),
-  `claude/w-points-3` (the documents above, growth targets, the brief's
-  yes, pilot par test), `claude/w-line-skips` (after payment no missing
-  fact is asked of the client: a team row "fault of our checklist"),
-  `claude/w-host-guide-pdf` then `claude/w-talk-noend` (no count ends a
-  talk), `claude/w-ruler-case` (a ruling sees the whole case),
-  `claude/w-holds-app` and `claude/w-holds-tools` (a message between agents
-  with a point missing goes back; text to a client is not covered).
+- Task 3, NOT merged: draft pull request 72, from this branch to main. The
+  whole check run 52933978904 (on 036eeac1d0) has 71 parts green, 4 red,
+  each mended since, 2 still running at 09:56Z. Every worker's piece is in
+  this branch; the next whole check is on the final version: push HERE only
+  when no check runs, last commit WITHOUT [skip ci]. Green: proof, merge,
+  proof on main.
+- FOUND AND MENDED TONIGHT, on the trunk: (a) after the client's one yes
+  the brief was also "released", so the website and social orders read it
+  as not signed and stopped after payment; there is no release any more.
+  (b) A paid website order's own store never held the signed brief; it does
+  now, with who said yes, to which version, when. The English website path
+  from sign-up to the 30 days passes, and the social paths, 12 of 12.
+- Ruling: the price tiers, the recommendation document, the win plan and
+  the assessments nobody reads after payment leave the code whole; plans of
+  ours are approved and released by nobody; what the client sees or chooses
+  of the work stays theirs.
+- Joined since 23:00Z: a ruling sees the whole case, on the higher model; a
+  message with a point missing goes back (tools road; rulings and receipts
+  in the app); no count of rounds ends a talk; every fact a logo needs is
+  asked before payment; the tier path is out of the sign-up; the
+  recommendation document is out (4at and 4bo marked replaced); after
+  payment a missing fact goes to our team, never to the client.
+- Joined since 02:30Z: the client reads and approves the website's copy
+  only, never the brief or the brand sheet; a signed brief asks nobody
+  anything (page, notice and API gone); the last order tiers are out; a turn
+  written by code on the tools road is asked for its points of its author.
+- Joined since 04:10Z: a turn the app's own code writes is filed only with
+  its points, its author asked; the live Arabic gate asks for them too (its
+  rulings would have been refused); the ads package question and the last
+  tier words are gone; a search order shows its five parts; the website
+  build waits for the client's yes to the words of the site (4jq).
+- Joined since 06:04Z: a store written by the version on main opens and
+  reads (278 rows of all its collections, file and database); a side silent
+  after a ruling keeps its row and is asked again; the points of a turn are
+  paid in the talk's own job and service; a client update is done once
+  released; a person's release works from the command line.
+- Joined since 07:58Z: a file or link sent in the first chat is read (its
+  reading was refused before); the chat asks one line of the checklist a
+  turn; a licence or permit left out keeps payment shut, and "we have none"
+  gives our team one row, which holds all but the brief. Nothing else is
+  open for task 3 but the whole check, the merge and the proof on main.
+- Tools tests run ONLY through `node tools/tmp.mjs --tsx node --test ...`:
+  a plain start has no stand-in for the points and is red for nothing.
 - Settled by the lead: a check that reads once and answers nobody is no
   talk; a reviewer's "later" holds only what no step needs, all else is a
   gap that stops payment.
-- Task 4: `claude/w-every-task-2` a40a205c92: 905 tasks, each with one
-  agent; takes task 3's version in, then its own pull request.
-- Task 5: `claude/w-clean-own-order`, `claude/w-clean-files` and
-  `claude/w-clean-code`, joined last. UNWIRED goes when it has no live
-  caller, no sold line and no order of the owner; nothing is deleted on main.
+- Task 4: `claude/w-every-task-2`: 953 tasks, each with one agent (its own
+  report, not yet checked by the lead); it is taking task 3's version in,
+  then has its own pull request.
+- Task 5: `claude/w-clean-code` 369faba121 (code) and `claude/w-clean-own-
+  order` 352bbdb125 (files: 45,635 to 35,128). Joined last, after task 4.
+  UNWIRED goes only with no live caller, no sold line and no order of the
+  owner; nothing is deleted on main.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 
@@ -100,8 +125,8 @@ Merges: first 75bd4e8a (23 agents), second 030b8e90 (step 1, pull request
 70), third 97cef1d343 (step 2, pull request 71). MAIN IS 97cef1d343. Then
 task 3, task 4, the clean-up.
 
-- DEPLOY NOTHING over an old store: records saved by older code do not open.
-  The mend is in `w-agent-lines` 1f4ca134. No client exists yet.
+- DEPLOY NOTHING over an old store until task 3 is on main: only its version
+  reads the records of older code. No client exists yet.
 - Main's own check goes red by date from 27 December on (12 ledger rows
   dated 26 December). The merge of step 2 mends that; it is no new fault.
 

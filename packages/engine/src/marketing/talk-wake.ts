@@ -11,6 +11,7 @@ import {
   marketingTalkDue,
   marketingTalkHeldSince,
   marketingTalkNoDue,
+  marketingTalkPaced,
   marketingTalkRuled,
   marketingTalkSilent,
   marketingTalkUnclear,
@@ -33,6 +34,8 @@ function silent(t: MarketingTalk): Agent[] {
   if (held.some((x) => !x.silent)) return [];
   if (marketingTalkStuck(t)) return [...new Set(held.map((x) => x.by))];
   // a ruling not yet acted on waits for its maker
+  // a no waiting for its coming back: the manager's to answer
+  if (marketingTalkPaced(t)) return [t.ruler!];
   const waits = marketingTalkNoDue(t) ? [t.ruler!]
     : marketingTalkDue(t) ? [t.to] : marketingTalkWaits(t);
   return waits.filter((who) => marketingTalkSilent(t, who)
@@ -65,7 +68,9 @@ export function marketingTalkWakeSlot(held: string,
 
 /** When the talk is next due; undefined while silence holds nobody. */
 export function marketingTalkWakeAt(t: MarketingTalk): string | undefined {
-  const held = marketingTalkHeldSince(t);
+  const held = marketingTalkHeldSince(t) ?? (marketingTalkPaced(t)
+    ? marketingTalkAfterWord(t).filter((x) => x.kind === "again").at(-1)?.at
+    : undefined);
   if (held === undefined || silent(t).length === 0) return undefined;
   return marketingTalkWakeSlot(held, marketingTalkAfterWord(t)
     .filter((x) => x.reasked).at(-1)?.at);
@@ -80,7 +85,8 @@ const next = (t: MarketingTalk): Agent | undefined =>
  * its wakes; at the top there is none, and the same one is asked. */
 function woken(t: MarketingTalk, who: Agent): Agent {
   const rules = who === t.ruler
-    && (!marketingTalkRuled(t) || marketingTalkNoDue(t));
+    && (!marketingTalkRuled(t) || marketingTalkNoDue(t)
+      || marketingTalkPaced(t));
   if (!rules || wakes(t, who).length < MANAGER_WAKES) return who;
   return marketingSeatsAbove(who)[0] as Agent | undefined ?? who;
 }

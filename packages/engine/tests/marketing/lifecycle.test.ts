@@ -221,7 +221,6 @@ describe("version 2 and the roadmap", () => {
       has("client-brief", "released", 1, true),
       has("access-checklist"), has("measurement-plan"),
       has("marketing-strategy", "released", 1, true),
-      has("agency-recommendation", "released", 1, true),
       has("budget-allocation"), has("research-dossier"),
     ];
     const first = starts(have).find((s) => s.artifact === "measurement-plan");

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   createFlow, handleCallback, marketingPayAsk, marketingPriceOf,
   marketingPriceTableOf,
-  MARKETING_PRICE_TABLE, loadPriceTable, storeListMissing, storeTiers,
+  MARKETING_PRICE_TABLE, loadPriceTable, storeListMissing, 
 } from "../src";
 import { PERIOD, payByEvent, signedUp, supplier, world } from "./kit";
 import { giveList } from "./list-kit";
@@ -32,10 +32,10 @@ describe("4re: payment is asked only on a full intake list", () => {
     const { client } = await signedUp(w);
     const flow = createFlow({ book: w.book, proof: w.proof.port,
       pay: w.pay.port, supplier, texts: w.texts, now: w.now,
-      tiers: storeTiers(w.host.ports.store, w.now), prices: PRICES,
+prices: PRICES,
 
       listMissing: storeListMissing(w.host.ports.store) });
-    const o = await flow.choose(client, "standard",
+    const o = await flow.choose(client,
       { start: "2027-03-01", days: PERIOD.days }, "website");
     if (!o.ok) throw new Error(o.message);
     const give = (yes: boolean) => giveList(w.host.ports.store, client,

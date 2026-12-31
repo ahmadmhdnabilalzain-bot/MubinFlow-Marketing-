@@ -17,7 +17,7 @@ import type { Seat } from "./seat";
 
 export type DocState = "waiting" | "approved" | "change-asked"
   | "preparing";
-type Content = { text?: string; pages?: { path: string; heading: string;
+type Content = { pages?: { path: string; heading: string;
   english: string; arabic: string }[] };
 export type SiteDoc = {
   /** The version approved before, where a newer one waits. */
@@ -28,9 +28,7 @@ export type SiteDoc = {
   newer?: true;
   /** A new version is being checked and no signed copy is kept. */
   checking?: true;
-  artifact: "website-brief"
-  | "arabic-brand-sheet" | "website-copy"; state: DocState;
-  token?: string; text?: string;
+  artifact: "website-copy"; state: DocState; token?: string;
   pages?: { path: string; heading: string; english: string;
     arabic: string }[] };
 export type SiteDocs = { docs: SiteDoc[]; canApprove: boolean;
@@ -93,7 +91,7 @@ export const heldDocs = (docs: SiteDoc[], shut: ReadonlySet<string>):
     ...content }];
 });
 
-/** The three documents, or null when the order has none to speak of. */
+/** The documents the client approves, or null when the order has none. */
 export async function siteDocsOf(seat: Seat, client: string):
 Promise<SiteDocs | null> {
   const file = fileOf(client);

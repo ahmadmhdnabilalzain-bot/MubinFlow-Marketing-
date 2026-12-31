@@ -1,6 +1,6 @@
 // The journeys of the phase-6 application, in a phone-sized browser,
 // on the scripted host: sign-in by e-mail link, linking an account,
-// the questions, the priced plan, a returned piece's new version, and
+// the priced plan, a returned piece's new version, and
 // the client's own orders and invoices. English and Arabic. Pictures
 // are kept when SHOTS names a folder.
 import { spawnSync } from "node:child_process";
@@ -23,7 +23,7 @@ let browser: Awaited<ReturnType<typeof chromium.launch>>;
 
 const up = () => startApp(folder, PORT, { MARKETING_AUTH: "scripted",
   MARKETING_CONNECT: "scripted", MARKETING_SIGNUP: "scripted",
-  MARKETING_SIGNUP_DEMO_TIERS: "1",
+
   MARKETING_PRICES_FILE: testPrices(folder),
   MARKETING_OPERATOR_EMAILS: "ops@example.test",
   APP_ORIGIN: `http://localhost:${PORT}` });
@@ -192,22 +192,6 @@ describe("linking an account", () => {
 });
 
 describe("the agency's working list is not the client's form", () => {
-  // LEDGER 4br, 4le: what the client sets is on the set-up screen
-  it("sends the old questions address to the set-up, in both languages",
-    async () => {
-      const { p, ctx } = await as("owner");
-      await p.goto(`${app.url}/client/questions`);
-      await p.waitForURL(/\/client\/setup/);
-      expect(await p.locator("[data-testid=question]").count()).toBe(0);
-      expect(await main(p)).toContain("Set-up");
-      await shot(p, "setup-en");
-      await arabic(p);
-      expect(await main(p)).toContain("الإعداد");
-      await shot(p, "setup-ar");
-      expect(await fits(p)).toBe(true);
-      await ctx.close();
-    }, 240_000);
-
   it("refuses a card number in a set-up answer", async () => {
     const { p, ctx } = await as("owner");
     await p.goto(`${app.url}/client/setup?step=business`);
@@ -220,24 +204,19 @@ describe("the agency's working list is not the client's form", () => {
   }, 120_000);
 });
 
-describe("the plan and the tiers", () => {
+describe("the plan", () => {
   it("show priced lines in plain AED, with no VAT line", async () => {
     const { p, ctx } = await as("owner");
     await p.goto(`${app.url}/client/plan`);
-    const tier = p.locator("[data-testid^=tier-]").first();
-    expect(await tier.locator("[data-testid=priced-line]").count())
+    const order = p.locator("[data-testid=chosen]");
+    expect(await order.locator("[data-testid=priced-line]").count())
       .toBeGreaterThan(0);
-    const text = await tier.innerText();
+    const text = await order.innerText();
     expect(text).toMatch(/AED|د\.إ/);
     expect(text).not.toContain("VAT");
-    expect(await tier.locator("[data-testid=vat]").count()).toBe(0);
+    expect(await order.locator("[data-testid=vat]").count()).toBe(0);
     expect(text).toContain("Total");
     await shot(p, "plan-en");
-    await p.goto(`${app.url}/client/waiting`);
-    expect(await p.locator("[data-testid^=lines-]").count())
-      .toBeGreaterThan(0);
-    await shot(p, "waiting-tiers-en");
-    await p.goto(`${app.url}/client/plan`);
     await arabic(p);
     expect(await main(p)).toContain("خطتك");
     expect(await p.locator("main").innerText()).not.toContain("ضريبة");

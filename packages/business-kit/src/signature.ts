@@ -29,8 +29,9 @@ type Cell = { kind: "phone" | "email" | "web" | "address"; text: string;
 function lines(v: View, i: number): Cell[] {
   const p = v.people[i]!, phone = p.phone ?? v.phones[0]!;
   const mail = p.email ?? v.email;
-  const out: Cell[] = [{ kind: "phone", text: phone, href: telUri(phone) },
-    { kind: "email", text: mail, href: `mailto:${mail}` }];
+  const out: Cell[] = [];
+  if (phone) out.push({ kind: "phone", text: phone, href: telUri(phone) });
+  if (mail) out.push({ kind: "email", text: mail, href: `mailto:${mail}` });
   if (v.web) out.push({ kind: "web", text: bareWeb(v.web), href: v.web });
   if (v.address && v.store) out.push({ kind: "address", text: v.address });
   return out;

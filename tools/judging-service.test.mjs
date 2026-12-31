@@ -100,7 +100,7 @@ test('4vc: floor-social names social-content, the beat names website, '
   const rubric = JSON.parse(read('org/cd-rubric.json'));
   // read from the source: importing the tool needs the TS loader
   const body = /SERVICE_OF_KIND = \{([\s\S]*?)\};/.exec(
-    read('tools/floor-all.mjs'))[1];
+    read('tools/lib/service-of-kind.mjs'))[1];
   const of = Object.fromEntries([...body.matchAll(
     /'?([\w-]+)'?:\s*'([\w-]+)'/g)].map((m) => [m[1], m[2]]));
   for (const k of Object.keys(rubric.kinds)) {

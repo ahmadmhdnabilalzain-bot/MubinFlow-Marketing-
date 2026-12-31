@@ -80,7 +80,7 @@ async function seat(o: Run, ask: CapAsk) {
     throw held(`${ask.role} gave no answer`);
   }
   delete asked[ask.role];
-  return { yes: got.yes, words: whole(got.words) };
+  return { yes: got.yes, words: whole(got.words), points: got.points };
 }
 
 /** A specialist whose paid askings are used up is silent on the talk. */
@@ -133,13 +133,13 @@ async function ruled(o: Run) {
         question: "You are the manager above both. Does the click cap as "
           + "last set stand? Your ruling is final.",
         material: cased(t, seen) });
-      return { stands: got.yes, words: got.words };
+      return { stands: got.yes, words: got.words, points: got.points };
     }),
     takeBack: marketingRuling(async (t: MarketingTalk, q: string,
       seen?: MarketingSeen) => {
       const got = await seat(o, { role: t.ruler!, flag: "takeBack",
         question: q, material: cased(t, seen) });
-      return { takeBack: got.yes, words: got.words };
+      return { takeBack: got.yes, words: got.words, points: got.points };
     }),
     have: async (who, t) => {
       if (t.stands === false && !o.kept.redone) {
@@ -152,7 +152,7 @@ async function ruled(o: Run) {
         question: "The manager has ruled on the click cap. Do you accept "
           + "the ruling and work by it?",
         material: `${history(t)}\n${shown(o)}` });
-      return { confirmed: got.yes, words: got.words };
+      return { confirmed: got.yes, words: got.words, points: got.points };
     },
   }, () => o.r.at, async (t) => {
     o.kept.talk = t;

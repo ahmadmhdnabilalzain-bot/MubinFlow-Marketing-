@@ -3,6 +3,7 @@
 // headings; the code checks only the floor facts and the honesty of
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
+import type { MarketingChatAsks } from "./intake-chat-colleague";
 import { MARKETING_SETTLE } from "./intake-chat-brief";
 import type { MarketingDeclared } from "@payroll/contract";
 import type { MarketingSaidYes } from "./intake-chat-examples";
@@ -39,7 +40,7 @@ import {
 } from "./intake-needs";
 import type { MarketingClaimsChecked } from "./intake-material-door";
 /** What one turn of the agent says and learns. */
-export type MarketingIntakeAgentTurn = {
+export type MarketingIntakeAgentTurn = MarketingChatAsks & {
   /** What the client reads: a question, a summary, anything. */
   say: string;
   /** To the reviewer, while its points are open: what was changed. */
@@ -97,6 +98,8 @@ export type MarketingIntakeAgentTurn = {
   /** What this message asks the client's consent for, if anything: a
    * page by its address, a picture by its file name, the list. */
   asks?: { kind: MarketingAskKind; of: string } | undefined;
+  /** The checklist lines this message asks the client for. */
+  asking?: string[] | undefined;
   /** What the client's message said of pictures or pages. */
   consent?: MarketingDeclared | undefined;
   /** The agent saw a password or other secret in the client's words. */

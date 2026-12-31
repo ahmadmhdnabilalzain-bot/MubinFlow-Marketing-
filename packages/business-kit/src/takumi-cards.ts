@@ -50,7 +50,7 @@ export function cardHtml(id: Identity, v: View, i: number, qr?: CardQr,
   const [w, h] = CARD_MM.map(pxOfMm) as [number, number];
   const light = onGround(t, t.primary), fg = dark ? light : t.ink;
   const rows = [p.phone ?? v.phones[0]!, p.email ?? v.email, v.web ?? ""]
-    .filter(Boolean).map((r) => `<div dir="${dirOf(r)}" ` +
+    .filter((x): x is string => !!x).map((r) => `<div dir="${dirOf(r)}" ` +
       `style="font-size:9px;line-height:1.5;text-align:${side};` +
       `color:${fg}">${esc(r)}</div>`).join("");
   const ground = dark ? t.primary : t.paper;

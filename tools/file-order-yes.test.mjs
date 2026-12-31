@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ownerSign } from './lib/owner-sign.mjs';
-import { madeAwaitingBrief } from './lib/made-order.mjs';
+import { madeAwaitingBrief, madeOrder } from './lib/made-order.mjs';
 import { docOf, openMakeHost } from './lib/make-util.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -70,3 +70,24 @@ test('the typed signoff writes the yes on the order', async () => {
   assert.ok(Date.parse(at));
   assert.equal((await cite(file, 1)).ok, true);
 });
+
+// A sold order's brief is made in the host's store: the order file only
+// holds it on record. Its first document stopped, "not on file".
+test('a brief on the order\'s records is on file in its own store',
+  async () => {
+    const { file, order } = madeOrder();
+    fs.rmSync(`${file}.store`, { recursive: true, force: true });
+    const doc = path.join(path.dirname(file), 'docs/client-brief.json');
+    const sold = { ...order, briefYes: YES,
+      records: [{ artifact: 'client-brief', files: [doc] }] };
+    for (const opened of ['first', 'second']) {
+      const w = await openMakeHost(file, sold);
+      try {
+        const held = await w.store.list(w.client, 'document',
+          (d) => d.envelope.artifact === 'client-brief');
+        assert.equal(held.records.length, 1, opened);
+      } finally { await w.close(); }
+    }
+    const r = await cite(file, 1, YES);
+    assert.equal(r.ok, true, r.message);
+  });

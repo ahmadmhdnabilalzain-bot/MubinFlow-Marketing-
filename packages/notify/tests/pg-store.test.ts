@@ -1,7 +1,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import { describe, expect, it } from "vitest";
 import { pgliteRunner } from "@payroll/marketing-host-pg";
-import { answersIn, notifyStore, pgNotifyStore, subId, type Sub }
+import { notifyStore, pgNotifyStore, subId, type Sub }
   from "../src";
 
 const at = () => "2026-12-20T08:00:00.000Z";
@@ -60,12 +60,5 @@ describe("the notification store in the database", () => {
     const m = notifyStore();
     expect(await m.once("z")).toBe(true);
     expect(await m.once("z")).toBe(false);
-  });
-});
-
-describe("answers in an intake's notes", () => {
-  it("reads the Answer lines, and nothing else", () => {
-    expect(answersIn("Where: Dubai\nAnswer a.b: yes\nfree text\n"
-      + "Answer c: no")).toEqual({ "a.b": "yes", c: "no" });
   });
 });

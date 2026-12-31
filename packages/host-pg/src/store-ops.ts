@@ -5,8 +5,9 @@
 import {
   marketingBriefYesRule, marketingBuiltFromNew, marketingBuiltFromRule,
   marketingJobNamed,
-  marketingCopy, marketingOk, marketingReadStored, marketingTalkNamed,
-  MARKETING_TALK_UNHELD, marketingTalkEmpty, MARKETING_TALK_EMPTY,
+  marketingCopy, marketingOk, marketingReadStored, marketingUnreadWhy,
+  marketingTalkNamed,
+  MARKETING_TALK_UNHELD,
   marketingTalkDropped, MARKETING_TALK_KEPT,
   marketingUpgradeStored,
   type MarketingCollection,
@@ -52,7 +53,8 @@ export function pgStoreOps(reach: Reach, only?: string,
       const row = (await reach.read(client, (db) =>
         db.run(S.recGet, c, key))).rows[0];
       const read = row && marketingReadStored(c, asRecord(row.record));
-      return read === undefined ? no("not-found", "no such record")
+      return read === undefined ? no("not-found", marketingUnreadWhy(c,
+        row && asRecord(row.record)))
         : marketingOk({ record: marketingCopy(read) as never,
           version: Number(row!.version) });
     },
@@ -85,9 +87,6 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
       return row ? asRecord(row.record) : null;
     });
     if (bad2) return bad2;
-    if (marketingTalkEmpty(c, k.record, version !== null)) {
-      return no("invalid-record", MARKETING_TALK_EMPTY);
-    }
     const talk = version === null
       ? marketingTalkNamed(c, k.record) : undefined;
     if (talk !== undefined

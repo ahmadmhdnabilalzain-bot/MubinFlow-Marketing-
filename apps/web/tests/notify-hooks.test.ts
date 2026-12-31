@@ -114,38 +114,11 @@ describe("the flow watcher tells of what is new", () => {
       await watchClient(w.kit.ports.store, x.tell, CLIENT);
       expect(ready()).toHaveLength(2);
     });
-  it("a question waiting, when a signed brief has an unanswered one",
-    async () => {
-      const x = await world();
-      const f = loadFixture("client-brief");
-      const base = f["envelope"] as Record<string, unknown>;
-      const r = await createCited(w.kit.ports.store, CLIENT, {
-        client: CLIENT, jobNumber: w.job, envelope: { ...base,
-          client: CLIENT, version: 71 },
-        body: f["body"] } as never);
-      expect(r.ok ? "" : r.message).toBe("");
-      await watchClient(w.kit.ports.store, x.tell, CLIENT);
-      const q = x.port.sent.filter((s) => s.payload.kind
-        === "question-waiting" && s.to.endsWith("/1"));
-      expect(q).toHaveLength(1);
-      await watchClient(w.kit.ports.store, x.tell, CLIENT);
-      expect(x.port.sent.filter((s) => s.payload.kind
-        === "question-waiting" && s.to.endsWith("/1"))).toHaveLength(1);
-    });
   it("one run over every client counts what it told", async () => {
     const x = await world();
     const out = await runNotifyWatch({ ...x.d, ops: w.kit.ports.store,
       clients: async () => [CLIENT] });
     expect(out.told).toBeGreaterThan(0);
     expect(out.released).toBe(0);
-  });
-});
-
-describe("the runner's reading of an intake's answers", () => {
-  it("is the app's own (parseNotes)", async () => {
-    const { parseNotes } = await import("../src/server/data/mine-notes");
-    const { answersIn } = await import("../src/server/notify-hooks");
-    const text = "Where: Dubai\nAnswer a.b: yes\nfree\nAnswer c: \nmore";
-    expect(answersIn(text)).toEqual(parseNotes(text).answers);
   });
 });

@@ -3,6 +3,8 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
+import { marketingLineMarks } from "./intake-ask-marks";
+import { marketingIntakeLine } from "./intake-lines";
 import { marketingRowsKept } from "./intake-chat-brief";
 import { marketingPictureNames } from "./consent-pictures";
 import { marketingPicturesMissed, marketingReadSaid }
@@ -79,6 +81,10 @@ import {
 } from "./chat-silence";
 import { marketingWaitingRead } from "./intake-chat-file";
 import { marketingWatched } from "./intake-watch-talk";
+import {
+  marketingChatColleagues, marketingColleagueAsked,
+  marketingColleagueFault,
+} from "./intake-chat-colleague";
 
 type State = MarketingIntakeChatState;
 type Turn = Awaited<ReturnType<MarketingIntakeChatDeps["agent"]>>;
@@ -219,6 +225,20 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
 
   /** The reply against the files' facts, then against the owner terms. */
   function faults(r: Run, t: Turn, files: MarketingTurnFile[]): Go {
+    const lines = new Set(t.asking);
+    // its own list is not taken on trust: the marks shown are counted too
+    const [only] = lines;
+    const q = lines.size === 1
+      ? marketingIntakeLine(r.cur.service, only!) : undefined;
+    const marks = marketingLineMarks(t.say,
+      q ? [q.en, q.ar].map((w) => [w].flat().join(" ")) : []);
+    if (lines.size > 1 || marks > 1) {
+      r.notice = `ask one line at a time: this reply ${lines.size > 1
+        ? `asks for ${[...lines].join(", ")}` : `puts ${marks} questions`
+      }. Ask one of them; what you understood may be shown in one list `
+        + "to confirm, which asks none";
+      return "again";
+    }
     const bad = marketingUploadFaults(t.say, files, r.cur.uploads.length,
       undefined, marketingDistinctFiles(r.cur.uploads).length);
     if (bad.length > 0) {
@@ -336,6 +356,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const said = [...marketingWordTurns("agent" as const, told2, at),
       ...marketingWordTurns("agent" as const, back, at)]
       .map((x) => (answers?.length ? { ...x, answers } : x));
+    const unasked = await marketingColleagueAsked(d.ports.store, r.cur, t,
+      at);
+    if (unasked) return marketingRefuse("store-failed", unasked);
     const next = { ...r.cur, turns: [...kept, ...said] };
     delete (next as { notice?: string }).notice;
     delete (next as { silences?: number }).silences;
@@ -479,6 +502,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         browse: marketingChatBrowser(d, r.cur) };
       const form = await marketingFormGuide(d.forms, r.cur);
       if (form) input.orderForm = form;
+      const theirs = await marketingChatColleagues(d.ports.store, r.cur);
+      if (theirs.length) input.colleagues = theirs;
       const path = await marketingOrderNote(d.ports.store, r.cur);
       if (path) input.orderOfWork = path;
       d.step?.("studying");
@@ -514,6 +539,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     files: MarketingTurnFile[]): Promise<Go> {
     const f = faults(r, t, files);
     if (f !== "on") return f;
+    const odd = await marketingColleagueFault(d.ports.store, r.cur, t);
+    if (odd) { r.notice = odd; return "again"; }
     const unseen = await marketingTurnFault(d, r.cur, t);
     if (unseen) { r.notice = unseen; return "again"; }
     const k = await taken(r, t, at);

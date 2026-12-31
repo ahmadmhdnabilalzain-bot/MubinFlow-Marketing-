@@ -35,7 +35,8 @@ Keep the whole read to one screen: about 20 lines, one line a field.
    doctor, reorder, call).
 7. **What would look wrong for the category.** Two or three things
    a buyer would find odd or distrust: a look, a claim, a channel.
-8. **Open fields.** Each field not known, with the person asked.
+8. **Open fields.** Each field not known, for our team: the client
+   is not asked.
 
 ## Where each answer comes from
 
@@ -54,9 +55,9 @@ Keep the whole read to one screen: about 20 lines, one line a field.
 
 ## A field you do not know
 
-Never guess it. Write `Not known:` and name who is asked. Send the
-question to the account manager; the agent does not ask the client.
-Work that depends on the field waits; work that does not goes on.
+Never guess it. Write `Not known:` under Open fields. It goes to our
+team as a gap in the checklist; nobody asks the client. The work
+leaves it out and goes on.
 Mark a field `Assumed:` only when a senior in the role would
 proceed on it and the cost of being wrong is small, and say what
 would change it.
@@ -90,8 +91,8 @@ Fixture client 1 in `docs/standards/fixture-clients.md`.
 6. The work must make true: a doctor you can trust is easy to book.
 7. Looks wrong: before-and-after pictures, outcome claims, a price
    shouted as a sale, a stranger's face where Dr Reem should be.
-8. Open: Not known: which treatments carry the highest margin (ask
-   Faisal through the account manager).
+8. Open: Not known: which treatments carry the highest margin (left
+   out of the work).
 
 ## Worked example: Rimal Roastery
 
@@ -113,7 +114,7 @@ Fixture client 3.
    reordering.
 7. Looks wrong: stock photos of beans, a discount-led first screen,
    a vague freshness claim with no roast date.
-8. Open: Not known: share of orders from gifting (ask Layla through
-   the account manager).
+8. Open: Not known: share of orders from gifting (left out
+   of the work).
 
 Money rules for both are in `docs/standards/fixture-clients.md`.

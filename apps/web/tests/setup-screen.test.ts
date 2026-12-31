@@ -42,7 +42,6 @@ import {
 } from "@payroll/contract";
 import { MARKETING_EXPECTATION_TEXT } from "@payroll/engine/marketing";
 import Setup from "../src/app/client/setup/page";
-import Questions from "../src/app/client/questions/page";
 
 const { held } = vi.hoisted(() => ({ held: { choices: {
   considerArabic: false } as Record<string, unknown> } }));
@@ -100,13 +99,5 @@ describe("the set-up screen shows the settings as choices", () => {
   });
   it("shows the expectation text", async () => {
     expect(await page()).toContain(MARKETING_EXPECTATION_TEXT.en);
-  });
-});
-
-describe("the questions page is no form (4br, 4le)", () => {
-  it("sends the client to the set-up screen", async () => {
-    redirect.mockClear();
-    await expect(Questions()).rejects.toThrow("go:/client/setup");
-    expect(redirect).toHaveBeenCalledWith("/client/setup");
   });
 });

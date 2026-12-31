@@ -14,7 +14,8 @@ const SEAT = { step: "release-gate", role: "quality-reviewer" };
 
 /** The job and the order as the records have them, each from the other
  * where only one is said. */
-async function placeOf(store: MarketingStore, p: Judged) {
+export async function placeOf(store: MarketingStore,
+  p: Pick<Judged, "client" | "job" | "order">) {
   const got = p.job ? await store.get(p.client, "job", p.job) : null;
   let job = got?.ok ? got.record : undefined;
   if (!p.job && p.order) {
@@ -25,13 +26,13 @@ async function placeOf(store: MarketingStore, p: Judged) {
   return { job: p.job ?? job?.number, order: p.order ?? job?.order };
 }
 
-async function servicesOf(store: MarketingStore, client: string,
+export async function servicesOf(store: MarketingStore, client: string,
   order: string | undefined) {
   if (!order) return undefined;
   const o = await store.get(client, "signup-order", order);
   if (!o.ok) return undefined;
-  const { service, orderedServices } = o.record;
-  return service ? [service] : orderedServices;
+  const { service } = o.record;
+  return service ? [service] : undefined;
 }
 
 export const gateSeat = (store: MarketingStore) =>

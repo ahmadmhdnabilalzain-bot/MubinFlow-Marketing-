@@ -28,7 +28,7 @@ export async function answerList(folder: string, client: string,
       .filter((x) => x.state !== "paid");
     for (const order of open) {
       const services: string[] = order.service ? [order.service]
-        : order.orderedServices;
+        : [];
       for (const service of services) {
         const first = marketingIntakeOpen({ client, order: order.id,
           service, floor: {}, uploads: [], assetsMissing: {},

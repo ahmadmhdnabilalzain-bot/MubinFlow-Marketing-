@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { marketingToolHost } from "../../../src/marketing/services";
+import { marketingToolHost }
+  from "./pointed-host";
 import { m2aRig, runFor, said, submission } from "./m2a-kit";
 
 type Ask = { ok: boolean; message: string; output?: any };

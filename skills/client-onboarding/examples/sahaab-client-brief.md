@@ -16,7 +16,7 @@ All names are fictional.
 ## 1. Snapshot
 - Legal name: Sahaab Skin Clinic LLC. Trade name: Sahaab.
 - Licence authority and number: Dubai Health Authority facility
-  licence; number Not known: copy requested from Faisal by 2026-12-11.
+  licence; number Not known: not given; left out.
   Mainland.
 - Address and phone as published: Jumeirah, Dubai. Phone Not
   known: the analyst copies it from the site footer by 2026-12-09.
@@ -24,8 +24,8 @@ All names are fictional.
   branch, 14 staff, three doctors; sells consultations, laser hair
   removal, acne and pigmentation programmes, injectables.
 - Markets served: Dubai.
-- Languages of customers: Arabic and English; share Not known: Faisal
-  counts from the booking log by 2026-12-11.
+- Languages of customers: Arabic and English; share Not known: not
+  given; left out.
 - Service lines: SEO and GEO, paid ads, social content, website
   fixes.
   Contract start 2027-01-04, subject to access.
@@ -62,12 +62,12 @@ trusts.
   AED 4,200.
 - Close rates: 72 per cent of booked consultations attend; 48 per
   cent of those buy a treatment.
-- Capacity ceiling: Not known: doctor hours a month; Faisal gives it
-  by 2026-12-11.
+- Capacity ceiling: Not known: doctor hours a month; not given,
+  left out.
 
 ## 5. Budget
 - Media budget per month: AED 25,000.
-- VAT basis: Not known: Faisal confirms by 2026-12-09.
+- VAT basis: Not known: not given; left out.
 - Our price: held; not told until cost is measured.
 - Who pays the platforms: client card, on the client's accounts.
 - Results the media buys at the ceiling: 25,000 / 260 = 96 booked
@@ -96,11 +96,11 @@ trusts.
 | Glow Jumeirah | glowjumeirah.example | Direct | Named by Faisal | observed |
 | Lumen Dermatology | lumenderm.example | Direct | Ranks higher | observed |
 | Pharmacies | Not applicable: a category | Indirect | Substitute | stated |
-| Dubai clinic | Not known: Dr Reem names it | Aspirational | Tone | stated |
+| Dubai clinic | Not known: not named | Aspirational | Tone | stated |
 
 ## 8. Offer and sales process
 - Price points: first visit AED 650; treatment prices Not known:
-  Faisal sends the price list by 2026-12-11. Gross margin 60 per cent
+  not given; left out. Gross margin 60 per cent
   on treatments.
 - Enquiries by phone and WhatsApp; two staff answer; opening hours
   assumed 10:00 to 21:00, Saturday to Thursday.
@@ -153,44 +153,14 @@ trusts.
 | Booking events | 0 events | GA4, page views only | broken |
 
 ## 12. Constraints and permits
-- Sector permits: advertisement licence number Not known: Faisal sends
-  it by 2026-12-11; no paid ads before it.
+- Sector permits: advertisement licence number Not known: a legal
+  must; no paid ads before the team holds it.
 - Claims restrictions: no before-and-after images until consent forms
   exist.
 - A doctor reviews all medical content.
 - Seasonality: laser demand peaks October to March.
-- Capacity limits: Not known: doctor hours; Faisal gives them by
-  2026-12-11.
-- Blackout dates: Not known: Faisal lists clinic closures by
-  2026-12-11.
-
-## 13. Questions for the client
-- `snapshot.licenceNumber` (access): What is your trade licence number? Why:
-  It goes on every document that names you.
-- `snapshot.phone` (business): Which phone number do customers call? Why: We
-  copy it from your site; you confirm.
-- `snapshot.customerLanguageShare` (customers): What share of customers speak
-  Arabic, and English? Why: It sets the language of each piece.
-- `goalTargetCeilingLeadDefinition.capacityCeiling` (business): How many
-  patients can you serve a month? Why: A target above capacity makes a queue.
-- `budget.vatBasis` (money): Are your budget figures with VAT or without? Why:
-  Otherwise 5 per cent could be counted wrongly.
-- `competitors.3.siteAddress` (customers): Which clinic did Dr Reem mean, and
-  its website? Why: We study it only from what it publishes.
-- `offerAndSalesProcess.pricePoints.1.amount` (money): Please send the
-  programme price list. Why: We cannot judge a booking's cost without it.
-- `channelsAndHistory.claimedResults` (business): What did earlier marketing
-  bring, as you recall? Why: It shows what to test first.
-- `baseline.numbers.4.value` (access): Please export the last 90 days of
-  bookings. Why: Every target is measured from this line.
-- `baseline.numbers.5.value` (access): When did booking tracking start? Why:
-  Until it runs, no result can be read.
-- `constraintsAndPermits.permits.0.number` (access): What is the advertisement
-  licence number? Why: No paid advertising runs before it.
-- `constraintsAndPermits.capacityLimits` (business): How many doctor hours a
-  month take new patients? Why: It sets the ceiling of every plan.
-- `constraintsAndPermits.blackoutDates` (business): On which dates is the
-  clinic closed? Why: We keep posts off those dates.
+- Capacity limits: Not known: doctor hours; not given, left out.
+- Blackout dates: Not known: not given; left out.
 
 ## Open items
 | Item | Owner | Due |

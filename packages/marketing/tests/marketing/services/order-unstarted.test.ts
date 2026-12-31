@@ -25,7 +25,7 @@ async function world(paid: boolean, more: object = {}) {
   const order = await s.create(CLIENT, "signup-order", { id: "order-2",
     client: CLIENT, period: { start: "2026-12-01", end: "2026-12-31",
       days: 31 },
-    tier: "standard", lines: [line], netFils: 100, grossFils: 100,
+    lines: [line], netFils: 100, grossFils: 100,
     state: paid ? "paid" : "awaiting-payment", notices: [],
     createdAt: AT, ...more } as never);
   if (!made.ok || !order.ok) {

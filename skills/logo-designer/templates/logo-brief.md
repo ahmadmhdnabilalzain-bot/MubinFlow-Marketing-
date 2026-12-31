@@ -13,7 +13,6 @@ director`. The discovery answers for the logo package.
 - Status: draft | in review | signed off | released
 - Built from: `client-brief` v<n>
 - Sign-off: `creative-director`, YYYY-MM-DD
-- Release: who, YYYY-MM-DD, level <n>, standing release name when one
 
 ## The business
 - What the business does and for whom, in a few sentences

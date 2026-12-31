@@ -145,11 +145,13 @@ test('4kp: the page is designed around the approved pictures, by the '
   assert.ok(closure('website-build').has('website-design'));
 });
 
-test('4jq: the build needs the website brief the client approved', () => {
-  const n = life['website-build'].needs
-    .find((x) => x.artifact === 'website-brief');
-  assert.ok(n, 'website-build needs the website brief');
-  assert.equal(n.clientApproved, true);
-  assert.equal(life['website-brief'].clientApproval, 'always');
-  assert.equal(life['website-brief'].releasedBy, 'client');
+test('4jq: the build needs the website\'s words the client approved', () => {
+  const need = (a) => life['website-build'].needs
+    .find((x) => x.artifact === a);
+  assert.equal(need('website-copy')?.clientApproved, true);
+  assert.equal(life['website-copy'].clientApproval, 'always');
+  assert.equal(life['website-copy'].releasedBy, 'client');
+  // the website brief is our own plan: our seat signs it
+  assert.equal(need('website-brief')?.status, 'signed-off');
+  assert.equal(life['website-brief'].clientApproval, 'none');
 });

@@ -9,9 +9,9 @@ import {
   MARKETING_COLLECTIONS, marketingCopy, marketingJobNamed,
   marketingBriefYesRule, marketingBuiltFromNew, marketingBuiltFromRule,
   marketingJobRule, marketingOk, marketingRefuse, marketingHoldsRemoved,
-  marketingReadStored, marketingOnlySignerMoved,
-  marketingTalkNamed, MARKETING_TALK_UNHELD, marketingTalkEmpty,
-  MARKETING_TALK_EMPTY, marketingUpgradeStored, marketingTalkDropped,
+  marketingReadStored, marketingUnreadWhy, marketingOnlySignerMoved,
+  marketingTalkNamed, MARKETING_TALK_UNHELD,
+ marketingUpgradeStored, marketingTalkDropped,
   MARKETING_TALK_KEPT,
   type MarketingCollection, type MarketingStoreCode,
   type MarketingStoreOps, marketingValidRange,
@@ -74,7 +74,7 @@ function check(client: string, c: MarketingCollection, value: unknown,
   let r = def.schema.safeParse(value);
   // a write played again is kept as it was made, though a value in it
   // has since been removed, or who may sign it has changed
-  if (!r.success && replayed && (marketingHoldsRemoved(value)
+  if (!r.success && replayed && (marketingHoldsRemoved(value, c)
     || (c === "document"
       && marketingOnlySignerMoved(r.error.issues)))) {
     r = { success: true, data: value };
@@ -125,9 +125,6 @@ export function marketingStoreOps(
     if (why) return no("invalid-record", why);
     // a write played again was accepted when it was made
     const live = !replaying();
-    if (live && marketingTalkEmpty(c, k.record, version !== null)) {
-      return no("invalid-record", MARKETING_TALK_EMPTY);
-    }
     const talk = live && version === null
       ? marketingTalkNamed(c, k.record) : undefined;
     if (talk !== undefined && !d.get("consult")?.has(talk)) {
@@ -168,7 +165,8 @@ export function marketingStoreOps(
       if (!defOf(c)) return no("invalid-record", "no such collection");
       const e = data(client).get(c)?.get(key);
       const read = e && marketingReadStored(c, e.record);
-      return read === undefined ? no("not-found", "no such record")
+      return read === undefined
+        ? no("not-found", marketingUnreadWhy(c, e?.record))
         : marketingOk({ record: marketingCopy(read) as never,
           version: e!.version });
     },

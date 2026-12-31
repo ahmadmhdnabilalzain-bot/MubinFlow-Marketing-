@@ -23,7 +23,6 @@ export type Me = z.infer<typeof Me>;
 
 export const Home = z.strictObject({
   firstName: z.string(), waiting: z.number().int(),
-  openQuestions: z.number().int(),
   setup: z.strictObject({ done: z.number().int(),
     of: z.number().int() }),
   targets: z.array(z.strictObject({ key: z.string(),
@@ -40,7 +39,7 @@ export const OrderStage = z.enum(["received", "in-progress", "delivered",
 export const OrderState = z.enum(["awaiting-payment", "payment-failed",
   "paid"]);
 export const Order = z.strictObject({
-  id: z.string(), tier: z.string(),
+  id: z.string(), service: z.string().optional(),
   period: z.strictObject({ start: Day, end: Day }),
   state: OrderState, stage: OrderStage, job: z.string().nullable(),
 });
@@ -55,21 +54,6 @@ export const OrderDetail = Order.extend({
   timeline: z.array(TimelineEntry),
 });
 export type OrderDetail = z.infer<typeof OrderDetail>;
-
-export const Question = z.strictObject({ field: z.string(),
-  ask: z.string(), why: z.string(), answer: z.string(),
-  waits: z.array(z.string()) });
-export const Questions = z.strictObject({
-  brief: z.strictObject({ version: z.number().int(),
-    unanswered: z.number().int(),
-    groups: z.array(z.strictObject({ group: z.string(),
-      questions: z.array(Question) })) }).nullable(),
-});
-export type Questions = z.infer<typeof Questions>;
-export const AnswerBody = z.strictObject({
-  answers: z.record(z.string().regex(/^[a-zA-Z0-9_.-]{1,120}$/),
-    z.string().max(400)),
-});
 
 const Standing = z.enum(["ahead", "on-the-path", "behind", "not-read"]);
 const Series = z.nullable(z.number());

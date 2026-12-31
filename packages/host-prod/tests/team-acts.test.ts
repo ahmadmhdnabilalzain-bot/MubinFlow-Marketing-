@@ -5,9 +5,12 @@ import { marketingTalkHold } from "@payroll/marketing/marketing";
 import { describe, expect, it } from "vitest";
 import { decideMatters, type DecideDeps } from "../src/team-decide";
 import { rig, say, yes } from "./team-kit";
+import { ALL_POINTS }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const RAISER = "operations-manager";
-const NO = JSON.stringify({ settled: false, words: "not yet" });
+const NO = JSON.stringify({ settled: false, words: "not yet",
+  points: ALL_POINTS });
 const ACTS = [["retry", say("retry")],
   ["owner", say("owner", { about: "money" })]] as const;
 const done = (r: Awaited<ReturnType<typeof rig>>) =>

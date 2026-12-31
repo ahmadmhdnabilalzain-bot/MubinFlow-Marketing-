@@ -8,6 +8,7 @@ const UPLOADS_HELD = 40;
 // own site for an upgrade, a second agent's recorded yes on the brief
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
+import { marketingLegalRows } from "./legal-must-rows";
 import { marketingHolding } from "./chat-once";
 import { marketingLogoHoldsOf } from "./intake-logo";
 import { marketingCardRefusal } from "./card-words";
@@ -42,6 +43,9 @@ import { marketingMarkUploads } from "./consent-mark";
 import { marketingFormFiled } from "./intake-chat-order-form";
 import { marketingBriefHash } from "./intake-chat-brief";
 import { marketingSiteKept } from "./intake-chat-study";
+import {
+  MARKETING_COLLEAGUE_OPEN, marketingColleagueOpen,
+} from "./intake-chat-colleague";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
 import { marketingReopenedState } from "./intake-chat-reopened";
@@ -241,6 +245,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("not-ready", [MARKETING_NOT_YET,
           ...marketingLogoHoldsOf(st), ...owed].join(" "));
       }
+      if (await marketingColleagueOpen(d.ports.store, st)) {
+        return marketingRefuse("not-ready", MARKETING_COLLEAGUE_OPEN);
+      }
       // a page left open shows an older brief: its yes is not for this
       const hash = marketingBriefHash(st);
       if (who.seen && who.seen !== hash) {
@@ -257,6 +264,10 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
         yes, st.orderForm, agreed)) return marketingRefuse("store-failed",
         "your yes was not kept: say yes again");
+      if (!await marketingLegalRows(d.ports.store, st, at)) {
+        return marketingRefuse("store-failed",
+          "your yes was not kept: say yes again");
+      }
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         briefYes: { order: st.order, ...yes },
         deliverables: { ...list, confirmedAt: at,
@@ -302,6 +313,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
       const s = marketingSignIntake(held.record, at);
       if (!s.ok) return marketingRefuse("not-ready", s.problems.join("; "));
+      if (await marketingColleagueOpen(d.ports.store, held.record)) {
+        return marketingRefuse("not-ready", MARKETING_COLLEAGUE_OPEN);
+      }
       const signed = { ...s.signed,
         uploads: await marketingMarkUploads(d, s.signed, at,
           held.record.reopenings?.some((r) => r.supersededRef)

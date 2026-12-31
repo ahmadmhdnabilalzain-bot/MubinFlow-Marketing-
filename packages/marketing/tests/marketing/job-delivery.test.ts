@@ -22,7 +22,7 @@ const client = { kind: "client", id: "owner" } as const;
 const NEEDS = ["website-copy", "website-visuals", "website-design",
   "measurement-plan", "website-brief", "website-motion-choice",
   "website-motion"];
-const ASKED = ["website-brief", "website-motion-choice"];
+const ASKED = ["website-copy", "website-brief", "website-motion-choice"];
 const SIGNER: Record<string, string> = { "website-copy": "creative-director",
   "website-visuals": "creative-director",
   "website-design": "creative-director",
@@ -31,7 +31,7 @@ const SIGNER: Record<string, string> = { "website-copy": "creative-director",
 
 function order(id: string, state: "paid" | "awaiting-payment") {
   return { id, client: C, period: { start: "2026-12-01", end: "2026-12-31",
-    days: 31 }, tier: "website",
+    days: 31 },
     lines: [{ kind: "service", description: "Website", quantity: 1,
       unitFils: 100, netFils: 100 }], netFils: 100,
     grossFils: 100, 

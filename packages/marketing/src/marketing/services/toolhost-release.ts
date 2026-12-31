@@ -11,7 +11,8 @@ import {
   type MarketingAction,
 } from "@payroll/contract";
 import {
-  marketingAsksPerson, marketingCatalogueEntry, marketingDecideAction,
+  marketingAllowedState, marketingAsksPerson, marketingCatalogueEntry,
+  marketingDecideAction,
   marketingLifecycleRow, marketingShowerOf, type MarketingActionDecision,
 } from "@payroll/engine/marketing";
 import {
@@ -117,6 +118,10 @@ function actionOf(env: MarketingToolEnv, i: Input, b: MarketingBuilt,
     state: d.ok ? "stored" : "held", attempts: 0 };
 }
 
+/** What a release that is its own act adds to the action. */
+const filedDone = (at: string) => ({ state: "done" as const, attempts: 1,
+  answerData: { at, outcome: "done" } });
+
 async function store(env: MarketingToolEnv, i: Input) {
   const { ports, run } = env;
   return marketingFiling(env, async (tx) => {
@@ -150,6 +155,9 @@ async function store(env: MarketingToolEnv, i: Input) {
         return marketingRefuse("action-refused", `policy: ${policy.why}`);
       }
       a = { ...a, allowedBy: basis, state: "held" };
+    }
+    if (a.state !== "held" && marketingAllowedState(i.action) === "done") {
+      a = { ...a, ...filedDone(now.ok ? now.instant : a.dueAt) };
     }
     if (p.built.body !== undefined) {
       const kept = await tx.create(run.client, "payload", { client:
@@ -238,10 +246,6 @@ export async function marketingToolRelease(env: MarketingToolEnv,
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
   }
-  if (i.ref?.artifact === "win-plan") {
-    return marketingToolNo("action-refused", "the win plan is the "
-      + "agency's own paper: it is never shown to a client (LEDGER 4ba)");
-  }
   const pictured = await pictureHold(env, i);
   if (pictured) return pictured;
   const r = await store(env, i);
@@ -297,8 +301,10 @@ async function holdIfFlagged(env: MarketingToolEnv, id: string,
   if (!a.ok) return { state: "stored" };
   const as = { state: a.record.state, by: a.record.allowedBy.by };
   // a person's own release stands: it is not held again
-  if (!flagged || as.state !== "stored" || as.by === "person") return as;
-  const next = { ...a.record, state: "held" as const,
+  if (!flagged || as.state !== marketingAllowedState(a.record.classId)
+    || as.by === "person") return as;
+  const { answerData: _done, ...rest } = a.record;
+  const next = { ...rest, state: "held" as const, attempts: 0,
     allowedBy: heldBasis(a.record.classId) };
   const w = await store.replace(env.run.client, "action", next, a.version);
   return w.ok ? { state: "held", by: next.allowedBy.by } : as;

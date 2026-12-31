@@ -4,6 +4,7 @@
 // answer back and the seat goes on. The opener confirms with a line of
 // its own (`SETTLED:`), by talks.mjs; nothing is confirmed for it. The
 // talk is kept in the job folder and holds delivery while it is open.
+import { filedWhole } from './talk-points.mjs';
 import { cleared, newWords } from './talk-maker.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -253,6 +254,7 @@ async function talkWith(t, ask) {
   // only the seat's own "refuses": false; anything else is marked as usual
   const named = { ...talk, ...workMarks(t),
     ...(ask.refuses === false && { bare: true }) };
+  await filedWhole(named);
   keep(t, named);
   if ((t.talks.size + 1) % MANY_TALKS === 0) {
     console.warn(`MANY TALKS ${talk.id}: talk ${t.talks.size + 1} of this `

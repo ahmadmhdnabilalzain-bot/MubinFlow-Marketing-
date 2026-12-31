@@ -1,8 +1,8 @@
 // LEDGER 4er, 4qp: after the last return, nothing waits for a person. The
 // senior seat that returned the document reads the whole case fresh, on
 // Opus, and picks one road: another way to the same end, or a smaller
-// scope true to the brief. The client is never asked after payment (5dq):
-// a fact they never gave is left out, and our team is told the checklist
+// scope true to the brief. Once they paid, the client is asked nothing
+// (5dq): a fact they never gave is left out, and our team is told the list
 // missed it. The same signer then reads the result at the same bar. It happens
 // once for each document of an order; a second stop is told to the owner.
 import { judgingObject } from './judging-object.mjs';
@@ -20,12 +20,7 @@ import { actOn, answered, finishPiece, finishTalks, heldTalks, judged, openOf,
 import { meetHandedBack } from './approval-back.mjs';
 import { handInWhy } from './hand-in.mjs';
 import { rowOn } from './held-file.mjs';
-import { withFile } from './file-lock.mjs';
-import { heldList, writeList } from './held-list.mjs';
-import { heldRow } from './held-row.mjs';
-import { heldScope } from './paid-held.mjs';
-import { NO_JOB } from './job-name.mjs';
-import { teamRoot } from './held-rows.mjs';
+import { tellTeam } from './team-gap.mjs';
 
 export const ROADS = ['another-road', 'smaller-scope'];
 
@@ -120,26 +115,11 @@ export async function freshRead(c) {
     order.approvals = [...(order.approvals ?? []), { kind: 'second-read',
       artifact, seat, ...choice, at: new Date().toISOString() }];
   }
-  if (choice.gap) tellGap(c, choice.gap);
+  if (choice.gap) {
+    tellTeam({ matter: `checklist-gap:${artifact}`, seat, order, job: c.job,
+      why: `the client was never asked for ${choice.gap}; it is left out` });
+  }
   return { choice };
-}
-
-/** A fact the checklist never asked for is our fault: a row on the team's
- * list, which tells the Account Manager and holds no order. */
-function tellGap({ artifact, seat, order, job }, gap) {
-  const of = order?.jobNumber ?? order?.orderId ?? job ?? NO_JOB;
-  const matter = `checklist-gap:${artifact}`;
-  const file = path.join(teamRoot(), 'held.json');
-  fs.mkdirSync(teamRoot(), { recursive: true });
-  withFile(file, () => {
-    const rows = heldList(file, of) ?? [];
-    if (rows.some((r) => r.order === of && r.matter === matter)) return;
-    // its own scope: a note to the team holds no run and keeps no sale
-    const row = heldScope(() => heldRow({ order: of, matter, seat,
-      why: `fault of our checklist: the client was never asked for ${gap}; `
-        + 'it is left out', at: new Date().toISOString() }));
-    writeList(file, [...rows, row]);
-  });
 }
 
 /** The line a maker is given for a choice. */

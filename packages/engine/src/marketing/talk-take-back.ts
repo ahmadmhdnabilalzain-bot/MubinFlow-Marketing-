@@ -2,6 +2,9 @@
 // question shows the earlier decision and the "stands" that followed, and
 // its answer has a field of its own.
 import {
+  marketingPointsIn, marketingWithoutPoints,
+} from "@payroll/contract/holding";
+import {
   MARKETING_SAY_TAKE_BACK, marketingSpoken,
 } from "@payroll/contract";
 import {
@@ -9,7 +12,8 @@ import {
 } from "./talks";
 import { aloneOf } from "../../../../tools/lib/strict-answer.mjs";
 
-export type MarketingTakeBack = { takeBack: boolean; words: string };
+export type MarketingTakeBack = { takeBack: boolean; words: string;
+  points?: unknown };
 
 const TOOK_BACK = "the manager took the earlier decision back";
 
@@ -32,11 +36,16 @@ export const marketingTalkTakeBackQuestion = (t: MarketingTalk): string =>
  * or false with words of its own is no answer. */
 export function marketingTakeBackRead(reply: unknown):
   MarketingTakeBack | null {
-  const got = typeof reply === "string" ? aloneOf(reply) : reply;
-  const o = got as { takeBack?: unknown; words?: unknown } | null | undefined;
+  const got = typeof reply === "string"
+    ? aloneOf(marketingWithoutPoints(reply)) : reply;
+  const o = got as { takeBack?: unknown; words?: unknown;
+    points?: unknown } | null | undefined;
+  const points = o?.points ?? (typeof reply === "string"
+    ? marketingPointsIn(reply) : undefined);
   return typeof o?.takeBack === "boolean" && typeof o.words === "string"
     && marketingSpoken(o.words)
-    ? { takeBack: o.takeBack, words: o.words } : null;
+    ? { takeBack: o.takeBack, words: o.words,
+      ...(points === undefined ? {} : { points }) } : null;
 }
 
 /** The answered take-back, as the decision that now holds: both sides

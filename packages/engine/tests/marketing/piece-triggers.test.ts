@@ -251,7 +251,7 @@ describe("a piece's documents share a key, the direction does not", () => {
     scope: FULL_SCOPE, period: "2026-12-01-31d", key,
     conditions: ["piece-is-video", "asset-carries-copy"] });
   const base = ["marketing-strategy", "content-pillars", "research-dossier",
-    "agency-recommendation", "brand-guidelines", "content-calendar"]
+    "brand-guidelines", "content-calendar"]
     .map((a) => have(a));
   it("meets a need on the direction by the direction of any key", () => {
     const docs = [...base, have("creative-brief", "a"),
@@ -303,7 +303,7 @@ describe("a piece's design waits for its copy when the asset carries it",
       version: 1, status, clientApproved: true, period: "2026-12-01-31d",
       key: "a" });
     const docs = [...["marketing-strategy", "content-pillars",
-      "research-dossier", "agency-recommendation", "brand-guidelines",
+      "research-dossier", "brand-guidelines",
       "content-calendar", "creative-direction"]
       .map((a) => ({ ...have(a), key: undefined })),
     have("creative-brief", "draft")];

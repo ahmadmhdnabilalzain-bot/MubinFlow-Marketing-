@@ -217,6 +217,9 @@ async function main([orderFile, askFile]) {
     jobNumber, jobsRoot, cacheDir: path.join(dir, 'docs', 'site-cache') };
   const gate = liveGate({ root: path.resolve(import.meta.dirname, '..'),
     jobNumber, jobsRoot });
+  // every seat of a website order is asked under its order file, the
+  // Arabic gate's too, which runs in a process of its own
+  process.env.MF_ORDER_FILE = file;
   const r = await repairField(file, JSON.parse(
     fs.readFileSync(askFile, 'utf8')), { ctx, gate });
   for (const f of r.faults) console.log(`REFUSED ${f}`);

@@ -21,14 +21,13 @@ const plus = (day: string, n: number) =>
     .toISOString().slice(0, 10);
 export { plus as dayPlus };
 
-/** The rows of the chosen tier of the newest chosen targets. */
+/** The rows of the client's newest targets. */
 async function chosen(k: HostKit, client: string) {
   const l = await k.ports.store.list(client, "targets");
   if (!l.ok) return { rows: [], startsOn: "" };
-  const t = l.records.map((r) => r.record).filter((g) => g.chosen)
+  const t = l.records.map((r) => r.record)
     .sort((a, b) => a.period < b.period ? 1 : -1)[0];
-  const tier = t?.tiers.find((x) => x.tier === t.chosen);
-  return { rows: tier?.rows ?? [], startsOn: t?.startsOn ?? "" };
+  return { rows: t?.rows ?? [], startsOn: t?.startsOn ?? "" };
 }
 
 async function daysOf(k: HostKit, client: string, platform: string,

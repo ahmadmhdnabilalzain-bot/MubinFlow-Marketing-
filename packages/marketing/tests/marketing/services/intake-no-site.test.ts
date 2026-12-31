@@ -19,7 +19,7 @@ describe("a client with no website", () => {
   it.each(MARKETING_INTAKE_SERVICES)("%s: asked every story, more lines "
     + "than a client whose site we read", (service) => {
     const none = asked(service, "none, we opened last month");
-    const full = asked(service, "www.zaytoon.ae");
+    const full = asked(service, "www.zaytoon.example");
     console.log(`${service}: no site ${none.length}, site ${full.length}`);
     for (const f of STORY) {
       expect(none, f).toContain(f);

@@ -60,6 +60,7 @@
  "social-monitors": "not fed: made content, judged afterwards",
  "strategy-statements": "not fed: made content, judged afterwards",
  "study-talk": "not fed: verdict read by a strict shared reader",
+ "talk-points": "takes a turn's points, no verdict; talk-points.test",
  "talk-seats": "reads through talk-say verdictOf, fed there",
  "talk-shelf": "verdicts through talks; inline it takes words only",
  "talk-unfinished": "reads through talks.haveOf, fed there",

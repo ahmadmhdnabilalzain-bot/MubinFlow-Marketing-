@@ -52,9 +52,6 @@ await step("order", client.order(order));
 const nope = await step("order", client.order("not-mine"), ["not-found"]);
 check("a missing order is a typed not-found",
   !nope.ok && nope.error.kind === "not-found");
-await step("questions", client.questions());
-await step("answer", client.answer({ "who.for": "Families in Dubai" }),
-  ["bad-request", "conflict"]);
 await step("reports", client.reports(30));
 await step("accounts", client.accounts());
 await step("notes", client.notes());

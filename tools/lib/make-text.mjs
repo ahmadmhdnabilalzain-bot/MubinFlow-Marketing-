@@ -73,8 +73,9 @@ const WORDS = {
     + 'buyer and the user); Revenue event and decision time; How the '
     + 'category\'s leaders present themselves; What the work must make '
     + 'true; What would look wrong for the category; Open fields. Write '
-    + '`Not known:` and who is asked for what the '
-    + 'intake does not say. Then at least five statements for the '
+    + '`Not known:` for what the intake does not '
+    + 'say: our team is told, the client is asked nothing. Then at '
+    + 'least five statements for the '
     + 'creative council, each its own paragraph starting S1, S2, S3, S4, '
     + 'S5 in plain letters (no bold, no list mark, no heading before it): '
     + 'what the work must make true, each a vision of the result. Put the '
@@ -94,7 +95,8 @@ const WORDS = {
     + 'nothing else; submit no document.',
   'client-brief': 'Build the client brief from the signed intake and the '
     + 'business read in the shared material (they hold what the client '
-    + 'said; do not invent figures: write not known and who is asked). '
+    + 'said; do not invent figures, and ask nobody anything: a line with '
+    + 'no answer says not known and why). '
     + 'Submit it for review (`as` for-review), not as a draft.',
   'assessment-website': 'Assess the client\'s current website for this '
     + 'order: read the signed client brief with `artifact_read`, look at '

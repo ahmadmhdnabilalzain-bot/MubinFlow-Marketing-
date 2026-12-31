@@ -11,9 +11,11 @@ import {
   MARKETING_VIEWER_HOLD, type MarketingTask,
 } from "@payroll/contract";
 import {
-  marketingFlagger, marketingOrchestrator, marketingScriptedClassifier,
-  marketingToolHost, type MarketingOrchestratorOptions,
+marketingFlagger, marketingOrchestrator, marketingScriptedClassifier, type
+  MarketingOrchestratorOptions,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { fakeMedia, fakeViewer, type FakeViewerOptions }
   from "../media-fake";
 import {
@@ -97,11 +99,6 @@ export async function planned(r: M2aRig, body: Row = calendarBody(),
   const has = (a: string) => !without.includes(a);
   await fileAll(r.ports.store, CLIENT, all.filter(has).map((a) =>
     recordOf(a, "signed-off")), (rec) => write(r, rec), true);
-  if (has("agency-recommendation")) {
-    await put(r, "agency-recommendation", "signed-off", { envelope: {
-      clientApproval: { name: "Faisal", role: "Owner", date: DATE,
-        proof: "Tier chosen: standard." } } });
-  }
   if (has("work-request")) await put(r, "work-request", "draft", {}, "r1");
   if (has("creative-direction")) {
     await put(r, "creative-direction", "signed-off");

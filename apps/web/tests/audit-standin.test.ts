@@ -22,6 +22,15 @@ describe("the chat stand-in", () => {
       text: "A home bakery. Yes to all of these. https://example.com/ "
         + `@walkcafe ${STORY}` } as never);
     expect(reply.message ?? "").toBe("");
+    // one question a turn: the client says yes to each as it comes
+    for (let n = 0; n < 5; n += 1) {
+      const v = await chatView(ports, C, service as never);
+      expect(v?.turns.at(-1)?.text.match(/[?؟]/g)?.length ?? 0)
+        .toBeLessThan(2);
+      if (v?.ready) break;
+      expect(await chatAct(ports, who, { kind: "reply", client: C,
+        service, text: "Yes." } as never)).toMatchObject({ ok: true });
+    }
     expect((await chatView(ports, C, service as never))?.ready).toBe(true);
     // the client confirms the list they were shown, as their page sends it
     const kept = await ports.store.list(C, "intake-chat");

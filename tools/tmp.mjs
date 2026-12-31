@@ -15,6 +15,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { sharedMarks } from './lib/shared-lists.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const STAND_IN = pathToFileURL(path.join(ROOT, 'tools', 'lib',
+  'points-stand-in.mjs')).href;
 const TEST_RUN = new RegExp("(^|/)tools/[^/]+\\.test\\.mjs$"
   + "|(^|/)(package-suites|test-core|test-ts)\\.mjs$"
   + "|^vitest\\.journeys\\.config\\.ts$");
@@ -54,7 +56,10 @@ export function withTmp(cmd, args, { base = os.tmpdir(), env = process.env,
   // test runner's own mark: never the checkout's spend/
   const spend = test ? { MF_SPEND_ROOT: env.MF_SPEND_ROOT
     ?? path.join(dir, 'spend') } : {};
-  const child = spawn(cmd, args, { stdio, env: { ...env, ...spend,
+  // and its turns' points come from a stand-in seat, never a paid one
+  const seats = test ? { NODE_OPTIONS:
+    `${env.NODE_OPTIONS ?? ''} --import ${STAND_IN}`.trim() } : {};
+  const child = spawn(cmd, args, { stdio, env: { ...env, ...spend, ...seats,
     TMPDIR: dir,
     MARKETING_PAID_JOBS: env.MARKETING_PAID_JOBS
       ?? path.join(dir, 'paid-jobs') } });

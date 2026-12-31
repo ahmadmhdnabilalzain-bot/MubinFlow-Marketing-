@@ -2,13 +2,9 @@
   "id": "sample-cafe-2026-12-20-45d",
   "client": "sample-cafe",
   "period": { "start": "2026-12-20", "end": "2027-02-02", "days": 45 },
-  "tier": "standard",
   "lines": [
-    { "kind": "content", "description": "picture post on instagram",
-      "quantity": 12, "unitFils": 803, "netFils": 9636 },
-    { "kind": "boosting", "description": "Boosting of published pieces",
-      "quantity": 1, "unitFils": 40000, "netFils": 40000,
-      "taxNote": "to-be-confirmed-by-accountant" }
+    { "kind": "service", "description": "Your website, full price",
+      "quantity": 1, "unitFils": 49636, "netFils": 49636 }
   ],
   "netFils": 49636,
   "grossFils": 49636,

@@ -80,7 +80,7 @@ export function priceKeyOf(o: { service?: string | undefined;
  * price is shown before they pay. */
 export function marketingPriceShown(t: PriceTable, o: {
   service?: string | undefined; package?: number | undefined;
-  tier?: string | undefined; state?: string | undefined;
+  state?: string | undefined;
   grossFils: number }): boolean {
   if (o.grossFils === 0) return false;
   if (o.state === "paid") return true;

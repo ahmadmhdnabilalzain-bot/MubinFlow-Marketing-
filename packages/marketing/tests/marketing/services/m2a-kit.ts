@@ -18,10 +18,12 @@ import {
 import {
   marketingFixture, marketingFlagger, marketingMemoryHost, marketingMeter,
   marketingReadView, marketingTaskId, marketingTodoOf,
-  marketingOrchestrator, marketingScriptedClassifier, marketingSeedClient,
-  marketingToolHost, type MarketingOrchestratorOptions,
+marketingOrchestrator, marketingScriptedClassifier, marketingSeedClient, type
+  MarketingOrchestratorOptions,
   type MarketingScript,
 } from "../../../src/marketing";
+import { marketingToolHost }
+  from "./pointed-host";
 import { withUsed } from "./used-kit";
 
 export const DATE = "2026-12-06";
@@ -80,16 +82,13 @@ function settle(artifact: string, body: any) {
     body.customers.sourceOfClaims = seen(body.customers.sourceOfClaims);
     for (const c of body.competitors) c.evidence = seen(c.evidence);
     body.budget.mediaMonthly = { notKnown: "The owner enters the sums "
-      + "at set-up", askedOf: "the owner" };
-    const q = body.questionsForClient?.questions ?? [];
-    body.questionsForClient = { questions: [...q, { field:
-      "budget.mediaMonthly", group: "money", ask: "How much a month can "
-      + "go on advertising?", why: "It sets the size of every plan." }] };
+      + "at set-up" };
   }
   if (artifact === "research-dossier" && body.summary) unsaid(body);
 }
 
-const NK = (what: string) => ({ notKnown: what, askedOf: "the owner" });
+const NK = (what: string) =>
+  ({ notKnown: what, askedOf: "account-manager" });
 
 /** A dossier of a client who gave a website only: what only the client
  * knows is not known, and the public research stands. */
@@ -116,19 +115,6 @@ function unsaid(body: any) {
 }
 
 type Todo = { step: string; artifact: string; version: number };
-
-/** A recommendation says it saw only the assessments its task is built
- * from: an assessment of a service not sold was never made. */
-function sawOnly<T>(t: MarketingTask, given: T): T {
-  const s = given as { document: { envelope: { artifact?: string };
-    body: any } };
-  if (s.document.envelope.artifact !== "agency-recommendation") return given;
-  const have = new Set<string>(
-    (t.builtFrom ?? []).map((b) => String(b.artifact)));
-  s.document.body.whatWeSaw = s.document.body.whatWeSaw.filter(
-    (w: { discipline: string }) => have.has(`assessment-${w.discipline}`));
-  return given;
-}
 
 /** The one sample plans a video. Where no video-brief is on file the
  * piece is a still one, and its plan says so. */
@@ -166,8 +152,8 @@ function callsFor(t: MarketingTask, todo: Todo, cites: typeof onFile) {
   const client = t.client;
   switch (todo.step) {
     case "start": return [{ tool: "artifact_submit" as const, input:
-      cites(t, todo.artifact, sawOnly(t, submission(todo.artifact,
-        todo.version, row?.signOff === null ? "draft" : "for-review"))) }];
+      cites(t, todo.artifact, submission(todo.artifact,
+        todo.version, row?.signOff === null ? "draft" : "for-review")) }];
     case "submit": return [{ tool: "artifact_submit" as const, input:
       cites(t, todo.artifact, submission(todo.artifact, todo.version + 1,
         "for-review", CLIENT, false, answersOf(t.todo))) }];
@@ -278,9 +264,7 @@ export async function approveAsClient(r: M2aRig,
     if (!g) throw new Error("no such document");
     const m = marketingApplyMove(g.record.envelope, { kind:
       "client-approve", name: "Faisal", role: "Operations manager",
-      date: DATE, proof: s.artifact === "agency-recommendation"
-        ? "Tier chosen: standard. The recommendation screen"
-        : "The strategy screen" }, { today: DATE,
+      date: DATE, proof: "The strategy screen" }, { today: DATE,
       major: v.view.major, newerSignedOff: false });
     if (!m.ok) throw new Error(m.message);
     const w = await r.ports.store.replace(CLIENT, "document", {

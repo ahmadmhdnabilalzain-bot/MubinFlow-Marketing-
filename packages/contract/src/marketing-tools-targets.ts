@@ -1,4 +1,4 @@
-// The thirteenth tool: `targets_project`, the rows a tier aims at,
+// The thirteenth tool: `targets_project`, the rows a plan aims at,
 // projected by the engine from inputs the host gathers itself. Who may
 // call it, and the shape of the ask, are data here.
 import { z } from "zod";
@@ -15,12 +15,11 @@ export const MARKETING_TARGETS_CALLERS = ["performance-lead",
 const handle = z.string().trim().toLowerCase()
   .transform((h) => h.replace(/^@/, "")).pipe(MarketingPublicHandle);
 
-/** One tier's plan: the posts a week by kind and the monthly sum put
+/** A plan: the posts a week by kind and the monthly sum put
  * behind posts. Nothing else is asked: the host reads the rest. */
 export const MarketingTargetsProjectInput = z.strictObject({
   client: MarketingClientId,
   platform: MarketingPlatformId,
-  tier: z.enum(["lean", "standard", "ambitious"]),
   postsPerWeek: z.array(z.strictObject({
     kind: MarketingPublicPostKind,
     perWeek: z.number().min(0),

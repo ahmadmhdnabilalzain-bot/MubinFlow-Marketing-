@@ -1,5 +1,7 @@
 // A run that dies in the middle of a talk: the shelf holds every turn
 // made, and the next run goes on from the last one.
+import { pointedSeats }
+  from "../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkJudged, type MarketingTalkSeats,
@@ -30,8 +32,9 @@ function seats(log: string[], die?: string): MarketingTalkSeats {
     log.push(name);
     return `${name}: said`;
   };
-  return { rule: () => call("rule"), have: async (who) =>
-    ({ confirmed: true, words: await call(who) }) };
+  return pointedSeats({ rule: () => call("rule"),
+    have: async (who: string) =>
+      ({ confirmed: true, words: await call(who) }) });
 }
 
 /** The talk refused three times: it has gone up. */

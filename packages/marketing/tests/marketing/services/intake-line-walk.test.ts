@@ -17,6 +17,7 @@ import {
 } from "../../../src/marketing/services/intake-lines";
 import { marketingBriefHash }
   from "../../../src/marketing/services/intake-chat-brief";
+import { SHAPED } from "./list-kit";
 import { t9Rig } from "./t9-kit";
 
 type Service = (typeof MARKETING_INTAKE_SERVICES)[number];
@@ -37,8 +38,8 @@ const MEANT: Record<string, string> = {
   pieces: "cards, signature, stamp, letterhead, presentation",
   language: "english, arabic",
   channels: "instagram, tiktok, snapchat, linkedin, youtube, x, reddit",
-  package: "24", site: "https://noor-oven.ae/",
-  website: "www.noor-oven.ae" };
+  package: "24", site: "https://noor-oven.example/",
+  website: "www.noor-oven.example" };
 /** Lines an own, live site answers: left out of its story questions. */
 const FROM_SITE = ["storyStart", "steps", "serviceStories", "onlyPlanned",
   "yearAhead"];
@@ -115,7 +116,9 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     walk.push(`payment door: shut, ${short.missing.length} owed`);
     expect(short.missing.length).toBeGreaterThan(0);
 
+    const arabic = floor["language"]?.value.includes("arabic");
     for (const f of open) floor[f] = held(floor[f]?.value
+      ?? (f === "names" && arabic ? "Noor Oven / فرن نور" : SHAPED[f])
       ?? "Said by the client");
     expect(marketingIntakeOpen(state(service, floor, "") as never)
       .filter((f) => marketingIntakeLine(service, f))).toEqual([]);

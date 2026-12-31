@@ -116,7 +116,7 @@ function contactLines(t: Tokens, v: View, i: number, x: number,
   const rows = [p.phone ?? v.phones[0]!, p.email ?? v.email, web];
   const out: Item[] = [];
   let y = mm(32.5);
-  for (const r of rows.filter(Boolean)) {
+  for (const r of rows.filter((x): x is string => !!x)) {
     for (const ln of wrap(t.body, r, size, room)) {
       out.push(...put(rec, "detail", t.body, t.heading, ln, size, colour, x,
         y, a, v.dir));

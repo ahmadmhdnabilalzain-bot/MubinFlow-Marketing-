@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingKeepShownOptions, marketingMemoryStore,
   marketingShownByDocument, marketingShownOptionsOf,
-  marketingEverShown, marketingTierChoice,
+  marketingEverShown,
 } from "../../../src/marketing";
 
 const AT = "2026-12-17T09:00:00.000Z";
@@ -104,9 +104,7 @@ describe("what each document shows", () => {
     expect(marketingShownByDocument("website-concept",
       { landingConcepts: [] }, ORDER)).toBeNull();
   });
-  it("a tier choice adds none, and everything ever shown adds up", () => {
-    const c = marketingTierChoice(ORDER, ["lean", "standard"], "lean");
-    expect(c.shown).toEqual(["lean", "standard", "none"]);
+  it("everything ever shown adds up", () => {
     const rows = [{ shown: ["a", "b"] }, { shown: ["b", "c"] }];
     expect(marketingEverShown(rows as never)).toEqual(["a", "b", "c"]);
   });

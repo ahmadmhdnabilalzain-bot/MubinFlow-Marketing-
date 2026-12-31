@@ -14,15 +14,15 @@ describe("the clock step for held releases", () => {
     const r = await peopleRig();
     const s = r.host.ports.store;
     const records = memoryRecords();
-    await storePlanDocs(r, ["client-brief"]);
+    await storePlanDocs(r, ["brand-guidelines"]);
     const t = { ...marketingTalkOpen({ id: "talk-1", client: r.client,
       n: 1, channel: "consult", opener: "copywriter",
       to: "creative-director", askerTask: "a1", consultTask: "c1",
       question: "Which offer?" }, AT),
-    ref: { artifact: "client-brief", version: 1 } };
+    ref: { artifact: "brand-guidelines", version: 1 } };
     await s.create(r.client, "consult", t);
     const i = { session: r.owner, client: r.client,
-      artifact: "client-brief", version: 1 };
+      artifact: "brand-guidelines", version: 1 };
     await r.queue.approveDocument(i);
     await r.queue.releaseDocument(i);
     const step = () => talkHoldsStep(r.ports as never, records, r.client,
@@ -36,9 +36,9 @@ describe("the clock step for held releases", () => {
     const g: any = await s.get(r.client, "consult", "talk-1");
     await s.replace(r.client, "consult", { ...g.record,
       state: "confirmed", answer: "Yes.", answeredAt: AT }, g.version);
-    expect(await step()).toEqual(["client-brief/1/-"]);
+    expect(await step()).toEqual(["brand-guidelines/1/-"]);
     const d: any = await s.list(r.client, "document",
-      (x) => x.envelope.artifact === "client-brief");
+      (x) => x.envelope.artifact === "brand-guidelines");
     expect(d.records[0].record.envelope.status).toBe("released");
     expect(d.records[0].record.releaseAsked).toBeUndefined();
     expect(await rows()).toMatchObject([{ status: "closed" }]);

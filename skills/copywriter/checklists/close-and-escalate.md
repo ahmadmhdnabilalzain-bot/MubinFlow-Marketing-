@@ -25,7 +25,9 @@ task note or the deliverable's open items.
   director, who passes them on. Say "prepared, stopped" in the
   summary of any related request. Only the account manager
   escalates to a person.
-- **Reason words**: `missing-input` when a usable input is absent;
+- **Reason words**: `missing-input` when a usable input is absent,
+  named in `field` (answered inside from what is signed, never by the
+  client; what nobody has is left out);
   `outside-policy` for a never item or a limit reached; `conflict`
   when asked to sign or review what the catalogue does not name you
   for; `other` for the client's words.

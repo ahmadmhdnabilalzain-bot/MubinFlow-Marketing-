@@ -58,7 +58,6 @@ export const ALLOW = [
     ['reframe-path.mjs', 'MAX_LOST'],
   ]),
   ...stays('not in the 4za audit, open: a count of choices for a reader', [
-    ['client-questions.mjs', 'MAX_OPTIONS'],
     ['read-back.mjs', 'MAX_WORDS'],
   ]),
   ...stays('a short quote that points at the line, the line itself stands', [
@@ -111,6 +110,9 @@ export const ALLOW = [
     ['card-prompt-write.mjs', 'l.length > 40'],
     ['card-prompt-write.mjs', 'lines.slice(0, 3)'],
     ['prompt-write.mjs', 'l.length > 40'],
+  ]),
+  ...stays('not a limit: every turn before the one asked about, whole', [
+    ['talk-points.mjs', 't.turns.slice(0, i)'],
   ]),
   ...stays('not a limit: a date, a hash or a binary file header', [
     ['social-order-wiring.mjs', 'toISOString().slice(0, 10)'],

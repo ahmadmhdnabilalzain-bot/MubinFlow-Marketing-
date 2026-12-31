@@ -28,7 +28,8 @@ const NEEDS = ["client-brief", "website-copy", "website-visuals",
   "website-design",
   "measurement-plan", "website-brief", "website-motion-choice",
   "website-motion"];
-const ASKED = ["client-brief", "website-brief", "website-motion-choice"];
+const ASKED = ["client-brief", "website-brief", "website-motion-choice",
+  "website-copy"];
 const SIGNER: Record<string, string> = { "client-brief": "account-manager",
   "website-copy": "creative-director",
   "website-visuals": "creative-director",
@@ -113,7 +114,6 @@ export async function jobWorld(o: { brief?: boolean;
   /** Only what can really exist before payment: no work, no
    * document (LEDGER 5dw). */
   before?: boolean } = {}) {
-  process.env["MARKETING_SIGNUP_DEMO_TIERS"] = "1";
   const folder = mkdtempSync(path.join(tmpdir(), "web-delivery-"));
   mkdirSync(folder, { recursive: true });
   const prices = path.join(folder, "prices.json");
@@ -143,7 +143,7 @@ export async function jobWorld(o: { brief?: boolean;
     mobile: "+971500000000", createdAt: at });
   const w = await world(kit);
   const start = uaeDayAt();
-  const chosen = await w.flow.choose(CLIENT, "lean", { start, days: 45 },
+  const chosen = await w.flow.choose(CLIENT, { start, days: 45 },
     "website");
   if (!chosen.ok) throw new Error(chosen.message);
   const orderId = marketingPeriodOrderId(CLIENT,

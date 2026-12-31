@@ -10,6 +10,8 @@ import { ask, type Ask } from "./ask";
 export const BlindAnswer = z.strictObject({
   verdict: z.enum(["clear", "stop", "unsure"]),
   why: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
+  /** The points of a talk's turn, where this reading is one. */
+  points: z.record(z.string(), z.unknown()).optional(),
 });
 
 export type BlindQuestion = {
@@ -26,6 +28,7 @@ export type BlindResult = {
   clear: boolean;
   verdict: "clear" | "stop" | "unsure" | "failed";
   why: string; model: string; at: string; costMicros: number;
+  points?: Record<string, unknown> | undefined;
 };
 
 const COMMON = "You judge one thing, apart from anyone else, and are "
@@ -46,6 +49,7 @@ export async function blindCheck(a: Ask, q: BlindQuestion,
     cost += r.costMicros;
     if (r.value) return { clear: r.value.verdict === "clear",
       verdict: r.value.verdict, why: r.value.why, model: a.model,
+      points: r.value.points,
       at: now().toISOString(), costMicros: cost };
     error = r.error ?? error;
   }

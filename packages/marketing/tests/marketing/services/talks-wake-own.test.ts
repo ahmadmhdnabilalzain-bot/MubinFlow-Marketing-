@@ -1,5 +1,7 @@
 // The channels that have a timer of their own: the same clock wakes their
 // silent talk, and that step asks the silent seat once.
+import { pointedSeats }
+  from "../../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkOpen, marketingTalkRuler, marketingTalkUnheard,
@@ -8,8 +10,8 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingGateTalksTakeUp } from
   "../../../src/marketing/services/talks-gate-take-up";
-import { marketingTeamTalkRun } from
-  "../../../src/marketing/services/talks-d";
+import { marketingTeamTalkRun }
+  from "./pointed-host";
 import { CLIENT, m2aRig } from "./m2a-kit";
 import { rowOpens } from "./talk-row-kit";
 
@@ -29,13 +31,13 @@ async function world(channel: MarketingTalk["channel"]) {
 
 describe.each(["reader-panel"] as const)("%s",
   (channel) => {
-    const gate = (called: string[]): MarketingTalkSeats => ({
+    const gate = (called: string[]): MarketingTalkSeats => (pointedSeats({
       rule: async () => { called.push("ruler");
         return { stands: true, words: "Show it." }; },
       have: async (who) => { called.push(`have ${who}`);
         return { confirmed: true, words: "Taken." }; },
       word: async (who) => { called.push(`word ${who}`);
-        return { confirmed: true, words: "Line one reads best." }; } });
+        return { confirmed: true, words: "Line one reads best." }; } }));
     const state = async (store: Awaited<ReturnType<typeof world>>) => {
       const l = await store.list(CLIENT, "consult");
       return l.ok ? l.records[0]!.record.state : "";

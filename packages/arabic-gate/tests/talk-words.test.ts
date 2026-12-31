@@ -1,5 +1,6 @@
 // The gate's talks carry what the reader and the writer said; a reply
 // with no words of its own is refused and asked again.
+import { pointedText, pointsLine } from "../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import { marketingTalkMemory } from "@payroll/engine/marketing";
 import { marketingArabicApproved } from "../src/approve";
@@ -27,6 +28,13 @@ describe("the Arabic gate's talk words", () => {
     expect(texts(t).slice(1)).toEqual(["I put that line right.",
       "I find no fault in these lines."]);
   });
+  it("carries what must change, where, and to what", async () => {
+    const { r } = await run([failing("a", FIXED), PASS],
+      [rewrite("a", FIXED)]);
+    const t = r.record.talks!.find((x) => x.id === "t:editor")!;
+    expect(t.turns![0]!.text).toContain(
+      `[a] the wording is wrong | Change to: ${FIXED}`);
+  });
   it("asks a reader with no words again, then holds the text", async () => {
     const { r, d } = await run(["VERDICT: pass"], []);
     expect(r.approved).toBe(false);
@@ -47,7 +55,10 @@ describe("a side's receipt of the ruling in the gate's talks", () => {
     const receipt = (s: ReturnType<typeof seat>) => {
       const ask = s.ask;
       s.ask = async (task) => task.includes("The ruling on the text")
-        ? answer : ask(task);
+        // an answer with no CONFIRMED line is a no, with its points
+        ? answer.startsWith("SAID") ? `${answer}\n${pointsLine("question")}`
+          : pointedText(answer)
+        : ask(task);
       return s;
     };
     await marketingArabicApproved({ subject: "t", lines: LINES }, {

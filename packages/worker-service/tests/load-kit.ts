@@ -116,14 +116,8 @@ function withNotRead(input: unknown) {
  * the brief the stand-in submits, so the budget step can open. */
 function withBudget(input: unknown) {
   const b = (input as { document?: { body?: { budget?:
-    Record<string, unknown>; questionsForClient?: { questions?:
-    { field: string }[] } } } })?.document?.body;
-  if (b?.budget) {
-    b.budget["mediaMonthly"] = "500.00";
-    if (b.questionsForClient) b.questionsForClient.questions =
-      (b.questionsForClient.questions ?? []).filter((q) =>
-        q.field !== "budget.mediaMonthly");
-  }
+    Record<string, unknown> } } })?.document?.body;
+  if (b?.budget) b.budget["mediaMonthly"] = "500.00";
   return input;
 }
 
@@ -207,8 +201,7 @@ async function answering(h: ProdHost, svc: {
         : undefined;
     if (!call) continue;
     const a = await call({ session, client, artifact: s.artifact,
-      version: s.version, ...(s.artifact === "agency-recommendation"
-        ? { tier: "standard" } : {}),
+      version: s.version,
       ...(s.period ? { period: s.period } : {}),
       ...(s.key ? { key: s.key } : {}) });
     if (a.ok) n += 1;
@@ -254,7 +247,7 @@ export async function setUp(h: ProdHost, c: string) {
   // the client pays for the period first: nothing runs unpaid
   const p = marketingPeriodOf(rec.period)!;
   const paid = await h.ports.store.create(c, "signup-order", { id: `${c}-o1`,
-    client: c, period: p, tier: "standard", lines: [{ kind: "service",
+    client: c, period: p, lines: [{ kind: "service",
       description: "The period", quantity: 1, unitFils: 100,
       netFils: 100 }], netFils: 100, grossFils: 100,
     // the client's one yes to the whole brief, as the chat keeps it

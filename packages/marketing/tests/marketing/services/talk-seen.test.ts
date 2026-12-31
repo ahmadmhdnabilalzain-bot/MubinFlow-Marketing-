@@ -57,23 +57,6 @@ describe("what the ruler reads of the client", () => {
       owner: "account-manager", subject: "no words of client nobody" });
     expect(raised[0]!.figures).toContain("no form answers");
   });
-  it("still reads a signed brief once it is released", async () => {
-    const doc = (status: string, clientApproval?: object) => ({ record: {
-      jobNumber: "J2", envelope: { artifact: "client-brief", status,
-        version: 1, ...(clientApproval ? { clientApproval } : {}) },
-      body: { goal: "released goal" } } });
-    chats["job"]!.push({ record: { number: "J2", order: "O-8" } });
-    const kept = chats["document"]!;
-    chats["document"] = [doc("released", {})];
-    expect(await marketingSignedBrief(store, "c1", "J2"))
-      .toBe(JSON.stringify({ goal: "released goal" }));
-    // released without the client's own yes is not signed by them
-    chats["document"] = [doc("released")];
-    await expect(marketingSignedBrief(store, "c1", "J2")).rejects
-      .toThrow(/no signed brief/);
-    chats["document"] = kept;
-    chats["job"]!.pop();
-  });
   it("is the newest brief the client signed, whole", async () => {
     expect(await marketingSignedBrief(store, "c1", "J1"))
       .toContain("goal v2");

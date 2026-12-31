@@ -7,7 +7,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgliteRunner } from "@payroll/marketing-host-pg";
 import { PushBody } from "../../client-api/src";
 import {
-  createFlow, scriptedPay, scriptedProof, storeBook, storeTiers,
+  createFlow, scriptedPay, scriptedProof, storeBook,
   supplierOf,
 } from "@payroll/marketing-signup";
 import {
@@ -16,7 +16,7 @@ import {
 } from "../src";
 import { queueTeamAlert } from "../src/runner-outbox";
 import { siteGet } from "../src/search-doors";
-import { giveRecommendation, PERIOD } from "../../signup/tests/kit";
+import { PERIOD } from "../../signup/tests/kit";
 
 const say = (k: string, v: unknown) => console.log(`${k}: ${
   typeof v === "string" ? v : JSON.stringify(v)}`);
@@ -62,8 +62,7 @@ async function signUp(h: H, s: S) {
   const now = () => new Date(h.time.ms());
   const flow = createFlow({ book: storeBook(h.ports.store,
     h.capabilities.billing), proof: p.port, pay: scriptedPay().port,
-    supplier: supplierOf({}), texts: s.texts, now,
-    tiers: storeTiers(h.ports.store, now) });
+    supplier: supplierOf({}), texts: s.texts, now });
   const a = must(await flow.start("owner@demo.example"));
   must(await flow.confirm(a.proof, p.sent.at(-1)!.code));
   const form = () => flow.complete({ mobile: "0500000001",
@@ -73,8 +72,7 @@ async function signUp(h: H, s: S) {
   say("1b form sent twice at once, clients made",
     both.filter((r) => r.ok).length);
   const client = must(both.find((r) => r.ok)!).client;
-  await giveRecommendation({ host: h } as never, client);
-  const o = must(await s.flow.choose(client, "standard", PERIOD));
+  const o = must(await s.flow.choose(client, PERIOD, "website"));
   return { client, order: o.order.id, aed: o.order.grossFils / 100 };
 }
 

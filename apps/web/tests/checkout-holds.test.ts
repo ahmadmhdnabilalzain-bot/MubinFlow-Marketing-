@@ -24,7 +24,7 @@ const ticked = () => {
   for (const [k, v] of Object.entries({ platform: "meta",
     "meta-page": "yes",
     goal: "awareness", emirate: "dubai", language: "english",
-    budget: "5000", tier: "start" })) f.append(k, v);
+    budget: "5000" })) f.append(k, v);
   return f;
 };
 
@@ -38,8 +38,8 @@ describe("an ads order on the app", () => {
     delete (globalThis as { __signup?: unknown }).__signup;
     await giveAdFiles(h, CLIENT);
     const app = await world({ ...w.kit, prod: h });
-    const c = await app.flow.choose(CLIENT, "lean",
-      { start: "2027-05-01", days: 30 }, "paid-social");
+    const c = await app.flow.choose(CLIENT, { start: "2027-05-01", days: 30 },
+      "paid-social");
     if (!c.ok) throw new Error(c.message);
     // the logo is on their list, so only the form is owed (4lu)
     await giveList(w.kit.ports.store, CLIENT, c.order.id, "paid-social");

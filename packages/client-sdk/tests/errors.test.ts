@@ -27,7 +27,7 @@ describe("errors are typed results", () => {
   });
   it("400 for a body the schema refuses", async () => {
     const { client } = await signedIn();
-    expect(kind(await client.answer({ "bad key!": "x" }))).toBe("bad-request");
+    expect(kind(await client.reply(""))).toBe("bad-request");
   });
   it("429 carries retry-after seconds", async () => {
     const { client, api } = setup();

@@ -26,10 +26,14 @@ const COUNTS: [string, string[]][] = [
     "packages/engine/src/marketing/revisions.ts:SOCIAL_REVISION_ROUNDS",
     "packages/worker-service/src/logo-order.ts:MAX_ROUNDS",
   ]],
-  ["rounds and council: not yet ruled", [
-      "packages/contract/src/marketing-floor-verdict.ts:"
-      + "MARKETING_FLOOR_ROUNDS_MAX",
+  ["rulings given at once; the next waits, none is refused (5dg)", [
     "packages/contract/src/marketing-rounds.ts:MARKETING_TALK_ROUNDS",
+  ]],
+  ["at the count the team gets a row whose goOn goes on (5dg)", [
+    "packages/contract/src/marketing-floor-verdict.ts:"
+      + "MARKETING_FLOOR_ROUNDS_MAX",
+  ]],
+  ["council: not yet ruled", [
     "packages/marketing/src/marketing/services/council-run.ts:DISTINCT_ROUNDS",
     "packages/marketing/src/marketing/services/council-worst.ts:JUDGE_ROUNDS",
     "packages/marketing/src/marketing/services/council-fields.ts:FIELD_TRIES",

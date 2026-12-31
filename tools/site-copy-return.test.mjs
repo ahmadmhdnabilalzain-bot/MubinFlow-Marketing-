@@ -16,7 +16,7 @@ import { ARABIC_SETTLED, FACTS, ORDER, ctxOf, valid }
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ret-'));
 const POINT = { id: 'p1', by: 'gulf-reader', kind: 'blocking',
-  state: 'open', text: 'Contact: say "welcome" in the first line.' };
+  state: 'open', wrong: 'Contact: say "welcome" in the first line.' };
 const ADDED = 'أهلًا بكم.';
 
 const first = async () => (await websiteCopy(ORDER, FACTS,
@@ -85,7 +85,7 @@ test('a direction mark is not a word of the headline', () => {
   assert.deepEqual(headlineFaults(h, `# ‏${h}`), []);
 });
 
-const second = { ...POINT, id: 'p2', text: 'Contact: shorten it.' };
+const second = { ...POINT, id: 'p2', wrong: 'Contact: shorten it.' };
 const notChanged = (doc, id) => doc.envelope.openItems
   .find((o) => o.item.startsWith(`Not changed for ${id}:`));
 

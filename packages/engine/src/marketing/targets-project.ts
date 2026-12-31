@@ -19,7 +19,7 @@ export type BaselineReading = {
   value: number; spanDays: 28 | 90; reading: string;
 };
 
-/** Everything a projection for one platform and one tier needs. */
+/** Everything a projection for one platform needs. */
 export type ProjectionInput = {
   platform: MarketingPlatformId;
   postsPerWeek: readonly { kind: string; perWeek: number }[];
@@ -57,7 +57,7 @@ const used = (name: string, r: Ranged): WorkingInput => ({ name,
   low: r.low, high: r.high, source: targetSourceWords(r.source) });
 
 const fixed = (name: string, v: number): WorkingInput => ({ name,
-  low: v, high: v, source: "the tier's own figure" });
+  low: v, high: v, source: "the plan's own figure" });
 
 function unpaidReach(i: ProjectionInput): Made {
   let low = 0; let high = 0;
@@ -155,7 +155,7 @@ function visits(i: ProjectionInput, un: Made, pd: Made): Made {
     + "people reached" };
 }
 
-/** The rows for one platform and one tier: unpaid reach, paid reach and
+/** The rows for one platform: unpaid reach, paid reach and
  * profile visits, each with its arithmetic, or "no basis yet". */
 export function projectTargets(i: ProjectionInput): Projection {
   const out: Out = { rows: [], open: [], work: [] };

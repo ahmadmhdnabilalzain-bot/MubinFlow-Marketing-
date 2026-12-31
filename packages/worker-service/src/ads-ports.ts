@@ -286,7 +286,7 @@ export interface AdsPorts {
   /** A seat's answer on a click cap: the lead's, the specialist's or
    * the manager's. `yes` is absent where it said neither. */
   capSeat?(client: string, order: string, ask: CapAsk):
-    Promise<{ yes?: boolean; words: string }>;
+    Promise<{ yes?: boolean; words: string; points?: unknown }>;
   /** Optional: a queue door, for units that enqueue work. */
   enqueue?(u: NewUnit): Promise<void>;
 }

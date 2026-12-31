@@ -114,8 +114,6 @@ export async function marketingClientWords(store: Store, client: string,
   throw new MarketingUnread(why);
 }
 
-const SIGNED = ["signed-off", "released"];
-
 /** The newest version of the job's brief the client signed, whole. `of`
  * is the job's number, or the order the job was opened for. */
 export async function marketingBriefOnFile(store: Store, client: string,
@@ -126,9 +124,8 @@ export async function marketingBriefOnFile(store: Store, client: string,
   const got = await store.list(client, "document", (d) =>
     d.jobNumber === job && d.envelope.artifact === "client-brief");
   if (!got.ok) throw new Error(`the signed brief: ${got.message}`);
-  // released comes after signed off: the client's yes still stands
   const signed = got.records.map((r) => r.record).filter((r) =>
-    SIGNED.includes(r.envelope.status)
+    r.envelope.status === "signed-off"
     && r.envelope.clientApproval !== undefined)
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
   return signed ? JSON.stringify(signed.body) : null;
@@ -146,6 +143,19 @@ export const marketingSignedBrief = (store: Store, client: string,
   });
 
 export const MARKETING_NO_ORDER = "No order is tied to this.";
+
+/** `of` where something was sold under it: a job is opened or a signed
+ * brief stands. A matter from before that has no brief to wait for. */
+export async function marketingSoldOrder(store: Store, client: string,
+  of: string | undefined): Promise<string | undefined> {
+  if (of === undefined) return undefined;
+  const jobs = await store.list(client, "job", (j) => j.order === of
+    || j.number === of);
+  if (!jobs.ok) throw new Error(`the order's job: ${jobs.message}`);
+  if (jobs.records.length) return of;
+  return await marketingBriefOnFile(store, client, of) === null
+    ? undefined : of;
+}
 
 /** The ruler's view of a matter that may have no order. */
 export async function marketingMatterSeen(store: Store, client: string,
