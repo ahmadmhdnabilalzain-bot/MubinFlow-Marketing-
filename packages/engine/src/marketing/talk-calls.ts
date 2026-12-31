@@ -77,10 +77,10 @@ function asked(t: MarketingTalk, who: Agent): number | undefined {
 
 /** The last word of a side: no event, no silence, none of the ruler's,
  * and not the same words it had said before. -1 where there is none. */
-const sentUp = (t: MarketingTalk) => t.turns.findLastIndex((x, i) =>
+const sentUp = (t: MarketingTalk) => t.turns.map((x, i) =>
   x.kind !== "event" && !x.silent && x.by !== t.ruler
   && !t.turns.slice(0, i).some((y) => y.by === x.by
-    && marketingSameWords(y.text, x.text)));
+    && marketingSameWords(y.text, x.text))).lastIndexOf(true);
 
 /** The turn that gave `who` something new to answer; undefined where it
  * owes nothing. */
