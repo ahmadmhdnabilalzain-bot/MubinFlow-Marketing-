@@ -22,15 +22,13 @@ async function world(budgets: string[]) {
   await store.create(CLIENT, "signup-account", { client: CLIENT,
     business: "Demo Bakery", email: "o@demo.example",
     mobile: "+971500000000", createdAt: at });
-  const { giveRecommendation } = await import("../../signup/tests/kit");
-  await giveRecommendation({ host: { ports: { store } } } as never, CLIENT);
   for (const [i, period] of budgets.entries()) {
     await store.create(CLIENT, "period-budget", { client: CLIENT, period,
       enteredAt: new Date(now() + i * 1000).toISOString(),
       budgets: { contentCreating: "800.00", boostingAndOthers: "0.00" } });
   }
-  const c = await s.flow.choose(CLIENT, "standard",
-    { start: "2026-12-12", days: 30 });
+  const c = await s.flow.choose(CLIENT, { start: "2026-12-12", days: 30 },
+    "website");
   if (!c.ok) throw new Error(c.message);
   await s.book.amend(CLIENT, c.order.id, () => ({ state: "paid" }));
   return { h, s, order: (await s.book.order(CLIENT, c.order.id))! };

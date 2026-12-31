@@ -14,7 +14,7 @@ export type ReplaceCode = "payment-page-open" | "order-replaced";
 export const changedOrder = (orders: readonly Order[],
   changes: string | undefined, id: string): Order | undefined =>
   orders.find((o) => o.id === changes && o.id !== id
-    && o.state !== "paid" && o.tier !== "change");
+    && o.state !== "paid");
 
 /** Gives the order back when the change did not go through. */
 export const unclaim = (book: Book, o: Order, id: string) =>

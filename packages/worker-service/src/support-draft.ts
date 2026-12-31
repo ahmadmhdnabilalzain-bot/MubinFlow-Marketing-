@@ -144,17 +144,16 @@ export async function seatCall(c: SeatCall): Promise<
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
-type Order = { id: string; state: string; service?: string;
-  orderedServices?: string[] };
+type Order = { id: string; state: string; service?: string };
 
-/** What a support ask is paid under: the services of its own order, else
+/** What a support ask is paid under: the service of its own order, else
  * all the client has bought, else all five of the agency. */
 async function underOf(store: Pick<MarketingStore, "list">,
   a: MarketingSupportAsk) {
   const l = await store.list(a.client, "signup-order");
   if (!l.ok) throw new Error(l.message);
   const orders = l.records.map((x) => x.record as Order);
-  const of = (o: Order) => [o.service, ...(o.orderedServices ?? [])]
+  const of = (o: Order) => [o.service]
     .filter((s): s is string => !!s);
   const own = orders.filter((o) => o.id === a.order).flatMap(of);
   const bought = orders.filter((o) => o.state === "paid").flatMap(of);

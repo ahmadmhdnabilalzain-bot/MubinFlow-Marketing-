@@ -71,7 +71,7 @@ describe("the publishing log of a period", () => {
       release: [{ id: "r1", by: { name: "O", role: "client-owner" },
         at: "2026-10-01T00:00:00Z" }],
       "signup-order": ["2026-10-01", "2026-12-01"].map((start) => ({
-        id: start, state: "paid", tier: "standard",
+        id: start, state: "paid",
         period: { start, days: 31 } })),
       document: docs };
     const store = { list: async (_c: string, k: string, f?: any) => ({

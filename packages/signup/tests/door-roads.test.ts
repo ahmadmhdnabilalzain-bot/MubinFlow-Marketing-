@@ -30,7 +30,9 @@ describe("the roads to a payment", () => {
     const methods = text(FLOW).split(/\n(?= {4}async \w+\()/);
     const money = methods.filter((m) =>
       /d\.pay\.create\(|openFree\(client/.test(m));
-    expect(money.length).toBeGreaterThan(1);
+    // `choose` takes no money: paying is the one road to it
+    expect(money.map((m) => /async (\w+)\(/.exec(m)?.[1]))
+      .toEqual(["pay"]);
     for (const m of money) {
       const asked = m.search(/priceOfJob\(|stillOwed\(/);
       const taken = m.search(/d\.pay\.create\(|openFree\(client/);

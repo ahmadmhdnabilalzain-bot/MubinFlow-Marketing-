@@ -26,7 +26,7 @@ async function runFolder() {
   const made = await h.host.ports.store.create(CLIENT, "signup-order", {
     id: "order-docs", client: CLIENT, service: "website",
     period: { start: "2026-12-07", end: "2027-01-05", days: 30 },
-    tier: "start", lines: [{ kind: "service", description: "Fixture",
+    lines: [{ kind: "service", description: "Fixture",
       quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
     // documents are made only for a paid order (LEDGER 5dw)
     grossFils: 100, state: "paid",

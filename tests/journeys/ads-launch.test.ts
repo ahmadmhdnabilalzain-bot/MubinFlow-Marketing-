@@ -215,8 +215,8 @@ async function report(c: C) {
 async function renew(c: C, end: number) {
   const { w, env, client, order, lang, tick, records, forms, p } = c;
   w.clock.set(end + 2 * 36e5);
-  const again = await w.s.flow.choose(client, "standard",
-    { start: "2027-02-04", days: 30 }, "paid-social");
+  const again = await w.s.flow.choose(client, { start: "2027-02-04", days: 30 },
+    "paid-social");
   expect(again.ok).toBe(true);
   const { order: o, job } = again as unknown as { order: { id: string };
     job: string };

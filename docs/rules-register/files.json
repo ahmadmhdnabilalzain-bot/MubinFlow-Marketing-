@@ -31045,6 +31045,26 @@
    ]
   },
   {
+   "id": [
+    "packages/marketing/src/marketing/services/intake-chat-co",
+    "lleague.ts"
+   ],
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// the queue if the client is silent, confirms or refuses. ",
+    "Until then ⏎ /** True where the agent confirms or refuses ",
+    "it in this reply. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-chat-",
+     "colleague.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
    "rules": 4,
    "kinds": "all",
@@ -31994,6 +32014,25 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/marketing/services/par-walk.test.ts"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/orchestrator-b",
+    "rief-yes.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// is thrown, never taken for \"no yes\"; a refused approval ",
+    "files a row."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/brief-yes-wa",
+     "lk.test.ts"
+    ]
    ]
   },
   {
@@ -33332,19 +33371,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/talks-before.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// a confirmation. The old \"answered\" was never confirmed ",
-    "by its asker, so"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/services/hand-up.test.ts"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/talks-c.ts",
    "rules": 3,
    "kinds": "all",
@@ -33480,12 +33506,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-take-up.ts",
-   "rules": 7,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// an ended, cancelled or finished task never ends or ",
-    "strands a talk. ⏎ /** A question from before the talk ",
-    "rule, never confirmed, asked anew"
+    "strands a talk. ⏎ * none renames it: one row for the ",
+    "account manager, never silence. */"
    ],
    "check": "code",
    "evidence": [
@@ -38603,12 +38629,12 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
-    "finish must ⏎ /** LEDGER 4re, 5dp: a job order is asked ",
-    "for only when nothing is"
+    "finish must ⏎ /** LEDGER 4re, 5dp: an order is asked for ",
+    "only when nothing is"
    ],
    "check": "code",
    "evidence": [
@@ -38633,8 +38659,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* tier, package, sum) never changes again. A package not ",
-    "yet named may"
+    "* package, sum) never changes again. A package not yet ",
+    "named may"
    ],
    "check": "code",
    "evidence": [

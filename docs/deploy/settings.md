@@ -167,7 +167,6 @@ own (its value); the part that uses it is "not connected" without it.
 - `MARKETING_PAY_SECRET`: secret of the scripted payment (test). Without it: a
   test value.
 - `MARKETING_SIGNUP`: `scripted` sign-up (test). Without it: the real one.
-- `MARKETING_SIGNUP_DEMO_TIERS`: demo tiers (test). Without it: real tiers.
 - `MARKETING_AUTH`: `scripted` sign-in, refused in production. Without it: the
   real sign-in.
 - `MARKETING_DEV_SIGNIN`: development sign-in, refused in production. Without

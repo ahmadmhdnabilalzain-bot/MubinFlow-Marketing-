@@ -73,8 +73,7 @@ describe("sign-up takes each of the five services", () => {
       const jobs: string[] = [];
       for (const [i, s] of MARKETING_SIGNUP_SERVICES.entries()) {
         const day = `2027-0${i + 2}-01`;
-        const r = await w.w.flow.choose(CLIENT, "lean",
-          { start: day, days: 30 }, s);
+        const r = await w.w.flow.choose(CLIENT, { start: day, days: 30 }, s);
         expect(r.ok, `${s}: ${r.ok ? "" : r.message}`).toBe(true);
         if (r.ok) jobs.push(r.job ?? "");
       }
@@ -87,11 +86,11 @@ describe("sign-up takes each of the five services", () => {
     });
   it("refuses a service we no longer sell, and an unknown one",
     async () => {
-      const a = await w.w.flow.choose(CLIENT, "lean",
-        { start: "2027-09-01", days: 30 }, "conversion");
+      const a = await w.w.flow.choose(CLIENT, { start: "2027-09-01", days: 30 },
+        "conversion");
       expect(a).toMatchObject({ ok: false, code: "bad-service" });
-      const b = await w.w.flow.choose(CLIENT, "lean",
-        { start: "2027-09-01", days: 30 }, "nonsense");
+      const b = await w.w.flow.choose(CLIENT, { start: "2027-09-01", days: 30 },
+        "nonsense");
       expect(b).toMatchObject({ ok: false, code: "bad-service" });
     });
 });

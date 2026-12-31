@@ -54,8 +54,7 @@ export const jobWaits = async (seat: Seat, store: MarketingStore,
 export async function websiteDocsShut(store: MarketingStore,
   client: string, artifacts: readonly string[]): Promise<Set<string>> {
   const l = await store.list(client, "signup-order", (o) =>
-    o.service === "website"
-    || !!o.orderedServices?.includes("website" as never));
+    o.service === "website");
   const orders = l.ok ? l.records.map((r) => r.record.id) : [];
   const shut = new Set<string>();
   for (const artifact of artifacts) {

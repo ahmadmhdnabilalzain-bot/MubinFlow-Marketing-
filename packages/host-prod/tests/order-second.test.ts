@@ -17,8 +17,8 @@ import { world } from "./order-world";
 import "../../../tools/lib/gate-testkit.mjs";
 
 async function secondOrder(w: Awaited<ReturnType<typeof world>>) {
-  const c = await w.s.flow.choose(CLIENT, "standard",
-    { start: "2027-02-20", days: 45 }, "website");
+  const c = await w.s.flow.choose(CLIENT, { start: "2027-02-20", days: 45 },
+    "website");
   if (!c.ok) throw new Error(c.message);
   const back = await listStandIn(w.h, CLIENT, c.order.id, "website");
   const asked = await w.s.flow.pay(CLIENT, c.order.id,

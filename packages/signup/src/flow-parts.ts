@@ -33,8 +33,8 @@ export function atJobPrice(o: Order, netFils: number): Order {
 }
 
 /** The order of a named service: one line at its full price. */
-export function serviceDraft(tier: string, service: string,
+export function serviceDraft(service: NonNullable<Order["service"]>,
   netFils: number) {
-  return atJobPrice({ tier: tier || "standard", service } as Order,
-    netFils);
+  const { lines, grossFils } = atJobPrice({ service } as Order, netFils);
+  return { service, lines, netFils, grossFils };
 }
