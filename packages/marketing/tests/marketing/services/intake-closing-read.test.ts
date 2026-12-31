@@ -11,7 +11,7 @@ import {
   BRAND_NONE, BRIEF, chatRig, GUARD, inFull, NEW_FLOOR, READBACK, YES,
 } from "./intake-chat-kit";
 import { rig } from "./kit.js";
-import { giveList } from "./list-kit";
+import { giveList, SHAPED } from "./list-kit";
 
 const stored = async (service: never) => {
   const { host } = await rig();
@@ -33,7 +33,8 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     for (const l of lines) {
       expect(l.holds, l.field).not.toBe("");
       expect(l.said, l.field).toEqual(["I said it all here"]);
-      expect(l.saved, l.field).toBe("Said by the client");
+      expect(l.saved, l.field).toBe(SHAPED[l.field]
+        ?? "Said by the client");
     }
   });
 
@@ -46,7 +47,7 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     const got = marketingReadApply(r.record, verdict);
     if ("error" in got) throw new Error(got.error);
     expect(got.short).toEqual([`${half}: missing the price of each `
-      + "(you had saved: Said by the client)"]);
+      + `(you had saved: ${SHAPED[half] ?? "Said by the client"})`]);
     expect(got.state.floor[half]).toBeUndefined();
     await store.replace("client-read", "intake-chat", got.state, r.version);
     expect(await marketingListMissing(store, "client-read",

@@ -403,7 +403,7 @@
      "what": "The phone number the public may see",
      "usedBy": ["all/client-brief", "all/website-build", "all/logo-brief"],
      "readFrom": ["site-text", "google-listing", "social"],
-     "inHand": ["A number, or a clear statement that none is shown"],
+     "inHand": ["A number, or exactly none"],
      "answer": "fact", "ownYes": true, "touches": ["letterhead", "cards"]
     },
     {
@@ -421,8 +421,8 @@
      "en": ["Which email address should customers use?"],
      "what": "The e-mail address the public may see",
      "usedBy": ["all/client-brief", "all/website-build", "all/logo-brief"],
-     "readFrom": ["site-text"], "inHand": "An address", "answer": "fact",
-     "ownYes": true, "touches": ["emailSignature", "cards"]
+     "readFrom": ["site-text"], "inHand": "An address, or exactly none",
+     "answer": "fact", "ownYes": true, "touches": ["emailSignature", "cards"]
     },
     {
      "id": "publicAddress", "field": "publicAddress", "required": true,
@@ -433,7 +433,7 @@
      "what": "The address the public may see",
      "usedBy": ["all/client-brief", "all/website-build", "all/logo-brief"],
      "readFrom": ["site-text", "google-listing"],
-     "inHand": "An address, or that no address is shown", "answer": "fact",
+     "inHand": "An address, or exactly none", "answer": "fact",
      "ownYes": true, "touches": ["addressAr", "letterhead", "cards"]
     },
     {
