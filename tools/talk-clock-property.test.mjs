@@ -96,3 +96,16 @@ for (const order of ['the new question first', 'the repeat first']) {
       assert.deepEqual(bad, []);
     });
 }
+
+// the kit itself, on a road that hands up after the fourth silence
+test('a run from a history counts a silence at its first pass', async () => {
+  const w = world(1, { asker: 'yes', maker: 'yes', ruler: 'mute' });
+  const t = asksNewThenRepeats(opened());
+  const road = { talk: () => t, tick: async (min) => {
+    if (![0, 10, 60, 360].includes(min)) return;
+    w.call('ruler');
+    if (min === 360) t.ruler = 'the seat above';
+  } };
+  const { bad } = await drive(w, road, 360);
+  assert.deepEqual(bad.filter((x) => x.startsWith('handed up')), []);
+});
