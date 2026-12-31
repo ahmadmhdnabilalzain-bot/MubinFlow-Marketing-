@@ -1,7 +1,8 @@
 // A client's intake list, complete or short of named lines.
 import { marketingChatKey } from "@payroll/contract";
 import {
-  marketingBriefHash, marketingIntakeOpen, type MarketingStore,
+  marketingBriefHash, marketingIntakeOpen, marketingReadApply,
+  marketingReadLines, type MarketingStore,
 } from "@payroll/marketing/marketing";
 
 const AT = "2026-12-07T09:00:00.000Z";
@@ -30,6 +31,12 @@ export async function giveList(store: MarketingStore, client: string,
     }
   }
   // their one yes, to the brief as it stands
+  // the closing reader's yes to every line
+  const read = marketingReadApply(st, marketingReadLines(st)
+    .map((l) => ({ field: l.field, whole: true })));
+  if ("error" in read) throw new Error(read.error);
+  st.review = { enough: true, gaps: [], later: [], by: "account-manager",
+    briefVersion: 1, scenario: "new", at: AT, whole: read.whole };
   st.briefYes = { order, at: AT, by: client, hash: marketingBriefHash(st) };
   const key = marketingChatKey(client, service);
   const had = await store.get(client, "intake-chat", key);

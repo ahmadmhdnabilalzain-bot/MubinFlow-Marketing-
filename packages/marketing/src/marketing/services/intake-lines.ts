@@ -168,7 +168,9 @@ function needed(st: Pick<MarketingIntakeChatState, "service" |
 /** The lines with no answer and no rule that leaves them out. */
 export function marketingLinesMissing(st: MarketingIntakeChatState):
 string[] {
-  return needed(st).filter((f) => st.floor[f] === undefined);
+  return needed(st).filter((f) => st.floor[f] === undefined
+    && !(st.confirmedAt !== undefined
+      && marketingIntakeLine(st.service, f)?.addedLater === true));
 }
 
 /** Answers that need the client's own yes and hold no message of

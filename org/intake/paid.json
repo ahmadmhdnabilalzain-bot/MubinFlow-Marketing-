@@ -30,6 +30,7 @@
     },
     {
      "id": "socialPages", "takesNone": true,
+     "addedLater": true,
      "field": "socialPages", "required": true,
      "en": [
       "Which social pages of yours are not on your website? Send",

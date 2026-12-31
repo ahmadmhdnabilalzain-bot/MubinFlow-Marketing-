@@ -60,3 +60,19 @@ describe("the yes to the whole brief, asked at the door", () => {
     expect(await w.missing()).toHaveLength(1);
   });
 });
+
+describe("a record confirmed before a line was added", () => {
+  it("is not held for a question it can no longer answer", async () => {
+    const w = await world("paid-social");
+    delete w.rec().floor["socialPages"];
+    readWhole(w.rec());
+    w.yes();
+    expect(await w.missing()).toEqual([]);
+    // an open chat still owes it, and so does a confirmed record
+    // short of a line that was always asked
+    delete w.rec().floor["offer"];
+    expect(await w.missing()).not.toEqual([]);
+    delete w.rec().confirmedAt;
+    expect((await w.missing()).join()).toContain("social pages");
+  });
+});
