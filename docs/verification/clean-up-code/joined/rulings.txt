@@ -40,3 +40,8 @@ KEEP 4mb packages/runner/src/guide-agents.ts
 
 # hand helpers the lead runs (tools/lead/README.md); doubtful, lead to rule
 KEEP live tools/lead/
+
+# the probe of the pair-judge channel, which kept effects tools still open
+KEEP live tools/talk-probes/pair-judge.mjs
+KEEP live tools/lib/logo-pair.mjs
+KEEP live tools/lib/pair-talk.mjs

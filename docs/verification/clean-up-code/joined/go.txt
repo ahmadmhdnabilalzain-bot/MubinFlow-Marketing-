@@ -578,12 +578,10 @@ tools/lib/interface-beat.mjs
 tools/lib/lifecycle-walk.mjs
 tools/lib/load-engine.mjs
 tools/lib/logo-bans-live.mjs
-tools/lib/logo-pair.mjs
 tools/lib/logo-rows.mjs
 tools/lib/logo-stage.mjs
 tools/lib/meaning-pick.mjs
 tools/lib/pace-review.mjs
-tools/lib/pair-talk.mjs
 tools/lib/scenes/engine.mjs
 tools/lib/scenes/heroes.mjs
 tools/lib/scenes/layers.mjs
@@ -743,7 +741,6 @@ tools/social-seat-live.mjs
 tools/social-video-live.mjs
 tools/strategy-statements.mjs
 tools/talk-probes/interface-beat.mjs
-tools/talk-probes/pair-judge.mjs
 tools/talk-probes/ruled-field-repair.mjs
 tools/talk-probes/templates-beat.mjs
 tools/talk-row.mjs

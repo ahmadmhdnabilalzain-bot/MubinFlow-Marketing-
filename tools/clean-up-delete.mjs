@@ -35,10 +35,14 @@ export function apply(root, result) {
 // hand registers lose the entries of the files that go
 function registers(root, result, files) {
   const gone = new Set(result.gone);
-  for (const f of files) {
+  for (const entry of files) {
+    // a register may name its files from a folder: [file, folder]
+    const [f, base] = [entry].flat();
+    const names = base ? new Set(result.gone.filter((g) => g.startsWith(base))
+      .map((g) => g.slice(base.length))) : gone;
     const was = result.edits.get(f)
       ?? fs.readFileSync(path.join(root, f), 'utf8');
-    const now = dropEntries(was, gone);
+    const now = dropEntries(was, names);
     if (now !== was) result.edits.set(f, now);
   }
 }

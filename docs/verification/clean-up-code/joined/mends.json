@@ -756,6 +756,100 @@
     " (the floor's scale and margin). `node tools/logo-rows.mjs` moves ",
     "the\n  catalogue rows by the verdict files."
    ]
+  },
+  {
+   "file": "package.json",
+   "find": [
+    "\"test:node\": \"npm run test:js && npm run test:files\","
+   ],
+   "replace": [
+    "\"test:node\": \"npm run test:js\","
+   ]
+  },
+  {
+   "file": ".github/workflows/check.yml",
+   "find": [
+    "command: npm run test:files && npm run test:py"
+   ],
+   "replace": [
+    "command: npm run test:py"
+   ]
+  },
+  {
+   "file": "tools/review-ci-suites.test.mjs",
+   "find": [
+    "test('the gateway and the two images run"
+   ],
+   "replace": [
+    "test('the two images run"
+   ]
+  },
+  {
+   "file": "tools/review-ci-suites.test.mjs",
+   "find": [
+    "  assert.match(s['test:node'], /npm run test:files/);\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/review-ci-suites.test.mjs",
+   "find": [
+    "  assert.match(s['test:files'], /engines\\/files-gateway\\/\\*\\.t",
+    "est\\.mjs/);\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/talk-ruled-acted.test.mjs",
+   "find": [
+    "  'ruled-field-repair', 'ruled-ideas'"
+   ],
+   "replace": [
+    "  'ruled-ideas'"
+   ]
+  },
+  {
+   "file": "tools/lib/talk-walk-verdict.mjs",
+   "find": [
+    "'ruled-field-repair': 'site-return', "
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/lib/talk-returned-rows.mjs",
+   "find": [
+    "  'ruled-field-repair': road(/You repair one passage/, 'approved U",
+    "AE'),\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/lib/door-scan-pool.mjs",
+   "find": [
+    "const WEBSITE_ONLY = [\"template-art\", \"cd-judge\", \"mockup-bea",
+    "t\",\n  \"effects-imagery\", \"pack-beat\", \"effects-beat\", \"fl",
+    "oor-gate\",\n  \"media-review\", \"props-judge\", \"scenes-judge\"",
+    ", \"interface-beat\",\n  \"templates-beat\", \"cursors-beat\", \"c",
+    "oncept-bench\", \"app-art\",\n  \"shaders-beat\", \"floor-all\", ",
+    "\"effects-imagery-judge\"];\nconst ONE = { \"scheduler-scenario\":",
+    " \"social-campaigns\",\n  \"floor-social\": \"social-content\", \"",
+    "logo-beat\": \"logo-and-identity\",\n  \"logo-live-run\": \"logo-a",
+    "nd-identity\", \"card-art\": \"logo-and-identity\" };\n"
+   ],
+   "replace": [
+    "const WEBSITE_ONLY = [\"cd-judge\", \"effects-beat\", \"floor-gate",
+    "\",\n  \"media-review\", \"concept-bench\", \"floor-all\", \"effec",
+    "ts-imagery-judge\"];\nconst ONE = { \"floor-social\": \"social-con",
+    "tent\",\n  \"logo-live-run\": \"logo-and-identity\" };\n"
+   ]
   }
  ],
  "rowFiles": [
@@ -786,6 +880,10 @@
   "tools/org-23-software.json",
   "tools/talk-guard-allowed.json",
   "packages/marketing/tests/limits/allowed-cuts.json",
-  "tools/lib/weak-tests-known.json"
+  "tools/lib/weak-tests-known.json",
+  [
+   "tools/words-whole-tools.json",
+   "tools/"
+  ]
  ]
 }
