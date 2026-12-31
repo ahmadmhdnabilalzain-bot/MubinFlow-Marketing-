@@ -40,6 +40,18 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
       service)).toEqual([]);
   });
 
+  it("waits at the door while an answer is on the reader's desk",
+    async () => {
+      const { host } = await rig();
+      const st = main();
+      const offer = { ...st.floor["offer"]!,
+        toRead: { question: "Is that your offer?", reply: "not sure" } };
+      await host.ports.store.create("client-main", "intake-chat",
+        { ...st, floor: { ...st.floor, offer } });
+      expect(await marketingListMissing(host.ports.store, "client-main",
+        service)).toEqual(["our check of your latest answers"]);
+    });
+
   it("started, mid-chat or ready, it is asked what is new", () => {
     const st = main();
     const half = Object.fromEntries(Object.entries(st.floor).slice(0, 20));
