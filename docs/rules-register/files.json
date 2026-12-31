@@ -15470,7 +15470,8 @@
    "kinds": "all",
    "words": [
     "\"say none. Only if you like: it is never a must.\" ⏎ \"id\": ",
-    "\"never\", \"field\": \"never\", \"required\": true,"
+    "\"never\", \"takesNone\": true, \"field\": \"never\", \"required\": ",
+    "true,"
    ],
    "check": "review",
    "reasonKey": "guidance",

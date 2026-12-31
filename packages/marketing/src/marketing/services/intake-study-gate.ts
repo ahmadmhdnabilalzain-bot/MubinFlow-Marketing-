@@ -44,23 +44,34 @@ function unwritten(text: string) {
 const LINES = ["site", "website", "socialPages", "identity", "metaPage",
   "destination"];
 /** Emails and @names are no web address. */
-const AT = /[\w.+-]*@[\w.-]*\w/g;
+const AT = /(?<![\/\w.+-])[\w.+-]*@[\w.-]*\w/g;
 /** A chat link or a map is no page to study; a file is no page. */
 const NOT_A_PAGE = new RegExp("^(wa\\.me|api\\.whatsapp\\.com|"
   + "maps\\.|goo\\.gl|g\\.page)|\\.(pdf|docx?|jpe?g|png|svg|zip|mp4)$",
   "i");
-const PROFILE: [RegExp, string][] = [
-  [/instagram|insta\b|انستغرام|إنستغرام/i, "instagram.com/"],
-  [/tiktok|تيك توك/i, "tiktok.com/@"],
-  [/snapchat|سناب/i, "snapchat.com/add/"],
-  [/facebook|فيسبوك/i, "facebook.com/"],
-  [/twitter|\bx\b/i, "x.com/"]];
+const PROFILE: [string, string][] = [
+  ["instagram|insta|\\big\\b|انستغرام|إنستغرام|انستا|انستقرام|انستجرام",
+    "instagram.com/"],
+  ["tiktok|تيك توك", "tiktok.com/@"],
+  ["snapchat|سناب", "snapchat.com/add/"],
+  ["facebook|فيسبوك", "facebook.com/"],
+  ["twitter|\\bx\\b", "x.com/"]];
 
-/** An @name with one platform named beside it is that profile. */
+/** The platforms a line names, each where it stands. */
+const platforms = (value: string) => PROFILE.flatMap(([words, base]) =>
+  [...value.matchAll(new RegExp(words, "giu"))]
+    .map((m) => ({ at: m.index, base }))).sort((a, b) => a.at - b.at);
+
+/** An @name is a profile of the platform named last before it, or of the
+ * only one named. */
 function handles(value: string): string[] {
-  const at = [...value.matchAll(/(?<![\w.])@([\w.]*\w)/g)];
-  const on = PROFILE.filter(([p]) => p.test(value));
-  return on.length === 1 ? at.map((m) => `${on[0]![1]}${m[1]}`) : [];
+  const on = platforms(value);
+  const one = new Set(on.map((p) => p.base)).size === 1;
+  return [...value.matchAll(/(?<![\w./])@([\w.]*\w)/g)].flatMap((m) => {
+    const base = on.filter((p) => p.at < m.index).at(-1)?.base
+      ?? (one ? on[0]!.base : undefined);
+    return base ? [`${base}${m[1]}`] : [];
+  });
 }
 
 /** Every website and social page the client named as theirs. */
@@ -108,7 +119,8 @@ async function tried(browser: MarketingBrowser, page: string) {
 async function opened(c: MarketingCalls, st: State,
   browser: MarketingBrowser) {
   const untried = (await standing(c, st)).filter((p) => !p.tried);
-  for (const { page } of untried) await tried(browser, page);
+  // together: dead pages cost one wait between them, not one each
+  await Promise.all(untried.map(({ page }) => tried(browser, page)));
   const now = await standing(c, st);
   // a page the browser would not even ask for counts as tried
   for (const { page } of now.filter((p) => !p.tried)) {
@@ -123,7 +135,8 @@ async function opened(c: MarketingCalls, st: State,
 function untold(st: State, read: string[], heading: string) {
   const text = st.brief[heading] ?? "";
   const named = marketingAddressesIn(text);
-  const thin = text.split(/\s+/).length < 8 * read.length;
+  // a few words a page; the section is bounded, so the ask is too
+  const thin = text.split(/\s+/).length < Math.min(8 * read.length, 80);
   return read.filter((p) => thin
     || !named.some((n) => marketingSamePage(`https://${n}`, p)));
 }

@@ -18,7 +18,8 @@ const rx = (source: string) => new RegExp(marketingSaidPlain(source), "u");
 
 /** Words around an answer that carry none of it. */
 const FILLER = "honestly|well|um+|hm+|sorry|actually|tbh|to be honest|so|"
-  + "please|thanks|thank you|inshallah|والله|بصراحة|صراحة|يعني|آسف|"
+  + "please|thanks|thank you|inshallah|man|lol|bro|haha|يا أخي|"
+  + "والله|بصراحة|صراحة|يعني|آسف|"
   + "إن شاء الله|انشالله|انشاءالله";
 const LEADING = rx(`^((${FILLER})( |$))+`);
 const TRAILING = rx(`( (${FILLER}))+$`);
@@ -56,6 +57,11 @@ const EN_PUT = "(maybe |perhaps )?later( on)?|maybe|perhaps|tbd|tba|tbc|"
   + "have to|need to|must)|i'll|we'll|ill|will|gonna|need to|have to|"
   + `let me) (${SEND})`;
 
+/** Whole clauses only: each opens a true sentence too. */
+const EN_ALONE = "latr|skip|pass|brb|(one )?sec(ond)?|one moment|hold on|"
+  + "wait|ba3deen|ba3dein|baadin|bukra|bokra|ma adri|madri|(ma|mb|mish) "
+  + "3a?re?f|khalni( afakir)?";
+
 const AR_VERB = "(سأ|سن|س|ب|بأ|راح أ|راح ن|رح أ|رح ن|سوف أ|سوف ن|حأ)"
   + "(رسل|بعث|خبر|قول|عطي|تأكد|أكد|شوف|رجع|عود|رد|سأل|دز|طرش)"
   + "(ه|ها|هم|ك|كم|لك|لكم)?";
@@ -65,17 +71,64 @@ const AR_PUT = "بعدين|لاحقا|فيما بعد|بعد شوي|ليس ال�
   + "(خلني|خليني|دعني|لازم) (أتأكد|أشوف|أسأل|أفكر)|اسألني|ذكرني|"
   + `عندي (سؤال|أسئلة)|أرسل(ه|ها)|${AR_VERB}`;
 
-const PUT_OFF = [rx(`^(${EN_PUT})( (${EN_TAIL}))*$`),
+const AR_ALONE = "لحظة|دقيقة|ثانية|بعد (العيد|رمضان)|باجر";
+
+const PUT_OFF = [rx(`^(${EN_ALONE}|${AR_ALONE})$`),
+  rx(`^(${EN_PUT})( (${EN_TAIL}))*$`),
   rx(`^(${AR_PUT})( (${AR_TAIL}))*$`)];
 const WHEN = rx("^(later|soon|tomorrow|tmrw|tmr|today|tonight|next week|"
   + "after the weekend|غدا|باكر|بكرا|بكرة|اليوم|قريبا|الأسبوع "
   + "(الجاي|القادم))$");
 
-/** The client puts the answer off, or says there is none to give yet. */
-export function marketingPutOff(value: string): boolean {
+/** What follows "I will send" when it is us they will send it to. */
+const TO_US = "(it|that|this|them|those|everything|to you|back|later|soon|"
+  + "tomorrow|tmrw|tmr|today|tonight|next|on|and|the (details?|info|"
+  + "information|files?|logo|photos?|pictures?|prices?|list|address|"
+  + "number|rest|link))";
+const SENDS = "(send|share|forward|email|tell|update|check|confirm|ask|"
+  + "get back|find out|let you know)";
+const WILL = "((i|we) ?('ll|will|shall|am going to|are going to|gonna|"
+  + "have to|need to|must)|i'll|we'll|ill|will|gonna|let me)";
+
+/** How a put-off opens, whatever is said after it. */
+const EN_LEAD = `${WILL} ${SENDS}( you)?( ${TO_US}|$)|let me (think|see)|`
+  + "(maybe |perhaps )later|later(?! (this|in) )|(maybe|perhaps) "
+  + "(tomorrow|next)|not (yet|sure|now|decided)|still (thinking|deciding|"
+  + "working)|we('re| are) still (thinking|deciding|working)|(i )?(really )?"
+  + "(don't|dont|do not) know|i? ?dunno|idk|ask (me|him|her|them|my)|"
+  + "check (our|my|the) (instagram|insta|website|site|page)|it('s| is) "
+  + "(on|in) (the|our|my) (instagram|insta|website|site|page)|(as|same as) "
+  + "(above|before|i said)|see above|can (we|you) .{0,30}later|get back|"
+  + "remind me|bear with me|maybe later";
+const AR_LEAD = "بعدين|لاحقا(?! هذا)|ما ?(أدري|أعرف|عرف)|مدري|(مو|مب|مش) "
+  + "?(أدري|عارفة?)|لا (أعرف|أعلم|أدري)|(لسه|لسا|للحين) ?ما|ما قررنا|"
+  + "برد (عليك|عليكم)|بعطي(ك|كم) خبر|بخبر(ك|كم)|(بدز|بطرش|برسل|سأرسل|"
+  + "بأرسل)(ه|ها|هم)?(لك|لكم)?|(مثل|كما|نفس) ما قلت|شوف(وا)? "
+  + "(الانستا|الموقع|صفحتنا)|موجودة? (في|على|ب)(ال)? ?(الموقع|موقعنا|"
+  + "الانستا)|اسأل(وا)? (المدير|شريكي)|(خلني|خليني|دعني) ";
+
+const LEADS = rx(`^(${EN_LEAD}|${AR_LEAD})(?=$|[\\s.,!?،؛؟])`);
+const TURNS = rx("(?:^|[\\s,،])(?:but|لكن|بس|أما)\\s");
+
+/** A second half after "but" that says something. */
+const carries = (value: string) => marketingSaidPlain(value).split(TURNS)
+  .slice(1).some((half) => half.split(" ").filter(Boolean).length >= 3
+    && !LEADS.test(half));
+
+const off = (c: string) => PUT_OFF.some((p) => p.test(c));
+
+/** The whole answer is a put-off: nothing else in it. */
+export function marketingPutOffOnly(value: string): boolean {
   const all = clauses(value);
-  const off = (c: string) => PUT_OFF.some((p) => p.test(c));
   return all.some(off) && all.every((c) => off(c) || WHEN.test(c));
+}
+
+/** The client puts the answer off, or says there is none to give yet:
+ * the whole of it, or how it opens. */
+export function marketingPutOff(value: string): boolean {
+  if (marketingPutOffOnly(value)) return true;
+  const first = clauses(value)[0];
+  return first !== undefined && LEADS.test(first) && !carries(value);
 }
 
 const EN_SAYS = "fine|good|nice|great|excellent|best|standard|normal|"
@@ -83,13 +136,14 @@ const EN_SAYS = "fine|good|nice|great|excellent|best|standard|normal|"
   + "different|many|a lot|lots|many things|nothing special|everyone|"
   + "everybody|anyone|anybody|all|all people|all customers|everything|"
   + "anything|all of them|all of it|it depends|depends|as usual|as before|"
-  + "whatever";
+  + "whatever|whoever|we do everything|many services|various services|"
+  + "quality products|we are the best|3adi|tamam";
 const EN_OF = "prices?|service|quality|people|customers|clients|ones?|"
   + "stuff|things?|work";
 const AR_SAYS = "عادي|عادية|عاديين|الكل|للكل|الجميع|للجميع|كل الناس|"
   + "كل العالم|أي أحد|أي شخص|الناس|زين|زينة|تمام|طيب|ممتاز|كويس|حلو|"
   + "مناسب|منيح|جيد|مثل العادة|كالعادة|العادة|مثل قبل|قياسي|يعتمد|حسب|"
-  + "على حسب|أشياء كثيرة|كل شي|كل شيء|كلها|كلهم|جميعها";
+  + "على حسب|أشياء كثيرة|كل شي|كل شيء|كلها|كلهم|جميعها|خدمات متنوعة";
 const AR_OF = "أسعار|سعر|خدمة|جودة|شي|ناس|زباين|عملاء";
 
 const SAYS_NOTHING = [rx(`^((just|only) )?(the )?(${EN_SAYS})`
@@ -107,7 +161,7 @@ const ALL = rx("^(all|all of (them|it)|everything|الكل|كلها|كلهم|ك�
 
 /** Every one of what was offered. */
 export const marketingSaysAll = (value: string) =>
-  ALL.test(marketingSaidBare(value));
+  ALL.test(unfilled(marketingSaidBare(value)));
 
 const PROMISE = [rx("^(((i|we) ?('ll|will|shall|am going to|are going to|"
   + "gonna|have to|need to|must)|i'll|we'll|ill|will|gonna|let me) "
@@ -120,12 +174,12 @@ export function marketingPromised(value: string): boolean {
   const all = clauses(value);
   const promise = (c: string) => PROMISE.some((p) => p.test(c));
   return all.some(promise) && all.every((c) => promise(c)
-    || WHEN.test(c) || PUT_OFF.some((p) => p.test(c)));
+    || WHEN.test(c) || off(c));
 }
 
 const YES_ONE = "yes|sure|ok|okay|yeah|yep|yup|of course|definitely|"
   + "approved?|confirm(ed)?|looks good|نعم|أيوه|أيوا|إي|أي|أكيد|موافقة?|"
-  + "أوافق|تمام|حسنا|أكد|تم التأكيد";
+  + "أوافق|تمام|حسنا|أكد|تم التأكيد|إيه|اي والله|أوكي";
 const YES = rx(`^(${YES_ONE}|no)([ ,،]+(we|they|i|it|do|does|is|are|have|`
   + `has|of course|please|thanks?|${YES_ONE}))*$`);
 const NO = rx("^(no|nope|no thanks|لا|لأ|كلا)$");

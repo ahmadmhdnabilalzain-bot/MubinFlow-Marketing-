@@ -65,6 +65,8 @@ export const MARKETING_INTAKE_LINE = {
   minWords: z.number().int().min(1).max(60).optional(),
   /** The line picks from a known set: "all" answers it. */
   takesAll: z.boolean().optional(),
+  /** "None" is a real answer to this line. */
+  takesNone: z.boolean().optional(),
   /** Asking is the must: whatever the client answers closes it. */
   free: z.boolean().optional(),
   /** The answer names exactly one of these. */

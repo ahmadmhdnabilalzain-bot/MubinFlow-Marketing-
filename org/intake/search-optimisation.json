@@ -61,21 +61,21 @@
     },
     {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
-     "id": "proof",
+     "id": "proof", "takesNone": true,
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
      ]
     },
     {
-     "id": "notReady",
+     "id": "notReady", "takesNone": true,
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
      ]
     },
     {
-     "id": "site", "field": "site", "required": true,
+     "id": "site", "takesNone": true, "field": "site", "required": true,
      "en": [
       "What is your website address? Say none if you have no", "site yet."
      ],
@@ -89,7 +89,8 @@
      "answer": "fact", "ownYes": true, "touches": ["developer", "tools"]
     },
     {
-     "id": "earlierWork", "field": "earlierWork", "required": true,
+     "id": "earlierWork", "takesNone": true,
+     "field": "earlierWork", "required": true,
      "en": [
       "Has anyone worked on your search before, bought links,",
       "had a penalty or moved your address?"
@@ -118,7 +119,7 @@
      "ownYes": false
     },
     {
-     "id": "oldNames", "field": "oldNames", "required": true,
+     "id": "oldNames", "takesNone": true, "field": "oldNames", "required": true,
      "en": [
       "Old business names or old addresses people still search",
       "for? Or none."
@@ -128,7 +129,8 @@
      "inHand": "The list, or none", "answer": "fact", "ownYes": true
     },
     {
-     "id": "socialPages", "field": "socialPages", "required": true,
+     "id": "socialPages", "takesNone": true,
+     "field": "socialPages", "required": true,
      "en": [
       "Send the links to your social media pages, such as",
       "Instagram, or say you have none."
@@ -159,7 +161,7 @@
      ]
     },
     {
-     "id": "assets",
+     "id": "assets", "takesNone": true,
      "en": [
       "Do you have page copy or case studies already written?",
       "Send them, or say none."
@@ -210,7 +212,7 @@
      ]
     },
     {
-     "id": "listing", "field": "listing", "required": true,
+     "id": "listing", "takesNone": true, "field": "listing", "required": true,
      "en": [
       "Your Google Business Profile: who holds it, its",
       "category, shopfront or service area, photos, who replies",
@@ -237,7 +239,8 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "avoidTerms", "field": "avoidTerms", "required": true,
+     "id": "avoidTerms", "takesNone": true,
+     "field": "avoidTerms", "required": true,
      "en": [
       "Which searches or brands must we not target, and which",
       "rivals rank above you?"
@@ -248,7 +251,7 @@
      "ownYes": true
     },
     {
-     "id": "experts", "field": "experts", "required": true,
+     "id": "experts", "takesNone": true, "field": "experts", "required": true,
      "en": [
       "Who is the named author or expert on articles, do they",
       "agree, who checks facts, and which awards, papers or",
@@ -263,7 +266,7 @@
      "ownYes": false
     },
     {
-     "id": "noSite", "field": "noSite", "required": true,
+     "id": "noSite", "takesNone": true, "field": "noSite", "required": true,
      "en": [
       "If you have no website: do we build a website first, or",
       "listing only?"
@@ -311,9 +314,10 @@
      "inHand": ["Person, contact, speed, system, plans, or no website"],
      "answer": "fact", "ownYes": true
     },
-    {"id": "launch", "en": ["By what date should the work begin?"]},
+    {"id": "launch", "takesNone": true,
+    "en": ["By what date should the work begin?"]},
     {
-     "id": "tools", "field": "tools", "required": true,
+     "id": "tools", "takesNone": true, "field": "tools", "required": true,
      "en": [
       "For Search Console, Analytics and Bing: which exist, who",
       "holds them, and will they connect them after payment?"

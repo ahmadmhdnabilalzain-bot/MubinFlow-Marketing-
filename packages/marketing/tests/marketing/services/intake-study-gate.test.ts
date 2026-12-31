@@ -173,3 +173,41 @@ describe("in an Arabic chat", () => {
       .toMatch(/in Arabic: .*comma/);
   });
 });
+
+const named = (socialPages: string) => marketingNamedPages({ study: null,
+  floor: { socialPages: { value: socialPages } } } as never);
+
+describe("a profile as the client writes it", () => {
+  it.each([
+    ["https://www.tiktok.com/@goodtailor", ["tiktok.com/@goodtailor"]],
+    ["youtube.com/@goodtailor", ["youtube.com/@goodtailor"]],
+    ["threads.net/@gt", ["threads.net/@gt"]],
+    ["انستا @good.tailor", ["instagram.com/good.tailor"]],
+    ["انستقرام @good.tailor", ["instagram.com/good.tailor"]],
+    ["ig: @good.tailor", ["instagram.com/good.tailor"]],
+    ["Instagram @a.shop and TikTok @b.shop",
+      ["instagram.com/a.shop", "tiktok.com/@b.shop"]],
+  ])("%s", (said, pages) => {
+    expect(named(said)).toEqual(pages.map((p) => `https://${p}`));
+  });
+});
+
+describe("many pages", () => {
+  const gate = async (floorOf: string, brief: string, open: () =>
+    Promise<unknown>) => marketingStudyFault({ ports: (await chatRig(
+    [() => ({ say: "Hello?" })])).r.ports, client: CLIENT, order: "o-1" },
+  { client: CLIENT, order: "o-1", study: null, turns: [],
+    floor: { socialPages: { value: floorOf } },
+    brief: { [MARKETING_UNDERSTOOD]: brief } } as never, { open } as never);
+  it("are opened together, so dead ones cost one wait", async () => {
+    let running = 0;
+    let most = 0;
+    await gate("a-one.example b-two.example c-three.example", "",
+      async () => {
+        most = Math.max(most, running += 1);
+        await new Promise((done) => setTimeout(done, 20));
+        running -= 1;
+      });
+    expect(most).toBe(3);
+  });
+});

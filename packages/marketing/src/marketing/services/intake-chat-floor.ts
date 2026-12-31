@@ -16,6 +16,7 @@ import {
   marketingIntakeLine, marketingLineRefusal, marketingLineValue,
   marketingReopened,
 } from "./intake-lines";
+import { marketingPutOff, marketingPutOffOnly } from "./intake-words";
 import { marketingWords } from "./chat-words";
 
 export const tooLong = (what: string, max: number) =>
@@ -132,6 +133,12 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       }
     } else if (closeRefusal(st, f.field, v, own)) {
       problems.push(closeRefusal(st, f.field, v, own)!);
+      // an answer they put off again is withdrawn
+      if (marketingPutOff(v)) delete floor[f.field];
+    // "none" after examples were named drops nothing they gave
+    } else if (v === "none" && marketingPutOffOnly(marketingWords(f.value))
+      && st.floor[f.field] !== undefined) {
+      continue;
     } else if (f.field === "site" && siteKept) {
       const a = v.toLowerCase() === "none" ? "none"
         : marketingChatAddress(v);

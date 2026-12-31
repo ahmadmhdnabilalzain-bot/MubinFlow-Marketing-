@@ -15,6 +15,7 @@ import {
 } from "./service-order";
 import {
   marketingBareNo, marketingBareNone, marketingBareYes, marketingPutOff,
+  marketingPutOffOnly,
   marketingPromised, marketingSaidBare, marketingSaysAll,
   marketingSaysNothing,
 } from "./intake-words";
@@ -47,18 +48,15 @@ const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
   + "wish))\\b");
 const REFUSE = /^((i|we) )?(refuse|won't|will not)\b/;
 
-/** Lines where having none is a real answer. */
+/** Lines where having none is a real answer: the list says which. */
 const noneFits = (q: MarketingIntakeAsked) => q.free === true
-  || q.field === "assets" || q.records === "assets"
-  || /\bnone\b/i.test(String(q.inHand));
+  || q.takesNone === true || q.field === "assets" || q.records === "assets";
 
-/** A bare yes or no where the line asks for more. */
+/** A bare yes, or a no or none where none is no answer. */
 function bareRefusal(q: MarketingIntakeAsked, v: string) {
   if (q.answer === "consent") return undefined;
-  const no = marketingBareNo(v);
-  const none = no || marketingBareNone(v);
-  const short = marketingBareYes(v) || (q.answer === "fact"
-    ? no || (q.oneAtLeast === true && none) : none && !noneFits(q));
+  const no = marketingBareNo(v) || marketingBareNone(v);
+  const short = marketingBareYes(v) || (no && !noneFits(q));
   return short ? `"${q.field}" needs ${String(q.inHand)}; a `
     + "yes or no alone is not it" : undefined;
 }
@@ -94,7 +92,7 @@ function emptyRefusal(q: MarketingIntakeAsked, v: string) {
 
 /** What is stored: no idea where none is an answer is none. */
 export const marketingLineValue = (q: MarketingIntakeAsked | undefined,
-  v: string) => q?.free === true && marketingPutOff(v)
+  v: string) => q?.free === true && marketingPutOffOnly(v)
   && !marketingPromised(v) ? "none" : v;
 
 /** Why this answer does not close the line; nothing when it does. */

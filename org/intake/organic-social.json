@@ -19,7 +19,7 @@
      ]
     },
     {
-     "id": "site", "field": "site", "required": true,
+     "id": "site", "takesNone": true, "field": "site", "required": true,
      "en": [
       "What is the address of your website today? If there is",
       "none, say none."
@@ -83,14 +83,14 @@
     },
     {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
-     "id": "proof",
+     "id": "proof", "takesNone": true,
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
      ]
     },
     {
-     "id": "notReady",
+     "id": "notReady", "takesNone": true,
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
@@ -118,7 +118,7 @@
      ]
     },
     {
-     "id": "assets",
+     "id": "assets", "takesNone": true,
      "en": [
       "Do you have captions or post text already written? Send",
       "it, or say none."
@@ -227,7 +227,8 @@
      "ownYes": true
     },
     {
-     "id": "neverTouch", "field": "neverTouch", "required": true,
+     "id": "neverTouch", "takesNone": true,
+     "field": "neverTouch", "required": true,
      "en": [
       "Which subjects, words, people, music or rivals must we", "never touch?"
      ],
@@ -255,7 +256,7 @@
      "ownYes": true
     },
     {
-     "id": "voice", "field": "voice", "required": true,
+     "id": "voice", "takesNone": true, "field": "voice", "required": true,
      "en": [
       "Should films have a voice: which language, a man or a",
       "woman, and what tone? Or no voice."
@@ -278,7 +279,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "history", "field": "history", "required": true,
+     "id": "history", "takesNone": true, "field": "history", "required": true,
      "en": ["What did you post before that worked or went wrong?"],
      "what": ["What they posted before that worked or went wrong"],
      "usedBy": [
@@ -323,7 +324,8 @@
      "inHand": "Each one marked or skipped", "answer": "fact", "ownYes": true
     },
     {
-     "id": "promotions", "field": "promotions", "required": true,
+     "id": "promotions", "takesNone": true,
+     "field": "promotions", "required": true,
      "en": [
       "In the months of this order, do you plan anything our",
       "posts must announce: an offer, an opening or a",
@@ -371,7 +373,8 @@
      "inHand": "A person, a time and agreement to the 48 hours",
      "answer": "fact", "ownYes": true
     },
-    {"id": "launch", "en": ["By what date should the first posts go live?"]},
+    {"id": "launch", "takesNone": true,
+    "en": ["By what date should the first posts go live?"]},
     {
      "id": "firstPiece", "field": "firstPiece", "required": true,
      "en": ["When must the first piece go out?"],
@@ -394,7 +397,8 @@
      "ownYes": true
     },
     {
-     "id": "otherPoster", "field": "otherPoster", "required": true,
+     "id": "otherPoster", "takesNone": true,
+     "field": "otherPoster", "required": true,
      "en": [
       "Is another agency or a staff member still posting? When",
       "do they stop posting?"

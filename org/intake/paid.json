@@ -19,7 +19,7 @@
      ]
     },
     {
-     "id": "site", "field": "site", "required": true,
+     "id": "site", "takesNone": true, "field": "site", "required": true,
      "en": [
       "What is the address of your website today? If there is",
       "none, say none."
@@ -29,7 +29,8 @@
      "ownYes": true, "usedBy": ["all/client-brief"]
     },
     {
-     "id": "socialPages", "field": "socialPages", "required": true,
+     "id": "socialPages", "takesNone": true,
+     "field": "socialPages", "required": true,
      "en": [
       "Which social pages of yours are not on your website? Send",
       "their addresses; with no website, send them all, or say none."
@@ -86,21 +87,21 @@
     },
     {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
-     "id": "proof",
+     "id": "proof", "takesNone": true,
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
      ]
     },
     {
-     "id": "notReady",
+     "id": "notReady", "takesNone": true,
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
      ]
     },
     {
-     "id": "history", "field": "history", "required": true,
+     "id": "history", "takesNone": true, "field": "history", "required": true,
      "en": [
       "Which ads have you run before, what did they cost and",
       "what did they bring?"
@@ -140,7 +141,7 @@
      ]
     },
     {
-     "id": "assets",
+     "id": "assets", "takesNone": true,
      "en": ["Do you have ad copy already written? Send it, or say", "none."]
     }
    ]
@@ -273,7 +274,8 @@
      "inHand": "A name per chosen platform", "answer": "fact", "ownYes": true
     },
     {
-     "id": "verification", "field": "verification", "required": true,
+     "id": "verification", "takesNone": true,
+     "field": "verification", "required": true,
      "en": [
       "Is your business verified on each ad platform",
       "(advertiser verification), and with which document?"
@@ -283,7 +285,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "leadForm", "field": "leadForm", "required": true,
+     "id": "leadForm", "takesNone": true, "field": "leadForm", "required": true,
      "en": [
       "If you use a lead form: which questions does it ask, and",
       "what is your privacy page link?"
@@ -304,7 +306,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "maxCost", "field": "maxCost", "required": true,
+     "id": "maxCost", "takesNone": true, "field": "maxCost", "required": true,
      "en": [
       "What is the highest cost per enquiry or sale you will", "accept?"
      ],
@@ -313,7 +315,8 @@
      "ownYes": true
     },
     {
-      "id": "campaigns", "field": "campaigns", "required": true,
+      "id": "campaigns", "takesNone": true,
+      "field": "campaigns", "required": true,
       "en": [
         "For Google ads, which campaign types: search, shopping,",
         "performance max, video? Say none, or ask us to advise."
@@ -323,7 +326,7 @@
       "answer": "taste", "ownYes": false
     },
     {
-     "id": "keywords", "field": "keywords", "required": true,
+     "id": "keywords", "takesNone": true, "field": "keywords", "required": true,
      "en": [
       "For search ads: which keywords or words to buy, which",
       "words to block (negative), and what radius?"
@@ -333,7 +336,8 @@
      "ownYes": true
     },
     {
-     "id": "catalogue", "field": "catalogue", "required": true,
+     "id": "catalogue", "takesNone": true,
+     "field": "catalogue", "required": true,
      "en": [
       "Is there a product catalogue or product feed we should",
       "use? Where is it?"
@@ -342,7 +346,8 @@
      "inHand": "Where it is, or none", "answer": "fact", "ownYes": true
     },
     {
-     "id": "siteEditor", "field": "siteEditor", "required": true,
+     "id": "siteEditor", "takesNone": true,
+     "field": "siteEditor", "required": true,
      "en": [
       "Who can edit the site or landing page if it breaks or",
       "needs our tag?"
@@ -367,7 +372,7 @@
    "id": "technical-launch", "title": {"en": "Technical and launch"},
    "questions": [
     {
-     "id": "tracking", "field": "tracking", "required": true,
+     "id": "tracking", "takesNone": true, "field": "tracking", "required": true,
      "en": [
       "Where should a result be counted: a form, calls,",
       "WhatsApp or a checkout, and is tracking already", "installed?"
@@ -391,9 +396,11 @@
      "inHand": "Owner named and agreement to connect", "answer": "consent",
      "ownYes": true
     },
-    {"id": "launch", "en": ["By what date should the first ads run?"]},
+    {"id": "launch", "takesNone": true,
+    "en": ["By what date should the first ads run?"]},
     {
-     "id": "adAccounts", "field": "adAccounts", "required": true,
+     "id": "adAccounts", "takesNone": true,
+     "field": "adAccounts", "required": true,
      "en": [
       "For each ad account: does it exist, who is admin, can",
       "they sign in, was it ever blocked or limited, what",
@@ -507,7 +514,8 @@
      "skipIf": {"line": "channels", "lacks": ["youtube"]}
     },
     {
-     "id": "xPayment", "field": "xPayment", "required": false,
+     "id": "xPayment", "takesNone": true,
+     "field": "xPayment", "required": false,
      "en": [
       "Does your X Ads account hold a payment method? Tell me", "which kind."
      ],

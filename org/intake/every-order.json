@@ -9,7 +9,8 @@
    "id": "taste-references",
    "questions": [
     {
-     "id": "logoFiles", "field": "logoFiles", "required": true,
+     "id": "logoFiles", "takesNone": true,
+     "field": "logoFiles", "required": true,
      "en": [
       "Please send the best copy of your logo, or tell me there", "is none."
      ],
@@ -23,7 +24,8 @@
      "answer": "fact", "ownYes": true, "touches": ["brandColours", "stampYes"]
     },
     {
-     "id": "brandColours", "field": "brandColours", "required": true,
+     "id": "brandColours", "takesNone": true,
+     "field": "brandColours", "required": true,
      "en": [
       "Which colours and fonts do you use, and is there a brand",
       "guide? Tell me if there is none."
@@ -56,7 +58,7 @@
      ]
     },
     {
-     "id": "dislike", "field": "dislike", "required": true,
+     "id": "dislike", "takesNone": true, "field": "dislike", "required": true,
      "en": [
       "What do you dislike in look or words? If nothing, say", "nothing."
      ],
@@ -66,7 +68,7 @@
      "answer": "fact", "ownYes": false
     },
     {
-     "id": "pictures", "field": "pictures", "required": true,
+     "id": "pictures", "takesNone": true, "field": "pictures", "required": true,
      "en": [
       "Which photos and films do you have? Do you own them, and",
       "did the people in them agree to their use?"
@@ -100,7 +102,7 @@
      "answer": "record", "ownYes": false
     },
     {
-     "id": "assets", "records": "assets", "required": true,
+     "id": "assets", "takesNone": true, "records": "assets", "required": true,
      "en": [
       "Do you have page text or post text already written? Send",
       "it, or say none."
@@ -149,7 +151,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "never", "field": "never", "required": true,
+     "id": "never", "takesNone": true, "field": "never", "required": true,
      "en": ["What must we never say or show? If nothing, say nothing."],
      "what": "What must never be said or shown",
      "usedBy": [
@@ -171,7 +173,7 @@
      "inHand": "The list, read and agreed", "answer": "record", "ownYes": true
     },
     {
-     "id": "people", "field": "people", "required": true,
+     "id": "people", "takesNone": true, "field": "people", "required": true,
      "en": [
       "Which people appear in what we make or use, has each",
       "agreed, and for a child, their guardian? Are men, women",
@@ -185,7 +187,8 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "aiMedia", "takesAll": true, "field": "aiMedia", "required": true,
+     "id": "aiMedia", "takesNone": true,
+     "takesAll": true, "field": "aiMedia", "required": true,
      "en": [
       "May we use generated pictures, film or voice: all,",
       "only some (which), or none?"
@@ -195,7 +198,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "rights", "field": "rights", "required": true,
+     "id": "rights", "takesNone": true, "field": "rights", "required": true,
      "en": [
       "For fonts, music, pictures or an old logo you hand us:",
       "who made each, and do you own it or hold a licence to", "use it?"
@@ -206,7 +209,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "priceVat", "field": "priceVat", "required": true,
+     "id": "priceVat", "takesNone": true, "field": "priceVat", "required": true,
      "en": [
       "Prices we may show: with or without VAT, in AED, and",
       "valid until when? Or say no prices are shown."
@@ -217,7 +220,7 @@
      "ownYes": true
     },
     {
-     "id": "brands", "field": "brands", "required": true,
+     "id": "brands", "takesNone": true, "field": "brands", "required": true,
      "en": [
       "Which brands or branches are in this order: is there",
       "more than one brand? Name each and what differs, or say", "one only."
@@ -260,7 +263,7 @@
      "answer": "fact", "ownYes": true, "touches": ["approvals", "adApprover"]
     },
     {
-     "id": "launch", "field": "launch", "required": true,
+     "id": "launch", "takesNone": true, "field": "launch", "required": true,
      "en": [
       "Is there a date this depends on, such as an opening or a",
       "season? Give the date and why, or tell me there is none."
@@ -307,7 +310,8 @@
      "skipIf": {"line": "language", "lacks": ["arabic"]}
     },
     {
-     "id": "dateAgreed", "field": "dateAgreed", "required": true,
+     "id": "dateAgreed", "takesNone": true,
+     "field": "dateAgreed", "required": true,
      "en": [
       "If we cannot meet the date you need, do we agree a new",
       "one, or is the order not taken?"
@@ -329,7 +333,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "calendar", "field": "calendar", "required": true,
+     "id": "calendar", "takesNone": true, "field": "calendar", "required": true,
      "en": [
       "The calendar for the whole term: offers, events and",
       "occasions to keep or skip in each following month? With",
