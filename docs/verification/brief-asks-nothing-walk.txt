@@ -1,0 +1,34 @@
+A signed brief asks nobody anything (LEDGER 5dq): live walk.
+Real marketing host and store, one made-up client, no model.
+
+## a brief that still asks somebody
+  taken: false
+  reason: bad-input: the input is not in its shape: 
+document.body.snapshot.zone: Unrecognized key: "askedOf"
+  team rows: 0
+## a brief with two lines left out
+  taken: true
+  team rows: 1
+  - fault of our checklist: client-brief. Left out of the brief, nobody has 
+them: snapshot.licenceNumber, snapshot.zone, snapshot.phone, 
+snapshot.customerLanguageShare, 
+goalTargetCeilingLeadDefinition.capacityCeiling, budget.mediaMonthly, 
+budget.vatBasis, competitors.3.siteAddress, 
+offerAndSalesProcess.pricePoints.1.amount, channelsAndHistory.claimedResults, 
+baseline.numbers.4.value, baseline.numbers.5.value, 
+constraintsAndPermits.permits.0.number, constraintsAndPermits.capacityLimits, 
+constraintsAndPermits.blackoutDates.
+## leaving out what the client already said
+  taken: false
+  reason: not-ready: the brief is returned for: snapshot.zone: the client's 
+own notes already answer this
+  team rows: 0
+      Tests  1 passed (1)
+   Start at  03:29:12
+   Duration  4.58s (transform 57%, import 39%, tests 5%)
+
+Guard on the base (the old way present):
+  tools/no-question-after-pay.test.mjs: 4 of 4 fail
+Guard here:
+  pass 4
+  fail 0
