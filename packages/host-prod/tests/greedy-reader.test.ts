@@ -84,6 +84,8 @@ const TOOLS: Record<string, [number, string]> = {
     [1, "the main person of a take; the maker confirms the take"],
   "tools/lib/social-monitors.mjs":
     [1, "where the screens are; the piece review"],
+  "tools/lib/talk-door.mjs":
+    [1, "the points line that ends a plain reply"],
   "tools/lib/strategy-statements.mjs":
     [1, "statements; the statement gates and review"],
   "tools/lib/ui-bans-css.mjs": [2, "no seat: a stylesheet"],
