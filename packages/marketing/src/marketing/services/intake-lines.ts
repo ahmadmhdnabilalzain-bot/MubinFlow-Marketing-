@@ -15,7 +15,6 @@ import {
 } from "./service-order";
 import {
   marketingBareNo, marketingBareNone, marketingBareYes, marketingPutOff,
-  marketingPutOffOnly,
   marketingPromised, marketingSaidBare, marketingSaysAll,
   marketingSaysNothing,
 } from "./intake-words";
@@ -92,7 +91,7 @@ function emptyRefusal(q: MarketingIntakeAsked, v: string) {
 
 /** What is stored: no idea where none is an answer is none. */
 export const marketingLineValue = (q: MarketingIntakeAsked | undefined,
-  v: string) => q?.free === true && marketingPutOffOnly(v)
+  v: string) => q?.free === true && marketingPutOff(v)
   && !marketingPromised(v) ? "none" : v;
 
 /** Why this answer does not close the line; nothing when it does. */

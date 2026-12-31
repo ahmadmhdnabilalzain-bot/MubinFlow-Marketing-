@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingBriefHash, marketingListMissing,
 } from "../../../src/marketing";
-import { giveList } from "./list-kit";
+import { giveList, readWhole } from "./list-kit";
 
 const SERVICES = ["website", "logo-identity", "organic-social",
   "search-optimisation", "paid-social"] as const;
@@ -47,6 +47,10 @@ describe("the yes to the whole brief, asked at the door", () => {
     const [field] = Object.keys(w.rec().floor);
     w.rec().floor[field!].value = "Changed after the yes";
     expect(await w.missing()).toEqual(shut);
+    // their yes alone does not stand for the reader's
+    w.yes();
+    expect(await w.missing()).toEqual(["our check of your latest answers"]);
+    readWhole(w.rec());
     w.yes();
     expect(await w.missing()).toEqual([]);
   });

@@ -83,10 +83,10 @@ CLIENT: We say zqcontactzq here. none. Custom birthday cakes and dessert
     https://instagram.com/flourandfig.bakes had not been opened; it has been
     now: web_open gives it, ask the client nothing about that. keep a brief
     section headed "What we understood from your pages" with, for each page
-    read, its address and what you understood: how it looks on a phone and a
-    computer, how old it seems (only what the page shows), the services and the
-    sector; then tell the client in `say` what you understood (still to write:
-    https://instagram.com/flourandfig.bakes)
+    read, one line: its address and what you understood: how it looks on a phone
+    and a computer, how old it seems (only what the page shows), the services
+    and the sector; then tell the client in `say` what you understood (still to
+    write: https://instagram.com/flourandfig.bakes)
 AGENT: We deliver: a short list. Shall I send it? You see the sketch before
     we bake, instead of hoping it matches
   [payment page, before the yes] shut: Your order is saved and waits for
@@ -193,10 +193,10 @@ CLIENT: We say zqcontactzq here. Custom birthday cakes and dessert boxes,
     https://instagram.com/flourandfig.bakes had not been opened; it has been
     now: web_open gives it, ask the client nothing about that. keep a brief
     section headed "What we understood from your pages" with, for each page
-    read, its address and what you understood: how it looks on a phone and a
-    computer, how old it seems (only what the page shows), the services and the
-    sector; then tell the client in `say` what you understood (still to write:
-    https://instagram.com/flourandfig.bakes)
+    read, one line: its address and what you understood: how it looks on a phone
+    and a computer, how old it seems (only what the page shows), the services
+    and the sector; then tell the client in `say` what you understood (still to
+    write: https://instagram.com/flourandfig.bakes)
 AGENT: We deliver: a short list. Shall I send it? You see the sketch before
     we bake, instead of hoping it matches Stamp: not in this delivery. It waits
     for your licence number and authority and your yes to the exact words it
@@ -298,10 +298,10 @@ CLIENT: We say zqcontactzq here. flourandfig.ae. Custom birthday cakes and
   [the system to the agent] not ready: https://flourandfig.ae had not been
     opened; it has been now: web_open gives it, ask the client nothing about
     that. keep a brief section headed "What we understood from your pages" with,
-    for each page read, its address and what you understood: how it looks on a
-    phone and a computer, how old it seems (only what the page shows), the
-    services and the sector; then tell the client in `say` what you understood
-    (still to write: https://flourandfig.ae)
+    for each page read, one line: its address and what you understood: how it
+    looks on a phone and a computer, how old it seems (only what the page
+    shows), the services and the sector; then tell the client in `say` what you
+    understood (still to write: https://flourandfig.ae)
 AGENT: We deliver: a short list. Shall I send it? You see the sketch before
     we bake, instead of hoping it matches
   [payment page, before the yes] shut: Your content order needs its form
@@ -397,10 +397,10 @@ CLIENT: We say zqcontactzq here. Custom birthday cakes and dessert boxes,
     https://instagram.com/flourandfig.bakes had not been opened; it has been
     now: web_open gives it, ask the client nothing about that. keep a brief
     section headed "What we understood from your pages" with, for each page
-    read, its address and what you understood: how it looks on a phone and a
-    computer, how old it seems (only what the page shows), the services and the
-    sector; then tell the client in `say` what you understood (still to write:
-    https://flourandfig.ae, https://instagram.com/flourandfig.bakes)
+    read, one line: its address and what you understood: how it looks on a phone
+    and a computer, how old it seems (only what the page shows), the services
+    and the sector; then tell the client in `say` what you understood (still to
+    write: https://flourandfig.ae, https://instagram.com/flourandfig.bakes)
 AGENT: We deliver: a short list. Shall I send it? You see the sketch before
     we bake, instead of hoping it matches
   [payment page, before the yes] shut: Your search order needs its form
@@ -505,10 +505,10 @@ CLIENT: We say zqcontactzq here. Custom birthday cakes and dessert boxes,
     https://instagram.com/flourandfig.bakes had not been opened; it has been
     now: web_open gives it, ask the client nothing about that. keep a brief
     section headed "What we understood from your pages" with, for each page
-    read, its address and what you understood: how it looks on a phone and a
-    computer, how old it seems (only what the page shows), the services and the
-    sector; then tell the client in `say` what you understood (still to write:
-    https://flourandfig.ae, https://instagram.com/flourandfig.bakes)
+    read, one line: its address and what you understood: how it looks on a phone
+    and a computer, how old it seems (only what the page shows), the services
+    and the sector; then tell the client in `say` what you understood (still to
+    write: https://flourandfig.ae, https://instagram.com/flourandfig.bakes)
 AGENT: We deliver: a short list. Shall I send it? You see the sketch before
     we bake, instead of hoping it matches
   [payment page, before the yes] shut: Your ads order needs its form first:

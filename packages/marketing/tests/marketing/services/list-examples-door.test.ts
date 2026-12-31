@@ -11,7 +11,7 @@ import { marketingFloorOf }
   from "../../../src/marketing/services/intake-chat-floor";
 import { marketingListMissing }
   from "../../../src/marketing/services/list-missing";
-import { giveList } from "./list-kit";
+import { giveList, readWhole } from "./list-kit";
 
 const EXAMPLES = /example/;
 type Service = (typeof MARKETING_SIGNUP_SERVICES)[number];
@@ -57,6 +57,7 @@ describe("the examples question at the payment door", () => {
       expect(filed.problems).toEqual([]);
       st.floor = filed.floor;
       // the answer changed the brief, so the client's yes is given anew
+      readWhole(st);
       st.briefYes = { ...st.briefYes, hash: marketingBriefHash(st) };
       expect(await marketingListMissing(store, "c", service, "o1"))
         .toEqual([]);

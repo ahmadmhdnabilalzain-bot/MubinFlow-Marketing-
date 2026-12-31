@@ -11,6 +11,7 @@ import paid from "../../../org/intake/paid.json";
 import paidSocial from "../../../org/intake/paid-social.json";
 import searchOptimisation
   from "../../../org/intake/search-optimisation.json";
+import putOff from "../../../org/intake/every-put-off.json";
 import logoIdentity from "../../../org/intake/logo-identity.json";
 
 export type MarketingIntakeRawQuestion = Record<string, unknown>
@@ -66,3 +67,14 @@ export function marketingIntakeComposed(service: string,
   const { with: _with, without: _without, ...rest } = top;
   return { ...rest, stages };
 }
+
+/** How a put-off begins and what platforms are called (5dq); a long
+ * pattern is written in parts. */
+const whole = (l: (string | string[])[]) =>
+  l.map((p) => (Array.isArray(p) ? p.join("") : p));
+export const MARKETING_PUT_OFF = {
+  begins: whole(putOff.begins), alone: whole(putOff.alone),
+  retracts: whole(putOff.retracts),
+  platforms: putOff.platforms.map((p) => ({ base: p.base,
+    words: whole(p.words) })),
+};

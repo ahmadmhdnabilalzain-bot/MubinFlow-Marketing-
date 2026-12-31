@@ -16,7 +16,7 @@ import {
   marketingIntakeLine, marketingLineRefusal, marketingLineValue,
   marketingReopened,
 } from "./intake-lines";
-import { marketingPutOff, marketingPutOffOnly } from "./intake-words";
+import { marketingPutOff, marketingRetracts } from "./intake-words";
 import { marketingWords } from "./chat-words";
 
 export const tooLong = (what: string, max: number) =>
@@ -84,6 +84,7 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, at: string) {
   const floor = { ...st.floor };
   const problems: string[] = [];
+  const withdrawn: string[] = [];
   let site: string | null = null;
   // the whole of the client's last word: a long message and a file
   // are kept as several turns
@@ -133,10 +134,14 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       }
     } else if (closeRefusal(st, f.field, v, own)) {
       problems.push(closeRefusal(st, f.field, v, own)!);
-      // an answer they put off again is withdrawn
-      if (marketingPutOff(v)) delete floor[f.field];
+      // taken back: the earlier words stay shown, to confirm or change
+      const had = floor[f.field];
+      if (had && marketingRetracts(own || v)) {
+        floor[f.field] = { value: had.value, at };
+        withdrawn.push(f.field);
+      }
     // "none" after examples were named drops nothing they gave
-    } else if (v === "none" && marketingPutOffOnly(marketingWords(f.value))
+    } else if (v === "none" && marketingPutOff(marketingWords(f.value))
       && st.floor[f.field] !== undefined) {
       continue;
     } else if (f.field === "site" && siteKept) {
@@ -154,7 +159,9 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   const given = new Set((t.floor ?? []).map((x) => x.field));
   const re = marketingReopened(st.service, st.floor, floor, given);
   const seen = marketingFoundTaken(st, t, re.floor, at);
-  return { floor: seen.floor, prefilled: seen.prefilled,
+  const again = Object.fromEntries(withdrawn
+    .map((f) => [f, "read" as const]));
+  return { floor: seen.floor, prefilled: { ...seen.prefilled, ...again },
     readFrom: seen.readFrom, problems: [...problems, ...seen.problems],
     site, declined: Object.keys(declined).length > 0 || st.declined
       ? declined : undefined };

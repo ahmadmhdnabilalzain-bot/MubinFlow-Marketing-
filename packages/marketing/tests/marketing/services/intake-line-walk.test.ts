@@ -1,6 +1,7 @@
 // A walk of one invented client per service, with no model: the real
 // turn checker, the real list and the real payment door on a store.
 // LINE_WALK_OUT=<file> files the walk.
+import { readWhole } from "./list-kit";
 import { writeFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
 import {
@@ -59,6 +60,7 @@ async function door(service: Service, floor: object, closed = false) {
       confirmedAt: AT }, study: null, ready: true, confirmedAt: AT,
     startedAt: AT };
   if (closed) {
+    readWhole(st);
     st.briefYes = { order: "o-1", at: AT, by: client,
       hash: marketingBriefHash(st) };
   }

@@ -316,7 +316,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (owed) { r.notice = `not ready: ${owed}`; return "again"; }
     const unstudied = await marketingStudyFault({ ports: d.ports,
       client: r.cur.client, order: r.cur.order }, r.cur,
-    marketingChatBrowser(d, r.cur));
+    marketingChatBrowser(d, r.cur), (heading, text) => {
+      r.cur = { ...r.cur, brief: { ...r.cur.brief, [heading]: text } };
+    });
     if (unstudied) { r.notice = `not ready: ${unstudied}`;
       return "again"; }
     const v = await review(r.cur, at, t.words);

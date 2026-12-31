@@ -263,11 +263,10 @@
      "ownYes": true
     },
     {
-     "id": "identity", "takesAll": true, "field": "identity", "required": true,
+     "id": "identity", "field": "identity", "required": true,
      "en": [
-      "Which of your pages should the ads come from: Facebook,",
-      "Instagram, TikTok, Snapchat, LinkedIn, X, Reddit or",
-      "YouTube, and who owns the Meta business account?"
+      "Of your pages, which should the ads come from, and who owns",
+      "the Meta business account?"
      ],
      "what": "Identity per platform and Meta owner",
      "usedBy": ["paid/ads-order"], "readFrom": [],
@@ -433,8 +432,8 @@
     {
      "id": "metaPage", "field": "metaPage", "required": false,
      "en": [
-      "Which Facebook Page do you manage, and is your Instagram",
-      "account linked to it?"
+      "Do you manage your Facebook Page yourself, and is your",
+      "Instagram account linked to it?"
      ],
      "what": "The Facebook page the client manages",
      "usedBy": ["paid/ads-order", "paid/access-checklist"],

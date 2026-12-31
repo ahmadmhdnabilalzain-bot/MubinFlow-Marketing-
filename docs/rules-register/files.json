@@ -15481,6 +15481,21 @@
    ]
   },
   {
+   "id": "org/intake/every-put-off.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"(i )?(really )?(don't|dont|do not) know\", ⏎ \" to|need ",
+    "to|must)|i'll|we'll|ill|will|gonna|let me) (send|sh\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/intake/logo-identity.json",
    "rules": 9,
    "kinds": "logo-and-identity",
@@ -22298,7 +22313,7 @@
   },
   {
    "id": "packages/contract/src/marketing-intake-chat.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* logo is never read as the client's material. */ ⏎ /** ",

@@ -1,7 +1,8 @@
 // A client's intake list, complete or short of named lines.
 import { marketingChatKey } from "@payroll/contract";
 import {
-  marketingBriefHash, marketingIntakeOpen, type MarketingStore,
+  marketingBriefHash, marketingIntakeOpen, marketingReadApply,
+  marketingReadLines, type MarketingStore,
 } from "../../../src/marketing";
 
 const AT = "2026-12-07T09:00:00.000Z";
@@ -11,6 +12,15 @@ const HASH = "a".repeat(64);
 export const SHAPED: Readonly<Record<string, string>> = {
   names: "Noor Oven", language: "english",
   publicPhone: "+971 4 555 0182", publicEmail: "hello@noor-oven.example" };
+
+/** The closing reader's yes to every line, as each value stands. */
+export function readWhole(st: any) {
+  const read = marketingReadApply(st, marketingReadLines(st)
+    .map((l) => ({ field: l.field, whole: true })));
+  if ("error" in read) throw new Error(read.error);
+  st.review = { enough: true, gaps: [], later: [], by: "account-manager",
+    briefVersion: 1, scenario: "new", at: AT, whole: read.whole };
+}
 
 export async function giveList(store: MarketingStore, client: string,
   order: string, service: string, without: string[] = [],
@@ -28,6 +38,7 @@ export async function giveList(store: MarketingStore, client: string,
         ...(unsaid.includes(f) ? {} : { said: "0" }) };
     }
   }
+  readWhole(st);
   // their one yes, to the brief as it stands
   st.briefYes = { order, at: AT, by: client, hash: marketingBriefHash(st) };
   const key = marketingChatKey(client, service);

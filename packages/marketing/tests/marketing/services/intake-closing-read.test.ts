@@ -23,11 +23,13 @@ const stored = async (service: never) => {
   return { store, r };
 };
 
+const UNREAD = "our check of your latest answers";
+
 describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
   it("sends each line with what it must hold and the words", async () => {
     const { r } = await stored(service as never);
-    const st = { ...r.record, turns: [{ from: "client" as const,
-      text: "I said it all here", at: r.record.startedAt }] };
+    const st = { ...r.record, review: undefined, turns: [{
+      from: "client" as const, text: "I said it all here", at: r.record.startedAt }] };
     const lines = marketingReadLines(st);
     expect(lines.length).toBeGreaterThan(5);
     for (const l of lines) {
@@ -40,11 +42,12 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
 
   it("a half answer keeps the door shut and names the part", async () => {
     const { store, r } = await stored(service as never);
-    const half = marketingReadLines(r.record)[0]!.field;
-    const verdict = marketingReadLines(r.record).map((l) =>
+    const unread = { ...r.record, review: undefined };
+    const half = marketingReadLines(unread)[0]!.field;
+    const verdict = marketingReadLines(unread).map((l) =>
       l.field === half ? { field: l.field, whole: false,
         missing: "the price of each" } : { field: l.field, whole: true });
-    const got = marketingReadApply(r.record, verdict);
+    const got = marketingReadApply(unread, verdict);
     if ("error" in got) throw new Error(got.error);
     expect(got.short).toEqual([`${half}: missing the price of each `
       + `(you had saved: ${SHAPED[half] ?? "Said by the client"})`]);
@@ -57,8 +60,9 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
   it("all whole opens it, and only a changed line is read again",
     async () => {
       const { store, r } = await stored(service as never);
-      const lines = marketingReadLines(r.record);
-      const got = marketingReadApply(r.record,
+      const unread = { ...r.record, review: undefined };
+      const lines = marketingReadLines(unread);
+      const got = marketingReadApply(unread,
         lines.map((l) => ({ field: l.field, whole: true })));
       if ("error" in got) throw new Error(got.error);
       expect(got.short).toEqual([]);
@@ -74,10 +78,52 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
         .toEqual([one]);
     });
 
+  it("no payment while a line's value has no yes from the reader",
+    async () => {
+      const { store, r } = await stored(service as never);
+      const owed = () => marketingListMissing(store, "client-read",
+        service as never);
+      const put = async (change: object) => {
+        const now = await store.get("client-read", "intake-chat",
+          marketingChatKey("client-read", service as never));
+        if (!now.ok) throw new Error("no list");
+        await store.replace("client-read", "intake-chat",
+          { ...now.record, ...change }, now.version);
+      };
+      const whole = r.record.review!.whole!;
+      // never read, or read with one line left without a yes
+      await put({ review: { ...r.record.review, whole: [] } });
+      expect(await owed()).toEqual([UNREAD]);
+      await put({ review: { ...r.record.review,
+        whole: whole.slice(1) } });
+      expect(await owed()).toEqual([UNREAD]);
+      // read whole, then the value changed
+      const one = whole[0]!.split(":")[0]!;
+      await put({ review: r.record.review, floor: { ...r.record.floor,
+        [one]: { ...r.record.floor[one]!, value: "another thing" } } });
+      expect(await owed()).not.toEqual([]);
+    });
+
+  it("an answer for a line that does not exist counts for nothing",
+    async () => {
+      const { r } = await stored(service as never);
+      const st = { ...r.record, review: undefined };
+      const lines = marketingReadLines(st);
+      const made = { field: "no-such-line", whole: true };
+      expect(marketingReadApply(st, [made, ...lines.slice(1).map((l) =>
+        ({ field: l.field, whole: true }))])).toHaveProperty("error");
+      const got = marketingReadApply(st, [made, ...lines.map((l) =>
+        ({ field: l.field, whole: true }))]);
+      if ("error" in got) throw new Error(got.error);
+      expect(got.whole).toHaveLength(lines.length);
+      expect(got.whole.join()).not.toContain("no-such-line");
+    });
+
   it("a line left unanswered is no answer at all", async () => {
     const { r } = await stored(service as never);
-    const got = marketingReadApply(r.record,
-      marketingReadLines(r.record).slice(1)
+    const unread = { ...r.record, review: undefined };
+    const got = marketingReadApply(unread,
+      marketingReadLines(unread).slice(1)
         .map((l) => ({ field: l.field, whole: true })));
     expect(got).toEqual({ error: expect.stringMatching(
       /did not answer every line/) });

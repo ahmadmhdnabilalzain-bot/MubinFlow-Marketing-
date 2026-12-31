@@ -28,12 +28,14 @@ const SAID = ["I'll send the details on whatsapp", "maybe later idk",
   "ba3deen", "ma adri", "mb 3arf", "inshallah bukra", "khalni afakir",
   "3adi", "tamam"];
 
-const TRUE = ["maybe 500 AED a box", "later this year we add catering",
+const TRUE = ["later this year we add catering",
   "pass holders get 10% off", "one second-hand bookshop with a cafe",
   "we check our website orders each morning and bake them the same day",
   "still and sparkling water, delivered to offices",
   "waiting rooms and lobbies, we furnish them",
   "not sure of the split, but mostly 40 villa owners a month",
+  "we open later on Fridays", "No Idea Studio and Later Cafe",
+  "not sure of the date, but it is a tailor shop for men in Deira",
   "بعدين نضيف التوصيل، أما الآن فالكيك فقط"];
 
 describe("a put-off or a word that says nothing", () => {
@@ -45,6 +47,26 @@ describe("a put-off or a word that says nothing", () => {
   });
 });
 
+/** How 920c6363e8 refused a put-off or a thin answer, frozen. */
+const OLD = [new RegExp("^((later|maybe|perhaps|tbd|not yet|not sure|"
+  + "not now|don't know|do not know|i don't know|i do not know|i'm not "
+  + "sure|to be (decided|confirmed))\\b.*|(i|we)('ll| will) (send|tell|"
+  + "share|give|check|let)\\b.*|لاحقا.*|لا أعرف.*)$"),
+new RegExp("^(we(('|’)?ll| will) see|good|as usual|the usual|as before|"
+  + "normal|whatever|you know( .{0,20})?)$")];
+const OLD_SAID = [...SAID, "later", "maybe next week", "perhaps in June",
+  "tbd", "not yet", "not now", "don't know", "do not know the number",
+  "I'm not sure yet", "to be confirmed", "we'll send it over",
+  "we will tell you", "I will let you know", "we will check", "لاحقاً",
+  "لاحقا إن شاء الله", "لا أعرف", "we'll see", "good", "as usual",
+  "the usual", "as before", "normal", "whatever", "you know the usual"];
+it("refuses all that was refused before", () => {
+  const was = OLD_SAID.filter((v) => OLD.some((r) =>
+    r.test(v.toLowerCase().replace(/[.!?]+$/, ""))));
+  expect(was.length).toBeGreaterThan(20);
+  expect(was.filter((v) => refused("offer", v) === undefined)).toEqual([]);
+});
+
 const later = (field: string, held: string, v: string) =>
   marketingFloorOf({ service: "paid-social", benchmarks: [], uploads: [],
     sector: "software", turns: [{ from: "client", text: v }],
@@ -52,11 +74,20 @@ const later = (field: string, held: string, v: string) =>
     never, { say: "", floor: [{ field, value: v }] }, "2026-12-31");
 
 describe("an answer put off after it was given", () => {
-  it.each(["let me check and tell you later", "بعدين",
-    "I don't know anymore"])("opens the line again: %s", (v) => {
-    expect(later("budget", "AED 5000 a month", v).floor["budget"])
-      .toBeUndefined();
+  const HELD = "AED 5000 a month";
+  it.each(["let me check that again", "I don't know any more",
+    "ما عاد أدري، خلني أتأكد"])("taken back, shown to confirm: %s", (v) => {
+    const r = later("budget", HELD, v);
+    expect(r.floor["budget"]).toEqual({ value: HELD, at: "2026-12-31" });
+    expect(r.prefilled?.["budget"]).toBe("read");
   });
+  it.each(["بعدين", "let me check and tell you later", "idk", "fine"])(
+    "not taken back, it stays closed: %s", (v) => {
+      const r = later("budget", HELD, v);
+      expect(r.floor["budget"]?.said).toBe("0");
+      expect(r.floor["budget"]?.value).toBe(HELD);
+      expect(r.prefilled?.["budget"]).toBeUndefined();
+    });
   it("never drops the examples already named", () => {
     expect(later("references", "Cafe Lune, its photos", "بعدين")
       .floor["references"]?.value).toBe("Cafe Lune, its photos");

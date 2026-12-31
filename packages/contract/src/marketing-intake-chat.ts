@@ -136,6 +136,17 @@ export const MarketingVisitorActions = z.array(z.strictObject({
 export type MarketingVisitorActions =
   z.infer<typeof MarketingVisitorActions>;
 
+/** The sections that list pages, one line a page: a long list of pages
+ * never breaks them. */
+const PAGE_SECTIONS = ["What we understood from your pages",
+  "ما فهمناه من صفحاتكم", "Pages we could not open in time",
+  "صفحات لم نتمكن من فتحها في الوقت"];
+const DraftBrief = z.record(marketingData(60),
+  // bound: count: a line a page the client named
+  marketingData(100_000)).refine((b) => Object.entries(b).every(([h, v]) =>
+  PAGE_SECTIONS.includes(h) || v.length <= 2000),
+{ message: "a brief section is at most 2000 characters" });
+
 /** The chat of one order. Key: the client. */
 export const MarketingIntakeChatState = z.strictObject({
   client: MarketingClientId,
@@ -170,7 +181,7 @@ export const MarketingIntakeChatState = z.strictObject({
   /** The exact list of what will be delivered, and its confirmation. */
   deliverables: MarketingDeliverables.optional(),
   /** The draft brief: the agent's own headings, its own words. */
-  brief: z.record(marketingData(60), marketingData(2000)),
+  brief: DraftBrief,
   /** The order headings and form fields were first recorded in: a
    * store may hand an object's keys back in another order. */
   rowOrder: z.strictObject({ brief: z.array(marketingData(60)),
@@ -283,7 +294,7 @@ export const MarketingSignedIntake = z.strictObject({
   deliverables: MarketingDeliverables.extend({
     confirmedSha256: MarketingDeliverables.shape.sha256,
     confirmedAt: Timestamp }),
-  brief: z.record(marketingData(60), marketingData(2000)),
+  brief: DraftBrief,
   uploads: z.array(MarketingIntakeUpload),
   needs: z.array(MarketingNeed).optional(),
   materials: z.array(MarketingMaterial).optional(),

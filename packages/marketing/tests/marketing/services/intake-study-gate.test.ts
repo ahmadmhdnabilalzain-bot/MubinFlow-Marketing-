@@ -2,6 +2,7 @@
 // every page they named has a reading or a try that failed, and what was
 // understood stands in the brief they read before their yes.
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { MarketingIntakeChatState } from "@payroll/contract";
 import { marketingBriefShown, MARKETING_UNDERSTOOD }
   from "../../../src/marketing";
 import { marketingBrowser }
@@ -209,5 +210,46 @@ describe("many pages", () => {
         running -= 1;
       });
     expect(most).toBe(3);
+  });
+});
+
+describe("the study's limits", () => {
+  const PAGES = Array.from({ length: 60 }, (_, i) =>
+    `page${i}.example`);
+  const over = async (floorOf: string, brief: string, open: () =>
+    Promise<unknown>, note?: (h: string, t: string) => void) =>
+    marketingStudyFault({ ports: (await chatRig([() => ({ say: "Hi?" })]))
+      .r.ports, client: CLIENT, order: "o-1" },
+    { client: CLIENT, order: "o-1", study: null, turns: [],
+      floor: { socialPages: { value: floorOf } },
+      brief: { [MARKETING_UNDERSTOOD]: brief } } as never,
+    { open } as never, note);
+  afterEach(() => { vi.useRealTimers(); });
+  it("stops at 60 seconds and says in the brief what it left", async () => {
+    const rows: string[] = [];
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    let done = false;
+    const run = over("slow.example", "", () => new Promise(() => {}),
+      (h, t) => rows.push(`${h}: ${t}`)).then((r) => { done = true;
+      return r; });
+    await vi.advanceTimersByTimeAsync(59_000);
+    expect(done).toBe(false);
+    await vi.advanceTimersByTimeAsync(2_000);
+    await run;
+    expect(rows).toEqual([
+      "Pages we could not open in time: https://slow.example"]);
+  });
+  it("asks which platform an @name alone is on", async () => {
+    expect(await over("@good.tailor", "", async () => {}))
+      .toMatch(/ask which platform @good\.tailor is on/);
+  });
+  it("keeps sixty pages, a line each", () => {
+    const brief = { [MARKETING_UNDERSTOOD]: PAGES.map((p) =>
+      `${p}: plain on phone and computer, a tailor`).join("\n") };
+    expect(brief[MARKETING_UNDERSTOOD]!.length).toBeGreaterThan(2000);
+    const state = MarketingIntakeChatState.shape.brief;
+    expect(state.safeParse(brief).success).toBe(true);
+    expect(state.safeParse({ Other: "x".repeat(2001) }).success)
+      .toBe(false);
   });
 });

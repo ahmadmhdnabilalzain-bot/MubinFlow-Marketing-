@@ -15,9 +15,9 @@ const ALL = ["all", "All of them", "everything", "all of it", "الكل",
   "كلها", "كل شي", "كل شيء", "جميعها"];
 
 const PICKS: [MarketingIntakeService, string][] = [
-  ["website", "branches"], ["paid-social", "emirates"],
+  ["paid-social", "emirates"],
   ["paid-social", "audience"], ["paid-social", "media"],
-  ["paid-social", "identity"], ["organic-social", "media"],
+  ["organic-social", "media"],
   ["organic-social", "occasions"], ["logo-identity", "usages"],
   ["logo-identity", "files"], ["website", "aiMedia"]];
 
@@ -29,6 +29,13 @@ describe("a line that picks from a known set closes on all", () => {
     for (const v of ALL) {
       expect(refused("website", f, v), v).toBeDefined();
     }
+  });
+  it("branches needs the places named, identity never takes all", () => {
+    for (const v of ALL) {
+      expect(refused("website", "branches", v), v).toBeDefined();
+      expect(refused("paid-social", "identity", v), v).toBeDefined();
+    }
+    expect(refused("website", "branches", "all emirates")).toBeUndefined();
   });
   it("organic audience asks who, so all is no answer there", () => {
     expect(refused("organic-social", "audience", "all")).toBeDefined();

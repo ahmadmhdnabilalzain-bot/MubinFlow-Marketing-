@@ -7,6 +7,7 @@ import {
 import { marketingLogoLacks } from "./logo-lacks";
 import type { MarketingStore } from "../ports";
 import { marketingBriefHash } from "./intake-chat-brief";
+import { marketingReadLines } from "./intake-chat-read";
 import { marketingIntakeLine, marketingIntakeOpen } from "./intake-lines";
 import { marketingOrderAsk } from "./service-order";
 
@@ -54,6 +55,10 @@ export async function marketingListMissing(
   } else if (out.length === 0 && service === "paid-social"
     && order !== undefined && !await budgetAgreed(s, client, order)) {
     out.push("your yes to the monthly ad budget");
+  }
+  // no money without the closing reader's yes to each value as it is
+  if (out.length === 0 && marketingReadLines(r.record).length > 0) {
+    out.push("our check of your latest answers");
   }
   return out;
 }
