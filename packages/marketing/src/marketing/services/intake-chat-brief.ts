@@ -80,3 +80,18 @@ export const marketingBriefHash = (st: MarketingIntakeChatState) =>
   createHash("sha256").update(text(st, {
     brief: Object.keys(st.brief).sort(),
     form: Object.keys(st.orderForm ?? {}).sort() })).digest("hex");
+
+/** The client's own answers alone: how our lines are worded, ordered or
+ * numbered is no part of it, so a yes outlives our changes to them. */
+export const marketingOwnHash = (st: MarketingIntakeChatState) =>
+  createHash("sha256").update(JSON.stringify([
+    Object.keys(st.floor).sort().map((k) => [k, st.floor[k]!.value]),
+    Object.keys(st.brief).sort().map((k) => [k, st.brief[k]]),
+    said(st.orderForm ?? {}), said(st.benchmarks),
+    st.deliverables?.list ?? []])).digest("hex");
+
+/** Whether their yes still stands for the record as it is. */
+export const marketingYesStands = (st: MarketingIntakeChatState,
+  yes: { hash: string; own?: string | undefined }) =>
+  yes.hash === marketingBriefHash(st)
+  || yes.own === marketingOwnHash(st);

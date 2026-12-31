@@ -83,10 +83,18 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     const first = says(chat(service), "offer", "yes");
     expect(says(first, "offer", "yes").floor["offer"]).toBeUndefined();
   });
-  it.each(["I don't know any", "I don't know of anyone", "ما أعرف أحد",
-    "ما في"])("closes rivals as none: %s", (v) => {
-    if (!has(service, "rivals")) return;
-    expect(says(chat(service), "rivals", v).floor["rivals"]?.value)
-      .toBe("none");
+  it.each([["rivals", "I don't know any"],
+    ["rivals", "I don't know of anyone"], ["rivals", "ما أعرف أحد"],
+    ["rivals", "ما في"], ["rivalLogos", "I don't know any rival logos"],
+    ["rivalLogos", "ما أعرف شعارات المنافسين"]])(
+    "closes %s as none: %s", (f, v) => {
+      if (!has(service, f)) return;
+      expect(says(chat(service), f, v).floor[f]?.value).toBe("none");
+    });
+  it("takes a payment way that starts with Later at once", () => {
+    if (!has(service, "payHow")) return;
+    const v = "Later payment with Tabby or cash";
+    expect(says(chat(service), "payHow", v).floor["payHow"]?.value)
+      .toBe(v);
   });
 });

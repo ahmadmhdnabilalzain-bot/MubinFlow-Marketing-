@@ -5,7 +5,7 @@
   "the start of a clause; alone: only as a whole clause."
  ],
  "begins": [
-  "later(?! this (year|month))",
+  "later(?! (this (year|month)|payment|closing))",
   "maybe",
   "perhaps",
   "not (yet|sure|now|decided)",
@@ -121,7 +121,12 @@
   "بكرا"
  ],
  "nones": [
-  "(i )?(don't|dont|do not) know (of )?(any|anyone|anybody)( of them)?",
+  "(i )?(don't|dont|do not) know (of )?(any|anyone|anybody)",
+  [
+   "(i )?(don't|dont|do not) know (of )?any ",
+   "(of them|rivals?|competitors?|(rival |their )?logos?)"
+  ],
+  "ما ?(أعرف|أدري) (شعارات|أسماء|لوقوهات)( المنافسين)?",
   "no one (that )?i know( of)?",
   "not that i know( of)?",
   "ما ?(أعرف|أدري|عندي) (أحد|حد)",

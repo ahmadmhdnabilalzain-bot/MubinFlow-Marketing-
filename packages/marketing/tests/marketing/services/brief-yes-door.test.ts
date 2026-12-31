@@ -4,7 +4,7 @@
 import { marketingChatKey } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
-  marketingBriefHash, marketingListMissing,
+  marketingBriefHash, marketingListMissing, marketingOwnHash,
 } from "../../../src/marketing";
 import { giveList, readWhole } from "./list-kit";
 
@@ -74,5 +74,21 @@ describe("a record confirmed before a line was added", () => {
     expect(await w.missing()).not.toEqual([]);
     delete w.rec().confirmedAt;
     expect((await w.missing()).join()).toContain("social pages");
+  });
+});
+
+describe("a yes is to the client's own answers", () => {
+  const PRINTED_AGAIN = "f".repeat(64);
+  it("stands when only our lines print otherwise", async () => {
+    const w = await world("website");
+    w.yes();
+    w.rec().briefYes.own = marketingOwnHash(w.rec());
+    // our question reworded, moved or taken out: other printed text
+    w.rec().briefYes.hash = PRINTED_AGAIN;
+    expect(await w.missing()).toEqual([]);
+    const [field] = Object.keys(w.rec().floor);
+    w.rec().floor[field!].value = "Changed after the yes";
+    readWhole(w.rec());
+    expect((await w.missing()).join()).toContain("your yes to the whole");
   });
 });

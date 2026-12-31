@@ -6,7 +6,7 @@ import {
 } from "@payroll/contract";
 import { marketingLogoLacks } from "./logo-lacks";
 import type { MarketingStore } from "../ports";
-import { marketingBriefHash } from "./intake-chat-brief";
+import { marketingYesStands } from "./intake-chat-brief";
 import { marketingReadLines } from "./intake-chat-read";
 import { marketingIntakeLine, marketingIntakeOpen } from "./intake-lines";
 import { marketingOrderAsk } from "./service-order";
@@ -50,7 +50,7 @@ export async function marketingListMissing(
   if (!r.record.confirmedAt) {
     out.push(`your confirmation of the ${name} answers`);
   } else if (out.length === 0 && (yes?.order !== r.record.order
-    || yes.hash !== marketingBriefHash(r.record))) {
+    || !marketingYesStands(r.record, yes))) {
     out.push(`your yes to the whole ${name} brief as it is now`);
   } else if (out.length === 0 && service === "paid-social"
     && order !== undefined && !await budgetAgreed(s, client, order)) {

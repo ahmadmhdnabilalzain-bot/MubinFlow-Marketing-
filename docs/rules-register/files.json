@@ -15482,7 +15482,7 @@
   },
   {
    "id": "org/intake/every-put-off.json",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "\"(i )?(really )?(don't|dont|do not) know\", ⏎ \" to|need ",

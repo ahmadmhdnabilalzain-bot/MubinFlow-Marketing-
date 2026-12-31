@@ -243,7 +243,7 @@ export {
 } from "./agreed-platforms";
 export { MARKETING_UNDERSTOOD, MARKETING_UNDERSTOOD_AR }
   from "./intake-study-gate";
-export { marketingBriefHash, marketingBriefShown }
+export { marketingBriefHash, marketingBriefShown, marketingOwnHash }
   from "./intake-chat-brief";
 export type { MarketingFormGuide, MarketingFormPort,
   MarketingOrderForm } from "./intake-chat-order-form";

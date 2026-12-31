@@ -42,7 +42,7 @@ import {
 } from "./intake-chat-sets";
 import { marketingMarkUploads } from "./consent-mark";
 import { marketingFormFiled } from "./intake-chat-order-form";
-import { marketingBriefHash } from "./intake-chat-brief";
+import { marketingBriefHash, marketingOwnHash } from "./intake-chat-brief";
 import { marketingSiteKept } from "./intake-chat-study";
 import {
   MARKETING_COLLEAGUE_OPEN, marketingColleagueOpen,
@@ -271,7 +271,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         confirmedLines: marketingLinesAsked(st),
-        briefYes: { order: st.order, ...yes },
+        briefYes: { order: st.order, ...yes, own: marketingOwnHash(st) },
         deliverables: { ...list, confirmedAt: at,
           confirmedSha256: marketingDeliverablesHash(list.list) },
         turns: [...st.turns, { from: "client", text: said, at }] }, st);

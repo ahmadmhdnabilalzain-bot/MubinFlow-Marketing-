@@ -254,7 +254,8 @@ export const MarketingIntakeChatState = z.strictObject({
   /** The client's one yes to the whole brief, before the link: the pay
    * door asks for it, for this order and this brief. */
   briefYes: z.strictObject({ order: marketingData(100), at: Timestamp,
-    by: marketingData(200), hash: marketingData(64) }).optional(),
+    by: marketingData(200), hash: marketingData(64),
+    own: marketingData(64).optional() }).optional(),
   /** The order's form as the chat holds it, filed at the yes. */
   // bound: id: a form field's name
   orderForm: z.record(z.string().max(40), z.unknown()).optional(),
