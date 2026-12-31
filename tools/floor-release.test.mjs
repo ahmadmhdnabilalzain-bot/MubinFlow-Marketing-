@@ -8,6 +8,7 @@ import path from 'node:path';
 import 'tsx';
 import { finish } from './floor-gate.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { pointedText } from './lib/points-testkit.mjs';
 import { holdRuled } from './lib/floor-hold.mjs';
 import { holdJudged } from './lib/judge-held.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
@@ -19,11 +20,11 @@ const { MarketingConsult } = await import(
   '../packages/contract/src/marketing-consult.ts');
 
 const ruling = (_, task) => (/"confirmed"|"takes"/.test(task) ? ''
-  : JSON.stringify({ stands: false, words: 'Cut.' }));
+  : pointedText(JSON.stringify({ stands: false, words: 'Cut.' })));
 const yes = (asked) => async (role, task) => {
   asked.push(task);
   return /"takes"/.test(task) ? '{"takes":true,"words":"Cutting."}'
-    : '{"confirmed":true,"words":"I have it."}';
+    : pointedText('{"confirmed":true,"words":"I have it."}');
 };
 
 /** A judge talk on a shelf, both sides silent on the ruling. */

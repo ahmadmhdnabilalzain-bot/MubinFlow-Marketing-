@@ -18,7 +18,8 @@ import { askAgain, judgeSeats, plain, talkShelf }
   from './talk-shelf.mjs';
 import { held, reopen, silentHeld } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
-import { goesOn, unasked, unlifted, waits } from './talk-state.mjs';
+import { goesOn, owedYes, unasked, unlifted, waits }
+  from './talk-state.mjs';
 import { refusedWhy } from './lift-words.mjs';
 import { liftFiled } from './talks.mjs';
 import { jobHome } from './job-home.mjs';
@@ -122,7 +123,9 @@ export function holdRuled(a, talk, seats) {
     return liftFloor(shelfOf(a.out), t, seats)
       .then((now) => holdRuled(a, now));
   }
-  if (held(t) || unlifted(t) || unasked(t)) return standRow(a, t);
+  if (held(t) || unlifted(t) || unasked(t) || owedYes(t)) {
+    return standRow(a, t);
+  }
   // no longer held, so its row goes; a stopped ruling keeps it
   const root = a.root ?? process.env.MF_JOBS_ROOT;
   if (t.stopped === undefined && root && a.job) {
@@ -191,7 +194,12 @@ async function comeBack(v, t, seats, put) {
  * missing is asked, and the maker takes the ruling up. Silence to it all
  * holds the talk again. */
 async function release(v, t, seats, put, words, by) {
-  const freed = plain(reopen(t, words, by));
+  // a side the engine counted silent has nothing to reopen: the words
+  // filed as released start its askings afresh
+  const freed = plain(held(t) || !owedYes(t) || t.turns.at(-1)?.reasked
+    ? reopen(t, words, by) : { ...t, turns: [...t.turns, { by,
+      kind: 'event', text: words, at: new Date().toISOString(),
+      released: true }] });
   put(freed);
   const { marketingTalkEnded, marketingTalkUp } = await import(
     '../../packages/engine/src/marketing/index.ts');

@@ -23,7 +23,7 @@ import { held, keepsRow, reasked, reopen, silent }
   from './talk-ruling.mjs';
 import { refusedWhy } from './lift-words.mjs';
 import { handedBack, superseded } from './talk-superseded.mjs';
-import { unlifted } from './talk-state.mjs';
+import { owedYes, unlifted } from './talk-state.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { talkAt } from './team-rows.mjs';
 import { talkMatter } from './picture-client.mjs';
@@ -255,7 +255,7 @@ const floorTalk = (verdict) => talkShelf(path.dirname(verdict))
  * about ('ask'), or an asking cut off before a word came ('cut'). */
 const waiting = (t) => {
   const last = t?.turns.at(-1);
-  if (t && (held(t) || last?.reasked)) return 'ask';
+  if (t && (held(t) || owedYes(t) || last?.reasked)) return 'ask';
   return last?.released ? 'cut' : undefined;
 };
 
