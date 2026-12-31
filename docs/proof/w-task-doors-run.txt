@@ -1,4 +1,4 @@
-node docs/proof/w-task-doors-run.mjs on e484dff514, PostgreSQL 16, the real
+node docs/proof/w-task-doors-run.mjs on b28e4606d7, PostgreSQL 16, the real
 worker loop.
 
 [model] no jobs folder is named: a run that dies would be asked again
