@@ -9,6 +9,12 @@ export const MARKETING_UNANSWERED_MS = 3_600_000;
 
 export const MARKETING_UNANSWERED = "unanswered ";
 
+/** Dollars and cents of a sum in millionths, in whole numbers only. */
+function usd(micros: number) {
+  const cents = Math.ceil(micros / 10_000);
+  return `${Math.floor(cents / 100)}.${String(cents % 100).padStart(2, "0")}`;
+}
+
 export async function marketingUnansweredTold(store: MarketingStore,
   client: string, at: string): Promise<void> {
   const l = await store.list(client, "media-attempt", (a) =>
@@ -34,7 +40,7 @@ export async function marketingUnansweredTold(store: MarketingStore,
     }
     if (!await marketingClientRow(store, client, subject, "A paid call "
       + `for "${a.asset}" (attempt ${a.attempt}, about USD ${
-        (a.estimate / 1e6).toFixed(2)}, sent ${a.madeAt}) was never `
+        usd(a.estimate)}, sent ${a.madeAt}) was never `
       + "answered, so nothing more is made for its piece. What the "
       + "provider made may be in the paid records; settled gives the call "
       + "up.", at)) {
