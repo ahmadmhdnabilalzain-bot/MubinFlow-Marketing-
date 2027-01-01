@@ -1,106 +1,56 @@
-// A piece made on a ruling is read after a killed run or a silent judge:
-// its maker is not handed the ruling again (pair-talk).
+// A pair talk with its tries used reads nothing new until it is released:
+// its row names the release and then the hand-in, in that order.
 import 'tsx';
-import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { test } from 'node:test';
 import { pairTalk } from './lib/pair-talk.mjs';
-import { ruledMet } from './lib/judge-talk.mjs';
-import { noAnswer } from './lib/seat-silence.mjs';
 
-const ORDER = 'Set the headline in the heavier face.';
+const say = async (_agent, c) => {
+  if (c.task.startsWith('The manager ruled')) {
+    return '{"takes":true,"words":"I will set it heavier."}';
+  }
+  if (c.task.includes('"settled"')) {
+    return '{"settled":true,"words":"Reads well."}';
+  }
+  if (c.task.startsWith('Rule on')) {
+    return '{"stands":false,"words":"Heavier face."}';
+  }
+  return c.task.includes('confirm')
+    ? '{"confirmed":true,"words":"ok"}' : 'noted';
+};
+const version = (name, outcome = 'lose') => ({ round: 1, version: name,
+  outcome, reasons: { verdict: [`weak type ${name}`] } });
 
-function seats(t, answers = {}) {
-  const asked = [];
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pair-ruled-'));
+test('after two noes, the row alone gets a new version read', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pair-mend-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  const say = async (agent, c) => {
-    asked.push({ agent, task: c.task });
-    const met = await answers.meet?.(c);
-    if (met !== undefined) return met;
-    const { maker = true, asker = true } = answers;
-    if (c.task.startsWith('The manager ruled')) {
-      return JSON.stringify({ takes: maker,
-        words: maker ? 'I will set it heavier.' : 'I will not.' });
-    }
-    if (c.task.includes('"settled"')) {
-      return JSON.stringify({ settled: asker, words: asker
-        ? 'It reads well now.' : 'Still thin.' });
-    }
-    if (c.task.startsWith('Rule on')) {
-      return JSON.stringify({ stands: false, words: ORDER });
-    }
-    if (c.task.includes('confirm')) {
-      return '{"confirmed": true, "words": "understood"}';
-    }
-    return 'noted';
-  };
-  return { file: path.join(dir, 'row.json'), say, asked };
-}
-const handed = (asked) => asked.filter((x) => x.agent === 'logo-designer'
-  && x.task.startsWith('The manager ruled'));
-const lost = (round, version) => ({ round, version, outcome: 'lose',
-  reasons: { verdict: ['weak type'] } });
-
-async function ruled(t, answers) {
-  const s = seats(t, answers);
-  fs.writeFileSync(s.file, '{}');
+  process.env.MF_JOBS_ROOT = dir;
+  process.env.MF_SPEND_ROOT = path.join(dir, 'spend');
+  const file = path.join(dir, 'row.json');
+  fs.writeFileSync(file, '{}');
   let talk;
   const run = async (v) => {
-    talk = await pairTalk(s.file, v, { maker: 'logo-designer', say: s.say });
-    return talk;
+    talk = await pairTalk(file, v, { maker: 'logo-designer', say,
+      job: 'J1' });
+    process.exitCode = 0;
   };
-  for (let n = 1; n <= 8 && talk?.stands !== false; n += 1) {
-    await run(lost(n, 'one'));
+  for (let n = 0; n < 8 && talk?.stands !== false; n += 1) {
+    await run(version('one'));
   }
-  assert.equal(talk.stands, false);
-  return { ...s, run, talk };
-}
-
-
-/** The ruled talk, then the new piece: its reading silent `hush` times,
- * or the run killed at it. */
-async function newPiece(t, { hush = 0, kill = false }) {
-  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
-  const answers = {};
-  const s = await ruled(t, answers);
-  let quiet = hush;
-  let die = kill;
-  let dead;
-  answers.meet = (c) => {
-    if (!c.task.includes('"settled"')) return undefined;
-    if (die) {
-      die = false;
-      dead = fs.readFileSync(s.file);
-      throw new Error('killed');
-    }
-    if (quiet) {
-      quiet -= 1;
-      throw noAnswer('the judge gave no answer');
-    }
-    return undefined;
-  };
-  let talk;
-  for (let n = 0; n < 9; n += 1) {
-    talk = await s.run({ ...lost(9 + n, 'two'), outcome: 'win' })
-      .catch(() => talk);
-    // a killed run writes nothing more
-    if (dead) {
-      fs.writeFileSync(s.file, dead);
-      dead = undefined;
-    }
-    t.mock.timers.tick(240 * 3600_000);
-  }
-  assert.deepEqual([quiet, die], [0, false], 'every fault was met');
-  assert.equal(handed(s.asked).length, 1, 'the maker is handed it once');
-  assert.equal(ruledMet(talk), true, talk.turns.at(-1).text);
-}
-
-test('a run killed at the reading reads the same piece',
-  (t) => newPiece(t, { kill: true }));
-for (const hush of [1, 4]) {
-  test(`a reader silent ${hush} times reads the same piece`,
-    (t) => newPiece(t, { hush }));
-}
+  await run(version('two'));
+  await run(version('three'));
+  await run(version('four', 'win'));
+  assert.ok(!talk.acted, 'spent: nothing more is read by itself');
+  const [{ why }] = JSON.parse(fs.readFileSync(path.join(dir, 'internal',
+    'J1', 'held.json'), 'utf8'));
+  const release = /Release it with: (cd .*?) #/.exec(why)?.[1];
+  assert.ok(release, why);
+  assert.ok(why.indexOf(release) < why.indexOf('hand it in with'), why);
+  execSync(release, { stdio: 'pipe' });
+  await run(version('four', 'win'));
+  assert.ok(talk.acted, JSON.stringify(talk.turns.slice(-4)));
+});

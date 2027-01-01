@@ -80,6 +80,7 @@ function talkOn(d, { id, dropper, writer, mine }, talks) {
   const own = { model: writer.model, system: writer.system };
   const seats = doorSeats(({ agent, ...q }) => metered(d)(agent, q), RULING);
   return settle(talks, { id, channel: 'cards-drop', opener: dropper,
+    save: () => d.saveTalks?.(talks),
     answerer: writer.role, about: JSON.stringify(drops.map((x) => x.said)),
     material: () => JSON.stringify(drops),
     fact: mine.flatMap((x) => x.faults).join('; '),

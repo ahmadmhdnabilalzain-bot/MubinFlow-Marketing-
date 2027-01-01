@@ -4,6 +4,7 @@
 import 'tsx';
 import './lib/open-hold-for-tests.mjs';
 import assert from 'node:assert/strict';
+import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -83,7 +84,9 @@ async function road(t) {
   take('ruled');
   const release = () => releaseFile(at('J1-pictures.talks.json'),
     'One more take.', 'account-manager', talk().id);
-  return { state, run, take, talk, release };
+  const row = () => JSON.parse(fs.readFileSync(at('order.json'), 'utf8'))
+    .approvals.find((r) => r.matter === talk().id);
+  return { state, run, take, talk, release, row, dir, copy };
 }
 
 test('killed before the read: the take is read, nothing bought again',
@@ -97,6 +100,72 @@ test('killed before the read: the take is read, nothing bought again',
     assert.deepEqual(w.state.read, ['killed', 'yes']);
     assert.equal(w.state.reviews, had + 1, 'one judgement of the take');
     assert.ok(w.talk().acted, JSON.stringify(w.talk().turns));
+  });
+
+/** Kills the run after its first change on disk once the checker has
+ * answered: what is there then is all the next run finds. */
+function killNext(t, w) {
+  const { writeFileSync, renameSync } = fs;
+  const die = (hit) => {
+    if (!w.armed || !hit) return;
+    w.armed = false;
+    w.killed = true;
+    fs.cpSync(w.dir, w.copy, { recursive: true });
+    // a dead run's locks are stale; this process is still alive
+    fs.readdirSync(w.copy, { recursive: true }).map(String)
+      .filter((f) => f.endsWith('.lock'))
+      .forEach((f) => fs.rmSync(path.join(w.copy, f), { recursive: true }));
+    throw new Error('the run was killed');
+  };
+  t.mock.method(fs, 'writeFileSync', (file, ...rest) => {
+    writeFileSync(file, ...rest);
+    die(/\.ruled-take|\.met-/.test(String(file)));
+  });
+  t.mock.method(fs, 'renameSync', (from, to) => {
+    renameSync(from, to);
+    die(String(to).endsWith('talks.json'));
+  });
+}
+
+test('killed at the first change after the no: the no is not lost',
+  async (t) => {
+    const w = await road(t);
+    w.state.said = () => {
+      w.armed = !w.killed;
+      return 'no';
+    };
+    const had = w.state.reviews;
+    killNext(t, w);
+    for (let i = 0; i < 4; i += 1) await w.run();
+    assert.ok(w.killed);
+    assert.equal(w.state.reviews, had + 1, 'one judgement of the take');
+    assert.ok(w.talk().turns.some((x) => x.text
+      === 'No further take is bought: two are made.'),
+    JSON.stringify(w.talk().turns.slice(-5).map((x) => x.text)));
+    const reads = w.state.read.length;
+    w.state.said = () => 'yes';
+    w.release();
+    await w.run();
+    assert.equal(w.state.read.length, reads, 'the old take is not re-read');
+    w.take('after the release');
+    await w.run();
+    await w.run();
+    assert.ok(w.talk().acted, JSON.stringify(w.talk().turns.slice(-5)));
+  });
+
+test('killed at the first change after the yes: the talk still closes',
+  async (t) => {
+    const w = await road(t);
+    w.state.said = () => {
+      w.armed = !w.killed;
+      return 'yes';
+    };
+    const had = w.state.reviews;
+    killNext(t, w);
+    for (let i = 0; i < 3; i += 1) await w.run();
+    assert.ok(w.killed);
+    assert.equal(w.state.reviews, had + 1, 'one judgement of the take');
+    assert.ok(w.talk().acted, JSON.stringify(w.talk().turns.slice(-5)));
   });
 
 test('silent, then yes: the same take closes the talk', async (t) => {
@@ -130,6 +199,24 @@ test('silent, then no: held with a row; released, a new take closes it',
     assert.equal(w.state.read.at(-1), 'yes');
     assert.ok(w.talk().acted, JSON.stringify(w.talk().turns));
   });
+
+test('after the no, the row alone gets the new file read', async (t) => {
+  const w = await road(t);
+  const said = ['no'];
+  w.state.said = () => said.shift() ?? 'yes';
+  await w.run();
+  const { why } = w.row();
+  const cmd = (name) => new RegExp(`${name} with: (cd .*?) #`).exec(why)?.[1];
+  const [release, handIn] = [cmd('Release it'), cmd('hand it in')];
+  assert.ok(release && handIn, why);
+  assert.ok(why.indexOf(release) < why.indexOf(handIn), why);
+  // step one, exactly as printed; step two is this review, run again
+  execSync(release, { stdio: 'pipe' });
+  w.take('after the release');
+  await w.run();
+  assert.equal(w.state.read.at(-1), 'yes', why);
+  assert.ok(w.talk().acted, JSON.stringify(w.talk().turns));
+});
 
 test('a checker silent four times: the manager reads in its place',
   async (t) => {

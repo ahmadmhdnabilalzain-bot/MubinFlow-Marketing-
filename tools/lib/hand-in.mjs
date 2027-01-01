@@ -4,6 +4,7 @@
 // The command runs as copied, in a shell that holds nothing: it says where
 // it runs from, the settings it reads and this Node. What follows it is a
 // shell comment, so the rest of the row does it no harm.
+import path from 'node:path';
 import { repoRoot } from './repo-root.mjs';
 import { ruledText } from './talk-state.mjs';
 
@@ -37,4 +38,14 @@ export const byCommand = (command = commandNow()) => `Hand it in with: ${
 /** What the row of a talk waiting on a hand-in says. */
 export const handInWhy = (talk, maker, command) => `${talk.id} is held `
   + `until ${maker} hands in a new piece. ${byCommand(command)} the `
+  + `manager's ruling: "${ruledText(talk)}"`;
+
+/** What the row says once the tries are used: a new piece is read only
+ * after the talk of `file` is released. Both steps, in their order, each a
+ * command that runs as is. */
+export const releaseThenHandInWhy = (talk, file, command = commandNow()) =>
+  `${talk.id} is held: a new piece is read only once the talk is released. `
+  + `Release it with: ${toolCommand(['tools/talk-reopen.mjs',
+    path.resolve(file), '--talk', talk.id, '--by', 'account-manager',
+    '--words', 'One more try.'])} # Then hand it in with: ${command} # the `
   + `manager's ruling: "${ruledText(talk)}"`;

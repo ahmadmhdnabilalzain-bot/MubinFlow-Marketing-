@@ -33,8 +33,9 @@ const planned = { ok: true, record: { calls: [] }, plan: {
 function builds(t) {
   const { ctx, dir } = scratch(t);
   const shot = path.join(dir, 'shot.png');
-  const seen = { pages: 0, looks: 0, said: () => 'no', read: [] };
+  const seen = { pages: 0, looks: 0, said: () => 'no', read: [], dir };
   const copy = `${dir}-dead`;
+  seen.copy = copy;
   t.after(() => fs.rmSync(copy, { recursive: true, force: true }));
   const draft = stepAsk(async () => ({ costUsd: 0,
     text: page(seen.pages += 1) }));
@@ -140,4 +141,46 @@ test('no twice holds the talk: no page is bought that nobody reads',
     assert.match(got.message, /our own team/);
     assert.equal(w.seen.pages, had + 2, 'two pages on the ruling');
     assert.equal(w.seen.read.at(-1), String(had + 2));
+  });
+
+test('killed at the first change after a no: the no is not lost',
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: T0 });
+    const w = builds(t);
+    const had = await w.ruledOn();
+    const { writeFileSync, renameSync } = fs;
+    let armed = false;
+    let dead = false;
+    const die = (hit) => {
+      if (!armed || !hit) return;
+      armed = false;
+      dead = true;
+      fs.cpSync(w.seen.dir, w.seen.copy, { recursive: true });
+      // a dead run's locks are stale; this process is still alive
+      fs.readdirSync(w.seen.copy, { recursive: true }).map(String)
+        .filter((f) => f.endsWith('.lock')).forEach((f) => fs.rmSync(
+          path.join(w.seen.copy, f), { recursive: true, force: true }));
+      throw new Error('the run was killed');
+    };
+    t.mock.method(fs, 'writeFileSync', (file, ...rest) => {
+      writeFileSync(file, ...rest);
+      die(String(file).includes('ruled-page'));
+    });
+    t.mock.method(fs, 'renameSync', (from, to) => {
+      renameSync(from, to);
+      die(String(to).endsWith(path.join('interaction-trial', 'talks.json')));
+    });
+    w.seen.said = () => {
+      armed = !dead;
+      w.seen.said = () => 'yes';
+      return 'no';
+    };
+    await w.run(20);
+    await w.run(200);
+    await w.run(400);
+    assert.ok(dead);
+    assert.equal(w.seen.read.filter((n) => n === String(had + 1)).length, 1,
+      'the refused page is not read again');
+    assert.equal(w.seen.pages, had + 2, 'the no buys one more');
+    assert.ok(w.talk().acted, JSON.stringify(w.talk().turns.slice(-5)));
   });

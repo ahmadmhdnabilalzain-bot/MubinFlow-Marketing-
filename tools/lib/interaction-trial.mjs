@@ -142,13 +142,15 @@ const newPage = (dir, file, judge) => {
   const mark = path.join(dir, 'ruled-page.sha256');
   const print = () => createHash('sha256').update(made(fs.existsSync(file)
     ? fs.readFileSync(file) : '')).digest('hex');
-  const built = async () => {
+  const built = async (_, t) => {
     const now = print();
     if (!fs.existsSync(mark)) {
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(mark, now);
     }
-    if (fs.readFileSync(mark, 'utf8') === now) {
+    // the page ruled on, or one the director's filed no was given on
+    if (fs.readFileSync(mark, 'utf8') === now
+      || t.turns.some((x) => x.page === now)) {
       return later('the new page is not built yet');
     }
     return acted({ event: 'A new page was built on the ruling.' });
@@ -160,8 +162,9 @@ const newPage = (dir, file, judge) => {
     // rebuilt while it was looked at: nobody saw that page
     if (yes && print() !== now) throw new NotDue(t.asker);
     // a page the director refused is never read a second time
+    // its print rides on the no itself, so one save carries both
     if (!yes && !t.turns.slice(had).some((x) => x.silent)) {
-      fs.writeFileSync(mark, now);
+      t.turns.slice(had).findLast((x) => x.refusal).page = now;
     }
     return yes;
   };
