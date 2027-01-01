@@ -45,7 +45,10 @@ export async function replyTalk(o) {
   // one, this answer is new and is read
   const open = talks.length && unsettled(talks.at(-1))
     && !talks.at(-1).replacedBy;
-  let text = o.reply;
+  // a reply corrected and not yet passed is kept on its talk
+  const from = tagOf(o.reply);
+  const kept = open ? talks.at(-1).mended : undefined;
+  let text = kept?.from === from ? kept.text : o.reply;
   const points = JSON.stringify(o.points);
   const covers = o.covers?.length > 1 ? `\n\n--- it answers the client `
     + `messages ${o.covers.join(', ')} ---` : '';
@@ -98,6 +101,11 @@ export async function replyTalk(o) {
   try {
     done = await settle(talks, spec);
   } finally {
+    const last = talks.at(-1);
+    if (last && text !== o.reply) {
+      last.mended = { from, text };
+      await save?.();
+    }
     if (o.book.draft) await copied(o.book);
     await rows(o, talks);
   }
