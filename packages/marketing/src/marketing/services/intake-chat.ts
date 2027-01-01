@@ -69,7 +69,12 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
    * act, it runs once more where they are still unanswered; the words
    * stay kept either way. */
   const answered = async (ref: string, state: MarketingIntakeChatState,
-    seen?: boolean, fault?: unknown) => {
+    seen?: boolean, fault?: unknown, wrote = Infinity) => {
+    // another tab's turn came after what was just written and answered
+    // it: never a second reply
+    if (state.turns.length > wrote && state.turns.at(-1)?.from === "agent") {
+      return marketingOk({ state, say: "" });
+    }
     const one = await advance(state, structuredClone(state), seen, fault);
     if (one.ok || one.code !== "changed") return one;
     const now = await load(ref);
@@ -103,12 +108,16 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         waits.order, at, said);
     }
     await marketingProfileLinks(d.profile, held.record, safe.words);
-    const kept = await spoken(client, at, (now) => ({ ...now,
-      ready: false, turns: [...now.turns, ...said] }));
+    let wrote = 0;
+    const kept = await spoken(client, at, (now) => {
+      const turns = [...now.turns, ...said];
+      wrote = turns.length;
+      return { ...now, ready: false, turns };
+    });
     if (!kept.ok) return marketingRefuse("store-failed", kept.message);
     return kept.state.status !== "open"
       ? told(client, at, safe.words)
-      : answered(client, kept.state, safe.seen);
+      : answered(client, kept.state, safe.seen, undefined, wrote);
   };
   const confirm = marketingConfirm(d, { core, after, words: reply });
 
@@ -210,8 +219,12 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           x.bytes));
       }
       await marketingUnreadRows(d.ports.store, filed.state, readings, at);
-      const read = await add((now) =>
-        marketingReadingsLaid(now, readings, at));
+      let wrote = 0;
+      const read = await add((now) => {
+        const laid = marketingReadingsLaid(now, readings, at);
+        wrote = laid.turns.length;
+        return laid;
+      });
       if (!read.ok) return marketingRefuse("store-failed", read.message);
       await marketingProfileLinks(d.profile, read.state, safe.words);
       const refused = readings.map((r) => r.refused).find(Boolean);
@@ -221,7 +234,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return told(ref, at, safe.words);
       }
       // its own copy: the turn edits the one it is given
-      return answered(ref, read.state, safe.seen, fault);
+      return answered(ref, read.state, safe.seen, fault, wrote);
     },
     /** The agent tries again after it was refused or gave no answer,
      * while the chat is open; a chat that is over closes its row. */
