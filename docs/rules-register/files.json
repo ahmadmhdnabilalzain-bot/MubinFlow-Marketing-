@@ -25597,9 +25597,9 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "* carries its mark, so that two such names never share a ",
-    "key. */ ⏎ * of its content and message tables must say a ",
-    "type and a language the"
+    "* whole or in part, carries its mark, so that two such ",
+    "names never share ⏎ * of its content and message tables ",
+    "must say a type and a language the"
    ],
    "check": "code",
    "evidence": [
@@ -29852,6 +29852,10 @@
    "check": "code",
    "evidence": [
     [
+     "packages/marketing/tests/marketing/services/order-gates.",
+     "test.ts"
+    ],
+    [
      "packages/marketing/tests/marketing/services/reads-that-f",
      "ail.test.ts"
     ]
@@ -30447,11 +30451,12 @@
     "/** True where our team turned this file down: it never ",
     "goes out, whatever"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-gates.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -30478,11 +30483,12 @@
     "// document of the roster, and the tool refuses a pass ",
     "whose earlier"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-gates.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -31611,11 +31617,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/job-of.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// made from. Named only where they agree: a number is ",
-    "never guessed."
+    "never guessed. ⏎ * where that names none (an old record is ",
+    "never guessed). A row's step,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32160,6 +32167,20 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/order-of.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// before every task carried its order) they are the same ",
+    "only if one ⏎ // unknown is never taken as yes: the ",
+    "account manager is asked, once."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/order-of.test.ts"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/pack-gate-pieces.ts",
    "rules": 2,
    "kinds": "all",
@@ -32203,6 +32224,25 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/piece-work.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* order never passes on an earlier month's documents. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-proper",
+     "ty.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/two-months-a",
+     "ds.test.ts"
+    ]
    ]
   },
   {
@@ -32270,10 +32310,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/post-files.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// never another order's (piece-work.ts)."
+    "// never another order's (piece-work.ts). ⏎ // one name ",
+    "only: records with a job and without are never joined"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32287,8 +32328,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "* order: another order's work is never taken. */ ⏎ // ",
-    "unread is never \"nothing was sent back\": the post waits"
+    "// unread is never \"nothing was sent back\": the post waits ",
+    "⏎ // is never left in silence"
    ],
    "check": "code",
    "evidence": [
@@ -33768,11 +33809,12 @@
     "in an answer. ⏎ * both in, so one host's attempts are ",
     "never another's. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-gates.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -33988,6 +34030,10 @@
     [
      "packages/marketing/tests/marketing/services/hv-attention",
      "-hold.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/order-gates.",
+     "test.ts"
     ]
    ]
   },
@@ -46044,7 +46090,7 @@
   },
   {
    "id": "packages/worker-service/src/silence.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "// the move on the document and tells the client. It never ",

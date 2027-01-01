@@ -84,7 +84,8 @@ export async function marketingPostIdFor(ops: MarketingStoreOps,
   if (job && job === cal.jobNumber) return plain;
   // two calendars naming a slot are two posts, whatever is on record
   const l = await ops.list(client, "document", (d) =>
-    d.envelope.artifact === "content-calendar" && names(d as Named, marketingSlotKey(slot.id)));
+    d.envelope.artifact === "content-calendar" && names(d as Named,
+      marketingSlotKey(slot.id)));
   if (!l.ok) throw new Error(marketingUnreadNote(client,
     "the document records").why);
   const theirs = new Set(l.records.map((r) => r.record.jobNumber ?? ""));
