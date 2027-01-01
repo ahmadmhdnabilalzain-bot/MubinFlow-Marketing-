@@ -63,8 +63,7 @@ async function orderCase(h: Host, client: string, of: string) {
   // the order file's amendments stand in the one list, by date
   return { brief, words: marketingWordsShown(got),
     merged: (later: typeof got.said) => marketingWordsShown({ ...got,
-      said: [...got.said, ...later]
-        .sort((a, b) => a.at.localeCompare(b.at)) }) };
+      said: [...got.said, ...later] }) };
 }
 
 /** A ruling with no order is our fault, not the client's: one row for

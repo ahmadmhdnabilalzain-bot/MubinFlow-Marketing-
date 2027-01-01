@@ -67,8 +67,11 @@ export type MarketingOrderWords = {
 type Loose = { kind: string; at: string; text: string;
   state?: MarketingSaidState | undefined };
 
+// a day with no time stands after that (UAE) day's words
+const placed = (at: string) =>
+  at.length === 10 ? `${at}T19:59:59.999Z` : at;
 const byTime = <T extends { at: string }>(all: T[]) =>
-  all.sort((a, b) => a.at.localeCompare(b.at));
+  all.sort((a, b) => placed(a.at).localeCompare(placed(b.at)));
 
 async function everything(store: Read, client: string,
   of: string | undefined) {
@@ -179,14 +182,15 @@ export function marketingWordsShown(w: {
   ended?: ReadonlySet<string> }, headed = false): string[] {
   const over = !headed && w.order !== undefined && w.ended?.has(w.order)
     ? ["This order has ended."] : [];
+  const said = byTime([...w.said]);
   if (!w.several) {
-    return [...over, ...block(byTime([...w.said, ...w.loose.map((l) =>
+    return [...over, ...block(byTime([...said, ...w.loose.map((l) =>
       ({ from: "client", text: l.text, at: l.at, state: l.state }))]))];
   }
-  const orders = headed ? [...new Set(w.said.map((t) => t.order!))] : [];
+  const orders = headed ? [...new Set(said.map((t) => t.order!))] : [];
   return [...over, ...headed ? orders.flatMap((o) => [
     `Order ${o}${w.ended?.has(o) ? " (ended)" : ""}:`,
-    ...block(w.said.filter((t) => t.order === o))]) : block(w.said),
+    ...block(said.filter((t) => t.order === o))]) : block(said),
   ...w.loose.length ? [LOOSE, ...w.loose.map((l) =>
     `${day(l.at)}, ${l.kind}: ${l.text}`
     + `${l.state ? ` [${l.state}]` : ""}`)] : []];

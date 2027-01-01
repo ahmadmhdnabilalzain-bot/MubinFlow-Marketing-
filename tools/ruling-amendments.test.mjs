@@ -15,9 +15,13 @@ test('the amendments stand beside the words of the order', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'amend-'));
   const dir = path.join(root, 'clients', 'C-0001', 'jobs', `${JOB}-site`);
   fs.mkdirSync(dir, { recursive: true });
+  const change = { kind: 'brand', action: 'change', name: 'colour' };
   fs.writeFileSync(path.join(dir, 'order.json'), JSON.stringify({
+    // the council ran again with the first only
+    councilAmendments: 1,
     amendments: [{ date: '2026-12-09', by: 'Client', said: 'NO GOLD NOW',
-      changes: [{ kind: 'brand', action: 'change', name: 'colour' }] }] }));
+      changes: [change] }, { date: '2026-12-10', by: 'Client',
+      said: 'BIGGER LOGO', changes: [change] }] }));
   const got = await withOrderWords({ client: 'c1', order: 'o1' },
     async () => ({ brief: 'B', words: ['CHAT WORDS'],
       merged: (later) => ['CHAT WORDS',
@@ -27,5 +31,7 @@ test('the amendments stand beside the words of the order', async () => {
   assert.match(got, /CHAT WORDS/);
   // one list with the words, no block of its own after it
   assert.match(got, /CHAT WORDS\n2026-12-09 NO GOLD NOW [^\n]*\[done\]/);
+  // not applied yet: still asked
+  assert.match(got, /2026-12-10 BIGGER LOGO [^\n]*\[open\]/);
   assert.doesNotMatch(got, /later changes on this order/);
 });

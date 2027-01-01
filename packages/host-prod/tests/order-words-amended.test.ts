@@ -23,6 +23,7 @@ it("puts an amendment in the one dated list", async () => {
     ({ from: "client", text, at: `${day}T09:00:00.000Z` });
   const record = { client: "c1", order: "w1", service: "website",
     turns: [chat("ADD GOLD", "2026-12-01"),
+      chat("SAME DAY", "2026-12-03"),
       chat("BIGGER LOGO", "2026-12-05")] };
   const store = new Proxy(h.ports.store, { get: (s, k) => k !== "list"
     ? Reflect.get(s, k) : (c: string, kind: string, keep?: never) =>
@@ -33,6 +34,7 @@ it("puts an amendment in the one dated list", async () => {
   const shown = await forOrder(own, "c1", "w1", "website", () => asRuling(
     async () => chatFirst(async () => ruledTask("q", { job: JOB, root }))));
   expect(shown).toMatch(
-    /ADD GOLD\n2026-12-03, Client: NO GOLD NOW[^\n]*\n[^\n]*BIGGER LOGO/);
+    // a day with no time: after that day's words
+    /SAME DAY[^\n]*\n2026-12-03, Client: NO GOLD NOW[^\n]*\n[^\n]*BIGGER/);
   expect(shown).not.toMatch(/later changes on this order/);
 }, 120_000);

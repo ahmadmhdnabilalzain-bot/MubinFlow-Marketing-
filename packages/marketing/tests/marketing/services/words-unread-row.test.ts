@@ -35,3 +35,26 @@ it("drops each matter as it is ruled, and closes with the last",
     await read("talk-b");
     expect((await row())[0]!.closedAt).toBeDefined();
   });
+
+it("lists both matters that fail at one moment on a closed row",
+  async () => {
+    const real = marketingMemoryStore();
+    let broken = true;
+    const store = new Proxy(real, { get: (t, k) => k !== "list"
+      ? Reflect.get(t, k) : (c: string, kind: string, keep?: never) =>
+        broken && kind === "intake-chat"
+          ? Promise.resolve({ ok: false, code: "unavailable",
+            message: "down" })
+          : t.list(c, kind as never, keep) });
+    const read = (matter: string) => marketingMatterSeen(store, "c1",
+      undefined, "work", false, { matter });
+    await expect(read("talk-a")).rejects.toThrow();
+    broken = false;
+    await read("talk-a");
+    broken = true;
+    await Promise.allSettled([read("talk-b"), read("talk-c")]);
+    const l = await real.list("c1", "alarm");
+    const figures = l.ok ? l.records.map((r) =>
+      (r.record as { figures: string }).figures).join() : "";
+    expect(figures).toMatch(/Matters waiting: talk-b, talk-c\./);
+  });

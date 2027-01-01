@@ -89,6 +89,16 @@ async function ruled(store: Store, client: string, what: string,
     new Date().toISOString());
 }
 
+let writing: Promise<unknown> = Promise.resolve();
+
+/** The row is read and written whole: one writer at a time, or two
+ * matters failing at once would each list only itself. */
+function inTurn<T>(work: () => Promise<T>): Promise<T> {
+  const next = writing.then(work, work);
+  writing = next.catch(() => undefined);
+  return next;
+}
+
 /** `read`, or the refusal told: the next pass reads again. */
 async function told<T>(store: Store, client: string, what: string,
   matter: string, read: () => Promise<T>): Promise<T> {
@@ -99,12 +109,14 @@ async function told<T>(store: Store, client: string, what: string,
     const why = (e as Error).message;
     // the matter's own row asks which order: no second row
     if (e instanceof MarketingOrderAsked) throw new MarketingUnread(why);
-    const row = await missRow(store, client, what);
-    await tell(store, client, what, row.subject, why,
-      [...new Set([...row.waiting, matter])]);
+    await inTurn(async () => {
+      const row = await missRow(store, client, what);
+      await tell(store, client, what, row.subject, why,
+        [...new Set([...row.waiting, matter])]);
+    });
     throw new MarketingUnread(why);
   }
-  await ruled(store, client, what, matter);
+  await inTurn(() => ruled(store, client, what, matter));
   return got;
 }
 

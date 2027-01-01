@@ -50,11 +50,15 @@ const orderOf = (dir) => {
 };
 
 // the client's later changes are kept on the order file only: each is a
-// dated word of theirs, made, that the host puts among the others
+// dated word of theirs that the host puts among the others. Done once
+// the council has run again with it, else still open
 function amended(at) {
   const dir = at.job && at.root ? jobDir(at.root, at.job) : null;
-  return amendmentsOf(orderOf(dir)).map((a) => ({ from: 'client',
-    at: a.date, state: 'done', text: `${a.said} (amendment: ${
+  const order = orderOf(dir);
+  const seen = order?.councilAmendments ?? 0;
+  return amendmentsOf(order).map((a, i) => ({ from: 'client',
+    at: a.date, state: i < seen ? 'done' : 'open',
+    text: `${a.said} (amendment: ${
       (a.changes ?? []).map(changeText).join('; ')})` }));
 }
 
