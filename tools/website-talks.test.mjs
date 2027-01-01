@@ -25,6 +25,7 @@ const newConcept = (dir) => {
 
 test('R4: a changed concept carries the open talk on, never drops it',
   async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const { ctx, dir } = scratch(t);
     const stopped = deps({ review: () => ({ score: 60,
       adjustments: [POINT] }), adjust: () => { throw new Error('stop'); } });
@@ -32,6 +33,8 @@ test('R4: a changed concept carries the open talk on, never drops it',
     const [open] = talksOf(dir);
     assert.equal(open.state, 'open');
     newConcept(dir);
+    // the call that broke waits its time, whatever is new
+    t.mock.timers.tick(11 * 60_000);
     const got = await interactionStep(ctx, deps());
     assert.equal(got.ok, true, `second run: ${got.message}`);
     const after = talksOf(dir);

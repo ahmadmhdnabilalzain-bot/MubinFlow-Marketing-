@@ -33,9 +33,16 @@ function world(over = {}) {
     act: w.act, redo: async (_asked, isRuling) => {
       if (isRuling) w.material = `${w.material}+`;
     } });
-  w.spend = async () => {
-    for (let i = 0; i < 4; i += 1) await w.run().catch(() => {});
+  /** Four passes, each after the longest wait between askings. */
+  w.spend = async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    for (let i = 0; i < 4; i += 1) {
+      if (i) t.mock.timers.tick(12 * 60 * 60_000);
+      await w.again();
+    }
   };
+  /** A pass straight after the last one: nothing is due yet. */
+  w.again = () => w.run().catch(() => {});
   w.release = () => {
     w.talks[0] = reopen(w.talks[0], 'Carry on.');
   };
@@ -43,34 +50,34 @@ function world(over = {}) {
   return w;
 }
 
-test('the asker checks a ruled redo without the caller asking', async () => {
+test('the asker checks a ruled redo without the caller asking', async (t) => {
   const w = world();
   assert.deepEqual(talkProblems([await w.run()]), []);
   assert.equal(w.n.check, 1);
   const no = world({ check: NO });
-  await no.spend();
+  await no.spend(t);
   // words cost no make: two noes, the manager once more, a last make
   assert.deepEqual([no.n.check, no.n.rule], [3, 2]);
   assert.match(no.problem(), /hour is missing/);
   assert.match(no.problem(), /ruled and not acted on/);
 });
 
-test('a caller\'s own act is checked too', async () => {
+test('a caller\'s own act is checked too', async (t) => {
   const w = world({ check: NO });
   let says = 'first';
   w.act = onNewWork(() => says, async () => { says = 'second'; });
-  await w.spend();
+  await w.spend(t);
   assert.equal(w.n.check, 1);
   assert.equal(w.talks[0].acted, undefined);
 });
 
 test('a side that still asks after the manager answered is held, then reopened',
-  async () => {
+  async (t) => {
     const w = world({ doer: '{"confirmed":false,"words":"I will not."}' });
-    await w.spend();
+    await w.spend(t);
     assert.equal(w.material, 'v1');
     const asked = w.n.have;
-    await w.spend();
+    await w.again();
     assert.equal(w.n.have, asked);
     assert.match(w.problem(), /still asks: I will not\./);
     w.release();
@@ -80,13 +87,14 @@ test('a side that still asks after the manager answered is held, then reopened',
   });
 
 for (const [who, key] of [['doer', 'doer'], ['asker', 'asker']]) {
-  test(`a ${who} that confirms nothing: three askings, held, reopened`,
-    async () => {
+  test(`a ${who} that confirms nothing: one asking a pass, held, reopened`,
+    async (t) => {
       const w = world({ [key]: 'hm' });
-      await w.spend();
+      await w.spend(t);
       const asked = w.n.have;
-      assert.ok(asked === 3 || asked === 4, `${asked} askings`);
-      await w.spend();
+      // the first pass asks both sides, each later pass the silent one
+      assert.equal(asked, 5);
+      await w.again();
       assert.equal(w.n.have, asked);
       assert.match(w.problem(), /gave no confirmation/);
       w.release();
@@ -95,12 +103,15 @@ for (const [who, key] of [['doer', 'doer'], ['asker', 'asker']]) {
     });
 }
 
-test('a ruler that rules nothing is held and reopened', async () => {
+test('a ruler that rules nothing is held and reopened', async (t) => {
   const w = world({ rule: 'hm' });
-  await w.spend();
-  assert.equal(w.n.rule, 2);
+  await w.spend(t);
+  assert.equal(w.n.rule, 4, 'one asking a pass');
+  await w.again();
+  assert.equal(w.n.rule, 4, 'not before its time');
+  assert.match(w.problem(), /asked to rule and gave none/);
   w.release();
   w.by.rule = RULED;
   assert.deepEqual(talkProblems([await w.run()]), []);
-  assert.equal(w.n.rule, 3);
+  assert.equal(w.n.rule, 5);
 });

@@ -77,9 +77,12 @@ test('released, only the missing word is asked, and the module goes on',
     assert.deepEqual(o.seen, []);
   });
 
-test('a run stopped at the yes goes on without a second talk', async () => {
+test('a run stopped at the yes goes on without a second talk', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const o = order();
   await assert.rejects(o.run('stop'), /the run stopped/);
+  // the lost call is on file: its seat is asked again at its time
+  t.mock.timers.tick(11 * 60_000);
   assert.deepEqual(await o.run(true), []);
   assert.deepEqual(kinds(o.seen), ['have']);
   const talks = JSON.parse(fs.readFileSync(path.join(o.dir,
