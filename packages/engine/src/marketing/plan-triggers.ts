@@ -184,7 +184,8 @@ function rowsOf(d: z.output<typeof Released>):
   if (d.artifact === "paid-media-plan") {
     const c = marketingParse(Campaigns, d.body);
     return c.ok ? { blocked: [], rows: c.data.structure.campaigns
-      .map((x) => marketingCampaignKey(x.name)).filter((k) => k.length > 0).map((key) => ({
+      .map((x) => marketingCampaignKey(x.name))
+      .filter((k) => k.length > 0).map((key) => ({
         key, artifacts: MARKETING_CAMPAIGN_DOCUMENTS })) } : null;
   }
   return null;
