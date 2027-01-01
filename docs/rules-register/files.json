@@ -32268,11 +32268,26 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/post-make.ts",
+   "id": "packages/marketing/src/marketing/services/post-files.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// unread is never \"nothing was sent back\": the post waits"
+    "// never another order's (piece-work.ts)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/post-make.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* order: another order's work is never taken. */ ⏎ // ",
+    "unread is never \"nothing was sent back\": the post waits"
    ],
    "check": "code",
    "evidence": [
@@ -45070,10 +45085,11 @@
   },
   {
    "id": "packages/worker-service/src/approved-posts.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* platform's check refuses the send. */"
+    "* platform's check refuses the send. */ ⏎ // of this ",
+    "piece's own order, never another's (piece-work.ts)"
    ],
    "check": "code",
    "evidence": [
