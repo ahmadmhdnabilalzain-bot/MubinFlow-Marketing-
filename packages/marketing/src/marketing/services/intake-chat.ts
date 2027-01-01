@@ -40,6 +40,8 @@ import {
   MARKETING_COLLEAGUE_OPEN, marketingColleagueOpen,
 } from "./intake-chat-colleague";
 import { marketingSignIntake } from "./intake-chat-sign";
+import { marketingColoursOwed } from "./intake-logo-colours";
+import { marketingMustRuled } from "./must-rulings";
 import { marketingRoadLeft, marketingRoadWaits }
   from "./intake-road-again";
 import { MARKETING_NOT_RELEASED } from "./intake-release";
@@ -258,7 +260,10 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const held = await load(ref);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
-      const s = marketingSignIntake(held.record, at);
+      // colours our team gave since are on the record signed
+      const record = await marketingMustRuled(d.ports.store, held.record);
+      const s = marketingColoursOwed(record) ? { ok: false as const }
+        : marketingSignIntake(record, at);
       // our own reasons are not the client's to read
       if (!s.ok) return marketingRefuse("not-ready", MARKETING_NOT_YET);
       if (await marketingColleagueOpen(d.ports.store, held.record)) {
@@ -272,7 +277,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         extension: "json", bytes: new TextEncoder().encode(
           JSON.stringify(signed, null, 2)) });
       if (!f.ok) return marketingRefuse("store-failed", f.message);
-      const w = await save({ ...held.record, status: "handed-over",
+      const w = await save({ ...record, status: "handed-over",
         signedRef: f.ref }, held.record);
       return w.ok ? marketingOk({ signed: signed as MarketingSignedIntake,
         ref: f.ref }) : marketingRefuse("store-failed", w.message);

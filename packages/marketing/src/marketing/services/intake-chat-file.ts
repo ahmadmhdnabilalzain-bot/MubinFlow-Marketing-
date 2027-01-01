@@ -87,7 +87,7 @@ async function recorded(d: MarketingIntakeChatDeps, st: State,
     summary: r?.ok ? summaryOf(r.text) : summaryOf(saw),
     ...(u.field ? { field: u.field } : {}),
     ...(look ? { look } : {}),
-    ...(colours?.length ? { colours } : {}) } satisfies
+    ...(colours ? { colours } : {}) } satisfies
     MarketingIntakeUpload;
 }
 

@@ -77,6 +77,8 @@ import {
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
 import { marketingStoredOnce } from "./chat-once";
+import { marketingColourRows, marketingColoursDue,
+  marketingColoursLine } from "./intake-logo-colours";
 import { MARKETING_PERMIT_BACK, marketingPermitAsk,
   marketingPermitCounted, marketingPermitMarked,
   marketingPermitUnasked } from "./intake-permit";
@@ -115,12 +117,14 @@ type Run = { was: State; cur: State; notice: string | undefined;
   nameAsked?: boolean;
   /** The permit question was sent back to the seat once. */
   permitSent?: boolean;
+  /** This turn's word on an unread logo's colours. */
+  colours?: "ask" | "team";
   /** A seat gave no answer: the turn is no try (chat-silence.ts). */
   fault?: unknown;
   /** The watch, already reading beside the final review. */
   reading?: Promise<MarketingWatchVerdict | Error> | undefined };
 /** "ask": the app puts the permit question itself. */
-type Go = "again" | "stop" | "on" | "ask";
+type Go = "again" | "stop" | "on" | "ask" | "colours";
 
 /** What the agent last said: every part of a long reply. */
 function lastSaid(st: State): string {
@@ -169,8 +173,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
           + "read it again and say it once more");
     });
     // what the client just wrote counts at once, a no above all
-    if (kept.ok && !await marketingMustRows(d.ports.store, st,
-      st.turns.at(-1)?.at ?? new Date(0).toISOString())) {
+    const when = st.turns.at(-1)?.at ?? new Date(0).toISOString();
+    if (kept.ok && !(await marketingMustRows(d.ports.store, st, when)
+      && await marketingColourRows(d.ports.store, st, when))) {
       return marketingRefuse("store-failed", "our team's row was not "
         + "saved: say it again");
     }
@@ -305,6 +310,14 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
           question: r.cur.turns.filter((x) => x.from === "agent").at(-1)
             ?.text });
     }
+    const due = marketingColoursDue(r.cur, t);
+    if (due === "team") {
+      r.colours = "team";
+      r.cur = { ...r.cur, logoColours: { ...r.cur.logoColours!,
+        team: true } };
+    }
+    // our own question is the reply: the rest of the turn is taken
+    if (due === "ask") t = { ...t, ready: false, brandSource: undefined };
     const spent = await marketingAskRefusal(d, r.cur, t.asks, at);
     if (spent) { r.notice = spent; return "again"; }
     const a = marketingChatApply(r.cur, t, at,
@@ -335,6 +348,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       r.cur = await marketingResearched(d.research, r.cur, at);
     }
     if (a.site) return "again";
+    if (due === "ask") return "colours";
     if (marketingPermitUnasked(r.cur, t)) {
       if (r.permitSent) return "ask";
       r.permitSent = true;
@@ -399,7 +413,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const told2 = secret || t.secretSeen
       ? `${MARKETING_SECRET_SAID} ${say}`.trim() : say;
     const answers = d.answers?.();
+    const colours = r.colours === "team"
+      ? marketingColoursLine(r.cur, "team") : "";
     const said = [...marketingWordTurns("agent" as const, told2, at),
+      ...marketingWordTurns("agent" as const, colours, at),
       ...marketingWordTurns("agent" as const, back, at)]
       .map((x) => (answers?.length ? { ...x, answers } : x));
     const unasked = await marketingColleagueAsked(d.ports.store, r.cur, t,
@@ -588,6 +605,13 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       if (go === "safe") return safely(r, at, base, files, known);
       if (go === "stop") break;
       if (go === "on") return close(r, t, at, sw, base, secret);
+      if (go === "colours") {
+        const file = r.cur.floor["logoFiles"]!.file!;
+        r.cur = { ...r.cur, logoColours: { file,
+          asked: r.cur.turns.length } };
+        return close(r, { say: marketingColoursLine(r.cur, "ask"),
+          secretSeen: t.secretSeen }, at, sw, base, secret);
+      }
       if (go === "ask") {
         return close(r, { ...marketingPermitAsk(r.cur),
           secretSeen: t.secretSeen }, at, sw, base, secret);

@@ -2687,6 +2687,13 @@
     "Thank you. Your answers are in. We will tell you when work ",
     "on your order starts."
    ],
+   "logo-colours-ask": [
+    "We could not read the colours of your logo. Which colours are ",
+    "they? Your own words are enough."
+   ],
+   "logo-colours-team": [
+    "Our team is reading your logo's colours."
+   ],
    "file-unread": [
     "We could not read {name}. Please send it again."
    ],

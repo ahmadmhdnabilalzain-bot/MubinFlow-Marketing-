@@ -121,7 +121,7 @@ export const MarketingIntakeUpload = z.strictObject({
   /** What an agent saw when it looked at a picture. */
   look: MarketingUploadLook.optional(),
   /** A logo file's own colours, counted by code; none: unreadable. */
-  colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).min(1).max(4)
+  colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).max(4)
     .optional(),
   /** The door's answer for this picture, written when the intake is
    * filed. The order's tools read this and nothing else of it; absent,
@@ -207,6 +207,11 @@ export const MarketingIntakeChatState = z.strictObject({
     team: z.literal(true).optional() }).strict().optional(),
   /** The turn that first asked for a permit not yet on the record. */
   permitAsked: z.number().int().nonnegative().optional(),
+  /** A logo whose colours code could not read: the turn that asked for
+   * them, its file, and whether it is now our team's. */
+  logoColours: z.strictObject({ asked: z.number().int().nonnegative(),
+    file: boundedData(200, "id"), team: z.literal(true).optional() })
+    .optional(),
   /** Which assets the client lacks; absent until recorded. */
   assetsMissing: MarketingAssetsMissing.optional(),
   /** The exact list of what will be delivered, and its confirmation. */

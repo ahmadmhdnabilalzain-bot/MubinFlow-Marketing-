@@ -195,9 +195,10 @@ function brandOf(st: MarketingIntakeChatState,
   const p = MarketingBrandSource.safeParse(read);
   const unsure = p.success && p.data.kind === "existing"
     && !p.data.confirmedByClient;
-  if (marketingColourless(read)) return { value: st.brandSource, problems: [
-    "brandSource: their logo file gave no colours we can read: ask them "
-    + "once for their brand colours and record them"] };
+  // no colour yet: not recorded, and our own road asks for it
+  if (marketingColourless(read)) {
+    return { value: st.brandSource, problems: [] as string[] };
+  }
   if (!p.success || unsure) return { value: st.brandSource, problems: [
     "brandSource: existing needs the logo, colours and the client's "
     + "confirmation (confirmedByClient true); none is {kind: none}"] };
