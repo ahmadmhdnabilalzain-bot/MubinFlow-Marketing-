@@ -3,6 +3,7 @@
 // no stop listed fails here: a seat asked for ever is paid for ever.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { endlessLoops } from './lib/endless-loops.mjs';
@@ -11,6 +12,12 @@ import { flagLoops } from './lib/flag-loops.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const listed = JSON.parse(fs.readFileSync(path.join(root,
   'tools/endless-loops.json'), 'utf8'));
+/** A tree of its own for planted loops: other tests read the real one. */
+const planted = () => {
+  const at = fs.mkdtempSync(path.join(os.tmpdir(), 'loops-'));
+  for (const d of ['tools', 'packages']) fs.mkdirSync(path.join(at, d));
+  return at;
+};
 const found = {};
 for (const l of endlessLoops(root)) (found[l.file] ??= []).push(l);
 
@@ -34,17 +41,18 @@ test('no stop is listed for a loop that is gone', () => {
 });
 
 test('a new loop with no stop is found, however it is written', () => {
-  const dir = fs.mkdtempSync(path.join(root, 'tools', '.loops-'));
+  const at = planted();
+  const dir = path.join(at, 'tools');
   try {
     for (const [name, head] of [['a', 'for (;;)'], ['b', 'while (true)'],
       ['c', 'for (let n = 0; ; n++)']]) {
       fs.writeFileSync(path.join(dir, `${name}.mjs`),
         `export async function f(ask) { ${head} { await ask(); } }\n`);
     }
-    const under = `${path.relative(root, dir)}${path.sep}`;
-    assert.equal(endlessLoops(root).filter((l) => l.file.startsWith(under))
+    const under = `tools${path.sep}`;
+    assert.equal(endlessLoops(at).filter((l) => l.file.startsWith(under))
       .length, 3);
-  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  } finally { fs.rmSync(at, { recursive: true, force: true }); }
 });
 
 // A `while` on a flag its work may leave unchanged spins for ever and asks
@@ -86,15 +94,16 @@ const PLANTED = {
 
 for (const [name, [body, cond]] of Object.entries(PLANTED)) {
   test(`planted: ${name} is found`, () => {
-    const dir = fs.mkdtempSync(path.join(root, 'tools', '.loops-'));
+    const at = planted();
+    const dir = path.join(at, 'tools');
     try {
       fs.writeFileSync(path.join(dir, 'a.mjs'), 'export async function f(ask)'
         + ` { ${body} }\n`);
       fs.writeFileSync(path.join(dir, 'b.mjs'), 'export async function g(ask) '
         + '{ for (let n = 0; n < 2; n += 1) await ask(); }\n');
-      const under = `${path.relative(root, dir)}${path.sep}`;
-      assert.deepEqual(flagLoops(root).filter((l) => l.file.startsWith(under))
+      const under = `tools${path.sep}`;
+      assert.deepEqual(flagLoops(at).filter((l) => l.file.startsWith(under))
         .map((l) => l.cond), [cond]);
-    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    } finally { fs.rmSync(at, { recursive: true, force: true }); }
   });
 }
