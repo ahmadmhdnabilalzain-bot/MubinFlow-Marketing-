@@ -66,7 +66,7 @@ export type MarketingShownList = string | typeof MARKETING_NO_LIST_SHOWN;
 export function marketingConfirm(d: MarketingIntakeChatDeps,
   d2: { core: ReturnType<typeof marketingChatCore>;
     after: ReturnType<typeof marketingAfterYes>;
-    reply: (client: string, words: string) => Promise<any> }) {
+    words: (client: string, words: string) => Promise<any> }) {
   const { load, save, keep, advance, socialOf } = d2.core;
   const { after } = d2;
   /** The chat already confirmed by this same yes. */
@@ -95,7 +95,7 @@ export function marketingConfirm(d: MarketingIntakeChatDeps,
     // words in any box are kept on the reply's road; only a yes is a yes
     const yesWord = click || marketingIsConfirmWord(
       marketingIntakeSet(held.record.service), typed);
-    if (!yesWord) return d2.reply(client, typed);
+    if (!yesWord) return d2.words(client, typed);
     // a second yes on a brief already approved is answered yes
     if (held.record.status !== "open"
       && !marketingOwedOnce(held.record)) {
