@@ -94,6 +94,7 @@ it("the chat clock puts the chat's order in hand for its talk",
       createdAt: new Date(START).toISOString() } as never);
     const dir = path.join(root, "internal", "INT-intake-c1");
     const session = chatSession({ run: async (r: {
+      first?: string;
       emit(e: unknown): void }) => {
       r.emit({ kind: "message", text: "The price is shown first." });
       return { reason: "finished", turns: 1, costMicros: 0, usage: {} };
