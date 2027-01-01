@@ -16,6 +16,7 @@
  "host-prod/site-launch.ts siteLaunchDoors",
  "host-prod/stopped.ts lockedOut",
  "host-prod/stopped.ts toAgent",
+ "host-prod/study-trade.ts tradeOf",
  "host-prod/unread-rows.ts unreadRows",
  "site-deploy/scheduler-orders.ts askIssue",
  "tools/lib/comment-take.mjs keep",
