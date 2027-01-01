@@ -9,6 +9,9 @@ import { answered, answerOpen, handUp, raise, readOpen }
 import { directorSignOff } from './lib/visual-flow-records.mjs';
 
 const CD = 'creative-director';
+// a run each time the seat is next due: at once, then at 10 and 60 minutes
+const DUE = [0, 10, 60].map((m) => new Date(Date.UTC(2026, 11, 7, 9, m))
+  .toISOString());
 const SAID = 'One page now, as I asked.';
 
 test('the signer is asked, and its words are the confirmation', async () => {
@@ -43,13 +46,19 @@ test('a new version handed in is an event, never the maker\'s word',
     assert.ok(!order.talks[0].turns.some((t) => t.kind === 'answer'));
   });
 
-test('a silent colleague is asked three times, then the talk is held',
+test('a silent colleague is asked once a due time, and the talk is held',
   async () => {
     let asked = 0;
     const run = { talks: [], artifact: 'sop', records: [],
       ask: async () => { asked += 1; return { reasons: [] }; } };
+    let at = DUE[0];
+    run.now = () => at;
     await raise(run, 'approval-consult', CD, 'copywriter', 'Is it clear?');
-    await answerOpen(run, run.talks[0]);
+    for (at of DUE) {
+      await answerOpen(run, run.talks[0]);
+      // the same minute again asks nobody
+      await answerOpen(run, run.talks[0]);
+    }
     assert.equal(asked, 3);
     assert.equal(run.talks[0].state, 'open');
     assert.equal(run.talks[0].turns.length, 1);
@@ -60,9 +69,14 @@ test('a verdict with no reasons is silence, not the opener\'s words',
     let asked = 0;
     const run = { talks: [], artifact: 'sop', records: [],
       ask: async () => { asked += 1; return { verdict: 'approve' }; } };
+    let at = DUE[0];
+    run.now = () => at;
     await raise(run, 'approval-return', CD, 'copywriter', 'Cut it.');
     await answered(run, run.talks[0], 'I cut it.');
-    await readOpen(run, run.talks[0]);
+    for (at of DUE) {
+      await readOpen(run, run.talks[0]);
+      await readOpen(run, run.talks[0]);
+    }
     assert.equal(asked, 3);
     assert.equal(run.talks[0].state, 'answered');
   });
