@@ -330,9 +330,10 @@ async function recheck(r, t, spec, at, file, act) {
   if (askerSpent(t)) return again(r, t, spec, at, file);
   const { made } = owedCheck(t);
   const now = structuredClone(t);
-  if (await act.check(now, made.words)) {
-    return r.marketingTalkActed(now, made, at());
-  }
+  const yes = await act.check(now, made.words);
+  // not to be asked now: the made work stays as it is, and no try is used
+  if (yes === LATER) return LATER;
+  if (yes) return r.marketingTalkActed(now, made, at());
   if (muteKept(now, t.turns.length, made, at())) {
     return { ok: true, held: true, talk: now };
   }
