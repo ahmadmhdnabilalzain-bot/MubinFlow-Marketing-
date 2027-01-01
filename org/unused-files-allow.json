@@ -7,6 +7,10 @@
  "docs/pool-report/social-content.md",
  "docs/pool-report/website.md",
  "docs/proof/nb3-request-sheets.md",
+ "docs/proof/w-task-doors-run.mjs",
+ "docs/proof/w-task-doors-run.txt",
+ "docs/proof/w-two-orders-run.mjs",
+ "docs/proof/w-two-orders-run.txt",
  "docs/references/owner-heroes/owner-1.jpg",
  "docs/references/owner-heroes/owner-2.jpg",
  "docs/references/owner-heroes/owner-3.jpg",
@@ -37,6 +41,7 @@
  "docs/verification/cm-b-portal.txt",
  "docs/verification/cm-b-strands.txt",
  "docs/verification/craft-cgi-vfx.txt",
+ "docs/verification/every-task-planted.txt",
  "docs/verification/fix-large-media.txt",
  "docs/verification/gap-lib-ui/README.md",
  "docs/verification/health-while-checking.txt",
@@ -94,6 +99,7 @@
  "docs/verification/w-host-guide-pdf/order-ar-pages.png",
  "docs/verification/w-host-guide-pdf/order-en-pages.png",
  "docs/verification/w-host-guide-pdf/run.md",
+ "docs/verification/w-join-practice-first-post-run.txt",
  "docs/verification/w-late-parts-run.txt",
  "docs/verification/w-loop-session.txt",
  "docs/verification/w-paid-budget-run.txt",
@@ -107,6 +113,7 @@
  "docs/verification/w-s11-decide-run.txt",
  "docs/verification/w-s8-drafts.txt",
  "docs/verification/w-site-blocks.txt",
+ "docs/verification/w-task-doors-two-orders.txt",
  "jobs/fixtures/made-order-awaiting-brief/order.json.store/format.json",
  "jobs/fixtures/made-order-awaiting-brief/order.json.store/ids.jsonl",
  [
@@ -136,8 +143,5 @@
  "lab/w-gap-logos/live-run.md",
  "lab/w-gap-logos/summary.py",
  "lab/w-hx-c/shots.sha256",
- "lab/w-studies/shots.sha256",
- "docs/verification/clean-up-code/live-logo-delivery.txt",
- "docs/verification/clean-up-code/live-field-repair.txt",
- "docs/verification/clean-up-code/deleted-screens.txt"
+ "lab/w-studies/shots.sha256"
 ]

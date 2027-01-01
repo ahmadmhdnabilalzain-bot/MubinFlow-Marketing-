@@ -33,7 +33,6 @@
  "intake-watch",
  "interaction-score",
  "interaction-trial",
- "interface-beat",
  "lesson",
  "lettering-judge",
  "loop-review",
@@ -65,6 +64,5 @@
  "study-sheet",
  "support",
  "team-queue",
- "templates-beat",
  "wish-check"
 ]

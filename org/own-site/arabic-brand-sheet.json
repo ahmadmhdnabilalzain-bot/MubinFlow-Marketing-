@@ -25,7 +25,7 @@
       "letters inside Arabic lines."
      ]
     },
-    "owner": "client"
+    "owner": "account-manager"
    },
    {
     "item": {
@@ -42,7 +42,7 @@
       "Confirm that the names stay in Latin letters."
      ]
     },
-    "owner": "client"
+    "owner": "account-manager"
    }
   ],
   "handOff": [],

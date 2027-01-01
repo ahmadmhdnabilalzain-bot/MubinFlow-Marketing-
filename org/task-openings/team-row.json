@@ -21,7 +21,6 @@
  "tools/lib/comment-take.mjs keep",
  "tools/lib/comment-take.mjs unanswered",
  "web/server/door-told.ts tellDoor",
- "web/server/host-backup-node.ts fileConfirmed",
  "web/server/stop-request-node.ts fileStop",
  "web/server/team-row-node.ts fileRow",
  "worker-service/ads-cap-talk.ts alarm",

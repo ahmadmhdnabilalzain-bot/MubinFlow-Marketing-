@@ -40,7 +40,6 @@
  "client/job/[job]/actions.ts#approveScriptAction",
  "client/job/[job]/actions.ts#changeScriptAction",
  "client/job/[job]/actions.ts#chooseMotionAction",
- "client/job/[job]/backup-actions.ts#confirmBackupAct",
  "client/job/[job]/concepts/actions.ts#moreAction",
  "client/job/[job]/concepts/actions.ts#pickAction",
  "client/logo/[order]/actions.ts#logoForm",

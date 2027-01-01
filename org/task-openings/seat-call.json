@@ -26,7 +26,7 @@
  "tools/lib/bed-cast-seat.mjs pickBed",
  "tools/lib/build-match-command.mjs buildMatchCommand",
  "tools/lib/card-preview-command.mjs paidRun",
- "tools/lib/client-flow-commands.mjs translatorOf",
+ "tools/lib/client-flow-commands.mjs top",
  "tools/lib/concept-distinct-paid.mjs paidJudge",
  "tools/lib/concept-wire.mjs ask",
  "tools/lib/gen-loop-chat.mjs top",

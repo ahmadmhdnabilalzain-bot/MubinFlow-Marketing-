@@ -10,7 +10,5 @@
  "host-prod/stopped.ts unitStopped",
  "host-prod/stopped.ts unitStuck",
  "host-prod/stopped.ts walkBlocked",
- "watch/digest-build.ts digestAlert",
- "watch/digest-pass.ts digestPass",
  "web/server/chat-desk-host.ts alert"
 ]
