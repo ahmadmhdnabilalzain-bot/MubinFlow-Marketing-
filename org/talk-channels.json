@@ -1367,7 +1367,8 @@
     "packages/road/src/figures.ts",
     "packages/road/src/steps-pieces.ts",
     "packages/road/src/steps-silence.ts",
-    "tools/lead/proof/silent-search.rig.ts"
+    "tools/lead/proof/silent-search.rig.ts",
+    "tools/lead/proof/website-hard-testkit.ts"
    ]
   },
   {

@@ -14,8 +14,11 @@ let now = () => "";
 const put = (x: object) => fs.appendFileSync(LOG(),
   `${JSON.stringify({ at: now(), ...x })}\n`);
 
+// read from where website-hard.py copies this file
+const { models } = JSON.parse(fs.readFileSync(
+  new URL("../../org/runtime.json", import.meta.url), "utf8"));
 const said = (text: string) => ({ text, costUsd: 0,
-  model: "claude-sonnet-5-6" });
+  model: models["account-manager"] as string });
 const no = (w: string) => said(JSON.stringify({ score: 40, words: w,
   adjustments: [{ what: w, where: "the first screen", rule: "the bar" }] }));
 

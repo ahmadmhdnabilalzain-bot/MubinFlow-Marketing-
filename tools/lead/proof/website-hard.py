@@ -20,7 +20,7 @@ walk = walk.replace('import fs from "node:fs";',
                     'import { hard, watch } from "./proof-hard-seats";')
 with open('tests/journeys/proof-hard-walk.ts', 'w') as f:
     f.write(walk)
-shutil.copy('tools/lead/proof/website-hard-seats.ts',
+shutil.copy('tools/lead/proof/website-hard-testkit.ts',
             'tests/journeys/proof-hard-seats.ts')
 with open('tests/journeys/proof-hard.test.ts', 'w') as f:
     f.write('import { websiteLaunch } from "./proof-hard-walk";\n\n'
