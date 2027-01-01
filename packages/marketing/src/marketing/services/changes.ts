@@ -16,7 +16,7 @@ import {
   marketingSafely,
 } from "./common";
 import { MarketingChangesIn } from "./changes-input";
-import { marketingChangeOrder } from "./order-words";
+import { marketingOrderOfChange } from "./order-words";
 import { marketingReturnDocument } from "./queue-document";
 import { marketingFindDocument } from "./queue-docs";
 import { marketingAuditSigner, marketingSeat, marketingTx,
@@ -146,7 +146,7 @@ async function ask(p: Ports, input: unknown, allow?: Allow):
     const moved = i.about.type === "piece"
       ? await piece(g, i.about.action) : await document(g, i.about);
     if (!moved.ok) return moved;
-    const order = await marketingChangeOrder(s, i.client, i.about);
+    const order = await marketingOrderOfChange(s, i.client, i.about);
     const w = await s.create(i.client, "client-change", { id: i.id,
       ...order ? { order } : {},
       client: i.client, by: seat.signer, about: i.about.type === "piece"

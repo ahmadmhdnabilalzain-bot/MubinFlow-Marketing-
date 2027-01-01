@@ -106,20 +106,28 @@ export async function askUntil(t, who, ask, read, save) {
  * filed as a fact and LATER answered, so the talk is held and the clock
  * asks it again. */
 export async function askOrSilent(t, who, ask, read, save) {
+  let unreadable = false;
+  const taken = (reply) => {
+    const got = read(reply);
+    unreadable = got === undefined && Boolean(String(reply ?? '').trim());
+    return got;
+  };
   const got = await askUntil(t, who, async () => {
     try { return await ask(); } catch (e) {
       if (e instanceof Unpointed) throw e;
       // a call that broke is no silence of the seat's
       return isSilence(e) ? '' : BROKE;
     }
-  }, read, save);
-  return got !== undefined ? got : heldSilent(t, who, save);
+  }, taken, save);
+  return got !== undefined ? got
+    : heldSilent(t, who, save, now(), unreadable);
 }
 
 /** Files `who`'s silence as a fact, so the talk is held: LATER. */
-export async function heldSilent(t, who, save, at = now()) {
+export async function heldSilent(t, who, save, at = now(),
+  unreadable = false) {
   t.turns.push({ by: who, kind: 'event', text: `${who} gave no words.`,
-    at, refusal: true, silent: true });
+    at, refusal: true, silent: true, ...(unreadable && { unreadable }) });
   await save?.();
   return LATER;
 }

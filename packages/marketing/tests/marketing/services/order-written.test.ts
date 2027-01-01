@@ -16,7 +16,7 @@ import { peopleRig, setSwitch, storePost } from "./people-kit";
 
 vi.mock("../../../src/marketing/services/order-words", async (real) => ({
   ...await real<object>(),
-  marketingChangeOrder: async () =>
+  marketingOrderOfChange: async () =>
     (await import("../kit")).uid(77),
 }));
 
