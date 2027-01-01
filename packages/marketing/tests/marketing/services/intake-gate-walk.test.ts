@@ -224,10 +224,16 @@ async function walk(seed: number, tally: Tally) {
   const all = { ...answers, floor: [...answers.floor,
     { field: "licence", value: "DED 4432" }] };
   // told to leave the held line to the reader, it then leaves it out
-  for (const [words, turn] of [["Our licence is DED 4432", all],
-    ["That is all.", answers], ["That is all.", answers]] as const) {
+  // words from another tab may follow a yes, which is then asked again
+  const more = ["That is all.", answers] as const;
+  for (const [words, turn] of [["Our licence is DED 4432", all] as const,
+    ...Array<typeof more>(7).fill(more)]) {
     for (const h of c.slow.splice(0)) h.free();
-    await say(words, turn, false);
+    // words from another tab left them unanswered: they say it again
+    for (let k = 0; k < 3; k++) {
+      await say(words, turn, false);
+      if ((await c.record()).turns.at(-1)?.from !== "client") break;
+    }
     await c.h.chat.approve(CLIENT);
     if ((await c.door(order)).length === 0) break;
   }
