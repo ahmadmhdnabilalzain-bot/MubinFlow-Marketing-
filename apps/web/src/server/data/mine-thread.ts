@@ -2,7 +2,8 @@
 // records the flow keeps, the replies the client may make, and the
 // delivered zip. The seat's own client only; the Identity port decides.
 import { jobHeld } from "../made-work";
-import { marketingBriefHash, marketingBriefShown }
+import { marketingBriefHash, marketingBriefShown, marketingOwedOnce,
+  marketingPayNeedName, marketingPayNeeds }
   from "@payroll/marketing/marketing";
 import { createHash } from "node:crypto";
 import { marketingChatKey, type MarketingClientMessage }
@@ -45,7 +46,10 @@ export type Thread = { entries: ThreadEntry[]; unread: number;
   reply: ReplyTarget | null; intake: { status: string; ready: boolean;
     notice: string | null; list: string | null;
     /** The whole brief, shown for the client's one yes. */
-    brief: { text: string; hash: string } | null } | null };
+    brief: { text: string; hash: string } | null;
+    owed: boolean;
+    /** What is still open before payment, with our question on it. */
+    need: { line: string; name: string }[] } | null };
 
 /** The person's own inbox address, and the owner's, where the live
  * check puts its notices (the same person for an owner). */
@@ -165,8 +169,13 @@ async function gather(k: HostKit, seat: Seat, client: string,
     marks: [...m.marks, ...n.marks] };
 }
 
-const shownBrief = (s: Parameters<typeof marketingBriefShown>[0]) =>
-  s.status === "open" && s.ready
+/** Nothing is listed once the chat is the client's confirmed one. */
+const stillNeeded = (s: Parameters<typeof marketingPayNeeds>[0]) =>
+  s.status !== "open" ? [] : marketingPayNeeds(s).map((line) =>
+    ({ line, name: marketingPayNeedName(s, line) }));
+
+const shownBrief = (s: Parameters<typeof marketingBriefShown>[0],
+  owed: boolean) => s.status === "open" && s.ready || owed
     ? { text: marketingBriefShown(s), hash: marketingBriefHash(s) } : null;
 
 /** The client's thread, newest last, with where a reply may go. */
@@ -184,15 +193,24 @@ export async function threadOf(seat: Seat, client: string,
     adjust: await Promise.all(g.input.adjust.map(async (a) => ({ ...a,
       turns: withAsides(a.turns, await asidesOf(`adjust:${a.job}`)) }))) });
   const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
-  const reply: ReplyTarget | null = g.chat?.status === "open"
-    ? { chat: "intake", job: null }
-    : job ? { chat: "adjust", job }
+  const paid = g.chat ? await s.value.ports.store.get(client, "signup-order",
+    g.chat.order) : null;
+  const unpaid = g.chat !== null
+    && !(paid?.ok && paid.record.state === "paid");
+  // an approved chat not yet paid still takes their words: it reopens
+  const intakeReply: ReplyTarget = { chat: "intake", job: null };
+  // a brief not yet paid takes the words before any older order's chat
+  const reply: ReplyTarget | null = g.chat?.status === "open" || unpaid
+    ? intakeReply : job ? { chat: "adjust", job }
       : await replyToOrder(s.value, seat, client, service);
+  // approved, not paid, and no verdict over all: one press is owed
+  const owed = g.chat !== null && unpaid && marketingOwedOnce(g.chat);
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
       notice: g.chat.notice ?? null,
       list: g.chat.deliverables?.sha256 ?? null,
-      brief: shownBrief(g.chat) } : null });
+      brief: shownBrief(g.chat, owed), owed,
+      need: stillNeeded(g.chat) } : null });
 }
 
 export async function openingChat(seat: Seat, client: string):
@@ -231,9 +249,10 @@ export async function threadSay(seat: Seat, client: string,
   const t = await threadOf(seat, client, service);
   if (!t.ok) return t;
   const r = t.value.reply;
-  if (!r || r.chat !== to.chat || (r.chat === "order"
-    ? !r.jobs.includes(to.job ?? "") : r.chat !== "intake"
-    && r.job !== to.job)) return no("not-open", NOT_HERE);
+  // typed in a box the page no longer shows: kept under the brief
+  if (!r || r.chat !== "intake" && (r.chat !== to.chat
+    || (r.chat === "order" ? !r.jobs.includes(to.job ?? "")
+      : r.job !== to.job))) return no("not-open", NOT_HERE);
   if (r.chat === "order") return askOfOrder(seat, client, to.job!, text);
   const d = await sayNow({ ...seat, client }, r.chat === "intake"
     ? service : `adjust:${r.job}`, text);

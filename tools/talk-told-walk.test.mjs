@@ -20,6 +20,7 @@ const SKIP = /(testkit|standin|cases|fixture|\.test)/;
  * `own`: the road files its own row (the second entry names that code). */
 const TOLD = {
   'approval-talks.mjs': ['approval-run.mjs', 'atHome'],
+  'approve-remake.mjs': ['approval-run.mjs', 'atHome'],
   'chat-answered.mjs': ['chat-talk.mjs', 'unfinished'],
   'arabic-talk.mjs': ['arabic-talk.mjs', 'atHome'],
   'brief-arabic-talk.mjs': ['brief-arabic.mjs', 'atHome'],

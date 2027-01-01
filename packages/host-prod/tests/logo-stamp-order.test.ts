@@ -2,6 +2,8 @@
 // made only on the client's yes to its exact words, a health business
 // states its wording before paying, and an Arabic-only name is held
 // before payment. The chat and the kit are the real code.
+import { LICENCE }
+  from "../../marketing/tests/marketing/services/true-answers";
 import { marketingLogoLines, marketingLogoOwnList,
   marketingLogoStampWaits, marketingLogoUnstamped, marketingStampLine }
   from "@payroll/contract";
@@ -36,7 +38,7 @@ const ANSWERS: Record<string, string> = {
   about: "Slow-roasted coffee and breakfast.",
   services: "Coffee, Breakfast",
   licenceNumber: "1184357, Dubai Department of Economy and Tourism",
-  licence: "Yes, the names match" };
+  licence: LICENCE };
 // the Arabic lines the files print, as this client wrote them
 const ARABIC: Record<string, string> = {
   aboutAr: "قهوة محمصة على مهل وفطور إماراتي",

@@ -89,28 +89,37 @@ const samePage = (w) => {
   return b;
 };
 
-test('a "stands" that comes after a same-page repair still counts',
-  async (t) => {
-    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
-    const w = world();
-    const well = seat(['differs'], [], true, TIGHTER);
-    let garbled = false;
-    // the manager's first answer cannot be read; the next one rules
-    const ask = async (q) => {
-      const ruling = !garbled && q.task?.includes('"stands"');
-      if (!ruling) return well(q);
-      garbled = true;
-      return { model: 'claude-opus-5-6', costUsd: 0, text: 'Not now.' };
-    };
-    const b = samePage(w);
-    assert.equal((await run(w, { ask }, b)).ok, false);
-    t.mock.timers.tick(11 * 60_000);
-    const later = await run(w, { ask }, b);
-    assert.equal(later.ok, true, later.message);
-    const held = (read(w.file).approvals ?? [])
-      .filter((x) => x.kind === 'held');
-    assert.deepEqual(held, []);
-  });
+for (const when of ['at once', 'later']) {
+  test(`a "stands" given ${when} after a same-page repair lets the build go`,
+    async (t) => {
+      t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+      const w = world();
+      const well = seat(['differs'], [], true, TIGHTER);
+      let unread = when === 'later';
+      // later: the manager's first answer cannot be read, the next rules
+      const ask = async (q) => {
+        if (!unread || !q.task?.includes('"stands"')) return well(q);
+        unread = false;
+        return { model: 'claude-opus-5-6', costUsd: 0, text: 'Not now.' };
+      };
+      const b = samePage(w);
+      let got = await run(w, { ask }, b);
+      if (when === 'later') {
+        assert.equal(got.ok, false);
+        t.mock.timers.tick(11 * 60_000);
+        got = await run(w, { ask }, b);
+      }
+      assert.equal(got.ok, true, got.message);
+      // the client approves the version the repair filed: it may go out
+      const o = read(w.file);
+      const versions = o.records.filter((x) => x.artifact
+        === 'website-build').length;
+      assert.deepEqual(buildMatchProblems(o, versions, w.file)
+        .filter((x) => x.startsWith('build match')), []);
+      assert.deepEqual((o.approvals ?? []).filter((x) => x.kind === 'held'),
+        []);
+    });
+}
 
 test('R7: a repair that changes nothing ends in a ruling', async () => {
   const w = world();

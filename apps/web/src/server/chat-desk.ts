@@ -56,7 +56,11 @@ export type DeskDeps = { records: ServiceRecords; engine: DeskEngine;
    * the message also say something new? */
   judge(text: string): Promise<{ check: boolean; more: boolean }>;
   team(client: string, service: string, cause: string): Promise<void>;
-  log?(line: string): void };
+  log?(line: string): void;
+  /** Reads what the client said for anything our team must have, as
+   * each turn starts. */
+  stops?(client: string, said: readonly { id: string; text: string;
+    ids?: readonly string[] | undefined }[]): Promise<void> };
 
 export type NewMsg = { id: string; text: string;
   kind?: Msg["kind"]; order?: string; secret?: boolean; by?: string;

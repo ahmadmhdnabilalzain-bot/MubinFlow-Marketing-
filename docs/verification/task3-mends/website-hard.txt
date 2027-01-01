@@ -1,0 +1,210 @@
+Hard website order, paid, stand-in seats. Head 3e2c4d8887.
+
+Stood in: every model seat and the picture model, the payment event and the
+client's replies. The council, the five concepts, the business read and the
+site documents' sign-offs are filed as recorded answers.
+Planted once each: a lost call for the seats listed in the timeline, a refusal
+where the seat makes or judges, and one ruling against the build that the
+manager then takes back.
+This run kills no process; the kill walks are separate tests. The team rows
+client-not-told (the walk has no mail sender) and reading-missed also come in
+a run with nothing planted.
+Times are the walk's own clock; one step is 10 minutes. No model was called
+and nothing was paid.
+
+Timeline
+  19:32 talk hand-over creative-director to client-onboarding: confirmed, turn
+  2
+  19:32 talk hand-over generation-specialist to creative-director: confirmed,
+  turn 2
+  19:32 talk cards-review graphic-designer to marketing-strategist: confirmed,
+  turn 3
+  19:32 talk cards-review graphic-designer to creative-director: confirmed,
+  turn 3
+  19:32 talk cards-review graphic-designer to copywriter: confirmed, turn 3
+  19:32 client told (card-preview): We are now working on a first screen for
+  each idea. We expect it in about 3 minutes.
+  19:32 client told (concept-cards): We are now working on your website ideas.
+  We expect it in about 7 minutes.
+  19:32 client told (pick): Your turn: please choose the website concept you
+  like best. We carry on at once when you reply, and expect to finish in about
+  53 minutes.
+  19:32 client told (received): We have your order. Next we send you what we
+  understood, for you to confirm. Nothing is due from you now.
+  19:32 arabic-editor: silent (the call is lost)
+  19:32 step C-0001-J001:website-visuals retrying: the arabic-editor gave no
+  answer
+  19:32 client told (website-concept): We are now working on your website
+  concepts. We expect it in about 53 minutes.
+  19:32 client told (website-concept-pictures): We are now working on the
+  concept pictures. We expect it in about 45 minutes.
+  19:32 client told (website-visuals): We are now working on your site
+  visuals. We expect it in about 39 minutes.
+  19:52 prompt-writer: silent (the call is lost)
+  19:52 step C-0001-J001:website-visuals retrying: the prompt-writer gave no
+  answer
+  20:22 step 2027-Q1 retrying: the client's kind or city is not fixed from its
+  profile
+  20:52 prompt-writer: said no / refused
+  20:52 second-reader: silent (the call is lost)
+  20:52 step C-0001-J001:website-visuals held: The step website-visuals of job
+  C-0001-J001 is held: the judge's answer could not be used and nothing
+  passed. Release it and the judge is asked again (the second-reader g
+  21:02 picture-model: silent (the call is lost)
+  21:02 step C-0001-J001:website-visuals retrying: the picture-model gave no
+  answer
+  21:22 step ready-to-judge held:
+  21:32 planner: silent (the call is lost)
+  21:32 talk hand-over account-manager to web-developer: confirmed, turn 2
+  21:32 talk hand-over account-manager to client-onboarding: confirmed, turn 2
+  21:32 talk hand-over account-manager to creative-director: confirmed, turn 2
+  21:32 talk hand-over marketing-analyst to client-onboarding: confirmed, turn
+  2
+  21:32 talk hand-over arabic-editor to client-onboarding: confirmed, turn 2
+  21:32 talk hand-over copywriter to creative-director: confirmed, turn 2
+  21:32 talk hand-over copywriter to arabic-editor: confirmed, turn 2
+  21:32 talk arabic-pass copywriter to arabic-editor: confirmed, turn 3
+  21:32 step C-0001-J001:website-design retrying: website-interaction: the
+  planner gave no answer
+  21:32 client told (website-design): We are now working on your site design.
+  We expect it in about 31 minutes.
+  21:52 planner: said no / refused
+  21:52 plan-reviewer: silent (the call is lost)
+  21:52 talk interaction-score quality-reviewer to creative-director:
+  answered, turn 1
+  21:52 step C-0001-J001:website-design held: Talk C-0001-J001/interaction-
+  score is held: talk C-0001-J001/interaction-score: quality-reviewer with
+  creative-director is answered, not confirmed.
+  22:02 plan-reviewer: said no / refused
+  22:02 other: ## House habits (full text: protocol sec: silent (the call is
+  lost)
+  22:02 asker: silent (the call is lost)
+  22:02 asker: said no / refused
+  22:02 other: You are the designer of a UAE brand webs: silent (the call is
+  lost)
+  22:02 talk interaction-score quality-reviewer to creative-director:
+  confirmed, turn 5
+  22:02 talk opening-note creative-director to generation-specialist:
+  confirmed, turn 5
+  22:02 step C-0001-J001:website-design held: The step website-design of job
+  C-0001-J001 is held: the judge's answer could not be used and nothing
+  passed. Release it and the judge is asked again (the other: You are t
+  22:12 talk direction film-editor to web-developer: confirmed, turn 3
+  22:22 designer: silent (the call is lost)
+  22:22 talk studies-choice web-developer to creative-director: confirmed,
+  turn 3
+  22:22 step C-0001-J001:website-build retrying: the designer gave no answer
+  22:22 client told (website-build): We are now working on your website. We
+  expect it in about 21 minutes.
+  22:42 designer: said no / refused
+  22:42 match-judge: silent (the call is lost)
+  22:42 step C-0001-J001:build-match:1 retrying: the match-judge gave no
+  answer
+  22:42 client told (build-match): We are now working on a check of your
+  website against your picture. We expect it in about 6 minutes.
+  23:02 match-judge: said no / refused
+  23:02 builder: built another page on the differences
+  23:02 ruler: silent (the call is lost)
+  23:02 talk build-compare creative-director to web-developer: open, turn 7
+  23:02 step C-0001-J001:build-match:1 held: Talk build-match/web-
+  developer/1|build|2027-01-02T02:42:20.558+04:00 is held: talk build-
+  match/web-developer/1|build|2027-01-02T02:42:20.558+04:00: creative-director
+  with
+  23:12 ruler: said no / refused
+  23:12 manager: 1 does not stand
+  23:12 build-talker: silent (the call is lost)
+  23:12 manager: disputed
+  23:12 manager: 2 stands
+  23:12 manager: taken back
+  23:12 talk build-compare creative-director to web-developer: answered, turn
+  16
+  23:12 step C-0001-J001:build-match:3 held: Build-match is held: talk build-
+  match/web-developer/1|build|2027-01-02T02:42:20.558+04:00: creative-director
+  with web-developer is answered, not confirmed (creative-direc
+  23:22 step build-match held:
+  00:02 manager: taste check
+  00:02 talk build-compare creative-director to web-developer: confirmed, turn
+  18
+  00:02 talk build-compare creative-director to web-developer: confirmed, turn
+  2
+  00:02 client told (approve): Your turn: please check the site and give your
+  final approval. We carry on at once when you reply, and expect to finish in
+  a few minutes.
+  00:02 client told (bar-compare): We are now working on a check of your
+  website against your picture. We expect it in about 3 minutes.
+  01:14 client told (hosting): Your turn: please get your finished files and
+  hand-over guide ready. We carry on at once when you reply, and expect to
+  finish in a few minutes.
+  01:14 team row client-not-told: open
+  01:14 team row reading-missed: open
+
+Talks at the end
+  hand-over hand-over/client-brief@1>creative-direct: confirmed, closed by
+  creative-director, opener creative-director
+  hand-over hand-over/concept-cards@1>generation-spe: confirmed, closed by
+  generation-specialist, opener generation-specialist
+  cards-review C-0001-J001/card-card-s-3: confirmed, closed by graphic-
+  designer, opener graphic-designer
+  cards-review C-0001-J001/card-card-p-3: confirmed, closed by graphic-
+  designer, opener graphic-designer
+  cards-review C-0001-J001/card-card-b-4: confirmed, closed by graphic-
+  designer, opener graphic-designer
+  cards-review C-0001-J001/card-card-b-2: confirmed, closed by graphic-
+  designer, opener graphic-designer
+  cards-review C-0001-J001/card-card-p-1: confirmed, closed by graphic-
+  designer, opener graphic-designer
+  cards-review C-0001-J001/card-card-s-2: confirmed, closed by graphic-
+  designer, opener graphic-designer
+  hand-over hand-over/assessment-website@1>account-m: confirmed, closed by
+  account-manager, opener account-manager
+  hand-over hand-over/client-brief@1>account-manager: confirmed, closed by
+  account-manager, opener account-manager
+  hand-over hand-over/website-concept@1>account-mana: confirmed, closed by
+  account-manager, opener account-manager
+  hand-over hand-over/client-brief@1>marketing-analy: confirmed, closed by
+  marketing-analyst, opener marketing-analyst
+  hand-over hand-over/client-brief@1>arabic-editor: confirmed, closed by
+  arabic-editor, opener arabic-editor
+  hand-over hand-over/website-concept@1>copywriter: confirmed, closed by
+  copywriter, opener copywriter
+  hand-over hand-over/arabic-brand-sheet@1>copywrite: confirmed, closed by
+  copywriter, opener copywriter
+  arabic-pass arabic-pass:369aada3bc5d5c7a: confirmed, closed by copywriter,
+  opener copywriter
+  interaction-score C-0001-J001/interaction-score: confirmed, closed by
+  quality-reviewer, opener quality-reviewer
+  opening-note opening-note/6f0f4d87e8724dd0: confirmed, closed by creative-
+  director, opener creative-director
+  direction direction/rich-media#1: confirmed, closed by film-editor, opener
+  film-editor
+  studies-choice C-0001-J001/website-build/opening/8ceb81: confirmed, closed
+  by web-developer, opener web-developer
+  build-compare build-match/web-developer/1|build|2027-0: confirmed, closed by
+  creative-director, opener creative-director
+  build-compare bar-compare/web-developer/3|build|2027-0: confirmed, closed by
+  creative-director, opener creative-director
+
+Counts
+  talks: {'confirmed': 22}
+  closed by another than the opener: 0
+  one seat asked the same words again after it answered: []
+  faults planted: 20
+  website-copy sign-off records, by whom: ['creative-director', 'client']
+  client messages: 13; of delay: []
+  held matters seen: 2; most rows one matter had at once: 1
+  order.json at the end: held rows []
+  made: {'client-brief build': 1, 'concept-cards make': 1, 'card-preview
+  make': 1, 'website-concept make': 1, 'website-concept-pictures make': 1,
+  'website-visuals make': 1, 'assessment-website make': 1, 'assessment-website
+  sign-off': 1, 'website-brief make': 1, 'website-brief sign-off': 1,
+  'measurement-plan make': 1, 'measurement-plan sign-off': 1, 'arabic-brand-
+  sheet make': 1, 'arabic-brand-sheet sign-off': 1, 'website-copy make': 1,
+  'website-copy sign-off': 2, 'website-design make': 1, 'website-build make':
+  3}
+  held.json at the end: held rows []
+  team row client-not-told: a message to the client has not been sent since
+  2027-01-01T18:22:20.558Z: check the mail sender and the client's address.
+  Nothing is approved by silence until it goes
+  team row reading-missed: rival-study has not been read for a day: the
+  client's kind or city is not fixed from its profile. It is still being
+  tried; mend the cause.

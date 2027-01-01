@@ -58,18 +58,23 @@ export async function marketingMayMake(s: Pick<MarketingStoreOps, "list">,
 }
 
 /** Another post of that day and channel that already carries one of
- * these files: a file is posted once. */
+ * these files: a file is posted once. A post of this calendar's other
+ * slots (`beside`) is another piece, and never counts. */
 export async function marketingPostedWith(
   s: Pick<MarketingStoreOps, "list">, client: string, id: string,
-  post: MarketingPost): Promise<string | undefined> {
+  post: MarketingPost, beside: () => Promise<ReadonlySet<string>>):
+  Promise<MarketingPost | undefined> {
   if (!post.media.length) return undefined;
   const { ended } = await marketingEndedOrders(s, client);
   const day = marketingGulfDay(post.dueAt);
-  return (await postsOf(s, client)).find((p) => p.id !== id
+  const same = (await postsOf(s, client)).filter((p) => p.id !== id
     && p.platform === post.platform && p.state !== "removed"
     && (sent(p) || !ended.has(p.jobNumber ?? ""))
     && marketingGulfDay(p.dueAt) === day
-    && p.media.some((f) => post.media.includes(f)))?.id;
+    && p.media.some((f) => post.media.includes(f)));
+  if (!same.length) return undefined;
+  const other = await beside();
+  return same.find((p) => !other.has(p.id));
 }
 
 /** A question about an export is over once its file is in a post. */
@@ -89,4 +94,21 @@ export async function marketingExportRowsOver(store: MarketingStore,
         "its piece is posted", at);
     }
   }
+}
+
+const MAKING = ["queued", "running", "failed"];
+
+/** Whether the task that makes this slot's piece, and so exports its
+ * file, is still open: a file on its way is nobody's to be told of.
+ * Unread counts as open; the next pass asks again. */
+export async function marketingStillMaking(
+  s: Pick<MarketingStoreOps, "list">, client: string, cal: Doc,
+  slot: Slot): Promise<boolean> {
+  const key = marketingSlotKey(slot.id);
+  const l = await s.list(client, "task", (t) => t.key === key
+    && /^(design|video)-deliverable$/.test(t.artifact)
+    && ["start", "submit"].includes(t.step) && MAKING.includes(t.state)
+    && (t.jobNumber === undefined || cal.jobNumber === undefined
+      || t.jobNumber === cal.jobNumber));
+  return !l.ok || l.records.length > 0;
 }

@@ -4,9 +4,9 @@
 // on without it. A business outside our list gets a new sector id;
 // the order is never refused for it. `general` is not a sector.
 import { describe, expect, it } from "vitest";
-import { yesReviewer,
-  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, SECTOR, YES,
-  chatRig, scriptedWith,
+import {
+  heldReviewer, BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, SECTOR,
+  scriptedWith, heldRig,
 } from "./intake-chat-kit";
 import {
   marketingChatProblems, marketingIntakeChat, marketingSignIntake,
@@ -21,7 +21,7 @@ async function rigRaw(...steps: Parameters<typeof scriptedWith>[1][]) {
   const r = await t9Rig({});
   const s = scriptedWith(false, ...steps);
   const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
-    reviewer: yesReviewer });
+    reviewer: heldReviewer });
   return { chat, seen: s.seen };
 }
 
@@ -78,7 +78,7 @@ describe("the sector is asked first", () => {
   });
 
   it("cannot be signed without it", async () => {
-    const rig = await chatRig([() => ({ say: "Hello" }),
+    const rig = await heldRig([() => ({ say: "Hello" }),
       () => FIN]);
     await rig.chat.start(OPEN);
     const r = await rig.chat.reply(CLIENT, "all of it");

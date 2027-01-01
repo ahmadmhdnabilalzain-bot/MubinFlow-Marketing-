@@ -2,6 +2,7 @@
 // given and what they give back, and what the service is built from.
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
+import type { MarketingRecordLine } from "./intake-verdict";
 import type { MarketingSecondSeat } from "./consent-said";
 import type { MarketingClosingAnswer, MarketingClosingLine }
   from "./intake-chat-read";
@@ -101,6 +102,8 @@ export type MarketingIntakeReviewerInput = {
   open?: string[];
   /** The closing read: each line to say whole or not. */
   lines?: MarketingClosingLine[];
+  /** All the client said and our team ruled, oldest first. */
+  record?: MarketingRecordLine[];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
 export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];
@@ -125,6 +128,8 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   ruler?: MarketingIntakeRuler;
   /** Reads an uploaded file to text (the intake reader). */
   reader?: MarketingIntakeReader; survey?: SurveyOptions;
+  /** How long one file may take to read (MARKETING_READ_LIMIT_MS). */
+  readLimitMs?: number;
   /** Makes the agent's looks into pictures it can be shown. */
   pictures?: MarketingBrowserConfig["pictures"];
   /** The company's Google listing, where a host has it connected. */

@@ -101,18 +101,17 @@ async function quiet() {
 describe("a chat change while a payment page is open", () => {
   const SAYS = [{ kind: "reply", text: "thanks" },
     { kind: "upload", text: "thanks", files: [{ name: "note.txt",
-      bytes: new TextEncoder().encode("see you") }] }];
-  it.each(SAYS)("keeps the page: a $kind changes nothing", async (a) => {
-    const t = await paying();
-    const session = await t.page();
-    await t.chatOpen();
-    await quiet();
-    expect(await t.act(a)).toMatchObject({ ok: true });
-    expect(await t.open()).toBe(session);
-    await t.paid(session);
-    const o = await t.read();
-    expect([o.state, o.held]).toEqual(["paid", undefined]);
-  });
+      bytes: new TextEncoder().encode("see you") }] },
+    { kind: "confirm", text: "maybe later" }];
+  // words under a brief not yet paid reopen it, whichever box took them
+  it.each(SAYS)("closes the page for a $kind: the brief is open again",
+    async (a) => {
+      const t = await paying();
+      await t.page();
+      await quiet();
+      expect(await t.act(a)).toMatchObject({ ok: true });
+      expect(await t.open()).toBeUndefined();
+    });
   it("closes the page when a chat line loses an answer", async () => {
     const t = await paying();
     await t.page();
@@ -148,7 +147,6 @@ describe("a chat change while a payment page is open", () => {
     const t = await paying();
     const session = await t.page();
     for (const a of [{ kind: "reopen", text: "  " },
-      { kind: "confirm", text: "maybe later" },
       { kind: "reply", text: "  " }]) {
       expect(await t.act(a), a.kind).toMatchObject({ ok: false });
     }

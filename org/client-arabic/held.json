@@ -2422,8 +2422,8 @@
     "Who approves the ads and any change in the money?"
    ],
    "q.metaPage": [
-    "Which Facebook Page do you manage, and is your Instagram ",
-    "account linked to it? Send the address."
+    "Do you manage your Facebook Page yourself, and is your ",
+    "Instagram account linked to it?"
    ],
    "q.tiktokIdentity": [
     "Which TikTok account is added in TikTok Ads Manager as ",
@@ -2463,9 +2463,6 @@
    "q.capacity": [
     "How many more customers a month can you serve?"
    ],
-   "q.tier": [
-    "Which of our ad packages do you take?"
-   ],
    "q.assets": [
     "Do you have ad copy already written? Send it, or say ",
     "none."
@@ -2474,9 +2471,8 @@
     "How long should the ads run: the start and end date?"
    ],
    "q.identity": [
-    "Which identity do ads come from: your Facebook page and ",
-    "Instagram, TikTok, Snapchat, LinkedIn page, X, Reddit, ",
-    "YouTube, and who owns the Meta business account?"
+    "Of your pages, which should the ads come from, and who owns ",
+    "the Meta business account?"
    ],
    "q.verification": [
     "Is your business verified on each ad platform ",
@@ -2522,6 +2518,10 @@
    "q.channels": [
     "Which channels do you want considered: search, social, ",
     "video, display?"
+   ],
+   "q.socialPages": [
+    "Which social pages of yours are not on your website? Send ",
+    "their addresses; with no website, send them all, or say none."
    ]
   },
   "intake-paid-social": {
@@ -2691,6 +2691,16 @@
    "answers-in": [
     "Thank you. Your answers are in. We will tell you when work ",
     "on your order starts."
+   ],
+   "file-unread": [
+    "We could not read {name}. Please send it again."
+   ],
+   "late-words": [
+    "Thank you. Our team reads this and answers you."
+   ],
+   "approve-once": [
+    "Before you pay, please read your answers once more and press ",
+    "Approve."
    ]
   },
   "app-setup": {

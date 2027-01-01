@@ -4,6 +4,7 @@
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
 import type { MarketingChatAsks } from "./intake-chat-colleague";
+import { marketingAsking, marketingSaidTwice } from "./intake-ask-once";
 import { MARKETING_SETTLE } from "./intake-chat-brief";
 import type { MarketingDeclared } from "@payroll/contract";
 import type { MarketingSaidYes } from "./intake-chat-examples";
@@ -54,7 +55,11 @@ export type MarketingIntakeAgentTurn = MarketingChatAsks & {
   /** Lines filled from what was read, to be shown to the client. */
   found?: { field: string; value: string; from: string[] }[]
     | undefined;
+  /** The held line `say` asks the client to confirm. */
+  asksBack?: string | undefined;
   floor?: { field: string; value: string;
+    /** For `logoFiles`: the ref of the upload that is the logo. */
+    file?: string | undefined;
     from?: number[] | undefined;
     answer?: "yes" | "no" | "unclear" | undefined;
     question?: string | undefined }[] | undefined;
@@ -203,7 +208,8 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   may: MarketingClaimsChecked = new Map()):
 { ok: true; state: MarketingIntakeChatState; site: string | null;
   wantsReview: boolean }
-| { ok: false; problems: string[] } {
+| { ok: false; problems: string[];
+  kept: Partial<MarketingIntakeChatState> } {
   const f = marketingFloorOf(st, t, at);
   const b = briefOf(st, t);
   const bs = brandOf(st, t);
@@ -226,19 +232,28 @@ export function marketingChatApply(st: MarketingIntakeChatState,
       + "client in `say`, line by line, in the same words (not shown: "
       + `${marketingScopeMissing(t.say, s.deliverables)
         .join(" | ")})`] : [])];
-  if (problems.length > 0) return { ok: false, problems };
+  problems.push(...marketingSaidTwice(st, t.say));
+  // a refused turn still keeps what was sent back or taken back
+  if (problems.length > 0) {
+    return { ok: false, problems, kept: heldOver(st, f, t.asksBack) };
+  }
   const scenario = marketingChatScenario({ floor: f.floor,
     service: st.service });
   const none = scenario === "new";
   const answered = new Set((t.floor ?? []).map((x) => x.field));
   const left = Object.fromEntries(Object.entries(f.prefilled)
-    .filter(([k]) => !answered.has(k)));
+    .filter(([k]) => !answered.has(k) || f.withdrawn.includes(k)));
   const listed = marketingLogoListed(st.service, s.deliverables, f.floor,
     sec.sector ?? st.sector);
   const next: MarketingIntakeChatState = { ...st,
     floor: marketingExamplesLine(f.floor, s.benchmarks, at),
     ...(f.declined ? { declined: f.declined } : {}),
-    prefilled: left, readFrom: f.readFrom,
+    prefilled: left, readFrom: f.readFrom, sentBack: f.sentBack,
+    ...(f.musts ? { musts: f.musts } : {}),
+    ...(f.askedLogo ? { askedLogo: f.askedLogo } : {}),
+    ...(f.permitUnclear ? { permitUnclear: f.permitUnclear } : {}),
+    ...permitAsked(st, f.floor, t),
+    askedBack: marketingAsking(st, f.sentBack, t.asksBack),
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
       sectorWords: sec.sectorWords ?? "",
@@ -261,6 +276,39 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const kept = withSettle(next);
   return { ok: true, state: kept, site: f.site,
     wantsReview: t.ready === true };
+}
+
+/** Where the permit was first asked for, while none is on record. */
+const permitAsked = (st: MarketingIntakeChatState,
+  floor: MarketingIntakeChatState["floor"], t: { asking?:
+  string[] | undefined }) => t.asking?.includes("permits")
+  && floor["permits"] === undefined && st.permitAsked === undefined
+  ? { permitAsked: st.turns.length } : {};
+
+/** What outlives a refused turn: the words a guard sent back, and an
+ * answer the client took back, to confirm. */
+function heldOver(st: MarketingIntakeChatState,
+  f: ReturnType<typeof marketingFloorOf>, asksBack: string | undefined):
+Partial<MarketingIntakeChatState> {
+  const floor = { ...st.floor };
+  const prefilled = { ...st.prefilled };
+  for (const k of f.withdrawn) {
+    floor[k] = f.floor[k]!;
+    prefilled[k] = "read";
+  }
+  // a line confirmed in a refused turn is not recorded: it stays held
+  for (const k of f.noted) floor[k] = f.floor[k]!;
+  const unclear = f.permitUnclear;
+  if (unclear) floor["permits"] = f.floor["permits"]!;
+  const held = { ...st.sentBack, ...f.sentBack };
+  const askedBack = marketingAsking(st, held, asksBack);
+  return { ...(f.sentBack ? { sentBack: held } : {}),
+    ...(f.musts ? { musts: f.musts } : {}),
+    ...(f.askedLogo ? { askedLogo: f.askedLogo } : {}),
+    ...(askedBack ? { askedBack } : {}),
+    ...(unclear ? { permitUnclear: unclear } : {}),
+    ...(f.withdrawn.length || f.noted.length || unclear
+      ? { floor, prefilled } : {}) };
 }
 
 /** The client approves what it reads: the difference is read back. */

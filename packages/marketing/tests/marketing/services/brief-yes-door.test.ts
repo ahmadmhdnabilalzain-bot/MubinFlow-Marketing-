@@ -4,9 +4,10 @@
 import { marketingChatKey } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
-  marketingBriefHash, marketingListMissing,
+  marketingBriefHash, marketingFormChanged, marketingListMissing,
+  marketingLogoApproved,
 } from "../../../src/marketing";
-import { giveList } from "./list-kit";
+import { giveList, readWhole } from "./list-kit";
 
 const SERVICES = ["website", "logo-identity", "organic-social",
   "search-optimisation", "paid-social"] as const;
@@ -15,11 +16,19 @@ const SERVICES = ["website", "logo-identity", "organic-social",
 async function world(service: (typeof SERVICES)[number]) {
   let rec: any;
   const store = {
-    get: async () => rec ? { ok: true, record: rec, version: 1 }
-      : { ok: false },
+    // no row of our team's is on file
+    get: async (_c: string, kind: string) => rec && kind !== "task"
+      ? { ok: true, record: rec, version: 1 }
+      : { ok: false, code: "not-found" },
     create: async (_c: string, _k: string, r: any) => {
       rec = r; return { ok: true };
     },
+    replace: async (_c: string, n: string, _k: string, r: any) => {
+      if (n === "intake-chat") rec = r;
+      return { ok: true };
+    },
+    transaction: async (_c: string, run: (tx: any) => unknown) =>
+      run(store),
   } as never;
   await giveList(store, "c", "o-1", service);
   delete rec.briefYes;
@@ -31,9 +40,12 @@ async function world(service: (typeof SERVICES)[number]) {
     rec.briefYes = { order, at: rec.confirmedAt, by: "c",
       hash: marketingBriefHash(rec) };
   };
-  return { rec: () => rec, missing, yes,
+  return { rec: () => rec, missing, yes, store,
     key: marketingChatKey("c", service) };
 }
+
+const ONCE = "your approval once more: open the chat, read your "
+  + "answers and press Approve";
 
 describe("the yes to the whole brief, asked at the door", () => {
   it.each(SERVICES)("%s: shut without it, open with it, shut again "
@@ -46,13 +58,57 @@ describe("the yes to the whole brief, asked at the door", () => {
     expect(await w.missing()).toEqual([]);
     const [field] = Object.keys(w.rec().floor);
     w.rec().floor[field!].value = "Changed after the yes";
-    expect(await w.missing()).toEqual(shut);
-    w.yes();
+    expect(await w.missing()).toEqual([ONCE]);
+    readWhole(w.rec());
     expect(await w.missing()).toEqual([]);
   });
   it("does not take a yes given for another order", async () => {
     const w = await world("website");
     w.yes("o-0");
     expect(await w.missing()).toHaveLength(1);
+  });
+});
+
+describe("a record confirmed before a line was added", () => {
+  it("is not held for a question it can no longer answer", async () => {
+    const w = await world("paid-social");
+    delete w.rec().floor["socialPages"];
+    readWhole(w.rec());
+    w.yes();
+    expect(await w.missing()).toEqual([]);
+    // an open chat still owes it, and so does a confirmed record
+    // short of a line that was always asked
+    delete w.rec().floor["offer"];
+    expect(await w.missing()).not.toEqual([]);
+    delete w.rec().confirmedAt;
+    expect((await w.missing()).join()).toContain("social pages");
+  });
+});
+
+describe("a confirmed record's yes stands as it was given", () => {
+  it("is not recounted when our lines print otherwise", async () => {
+    const w = await world("website");
+    w.yes();
+    w.rec().briefYes.hash = "f".repeat(64);
+    expect(await w.missing()).toEqual([]);
+  });
+  // no road writes an answer to a confirmed record without reopening
+  it("takes no logo answer when our logo is approved", async () => {
+    const w = await world("website");
+    w.yes();
+    delete w.rec().floor["logoFiles"];
+    const before = JSON.stringify(w.rec());
+    expect(await marketingLogoApproved(w.store, "c", "2026-12-31"))
+      .toEqual([]);
+    expect(JSON.stringify(w.rec())).toBe(before);
+  });
+  it("is taken back when they change the ads form", async () => {
+    const w = await world("paid-social");
+    w.yes();
+    await marketingFormChanged(w.store, { client: "c", order: "o-1",
+      fields: { monthlyAdBudgetAed: 4000 }, at: "2026-12-31" });
+    expect(w.rec().confirmedAt).toBeUndefined();
+    expect(w.rec().briefYes).toBeUndefined();
+    expect(await w.missing()).not.toEqual([]);
   });
 });

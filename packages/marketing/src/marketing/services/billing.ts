@@ -32,6 +32,7 @@ import {
   MarketingClientIn, MarketingTopUpIn, MarketingWithdrawIn,
 } from "./input";
 import { marketingListMissing } from "./list-missing";
+import { marketingPaidOrders } from "./paid-order";
 import { marketingPriceTopUp } from "./billing-price";
 
 export * from "./billing-types";
@@ -76,10 +77,16 @@ async function owner(e: Env, session: string, client: string):
 
 /** No money is taken while the list of a service is short (5dp). */
 async function owes(e: Env, client: string,
-  services: MarketingSignupService[]) {
+  services: MarketingSignupService[], period: string | undefined) {
   const missing: string[] = [];
-  for (const s of services) {
-    missing.push(...await marketingListMissing(e.ports.store, client, s));
+  for (const service of services) {
+    // new money on an order that runs: its own chat never blocks it
+    const runs = await marketingPaidOrders(e.ports.store, client,
+      { service, ...(period ? { period } : {}) });
+    if (runs === null) return marketingBillingRefuse("store-failed",
+      "the orders could not be read");
+    if (runs.length === 0) missing.push(...await marketingListMissing(
+      e.ports.store, client, service));
   }
   return missing.length ? marketingBillingRefuse("list-not-complete",
     "Before you pay, come back with: "
@@ -107,7 +114,7 @@ type Stored = Awaited<ReturnType<Env["ports"]["store"]["get"]>>;
 
 /** The top-up's road, at the request and for a yes that was kept. */
 async function topUpFor(e: Env, i: { client: string; id: string;
-  cardRef: string }, w: Who,
+  cardRef: string; period?: string }, w: Who,
 price: (stored: Stored) => unknown, still?: MarketingTake["still"]) {
   const stored = await e.ports.store.get(i.client, "top-up", i.id);
   if (stored.ok && stored.record.charge) {
@@ -117,7 +124,8 @@ price: (stored: Stored) => unknown, still?: MarketingTake["still"]) {
       return marketingOk({ charge: held.record, already: true });
     }
   }
-  const owed = await owes(e, i.client, ["organic-social"]);
+  const owed = await owes(e, i.client, ["organic-social"],
+    stored.ok ? stored.record.period : i.period);
   if (owed) return owed;
   const rec = await price(stored) as PriceOf;
   if (!rec.ok) return rec;

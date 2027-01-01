@@ -8,7 +8,7 @@ import {
   marketingUploadFaults,
 } from "../../../src/marketing";
 import {
-  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, chatRig,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, heldRig,
 } from "./intake-chat-kit";
 
 const OPEN = { client: CLIENT, order: "o-1", service: "website" as const };
@@ -20,7 +20,7 @@ describe("am-1: the reply matches the record of the files", () => {
   it("am-1: the agent is given the exact files of the turn, and a "
     + "reply that miscounts is asked again once with the facts",
   async () => {
-    const rig = await chatRig([ask("Hi"),
+    const rig = await heldRig([ask("Hi"),
       ask("I have looked at all seven screenshots."),
       ask("I have read all 8 screenshots.")], [], { reader: true });
     await rig.chat.start(OPEN);
@@ -34,7 +34,7 @@ describe("am-1: the reply matches the record of the files", () => {
   });
   it("am-1: a reply that says a read file did not read is refused",
     async () => {
-      const rig = await chatRig([ask("Hi"),
+      const rig = await heldRig([ask("Hi"),
         ask("The 32-pixel PNG favicon doesn't read."),
         ask("All three files read well.")], [], { reader: true });
       await rig.chat.start(OPEN);
@@ -47,7 +47,7 @@ describe("am-1: the reply matches the record of the files", () => {
     });
   it("am-1: a reply that says an unread file read is refused",
     async () => {
-      const rig = await chatRig([ask("Hi"),
+      const rig = await heldRig([ask("Hi"),
         ask("I have read menu.pdf, thank you."),
         ask("I could not read menu.pdf: please send it again.")]);
       await rig.chat.start(OPEN);
@@ -58,7 +58,7 @@ describe("am-1: the reply matches the record of the files", () => {
     });
   it("am-1: a reply that stays wrong is never kept",
     async () => {
-      const rig = await chatRig([ask("Hi"), ask("All seven screenshots."),
+      const rig = await heldRig([ask("Hi"), ask("All seven screenshots."),
         ask("All seven screenshots, again.")], [], { reader: true });
       await rig.chat.start(OPEN);
       const r = await rig.chat.upload(CLIENT, shots);
@@ -68,7 +68,7 @@ describe("am-1: the reply matches the record of the files", () => {
       expect(said).not.toMatch(/seven/);
     });
   it("am-1: a faithful reply passes at once", async () => {
-    const rig = await chatRig([ask("Hi"),
+    const rig = await heldRig([ask("Hi"),
       ask("Thanks, I read all 8 screenshots.")], [], { reader: true });
     await rig.chat.start(OPEN);
     const r = await rig.chat.upload(CLIENT, shots);
@@ -95,7 +95,7 @@ describe("am-2: no placeholders the client did not ask for", () => {
     NEW_FLOOR, brief: BRIEF, brandSource: BRAND_NONE, ...GUARD,
     deliverables: list, ready: true });
   it("am-2: a list that promises placeholders is refused", async () => {
-    const rig = await chatRig([ask("Business?"), turn,
+    const rig = await heldRig([ask("Business?"), turn,
       () => ({ say: `Fixed? ${READBACK}`, floor: NEW_FLOOR, brief: BRIEF,
         brandSource: BRAND_NONE, ...GUARD, ready: true })]);
     await rig.chat.start(OPEN);
@@ -105,7 +105,7 @@ describe("am-2: no placeholders the client did not ask for", () => {
   });
   it("am-2: the client's own request for placeholders allows them",
     async () => {
-      const rig = await chatRig([ask("Business?"), turn]);
+      const rig = await heldRig([ask("Business?"), turn]);
       await rig.chat.start(OPEN);
       const r = await rig.chat.reply(CLIENT, "Use placeholder photos.");
       expect(r.ok && r.state.deliverables?.list).toContain(list[1]);

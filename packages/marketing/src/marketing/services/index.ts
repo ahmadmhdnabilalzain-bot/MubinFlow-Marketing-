@@ -38,6 +38,8 @@ export * from "./intake-chat-fields";
 export * from "./intake-chat-positioning";
 export * from "./intake-chat-profile";
 export * from "./intake-chat-read";
+export * from "./intake-verdict";
+export { marketingOwedOnce } from "./intake-recheck";
 export * from "./intake-chat-sign";
 export * from "./intake-chat-watch";
 export * from "./intake-watch-after";
@@ -83,6 +85,7 @@ export { marketingGateActions, type MarketingGateConfig }
   from "./gate-queue";
 export { marketingKeptApprovals } from "./gate-kept";
 export { marketingPieceIdOf, marketingSlotKey } from "./piece-id";
+export { marketingPostIdFor } from "./piece-work";
 export { marketingJudged, marketingMine } from "./piece-work";
 export { marketingAskOrder, marketingClientOrders,
   marketingRunning,
@@ -236,7 +239,10 @@ export * from "./consent-due";
 export * from "./consent-job";
 export { marketingClientRow } from "./consent-row";
 export { marketingHeldOver } from "./talks-held";
-export { marketingAskAnswer, marketingAskClose, marketingAskGoOn,
+// a team answer is read for what it settles of a must
+export { marketingRowAnswer as marketingAskAnswer }
+  from "./must-rulings";
+export { marketingAskClose, marketingAskGoOn,
   marketingAsks, marketingAskKind, marketingAskTask,
   type MarketingAsk }
   from "./asked-row";
@@ -247,6 +253,8 @@ export * from "./examples-of";
 export {
   marketingAgreedPlatforms, type MarketingAgreedForm,
 } from "./agreed-platforms";
+export { MARKETING_UNDERSTOOD, MARKETING_UNDERSTOOD_AR }
+  from "./intake-study-gate";
 export { marketingBriefHash, marketingBriefShown }
   from "./intake-chat-brief";
 export type { MarketingFormGuide, MarketingFormPort,

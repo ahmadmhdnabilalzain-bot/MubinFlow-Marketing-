@@ -146,7 +146,8 @@ describe.skipIf(!has)("the exported snippet in a browser", () => {
       args: ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader",
         "--enable-unsafe-swiftshader"] });
   });
-  afterAll(async () => { await browser?.close(); });
+  // a busy machine draws its last frames before the browser can go
+  afterAll(async () => { await browser?.close(); }, 60_000);
   const state = (p: import("playwright-core").Page) => p.evaluate(() => {
     const e = document.querySelector(".mf-fx") as HTMLElement;
     return { fx: e.getAttribute("data-fx"), why: e.getAttribute(

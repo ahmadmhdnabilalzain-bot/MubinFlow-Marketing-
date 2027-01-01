@@ -9,9 +9,14 @@ import {
 
 export async function fileStop(records: ServiceRecords, ports: unknown,
   o: { client: string; id: string; words: string; seat: string;
-    at: string }): Promise<void> {
+    at: string; ids?: readonly string[] | undefined }): Promise<void> {
   const { client, id, at } = o;
   const key = `${client}/stop-request/${id}`;
+  // a row under another message of the same turn: nothing more is owed
+  for (const one of o.ids ?? []) {
+    if (one !== id && await records.get(TEAM_QUEUE,
+      `${client}/stop-request/${one}`)) return;
+  }
   // a second send files no second row; the answer is still owed where
   // the first one failed after the row (the message has its own key)
   if (!await records.get(TEAM_QUEUE, key)) {

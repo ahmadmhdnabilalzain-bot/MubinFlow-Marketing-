@@ -108,8 +108,6 @@ const Facts = z.object({
   standing: z.array(z.unknown()).optional(),
   triggers: z.array(z.unknown()).optional(),
   briefUnknown: z.array(z.string()).optional(),
-  /** Legal musts the client has none of, still with our team. */
-  legalWaits: z.array(z.string()).optional(),
   /** Promoted products held back by the brief's stock record. */
   stockHolds: z.array(z.strictObject({ product: z.string(),
     why: z.enum(["out-of-stock", "not-on-record"]) })).optional(),
@@ -412,7 +410,7 @@ function assemble(have: D[], given: z.output<typeof Facts>):
   const again = marketingSourceReopens(live, f.sourceReady)
     .filter((s) => may(s.artifact, f));
   const held = awaiting([...starts, ...t.steps, ...again],
-    f.briefUnknown ?? [], f.legalWaits ?? []);
+    f.briefUnknown ?? []);
   const mv = marketingHoldStock(moves.flatMap((m) => m.steps),
     f.stockHolds ?? []);
   const go = marketingHoldStock(held.go, f.stockHolds ?? []);
@@ -428,21 +426,18 @@ function assemble(have: D[], given: z.output<typeof Facts>):
 /** Starts split by whether the client's answers are all in: a start
  * that needs a field still "not known" waits and names the fields. */
 function awaiting(starts: readonly MarketingStep[],
-  unknown: readonly string[], legal: readonly string[]):
+  unknown: readonly string[]):
   { go: MarketingStep[]; wait: MarketingBlocked[] } {
   const go: MarketingStep[] = [];
   const wait: MarketingBlocked[] = [];
   for (const s of starts) {
-    // with a legal must missing nothing is made but the brief
-    const held = s.artifact === "client-brief" ? [] : legal;
-    const fields = [...held, ...marketingWaitsFor(s.artifact, unknown)];
+    const fields = marketingWaitsFor(s.artifact, unknown);
     if (fields.length === 0) go.push(s);
     else {
       wait.push({ artifact: s.artifact, version: s.version,
         ...(s.period === undefined ? {} : { period: s.period }),
         ...(s.key === undefined ? {} : { key: s.key }), fields,
-        why: (held.length ? "Waits for our team, a legal must: "
-          : "Waits for the client's answer: ") + fields.join(", ") });
+        why: "Waits for the client's answer: " + fields.join(", ") });
     }
   }
   return { go, wait };

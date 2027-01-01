@@ -3,6 +3,7 @@
 // one tool, and a run that gives no answer or a wrong shape fails
 // loudly. No model is called.
 import path from "node:path";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   INTAKE_CHAT_TOOLS, INTAKE_CHAT_TOOLSET, newStats, runnerIntakeAgent,
@@ -136,6 +137,33 @@ describe("the intake agent over the runner", () => {
 });
 
 describe("the reviewer over the runner", () => {
+  it("shows the reader the logo file and keeps its answer", async () => {
+    const seen: SessionRequest[] = [];
+    let bytes: Buffer | undefined;
+    const rv = runnerIntakeReviewer({ root: ROOT,
+      limits: LIMITS, session: session(async (r) => {
+        bytes = readFileSync(r.firstImages![0]!.path);
+        await r.dispatch("verdict", { enough: true, gaps: [],
+          words: "ok", lines: [{ field: "logoFiles", whole: true,
+            proven: "no" }] });
+      }, seen) });
+    const v = await rv({ service: "website", scenario: "new", floor: {},
+      brief: { A: "b" }, study: null, uploads: [], benchmarks: [],
+      assetsMissing: undefined, deliverables: [],
+      lines: [{ field: "logoFiles", holds: "the logo", said: ["here"],
+        saved: "a file", prove: "Is this their logo?",
+        file: { ref: "e/shop.png", name: "shop.png", kind: "png" },
+        picture: { bytes: new Uint8Array([7, 8, 9]),
+          mediaType: "image/png" } }] });
+    expect(v.lines![0]!.proven).toBe("no");
+    expect([...bytes!]).toEqual([7, 8, 9]);
+    expect(seen[0]!.firstImages![0]!.mediaType).toBe("image/png");
+    // the picture is shown, not typed into the brief
+    expect(seen[0]!.first).not.toContain('"bytes"');
+    expect(seen[0]!.system).toContain("`proven`");
+    expect(seen[0]!.system).toContain("`record`");
+    expect(existsSync(seen[0]!.firstImages![0]!.path)).toBe(false);
+  });
   it("gives a verdict from the brief alone", async () => {
     const seen: SessionRequest[] = [];
     const rv = runnerIntakeReviewer({ root: ROOT,

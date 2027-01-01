@@ -19,7 +19,7 @@ describe("a client with only a licence who wants a website", () => {
     if (!c.ok) throw new Error(c.message);
     const seat = scriptedWith(false,
       () => ({ say: "Do you have a website, and a logo?" }),
-      () => ({ say: "We start with the logo.",
+      () => ({ say: "We start with the logo.", asksBack: "logoFiles",
         floor: [{ field: "logoFiles", value: "no, we have no logo" }] }),
       () => ({ say: "First the logo, then your website." }));
     const chat = marketingIntakeChat({ ports: w.h.ports,

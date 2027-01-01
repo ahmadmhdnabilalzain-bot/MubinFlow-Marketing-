@@ -15470,7 +15470,23 @@
    "kinds": "all",
    "words": [
     "\"say none. Only if you like: it is never a must.\" ⏎ \"id\": ",
-    "\"never\", \"field\": \"never\", \"required\": true,"
+    "\"never\", \"takesNone\": true, \"field\": \"never\", \"required\": ",
+    "true,"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/intake/every-put-off.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"(i )?(really )?(don't|dont|do not) know\", ⏎ \" to|need ",
+    "to|must)|i'll|we'll|ill|will|gonna|let me) (send|sh\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -22179,11 +22195,12 @@
   },
   {
    "id": "packages/contract/src/marketing-intake-chat.ts",
-   "rules": 3,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "* logo is never read as the client's material. */ ⏎ /** ",
-    "Nice to have, never blocking. */"
+    "/** The client's or our team's words, never cut (4za). */ ",
+    "⏎ /** The value had passed its guards: never dropped ",
+    "undecided. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -25004,12 +25021,11 @@
   },
   {
    "id": "packages/engine/src/marketing/lifecycle.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "* `marketingCarriesArabic`): the Arabic editor reviews it ",
-    "only if its ⏎ // with a legal must missing nothing is made ",
-    "but the brief"
+    "only if its"
    ],
    "check": "code",
    "evidence": [
@@ -28517,7 +28533,10 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/marketing/port-cause.test.ts",
-    "packages/marketing/tests/marketing/services/row-unsent.test.ts"
+    [
+     "packages/marketing/tests/marketing/services/answer-write",
+     "rs.test.ts"
+    ]
    ]
   },
   {
@@ -28990,11 +29009,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/billing.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// Billing: the only code that charges a card. It never ",
-    "refunds or"
+    "refunds or ⏎ // new money on an order that runs: its own ",
+    "chat never blocks it"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -29168,7 +29188,10 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/marketing/port-cause.test.ts",
-    "packages/marketing/tests/marketing/services/row-unsent.test.ts"
+    [
+     "packages/marketing/tests/marketing/services/answer-write",
+     "rs.test.ts"
+    ]
    ]
   },
   {
@@ -29998,6 +30021,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/index.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a team answer is read for what it settles of a must"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/creator-lead",
+     ".test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/input.ts",
    "rules": 3,
    "kinds": "all",
@@ -30026,6 +30064,34 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-after.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// What a client sends after their yes is never refused or ",
+    "lost: unpaid,"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-ask-once.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A word guard may ask again, it may never lock (LEDGER ",
+    "5dq): what it"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/random-chat-kit.ts"
    ]
   },
   {
@@ -30076,8 +30142,8 @@
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
     [
-     "packages/marketing/tests/marketing/services/intake-ways.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/intake-reade",
+     "r-road.test.ts"
     ]
    ]
   },
@@ -30189,6 +30255,27 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-chat-floor.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "/** An open must given again from newer words is filed ",
+    "anew with them. */ ⏎ // an unmet value said again is the ",
+    "second time, never skipped"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-ask-o",
+     "nce.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-chat-",
+     "found.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-chat-guard.ts",
    "rules": 2,
    "kinds": "all",
@@ -30261,17 +30348,19 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-read.ts",
-   "rules": 1,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// The closing read before payment: each line with what it ",
-    "must hold, the"
+    "must hold, the ⏎ /** What must also be answered, and the ",
+    "file it is answered of. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-guard",
+     "-table.test.ts"
+    ]
    ]
   },
   {
@@ -30300,12 +30389,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/intake-every",
-     "-line.test.ts"
+     "packages/marketing/tests/marketing/services/intake-ads-l",
+     "ines.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-line-",
-     "skips.test.ts"
+     "packages/marketing/tests/marketing/services/intake-every",
+     "-line.test.ts"
     ]
    ]
   },
@@ -30436,9 +30525,24 @@
    "rules": 2,
    "kinds": "all",
    "words": [
+    "// the act that won may have answered: never a second ",
+    "reply ⏎ * recorded. The agent reads the list back; the ",
+    "client must type"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-confirm.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
     "* \"ok\", \"approve\", \"نعم\", \"موافق\"). The reviewer's yes ",
-    "must stand ⏎ * recorded. The agent reads the list back; ",
-    "the client must type"
+    "must stand"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30454,6 +30558,21 @@
    "words": [
     "/** What the reader said, checked: text must be a string. ",
     "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-floor-line.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// in hand and the row of a must. ⏎ /** The must this ",
+    "answer to this line does not meet. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30496,6 +30615,27 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-guards.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "// closing read. A must is the thing itself: no repeat and ",
+    "no yes keeps ⏎ /** What a must is judged against: the ",
+    "sector, and whether a file of"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-guard",
+     "-table.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-guard",
+     "s.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-join-guard.ts",
    "rules": 2,
    "kinds": "all",
@@ -30503,6 +30643,21 @@
     "// at first. A secret is refused and never stored; the ",
     "refusal names ⏎ // the kinds found, never the secrets. ",
     "Card numbers keep their own"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-late-read.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// every turn, so its row never waits for the seat to call ",
+    "the brief"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30529,12 +30684,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-lines.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// as in hand, never with a bare yes or no where a fact is ",
-    "needed, never ⏎ /** A whole answer that says nothing never ",
-    "closes a line. */"
+    "needed, never ⏎ /** A bare yes is never the fact; on a ",
+    "line that holds a name, \"تمام\""
    ],
    "check": "code",
    "evidence": [
@@ -30543,8 +30698,8 @@
      "ns.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-chat-",
-     "found.test.ts"
+     "packages/marketing/tests/marketing/services/intake-ask-o",
+     "nce.test.ts"
     ]
    ]
   },
@@ -30588,6 +30743,53 @@
    "words": [
     "/** The text cut into parts of at most `size` characters, ",
     "at line ends"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-permit.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// A permit asked for and never answered is counted by the ",
+    "turns alone, ⏎ * A must with its answer in hand waits only ",
+    "on the closing read, which"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-prove.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "/** What the reader must answer of this line, or nothing. ",
+    "*/ ⏎ // an open row is renewed by newer words, never left ",
+    "quoting the old"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-ruled.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Any later words of the client on its line end it: the ",
+    "line, its must,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30678,6 +30880,23 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-study-gate.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// that failed, one never tried is opened then, and what ",
+    "was understood ⏎ /** Where each named page stands: never ",
+    "tried, failed or read. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-study",
+     "-gate.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-text.ts",
    "rules": 3,
    "kinds": "all",
@@ -30700,6 +30919,20 @@
    "words": [
     "/** Most characters kept from one file, at most 2000. ",
     "Default 2000. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-verdict.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* quotes their own words, never the seat's value. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30740,6 +30973,22 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-words.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Nothing but a put-off, to the last word: what a name ",
+    "line refuses. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-guard",
+     "s.test.ts"
+    ]
    ]
   },
   {
@@ -30871,18 +31120,23 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/legal-must-rows.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// A legal must the client has none of (5dq): \"we have ",
-    "none\" closes the ⏎ /** Whether the answer says there is ",
-    "none: a number is never that. */"
+    "// A must a chat could not close (5dq): one row for our ",
+    "team, before ⏎ /** One row for each must a chat could not ",
+    "close, with their words and"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-musts",
+     ".test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-reade",
+     "r-road.test.ts"
+    ]
    ]
   },
   {
@@ -30951,12 +31205,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/list-missing.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "/** An ads order's must: the client's yes to its monthly ",
-    "ad budget. A ⏎ * read that fails is thrown, never taken as ",
-    "agreed or as missing. */"
+    "* never taken as agreed or as missing. */ ⏎ // paid, it is ",
+    "never shut or asked again: for that order alone, so a"
    ],
    "check": "code",
    "evidence": [
@@ -30965,8 +31218,8 @@
      "walk.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/list-example",
-     "s-door.test.ts"
+     "packages/marketing/tests/marketing/services/intake-musts",
+     ".test.ts"
     ]
    ]
   },
@@ -31082,6 +31335,27 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/must-rulings.ts",
+   "rules": 6,
+   "kinds": "all",
+   "words": [
+    "// The team's answer to a must's row (5dq). It closes the ",
+    "line only as ⏎ /** What the line was asked and answered, ",
+    "as a must holds it. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-musts",
+     ".test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-rows.",
+     "test.ts"
+    ]
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/orchestrator-b",
     "atch.ts"
@@ -31119,14 +31393,33 @@
   },
   {
    "id": [
+    "packages/marketing/src/marketing/services/orchestrator-c",
+    "onsult.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the maker's is a task on a document or a tool's redo, ",
+    "never a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
     "packages/marketing/src/marketing/services/orchestrator-f",
     "acts.ts"
    ],
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "/** Legal musts still with our team (legal-must-rows.ts). ",
-    "*/ ⏎ * set only when a stored dossier waits for one. */"
+    "* set only when a stored dossier waits for one. */ ⏎ // No ",
+    "budget stored is a state of its own, never a budget of ",
+    "zero."
    ],
    "check": "code",
    "evidence": [
@@ -31397,11 +31690,9 @@
     "* refuse a visual piece without a passing verdict. */ ⏎ * ",
     "a time. Steps on one piece never run side by side. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/talk-redo-kit.ts"
    ]
   },
   {
@@ -31446,6 +31737,37 @@
     "// says what must be mended, what is advice, and what it ",
     "could not check. ⏎ /** On the client's own legal text a ",
     "finding is told, never refused. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/paid-unanswered.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// pending, and the piece waits on it: told once, never in ",
+    "silence. A"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/paid-unanswe",
+     "red.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/pay-needs.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The lines listed although no must is open on them yet. ",
+    "*/"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31569,11 +31891,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/post-make.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "// unread is never \"nothing was sent back\": the post waits ",
-    "⏎ // is never left in silence"
+    "/** Answered with the post of this other order: never in ",
+    "silence. */ ⏎ // unread is never \"nothing was sent back\": ",
+    "the post waits"
    ],
    "check": "code",
    "evidence": [
@@ -31585,10 +31908,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/post-once.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// unread is never \"nothing was posted\": the step stops"
+    "// unread is never \"nothing was posted\": the step stops ⏎ ",
+    "* slots (`beside`) is another piece, and never counts. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32433,6 +32757,10 @@
     [
      "packages/marketing/tests/marketing/services/reads-that-f",
      "ail.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/talk-figures",
+     ".test.ts"
     ]
    ]
   },
@@ -32564,10 +32892,7 @@
      "packages/marketing/tests/marketing/services/talk-clock-r",
      "oads.ts"
     ],
-    [
-     "packages/marketing/tests/marketing/services/talk-run-end",
-     ".test.ts"
-    ]
+    "packages/marketing/tests/marketing/services/talk-redo-kit.ts"
    ]
   },
   {
@@ -32697,6 +33022,20 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/talks-own-owed.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never held in silence."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/talks-read.ts",
    "rules": 2,
    "kinds": "all",
@@ -32758,18 +33097,22 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/task-returned.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "// unread is never \"they said nothing\": the task waits ⏎ ",
-    "// never another order's words; where it cannot be told, ",
-    "one row asks"
+    "* order's alone is no input, as the store refuses a ",
+    "document citing it. */ ⏎ // unread is never \"they said ",
+    "nothing\": the task waits"
    ],
    "check": "code",
    "evidence": [
     [
      "packages/marketing/tests/marketing/services/order-lookup",
      "s.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/task-built-o",
+     "rder.test.ts"
     ]
    ]
   },
@@ -36062,164 +36405,6 @@
    ]
   },
   {
-   "id": "packages/piece-make/src/arabic-stop.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** Runs the read-back of what was drawn; `run` is skipped ",
-    "only when"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/piece-make/src/choose.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** What a take must be. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/piece-make/src/ff.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* operator sets `MARKETING_FFMPEG_MAX`. Pieces side by ",
-    "side must not"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/piece-make/tests/blender.test.ts",
-    "packages/piece-make/tests/dash-path.test.ts"
-   ]
-  },
-  {
-   "id": "packages/piece-make/src/index.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** Makes the piece the sheet was costed for. When the ",
-    "beat gate refuses ⏎ * through them, so the sheet's caps ",
-    "bind the whole. Never throws: a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/piece-make/src/overlay.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// motion-html splits by word, never by letter."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/piece-make/tests/overlay.test.ts"
-   ]
-  },
-  {
-   "id": "packages/piece-make/src/par.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// Vendor calls of one piece side by side, never more than ",
-    "a limit"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/piece-make/tests/parallel.test.ts"
-   ]
-  },
-  {
-   "id": "packages/piece-make/src/readback.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// read by the OCR; every word that was drawn must come ",
-    "back. An Arabic ⏎ /** Words a line must give back: all of ",
-    "a short English line, four in"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/piece-make/tests/reel.test.ts",
-    "packages/piece-make/tests/stills.test.ts"
-   ]
-  },
-  {
-   "id": "packages/piece-make/src/run.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** The calls of this piece in flight, at most ",
-    "`refs.parallel`. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/piece-make/tests/judge-fixes.test.ts"
-   ]
-  },
-  {
-   "id": "packages/piece-make/src/social.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** The slide at exactly the canvas size (a cover-fit, ",
-    "never a stretch). */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/piece-make/src/stills.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// size (a cover-fit crop, never a stretch) and checked ",
-    "against the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/piece-make/src/types.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** A studio proof of a held family (never set for a ",
-    "client). */ ⏎ * the beat gate refuses and gives fixes ",
-    "(LEDGER 4oi). Default"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/piece-post/src/adapters.ts",
    "rules": 2,
    "kinds": "all",
@@ -36932,6 +37117,22 @@
    ]
   },
   {
+   "id": "packages/road/src/days-proof.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// What the thirty days must prove beyond their counts: ",
+    "which days were ⏎ /** The row of every slot's post that ",
+    "waits for a file never exported,"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/road/src/decide.ts",
    "rules": 1,
    "kinds": "all",
@@ -37164,7 +37365,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/runner/tests/intake-browse-seat.test.ts"
+    "packages/runner/tests/intake-browse-seat.test.ts",
+    "packages/runner/tests/intake-study-rules.test.ts"
    ]
   },
   {

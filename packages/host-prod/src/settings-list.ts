@@ -89,7 +89,6 @@ const HOST = rows("optional", [
     "the defaults"],
   ["MARKETING_WRITING_METHODS", "writing methods switched on",
     "the defaults"],
-  ["MARKETING_VIDEO_INFLIGHT", "video renders at once", "the default"],
   ["MARKETING_OWNER_REPLY_DAYS", "days the owner has to reply to support",
     "the default"],
   ["SUPPORT_FORWARD_TO", "where support entries are forwarded",

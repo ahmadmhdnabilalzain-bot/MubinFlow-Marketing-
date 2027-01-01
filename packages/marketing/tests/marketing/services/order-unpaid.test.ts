@@ -33,7 +33,7 @@ const CASES: [string, Bought[], string | undefined, string, string][] = [
     "2026-11-05-1d", J2, "unknown"],
   ["paid and unpaid: the paid one",
     [{ job: J1 }, { job: J2, state: "awaiting-payment" }], DEC, J1, "yes"],
-  ["two services", [{ job: J1 }, { job: J2, service: "paid-social" }],
+  ["a second kind of order", [{ job: J1 }, { job: J2, ...site }],
     DEC, J1, "yes"],
   ["two of one service at once: held", [{ job: J1 }, { job: J2 }],
     DEC, J1, "unknown"],

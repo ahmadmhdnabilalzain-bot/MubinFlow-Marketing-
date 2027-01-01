@@ -7,7 +7,8 @@
    "id": "business-goal",
    "questions": [
     {
-     "id": "contact", "field": "contact", "required": true,
+     "id": "contact", "named": true,
+      "field": "contact", "required": true,
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
@@ -18,7 +19,8 @@
      "answer": "fact", "ownYes": false
     },
     {
-     "id": "tradeName", "field": "tradeName", "required": true,
+     "id": "tradeName", "named": true,
+      "field": "tradeName", "required": true,
      "en": [
       "What is the business called, as your customers know it?",
       "Write it in each language you use."
@@ -107,7 +109,7 @@
      "answer": "fact", "ownYes": false
     },
     {
-     "id": "worries", "field": "worries", "required": true,
+     "id": "worries", "takesNone": true, "field": "worries", "required": true,
      "en": ["What do buyers worry about, and what do they ask you", "first?"],
      "what": "What buyers worry about and ask first",
      "usedBy": ["all/marketing-strategy", "all/copy-deliverable"],
@@ -143,7 +145,8 @@
      "ownYes": false
     },
     {
-     "id": "rivals", "field": "rivals", "required": true,
+     "id": "rivals", "takesNone": true,
+      "field": "rivals", "required": true,
      "en": ["Who are your two or three closest rivals? Name them."],
      "what": "The two or three rivals by name",
      "usedBy": [
@@ -154,7 +157,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "proof", "field": "proof", "required": true,
+     "id": "proof", "takesNone": true, "field": "proof", "required": true,
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
@@ -204,7 +207,7 @@
      "answer": "fact", "ownYes": false
     },
     {
-     "id": "notReady", "field": "notReady", "required": true,
+     "id": "notReady", "takesNone": true, "field": "notReady", "required": true,
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
@@ -217,7 +220,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "tried", "field": "tried", "required": true,
+     "id": "tried", "takesNone": true, "field": "tried", "required": true,
      "en": ["What have you tried before for this, and what went", "wrong?"],
      "what": "What was tried before and what went wrong",
      "usedBy": ["all/client-brief", "all/marketing-strategy"],
@@ -240,7 +243,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "rebrand", "field": "rebrand", "required": true,
+     "id": "rebrand", "takesNone": true, "field": "rebrand", "required": true,
      "en": [
       "Are you renaming, rebranding or moving? If so, the old",
       "name, the new name and the date it goes live; if not,", "say none."
@@ -304,7 +307,8 @@
      "notNeeded": "their site shows it", "minWords": 25
     },
     {
-     "id": "onlyPlanned", "field": "onlyPlanned", "required": true,
+     "id": "onlyPlanned", "takesNone": true,
+     "field": "onlyPlanned", "required": true,
      "en": [
       "What is true today and what is only planned: services,",
       "staff, places, numbers, reviews? We never show as fact",
@@ -329,7 +333,7 @@
      "notNeeded": "their site shows it", "minWords": 8
     },
     {
-     "id": "partner", "field": "partner", "required": true,
+     "id": "partner", "takesNone": true, "field": "partner", "required": true,
      "en": [
       "Is there a partner, a family member or anyone else who",
       "must agree before we go ahead or publish? Name them and",
@@ -340,7 +344,8 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "openingDate", "field": "openingDate", "required": true,
+     "id": "openingDate", "takesNone": true,
+     "field": "openingDate", "required": true,
      "en": [
       "If you have not opened yet, what is your opening date?",
       "If you are already open, say so."
@@ -360,7 +365,8 @@
      "ownYes": true
     },
     {
-     "id": "guarantee", "field": "guarantee", "required": true,
+     "id": "guarantee", "takesNone": true,
+     "field": "guarantee", "required": true,
      "en": [
       "What guarantee, warranty or return terms do you give",
       "your customers? Say none if you give none."
@@ -370,7 +376,7 @@
      "ownYes": true
     },
     {
-     "id": "mailbox", "field": "mailbox", "required": true,
+     "id": "mailbox", "takesNone": true, "field": "mailbox", "required": true,
      "en": [
       "Who will create your business e-mail address, in whose",
       "name and on which domain? Or give the one you already", "use."
@@ -389,7 +395,8 @@
    "id": "local-details",
    "questions": [
     {
-     "id": "legalName", "field": "legalName", "required": true,
+     "id": "legalName", "named": true,
+      "field": "legalName", "required": true,
      "en": ["What is the exact legal name on your trade licence?"],
      "what": "The exact legal name on the trade licence",
      "usedBy": ["all/client-brief", "all/access-checklist", "all/logo-brief"],
@@ -407,7 +414,8 @@
      "answer": "fact", "ownYes": true, "touches": ["letterhead", "cards"]
     },
     {
-     "id": "publicWhatsapp", "field": "publicWhatsapp", "required": true,
+     "id": "publicWhatsapp", "takesNone": true,
+     "field": "publicWhatsapp", "required": true,
      "en": ["Which WhatsApp number should customers message?"],
      "what": "The WhatsApp number the public may see",
      "usedBy": [
@@ -417,7 +425,8 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "publicEmail", "field": "publicEmail", "required": true,
+     "id": "publicEmail", "takesNone": true,
+     "field": "publicEmail", "required": true,
      "en": ["Which email address should customers use?"],
      "what": "The e-mail address the public may see",
      "usedBy": ["all/client-brief", "all/website-build", "all/logo-brief"],
@@ -425,7 +434,8 @@
      "answer": "fact", "ownYes": true, "touches": ["emailSignature", "cards"]
     },
     {
-     "id": "publicAddress", "field": "publicAddress", "required": true,
+     "id": "publicAddress", "takesNone": true,
+     "field": "publicAddress", "required": true,
      "en": [
       "What address may we show the public? If there is none to",
       "show, say so."
@@ -478,7 +488,8 @@
      "touches": ["stamp", "stampYes", "letterhead", "permits"]
     },
     {
-     "id": "billTo", "field": "billTo", "required": true,
+     "id": "billTo", "named": true,
+      "field": "billTo", "required": true,
      "en": [
       "Who do we bill: the name on the invoice, the billing",
       "address and e-mail, who pays, and your TRN if you want", "it printed?"
@@ -488,7 +499,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "permits", "field": "permits", "required": false,
+     "id": "permits", "takesNone": true, "field": "permits", "required": false,
      "en": [
       "If your subject needs a permit (health, property, food,",
       "finance, schools): which permit, its number, who holds",
@@ -505,7 +516,7 @@
      ]
     },
     {
-     "id": "closed", "field": "closed", "required": true,
+     "id": "closed", "takesNone": true, "field": "closed", "required": true,
      "en": [
       "When are you closed: public holidays, off season or",
       "closure periods? Or say never."

@@ -15,6 +15,7 @@ import { kit } from "./host";
 import { talkStoreRefusal } from "./talk-store-start";
 import { loadServer } from "./load";
 import { records } from "./chat";
+import { passStops } from "./stop-request";
 
 type Held = { desk?: Promise<ChatDesk>; timer?: NodeJS.Timeout };
 const slot = ((globalThis as unknown as { __mubinDesk?: Held })
@@ -95,7 +96,7 @@ async function make(): Promise<ChatDesk> {
   return chatDesk({ records: await deskRecords(), engine: await deskEngine(),
     id: `chat-${process.pid}-${randomUUID().slice(0, 8)}`,
     now: () => Date.now(), judge: (t) => judge(t, ""), team,
-    log: (line) => console.error(line) });
+    log: (line) => console.error(line), stops: passStops });
 }
 
 /** The one desk of this process. */

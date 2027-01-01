@@ -39716,9 +39716,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:535",
+   "id": "org/old-ways.json:537",
    "file": "org/old-ways.json",
-   "line": 535,
+   "line": 537,
    "words": [
     "\"do not hold the order\","
    ],
@@ -39731,9 +39731,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:551",
+   "id": "org/old-ways.json:553",
    "file": "org/old-ways.json",
-   "line": 551,
+   "line": 553,
    "words": [
     "\"text\": \"Do not hold the order on it.\""
    ],
@@ -39746,9 +39746,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:562",
+   "id": "org/old-ways.json:564",
    "file": "org/old-ways.json",
-   "line": 562,
+   "line": 564,
    "words": [
     "\"text\": \"I don't know gets your recommended choice\""
    ],
@@ -39761,9 +39761,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:587",
+   "id": "org/old-ways.json:589",
    "file": "org/old-ways.json",
-   "line": 587,
+   "line": 589,
    "words": [
     "\"id\": \"5dp-refuse\","
    ],
@@ -39776,9 +39776,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:592",
+   "id": "org/old-ways.json:594",
    "file": "org/old-ways.json",
-   "line": 592,
+   "line": 594,
    "words": [
     "\"(may|can) (refuse|reject|overrule) (the )?(manager|\","
    ],
@@ -39791,27 +39791,11 @@
    ]
   },
   {
-   "id": "org/old-ways.json:608",
+   "id": "org/old-ways.json:610",
    "file": "org/old-ways.json",
-   "line": 608,
+   "line": 610,
    "words": [
     "\"text\": \"A maker may refuse the manager's decision.\""
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/old-ways.json:670",
-   "file": "org/old-ways.json",
-   "line": 670,
-   "words": [
-    "\"old\": \"a must the order goes on without, to be settled ",
-    "later\","
    ],
    "kinds": "all",
    "check": "review",
@@ -39826,6 +39810,22 @@
    "file": "org/old-ways.json",
    "line": 672,
    "words": [
+    "\"old\": \"a must the order goes on without, to be settled ",
+    "later\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:674",
+   "file": "org/old-ways.json",
+   "line": 674,
+   "words": [
     "\"a detail of the later build[^.]{0,80}is not such a must\","
    ],
    "kinds": "all",
@@ -39837,9 +39837,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:673",
+   "id": "org/old-ways.json:675",
    "file": "org/old-ways.json",
-   "line": 673,
+   "line": 675,
    "words": [
     "\"must stays `?open`? only when no concept\""
    ],
@@ -39852,9 +39852,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:687",
+   "id": "org/old-ways.json:689",
    "file": "org/old-ways.json",
-   "line": 687,
+   "line": 689,
    "words": [
     "\"A must stays `open` only when no concept co\","
    ],
@@ -39867,9 +39867,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:814",
+   "id": "org/old-ways.json:816",
    "file": "org/old-ways.json",
-   "line": 814,
+   "line": 816,
    "words": [
     "\"old\": \"an intake that never asks for examples, or drops ",
     "one\","
@@ -41372,9 +41372,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:249",
+   "id": "org/video-paths.json:224",
    "file": "org/video-paths.json",
-   "line": 249,
+   "line": 224,
    "words": [
     "\"why\": \"used for a still; the viewer refuses a film (4ox)\""
    ],
@@ -41385,9 +41385,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:254",
+   "id": "org/video-paths.json:229",
    "file": "org/video-paths.json",
-   "line": 254,
+   "line": 229,
    "words": [
     "\"why\": \"exports only; the viewer refuses a film (4ox)\""
    ],
@@ -41398,9 +41398,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:319",
+   "id": "org/video-paths.json:294",
    "file": "org/video-paths.json",
-   "line": 319,
+   "line": 294,
    "words": [
     "\"why\": \"the creative director reads paths and measures, ",
     "never the bytes\""
@@ -41412,9 +41412,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:389",
+   "id": "org/video-paths.json:364",
    "file": "org/video-paths.json",
-   "line": 389,
+   "line": 364,
    "words": [
     "\"why\": \"closed: order_pictures refuses sheet and still ",
     "(4ox)\""

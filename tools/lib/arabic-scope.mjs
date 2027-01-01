@@ -22,6 +22,12 @@ const F = (at, why) => ({ at, kind: 'fixed', why });
 
 export const RULES = [
   G('org/client-arabic/', 'the store client code reads (group files)'),
+  M('packages/contract/src/marketing-intake-chat.ts',
+    'headings a brief section is matched by; never shown'),
+  M('org/intake/every-put-off.json',
+    'words a put-off is read by; never shown'),
+  M('packages/runner/src/intake-stages.ts',
+    'examples of client replies told to a seat; never shown'),
   M('packages/contract/src/marketing-internals.ts',
     'Arabic marks a word is cut by; never shown'),
   M('tools/lib/lift-ask.mjs', 'the marks a review is split by; never shown'),

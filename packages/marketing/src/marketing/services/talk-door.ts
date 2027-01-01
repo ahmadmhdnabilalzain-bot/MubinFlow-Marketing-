@@ -14,6 +14,7 @@ import {
   type MarketingStoredDocument,
 } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
+import { marketingFigureTalks } from "./talk-figures";
 import type { MarketingWorkerPayload } from "./worker-payload";
 
 /** Confirmed, and no ruling that says no: the work may go on. */
@@ -99,10 +100,13 @@ function holds(t: MarketingTalk, a: MarketingAbout,
   const itsPiece = refs.some((r) => a.piece?.includes(r) === true);
   if (a.only) return itsPiece;
   if (named.length === 0) {
-    return a.delivery === true || governed || itsPiece;
+    return a.delivery === true
+      || !t.aboutFigures && (governed || itsPiece);
   }
   if (m !== MARKETING_ORDER_UNKNOWN
     && !named.some((x) => m.jobs.has(x) || m.orders.has(x))) return false;
+  // figures already read: only what hands them to the client waits
+  if (t.aboutFigures) return a.delivery === true;
   // of the same order: only two different pieces let it by
   return refs.length === 0 || a.piece === null || itsPiece || governed;
 }
@@ -126,7 +130,8 @@ export async function marketingTalkShut(ops: Reads, client: string,
   if (open.records.length === 0) return null;
   const m = await meant(ops, client, about.order);
   if (m === null) return UNREAD;
-  const held = open.records.map((r) => r.record)
+  const held = (await marketingFigureTalks(ops, client,
+    open.records.map((r) => r.record)))
     .filter((t) => holds(t, about, m));
   return held.length === 0 ? null : "a talk about it is not yet "
     + `confirmed (${held.map((t) => t.jobNumber ?? t.order ? t.id

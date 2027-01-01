@@ -1,0 +1,4288 @@
+{
+ "website": {
+  "client": "client-main",
+  "order": "o-1",
+  "service": "website",
+  "status": "confirmed",
+  "scenario": null,
+  "turns": [],
+  "floor": {
+   "contact": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "site": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "offer": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "action": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "whyUs": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "buyer": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "today": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "annoys": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "proof": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "notReady": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "change": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "socialPages": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "serviceStories": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tradeName": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "services": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "since": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "size": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "branches": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "worries": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rivals": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "proofRights": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "goal": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "measure": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tried": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "ownerGoAhead": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rebrand": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "storyStart": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "steps": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "onlyPlanned": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "yearAhead": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "partner": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "openingDate": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "payHow": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "guarantee": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "mailbox": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "references": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "feel": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "motion": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "pictures": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "logoFiles": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "brandColours": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "dislike": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "pages": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tools": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "language": {
+    "value": "english",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "exports": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "testimonials": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "prices": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "pageWords": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "serviceDetail": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "shop": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "legalPages": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "booking": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "forms": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "analytics": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "extras": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "nameSpelling": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "never": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "people": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "aiMedia": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rights": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "priceVat": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "brands": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "domain": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "traffic": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "maintainer": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "launch": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "enquiries": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "hosting": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "oldAddresses": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "mapPin": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "accessGiver": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "approver": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "afterPayment": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "reports": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "arabicCheck": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "dateAgreed": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "legalName": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicPhone": {
+    "value": "+971 4 555 0182",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicWhatsapp": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicEmail": {
+    "value": "hello@noor-oven.example",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicAddress": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "hours": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "zone": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "licence": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "billTo": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "permits": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "closed": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   }
+  },
+  "benchmarks": [],
+  "assetsMissing": {
+   "copy": false,
+   "photos": false,
+   "logo": false
+  },
+  "deliverables": {
+   "list": [
+    "x"
+   ],
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "confirmedSha256":
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "confirmedAt": "2026-12-07T09:00:00.000Z"
+  },
+  "brief": {},
+  "briefVersion": 1,
+  "uploads": [],
+  "study": null,
+  "ready": true,
+  "briefYes": {
+   "order": "o-1",
+   "at": "2026-12-07T09:00:00.000Z",
+   "by": "client-main",
+   "hash": "7bd0036f216a640b4ad81e4e745427472b9c02d8ab856efc6acddaabc8c3cd20"
+  },
+  "confirmedAt": "2026-12-07T09:00:00.000Z",
+  "startedAt": "2026-12-07T09:00:00.000Z",
+  "review": {
+   "enough": true,
+   "gaps": [],
+   "later": [],
+   "by": "account-manager",
+   "briefVersion": 1,
+   "scenario": "new",
+   "at": "2026-12-07T09:00:00.000Z",
+   "whole": [
+    [
+     "contact",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "site",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "offer",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "action",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "whyUs",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "buyer",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "today",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "annoys",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "proof",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "notReady",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "change",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "socialPages",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "serviceStories",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tradeName",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "services",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "since",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "size",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "branches",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "worries",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rivals",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "proofRights",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "goal",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "measure",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tried",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "ownerGoAhead",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rebrand",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "storyStart",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "steps",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "onlyPlanned",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "yearAhead",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "partner",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "openingDate",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "payHow",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "guarantee",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "mailbox",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "references",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "feel",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "motion",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "pictures",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "logoFiles",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "brandColours",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "dislike",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "pages",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tools",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "language",
+     "8bfffe803bc91a3b9cf5576e150bc2cde12aee2a31ccfb5b67d1cb3a2bf4da3a"
+    ],
+    [
+     "exports",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "testimonials",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "prices",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "pageWords",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "serviceDetail",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "shop",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "legalPages",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "booking",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "forms",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "analytics",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "extras",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "nameSpelling",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "never",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "people",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "aiMedia",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rights",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "priceVat",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "brands",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "domain",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "traffic",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "maintainer",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "launch",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "enquiries",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "hosting",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "oldAddresses",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "mapPin",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "accessGiver",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "approver",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "afterPayment",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "reports",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "arabicCheck",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "dateAgreed",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "legalName",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "publicPhone",
+     "757584f2d94a9bb2c79e25ab8ef30e8c5ddcbfd7d6221db6cd95722dbe992b9b"
+    ],
+    [
+     "publicWhatsapp",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "publicEmail",
+     "b4d7ea12f3b206f8a824cb1f33f51eac90984d781e0e8b74efa021a4b4adec2a"
+    ],
+    [
+     "publicAddress",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "hours",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "zone",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "licence",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "billTo",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "permits",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "closed",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ]
+   ]
+  }
+ },
+ "organic-social": {
+  "client": "client-main",
+  "order": "o-1",
+  "service": "organic-social",
+  "status": "confirmed",
+  "scenario": null,
+  "turns": [],
+  "floor": {
+   "contact": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "site": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "offer": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "goal": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "audience": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "whyUs": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "buyer": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "today": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "annoys": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "proof": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "notReady": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tradeName": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "services": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "since": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "size": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "branches": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "worries": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rivals": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "proofRights": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "measure": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tried": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "ownerGoAhead": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rebrand": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "storyStart": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "steps": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "serviceStories": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "onlyPlanned": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "yearAhead": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "partner": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "openingDate": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "payHow": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "guarantee": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "mailbox": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "references": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "feel": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "logoFiles": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "brandColours": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "dislike": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "pictures": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "channels": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "cadence": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "language": {
+    "value": "english",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "community": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "package": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "videoSplit": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "subjects": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "neverTouch": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "showProducts": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "voice": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "media": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "history": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "music": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publisher": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "occasions": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "promotions": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "nameSpelling": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "never": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "people": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "aiMedia": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rights": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "priceVat": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "brands": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "access": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "approvals": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "launch": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "firstPiece": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "footage": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "otherPoster": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "signInCode": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "complaints": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "accessGiver": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "approver": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "afterPayment": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "reports": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "arabicCheck": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "dateAgreed": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "term": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "calendar": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "legalName": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicPhone": {
+    "value": "+971 4 555 0182",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicWhatsapp": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicEmail": {
+    "value": "hello@noor-oven.example",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicAddress": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "hours": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "zone": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "licence": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "billTo": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "permits": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "closed": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   }
+  },
+  "benchmarks": [],
+  "assetsMissing": {
+   "copy": false,
+   "photos": false,
+   "logo": false
+  },
+  "deliverables": {
+   "list": [
+    "x"
+   ],
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "confirmedSha256":
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "confirmedAt": "2026-12-07T09:00:00.000Z"
+  },
+  "brief": {},
+  "briefVersion": 1,
+  "uploads": [],
+  "study": null,
+  "ready": true,
+  "briefYes": {
+   "order": "o-1",
+   "at": "2026-12-07T09:00:00.000Z",
+   "by": "client-main",
+   "hash": "c2309d8c491c02698ee651584a4302316be9dae7de7c5fe75776da5a63ac1fb8"
+  },
+  "confirmedAt": "2026-12-07T09:00:00.000Z",
+  "startedAt": "2026-12-07T09:00:00.000Z",
+  "review": {
+   "enough": true,
+   "gaps": [],
+   "later": [],
+   "by": "account-manager",
+   "briefVersion": 1,
+   "scenario": "new",
+   "at": "2026-12-07T09:00:00.000Z",
+   "whole": [
+    [
+     "contact",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "site",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "offer",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "goal",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "audience",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "whyUs",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "buyer",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "today",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "annoys",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "proof",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "notReady",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tradeName",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "services",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "since",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "size",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "branches",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "worries",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rivals",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "proofRights",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "measure",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tried",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "ownerGoAhead",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rebrand",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "storyStart",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "steps",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "serviceStories",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "onlyPlanned",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "yearAhead",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "partner",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "openingDate",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "payHow",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "guarantee",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "mailbox",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "references",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "feel",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "logoFiles",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "brandColours",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "dislike",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "pictures",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "channels",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "cadence",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "language",
+     "8bfffe803bc91a3b9cf5576e150bc2cde12aee2a31ccfb5b67d1cb3a2bf4da3a"
+    ],
+    [
+     "community",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "package",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "videoSplit",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "subjects",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "neverTouch",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "showProducts",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "voice",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "media",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "history",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "music",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "publisher",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "occasions",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "promotions",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "nameSpelling",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "never",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "people",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "aiMedia",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rights",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "priceVat",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "brands",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "access",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "approvals",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "launch",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "firstPiece",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "footage",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "otherPoster",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "signInCode",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "complaints",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "accessGiver",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "approver",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "afterPayment",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "reports",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "arabicCheck",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "dateAgreed",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "term",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "calendar",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "legalName",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "publicPhone",
+     "757584f2d94a9bb2c79e25ab8ef30e8c5ddcbfd7d6221db6cd95722dbe992b9b"
+    ],
+    [
+     "publicWhatsapp",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "publicEmail",
+     "b4d7ea12f3b206f8a824cb1f33f51eac90984d781e0e8b74efa021a4b4adec2a"
+    ],
+    [
+     "publicAddress",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "hours",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "zone",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "licence",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "billTo",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "permits",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "closed",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ]
+   ]
+  }
+ },
+ "paid-social": {
+  "client": "client-main",
+  "order": "o-1",
+  "service": "paid-social",
+  "status": "confirmed",
+  "scenario": null,
+  "turns": [],
+  "floor": {
+   "contact": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "offer": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "goal": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "whyUs": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "buyer": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "today": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "annoys": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "proof": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "notReady": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tradeName": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "services": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "since": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "size": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "branches": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "worries": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rivals": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "proofRights": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "measure": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tried": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "ownerGoAhead": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rebrand": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "storyStart": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "steps": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "serviceStories": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "onlyPlanned": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "yearAhead": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "partner": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "openingDate": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "payHow": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "guarantee": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "mailbox": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "site": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "history": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "capacity": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "references": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "feel": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "logoFiles": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "brandColours": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "dislike": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "pictures": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "channels": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "budget": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "audience": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "language": {
+    "value": "english",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "nameSpelling": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "never": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "people": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "aiMedia": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rights": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "priceVat": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "brands": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "promote": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "answering": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "media": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "emirates": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tier": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "runDates": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "identity": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "verification": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "leadForm": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "whatsappCheck": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "maxCost": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "campaigns": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "keywords": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "catalogue": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "siteEditor": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "pauseRule": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "destination": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "access": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "launch": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "accessGiver": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "approver": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "afterPayment": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "reports": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "arabicCheck": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "dateAgreed": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "term": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "calendar": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tracking": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "adAccounts": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "adApprover": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "metaPage": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tiktokIdentity": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "snapchatProfile": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "linkedinPage": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "youtubeFilm": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "youtubeFilmSame": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "xPayment": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "redditSetup": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "legalName": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicPhone": {
+    "value": "+971 4 555 0182",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicWhatsapp": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicEmail": {
+    "value": "hello@noor-oven.example",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicAddress": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "hours": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "zone": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "licence": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "billTo": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "permits": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "closed": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   }
+  },
+  "benchmarks": [],
+  "assetsMissing": {
+   "copy": false,
+   "photos": false,
+   "logo": false
+  },
+  "deliverables": {
+   "list": [
+    "x"
+   ],
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "confirmedSha256":
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "confirmedAt": "2026-12-07T09:00:00.000Z"
+  },
+  "brief": {},
+  "briefVersion": 1,
+  "uploads": [],
+  "study": null,
+  "ready": true,
+  "briefYes": {
+   "order": "o-1",
+   "at": "2026-12-07T09:00:00.000Z",
+   "by": "client-main",
+   "hash": "b0a10be978c10812934de5b7af6cc60ddc6657c3bc714c436165b1f550dc562b"
+  },
+  "confirmedAt": "2026-12-07T09:00:00.000Z",
+  "startedAt": "2026-12-07T09:00:00.000Z",
+  "review": {
+   "enough": true,
+   "gaps": [],
+   "later": [],
+   "by": "account-manager",
+   "briefVersion": 1,
+   "scenario": "new",
+   "at": "2026-12-07T09:00:00.000Z",
+   "whole": [
+    [
+     "contact",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "offer",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "goal",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "whyUs",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "buyer",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "today",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "annoys",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "proof",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "notReady",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tradeName",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "services",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "since",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "size",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "branches",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "worries",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rivals",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "proofRights",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "measure",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tried",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "ownerGoAhead",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rebrand",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "storyStart",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "steps",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "serviceStories",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "onlyPlanned",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "yearAhead",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "partner",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "openingDate",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "payHow",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "guarantee",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "mailbox",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "site",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "history",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "capacity",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "references",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "feel",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "logoFiles",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "brandColours",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "dislike",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "pictures",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "channels",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "budget",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "audience",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "language",
+     "8bfffe803bc91a3b9cf5576e150bc2cde12aee2a31ccfb5b67d1cb3a2bf4da3a"
+    ],
+    [
+     "nameSpelling",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "never",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "people",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "aiMedia",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rights",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "priceVat",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "brands",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "promote",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "answering",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "media",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "emirates",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tier",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "runDates",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "identity",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "verification",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "leadForm",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "whatsappCheck",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "maxCost",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "campaigns",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "keywords",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "catalogue",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "siteEditor",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "pauseRule",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "destination",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "access",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "launch",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "accessGiver",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "approver",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "afterPayment",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "reports",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "arabicCheck",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "dateAgreed",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "term",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "calendar",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tracking",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "adAccounts",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "adApprover",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "metaPage",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tiktokIdentity",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "snapchatProfile",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "linkedinPage",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "youtubeFilm",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "youtubeFilmSame",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "xPayment",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "redditSetup",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "legalName",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "publicPhone",
+     "757584f2d94a9bb2c79e25ab8ef30e8c5ddcbfd7d6221db6cd95722dbe992b9b"
+    ],
+    [
+     "publicWhatsapp",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "publicEmail",
+     "b4d7ea12f3b206f8a824cb1f33f51eac90984d781e0e8b74efa021a4b4adec2a"
+    ],
+    [
+     "publicAddress",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "hours",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "zone",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "licence",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "billTo",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "permits",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "closed",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ]
+   ]
+  }
+ },
+ "search-optimisation": {
+  "client": "client-main",
+  "order": "o-1",
+  "service": "search-optimisation",
+  "status": "confirmed",
+  "scenario": null,
+  "turns": [],
+  "floor": {
+   "contact": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "offer": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "goal": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "whyUs": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "buyer": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "today": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "annoys": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "proof": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "notReady": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "site": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "earlierWork": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "value": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "oldNames": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "socialPages": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tradeName": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "services": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "since": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "size": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "branches": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "worries": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rivals": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "proofRights": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "measure": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tried": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "ownerGoAhead": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rebrand": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "storyStart": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "steps": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "serviceStories": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "onlyPlanned": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "yearAhead": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "partner": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "openingDate": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "payHow": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "guarantee": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "mailbox": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "references": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "feel": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "logoFiles": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "brandColours": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "dislike": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "pictures": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "priorities": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "locations": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "language": {
+    "value": "english",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "listing": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "words": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "avoidTerms": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "experts": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "noSite": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "directories": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "volume": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "nameSpelling": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "never": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "people": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "aiMedia": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rights": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "priceVat": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "brands": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "developer": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "launch": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tools": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "approvals": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "accessGiver": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "approver": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "afterPayment": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "reports": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "arabicCheck": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "dateAgreed": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "term": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "calendar": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "legalName": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicPhone": {
+    "value": "+971 4 555 0182",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicWhatsapp": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicEmail": {
+    "value": "hello@noor-oven.example",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicAddress": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "hours": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "zone": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "licence": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "billTo": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "permits": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "closed": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   }
+  },
+  "benchmarks": [],
+  "assetsMissing": {
+   "copy": false,
+   "photos": false,
+   "logo": false
+  },
+  "deliverables": {
+   "list": [
+    "x"
+   ],
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "confirmedSha256":
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "confirmedAt": "2026-12-07T09:00:00.000Z"
+  },
+  "brief": {},
+  "briefVersion": 1,
+  "uploads": [],
+  "study": null,
+  "ready": true,
+  "briefYes": {
+   "order": "o-1",
+   "at": "2026-12-07T09:00:00.000Z",
+   "by": "client-main",
+   "hash": "dde2772c0128951786794162c0f5758231df877d56b128880f7e093fe17f1b79"
+  },
+  "confirmedAt": "2026-12-07T09:00:00.000Z",
+  "startedAt": "2026-12-07T09:00:00.000Z",
+  "review": {
+   "enough": true,
+   "gaps": [],
+   "later": [],
+   "by": "account-manager",
+   "briefVersion": 1,
+   "scenario": "new",
+   "at": "2026-12-07T09:00:00.000Z",
+   "whole": [
+    [
+     "contact",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "offer",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "goal",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "whyUs",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "buyer",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "today",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "annoys",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "proof",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "notReady",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "site",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "earlierWork",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "value",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "oldNames",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "socialPages",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tradeName",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "services",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "since",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "size",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "branches",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "worries",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rivals",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "proofRights",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "measure",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tried",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "ownerGoAhead",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rebrand",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "storyStart",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "steps",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "serviceStories",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "onlyPlanned",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "yearAhead",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "partner",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "openingDate",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "payHow",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "guarantee",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "mailbox",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "references",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "feel",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "logoFiles",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "brandColours",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "dislike",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "pictures",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "priorities",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "locations",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "language",
+     "8bfffe803bc91a3b9cf5576e150bc2cde12aee2a31ccfb5b67d1cb3a2bf4da3a"
+    ],
+    [
+     "listing",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "words",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "avoidTerms",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "experts",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "noSite",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "directories",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "volume",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "nameSpelling",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "never",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "people",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "aiMedia",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rights",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "priceVat",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "brands",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "developer",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "launch",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tools",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "approvals",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "accessGiver",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "approver",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "afterPayment",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "reports",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "arabicCheck",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "dateAgreed",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "term",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "calendar",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "legalName",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "publicPhone",
+     "757584f2d94a9bb2c79e25ab8ef30e8c5ddcbfd7d6221db6cd95722dbe992b9b"
+    ],
+    [
+     "publicWhatsapp",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "publicEmail",
+     "b4d7ea12f3b206f8a824cb1f33f51eac90984d781e0e8b74efa021a4b4adec2a"
+    ],
+    [
+     "publicAddress",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "hours",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "zone",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "licence",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "billTo",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "permits",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "closed",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ]
+   ]
+  }
+ },
+ "logo-identity": {
+  "client": "client-main",
+  "order": "o-1",
+  "service": "logo-identity",
+  "status": "confirmed",
+  "scenario": null,
+  "turns": [],
+  "floor": {
+   "contact": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "offer": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "goal": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "whyUs": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "buyer": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "today": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "annoys": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "proof": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "notReady": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "nameStory": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "storyStart": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "steps": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "serviceStories": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "onlyPlanned": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "yearAhead": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "socialPages": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "services": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tradeName": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "since": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "size": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "branches": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "worries": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rivals": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "proofRights": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "measure": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "tried": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "ownerGoAhead": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rebrand": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "partner": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "openingDate": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "payHow": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "guarantee": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "mailbox": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "references": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "feel": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "markKind": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "existing": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "leadScript": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "logoFiles": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "brandColours": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "dislike": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "pictures": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "names": {
+    "value": "Noor Oven",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "usages": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "avoid": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "oldmark": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rivalLogos": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "language": {
+    "value": "english",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "pieces": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "nameSpelling": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "never": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "people": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "aiMedia": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "rights": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "priceVat": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "brands": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "approver": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "files": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "launch": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "accessGiver": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "afterPayment": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "reports": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "arabicCheck": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "dateAgreed": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "legalName": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicAddress": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicPhone": {
+    "value": "+971 4 555 0182",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicEmail": {
+    "value": "hello@noor-oven.example",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "website": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "about": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "licenceNumber": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "aboutAr": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "servicesAr": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "addressAr": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "authorityAr": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "stampYes": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "wordingApproved": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "trademark": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "cards": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "emailSignature": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "stamp": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "letterhead": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "presentation": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "publicWhatsapp": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "hours": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "zone": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "licence": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "billTo": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "permits": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   },
+   "closed": {
+    "value": "Said by the client",
+    "at": "2026-12-07T09:00:00.000Z",
+    "said": "0"
+   }
+  },
+  "benchmarks": [],
+  "assetsMissing": {
+   "copy": false,
+   "photos": false,
+   "logo": false
+  },
+  "deliverables": {
+   "list": [
+    "x"
+   ],
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "confirmedSha256":
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "confirmedAt": "2026-12-07T09:00:00.000Z"
+  },
+  "brief": {},
+  "briefVersion": 1,
+  "uploads": [],
+  "study": null,
+  "ready": true,
+  "briefYes": {
+   "order": "o-1",
+   "at": "2026-12-07T09:00:00.000Z",
+   "by": "client-main",
+   "hash": "51bbe459581edf8d54825aa9424a8ddb211f5435411f1a7ff6af2d2d27043c57"
+  },
+  "confirmedAt": "2026-12-07T09:00:00.000Z",
+  "startedAt": "2026-12-07T09:00:00.000Z",
+  "review": {
+   "enough": true,
+   "gaps": [],
+   "later": [],
+   "by": "account-manager",
+   "briefVersion": 1,
+   "scenario": "new",
+   "at": "2026-12-07T09:00:00.000Z",
+   "whole": [
+    [
+     "contact",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "offer",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "goal",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "whyUs",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "buyer",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "today",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "annoys",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "proof",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "notReady",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "nameStory",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "storyStart",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "steps",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "serviceStories",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "onlyPlanned",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "yearAhead",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "socialPages",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "services",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tradeName",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "since",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "size",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "branches",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "worries",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rivals",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "proofRights",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "measure",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "tried",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "ownerGoAhead",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rebrand",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "partner",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "openingDate",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "payHow",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "guarantee",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "mailbox",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "references",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "feel",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "markKind",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "existing",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "leadScript",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "logoFiles",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "brandColours",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "dislike",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "pictures",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "names",
+     "9614ad437c6f039eb30105d4dd364921e1b1229d50ed7e8a99318fd72193869f"
+    ],
+    [
+     "usages",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "avoid",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "oldmark",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rivalLogos",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "language",
+     "8bfffe803bc91a3b9cf5576e150bc2cde12aee2a31ccfb5b67d1cb3a2bf4da3a"
+    ],
+    [
+     "pieces",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "nameSpelling",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "never",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "people",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "aiMedia",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "rights",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "priceVat",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "brands",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "approver",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "files",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "launch",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "accessGiver",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "afterPayment",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "reports",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "arabicCheck",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "dateAgreed",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "legalName",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "publicAddress",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "publicPhone",
+     "757584f2d94a9bb2c79e25ab8ef30e8c5ddcbfd7d6221db6cd95722dbe992b9b"
+    ],
+    [
+     "publicEmail",
+     "b4d7ea12f3b206f8a824cb1f33f51eac90984d781e0e8b74efa021a4b4adec2a"
+    ],
+    [
+     "website",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "about",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "licenceNumber",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "aboutAr",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "servicesAr",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "addressAr",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "authorityAr",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "stampYes",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "wordingApproved",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "trademark",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "cards",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "emailSignature",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "stamp",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "letterhead",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "presentation",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "publicWhatsapp",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "hours",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "zone",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "licence",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "billTo",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "permits",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ],
+    [
+     "closed",
+     "83a044819479bb2444a2104b186a0ae1cc7c9c2e222231696f33d78596f35c2f"
+    ]
+   ]
+  }
+ }
+}

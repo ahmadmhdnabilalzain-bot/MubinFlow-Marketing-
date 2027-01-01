@@ -12,12 +12,15 @@ import {
   marketingIntakeChat, marketingMeter,
   marketingOrchestrator, type MarketingPorts, MARKETING_NO_LIST_SHOWN,
   marketingFixture,
+  type MarketingIntakeAgentInput, type MarketingIntakeAgentTurn,
 } from "../../packages/marketing/src/marketing";
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
 } from "../../packages/contract/src";
-import { allOf, holding, inFull, opening, yesReviewer } from
+import { allOf, holding, inFull, opening, heldReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
+import { logoFile, named as namedOn } from
+  "../../packages/marketing/tests/marketing/services/true-answers";
 import { loadFixture } from
   "../../packages/contract/tests/marketing-fixture";
 import { POSITIONING, wholeTurn } from
@@ -78,7 +81,7 @@ const BRAND = { kind: "existing", confirmedByClient: true,
   colours: [{ hex: "0E3A53", from: "client-upload" }],
   fonts: [], tone: [] };
 
-function turnsOf(s: MarketingIntakeService, site: string) {
+export function turnsOf(s: MarketingIntakeService, site: string) {
   const list = ["a short list"];
   return [{ say: "What do you do?" },
     { say: "Anything more?", sector: SECTOR, social: { material: ["shop"],
@@ -101,6 +104,15 @@ function turnsOf(s: MarketingIntakeService, site: string) {
         : {}) }];
 }
 
+/** The attached file named on the logo line, and no logo line before
+ * one is attached. A logo order is for a client who has none: its line
+ * stays as they said it. */
+export const named = (t: MarketingIntakeAgentTurn,
+  i: MarketingIntakeAgentInput): MarketingIntakeAgentTurn =>
+  i.state.service === "logo-identity" ? t
+    : namedOn(i.state.uploads, t, "leave");
+export { logoFile };
+
 /** The client answers, says yes and the intake is handed over. */
 export async function signedChat(w: World, client: string, order: string,
   service: MarketingIntakeService, site = SITE,
@@ -111,9 +123,9 @@ export async function signedChat(w: World, client: string, order: string,
   if (o.orderForm) Object.assign(turns[2]!, { orderForm: o.orderForm });
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: opening(holding(async () => wholeTurn(turns[Math.min(n++,
-      turns.length - 1)] as never))),
-    reviewer: yesReviewer,
+    agent: opening(holding(async (i) => named(wholeTurn(turns[Math.min(
+      n++, turns.length - 1)] as never), i))),
+    reviewer: heldReviewer,
     social: socialChatPort(socialFormRecords(w.h)!),
     forms: chatFormsPort(w.h) });
   const ref = service === "website" ? client : `${client}/${service}`;
@@ -122,8 +134,14 @@ export async function signedChat(w: World, client: string, order: string,
   if (!held.ok || held.record.order !== order) {
     const st = await chat.start({ client, order, service });
     if (!st.ok) throw new Error(st.message);
-    for (const words of wordsOf(service, site)) {
-      const said = await chat.reply(ref, words);
+    // a service that builds on their logo takes the file itself, sent
+    // with the message that lists their answers
+    const logo = service !== "logo-identity"
+      && answersOf(service).some((f) => f.field === "logoFiles");
+    for (const [at, words] of wordsOf(service, site).entries()) {
+      const said = logo && at === 1
+        ? await chat.upload(ref, [logoFile()], words)
+        : await chat.reply(ref, words);
       o.heard?.push(said);
       if (!said.ok) throw new Error(said.message);
     }

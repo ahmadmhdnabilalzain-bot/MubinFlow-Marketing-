@@ -10,7 +10,7 @@ import { loadServer } from "./load";
 import { talkName, type TalkName } from "./chat-desk-engine";
 import { desk } from "./chat-desk-host";
 import { seatFor } from "./data/common";
-import { passStop } from "./stop-request";
+import { passStops } from "./stop-request";
 import type { Seat } from "./seat";
 
 type Client = Seat & { client: string };
@@ -26,12 +26,8 @@ export async function talkDoor(seat: Client, n: TalkName,
   const k = await seatFor(seat, seat.client, roles);
   if (!k.ok) return no(k.code);
   const s = k.value.ports.store;
-  if (n.kind === "intake") {
-    if (!write) return { ok: true };
-    const held = await viewChat(seat.client, n.service);
-    return !held || held.status === "open" ? { ok: true }
-      : no("closed");
-  }
+  // an approved chat still takes words: the chat itself keeps them
+  if (n.kind === "intake") return { ok: true };
   const job = await s.get(seat.client, "job", n.job);
   if (!job.ok) return no("not-found");
   if (n.kind !== "concept" || !write) return { ok: true };
@@ -70,7 +66,7 @@ async function keep(seat: Client, talk: string,
   const safe = marketingScrubbed(text);
   await (await desk()).post(seat.client, talk, { id: msg.id,
     text: safe.words, secret: safe.seen, by: seat.signer.userId });
-  await passStop(seat.client, msg.id, safe.words);
+  await passStops(seat.client, [{ id: msg.id, text: safe.words }]);
   return { ok: true };
 }
 
@@ -137,7 +133,7 @@ export async function postFiles(seat: Client, talk: string,
   await (await desk()).post(seat.client, talk, { id: msg.id,
     kind: "upload", text: safe.words, files: kept, secret: safe.seen,
     by: seat.signer.userId });
-  await passStop(seat.client, msg.id, safe.words);
+  await passStops(seat.client, [{ id: msg.id, text: safe.words }]);
   kick(seat.client, talk);
   return { ok: true };
 }

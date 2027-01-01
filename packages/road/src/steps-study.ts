@@ -110,21 +110,6 @@ export async function openAndStudy(r: Road) {
   { waiting: names, units: units.rows });
 }
 
-async function answerLogo(r: Road) {
-  const store = r.w.h.ports.store;
-  const key = marketingChatKey(r.client, SERVICE);
-  const had = await store.get(r.client, "intake-chat", key);
-  if (!had.ok) throw new Error(had.message);
-  const st: any = { ...had.record, floor: { ...had.record.floor,
-    logoFiles: { value: "the logo file is attached",
-      at: r.w.time.iso(), said: "0" } } };
-  st.briefYes = { ...st.briefYes, hash: marketingBriefHash(st) };
-  const kept = await store.replace(r.client, "intake-chat", st,
-    had.version);
-  if (!kept.ok) throw new Error(kept.message);
-  return st;
-}
-
 /** A month of the social package ordered, with its short form. */
 export async function orderMonth(r: Road, start: string) {
   const { s, w } = r;
@@ -144,11 +129,13 @@ export async function orderMonth(r: Road, start: string) {
 export async function sayYes(r: Road) {
   const { s, w } = r;
   await completeList(w.h.ports.store, r.client, r.order, SERVICE);
-  // in that chat: they bring their own logo (4lu)
-  const chat = await answerLogo(r);
+  // in that chat they bring their own logo (4lu): the kit attaches it
+  const chat = await w.h.ports.store.get(r.client, "intake-chat",
+    marketingChatKey(r.client, SERVICE));
+  if (!chat.ok) throw new Error(chat.message);
   expect(await marketingYesOnOrder(w.h.ports.store, r.client, r.order, {
     at: w.time.iso(), by: r.owner!.userId,
-    hash: marketingBriefHash(chat) })).toBe(true);
+    hash: marketingBriefHash(chat.record) })).toBe(true);
   expect(await s.flow.payState(r.client, r.order))
     .toMatchObject({ ok: true });
 }

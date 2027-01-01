@@ -7,6 +7,7 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingAskAnswered } from "./asked-row";
+import { MARKETING_REDO_STEP } from "./talks-acted";
 import { marketingTalkTask } from "./talks-unclosed";
 import { marketingKept, marketingKeptAll } from "./talks-read";
 
@@ -79,9 +80,11 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
     const read = marketingTalkFiled(c);
     const t = await marketingKept(ops, client, "task", read ? c.askerTask
       : c.consultTask);
-    // the maker's is a task on a document, the asker's one of the talk
+    // the maker's is a task on a document or a tool's redo, never a
+    // question's own; the asker's is one of the talk
     if (t.is !== "found" || t.record.agent !== (read ? c.asker : c.to)
-      || (!read && t.record.artifact === "consult")
+      || (!read && t.record.artifact === "consult"
+        && t.record.step !== MARKETING_REDO_STEP)
       || ["done", "cancelled"].includes(t.record.state)) continue;
     const step: MarketingStep & { task: string } = {
       kind: t.record.step as "submit",

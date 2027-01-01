@@ -4,7 +4,7 @@
 // click. The agent and the reviewer are stubs; every gate is real code.
 import { describe, expect, it } from "vitest";
 import {
-  BRAND_NONE, BRIEF, CLIENT, LIST, READBACK, allOf, chatRig,
+  BRAND_NONE, BRIEF, CLIENT, LIST, READBACK, allOf, heldRig,
 } from "./intake-chat-kit";
 
 const FLOOR = (f: [string, string][]) => f.map(([field, value]) =>
@@ -12,7 +12,7 @@ const FLOOR = (f: [string, string][]) => f.map(([field, value]) =>
 
 describe("a Dubai clinic start-up", () => {
   it("is asked less, and approves with one click", async () => {
-    const rig = await chatRig([
+    const rig = await heldRig([
       (i) => ({ say: `Welcome! I have you as ${
         i.prefilled[0]?.value}: tell me if not. What does your `
         + "business do?" }),
@@ -41,7 +41,7 @@ describe("a Dubai clinic start-up", () => {
       (i) => ({ say: `Here is what we deliver: ${READBACK} Press Approve `
         + "or say yes.",
       floor: allOf("website", FLOOR([["licence",
-        "DHA licence shown as given"]])).filter((f) => !i.state.floor[
+        "DHA licence 100200, shown as given"]])).filter((f) => !i.state.floor[
         f.field]),
       brief: BRIEF, brandSource: BRAND_NONE, assets: { copy: true,
         photos: true, logo: true }, deliverables: LIST, ready: true }),

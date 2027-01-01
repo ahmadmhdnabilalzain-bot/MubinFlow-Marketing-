@@ -16,7 +16,7 @@ import { marketingNewDateRow } from "./date-row";
 import { marketingKeepDate, type MarketingMadePair }
   from "./post-keep-date";
 import { marketingExportRowsOver, marketingMayMake, marketingPostedWith,
-  marketingSlotDue } from "./post-once";
+  marketingSlotDue, marketingStillMaking } from "./post-once";
 import {
   marketingPayloadHash, type MarketingAction, type MarketingPost,
   type MarketingStoredDocument,
@@ -44,6 +44,10 @@ export type MarketingMadePost = { slot: string; platform: string;
   post?: string; why?: string;
   /** No file was exported: the post waits for one. */
   noFile?: true;
+  /** Answered with the post of this other order: never in silence. */
+  twin?: string;
+  /** A piece of it is not signed. */
+  unsigned?: true;
   /** Only another order's work is there: it is not taken. */
   clash?: true;
   /** Exports whose order cannot be told. */
@@ -155,7 +159,7 @@ async function one(s: MarketingStoreOps, client: string, cal: Doc,
     const other = signedAll(docs, lacks[0], key).length > 0;
     const untold = [work.ask, said.ask].filter((x) => x !== undefined);
     return { ...out, ...(other ? { clash: true as const } : {}),
-      ...(untold.length ? { untold } : {}),
+      ...(untold.length ? { untold } : {}), unsigned: true,
       why: `the ${lacks[1]} is not signed` + (other
         ? `: ${MARKETING_OTHERS}its signed one is not taken` : "") };
   }
@@ -175,8 +179,9 @@ async function one(s: MarketingStoreOps, client: string, cal: Doc,
   if (!text && media.length === 0) return { ...out, noFile: true,
     why: `no file is exported for ${slot.platform}`
       + (unknown ? MARKETING_UNKNOWN : "") };
-  if (classes.length > 1) return { ...out, why: "its films were exported "
-    + `in two frame-rate classes: ${classes.join(" and ")}` };
+  if (classes.length > 1) return { ...out, noFile: true,
+    why: "its films were exported in two frame-rate classes: "
+      + classes.join(" and ") };
   const words = copy ? wordsOf(copy, String(lang)) : undefined;
   const refs = [made, copy].filter((d): d is Doc => d !== undefined);
   return place(s, client, cal, slot,
@@ -226,8 +231,13 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
     again?.at);
   if (lifted && !await marketingNewDateRow(s, client, again!.id, m.post,
     again!.at)) return { ...out, why: "its date row could not be raised" };
-  const other = await marketingPostedWith(s, client, id, m.post);
-  if (other) return { ...out, post: other };
+  const other = await marketingPostedWith(s, client, id, m.post,
+    () => besideIds(s, client, cal, slot));
+  // the same order's: this slot under its earlier name. Another's is told
+  if (other) {
+    return { ...out, post: other.id, ...(other.jobNumber === cal.jobNumber
+      ? {} : { twin: other.jobNumber ?? "with no number" }) };
+  }
   const w = have.ok ? await s.replace(client, "post", m.post, have.version)
     : await s.create(client, "post", m.post);
   if (!w.ok) return { ...out, why: w.message };
@@ -236,11 +246,24 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
     : { ...out, why: a.message };
 }
 
+/** The post ids of the calendar's other slots. */
+async function besideIds(s: MarketingStoreOps, client: string, cal: Doc,
+  slot: Slot) {
+  const ids = new Set<string>();
+  for (const x of (cal.body as { postSlots?: Slot[] }).postSlots ?? []) {
+    if (marketingSlotKey(x.id) === marketingSlotKey(slot.id)
+      && x.platform === slot.platform) continue;
+    ids.add(await marketingPostIdFor(s, client, cal, x));
+  }
+  return ids;
+}
+
 /** A post that cannot be made is told to the account manager, outside
  * the rolled-back making. */
 async function waitingOnFiles(store: Pick<
-  import("../ports").MarketingStore, "get">, client: string, cal: Doc,
-slot: Slot, made: MarketingMadePost | undefined, id: string) {
+  import("../ports").MarketingStore, "get" | "list">, client: string,
+cal: Doc, slot: Slot, made: MarketingMadePost | undefined, id: string,
+at: string) {
   for (const u of made?.untold ?? []) {
     await marketingAskOrder(store as never, client, u.subject, u.orders,
       new Date().toISOString());
@@ -251,18 +274,30 @@ slot: Slot, made: MarketingMadePost | undefined, id: string) {
     await marketingClientRow(store as never, client, `order ${id}`,
       `A post waits: ${made.why}.`, `${cal.envelope.date}T00:00:00Z`);
   }
-  if (!made?.noFile || !made.why) return;
+  // its day has come and a piece is still unsigned: never in silence
+  if (made?.unsigned && !made.clash && !made.untold?.length
+    && marketingSlotDue(slot.slot) <= at) {
+    await marketingClientRow(store as never, client, `unsigned ${id}`,
+      `A post waits: ${made.why}.`, at);
+  }
+  if (made?.twin) {
+    await marketingClientRow(store as never, client, `twin ${id}`,
+      `A post waits: its files are already in a post of order ${made.twin}.`,
+      `${cal.envelope.date}T00:00:00Z`);
+  }
+  if (!made?.noFile || !made.why
+    || await marketingStillMaking(store, client, cal, slot)) return;
   // the piece is signed and its making is over: a post that has no file
   // is never left in silence
   await marketingClientRow(store as never, client, `export ${id}`,
-    `A post waits: ${made.why}.`,
-    `${cal.envelope.date}T00:00:00Z`);
+    `A post waits: ${made.why}.`, `${cal.envelope.date}T00:00:00Z`);
 }
 
 /** Makes the posts the signed pieces of a client call for. */
 export async function marketingMakePosts(store: Pick<
   import("../ports").MarketingStore, "get" | "list" | "transaction">,
-client: string): Promise<MarketingMadePost[]> {
+client: string, at = new Date().toISOString()):
+  Promise<MarketingMadePost[]> {
   const l = await marketingKeptAll(store, client, "document");
   // unread: the next pass makes them; the walk tells after three
   if (l.is === "unread") return [];
@@ -279,7 +314,7 @@ client: string): Promise<MarketingMadePost[]> {
         return x.why ? marketingRefuse("not-made", x.why) : marketingOk();
       });
       const id = await marketingPostIdFor(store as never, client, cal, slot);
-      await waitingOnFiles(store, client, cal, slot, out.at(-1), id);
+      await waitingOnFiles(store, client, cal, slot, out.at(-1), id, at);
       // outside the making, which a refusal rolls back
       const made = out.at(-1);
       if (made && (!made.why || made.why === MARKETING_WORDS_UNREAD)) {

@@ -12,13 +12,26 @@ const TOLD = "account-manager";
 export const asksToStop = (words: string): boolean =>
   STOP_WORDS.some((w) => w.test(words));
 
-/** `id` names the message, so a second send of it is the same row. */
-export async function passStop(client: string, id: string, words: string,
+/** A row for each message that asks to stop and has none: `id` names
+ * the message, so it is one row however often the talk is read. One that
+ * cannot be filed is logged and tried when the next turn starts; the
+ * message and its turn go on. */
+export async function passStops(client: string,
+  said: readonly { id: string; text: string;
+    /** Every message a turn of the record holds. */
+    ids?: readonly string[] | undefined }[],
   now: () => string = () => new Date().toISOString()): Promise<void> {
-  if (!asksToStop(words)) return;
-  const { records, ports } = await kit();
-  if (!records) throw new Error("no records: the stop request is not kept");
-  const node = await loadServer<typeof Node>("stop-request-node.ts");
-  await node.fileStop(records, ports,
-    { client, id, words, seat: TOLD, at: now() });
+  for (const m of said.filter((x) => asksToStop(x.text))) {
+    try {
+      const { records, ports } = await kit();
+      if (!records) throw new Error("no records");
+      const node = await loadServer<typeof Node>("stop-request-node.ts");
+      await node.fileStop(records, ports,
+        { client, id: m.id,
+        ids: m.ids, words: m.text, seat: TOLD, at: now() });
+    } catch (e) {
+      console.error(`stop request ${m.id} of ${client} not filed: ${
+        String(e)}`);
+    }
+  }
 }

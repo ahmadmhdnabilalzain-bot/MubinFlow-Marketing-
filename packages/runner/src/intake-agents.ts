@@ -4,6 +4,9 @@
 // one short run of the agent's own file: it may open public pages, and
 // must submit its answer with one tool. Nothing is scripted here beyond
 // how the answer is handed back.
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { chatTerms } from "./chat-terms";
 import { replyBox } from "./reply-tool";
 import { endFault } from "../../../tools/lib/seat-silence.mjs";
@@ -17,7 +20,8 @@ import type {
   MarketingIntakeAgent, MarketingIntakeAgentInput,
   MarketingIntakeReviewer, MarketingIntakeReviewerInput,
 } from "@payroll/marketing/marketing";
-import { marketingDistinctFiles } from "@payroll/marketing/marketing";
+import { marketingDistinctFiles, marketingPayNeeds }
+  from "@payroll/marketing/marketing";
 import { priced } from "./model-cost";
 import { longRead } from "./long-read";
 import { readAgentFile, type AgentFile } from "./definition";
@@ -66,6 +70,7 @@ const str = { type: "string" };
 const Turn = z.object({
   say: z.string().min(1), words: z.string().optional(),
   floor: z.array(z.object({ field: z.string(), value: z.string(),
+    file: z.string().optional(),
     answer: z.enum(["yes", "no", "unclear"]).optional(),
     question: z.string().optional() }))
     .optional(),
@@ -110,6 +115,8 @@ const Verdict = z.object({ enough: z.boolean(),
   words: z.string().optional(),
   gaps: z.array(z.string()), later: z.array(z.string()).optional(),
   lines: z.array(z.object({ field: z.string(), whole: z.boolean(),
+    value: z.string().optional(),
+    proven: z.enum(["yes", "no", "unclear"]).optional(),
     missing: z.string().optional() })).optional() });
 
 const PAIR = { type: "object", required: ["action", "target"],
@@ -200,7 +207,8 @@ const VERDICT: SessionTool = { name: "verdict", description: "Your "
   properties: { lines: { type: "array", description: "One entry for "
     + "every line of `lines` in the brief.", items: { type: "object",
     required: ["field", "whole"], properties: { field: str,
-      whole: { type: "boolean" }, missing: str } } },
+      whole: { type: "boolean" }, missing: str, value: str,
+      proven: { type: "string", enum: ["yes", "no", "unclear"] } } } },
     enough: { type: "boolean" }, words: { type: "string", description:
       "Your own words on this verdict, in full; where earlier "
       + "points of yours are listed as open, say how they stand." },
@@ -317,6 +325,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       benchmarks: s.benchmarks,
       assetsMissing: s.assetsMissing, deliverables: s.deliverables?.list,
       requiredStillMissing: i.floorMissing, open: i.open,
+      neededBeforePayment: marketingPayNeeds(s),
       ...(i.colleagues ? { colleagues: i.colleagues } : {}),
       toConfirmWithClient: i.prefilled,
       draftBrief: s.brief,
@@ -325,7 +334,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       laterSteps: laterSteps(cfg.root, s.service),
       needs: s.needs, materials: s.materials,
       uploads: marketingDistinctFiles(s.uploads).map((u) => ({
-        name: u.name, read: u.read, summary: u.summary })),
+        ref: u.ref, name: u.name, read: u.read, summary: u.summary })),
       filesOfThisTurn: { count: i.turnFiles.length, files: i.turnFiles },
       siteCouldNotBeRead: i.siteUnread, logoOnSite: i.siteLogo,
       ...(i.notice ? { refusedBecause: i.notice } : {}),
@@ -347,16 +356,40 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
   };
 }
 
+/** Runs `ask` with the reviewer's pictures as files beside the brief,
+ * each named after its line, and removes them after. */
+async function withPictures<T>(i: MarketingIntakeReviewerInput,
+  ask: (brief: MarketingIntakeReviewerInput,
+    pictures: ToolReply["images"]) => Promise<T>): Promise<T> {
+  const dir = await mkdtemp(join(tmpdir(), "proof-"));
+  try {
+    const pictures: ToolReply["images"] = [];
+    const lines = i.lines && await Promise.all(i.lines.map(async (l) => {
+      const { picture, ...line } = l;
+      if (picture) {
+        const path = join(dir, `${l.field}.${l.file!.kind}`);
+        await writeFile(path, picture.bytes);
+        pictures.push({ path, mediaType: picture.mediaType });
+      }
+      return line;
+    }));
+    return await ask(lines ? { ...i, lines } : i, pictures);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+}
+
 /** The account-manager agent as the chat's cold reviewer. */
 export function runnerIntakeReviewer(cfg: IntakeAgentsConfig,
   stats: IntakeAgentStats = newStats()): MarketingIntakeReviewer {
   return async (i: MarketingIntakeReviewerInput) => {
-    const first = ["The draft brief to judge:", dataOf("brief", i),
-      "The later steps of this order, and what each reads:",
-      dataOf("laterSteps", laterSteps(cfg.root, i.service)),
-      "Say whether it is enough."].join("\n\n");
-    const r = await one(cfg, stats, "account-manager",
-      stagedReviewRules(i.service), VERDICT, Verdict, first);
+    const r = await withPictures(i, (brief, firstImages) => {
+      const first = ["The draft brief to judge:", dataOf("brief", brief),
+        "The later steps of this order, and what each reads:",
+        dataOf("laterSteps", laterSteps(cfg.root, i.service)),
+        "Say whether it is enough."].join("\n\n");
+      return one(cfg, stats, "account-manager",
+        stagedReviewRules(i.service), VERDICT, Verdict, first,
+        { tools: [], call: async () => undefined, firstImages });
+    });
     if (!r.value) throw new Error(r.error ?? "no verdict");
     return r.value;
   };

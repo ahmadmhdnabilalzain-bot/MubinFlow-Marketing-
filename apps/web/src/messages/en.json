@@ -716,6 +716,12 @@
       "approve": "Approve the list above",
       "confirm": "Send",
       "confirmWord": "Or type yes, or say what to change",
+      "need": {
+        "title": "Still needed before payment",
+        "licence": "Your trade licence",
+        "logo": "Your logo file",
+        "other": "An answer still open in the chat"
+      },
       "handOver": "Send my answers",
       "done": "Thank you. Your answers are in, and work has started.",
       "noOrderTitle": "Your website chat opens here"

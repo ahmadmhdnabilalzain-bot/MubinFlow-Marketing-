@@ -174,6 +174,9 @@ export default async function Messages({ searchParams }: {
         </details> : null}</Card>
         : th && th.entries.length > 0 ? <p className="app-t-small"
           data-testid="no-reply">{t("noReply")}</p> : null}
+      {intake && intake.need.length > 0 ? <NeedList need={intake.need}
+        words={c.raw("need") as NeedWords} lang={lang} />
+        : null}
       {other ? <Link href={other.service.route!} data-testid="write-there"
         className="app-focus inline-flex min-h-11 items-center underline">
         {shortName(other.service.name[lang])} · {labels.job(other.job)}
@@ -182,6 +185,9 @@ export default async function Messages({ searchParams }: {
         card={{ ...scene.value, turns: sceneTurns }} lang={lang}
         live={sceneLive} /> : null}
       {intake?.brief ? <>
+        {intake.owed ? <p role="status" data-testid="approve-once"
+          dir="auto">{appLine("app-client-chat", "approve-once", lang)}</p>
+          : null}
         <p className="app-t-small whitespace-pre-line" dir="auto"
           data-testid="brief-shown">{intake.brief.text}</p>
         <form action={approveChat}>{svcField}{listField}{seenField}
@@ -196,16 +202,35 @@ export default async function Messages({ searchParams }: {
             placeholder={c("confirmWord")} />
           <Button type="submit" data-testid="confirm">{c("confirm")}
           </Button></form></> : null}
-      {intake?.status === "confirmed" ? <form action={handOverChat}>{svcField}
+      {intake?.status === "confirmed" && !intake.owed
+        ? <form action={handOverChat}>{svcField}
         <Button type="submit" data-testid="hand-over">{c("handOver")}
         </Button></form> : null}
-      {intake?.status === "handed-over" ? <p role="status"
+      {intake?.status === "handed-over" && !intake.owed ? <p role="status"
         data-testid="chat-done" dir="auto">{appLine("app-client-chat",
           "answers-in", lang)}</p> : null}
     </div>
   </div>;
 }
 
+
+type NeedWords = Record<"title" | "licence" | "logo" | "other", string>;
+
+/** What is still needed before payment, beside the talk. */
+function NeedList({ need, words, lang }: {
+  need: { line: string; name: string }[]; words: NeedWords;
+  lang: string }) {
+  // the names of our questions are held in English only
+  const said = (x: { line: string; name: string }) =>
+    x.line === "licence" ? words.licence
+      : x.line === "logoFiles" ? words.logo
+        : lang === "en" ? x.name : words.other;
+  return <Card data-testid="still-needed" className="grid gap-2 p-3">
+    <h2 className="app-t-small font-medium">{words.title}</h2>
+    <ul className="list-disc ps-5 app-t-small">
+      {need.map((x) => <li key={x.line} dir="auto">{said(x)}</li>)}
+    </ul></Card>;
+}
 
 /** The name before its parenthesis, for a short link. */
 const shortName = (n: string) => n.replace(/\s*[(（].*$/, "");

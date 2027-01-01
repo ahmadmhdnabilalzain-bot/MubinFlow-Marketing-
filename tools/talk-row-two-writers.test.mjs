@@ -11,8 +11,9 @@ const lib = new URL('./lib/held-file.mjs', import.meta.url).href;
 const SCRIPT = `
 const { fileHeld, fileHeldIn } = await import('${lib}');
 const [dir, who] = process.argv.slice(1);
+const seat = { a: 'copywriter', b: 'graphic-designer' }[who];
 for (let n = 0; n < 20; n += 1) {
-  const row = { order: 'J-1', matter: who + '-' + n, seat: who,
+  const row = { order: 'J-1', matter: who + '-' + n, seat,
     why: 'held' };
   fileHeld(dir + '/order.json', row);
   fileHeldIn(dir + '/sub', row);

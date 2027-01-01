@@ -25,7 +25,7 @@ import {
 import { marketingKeyedId } from "./common";
 import { marketingRulerWords } from "./talk-seen";
 import type { MakeAttempt } from "./make-attempts";
-import { marketingActHeld } from "./talks-acted";
+import { marketingActHeld, marketingActRead } from "./talks-acted";
 import { marketingNewBytes } from "./attempt-bytes";
 import { marketingTalkFollow } from "./talks";
 import type { MarketingToolEnv } from "./toolhost-types";
@@ -347,7 +347,16 @@ async function remade(env: MarketingToolEnv, t: MarketingTalk,
     || !await marketingNewBytes(env, a, before)) return;
   const m = marketingTalkFile(t, `attempt ${a.attempt} of ${a.asset}`, a.at);
   if (!m.ok) return;
-  const w = await save(env.ports.store, m.talk);
+  // the reviewer is given its own task to judge it: theirs may have ended
+  const talk = { ...m.talk };
+  const at = { now: a.at, period: env.run.task.period! };
+  const w = await env.ports.store.transaction(t.client, async (tx) => {
+    const got = await tx.get(t.client, "consult", t.id);
+    if (!got.ok || !await marketingActRead(tx, talk, at)) {
+      return marketingRefuse("store-failed", "no task to judge it");
+    }
+    return tx.replace(t.client, "consult", talk, got.version);
+  });
   if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
 }
 

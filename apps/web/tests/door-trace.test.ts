@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DOOR_SEATS, doorSeat } from "../src/server/door-seats";
-import { handlersOf, ROUTE_FILES } from "./door-handlers";
+import { handlersOf, ROUTE_FILES, seatsIn } from "./door-handlers";
 
 type Trace = Record<string, [agent: string, call: string]>;
 const TRACE = JSON.parse(readFileSync(new URL("./door-trace.json",
@@ -46,5 +46,13 @@ describe("the route table matches the handlers", () => {
       () => ({ text: "", seats: ["web-developer"] })))
       .toEqual([`no longer calls ${TRACE["/client/chat"]![1]}`,
         "the handler names web-developer"]);
+  });
+
+  it("who an alert tells is no seat of the route; any other is", () => {
+    expect(seatsIn(`put({ severity: "critical",
+      agent: "account-manager" })`)).toEqual([]);
+    expect(seatsIn(`put({ severity: "critical",
+      agent: "account-manager" }); run({ agent: "account-manager" })`))
+      .toEqual(["account-manager"]);
   });
 });
