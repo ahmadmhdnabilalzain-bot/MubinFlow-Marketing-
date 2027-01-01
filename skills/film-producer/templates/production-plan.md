@@ -1,8 +1,8 @@
 # Template: production-plan
 
 One per media piece, written before any paid call or render: a video, a
-motion piece, a generated picture, a voice or sound track. It stays
-inside the agency. Fill every field. Where something does not apply
+motion piece, a still or generated picture, a voice or sound track. It
+stays inside the agency. Fill every field. Where something does not apply
 write "Not applicable:" and why; where it is not yet known write "Not
 known:" and how it will be found. A header line that cannot be filled
 yet (the sign-off) is left out, and the matter is a row of Open items.
@@ -52,6 +52,10 @@ reason. Route is one of drawn in code, filmed by a person, generated,
 supplied by the client. Reason: one sentence that names the shot class,
 the number of shots and the attempt budget when the route is generated
 ("5 hero shots, 2 calls each, because the product's face must hold").
+A still post the calendar calls `studio` buys nothing and asks for no
+generation: its route is drawn in code (our designer's design) or
+supplied by the client, whose file is named in `file` as they are to
+send it; Steps has no rows and the piece estimate is 0.
 
 ## Edit and motion
 Markdown table: Kind | Where | Rows. Kind is edit list or motion

@@ -13,8 +13,9 @@ import { marketingKeptAll } from "./talks-read";
 const USE: Record<string, string> = { static: "feed",
   carousel: "carousel", "story-set": "story" };
 
-type Slot = { platform: string; contentType: string };
-type Rows = { id?: string; platform?: string; contentType?: string }[];
+type Slot = { platform: string; contentType: string; made?: string };
+type Rows = { id?: string; platform?: string; contentType?: string;
+  made?: string }[];
 type Cal = { postSlots?: Rows; postContent?: Rows };
 
 const keyOf = (id: string) => id.replace(/_/g, "-");
@@ -25,7 +26,8 @@ export function marketingSlotOf(body: unknown, key: string): Slot | null {
   const slot = b?.postSlots?.find((r) => keyOf(r.id ?? "") === key);
   const kind = b?.postContent?.find((r) => r.id === slot?.id);
   return slot?.platform && kind?.contentType
-    ? { platform: slot.platform, contentType: kind.contentType } : null;
+    ? { platform: slot.platform, contentType: kind.contentType,
+      ...(kind.made ? { made: kind.made } : {}) } : null;
 }
 
 /** Why the plan's ratios do not serve the slot, or null. */
@@ -37,6 +39,22 @@ export function marketingPlanRatioGap(ratios: readonly string[],
   const why = asked.map((p) => shapeFor(p, [...ratios]))
     .filter((s): s is string => typeof s === "string");
   return why[0] ?? null;
+}
+
+/** What a still slot's plan says against its source, or null: studio
+ * work buys nothing, and a client's own file is named. */
+function sourceGap(body: Body, slot: Slot) {
+  if (!USE[slot.contentType]) return null;
+  const routes = body.routes ?? [];
+  if (slot.made === "studio" && (routes.some((r) => r.route === "generated")
+    || (body.steps?.pieceEstimate ?? 0) > 0)) {
+    return "the calendar says this still is studio work: it buys nothing "
+      + "and asks for no generation; its source is our designer's design "
+      + "or the client's own file";
+  }
+  return routes.some((r) => r.route === "supplied-by-client" && !r.file)
+    ? "name the client's file in the route's `file`, as they are to send "
+      + "it" : null;
 }
 
 /** Why a still slot's plan cannot be finished, or null: its files are
@@ -51,7 +69,9 @@ function stillGap(piece: NonNullable<Body["piece"]>, slot: Slot) {
     + `say piece.kind "picture" and name piece.ratios (${takes})`;
 }
 
-type Body = { piece?: { kind?: string; ratios?: string[] } };
+type Body = { piece?: { kind?: string; ratios?: string[] };
+  routes?: { route?: string; file?: string }[];
+  steps?: { pieceEstimate?: number } };
 
 /** Refuses a still slot's plan that goes to review without a picture's
  * layout for the ratio its platform needs. Other documents pass. */
@@ -59,7 +79,8 @@ export async function marketingPlanRatioCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   if (i.document.envelope.artifact !== "production-plan"
     || i.as !== "for-review") return null;
-  const piece = (i.document.body as Body).piece;
+  const body = i.document.body as Body;
+  const piece = body.piece;
   const key = env.run.step.key ?? env.run.task.key;
   if (piece === undefined || key === undefined) return null;
   const l = await marketingKeptAll(tx, env.run.client, "document", (d) =>
@@ -68,7 +89,7 @@ export async function marketingPlanRatioCheck(env: MarketingToolEnv,
   if (l.is === "unread") return marketingRefuse("not-ready", l.why);
   for (const r of l.records) {
     const slot = marketingSlotOf(r.record.body, key);
-    const gap = slot && stillGap(piece, slot);
+    const gap = slot && (stillGap(piece, slot) ?? sourceGap(body, slot));
     if (gap) return marketingRefuse("not-ready", `the slot's platform `
       + `${slot.platform}: ${gap}`);
   }

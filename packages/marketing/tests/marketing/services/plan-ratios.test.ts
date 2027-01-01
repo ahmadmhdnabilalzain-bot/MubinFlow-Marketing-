@@ -5,13 +5,14 @@ import {
 
 const cal = { postSlots: [{ id: "ig_202612_001", platform: "instagram" },
   { id: "ig_202612_002", platform: "tiktok" }],
-postContent: [{ id: "ig_202612_001", contentType: "static" },
+postContent: [{ id: "ig_202612_001", contentType: "static",
+  made: "studio" },
   { id: "ig_202612_002", contentType: "video" }] };
 
 describe("the plan's ratios against the slot's platform", () => {
   it("finds the slot's platform and kind by its key", () => {
     expect(marketingSlotOf(cal, "ig-202612-001")).toEqual({
-      platform: "instagram", contentType: "static" });
+      platform: "instagram", contentType: "static", made: "studio" });
     expect(marketingSlotOf(cal, "ig-202612-009")).toBeNull();
   });
   it("accepts a 4:5 layout for the feed", () => {
@@ -32,7 +33,8 @@ describe("the plan's ratios against the slot's platform", () => {
 });
 
 describe("a still slot's plan as it is written", () => {
-  const written = (piece: object, key = "ig-202612-001") => {
+  const written = (piece: object, key = "ig-202612-001",
+    more: object = {}) => {
     const doc = { envelope: { artifact: "content-calendar",
       status: "released" }, body: cal };
     const tx = { list: async (_c: string, _n: string,
@@ -40,7 +42,8 @@ describe("a still slot's plan as it is written", () => {
       [doc].filter(f).map((record) => ({ record })) }) };
     return marketingPlanRatioCheck({ run: { client: "c", step: { key },
       task: {} } } as never, tx as never, { as: "for-review", document: {
-      envelope: { artifact: "production-plan" }, body: { piece } } } as
+      envelope: { artifact: "production-plan" },
+      body: { piece, ...more } } } as
       never) as Promise<{ message?: string } | null>;
   };
 
@@ -55,4 +58,25 @@ describe("a still slot's plan as it is written", () => {
   it("asks nothing of a slot that is a film", async () => {
     expect(await written({ kind: "video" }, "ig-202612-002")).toBeNull();
   });
+
+  const still = { kind: "picture", ratios: ["4:5"] };
+  const route = (r: string, file?: string) => ({ routes: [{ part: "shot",
+    route: r, ...(file ? { file } : {}) }] });
+
+  it("buys nothing and asks no generation for studio work", async () => {
+    for (const more of [route("generated"),
+      { steps: { pieceEstimate: 400_000 } }]) {
+      expect((await written(still, undefined, more))?.message)
+        .toContain("studio work: it buys nothing");
+    }
+    expect(await written(still, undefined, { ...route("drawn-in-code"),
+      steps: { pieceEstimate: 0 } })).toBeNull();
+  });
+  it("names the client's own file where the source is theirs",
+    async () => {
+      expect((await written(still, undefined,
+        route("supplied-by-client")))?.message).toContain("`file`");
+      expect(await written(still, undefined,
+        route("supplied-by-client", "shop-front.jpg"))).toBeNull();
+    });
 });

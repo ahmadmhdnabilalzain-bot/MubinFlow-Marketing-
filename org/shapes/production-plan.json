@@ -936,6 +936,12 @@
             "minLength": 1,
             "maxLength": 100000,
             "aim": 300
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 120
           }
         },
         "required": ["part", "route", "reason"],
