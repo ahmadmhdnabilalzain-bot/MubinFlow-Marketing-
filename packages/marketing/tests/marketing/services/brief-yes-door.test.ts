@@ -25,7 +25,7 @@ async function world(service: (typeof SERVICES)[number]) {
     create: async (_c: string, _k: string, r: any) => {
       rec = r; return { ok: true };
     },
-    replace: async (_c: string, n: string, _k: string, r: any) => {
+    replace: async (_c: string, n: string, r: any) => {
       if (n === "intake-chat") rec = r;
       return { ok: true };
     },
