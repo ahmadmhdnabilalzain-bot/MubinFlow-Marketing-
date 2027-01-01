@@ -55,6 +55,8 @@ export type MarketingOrderWords = {
   order: string | undefined; said: MarketingSaid[]; floors: unknown[];
   /** The client has more than one order. */
   several: boolean;
+  /** Something was said on an earlier order of the same chat. */
+  rebought: boolean;
   /** The client's words that name no order, for every order of theirs. */
   loose: Loose[] };
 type Loose = { kind: string; at: string; text: string;
@@ -75,6 +77,7 @@ async function everything(store: Read, client: string,
   const floors: unknown[] = [];
   const orders = new Set<string>(jobs.flatMap((j) => j.order ?? []));
   const loose: Loose[] = [];
+  let older = false;
   const via = await links(store, client);
   for (const [kind, readKind] of Object.entries(MARKETING_WORD_KINDS)) {
     for (const r of await listed<Parameters<typeof readKind>[0]>(store,
@@ -89,6 +92,11 @@ async function everything(store: Read, client: string,
       for (const t of got.said) {
         const at = t.order ?? got.order
           ?? jobs.find((j) => j.number === got.job)?.order;
+        // an earlier order with no id on file: nobody's to be shown
+        if (at === "") {
+          older = true;
+          continue;
+        }
         const line = { ...t, order: at,
           service: t.service ?? serviceOf.get(got.job ?? "") };
         if (own || (order !== undefined && at === order)) said.push(line);
@@ -102,7 +110,7 @@ async function everything(store: Read, client: string,
       if (r["floor"] && got.order === order) floors.push(r["floor"]);
     }
   }
-  return { jobs, order, said, all, floors, orders, loose };
+  return { jobs, order, said, all, floors, orders, loose, older };
 }
 
 /** Everything said on the order `of`, oldest first. With none named (or
@@ -119,7 +127,9 @@ export async function marketingOrderWords(store: Read, client: string,
     throw new Error(`no ruling: the matter belongs to one order, and which `
       + `of the client's ${got.orders.size} orders cannot be told`);
   }
-  return { order: got.order, floors: got.floors, several,
+  const rebought = got.older || got.all.some((t) =>
+    t.order !== undefined && t.order !== got.order);
+  return { order: got.order, floors: got.floors, several, rebought,
     loose: byTime(got.loose),
     said: byTime(unnamed ? got.all : got.said) };
 }

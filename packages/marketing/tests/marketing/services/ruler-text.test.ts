@@ -43,6 +43,17 @@ describe("the ruler of one order", () => {
   });
 });
 
+describe("a rebought service whose older order left no record", () => {
+  const old = { order: "w2", service: "website", turns: [said("OLD", 1),
+    said(MARK, 2)] };
+  it("says nothing was written on this order, not in the chat", async () => {
+    for (const of of ["w2", undefined]) {
+      expect(await seen({ job: [], "intake-chat": [old] }, of)).toBe(
+        "The client has written nothing on this order.");
+    }
+  });
+});
+
 const PORK: Db = { job: TWO["job"]!,
   "client-request": [{ order: "w1", wordsData: "never post pork",
     at: at(4) }],

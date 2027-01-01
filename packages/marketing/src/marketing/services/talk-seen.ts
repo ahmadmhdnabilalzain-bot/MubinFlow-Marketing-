@@ -100,8 +100,8 @@ export async function marketingRulerWords(store: Store, client: string,
   const got = await words(store, client, of, form, live, whole);
   if (got !== null) return got;
   // "nothing" is said only of what was looked at
-  return of !== undefined
-    && (await marketingOrderWords(store, client, of)).several
+  const seen = await marketingOrderWords(store, client, of, true);
+  return seen.several || seen.rebought
     ? "The client has written nothing on this order." : MARKETING_NO_WORDS;
 }
 
