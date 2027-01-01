@@ -26836,10 +26836,11 @@
   },
   {
    "id": "packages/field-library/src/match.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* stay); one of three letters or fewer must be the whole ",
+    "/** Never a stem: \"hospitality\" is no hospital. */ ⏎ * ",
+    "stay); one of three letters or fewer must be the whole ",
     "word. Arabic"
    ],
    "check": "code",
@@ -28493,6 +28494,21 @@
    "evidence": [
     "packages/host-prod/tests/review-social-host.test.ts",
     "packages/host-prod/tests/social-wire.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/study-trade.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// chat's list is never a word of theirs. With no field ",
+    "from any, one row"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -31456,11 +31472,12 @@
     "* \"ok\", \"approve\", \"نعم\", \"موافق\"). The reviewer's yes ",
     "must stand"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/worker-scan.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -31846,11 +31863,12 @@
    "words": [
     "* quotes their own words, never the seat's value. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/brief-yes-do",
+     "or.test.ts"
+    ]
    ]
   },
   {

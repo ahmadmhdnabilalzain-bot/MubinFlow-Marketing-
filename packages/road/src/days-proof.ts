@@ -33,8 +33,9 @@ export async function onlyLostDays(r: Road, readings: any[]) {
 }
 
 /** The row of every slot's post that waits for a file never exported,
- * by slot: the road's own stand-ins export none of a calendar slot. */
-export async function waitingSlots(r: Road) {
+ * by slot. `finished`: the slots whose file the road did export; each
+ * has its file and its post, and no other slot has either. */
+export async function waitingSlots(r: Road, finished: readonly string[]) {
   const { store } = r.w.ports;
   const cals: any = await store.list(r.client, "document", (d: any) =>
     d.envelope.artifact === "content-calendar"
@@ -47,10 +48,11 @@ export async function waitingSlots(r: Road) {
         marketingSlotKey(slot.id), "slot");
       const files: any = await store.list(r.client, "finishing-act",
         (a: any) => a.piece === piece && a.outcome === "done" && !!a.file);
-      expect(files.records, slot.id).toEqual([]);
+      const done = finished.includes(slot.id);
+      expect(files.records.length > 0, slot.id).toBe(done);
       expect((await store.get(r.client, "post", id)).ok, slot.id)
-        .toBe(false);
-      out.push({ slot: slot.id, subject: `talk-held/export ${id}` });
+        .toBe(done);
+      if (!done) out.push({ slot: slot.id, subject: `talk-held/export ${id}` });
     }
   }
   return out;

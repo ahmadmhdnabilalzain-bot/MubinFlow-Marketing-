@@ -9,7 +9,7 @@
 // guessed).
 import { randomUUID } from "node:crypto";
 import {
-  buildRecord, cityById, fixClient, leafById, offReader,
+  buildRecord, cityById, leafById, offReader,
 } from "@payroll/marketing-field-library";
 import { marketingDayPeriodKey } from "@payroll/contract";
 import { marketingPeriodAt } from "@payroll/marketing/marketing";
@@ -17,6 +17,7 @@ import type { JobPorts } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgKeyValue } from "./kv";
 import { ordered } from "./ordered";
+import { tradeOf } from "./study-trade";
 
 const fail = (message: string) => ({ ok: false as const,
   code: "failed" as const, message });
@@ -61,12 +62,12 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
       const p = await h.ports.store.get(client, "profile", client);
       if (!p.ok) return { ok: true, note: "gap: no profile is on record, "
         + "so the field is not known yet; nothing was read" };
-      const fixed = fixClient({ activities: [p.record.sector],
-        place: city });
+      const fixed = await tradeOf(h, client, p.record.sector, city);
+      if (!fixed) return { ok: false, code: "held", held: [],
+        message: "the client's trade is asked of our team" };
       const leaf = fixed.leafId ? leafById(fixed.leafId) : undefined;
       const where = fixed.cityId ? cityById(fixed.cityId) : undefined;
-      if (!leaf || !where) return fail("the client's kind or city is not "
-        + "fixed from its profile");
+      if (!leaf || !where) return fail("the study's city is not known");
       const today = h.time.iso().slice(0, 10);
       // with the maps source off the study answers with what it has,
       // and the read names the gap (WL-3); it is never "not connected"

@@ -19,6 +19,9 @@ function norm(s: string): string {
 const GENERIC = ["clinic", "restaurant", "centre", "center", "services",
   "trading", "company", "studio", "shop", "store"];
 
+/** Never a stem: "hospitality" is no hospital. */
+const WHOLE = ["hospital"];
+
 /** Latin words match at the start of a word (stems such as "orthodont"
  * stay); one of three letters or fewer must be the whole word. Arabic
  * carries its article on the word, so it matches anywhere. */
@@ -26,7 +29,7 @@ function has(text: string, word: string): boolean {
   const w = norm(word);
   if (!/^[\x20-\x7eé]+$/.test(w)) return text.includes(w);
   const safe = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const end = w.length <= 3 ? "s?(?![a-z])" : "";
+  const end = w.length <= 3 || WHOLE.includes(w) ? "s?(?![a-z])" : "";
   return new RegExp(`(^|[^a-z])${safe}${end}`).test(text);
 }
 
@@ -35,10 +38,17 @@ function weight(word: string): number {
   return word.length >= 6 ? 2 : 1;
 }
 
-function leafScore(leaf: Leaf, text: string): [number, string[]] {
-  const hits = leaf.activities.filter((w) => has(text, w));
-  const score = hits.reduce((n, w) => n + weight(w), 0);
-  return [score, hits];
+/** Each leaf's score. A field with no phrase of its own does not count
+ * a word inside another field's phrase ("real estate brokerage"). */
+function scored(text: string): { l: Leaf; r: [number, string[]] }[] {
+  const all = LEAVES.map((l) => ({ l,
+    hits: l.activities.filter((w) => has(text, w)) }));
+  const phrases = all.flatMap((x) => x.hits).filter((w) => w.includes(" "));
+  return all.map(({ l, hits }) => {
+    const own = hits.some((w) => w.includes(" ")) ? hits
+      : hits.filter((w) => !phrases.some((p) => p.includes(w)));
+    return { l, r: [own.reduce((n, w) => n + weight(w), 0), own] };
+  });
 }
 
 function findCity(place: string): [CityId | null, string[]] {
@@ -54,7 +64,7 @@ function findCity(place: string): [CityId | null, string[]] {
 export function matchLicence(activities: string[], place: string): Match {
   const [cityId, cityWhy] = findCity(place);
   const text = norm(activities.join(" ; "));
-  const ranked = LEAVES.map((l) => ({ l, r: leafScore(l, text) }))
+  const ranked = scored(text)
     .filter((x) => x.r[0] > 0).sort((a, b) => b.r[0] - a.r[0]);
   const top = ranked[0];
   if (!top) {

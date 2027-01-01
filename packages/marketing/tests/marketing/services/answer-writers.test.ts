@@ -70,8 +70,9 @@ async function settled(w: World) {
 type Road = (w: World) => unknown;
 /** Each road that meets a confirmed chat; `true`: it must reopen. */
 const ROADS: [string, boolean, Road][] = [
-  ["a message", false, (w) => w.chat.plain(w.ref, "Change my offer.")],
-  ["an upload", false, (w) => w.chat.upload(w.ref,
+  // unpaid: their words and files are kept and the yes comes off (5dq)
+  ["a message", true, (w) => w.chat.plain(w.ref, "Change my offer.")],
+  ["an upload", true, (w) => w.chat.upload(w.ref,
     [{ name: "a.txt", bytes: new TextEncoder().encode("new offer") }])],
   ["a retried turn", false, (w) => w.chat.resume(w.ref)],
   ["a second yes", false, (w) => w.chat.approve(w.ref)],
@@ -151,7 +152,6 @@ it("names every source file that writes an intake chat", () => {
     "intake-watch-after.ts", // safe road and turns only
     "intake-watch-late.ts", // safe road and turns only
     "intake-watch-sent.ts", // safe road and turns only
-    "must-rulings.ts", // turns only
     "service-order.ts", // our logo: never on a confirmed chat
   ]);
 });

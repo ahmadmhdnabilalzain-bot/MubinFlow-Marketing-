@@ -118,8 +118,7 @@ type Todo = { step: string; artifact: string; version: number };
 
 /** The one sample plans a video. Where no video-brief is on file the
  * piece is a still one, and its plan says so. */
-export function asPicture(given: unknown,
-  refs: MarketingTask["builtFrom"]) {
+function asPicture(given: unknown, refs: MarketingTask["builtFrom"]) {
   if (refs!.some((r) => r.artifact === "video-brief")) return;
   const b = (given as { document: { body: any } }).document.body;
   b.piece.kind = "picture";

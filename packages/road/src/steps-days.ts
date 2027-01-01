@@ -141,9 +141,9 @@ export async function answerAlarm(r: Road) {
   const open = al.records.filter((a: any) => !a.record.answer);
   const up = open.filter((a: any) => a.record.escalatedTo
     === "operations-manager");
-  const waits = await waitingSlots(r);
+  const waits = await waitingSlots(r, ["rim_202612_005"]);
   expect(waits.map((x) => x.slot).sort()).toEqual(
-    [1, 2, 3, 4, 5, 6, 7].map((n) => `rim_202612_00${n}`));
+    [1, 2, 3, 4, 6, 7].map((n) => `rim_202612_00${n}`));
   const week = up.filter((a: any) => a.record.kind === "week-behind");
   expect(week).toHaveLength(1);
   expect(up.map((a: any) => `${a.record.kind}/${a.record.subject}`).sort())
