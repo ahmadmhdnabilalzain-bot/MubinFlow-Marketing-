@@ -6,8 +6,12 @@ import * as r from '../../packages/engine/src/marketing/index.ts';
 export const T0 = Date.parse('2026-12-07T09:00:00.000Z');
 export const iso = (min) => new Date(T0 + min * 60_000).toISOString();
 export const DAYS = 5, TICK = 10, END = DAYS * 1440;
-/** A party that owes is called within the longest gap and two ticks. */
-export const LATEST = 360 + 2 * TICK;
+/** Uneven passes come 10 to 25 minutes apart. */
+export const WIDEST = 25;
+export const uneven = (seed) => {
+  const roll = dice(seed + 104729);
+  return () => TICK + roll(WIDEST - TICK + 1);
+};
 export const ROLES = ['asker', 'maker', 'ruler'];
 const HABITS = ['yes', 'same', 'new', 'mute', 'throw', 'mixed',
   // a repeat then a new question, and a new one then its repeat
@@ -150,7 +154,9 @@ const kind = (why) => why.replace(/\d+/g, 'N');
 
 /** Every broken rule of a run, each named once, so one fault does not
  * hide the next. */
-export function check(w, owed, bad, cuts = []) {
+export function check(w, owed, bad, cuts = [], widest = TICK) {
+  // a party that owes is called within the longest gap and two passes
+  const latest = 360 + 2 * widest;
   const rule = (ok, why) => {
     if (!ok && !bad.some((x) => kind(x) === kind(why))) bad.push(why);
   };
@@ -177,7 +183,7 @@ export function check(w, owed, bad, cuts = []) {
     let last = 0;
     for (const s of owed) {
       if (times.includes(s.min) || !s.who.includes(who)) last = s.min;
-      rule(s.min - last <= LATEST,
+      rule(s.min - last <= latest,
         `${who} left waiting: last called at ${last}, now ${s.min}`);
     }
   }
@@ -185,13 +191,14 @@ export function check(w, owed, bad, cuts = []) {
 
 /** A run of `road` to its end or `until`, every rule checked. A road is
  * `talk()` and `tick(min)`, one pass of a freshly started process. */
-export async function drive(w, road, until = END) {
+export async function drive(w, road, until = END, step = () => TICK,
+  widest = TICK) {
   const owed = [], bad = [], cuts = [];
   const start = await road.talk();
   // rulings of a history are not new at the first pass
   let ruler = start.ruler, from = 0;
   let rulings = start.turns.filter((y) => y.kind === 'ruling').length;
-  for (let min = 0; min <= until; min += TICK) {
+  for (let min = 0; min <= until; min += step()) {
     Object.assign(w.seen, { at: min, dead: false });
     await road.tick(min);
     w.seen.dead = false;
@@ -218,7 +225,7 @@ export async function drive(w, road, until = END) {
       break;
     }
   }
-  check(w, owed, bad, cuts);
+  check(w, owed, bad, cuts, widest);
   return { owed, bad };
 }
 
