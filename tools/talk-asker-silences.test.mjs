@@ -2,7 +2,8 @@
 // four times. A check that fails is no silence, whatever the clock did.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { walk } from './talk-silences-testkit.mjs';
+import { confirmed, walk } from './talk-silences-testkit.mjs';
+import { ruled } from './lib/had-testkit.mjs';
 
 const ASKER = 'quality-reviewer';
 
@@ -56,3 +57,25 @@ test('its no goes to the maker, and the asker reads first again',
     assert.deepEqual(talk().turns.filter(inPlace)
       .map((x) => [x.kind, x.refusal]), [['again', true]]);
   });
+
+test('a manager silent four times too: the seat above reads', async (t) => {
+  const asked = [];
+  let manager;
+  // silent to the asker's checks, and the first seat to read is silent
+  const { run, talk, seen } = walk(t, () => 'mute', 'It does it.', true,
+    (_, shown) => {
+      const yes = ruled('It does it.', true);
+      if (!shown.answer.includes('Read it in their place')) return yes;
+      manager ??= shown.ruler;
+      asked.push(shown.ruler);
+      return shown.ruler === manager ? '' : yes;
+    }, confirmed(['copywriter', 'graphic-designer']));
+  for (let n = 0; n <= 14; n += 1) await run(n * 800);
+  const above = asked.at(-1);
+  assert.notEqual(above, manager, `only the manager was asked: ${asked}`);
+  assert.equal(asked.filter((who) => who === manager).length, 4);
+  assert.deepEqual(talk().turns.filter((x) => x.takes && !x.silent)
+    .map((x) => [x.by, x.kind]), [[above, 'confirm']]);
+  assert.ok(talk().acted, JSON.stringify(talk().turns));
+  assert.equal(seen.made, 1, 'made once');
+});

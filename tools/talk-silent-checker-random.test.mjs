@@ -44,8 +44,8 @@ async function end(t, seed, unacted) {
   // in half the talks the ruler is silent for good: only the one above
   // it can end them
   const deaf = pick([true, false]);
-  const manager = (n, who) => {
-    const did = deaf && who === start.ruler ? 'mute' : pick(odd);
+  const manager = (n, shown) => {
+    const did = deaf && shown.ruler === start.ruler ? 'mute' : pick(odd);
     if (did === 'down') throw new Error('the service failed');
     if (did === 'mute') throw noAnswer('no answer');
     return ruled('Read.', did === 'yes');

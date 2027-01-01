@@ -58,8 +58,12 @@ export function walk(t, plan, word = 'Keep it warm.', stands = true,
     await settle(talks, { id: talks[0].id, channel: 'consult',
       opener: start.asker, answerer: start.to, material: () => 'The piece.',
       about: 'Too cold.', again: async () => LATER, read: async () => LATER,
-      rule: async (shown) => (seen.manager += 1, seen.asked.push(shown.ruler),
-        pointed('ruling', JSON.parse(manager(seen.manager, shown.ruler)))),
+      // an empty reply of `manager` is a seat that says nothing
+      rule: async (shown) => {
+        seen.asked.push(shown.ruler);
+        const got = manager(seen.manager += 1, shown);
+        return got && pointed('ruling', JSON.parse(got));
+      },
       have: async () => pointed('receipt',
         { confirmed: true, words: 'I have it.' }),
       act, save: () => {} }, () => iso(min)).catch((e) => {
