@@ -9,7 +9,8 @@ import { marketingAskAnswer } from "../../../src/marketing";
 import { CLIENT } from "./intake-chat-kit";
 import { again, licence, rest, talk } from "./intake-gate-kit";
 import { betweenWrites, broken, CHAT, deskResumes, dice, type Fate,
-  isPaid, PADDING, pay, settled, walked, WORDS, yesAgain } from "./intake-walk-kit";
+  isPaid, PADDING, pay, settled, walked, WORDS, yesAgain }
+  from "./intake-walk-kit";
 
 const SEEDS = Number(process.env["SEEDS"] ?? 300);
 const STEPS = 10;
