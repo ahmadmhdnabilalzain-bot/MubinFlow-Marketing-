@@ -3,6 +3,7 @@
 // file attached in the chat that the agent names on the logo line.
 
 export const LICENCE = "DED licence 100200";
+export const PERMIT = "DM food permit 22, ends 2027";
 
 const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 10">'
   + '<rect width="40" height="10" fill="#0E3A53"/></svg>';

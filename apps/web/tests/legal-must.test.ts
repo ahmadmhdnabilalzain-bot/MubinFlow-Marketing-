@@ -9,6 +9,8 @@ import {
   marketingAskAnswer, marketingAsks, marketingMemoryHost,
   MARKETING_NO_LIST_SHOWN, type MarketingIntakeAgent,
 } from "@payroll/marketing/marketing";
+import { PERMIT } from
+  "../../../packages/marketing/tests/marketing/services/true-answers";
 import { CLIENT, jobWorld } from "./job-world";
 import { chatAct, chatView } from "../src/server/chat-run";
 import { chatStandIn } from "../src/server/chat-standin";
@@ -83,7 +85,8 @@ async function real(licence: string) {
     delete kept.config;
   }
   const w = await jobWorld({ before: true });
-  const lines: Lines = { licence };
+  // the permit is in hand: its own row is not what these cases are about
+  const lines: Lines = { licence, permits: PERMIT };
   const t = await talk(lines, w.kit.ports, w.orderId, CLIENT);
   const rows = async () => (await marketingAsks(w.kit.ports.store, CLIENT))
     .filter((x) => x.words.includes("licence"));
