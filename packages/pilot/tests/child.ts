@@ -2,12 +2,14 @@
 // its Nth agent run, so the folder is left as a crash leaves it.
 import { drive } from "../src/driver";
 import { openPilot } from "../src/host";
-import { ROOT, decisionsOf, scripted } from "./kit";
+import { ROOT, decisionsOf, scripted, pinnedClock }
+  from "./kit";
 
 const [folder, killAt] = process.argv.slice(2) as [string, string];
 let n = 0;
 const inner = scripted();
-const o = await openPilot({ folder, root: ROOT, leaseSeconds: 5,
+const o = await openPilot({ folder, root: ROOT,
+  clock: pinnedClock(), leaseSeconds: 5,
   session: (t) => {
   n += 1;
   const here = n;

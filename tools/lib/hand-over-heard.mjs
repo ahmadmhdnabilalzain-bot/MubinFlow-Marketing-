@@ -5,7 +5,7 @@
 // the talk is over.
 import fs from 'node:fs';
 import { rowOn, rowsOff } from './held-file.mjs';
-import { recorded } from './talk-ask.mjs';
+import { askUntil } from './talk-ask.mjs';
 import { keptRefused, refusedWhy } from './lift-gate.mjs';
 import { afterTalk } from './held-join.mjs';
 import { dueAfter } from './talk-due.mjs';
@@ -23,24 +23,29 @@ const broke = (c, who, e) => {
   c.broke ??= e;
 };
 
-/** `who`'s answer to `call()` as `read` takes it; LATER, filed as silence
- * on `t`, where it gave none that can be read. */
+/** `who`'s answer to `call()` as `read` takes it, the call on the talk
+ * before it is made; LATER where `who` is not to be asked now, or gave
+ * none that can be read, which is filed as silence on `t`. */
 export async function heard(c, t, who, call, read = (x) => x) {
   if (silentHeld(t)) return LATER;
-  // one rule for every seat: the call is on record before it is made
-  const end = await recorded(t, who);
-  await c.save();
+  const taken = (reply) => {
+    try {
+      const got = read(reply);
+      return got !== undefined && String(got) !== '' ? got : undefined;
+    } catch (e) {
+      broke(c, who, e);
+      return undefined;
+    }
+  };
   let got;
   let failed = false;
   try {
-    got = read(await call());
+    got = await askUntil(t, who, call, taken, () => c.save());
   } catch (e) {
     failed = true;
     broke(c, who, e);
   }
-  const said = got !== undefined && String(got) !== '';
-  end(said ? 'answered' : failed ? 'failed' : 'silent');
-  if (said) return got;
+  if (got !== undefined) return got;
   t.turns.push({ by: who, kind: 'event', text: `${who} gave no answer.`,
     at: new Date().toISOString(), refusal: true, silent: true });
   await c.save();

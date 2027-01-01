@@ -6,6 +6,7 @@
 // door and the reply doors are seams, and with none nothing reaches an
 // ad platform: a platform with no writer is a named hold (4uo, 4lh).
 // An ads order without a form record is a named hold too.
+import { carried } from "./order-words";
 import { marketingTalkHeldAlarm, marketingTalkReleased }
   from "@payroll/marketing/marketing";
 import { adsFieldsOf } from "./ads-checkout";
@@ -415,6 +416,7 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
       const r = await gate({ client });
       return r.ok ? { ok: true } : { ok: false, reason: r.reason };
     }), rec) };
+  Object.assign(ports, carried(h, ports, "paid-social"));
   const base = adsOrderWatch(rec, order.orders);
   // a closed order's running ads are paused before it is marked closed
   const watch: OrderWatch = { facts: base.facts, close: async (c, o, at) => {

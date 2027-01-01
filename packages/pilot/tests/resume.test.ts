@@ -8,10 +8,12 @@ import { buildPage } from "../src/page";
 import { readEntered, readWalks } from "../src/ledger";
 import { readRuns } from "../src/sinks";
 import { answerHeld, ranOnce, running } from "./held-kit";
-import { CLIENT, ROOT, decisionsOf, scripted, tempRun } from "./kit";
+import { CLIENT, ROOT, decisionsOf, scripted, tempRun, pinnedClock }
+  from "./kit";
 
 const names = async (folder: string) => {
-  const o = await openPilot({ folder, root: ROOT, session: scripted() });
+  const o = await openPilot({ folder, root: ROOT,
+    clock: pinnedClock(), session: scripted() });
   if (!o.ok) throw new Error(o.message);
   const l = await o.pilot.ports.store.list(CLIENT, "document");
   const t = await o.pilot.ports.store.list(CLIENT, "task");
@@ -27,6 +29,7 @@ describe("a run killed and started again", () => {
   it("ends where a run that was not killed ends", async () => {
     const whole = tempRun();
     const a = await openPilot({ folder: whole, root: ROOT,
+      clock: pinnedClock(),
       session: scripted() });
     if (!a.ok) throw new Error(a.message);
     await drive(a.pilot, decisionsOf());
@@ -41,6 +44,7 @@ describe("a run killed and started again", () => {
     expect(mid.tasks).toContain("running");
 
     const b = await openPilot({ folder: cut, root: ROOT,
+      clock: pinnedClock(),
       session: scripted() });
     if (!b.ok) throw new Error(b.message);
     const were = await running(b.pilot);

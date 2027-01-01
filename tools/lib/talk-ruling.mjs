@@ -1,5 +1,6 @@
 // The manager's ruling and what is done with it: the two moves of a talk
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
+import { isSilence } from './seat-silence.mjs';
 import { asTalk } from './paid-held.mjs';
 import { asRuling } from './ruling-model.mjs';
 import { askUntil, recorded, stillWaits }
@@ -63,7 +64,8 @@ export async function ruling(r, t, spec, at) {
   try {
     reply = await asTalk(() => asRuling(() => spec.rule(t), work), t);
   } catch (e) {
-    end('failed');
+    // a ruling held for want of its order is a silence, not a failed call
+    end(isSilence(e) ? 'silent' : 'failed');
     await spec.save?.();
     throw e;
   }
@@ -401,7 +403,7 @@ export async function carryOut(r, t, spec, at, file) {
     }
     if (said?.outcome === 'question') {
       return askedBack({ r, now, at, words: said.words, later: LATER,
-        ask: (shown) => answered(now, spec, shown, file),
+        ask: (shown, on) => answered(on, spec, shown, file),
         hold: (talk, who, why, o) => holding(talk, at, who, why, o) });
     }
     if (isOutcome(said) && !said.made && said.outcome !== 'same-work') {

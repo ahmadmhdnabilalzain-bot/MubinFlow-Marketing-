@@ -15,10 +15,8 @@ import { openRows } from "../../../tools/lib/held-rows.mjs";
 import { sweepHeld } from "../../../tools/lib/held-sweep.mjs";
 import type { ProdHost } from "./build";
 import { eachClient } from "./each-client";
-import { withChatWriter } from "../../../tools/lib/ruling-case.mjs";
-import { orderChat } from "./client-profile";
-import { inOrderFile, orderFileOf } from "./job-usage";
-import { underOrderFile } from "./order-file-lock";
+import { inOrderFile } from "./job-usage";
+import { inChat } from "./order-words";
 
 /** `{ ask, config }` as `settleChatTalks` takes them. */
 export type ChatSeats = { ask?: unknown; config?: unknown };
@@ -37,22 +35,18 @@ async function closeOld(h: ProdHost, client: string, start: string) {
   }
 }
 
-/** The client's order file holds the chat as it is now, at a ruling. */
-async function chatOnOrder(h: ProdHost, client: string) {
-  const file = orderFileOf(client);
-  if (file) {
-    await underOrderFile(h.db, client, () => orderChat(h, client, file));
-  }
-}
-
 async function run(h: ProdHost, client: string, dir: string,
   chat: ChatSeats | undefined) {
   const file = path.join(dir, "order.json");
   // a seat that is refused or says nothing still leaves its talk's row:
   // the rows are swept first, and the failure is said after
   let failed: unknown;
-  await withChatWriter(() => chatOnOrder(h, client),
-    () => inOrderFile(client, () => settleChatTalks(dir, chat)))
+  type Ctx = { job?: string; service?: string; services?: string[] };
+  const within = (ctx: Ctx, work: () => Promise<void>) =>
+    inChat(h, client, { job: ctx.job, service: ctx.service
+      ?? (ctx.services?.length === 1 ? ctx.services[0] : undefined) }, work);
+  // the order file is the sector bar's; a ruling reads the chat's own order
+  await inOrderFile(client, () => settleChatTalks(dir, { ...chat, within }))
     .catch((e: unknown) => { failed = e; });
   sweepHeld(file, path.basename(dir));
   for (const row of openRows(file, path.basename(dir))) {

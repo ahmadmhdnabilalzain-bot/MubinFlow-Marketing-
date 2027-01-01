@@ -26281,13 +26281,13 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "* try again, a no never is. */ ⏎ * words, never in them. ",
-    "*/"
+    "* try again, a no never is. A new ruling, and a person's ",
+    "try after one, ⏎ * words, never in them. */"
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/talk-reply-back.test.ts",
-    "packages/engine/tests/marketing/talk-wake.test.ts"
+    "packages/engine/tests/marketing/talk-refusal-ruled.test.ts",
+    "packages/engine/tests/marketing/talk-reply-back.test.ts"
    ]
   },
   {
@@ -27800,16 +27800,17 @@
   },
   {
    "id": "packages/host-prod/src/job-usage.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// usage gateway reads it. A job with no cap refuses its ",
-    "paid calls at"
+    "paid calls at ⏎ * that is not the file's own never reads ",
+    "it. */"
    ],
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/job-usage.test.ts",
-    "packages/host-prod/tests/seat-agent-run.test.ts"
+    "packages/host-prod/tests/order-words-frames.test.ts"
    ]
   },
   {
@@ -27950,6 +27951,21 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/order-words.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** `work()`; where it cannot be done the ruling call is ",
+    "silent, never ⏎ * client where none is set: it is never ",
+    "only logged). */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/order-words-changes.test.ts",
+    "packages/host-prod/tests/order-words-chat.test.ts"
    ]
   },
   {
@@ -29215,11 +29231,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/services/no-after-ruling.ts",
     [
-     "packages/marketing/tests/marketing/services/talk-build-s",
-     "tands.test.ts"
-    ]
+     "packages/marketing/tests/marketing/services/failed-roads",
+     ".test.ts"
+    ],
+    "packages/marketing/tests/marketing/services/no-after-ruling.ts"
    ]
   },
   {
@@ -29560,11 +29576,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/services/no-after-ruling.ts",
     [
-     "packages/marketing/tests/marketing/services/talk-build-s",
-     "tands.test.ts"
-    ]
+     "packages/marketing/tests/marketing/services/failed-roads",
+     ".test.ts"
+    ],
+    "packages/marketing/tests/marketing/services/no-after-ruling.ts"
    ]
   },
   {
@@ -32541,11 +32557,12 @@
     "memory. ⏎ // no paid order, no allowance: never a count of ",
     "posts"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-writte",
+     "n.test.ts"
+    ]
    ]
   },
   {
@@ -33096,16 +33113,17 @@
     "// never wrote is said to have written nothing; a part ",
     "that should be ⏎ * what a ruler reads is never cut. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-writte",
+     "n.test.ts"
+    ]
    ]
   },
   {
    "id": "packages/marketing/src/marketing/services/talk-seen.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// Where the store holds none, or cannot be read, this ",
@@ -33115,10 +33133,10 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/talk-seen-st",
-     "ates.test.ts"
+     "packages/marketing/tests/marketing/services/matter-seen.",
+     "test.ts"
     ],
-    "packages/marketing/tests/marketing/services/talk-seen.test.ts"
+    "packages/marketing/tests/marketing/services/ruler-text.test.ts"
    ]
   },
   {
@@ -33190,8 +33208,8 @@
      "oads.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/talks-wake-c",
-     "hannels.test.ts"
+     "packages/marketing/tests/marketing/services/talk-run-end",
+     ".test.ts"
     ]
    ]
   },
@@ -33312,12 +33330,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/talk-gate-he",
-     "ld.test.ts"
+     "packages/marketing/tests/marketing/services/failed-roads",
+     ".test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/talk-gate-tw",
-     "o.test.ts"
+     "packages/marketing/tests/marketing/services/talk-gate-he",
+     "ld.test.ts"
     ]
    ]
   },

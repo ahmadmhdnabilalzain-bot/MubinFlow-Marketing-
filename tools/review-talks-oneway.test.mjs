@@ -79,13 +79,29 @@ test("B: a ruling to proceed keeps the made thing", async () => {
   assert.equal((await m.run).content, "made");
 });
 
-test("B: a silent judge is asked twice more, then a loud stop",
-  async () => {
+test("B: a silent judge is asked again when due, with a loud stop",
+  async (t) => {
+    t.mock.timers.enable({ apis: ["Date"], now: Date.now() });
     const log = [];
-    const m = await make(() => '{"settled":true,"words":""}', undefined,
-      log);
-    await assert.rejects(m.run, /confirmation/);
-    assert.equal(log.filter((c) => c.step === "confirm").length, 3);
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mute-"));
+    const model = fakeModel({ rule: () => STOP,
+      confirm: () => '{"settled":true,"words":""}',
+      review: (c) => review(c, judged(c) ? [FAULT] : []),
+      adjust: () => JSON.stringify({ outcomes: [{ index: 0,
+        status: "applied", reason: "straightened" }], text: "draft v2" }) },
+    log);
+    const run = () => generate(job({ kind: "picture", madeBy: "gateway",
+      premakeConfig: openGate(), shelf: { dir, take: true } }), {
+      config: config(false), folder: { dir }, model,
+      render: async () => ({ content: "made", model: "m",
+        files: [{ name: "x.png", bytes: Buffer.from("x") }] }) });
+    const asked = () => log.filter((c) => c.step === "confirm").length;
+    // rules (a) and (c): once a pass, then 10 and 60 minutes after
+    for (const [tick, n] of [[0, 1], [0, 1], [10, 2], [50, 3]]) {
+      t.mock.timers.tick(tick * 60_000);
+      await assert.rejects(run(), /confirm|held|not delivered/);
+      assert.equal(asked(), n);
+    }
   });
 
 const END = { reason: "finished", turns: 1, costMicros: 1,
@@ -292,13 +308,17 @@ async function filedAsk(dir, { adj, verdict, answers,
 }
 
 test("a rerun of a chat keeps the open talk on its record", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.now() });
   const dir = path.dirname(tmp(t));
   const lost = () => { throw new Error("run died"); };
   await assert.rejects(filedAsk(dir, { adj: ADJ, verdict: lost,
     answers: ["one", "two"] }), /run died/);
   // no new review points, and still nothing goes out past the open talk
+  // rule (c): the reader is due 10, then 60 minutes after its first call
+  t.mock.timers.tick(10 * 60_000);
   await assert.rejects(filedAsk(dir, { adj: [], verdict: lost,
     answers: ["three"] }), /run died/);
+  t.mock.timers.tick(50 * 60_000);
   const sent = await filedAsk(dir, { adj: [], verdict: () => yes,
     answers: ["four"] });
   assert.deepEqual(sent.rec.talks.map((x) => x.state), ["confirmed"]);

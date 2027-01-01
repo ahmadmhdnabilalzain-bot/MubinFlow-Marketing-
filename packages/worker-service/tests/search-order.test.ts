@@ -117,7 +117,9 @@ describe("planted faults", () => {
     + "name", async () => {
     const o = paidOrder();
     for (let i = 0; i < 3; i += 1) {
-      await tick(o, ports(["returned"]), "2026-12-20T00:00:00.000Z", rules);
+      // talk-calls.ts (b, c): the silent seat's waits have to run out
+      await tick(o, ports(["returned"]),
+        `2026-12-2${i}T00:00:00.000Z`, rules);
     }
     expect(o.stuck)
       .toMatch(/talk S-1\/change-set\/1 is not confirmed, it waits for seo/);

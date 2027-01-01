@@ -217,7 +217,8 @@ async function judged(store: MarketingStore,
     const seats: MarketingTalkSeats = { have: ruler.have,
       seen: async () => ({ brief: `${MARKETING_NO_BRIEF_YET} The list `
         + `as filled so far: ${c.draft}`,
-        client: await marketingRulerWords(store, c.client, c.form, c.said),
+        client: await marketingRulerWords(store, c.client, c.order,
+          c.form, c.said),
         work: c.draft }),
       ...(ruler.takeBack
         ? { takeBack: marketingRuling(ruler.takeBack) } : {}),

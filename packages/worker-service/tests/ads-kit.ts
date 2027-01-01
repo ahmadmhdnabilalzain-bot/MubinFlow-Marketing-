@@ -40,7 +40,8 @@ export type Rig = ReturnType<typeof rig>;
 export function withSigned<S extends { list: (...a: never[]) => unknown }>(
   store: S): S {
   const held: Record<string, unknown> = {
-    "intake-chat": { client: C, turns: [{ from: "client", at: START,
+    "intake-chat": { client: C, order: ORDER,
+      turns: [{ from: "client", at: START,
       text: "keep it warm, please" }] },
     document: { jobNumber: ORDER, envelope: { artifact: "client-brief",
       status: "signed-off", version: 1, clientApproval: {} },

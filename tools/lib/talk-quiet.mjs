@@ -3,7 +3,7 @@
 // that does not come through is tried twice over all runs, then held until
 // a release. A refusal of ours (the spend gate, a wrong model) is loud.
 import { arrived } from './answer-arrived.mjs';
-import { askUntil, BROKE } from './talk-ask.mjs';
+import { askUntil, BROKE, recorded, stillWaits } from './talk-ask.mjs';
 import { sinceRelease } from './talk-manager.mjs';
 import { silentHeld } from './talk-ruling.mjs';
 import { readSaid, saidWords } from './strict-answer.mjs';
@@ -57,14 +57,24 @@ export const MEND_NOTE = "The maker's mend did not come through";
  * runs, holds the talk until a person releases it: nothing more is paid.
  * `mine(e)`: false where `e` is no fault of the mend. */
 export async function mendOrHold(t, who, mend, save, mine = () => true) {
-  if (silentHeld(t)) return LATER;
+  if (silentHeld(t) || await stillWaits(t, who)) return LATER;
+  // the call is on the talk before it is made; a mend that comes through
+  // is taken back off, so the word asked after it is the seat's own call
+  const end = await recorded(t, who);
+  await save?.();
   try {
-    return await mend();
+    const got = await mend();
+    end(undefined);
+    return got;
   } catch (e) {
-    if (ours(e) || !mine(e)) throw e;
+    if (ours(e) || !mine(e)) {
+      end(undefined);
+      throw e;
+    }
     // a broken mend that arrived is a try, two and then held; with nothing
     // back it is a silence, asked again on the clock without end
     const broke = arrived(e);
+    end(broke ? 'answered' : 'failed');
     const again = broke && sinceRelease(t).some((x) => x.by === who
       && !x.silent && x.text.startsWith(MEND_NOTE));
     t.turns.push({ by: who, kind: 'event', text: `${MEND_NOTE}: ${e.message}`,

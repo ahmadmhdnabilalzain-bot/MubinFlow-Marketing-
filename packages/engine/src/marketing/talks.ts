@@ -377,26 +377,32 @@ export function marketingTalkTakeBackOwed(t: MarketingTalk): boolean {
   return now[last]?.text === TAKE_BACK_ASKED && now[last].kind === "event";
 }
 
-const SILENT = "gave no words when asked";
+export const MARKETING_TALK_SILENT = "gave no words when asked";
+/** A call that threw: counted as a silence, said as what it was. */
+export const MARKETING_TALK_FAILED = "gave no answer: the service failed";
 /** A reply that lacked a point is not silence: it is marked apart. */
 export const MARKETING_SENT_BACK = "was sent back: ";
 
 /** True where `x` records that `who` gave nothing that counts. */
 export const marketingTalkNothing = (x: MarketingTalkTurn, who: string) =>
-  x.kind === "event" && (x.text === `${who} ${SILENT}`
+  x.kind === "event" && (x.text === `${who} ${MARKETING_TALK_SILENT}`
+    || x.text === `${who} ${MARKETING_TALK_FAILED}`
     || x.text!.startsWith(`${who} ${MARKETING_SENT_BACK}`));
 const UNCLEAR = "ruled without saying whether the work stands";
 
 /** A turn that used one of `who`'s askings for `fact`: a reply sent back
  * uses one as a silence does. */
 const used = (x: MarketingTalkTurn, who: string, fact: string) =>
-  x.kind === "event" && (x.text === `${who} ${fact}` || (fact === SILENT
-    && x.text!.startsWith(`${who} ${MARKETING_SENT_BACK}`)));
+  x.kind === "event" && (x.text === `${who} ${fact}`
+    || (fact === MARKETING_TALK_SILENT
+      && (x.text === `${who} ${MARKETING_TALK_FAILED}`
+        || x.text!.startsWith(`${who} ${MARKETING_SENT_BACK}`))));
 
 /** The turns since the last answer, try again, wake or ruling; `woken`
  * where a wake is what they start from. A new ruling gives a side its
  * askings afresh, never one that has already fallen silent. */
-function sinceAsked(t: MarketingTalk, who: string, fact = SILENT,
+function sinceAsked(t: MarketingTalk, who: string,
+  fact = MARKETING_TALK_SILENT,
   allowed = MARKETING_TALK_ASKS) {
   const now = since(t);
   const mine = (x: MarketingTalkTurn) => x.reasked === true && x.by === who;
@@ -427,7 +433,7 @@ function spent(t: MarketingTalk, who: string, fact: string,
 /** `who` said nothing as often as allowed: not called again until the
  * talk is woken or tried again. */
 export const marketingTalkSilent = (t: MarketingTalk, who: string) =>
-  spent(t, who, SILENT, MARKETING_TALK_ASKS);
+  spent(t, who, MARKETING_TALK_SILENT, MARKETING_TALK_ASKS);
 
 /** The turns since the last answer, ruling, release or try. */
 export function marketingTalkAfterWord(t: MarketingTalk) {
@@ -453,8 +459,9 @@ const note = (t: MarketingTalk, about: string, fact: string, at: string) =>
 
 /** One asking that brought no words, on record. */
 export const marketingTalkUnheard = (t: MarketingTalk, who: string,
-  at: string) => endOpen(note(t, who, `${who} ${SILENT}`, at), who,
-  "silent");
+  at: string, failed = false) => endOpen(note(t, who,
+  `${who} ${failed ? MARKETING_TALK_FAILED : MARKETING_TALK_SILENT}`, at),
+who, "silent");
 
 /** The call of `who` still open, if any, ended as `end`. */
 function endOpen(t: MarketingTalk, who: string,
@@ -481,7 +488,9 @@ export const marketingTalkVague = (t: MarketingTalk, by: string,
 export const marketingTalkBookkeeping = (x: MarketingTalkTurn) =>
   x.kind === "event" && (x.text === RETRY || x.reasked === true
     || x.text === TAKE_BACK_ASKED
-    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`)
+    || x.text.endsWith(` ${MARKETING_TALK_SILENT}`)
+    || x.text.endsWith(` ${MARKETING_TALK_FAILED}`)
+    || x.text.endsWith(` ${UNCLEAR}`)
     || x.text.includes(` ${MARKETING_SENT_BACK}`));
 
 /** "Try again": every seat may be asked afresh, within the same limits.

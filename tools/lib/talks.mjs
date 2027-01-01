@@ -83,6 +83,15 @@ const noRuling = (t) => (t.ruler && rulerAsks(t) > 0
   && !t.turns.some((x) => x.kind === 'ruling')
   ? ` (${t.ruler} was asked to rule and gave none)` : '');
 
+/** The one who asked and has said no since the ruling, in its whole
+ * words: the other side's yes closes nothing. */
+const stillAsked = (t) => {
+  const last = t.ruler && t.turns.findLast((x) => x.by === t.asker
+    && x.kind !== 'event');
+  return last?.kind === 'again'
+    ? ` (${t.asker} still asks: ${last.text})` : '';
+};
+
 const heldBy = (t) => {
   // another build is on its way through: that is what is waited for
   if (unlifted(t) && t.judging) return 'waiting: a new build is being judged';
@@ -90,7 +99,7 @@ const heldBy = (t) => {
   if (unasked(t)) return 'ruled "stands", not yet looked at';
   if (!waits(t)) {
     const why = silentHeld(t) ? ` (${t.turns.findLast((x) => x.refusal)
-      .text})` : noRuling(t);
+      .text})` : noRuling(t) || stillAsked(t);
     return `${t.state}, not confirmed${why}`;
   }
   if (onFile(t)) return `held: ${fileSaid(t)}`;
@@ -402,17 +411,9 @@ export async function settle(talks, spec,
 
 const sameTalk = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-async function settled(talks, spec, at) {
-  const r = await talkRules();
-  const before0 = talks.length;
-  const i = await opened(r, talks, spec, at);
-  const fresh = talks.length > before0;
-  if (!fresh) {
-    onRecord(talks[i]);
-    good(talks, i);
-  }
-  // a talk confirmed before this run is not held anew by a missing seat
-  const before = talks[i].state === 'confirmed';
+/** What comes before the moves: a hold whose time has come is lifted,
+ * and a talk with no try left goes up. */
+async function takeUp(r, talks, i, spec, at) {
   // a talk held by silence whose time has come is asked before anything;
   // a call that only opens a talk has no one to ask
   if ((spec.have || spec.read) && due(talks[i], at())) {
@@ -427,6 +428,19 @@ async function settled(talks, spec, at) {
     talks[i] = r.marketingTalkForced(talks[i]);
     await kept(talks, i, spec);
   }
+}
+
+async function settled(talks, spec, at) {
+  const r = await talkRules();
+  const before0 = talks.length;
+  const i = await opened(r, talks, spec, at);
+  const fresh = talks.length > before0;
+  if (!fresh) {
+    onRecord(talks[i]);
+    good(talks, i);
+  }
+  // a talk confirmed before this run is not held anew by a missing seat
+  const before = talks[i].state === 'confirmed';
   const file = async (t) => {
     talks[i] = t;
     await kept(talks, i, spec);
@@ -435,6 +449,7 @@ async function settled(talks, spec, at) {
     try {
       // opening is a move too: a run that fails here finds the talk filed
       if (fresh) await kept(talks, i, spec);
+      await takeUp(r, talks, i, spec, at);
       await moves();
     } catch (e) {
       if (!(e instanceof Unpointed)) throw e;

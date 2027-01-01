@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
-import { rulingCase, withChatWriter } from './lib/ruling-case.mjs';
+import { rulingCase, withOrderWords } from './lib/ruling-case.mjs';
 import { asRuling } from './lib/ruling-model.mjs';
 
 const ASKED = '**Agency**: shall the header stay dark green on every page?';
@@ -36,49 +36,29 @@ test('where the host wrote every chat on the order, all are read', () => {
     `Client: ${SAID}`, 'Agency: which photo opens the page?',
     'Client: the second one'];
   fs.writeFileSync(path.join(dir, 'order.json'),
-    JSON.stringify({ jobNumber: 'J1', fromApp: true, chatSaid }));
+    JSON.stringify({ jobNumber: 'J1', chatSaid }));
   const got = rulingCase({ job: 'J1', root });
   assert.ok(got.includes(chatSaid.join('\n')), got);
   fs.rmSync(root, { recursive: true, force: true });
 });
 
-const held = (order) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ruler-app-'));
-  const dir = path.join(root, 'internal', 'J1');
-  fs.mkdirSync(dir, { recursive: true });
-  const intake = path.join(dir, 'intake.json');
-  fs.writeFileSync(intake, JSON.stringify({ brief: {},
-    transcript: `**Client**: ${SAID}` }));
-  fs.writeFileSync(path.join(dir, 'order.json'),
-    JSON.stringify({ jobNumber: 'J1', intake, ...order }));
-  return { root, at: { job: 'J1', root } };
-};
+test('each ruling reads the order in hand again, at the model door',
+  async () => {
+    let reads = 0;
+    const read = async () => {
+      reads += 1;
+      throw new Error('the reader stops here');
+    };
+    const ask = () => asRuling(() => claudeAsk({ channel: 'click-cap',
+      model: 'claude-sonnet-5-6', system: 's', task: 't' }));
+    for (let i = 0; i < 2; i += 1) {
+      await assert.rejects(withOrderWords({}, read, ask), /stops here/);
+    }
+    assert.equal(reads, 2);
+  });
 
-test('an app order with no chat written is never ruled on half one', () => {
-  const o = held({ fromApp: true });
-  assert.throws(() => rulingCase(o.at), /chat is not written/);
-  fs.rmSync(o.root, { recursive: true, force: true });
-});
-
-test('an empty chat on an app order is a fault, not ruled on', () => {
-  const o = held({ fromApp: true, chatSaid: [] });
-  assert.throws(() => rulingCase(o.at), /chat is not written/);
-  fs.rmSync(o.root, { recursive: true, force: true });
-});
-
-test('a client\'s order with no words of the client is not ruled on', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ruler-none-'));
-  const dir = path.join(root, 'clients', 'C-0001', 'jobs', 'C-0001-J001-x');
-  fs.mkdirSync(dir, { recursive: true });
-  const at = { job: 'C-0001-J001', root };
-  fs.writeFileSync(path.join(dir, 'order.json'), '{}');
-  assert.throws(() => rulingCase(at), /no words of the client/);
-  fs.rmSync(root, { recursive: true, force: true });
-});
-
-test('each ruling writes the chat first, at the model door too', async () => {
-  const stop = async () => { throw new Error('the chat is written first'); };
-  await assert.rejects(withChatWriter(stop, () => asRuling(
-    () => claudeAsk({ channel: 'consult', model: 'x', task: 'rule' }),
-    'the work')), /the chat is written first/);
-});
+test('an order in hand with no words of the client is never ruled on', () =>
+  assert.rejects(Promise.resolve(withOrderWords({},
+    async () => ({ brief: 'b', words: [] }), () => asRuling(() => claudeAsk({
+      channel: 'click-cap', model: 'claude-sonnet-5-6', system: 's',
+      task: 't' })))), /no words of the client/));

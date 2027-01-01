@@ -18,6 +18,7 @@ import {
   marketingTalkNoDue, marketingTalkNoes, marketingTalkOpen,
   marketingTalkRefused, marketingTalkRule, marketingTalkRuled,
   marketingTalkSilent, marketingTalkUnclear, marketingTalkUnheard,
+  MARKETING_TALK_FAILED,
   marketingTalkVague, marketingTalkWaits,
   marketingTalkCalled, marketingTalkCallEnded, marketingTalkNotYet,
   type MarketingTalk, type MarketingTalkMove,
@@ -194,6 +195,13 @@ const held = (t: MarketingTalk) => marketingTalkDue(t)
   || (t.ruler !== undefined && marketingTalkUnclear(t, t.ruler))
   || (marketingTalkNoes(t).length > 0 && !marketingTalkNoDue(t));
 
+/** What the row says of a seat whose calls threw. */
+const failure = (t: MarketingTalk) => {
+  const x = t.turns.filter((y) =>
+    y.text?.endsWith(MARKETING_TALK_FAILED)).at(-1);
+  return x ? `. ${x.text}` : "";
+};
+
 const keySubject = (t: MarketingTalk) => `key talk ${t.id}`;
 
 /** The team's one row for a refused key, closed by the answer. */
@@ -240,7 +248,11 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       const m = await moveOf(t, seat, seats, now);
       if (m === "undone" || m === "held" || m === "key" || m === "failed") {
         if (m === "key") await keyRefused(store, client, t, seat, now);
-        if (!await failed() || m === "undone") break;
+        // a call that threw brought no words, as a silent one: counted,
+        // so the team is told; the call itself stays "failed" (rule (d))
+        if (!await (m === "failed" ? keep(marketingTalkCallEnded(
+          marketingTalkUnheard(t, seat, now, true), rang, "failed")) : failed())
+          || m === "undone") break;
         continue;
       }
       if (m === null || vague(m) || lacking(m) || !m.ok) {
@@ -268,7 +280,8 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       if (woke !== got.record) break;
     }
     if (held(t) && !await marketingTalkHeldAlarm(store, client, t,
-      `talk ${t.id} on a team matter is held: ${t.question}`, now,
+      `talk ${t.id} on a team matter is held: ${t.question}`
+      + `${failure(t)}`, now,
       undefined, "talk-open")) {
       throw new Error(`talk ${t.id}: the account manager was not told`);
     }

@@ -11,6 +11,7 @@ export async function marketingRunAsked(tx: MarketingStoreOps,
   if (!change.ok) return false;
   const { by, wordsData, id } = change.record;
   const w = await tx.create(client, "client-request", { client, by,
+    ...change.record.order ? { order: change.record.order } : {},
     wordsData, at, id: marketingKeyedId("request", client, id, String(n)) });
   return w.ok || w.code === "exists";
 }

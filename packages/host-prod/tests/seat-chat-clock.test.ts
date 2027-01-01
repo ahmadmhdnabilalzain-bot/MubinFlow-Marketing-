@@ -88,6 +88,8 @@ function age(ms: number) {
     for (const t of talks) {
       if (t.askedAt) t.askedAt = back(t.askedAt, ms);
       for (const x of t.turns) x.at = back(x.at, ms);
+      // a wait runs from the seat's last call (talk-calls.ts, (c))
+      for (const c of t.calls ?? []) c.at = back(c.at, ms);
     }
     writeFileSync(path.join(at, f), JSON.stringify(talks));
   }

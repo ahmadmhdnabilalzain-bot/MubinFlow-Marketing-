@@ -7,7 +7,8 @@ export function later(file, minutes) {
   const back = (at) => new Date(Date.parse(at) - minutes * 60_000)
     .toISOString();
   for (const t of order.talks ?? []) {
-    for (const x of t.turns) {
+    // rule (c): a wait runs from the seat's last call, so calls age too
+    for (const x of [...t.turns, ...t.calls ?? []]) {
       if (x.at) x.at = back(x.at);
     }
     for (const c of t.calls ?? []) c.at = back(c.at);

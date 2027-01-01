@@ -3,12 +3,14 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { drive } from "../src/driver";
 import { openPilot } from "../src/host";
-import { ROOT, decisionsOf, scripted, tempRun } from "./kit";
+import { ROOT, decisionsOf, scripted, tempRun, pinnedClock }
+  from "./kit";
 import { answerHeld, ranOnce, running } from "./held-kit";
 import { summary } from "./par-kit";
 
 const open = async (folder: string) => {
-  const o = await openPilot({ folder, root: ROOT, parallel: 4,
+  const o = await openPilot({ folder, root: ROOT,
+    clock: pinnedClock(), parallel: 4,
     session: scripted() });
   if (!o.ok) throw new Error(o.message);
   return o.pilot;

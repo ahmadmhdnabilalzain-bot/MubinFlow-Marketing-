@@ -7,7 +7,8 @@
     ".": "./src/index.ts",
     "./team-queue": "./src/team-queue.ts",
     "./social-files": "./src/social-files.ts",
-    "./publish-gate": "./src/publish-gate.ts"
+    "./publish-gate": "./src/publish-gate.ts",
+    "./order-words": "./src/order-words.ts"
   },
   "bin": {
     "marketing-host": "./src/cli.ts"

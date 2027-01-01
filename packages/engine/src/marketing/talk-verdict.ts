@@ -332,7 +332,8 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
     } catch (e) {
       // a broken answer is an unanswered ask: counted, not bought again
       // in this pass
-      await keep(ended(marketingTalkUnheard(talk, who, now()), "failed"));
+      await keep(ended(marketingTalkUnheard(talk, who, now(), true),
+        "failed"));
       throw e;
     }
     const said = spoken(got);
