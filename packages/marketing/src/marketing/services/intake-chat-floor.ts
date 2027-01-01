@@ -105,6 +105,7 @@ export function marketingFloorOf(had: MarketingIntakeChatState,
   const withdrawn: string[] = [];
   let sentBack = { ...st.sentBack };
   const musts = { ...st.musts };
+  let permitUnclear: MarketingIntakeChatState["permitUnclear"];
   const facts = marketingMustFacts(st);
   // the logo line's file: the one the seat names, else the one their
   // plain yes speaks of, else the one it holds
@@ -235,6 +236,15 @@ export function marketingFloorOf(had: MarketingIntakeChatState,
       if (must || outside(st, f.field, v)) {
         sentBack = marketingSent(sentBack, st, f.field, v);
       }
+      // asked and still unclear: the permit is our team's to say, and
+      // a permit holds nothing (4gk)
+      const asked = st.sentBack?.[f.field];
+      if (f.field === "permits" && !lack
+        && (twice || asked && st.turns.length - 1 > asked.turn)) {
+        floor[f.field] = { value: v, at, said };
+        permitUnclear = { said, team: true };
+        continue;
+      }
       if (twice && (!musts[f.field] || musts[f.field]!.closed)) {
         musts[f.field] = { words: twice.reply, question: twice.question
           || "(asked in the chat)", said, ...openingOf(musts[f.field]),
@@ -308,6 +318,7 @@ export function marketingFloorOf(had: MarketingIntakeChatState,
     readFrom: seen.readFrom, problems: [...problems, ...seen.problems],
     withdrawn, noted, musts: Object.keys(musts).length ? musts : undefined,
     sentBack: Object.keys(sentBack).length ? sentBack : undefined,
-    askedLogo, site, declined: Object.keys(declined).length > 0 || st.declined
+    askedLogo, permitUnclear, site,
+    declined: Object.keys(declined).length > 0 || st.declined
       ? declined : undefined };
 }

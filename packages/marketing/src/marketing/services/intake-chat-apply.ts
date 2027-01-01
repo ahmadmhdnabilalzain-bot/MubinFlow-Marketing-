@@ -251,6 +251,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     prefilled: left, readFrom: f.readFrom, sentBack: f.sentBack,
     ...(f.musts ? { musts: f.musts } : {}),
     ...(f.askedLogo ? { askedLogo: f.askedLogo } : {}),
+    ...(f.permitUnclear ? { permitUnclear: f.permitUnclear } : {}),
     askedBack: marketingAsking(st, f.sentBack, t.asksBack),
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
@@ -289,13 +290,17 @@ Partial<MarketingIntakeChatState> {
   }
   // a line confirmed in a refused turn is not recorded: it stays held
   for (const k of f.noted) floor[k] = f.floor[k]!;
+  const unclear = f.permitUnclear;
+  if (unclear) floor["permits"] = f.floor["permits"]!;
   const held = { ...st.sentBack, ...f.sentBack };
   const askedBack = marketingAsking(st, held, asksBack);
   return { ...(f.sentBack ? { sentBack: held } : {}),
     ...(f.musts ? { musts: f.musts } : {}),
     ...(f.askedLogo ? { askedLogo: f.askedLogo } : {}),
     ...(askedBack ? { askedBack } : {}),
-    ...(f.withdrawn.length || f.noted.length ? { floor, prefilled } : {}) };
+    ...(unclear ? { permitUnclear: unclear } : {}),
+    ...(f.withdrawn.length || f.noted.length || unclear
+      ? { floor, prefilled } : {}) };
 }
 
 /** The client approves what it reads: the difference is read back. */

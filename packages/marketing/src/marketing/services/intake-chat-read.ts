@@ -119,6 +119,17 @@ export function marketingReadLines(st: State): MarketingClosingLine[] {
   });
 }
 
+/** An unclear permit: noted the first time, so it is asked again; still
+ * unclear on a later answer, it is our team's and holds nothing (4gk). */
+function marketingPermitUnclear(st: State, proven: string | undefined):
+  State["permitUnclear"] {
+  if (proven !== "unclear") return undefined;
+  const said = st.floor["permits"]!.said ?? "";
+  const was = st.permitUnclear;
+  return was && (was.team || was.said !== said)
+    ? { said: was.said, team: true } : { said };
+}
+
 /** The reader's answers laid on the record. Every line sent wants an
  * answer, and a line that is not whole says what it lacks. */
 export function marketingReadApply(st: State,
@@ -127,6 +138,7 @@ export function marketingReadApply(st: State,
   | { state: State; short: string[]; whole: string[] } {
   const sent = marketingReadLines(st);
   const by = new Map(answers.map((a) => [a.field, a]));
+  let unclear = st.permitUnclear;
   // a list's line is whole only with one of its names
   for (const l of sent) {
     const a = by.get(l.field);
@@ -136,9 +148,16 @@ export function marketingReadApply(st: State,
       ? marketingListed(q, marketingSaidBare(final), final) : undefined;
     if (why) by.set(l.field, { field: l.field, whole: false, missing: why });
     // a line to prove closes on a yes to that, and on nothing else
-    // a permit closes on has it or has none: none is a true answer (4gk)
-    const closes = a?.proven === "yes"
-      || l.field === "permits" && a?.proven === "no";
+    // a permit closes on has it or has none: none is a true answer
+    // (4gk); still unclear once asked again, it is our team's
+    if (l.field === "permits" && a) {
+      unclear = marketingPermitUnclear(st, a.proven);
+    }
+    const closes = a?.proven === "yes" || l.field === "permits"
+      && (a?.proven === "no" || unclear?.team === true);
+    if (a && closes && unclear?.team) {
+      by.set(l.field, { field: l.field, whole: true, proven: a.proven });
+    }
     if (l.prove && a && !closes) {
       by.set(l.field, { ...a, whole: false,
         missing: a.missing?.trim() || "their own word that they have it" });
@@ -156,7 +175,9 @@ export function marketingReadApply(st: State,
   const whole = Object.keys(st.floor).map((f) => marketingReadMark(st, f))
     .filter((m) => st.review?.whole?.includes(m));
   const short: string[] = [];
-  let next: State = { ...st, floor };
+  const { permitUnclear: _u, ...had } = st;
+  let next: State = { ...had, floor,
+    ...(unclear ? { permitUnclear: unclear } : {}) };
   for (const l of sent) {
     const a = by.get(l.field)!;
     if (a.whole) {

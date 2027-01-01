@@ -584,8 +584,12 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (f !== "on") {
       // refused, it still records what could not be closed
       const a = marketingChatApply(r.cur, t, at, new Map());
-      const musts = a.ok ? a.state.musts : a.kept?.musts;
-      if (musts) r.cur = { ...r.cur, musts };
+      const kept = a.ok ? a.state : a.kept;
+      if (kept?.musts) r.cur = { ...r.cur, musts: kept.musts };
+      if (kept?.permitUnclear) {
+        r.cur = { ...r.cur, permitUnclear: kept.permitUnclear,
+          floor: { ...r.cur.floor, ...kept.floor } };
+      }
       return f;
     }
     const odd = await marketingColleagueFault(d.ports.store, r.cur, t);

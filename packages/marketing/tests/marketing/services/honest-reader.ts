@@ -28,7 +28,7 @@ export function licenceSaid(words: readonly string[]) {
 /** A permit: has it, has none, or they cannot say. */
 function permitSaid(i: any, line: any) {
   if (heard(i, line).some((t) => /permit.*cancelled/i.test(t))) return "no";
-  if (/not sure/i.test(line.saved)) return "unclear";
+  if (/not sure|it depends/i.test(line.saved)) return "unclear";
   return /\bnone\b|no permit/i.test(line.saved) ? "no" as const
     : "yes" as const;
 }

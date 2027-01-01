@@ -192,6 +192,10 @@ export const MarketingIntakeChatState = z.strictObject({
   product: marketingData(120).optional(),
   /** Reference sites the client named, with what they like (4pj). */
   benchmarks: z.array(MarketingBenchmark).default([]),
+  /** The permit answer the reader could not settle: asked once more,
+   * and with our team once it is still unclear (4gk). */
+  permitUnclear: z.object({ said: z.string(),
+    team: z.literal(true).optional() }).strict().optional(),
   /** Which assets the client lacks; absent until recorded. */
   assetsMissing: MarketingAssetsMissing.optional(),
   /** The exact list of what will be delivered, and its confirmation. */

@@ -31931,11 +31931,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/list-missing.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* never taken as agreed or as missing. */ ⏎ // paid, it is ",
-    "never shut or asked again"
+    "never shut or asked again: for that order alone, so a"
    ],
    "check": "code",
    "evidence": [

@@ -179,8 +179,9 @@ export async function chatRig(steps: Script[],
   // `plain` sends only what is typed, as an answer to a question
   const chat = { ...base, plain: base.reply.bind(base),
     confirm: (c: string, typed: string, click = false,
-      shown: MarketingShownList = MARKETING_NO_LIST_SHOWN) =>
-      base.confirm(c, typed, click, shown),
+      shown: MarketingShownList = MARKETING_NO_LIST_SHOWN,
+      who?: { seen?: string }) =>
+      base.confirm(c, typed, click, shown, who),
     approve: (c: string,
       shown: MarketingShownList = MARKETING_NO_LIST_SHOWN) =>
       base.approve(c, shown),

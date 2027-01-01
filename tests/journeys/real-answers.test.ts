@@ -15,8 +15,8 @@ import type { MarketingIntakeService } from "../../packages/contract/src";
 import { chatFormsPort } from "../../packages/host-prod/src/chat-forms";
 import { socialChatPort, socialFormRecords }
   from "../../packages/host-prod/src/social-form";
-import { holding, opening, yesReviewer } from
-  "../../packages/marketing/tests/marketing/services/intake-chat-kit";
+import { heldReviewer, holding, opening }
+  from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 import { handInAdFiles } from "./ad-files";
@@ -119,7 +119,7 @@ async function talk(service: MarketingIntakeService) {
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     agent: opening(holding(async (i) =>
       wholeTurn(named(await agent(i as never) as never, i) as never))),
-    reviewer: yesReviewer,
+    reviewer: heldReviewer,
     social: socialChatPort(socialFormRecords(w.h)!),
     forms: chatFormsPort(w.h) });
   const ref = service === "website" ? client : `${client}/${service}`;

@@ -137,6 +137,8 @@ function marketingUnmet(st: MarketingIntakeChatState, field: string) {
   const at = st.floor[field];
   return q !== undefined && at !== undefined
     && !marketingRulingStands(st, field)
+    // still unclear once asked: with our team, holding nothing
+    && !(field === "permits" && st.permitUnclear?.team)
     // our own approval wrote it, with no message of theirs
     && !(at.said === undefined && at.value === MARKETING_OUR_LOGO)
     && marketingMust(q, marketingSaidBare(at.value), at.value,

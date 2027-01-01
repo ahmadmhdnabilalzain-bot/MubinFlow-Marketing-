@@ -35,7 +35,17 @@ async function old(verdict = HELD) {
     main().order);
   const approve = () =>
     h.chat.approve(marketingChatRef(WHO, "website"));
-  return { h, store, record, door, approve };
+  const ref = marketingChatRef(WHO, "website");
+  const pay = async () => {
+    const made = await store.create(WHO, "signup-order", {
+      id: main().order, client: WHO, period: { start: "2026-12-01",
+        end: "2026-12-31", days: 31 }, lines: [{ kind: "service",
+        description: "Site", quantity: 1, unitFils: 100,
+        netFils: 100 }], netFils: 100, grossFils: 100, state: "paid",
+      notices: [], createdAt: "2026-12-01T08:00:00.000Z" } as never);
+    expect(made.ok ? "" : made.message).toBe("");
+  };
+  return { h, store, record, door, approve, ref, pay };
 }
 
 describe("a chat approved before the gate", () => {
@@ -59,14 +69,39 @@ describe("a chat approved before the gate", () => {
 
   it("paid, it is never shut or asked again", async () => {
     const c = await old(YES);
-    const order = main().order;
-    const made = await c.store.create(WHO, "signup-order", { id: order,
-      client: WHO, period: { start: "2026-12-01", end: "2026-12-31",
-        days: 31 }, lines: [{ kind: "service", description: "Site",
-        quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
-      grossFils: 100, state: "paid", notices: [],
-      createdAt: "2026-12-01T08:00:00.000Z" } as never);
-    expect(made.ok ? "" : made.message).toBe("");
+    await c.pay();
     expect(await c.door()).toEqual([]);
+  });
+
+  it("paid, an approve reads nothing and opens nothing", async () => {
+    const c = await old({ ...YES, enough: false, gaps: ["the offer"] });
+    await c.pay();
+    const before = await c.record();
+    expect((await c.approve()).ok).toBe(false);
+    expect(c.h.reviews).toHaveLength(0);
+    expect(await c.record()).toEqual(before);
+  });
+
+  it("paid counts for that order alone, never for a new purchase",
+    async () => {
+      const c = await old();
+      await c.pay();
+      expect(await marketingListMissing(c.store, WHO, "website"))
+        .not.toEqual([]);
+    });
+
+  it("the one press passes the checks any approve passes", async () => {
+    const c = await old();
+    const codes = async (r: Promise<{ ok: boolean; code?: string }>) =>
+      (await r).code;
+    expect(await codes(c.h.chat.approve(c.ref, "0".repeat(64))))
+      .toBe("list-changed");
+    expect(await codes(c.h.chat.confirm(c.ref, "maybe later")))
+      .toBe("not-a-yes");
+    const stale = await c.h.chat.confirm(c.ref, "", true, undefined,
+      { seen: "0".repeat(64) });
+    expect(stale.ok ? "" : stale.message).toContain("changed");
+    expect(c.h.reviews).toHaveLength(0);
+    expect(await c.door()).toEqual([ONCE]);
   });
 });

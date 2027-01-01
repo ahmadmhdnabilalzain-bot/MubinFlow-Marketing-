@@ -51,7 +51,8 @@ const given = (st: MarketingIntakeChatState, line: string) => {
   const number = /\p{Nd}/u.test(at.value);
   if (!marketingProve(st, line)) return number;
   // "none" of a permit is read whole and still asks our team
-  return marketingVerdictStands(st) && (line !== "permits" || number);
+  return marketingVerdictStands(st) && (line !== "permits"
+    || number && !st.permitUnclear?.team);
 };
 
 const permitRowId = (client: string, order: string) =>
@@ -64,7 +65,9 @@ async function permitRow(store: MarketingStore,
   st: MarketingIntakeChatState, at: string): Promise<boolean> {
   const { client, order } = st;
   const held = st.floor["permits"];
-  if (held?.said === undefined || held.toRead || /\p{Nd}/u.test(held.value)
+  const unclear = st.permitUnclear?.team;
+  if (held?.said === undefined || held.toRead
+    || !unclear && /\p{Nd}/u.test(held.value)
     || marketingLinesMissing(st).includes("permits")) return true;
   const words = held.said.split(",")
     .map((n) => st.turns[Number(n)]?.text ?? "").join("\n").trim();
@@ -79,7 +82,8 @@ async function permitRow(store: MarketingStore,
     if (!jobs.ok) return marketingRefuse("store-failed", jobs.message);
     const row = marketingMustRow(client, id, at,
       `Permit question (order ${order}): the client's answer has no `
-      + `permit number. Their words: ${quoted(words || held.value)} Check `
+      + `permit number${unclear ? " and is still unclear" : ""}. `
+      + `Their words: ${quoted(words || held.value)} Check `
       + "whether this order's subject needs one. Nothing waits on this "
       + "row.", jobs.records[0]?.record.number);
     return tx.create(client, "task", row);

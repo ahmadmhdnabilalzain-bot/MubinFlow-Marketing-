@@ -262,6 +262,16 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const held = await load(client);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
+      // paid comes first: nothing of a paid order is read or opened
+      const order = await d.ports.store.get(held.record.client,
+        "signup-order", held.record.order);
+      if (!order.ok && order.code !== "not-found") {
+        return marketingRefuse("store-failed", order.message);
+      }
+      if (held.record.confirmedAt && order.ok
+        && order.record.state === "paid") {
+        return marketingRefuse("not-ready", MARKETING_PAID);
+      }
       let st = await marketingMustRuled(d.ports.store, held.record);
       // a file a dead run left unread is filed before any yes
       const stale = marketingStale(d, st, at);
@@ -289,16 +299,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         + "the reviewer for this brief");
       const said = click ? "[the client pressed Approve]"
         : marketingChatClean(typed);
-      if (marketingOwedOnce(st)) {
-        const read = await marketingRecheck(d, st, at);
-        if (read === "silent") {
-          return marketingRefuse("not-ready", MARKETING_NOT_YET);
-        }
-        if (read !== "short") return keep(read, held.record);
-        const back = await this.reopen(client, ONE_MORE);
-        return back.ok ? marketingRefuse("not-ready", ONE_MORE) : back;
-      }
-      if (st.status !== "open" || st.deliverables === undefined) {
+      const owed = marketingOwedOnce(st);
+      if (!owed && st.status !== "open" || st.deliverables === undefined) {
         return marketingRefuse("not-ready", MARKETING_NOT_YET);
       }
       if (shown !== MARKETING_NO_LIST_SHOWN
@@ -308,23 +310,40 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!click && !marketingIsConfirmWord(set, typed)) {
         return marketingRefuse("not-a-yes", MARKETING_CONFIRM_HINT);
       }
+      // a page left open shows an older brief: its yes is not for this
+      const moved = () => who.seen !== undefined && who.seen !== ""
+        && who.seen !== marketingBriefHash(st);
+      if (owed) {
+        if (moved()) {
+          return marketingRefuse("not-ready", MARKETING_BRIEF_MOVED);
+        }
+        if (await marketingColleagueOpen(d.ports.store, st)) {
+          return marketingRefuse("not-ready", MARKETING_COLLEAGUE_OPEN);
+        }
+        const read = await marketingRecheck(d, st, at);
+        if (read === "silent") {
+          return marketingRefuse("not-ready", MARKETING_NOT_YET);
+        }
+        if (read !== "short") return keep(read, held.record);
+        const back = await this.reopen(client, ONE_MORE);
+        return back.ok ? marketingRefuse("not-ready", ONE_MORE) : back;
+      }
       if (!st.ready && st.turns.at(-1)?.from === "client") {
         return marketingRefuse("not-ready", MARKETING_UNANSWERED);
       }
       if (!st.ready || problems.length > 0 || !marketingVerdictStands(st)) {
         // the client is told by name what is still missing
-        const owed = problems.filter((p) => p.startsWith("still needed"));
+        const due = problems.filter((p) => p.startsWith("still needed"));
         return marketingRefuse("not-ready", [MARKETING_NOT_YET,
-          ...marketingLogoHoldsOf(st), ...owed].join(" "));
+          ...marketingLogoHoldsOf(st), ...due].join(" "));
       }
       if (await marketingColleagueOpen(d.ports.store, st)) {
         return marketingRefuse("not-ready", MARKETING_COLLEAGUE_OPEN);
       }
-      // a page left open shows an older brief: its yes is not for this
-      const hash = marketingBriefHash(st);
-      if (who.seen && who.seen !== hash) {
+      if (moved()) {
         return marketingRefuse("not-ready", MARKETING_BRIEF_MOVED);
       }
+      const hash = marketingBriefHash(st);
       const unfiled = await marketingFormFiled(d.forms, st);
       if (unfiled) return marketingRefuse("not-ready", unfiled);
       await marketingSiteKept(d.ports, st, at);
@@ -421,6 +440,9 @@ const ONE_MORE = "We need one more answer before you approve: please "
 
 const MARKETING_UNANSWERED = "We have not answered your last message "
   + "yet. Press Approve once we have.";
+
+const MARKETING_PAID = "This order is paid: there is nothing more to "
+  + "approve.";
 
 const MARKETING_BRIEF_MOVED = "The brief has changed since this page "
   + "was opened. Read it again, then say yes.";

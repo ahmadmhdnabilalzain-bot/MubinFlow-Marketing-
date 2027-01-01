@@ -38,6 +38,10 @@ export async function marketingListMissing(
   if (!r.ok || (order !== undefined && r.record.order !== order)) {
     return [`the ${name} questions, not yet answered`];
   }
+  // paid, it is never shut or asked again: for that order alone, so a
+  // new purchase never rides on it
+  if (order !== undefined && r.record.confirmedAt
+    && (await orderOf(s, client, order))?.state === "paid") return [];
   const record = await marketingMustRuled(s, r.record);
   // before money: a needed licence shuts a confirmed chat's door too
   const open = [...marketingIntakeOpen(record),
@@ -59,8 +63,6 @@ export async function marketingListMissing(
   }
   // taken off the order, it is gone whatever the chat still says
   const onOrder = await orderOf(s, client, r.record.order);
-  // paid, it is never shut or asked again
-  if (r.record.confirmedAt && onOrder?.state === "paid") return [];
   if (!r.record.confirmedAt) {
     out.push(`your confirmation of the ${name} answers`);
   } else if (out.length === 0 && (yes?.order !== r.record.order
