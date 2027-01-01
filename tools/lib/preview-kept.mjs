@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { anyLeftToClock } from './talk-left.mjs';
+import { readKept } from './talks.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { recordMade } from './picture-record.mjs';
 import { fitting, mayBuy, pendingOf, print, releasedNote, spentRow }
@@ -36,7 +37,8 @@ export async function told(c, i, k, reasons) {
   // a take the paid door holds has the door's row
   if (pendingOf(k.paid, k.drawn)) return;
   // and a talk the clock can still move has its own
-  if (await anyLeftToClock(k.talks())) return;
+  const talks = k.talks().flatMap((f) => [readKept(f, [])].flat());
+  if (await anyLeftToClock(talks)) return;
   const note = releasedNote(k.paid);
   if (note && !reasons.includes(note)) reasons.push(note);
   spentRow({ ...spentAt(c, i, k), ledger: k.paid.file,
