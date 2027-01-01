@@ -92,8 +92,9 @@
             "items": {"$ref": "#/$defs/__schema24"}
           },
           "colours": {
+            "minItems": 1,
             "type": "array",
-            "items": {"type": "string", "pattern": "^[0-9A-F]{6}$"}
+            "items": {"$ref": "#/$defs/__schema25"}
           }
         },
         "required": ["logo", "colours"],
@@ -102,14 +103,14 @@
       "landingConcepts": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema25"}
+        "items": {"$ref": "#/$defs/__schema26"}
       },
       "conceptComments": {
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
-            "concept": {"$ref": "#/$defs/__schema26"},
+            "concept": {"$ref": "#/$defs/__schema27"},
             "by": {"type": "string", "enum": ["creative-director", "owner"]},
             "point": {
               "type": "string",
@@ -132,7 +133,7 @@
       "earlierSets": {
         "maxItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema36"}
+        "items": {"$ref": "#/$defs/__schema37"}
       },
       "conceptReview": {
         "oneOf": [
@@ -164,18 +165,18 @@
                   },
                   "set": {
                     "type": "array",
-                    "items": {"$ref": "#/$defs/__schema26"}
+                    "items": {"$ref": "#/$defs/__schema27"}
                   },
                   "chosen": {
                     "type": "array",
-                    "items": {"$ref": "#/$defs/__schema26"}
+                    "items": {"$ref": "#/$defs/__schema27"}
                   },
                   "previews": {
                     "type": "array",
                     "items": {
                       "type": "object",
                       "properties": {
-                        "concept": {"$ref": "#/$defs/__schema26"},
+                        "concept": {"$ref": "#/$defs/__schema27"},
                         "image": {
                           "type": "string",
                           "minLength": 1,
@@ -250,14 +251,14 @@
       },
       "cardPick": {
         "type": "object",
-        "properties": {"id": {"$ref": "#/$defs/__schema26"}},
+        "properties": {"id": {"$ref": "#/$defs/__schema27"}},
         "required": ["id"],
         "additionalProperties": false
       },
       "pageMap": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema37"}
+        "items": {"$ref": "#/$defs/__schema38"}
       },
       "lookAndMotion": {
         "type": "object",
@@ -271,7 +272,7 @@
           "colourUse": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema39"}
+            "items": {"$ref": "#/$defs/__schema40"}
           },
           "imagery": {
             "type": "string",
@@ -939,10 +940,11 @@
         "maxLength": 255,
         "bound": "path"
       },
-      "__schema25": {
+      "__schema25": {"type": "string", "pattern": "^[0-9A-F]{6}$"},
+      "__schema26": {
         "type": "object",
         "properties": {
-          "id": {"$ref": "#/$defs/__schema26"},
+          "id": {"$ref": "#/$defs/__schema27"},
           "centralIdea": {
             "type": "string",
             "minLength": 1,
@@ -958,12 +960,12 @@
           "layout": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema27"}
+            "items": {"$ref": "#/$defs/__schema28"}
           },
           "palette": {
             "minItems": 2,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema28"}
+            "items": {"$ref": "#/$defs/__schema29"}
           },
           "logo": {
             "type": "string",
@@ -1046,11 +1048,11 @@
           "suite": {
             "type": "object",
             "properties": {
-              "live": {"$ref": "#/$defs/__schema29"},
-              "next": {"$ref": "#/$defs/__schema31"},
-              "coming": {"$ref": "#/$defs/__schema32"},
-              "comingCount": {"$ref": "#/$defs/__schema33"},
-              "how": {"$ref": "#/$defs/__schema34"}
+              "live": {"$ref": "#/$defs/__schema30"},
+              "next": {"$ref": "#/$defs/__schema32"},
+              "coming": {"$ref": "#/$defs/__schema33"},
+              "comingCount": {"$ref": "#/$defs/__schema34"},
+              "how": {"$ref": "#/$defs/__schema35"}
             },
             "required": ["live", "coming", "how"],
             "additionalProperties": false
@@ -1149,7 +1151,7 @@
             "maxLength": 100000,
             "aim": 120
           },
-          "distinct": {"$ref": "#/$defs/__schema35"},
+          "distinct": {"$ref": "#/$defs/__schema36"},
           "depth": {
             "type": "string",
             "enum": ["live-3d", "film", "pre-made-3d"]
@@ -1234,26 +1236,26 @@
         ],
         "additionalProperties": false
       },
-      "__schema26": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
-      "__schema27": {
+      "__schema27": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
+      "__schema28": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
         "aim": 80
       },
-      "__schema28": {"type": "string", "pattern": "^[0-9A-F]{6}$"},
-      "__schema29": {
+      "__schema29": {"type": "string", "pattern": "^[0-9A-F]{6}$"},
+      "__schema30": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema30"}
+        "items": {"$ref": "#/$defs/__schema31"}
       },
-      "__schema30": {
+      "__schema31": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
         "aim": 60
       },
-      "__schema31": {
+      "__schema32": {
         "default": [],
         "type": "array",
         "items": {
@@ -1263,7 +1265,7 @@
           "aim": 60
         }
       },
-      "__schema32": {
+      "__schema33": {
         "type": "array",
         "items": {
           "type": "string",
@@ -1272,18 +1274,18 @@
           "aim": 60
         }
       },
-      "__schema33": {
+      "__schema34": {
         "type": "integer",
         "minimum": 1,
         "maximum": 9007199254740991
       },
-      "__schema34": {
+      "__schema35": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
         "aim": 400
       },
-      "__schema35": {
+      "__schema36": {
         "type": "object",
         "properties": {
           "name": {
@@ -1347,12 +1349,12 @@
         ],
         "additionalProperties": false
       },
-      "__schema36": {
+      "__schema37": {
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
-            "id": {"$ref": "#/$defs/__schema26"},
+            "id": {"$ref": "#/$defs/__schema27"},
             "headline": {
               "type": "string",
               "minLength": 1,
@@ -1365,13 +1367,13 @@
               "maxLength": 100000,
               "aim": 300
             },
-            "distinct": {"$ref": "#/$defs/__schema35"}
+            "distinct": {"$ref": "#/$defs/__schema36"}
           },
           "required": ["id", "headline", "centralIdea", "distinct"],
           "additionalProperties": false
         }
       },
-      "__schema37": {
+      "__schema38": {
         "type": "object",
         "properties": {
           "page": {
@@ -1395,7 +1397,7 @@
           "languages": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema38"}
+            "items": {"$ref": "#/$defs/__schema39"}
           },
           "visitorAction": {
             "type": "string",
@@ -1413,8 +1415,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema38": {"type": "string", "enum": ["en", "ar"]},
-      "__schema39": {
+      "__schema39": {"type": "string", "enum": ["en", "ar"]},
+      "__schema40": {
         "type": "object",
         "properties": {
           "name": {

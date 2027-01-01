@@ -119,8 +119,8 @@ export function marketingChatProblems(st: MarketingIntakeChatState,
   if (st.brandSource?.kind === "none" && st.uploads.some((u) =>
     u.ref === st.floor["logoFiles"]?.file)) {
     out.push("the client gave their logo, record the brand from it "
-      + "(brandSource existing, logo from client-upload, colours as the "
-      + "file shows them or none), never kind none");
+      + "(brandSource existing, logo from client-upload; leave `colours` "
+      + "empty, they are read from the file), never kind none");
   }
   if (marketingChatScenario(st) === "upgrade"
     && st.brandSource?.kind === "none"

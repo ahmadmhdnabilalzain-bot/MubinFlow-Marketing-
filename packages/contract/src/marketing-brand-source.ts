@@ -45,15 +45,13 @@ export function marketingLogoSignProblems(source: unknown): string[] {
 export const MarketingBrandExisting = z.strictObject({
   kind: z.literal("existing"),
   logo: z.strictObject({ file: LogoFile, from: From }),
-  /** None yet only beside a logo they gave: read from the file. */
-  colours: z.array(z.strictObject({ hex: Hex, from: From })),
+  colours: z.array(z.strictObject({ hex: Hex, from: From })).min(1),
   fonts: z.array(z.strictObject({ name: text(1, 80), from: From }))
     ,
   tone: z.array(z.strictObject({ note: text(1, 300), from: From }))
     ,
   confirmedByClient: z.boolean(),
-}).refine((b) => b.colours.length > 0 || b.logo.from === "client-upload",
-  { message: "colours: none only beside an uploaded logo" });
+});
 export type MarketingBrandExisting = z.infer<typeof MarketingBrandExisting>;
 
 /** The client has no brand: a logo job comes first. */
@@ -98,8 +96,7 @@ export const MarketingBrandKept = z.strictObject({
   /** Every kept logo file, `logo` (the primary) first. */
   files: z.array(boundedText(1, MARKETING_PATH_CHARS, "path"))
     .min(1).optional(),
-  /** Empty: none recorded, the logo file holds them. */
-  colours: z.array(Hex),
+  colours: z.array(Hex).min(1),
 });
 export type MarketingBrandKept = z.infer<typeof MarketingBrandKept>;
 

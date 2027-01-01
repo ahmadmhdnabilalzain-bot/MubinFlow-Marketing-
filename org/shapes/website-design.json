@@ -38,8 +38,9 @@
                 "items": {"$ref": "#/$defs/__schema24"}
               },
               "colours": {
+                "minItems": 1,
                 "type": "array",
-                "items": {"type": "string", "pattern": "^[0-9A-F]{6}$"}
+                "items": {"$ref": "#/$defs/__schema25"}
               }
             },
             "required": ["logo", "colours"],
@@ -52,12 +53,12 @@
       "pages": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema25"}
+        "items": {"$ref": "#/$defs/__schema26"}
       },
       "checks": {
         "minItems": 2,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema27"}
+        "items": {"$ref": "#/$defs/__schema28"}
       },
       "approval": {
         "type": "object",
@@ -640,14 +641,15 @@
         "maxLength": 255,
         "bound": "path"
       },
-      "__schema25": {
+      "__schema25": {"type": "string", "pattern": "^[0-9A-F]{6}$"},
+      "__schema26": {
         "type": "object",
         "properties": {
-          "page": {"$ref": "#/$defs/__schema26"},
+          "page": {"$ref": "#/$defs/__schema27"},
           "pictures": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema26"}
+            "items": {"$ref": "#/$defs/__schema27"}
           },
           "words": {"type": "string", "const": "live-text"},
           "layout": {
@@ -666,11 +668,11 @@
         "required": ["page", "pictures", "words", "layout", "layers"],
         "additionalProperties": false
       },
-      "__schema26": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
-      "__schema27": {
+      "__schema27": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
+      "__schema28": {
         "type": "object",
         "properties": {
-          "page": {"$ref": "#/$defs/__schema26"},
+          "page": {"$ref": "#/$defs/__schema27"},
           "by": {"type": "string", "enum": ["quality-reviewer"]},
           "verdict": {"type": "string", "enum": ["agree", "change", "object"]},
           "note": {

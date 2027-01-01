@@ -94,8 +94,7 @@ export function packet(i: MarketingCouncilInput,
   data(`the owner's rules, id ${coreId(i)}: checks your idea meets once `
     + "you have it; rule ids are cited", i.core.text),
   data("the brand to keep: no concept changes it", `logo file: ${
-    kept.logo}\n${otherLogos(kept)}colours: ${kept.colours.join(", ")
-      || "none recorded: take them from the logo file"}\n${
+    kept.logo}\n${otherLogos(kept)}colours: ${kept.colours.join(", ")}\n${
     brandRest(i)}`),
   data("the floor of this sector: no concept may be judged below these "
     + "sites", floorText(i)),

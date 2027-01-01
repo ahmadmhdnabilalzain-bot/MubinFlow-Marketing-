@@ -43,9 +43,7 @@ export function sourceShapeProblems(src) {
     out.push('brand source: the logo has no file or no origin');
   }
   const cols = list(src.colours);
-  // none yet only beside a logo they gave: the file holds them
-  if (cols.length === 0 && src.logo?.from !== 'client-upload'
-    || cols.some((c) => !HEX.test(c.hex)
+  if (cols.length === 0 || cols.some((c) => !HEX.test(c.hex)
     || !FROM.includes(c.from))) {
     out.push('brand source: the colours are not hex with an origin');
   }

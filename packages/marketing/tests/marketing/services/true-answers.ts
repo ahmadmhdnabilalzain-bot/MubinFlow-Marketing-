@@ -31,7 +31,9 @@ export function branded<T extends object>(
     return turn;
   }
   return { ...turn, brandSource: { kind: "existing",
-    logo: { file, from: "client-upload" }, colours: [], fonts: [],
+    logo: { file, from: "client-upload" },
+    // as the file holds them
+    colours: [{ hex: "0E3A53", from: "client-upload" }], fonts: [],
     tone: [], confirmedByClient: true } };
 }
 

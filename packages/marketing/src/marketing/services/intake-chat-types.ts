@@ -128,6 +128,8 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   ruler?: MarketingIntakeRuler;
   /** Reads an uploaded file to text (the intake reader). */
   reader?: MarketingIntakeReader; survey?: SurveyOptions;
+  /** A picture file's main colours, by code; [] when unreadable. */
+  colours?: (bytes: Uint8Array, extension: string) => Promise<string[]>;
   /** How long one file may take to read (MARKETING_READ_LIMIT_MS). */
   readLimitMs?: number;
   /** Makes the agent's looks into pictures it can be shown. */

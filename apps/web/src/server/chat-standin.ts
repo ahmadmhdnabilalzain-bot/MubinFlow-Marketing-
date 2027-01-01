@@ -11,6 +11,7 @@ import {
   marketingIntakeLine, marketingIntakeText,
   type MarketingIntakeAgent, type MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
+import { logoColours } from "@payroll/marketing-intake-reader/colours";
 
 type Env = Record<string, string | undefined>;
 
@@ -149,10 +150,12 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
         target: "WhatsApp 0501234567" }] } : {}),
       sector: SECTOR,
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
-      // a logo they gave is their brand, as the seat records it
+      // a logo they gave is their brand, as the seat records it: its
+      // colours come from the file, or as the client would name one
       brandSource: file ? { kind: "existing", logo: { file,
-        from: "client-upload" }, colours: [], fonts: [], tone: [],
-      confirmedByClient: true } : { kind: "none" },
+        from: "client-upload" }, colours: i.state.uploads.at(-1)?.colours
+        ? [] : [{ hex: "000000", from: "client-upload" }], fonts: [],
+      tone: [], confirmedByClient: true } : { kind: "none" },
       ...(service === "organic-social" ? { benchmarks: [{
         handle: "@walkcafe", platform: "instagram", ...seen }],
       social: { material: ["shop photos"], music: "calm",
@@ -170,12 +173,13 @@ const reviewer: MarketingIntakeReviewer = async (i) =>
 
 /** The stand-in people, or null when the walk is not asked for. */
 export function chatStandIn(env: Env = process.env):
-  { agent: MarketingIntakeAgent; reviewer: MarketingIntakeReviewer }
+  { agent: MarketingIntakeAgent; reviewer: MarketingIntakeReviewer;
+    colours: typeof logoColours }
   | null {
   if (env["MARKETING_CHAT_STANDIN"] !== "1"
     || env["MARKETING_DEV_SIGNIN"] !== "1"
     || env["NODE_ENV"] === "production") return null;
-  return { agent: agent(
+  return { colours: logoColours, agent: agent(
     Number(env["MARKETING_CHAT_STANDIN_SECONDS"] ?? 0),
     Number(env["MARKETING_CHAT_STANDIN_HANG"] ?? 0)), reviewer };
 }
