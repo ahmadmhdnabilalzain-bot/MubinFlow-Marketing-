@@ -30,7 +30,7 @@ import { ARABIC, LANGS, Trail, appHasRoute, type Lang } from "./kit";
 import { payAndStart, signUp, world, type World }
   from "./world";
 import { answersOf } from "./signed-intake";
-import { yesReviewer } from
+import { heldReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
@@ -98,7 +98,7 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
     // example is opened before it is recorded
     agent: opening(holding(async () => wholeTurn(
       turns[Math.min(n++, turns.length - 1)] as never))),
-    reviewer: yesReviewer });
+    reviewer: heldReviewer });
   const ref = `${client}/logo-identity`;
   expect((await chat.start({ client, order, service: "logo-identity" }))
     .ok).toBe(true);

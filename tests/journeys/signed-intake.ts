@@ -17,7 +17,7 @@ import {
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
 } from "../../packages/contract/src";
-import { allOf, holding, inFull, opening, yesReviewer } from
+import { allOf, holding, inFull, opening, heldReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { logoFile, named as namedOn } from
   "../../packages/marketing/tests/marketing/services/true-answers";
@@ -125,7 +125,7 @@ export async function signedChat(w: World, client: string, order: string,
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     agent: opening(holding(async (i) => named(wholeTurn(turns[Math.min(
       n++, turns.length - 1)] as never), i))),
-    reviewer: yesReviewer,
+    reviewer: heldReviewer,
     social: socialChatPort(socialFormRecords(w.h)!),
     forms: chatFormsPort(w.h) });
   const ref = service === "website" ? client : `${client}/${service}`;

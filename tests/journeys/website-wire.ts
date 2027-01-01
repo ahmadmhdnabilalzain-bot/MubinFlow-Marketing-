@@ -12,7 +12,7 @@ import {
 import type { Lang } from "./kit";
 import type { World } from "./world";
 import { answersOf, logoFile, named } from "./signed-intake";
-import { opening, yesReviewer } from
+import { opening, heldReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
@@ -83,7 +83,7 @@ export async function briefChat(w: World, client: string, order: string,
     // example is opened before it is recorded
     agent: opening(holding(async (i) => named(wholeTurn(
       turns[Math.min(n++, turns.length - 1)] as never), i))),
-    reviewer: yesReviewer });
+    reviewer: heldReviewer });
   const started = await chat.start({ client, order, service: "website" });
   const said: { ok: boolean }[] = [started];
   // the whole list is said in the message it is recorded from, and the

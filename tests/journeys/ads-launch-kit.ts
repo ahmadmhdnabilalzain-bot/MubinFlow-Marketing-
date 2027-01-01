@@ -20,7 +20,7 @@ import { ARABIC, type Lang } from "./kit";
 import type { World } from "./world";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
-import { allOf, holding, opening, yesReviewer }
+import { allOf, holding, opening, heldReviewer }
   from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { logoFile, named } from "./signed-intake";
 import { LICENCE } from
@@ -149,7 +149,7 @@ export async function briefChat(w: World, client: string, order: string,
     agent: opening(holding(async (i) => named(wholeTurn(
       turns[Math.min(n++, 2)] as never), i))),
     // their yes to the list is also their yes to the budget on the form
-    reviewer: yesReviewer, forms: chatFormsPort(w.h) });
+    reviewer: heldReviewer, forms: chatFormsPort(w.h) });
   const st = await chat.start({ client, order, service: "paid-social" });
   const ref = `${client}/paid-social`;
   await chat.reply(ref, "We bake cakes.");
