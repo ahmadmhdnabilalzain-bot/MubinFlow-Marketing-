@@ -110,10 +110,13 @@ export async function settled(c: Walked, turned: boolean) {
     .filter((l) => l.who !== "us").map((l) => l.text)) !== "yes";
   const owed = unproven && (must && !must.closed && !must.ruling
     || st.floor["licence"] && !st.confirmedAt);
-  if (turned && owed && (await c.rows()).length === 0) return (
-    "no row for our team");
+  // the other tab's words get no turn here, so no row rides on them
+  if (turned && owed && st.turns.at(-1)?.text !== OTHER_TAB
+    && (await c.rows()).length === 0) return "no row for our team";
   return undefined;
 }
+
+const OTHER_TAB = "One more thing.";
 
 /** Words from another tab land on a chat that still owes an answer. */
 async function movedOn(c: Walked) {
@@ -122,7 +125,7 @@ async function movedOn(c: Walked) {
   const last = had.ok ? had.record.turns.at(-1) : undefined;
   if (had.ok && last?.from === "client") {
     await c.store.replace(CLIENT, "intake-chat", { ...had.record,
-      turns: [...had.record.turns, { ...last, text: "One more thing." }],
+      turns: [...had.record.turns, { ...last, text: OTHER_TAB }],
     }, had.version);
   }
 }

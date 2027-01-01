@@ -78,7 +78,9 @@ async function walk(seed: number, tally: Tally) {
     turned = true;
   };
   await say("Here is the rest.", { ...answers, ready: false }, false);
-  betweenWrites(c, roll, dice(seed + SEEDS),
+  const tabs = dice(seed + SEEDS);
+  let calm = false;
+  betweenWrites(c, roll, () => calm ? 1 : tabs(),
     async () => note(await broken(c, order, ruled)));
   const seat = (words: string | undefined) => {
     const full = roll() < 0.6;
@@ -215,6 +217,8 @@ async function walk(seed: number, tally: Tally) {
       + trail.join(" / "));
     return;
   }
+  // no other tab any more: its words would go unanswered here
+  calm = true;
   // they hold everything: say so, give what is owed, approve. A seat
   // that is sent back gives its answers again with their next message
   const all = { ...answers, floor: [...answers.floor,
