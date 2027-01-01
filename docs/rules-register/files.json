@@ -29925,6 +29925,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/client-orders.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never paid is no order. A monthly order runs its ",
+    "period; a site or a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/client-record.ts",
    "rules": 1,
    "kinds": "all",
