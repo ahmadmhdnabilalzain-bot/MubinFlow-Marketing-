@@ -10,7 +10,8 @@ import { had, ruled } from './lib/had-testkit.mjs';
 
 const RULED = 'Report from the sheets as they are.';
 
-test('taken up after a ruling, the report is told the ruling', async () => {
+test('taken up after a ruling, the report is told the ruling', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'study-ruled-'));
   let lost = true;
   const tasks = [];
@@ -30,7 +31,10 @@ test('taken up after a ruling, the report is told the ruling', async () => {
   const run = () => studyReport({ dir, stills: [], claude,
     sheets: async () => [{ title: 'Reel 1', text: 'watch' }],
     task: () => 'write the report' });
-  await assert.rejects(run(), /run stopped/);
+  // the lost call is on file: the report waits on the talk's clock
+  await assert.rejects(run(), { name: 'TalkHeld' });
+  assert.equal(lost, false, 'the run was not stopped');
+  t.mock.timers.tick(11 * 60_000);
   tasks.length = 0;
   const got = await run();
   assert.equal(tasks.length, 1);
