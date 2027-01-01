@@ -5,7 +5,7 @@ import type { MarketingStep } from "@payroll/engine/marketing";
 import { marketingDayPeriodKey } from "@payroll/contract";
 import {
   marketingPeriodAt, marketingReadView, marketingConsultSteps, marketingStepsOf,
-  marketingTriggers,
+  marketingTriggers, marketingFigureSteps,
   type MarketingView,
 } from "@payroll/marketing/marketing";
 import type { ServicePorts } from "./types";
@@ -29,6 +29,24 @@ export async function periodOf(ports: ServicePorts, client: string,
     ?? marketingDayPeriodKey(date);
 }
 
+/** The operations manager's steps for the alarms sent up, until each is
+ * over: the walk gives the same steps, and an alarm is taken up at the
+ * next tick whatever else the day holds. */
+async function sentUp(ports: ServicePorts, client: string,
+  period: string): Promise<MarketingStep[]> {
+  const now = await ports.clock.now();
+  if (!now.ok) return [];
+  const steps = (await marketingFigureSteps(ports.store, client, period,
+    now.instant)).filter((s) => s.by === "operations-manager");
+  if (steps.length === 0) return steps;
+  const t = await ports.store.list(client, "task", (x) =>
+    x.agent === "operations-manager" && x.artifact === "escalation"
+    && ["done", "blocked", "cancelled"].includes(x.state));
+  // unread: the walk itself asks no step twice
+  const over = new Set(t.ok ? t.records.map((x) => x.record.key) : []);
+  return steps.filter((s) => !over.has(s.key));
+}
+
 /** Reads one client's open work, or says why it cannot be read. */
 export async function readWork(ports: ServicePorts, client: string,
   period: string): Promise<{ ok: true; work: ClientWork }
@@ -43,8 +61,10 @@ export async function readWork(ports: ServicePorts, client: string,
   // a talk still open is work, whatever period it began in
   const talks = await marketingConsultSteps(ports.store, client, period,
     v.view.setupMissing);
+  const up = v.view.setupMissing ? []
+    : await sentUp(ports, client, period);
   return { ok: true, work: { client, period, view: v.view,
-    agent: [...s.steps.filter(isAgent), ...talks.filter(isAgent)],
+    agent: [...s.steps.filter(isAgent), ...up, ...talks.filter(isAgent)],
     waiting: s.steps.filter((x) => !isAgent(x)) } };
 }
 
