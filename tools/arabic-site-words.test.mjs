@@ -14,7 +14,6 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const STORE = path.join(ROOT, 'org/client-arabic');
 const GROUPS = ['consent', 'editor-words', 'ui-words', 'element-words'];
 const MOVED = {
-  consent: 'packages/site-runtime/src/consent/texts.ts',
   'editor-words': 'packages/site-editor/src/i18n.ts',
   'ui-words': 'packages/ui-library/src/strings.ts',
   'element-words': 'packages/ui-library/src/elements/index-views/words.ts',

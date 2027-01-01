@@ -1,6 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { createStore } from "../../consent/store";
-import { decide, undecided } from "../../consent/state";
 import {
   isTyping, leavesTop, mountExit, mountShortcuts, nextHidden,
   scrollFraction, shareLink, shortcutOf, squirclePath, squirclePoints,
@@ -122,33 +120,12 @@ const out = (y: number, related: unknown = null): Event =>
     relatedTarget: related });
 
 describe("exit intent", () => {
-  const store = (): ReturnType<typeof createStore> => {
-    const cookies: string[] = [];
-    const doc = Object.assign(new FakeDoc(), {
-      location: { protocol: "https:" },
-      get cookie(): string { return cookies.join(";"); },
-      set cookie(v: string) { cookies.splice(0, cookies.length, v); },
-    });
-    return createStore(doc as unknown as Document);
-  };
-  it("never fires before the visitor has decided on consent", () => {
-    const doc = new FakeDoc(), s = store();
+  it("fires once on the first exit, then stays quiet", () => {
+    const doc = new FakeDoc();
     let shown = 0;
-    const ex = mountExit(doc as unknown as Document, s,
+    const ex = mountExit(doc as unknown as Document,
       { show: () => shown++ });
-    doc.dispatchEvent(out(0));
-    doc.dispatchEvent(out(2));
-    expect(s.get()).toEqual(undecided());
-    expect(shown).toBe(0);
     expect(ex.fired()).toBe(false);
-  });
-  it("fires once after consent is decided, then stays quiet", () => {
-    const doc = new FakeDoc(), s = store();
-    let shown = 0;
-    const ex = mountExit(doc as unknown as Document, s,
-      { show: () => shown++ });
-    doc.dispatchEvent(out(0));
-    s.set(decide({}));
     doc.dispatchEvent(out(0));
     doc.dispatchEvent(out(0));
     expect(shown).toBe(1);
@@ -217,11 +194,8 @@ describe("review: exit intent on a touch screen", () => {
   it("never mounts where the primary input cannot hover", () => {
     const doc = Object.assign(new FakeDoc(), { defaultView: {
       matchMedia: () => ({ matches: true }) } });
-    const s = createStore(Object.assign(new FakeDoc(), {
-      location: { protocol: "https:" }, cookie: "" }) as unknown as Document);
-    s.set(decide({}));
     let shown = 0;
-    const ex = mountExit(doc as unknown as Document, s,
+    const ex = mountExit(doc as unknown as Document,
       { show: () => shown++ });
     doc.dispatchEvent(out(0));
     expect(shown).toBe(0);

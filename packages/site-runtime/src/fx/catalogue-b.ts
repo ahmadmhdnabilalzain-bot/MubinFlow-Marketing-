@@ -65,7 +65,7 @@ export const FX_B: WebBlockDescriptor[] = [
     what: "A small page utility on the mount: a reading progress bar, " +
       "a header that hides on scroll down, a share button, squircle " +
       "corners, single-key shortcuts or one calm exit prompt of the " +
-      "mount's words, shown once after cookie consent.",
+      "mount's words, shown once.",
     props: obj({
       mode: pick("progress",
         ["progress", "hide", "share", "squircle", "keys", "exit"],

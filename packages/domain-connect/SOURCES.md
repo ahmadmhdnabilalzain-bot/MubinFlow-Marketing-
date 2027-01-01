@@ -51,7 +51,7 @@ Token (`GET /user/tokens/verify`), List Zones (`GET /zones`, `name`
 filter), List, Create and Update DNS Records
 (`/zones/{zone_id}/dns_records`; the list filter `name.exact`; update is
 `PUT`). Cloudflare's own answer to a made-up token was also asked once,
-read-only, with no key: 401 "Invalid API Token" (`lab/w-grant-wire/`).
+read-only, with no key: 401 "Invalid API Token".
 "Roll tokens" (fundamentals/api/how-to/roll-token) gives the place in the
 dashboard: My Profile > API Tokens, the three dot menu next to the token.
 The word "Delete" in that menu is not on a page we read; the advice we

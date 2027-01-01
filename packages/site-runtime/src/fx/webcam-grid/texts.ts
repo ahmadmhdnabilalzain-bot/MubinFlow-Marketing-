@@ -4,7 +4,8 @@
 // ARABIC: written for layout and plain meaning; the attested-usage check
 // (LEDGER 4cx) is still pending.
 import { clientLine, shownDir } from "../../../../../org/client-arabic/lines";
-import type { Lang } from "../../consent";
+
+export type Lang = "en" | "ar";
 
 export interface CamTexts {
   dir: "ltr" | "rtl";

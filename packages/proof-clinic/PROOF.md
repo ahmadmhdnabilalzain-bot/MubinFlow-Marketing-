@@ -64,7 +64,7 @@ English; no native reader has checked the Arabic text (4cx).
 | one-action rule: 4 pages x 2 languages x 390 and 1440 px | pass |
 | `node tools/check-lines.mjs` | pass |
 | site-judge, 4 pages (home, services, doctors, book) | ran |
-| throttled phone run, 8 pages (`scripts/measure.ts`) | ran |
+| throttled phone run, 8 pages (script since removed) | ran |
 
 The one-action test counts `[data-action=primary]` elements fully
 inside the first viewport (exactly 1), checks no other filled button
@@ -83,7 +83,7 @@ and `dir` matches the language.
 Hero payload: no image (the hero is an inline SVG, 1.5 KB). Fonts
 are the largest cost: about 46 KB (English) and 92 KB (Arabic).
 
-### Throttled phone run (`scripts/measure.ts`)
+### Throttled phone run (its script since removed)
 
 Playwright with CDP: 390 by 844 touch, CPU 4x, 1.6 Mbps down,
 150 ms round trip. INP: a `PerformanceObserver` on `event` with
@@ -169,8 +169,8 @@ allows OFL fonts), used at build to copy files. `esbuild`,
 
 ## What the brief got wrong or left open
 
-- site-judge has no throttle and records no INP; `scripts/measure.ts`
-  in this package covers both until the judge does.
+- site-judge has no throttle and records no INP; the run above was made
+  with a script since removed.
 
 ## Round 51 (PF1)
 

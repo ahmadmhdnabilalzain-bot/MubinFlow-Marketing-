@@ -39486,12 +39486,11 @@
   },
   {
    "id": "packages/site-runtime/src/fx/site-utils/exit.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "// until the visitor has decided, so it never competes ",
-    "with the banner. ⏎ /** Pointer must be within this many px ",
-    "of the top edge. Default 8. */"
+    "/** Pointer must be within this many px of the top edge. ",
+    "Default 8. */"
    ],
    "check": "review",
    "reasonKey": "guidance",

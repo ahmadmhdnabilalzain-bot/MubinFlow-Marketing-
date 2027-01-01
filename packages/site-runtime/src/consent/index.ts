@@ -6,4 +6,3 @@ export {
 export {
   EVENT, createStore, gateScripts, reset, syncConsentMode, type Store,
 } from "./store";
-export { AR, EN, TEXTS, type Lang, type Texts } from "./texts";
