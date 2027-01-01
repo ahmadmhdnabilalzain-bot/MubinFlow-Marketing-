@@ -160,6 +160,9 @@ describe("a legal must of the order", () => {
     expect(await marketingAskAnswer(t.w.kit.ports.store, CLIENT, row!.id,
       "settled: this business needs none, it trades as a freelancer"))
       .toBe(true);
+    // they say no more of it, so the seat records it no more: a line
+    // given again from newer words would end the ruling
+    t.lines["licence"] = null;
     // the stand-in takes their story from words of their own
     await t.say(WORDS);
     await t.agree();
