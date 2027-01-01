@@ -275,6 +275,10 @@ export function watch(s: any, w: any, client: string, rec: any) {
         const k = `${r.artifact} ${r.kind ?? "build"}`;
         made[k] = (made[k] ?? 0) + 1;
       }
+      for (const r of (d.records ?? [])
+        .filter((x: any) => x.artifact === "website-copy")) {
+        once({ copyRecord: r });
+      }
       put({ end: half, file: f.split("/").pop(), made,
         open: (d.approvals ?? []).filter((x: any) => x.kind === "held")
           .map((x: any) => `${x.matter}: ${x.why}`.slice(0, 200)) });

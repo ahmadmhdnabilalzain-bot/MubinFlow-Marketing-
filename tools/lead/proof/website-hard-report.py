@@ -49,6 +49,9 @@ line('Stood in: every model seat and the picture model, the payment event '
 line('Planted once each: a lost call for the seats listed in the timeline, a '
      'refusal where the seat makes or judges, and one ruling against the '
      'build that the manager then takes back.', '')
+line('This run kills no process; the kill walks are separate tests. The team '
+     'rows client-not-told (the walk has no mail sender) and reading-missed '
+     'also come in a run with nothing planted.', '')
 line('Times are the walk\'s own clock; one step is 10 minutes. No model was '
      'called and nothing was paid.', '')
 print()
@@ -78,6 +81,12 @@ line('one seat asked the same words again after it answered: '
      + str([w for (w, _), n in marks.items() if n > 1]))
 line('faults planted: ' + str(sum(
     str(r.get('what', '')).startswith(('silent', 'said no')) for r in rows)))
+signs = [r['copyRecord']['role'] for r in rows
+         if r.get('copyRecord', {}).get('kind') == 'sign-off']
+line(f'website-copy sign-off records, by whom: {signs}')
+late = [r['en'] for r in rows if 'notice' in r and any(
+    w in r['en'].lower() for w in ('delay', 'longer', 'late', 'sorry'))]
+line(f"client messages: {sum('notice' in r for r in rows)}; of delay: {late}")
 held = [r for r in rows if 'heldMatter' in r]
 line(f"held matters seen: {len({r['heldMatter'] for r in held})}; most rows "
      f"one matter had at once: {max([r['rows'] for r in held], default=0)}")
