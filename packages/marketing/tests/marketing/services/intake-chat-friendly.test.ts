@@ -49,17 +49,20 @@ describe("confirming", () => {
       .toBe("[the client pressed Approve]");
     expect((await rig.chat.handOver(CLIENT)).ok).toBe(true);
   });
-  it("refuses anything else in plain, friendly words", async () => {
+  it("keeps anything else as their words, and confirms nothing", async () => {
     const rig = await confirmable();
-    for (const no of ["Confirmed, but add a blog", "maybe", ""]) {
-      const r = await rig.chat.confirm(CLIENT, no);
-      expect(r).toMatchObject({ ok: false, code: "not-a-yes" });
-      if (!r.ok) expect(r.message).toMatch(/press Approve, or say yes/);
-      if (!r.ok) expect(r.message).not.toMatch(
-        /intake|reviewer|process|record|gate|required/i);
+    const typed = ["Confirmed, but add a blog", "maybe"];
+    for (const no of typed) {
+      expect((await rig.chat.confirm(CLIENT, no)).ok).toBe(true);
     }
+    expect(await rig.chat.confirm(CLIENT, ""))
+      .toMatchObject({ ok: false, code: "empty" });
     const st = await rig.chat.state(CLIENT);
-    expect(st.ok && st.record.status).toBe("open");
+    if (!st.ok) throw new Error(st.message);
+    expect(st.record.status).toBe("open");
+    const theirs = st.record.turns.filter((t) => t.from === "client")
+      .map((t) => t.text).join("\n");
+    for (const no of typed) expect(theirs).toContain(no);
   });
   it("says nothing of the process when it is not ready yet", async () => {
     const rig = await heldRig([() => ({ say: "What does the business do?" })]);

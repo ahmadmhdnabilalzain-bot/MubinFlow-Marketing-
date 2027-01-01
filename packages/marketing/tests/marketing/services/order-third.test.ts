@@ -103,7 +103,9 @@ const OTHER_READERS = ["ads-yes.ts", "orchestrator-paid-gate.ts",
   "client-record.ts", "intake-chat-yes.ts", "job-delivery.ts",
   "list-missing.ts", "meter-position.ts", "orchestrator-brief-yes.ts",
   "orchestrator-facts.ts", "orchestrator-orders.ts", "paid-level.ts",
-  "period-at.ts", "queue-list.ts", "talk-door.ts"];
+  "period-at.ts", "queue-list.ts", "talk-door.ts",
+  // money, and whether the one order a chat is for is paid
+  "billing.ts", "intake-added.ts", "intake-confirm.ts"];
 
 describe("who reads paid orders", () => {
   it("is the one reader, for whose a piece is", async () => {
