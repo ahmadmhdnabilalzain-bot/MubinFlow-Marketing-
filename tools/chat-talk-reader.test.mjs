@@ -123,7 +123,8 @@ clocked('one reply made for both closes both, told so', async (t) => {
   const w = world();
   w.pass = false;
   await w.send('m1', 'hours?');
-  at(t, START + 60_000);
+  // the older talk's seat was silent: it is due ten minutes after
+  at(t, START + 11 * 60_000);
   w.pass = true;
   w.clean = true;
   assert.equal(await w.send('m2', 'both?', { messages: ['m1', 'm2'] }),
@@ -210,7 +211,8 @@ clocked('nothing passed: every waiting message is asked and answered',
     const w = world();
     w.pass = false;
     await w.send('m1', 'hours?');
-    at(t, START + 60_000);
+    // the older talk's seat was silent: it is due ten minutes after
+    at(t, START + 11 * 60_000);
     w.pass = true;
     w.clean = true;
     let left = 1;
@@ -260,7 +262,7 @@ test('a lost draft comes back from its talk: checked, nothing bought',
     await assert.rejects(run());
     fs.rmSync(path.join(w.dir, 'chat-drafts'), { recursive: true });
     const talks = w.talks()[0];
-    for (const x of talks.turns) {
+    for (const x of [...talks.turns, ...talks.calls ?? []]) {
       x.at = new Date(Date.parse(x.at) - 11 * 60_000).toISOString();
     }
     const at1 = path.join(w.dir, 'talks', fs.readdirSync(

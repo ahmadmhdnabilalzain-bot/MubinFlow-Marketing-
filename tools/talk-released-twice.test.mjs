@@ -20,17 +20,46 @@ const spec = (talks) => ({ id: 't/1', channel: 'module-review',
   read: async () => ({ settled: false, words: 'Not mended.' }),
   have: async () => asks, talks });
 
-test('a side that asks twice after a release is held, not a crash',
-  async () => {
-    // homed, as every road's list is
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twice-'));
-    const talks = atHome([], { dir, job: 'INT-x' });
+test('a side that keeps asking is never held by a count', async (c) => {
+  c.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  // homed, as every road's list is
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twice-'));
+  const talks = atHome([], { dir, job: 'INT-x' });
+  const rows = () => JSON.parse(fs.readFileSync(path.join(dir, 'held.json')));
+  const asked = () => talks[0].calls.filter((x) => x.by === spec().opener)
+    .length;
+  // who is told: the account manager, by one row the clock comes back to
+  const told = () => {
+    assert.ok(!held(talks[0]));
+    assert.notEqual(talks[0].state, 'confirmed');
+    assert.deepEqual(rows().map((r) => [r.matter, r.to, r.clock]),
+      [['t/1', 'account-manager', true]]);
+  };
+  await settle(talks, spec(talks));
+  told();
+  for (const min of [10, 60, 360, 720]) {
+    const before = asked();
+    c.mock.timers.tick(min * 60_000);
     await settle(talks, spec(talks));
-    assert.ok(held(talks[0]), 'held before the release');
-    talks[0] = reopen(talks[0], 'Ask again.');
-    await settle(talks, spec(talks));
-    assert.ok(held(talks[0]), 'held again after the release');
-  });
+    assert.equal(asked(), before + 1, `once at the next time, ${min}`);
+    told();
+  }
+});
+
+test('a new question every time stops at the manager\'s wait', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twice-'));
+  const talks = atHome([], { dir, job: 'INT-x' });
+  let sides = 0;
+  let rulings = 0;
+  const more = { ...spec(talks),
+    rule: async () => ruled(`Keep it, ${rulings += 1}.`),
+    have: async () => JSON.stringify({ confirmed: false,
+      words: `What of line ${sides += 1}?` }) };
+  // three rulings are answered at once; the next question waits its time
+  for (let run = 0; run < 3; run += 1) await settle(talks, more);
+  assert.deepEqual([sides, rulings], [4, 3]);
+  assert.notEqual(talks[0].state, 'confirmed');
+});
 
 // a live run with no jobs folder named still has one list to tell on
 test('the list of all jobs is the repository\'s own by default', () => {

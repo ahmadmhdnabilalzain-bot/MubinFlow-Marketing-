@@ -106,9 +106,14 @@ test('a filed source gets the next round, signed by that yes', async () => {
 
 for (const [name, over, tries] of [['the asker refuses', { takes: false }, 3],
   ['nothing changed', { same: true }, 2]]) {
-  test(`${name}: held, tried again within the talk's count`, async () => {
+  test(`${name}: held, tried again within the talk's count`, async (c) => {
+    c.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const w = world(over);
-    for (let i = 0; i < 6; i += 1) assert.ok((await w.run()).hold);
+    // a side that says the very same words again waits its gap, 6 h at most
+    for (let i = 0; i < 6; i += 1) {
+      assert.ok((await w.run()).hold);
+      c.mock.timers.tick(360 * 60_000);
+    }
     const n = w.of('used-remake').length;
     assert.equal(n, tries);
     assert.ok(w.order.talks.every((t) => !(t.stands === false && t.acted)));

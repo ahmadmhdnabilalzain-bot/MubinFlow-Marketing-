@@ -330,9 +330,10 @@ async function recheck(r, t, spec, at, file, act) {
   if (askerSpent(t)) return again(r, t, spec, at, file);
   const { made } = owedCheck(t);
   const now = structuredClone(t);
-  if (await act.check(now, made.words)) {
-    return r.marketingTalkActed(now, made, at());
-  }
+  const yes = await act.check(now, made.words);
+  // not to be asked now: the made work stays as it is, and no try is used
+  if (yes === LATER) return LATER;
+  if (yes) return r.marketingTalkActed(now, made, at());
   if (muteKept(now, t.turns.length, made, at())) {
     return { ok: true, held: true, talk: now };
   }
@@ -402,7 +403,7 @@ export async function carryOut(r, t, spec, at, file) {
     }
     if (said?.outcome === 'question') {
       return askedBack({ r, now, at, words: said.words, later: LATER,
-        ask: (shown) => answered(now, spec, shown, file),
+        ask: (shown, on) => answered(on, spec, shown, file),
         hold: (talk, who, why, o) => holding(talk, at, who, why, o) });
     }
     if (isOutcome(said) && !said.made && said.outcome !== 'same-work') {

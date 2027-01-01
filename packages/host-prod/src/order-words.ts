@@ -8,7 +8,7 @@ import {
 } from "@payroll/marketing/marketing";
 import {
   onLostRuling, requireOrderWords, withOrderWords,
-} from "../../../tools/lib/ruling-case.mjs";
+} from "../../../tools/lib/order-words-held.mjs";
 import { noAnswer } from "../../../tools/lib/seat-silence.mjs";
 import type { ProdHost } from "./build";
 

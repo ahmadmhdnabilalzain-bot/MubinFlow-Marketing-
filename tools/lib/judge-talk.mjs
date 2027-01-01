@@ -7,6 +7,7 @@
 // ruling against the work goes to the maker: the caller's rework is the
 // `act` of upSeats. With none, the talk is held, never filed as acted.
 import { later } from './talk-outcome.mjs';
+import { onCalls } from './talk-say.mjs';
 import { agentSeat, upSeats as sharedSeats } from './talk-seats.mjs';
 import { stopped } from './talk-ruling.mjs';
 import { LATER, settle, unsettled } from './talks.mjs';
@@ -43,8 +44,9 @@ export const meteredSay = ({ job, step, root, door,
   return r.text;
 };
 
-/** Thrown by a `remake` with no try left: the manager rules now. */
-export class TriesSpent extends Error {}
+/** Thrown by a `remake` with no try left: the manager rules now. The
+ * maker was heard, so its call is filed as answered, not failed. */
+export class TriesSpent extends Error { answered = true; }
 
 /** True where the talk ended in a ruling to stop. */
 export const ruledStop = (t) => t?.stands === false;
@@ -88,7 +90,9 @@ export async function judgeTalk(talks, { base, look, remake, up, handed,
   };
   // what is judged was handed over: the maker may hand over a new one
   const whole = { handedOver: true, ...spec, ...up, id, handed: atOpen,
-    read: look, again, found: Boolean(reopen || found) };
+    ...onCalls(spec, look), again, found: Boolean(reopen || found) };
+  // a remake is the maker's call; work handed in is none
+  if (remake) whole.again = onCalls(spec, look, again).again;
   try { return await settle(talks, whole); } catch (e) {
     if (!(e instanceof TriesSpent)) throw e;
     return settle(talks, { ...whole, spent: true });

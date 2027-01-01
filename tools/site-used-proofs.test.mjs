@@ -218,16 +218,22 @@ test('the manager rules the source must be corrected: the order holds',
     assert.match((await run(ctx)).hold, /ruled .*Correct the source first/);
   });
 
-test('a maker that never answers in shape holds after three askings',
-  async () => {
-    let asked = 0;
-    const say = seats([], []);
-    const ctx = context(async (s) => (s.step === 'used-answer'
-      ? (asked += 1, 'hm') : say(s)));
-    assert.match((await run(ctx)).hold, /web-developer .*no readable answer/);
-    await run(ctx);
-    assert.equal(asked, 3);
-  });
+test('a maker that never answers in shape is asked once at each due time, '
+  + 'and holds', async (tt) => {
+  tt.mock.timers.enable({ apis: ['Date'],
+    now: Date.parse('2026-12-07T09:00:00Z') });
+  let asked = 0;
+  const say = seats([], []);
+  const ctx = context(async (s) => (s.step === 'used-answer'
+    ? (asked += 1, 'hm') : say(s)));
+  assert.match((await run(ctx)).hold, /web-developer gave no words/);
+  await run(ctx);
+  assert.equal(asked, 1);
+  // the first gap of the talk's clock
+  tt.mock.timers.tick(10 * 60_000);
+  assert.match((await run(ctx)).hold, /web-developer gave no words/);
+  assert.equal(asked, 2);
+});
 
 test('a wrong fact the client gave holds for the Account Manager',
   async () => {
@@ -275,7 +281,7 @@ const ENDS = {
   'a ruling refused': ['used-rule',
     json({ stands: false, words: 'Correct it.' }), /ruled .*Correct it/],
   'its maker never answered for': ['used-answer', 'hm',
-    /no readable answer/],
+    /web-developer gave no words/],
 };
 for (const [name, [step, reply, why]] of Object.entries(ENDS)) {
   test(`a source ${name} is refused to another user too`, async () => {

@@ -6,16 +6,16 @@
 // and the manager's silence (talk-manager). The same command run again
 // (`rerun`) asks a side's no again too, on the same rhythm: a yes not
 // given may be given.
-import { tsImport } from 'tsx/esm/api';
+// first: plain node reads the engine's sources with it
+import './node-ts.mjs';
 import { managerOwes, RULE_AGAIN } from './talk-manager.mjs';
 import { askerOwes } from './talk-asker.mjs';
 import { heldSides, makerOwes, NOTHING_NEW, sideHeld }
   from './talk-held.mjs';
 import { reasked } from './talk-ruling.mjs';
 
-// the engine is TypeScript: loaded so that plain node reads it too
-const { marketingTalkParties } = await tsImport(
-  '../../packages/engine/src/marketing/talk-calls.ts', import.meta.url);
+const { marketingTalkParties } = await import(
+  '../../packages/engine/src/marketing/talk-calls.ts');
 
 /** The come-back rhythm, in minutes after the hold; the last repeats. */
 export const COME_BACK = [10, 60, 360];

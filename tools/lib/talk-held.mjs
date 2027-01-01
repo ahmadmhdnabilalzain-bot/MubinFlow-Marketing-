@@ -1,6 +1,6 @@
 // When a ruled talk is held and by whose silence, what releases it, and
 // how many tries the ruled work has had.
-import { ASKS } from './talk-question.mjs';
+import { answeredBefore, ASKS } from './talk-question.mjs';
 import { onFile, TRIED } from './work-print.mjs';
 import { askerOwes } from './talk-asker.mjs';
 import { askManagerAgain, managerOwes, marked,
@@ -16,8 +16,16 @@ export const FREE_TRIED = `${TRIED}, which costs no make, begins.`;
 export const NOTHING_NEW = 'No new work came on the ruling.';
 const MAKER_AGAIN = 'The maker is asked again.';
 
-const refusals = (t) => {
+/** The turns since the release, without a refusal a later ruling has
+ * answered; a silence stays, and its seat waits on. */
+const standing = (t) => {
   const now = sinceRelease(t);
+  const ruled = now.findLastIndex((x) => x.kind === 'ruling');
+  return now.filter((x, i) => i >= ruled || !x.refusal || x.silent);
+};
+
+const refusals = (t) => {
+  const now = standing(t);
   return now.slice(now.findLastIndex((x) => x.reasked) + 1)
     .filter((x) => x.refusal && !askerNo(t, x));
 };
@@ -77,7 +85,7 @@ export function makerOwes(t) {
 
 /** The hold of one side, open until the clock wakes that side. */
 export function sideHeld(t, side) {
-  const now = sinceRelease(t);
+  const now = standing(t);
   const woken = now.findLastIndex((x) => x.reasked && x.by === side);
   // what waited for the manager is lifted by the manager's own wake
   const manager = now.findLast(marked);
@@ -106,12 +114,25 @@ export const silent = (t) => (silentHeld(t)
 export const held = (t) => silentHeld(t) || managerOwes(t)
   || (waits(t) && (spent(t) || onFile(t)));
 
+/** Neither ended nor held for a person: a seat's next time is still to
+ * come, so the order's clock comes back to it. */
+export const unended = (t) => t.state !== 'confirmed' && !held(t);
+
+/** Waiting on the clock: a seat gave nothing on its last call, or the talk
+ * rests on a question already answered. A person frees it as a hold. */
+export const resting = (t) => {
+  if (['silent', 'failed'].includes(t.calls?.at(-1)?.end)) return true;
+  const x = t.turns.at(-1);
+  return t.state !== 'confirmed' && x?.kind === 'again'
+    && answeredBefore(t, x.by, x.text);
+};
+
 /** The talk with its hold released: fresh tries under the same limits,
  * `words` filed as `by`'s own turn. Called by the answer to the talk-held
  * alarm and nothing else; the caller saves what it gets. */
 export function reopen(t, words, by = 'person') {
   // a run that died while asking again left the row and no refusal yet
-  if (!held(t) && !t.turns.at(-1)?.reasked) {
+  if (!held(t) && !resting(t) && !t.turns.at(-1)?.reasked) {
     throw new Error(`talk ${t.id} is not held: nothing to reopen`);
   }
   const text = String(words ?? '').trim();

@@ -76,13 +76,26 @@ const verdict = (reply) => {
 const turn = (t, kind, text, more) => ({ by: t.asker, kind, text,
   at: new Date().toISOString(), ...more });
 
+/** New work on a ruling is marked as the engine reads it, so its clock
+ * has the asker to call. */
+async function toRead(t) {
+  const r = await import('../../packages/engine/src/marketing/index.ts');
+  if (!r.marketingTalkDue(t) || r.marketingTalkFiled(t)) return;
+  const m = r.marketingTalkFile(t, 'the new work', new Date().toISOString());
+  if (m.ok) t.turns.push(m.talk.turns.at(-1));
+}
+
 /** The one who asked checks ruled work before its talk `t` closes, by
  * `ask(task)`: yes or no in its own words, filed on the talk; silent in
  * every asking is a no. `by`: who takes it in the asker's place, where the
- * asker wrote the work: nobody passes their own. */
+ * asker wrote the work: nobody passes their own. LATER, falsy as a no,
+ * where nobody was asked. */
 export async function askerCheck(t, ask, work, save, by = t.asker) {
+  await toRead(t);
   const v = await askUntil(t, t.asker,
     () => ask(`${FORM.confirm}\n${dataOf(work)}`), verdict, save);
+  // not to be asked now: nobody was silent, and nothing is written
+  if (v === LATER) return LATER;
   t.turns.push(turn(t, v ? (v.settled ? 'confirm' : 'again') : 'event',
     v?.words ?? SILENT, { ...(v?.settled ? {}
       : { refusal: true, ...(v ? {} : { silent: true }) }),
@@ -146,7 +159,10 @@ export const checked = (act, check) => Object.assign(async (order, t) => {
   if (did === LATER || did?.nothing
     || (isOutcome(did) && did.outcome !== 'acted')) return did;
   const had = t.turns.length;
-  if (await check(t, did?.words)) return did;
+  const yes = await check(t, did?.words);
+  if (yes) return did;
+  // not to be asked now: the act waits, and no try is used
+  if (yes === LATER) return LATER;
   // the asker's no is a counted try; its silence is none
   const silent = t.turns.slice(had).some((x) => x.silent);
   return { ...(silent ? later('') : sameWork('')),

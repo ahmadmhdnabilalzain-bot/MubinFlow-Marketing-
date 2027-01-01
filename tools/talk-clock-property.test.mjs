@@ -6,21 +6,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as r from '../packages/engine/src/marketing/index.ts';
 import { pointed } from './lib/points-testkit.mjs';
-import { drive, iso, runs, world } from './lib/talk-clock-kit.mjs';
+import { drive, END, iso, runs, uneven, WIDEST, world }
+  from './lib/talk-clock-kit.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
-import { asksNewThenRepeats }
+import { asksNewThenRepeats, refusedThenRuled }
   from '../packages/marketing/tests/marketing/services/talk-clock-history.ts';
 
 const ASKER = 'quality-reviewer', MAKER = 'generation-specialist';
 
-const opened = () => r.marketingTalkForced(r.marketingTalkOpen({
-  id: 'o1:film', client: 'demo', channel: 'consult', opener: ASKER,
-  to: MAKER, question: 'The light is cold.' }, iso(0)));
+// the Managing Director rules the first pair; the second's ruler has
+// someone above, so its silences reach the hand-up
+const opened = (opener = ASKER, to = MAKER) => r.marketingTalkForced(
+  r.marketingTalkOpen({ id: 'o1:film', client: 'demo', channel: 'consult',
+    opener, to, question: 'The light is cold.' }, iso(0)));
+const PASSABLE = () => opened('copywriter', 'graphic-designer');
 
 function road(w, said, plant = false, start = opened()) {
   let filed = JSON.stringify([start]);
   const order = { approvals: [] };
-  const seat = (who) => (who === ASKER ? 'asker' : 'maker');
+  const seat = (who) => (who === start.asker ? 'asker' : 'maker');
   // a dead process asks nobody
   const call = (who) => {
     if (w.seen.dead) throw new Error('the process died');
@@ -52,10 +56,11 @@ function road(w, said, plant = false, start = opened()) {
   return { talk: () => JSON.parse(filed)[0], tick };
 }
 
-const one = (crash) => async (seed) => {
+const one = (crash, start = opened, uneasy = false) => async (seed) => {
   const w = world(seed, {}, crash), said = [];
-  const x = road(w, said);
-  const { bad } = await drive(w, x);
+  const x = road(w, said, false, start());
+  const { bad } = await (uneasy
+    ? drive(w, x, END, uneven(seed), WIDEST) : drive(w, x));
   const held = new Set(x.talk().turns.map((y) => y.text));
   const lost = crash ? [] : said.filter((q) => !held.has(q));
   return lost.length ? [...bad, `words lost: ${lost[0]}`] : bad;
@@ -69,6 +74,20 @@ test('tools road: a process that dies in a call keeps every clock',
   async () => {
     assert.equal(await runs(201, 300, one(true)), 'no run fails');
   });
+
+test('tools road: a manager with someone above, on uneven passes',
+  async () => {
+    assert.equal(await runs(1, 200, one(false, PASSABLE, true)),
+      'no run fails');
+  });
+
+test('tools road: a manager silent four times is passed', async () => {
+  const w = world(1, { asker: 'same', maker: 'same', ruler: 'mute' });
+  const x = road(w, [], false, PASSABLE());
+  const { bad } = await drive(w, x, 2000);
+  assert.deepEqual(bad, []);
+  assert.equal(x.talk().ruler, 'managing-director');
+});
 
 test('a planted second asking breaks a rule, the first round too',
   async () => {
@@ -108,4 +127,13 @@ test('a run from a history counts a silence at its first pass', async () => {
   } };
   const { bad } = await drive(w, road, 360);
   assert.deepEqual(bad.filter((x) => x.startsWith('handed up')), []);
+});
+
+test('a refusal before the last ruling holds nobody', async () => {
+  const w = world(1, { asker: 'yes', maker: 'yes', ruler: 'yes' });
+  const x = road(w, [], false, refusedThenRuled(opened()));
+  await x.tick(0);
+  assert.deepEqual(w.seen.calls.map((c) => c.who).sort(),
+    ['asker', 'maker']);
+  assert.equal(x.talk().state, 'confirmed');
 });

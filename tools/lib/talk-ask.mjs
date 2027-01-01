@@ -5,6 +5,7 @@ import { asTalk } from './paid-held.mjs';
 import { LATER } from './talks.mjs';
 import { isSilence } from './seat-silence.mjs';
 import { Unpointed } from './talk-door.mjs';
+import { ASKS } from './talk-question.mjs';
 
 /** An ask whose call broke: no other follows it before the clock. */
 export const BROKE = Symbol('the call broke');
@@ -37,14 +38,41 @@ export async function recorded(t, who) {
  * its wait since its last call is still running, or a ruled talk asks
  * nothing of it. */
 export async function stillWaits(t, who) {
-  // a count kept outside a talk has no clock
-  if (!t.turns) return false;
+  // a count kept outside a talk, or nothing said on it, has no clock
+  if (!t.turns?.length) return false;
   const r = await records();
+  // a take-back question is new matter the engine does not see
+  if (who === t.ruler && await takeBackNew(r, t)) return false;
   const due = r.marketingTalkDueAt(t, who);
-  if (due === undefined) return Boolean(t.ruler);
+  if (due === undefined) {
+    // talks.ts holds what a ruled talk has still to be done
+    const { marketingTalkDue } = await import(
+      '../../packages/engine/src/marketing/talks.ts');
+    return Boolean(t.ruler) && !refusedSince(r, t, who, marketingTalkDue);
+  }
   // a talk filed before calls were kept has them read from its turns
   return r.marketingTalkCalls(t).some((c) => c.by === who)
     && r.marketingTalkNotYet(t, who, now());
+}
+
+/** True where a take-back is owed that no call of the manager has seen. */
+async function takeBackNew(r, t) {
+  const { takeBackOwed, takeBackAt } = await import('./talk-second.mjs');
+  if (!takeBackOwed(t)) return false;
+  const seen = r.marketingTalkCalls(t).filter((c) => c.by === t.ruler)
+    .at(-1)?.seen ?? 0;
+  return seen <= takeBackAt(t);
+}
+
+/** The engine does not time the manager's word once its ruling is
+ * confirmed: it is asked where the manager was never called, or answered
+ * and since then the work was refused or its maker asked about it. */
+function refusedSince(r, t, who, due) {
+  if (who !== t.ruler || !due(t)) return false;
+  const last = r.marketingTalkCalls(t).filter((c) => c.by === who).at(-1);
+  return !last || (last.end === 'answered' && t.turns.slice(last.seen)
+    .some((x) => (x.by === t.asker && x.refusal && !x.silent)
+      || (x.by === t.to && x.text.startsWith(ASKS))));
 }
 
 /** `read` of `who`'s answer to `ask()`, asked once. The call is on the
@@ -58,7 +86,8 @@ export async function askUntil(t, who, ask, read, save) {
   let reply;
   try { reply = await asTalk(ask, t); } catch (e) {
     // a reply turned back for its points is a call that gave nothing
-    end(e instanceof Unpointed || isSilence(e) ? 'silent' : 'failed');
+    const silent = e instanceof Unpointed || isSilence(e);
+    end(e.answered ? 'answered' : silent ? 'silent' : 'failed');
     await save?.();
     throw e;
   }
@@ -77,19 +106,28 @@ export async function askUntil(t, who, ask, read, save) {
  * filed as a fact and LATER answered, so the talk is held and the clock
  * asks it again. */
 export async function askOrSilent(t, who, ask, read, save) {
+  let unreadable = false;
+  const taken = (reply) => {
+    const got = read(reply);
+    unreadable = got === undefined && Boolean(String(reply ?? '').trim());
+    return got;
+  };
   const got = await askUntil(t, who, async () => {
     try { return await ask(); } catch (e) {
       if (e instanceof Unpointed) throw e;
-      return '';
+      // a call that broke is no silence of the seat's
+      return isSilence(e) ? '' : BROKE;
     }
-  }, read, save);
-  return got !== undefined ? got : heldSilent(t, who, save);
+  }, taken, save);
+  return got !== undefined ? got
+    : heldSilent(t, who, save, now(), unreadable);
 }
 
 /** Files `who`'s silence as a fact, so the talk is held: LATER. */
-export async function heldSilent(t, who, save, at = now()) {
+export async function heldSilent(t, who, save, at = now(),
+  unreadable = false) {
   t.turns.push({ by: who, kind: 'event', text: `${who} gave no words.`,
-    at, refusal: true, silent: true });
+    at, refusal: true, silent: true, ...(unreadable && { unreadable }) });
   await save?.();
   return LATER;
 }

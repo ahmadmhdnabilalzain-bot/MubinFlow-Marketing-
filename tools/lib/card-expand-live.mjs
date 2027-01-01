@@ -2,6 +2,7 @@
 // (LEDGER 4yg step 8), so its maker, gates and review hold (4ua) are the
 // same as on the command line. The client's pick is filed on the order
 // as a card pick first; a refusal is returned with the flow's words.
+import fs from 'node:fs';
 import { takeCardPick } from './card-pick.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { readOrder } from './card-record.mjs';
@@ -44,6 +45,15 @@ export async function expandViaFlow({ pick, file, jobNumber }, flow) {
   const refused = Boolean(process.exitCode);
   process.exitCode = 0;
   if (!refused) return { filed: true };
-  return { ok: false, code: 'failed', message: `website-concept: ${lines
-    .filter((l) => l.startsWith('REFUSED')).join('; ') || 'refused'}` };
+  return { ok: false, code: 'failed',
+    message: `website-concept: ${refusedWords(lines)}` };
+}
+
+/** The flow's refusals as whoever is told of them reads them: where a
+ * line names the file of reasons, its whole text follows. */
+export function refusedWords(lines) {
+  const said = lines.filter((l) => l.startsWith('REFUSED')).join('; ');
+  const file = /every reason, in full: (.+)\)$/m.exec(said)?.[1];
+  return `${said || 'refused'}${file
+    ? `\n${fs.readFileSync(file, 'utf8')}` : ''}`;
 }

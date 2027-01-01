@@ -99,6 +99,8 @@ export function realWork(work, make, check, save, by, taken) {
     if (await short(work) === ruled) return undefined;
     const yes = taken?.(t) || await askerCheck(t, (task) => check(task, t),
       { work: await work() }, save, by);
+    // nobody was asked: nothing was refused, and no try is used
+    if (yes === LATER) return LATER;
     if (yes) passed += 1;
     return yes ? words : undefined;
   }, { free: true });

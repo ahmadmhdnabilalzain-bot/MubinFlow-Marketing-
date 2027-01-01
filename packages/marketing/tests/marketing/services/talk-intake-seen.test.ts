@@ -40,3 +40,25 @@ describe("the manager who rules on a draft brief", () => {
       work: "THE DRAFT" }]);
   });
 });
+
+describe("the manager who says nothing on a draft brief", () => {
+  it("fails no run: the brief is not enough, and the talk waits", async () => {
+    const r = await m2aRig();
+    const ruler: MarketingIntakeRuler = pointedSeats({
+      rule: async () => ({ enough: false, words: "" }),
+      have: async (who) => ({ confirmed: true, words: `${who} has it.` }),
+    });
+    const out = [];
+    for (let n = 1; n <= 4; n += 1) {
+      const c = { client: CLIENT, order: "ord-1",
+        at: "2026-12-26T09:00:00.000Z" };
+      await marketingIntakeAsked(r.ports.store, { work: 1, ...c,
+        words: `v${n}` });
+      out.push(await marketingIntakeJudged(r.ports.store, { work: 1, ...c,
+        enough: false, words: "Still no audience.",
+        gaps: ["no audience is named"], draft: "THE DRAFT" }, ruler));
+    }
+    expect(out.map((x) => x.enough)).toEqual([false, false, false, false]);
+    expect(out.at(-1)!.held).toMatch(/\S/);
+  });
+});

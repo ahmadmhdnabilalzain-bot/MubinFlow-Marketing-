@@ -38,7 +38,7 @@ async function links(store: Read, client: string): Promise<MarketingLinks> {
 }
 
 /** The order a change to a piece or a document is on, for its writer. */
-export async function marketingChangeOrder(store: Read, client: string,
+export async function marketingOrderOfChange(store: Read, client: string,
   about: MarketingChangeAbout): Promise<string | undefined> {
   const job = marketingChangeJob(about, await links(store, client));
   if (!job) return undefined;

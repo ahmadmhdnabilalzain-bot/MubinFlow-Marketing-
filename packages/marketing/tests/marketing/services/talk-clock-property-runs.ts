@@ -8,6 +8,8 @@ import {
 import { asksNewThenRepeats, refusedThenRuled }
   from "./talk-clock-history";
 import { ROADS } from "./talk-clock-roads";
+import type { MarketingTalkTurn }
+  from "../../../../engine/src/marketing/talk-asked";
 
 /** A repeat, then something new, then the repeat once more. */
 const MIXES = ["same", "same", "new", "same", "new", "yes"];
@@ -40,13 +42,15 @@ async function uneven(w: World, road: Road, seed: number) {
   const owed = [], bad: string[] = [], cuts: number[] = [];
   const start = await road.talk();
   let ruler = start.ruler, from = 0;
-  let rulings = start.turns.filter((y) => y.kind === "ruling").length;
+  let rulings = start.turns
+    .filter((y: MarketingTalkTurn) => y.kind === "ruling").length;
   for (let min = 0; min <= DAYS * 1440; min += APART[roll(5)]!) {
     Object.assign(w.seen, { at: min, dead: false });
     await road.tick(min);
     w.seen.dead = false;
     const t = await road.talk();
-    const ruled = t.turns.filter((y) => y.kind === "ruling").length;
+    const ruled = t.turns
+      .filter((y: MarketingTalkTurn) => y.kind === "ruling").length;
     if (t.ruler !== ruler) {
       const mute = w.seen.calls.slice(from)
         .filter((c) => c.who === "ruler" && c.did === "mute");
@@ -58,8 +62,8 @@ async function uneven(w: World, road: Road, seed: number) {
     if (ruled !== rulings) [rulings, from] = [ruled, w.seen.calls.length];
     owed.push({ min, who: owing(t) });
     if (t.state === "confirmed") {
-      const yes = t.turns.filter((y) => y.kind === "confirm")
-        .map((y) => y.by);
+      const yes = t.turns.filter((y: MarketingTalkTurn) => y.kind === "confirm")
+        .map((y: MarketingTalkTurn) => y.by);
       if (!(t.ruler ? [t.asker, t.to] : [t.asker])
         .every((s) => yes.includes(s))) bad.push("ended without both yes");
       break;

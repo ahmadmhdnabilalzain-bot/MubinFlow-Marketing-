@@ -2,7 +2,7 @@
 // silence is told apart from a call that broke.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { askUntil, stillWaits } from './lib/talk-ask.mjs';
+import { askOrSilent, askUntil, stillWaits } from './lib/talk-ask.mjs';
 import { noAnswer } from './lib/seat-silence.mjs';
 import { parseAnswer } from './lib/approval-seats.mjs';
 
@@ -40,3 +40,16 @@ test('a talk filed with no calls on it still waits its gap', async () => {
       at: at(60_000) }] };
   assert.equal(await stillWaits(t, who), true);
 });
+
+test('a seat process that fails is on file as failed, never silent',
+  async () => {
+    for (const [fault, end] of [[new Error('the program is missing'),
+      'failed'], [noAnswer('nothing came'), 'silent']]) {
+      const t = { id: 'x', asker: who, to: 'copywriter', state: 'open',
+        turns: [{ by: 'copywriter', kind: 'ask', text: 'Which line?',
+          at: '2026-12-01T09:00:00.000Z' }] };
+      await askOrSilent(t, who, async () => { throw fault; },
+        (r) => r || undefined, () => {});
+      assert.deepEqual(t.calls.map((c) => c.end), [end]);
+    }
+  });
