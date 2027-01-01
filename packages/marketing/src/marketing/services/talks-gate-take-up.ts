@@ -11,7 +11,9 @@ import {
   marketingTalkPointed, marketingTalkSentBack, marketingTalkSentWhy,
   marketingTalkCalled, marketingTalkCalls,
   marketingTalkCallEnded, marketingTalkNotYet,
+  marketingTalkMute, marketingTalkSilenced, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
+import { heldForRuler } from "../../../../../tools/lib/ruler-quiet.mjs";
 import {
   marketingHolding, marketingPointsAsk, marketingPointsHoles,
 } from "@payroll/contract/holding";
@@ -93,6 +95,20 @@ function left(t: MarketingTalk, now: string): boolean {
 }
 
 /** How many were finished. One that fails is asked again next time. */
+/** `t` taken up by its manager, who may say nothing: it then waits. */
+async function up(t: MarketingTalk, seats: MarketingTalkSeats, now: string,
+  shelf: MarketingTalkShelf) {
+  let last = t;
+  try {
+    await shelf.put(await marketingTalkUp(t, seats, () => now,
+      async (x) => { await shelf.put(last = x); }));
+  } catch (e) {
+    await shelf.put(heldForRuler<MarketingTalk>({ marketingTalkCalls,
+      marketingTalkMute, marketingTalkNotYet, marketingTalkSilenced },
+    last, now, e));
+  }
+}
+
 export async function marketingGateTalksTakeUp(
   store: MarketingPorts["store"],
   client: string, seats: MarketingTalkSeats, now: string,
@@ -128,9 +144,7 @@ export async function marketingGateTalksTakeUp(
             shelf.put);
         } else {
           // each seat is asked where due: no other limit is kept
-          await shelf.put(await marketingTalkUp(marketingTalkForced(t),
-            shown,
-            () => now, shelf.put));
+          await up(marketingTalkForced(t), shown, now, shelf);
         }
         done += 1;
       }

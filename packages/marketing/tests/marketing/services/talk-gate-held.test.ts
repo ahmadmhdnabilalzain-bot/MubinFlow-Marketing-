@@ -145,3 +145,21 @@ describe("a woken side whose words are none", () => {
       expect(after.turns.length).toBeGreaterThan(t.turns.length + 1);
     });
 });
+
+describe("a gate talk whose manager says nothing", () => {
+  it("fails no sweep", async () => {
+    const all = { ...pointedSeats({ rule: async () => "", have: yes }),
+      seen: SEEN };
+    const store = marketingMemoryStore();
+    await marketingStoreTalks(store, C).put(marketingTalkForced(
+      marketingTalkOpen({ id: "g:ed", client: C, channel: "reader-panel",
+        opener: "arabic-editor", to: "copywriter",
+        question: "The line reads badly." }, AT)));
+    const out: unknown[] = [];
+    for (let n = 0; n < 6; n += 1) {
+      out.push(await marketingGateTalksTakeUp(store, C, all as never,
+        tick(store)).catch((e: Error) => e.message));
+    }
+    expect(out.filter((x) => typeof x === "string")).toEqual([]);
+  });
+});

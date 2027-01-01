@@ -6,6 +6,8 @@
 // and the manager's silence (talk-manager). The same command run again
 // (`rerun`) asks a side's no again too, on the same rhythm: a yes not
 // given may be given.
+// first: plain node reads the engine's sources with it
+import './node-ts.mjs';
 import { managerOwes, RULE_AGAIN } from './talk-manager.mjs';
 import { askerOwes } from './talk-asker.mjs';
 import { heldSides, makerOwes, NOTHING_NEW, sideHeld }

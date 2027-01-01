@@ -5,6 +5,7 @@
 // (people/held.json). A person's words release it, by `talk-reopen.mjs`,
 // which puts the ruling to the maker once more; a silent maker's is also
 // asked again by the order's clock.
+import { heldForRuler } from './ruler-quiet.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -202,12 +203,20 @@ async function release(v, t, seats, put, words, by) {
       kind: 'event', text: words, at: new Date().toISOString(),
       released: true }] });
   put(freed);
-  const { marketingTalkEnded, marketingTalkUp } = await import(
+  const engine = await import(
     '../../packages/engine/src/marketing/index.ts');
-  const after = await withOrderFile(v.orderFile, () => marketingTalkUp(freed,
-    seats ?? judgeSeats({ job: v.jobNumber }),
-    () => new Date().toISOString(), put));
-  put(marketingTalkEnded(after, new Date().toISOString()));
+  const now = () => new Date().toISOString();
+  let last = freed;
+  const keep = (x) => put(last = x);
+  let after;
+  try {
+    after = await withOrderFile(v.orderFile, () => engine.marketingTalkUp(
+      freed, seats ?? judgeSeats({ job: v.jobNumber }), now, keep));
+  } catch (e) {
+    // a silent manager is no error to the person: held for the clock
+    after = heldForRuler(engine, last, now(), e);
+  }
+  put(engine.marketingTalkEnded(after, now()));
 }
 
 /** The release of a held floor piece, from its verdict file; `by` is the
