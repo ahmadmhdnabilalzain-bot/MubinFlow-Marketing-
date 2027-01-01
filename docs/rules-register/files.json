@@ -32481,40 +32481,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/post-make.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// unread is never \"nothing was sent back\": the post waits ",
-    "⏎ // its day has come and a piece is still unsigned: never ",
-    "in silence"
-   ],
-   "check": "code",
-   "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/action-roads",
-     ".test.ts"
-    ]
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/post-make.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// unread is never \"nothing was sent back\": the post waits ",
-    "⏎ // its day has come and a piece is still unsigned: never ",
-    "in silence"
-   ],
-   "check": "code",
-   "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/action-roads",
-     ".test.ts"
-    ]
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/post-once.ts",
    "rules": 1,
    "kinds": "all",
