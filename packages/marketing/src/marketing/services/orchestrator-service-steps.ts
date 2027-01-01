@@ -45,11 +45,13 @@ async function ordersOf(store: MarketingStore, client: string,
 /** The view one order's steps are read from: the other orders' calendars
  * or plans, and what was made from them, are not in it. */
 function viewOf(v: MarketingView, others: ReadonlySet<string>,
-  alone: string | undefined): MarketingView {
+  artifact: string, job: string, unnamed: boolean): MarketingView {
   const docs = v.docs.filter((d) => {
-    // one on file that names no order is neither's where two are paid
-    if (d.envelope.artifact === alone) return !!d.jobNumber
-      && !others.has(d.jobNumber);
+    // another order's, of any period, is never this one's; one that names
+    // no order is this one's only where one order alone is paid
+    if (d.envelope.artifact === artifact) {
+      return d.jobNumber ? d.jobNumber === job : unnamed;
+    }
     return !d.jobNumber || !others.has(d.jobNumber) || (d.key === undefined
       && !SOLD.some(([a]) => a === d.envelope.artifact));
   });
@@ -75,8 +77,8 @@ async function split(store: MarketingStore, v: MarketingView,
   for (const o of orders) {
     if (o.job === undefined || o.closed) continue;
     const view = viewOf(v, new Set(orders.flatMap((x) =>
-      x.job && x.job !== o.job ? [x.job] : [])),
-    orders.length > 1 ? artifact : undefined);
+      x.job && x.job !== o.job ? [x.job] : [])), artifact, o.job,
+    orders.length === 1);
     const own = marketingStepsOf(view, await marketingTriggers(store, view));
     if (!own.ok) continue;
     const keys = keysOf(view, artifact);
@@ -126,7 +128,9 @@ export async function marketingServiceSteps(store: MarketingStore,
     }
     // one order, and it runs: the steps are already its own
     const one = orders.length === 1 ? orders[0]! : undefined;
-    if (one?.job !== undefined && !one.closed) {
+    if (one?.job !== undefined && !one.closed && !v.docs.some((d) =>
+      d.envelope.artifact === artifact && !!d.jobNumber
+      && d.jobNumber !== one.job)) {
       out = out.map((s) => s.artifact === artifact
         ? { ...s, order: one.job! } : s);
       continue;

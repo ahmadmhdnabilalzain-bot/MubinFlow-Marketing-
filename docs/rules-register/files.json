@@ -30109,6 +30109,10 @@
    "check": "code",
    "evidence": [
     [
+     "packages/marketing/tests/marketing/services/order-lookup",
+     "s.test.ts"
+    ],
+    [
      "packages/marketing/tests/marketing/services/sent-back-re",
      "leased.test.ts"
     ]
@@ -31624,11 +31628,12 @@
     "never guessed. ⏎ * where that names none (an old record is ",
     "never guessed). A row's step,"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-starts",
+     ".test.ts"
+    ]
    ]
   },
   {
@@ -31940,12 +31945,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/task-sector.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/order-starts",
+     ".test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/unread-moves",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/task-sector.",
+     "test.ts"
     ]
    ]
   },
@@ -32113,12 +32118,34 @@
   {
    "id": [
     "packages/marketing/src/marketing/services/orchestrator-s",
-    "teps.ts"
+    "ervice-steps.ts"
    ],
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// never another order's plan"
+    "// from its own documents, so that two orders never share ",
+    "one calendar. ⏎ // another order's, of any period, is ",
+    "never this one's; one that names"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-starts",
+     ".test.ts"
+    ]
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/orchestrator-s",
+    "teps.ts"
+   ],
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "* later calendar never puts another's out of force. */ ⏎ ",
+    "// its own, never that of another document of the same ",
+    "version"
    ],
    "check": "code",
    "evidence": [
@@ -32137,12 +32164,11 @@
     "packages/marketing/src/marketing/services/orchestrator-t",
     "asks.ts"
    ],
-   "rules": 4,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// The task of a step: made once, run once, and never run ",
-    "again when ⏎ // unread is never \"they said nothing\": the ",
-    "task waits"
+    "again when"
    ],
    "check": "code",
    "evidence": [
@@ -32168,8 +32194,8 @@
    "evidence": [
     "packages/marketing/tests/marketing/services/judge-flow.test.ts",
     [
-     "packages/marketing/tests/marketing/services/talk-b-words",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/order-lookup",
+     "s.test.ts"
     ]
    ]
   },
@@ -32190,15 +32216,19 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/order-of.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// before every task carried its order) they are the same ",
-    "only if one ⏎ // unknown is never taken as yes: the ",
-    "account manager is asked, once."
+    "only if the ⏎ // client has one order in all, read from ",
+    "its job records and never from"
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-lookup",
+     "s.test.ts"
+    ],
     "packages/marketing/tests/marketing/services/order-of.test.ts"
    ]
   },
@@ -32250,10 +32280,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/piece-work.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* order never passes on an earlier month's documents. */"
+    "* order never passes on an earlier month's documents. */ ⏎ ",
+    "* cannot be told is never passed over for an older one: ",
+    "none is taken. */"
    ],
    "check": "code",
    "evidence": [
@@ -32262,8 +32294,8 @@
      "ty.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/two-months-a",
-     "ds.test.ts"
+     "packages/marketing/tests/marketing/services/order-second",
+     ".test.ts"
     ]
    ]
   },
@@ -32465,11 +32497,12 @@
     "// client must act on, stored actions that still need a ",
     "person's"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-queue.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -32743,11 +32776,12 @@
    "words": [
     "// again, and the client is asked again. Never silent."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-lookup",
+     "s.test.ts"
+    ]
    ]
   },
   {
@@ -32762,6 +32796,10 @@
     [
      "packages/marketing/tests/marketing/services/ceiling-row.",
      "test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/order-lookup",
+     "s.test.ts"
     ]
    ]
   },
@@ -33213,11 +33251,12 @@
     "// never wrote is said to have written nothing; a part ",
     "that should be ⏎ * what a ruler reads is never cut. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-queue.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -33265,10 +33304,13 @@
    "check": "code",
    "evidence": [
     [
+     "packages/marketing/tests/marketing/services/order-lookup",
+     "s.test.ts"
+    ],
+    [
      "packages/marketing/tests/marketing/services/talk-ids-old",
      ".test.ts"
-    ],
-    "packages/marketing/tests/marketing/services/talk-ids.test.ts"
+    ]
    ]
   },
   {
@@ -33499,6 +33541,23 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/task-returned.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// unread is never \"they said nothing\": the task waits ⏎ ",
+    "// never another order's words; where it cannot be told, ",
+    "one row asks"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-lookup",
+     "s.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/toolhost-brief.ts",
    "rules": 1,
    "kinds": "all",
@@ -33719,7 +33778,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
+    "packages/marketing/tests/limits/allowed-cuts.json",
+    [
+     "packages/marketing/tests/marketing/services/order-lookup",
+     "s.test.ts"
+    ]
    ]
   },
   {
@@ -34393,6 +34456,10 @@
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-second",
+     ".test.ts"
+    ],
     [
      "packages/marketing/tests/marketing/services/reads-that-f",
      "ail.test.ts"
@@ -46112,7 +46179,7 @@
   },
   {
    "id": "packages/worker-service/src/silence.ts",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// the move on the document and tells the client. It never ",
@@ -46121,8 +46188,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/silence-choice.test.ts",
-    "packages/worker-service/tests/silence.test.ts"
+    "packages/worker-service/tests/order-silence.test.ts",
+    "packages/worker-service/tests/silence-choice.test.ts"
    ]
   },
   {

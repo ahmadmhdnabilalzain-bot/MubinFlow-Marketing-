@@ -246,7 +246,7 @@ type Back = { notes: readonly string[] };
 export async function marketingFilmWords<B extends Back>(
   tx: MarketingStoreOps, client: string, s: { kind: string;
     artifact: string; version: number; key?: string | undefined },
-  back: B | undefined, work: MarketingWork): Promise<B | undefined> {
+  back: B | undefined, work: MarketingWork = {}): Promise<B | undefined> {
   if (!back || s.kind !== "submit" || s.artifact !== "video-deliverable"
     || s.key === undefined) return back;
   const key = marketingSlotKey(s.key);

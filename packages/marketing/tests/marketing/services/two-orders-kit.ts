@@ -49,7 +49,7 @@ export async function exported(r: R, of: { piece?: string; n?: number;
     ...(of.work ? { work: of.work } : {}),
     profile: "instagram.carousel-item", outcome: "done",
     at: of.at ?? "2026-12-06T09:00:00Z" });
-  expect(w.ok).toBe(true);
+  expect(w.ok ? "" : w.message).toBe("");
 }
 export const posts = async (r: R) => ((await S(r).list(r.client,
   "post")) as any).records.map((x: any) => [x.record.jobNumber ?? "-",

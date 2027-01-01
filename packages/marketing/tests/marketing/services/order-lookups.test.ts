@@ -8,7 +8,7 @@ import {
 } from "../../../src/marketing/services/task-returned";
 import { marketingHeldBack }
   from "../../../src/marketing/services/held-again";
-import { declaredOf }
+import { marketingDeclaredOf }
   from "../../../src/marketing/services/orchestrator-steps";
 import { budgetOk }
   from "../../../src/marketing/services/orchestrator-run";
@@ -94,7 +94,7 @@ describe("a task's own document", () => {
         status: "signed-off" } });
     const v = view([plan(J1, 1, "piece-carries-arabic"),
       plan(J2, 2, "piece-is-video")]);
-    expect(declaredOf(v, KEY, J1)).not.toContain("piece-is-video");
+    expect(marketingDeclaredOf(v, KEY, J1)).not.toContain("piece-is-video");
   });
 
   it("has the piece of its step's order", async () => {
