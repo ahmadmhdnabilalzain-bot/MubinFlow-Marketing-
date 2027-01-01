@@ -860,6 +860,13 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: "agent",
       },
       {
+        artifact: "production-plan",
+        status: "signed-off",
+        when: "the piece is a still picture",
+        whenId: "piece-is-still",
+        holdsWhen: "agent",
+      },
+      {
         artifact: "arabic-brand-sheet",
         status: "signed-off",
         when: "the piece carries Arabic",
@@ -1414,6 +1421,13 @@ export const MARKETING_PIECE_DECLARES = {
   video: ["asset-carries-copy", "piece-is-video"],
 } as const;
 
+/** The conditions a slot of one content type declares besides. */
+export const MARKETING_PIECE_TYPE_DECLARES = {
+  carousel: ["piece-is-still"],
+  static: ["piece-is-still"],
+  "story-set": ["piece-is-still"],
+} as const;
+
 /** The conditions the language of a slot declares of its piece. */
 export const MARKETING_PIECE_LANGUAGES = {
   ar: ["piece-carries-arabic"],
@@ -1454,7 +1468,7 @@ export const MARKETING_PIECE_DOCUMENTS = {
 export const MARKETING_PIECE_STARTS_WHEN = {
   "composite-pass": ["piece-needs-compositing"],
   "generation-plan": ["piece-is-generated"],
-  "production-plan": ["piece-is-generated", "piece-is-video"],
+  "production-plan": ["piece-is-generated", "piece-is-still", "piece-is-video"],
 } as const;
 
 /** What a document that has reached a status starts, by its key. */

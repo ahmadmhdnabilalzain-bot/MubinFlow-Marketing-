@@ -2,6 +2,13 @@
 
 Part 6 of 7.
 
+#### `project-plan`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: roadmap-90d, marketing-strategy, client-brief, onboarding-pack,
+content-pillars.
+
 #### `status-report`
 Service: always. Cadence: weekly.
 Client approval: none. Release: no.
@@ -77,8 +84,9 @@ Client approval: unless-standing, waived by released-content-calendar. Release:
 yes, by client.
 Screen: batch, handover.
 Needs: creative-brief, creative-direction, brand-guidelines, copy-deliverable
-(asset-carries-copy), generation-plan (piece-is-generated), arabic-brand-sheet
-(piece-carries-arabic), logo-routes (logo-sold-alone).
+(asset-carries-copy), generation-plan (piece-is-generated), production-plan
+(piece-is-still), arabic-brand-sheet (piece-carries-arabic), logo-routes
+(logo-sold-alone).
 
 #### `video-brief`
 Service: always. Cadence: per-campaign.
@@ -276,9 +284,3 @@ Service: search-keywords. Cadence: quarterly.
 Client approval: none. Release: no.
 Screen: none.
 Needs: research-dossier, marketing-strategy.
-
-#### `assessment-website`
-Service: website. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
