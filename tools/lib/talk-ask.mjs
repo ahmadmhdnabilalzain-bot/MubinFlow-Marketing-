@@ -66,12 +66,13 @@ async function takeBackNew(r, t) {
 
 /** The engine does not time the manager's word once its ruling is
  * confirmed: it is asked where the manager was never called, or answered
- * and since then the work was refused or its maker asked about it. */
+ * and since then the work was refused, its maker asked about it, or a
+ * person released the talk. */
 function refusedSince(r, t, who, due) {
   if (who !== t.ruler || !due(t)) return false;
   const last = r.marketingTalkCalls(t).filter((c) => c.by === who).at(-1);
   return !last || (last.end === 'answered' && t.turns.slice(last.seen)
-    .some((x) => (x.by === t.asker && x.refusal && !x.silent)
+    .some((x) => x.released || (x.by === t.asker && x.refusal && !x.silent)
       || (x.by === t.to && x.text.startsWith(ASKS))));
 }
 
