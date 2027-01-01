@@ -101,16 +101,21 @@ test('a ruled talk left unconfirmed: one row from the first run, nothing '
 });
 
 test('held, released, the same drawing goes on and the row goes',
-  async () => {
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const w = inFolder();
     assert.equal((await w.go()).ok, false);
     assert.equal([...w.kept.values()][0].waiting, true);
     const before = w.drawn;
     w.talks[w.talks.length - 1] = reopen(w.talks.at(-1), 'Ask it now.');
-    // released and still silent: held again, one row, nothing drawn
+    // released and still silent: it waits, one row, nothing drawn, and
+    // the clock comes back to it
     assert.equal((await w.go()).ok, false);
     assert.equal(w.rows().length, 1);
-    w.talks[w.talks.length - 1] = reopen(w.talks.at(-1), 'Once more.');
+    assert.equal(w.rows()[0].clock, true);
+    assert.equal(w.drawn, before, 'drawn while waiting');
+    // the seat's next time: ten minutes after its last call
+    t.mock.timers.setTime(Date.now() + 11 * 60_000);
     w.has = true;
     const done = await w.go();
     assert.equal(done.ok, true, done.faults?.join());

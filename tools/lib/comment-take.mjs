@@ -150,6 +150,10 @@ async function ruleOpenTalks(ask, talks, save, again) {
       // a call that broke is asked again by the clock, as a silence is
       throw noAnswer(`${e.message} (${lost})`);
     });
+    // a yes still owed: the clock comes back, and nothing is closed on it
+    if (done.state !== 'confirmed') {
+      throw noAnswer(`talk ${done.id}: not yet confirmed`);
+    }
     ruled.push(...done.turns.filter((x) => x.kind === 'ruling')
       .map((x) => x.text));
   }

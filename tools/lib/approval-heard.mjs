@@ -24,6 +24,12 @@ export function saysWhy(run, t, who) {
     || (who === now.ruler && rulerAsks(now) > 0);
 }
 
+/** The clock of the run's calls: its own where it brings one. */
+const clockOf = (run) => {
+  const now = run.now ?? (() => new Date().toISOString());
+  return { instant: now(), now };
+};
+
 /** What `read` takes from `who`'s answer to `input`, asked once: LATER
  * where it cannot be read. On a talk still open the call is timed by the
  * talk's clock and on its record; the maker's word on ruled work is no turn
@@ -32,7 +38,7 @@ export async function askSeat(run, was, who, input, read) {
   const t = run.open?.(was.id) ?? was;
   const ask = () => heard(run, input, saysWhy(run, t, who));
   if (t.state === 'confirmed') return read(await ask()) || LATER;
-  const got = await runTime.run({ instant: run.now(), now: run.now }, () =>
+  const got = await runTime.run(clockOf(run), () =>
     askUntil(t, who, ask, read, run.save));
   return got || LATER;
 }
@@ -45,7 +51,7 @@ export async function wordOf(run, was, input) {
   const t = run.open?.(was.id) ?? was;
   let empty = false;
   // the run's clock is the clock of its calls
-  const got = await runTime.run({ instant: run.now(), now: run.now }, () =>
+  const got = await runTime.run(clockOf(run), () =>
     askUntil(t, t.to, async () => {
       const reply = await heard(run, input, saysWhy(run, t, t.to));
       empty = typeof reply?.words === 'string' && !reply.words.trim();
@@ -53,5 +59,6 @@ export async function wordOf(run, was, input) {
     }, (r) => String(r?.words ?? '').trim() || undefined, run.save));
   // not due: it waits; no words at all are the talk's to refuse
   if (got === LATER) return empty ? '' : LATER;
-  return got !== undefined ? got : heldSilent(t, t.to, run.save, run.now());
+  return got !== undefined ? got
+    : heldSilent(t, t.to, run.save, clockOf(run).instant);
 }
