@@ -64,11 +64,16 @@ async function orderCase(h: Host, client: string, of: string) {
  * the seat and step, to operations, on the operator's own file (our own
  * client where none is set: it is never only logged). */
 export function watchLostRulings(h: Host, operator: string | undefined) {
-  type At = { role?: string; step?: string; job?: string };
+  type At = { role?: string; step?: string; job?: string;
+    client?: string; order?: string };
   const seat = (at: At) =>
     `${at.role ?? "a seat"} at ${at.step ?? "no step"}`;
-  const subject = (at: At) =>
-    `ruling with no order: ${seat(at)}, job ${at.job ?? "none"}`;
+  // with no job, whose it is keeps two clients off one row
+  const subject = (at: At) => {
+    const whose = at.job ? undefined : at.client ?? at.order;
+    return `ruling with no order: ${seat(at)}, job ${at.job ?? "none"}`
+      + (whose ? `, ${whose}` : "");
+  };
   const say = (e: unknown) =>
     console.error(`[rulings] no row: ${String(e)}`);
   const own = operator ?? "operator-own";

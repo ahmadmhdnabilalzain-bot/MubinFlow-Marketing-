@@ -1,9 +1,11 @@
 // LEDGER 5dp: words that cannot be read, or a chat that names no one
 // order, are a silence with one row, never a failed call; the ruling goes
 // on once they can be read and the row closes.
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import type { ProdHost } from "../src/build";
-import { forOrder, inChat } from "../src/order-words";
+import { forOrder, inChat, watchLostRulings }
+  from "../src/order-words";
+import { withUsage } from "../../../tools/lib/usage.mjs";
 import { asRuling } from "../../../tools/lib/ruling-model.mjs";
 import { chatFirst, ruledTask } from "../../../tools/lib/ruling-case.mjs";
 import { freshDb, host } from "./kit";
@@ -65,4 +67,16 @@ it("a chat that names no one order: the same", async () => {
 it("no words on file is a silence too", async () => {
   const w = await world([]);
   await silent(() => forOrder(w.h, "c1", "o1", "website", rule));
+}, 60_000);
+
+it("two clients' lost rulings with no job keep their own rows", async () => {
+  const w = await world([]);
+  watchLostRulings(w.h, "c1");
+  const lost = (more: object) => expect(withUsage({ role: "quality-reviewer",
+    step: "release-gate", ...more }, rule)).rejects.toThrow(/no order/);
+  await lost({ client: "C-0001" });
+  await lost({ client: "C-0002" });
+  await vi.waitFor(async () => expect((await w.rows()).map((r) => r.subject)
+    .sort()).toEqual(["C-0001", "C-0002"].map((c) => "ruling with no order: "
+    + `quality-reviewer at release-gate, job none, ${c}`)));
 }, 60_000);
