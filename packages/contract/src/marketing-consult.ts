@@ -131,6 +131,8 @@ const Turn = z.strictObject({
   reasked: z.boolean().optional(),
   /** A hold for saying nothing: waking the seat lifts it. */
   silent: z.boolean().optional(),
+  /** Read in the asker's place: its yes or no stands as the asker's. */
+  takes: z.boolean().optional(),
   /** A file of the ruled work is not as it was: held until put back. */
   changed: z.literal(true).optional(),
 });

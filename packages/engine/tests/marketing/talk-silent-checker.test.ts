@@ -1,0 +1,79 @@
+// Rule (e) (talk-calls.ts): a checker silent four times since its last
+// word gives way, and the ruler reads the same work in its place.
+import { describe, expect, it } from "vitest";
+import * as r from "../../src/marketing";
+import { marketingTalkForced } from "../../src/marketing/talk-verdict";
+
+const T0 = Date.parse("2027-01-01T09:00:00.000Z");
+const iso = (min: number) => new Date(T0 + min * 60_000).toISOString();
+const ASKER = "quality-reviewer", MAKER = "generation-specialist";
+const ok = (m: r.MarketingTalkMove) => {
+  if (!m.ok) throw new Error(m.why);
+  return m.talk;
+};
+
+/** A ruling that does not stand, and the maker's new version filed. */
+function filed(): r.MarketingTalk {
+  let t = marketingTalkForced(r.marketingTalkOpen({ id: "o1:piece",
+    client: "demo", channel: "consult", opener: ASKER, to: MAKER,
+    question: "Too cold." }, iso(0)));
+  t = ok(r.marketingTalkRule(t, t.ruler!, "Warm it.", iso(0), false));
+  for (const side of [ASKER, MAKER] as const) {
+    t = ok(r.marketingTalkConfirm(t, side, "I have it.", iso(0)));
+  }
+  return ok(r.marketingTalkFile(t, "version 2", iso(0)));
+}
+
+/** Clock passes every ten minutes; each seat called ends as `end`. */
+function run(t: r.MarketingTalk, from: number, to: number,
+  end: "silent" | "failed") {
+  const calls: string[] = [];
+  for (let min = from; min <= to; min += 10) {
+    const due = r.marketingTalkWakeAt(t);
+    if (due === undefined || due > iso(min)) continue;
+    const w = r.marketingTalkWake(t, iso(min));
+    t = w.talk;
+    for (const who of w.all) {
+      calls.push(`${who}@${min}`);
+      t = r.marketingTalkCalled(t, who, "read", iso(min));
+      t = r.marketingTalkCallEnded(t, who, end);
+    }
+  }
+  return { t, calls, by: calls.map((c) => c.split("@")[0]) };
+}
+
+describe("a silent checker", () => {
+  it("gives way to the ruler after its fourth silence", () => {
+    const got = run(filed(), 10, 1500, "silent");
+    expect(got.by.slice(0, 4)).toEqual([ASKER, ASKER, ASKER, ASKER]);
+    expect(got.by[4]).toBe(got.t.ruler);
+    expect(got.by.slice(4)).not.toContain(ASKER);
+    expect(r.marketingTalkReader(got.t)).toBe(got.t.ruler);
+  });
+  it("a failed read is no silence", () => {
+    const got = run(filed(), 10, 3000, "failed");
+    expect(new Set(got.by)).toEqual(new Set([ASKER]));
+    expect(got.by.length).toBeGreaterThan(6);
+    expect(r.marketingTalkReader(got.t)).toBe(ASKER);
+  });
+  it("takes the ruler's yes as the checker's, in its own name", () => {
+    const { t } = run(filed(), 10, 1500, "silent");
+    const done = ok(r.marketingTalkRead(t, t.ruler!, true, "Warm.",
+      iso(1510)));
+    expect(done.acted).toBe(iso(1510));
+    expect(done.turns.at(-1)).toMatchObject({ by: t.ruler, takes: true });
+  });
+  it("sends a new version to the checker first again", () => {
+    const { t } = run(filed(), 10, 1500, "silent");
+    const no = ok(r.marketingTalkRead(t, t.ruler!, false, "Still cold.",
+      iso(1510)));
+    expect(r.marketingTalkUnmet(no)).toBe(1);
+    const again = ok(r.marketingTalkFile(no, "version 3", iso(1520)));
+    expect(r.marketingTalkReader(again)).toBe(ASKER);
+    expect(run(again, 1530, 1900, "silent").by[0]).toBe(ASKER);
+  });
+  it("the checker cannot be read over while it still speaks", () => {
+    expect(r.marketingTalkRead(filed(), "managing-director", true, "Yes.",
+      iso(5)).ok).toBe(false);
+  });
+});

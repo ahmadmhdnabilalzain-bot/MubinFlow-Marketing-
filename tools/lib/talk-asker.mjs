@@ -4,10 +4,6 @@
 // the manager has it. A no is never a silence.
 import { sinceRelease } from './talk-manager.mjs';
 
-/** The engine's MARKETING_RULER_SILENCES, written here because plain node
- * loads this file with no loader; a test holds the two equal. */
-export const SILENCES = 4;
-
 /** The turn that keeps what was made and not yet read, if any. Only the
  * asker's own no on the work ends that; having a later ruling does not. */
 function kept(t) {
@@ -28,21 +24,11 @@ export const askerOwes = (t) => {
   return !!turn && !after.some((x) => x.reasked);
 };
 
-/** True where the asker stayed silent all its times since its last
- * answer. The manager is asked once; after that the work waits for the
- * asker, at the clock's times, without end: a silence is never a try, and
- * a check that failed or was not due is no silence. */
-export function askerSpent(t) {
-  if (!kept(t).turn) return false;
-  const now = sinceRelease(t);
-  // the asker's place may be taken by another, who then answers for it
-  const its = (x) => x.by === t.asker || x.takes;
-  const answered = now.findLastIndex((x) => its(x) && !x.silent
-    && (x.kind === 'confirm' || (x.kind === 'again' && x.refusal)));
-  const on = now.slice(answered + 1);
-  return !on.some((x) => x.kind === 'ruling')
-    && on.filter((x) => its(x) && x.silent).length >= SILENCES;
-}
+/** True where the manager reads the kept work in the asker's place: the
+ * engine's rule (e) says who reads (`r` is the engine, handed in, as plain
+ * node loads this file with no loader). */
+export const askerSpent = (r, t) => !!kept(t).turn
+  && r.marketingTalkReader(t) !== t.asker;
 
 /** The silent turn a check of `now` added since `had` turns, stamped with
  * the talk's own time and the work it was asked about. */

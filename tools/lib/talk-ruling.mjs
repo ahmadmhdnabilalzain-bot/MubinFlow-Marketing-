@@ -342,7 +342,7 @@ export function failedTries(t) {
 /** A wake for the silent asker: the same work, one asking; past its
  * wakes the manager answers on that work. */
 async function recheck(r, t, spec, at, file, act) {
-  if (askerSpent(t)) return again(r, t, spec, at, file);
+  if (askerSpent(r, t)) return again(r, t, spec, at, file);
   const { made } = owedCheck(t);
   const now = structuredClone(t);
   let yes;

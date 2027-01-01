@@ -132,7 +132,7 @@ async function takeBackNew(r, t) {
 function askedSince(r, t, who, due) {
   if (who !== t.ruler || !due(t)) return false;
   const last = r.marketingTalkCalls(t).filter((c) => c.by === who).at(-1);
-  if (!last || askerSpent(t)) return true;
+  if (!last || askerSpent(r, t)) return true;
   const since = t.turns.slice(last.seen);
   if (since.some((x) => x.reasked && (x.wakes ?? x.by) === who)) return true;
   return last.end === 'answered' && since.some((x) => x.released
