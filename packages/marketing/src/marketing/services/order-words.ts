@@ -3,7 +3,7 @@
 import type { MarketingStore } from "../ports";
 import {
   MARKETING_WORD_KINDS, marketingChangeJob, type MarketingChangeAbout,
-  type MarketingLinks, type MarketingSaid,
+  type MarketingLinks, type MarketingSaid, type MarketingSaidState,
 } from "./order-words-kinds";
 
 type Read = Pick<MarketingStore, "list">;
@@ -15,7 +15,19 @@ async function links(store: Read, client: string): Promise<MarketingLinks> {
   const actions = await listed<{ id: string; jobNumber?: string }>(store,
     client, "action");
   const docs = await listed<Doc>(store, client, "document");
+  const answers = await listed<{ id: string; givenBack?: boolean;
+    asItWas?: object }>(store, client, "post-answer");
+  type Ref = { artifact: string; version: number };
+  const newer = (r: Ref) => docs.some((d) =>
+    d.envelope.artifact === r.artifact && d.envelope.version > r.version);
   return {
+    changed: (r): MarketingSaidState => {
+      const a = answers.find((x) => x.id === r["id"]);
+      if (a?.asItWas || a?.givenBack) return "refused";
+      const about = (r["about"] ?? {}) as Ref & { returned?: Ref[] };
+      const sent = about.returned ?? (about.artifact ? [about] : []);
+      return sent.length && sent.every(newer) ? "done" : "open";
+    },
     action: (id) => actions.find((a) => a.id === id)?.jobNumber,
     document: (artifact, version) => docs.find((d) =>
       d.envelope.artifact === artifact
@@ -41,26 +53,28 @@ Promise<T[]> {
 export type MarketingOrderWords = {
   /** The order: `of` may be one of its job numbers. */
   order: string | undefined; said: MarketingSaid[]; floors: unknown[];
+  /** The client has more than one order. */
+  several: boolean;
   /** The client's words that name no order, for every order of theirs. */
-  loose: { kind: string; at: string; text: string }[] };
+  loose: Loose[] };
+type Loose = { kind: string; at: string; text: string;
+  state?: MarketingSaidState | undefined };
 
-/** Everything said on the order `of`, oldest first. With no order named
- * (or a job of none), all of it only where the client has at most one. */
-export async function marketingOrderWords(store: Read, client: string,
-  of: string | undefined): Promise<MarketingOrderWords> {
+const byTime = <T extends { at: string }>(all: T[]) =>
+  all.sort((a, b) => a.at.localeCompare(b.at));
+
+async function everything(store: Read, client: string,
+  of: string | undefined) {
   const jobs = await listed<Job>(store, client, "job");
-  const job = jobs.find((j) => j.number === of);
-  const order = job?.order ?? of;
-  // a job opened for no order names none: as where none is given
-  const unnamed = of === undefined || (job !== undefined && !job.order);
+  const order = jobs.find((j) => j.number === of)?.order ?? of;
   const mine = new Set(jobs.filter((j) => j.order === order
     || j.number === of).map((j) => j.number));
   const serviceOf = new Map(jobs.map((j) => [j.number, j.kind]));
   const said: MarketingSaid[] = [];
+  const all: MarketingSaid[] = [];
   const floors: unknown[] = [];
   const orders = new Set<string>(jobs.flatMap((j) => j.order ?? []));
-  const all: MarketingSaid[] = [];
-  const loose: MarketingOrderWords["loose"] = [];
+  const loose: Loose[] = [];
   const via = await links(store, client);
   for (const [kind, readKind] of Object.entries(MARKETING_WORD_KINDS)) {
     for (const r of await listed<Parameters<typeof readKind>[0]>(store,
@@ -69,45 +83,79 @@ export async function marketingOrderWords(store: Read, client: string,
       if (r["client"] !== undefined && r["client"] !== client) continue;
       const got = readKind(r, via);
       loose.push(...(got.loose ?? []).map((l) =>
-        ({ kind, at: l.at, text: l.text })));
+        ({ kind, at: l.at, text: l.text, state: l.state })));
       if (got.order) orders.add(got.order);
       const own = mine.has(got.job ?? "");
       for (const t of got.said) {
-        const line = { ...t,
-          service: t.service ?? serviceOf.get(got.job ?? "") };
-        all.push(line);
         const at = t.order ?? got.order
           ?? jobs.find((j) => j.number === got.job)?.order;
+        const line = { ...t, order: at,
+          service: t.service ?? serviceOf.get(got.job ?? "") };
         if (own || (order !== undefined && at === order)) said.push(line);
         // tied to nothing that has an order: every order reads it
         else if (at === undefined && t.from === "client") {
-          loose.push({ kind, at: t.at, text: t.text });
+          loose.push({ kind, at: t.at, text: t.text, state: t.state });
+          continue;
         }
+        all.push(line);
       }
       if (r["floor"] && got.order === order) floors.push(r["floor"]);
     }
   }
-  const whole = unnamed && orders.size < 2;
-  const picked = whole ? all : said;
-  const apart = whole ? loose.filter((l) =>
-    !all.some((t) => t.at === l.at && t.text === l.text)) : loose;
-  return { order, floors, loose: apart.sort((a, b) =>
-    a.at.localeCompare(b.at)),
-    said: picked.sort((a, b) => a.at.localeCompare(b.at)) };
+  return { jobs, order, said, all, floors, orders, loose };
 }
+
+/** Everything said on the order `of`, oldest first. With none named (or
+ * a job of none): the client's one order's; with several, all of it for a
+ * matter that is the client's `whole`, else nothing is ruled. */
+export async function marketingOrderWords(store: Read, client: string,
+  of: string | undefined, whole = false): Promise<MarketingOrderWords> {
+  const got = await everything(store, client, of);
+  const job = got.jobs.find((j) => j.number === of);
+  // a job opened for no order names none: as where none is given
+  const unnamed = of === undefined || (job !== undefined && !job.order);
+  const several = got.orders.size > 1;
+  if (unnamed && several && !whole) {
+    throw new Error(`no ruling: the matter belongs to one order, and which `
+      + `of the client's ${got.orders.size} orders cannot be told`);
+  }
+  return { order: got.order, floors: got.floors, several,
+    loose: byTime(got.loose),
+    said: byTime(unnamed ? got.all : got.said) };
+}
+
+const day = (at: string) => at.slice(0, 10) || "no date";
 
 /** One line of what was said, as a ruler reads it. */
 export const marketingSaidLine = (t: MarketingSaid): string =>
-  `${t.from === "client" ? "Client" : "Agency"}`
-  + `${t.service ? ` (${t.service})` : ""}: ${t.text}`;
+  `${day(t.at)}, ${t.from === "client" ? "Client" : "Agency"}`
+  + `${t.service ? ` (${t.service})` : ""}: ${t.text}`
+  + `${t.state ? ` [${t.state}]` : ""}`;
 
 const LOOSE = "The client's words that name no order:";
 
-/** All a ruler reads of what was said: the order's, then what names no
- * order, under its own heading. */
-export const marketingWordsShown = (w: {
-  said: readonly MarketingSaid[];
-  loose: MarketingOrderWords["loose"] }): string[] => [
-  ...w.said.map(marketingSaidLine),
+/** One order's lines, then the newest of the client's that still stands. */
+function block(said: readonly MarketingSaid[]): string[] {
+  const last = said.filter((t) => t.from === "client"
+    && t.state !== "refused").at(-1);
+  return [...said.map(marketingSaidLine), ...last
+    ? [`What stands now: ${marketingSaidLine(last)}`] : []];
+}
+
+/** All a ruler reads of what was said. Words that name no order stand
+ * under their own heading where the client has more than one; `headed`:
+ * each order's words under its own. */
+export function marketingWordsShown(w: {
+  said: readonly MarketingSaid[]; loose: Loose[];
+  several: boolean }, headed = false): string[] {
+  if (!w.several) {
+    return block(byTime([...w.said, ...w.loose.map((l) =>
+      ({ from: "client", text: l.text, at: l.at, state: l.state }))]));
+  }
+  const orders = headed ? [...new Set(w.said.map((t) => t.order!))] : [];
+  return [...headed ? orders.flatMap((o) => [`Order ${o}:`,
+    ...block(w.said.filter((t) => t.order === o))]) : block(w.said),
   ...w.loose.length ? [LOOSE, ...w.loose.map((l) =>
-    `${l.at.slice(0, 10) || "no date"}, ${l.kind}: ${l.text}`)] : []];
+    `${day(l.at)}, ${l.kind}: ${l.text}`
+    + `${l.state ? ` [${l.state}]` : ""}`)] : []];
+}

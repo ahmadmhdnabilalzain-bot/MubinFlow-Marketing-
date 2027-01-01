@@ -8,7 +8,10 @@ type Rec = Record<string, unknown> & {
   text?: { en?: string }; };
 /** One thing said on an order; `service` where the record names one. */
 export type MarketingSaid = { from: string; text: string; at: string;
-  service?: string | undefined; order?: string | undefined };
+  service?: string | undefined; order?: string | undefined;
+  state?: MarketingSaidState | undefined };
+/** Where a word stands, where its record says. */
+export type MarketingSaidState = "open" | "done" | "refused";
 /** What ties a record to an order, and what was said in it. */
 export type MarketingKind = { order?: string | undefined;
   job?: string | undefined; said: MarketingSaid[];
@@ -17,6 +20,7 @@ export type MarketingKind = { order?: string | undefined;
 
 /** The job a piece's action or a document belongs to. */
 export type MarketingLinks = {
+  changed: (r: Record<string, unknown>) => MarketingSaidState;
   action: (id: unknown) => string | undefined;
   document: (artifact: unknown, version: unknown) => string | undefined };
 
@@ -26,6 +30,10 @@ const one = (text: unknown, at: unknown): MarketingSaid[] => s(text)
 // a rebought service keeps its chat: each mark ends an earlier order's
 // turns. An earlier order with no id on file is nobody's to be shown.
 const MARK = "[the client ordered this service again]";
+/** The turns of the order a chat is on now: those after its last mark. */
+export const marketingOwnTurns = <T extends { text: string }>(
+  turns: readonly T[]): T[] =>
+  turns.slice(turns.map((t) => t.text).lastIndexOf(MARK) + 1);
 const chat = (r: Rec): MarketingKind => {
   const turns = r.turns ?? [];
   const marks = turns.filter((t) => t.text === MARK).length;
@@ -38,17 +46,22 @@ const chat = (r: Rec): MarketingKind => {
         : earlier[earlier.length - marks + seen] ?? "";
       return { ...t, service: s(r["service"]),
         ...(marks ? { order: of } : {}) };
-    }) };
+    }).filter((t) => t.text !== MARK) };
 };
 const onJob = (text: string, at = "at") => (r: Rec): MarketingKind => ({
   job: s(r["jobNumber"]), said: one(r[text], r[at]) });
 
+const stated = (said: MarketingSaid[], state?: MarketingSaidState) =>
+  state ? said.map((t) => ({ ...t, state })) : said;
+const shut = (r: Rec): MarketingSaidState =>
+  r["state"] === "closed" ? "done" : "open";
+
 // words on an order, else words that name none
 const tied = (r: Rec, job: string | undefined, text: unknown,
-  at: unknown): MarketingKind => {
+  at: unknown, state?: MarketingSaidState): MarketingKind => {
   const order = s(r["order"]);
-  return order || job ? { order, job, said: one(text, at) }
-    : { said: [], loose: one(text, at) };
+  const said = stated(one(text, at), state);
+  return order || job ? { order, job, said } : { said: [], loose: said };
 };
 /** What a change hangs on. */
 export type MarketingChangeAbout = { type?: unknown; action?: unknown;
@@ -62,7 +75,7 @@ export const marketingChangeJob = (about: MarketingChangeAbout,
 
 const change = (r: Rec, links: MarketingLinks): MarketingKind =>
   tied(r, marketingChangeJob((r["about"] ?? {}) as MarketingChangeAbout,
-    links), r["wordsData"], r["at"]);
+    links), r["wordsData"], r["at"], links.changed(r));
 
 /** Kinds that keep a client's words, and how to read them. */
 export const MARKETING_WORD_KINDS: Record<string,
@@ -73,16 +86,18 @@ export const MARKETING_WORD_KINDS: Record<string,
   "concept-adjustment": onJob("said"),
   "job-adjustment": (r) => ({ job: s(r["jobNumber"]),
     said: one(r["said"] ?? r["request"], r["askedAt"]) }),
-  "help-ticket": onJob("words"),
+  "help-ticket": (r) => ({ job: s(r["jobNumber"]),
+    said: stated(one(r["words"], r["at"]), shut(r)) }),
   "support-entry": (r) => ({ order: s(r["order"]),
-    said: one(r["message"], r["at"]) }),
+    said: stated(one(r["message"], r["at"]), shut(r)) }),
   "client-message": (r) => ({ job: s(r["jobNumber"]), said:
     r["direction"] === "in" ? one(r.text?.en, r["at"]) : [] }),
   "service-order": (r) => ({ order: s(r["id"]),
     said: one(r["inquiry"], r["paidAt"]) }),
   "client-change": change,
   "client-request": (r) => tied(r, undefined, r["wordsData"], r["at"]),
-  "revision-order": (r) => tied(r, undefined, r["wordsData"], r["at"]),
+  "revision-order": (r) => tied(r, undefined, r["wordsData"], r["at"],
+    r["state"] === "declined" ? "refused" : "open"),
   intake: (r) => tied(r, undefined, r["notesData"], ""),
   "customer-material": (r) => r["givenBy"] === "client"
     ? tied(r, undefined, r["textData"], r["receivedOn"]) : { said: [] },

@@ -9,6 +9,7 @@ import { MarketingUnread } from "./talks-read";
 import {
   marketingOrderWords, marketingWordsShown,
 } from "./order-words";
+import { marketingOwnTurns } from "./order-words-kinds";
 
 type Store = MarketingPorts["store"];
 type Said = { from: string; text: string; at: string };
@@ -17,13 +18,17 @@ type Said = { from: string; text: string; at: string };
  * who said it; [] where the client wrote nothing on it. `live`: the
  * turns of the chat in hand. */
 export async function marketingChatted(store: Store, client: string,
-  of: string | undefined, live: readonly Said[] = []): Promise<string[]> {
-  const { said, loose } = await marketingOrderWords(store, client, of);
-  const all = [...said, ...live.filter((t) =>
-    !said.some((s) => s.at === t.at && s.text === t.text))]
+  of: string | undefined, live: readonly Said[] = [],
+  whole = false): Promise<string[]> {
+  const got = await marketingOrderWords(store, client, of, whole);
+  const { said, loose, several } = got;
+  const all = [...said, ...marketingOwnTurns(live).filter((t) =>
+    !said.some((s) => s.at === t.at && s.text === t.text))
+    .map((t) => ({ ...t, order: got.order }))]
     .sort((a, b) => a.at.localeCompare(b.at));
   return loose.length || all.some((t) => t.from === "client")
-    ? marketingWordsShown({ said: all, loose }) : [];
+    ? marketingWordsShown({ said: all, loose, several },
+      whole && of === undefined) : [];
 }
 
 /** One row for the client's missing words: answered with them still
@@ -71,13 +76,14 @@ export const MARKETING_NO_WORDS = "The client has written nothing in "
  * beside answer, and the chat, oldest first; null where the client
  * wrote nothing. `live`: the turns of a chat in hand. */
 async function words(store: Store, client: string,
-  of: string | undefined, form: object, live: readonly Said[]):
+  of: string | undefined, form: object, live: readonly Said[],
+  whole = false):
   Promise<string | null> {
   const filled = Array.isArray(form) ? form.map(String)
     : Object.entries(form).map(([q, a]) =>
       `${q}: ${typeof a === "string" ? a : JSON.stringify(a)}`);
   const said = await told(store, client, `words of ${client} unread`,
-    () => marketingChatted(store, client, of, live));
+    () => marketingChatted(store, client, of, live, whole));
   if (!filled.length && !said.length) return null;
   return [...filled.length
     ? ["The form, as the client filled it:", ...filled] : [],
@@ -90,8 +96,13 @@ async function words(store: Store, client: string,
  * nothing is said to have, so no talk waits on words that never come. */
 export async function marketingRulerWords(store: Store, client: string,
   of: string | undefined, form: object = {},
-  live: readonly Said[] = []): Promise<string> {
-  return await words(store, client, of, form, live) ?? MARKETING_NO_WORDS;
+  live: readonly Said[] = [], whole = false): Promise<string> {
+  const got = await words(store, client, of, form, live, whole);
+  if (got !== null) return got;
+  // "nothing" is said only of what was looked at
+  return of !== undefined
+    && (await marketingOrderWords(store, client, of)).several
+    ? "The client has written nothing on this order." : MARKETING_NO_WORDS;
 }
 
 /** The words where a search, ads or read-back ruling needs them. Where
