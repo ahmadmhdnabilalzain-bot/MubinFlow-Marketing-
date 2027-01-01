@@ -14,6 +14,7 @@ import { whoIs } from './social-buyer.mjs';
 import { missingPositioning, positioningFaults }
   from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
+import { onCalls } from './talk-say.mjs';
 import { askUntil, failedTries, onNewWork, SILENT }
   from './talk-ruling.mjs';
 import { orderText } from './ruled-order.mjs';
@@ -185,16 +186,17 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     event: 'answerer', about: 'Ideas were handed to the buyer.',
     answer: JSON.stringify(work.first), save,
     work: () => ({ ...work, ideas: offered, a }),
-    read: async (_t, _answer, again) => {
-      a = await pick(offered,
-        again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '');
-      const n = pickOf(a, offered.length);
-      return { settled: n > 0, words: said(), json: true };
-    },
-    again: async () => {
-      await renew('');
-      return JSON.stringify(offered);
-    },
+    ...onCalls({ opener: 'creative-director', answerer: 'copywriter', save },
+      async (_t, _answer, again) => {
+        a = await pick(offered,
+          again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '');
+        const n = pickOf(a, offered.length);
+        return { settled: n > 0, words: said(), json: true };
+      },
+      async () => {
+        await renew('');
+        return JSON.stringify(offered);
+      }),
     act: onNewWork(() => offered, ruledOn, { free: true }),
     ...bossTalk(say) });
   // a talk still held is what stops the run; this only reports it

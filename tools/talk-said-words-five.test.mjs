@@ -94,9 +94,11 @@ test('the own module reviewer', async (t) => {
   const run = () => checkWithModules({ jobNumber: 'INT-p', order: {} }, d,
     plan, file, dir);
   // here the order's own taking-up wakes the talk and asks nobody, so
-  // the reviewer is asked by the run after each of the clock's times
-  assert.deepEqual(await reads(t, seat, run, [...MINUTES, 361]),
-    [[0, 2], [11, 2], [61, 2], [361, 2]]);
+  // the reviewer is asked by the run after each time it is due. Rule (c):
+  // a wait runs from the last call, here at 11 and then at 62
+  assert.deepEqual(await reads(t, seat, run,
+    [0, 0, 1, 2, 5, 9, 10, 11, 60, 61, 62, 361, 362, 363]),
+  [[0, 2], [11, 2], [62, 2], [363, 2]]);
 });
 
 test('the interaction trial director', async (t) => {
