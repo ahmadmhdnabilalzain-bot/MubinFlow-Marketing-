@@ -21,23 +21,26 @@ const iso = (min) => new Date(T0 + min * 60_000).toISOString();
 const ASKER = 'quality-reviewer', MAKER = 'generation-specialist';
 const ok = (m) => { assert.ok(m.ok, m.why); return m.talk; };
 
-function confirmed() {
+function confirmed(pair = [ASKER, MAKER]) {
+  const [asker, maker] = pair;
   let t = marketingTalkForced(r.marketingTalkOpen({ id: 'o1:piece',
-    client: 'demo', channel: 'consult', opener: ASKER, to: MAKER,
+    client: 'demo', channel: 'consult', opener: asker, to: maker,
     question: 'Too cold.' }, iso(0)));
   t = ok(r.marketingTalkRule(t, t.ruler, 'Warm it.', iso(0), false));
-  for (const side of [ASKER, MAKER]) {
+  for (const side of [asker, maker]) {
     t = ok(r.marketingTalkConfirm(t, side, 'I have it.', iso(0)));
   }
   return t;
 }
 
 /** One talk driven by the clock; `plan(n)` is the asker's n-th check. */
-function walk(t, plan, word = 'Keep it warm.', stands = true) {
+function walk(t, plan, word = 'Keep it warm.', stands = true,
+  mute = () => false, pair = [ASKER, MAKER]) {
+  const [asker, maker] = pair;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'silences-'));
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, '{"jobNumber":"o1","approvals":[]}');
-  const talks = [confirmed()];
+  const talks = [confirmed(pair)];
   atHome(talks, { rows: file, job: 'o1' });
   fromList(talks, talks[0]);
   const seen = { made: 0, checks: 0, manager: 0 };
@@ -56,10 +59,13 @@ function walk(t, plan, word = 'Keep it warm.', stands = true) {
   const run = async (min) => {
     t.mock.timers.setTime(T0 + min * 60_000);
     await settle(talks, { id: talks[0].id, channel: 'consult',
-      opener: ASKER, answerer: MAKER, material: () => 'The piece.',
+      opener: asker, answerer: maker, material: () => 'The piece.',
       about: 'Too cold.', again: async () => LATER, read: async () => LATER,
-      rule: async () => (seen.manager += 1,
-        pointed('ruling', JSON.parse(ruled(word, stands)))),
+      rule: async (shown) => {
+        seen.manager += 1;
+        if (mute(shown)) return '';
+        return pointed('ruling', JSON.parse(ruled(word, stands)));
+      },
       have: async () => pointed('receipt',
         { confirmed: true, words: 'I have it.' }),
       act, save: () => {} }, () => iso(min)).catch((e) => {
@@ -119,3 +125,24 @@ test('its no goes to the maker, and the asker reads first again',
     assert.deepEqual(talk().turns.filter(inPlace)
       .map((x) => [x.kind, x.refusal]), [['again', true]]);
   });
+
+test('a manager silent four times too: the seat above reads', async (t) => {
+  const asked = [];
+  let manager;
+  // silent to the asker's checks, and the first seat to read is silent
+  const { run, talk, seen } = walk(t, () => 'mute', 'It does it.', true,
+    (shown) => {
+      if (!shown.answer.includes('Read it in their place')) return false;
+      manager ??= shown.ruler;
+      asked.push(shown.ruler);
+      return shown.ruler === manager;
+    }, ['copywriter', 'graphic-designer']);
+  for (let n = 0; n <= 14; n += 1) await run(n * 800);
+  const above = asked.at(-1);
+  assert.notEqual(above, manager, `only the manager was asked: ${asked}`);
+  assert.equal(asked.filter((who) => who === manager).length, 4);
+  assert.deepEqual(talk().turns.filter((x) => x.takes && !x.silent)
+    .map((x) => [x.by, x.kind]), [[above, 'confirm']]);
+  assert.ok(talk().acted, JSON.stringify(talk().turns));
+  assert.equal(seen.made, 1, 'made once');
+});
