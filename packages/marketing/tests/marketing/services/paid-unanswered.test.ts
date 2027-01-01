@@ -1,6 +1,8 @@
 // A paid call whose run died after it was sent leaves its attempt
 // pending, and the piece waits on it: the app's own passes tell it once.
 import { describe, expect, it } from "vitest";
+import { marketingAnswerAlarm } from
+  "../../../src/marketing/services/figures-learning";
 import { marketingConsentLift } from
   "../../../src/marketing/services/consent-lift";
 import { CLIENT } from "./m2a-kit";
@@ -50,6 +52,27 @@ describe("a paid call that was never answered", () => {
     await passes(r, r.tools, async () => {}, 5);
     expect(await rows(r)).toEqual([]);
   });
+  it("ends on a person's settled, and the piece is made again",
+    async () => {
+      const r = await died();
+      await passes(r, r.tools, async () => {}, 4);
+      const [row] = await rows(r);
+      const said = await marketingAnswerAlarm(r.ports.store, CLIENT,
+        "talk-held", row.subject, "2026-12-28T09:00:00.000Z",
+        "account-manager", { kind: "action", words: "Give it up.",
+          settled: true });
+      expect(said).toMatchObject({ ok: true });
+      await passes(r, r.tools, async () => {}, 6);
+      expect(await pending(r)).toEqual([]);
+      expect(await rows(r)).toEqual([]);
+      const m = await maker(r);
+      const again = await m.call("media_make", make("still-one",
+        "key-again", { redo: { replaces: 1, why: "Never answered" } }));
+      expect(again).toMatchObject({ ok: true });
+      const spent = (await listed(r, "media-attempt")).map((x: any) =>
+        x.state);
+      expect(spent).toContain("failed-charged");
+    });
   it("is not told while it may still answer", async () => {
     const r = await died();
     const { marketingUnansweredTold } = await import(
