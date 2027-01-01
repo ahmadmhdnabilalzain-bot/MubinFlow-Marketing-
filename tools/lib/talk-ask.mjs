@@ -48,11 +48,28 @@ export async function stillWaits(t, who) {
     // talks.ts holds what a ruled talk has still to be done
     const { marketingTalkDue } = await import(
       '../../packages/engine/src/marketing/talks.ts');
+    if (who !== t.ruler && marketingTalkDue(t)) return moveWaits(r, t, who);
     return Boolean(t.ruler) && !refusedSince(r, t, who, marketingTalkDue);
   }
   // a talk filed before calls were kept has them read from its turns
   return r.marketingTalkCalls(t).some((c) => c.by === who)
     && r.marketingTalkNotYet(t, who, now());
+}
+
+/** The engine's waits between askings, in minutes; the last repeats. */
+const WAITS = [10, 50, 300, 360];
+
+/** The move a side owes on a ruling not yet acted on (the new work, or
+ * the check of it) is no reply the engine keeps a time for: only a call of
+ * `who` that broke or said nothing holds it back, until a wake or its wait
+ * is over. */
+function moveWaits(r, t, who) {
+  const last = r.marketingTalkCalls(t).findLast((c) => c.by === who);
+  if (!last || last.end === 'answered') return false;
+  const woken = t.turns.slice(last.seen + 1)
+    .some((x) => x.reasked && (x.wakes ?? x.by) === who);
+  const wait = WAITS[Math.min(last.n, WAITS.length) - 1] * 60_000;
+  return !woken && Date.parse(now()) - Date.parse(last.at) < wait;
 }
 
 /** True where a take-back is owed that no call of the manager has seen. */
