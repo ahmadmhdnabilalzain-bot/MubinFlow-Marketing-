@@ -4,6 +4,9 @@ It goes on from `docs/handover/2026-12-26-decisions.md`, which holds all
 orders from 25 to 26 December, how to talk to them, what is settled and what
 is still promised. Read that one first. Here: 26 December 14:00Z to 27
 December 23:05Z. The full words are in LEDGER.md and in the private file.
+The state words here are of 27 December: HANDOVER.md has today's. Later
+orders: LEDGER 5ek to 5eo and HANDOVER.md. Workers may be opened as needed
+(5em), which ends 5eh's "none new".
 The owner is "they". They repeat nothing: never ask what stands here.
 
 ## Orders, each with its state

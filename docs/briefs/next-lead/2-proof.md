@@ -25,10 +25,14 @@ on that branch; they are `docs/verification/step2-proof/proof-tools.patch`:
     git worktree add --detach ../prove origin/claude/w-prove
     cd ../prove
     git apply <repo>/docs/verification/step2-proof/proof-tools.patch
+    git apply <repo>/docs/verification/task3-proof/runner-mends.patch
     pnpm install --frozen-lockfile
     node tools/tmp.mjs --tsx node --test tools/prove.test.mjs   # 19 pass
 
-What the patch mends: the website rig runs BOTH halves of the server (the
+After the clean-up both patches are read from commit 783e564d98. A new
+`--out` folder for every commit.
+
+What the first patch mends: the website rig runs BOTH halves of the server (the
 runner's steps and the worker's order net with the delay lines); its planted
 fault is a failure, so "go-on" and "page answered" must deliver, "nobody"
 must end held with one row and the client told; the social walk's words.
@@ -88,10 +92,10 @@ other's temporary folder. That could also happen in GitHub's run.
 `check.yml` runs on a pull request, on a push to main, and by hand:
 
     gh api -X POST repos/<owner>/<repo>/actions/workflows/check.yml/dispatches \
-      -f ref=claude/w-closed-loop
+      -f ref=<the branch to test>
 
-78 parts. A commit whose message has `[skip ci]` starts nothing. A newer push
-to a pull request cancels the run before it.
+81 parts, about 3 hours. A commit whose message has `[skip ci]` starts
+nothing. A newer push to a pull request cancels the run before it.
 
 ## 5. The extra list for the final head
 

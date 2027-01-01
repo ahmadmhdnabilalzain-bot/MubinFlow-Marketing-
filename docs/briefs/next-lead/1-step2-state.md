@@ -1,5 +1,8 @@
 # For the next lead, 1: where step 2 stands, and what to do first
 
+HISTORY since 28 December: step 2 is on main (pull request 71) and proven.
+This tells how it was built. What is left now stands in HANDOVER.md.
+
 Written by the lead, 27 December 2026, 23:15Z, for a new account that was
 not here. Facts only; "by its worker's tests" where the lead did not run it.
 How to run each proof: `2-proof.md`. What comes after step 2:

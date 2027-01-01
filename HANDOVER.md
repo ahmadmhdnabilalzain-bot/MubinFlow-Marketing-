@@ -1,32 +1,30 @@
 # Handover
 
-Updated: 2027-01-01T22:30Z
+Updated: 2027-01-02T00:00Z
 
-The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
-and task 3 are on main, nine proofs there passed; their mends are open. File
-renewed every 2 hours (5en). The owner is awake since 02:51Z. Their order of
-17:45Z stands (5eo): finish all five tasks, each tested, green, merged and
-proven on main; then save this file and wait for their next word.
+The owner, 1 January 23:34Z: wrap up every sub-session where it stands, leave
+GitHub's long check running, save this file with the report, and they carry
+on from their OTHER account. No new work was begun. The five tasks and their
+order did not change, nor did their order of 30 December (LEDGER 5eo): finish
+all five, each tested, green, merged and proven on main; then save this file
+and wait for their next word. File renewed every 2 hours while working (5en).
 
-Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
-holds every earlier lead's branch whole and main with task 3; task 4 goes
-to main next, from its own branch. The owner is "they". Never ask again what
-stands here or in the files below.
+Last lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
+The owner is "they". Never ask again what stands here or in the files below.
 
 ## START HERE, in this order
 
 1. CLAUDE.md, then this file.
-2. `docs/briefs/next-lead/1-step2-state.md`: step 2, what is proven, what is
-   red and why, the next ten steps.
-3. `docs/briefs/next-lead/2-proof.md`: how to run every proof again.
-4. `docs/briefs/next-lead/3-left.md`: tasks 2 to 5, what is left, in order,
-   and on which branch each piece is.
-5. `docs/briefs/next-lead/4-owner.md`: the last orders and their state, how
-   to talk to the owner, what is settled, open and owed. Before it,
+2. "NOW" and "NEXT" below: the report and the order of work.
+3. `docs/briefs/next-lead/3-left.md`: what is left and how it is done.
+4. `docs/briefs/next-lead/2-proof.md`: how to run every proof again.
+5. `docs/briefs/next-lead/4-owner.md`: how to talk to the owner, what is
+   settled, open and owed. Before it,
    `docs/handover/2026-12-26-decisions.md`: the orders since 25 December.
-6. The PRIVATE file, sent to the owner in the chat (the newest one, of 27
-   December). They attach it to the first message. Never any part of it in
-   git: this repository is public.
+   `1-step2-state.md` beside it is history.
+6. The PRIVATE file of 2 January 2027, sent to the owner in the chat. They
+   attach it to the first message. An older one is void. Never any part of it
+   in git: this repository is public.
 7. The lead's rulings, in force: `docs/handover/2026-12-26-rulings.md`, -b,
    -c, and `2026-12-27-rulings-d.md` to -g. LEDGER.md 5db to 5eo.
 8. In another account: merge this branch into your own, `pnpm install`,
@@ -34,51 +32,63 @@ stands here or in the files below.
 9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
    needed, finish all five tasks today, archive the finished ones.
 
-## NOW, 1 JANUARY 2027, 22:30Z
+## NOW, 2 JANUARY 2027, 00:00Z: THE REPORT
 
-- TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, checked
-  77 of 77 and proven before it (`docs/verification/task3-proof/before-main-*`).
-- STEP 2 AND TASK 3 ARE NOT "DONE": all nine proofs on main PASS
-  (`after-main-*` there), main's own check is 77 of 77 green, but mends of
-  the talks and the first chat go in first.
-- THE ONE JOINED VERSION IS `claude/w-join-4`, pushed at 9579fe73b4 (the
-  lead's tree: rev3). It holds task 4, the talks, the orders and all mends
-  up to 22:25Z, each read and its near tests rerun by the lead. Run on it or
-  just before it: 300 random chats (all reach payment), all of host-prod
-  (its last reds green alone), all of marketing on 33c21fdc23 (7,589 of
-  7,590, the last one since green), the permit and licence walk 15 of 15.
-- STILL OUT, then the version is final:
-  - `claude/w-chat-mends` (the lead's own agent, tree rev6): ac9e015cde is
-  HELD BACK: it lets a brand stand with no colours, which empties a
-  concept's palette. The mend asked for: colours read from the client's
-  logo file by code; then the pages walked, English and Arabic;
-  - `claude/w-join-4-road` (the lead's own agent, tree rev4) e4bb248659,
-  not finished: a still post of the client's own photo or our designer's
-  picture could never be posted; a production plan now starts for each.
-  Owed: running orders get it too, no slot without `made` passes silently,
-  the photo's reminder; then the 12 and 24 post walks;
-  - `claude/w-talk-whole-2` (2ctvoXV3EVDzgLyXeZ): a silent reader at Approve
-  is counted, one row at the third, closed when it answers;
-  - `claude/w-join-4-review` (2fPSbuzpABQ3phnLpj): two tabs at once in the
-  app's own chat: nothing the client wrote goes unanswered;
-  - `claude/w-chat-gates` (2gk4rTo8o345jBYriQ): its last plant and reds;
-  - 2gXixRDe4RrbHqewgN: 129 of 130 other packages pass on 86472979ea;
-  packages/road 10 of 54 red there, cause not found, rerun on cc98903c99;
-  the journeys run.
-- THEN: quick doors, random talks, a full check by hand, every proof on that
-  exact head, one pull request, merge, proof on main. Tell the owner of
-  the duties no step does and of what is not built (private notes): a paid
-  picture whose run died is told after an hour and, settled by a person, is
-  made again; fetching that same picture is NOT built.
-- Full check 53183942587, on the older 13b9a843ee, ended 63 green and 18
-  red; each red is mended on w-join-4. The final version needs its own.
-  GitHub gives few machines at a time: a full check takes about 3 hours.
+- ON MAIN (34e8e7c494): task 1 done; steps 2 and 3, nine proofs passed there
+  and main's own check 77 of 77 green. They are NOT "done": mends of the
+  talks and the first chat, and task 4, wait in the joined version.
+- THE ONE JOINED VERSION: `claude/w-join-4` c01aef91c5. Everything finished is in
+  it, each piece read by the lead. What is unfinished stands under NEXT.
+- GITHUB'S LONG CHECK runs on exactly that version: run 53218912293 (81 parts,
+  about 3 hours, started 1 January 23:51Z). Its result, when it has one:
+  RUNNING when this was written.
+  Read it yourself: `gh api repos/<owner>/<repo>/actions/runs/53218912293`,
+  then `/jobs?per_page=100`. NOTHING may be pushed to w-join-4 before a red
+  part needs a mend; then the check is started again by hand.
+- RUN BY THE LEAD on that version or just before it: see
+  `docs/verification/task3-mends/` and the private file. Workers' own runs:
+  all of worker-service, 129 of 130 other packages, the journeys.
+
+## NEXT, IN THIS ORDER
+
+1. Read the long check. Each red: its cause, its mend, then again. At most
+   one re-run of a part; no test is skipped or loosened.
+2. A file read late counts as old as the message that sent it: branch
+   `claude/w-talk-whole-2`, its newest commit (the worker ran 900 random
+   chats without a break; two scanning tests were still red at 23:55Z).
+   And two small leftovers of two tabs at once in the first chat, before the
+   merge: branch `claude/w-join-4-review`, last commit 60fc77082a, marked
+   UNFINISHED. Its message and the private file name the seeds and the place
+   (`intake-chat-core.ts`, onFile). Red test first, then 300 chats from
+   seeds 1, 1000 and 5000.
+3. Look at the client's own photo for a post with a real agent's answer in
+   place of a scripted one only on the owner's word (no paid run). `live`
+   slots still get no still file: one row to our team, no silence.
+4. The talks walk (420 talks) and 300 random chats on the final version.
+5. All nine proofs on that exact version (`2-proof.md`), one pull request,
+   merge, the same proofs on main, main's own check. Then tell the owner
+   that steps 2, 3 and 4 are done.
+6. Task 5: `claude/w-clean-join` cb76b5f5ff. It takes the final version, a
+   short last look, its check, proof, merge, proof on main.
+7. The merged branches are deleted after a re-check that each is in main,
+   never the 233 old ones. The lead lifts the judging hold in
+   `org/gen-loop.json` (4vx). Renew `docs/owner-orders.md` (its status words
+   are old) and the live checklist. Save this file, tell the owner, WAIT.
+
+- The workers of the last account are wrapped up and cannot be reached from
+  another account: all they made is on the branches above. The lead's hourly
+  reminders belong to the last account too: set your own.
+- NOT TAKEN, never take: `claude/w-chat-gates` 0037be1b93 (it loosens a
+  walk) and 1356530df7.
+
+## RULINGS IN FORCE
+
 - RULED, in force: a side's yes holds only for the SAME ruling words on the
   SAME work, its own later question withdraws it; made work is kept until
   its checker has read it, never bought twice, silence costs no try; a
   checker silent four times, then the ruler, then each seat above reads the
   work; a person's release buys one answer of the manager; "not due" is
-  never a no. NEVER TAKE 1356530df7. TikTok and X cannot give back a lost
+  never a no. TikTok and X cannot give back a lost
   day. Two slots of one calendar are two posts, one picture or not; a
   renamed slot is its earlier post; another order's post with the file is
   one row. Words under an unpaid brief go to THAT brief.
@@ -92,22 +102,12 @@ stands here or in the files below.
   `claude/w-prove` a15e6052e4, then step 2's `proof-tools.patch`, then
   `docs/verification/task3-proof/runner-mends.patch` (after the clean-up
   read both patches from commit 783e564d98).
-- Task 5: `claude/w-clean-join` 1e78601f4a (2dqaQxp1hYZsZcdyPA): read and
-  accepted; its suites run (two reds not yet compared); takes the final
-  version when the lead names it. Joined last, after task 4; on a clash
-  take theirs and run its delete tool again; a short last
-  look by a worker, own check, merge, proof.
+- Task 5: on a clash take the clean-up's side and run its delete tool again.
   A thing stays only with a live caller, a sold line or an order; skills/ is
   not touched (and is no caller); kept screens: Insurance Brokers and
   Projects only (5do).
 - DATES: rows 5el, 5em, 5eo and 5do are re-dated on w-join-4 to 5 January
   (by 5eo); on main and on this branch they turn red on the 2nd.
-- Then: the merged branches are deleted after a re-check that each is in
-  main (never the 233 old ones); the lead lifts the judging hold in
-  `org/gen-loop.json` (4vx), never a worker; save this file, tell the owner,
-  WAIT for their next word (5eo).
-- Every worker is a sub-session of this one; briefs: `docs/briefs/day-30/`.
-  The trunk `claude/w-closed-loop` is kept equal to the lead's branch.
 - A push of notes: [skip ci]. A check by hand: check.yml's dispatch.
 - Tools tests run ONLY through `node tools/tmp.mjs --tsx node --test ...`:
   a plain start has no stand-in for the points and is red for nothing. Run
