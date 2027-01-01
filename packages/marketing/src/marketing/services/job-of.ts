@@ -17,6 +17,10 @@ export function marketingOneJob(
 
 type Built = { artifact: string; version: number };
 
+/** Job numbers by their number: J1000 after J999, never by text. */
+const byNumber = (a: string, b: string) =>
+  a.localeCompare(b, "en", { numeric: true });
+
 /** The order a step's task is of: that of what opened it, and nothing
  * where that names none (an old record is never guessed). A row's step,
  * which no document opened, takes the newest order among what it is built
@@ -38,13 +42,13 @@ export function marketingStepOrder(v: MarketingView, s: MarketingStep,
     && b.version === d.envelope.version));
   const now = named.filter((d) => d.period === (s.period ?? v.period));
   const top = (now.length ? now : named).map((d) => d.jobNumber!)
-    .sort().at(-1);
+    .sort(byNumber).at(-1);
   if (top !== undefined) return { jobNumber: top };
   if (MARKETING_CLIENT_WIDE.includes(s.artifact)) return undefined;
   // set-up work: the order that opened it, the first paid that runs then
   const [first] = marketingRunning(v.jobs ?? [], s.period ?? v.period)
     .sort((a, b) => (a.paid ?? "").localeCompare(b.paid ?? "")
-      || a.jobNumber!.localeCompare(b.jobNumber!));
+      || byNumber(a.jobNumber!, b.jobNumber!));
   return first ? { jobNumber: first.jobNumber! } : undefined;
 }
 

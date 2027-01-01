@@ -39,7 +39,7 @@ const put = await w.kit.ports.store.create(CLIENT, "document", {
   body: f["body"] } as never);
 if (!put.ok) throw new Error(put.message);
 // the job's folder under the jobs root, as the host makes it
-const made = path.join(root, "clients", w.job.slice(0, 6), "jobs",
+const made = path.join(root, "clients", w.job.split("-J")[0]!, "jobs",
   `${w.job}-kestrel-website`);
 mkdirSync(made, { recursive: true });
 const dir = jobDir(root, w.job)!;

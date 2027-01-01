@@ -24,6 +24,7 @@ import { keepJson, readKept, FULL, settle, talkRules, unsettled, whole }
   from './talks.mjs';
 import { jobDir, usageContext, withUsage } from './usage.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
+import { CLIENT_NUMBER } from './job-number.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -89,7 +90,7 @@ function seatOf(o) {
   try { id = agentOf(c.role); } catch { return null; }
   const name = `${c.step}--${id}`.replace(/[^\w.-]+/g, '_');
   return { id, job: c.job, step: c.step, about: aboutOf(o),
-    client: /^C-\d{4}/.exec(c.job)?.[0] ?? 'us',
+    client: new RegExp(`^${CLIENT_NUMBER}`).exec(c.job)?.[0] ?? 'us',
     file: path.join(dir, 'talks', `${name}.json`) };
 }
 

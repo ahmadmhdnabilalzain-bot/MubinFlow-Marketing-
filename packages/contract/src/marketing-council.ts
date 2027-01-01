@@ -6,6 +6,7 @@
 // a refusal, whatever else it holds (the rule is in the schema, so no
 // code path can accept one). The words are the members'; code holds
 // only order, limits and gates (LEDGER 4le, 4lc).
+import { MARKETING_JOB_PATTERN } from "./marketing-product-job";
 import { z } from "zod";
 import { marketingData } from "./marketing-product-ids";
 import {
@@ -71,7 +72,8 @@ export type MarketingCouncilFloor = z.infer<typeof MarketingCouncilFloor>;
 /** What the council is given (the signed intake, as data). */
 export const MarketingCouncilInput = z.strictObject({
   /** A job number (C-0001-J001) or an internal job (INT-council). */
-  job: z.string().regex(/^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/),
+  job: z.string().regex(
+    new RegExp(`^(${MARKETING_JOB_PATTERN}|INT-[a-z0-9][a-z0-9-]*)$`)),
   /** The signed client brief, as text. */
   brief: marketingData(60_000),
   /** The order's shared context (LEDGER 4px): the same block every

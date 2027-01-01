@@ -44,7 +44,7 @@ await payOrder(w.kit, w.orderId);
 say(`ORDER ${w.orderId} job ${w.job}: five concepts of a fictional `
   + "coffee roaster in Al Quoz, paid; cap USD 1");
 
-const jobDir = path.join(jobsRoot, "clients", w.job.slice(0, 6), "jobs",
+const jobDir = path.join(jobsRoot, "clients", w.job.split("-J")[0]!, "jobs",
   `${w.job}-website`);
 fs.mkdirSync(jobDir, { recursive: true });
 const spent = () => spentUsd(readUsage(jobDir));

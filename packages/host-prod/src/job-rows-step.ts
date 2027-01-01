@@ -2,6 +2,8 @@
 // tell anyone: the runner reads those folders' rows and raises the Account
 // Manager's alarm, once a row. A list it cannot read is an alarm of its
 // own, closed once the list reads again (LEDGER 5ef).
+import { MARKETING_JOB_PATTERN }
+  from "@payroll/contract";
 import { HELD_TO } from "../../../tools/lib/held-to.mjs";
 import { apart } from "./each-record";
 import { createHash } from "node:crypto";
@@ -50,7 +52,8 @@ const ordered = (file: string) =>
 /** The job number a folder is named for: a client's job folder carries
  * its kind after the number (`C-0001-J001-site`). */
 const jobOfFolder = (dir: string) =>
-  /^(C-\d{4}-J\d{3})-/.exec(path.basename(dir))?.[1] ?? path.basename(dir);
+  new RegExp(`^(${MARKETING_JOB_PATTERN})-`)
+    .exec(path.basename(dir))?.[1] ?? path.basename(dir);
 
 /** Every held list under `root` that no order's run reads: not one
  * beside an order, nor one of a job an order of the host runs (`run`). */

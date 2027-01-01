@@ -4,6 +4,7 @@
 // guess from any other folder's name.
 import fs from 'node:fs';
 import path from 'node:path';
+import { CLIENT_NUMBER, JOB_NUMBER } from './job-number.mjs';
 
 export const NO_JOB = 'job unknown';
 
@@ -23,7 +24,7 @@ export function jobName(dir) {
 
 /** The job folder of a job number under a jobs root, or null. */
 export function jobDir(root, job) {
-  const c = /^(C-\d{4})-J\d{3}$/.exec(job);
+  const c = new RegExp(`^(${CLIENT_NUMBER})-J\\d{3,}$`).exec(job);
   if (!c) return path.join(root, 'internal', job);
   const base = path.join(root, 'clients', c[1], 'jobs');
   if (!fs.existsSync(base)) return null;
@@ -34,5 +35,5 @@ export function jobDir(root, job) {
 /** The job number the gateway takes (4la): an agency job number as it
  * is, else an internal one; the order id in the folder keeps it order
  * work (4ys). */
-export const gateJob = (job) => (/^C-\d{4}-J\d{3}$/.test(job) ? job
+export const gateJob = (job) => (new RegExp(`^${JOB_NUMBER}$`).test(job) ? job
   : `INT-${job.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`);

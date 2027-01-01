@@ -2,6 +2,8 @@
 // one is meant, in one row of that task. The answer names it, and the
 // task's next run works for that order. An answer that names no open
 // order of those is asked again, saying why.
+import { MARKETING_JOB_PATTERN }
+  from "@payroll/contract";
 import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingAlarm } from "@payroll/contract";
 import { marketingRaised, type MarketingStore } from "../ports";
@@ -88,7 +90,8 @@ async function meant(env: MarketingToolEnv, artifact: string,
     }
     const job = namedBy(said, got.record.asked ?? orders);
     if (job && open.includes(job)) return { job };
-    why = /^\s*c-\d{4}-j\d{3}\.?\s*$/i.test(said)
+    why = new RegExp(`^\\s*${MARKETING_JOB_PATTERN}\\.?\\s*$`, "i")
+      .test(said)
       ? `${said.trim().toUpperCase()} is not open for it. `
       : "The answer was not the number only. ";
   }

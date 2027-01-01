@@ -14,6 +14,7 @@ import { noAnswer } from './seat-silence.mjs';
 import { orderFileInHand } from './sector-bar-door.mjs';
 import { workOf } from './work-read.mjs';
 import { jobDir, usageContext } from './usage.mjs';
+import { JOB_NUMBER } from './job-number.mjs';
 
 export { onLostRuling, requireOrderWords, withOrderWords }
   from './order-words-held.mjs';
@@ -96,7 +97,7 @@ function wordsSaid(dir, job) {
   const said = [talk, amendments].filter((x) => x && x !== 'none recorded');
   if (said.length) return said.join('\n\n');
   // a client's order is never ruled on without the client's words
-  if (/^C-\d{4}-J\d{3}$/.test(job ?? '')) {
+  if (new RegExp(`^${JOB_NUMBER}$`).test(job ?? '')) {
     throw new Error(`no ruling: the order of job ${job} has no words of `
       + 'the client');
   }

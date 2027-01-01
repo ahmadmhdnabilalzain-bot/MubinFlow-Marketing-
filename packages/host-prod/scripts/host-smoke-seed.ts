@@ -20,7 +20,7 @@ for (const pair of process.argv.slice(2)) {
     business: "Made-up business", email: `${client}@example.test`,
     createdAt: at }));
   must(await store.create(client, "client-file", { client,
-    number: number.slice(0, 6), strict: false, createdAt: at }));
+    number: number.split("-J")[0]!, strict: false, createdAt: at }));
   must(await store.create(client, "job", { client, number, n: 1,
     kind: "website", title: "Website", revisionRounds: 2,
     openedBy: { kind: "client", id: "made-up" }, openedAt: at }));

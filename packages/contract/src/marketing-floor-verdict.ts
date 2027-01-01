@@ -7,6 +7,7 @@
 // Everything here is computed by code from the scores; a stored
 // verdict whose figures do not follow from its scores is refused, never
 // trusted (LEDGER 4lc).
+import { MARKETING_JOB_PATTERN } from "./marketing-product-job";
 import { marketingSameValues as same } from "./marketing-same";
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
@@ -170,7 +171,8 @@ export function marketingFloorOutcome(falls: unknown[], round: number,
 
 const Url = z.url();
 export const MarketingFloorJob = z.string()
-  .regex(/^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/);
+  .regex(
+    new RegExp(`^(${MARKETING_JOB_PATTERN}|INT-[a-z0-9][a-z0-9-]*)$`));
 const shape = {
   jobNumber: MarketingFloorJob,
   kind: z.enum(["pictures", "page"]),
