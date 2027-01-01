@@ -1,9 +1,16 @@
 // One channel of each kind of talk file, run in a process that may stop
 // for real. `node --import tsx talk-crash-run.mjs <kind> <dir> <stop>`:
 // the seat call named `stop` exits the process before it answers. Every
-// seat call is logged to <dir>/calls.log. No model is called.
+// seat call is logged to <dir>/calls.log. No model is called. LATER is
+// how many minutes after now this run's clock stands.
 import fs from 'node:fs';
 import path from 'node:path';
+import { mock } from 'node:test';
+
+const LATER = Number(process.env.LATER ?? 0);
+if (LATER) {
+  mock.timers.enable({ apis: ['Date'], now: Date.now() + LATER * 60_000 });
+}
 
 const [, , KIND, DIR, STOP] = process.argv;
 const paid = (name) => {

@@ -73,8 +73,8 @@ test('a side that still asks has not confirmed: asked again (4rd)',
   async () => {
     const s = talk({ confirmed: false, words: 'Which line?' });
     await s.run(0);
-    // at 5 the side the last ruling is new to, at 11 the other's own wait
-    assert.deepEqual(await asksAt(s, [5, 11]), [[5, 1], [11, 1]]);
+    // each new ruling was put to both at once; their own wait runs on
+    assert.deepEqual(await asksAt(s, [5, 9, 11]), [[11, 2]]);
   });
 
 test('two takes made and refused: used-up work is never woken',

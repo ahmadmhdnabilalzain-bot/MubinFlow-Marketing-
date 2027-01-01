@@ -118,7 +118,7 @@ test('the statements are not taken on', async () => {
   const gates = await import(
     '../packages/marketing/src/marketing/index.ts');
   const seat = { id: 's', model: 'm', ask: async (a) => ({ costUsd: 0,
-    text: a.prompt.includes('"stands"') ? no(a.prompt)
+    text: /"stands"|"confirmed"/.test(a.prompt) ? no(a.prompt)
       : JSON.stringify({ statements }) }) };
   await assert.rejects(strategyStatements({ out: path.join(dir, 'out'),
     brief: put('b.md', 'snapshot: {"serviceLines":["Alpha (live)"]}'),

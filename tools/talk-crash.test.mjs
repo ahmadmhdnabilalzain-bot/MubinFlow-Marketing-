@@ -16,8 +16,11 @@ import { config, fakeModel, job } from './lib/gen-loop-testkit.mjs';
 const KIT = fileURLToPath(new URL('./fixtures/talk-crash-run.mjs',
   import.meta.url));
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'crash-'));
-const run = (kind, dir, stop = 'none') => spawnSync(process.execPath,
-  ['--import', 'tsx', KIT, kind, dir, stop], { encoding: 'utf8' });
+const run = (kind, dir, stop = 'none', later = 0) => spawnSync(
+  process.execPath, ['--import', 'tsx', KIT, kind, dir, stop],
+  { encoding: 'utf8', env: { ...process.env, LATER: String(later) } });
+/** The run after a death: the dead call's seat is due 10 minutes on. */
+const goOn = (kind, dir) => run(kind, dir, 'none', 10);
 const jsons = (dir) => fs.readdirSync(dir, { recursive: true })
   .filter((f) => f.endsWith('.json'));
 const onFile = (dir) => jsons(dir).flatMap((f) => talksIn(JSON.parse(
@@ -42,7 +45,7 @@ for (const kind of Object.keys(FILED)) {
       assert.ok(was, 'the talk is not on file');
       assert.equal(was.state, stop === 'answer' ? 'open' : 'answered');
       const before = calls(dir);
-      const next = run(kind, dir);
+      const next = goOn(kind, dir);
       assert.equal(next.status, 0, next.stderr);
       const all = onFile(dir).filter((t) => t.id === was.id);
       assert.ok(all.length > 0);
@@ -64,7 +67,7 @@ test('a half-written file beside the talks changes nothing', () => {
   assert.equal(run('judge', dir, 'confirm').status, 9);
   const file = path.join(dir, 'talks', 'judge.json');
   fs.writeFileSync(`${file}.4242.tmp`, '[{"id":"j/1","st');
-  const next = run('judge', dir);
+  const next = goOn('judge', dir);
   assert.equal(next.status, 0, next.stderr);
   assert.equal(onFile(dir)[0].state, 'confirmed');
 });
