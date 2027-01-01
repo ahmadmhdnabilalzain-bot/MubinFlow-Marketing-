@@ -95,7 +95,7 @@ import { marketingReadApply, marketingReadLines }
 import {
   marketingChatHeard, marketingChatSilent, marketingNoTry,
 } from "./chat-silence";
-import { marketingWaitingRead } from "./intake-chat-file";
+import { marketingLogoRead, marketingWaitingRead } from "./intake-chat-file";
 import { marketingWatched } from "./intake-watch-talk";
 import {
   marketingChatColleagues, marketingColleagueAsked,
@@ -310,6 +310,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
           question: r.cur.turns.filter((x) => x.from === "agent").at(-1)
             ?.text });
     }
+    r.cur = await marketingLogoRead(d, r.cur, t);
     const due = marketingColoursDue(r.cur, t);
     if (due === "team") {
       r.colours = "team";

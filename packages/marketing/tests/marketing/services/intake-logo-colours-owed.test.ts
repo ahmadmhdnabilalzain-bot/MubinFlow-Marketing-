@@ -1,5 +1,6 @@
 // A logo whose colours nobody can name never stops the chat: asked
 // once, then our team's, and payment waits for them (4lu).
+import { marketingChatKey } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { marketingRowAnswer } from
   "../../../src/marketing/services/must-rulings";
@@ -18,8 +19,20 @@ const said = (hex: string) => ({ kind: "existing", logo: {
   from: "client-upload" }], fonts: [], tone: [],
 confirmedByClient: true });
 
-async function sent() {
-  const c = await gateChat({ colours: async () => [] });
+/** The record as it was before files were read for colours. */
+async function older(c: Awaited<ReturnType<typeof gateChat>>) {
+  const key = marketingChatKey(CLIENT, "website");
+  const had = await c.store.get(CLIENT, "intake-chat", key);
+  if (!had.ok) throw new Error(had.message);
+  const uploads = had.record.uploads.map(({ colours: _c, ...u }) => u);
+  await c.store.replace(CLIENT, "intake-chat",
+    { ...had.record, uploads }, had.version);
+}
+
+async function sent(o: Parameters<typeof gateChat>[0] = {
+  colours: async () => [] }, before = async (
+  _: Awaited<ReturnType<typeof gateChat>>) => {}) {
+  const c = await gateChat(o);
   await c.say(`Licence DED 4432. Permit 88.`,
     turn({ floor: floorOf(GIVEN).filter((f) => f.field !== "logoFiles"),
       ready: false }));
@@ -29,6 +42,7 @@ async function sent() {
       bytes: new TextEncoder().encode("%PDF-1.4") }], "Our logo.");
   };
   await put();
+  await before(c);
   await c.say("That is our logo.", up);
   const rows = async () => (await marketingAsks(c.store, CLIENT))
     .filter((a) => a.words.includes("logo.pdf"));
@@ -80,5 +94,29 @@ describe("colours nobody could read", () => {
     // what any unconfirmed chat still owes, and no colours
     expect(await c.door()).toEqual(["your yes to the list of what you "
       + "will get", "your confirmation of the website answers"]);
+  });
+});
+
+describe("a logo on file that was never read for colours", () => {
+  it("is read now, from the kept file", async () => {
+    const seen: string[] = [];
+    const c = await sent({ colours: async (_b, ext) => {
+      seen.push(ext);
+      return ["0E3A53"];
+    } }, older);
+    expect(seen).toEqual(["pdf", "pdf"]);
+    await c.say("Yes.", turn({ brandSource: { ...said("0E3A53"),
+      colours: [] } }));
+    expect((await c.record()).brandSource).toMatchObject({
+      colours: [{ hex: "0E3A53" }] });
+    expect(await c.rows()).toEqual([]);
+  });
+
+  it("that gives none is asked about, then our team's", async () => {
+    const c = await sent({});
+    expect(await c.last()).toMatch(ASKED);
+    await c.say("I don't know them.", turn());
+    expect(await c.rows()).toHaveLength(1);
+    expect((await c.record()).ready).toBe(true);
   });
 });
