@@ -70,8 +70,12 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
    * cards, which every order the app opens takes. */
   conceptPath?: "cards" | "council";
   /** Logo work the client is told of (see made-logos.ts). */
-  madeLogos?: boolean } = {}) {
-  process.env["MARKETING_PRICES_FILE"] = PRICES;
+  madeLogos?: boolean;
+  /** The price table the business ships (no price set, 5ca), in place
+   * of the walks' frozen one. */
+  realPrices?: boolean } = {}) {
+  process.env["MARKETING_PRICES_FILE"] = o.realPrices
+    ? path.join(__dirname, "..", "..", "org", "prices.json") : PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const db = await freshDb();
   const clock = hand();

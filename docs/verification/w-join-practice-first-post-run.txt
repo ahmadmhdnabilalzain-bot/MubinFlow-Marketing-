@@ -1,0 +1,6 @@
+[practice] signed up, form, brief chat and yes; order demo-bakery-45f335-2026-12-20-31d
+[practice] paid at 0, no card page, no invoice, started 2026-12-20T09:00:00.000Z
+[practice] first set shown: 12 pieces
+[practice] spend gate for the first post: {"ok":true}
+[practice] zernio holds 1 scheduled posts
+[practice] public after 8 days: 9; first due 2026-12-25T15:30:00.000Z

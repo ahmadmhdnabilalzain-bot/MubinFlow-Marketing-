@@ -10,6 +10,7 @@
   "tests/journeys/logo-launch.test.ts": 7,
   "tests/journeys/logo-run.test.ts": 3,
   "tests/journeys/order-steps.test.ts": 40,
+  "tests/journeys/practice-first-post.test.ts": 30,
   "tests/journeys/seo-geo.test.ts": 4,
   "tests/journeys/seo-geo-live.test.ts": 1,
   "tests/journeys/seo-launch.test.ts": 4,
