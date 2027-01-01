@@ -3,7 +3,8 @@
 // one row; the client's file, value or our ruling closes it.
 import { describe, expect, it } from "vitest";
 import { marketingAskAnswer, marketingAsks } from "../../../src/marketing";
-import { marketingChatKey } from "@payroll/contract";
+import { marketingChatKey, marketingClientLine }
+  from "@payroll/contract";
 import { marketingMustRows }
   from "../../../src/marketing/services/legal-must-rows";
 import { marketingMustRuled }
@@ -129,9 +130,11 @@ describe("the account manager's ruling on a must's row", () => {
       expect(st.floor["licence"]).toBeUndefined();
       expect(st.musts?.["licence"]?.ruling).toBeUndefined();
     });
-  it("tells a client who writes Arabic in Arabic", async () => {
+  // the store gives the English until the group has passed the gate
+  it("tells a client who writes Arabic the store's Arabic line", async () => {
     const { last } = await ruled("not settled", "قيد الإصدار");
-    expect((await last()).text).toContain("ما زلنا نحتاج");
+    expect((await last()).text).toContain(
+      marketingClientLine("intake-musts.still", { question: "" }).ar);
   });
   it("never gives a client's consent", async () => {
     const h = await chatRig([], []);

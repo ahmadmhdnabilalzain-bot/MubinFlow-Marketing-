@@ -2,6 +2,7 @@
 // for each order and opening, an unmet value said again is the second
 // time, and "we have no licence" goes to our team at once (LEDGER 5dq).
 import { describe, expect, it } from "vitest";
+import { marketingClientLine } from "@payroll/contract";
 import type { MarketingIntakeChatState } from "@payroll/contract";
 import { marketingFloorOf }
   from "../../../src/marketing/services/intake-chat-floor";
@@ -109,6 +110,8 @@ describe("we have no licence", () => {
       { from: "agent" as const, text: "And your offer?", at: AT }] };
     const told = marketingWaitTold(asked).turns;
     expect(told.at(-1)?.text).toBe("And your offer?");
-    expect(told.at(-2)?.text).toContain("رخصتك");
+    // the store gives the English until the group has passed the gate
+    expect(told.at(-2)?.text)
+      .toBe(marketingClientLine("intake-musts.licence").ar);
   });
 });
