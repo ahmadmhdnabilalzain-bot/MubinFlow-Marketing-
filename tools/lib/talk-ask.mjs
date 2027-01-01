@@ -68,7 +68,10 @@ export async function stillWaits(t, who) {
     // talks.ts holds what a ruled talk has still to be done
     const { marketingTalkDue } = await import(
       '../../packages/engine/src/marketing/talks.ts');
-    if (who !== t.ruler && marketingTalkDue(t)) return moveWaits(r, t, who);
+    // a side's move, also where that side is the manager who asked
+    if ((who !== t.ruler || who === t.asker) && marketingTalkDue(t)) {
+      return moveWaits(r, t, who);
+    }
     return Boolean(t.ruler) && !refusedSince(r, t, who, marketingTalkDue);
   }
   // a talk filed before calls were kept has them read from its turns
