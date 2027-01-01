@@ -39880,9 +39880,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:111",
+   "id": "org/option-sites.json:115",
    "file": "org/option-sites.json",
-   "line": 111,
+   "line": 115,
    "words": [
     "\"why\": \"refuses a document that shows what it may not; no ",
     "option\""
@@ -39894,9 +39894,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:181",
+   "id": "org/option-sites.json:186",
    "file": "org/option-sites.json",
-   "line": 181,
+   "line": 186,
    "words": [
     "\"why\": \"says why the filed screen choices do not stand; no ",
     "option set\"},"
@@ -39908,9 +39908,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:238",
+   "id": "org/option-sites.json:243",
    "file": "org/option-sites.json",
-   "line": 238,
+   "line": 243,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -39922,9 +39922,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:271",
+   "id": "org/option-sites.json:276",
    "file": "org/option-sites.json",
-   "line": 271,
+   "line": 276,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -39936,9 +39936,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:313",
+   "id": "org/option-sites.json:318",
    "file": "org/option-sites.json",
-   "line": 313,
+   "line": 318,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -39949,9 +39949,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:352",
+   "id": "org/option-sites.json:357",
    "file": "org/option-sites.json",
-   "line": 352,
+   "line": 357,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -39963,9 +39963,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:364",
+   "id": "org/option-sites.json:369",
    "file": "org/option-sites.json",
-   "line": 364,
+   "line": 369,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
