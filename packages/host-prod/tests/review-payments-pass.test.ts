@@ -26,14 +26,15 @@ async function world(sessions: object[]) {
     business: "Demo Bakery", email: "o@demo.example",
     mobile: "+971500000000", createdAt: h.time.iso() });
   const w = await signupOf(h);
-  // LEDGER 5dp: an order is paid for only with its list answered
-  await giveList(h.ports.store, CLIENT, ORDER, "website");
   await w.book.saveOrder({ id: ORDER, client: CLIENT,
     service: "website", lines: [{ kind: "service", description: "Work",
       quantity: 1, unitFils: 5000, netFils: 5000 }], netFils: 5000,
     grossFils: 5000, state: "awaiting-payment",
     session: "cs_1", notices: [], createdAt: h.time.iso(),
     period: { start: "2026-12-08", end: "2026-12-08", days: 1 } });
+  // LEDGER 5dp: an order is paid for only with its list answered
+  // and the client's yes on the order itself
+  await giveList(h.ports.store, CLIENT, ORDER, "website");
   const queued = async () => (await h.db.query("select unique_key from "
     + "queue_units where kind = 'website-order-start'")).rows;
   const toTeam = async () => (await h.db.query("select key from host_kv "

@@ -74,6 +74,10 @@
   "app.job.siteNow",
   "app.job.siteUnsaid",
   "app.job.siteYes",
-  "app.job.siteNo"
+  "app.job.siteNo",
+  "me.chat.need.licence",
+  "me.chat.need.logo",
+  "me.chat.need.other",
+  "me.chat.need.title"
  ]
 }

@@ -6,6 +6,7 @@ import { marketingIntakeLine, type MarketingIntakeAsked }
   from "./intake-lines";
 import { marketingLatest, marketingLineWords,
   marketingRenewed } from "./intake-verdict";
+import { MARKETING_REMOVED } from "./intake-chat-profile";
 import type { MarketingFiles } from "../ports";
 
 type State = MarketingIntakeChatState;
@@ -56,14 +57,19 @@ const PICTURE: Record<string, string> = { png: "image/png",
 const SEEN = 5 * 1024 * 1024;
 
 /** The lines with the file itself beside them where a seat can look: a
- * picture that can be read. Any other file goes by name and kind. */
+ * picture that can be read. Any other file, and one the client removed
+ * (`st` without those), goes by name and kind. */
 export async function marketingProofPictures<L extends
   { file?: { ref: string; kind: string } }>(
-  files: Pick<MarketingFiles, "read">, client: string, lines: L[]) {
+  files: Pick<MarketingFiles, "read">,
+  st: Pick<State, "client" | "uploads">, lines: L[]) {
+  const gone = new Set((st.uploads ?? [])
+    .filter((u) => u.summary === MARKETING_REMOVED).map((u) => u.ref));
   return Promise.all(lines.map(async (l) => {
-    const mediaType = l.file ? PICTURE[l.file.kind] : undefined;
+    const mediaType = l.file && !gone.has(l.file.ref)
+      ? PICTURE[l.file.kind] : undefined;
     if (!mediaType) return l;
-    const r = await files.read(client, l.file!.ref);
+    const r = await files.read(st.client, l.file!.ref);
     return r.ok && r.bytes.length <= SEEN
       ? { ...l, picture: { bytes: r.bytes, mediaType } } : l;
   }));

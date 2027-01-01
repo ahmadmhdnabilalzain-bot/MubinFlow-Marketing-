@@ -9,7 +9,7 @@ import { expect } from "vitest";
 import { marketingIntakeChat, MARKETING_NO_LIST_SHOWN }
   from "@payroll/marketing/marketing";
 import {
-  allOf, scripted, STORY, yesReviewer,
+  allOf, scripted, STORY, heldReviewer,
 } from "../../marketing/tests/marketing/services/intake-chat-kit";
 import { adsDoorsOf, adsOrderPort } from "../src/ads-doors";
 import { adsFormStore } from "../src/ads-form";
@@ -47,7 +47,7 @@ export async function chatYes(h: H, order: string,
   assets: { copy: false, photos: false, logo: false },
   ...(orderForm ? { orderForm } : {}), ready: true })).agent;
   const chat = marketingIntakeChat({ ports: h.ports, agent,
-    reviewer: yesReviewer, forms: chatFormsPort(h) });
+    reviewer: heldReviewer, forms: chatFormsPort(h) });
   const ref = `${CLIENT}/paid-social`;
   const open = await chat.start({ client: CLIENT, order,
     service: "paid-social" });

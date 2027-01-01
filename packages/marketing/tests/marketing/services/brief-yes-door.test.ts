@@ -7,6 +7,8 @@ import {
   marketingBriefHash, marketingFormChanged, marketingListMissing,
   marketingLogoApproved,
 } from "../../../src/marketing";
+import { marketingVerdictStands }
+  from "../../../src/marketing/services/intake-verdict";
 import { giveList, readWhole } from "./list-kit";
 
 const SERVICES = ["website", "logo-identity", "organic-social",
@@ -23,7 +25,7 @@ async function world(service: (typeof SERVICES)[number]) {
     create: async (_c: string, _k: string, r: any) => {
       rec = r; return { ok: true };
     },
-    replace: async (_c: string, n: string, _k: string, r: any) => {
+    replace: async (_c: string, n: string, r: any) => {
       if (n === "intake-chat") rec = r;
       return { ok: true };
     },
@@ -111,4 +113,17 @@ describe("a confirmed record's yes stands as it was given", () => {
     expect(w.rec().briefYes).toBeUndefined();
     expect(await w.missing()).not.toEqual([]);
   });
+  it.each([["read before it", true], ["not yet read", false]])(
+    "the form's change keeps a verdict on words %s", async (_n, read) => {
+      const w = await world("paid-social");
+      w.yes();
+      if (!read) {
+        w.rec().turns.push({ from: "client", at: "2026-12-30",
+          text: "We have no licence." });
+      }
+      expect(marketingVerdictStands(w.rec())).toBe(read);
+      await marketingFormChanged(w.store, { client: "c", order: "o-1",
+        fields: { monthlyAdBudgetAed: 4000 }, at: "2026-12-31" });
+      expect(marketingVerdictStands(w.rec())).toBe(read);
+    });
 });

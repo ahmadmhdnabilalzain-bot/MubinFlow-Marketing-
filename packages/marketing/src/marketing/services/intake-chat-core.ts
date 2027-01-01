@@ -85,7 +85,8 @@ import { marketingActionsFault, marketingActionsKept }
 import { marketingFormFault, marketingFormGuide }
   from "./intake-chat-order-form";
 import { marketingProofPictures } from "./intake-prove";
-import { marketingLateRead } from "./intake-late-read";
+import { marketingLateRead, marketingReadFailed }
+  from "./intake-late-read";
 import { marketingStandingPrint, marketingRecordOf } from "./intake-verdict";
 import { marketingReadApply, marketingReadLines }
   from "./intake-chat-read";
@@ -191,8 +192,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   async function review(st: State, at: string, words?: string) {
     d.step?.("checking-brief");
     const talk = { client: st.client, order: st.order, at };
-    const work = reviewInput(
-      await marketingWithoutRemoved(d.profile, st));
+    const kept = await marketingWithoutRemoved(d.profile, st);
+    const work = reviewInput(kept);
     const asked = await marketingIntakeAsked(d.ports.store,
       { ...talk, words, work });
     if (asked.unread) return { error: asked.unread };
@@ -201,7 +202,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const input = { ...work, ...(open.length ? { open } : {}),
       record: marketingRecordOf(st), lines: marketingReadLines(st) };
     const shown = { ...input, lines: await marketingProofPictures(
-      d.ports.files, st.client, input.lines) };
+      d.ports.files, kept, input.lines) };
     const ask = () => d.reviewer(shown).catch(asError);
     let v = await ask();
     // a verdict on open points carries the reviewer's own words, and a
@@ -424,7 +425,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   }
 
   const late = (r: Run, st: State) => marketingLateRead(d.reviewer, st,
-    () => reviewInput(r.cur));
+    () => reviewInput(r.cur),
+    marketingReadFailed(d.ports.store, r.cur, () => stamp(d.ports)));
 
   const heard = (r: Run, at: string) => marketingChatHeard(d.ports.store,
     r.cur.client, `intake/${r.cur.service}`, r.was.silences, at);

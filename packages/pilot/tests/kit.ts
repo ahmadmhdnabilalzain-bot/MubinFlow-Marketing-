@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import type { MarketingTask } from "@payroll/contract";
 import type { MarketingClock } from "@payroll/marketing/marketing";
 import type { ModelSession } from "@payroll/marketing-runner";
-import { asPicture, scriptOf } from
+import { scriptOf } from
   "../../marketing/tests/marketing/services/m2a-kit";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { withUsed } from
@@ -66,42 +66,13 @@ export function operatorCosts() {
   return t as never;
 }
 
-/** For the made-up samples only, which list documents this walk never
- * files; the door tells a real agent never to leave a source out
- * (marketing/tests/marketing/built-from-told.test.ts). Here a refused
- * citation gives way to the version the task names, if any, and the
- * sample is sent again. */
-async function dispatched(t: MarketingTask,
-  r: Parameters<ModelSession["run"]>[0],
-  tool: Parameters<typeof r.dispatch>[0], input: unknown) {
-  const out = await r.dispatch(tool, input as never);
-  const lost = /builds on (.+), which is not on file/.exec(
-    JSON.stringify(out))?.[1];
-  if (!lost) return;
-  const e = (input as { document: { envelope: { builtFrom:
-    { artifact: string; version: number }[] } } }).document.envelope;
-  const gone = e.builtFrom.filter((c) =>
-    lost.split(", ").includes(`${c.artifact} v${c.version}`));
-  e.builtFrom = [...e.builtFrom.filter((c) => !gone.includes(c)),
-    ...(t.builtFrom ?? []).filter((f) => gone.some((c) =>
-      c.artifact === f.artifact && !e.builtFrom.some((h) =>
-        h.artifact === f.artifact && !gone.includes(h))))];
-  // a still slot of the order has no video brief: its plan is a picture's
-  if (t.artifact === "production-plan") asPicture(input, e.builtFrom as never);
-  await r.dispatch(tool, input as never);
-}
-
-/** A slot's deliverable cites what its task was built from, as a real
- * agent does: a refused citation of one is a fault to see. */
-const ofSlot = (t: MarketingTask) => t.key !== undefined
-  && /-deliverable$/.test(t.artifact);
-
-/** The model of a test: it makes the calls the step asks for. */
+/** The model of a test: it makes the calls the step asks for, citing
+ * what its task was built from, as a real agent does. */
 export function scripted(seen: MarketingTask[] = []):
   (t: MarketingTask) => ModelSession {
   return (t) => ({ run: async (r) => {
     seen.push(t);
-    for (const c of withUsed(t, scriptOf(t, !ofSlot(t)))!.calls) {
+    for (const c of withUsed(t, scriptOf(t))!.calls) {
       // the sample rules send alone, which only a level 2 release may
       const doc = (c.input as { document?: { body?: {
         machineBoundaries?: { sendAlone: unknown[] } } } }).document;
@@ -118,8 +89,7 @@ export function scripted(seen: MarketingTask[] = []):
           bb.budget["mediaMonthly"] = cap.boostingAndOthers;
         }
       }
-      await (ofSlot(t) ? r.dispatch(c.tool, c.input as never)
-        : dispatched(t, r, c.tool, c.input));
+      await r.dispatch(c.tool, c.input as never);
     }
     return { reason: "finished", turns: 2, costMicros: 1000,
       usage: { inputTokens: 100, outputTokens: 50, cachedTokens: 0 } };
