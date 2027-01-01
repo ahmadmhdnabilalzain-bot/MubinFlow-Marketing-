@@ -238,7 +238,7 @@ async function judged(store: MarketingStore,
       // a silent manager fails no run: the talk is held for the clock
       t = heldForRuler<MarketingTalk>({ marketingTalkCalls,
         marketingTalkMute, marketingTalkNotYet, marketingTalkSilenced },
-      last, c.at, e);
+      last, c.at, e, t);
     }
     // a ruling stored before this run says whether the brief stands
     enough = t.stands === true;

@@ -231,7 +231,7 @@ async function askRuled(t, at, seats, keep) {
     return plain(await engine.marketingTalkUp(talk, seats, () => at,
       async (x) => { last = x; await keep?.(plain(x)); }));
   } catch (e) {
-    return plain(heldForRuler(engine, last, at, e));
+    return plain(heldForRuler(engine, last, at, e, talk));
   }
 }
 
