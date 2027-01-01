@@ -2,6 +2,7 @@
 // (channel `floor-judge`), and the seats of one that goes up: the
 // managing director rules, then the judge and the maker each say they
 // have the ruling.
+import { heldForRuler } from './ruler-quiet.mjs';
 import { silentHeld } from './talk-ruling.mjs';
 import { createHash } from 'node:crypto';
 import { atHome } from './talk-home.mjs';
@@ -230,10 +231,7 @@ async function askRuled(t, at, seats, keep) {
     return plain(await engine.marketingTalkUp(talk, seats, () => at,
       async (x) => { last = x; await keep?.(plain(x)); }));
   } catch (e) {
-    const { marketingTalkMute, marketingTalkSilenced } = engine;
-    const mute = marketingTalkSilenced(last)[0];
-    if (mute === undefined || mute !== last.ruler) throw e;
-    return plain(marketingTalkMute(last, mute, at));
+    return plain(heldForRuler(engine, last, at, e));
   }
 }
 
