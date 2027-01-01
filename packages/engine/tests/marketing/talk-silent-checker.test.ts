@@ -13,12 +13,13 @@ const ok = (m: r.MarketingTalkMove) => {
 };
 
 /** A ruling that does not stand, and the maker's new version filed. */
-function filed(): r.MarketingTalk {
+function filed(opener: r.MarketingTalk["asker"] = ASKER,
+  to: r.MarketingTalk["to"] = MAKER): r.MarketingTalk {
   let t = marketingTalkForced(r.marketingTalkOpen({ id: "o1:piece",
-    client: "demo", channel: "consult", opener: ASKER, to: MAKER,
+    client: "demo", channel: "consult", opener, to,
     question: "Too cold." }, iso(0)));
   t = ok(r.marketingTalkRule(t, t.ruler!, "Warm it.", iso(0), false));
-  for (const side of [ASKER, MAKER] as const) {
+  for (const side of [opener, to]) {
     t = ok(r.marketingTalkConfirm(t, side, "I have it.", iso(0)));
   }
   return ok(r.marketingTalkFile(t, "version 2", iso(0)));
@@ -76,4 +77,55 @@ describe("a silent checker", () => {
     expect(r.marketingTalkRead(filed(), "managing-director", true, "Yes.",
       iso(5)).ok).toBe(false);
   });
+});
+
+describe("the edges of a silent checker", () => {
+  it("lifts a silent reader to the one above, who then reads", () => {
+    const start = filed("copywriter", "graphic-designer");
+    const first = start.ruler!;
+    const got = run(start, 10, 3000, "silent");
+    expect(got.t.ruler).not.toBe(first);
+    const readers = [...new Set(got.by)];
+    expect(readers.slice(0, 3)).toEqual(["copywriter", first, got.t.ruler]);
+    expect(r.marketingTalkReader(got.t)).toBe(got.t.ruler);
+    expect(ok(r.marketingTalkRead(got.t, got.t.ruler!, true, "Warm.",
+      iso(3010))).acted).toBeDefined();
+  });
+  it("where the checker is the ruler, the one above reads", () => {
+    const t = { ...filed(), ruler: ASKER } as r.MarketingTalk;
+    const got = run(t, 10, 1500, "silent");
+    expect(got.by.slice(0, 4)).toEqual([ASKER, ASKER, ASKER, ASKER]);
+    expect(got.by[4]).not.toBe(ASKER);
+    expect(r.marketingTalkReader(got.t)).not.toBe(ASKER);
+    expect(ok(r.marketingTalkRead(got.t, r.marketingTalkReader(got.t), true,
+      "Warm.", iso(1510))).acted).toBeDefined();
+  });
+  it("keeps one answer: the checker's, after the ruler was asked", () => {
+    const { t } = run(filed(), 10, 1500, "silent");
+    const yes = ok(r.marketingTalkRead(t, ASKER, true, "Warm.", iso(1510)));
+    expect(yes.acted).toBe(iso(1510));
+    expect(r.marketingTalkRead(yes, t.ruler!, false, "No.", iso(1520)).ok)
+      .toBe(false);
+    const no = ok(r.marketingTalkRead(t, ASKER, false, "Cold.", iso(1510)));
+    expect(r.marketingTalkRead(no, t.ruler!, true, "Fine.", iso(1520)).ok)
+      .toBe(false);
+    expect(r.marketingTalkReader(no)).toBe(ASKER);
+  });
+  it("holds one row where the reader is silent and nobody is above", () => {
+    const got = run(filed(), 10, 3000, "silent");
+    expect(r.marketingTalkReader(got.t)).toBe("managing-director");
+    expect(r.marketingTalkNeedsPerson(got.t)).toBe(true);
+    expect(r.marketingTalkNeedsPerson(filed())).toBe(false);
+    const yes = ok(r.marketingTalkRead(got.t, "managing-director", true,
+      "Warm.", iso(3010)));
+    expect(r.marketingTalkNeedsPerson(yes)).toBe(false);
+  });
+  it("with nobody above, the top seat is asked again and a row holds it",
+    () => {
+      const t = { ...filed(), asker: "managing-director",
+        ruler: "managing-director" } as r.MarketingTalk;
+      const got = run(t, 10, 3000, "silent");
+      expect(new Set(got.by)).toEqual(new Set(["managing-director"]));
+      expect(r.marketingTalkNeedsPerson(got.t)).toBe(true);
+    });
 });

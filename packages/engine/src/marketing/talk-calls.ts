@@ -20,6 +20,7 @@
 //     to the ruler, who reads the same work: its yes or no stands as the
 //     checker's, in the ruler's name. A failure, or a check not due, is no
 //     silence. A new version goes to the checker first again.
+import { marketingSeatsAbove } from "@payroll/contract";
 import {
   marketingTalkNoes, marketingTalkFirstNew,
   marketingTalkRepeats, marketingTalkRuled,
@@ -98,15 +99,28 @@ export const marketingTalkAnswersWork = (t: MarketingTalk,
   x: MarketingTalk["turns"][number]) => !x.silent
     && (x.takes === true || (x.by === t.asker && x.kind !== "event"));
 
+/** The times `who` was silent on reading since the last word on the work. */
+function unread(t: MarketingTalk, who: Agent): number {
+  const since = t.turns.map((x) => marketingTalkAnswersWork(t, x)
+    || marketingTalkFiles(x) || x.kind === "ruling").lastIndexOf(true);
+  const silent = mine(t, who)
+    .filter((c) => c.seen > since && c.end === "silent");
+  return new Set(silent.map((c) => c.at)).size;
+}
+
 /** Rule (e): who reads the work made on a ruling now. */
 export function marketingTalkReader(t: MarketingTalk): Agent {
   if (t.ruler === undefined || t.ruler === t.asker) return t.asker;
-  const since = t.turns.map((x) => marketingTalkAnswersWork(t, x)
-    || marketingTalkFiles(x) || x.kind === "ruling").lastIndexOf(true);
-  const silent = mine(t, t.asker)
-    .filter((c) => c.seen > since && c.end === "silent");
-  return new Set(silent.map((c) => c.at)).size >= MARKETING_RULER_SILENCES
-    ? t.ruler : t.asker;
+  return unread(t, t.asker) >= MARKETING_RULER_SILENCES ? t.ruler : t.asker;
+}
+
+/** True where the reader of filed work was silent as often as allowed and
+ * nobody is above it: one row holds the talk for a person. */
+export function marketingTalkReadStuck(t: MarketingTalk): boolean {
+  if (!marketingTalkFiled(t)) return false;
+  const who = marketingTalkReader(t);
+  return !marketingSeatsAbove(who).length
+    && unread(t, who) >= MARKETING_RULER_SILENCES;
 }
 
 /** After a ruling that stops the work: the asker who has a new version
