@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   marketingMakePosts, marketingPieceIdOf, marketingRecordAct,
 } from "../../../src/marketing";
+import { marketingAnswerAlarm } from
+  "../../../src/marketing/services/figures-learning";
 import { marketingConsentLift } from
   "../../../src/marketing/services/consent-lift";
 import { document, peopleRig } from "./people-kit";
@@ -255,6 +257,104 @@ describe("a post that waits is a row", () => {
       "2028-01-02T11:00:00.000Z");
     expect((await rows(r)).some((x: any) => x.subject.includes(made)))
       .toBe(false);
+  });
+});
+
+describe("two slots of one calendar with the same picture", () => {
+  it("are two posts, each with its own", async () => {
+    const r = await rigged();
+    const listed: any = await S(r).list(r.client,
+      "document");
+    const got = listed.records.find((x: any) =>
+      x.record.envelope.artifact === "content-calendar");
+    const twice = (rows: any[]) => [...rows, ...rows
+      .filter((x) => x.id === "rim_202702_001")
+      .map((x) => ({ ...x, id: "rim_202702_009" }))];
+    const body = got.record.body;
+    const put9: any = await S(r).replace(r.client, "document", {
+      ...got.record, body: {
+      ...body, postSlots: twice(body.postSlots),
+      postContent: twice(body.postContent),
+      postMessage: twice(body.postMessage),
+      postAttentionCase: twice(body.postAttentionCase),
+      postAssetsAndApprovals: twice(body.postAssetsAndApprovals) } },
+    got.version);
+    expect(put9.message).toBeUndefined();
+    for (const key of [KEY, "rim-202702-009"]) {
+      await put(r, "design-deliverable", {}, key);
+      await put(r, "copy-deliverable", SIGNED, key);
+      await marketingRecordAct(S(r), { client: r.client, piece:
+        marketingPieceIdOf(r.client, key, "slot"),
+      pass: "video-deliverable", n: 1, act: "export", engine: "resolve",
+      device: "test", machineMs: 1, file: `${r.client}/media/same.jpg`,
+      docVersion: 1, profile: "instagram.carousel-item", outcome: "done",
+      at: "2026-12-06T09:00:00Z" });
+    }
+    const out = await marketingMakePosts(S(r) as any, r.client);
+    expect(out.filter((x) => x.post)).toHaveLength(2);
+    expect(await posts(r)).toHaveLength(2);
+  });
+});
+
+describe("a slot answered with another slot's post", () => {
+  const ready = async () => {
+    const r = await rigged();
+    await put(r, "design-deliverable", {}, KEY);
+    await put(r, "copy-deliverable", SIGNED, KEY);
+    await exported(r, 1, "instagram.carousel-item",
+      `${r.client}/media/a1.jpg`);
+    return r;
+  };
+  const ID = "0b8e4c1a-0000-4000-8000-000000000001";
+  /** The same file already in a post of another id. */
+  const taken = async (jobNumber?: string) => {
+    const first = await ready();
+    await marketingMakePosts(S(first) as any, first.client);
+    const [made] = await posts(first);
+    const r = await ready();
+    const w: any = await S(r).create(r.client, "post", { ...made, id: ID,
+      ...(jobNumber ? { jobNumber } : {}) });
+    expect(w.message).toBeUndefined();
+    return r;
+  };
+  const rows = async (r: R) => ((await S(r).list(r.client, "alarm")) as any)
+    .records.map((x: any) => x.record)
+    .filter((x: any) => x.figures.includes("post of order"));
+
+  it("is quiet for a renamed slot of the same order", async () => {
+    const r = await taken();
+    for (let i = 0; i < 3; i += 1) {
+      const out = await marketingMakePosts(S(r) as any, r.client);
+      expect(out.find((x) => x.slot === SLOT)!.post).toBe(ID);
+    }
+    expect(((await S(r).list(r.client, "alarm")) as any).records)
+      .toEqual([]);
+  });
+  it("is one row for another order's, closed by its own file", async () => {
+    const r = await taken("C-0001-J002");
+    await marketingMakePosts(S(r) as any, r.client);
+    await marketingMakePosts(S(r) as any, r.client);
+    const told = await rows(r);
+    expect(told).toHaveLength(1);
+    expect(told[0].figures).toContain("C-0001-J002");
+    const got: any = await S(r).get(r.client, "post", ID);
+    await S(r).replace(r.client, "post", { ...got.record,
+      media: [`${r.client}/media/other.jpg`] }, got.version);
+    await marketingMakePosts(S(r) as any, r.client);
+    await marketingConsentLift(S(r), r.client, "2026-12-07T07:30:00.000Z");
+    expect((await rows(r))[0].closedAt).toBeDefined();
+  });
+  it("is closed by a person's settled, and stays closed", async () => {
+    const r = await taken("C-0001-J002");
+    await marketingMakePosts(S(r) as any, r.client);
+    const [row] = await rows(r);
+    const said = await marketingAnswerAlarm(S(r) as any, r.client,
+      "talk-held", row.subject, "2026-12-07T07:00:00.000Z",
+      "account-manager", { kind: "action", words: "Left as one.",
+        settled: true });
+    expect(said).toMatchObject({ ok: true });
+    await marketingMakePosts(S(r) as any, r.client);
+    expect((await rows(r)).filter((x: any) => !x.closedAt)).toEqual([]);
   });
 });
 

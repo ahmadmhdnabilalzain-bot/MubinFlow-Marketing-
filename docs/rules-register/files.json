@@ -32351,6 +32351,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/paid-unanswered.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// pending, and the piece waits on it: told once, never in ",
+    "silence. A"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/paid-unanswe",
+     "red.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/period-at.ts",
    "rules": 1,
    "kinds": "all",
@@ -32465,12 +32481,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/post-make.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "// unread is never \"nothing was sent back\": the post waits ",
-    "⏎ // its day has come and a piece is still unsigned: never ",
-    "in silence"
+    "/** Answered with the post of this other order: never in ",
+    "silence. */ ⏎ // unread is never \"nothing was sent back\": ",
+    "the post waits"
    ],
    "check": "code",
    "evidence": [
@@ -32482,10 +32498,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/post-once.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// unread is never \"nothing was posted\": the step stops"
+    "// unread is never \"nothing was posted\": the step stops ⏎ ",
+    "* slots (`beside`) is another piece, and never counts. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
