@@ -109,9 +109,10 @@ describe("a side that asks about a ruling it had said yes to", () => {
       expect(marketingTalkSides(ruledT)).toEqual([]);
       const asking = { ...ruledT, state: "answered" as const, turns: [
         ...ruledT.turns,
-        { ...ruledT.turns.at(-1)!, by: MAKER, kind: "event" as const,
+        { ...ruledT.turns.at(-1)!, by: MAKER as typeof ruledT.asker,
+          kind: "event" as const,
           text: "Asks about the ruling: Which hour?" },
-        { ...ruledT.turns.findLast((x) => x.kind === "ruling")!,
+        { ...ruledT.turns.filter((x) => x.kind === "ruling").at(-1)!,
           at: iso(1) }] };
       expect(marketingTalkSides(asking)).toEqual([MAKER]);
     });
