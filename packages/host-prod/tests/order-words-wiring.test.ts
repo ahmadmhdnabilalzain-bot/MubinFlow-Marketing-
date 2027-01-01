@@ -25,7 +25,8 @@ const bare = (ports: object, at = ""): string[] =>
     : v && Object.getPrototypeOf(v) === Object.prototype
       ? bare(v as object, `${at}${name}.`) : []);
 
-it("social, search and ads ports are all carried", async () => {
+it("every social, search and ads port is wrapped to assert the order"
+  + " (wrapped, not each called)", async () => {
   const h = await world();
   const env = { MARKETING_SOCIAL: "on", MARKETING_SOCIAL_DIR: tmp(),
     MARKETING_SEARCH_OUT: tmp(), MF_JOBS_ROOT: tmp() };
