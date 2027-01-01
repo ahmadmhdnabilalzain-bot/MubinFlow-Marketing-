@@ -32112,10 +32112,32 @@
   },
   {
    "id": [
+    "packages/marketing/src/marketing/services/orchestrator-s",
+    "teps.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never another order's plan"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/m2a-arabic-r",
+     "ead.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/m2a-arabic-s",
+     "tep.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": [
     "packages/marketing/src/marketing/services/orchestrator-t",
     "asks.ts"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// The task of a step: made once, run once, and never run ",
