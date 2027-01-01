@@ -92,9 +92,11 @@ describe("a task's own document", () => {
       jobNumber: job, key: KEY, body: { piece: { declares: [says] } },
       envelope: { artifact: "production-plan", version,
         status: "signed-off" } });
-    const v = view([plan(J1, 1, "piece-carries-arabic"),
-      plan(J2, 2, "piece-is-video")]);
-    expect(marketingDeclaredOf(v, KEY, J1)).not.toContain("piece-is-video");
+    const v: any = { ...view([plan(J1, 1, "piece-needs-compositing"),
+      plan(J2, 2, "piece-is-generated")]),
+    jobs: [{ number: J1 }, { number: J2 }] };
+    expect(marketingDeclaredOf(v, KEY, J1))
+      .toEqual(["piece-needs-compositing"]);
   });
 
   it("has the piece of its step's order", async () => {
