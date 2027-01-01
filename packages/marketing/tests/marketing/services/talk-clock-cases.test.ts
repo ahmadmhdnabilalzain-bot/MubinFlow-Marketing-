@@ -18,9 +18,9 @@ const ALL: [string,
 
 type Script = Partial<Record<Role, string[]>>;
 async function play(road: (w: World) => Promise<Road>, script: Script,
-  until: number) {
+  until: number, each = false) {
   const w = world(1, { asker: ["yes"], maker: ["yes"], ruler: ["yes"],
-    ...script });
+    ...script }, false, each);
   const x = await road(w);
   const got = await drive(w, x, until);
   const at = (who: Role) => [...new Set(w.seen.calls
@@ -168,7 +168,8 @@ it("F: all roads make the same calls in order, each by the first pass "
   const by: Record<string, { at: number; call: string }[]> = {};
   for (const [name, road] of ALL) {
     const off: string[] = [];
-    by[name] = [...new Set((await play(timed(road, off), script, 1440)).all)]
+    by[name] = [...new Set((await play(
+        timed(road, off), script, 1440, true)).all)]
       .map((c) => {
         const [who, rest] = c.split("@"), [at, did] = rest!.split(":");
         return { at: Number(at), call: `${who}:${did}` };

@@ -30,7 +30,7 @@ export function dice(seed) {
 /** `fixed` gives a role one habit, or a list: one for each instant it is
  * called at, the last for good. `crash`: the process dies inside some
  * calls, after their record. */
-export function world(seed, fixed = {}, crash = false) {
+export function world(seed, fixed = {}, crash = false, each = false) {
   const roll = dice(seed);
   const habit = { asker: HABITS[roll(8)], maker: HABITS[roll(8)],
     ruler: ['yes', 'yes', 'mute', 'throw', 'mixed'][roll(5)], ...fixed };
@@ -39,7 +39,10 @@ export function world(seed, fixed = {}, crash = false) {
   const dies = dice(seed + 7919);
   const next = (who) => {
     const h = habit[who];
-    const n = times[who].add(seen.at).size - 1;
+    // `each`: a seat's script moves on with every call of it, so a road
+    // that asks twice in one pass gets no step over again
+    const n = each ? seen.calls.filter((c) => c.who === who).length
+      : times[who].add(seen.at).size - 1;
     if (Array.isArray(h)) return h[Math.min(n, h.length - 1)];
     return h === 'mixed' ? HABITS[roll(5)] : h;
   };
