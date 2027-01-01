@@ -110,8 +110,16 @@ function unread(t: MarketingTalk, who: Agent): number {
 
 /** Rule (e): who reads the work made on a ruling now. */
 export function marketingTalkReader(t: MarketingTalk): Agent {
-  if (t.ruler === undefined || t.ruler === t.asker) return t.asker;
-  return unread(t, t.asker) >= MARKETING_RULER_SILENCES ? t.ruler : t.asker;
+  let who = t.asker;
+  if (t.ruler === undefined) return who;
+  // each seat spent on the reading passes it up: the ruler, then above
+  while (unread(t, who) >= MARKETING_RULER_SILENCES) {
+    const next = who === t.asker && t.ruler !== t.asker ? t.ruler
+      : marketingSeatsAbove(who)[0] as Agent | undefined;
+    if (!next || next === who) break;
+    who = next;
+  }
+  return who;
 }
 
 /** True where `who` reads filed work in the silent checker's place. */
@@ -250,7 +258,8 @@ export function marketingTalkDueAt(t: MarketingTalk, who: Agent):
 /** Each party that owes, the earliest due first. */
 export function marketingTalkParties(t: MarketingTalk):
   { who: Agent; due: string }[] {
-  const parties = new Set([t.asker, t.to, ...(t.ruler ? [t.ruler] : [])]);
+  const parties = new Set([t.asker, t.to, ...(t.ruler ? [t.ruler] : []),
+    ...(marketingTalkFiled(t) ? [marketingTalkReader(t)] : [])]);
   return [...parties].flatMap((who) => {
     const due = marketingTalkDueAt(t, who);
     return due === undefined ? [] : [{ who, due }];

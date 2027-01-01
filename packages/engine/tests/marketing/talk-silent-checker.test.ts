@@ -2,6 +2,7 @@
 // word gives way, and the ruler reads the same work in its place.
 import { describe, expect, it } from "vitest";
 import * as r from "../../src/marketing";
+import { marketingSeatsAbove } from "@payroll/contract";
 import { marketingTalkForced } from "../../src/marketing/talk-verdict";
 
 const T0 = Date.parse("2027-01-01T09:00:00.000Z");
@@ -36,7 +37,7 @@ function run(t: r.MarketingTalk, from: number, to: number,
     t = w.talk;
     for (const who of w.all) {
       calls.push(`${who}@${min}`);
-      t = r.marketingTalkCalled(t, who, "read", iso(min));
+      t = r.marketingTalkCalled(t, who, "yes", iso(min));
       t = r.marketingTalkCallEnded(t, who, end);
     }
   }
@@ -84,12 +85,12 @@ describe("the edges of a silent checker", () => {
     const start = filed("copywriter", "graphic-designer");
     const first = start.ruler!;
     const got = run(start, 10, 3000, "silent");
-    expect(got.t.ruler).not.toBe(first);
     const readers = [...new Set(got.by)];
-    expect(readers.slice(0, 3)).toEqual(["copywriter", first, got.t.ruler]);
-    expect(r.marketingTalkReader(got.t)).toBe(got.t.ruler);
-    expect(ok(r.marketingTalkRead(got.t, got.t.ruler!, true, "Warm.",
-      iso(3010))).acted).toBeDefined();
+    const next = marketingSeatsAbove(first)[0]!;
+    expect(readers.slice(0, 3)).toEqual(["copywriter", first, next]);
+    expect(r.marketingTalkReader(got.t)).toBe(next);
+    expect(ok(r.marketingTalkRead(got.t, r.marketingTalkReader(got.t), true,
+      "Warm.", iso(3010))).acted).toBeDefined();
   });
   it("where the checker is the ruler, the one above reads", () => {
     const t = { ...filed(), ruler: ASKER } as r.MarketingTalk;
@@ -128,4 +129,41 @@ describe("the edges of a silent checker", () => {
       expect(new Set(got.by)).toEqual(new Set(["managing-director"]));
       expect(r.marketingTalkNeedsPerson(got.t)).toBe(true);
     });
+});
+
+/** `who` called and silent `times` times, with no wake in between. */
+function mute(t: r.MarketingTalk, who: r.MarketingTalk["asker"],
+  from: number, times = 4) {
+  for (let n = 0; n < times; n += 1) {
+    t = r.marketingTalkCalled(t, who, "yes", iso(from + n * 10));
+    t = r.marketingTalkCallEnded(t, who, "silent");
+  }
+  return t;
+}
+const above = (who: r.MarketingTalk["asker"]) =>
+  marketingSeatsAbove(who)[0] as r.MarketingTalk["asker"];
+
+describe("the reader goes up with each seat spent", () => {
+  it("passes a checker who is also the ruler to the seat above", () => {
+    const start = { ...filed(), ruler: ASKER } as r.MarketingTalk;
+    expect(r.marketingTalkReader(mute(start, ASKER, 10, 3))).toBe(ASKER);
+    const t = mute(start, ASKER, 10);
+    expect(r.marketingTalkReader(t)).toBe(above(ASKER));
+    expect(r.marketingTalkParties(t).map((p) => p.who))
+      .toContain(above(ASKER));
+    expect(ok(r.marketingTalkRead(t, above(ASKER), true, "Warm.",
+      iso(100))).acted).toBeDefined();
+  });
+  it("passes a silent ruler reading in the place to the next above", () => {
+    const start = filed("copywriter", "graphic-designer");
+    const first = start.ruler!;
+    let t = mute(start, "copywriter", 10);
+    expect(r.marketingTalkReader(t)).toBe(first);
+    t = mute(t, first, 60);
+    expect(r.marketingTalkReader(t)).toBe(above(first));
+    expect(r.marketingTalkParties(t).map((p) => p.who))
+      .toEqual(expect.arrayContaining([above(first)]));
+    expect(r.marketingTalkRead(t, first, true, "Late.", iso(100)).ok)
+      .toBe(false);
+  });
 });
