@@ -37,3 +37,26 @@ describe("a repeat waits its gap", () => {
       expect(await ruled(["Too dark.", again, "Why?"])).toBe(2);
     });
 });
+
+describe("a side that repeats", () => {
+  it("is not asked at once on the next ruling", async () => {
+    const order: string[] = [];
+    let n = 0;
+    const seats = pointedSeats({
+      rule: async () => {
+        order.push("r");
+        return { words: `Ruling ${n += 1}.`, stands: true };
+      },
+      have: async (who: string) => {
+        const side = who === "copywriter" ? "a" : "m";
+        order.push(side);
+        return { confirmed: false,
+          words: side === "a" ? "Too dark." : `New point ${order.length}.` };
+      } }) as never;
+    await marketingTalkUp(marketingTalkForced(marketingTalkOpen({
+      id: "talk-1", client: "demo", channel: "consult",
+      opener: "copywriter", to: "graphic-designer", question: QUESTION },
+    AT)), seats, () => AT, () => undefined).catch(() => undefined);
+    expect(order.join(" ")).toBe("r a m r a m r m");
+  });
+});

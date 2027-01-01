@@ -149,7 +149,9 @@ export function marketingTalkDueAt(t: MarketingTalk, who: Agent):
   }
   if (last === undefined) return news;
   // something new for a party that speaks: at once
-  if (last.end === "answered" && !calls.some((c) => c.seen > from)) return news;
+  // a side that says the very same words waits through what is new
+  if (last.end === "answered" && !calls.some((c) => c.seen > from)
+    && (who === t.ruler || !marketingTalkSameAgain(t, who))) return news;
   const wait = later(last.at, GAPS[Math.min(last.n, GAPS.length) - 1]!);
   return wait > news ? wait : news;
 }

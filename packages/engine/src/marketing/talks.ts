@@ -163,8 +163,11 @@ export const marketingTalkFirstNew = (t: MarketingTalk) => {
 /** True where `side` last asked what it had asked before: the very same
  * words again are not new matter, woken since or not. */
 export const marketingTalkSameAgain = (t: MarketingTalk, side: string) => {
-  // across rulings: a new ruling answers it, the words stay the same
-  const said = since(t).filter((x) => x.by === side
+  // across rulings: a new ruling answers it, the words stay the same; on a
+  // ruled talk what was said before the first one was no question on one
+  const now = since(t);
+  const ruled = now.findIndex((x) => x.kind === "ruling");
+  const said = now.slice(Math.max(0, ruled)).filter((x) => x.by === side
     && (x.kind === "again" || x.kind === "confirm"));
   const last = said.at(-1);
   return last?.kind === "again" && said.slice(0, -1).some((x) =>
