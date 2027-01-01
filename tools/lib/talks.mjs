@@ -404,7 +404,8 @@ export async function settle(talks, spec,
   const free = leaseTalk(spec.id, at0?.file ?? at0?.rows
     ?? (at0?.dir && path.join(at0.dir, 'order.json')));
   try {
-    return await runTime.run({ instant: at(), now: at },
+    const turn = runTime.getStore()?.turn;
+    return await runTime.run({ turn, instant: turn ?? at(), now: at },
       () => settled(talks, spec, at));
   } finally { free(); }
 }

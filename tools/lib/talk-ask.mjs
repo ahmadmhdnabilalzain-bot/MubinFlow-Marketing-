@@ -44,6 +44,9 @@ export async function stillWaits(t, who) {
   // a count kept outside a talk, or nothing said on it, has no clock
   if (!t.turns?.length) return false;
   const r = await records();
+  // this turn's own call, cut off before it was filed as ended
+  const open = t.calls?.findLast((c) => c.by === who);
+  if (open && !open.end && open.at === runTime.getStore()?.turn) return false;
   // a take-back question is new matter the engine does not see
   if (who === t.ruler && await takeBackNew(r, t)) return false;
   const due = r.marketingTalkDueAt(t, who);
