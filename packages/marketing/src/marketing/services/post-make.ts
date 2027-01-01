@@ -44,6 +44,8 @@ export type MarketingMadePost = { slot: string; platform: string;
   post?: string; why?: string;
   /** No file was exported: the post waits for one. */
   noFile?: true;
+  /** Answered with another slot's post: never in silence. */
+  twin?: true;
   /** A piece of it is not signed. */
   unsigned?: true;
   /** Only another order's work is there: it is not taken. */
@@ -229,14 +231,29 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
     again?.at);
   if (lifted && !await marketingNewDateRow(s, client, again!.id, m.post,
     again!.at)) return { ...out, why: "its date row could not be raised" };
-  const other = await marketingPostedWith(s, client, id, m.post);
-  if (other) return { ...out, post: other };
+  const other = await marketingPostedWith(s, client, id, m.post,
+    () => besideIds(s, client, cal, slot));
+  if (other) {
+    return { ...out, post: other, twin: true };
+  }
   const w = have.ok ? await s.replace(client, "post", m.post, have.version)
     : await s.create(client, "post", m.post);
   if (!w.ok) return { ...out, why: w.message };
   const a = await s.create(client, "action", m.action);
   return a.ok || a.code === "exists" ? { ...out, post: id }
     : { ...out, why: a.message };
+}
+
+/** The post ids of the calendar's other slots. */
+async function besideIds(s: MarketingStoreOps, client: string, cal: Doc,
+  slot: Slot) {
+  const ids = new Set<string>();
+  for (const x of (cal.body as { postSlots?: Slot[] }).postSlots ?? []) {
+    if (marketingSlotKey(x.id) === marketingSlotKey(slot.id)
+      && x.platform === slot.platform) continue;
+    ids.add(await marketingPostIdFor(s, client, cal, x));
+  }
+  return ids;
 }
 
 /** A post that cannot be made is told to the account manager, outside
@@ -260,12 +277,13 @@ slot: Slot, made: MarketingMadePost | undefined, id: string, at: string) {
     await marketingClientRow(store as never, client, `unsigned ${id}`,
       `A post waits: ${made.why}.`, at);
   }
-  if (!made?.noFile || !made.why) return;
+  const why = made?.twin
+    ? `its files are already in the post ${made.post}` : made?.why;
+  if (!(made?.noFile || made?.twin) || !why) return;
   // the piece is signed and its making is over: a post that has no file
   // is never left in silence
   await marketingClientRow(store as never, client, `export ${id}`,
-    `A post waits: ${made.why}.`,
-    `${cal.envelope.date}T00:00:00Z`);
+    `A post waits: ${why}.`, `${cal.envelope.date}T00:00:00Z`);
 }
 
 /** Makes the posts the signed pieces of a client call for. */

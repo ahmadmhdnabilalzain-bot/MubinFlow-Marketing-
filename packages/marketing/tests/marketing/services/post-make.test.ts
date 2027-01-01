@@ -257,3 +257,66 @@ describe("a post that waits is a row", () => {
       .toBe(false);
   });
 });
+
+describe("two slots of one calendar with the same picture", () => {
+  it("are two posts, each with its own", async () => {
+    const r = await rigged();
+    const listed: any = await S(r).list(r.client,
+      "document");
+    const got = listed.records.find((x: any) =>
+      x.record.envelope.artifact === "content-calendar");
+    const twice = (rows: any[]) => [...rows, ...rows
+      .filter((x) => x.id === "rim_202702_001")
+      .map((x) => ({ ...x, id: "rim_202702_009" }))];
+    const body = got.record.body;
+    const put9: any = await S(r).replace(r.client, "document", {
+      ...got.record, body: {
+      ...body, postSlots: twice(body.postSlots),
+      postContent: twice(body.postContent),
+      postMessage: twice(body.postMessage),
+      postAttentionCase: twice(body.postAttentionCase),
+      postAssetsAndApprovals: twice(body.postAssetsAndApprovals) } },
+    got.version);
+    expect(put9.message).toBeUndefined();
+    for (const key of [KEY, "rim-202702-009"]) {
+      await put(r, "design-deliverable", {}, key);
+      await put(r, "copy-deliverable", SIGNED, key);
+      await marketingRecordAct(S(r), { client: r.client, piece:
+        marketingPieceIdOf(r.client, key, "slot"),
+      pass: "video-deliverable", n: 1, act: "export", engine: "resolve",
+      device: "test", machineMs: 1, file: `${r.client}/media/same.jpg`,
+      docVersion: 1, profile: "instagram.carousel-item", outcome: "done",
+      at: "2026-12-06T09:00:00Z" });
+    }
+    const out = await marketingMakePosts(S(r) as any, r.client);
+    expect(out.filter((x) => x.post)).toHaveLength(2);
+    expect(await posts(r)).toHaveLength(2);
+  });
+});
+
+describe("a slot answered with another slot's post", () => {
+  it("is told", async () => {
+    const ready = async () => {
+      const r = await rigged();
+      await put(r, "design-deliverable", {}, KEY);
+      await put(r, "copy-deliverable", SIGNED, KEY);
+      await exported(r, 1, "instagram.carousel-item",
+        `${r.client}/media/a1.jpg`);
+      return r;
+    };
+    const first = await ready();
+    await marketingMakePosts(S(first) as any, first.client);
+    const [made] = await posts(first);
+    const r = await ready();
+    // the same piece under another id, as a renamed slot leaves it
+    const id = "0b8e4c1a-0000-4000-8000-000000000001";
+    const w: any = await S(r).create(r.client, "post", { ...made, id });
+    expect(w.message).toBeUndefined();
+    await marketingMakePosts(S(r) as any, r.client);
+    const open = ((await S(r).list(r.client, "alarm")) as any).records
+      .map((x: any) => x.record)
+      .filter((x: any) => x.figures.includes("already in the post"));
+    expect(open).toHaveLength(1);
+    expect(await posts(r)).toHaveLength(1);
+  });
+});
