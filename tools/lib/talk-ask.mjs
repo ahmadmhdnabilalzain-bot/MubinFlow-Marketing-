@@ -56,6 +56,18 @@ export class NotDue extends Error {
   }
 }
 
+/** True where a check of the asker is under way: its last call went
+ * unanswered and its wait is not over. A talk that simply asks nothing of
+ * the asker yet is no wait. */
+export async function checkWaits(t) {
+  const open = t.calls?.findLast((c) => c.by === t.asker);
+  // this turn's own call, cut off before it was filed as ended
+  if (!open || (!open.end && open.at === runTime.getStore()?.turn)) {
+    return false;
+  }
+  return moveWaits(await records(), t, t.asker);
+}
+
 /** True where `who` is not to be asked now, by the engine's one clock:
  * its wait since its last call is still running, or a ruled talk asks
  * nothing of it. */

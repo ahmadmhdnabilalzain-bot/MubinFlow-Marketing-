@@ -191,7 +191,7 @@ async function rounds(c, i, d, k) {
     ...why ? [why] : []];
   if (!reasons.length) reasons.push('its paid pictures are spent');
   if (why) noSpentRow(spentAt(c, i, k));
-  else told(c, i, k, reasons);
+  else await told(c, i, k, reasons);
   return rowOf(c, i, k, { reasons });
 }
 
@@ -283,7 +283,7 @@ async function worked(c, i, d, dir) {
   } catch (e) {
     const reasons = [`the call failed: ${String(e.message)}`];
     if (gateSaidNo(e)) gateRow(gateAt(c, i, k), e);
-    else if (k.drawn) told(c, i, k, reasons);
+    else if (k.drawn) await told(c, i, k, reasons);
     return stop(reasons);
   }
 }
