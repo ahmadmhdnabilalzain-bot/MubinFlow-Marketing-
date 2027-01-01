@@ -90,8 +90,8 @@ export async function settled(c: Walked, turned: boolean) {
     .filter((l) => l.who !== "us").map((l) => l.text)) !== "yes";
   const owed = unproven && (must && !must.closed && !must.ruling
     || st.floor["licence"] && !st.confirmedAt);
-  if (turned && owed && (await c.rows()).length === 0) return "no row for our
-    team";
+  if (turned && owed && (await c.rows()).length === 0) return (
+    "no row for our team");
   return undefined;
 }
 
