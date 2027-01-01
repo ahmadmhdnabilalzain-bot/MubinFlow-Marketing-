@@ -156,7 +156,7 @@ describe("every row has its closer", () => {
       "action-rows.ts": 1, // action-<id>
       "background.ts": 1, // <half>-stopped
       "day-reads.ts": 1, // daily-read-<platform>: the lost days
-      "service-host.ts": 1, // set-up
+      "service-host.ts": 2, // set-up; and the one read of a stopped pass
       // no-scope, unreadable, unwritten-, a unit's, a step's; the two
       // paths the filing and clearing functions build; and the one read
       // for a lost day, which keeps a row from being cleared

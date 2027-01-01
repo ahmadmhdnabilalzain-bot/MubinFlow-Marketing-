@@ -121,7 +121,8 @@ async function seenOf(r: Reads, client: string, item: Item,
   const id = item.type === "piece" ? item.id
     : item.type === "calendar-slot"
       ? await marketingPieceIdFor(r as MarketingStoreOps, client, item.id,
-        "content-calendar", work) : undefined;
+        "content-calendar", work).catch(() => null) : undefined;
+  if (id === null) return "unreadable";
   if (id === undefined) return null;
   const jobs = await r.list(client, "media-job", (j) => j.piece === id
     && j.stepId.startsWith("render-final-") && j.state === "succeeded");

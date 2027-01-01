@@ -283,7 +283,9 @@ export async function marketingRenderSweep(env: MarketingToolEnv,
   if (!now.ok) return 0;
   const cut = Date.parse(now.instant)
     - MARKETING_RENDER_STALE_MINUTES * 60_000;
-  const id = await pieceIdOf(env, ports.store, piece);
+  // unread: noted where it is read, and nothing is swept this time
+  const id = await pieceIdOf(env, ports.store, piece).catch(() => null);
+  if (id === null) return 0;
   const l = await ports.store.list(run.client, "media-job", (j) =>
     j.piece === id && j.step === "render" && j.state === "queued"
     && Date.parse(j.createdAt) < cut);

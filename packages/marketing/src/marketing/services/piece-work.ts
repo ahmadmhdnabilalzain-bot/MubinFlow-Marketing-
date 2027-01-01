@@ -8,7 +8,7 @@ import { marketingPeriodHas } from "@payroll/contract";
 import { marketingGulfDay } from "./period-at";
 import type { MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
-import { marketingKeptAll } from "./talks-read";
+import { marketingUnreadNote } from "./talks-read";
 
 export type MarketingWork = { jobNumber?: string | undefined;
   period?: string | undefined };
@@ -47,10 +47,13 @@ function names(d: Named, key: string): boolean {
 export async function marketingKeyWorks(ops: MarketingStoreOps,
   client: string, key: string): Promise<MarketingKeyWork[]> {
   const want = marketingSlotKey(key);
-  const l = await marketingKeptAll(ops, client, "document",
+  // a look in passing: a failure is noted, and a success says nothing of
+  // the reads other work could not make
+  const l = await ops.list(client, "document",
     (d) => names(d as Named, want));
   // unread, the order cannot be told: the step stops
-  if (l.is === "unread") throw new Error(l.why);
+  if (!l.ok) throw new Error(marketingUnreadNote(client,
+    "the document records").why);
   const at = (w: MarketingKeyWork) => `${w.date}/${marketingWorkTag(w)}`;
   const all = l.records.map((r) => r.record as unknown as Named)
     .map((d) => ({ jobNumber: d.jobNumber, period: d.period,
