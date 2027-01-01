@@ -54,6 +54,9 @@ export async function marketingProfileLinks(port: MarketingDossierPort
   }
 }
 
+/** What stands for the reading of a file the client removed. */
+export const MARKETING_REMOVED = "(the client removed this file)";
+
 /** A file the client took off their profile is no longer read to the
  * agent from the chat's own list either. */
 export async function marketingWithoutRemoved(port: MarketingDossierPort
@@ -65,7 +68,7 @@ Promise<MarketingIntakeChatState> {
     .map((x) => x.ref));
   if (gone.size === 0) return st;
   return { ...st, uploads: st.uploads.map((u) => gone.has(u.ref)
-    ? { ...u, summary: "(the client removed this file)" } : u) };
+    ? { ...u, summary: MARKETING_REMOVED } : u) };
 }
 
 // asked again for each order, whatever the profile says

@@ -19,7 +19,13 @@ const TAKES_IN = [/\/services\/consent-[a-z-]+\.ts$/,
   /\/services\/toolhost-material\.ts$/, /\/ports\/collections\.ts$/,
   // picks which upload is their logo line's; its use is logo-host's door
   /\/services\/intake-logo-file\.ts$/,
-  /runner\/src\/intake-agents\.ts$/];
+  /runner\/src\/intake-agents\.ts$/,
+  // intake's own book-keeping: which line names which file, what was
+  // read of it and a print of the record; none hands a file on
+  /\/services\/intake-(lines|unread|verdict)\.ts$/,
+  // the closing read's look at what was just taken in; a file the client
+  // removed goes by name only (intake-removed-file.test.ts)
+  /\/services\/intake-prove\.ts$/];
 
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name))
