@@ -10,10 +10,9 @@ import { readZip as unzip }
   from "../../../../packages/marketing/tests/marketing/zip-kit";
 import { chromium, mainText, makeRun, signInAs, startApp, type Server }
   from "./kit";
+import { hostPass } from "./host-pass";
 
 const WEB = path.resolve(import.meta.dirname, "../..");
-// the server's own start folder, never the web app's (as deployed)
-const HOST = path.resolve(WEB, "../../packages/host-prod");
 let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 let run: string, records: string, env: Record<string, string>;
@@ -66,7 +65,8 @@ describe("a delivered search pack", () => {
     await p.waitForSelector("main [role=status]");
     expect(await mainText(p)).toContain("You approved it.");
     await ctx.close();
-    script("deliver-search-order", HOST, records,
+    Object.assign(process.env, env);
+    await hostPass(records,
       mkdtempSync(path.join(tmpdir(), "pack-out-")));
     const got = await download();
     expect(got.name).toBe("search-pack.zip");

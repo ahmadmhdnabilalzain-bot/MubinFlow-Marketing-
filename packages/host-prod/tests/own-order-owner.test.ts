@@ -12,6 +12,9 @@ import { ownOrderClient } from "../../worker-service/src/own-order";
 import { jobRowsStep } from "../src/job-rows-step";
 import { freshDb, host } from "./kit";
 
+// a made-up order of our own site, in place of the removed one (5dm)
+process.env["MF_OWN_SITE"] = "tools/fixtures/own-site";
+
 describe("a held row of our own social order", () => {
   it("has a client on the list, the one the opener uses", () => {
     expect(ownOrderClient(`INT-social-${OWN.order}`)).toBe(OWN.client);

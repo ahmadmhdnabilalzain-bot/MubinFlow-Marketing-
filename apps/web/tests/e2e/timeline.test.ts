@@ -1,16 +1,16 @@
 // The client's timeline on the home page in a browser (LEDGER 4yn, 4kg),
-// drawn from a copy of our own site's real order store (read only, never
-// the live folder). TIMELINE_SHOTS names a folder for screenshots.
+// drawn from a made-up order's store. TIMELINE_SHOTS names a folder for
+// screenshots.
 import { cpSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, mainText, signInAs, startApp, type Server }
   from "./kit";
+import { madeTimeline, TIMELINE_CLIENT } from "./made-timeline";
 
-const CLIENT = "mubinflow-ae-site";
-const STORE = path.resolve(import.meta.dirname, "../../../..",
-  "jobs", CLIENT, "order.json.store");
+const CLIENT = TIMELINE_CLIENT;
+const REPO = path.resolve(import.meta.dirname, "../../../..");
 const SHOTS = process.env["TIMELINE_SHOTS"];
 const TALL = 2600;
 let app: Server;
@@ -18,7 +18,7 @@ let browser: Awaited<ReturnType<typeof chromium.launch>>;
 
 beforeAll(async () => {
   const folder = mkdtempSync(path.join(tmpdir(), "web-timeline-"));
-  cpSync(STORE, path.join(folder, "host"), { recursive: true });
+  cpSync(madeTimeline(REPO), path.join(folder, "host"), { recursive: true });
   writeFileSync(path.join(folder, "decisions.json"), JSON.stringify({
     client: CLIENT, people: { owner: { userId: "u-owner-fixture",
       name: "Fixture Owner", role: "client-owner" } } }));
@@ -64,12 +64,12 @@ async function home(lang: "en" | "ar", width: number) {
   return { steps, text, next };
 }
 
-describe("the real order's timeline on the client's home", () => {
+describe("a made order's timeline on the client's home", () => {
   it("shows its recorded steps, newest first, with nothing internal",
     async () => {
       const { steps, text, next } = await home("en", 1100);
-      // this order has no sign-up, so no payment is asked of it; which
-      // step is next moves as our own order does
+      // this order has no sign-up, so no payment is asked of it; so the
+      // next step is whatever its flow asks
       expect(next).toMatch(/^[a-z-]+$/);
       expect(next).not.toBe("payment");
       if (SHOTS) {
