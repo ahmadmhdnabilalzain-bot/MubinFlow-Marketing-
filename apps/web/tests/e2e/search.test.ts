@@ -9,7 +9,7 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { fileRecords, type SearchOrder }
   from "@payroll/marketing-worker-service";
-import { chromium, mainText, makeRun, signInAs, startApp, type Server }
+import { chromium, mainText, makeRun, signInAs, startApp, type Server, loaded }
   from "./kit";
 
 const WEB = path.resolve(import.meta.dirname, "../..");
@@ -154,6 +154,7 @@ describe("the search order's client doors", () => {
         const cur = nav.locator("a[aria-current=page]");
         expect(await cur.innerText()).toContain(name);
         // the chat keeps its own tab, with its own name
+        await loaded(p);
         expect(await nav.locator("a[href$='/client/chat']").count())
           .toBe(1);
         await ctx.close();

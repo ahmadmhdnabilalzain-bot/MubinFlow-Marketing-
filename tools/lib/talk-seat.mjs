@@ -97,8 +97,7 @@ async function toRead(t) {
 export async function askerCheck(t, ask, work, save, by = t.asker) {
   await toRead(t);
   const v = await askUntil(t, t.asker,
-    () => ask(`${FORM.confirm}\n${dataOf(work)}`), verdict, save,
-    true);
+    () => ask(`${FORM.confirm}\n${dataOf(work)}`), verdict, save, true);
   // not to be asked now: nobody was silent, and nothing is written
   if (v === LATER) throw new NotDue(t.asker);
   t.turns.push(turn(t, v ? (v.settled ? 'confirm' : 'again') : 'event',

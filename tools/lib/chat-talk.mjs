@@ -14,7 +14,7 @@ import { alone } from './chat-book.mjs';
 import { due } from './talk-due.mjs';
 import { copied, tagOf } from './chat-kept.mjs';
 import { unfinished } from './talk-unfinished.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { filedWhole } from './talk-points.mjs';
 
 export const CHAT_ROUNDS = 2;
@@ -33,6 +33,45 @@ export async function checkerRead(t, ask, save, parse = (reply) => {
   return LATER;
 }
 
+/** The one rewrite a ruling buys. It is kept on the talk, with the reply
+ * it would replace, until its reader has read it: never thrown away
+ * unread, never written a second time. */
+function ruledReply({ o, save, reviewer, cfg, get, set, adjust }) {
+  let was;
+  const write = onNewWork(get, async (order, t) => {
+    if (t.unread) return set(t.unread.text);
+    if ((await adjust(order)).refused) {
+      throw new Refused('the ruling was not applied to the reply');
+    }
+    if (get() !== was) t.unread = { text: get(), was };
+    await save();
+  }, { free: true });
+  const act = Object.assign((order, t) => {
+    was = t.unread?.was ?? get();
+    set(was);
+    return write(order, t);
+  }, write);
+  return checked(act, async (t) => {
+    // asked again on a later run, what is read comes from the talk alone
+    if (t.unread) {
+      was = t.unread.was;
+      set(t.unread.text);
+    }
+    // unread or turned down, the earlier reply stands; only a spoken
+    // word on the rewrite lets it go
+    const had = t.turns.length;
+    let yes = false;
+    try {
+      yes = await askerCheck(t, (task) => o.say(reviewer, cfg.models.review,
+        TALK_FORM.confirm, task), { ruling: t.answer, reply: get() }, save);
+    } finally {
+      if (!yes) set(was);
+    }
+    if (yes || !t.turns.slice(had).some((x) => x.silent)) delete t.unread;
+    return yes;
+  });
+}
+
 /** `o`: { ctx, cfg, book, points, reply, words (the maker's answer),
  * adjust(what) -> { words, text }, say(model, system, task) }. Gives
  * { text: the reply to send }. */
@@ -45,7 +84,10 @@ export async function replyTalk(o) {
   // one, this answer is new and is read
   const open = talks.length && unsettled(talks.at(-1))
     && !talks.at(-1).replacedBy;
-  let text = o.reply;
+  // a reply corrected and not yet passed is kept on its talk
+  const from = tagOf(o.reply);
+  const kept = open ? talks.at(-1).mended : undefined;
+  let text = kept?.from === from ? kept.text : o.reply;
   const points = JSON.stringify(o.points);
   const covers = o.covers?.length > 1 ? `\n\n--- it answers the client `
     + `messages ${o.covers.join(', ')} ---` : '';
@@ -81,15 +123,8 @@ export async function replyTalk(o) {
       TALK_FORM.rule, task)),
     rule: (t) => say(t.ruler, TALK_FORM.rule, ruling(t.ruler, shown(t))),
     // the reviewer reads the ruled reply; on a no the earlier one stands
-    act: onNewWork(() => text, async (order, t) => {
-      const was = text;
-      if ((await adjust(order)).refused) {
-        throw new Refused('the ruling was not applied to the reply');
-      }
-      if (text !== was && !await askerCheck(t, (task) => o.say(reviewer,
-        cfg.models.review, TALK_FORM.confirm, task),
-      { ruling: order, reply: text }, save)) text = was;
-    }, { free: true }),
+    act: ruledReply({ o, save, reviewer, cfg, get: () => text,
+      set: (v) => { text = v; }, adjust }),
     have: (who, t) => say(who, TALK_FORM.have,
       `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`),
     save,
@@ -98,6 +133,11 @@ export async function replyTalk(o) {
   try {
     done = await settle(talks, spec);
   } finally {
+    const last = talks.at(-1);
+    if (last && text !== o.reply) {
+      last.mended = { from, text };
+      await save?.();
+    }
     if (o.book.draft) await copied(o.book);
     await rows(o, talks);
   }

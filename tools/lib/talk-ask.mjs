@@ -56,10 +56,22 @@ export class NotDue extends Error {
   }
 }
 
+/** True where a check of the asker is under way: its last call went
+ * unanswered and its wait is not over. A talk that simply asks nothing of
+ * the asker yet is no wait. */
+export async function checkWaits(t) {
+  const open = t.calls?.findLast((c) => c.by === t.asker);
+  // this turn's own call, cut off before it was filed as ended
+  if (!open || (!open.end && open.at === runTime.getStore()?.turn)) {
+    return false;
+  }
+  return moveWaits(await records(), t, t.asker);
+}
+
 /** True where `who` is not to be asked now, by the engine's one clock:
  * its wait since its last call is still running, or a ruled talk asks
  * nothing of it. */
-export async function stillWaits(t, who, asking = false) {
+export async function stillWaits(t, who, reads = false) {
   // a count kept outside a talk, or nothing said on it, has no clock
   if (!t.turns?.length) return false;
   const r = await records();
@@ -74,11 +86,10 @@ export async function stillWaits(t, who, asking = false) {
     const { marketingTalkDue } = await import(
       '../../packages/engine/src/marketing/talks.ts');
     // a side's move, also where that side is the manager who asked
-    // a ruling that lets the work stand has nothing to carry out, but a
-    // road that asks the asker to check changed work on it is timed
-    const checks = asking && who === t.asker && t.stands === true;
-    if (((who !== t.ruler || who === t.asker) && marketingTalkDue(t))
-      || checks) {
+    // `reads`: the asker has made work to read. A ruling that let the work
+    // stand owes it nothing here, and the read is timed as a side's move
+    if ((who !== t.ruler || who === t.asker)
+      && (marketingTalkDue(t) || (reads && t.stands === true))) {
       return moveWaits(r, t, who);
     }
     return Boolean(t.ruler) && !askedSince(r, t, who, marketingTalkDue);
@@ -133,8 +144,8 @@ function askedSince(r, t, who, due) {
  * talk and filed by `save` before it is made, so a run that dies has made
  * it. `read` gives undefined for a reply that is not readable: undefined,
  * as for a broken call. LATER where the seat is not to be asked now. */
-export async function askUntil(t, who, ask, read, save, checks) {
-  if (await stillWaits(t, who, checks)) return LATER;
+export async function askUntil(t, who, ask, read, save, reads) {
+  if (await stillWaits(t, who, reads)) return LATER;
   const end = await recorded(t, who);
   await save?.();
   let reply;
