@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2027-01-01T06:13Z
+Updated: 2027-01-01T08:05Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 and task 3 are on main, nine proofs there passed; two mends are open. File
@@ -35,7 +35,7 @@ stands here or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 1 JANUARY 2027, 06:13Z
+## NOW, 1 JANUARY 2027, 08:05Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, its
   tree equal to the version checked (4165e32c28, 77 parts of 77 green) and
@@ -44,36 +44,36 @@ stands here or in the files below.
   (`docs/verification/task3-proof/after-main-*`). Main's own check: run
   52976420617, second start: 77 of 77 green at 16:36Z.
 - THREE MENDS go in before they are done, all from task 4's 920c6363e8:
-  1. First chat, `claude/w-chat-gates` 534e8e25f1 (2gk4rTo8o345jBYriQ).
+  1. First chat, `claude/w-chat-gates` 66c037ab6d (2gk4rTo8o345jBYriQ).
   Ruled: a must is never closed by repeating; code never judges meaning; "no
   licence" where the sector needs one keeps payment SHUT, one row; a permit
-  answered as none closes, one row, holds nothing (4gk); EVERY writer of a
-  changed answer refuses or reopens. All its own suites pass; 5 tools tests
-  and packages/road (a logo line with no file) are being mended; then a
-  short last look.
-  2. Talks. THE RULE stands at the head of `talk-calls.ts`. Run 53090040538
-  on e343e36806 (the first join): 48 of 81 parts green, all 14 tools parts
-  red, about 180 tests. Four workers share them: `claude/w-talk-whole`
-  b44c5c04d3 (2fPSbuzpABQ3phnLpj: parts 1 3 5 7 11 13), -2
-  62979261f9 (2ctvoXV3EVDzgLyXeZ: 2 6 8), -3 f599cdc63f
-  (2dZBSRezTd2M5ezsYT: 10 12 14, kill walks), -4 63efe1975a
-  (2gXixRDe4RrbHqewgN: 4 9). Each merges the others. Mended so far: the app's
-  500 (order-words.ts pulled the making flow in), a confirmed ruling never
-  acted on, an open talk held with no row, a release that asked nobody.
-  RULED 05:45Z: a side's yes holds only for a ruling with the SAME words on
-  the SAME work; any other new ruling: both are asked. The lead's walk of
-  600 random talks was clean on 26c5d817ba; it runs again on bcb8c3232f.
-  Then one joined head, the full check by hand, the walk once more.
-  3. A ruler's words, `claude/w-talk-asks` d5ecd81e2e
-  (2ejoSGLxYuHDmuktdC). Last look: five of six hold, no leak; the last
-  point and two small ones are mended; its full suites run.
+  answered as none closes, one row, holds nothing (4gk). Last look: NOT yet,
+  five points being mended, ruled 07:20Z: a team's ruling belongs to the
+  exact words it was given on; a client's new message takes "ready" away
+  till it is answered; a reopen first takes the yes away; the closing
+  reader says whether a licence is HELD (no digit test) and is given the
+  logo file. Then the same steps are walked again, then it joins.
+  2. Talks. THE RULE stands at the head of `talk-calls.ts`. Joined head:
+  `claude/w-talk-whole` 72785e4b66 (2fPSbuzpABQ3phnLpj), with -3
+  (2dZBSRezTd2M5ezsYT), -4 (2gXixRDe4RrbHqewgN) and mend 3; its full check
+  is run 53106883943. Still to come: -2 (2ctvoXV3EVDzgLyXeZ; NOT its
+  c6f74fddc8 or e152edf5ce alone, a new head follows) and the ten roads
+  that threw made work away unread (-2, -3, -4; -4's three at 704d2101d7).
+  RULED: a side's yes holds only for the SAME ruling words on the SAME
+  work; made work is kept until its checker has read it, never bought
+  twice, silence costs no try, after four silences the manager reads; a
+  person's release buys one answer of the manager; "not due" is never a no.
+  The lead's walk (420 random talks, with a manager who repeats the ruling) was
+  clean on e152edf5ce; once more on the last joined head.
+  3. A ruler's words, `claude/w-talk-asks` c3d18e231c
+  (2ejoSGLxYuHDmuktdC): all six points done, inside the joined head.
 - RULED 04:25Z, for mend 3 and task 4 alike: a piece or matter belongs to
   the PAID order of its service that ran ON ITS DATE; an ended order counts
   for its own time only; two alike or none: held, one row, the team names
   it. One table of eight cases in both; one reader stays at the join.
-- TESTS BOUND TO A DECEMBER DATE are red since 1 January, on main too
-  (par-kill in packages/pilot, run by the lead on main): the test's clock is
-  pinned inside its period, the product is never changed for it.
+- TESTS BOUND TO A DECEMBER DATE are red since 1 January, on main too: the
+  test's clock is pinned inside its period, never the product changed. All
+  suites are run ten days ahead on `claude/w-test-dates` (2dqaQxp1hYZsZcdyPA).
 - The account's limit of sessions is shared with their jewelry project
   (never touched). A worker with no machine: ask again by a short message.
 - How to run them: `docs/briefs/next-lead/2-proof.md`, with
@@ -82,20 +82,19 @@ stands here or in the files below.
   read both patches from commit 783e564d98). The rigs were out of
   date, not the product: a stand-in seat gives its points, a silent one
   carries the mark `noAnswer`, an order is placed without the old tiers.
-- Task 4: `claude/w-every-task-2` 6afa8cf88d: 960 tasks listed. An
-  independent look asked for more; `claude/w-task-doors` 95c9c1b51c (an
-  agent inside the lead's session, tree rev4): one door for each kind of
-  task; ONE function says same order, yes, no or unknown; unknown waits
-  with one row, never guessed, never lost. Third look: not yet, six points
-  (an order replaced in mid-month got no calendar: a start's identity
-  carries the ORDER, never its place); round 6 runs, then the same looker.
+- Task 4: `claude/w-every-task-2` 6afa8cf88d: 960 tasks listed, and
+  `claude/w-task-doors` b2b913a5db (an agent inside the lead's session, tree
+  rev4): one door for each kind of task; ONE function says same order, yes,
+  no or unknown; unknown waits with one row. Fourth look: SAFE to join. A
+  last small round runs (two orders' revisions are added up; one slot is
+  posted once; a closed order posts nothing); the lead reads it, then joins.
   Then the three mends and the doors join into w-every-task-2: quick doors,
   proof on that head, one pull request, check, merge, proof on main. Tell
   the owner of the duties no step does (private notes).
-- Task 5: `claude/w-clean-code` 0ee55bbd30 (2dqaQxp1hYZsZcdyPA). Third
-  look: no red of its own; its five leftovers are done. GitHub's full check
-  runs on it: 53098348707. Joined last, after task 4; on a clash take
-  theirs and run its delete tool again; a short last look
+- Task 5: `claude/w-clean-code` 78fd025dcd (2dqaQxp1hYZsZcdyPA). Full check
+  53098348707 on 0ee55bbd30: 63 of 73 parts green; eleven reds of its own,
+  mended at 78fd025dcd, and one December date. Joined last, after task 4;
+  on a clash take theirs and run its delete tool again; a short last look
   (2dZBSRezTd2M5ezsYT), own check, merge, proof.
   A thing stays only with a live caller, a sold line or an order; skills/ is
   not touched (and is no caller); kept screens: Insurance Brokers and
