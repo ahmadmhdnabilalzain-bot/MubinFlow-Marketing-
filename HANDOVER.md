@@ -132,7 +132,6 @@ code goes against them"; 4 "confirming that there isnt a single task that
 is not assigned to a specific agent"; 5 the clean-up. Then small tests, by
 their word only. Nothing else is worked on, no service is tested, and
 nothing old is touched.
-
 - 1: DONE, on main, proven before and after.
 - 2 and 3: on main, proven before and after; not done till the mends are in.
 - 4: on its branch, not on main. 5: prepared, nothing deleted on main.
