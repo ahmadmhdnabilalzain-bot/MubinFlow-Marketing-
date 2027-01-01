@@ -115,12 +115,15 @@ export async function settled(c: Walked, turned: boolean) {
   return undefined;
 }
 
-/** Another act lands on a chat that owes their words an answer. */
+/** Words from another tab land on a chat that still owes an answer. */
 async function movedOn(c: Walked) {
   const key = marketingChatKey(CLIENT, "website");
   const had = await c.store.get(CLIENT, "intake-chat", key);
-  if (had.ok && had.record.turns.at(-1)?.from === "client") {
-    await c.store.replace(CLIENT, "intake-chat", had.record, had.version);
+  const last = had.ok ? had.record.turns.at(-1) : undefined;
+  if (had.ok && last?.from === "client") {
+    await c.store.replace(CLIENT, "intake-chat", { ...had.record,
+      turns: [...had.record.turns, { ...last, text: "One more thing." }],
+    }, had.version);
   }
 }
 
