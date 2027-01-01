@@ -5,7 +5,10 @@ import { pointed, pointedSeats }
   from "../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
-  marketingTalkDue, marketingTalkEnded, marketingTalkForced,
+  marketingTalkCalled, marketingTalkCallEnded, marketingTalkConfirm,
+  marketingTalkDue, marketingTalkEnded, marketingTalkFile,
+  marketingTalkForced, marketingTalkNeedsPerson, marketingTalkRead,
+  marketingTalkRule, marketingTalkSides,
   marketingTalkOpen, marketingTalkUp,
   marketingTalkWake, marketingTalkWakeAt,
   type MarketingTalk, type MarketingTalkSeats,
@@ -142,4 +145,79 @@ describe("no open talk is left with nobody to be asked", () => {
   it("holds over random talks", async () => {
     for (let seed = 1; seed <= 600; seed += 1) await walk(seed);
   }, 120_000);
+});
+
+// pairs whose checker is below the ruler, is the ruler, or is the top
+const PAIRS = [["copywriter", "graphic-designer"],
+  ["quality-reviewer", "generation-specialist"],
+  ["managing-director", "generation-specialist"]] as const;
+
+/** A ruling that does not stand, had by both, its new version filed. */
+function versionFiled(pick: ReturnType<typeof dice>) {
+  const [opener, to] = pick([...PAIRS]);
+  let t = marketingTalkForced(marketingTalkOpen({ id: "t1",
+    client: "demo", channel: "consult", opener, to,
+    question: "The light is cold." }, iso(0)));
+  const ok = (m: ReturnType<typeof marketingTalkFile>) => {
+    if (!m.ok) throw new Error(m.why);
+    return m.talk;
+  };
+  t = ok(marketingTalkRule(t, t.ruler!, "Warm it.", iso(0), false));
+  for (const side of marketingTalkSides(t)) {
+    t = ok(marketingTalkConfirm(t, side, "I have it.", iso(0)));
+  }
+  return ok(marketingTalkFile(t, "version 2", iso(0)));
+}
+
+/** The checker says nothing ever again; whoever else is asked to read is
+ * silent, breaks, passes the work or sends it back. */
+async function unchecked(seed: number) {
+  const pick = dice(seed);
+  let t = versionFiled(pick);
+  const odd = pick([["silent"], ["silent", "failed"],
+    ["silent", "silent", "yes"], ["silent", "failed", "no", "yes"]]);
+  let min = 0, held = 0;
+  // a few askings past its row, so that a late reader may still end it
+  for (let step = 0; step < 80 && held < 6 && !t.acted; step += 1) {
+    if (marketingTalkNeedsPerson(t)) held += 1;
+    const due = marketingTalkWakeAt(t);
+    const where = `talk ${seed}, step ${step}, minute ${min}`;
+    expect(due !== undefined || marketingTalkNeedsPerson(t), where)
+      .toBe(true);
+    if (due === undefined) break;
+    min = Math.max(min + 1, (Date.parse(due) - T0) / 60_000);
+    const wake = marketingTalkWake(t, iso(min));
+    t = wake.talk;
+    for (const who of wake.all) {
+      if (t.acted) break;
+      t = marketingTalkCalled(t, who, "yes", iso(min));
+      const got = who === t.asker || who === t.to ? "silent" : pick(odd);
+      if (got === "silent" || got === "failed") {
+        t = marketingTalkCallEnded(t, who, got);
+        continue;
+      }
+      const m = marketingTalkRead(t, who, got === "yes", "Read.", iso(min));
+      t = marketingTalkCallEnded(m.ok ? m.talk : t, who, "answered");
+      // sent back: the maker files again, and the checker is first again
+      const again = m.ok && got === "no"
+        && marketingTalkFile(t, "another", iso(min));
+      if (again && again.ok) t = again.talk;
+    }
+  }
+  return t;
+}
+
+describe("a checker silent for good after a filed version", () => {
+  it.each([1, 201, 401])(
+    "ends acted on or with a person's row, talks %s on", async (first) => {
+      const ends = { acted: 0, row: 0, stranded: [] as number[] };
+      for (let seed = first; seed < first + 200; seed += 1) {
+        const t = await unchecked(seed);
+        if (t.acted) ends.acted += 1;
+        else if (marketingTalkNeedsPerson(t)) ends.row += 1;
+        else ends.stranded.push(seed);
+      }
+      expect(ends.stranded).toEqual([]);
+      expect(Math.min(ends.acted, ends.row)).toBeGreaterThan(15);
+    }, 120_000);
 });
