@@ -2,6 +2,8 @@
 // by the engine's clock, one asking a wake, the whole matter; after four
 // silences the manager above has it, up to the Managing Director, who stays
 // asked. No count ends the talk, and the tries at the work stay used.
+// first: plain node reads the engine's sources with it
+import './node-ts.mjs';
 import fs from 'node:fs';
 
 const { marketingTalkRulerMute } = await import(
