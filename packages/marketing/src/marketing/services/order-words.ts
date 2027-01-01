@@ -33,7 +33,7 @@ export async function marketingChangeOrder(store: Read, client: string,
 
 async function listed<T>(store: Read, client: string, kind: string):
 Promise<T[]> {
-  const got = await store.list(client, kind as never);
+  const got = await store.list(client, kind as Parameters<Read["list"]>[1]);
   if (!got.ok) throw new Error(`the client's words: ${got.message}`);
   return got.records.map((r) => r.record as T);
 }
