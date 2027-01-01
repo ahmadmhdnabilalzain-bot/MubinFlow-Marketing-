@@ -158,7 +158,8 @@ async function gather(k: HostKit, seat: Seat, client: string,
   ...await askedOfOrders(k, client)]);
   const n = await noticesOf(k, client, a.all, numbers);
   const input: ThreadInput = { intake: chat.ok ? { status:
-    chat.record.status, turns: chat.record.turns } : null, adjust,
+    chat.record.status, turns: chat.record.turns,
+    uploads: chat.record.uploads } : null, adjust,
   messages: m.out, notices: n.out, deliveries: [...(dels.ok
     ? dels.records.map((d) => ({ ...d.record, job: d.record.jobNumber,
       of: "website" as const }))
