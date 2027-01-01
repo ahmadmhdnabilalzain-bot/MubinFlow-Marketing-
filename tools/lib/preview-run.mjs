@@ -18,7 +18,7 @@
 // loop with fakes.
 import { writeAtomic } from './atomic-write.mjs';
 import { held as talkHeld } from './talk-ruling.mjs';
-import { passes } from './talk-state.mjs';
+import { owedYes, passes } from './talk-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { conceptText } from './preview-prompt.mjs';
@@ -114,7 +114,8 @@ async function oneRound(c, i, d, k) {
   const passed = passes(j.verdict);
   // a held floor talk has its row: no further picture, and no pass
   const t = j.verdict.talk;
-  if (t && (talkHeld(t) || (j.verdict.outcome === 'pass' && !passed))) {
+  if (t && (talkHeld(t) || owedYes(t)
+    || (j.verdict.outcome === 'pass' && !passed))) {
     keepBest(k, m.png, j.verdict);
     return { kind: 'stuck', plain: [...plainOf(j.verdict),
       'held: the talk with the maker is not settled'] };
