@@ -13,7 +13,7 @@ import crypto from 'node:crypto';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, TriesSpent }
   from './judge-talk.mjs';
 import { talkProblems } from './talks.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { filedWork } from './talk-baseline.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { unsettled } from './talk-state.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
@@ -62,15 +62,28 @@ async function drawing(run) {
 }
 
 /** A ruling against the drawing: the designer is told it and draws once
- * more, and the judge who asked reads that drawing before the talk ends. */
-const ruledDraw = ({ run, next, now, look, save }) => checked(
-  onNewWork(() => now()?.made.svg, async (order) => {
-    run.notes.push(`The manager ruled: ${order}`);
-    run.bad = TRIES - 1;
-    await next();
-    return now().change.why;
-  }, { free: true }), (t) => askerCheck(t,
-    () => look(), { drawing: now().change }, save));
+ * more, and the judge who asked reads that drawing before the talk ends.
+ * One drawn by a run that stopped is read, never drawn again. */
+const ruledDraw = ({ run, next, now, look, talks, save }) => {
+  const drawn = filedWork({
+    now: () => now()?.made.svg,
+    // the talk on file may be a copy of the one the act was handed
+    save: (t) => {
+      talks.find((x) => x.id === t.id).ruledOn = t.ruledOn;
+      return save?.();
+    },
+    make: async (order) => {
+      run.notes.push(`The manager ruled: ${order}`);
+      run.bad = TRIES - 1;
+      await next();
+      return now().change.why;
+    },
+  });
+  const read = (t) => askerCheck(t, () => look(),
+    { drawing: now().change }, save);
+  return Object.assign(checked(Object.assign(drawn, { free: true }), read),
+    { unread: drawn.unread });
+};
 
 /** A drawing is filed the moment it is made, waiting until a talk takes
  * it: a later run goes on with that drawing and draws nothing. `made` is
@@ -127,7 +140,7 @@ async function judged(run, { judge, talks, save, up, made }) {
     event: 'opener',
     look, save,
     up: up && { ...up, act: ruledDraw({ run, next, now: () => now, look,
-      save }) },
+      talks, save }) },
     remake: async () => {
       await next();
       return now.change.why;
