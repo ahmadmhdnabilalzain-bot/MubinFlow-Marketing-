@@ -8,6 +8,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { chatAsk } from './lib/gen-loop-chat.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
+import { questionDecided } from './lib/ruling-model.mjs';
 
 const ORDER = 'Cut it to one line.';
 const points = JSON.stringify({ adjustments: [{ what: 'shorter',
@@ -29,7 +30,11 @@ function world() {
     }
     if (/"stands"/.test(all)) {
       w.rulings += 1;
-      return say({ stands: false, words: ORDER });
+      // asked to read the rewrite in the silent checker's place: yes
+      // what the model door appends to the prompt inside a decision
+      return /Read it in their place/.test(questionDecided() ?? '')
+        ? say({ stands: true, words: 'This may go out.' })
+        : say({ stands: false, words: ORDER });
     }
     if (/"confirmed"/.test(all)) {
       return say({ confirmed: true, words: 'I have it.' });

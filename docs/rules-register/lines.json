@@ -40715,9 +40715,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1018",
+   "id": "org/talk-channels.json:1019",
    "file": "org/talk-channels.json",
-   "line": 1018,
+   "line": 1019,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -40733,30 +40733,12 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1127",
+   "id": "org/talk-channels.json:1128",
    "file": "org/talk-channels.json",
-   "line": 1127,
+   "line": 1128,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/services/talk-alarm.test.ts",
-    [
-     "packages/marketing/tests/marketing/services/talk-channel",
-     "s.test.ts"
-    ]
-   ]
-  },
-  {
-   "id": "org/talk-channels.json:1154",
-   "file": "org/talk-channels.json",
-   "line": 1154,
-   "words": [
-    "\"why\": \"files one row to the team for a legal must; it ",
-    "asks no agent\","
    ],
    "kinds": "all",
    "check": "code",
@@ -40773,6 +40755,24 @@
    "file": "org/talk-channels.json",
    "line": 1155,
    "words": [
+    "\"why\": \"files one row to the team for a legal must; it ",
+    "asks no agent\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/talk-alarm.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/talk-channel",
+     "s.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": "org/talk-channels.json:1156",
+   "file": "org/talk-channels.json",
+   "line": 1156,
+   "words": [
     "\"files\": ",
     "[\"packages/marketing/src/marketing/services/legal-must-row",
     "s.ts\"]"
@@ -40788,9 +40788,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1187",
+   "id": "org/talk-channels.json:1188",
    "file": "org/talk-channels.json",
-   "line": 1187,
+   "line": 1188,
    "words": [
     "\"why\": \"the walk's planted kind that never ends; the walk ",
     "goes red\","
@@ -40806,9 +40806,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1201",
+   "id": "org/talk-channels.json:1202",
    "file": "org/talk-channels.json",
-   "line": 1201,
+   "line": 1202,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -40824,9 +40824,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1214",
+   "id": "org/talk-channels.json:1215",
    "file": "org/talk-channels.json",
-   "line": 1214,
+   "line": 1215,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","

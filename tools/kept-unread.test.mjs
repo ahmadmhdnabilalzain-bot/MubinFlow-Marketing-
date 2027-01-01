@@ -13,7 +13,7 @@ import { had, ruled } from './lib/had-testkit.mjs';
 import { previewTalk } from './lib/preview-talk.mjs';
 import { studyReport } from './lib/study-talk.mjs';
 import { main } from './media-review.mjs';
-import { workDecided } from './lib/ruling-model.mjs';
+import { questionDecided, workDecided } from './lib/ruling-model.mjs';
 
 const RULING = 'Show the cup on its own.';
 const SILENT = '{}';
@@ -35,24 +35,25 @@ const decidedOn = () => {
     .map((f) => (typeof f === 'string' ? fs.readFileSync(f, 'utf8')
       : String(f.bytes)))].join('\n');
 };
+// true where the manager is asked to read in the asker's place
+const readsInPlace = () => /Read it in their place/
+  .test(questionDecided() ?? '');
 const swallow = (p) => p.catch((e) => {
   if (e.name !== 'TalkHeld') throw e;
 });
 
-/** What was filed by the one who read in the asker's place. */
-const readInPlace = (t) => t.turns.filter((x) => x.takes
-  && x.by === t.ruler).map((x) => [x.kind, x.refusal]);
-
 /** A preview whose remakes are spent; `w.says` is the judge's word. */
 async function preview() {
   const dir = room('kept-preview-');
-  const w = { says: SILENT, writes: 0, checks: [], manager: [] };
+  const w = { says: SILENT, stands: true, writes: 0, checks: [], manager: [] };
   const ask = async (q) => {
     const t = `${q.system}${q.task}`;
     if (/"confirmed"/.test(t)) return { text: had('I have it.') };
     if (/"stands"/.test(t)) {
       w.manager.push(decidedOn());
-      return { text: ruled(RULING, false) };
+      // asked to read in the judge's place: yes
+      return { text: readsInPlace() ? ruled('It does.', w.stands)
+        : ruled(RULING, false) };
     }
     if (/"settled"/.test(q.task)) {
       w.checks.push(q.task);
@@ -90,6 +91,16 @@ test('preview: the words wait unread and are not written again',
     assert.ok(w.talk().acted, JSON.stringify(w.talk().turns));
   });
 
+/** The manager's yes or no stands as the asker's: filed once in its own
+ * name, with no second ruling. A yes applies the work. */
+function readInPlace(talk, yes = true) {
+  assert.equal(rulings(talk), 1, JSON.stringify(talk.turns));
+  assert.deepEqual(talk.turns.filter((x) => x.takes)
+    .map((x) => [x.by, x.kind, x.refusal]),
+  [[talk.ruler, yes ? 'confirm' : 'again', yes ? undefined : true]]);
+  assert.equal(Boolean(talk.acted), yes);
+}
+
 test('preview: after four silences the manager reads the words',
   async (tc) => {
     const later = clock(tc);
@@ -98,19 +109,27 @@ test('preview: after four silences the manager reads the words',
     const before = w.manager.length;
     later();
     await w.run();
-    // rule (e): its no stands as the asker's, in its own name, so the
-    // maker writes once more, as after the asker's own no
-    assert.equal(w.writes, 2);
-    assert.deepEqual(readInPlace(w.talk()), [['again', true]]);
-    assert.equal(rulings(w.talk()), 1, 'read, not ruled again');
+    assert.equal(w.writes, 1);
+    readInPlace(w.talk());
     assert.ok(w.manager.slice(before)
       .some((x) => x.includes('A cup alone on a table.')));
   });
 
+test('preview: the manager\'s no stands as the asker\'s', async (tc) => {
+  const later = clock(tc);
+  const w = await preview();
+  for (let n = 0; n < 3; n += 1) { later(); await w.run(); }
+  later();
+  w.stands = false;
+  await w.run();
+  readInPlace(w.talk(), false);
+});
+
 /** A study whose first sheets are refused and ruled on. */
 function study() {
   const dir = room('kept-study-');
-  const w = { says: SILENT, watched: [], checks: [], manager: [] };
+  const w = { says: SILENT, stands: true, watched: [], checks: [],
+    manager: [] };
   const sheets = async (why) => {
     w.watched.push(why);
     const seen = why?.includes('Look at') ? 'for the ruling' : why && 'again';
@@ -122,7 +141,8 @@ function study() {
     }
     if (task.includes('did not agree') || task.includes('"stands"')) {
       w.manager.push(decidedOn());
-      return { text: ruled('Look at the hook.', false) };
+      return { text: readsInPlace() ? ruled('It does.', w.stands)
+        : ruled('Look at the hook.', false) };
     }
     if (task.includes('The ruling on the reel sheets')) {
       w.checks.push(task);
@@ -162,12 +182,19 @@ test('study: after four silences the manager reads the new sheets',
     const before = w.manager.length;
     await w.run();
     assert.equal(w.bought(), 1);
-    // rule (e): its no stands as the asker's, in its own name
-    assert.deepEqual(readInPlace(w.talk()), [['again', true]]);
-    assert.equal(rulings(w.talk()), 1, 'read, not ruled again');
+    readInPlace(w.talk());
     assert.ok(w.manager.slice(before)
       .some((x) => x.includes('watch for the ruling')));
   });
+
+test('study: the manager\'s no stands as the asker\'s', async (tc) => {
+  const later = clock(tc);
+  const w = study();
+  for (let n = 0; n < 4; n += 1) { await w.run(); later(); }
+  w.stands = false;
+  await w.run();
+  readInPlace(w.talk(), false);
+});
 
 /** A media review ruled "does not stand", its next take handed in. */
 async function media() {
@@ -180,13 +207,15 @@ async function media() {
     return f;
   };
   const w = { says: '{"settled":false,"words":"Still drags."}', checks: 0,
-    ruled: false, manager: [] };
+    ruled: false, stands: true,
+    manager: [] };
   const ask = async (q) => {
     const say = (text) => ({ text, costUsd: 0, model: 'claude-opus-5-6',
       units: { tokensIn: 1, tokensOut: 1 } });
     if (q.task.includes('"stands"')) {
       w.manager.push(decidedOn());
-      return say(ruled('Recut it.', false));
+      return say(readsInPlace() ? ruled('It does.', w.stands)
+        : ruled('Recut it.', false));
     }
     if (q.task.includes('this ruling')) {
       w.ruled = true;
@@ -245,9 +274,16 @@ test('media: after four silences the manager reads the same take',
     for (let n = 0; n < 4; n += 1) { await w.run(); later(); }
     const before = w.manager.length;
     await w.run();
-    // rule (e): its no stands as the asker's, in its own name
-    assert.deepEqual(readInPlace(w.talk()), [['again', true]]);
-    assert.equal(rulings(w.talk()), 1, 'read, not ruled again');
+    readInPlace(w.talk());
     assert.ok(w.manager.slice(before)
       .some((x) => x.includes('the next take')));
   });
+
+test('media: the manager\'s no stands as the asker\'s', async (tc) => {
+  const later = clock(tc);
+  const w = await media();
+  for (let n = 0; n < 4; n += 1) { await w.run(); later(); }
+  w.stands = false;
+  await w.run();
+  readInPlace(w.talk(), false);
+});

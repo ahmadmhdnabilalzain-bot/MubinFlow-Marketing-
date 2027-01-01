@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { mock, test } from 'node:test';
 import { BAKERY_AR } from './fixtures/talk-probe-samples.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled }
+  from './lib/had-testkit.mjs';
 import { talkProblems } from './lib/talks.mjs';
 import { reopenHeld } from './talk-reopen.mjs';
 import {
@@ -224,12 +225,12 @@ test('a returner silent at every wake: the manager reads that version',
     const runs = await play('ruled-mute',
       (o) => [...toRuling(o), anew(o, 5), says('')],
       wake(sign, says('')), wake(says('')), wake(says('')),
-      wake(says(ruled('It stands as made.', true))),
-      wake(says(had('I have it.'))));
+      wake(says(ruled('It does what was ruled.'))));
     const end = runs.at(-1);
-    // the manager's own prompt, on the fifth run, quotes the words too
+    // the manager's own prompt, on the last run, quotes the words too
     assert.equal(runs.slice(1, 4).reduce((n, r) => n + told(r), 0), 0,
       'the maker is not asked again');
-    assert.ok(end.talk.turns.filter((x) => x.kind === 'ruling').length > 1,
-      `the manager never had it: ${runs.at(-2).out}`);
+    assert.equal(end.talk.turns.filter((x) => x.takes).length, 1,
+      `the manager never read it: ${end.out}`);
+    assert.ok(end.talk.acted, end.out);
   });

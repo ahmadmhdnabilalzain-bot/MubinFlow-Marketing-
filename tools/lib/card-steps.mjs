@@ -81,6 +81,7 @@ async function cardsStep({ file, deps, jobNumber }) {
   if (waits) return fail('failed', waits);
   const asked = reworkAgain(askedAfresh(before), before, file, jobNumber);
   const d = { models: deps.models, job: jobNumber, jobsRoot: deps.jobsRoot,
+    filed: before?.talks,
     ask: afreshAsk(keptOnly(deps.ask), (call) => journaled(dir, 'cards',
       call), deps.models, asked) };
   const rec = await carryTalks(heldForRules(await runCards(order, d)),
