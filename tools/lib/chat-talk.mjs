@@ -14,7 +14,8 @@ import { alone } from './chat-book.mjs';
 import { due } from './talk-due.mjs';
 import { copied, tagOf } from './chat-kept.mjs';
 import { unfinished } from './talk-unfinished.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
+import { ruledText } from './talk-state.mjs';
 import { filedWhole } from './talk-points.mjs';
 
 export const CHAT_ROUNDS = 2;
@@ -65,6 +66,7 @@ export async function replyTalk(o) {
     text = a.text;
     return a;
   };
+  let made = null;
   // an open talk is taken up; after a settled one, other words are
   // another talk, never the yes given to the earlier ones
   // the chat's own tag: two chats of one order never share a row
@@ -84,15 +86,24 @@ export async function replyTalk(o) {
       TALK_FORM.rule, task)),
     rule: (t) => say(t.ruler, TALK_FORM.rule, ruling(t.ruler, shown(t))),
     // the reviewer reads the ruled reply; on a no the earlier one stands
-    act: onNewWork(() => text, async (order, t) => {
+    act: checked(onNewWork(() => made, async (order) => {
       const was = text;
       if ((await adjust(order)).refused) {
         throw new Refused('the ruling was not applied to the reply');
       }
-      if (text !== was && !await askerCheck(t, (task) => o.say(reviewer,
+      // not the reply until the reviewer takes it
+      if (text === was) return;
+      [made, text] = [text, was];
+      return made;
+    }, { free: true }), async (t, reply) => {
+      const yes = await askerCheck(t, (task) => o.say(reviewer,
         cfg.models.review, TALK_FORM.confirm, task),
-      { ruling: order, reply: text }, save)) text = was;
-    }, { free: true }),
+      { ruling: ruledText(t), reply }, save);
+      if (yes) text = reply;
+      // refused: the same words again are a new try, read again
+      else made = null;
+      return yes;
+    }),
     have: (who, t) => say(who, TALK_FORM.have,
       `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`),
     save,

@@ -2,6 +2,7 @@
 // note on a card, the writer's adjustment, and only the ranker's own
 // score of the adjusted card confirms. One adjust run and one score serve
 // every card still open in a round.
+import { owedCheck } from './talk-asker.mjs';
 import { saidSettled } from './talk-said.mjs';
 import { saidWords } from './strict-answer.mjs';
 import path from 'node:path';
@@ -64,8 +65,21 @@ function faultsOf(state, id) {
   return state.got.below.find((x) => x.id === id)?.faults ?? [];
 }
 
+/** The talk `key` on file from the step's last run, where its work still
+ * waits to be read: it goes on with its silences, not from the start. */
+export function takeUp(d, talks, key) {
+  const was = d.filed?.find((t) => t.id === key && owedCheck(t));
+  if (!was || talks.some((t) => t.id === key)) return undefined;
+  talks.push(structuredClone(was));
+  return was;
+}
+
 /** One card's talk, run to its confirmation. */
-function talkOn({ state, mend, d, talks }, id, note) {
+async function talkOn(at, id, note) {
+  const { state, mend, d, talks } = at;
+  const was = takeUp(d, talks, `${d.job}/card-${id}`);
+  // the same rework again, from the journal: nothing is bought twice
+  if (was) await mend([id, `Ruling to follow: ${ruledText(was)}`]);
   const card = () => state.card.get(id);
   // the writer's side is the card as it wrote it
   const answer = () => JSON.stringify(card());

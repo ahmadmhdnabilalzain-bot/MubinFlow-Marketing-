@@ -128,3 +128,18 @@ test('a call that failed or was not due is no silence', async (t) => {
   await w.run();
   assert.equal(w.bossAsks, 1);
 });
+
+test('a manager\'s reply with no yes or no is no answer at all', async (t) => {
+  const w = world(t);
+  w.boss = undefined;
+  await w.mute(4);
+  await w.run();
+  w.say = YES;
+  await w.run();
+  assert.deepEqual([w.made, w.used, talk(w).acted], [1, 0, undefined],
+    'read as a no: the maker was asked again');
+  w.boss = true;
+  await w.run();
+  assert.ok(talk(w).acted, 'asked again, its yes stands');
+  assert.equal(w.made, 1);
+});

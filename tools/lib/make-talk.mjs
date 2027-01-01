@@ -13,13 +13,14 @@ import { saidSettled } from './talk-said.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { laid, markOf } from './really-changed.mjs';
 import { onNewWork, stopped, Refused } from './talk-ruling.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { owedCheck } from './talk-asker.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { wasRuled, settleSoFar, talksAt, talksUnder, TalkWaits,
   upSeats } from './talk-seats.mjs';
 import { goesOn } from './talk-state.mjs';
 import { keepJson, LATER, readKept, settle,
-  unsettled } from './talks.mjs';
+  talkProblems, unsettled } from './talks.mjs';
 import { returnedOf } from './make-text.mjs';
 import { dirOf, docOf, runStep, specOf } from './make-util.mjs';
 
@@ -70,8 +71,8 @@ function unasked(t, work) {
 function actOf(c) {
   const { remake } = c;
   if (!remake) return async () => LATER;
-  let accepted = null;
-  return onNewWork(() => accepted, async (order, t) => {
+  let made = null;
+  return checked(onNewWork(() => made, async (order, t) => {
     let work = await remake.work();
     if (!unasked(t, work)) {
       const was = laid(work);
@@ -82,14 +83,13 @@ function actOf(c) {
       work = await remake.work();
       if (laid(work) === was) return;
     }
-    const ask = (task) => seatsOf({ ...c, signer: t.asker,
-      shared: shownOf(work) })(t.asker, task);
-    if (!await askerCheck(t, ask, { work }, c.file.save)) {
-      const No = t.turns.at(-1).silent ? Error : Refused;
-      throw new No(`${t.asker} did not take the work on the ruling`);
-    }
-    accepted = work;
-  });
+    made = work;
+  }), async (t) => {
+    const work = await remake.work();
+    return askerCheck(t, (task) => seatsOf({ ...c, signer: t.asker,
+      shared: shownOf(work) })(t.asker, task), { work }, c.file.save);
+  }, undefined, (t) => new Refused(
+    `${t.asker} did not take the work on the ruling`));
 }
 
 const spec = (c, id) => ({ id, channel: 'make-return', opener: c.signer,
@@ -221,6 +221,8 @@ async function finishing(c, had) {
     .startsWith(`${artifact}/sign-off/`)
     && (t.state !== 'confirmed' || rowed.has(t.id))).map((t) => t.id));
   try {
+    const [why] = await owedReads(c);
+    if (why) return `make-talk: ${artifact}: ${why}`;
     await unfinished({ talks: file.talks, save: file.save, on: base.order,
       order: base.order.jobNumber ?? base.order.orderId,
       matter: artifact,
@@ -232,6 +234,21 @@ async function finishing(c, had) {
   } finally {
     if (rows() !== before) deps.write(deps.file, base.order);
   }
+}
+
+/** A ruled talk whose new work its signer has not read: no open talk,
+ * so it is run on its own spec, where the clock asks about that work. */
+async function owedReads(c) {
+  const { talks } = c.file;
+  const ends = [];
+  for (const t of talks.filter((x) => x.id
+    .startsWith(`${c.artifact}/sign-off/`) && owedCheck(x))) {
+    ends.push(await settle(talks, { ...spec({ ...c, signer: t.asker }, t.id),
+      about: t.question, again: async () => LATER,
+      read: async () => LATER }));
+  }
+  // what the ruling still holds, in the talk's own words
+  return talkProblems(ends);
 }
 
 /** The talk side of one `make` of one document. `returnedBy(seat)` after

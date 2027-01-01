@@ -164,8 +164,9 @@ export async function receipt(t, ask, save, who = t.asker,
 const madeOf = (did) => (typeof did === 'string' ? { words: did.trim() }
   : { event: did?.event, words: did?.words });
 
-/** `act`, met only where the one who asked then says the work is settled. */
-export const checked = (act, ask, failed = raise) => {
+/** `act`, met only where the one who asked then says the work is settled.
+ * `no(t)`: the error where a no ends this pass, with no second try in it. */
+export const checked = (act, ask, failed = raise, no = undefined) => {
   const check = heard(ask);
   return Object.assign(async (order, t) => {
   const did = await act(order, t);
@@ -182,6 +183,7 @@ export const checked = (act, ask, failed = raise) => {
   if (yes) return did;
   // the asker's no is a counted try; its silence is none
   const silent = t.turns.slice(had).some((x) => x.silent);
+  if (!silent && no) return { ...asTry(no(t)), made: madeOf(did) };
   return { ...(silent ? later('') : sameWork('')),
     made: madeOf(did) };
   }, { counted: act?.counted, free: act?.free, check });
@@ -195,7 +197,7 @@ export const asTry = (e) => broken(e, []);
 
 /** `ask`, where a seat that gave nothing back at all is the asker's silence
  * on the talk, as an empty reply is: the made work is kept for it. */
-const heard = (ask) => async (t, words) => {
+export const heard = (ask) => async (t, words) => {
   try { return await ask(t, words); } catch (e) {
     if (!isSilence(e)) throw e;
     t.turns.push(turn(t, 'event', SILENT, { refusal: true, silent: true }));

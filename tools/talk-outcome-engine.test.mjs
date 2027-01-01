@@ -103,9 +103,8 @@ test('an unknown outcome is a fault', async () => {
   await assert.rejects(run({ outcome: 'maybe' }), /unknown outcome/);
 });
 
-test('the one who asked is silent on the new work: asked without end, and '
-  + 'the work is read when they are back', async () => {
-  let silent = true;
+test('the one who asked is silent on the new work: after four whole waits '
+  + 'the manager reads it, and nothing is made again', async () => {
   let ruledYet = false;
   const seen = { asks: 0, makes: 0 };
   const start = Date.parse(at());
@@ -114,7 +113,7 @@ test('the one who asked is silent on the new work: asked without end, and '
     seen.makes += 1;
   }), async (t) => askerCheck(t, async () => {
     seen.asks += 1;
-    return silent ? '' : '{"settled":true,"words":"Straight."}';
+    return '';
   }, { work: 'the new picture' }));
   const spec = { id: 'job-1/made', channel: 'make-judge',
     opener: 'quality-reviewer', answerer: 'generation-specialist',
@@ -123,18 +122,22 @@ test('the one who asked is silent on the new work: asked without end, and '
     read: async () => ({ settled: false, words: 'Still bent.' }),
     again: async () => 'It is straight.',
     rule: async () => {
+      if (ruledYet) {
+        seen.read = (seen.read ?? 0) + 1;
+        return '{"takeBack":true,"words":"It is straight now."}';
+      }
       ruledYet = true;
       return '{"stands":false,"words":"Draw it straight."}';
     },
     have: async () => '{"confirmed":true,"words":"I have it."}', act };
   const asked = [];
   for (let m = 0; m <= 48 * 60; m += 10) {
-    silent = m < 30 * 60;
     const was = seen.asks;
     await settle(talks, spec,
       () => new Date(start + m * 60_000).toISOString());
     if (seen.asks > was) asked.push(m);
-    if (m === 30 * 60 - 10) {
+    // the last minute before the manager reads
+    if (m === 710) {
       const order = { approvals: [] };
       await assert.rejects(unfinished({ talks, order: 'INT-1',
         matter: 'job-1', on: order, of: () => true,
@@ -151,7 +154,8 @@ test('the one who asked is silent on the new work: asked without end, and '
   }
   assert.ok(ruledYet);
   assert.equal(seen.makes, 1, 'nothing is bought again');
-  assert.ok(asked.some((m) => m >= 30 * 60), `asked at ${asked}`);
+  assert.deepEqual(asked, [0, 10, 60, 360], 'the four whole waits');
+  assert.equal(seen.read, 1);
   assert.ok(talks[0].acted, 'the work is read');
 });
 

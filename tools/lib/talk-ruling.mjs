@@ -25,6 +25,7 @@ import { Asked, broken, BY_OUTCOME, holding, LOST, noted, Refused, unmet }
   from './talk-by-outcome.mjs';
 import { answeredBefore, askedBack } from './talk-question.mjs';
 export { Asked, broken, Refused };
+import { aloneOf } from './strict-answer.mjs';
 import { haveOf, LATER, ruleOf, takeBackOf, words }
   from './talks.mjs';
 import { acted, isOutcome, later, sameWork }
@@ -339,6 +340,13 @@ export function failedTries(t) {
     ...out.map((why, i) => `try ${i + 1}: ${why}`)].join('; ');
 }
 
+/** The manager's read in the asker's place: only a plain yes or no; any
+ * other reply is no answer. */
+const inPlace = (reply) => {
+  const said = typeof reply === 'string' ? aloneOf(reply) : reply;
+  return typeof said?.takeBack === 'boolean' ? takeBackOf(said) : null;
+};
+
 /** The one above reads `made` in the silent asker's place: its yes or no
  * goes through the caller's own check, so a yes applies the work and a no
  * is a try, as the asker's own would. The ruling itself is not ruled
@@ -346,7 +354,7 @@ export function failedTries(t) {
 async function forAsker(r, t, spec, at, file, act, made) {
   const now = structuredClone(t);
   const q = secondAsk(now, await workNow(spec));
-  const got = await answered(now, spec, q.shown, file, takeBackOf, q.ask);
+  const got = await answered(now, spec, q.shown, file, inPlace, q.ask);
   if (got === LATER) return LATER;
   if (!got) {
     return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
