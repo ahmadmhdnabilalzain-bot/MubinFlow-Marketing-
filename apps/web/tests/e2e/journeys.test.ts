@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { orderService, testPrices } from "./order-kit";
 import { answerAndReturn, signBack } from "./answer-kit";
 import { chromium, mainText, makeRun, signInAs,
-  startApp, type Server } from "./kit";
+  startApp, type Server, loaded } from "./kit";
 
 type Page = import("playwright").Page;
 const WEB = path.resolve(import.meta.dirname, "../..");
@@ -181,6 +181,7 @@ describe("linking an account", () => {
     async () => {
       const { p, ctx } = await as("owner");
       await p.goto(`${app.url}/client/connect/facebook`);
+      await loaded(p);
       expect(await p.locator("[data-testid=need-address]").count())
         .toBe(1);
       const r = await ctx.request.get(`${app.url}/client/connect/`
@@ -209,6 +210,7 @@ describe("the plan", () => {
     const { p, ctx } = await as("owner");
     await p.goto(`${app.url}/client/plan`);
     const order = p.locator("[data-testid=chosen]");
+    await loaded(p);
     expect(await order.locator("[data-testid=priced-line]").count())
       .toBeGreaterThan(0);
     const text = await order.innerText();
@@ -240,6 +242,7 @@ describe("a returned piece", () => {
       expect(await main(p)).toContain("blue cup is back");
       await shot(p, "returned-piece-en");
       await p.goto(`${app.url}/client/waiting`);
+      await loaded(p);
       expect(await p.locator("[data-testid=version]").count()).toBe(1);
       await p.goto(`${app.url}/client/piece/${RETURNED}`);
       await arabic(p);
@@ -266,6 +269,7 @@ describe("orders and invoices are the client's own", () => {
       // the first client's session ended with the app
       await signBack(a.p, app.url, "cafe@example.test");
       await a.p.goto(`${app.url}/client/orders`);
+      await loaded(a.p);
       expect(await a.p.locator("[data-testid=order]").count())
         .toBeGreaterThan(0);
       expect(await a.p.locator("[data-testid=invoice]").count()).toBe(1);
@@ -277,6 +281,7 @@ describe("orders and invoices are the client's own", () => {
       expect(pdf.status()).toBe(200);
       expect((await pdf.body()).subarray(0, 4).toString()).toBe("%PDF");
       await b.p.goto(`${app.url}/client/orders`);
+      await loaded(b.p);
       expect(await b.p.locator("[data-testid=invoice]").count()).toBe(0);
       expect(await b.p.locator("[data-testid=no-invoices]").count())
         .toBe(1);
@@ -298,6 +303,7 @@ describe("orders and invoices are the client's own", () => {
       // (three of add-paid-order, one practice) and no invoice
       const d = await as("owner");
       await d.p.goto(`${app.url}/client/orders`);
+      await loaded(d.p);
       expect(await d.p.locator("[data-testid=order]").count()).toBe(4);
       expect(await d.p.locator("[data-testid=invoice]").count()).toBe(0);
       await d.ctx.close();
