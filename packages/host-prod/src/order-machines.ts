@@ -66,7 +66,7 @@ const COLLECTION = "search-order";
 /** The search order's machine: it owns an order the chat filed, takes
  * the verified payment onto it as the order's own `payment` step, and
  * runs the jobs table at once, so the first audit is made now. */
-function searchMachine(records: ServiceRecords,
+export function searchMachine(records: ServiceRecords,
   run: (client: string, at: string) => Promise<string[]>): OrderMachine {
   return { id: "search",
     owns: async (c, o) => await records.get(COLLECTION, `${c}/${o}`)
