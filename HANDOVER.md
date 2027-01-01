@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2027-01-01T15:28Z
+Updated: 2027-01-01T17:00Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 and task 3 are on main, nine proofs there passed; two mends are open. File
@@ -34,38 +34,40 @@ stands here or in the files below.
 9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
    needed, finish all five tasks today, archive the finished ones.
 
-## NOW, 1 JANUARY 2027, 15:28Z
+## NOW, 1 JANUARY 2027, 17:00Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, checked
   77 of 77 and proven before it (`docs/verification/task3-proof/before-main-*`).
 - STEP 2 AND TASK 3 ARE NOT "DONE". All nine proofs on main PASS
   (`after-main-*` there); main's own check 77 of 77 green at 16:36Z.
 - TWO MENDS go in before they are done, all from task 4's 920c6363e8:
-  1. First chat, `claude/w-chat-gates` 79c2b5c0a5 (2gk4rTo8o345jBYriQ).
-  ONE GATE is built: payment opens only on a verdict that read all that
-  stands. The looker (the lead's own agent, tree rev6) walked it: NOT SAFE,
-  seven faults. RULED 15:00Z, being built, red first through the public
-  doors: a top-up is for the order that runs, its own paid order never
-  blocks it; words or a file after the approve are ALWAYS kept (unpaid:
-  reopens; paid: one team row); a permit's row goes by value each turn; a
-  permit asked and answered twice with nothing recorded = unclear, one row,
-  holds nothing (4gk); the one-more-press road runs all checks of a fresh
-  yes; a notice speaks the client's language; over 40 files only the file
-  is refused. Then it merges `claude/w-join-4` itself (two known clashes)
-  and the looker walks it again, page too, EN and AR.
-  2. Talks. THE RULE stands at the head of `talk-calls.ts`. All read and
-  accepted: five workers' branches are joined on `claude/w-join-4`
-  680f786739 (tree rev4) with steps 3 and 4 and the dated tests. ITS FULL
-  CHECK RUNS: 53158697205. The lead's 420 random talks run on it too (tree
-  rev3). Earlier, 8126d9d8e7 was green, 81 of 81. Still out:
-  - `claude/w-talk-roads-2` (worker 4, 2gXixRDe4RrbHqewgN): the last some
-  20 roads of "paid work is never lost nor bought twice", then the table of
-  every caller.
-  - `claude/w-join-4-mends` (worker 1, 2fPSbuzpABQ3phnLpj): the quick doors
-  on the joined head, and what is red there.
-  - `claude/w-talk-whole-2` (worker 2, 2ctvoXV3EVDzgLyXeZ): a paid website
-  order the hard way, not yet through once.
-  - worker 3 (2dZBSRezTd2M5ezsYT): its last wide run on 3b409849e8.
+  1. First chat, `claude/w-chat-gates` 679d37e210 (2gk4rTo8o345jBYriQ).
+  The eight rulings of 15:00Z are built. The looker (the lead's own agent,
+  tree rev6) walked it: NOT SAFE, three faults left. RULED 16:50Z, being
+  built: words typed under an unpaid brief go to THAT brief, never to an
+  older paid order's chat; words in ANY box, the confirm box of a stale tab
+  too, take the one road that keeps them; a second bare yes on an approved
+  or handed-over brief is answered yes; our bracket lines never show to a
+  client; two answers while the permit alone holds payment make it unclear.
+  It merges `claude/w-join-4` itself; then the looker walks it again.
+  2. Talks. THE RULE stands at the head of `talk-calls.ts`. Joined on
+  `claude/w-join-4` 3bc351d3ea with steps 3 and 4, the dated tests, one
+  stall mended (the manager's second no in the checker's place) and nine
+  small test reds. Full check 53158697205 runs on the older 680f786739: its
+  one red still open is the 30-day road. Still out:
+  - `claude/w-join-4-road` (the lead's own agent, tree rev4): that road.
+  RULED: a signed piece with no file is told once a post (never while its
+  export is on its way); TikTok and X cannot give back a lost day. Traced
+  now: a post never published, a month 2 plan that stands blocked.
+  - `claude/w-talk-whole-4` (worker 4, 2gXixRDe4RrbHqewgN): two more stalls
+  (a ruling the engine refuses; silence at a due ruling) and the last roads
+  of kept work. NEVER TAKE 1356530df7: it makes a card test hang.
+  - `claude/w-talk-whole-2` 7a24eba3fb (worker 2, 2ctvoXV3EVDzgLyXeZ): a
+  paid website order the hard way, not yet through once.
+  - `claude/w-talk-roads-3` (worker 3, 2dZBSRezTd2M5ezsYT): kept work on the
+  other roads; not pushed yet.
+  - Worker 1 (2fPSbuzpABQ3phnLpj) reviews 8126d9d8e7..3bc351d3ea: orders,
+  standstill, nothing twice. It changes nothing.
   RULED: a side's yes holds only for the SAME ruling words on the SAME
   work, and its own later question withdraws it; made work is kept until
   its checker has read it, never bought twice, silence costs no try; a
@@ -89,11 +91,12 @@ stands here or in the files below.
   unknown waits with one row; two orders' revisions are added up; a slot is
   posted once; a closed order posts nothing. Read and accepted by the lead
   08:38Z. `claude/w-join-4` holds it with the talks. When the first chat
-  and the three branches above are in, w-join-4 is the version: quick doors,
+  and the branches above are in, w-join-4 is the version: quick doors,
   full check, proof on that head, one pull request, merge, proof on main.
   Tell the owner of the duties no step does (private notes).
-- Task 5: `claude/w-clean-code` 78fd025dcd (2dqaQxp1hYZsZcdyPA). Joined
-  last, after task 4; on a clash take theirs and run its delete tool again;
+- Task 5: `claude/w-clean-join` d4049eab5d (2dqaQxp1hYZsZcdyPA): the
+  clean-up already laid on the joined version. Joined last, after
+  task 4; on a clash take theirs and run its delete tool again;
   a short last look (2dZBSRezTd2M5ezsYT), own check, merge, proof.
   A thing stays only with a live caller, a sold line or an order; skills/ is
   not touched (and is no caller); kept screens: Insurance Brokers and
