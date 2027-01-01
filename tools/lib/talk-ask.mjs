@@ -6,6 +6,7 @@ import { LATER } from './talks.mjs';
 import { isSilence } from './seat-silence.mjs';
 import { Unpointed } from './talk-door.mjs';
 import { ASKS } from './talk-question.mjs';
+import { askerSpent } from './talk-asker.mjs';
 
 /** An ask whose call broke: no other follows it before the clock. */
 export const BROKE = Symbol('the call broke');
@@ -13,7 +14,7 @@ export const BROKE = Symbol('the call broke');
 /** The run that is asking: `instant` names its askings, one time on the
  * clock of calls; `now` is the run's clock, which its turns are read by. */
 export const runTime = new AsyncLocalStorage();
-const now = () => runTime.getStore()?.now() ?? new Date().toISOString();
+export const now = () => runTime.getStore()?.now() ?? new Date().toISOString();
 const clock = () => runTime.getStore()?.instant ?? now();
 const records = () => import(
   '../../packages/engine/src/marketing/talk-calls.ts');
@@ -65,10 +66,12 @@ async function takeBackNew(r, t) {
 }
 
 /** The engine does not time the manager's word once its ruling is
- * confirmed: it is asked where the manager was never called, or answered
- * and since then the work was refused or its maker asked about it. */
+ * confirmed: it is asked where its asker stayed silent so long that the
+ * work is the manager's to look at, where the manager was never called, or
+ * answered and since then the work was refused or asked about. */
 function refusedSince(r, t, who, due) {
   if (who !== t.ruler || !due(t)) return false;
+  if (askerSpent(t)) return true;
   const last = r.marketingTalkCalls(t).filter((c) => c.by === who).at(-1);
   return !last || (last.end === 'answered' && t.turns.slice(last.seen)
     .some((x) => (x.by === t.asker && x.refusal && !x.silent)
