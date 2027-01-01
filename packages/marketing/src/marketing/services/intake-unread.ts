@@ -36,7 +36,7 @@ export function marketingReadingsLaid(st: State,
     now = { ...now,
       uploads: now.uploads.map((x) => pending(x) ? u : x),
       turns: [...now.turns, ...marketingPackNotes([note]).map((text) =>
-        ({ from: "client" as const, text, at })),
+        ({ from: "client" as const, text, at, event: true as const })),
       ...(told && !now.turns.some((t) => t.text === told)
         ? [{ from: "agent" as const, text: told, at }] : [])] };
   }

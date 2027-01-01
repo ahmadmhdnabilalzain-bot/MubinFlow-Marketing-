@@ -44,3 +44,14 @@ describe("asked about the permit and not answered", () => {
     expect(await rowsOf(c.store)).toHaveLength(1);
   });
 });
+
+describe("the permit the only thing left, asked in no marked way", () => {
+  it("two answers on, it is our team's", async () => {
+    const c = await gateChat();
+    const all = floorOf(HELD).filter((f) => f.field !== "permits");
+    await c.say(LIC, { ...base, floor: all, say: "Anything else?" });
+    await c.say("Let me think.");
+    await c.say("What do you mean?");
+    expect(await rowsOf(c.store)).toHaveLength(1);
+  });
+});

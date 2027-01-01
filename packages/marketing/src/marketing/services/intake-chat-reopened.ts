@@ -18,7 +18,8 @@ export function marketingReopenedState(st: MarketingIntakeChatState,
       sha256: list.sha256 } } : {}),
     reopenings: [...(st.reopenings ?? []), { at, reason: why,
       ...(st.signedRef ? { supersededRef: st.signedRef } : {}) }],
-    turns: [...st.turns, { from: "client" as const, at, text: said }] };
+    turns: [...st.turns, { from: "client" as const, at, text: said,
+      event: true as const }] };
 }
 
 /** The form of an ads order was changed: the brief now shows the new

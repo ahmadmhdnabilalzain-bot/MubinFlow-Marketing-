@@ -102,7 +102,9 @@ const Turn = z.strictObject({
   from: z.enum(["agent", "client"]), text: marketingData(4000),
   at: Timestamp,
   /** The client messages this client's turn holds, by their ids. */
-  ids: MarketingAnswersTo, answers: MarketingAnswersTo });
+  ids: MarketingAnswersTo, answers: MarketingAnswersTo,
+  /** Our own note of something done: for the seat, on no client page. */
+  event: z.literal(true).optional() });
 export type MarketingIntakeTurn = z.infer<typeof Turn>;
 
 /** A file the client handed over in the chat, read to text. */

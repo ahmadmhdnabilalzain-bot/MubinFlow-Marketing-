@@ -2,6 +2,7 @@
 // no meaning judged: two answers on with nothing recorded, it is unclear
 // and our team's, and it holds nothing (4gk).
 import type { MarketingIntakeChatState } from "@payroll/contract";
+import { marketingLinesMissing } from "./intake-lines";
 
 type State = MarketingIntakeChatState;
 
@@ -21,7 +22,18 @@ function answers(st: State, from: number): number[][] {
   return runs;
 }
 
-export function marketingPermitCounted(st: State): State {
+/** Asked in no marked way, but the one thing left: counted from here. */
+const onlyPermit = (st: State) => {
+  const owed = [...marketingLinesMissing(st),
+    ...Object.entries(st.musts ?? {}).filter(([, m]) => !m.closed)
+      .map(([line]) => line)];
+  return st.turns.some((t) => t.from === "client") && owed.length > 0
+    && owed.every((line) => line === "permits");
+};
+
+export function marketingPermitCounted(was: State): State {
+  const st = was.permitAsked === undefined && onlyPermit(was)
+    ? { ...was, permitAsked: was.turns.length } : was;
   if (st.permitAsked === undefined || st.permitUnclear
     || st.floor["permits"] !== undefined) return st;
   const runs = answers(st, st.permitAsked);

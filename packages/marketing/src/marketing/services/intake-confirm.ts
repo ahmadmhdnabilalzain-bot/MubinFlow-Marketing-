@@ -22,7 +22,7 @@ import {
   marketingChatReviewed,
 } from "./intake-chat-fields";
 import {
-  MARKETING_CONFIRM_HINT, MARKETING_LIST_CHANGED, MARKETING_NOT_YET,
+  MARKETING_LIST_CHANGED, MARKETING_NOT_YET,
   marketingDeliverablesHash, marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
 import { marketingFormFiled } from "./intake-chat-order-form";
@@ -72,7 +72,7 @@ export function marketingConfirm(d: MarketingIntakeChatDeps,
   /** The chat already confirmed by this same yes. */
   const already = async (ref: string, hash: string | undefined) => {
     const now = await load(ref);
-    return now.ok && now.record.status === "confirmed"
+    return now.ok && now.record.status !== "open"
       && (!hash || now.record.briefYes?.hash === hash)
       ? marketingOk({ state: now.record, say: "" }) : undefined;
   };
@@ -92,6 +92,16 @@ export function marketingConfirm(d: MarketingIntakeChatDeps,
     const held = await load(client);
     const at = await stamp(d.ports);
     if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
+    // words in any box are kept on the reply's road; only a yes is a yes
+    const yesWord = click || marketingIsConfirmWord(
+      marketingIntakeSet(held.record.service), typed);
+    if (!yesWord) return d2.reply(client, typed);
+    // a second yes on a brief already approved is answered yes
+    if (held.record.status !== "open"
+      && !marketingOwedOnce(held.record)) {
+      const had = await already(client, who.seen);
+      if (had) return had;
+    }
     // paid comes first: nothing of a paid order is read or opened
     const order = await d.ports.store.get(held.record.client,
       "signup-order", held.record.order);
@@ -133,23 +143,12 @@ export function marketingConfirm(d: MarketingIntakeChatDeps,
     const said = click ? "[the client pressed Approve]"
       : marketingChatClean(typed);
     const owed = marketingOwedOnce(st);
-    const yesWord = click || marketingIsConfirmWord(set, typed);
-    // a page left at one press takes a typed change as their words
-    if (owed && !yesWord) return d2.reply(client, typed);
-    // the same yes pressed twice is answered yes both times
-    if (!owed && st.status === "confirmed" && yesWord) {
-      const had = await already(client, who.seen);
-      if (had) return had;
-    }
     if (!owed && st.status !== "open" || st.deliverables === undefined) {
       return marketingRefuse("not-ready", MARKETING_NOT_YET);
     }
     if (shown !== MARKETING_NO_LIST_SHOWN
       && shown !== st.deliverables.sha256) {
       return marketingRefuse("list-changed", MARKETING_LIST_CHANGED);
-    }
-    if (!yesWord) {
-      return marketingRefuse("not-a-yes", MARKETING_CONFIRM_HINT);
     }
     // a page left open shows an older brief: its yes is not for this
     const moved = () => who.seen !== undefined && who.seen !== ""
@@ -214,7 +213,8 @@ export function marketingConfirm(d: MarketingIntakeChatDeps,
       briefYes: { order: st.order, ...yes },
       deliverables: { ...list, confirmedAt: at,
         confirmedSha256: marketingDeliverablesHash(list.list) },
-      turns: [...st.turns, { from: "client", text: said, at }] };
+      turns: [...st.turns, { from: "client", text: said, at,
+        ...(click ? { event: true as const } : {}) }] };
     // their yes is the one thing added to what the verdict read
     const done = await keep({ ...agreedState, review: { ...st.review!,
       print: marketingStandingPrint(agreedState) } }, held.record);

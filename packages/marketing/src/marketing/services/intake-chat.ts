@@ -65,6 +65,19 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   const { load, save, keep, advance, surveyed, open } = core;
   const after = marketingAfterYes(d, { load, save, keep });
   const { takes, spoken, told } = after;
+  /** The seat's turn on kept words. Where its write lost to another
+   * act, it runs once more; the words stay kept either way. */
+  const answered = async (ref: string, state: MarketingIntakeChatState,
+    seen?: boolean, fault?: unknown) => {
+    const one = await advance(state, structuredClone(state), seen, fault);
+    if (one.ok || one.code !== "changed") return one;
+    const now = await load(ref);
+    if (!now.ok) return one;
+    const two = now.record.status === "open"
+      ? await advance(now.record, structuredClone(now.record), seen) : null;
+    return two && (two.ok || two.code !== "changed") ? two
+      : marketingOk({ state: now.record, say: "" });
+  };
   const confirm = marketingConfirm(d, { core, after,
     reply: (client, words) => chat.reply(client, words) });
 
@@ -136,7 +149,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!kept.ok) return marketingRefuse("store-failed", kept.message);
       return kept.state.status !== "open"
         ? told(client, at, safe.words)
-        : advance(kept.state, structuredClone(kept.state), safe.seen);
+        : answered(client, kept.state, safe.seen);
     },
     /** The client hands over files, with words if it likes: kept,
      * read, and the agent answers once. */
@@ -181,7 +194,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const sent = marketingPackNotes([`[the client sent: ${stored
         .map((x) => x.u.name).join(", ")}]`]);
-      const listed = note(sent);
+      const listed = note(sent).map((t) => ({ ...t,
+        event: true as const }));
       const filed = await add((now) => ({ ...now, ready: false,
         turns: [...now.turns, ...listed],
         uploads: [...now.uploads, ...stored.map((x) => x.u)] }));
@@ -204,8 +218,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return told(ref, at, safe.words);
       }
       // its own copy: the turn edits the one it is given
-      return advance(read.state, structuredClone(read.state), safe.seen,
-        fault);
+      return answered(ref, read.state, safe.seen, fault);
     },
     /** The agent tries again after it was refused or gave no answer,
      * while the chat is open; a chat that is over closes its row. */

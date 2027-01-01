@@ -1,7 +1,8 @@
 // After Approve, nothing a client sends is refused or lost: unpaid, the
 // chat opens and the seat answers; paid, it is kept and our team reads it.
 import { describe, expect, it } from "vitest";
-import { marketingClientLine } from "@payroll/contract";
+import { marketingChatKey, marketingClientLine }
+  from "@payroll/contract";
 import { marketingAsks } from "../../../src/marketing";
 import { CLIENT } from "./intake-chat-kit";
 import { base, gateChat, ready, talk } from "./intake-gate-kit";
@@ -144,3 +145,29 @@ describe("files and the client's language", () => {
     expect(r.message).toBe(line.ar);
   });
 });
+
+describe("words, a file and Approve at once", () => {
+  it("answers kept words as kept", async () => {
+    const c = await gateChat();
+    const write = c.store.transaction.bind(c.store);
+    let armed = true;
+    // another act lands just before the seat's answer is written
+    c.store.transaction = (async (...a: Parameters<typeof write>) => {
+      const now = await c.record();
+      if (armed && now.turns.at(-1)?.text.startsWith("Late hours")) {
+        armed = false;
+        const key = marketingChatKey(CLIENT, "website");
+        const was = await c.store.get(CLIENT, "intake-chat", key);
+        if (was.ok) {
+          await c.store.replace(CLIENT, "intake-chat",
+            { ...was.record, notice: "moved" }, was.version);
+        }
+      }
+      return write(...a);
+    }) as never;
+    const r = await c.say("Late hours on Friday.");
+    expect(r.ok ? "" : r.message).toBe("");
+    expect(armed).toBe(false);
+  });
+});
+

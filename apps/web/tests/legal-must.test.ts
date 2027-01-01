@@ -1,7 +1,7 @@
 // A legal must the order needs (5dq): payment stays shut until it is in
 // hand. "We have none" is an answer, not the thing: the line stays open,
-// our team gets one row before payment, the client is told once, and the
-// licence itself or the team's "settled: ..." closes it.
+// our team gets one row before payment, the chat page names what is still
+// needed, and the licence itself or the team's "settled: ..." closes it.
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { marketingChatKey } from "@payroll/contract";
@@ -14,12 +14,12 @@ import { PERMIT } from
 import { CLIENT, jobWorld } from "./job-world";
 import { chatAct, chatView } from "../src/server/chat-run";
 import { chatStandIn } from "../src/server/chat-standin";
+import { threadOf } from "../src/server/data/mine-thread";
 import { STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const WORDS = `${STORY} Yes to all of these. https://example.com/`;
 const GIVEN = "DED licence 4432, expires 2027";
-const WAITS = /We still need your trade licence|نحتاج رخصتك التجارية/;
 type Lines = Record<string, string | null>;
 /** The attached logo, as the seat records it: the till asks for one. */
 const BRAND = { kind: "existing", confirmedByClient: true,
@@ -92,9 +92,14 @@ async function real(licence: string) {
     .filter((x) => x.words.includes("licence"));
   const pay = async () => (await w.w.flow.pay(CLIENT, w.orderId,
     { success: "/ok", cancel: "/no" })).ok;
-  const told = async () => ((await t.view())?.turns ?? [])
-    .filter((x) => WAITS.test(x.text)).length;
-  return { ...t, w, lines, rows, pay, told };
+  /** How often the chat page's still-needed list names the licence. */
+  const named = async () => {
+    const seen = await threadOf(w.owner, CLIENT, "website");
+    if (!seen.ok) throw new Error(seen.message);
+    return seen.value.intake!.need
+      .filter((x) => x.line === "licence").length;
+  };
+  return { ...t, w, lines, rows, pay, named };
 }
 
 /** The chat as the earlier road left it: confirmed, the licence closed
@@ -115,13 +120,13 @@ async function leftOnNone(t: Awaited<ReturnType<typeof real>>) {
   expect(w).toMatchObject({ ok: true });
 }
 
-/** Shut, one row before payment under the order, told once. */
+/** Shut, one row before payment under the order, named on the page. */
 async function held(t: Awaited<ReturnType<typeof real>>) {
   expect(await t.ready()).toBeFalsy();
   expect(await t.confirm()).toMatchObject({ ok: false });
   expect(await t.pay()).toBe(false);
   expect(await t.rows()).toMatchObject([{ job: t.w.job }]);
-  expect(await t.told()).toBe(1);
+  expect(await t.named()).toBe(1);
 }
 
 const NONES = ["None.", "We have none yet.", "We don't have one.",
@@ -161,7 +166,7 @@ describe("a legal must of the order", () => {
     expect(await t.ready()).toBe(true);
     expect(await t.confirm()).toMatchObject({ ok: true });
     expect(await t.pay()).toBe(true);
-    expect(await t.told()).toBe(1);
+    expect(await t.named()).toBe(0);
   }, 240_000);
 
   it("confirmed on \"none\" and not paid: the pay call is shut",

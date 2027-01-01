@@ -199,10 +199,10 @@ export async function threadOf(seat: Seat, client: string,
     && !(paid?.ok && paid.record.state === "paid");
   // an approved chat not yet paid still takes their words: it reopens
   const intakeReply: ReplyTarget = { chat: "intake", job: null };
-  const reply: ReplyTarget | null = g.chat?.status === "open" ? intakeReply
-    : job ? { chat: "adjust", job }
-      : await replyToOrder(s.value, seat, client, service)
-        ?? (unpaid ? intakeReply : null);
+  // a brief not yet paid takes the words before any older order's chat
+  const reply: ReplyTarget | null = g.chat?.status === "open" || unpaid
+    ? intakeReply : job ? { chat: "adjust", job }
+      : await replyToOrder(s.value, seat, client, service);
   // approved, not paid, and no verdict over all: one press is owed
   const owed = g.chat !== null && unpaid && marketingOwedOnce(g.chat);
   return yes({ entries, unread: unreadOf(entries), reply,
@@ -249,9 +249,10 @@ export async function threadSay(seat: Seat, client: string,
   const t = await threadOf(seat, client, service);
   if (!t.ok) return t;
   const r = t.value.reply;
-  if (!r || r.chat !== to.chat || (r.chat === "order"
-    ? !r.jobs.includes(to.job ?? "") : r.chat !== "intake"
-    && r.job !== to.job)) return no("not-open", NOT_HERE);
+  // typed in a box the page no longer shows: kept under the brief
+  if (!r || r.chat !== "intake" && (r.chat !== to.chat
+    || (r.chat === "order" ? !r.jobs.includes(to.job ?? "")
+      : r.job !== to.job))) return no("not-open", NOT_HERE);
   if (r.chat === "order") return askOfOrder(seat, client, to.job!, text);
   const d = await sayNow({ ...seat, client }, r.chat === "intake"
     ? service : `adjust:${r.job}`, text);

@@ -12,10 +12,7 @@ import type { MarketingShownList } from "@payroll/marketing/marketing";
 import { marketingChatKey, marketingChatRef,
   type MarketingIntakeService } from "@payroll/contract";
 import {
-  marketingIntakeChat, type MarketingIntakeAgent,
-  type MarketingIntakeChatDeps,
-  type MarketingIntakeReader, type MarketingIntakeReviewer,
-  type MarketingPorts,
+  marketingIntakeChat, type MarketingIntakeAgent, type MarketingIntakeChatDeps, type MarketingIntakeReader, type MarketingIntakeReviewer, type MarketingPorts, marketingIntakeSet, marketingIsConfirmWord,
 } from "@payroll/marketing/marketing";
 import { inAppChat } from "@payroll/marketing-host-prod/order-words";
 
@@ -122,7 +119,10 @@ export async function chatAct(ports: ChatPorts, who: ChatPeople,
   const r = await inAppChat(ports, a.client, of,
     () => run(marketingIntakeChat({ ports, ...who }), a));
   if (!r.ok) return { ok: false, code: r.code, message: r.message };
-  if (a.kind === "confirm" || a.kind === "approve") {
+  // words typed in the confirm box are a reply: nothing is handed over
+  if (a.kind === "approve" || a.kind === "confirm" && marketingIsConfirmWord(
+    marketingIntakeSet(chatServiceOf(a) as MarketingIntakeService),
+    a.text)) {
     // the one yes files the brief and hands over at once
     const chat = marketingIntakeChat({ ports, ...who });
     const h = await inAppChat(ports, a.client, of,
@@ -220,6 +220,7 @@ export async function chatView(ports: ChatPorts, client: string,
   return { status: s.status, ready: s.ready, order: s.order,
     service: s.service,
     scenario: s.scenario, uploads: s.uploads.map((u) => u.name),
-    turns: s.turns.map((t) => ({ from: t.from, text: t.text })),
+    turns: s.turns.filter((t) => !t.event)
+      .map((t) => ({ from: t.from, text: t.text })),
     notice: s.notice ?? null };
 }
