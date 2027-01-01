@@ -111,11 +111,8 @@ export const marketingIntakeFieldsFor = (set: MarketingIntakeSet,
     q.field !== undefined && q.requiredFor?.includes(sector) === true)
     .map((q) => q.field as string);
 
-/** What the client is told when the word is not a yes, and when the
- * brief is not yet ready: plain and friendly, nothing of the process. */
-export const MARKETING_CONFIRM_HINT = "Just press Approve, or say yes, "
-  + "when the list looks right to you. If something should change, tell "
-  + "me and I will update it.";
+/** What the client is told when the list moved, and when the brief is
+ * not yet ready: plain and friendly, nothing of the process. */
 export const MARKETING_LIST_CHANGED = "The list has changed since you "
   + "saw it. Please read it again, then approve.";
 export const MARKETING_NOT_YET = "Almost there: we are finishing a "

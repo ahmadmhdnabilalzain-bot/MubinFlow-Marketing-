@@ -85,8 +85,10 @@ async function upload(client: string, talk: string, text: string,
   }
   const said = await runChat({ kind: "upload", client, text,
     files: read, service: talk }, step, wanted);
-  // a silent seat: the chat already holds its own copy of each
-  if (said.ok || said.code === "upload-refused" || silent(said.code)) {
+  // a silent seat: the chat already holds its own copy of each. A
+  // stopped turn drops nothing: the next try reads the files again
+  if (wanted() && (said.ok || said.code === "upload-refused"
+    || silent(said.code))) {
     await drop(k, client, talk, files);
   }
   return said;
