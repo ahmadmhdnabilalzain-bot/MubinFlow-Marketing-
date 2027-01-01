@@ -57,7 +57,8 @@ export const marketingTalkOnFile = (t: MarketingTalk): MarketingTalk =>
   t.calls !== undefined ? t : { ...t, calls: marketingTalkCalls(t),
     turns: t.turns.map((x) => oldTry(t, x) ? { ...x, tried: true } : x) };
 
-/** A person's release or try: everyone starts afresh from it. */
+/** A person's release or try: everyone's waits start afresh from it. A
+ * question not yet answered stays the manager's, and its side waits. */
 const freed = (t: MarketingTalk) => t.turns.map((x) => x.released === true
   || x.tried === true || oldTry(t, x)).lastIndexOf(true);
 
