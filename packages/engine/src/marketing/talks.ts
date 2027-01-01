@@ -197,8 +197,12 @@ function answeredOnce(t: MarketingTalk, x: MarketingTalkTurn) {
 export const marketingTalkStillAsks = (t: MarketingTalk) =>
   replies(t).filter((x) => x.kind === "again").at(-1)?.by;
 
-/** A side's yes is kept while the other still asks: every ruling since it
- * only answered the other side's question. */
+/** Work handed in: what a yes was given on is no longer what is ruled. */
+const newWork = (x: MarketingTalkTurn) => x.kind === "event"
+  && (x.text.startsWith(FILED) || x.text === "The work was made again.");
+
+/** A side's yes is kept while the other still asks, on the same work:
+ * every ruling since only answered the other side's question. */
 function keptYes(t: MarketingTalk, side: string): boolean {
   const now = since(t);
   const all = now.slice(now.map(freed).lastIndexOf(true) + 1);
@@ -214,6 +218,7 @@ function keptYes(t: MarketingTalk, side: string): boolean {
     .some((x) => x.kind === "again");
   return after.every((x) => {
     if (x.kind === "again") asked = true;
+    if (newWork(x)) return false;
     if (x.kind !== "ruling") return true;
     const answered = asked;
     asked = false;
