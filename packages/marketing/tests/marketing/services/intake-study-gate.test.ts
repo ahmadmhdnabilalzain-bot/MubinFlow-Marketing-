@@ -41,7 +41,7 @@ async function run(pages: string, brief = BRIEF) {
 describe("the pages the client named", () => {
   it("are read from the lines that hold their own pages", () => {
     expect(marketingNamedPages({ study: null, floor: {
-      socialPages: { value: "@mimi.cakes on Instagram, info@mimi.ae" },
+      socialPages: { value: "@mimi.cakes on Instagram, info@example.ae" },
       website: { value: "www.mimi.ae and wa.me/971500000000" },
       rivals: { value: "https://rival.ae" } } } as never))
       .toEqual(["https://mimi.ae",

@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import type { MarketingTask } from "@payroll/contract";
 import type { MarketingClock } from "@payroll/marketing/marketing";
 import type { ModelSession } from "@payroll/marketing-runner";
-import { scriptOf } from
+import { asPicture, scriptOf } from
   "../../marketing/tests/marketing/services/m2a-kit";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { withUsed } from
@@ -86,15 +86,22 @@ async function dispatched(t: MarketingTask,
     ...(t.builtFrom ?? []).filter((f) => gone.some((c) =>
       c.artifact === f.artifact && !e.builtFrom.some((h) =>
         h.artifact === f.artifact && !gone.includes(h))))];
+  // a still slot of the order has no video brief: its plan is a picture's
+  if (t.artifact === "production-plan") asPicture(input, e.builtFrom as never);
   await r.dispatch(tool, input as never);
 }
+
+/** A slot's deliverable cites what its task was built from, as a real
+ * agent does: a refused citation of one is a fault to see. */
+const ofSlot = (t: MarketingTask) => t.key !== undefined
+  && /-deliverable$/.test(t.artifact);
 
 /** The model of a test: it makes the calls the step asks for. */
 export function scripted(seen: MarketingTask[] = []):
   (t: MarketingTask) => ModelSession {
   return (t) => ({ run: async (r) => {
     seen.push(t);
-    for (const c of withUsed(t, scriptOf(t, true))!.calls) {
+    for (const c of withUsed(t, scriptOf(t, !ofSlot(t)))!.calls) {
       // the sample rules send alone, which only a level 2 release may
       const doc = (c.input as { document?: { body?: {
         machineBoundaries?: { sendAlone: unknown[] } } } }).document;
@@ -111,7 +118,8 @@ export function scripted(seen: MarketingTask[] = []):
           bb.budget["mediaMonthly"] = cap.boostingAndOthers;
         }
       }
-      await dispatched(t, r, c.tool, c.input);
+      await (ofSlot(t) ? r.dispatch(c.tool, c.input as never)
+        : dispatched(t, r, c.tool, c.input));
     }
     return { reason: "finished", turns: 2, costMicros: 1000,
       usage: { inputTokens: 100, outputTokens: 50, cachedTokens: 0 } };

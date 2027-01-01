@@ -1,7 +1,9 @@
 // What is true of a client now, read from the Store and the Clock:
 // the level and why, the scope, the conditions, the documents that
 // exist. The engine judges these; nothing here is a rule.
-import { marketingClientOrders, type MarketingWork } from "./order-of";
+import {
+  marketingClientOrders, type MarketingOrder, type MarketingWork,
+} from "./order-of";
 import {
   MARKETING_ROUTES,
   MarketingPlatform,
@@ -215,7 +217,8 @@ async function without(ops: MarketingStoreOps, client: string,
 /** A client whose set-up is not done: no plan is made for them, and what
  * could be released is held as the most careful case. Nothing is stored. */
 function bareView(client: string, period: string, today: string,
-  docs: Doc[], orders: readonly { id: string; state: string }[],
+  docs: Doc[], jobs: readonly MarketingOrder[],
+  orders: readonly { id: string; state: string }[],
   standing: MarketingView["standing"]): MarketingView {
   return { client, period, today, setupMissing: true, level: 0,
     hold: "no-plan", orders: orders.map((o) => ({ id: o.id,
@@ -224,7 +227,7 @@ function bareView(client: string, period: string, today: string,
     have: docs.map(marketingHaveOf), arabicCheck: true, replies: null,
     regulated: true, paidAdvertising: "unknown",
     briefUnknown: marketingBriefUnknownOf(docs),
-    ...marketingStoredFactsOf(docs) };
+    ...marketingStoredFactsOf(docs, jobs, today) };
 }
 
 /** Reads what the engine is asked about a client, for one period. The
@@ -251,7 +254,8 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     const why = await without(ops, client, book.records.length, filed);
     if (why) {
       return marketingOk({ view: { ...bareView(client, period, day.date,
-        filed, book.records.map((x) => x.record),
+        filed, await marketingClientOrders(ops, client),
+        book.records.map((x) => x.record),
         standing.records.map((r) => r.record)),
       ...(why === "lost" ? { setupLost: true } : {}) } });
     }
@@ -264,6 +268,7 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     marketingPaidOf(pr.record));
   const scope = full === null ? null : full.inScope;
   const stored = docs.records.map((r) => r.record);
+  const jobs = await marketingClientOrders(ops, client);
   const major = majorOf(stored);
   if (!lv.ok || scope === null) return no("the level or scope");
   const held = marketingConditions({ inScope: scope, planIds: [],
@@ -276,7 +281,7 @@ export async function marketingReadView(ports: MarketingFactsPorts,
         : "no-plan" as const }),
     orders: book.ok ? book.records.map((x) => ({ id: x.record.id,
       paid: x.record.state === "paid" })) : [],
-    jobs: await marketingClientOrders(ops, client),
+    jobs,
     scope, scopeKnown: full !== null && !full.out.some((o) =>
       o.reason === MARKETING_NO_BUDGET),
     conditions: held.held, major,
@@ -286,7 +291,7 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     regulated: marketingMustReleasePublic(pr.record),
     paidAdvertising: marketingPaidOf(pr.record),
     briefUnknown: marketingBriefUnknownOf(stored),
-    ...marketingStoredFactsOf(stored),
+    ...marketingStoredFactsOf(stored, jobs, day.date),
     ...(stored.some(waitsOf) ? { sourceReady: await sourceReadyOf(
       ports, ops, client) } : {}) } });
 }

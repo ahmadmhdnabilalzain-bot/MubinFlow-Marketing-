@@ -1,6 +1,7 @@
 // A talk whose seat has nothing to say holds its order, and the account
 // manager is told: one alarm each time it is held. Answering that alarm
 // in words is the way out; no time and no silent closing releases it.
+import { marketingGoneTalks } from "./slot-live";
 import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 
 import { MarketingAlarm, rowSeat,
@@ -228,6 +229,8 @@ export async function marketingRowStep(store: MarketingStoreOps,
 export async function marketingTalkHeldAlarm(store: MarketingStore,
   client: string, t: MarketingTalk, figures: string, at: string,
   shelf?: Shelf, waitsOn?: WaitsOn, order?: string): Promise<boolean> {
+  // a gone slot's talk waits in silence
+  if ((await marketingGoneTalks(store, client, [t])).size) return true;
   const name = marketingTalkHeldSubject(t);
   return marketingHeldAlarm(store, client, { talk: t, subject: name }, name,
     figures, at, shelf,
@@ -308,19 +311,23 @@ export async function marketingTalkHeldRelease(store: MarketingStoreOps,
 export async function marketingTalkRowsOver(store: MarketingStoreOps,
   client: string, at: string): Promise<void> {
   const rows = await store.list(client, "alarm", (a) =>
-    a.kind === "talk-held" && a.closedAt === undefined
-    && a.waitsOn !== undefined);
+    a.kind === "talk-held" && a.closedAt === undefined);
   const talks = await store.list(client, "consult");
   // a failed read says nothing is over
   if (!rows.ok || !talks.ok) return;
+  const gone = await marketingGoneTalks(store, client,
+    talks.records.map((x) => x.record));
   for (const { record: row } of rows.records) {
     const t = talks.records.map((x) => x.record).find((c) =>
       row.subject.split(" #")[0] === `talk ${c.id}`
       || row.subject === marketingTalkActSubject(c)
       || row.subject === `act ${c.consultTask}`);
-    if (!t || !ENDS[row.waitsOn!].over?.(t)) continue;
-    if (!await marketingHeldOver(store, client, row.subject,
-      `talk ${t.id} is confirmed`, at)) {
+    const why = !t ? undefined : gone.has(t.id)
+      ? `talk ${t.id} waits: its slot is no longer in the calendar`
+      : row.waitsOn && ENDS[row.waitsOn].over?.(t)
+        ? `talk ${t.id} is confirmed` : undefined;
+    if (why === undefined) continue;
+    if (!await marketingHeldOver(store, client, row.subject, why, at)) {
       throw new Error(`talk-held/${row.subject} could not be closed`);
     }
   }

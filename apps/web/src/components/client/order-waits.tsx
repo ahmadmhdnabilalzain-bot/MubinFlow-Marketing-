@@ -19,6 +19,7 @@ export async function OrderWaits({ service, words }: {
     <p className="text-sm" role="status" dir="auto">{words}</p>
     {go.map(([key, href]) => href ? <Button asChild key={key}
       className="w-full sm:w-auto">
-      <Link data-testid={key} href={href}>{t(key)}</Link></Button> : null)}
+      <Link data-testid={key} href={href}><bdi>{t(key)}</bdi></Link>
+    </Button> : null)}
   </div>;
 }

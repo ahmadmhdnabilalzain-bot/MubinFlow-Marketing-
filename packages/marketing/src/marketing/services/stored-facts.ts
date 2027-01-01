@@ -3,6 +3,7 @@
 import { marketingStockHolds } from "@payroll/engine/marketing";
 import type { StockHold } from "@payroll/engine/marketing";
 import type { MarketingStoredDocument } from "@payroll/contract";
+import { marketingRunning, type MarketingOrder } from "./client-orders";
 
 type Doc = MarketingStoredDocument;
 const SIGNED = ["signed-off", "released"];
@@ -33,10 +34,27 @@ function promotedOf(docs: readonly Doc[]): string[] {
       "promotedProducts"))])];
 }
 
-/** The stock holds of what the plan and the build promote. */
-export function marketingStoredFactsOf(docs: readonly Doc[]):
-  { stockHolds: StockHold[] } {
+/** One order's stock holds: its own documents and those of none. */
+function holdsOf(docs: readonly Doc[]): StockHold[] {
   const brief = latest(docs, "client-brief", true);
-  return { stockHolds: brief === undefined ? []
-    : marketingStockHolds(brief.body, promotedOf(docs)) };
+  return brief === undefined ? []
+    : marketingStockHolds(brief.body, promotedOf(docs));
+}
+
+/** The stock holds of what the orders running on the day promote, each
+ * from its own papers and those of no order: a newer document of one
+ * order never lifts another's hold, and an ended order's holds nothing.
+ * A client with no order has all its papers. */
+export function marketingStoredFactsOf(docs: readonly Doc[],
+  orders: readonly MarketingOrder[], today: string):
+  { stockHolds: StockHold[] } {
+  const running = [...new Set(marketingRunning(orders, `${today}-1d`)
+    .flatMap((o) => o.jobNumber ?? []))];
+  const own = (job?: string) => docs.filter((d) =>
+    d.jobNumber === undefined || d.jobNumber === job);
+  const views = orders.length === 0 ? [docs]
+    : running.length === 0 ? [own()] : running.map(own);
+  const holds = new Map(views.flatMap(holdsOf).map((h) =>
+    [`${h.product}/${h.why}`, h]));
+  return { stockHolds: [...holds.values()] };
 }

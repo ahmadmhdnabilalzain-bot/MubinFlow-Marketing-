@@ -92,12 +92,12 @@ function ruled(st: St, truth: Map<string, Truth>): St {
     return { ...a, proven: a.whole ? "yes" as const : "no" as const };
   }));
   if ("error" in r) throw new Error(r.error);
-  const read = { ...r.state, review: { enough: true,
-    gaps: [] as string[], later: [] as string[],
-    by: "account-manager" as const, briefVersion: 1,
-    scenario: "new" as const, at: AT, whole: r.whole } };
+  const review: NonNullable<St["review"]> = { enough: true, gaps: [],
+    later: [], by: "account-manager", briefVersion: 1, scenario: "new",
+    at: AT, whole: r.whole };
+  const read: St = { ...r.state, review };
   // the verdict stands on the record as it now is
-  return { ...read, review: { ...read.review,
+  return { ...read, review: { ...review,
     print: marketingStandingPrint(read) } };
 }
 
@@ -251,7 +251,7 @@ export async function play(seed: number): Promise<string | undefined> {
     await keep(store, st);
     await marketingMustRows(store, st, AT);
     const told = r.problems.join(" ").includes(line.field)
-      || r.problems.join(" ").includes("is this your logo")
+      || r.problems.join(" ").includes("if their logo is")
       || st.floor[line.field]?.toRead !== undefined
       // our team holds it, or the seat itself declared it unclear
       || st.musts?.[line.field] !== undefined

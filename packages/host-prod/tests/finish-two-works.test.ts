@@ -3,7 +3,7 @@
 // its own job and period alone.
 import { enqueue } from "@payroll/marketing-queue";
 import { describe, expect, it } from "vitest";
-import { queuedFinishJobs } from "../src/finish-jobs";
+import { finishOpen, queuedFinishJobs } from "../src/finish-jobs";
 import { CLIENT, freshDb, host } from "./kit";
 
 const run = (jobNumber: string, period = "2026-12") =>
@@ -20,7 +20,7 @@ async function jobs() {
   const push = async (w: any) => enqueue(db, now, { id: `u-${w.key}`,
     client: w.client, kind: w.kind, uniqueKey: w.key,
     payload: w.payload });
-  return { push, jobs: queuedFinishJobs(db, push, now) };
+  return { db, push, jobs: queuedFinishJobs(db, push, now) };
 }
 
 describe("the queue's finishing jobs and their work", () => {
@@ -49,4 +49,21 @@ describe("the queue's finishing jobs and their work", () => {
     }
     expect((await q.byId(CLIENT, "old"))!.scope).toBe(own);
   });
+
+  it("says a piece is still being finished, for its order alone",
+    async () => {
+      const { db, jobs: q } = await jobs();
+      const open = (piece: string, job?: string) =>
+        finishOpen(db, CLIENT, piece, job);
+      expect(await open("reel-1", "C-0001-J001")).toBe(false);
+      const job = { ...record("j1"), scope: "C-0001-J001/2026-12" };
+      await q.start(job, async (j) => j,
+        { job, run: run("C-0001-J001"), input });
+      expect(await open("reel-1", "C-0001-J001")).toBe(true);
+      expect(await open("reel-1")).toBe(true);
+      expect(await open("reel-1", "C-0001-J002")).toBe(false);
+      expect(await open("reel-2", "C-0001-J001")).toBe(false);
+      await db.query("update queue_units set state = 'done'");
+      expect(await open("reel-1", "C-0001-J001")).toBe(false);
+    });
 });

@@ -5,7 +5,9 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { vi } from "vitest";
+import { sendMail } from "./mail";
 import { queuedMessages } from "../../packages/worker-service/src";
+import { mailCounts } from "../../packages/host-prod/src";
 import { pointedReply } from "../../tools/lib/points-testkit.mjs";
 import { had, lifting, ruled, tookIt }
   from "../../tools/lib/had-testkit.mjs";
@@ -28,33 +30,27 @@ const no = (w: string) => said(JSON.stringify({ score: 40, words: w,
 
 type Q = { system?: string; task?: string; unit?: string; step?: string };
 
-/** Which seat a model call is, and whether it makes or checks. */
-export function seatOf(q: Q): { who: string; makes: boolean } | null {
+// the words that name a seat: in the task, then in the system prompt
+const BY_TASK: [RegExp, string][] = [
+  [/You did not write this plan/, "plan-reviewer"],
+  [/You did not write this module/, "module-reviewer"],
+  [/"stands"/, "ruler"], [/\{"settled":true\|false/, "asker"],
+  [/Before any technique|Plan the live 3D|Name the four moments/,
+    "planner"]];
+const BY_HEAD: [string, string][] = [
+  ["You write one image prompt", "prompt-writer"],
+  ["You are the generation specialist", "second-reader"]];
+
+/** Which seat a model call is. */
+export function seatOf(q: Q): string {
   const t = q.task ?? "";
-  if (t.includes("You did not write this plan")) {
-    return { who: "plan-reviewer", makes: false };
-  }
-  if (t.includes("You did not write this module")) {
-    return { who: "module-reviewer", makes: false };
-  }
-  if (t.includes('"stands"')) return { who: "ruler", makes: false };
-  if (t.includes('{"settled":true|false')) {
-    return { who: "asker", makes: false };
-  }
-  if (/Before any technique|Plan the live 3D|Name the four moments/
-    .test(t)) return { who: "planner", makes: true };
-  if (q.unit) return { who: "designer", makes: true };
-  if (/Web Developer/.test(q.system ?? "")) {
-    return { who: "builder", makes: true };
-  }
+  const named = BY_TASK.find(([words]) => words.test(t));
+  if (named) return named[1];
+  if (q.unit) return "designer";
+  if (/Web Developer/.test(q.system ?? "")) return "builder";
   const head = (q.system ?? "").slice(0, 40);
-  if (head.startsWith("You write one image prompt")) {
-    return { who: "prompt-writer", makes: true };
-  }
-  if (head.startsWith("You are the generation specialist")) {
-    return { who: "second-reader", makes: true };
-  }
-  return { who: `other: ${head || t.slice(0, 40)}`, makes: false };
+  return BY_HEAD.find(([h]) => head.startsWith(h))?.[1]
+    ?? `other: ${head || t.slice(0, 40)}`;
 }
 
 const NO: Record<string, (t: string) => ReturnType<typeof said>> = {
@@ -157,12 +153,11 @@ function mended(q: Q, r: any) {
 export function hard(o: any) {
   const { ask, matchAsk, studiesAsk, image, arabicGate } = o;
   o.ask = (q: Q, ...r: unknown[]) => {
-    const s = seatOf(q);
-    return fault(s!.who, q.task ?? "",
+    return fault(seatOf(q), q.task ?? "",
       async () => talking(q)
         ?? mended(q, await ask(q, ...r)));
   };
-  o.studiesAsk = (q: Q) => fault(seatOf(q)?.who ?? "studies",
+  o.studiesAsk = (q: Q) => fault(seatOf(q),
     q.task ?? "", () => studiesAsk(q));
   // the comparing seat also speaks on the talk about its comparison
   o.matchAsk = (q: Q) => {
@@ -211,13 +206,6 @@ export function watch(s: any, w: any, client: string, rec: any) {
           once({ heldMatter: x.matter, rows: n[x.matter] });
         }
       }
-      if (/(order|held)\.json$/.test(f)) {
-        for (const x of Array.isArray(d.approvals) ? d.approvals : []) {
-          once({ held: x.matter ?? x.step ?? x.talk, state: x.state
-            ?? x.status ?? "open", seat: x.seat,
-            why: String(x.why ?? x.reason ?? "").slice(0, 200) });
-        }
-      }
       for (const t of Array.isArray(d) ? d
         : d.talks ?? d.record?.talks ?? []) {
         if (!t?.channel || !t.turns) continue;
@@ -240,8 +228,30 @@ export function watch(s: any, w: any, client: string, rec: any) {
     const key = JSON.stringify(x);
     if (!kept.has(key)) { kept.add(key); put(x); }
   };
+  // each hold's note as the flow writes it: the clock's tries, or the
+  // answer that let it go on
+  const query = w.db.query.bind(w.db);
+  w.db.query = (...a: any[]) => {
+    for (const v of (a[1] ?? []) as unknown[]) {
+      const text = typeof v === "string" ? v : JSON.stringify(v) ?? "";
+      if (!text.includes('"held":[')) continue;
+      const r = JSON.parse(text);
+      for (const h of r.held ?? []) {
+        once({ note: h.matter, step: r.step, clock: h.clock, tries: h.tries,
+          woken: h.woken, released: h.released, goOns: h.goOns,
+          waits: String(r.waiting?.why ?? "").slice(0, 300) });
+      }
+    }
+    return query(...a);
+  };
   // client notices and held rows, each as it first appears
   const kept_ = async () => {
+    // the send step the live runner takes: the walk itself sends none
+    for (const m of await sendMail(w)) {
+      once({ sent: String((m as any).subject ?? "").slice(0, 120) });
+    }
+    const p = await w.h.ports.store.get(client, "profile", client);
+    once({ profile: p.ok ? p.record.sector ?? "(no sector)" : "(none)" });
     for (const m of await queuedMessages(rec, client)) {
       once({ notice: m.key, en: m.en.slice(0, 160) });
     }
@@ -269,6 +279,15 @@ export function watch(s: any, w: any, client: string, rec: any) {
   return async (half: string) => {
     talks();
     await kept_();
+    // mail waits out the night: the counts, then the next late morning
+    if (half === "delivery") {
+      put({ mail: "as the walk ends", ...await mailCounts(w.h.db) });
+      const hour = new Date(w.h.time.iso()).getUTCHours();
+      w.clock.add(((6 - hour + 24) % 24 || 24) * 3_600_000);
+      await s.tick(0);
+      await s.tick(0);
+      put({ mail: "after a late morning", ...await mailCounts(w.h.db) });
+    }
     const all = fs.readdirSync(w.ordersDir,
       { recursive: true }) as string[];
     for (const f of all.filter((n) => /(order|held)\.json$/.test(n))) {
@@ -278,9 +297,18 @@ export function watch(s: any, w: any, client: string, rec: any) {
         const k = `${r.artifact} ${r.kind ?? "build"}`;
         made[k] = (made[k] ?? 0) + 1;
       }
-      for (const r of (d.records ?? [])
-        .filter((x: any) => x.artifact === "website-copy")) {
-        once({ copyRecord: r });
+      for (const r of (d.records ?? []).filter((x: any) =>
+        ["website-copy", "website-build"].includes(x.artifact))) {
+        once({ record: r.artifact, role: r.role, kind: r.kind,
+          version: r.version, round: r.round, verdict: r.verdict,
+          started: r.started ?? r.at });
+      }
+      for (const m of d.buildMatch ?? []) {
+        once({ compared: m.version, verdict: m.verdict,
+          note: String(m.note ?? "").slice(0, 300) });
+      }
+      for (const r of d.remakes ?? []) {
+        once({ remake: r.artifact, why: String(r.why).slice(0, 300) });
       }
       put({ end: half, file: f.split("/").pop(), made,
         open: (d.approvals ?? []).filter((x: any) => x.kind === "held")
