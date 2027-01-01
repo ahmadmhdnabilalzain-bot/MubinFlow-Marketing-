@@ -52,6 +52,10 @@ export interface ServiceHost {
   /** A step holds the client's order file now: the walk takes the client
    * up at a later tick, and never waits for it. */
   fileBusy?(client: string): Promise<boolean>;
+  /** A finishing job of this piece's key is queued or running for the
+   * order: its post is not yet told as having no file. */
+  finishing?(client: string, key: string,
+    jobNumber: string | undefined): Promise<boolean>;
   /** Told each turn whether a client's work could be read: why not,
    * or null. A client never read is never walked, so it is alerted. */
   unreadable?(client: string, why: string | null): Promise<void>;

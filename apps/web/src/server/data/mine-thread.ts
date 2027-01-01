@@ -158,7 +158,8 @@ async function gather(k: HostKit, seat: Seat, client: string,
   ...await askedOfOrders(k, client)]);
   const n = await noticesOf(k, client, a.all, numbers);
   const input: ThreadInput = { intake: chat.ok ? { status:
-    chat.record.status, turns: chat.record.turns } : null, adjust,
+    chat.record.status, turns: chat.record.turns,
+    uploads: chat.record.uploads } : null, adjust,
   messages: m.out, notices: n.out, deliveries: [...(dels.ok
     ? dels.records.map((d) => ({ ...d.record, job: d.record.jobNumber,
       of: "website" as const }))
@@ -249,16 +250,22 @@ export async function threadSay(seat: Seat, client: string,
   const t = await threadOf(seat, client, service);
   if (!t.ok) return t;
   const r = t.value.reply;
-  // typed in a box the page no longer shows: kept under the brief
-  if (!r || r.chat !== "intake" && (r.chat !== to.chat
-    || (r.chat === "order" ? !r.jobs.includes(to.job ?? "")
-      : r.job !== to.job))) return no("not-open", NOT_HERE);
+  // words from the brief's box, or typed while the brief takes them,
+  // are the brief's: a box left open in an old tab loses nothing
+  if (to.chat === "intake" || r?.chat === "intake") {
+    return said(await sayNow({ ...seat, client }, service, text));
+  }
+  if (!r || r.chat !== to.chat || (r.chat === "order"
+    ? !r.jobs.includes(to.job ?? "") : r.job !== to.job)) {
+    return no("not-open", NOT_HERE);
+  }
   if (r.chat === "order") return askOfOrder(seat, client, to.job!, text);
-  const d = await sayNow({ ...seat, client }, r.chat === "intake"
-    ? service : `adjust:${r.job}`, text);
-  return d.ok ? yes(true) : no(d.code ?? "refused",
-    d.message ?? "that was not accepted");
+  return said(await sayNow({ ...seat, client }, `adjust:${r.job}`, text));
 }
+
+const said = (d: Awaited<ReturnType<typeof sayNow>>): Result<true> =>
+  d.ok ? yes(true) : no(d.code ?? "refused",
+    d.message ?? "that was not accepted");
 
 /** An order's package, from the job's own record: a logo order's own
  * area first, then the older `social-delivery` rows. */

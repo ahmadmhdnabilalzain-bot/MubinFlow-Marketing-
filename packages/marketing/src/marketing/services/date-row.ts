@@ -1,6 +1,7 @@
 // A post whose planned time passed waits for a date. Its row offers the
 // next free day of the order's own plan and closes only when a date
 // after now is stored on the post; no date is ever made up.
+import { marketingLiveSlots } from "./slot-live";
 import { marketingPostIdFor } from "./piece-work";
 import {
   marketingPayloadHash, type MarketingAction, type MarketingPost,
@@ -47,7 +48,12 @@ async function takenDays(s: MarketingStoreOps, post: MarketingPost,
   if (!l.ok) return "unread" as const;
   const made = new Set(l.records.map((r) => r.record.id));
   const planned: string[] = [];
-  for (const x of plan.slots) {
+  const cals = await s.list(post.client, "document", (d) =>
+    d.envelope.artifact === "content-calendar");
+  if (!cals.ok) return "unread" as const;
+  const live = plan.record ? marketingLiveSlots<Slot>(plan.record,
+    cals.records.map((r) => r.record)) : [];
+  for (const x of live) {
     if (x.platform === post.platform && !made.has(await marketingPostIdFor(
       s, post.client, plan.record!, x))) planned.push(x.slot.slice(0, 10));
   }

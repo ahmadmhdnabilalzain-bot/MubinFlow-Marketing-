@@ -18,7 +18,7 @@ const SHELVES = [
   ['website-build-talks.json'], ['talks-card-1.json'], ['talks-p9.json'],
   ['talks-brief-p1.json'],
   ['docs/j1-step.talks.json'], ['docs/step-signoff-talks.json'],
-  ['docs/j1-step.talks.json'], ['cache/talk-arabic-k1.json', 'object'],
+  ['docs/cards-talks.json'], ['cache/talk-arabic-k1.json', 'object'],
   ['talks/talk-copy.json', 'one'],
 ];
 /** Data files of the code, not shelves of talks. */

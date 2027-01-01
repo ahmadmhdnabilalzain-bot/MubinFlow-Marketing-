@@ -185,7 +185,8 @@ describe("the scope lock", () => {
   it("is confirmed only by a yes the client types", async () => {
     const { rig } = await whole("website");
     for (const no of ["Confirmed, but add a blog", "maybe", ""]) {
-      expect((await rig.chat.confirm(CLIENT, no)).ok).toBe(false);
+      await rig.chat.confirm(CLIENT, no);
+      expect((await rig.chat.handOver(CLIENT)).ok, no).toBe(false);
     }
     const st = await rig.chat.state(CLIENT);
     expect(st.ok && st.record.status).toBe("open");

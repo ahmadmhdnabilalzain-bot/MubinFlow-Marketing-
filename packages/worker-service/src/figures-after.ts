@@ -98,8 +98,11 @@ export async function afterPost72(d: FigureDeps, client: string,
   const peers = (all.ok ? all.records.map((x) => x.record) : [])
     .sort((a, b) => a.postedAt < b.postedAt ? 1 : -1).slice(0, 10)
     .map((r) => ({ id: r.post, figures: r.figures ?? {} }));
+  const of = await d.store.get(client, "post", post);
   const expected = await marketingExpectedForPost(d.store, client,
-    { platform: m.platform, kind: m.kind });
+    { platform: m.platform, kind: m.kind, id: post,
+      ...(of.ok && of.record.jobNumber
+        ? { jobNumber: of.record.jobNumber } : {}) });
   const j = marketingJudgePost({ id: post, figures: m.figures ?? {} },
     peers, expected);
   await createOnce(d.store, client, "post-judgement", { client, post,

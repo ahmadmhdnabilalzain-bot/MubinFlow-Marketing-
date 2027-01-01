@@ -251,7 +251,7 @@ export async function play(seed: number): Promise<string | undefined> {
     await keep(store, st);
     await marketingMustRows(store, st, AT);
     const told = r.problems.join(" ").includes(line.field)
-      || r.problems.join(" ").includes("is this your logo")
+      || r.problems.join(" ").includes("if their logo is")
       || st.floor[line.field]?.toRead !== undefined
       // our team holds it, or the seat itself declared it unclear
       || st.musts?.[line.field] !== undefined

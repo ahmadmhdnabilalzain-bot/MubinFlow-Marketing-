@@ -7,7 +7,9 @@ import {
   marketingCalendarCitesNote, marketingContentTypeIsKind,
   marketingIsoWeekOf, marketingPerPostRange,
 } from "@payroll/engine/marketing";
-import type { MarketingStoreOps } from "../ports";
+import type { MarketingStore, MarketingStoreOps } from "../ports";
+import { marketingAskOrder } from "./order-of";
+import { marketingJudged } from "./piece-work";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
 type Slot = { id?: string; slot?: string; platform?: string };
@@ -71,20 +73,31 @@ export async function marketingCalendarCheck(env: MarketingToolEnv,
   return null;
 }
 
-/** The range the latest signed or released calendar states for a post's
- * kind and platform, from its rows, for the judge. */
+/** The range the latest signed or released calendar of the post's order
+ * states for its kind and platform, from its rows, for the judge. Where
+ * the order cannot be told none is taken, and one row asks. */
 export async function marketingExpectedForPost(
-  store: Pick<MarketingStoreOps, "list">, client: string,
-  post: { platform: string; kind: string }):
+  store: MarketingStore, client: string,
+  post: { platform: string; kind: string; id?: string | undefined;
+    jobNumber?: string | undefined }):
   Promise<{ low: number; high: number; basis: string } | undefined> {
   const l = await store.list(client, "document", (d) =>
     d.envelope.artifact === "content-calendar"
     && (d.envelope.status === "signed-off"
       || d.envelope.status === "released"));
+  const subject = `order post ${post.id ?? post.platform}`;
+  const got = await marketingJudged(store, client,
+    l.ok ? l.records.map((r) => r.record) : [],
+    post.jobNumber ? { jobNumber: post.jobNumber } : {}, subject);
+  if (got.ask) {
+    await marketingAskOrder(store, client, subject, got.ask,
+      new Date().toISOString());
+    return undefined;
+  }
   // versions start again each period: the period decides first
-  const docs = (l.ok ? l.records.map((r) => r.record) : [])
-    .sort((a, b) => (b.period ?? "").localeCompare(a.period ?? "")
-      || b.envelope.version - a.envelope.version);
+  const docs = got.mine.sort((a, b) =>
+    (b.period ?? "").localeCompare(a.period ?? "")
+    || b.envelope.version - a.envelope.version);
   for (const d of docs) {
     const b = d.body as Body;
     const slots = new Map((b.postSlots ?? []).map((s) => [s.id, s]));

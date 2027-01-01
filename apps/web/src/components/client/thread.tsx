@@ -1,7 +1,8 @@
 // The message thread of the client's Messages tab: bubbles for the
 // chats, small cards for what the system sends (delivery with its
 // download, reminders, notices). Phone first; logical utilities only.
-import { Bot, Download, FileArchive, Globe, Bell } from "lucide-react";
+import { Bot, Download, FileArchive, Globe, Bell, Paperclip }
+  from "lucide-react";
 import { Badge, Button } from "../app";
 import { withBase } from "../../lib/base-path";
 import { dateTime, DOT } from
@@ -34,10 +35,17 @@ function Bubble({ e, lang, t }: { e: ThreadEntry; lang: Locale;
       {t.from[e.from]}{DOT}{t.kind[KIND[e.kind]]}
       {e.job ? <> · <bdi>{e.job}</bdi></> : null}
       {e.unread ? <Badge tone="mark">{t.fresh}</Badge> : null}</span>
-    <p dir="auto" className={"max-w-full whitespace-pre-line px-4 py-3 "
+    <div className={"flex max-w-full flex-col gap-2 px-4 py-3 "
       + "app-t-body rounded-app-card "
       + (agent ? "rounded-ss-md bg-app-sunken"
-        : "rounded-se-md bg-app-mark-wash")}>{e.text[lang]}</p>
+        : "rounded-se-md bg-app-mark-wash")}>
+      {e.text[lang] ? <p dir="auto" className="whitespace-pre-line">
+        {e.text[lang]}</p> : null}
+      {e.files?.map((name, i) => <p key={i} data-testid="sent-file"
+        className="flex min-w-0 items-center gap-2">
+        <Paperclip size={16} aria-hidden className="shrink-0" />
+        <bdi className="min-w-0 break-all">{name}</bdi></p>)}
+    </div>
     <time dateTime={e.at} className="app-t-caption">
       {dateTime(lang, e.at)}</time>
   </li>;

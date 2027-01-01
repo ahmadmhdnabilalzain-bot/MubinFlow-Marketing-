@@ -41,6 +41,19 @@ function stateOf(u: Unit): FinishJob {
   return { ...p.job, state: "running" };
 }
 
+/** Whether a finishing act of the piece's key is queued or running for
+ * the order; a job or a calendar with no order counts for any. */
+export async function finishOpen(db: SqlRunner, client: string,
+  piece: string, jobNumber: string | undefined): Promise<boolean> {
+  const units = await unitsByPayload(db, client, FINISH_KIND,
+    ["job", "piece"], piece);
+  return units.some((u) => {
+    const theirs = (u.payload as FinishPayload).run.task.jobNumber;
+    return stateOf(u).state === "running" && (theirs === undefined
+      || jobNumber === undefined || theirs === jobNumber);
+  });
+}
+
 export type QueuedFinishOptions = { pollMs?: number; waitMs?: number };
 
 /** `FinishJobs` over the queue. `push` is the host's one door for

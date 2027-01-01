@@ -1,6 +1,8 @@
 // The search hand-over says "started" only when an order is on file. Else
 // the account manager gets one row with what is missing, the start is
 // tried again at the next hand-over, and it starts once.
+import { marketingStandingPrint } from
+  "../../../packages/marketing/src/marketing/services/intake-verdict";
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_NO_LIST_SHOWN, marketingMemoryHost, marketingOpenJob,
@@ -15,7 +17,7 @@ import { named, logoFile, LICENCE } from
   "../../../packages/marketing/tests/marketing/services/true-answers";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
-import { STORY, yesReviewer } from
+import { STORY, heldReviewer } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 /** The attached file named on the logo line, as the seat does. */
 const naming = (agent: MarketingIntakeAgent): MarketingIntakeAgent =>
@@ -46,7 +48,7 @@ function people(said: Record<string, string>): ChatPeople {
     heard = true;
     return now;
   };
-  return { reviewer: yesReviewer,
+  return { reviewer: heldReviewer,
   agent: naming((async () => n++ < 1 ? { say: "Tell me about it." }
     : { say: `Send this? ${DIFFERENCE}. We deliver: Your search, as `
       + "agreed.", positioning: POSITIONING, ready: true, floor: floor(),
@@ -71,8 +73,11 @@ async function handOver(said: Record<string, string>, onFile?: string) {
     if (!l.ok) throw new Error(l.message);
     const { record, version } = l.records[0]!;
     const language = { ...record.floor["language"]!, value };
-    const w = await ports.store.replace(C, "intake-chat",
-      { ...record, floor: { ...record.floor, language } }, version);
+    const older = { ...record, floor: { ...record.floor, language } };
+    // as it was reviewed then: the verdict stands on what is on file
+    const w = await ports.store.replace(C, "intake-chat", { ...older,
+      review: { ...older.review!,
+        print: marketingStandingPrint(older) } }, version);
     if (!w.ok) throw new Error(w.message);
   };
   for (const [kind, more] of [["start", {}],

@@ -6,6 +6,7 @@
 // platform; where none exists the post is not made and the reason is
 // named. A returned piece's new version replaces the post's content and
 // asks the client again.
+import { marketingLiveSlots, marketingPulledRows } from "./slot-live";
 import { marketingAskOrder } from "./order-of";
 import { marketingJudged, marketingPostIdFor, marketingSlotKey }
   from "./piece-work";
@@ -16,7 +17,8 @@ import { marketingNewDateRow } from "./date-row";
 import { marketingKeepDate, type MarketingMadePair }
   from "./post-keep-date";
 import { marketingExportRowsOver, marketingMayMake, marketingPostedWith,
-  marketingSlotDue, marketingStillMaking } from "./post-once";
+  marketingSlotDue, marketingStillMaking,
+  type MarketingFinishing } from "./post-once";
 import {
   marketingPayloadHash, type MarketingAction, type MarketingPost,
   type MarketingStoredDocument,
@@ -263,7 +265,7 @@ async function besideIds(s: MarketingStoreOps, client: string, cal: Doc,
 async function waitingOnFiles(store: Pick<
   import("../ports").MarketingStore, "get" | "list">, client: string,
 cal: Doc, slot: Slot, made: MarketingMadePost | undefined, id: string,
-at: string) {
+at: string, finishing?: MarketingFinishing) {
   for (const u of made?.untold ?? []) {
     await marketingAskOrder(store as never, client, u.subject, u.orders,
       new Date().toISOString());
@@ -286,7 +288,9 @@ at: string) {
       `${cal.envelope.date}T00:00:00Z`);
   }
   if (!made?.noFile || !made.why
-    || await marketingStillMaking(store, client, cal, slot)) return;
+    || await marketingStillMaking(store, client, cal, slot, finishing)) {
+    return;
+  }
   // the piece is signed and its making is over: a post that has no file
   // is never left in silence
   await marketingClientRow(store as never, client, `export ${id}`,
@@ -296,8 +300,8 @@ at: string) {
 /** Makes the posts the signed pieces of a client call for. */
 export async function marketingMakePosts(store: Pick<
   import("../ports").MarketingStore, "get" | "list" | "transaction">,
-client: string, at = new Date().toISOString()):
-  Promise<MarketingMadePost[]> {
+client: string, at = new Date().toISOString(),
+finishing?: MarketingFinishing): Promise<MarketingMadePost[]> {
   const l = await marketingKeptAll(store, client, "document");
   // unread: the next pass makes them; the walk tells after three
   if (l.is === "unread") return [];
@@ -306,7 +310,12 @@ client: string, at = new Date().toISOString()):
     && d.envelope.status === "released");
   const out: MarketingMadePost[] = [];
   for (const cal of cals) {
+    const live = marketingLiveSlots<Slot>(cal, docs);
     for (const slot of rows(cal.body, "postSlots") as Slot[]) {
+      if (!live.some((x) => x.id === slot.id)) {
+        await marketingPulledRows(store as never, client, cal, slot, at);
+        continue;
+      }
       if (!await marketingMayMake(store, client, cal, cals, slot)) continue;
       await store.transaction(client, async (tx) => {
         const x = await one(tx, client, cal, docs, slot);
@@ -314,7 +323,8 @@ client: string, at = new Date().toISOString()):
         return x.why ? marketingRefuse("not-made", x.why) : marketingOk();
       });
       const id = await marketingPostIdFor(store as never, client, cal, slot);
-      await waitingOnFiles(store, client, cal, slot, out.at(-1), id, at);
+      await waitingOnFiles(store, client, cal, slot, out.at(-1), id, at,
+        finishing);
       // outside the making, which a refusal rolls back
       const made = out.at(-1);
       if (made && (!made.why || made.why === MARKETING_WORDS_UNREAD)) {

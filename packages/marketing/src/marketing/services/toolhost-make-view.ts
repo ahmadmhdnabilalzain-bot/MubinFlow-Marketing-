@@ -1,6 +1,7 @@
 // What `media_make` reads and shows: the signed plan, the history the
 // engine's rule judges, the viewer's look at a file, the count of
 // redoes and the answer. A model or an adapter is never in an answer.
+import { MARKETING_PULLED, marketingSlotGoneIn } from "./slot-live";
 import { marketingMine, marketingPieceKeyIn } from "./piece-work";
 import { marketingPickDoc } from "./doc-pick";
 import { marketingRunAt } from "./toolhost-moves";
@@ -63,6 +64,8 @@ export async function loadPlan(env: MarketingToolEnv,
   i: MarketingMediaMakeInput): Promise<{ view: MarketingGenerationPlanView }
   | MarketingToolAnswer> {
   const { run, ports } = env;
+  if (await marketingSlotGoneIn(ports.store, run.client, i.piece,
+    run.task)) return marketingToolNo("not-ready", MARKETING_PULLED);
   const l = await ports.store.list(run.client, "document", (d) =>
     d.envelope.artifact === "generation-plan" && d.key === i.piece
     && d.envelope.version === i.plan.version);

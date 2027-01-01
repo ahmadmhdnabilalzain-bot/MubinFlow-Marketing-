@@ -12,7 +12,7 @@ import {
 } from "@payroll/contract";
 import { marketingPlanSlots } from "@payroll/engine/marketing";
 import {
-  marketingMine, marketingSlotKey, type MarketingStoreOps,
+  marketingLiveBody, marketingMine, marketingSlotKey, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
 import { filesOf, type Job } from "./approved-files";
 import { tooLong, wordsOf } from "./approved-words";
@@ -103,7 +103,10 @@ async function madeOf(c: Ctx, d: Doc):
     [...released.values()].filter((x) => x.envelope.artifact
       === "content-calendar" && x.period === d.period), d,
     { at: c.at }))[0];
-  const slot = slotOf(calendar, d.key!);
+  // its live slots alone: a pulled slot is as a dropped row
+  const live = calendar && { ...calendar,
+    body: marketingLiveBody(calendar as never, c.docs as never) as Body };
+  const slot = slotOf(live, d.key!);
   if (!slot) return { why: "no released calendar slot" };
   const type = String(slot.content.contentType);
   if (!KINDS[type]) return { why: "this kind is not posted" };
@@ -114,7 +117,7 @@ async function madeOf(c: Ctx, d: Doc):
     [...newest(c.docs, () => true).values()].filter((x) =>
       x.envelope.artifact === "copy-deliverable" && x.key === d.key), d,
     { at: c.at }))[0];
-  const said = wordsOf(copy, planned(calendar!, d.key!), slot.message);
+  const said = wordsOf(copy, planned(live!, d.key!), slot.message);
   if ("why" in said) return said;
   const long = tooLong(slot.slot.platform, said.words, c.rows);
   if (long) return { why: long };

@@ -78,10 +78,10 @@ describe("an unnamed or wrongly named file", () => {
   it("is asked about, once", () => {
     const first = unnamed();
     expect(first.floor["logoFiles"]).toBeUndefined();
-    expect(first.problems.join(" ")).toContain("is this your logo");
+    expect(first.problems.join(" ")).toContain("if their logo is");
     expect(first.problems.join(" ")).toContain("photo.png");
     const again = turn(says(first.st, "It is our van"), [logo("u/9")]);
-    expect(again.problems.join(" ")).not.toContain("is this your logo");
+    expect(again.problems.join(" ")).not.toContain("if their logo is");
     // their reply is the closing read's: nothing is closed by it
     expect(again.floor["logoFiles"]?.toRead?.reply).toBe("It is our van");
   });

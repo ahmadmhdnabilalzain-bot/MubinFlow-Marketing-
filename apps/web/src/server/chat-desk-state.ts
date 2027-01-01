@@ -101,3 +101,29 @@ export async function edit(records: ServiceRecords, client: string,
     });
   return out ?? fresh(client, service);
 }
+
+type Said = { from: string; text: string; at?: string | undefined;
+  ids?: readonly string[] | undefined };
+
+/** Where the record holds the message: a client turn carries its id. A
+ * turn from before ids counts only with its whole text and the same
+ * time. -1: not held. */
+export function placeOf(key: string, m: Msg, turns: Said[]) {
+  const id = `${key}/${m.id}`;
+  return turns.findIndex((x) => x.from === "client" && (x.ids
+    ? x.ids.includes(id)
+    : x.text === m.text && Date.parse(x.at ?? "") === m.at));
+}
+
+/** "Our fault" stands on one line, and only while words put aside have
+ * no reply of ours after them on the record. */
+export function failedShown(t: Talk, turns: Said[]): string | undefined {
+  const key = talkKey(t.client, t.service);
+  const owed = pending(t).some((m) => {
+    const at = m.parked ? placeOf(key, m, turns) : -1;
+    return m.parked !== undefined
+      && (at < 0 || !turns.slice(at).some((x) => x.from === "agent"));
+  });
+  return owed ? t.lines.filter((l) => l.code === "failed").at(-1)?.id
+    : undefined;
+}
