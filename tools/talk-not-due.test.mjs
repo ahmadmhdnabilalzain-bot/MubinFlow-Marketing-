@@ -161,14 +161,14 @@ const CALLERS = {
   'concept-bar-talk': 'checked', 'concept-edit-talk': 'checked',
   'copy-review-talk': 'checked', 'film-bar-talk': 'own',
   'gen-loop-talk': 'checked', 'interaction-ruling': 'checked',
-  'interaction-trial': 'counted', 'lettering-pick': 'checked',
+  'interaction-trial': 'checked', 'lettering-pick': 'checked',
   'made-talk': 'checked', 'make-talk': 'new work',
   'media-take': 'checked', 'own-module-step': 'checked',
   'pair-talk': 'checked', 'preview-talk': 'checked',
-  'rule-talks': 'counted', 'site-legal-talk': 'new work',
-  'site-ruled': 'new work', 'social-film-talk': 'new work',
+  'rule-talks': 'checked', 'site-legal-talk': 'checked',
+  'site-ruled': 'checked', 'social-film-talk': 'new work',
   'social-ideas-first': 'new work', 'study-talk': 'checked',
-  'talk-maker': 'new work', 'talk-rework': 'checked',
+  'talk-maker': 'checked', 'talk-rework': 'checked',
 };
 
 // a new caller is named here with its shape, and a shape with no road to

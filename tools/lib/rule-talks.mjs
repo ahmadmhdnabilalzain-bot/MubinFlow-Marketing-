@@ -4,11 +4,12 @@
 // next reading confirms it, in its own call. A third unsettled reading
 // goes to the manager above both, whose ruling each side confirms in its
 // own words.
+import { askerOwes } from './talk-asker.mjs';
 import { WORDS_AGAIN } from './said-words.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { held, onNewWork } from './talk-ruling.mjs';
-import { sameWork } from './talk-outcome.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { acted, sameWork } from './talk-outcome.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { RULE_ASK, HAVE_ASK, LATER, settle, talkProblems, unsettled }
   from './talks.mjs';
 import { FORM, verdictOf } from './talk-say.mjs';
@@ -130,22 +131,26 @@ export const ruledOwed = (s) => {
  * confirmed: nothing is written for it. */
 export async function carryRead(o, s, mend, clear) {
   const t = s.talks.at(-1);
-  if (!ruledOwed(s) || held(t)) return;
+  // a held talk is left, save where a mended draft waits on its reader
+  if (!ruledOwed(s) || (held(t) && !askerOwes(t))) return;
   const made = onNewWork(() => s.draft.text, mend);
   const ask = async (task) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${READER} of a UAE marketing agency.`,
     task })).text;
   const passes = (talk) => askerCheck(talk, ask, { draft: s.draft.text },
     o.save);
-  const act = async (order, talk) => {
-    if (s.broughtRuled && clear() && await passes(talk)) {
-      return { event: 'The draft as it stands reads clean.' };
+  const did = async (order, talk) => {
+    // brought with the round and clean: confirmed once, not mended; after
+    // a no of the reader's, mended like any other
+    if (s.broughtRuled && clear() && !talk.turns.some((x) => x.refusal
+      && x.by === talk.asker)) {
+      return acted({ event: 'The draft as it stands reads clean.' });
     }
-    const did = await made(order, talk);
-    if (did.outcome !== 'acted') return did;
-    return clear() && await passes(talk) ? did : sameWork('');
+    const got = await made(order, talk);
+    return got.outcome !== 'acted' || clear() ? got : sameWork('');
   };
-  const marked = Object.assign(act, { counted: true, free: true });
+  const marked = checked(Object.assign(did, { counted: true, free: true }),
+    passes);
   await step(o, s, { act: marked }, t.id);
 }
 
