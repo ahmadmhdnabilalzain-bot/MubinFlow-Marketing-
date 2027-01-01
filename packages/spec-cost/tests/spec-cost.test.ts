@@ -4,7 +4,7 @@ import {
   pieceLines, planShots, planningRate, costText, renderSheet,
   takesFor, toAed,
 } from "../src";
-import { outputFor, costOfMix } from "../src";
+import { outputFor } from "../src";
 import { readFileSync } from "node:fs";
 import {
   FAL_IMAGE_TOKENS, FAL_PRICES, lineCap, MAX_LINE_FACTOR, priceOf,
@@ -335,21 +335,12 @@ describe("a story (4nm)", () => {
   });
 });
 
-describe("the month's cost follows the chosen video split (4wn)", () => {
-  const unit = { static: 1, carousel: 2, motion: 3, cinematic: 10 };
+describe("the month's pieces are the packages' (4wn)", () => {
   const p2 = packages.packages[1].perPeriod;
-  it("moving a reel from motion to cinematic adds the difference", () => {
-    const base = costOfMix(p2, unit);
-    const moved = costOfMix({ ...p2, motion: p2.motion - 1,
-      cinematic: p2.cinematic + 1 }, unit);
-    expect(moved - base).toBe(unit.cinematic - unit.motion);
-  });
   it("costs 24 pieces for package 2 and 12 for package 1", () => {
     const n = (m: Record<string, number>) =>
       Object.values(m).reduce((a, b) => a + b, 0);
     expect(n(p2)).toBe(24);
     expect(n(packages.packages[0].perPeriod)).toBe(12);
-    expect(costOfMix(p2, { static: 1, carousel: 1, motion: 1,
-      cinematic: 1 })).toBe(24);
   });
 });

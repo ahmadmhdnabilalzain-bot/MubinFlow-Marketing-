@@ -19,7 +19,6 @@ const NOT_DELIVERED = {
   'packages/delivery-profiles/src/check.ts': 'reads a file',
   'packages/edit/src/layers-studio.ts': 'lossless plate, composited after',
   'packages/edit/src/smart-cut.ts': 'joined by copy: keeps the source tags',
-  'packages/finish/src/grade-frames.ts': 'its users end their own chains',
   'packages/studio/src/prepare.ts': 'decodes a source',
   'tools/lib/genfilm-proof-doors.mjs': 'stand-in films of a proof',
   'tools/lib/motion-gemini.mjs': 'small copy a model looks at',

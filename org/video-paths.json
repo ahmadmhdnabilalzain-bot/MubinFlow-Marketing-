@@ -84,11 +84,6 @@
    "why": "ffmpeg decode to pixels for the editor; no model call"
   },
   {
-   "path": "packages/finish/src/grade-frames.ts",
-   "status": "not-claude",
-   "why": "ffmpeg or pixel work; no model call"
-  },
-  {
    "path": "packages/finish/src/picture-check.ts",
    "status": "not-claude",
    "why": "ffmpeg or pixel work; no model call"

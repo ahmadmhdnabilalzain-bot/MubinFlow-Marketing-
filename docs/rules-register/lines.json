@@ -41372,9 +41372,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:224",
+   "id": "org/video-paths.json:219",
    "file": "org/video-paths.json",
-   "line": 224,
+   "line": 219,
    "words": [
     "\"why\": \"used for a still; the viewer refuses a film (4ox)\""
    ],
@@ -41385,9 +41385,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:229",
+   "id": "org/video-paths.json:224",
    "file": "org/video-paths.json",
-   "line": 229,
+   "line": 224,
    "words": [
     "\"why\": \"exports only; the viewer refuses a film (4ox)\""
    ],
@@ -41398,9 +41398,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:294",
+   "id": "org/video-paths.json:289",
    "file": "org/video-paths.json",
-   "line": 294,
+   "line": 289,
    "words": [
     "\"why\": \"the creative director reads paths and measures, ",
     "never the bytes\""
@@ -41412,9 +41412,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:364",
+   "id": "org/video-paths.json:359",
    "file": "org/video-paths.json",
-   "line": 364,
+   "line": 359,
    "words": [
     "\"why\": \"closed: order_pictures refuses sheet and still ",
     "(4ox)\""
