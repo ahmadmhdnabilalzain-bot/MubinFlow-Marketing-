@@ -46,11 +46,15 @@ export function marketingPlanRatioGap(ratios: readonly string[],
 function sourceGap(body: Body, slot: Slot) {
   if (!USE[slot.contentType]) return null;
   const routes = body.routes ?? [];
-  if (slot.made === "studio" && (routes.some((r) => r.route === "generated")
-    || (body.steps?.pieceEstimate ?? 0) > 0)) {
-    return "the calendar says this still is studio work: it buys nothing "
-      + "and asks for no generation; its source is our designer's design "
-      + "or the client's own file";
+  // only a slot that says "generated" may be: silence is studio work
+  if (slot.made !== "generated"
+    && (routes.some((r) => r.route === "generated")
+      || (body.steps?.pieceEstimate ?? 0) > 0)) {
+    return (slot.made === "studio"
+      ? "the calendar says this still is studio work"
+      : "the calendar does not say this still is to be generated")
+      + ": it buys nothing and asks for no generation; its source is our "
+      + "designer's design or the client's own file";
   }
   return routes.some((r) => r.route === "supplied-by-client" && !r.file)
     ? "name the client's file in the route's `file`, as they are to send "

@@ -34,9 +34,9 @@ describe("the plan's ratios against the slot's platform", () => {
 
 describe("a still slot's plan as it is written", () => {
   const written = (piece: object, key = "ig-202612-001",
-    more: object = {}) => {
+    more: object = {}, body: object = cal) => {
     const doc = { envelope: { artifact: "content-calendar",
-      status: "released" }, body: cal };
+      status: "released" }, body };
     const tx = { list: async (_c: string, _n: string,
       f: (d: unknown) => boolean) => ({ ok: true, records:
       [doc].filter(f).map((record) => ({ record })) }) };
@@ -72,6 +72,17 @@ describe("a still slot's plan as it is written", () => {
     expect(await written(still, undefined, { ...route("drawn-in-code"),
       steps: { pieceEstimate: 0 } })).toBeNull();
   });
+  it("takes a slot that does not say how it is made as studio work",
+    async () => {
+      const unsaid = { ...cal, postContent: [{ id: "ig_202612_001",
+        contentType: "static" }] };
+      expect((await written(still, undefined, route("generated"), unsaid))
+        ?.message).toContain("does not say this still is to be generated");
+      const made = { ...cal, postContent: [{ id: "ig_202612_001",
+        contentType: "static", made: "generated" }] };
+      expect(await written(still, undefined, route("generated"), made))
+        .toBeNull();
+    });
   it("names the client's own file where the source is theirs",
     async () => {
       expect((await written(still, undefined,

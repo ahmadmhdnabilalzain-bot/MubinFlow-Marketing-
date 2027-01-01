@@ -29859,6 +29859,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/awaited-files.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// The client's own files a signed still plan names and we ",
+    "do not have"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/billing-charge.ts",
    "rules": 1,
    "kinds": "all",
