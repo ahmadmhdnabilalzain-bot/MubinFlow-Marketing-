@@ -12,7 +12,9 @@ import type { MarketingShownList } from "@payroll/marketing/marketing";
 import { marketingChatKey, marketingChatRef,
   type MarketingIntakeService } from "@payroll/contract";
 import {
-  marketingIntakeChat, type MarketingIntakeAgent, type MarketingIntakeChatDeps, type MarketingIntakeReader, type MarketingIntakeReviewer, type MarketingPorts, marketingIntakeSet, marketingIsConfirmWord,
+  marketingIntakeChat, type MarketingIntakeAgent, type MarketingIntakeChatDeps,
+  type MarketingIntakeReader, type MarketingIntakeReviewer,
+  type MarketingPorts, marketingIntakeSet, marketingIsConfirmWord,
 } from "@payroll/marketing/marketing";
 import { inAppChat } from "@payroll/marketing-host-prod/order-words";
 
