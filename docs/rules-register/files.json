@@ -33350,6 +33350,10 @@
    "check": "code",
    "evidence": [
     [
+     "packages/marketing/tests/marketing/services/slot-pulled-",
+     "talks.test.ts"
+    ],
+    [
      "packages/marketing/tests/marketing/services/slot-pulled.",
      "test.ts"
     ]
@@ -33467,7 +33471,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* document of one order never lifts another's hold. */"
+    "* order never lifts another's hold, and an ended order's ",
+    "holds nothing."
    ],
    "check": "code",
    "evidence": [
@@ -33703,8 +33708,8 @@
      "ail.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/talk-figures",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/slot-pulled-",
+     "talks.test.ts"
     ]
    ]
   },
