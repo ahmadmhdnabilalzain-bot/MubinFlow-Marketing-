@@ -223,14 +223,21 @@ test('film: the asker checks the new script in its own words', async () => {
   assert.equal(w.said(), YES.words);
 });
 
+// one call of a seat a pass, its next one 10 minutes on
+const clock = (tc) => {
+  tc.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  return () => tc.mock.timers.tick(11 * 60_000);
+};
+
 // a no sends the words back, the manager is asked again after two, one more
 // try follows; silence is asked thrice and holds on the first try
 for (const [name, check, tries] of [['says no', NO, 3], ['is silent', {}, 1]]) {
   const rulings = (t) => t.turns.filter((x) => x.kind === 'ruling').length;
-  test(`film: an asker who ${name} holds it`, async () => {
+  test(`film: an asker who ${name} holds it`, async (tc) => {
+    const later = clock(tc);
     const w = film((task) => script(task.includes(RULING)
       ? 'Loaves at 6.' : 'Bread by 6.'), onRuled, check);
-    for (let n = 0; n < 3; n += 1) await w.run();
+    for (let n = 0; n < 3; n += 1) { await w.run(); later(); }
     assert.deepEqual([w.checks.length, w.ruled()], [3, tries]);
     assert.equal(rulings(w.got.talks[0]), tries === 3 ? 2 : 1);
     assert.equal(w.got.script.caption, 'Bread by 6.');
@@ -239,9 +246,13 @@ for (const [name, check, tries] of [['says no', NO, 3], ['is silent', {}, 1]]) {
     assert.match(w.said(), /still not there|no answer/);
   });
 
-  test(`ideas: an asker who ${name} holds it`, async () => {
+  test(`ideas: an asker who ${name} holds it`, async (tc) => {
+    const later = clock(tc);
     const w = choice(ideas('ruled'), 1, check);
     await assert.rejects(w.run(), /ruling/);
+    later();
+    await assert.rejects(w.run(), /ruling/);
+    later();
     const bought = [w.tasks.length, w.picks, w.checks];
     await assert.rejects(w.run(), /ruling/);
     assert.deepEqual([w.tasks.length, w.picks, w.checks], bought);
