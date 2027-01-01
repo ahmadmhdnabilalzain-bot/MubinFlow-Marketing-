@@ -39,24 +39,36 @@ export function marketingPlanRatioGap(ratios: readonly string[],
   return why[0] ?? null;
 }
 
+/** Why a still slot's plan cannot be finished, or null: its files are
+ * pictures, so the plan is a picture's and names their ratios. */
+function stillGap(piece: NonNullable<Body["piece"]>, slot: Slot) {
+  if (piece.kind === "picture") {
+    return marketingPlanRatioGap(piece.ratios ?? [], slot);
+  }
+  const takes = USE[slot.contentType]
+    ? marketingPlanRatioGap([], slot) : null;
+  return takes && `a ${slot.contentType} post is finished as pictures: `
+    + `say piece.kind "picture" and name piece.ratios (${takes})`;
+}
+
 type Body = { piece?: { kind?: string; ratios?: string[] } };
 
-/** Refuses a picture's plan that goes to review without a layout for
- * the ratio its slot's platform needs. Other documents pass. */
+/** Refuses a still slot's plan that goes to review without a picture's
+ * layout for the ratio its platform needs. Other documents pass. */
 export async function marketingPlanRatioCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   if (i.document.envelope.artifact !== "production-plan"
     || i.as !== "for-review") return null;
   const piece = (i.document.body as Body).piece;
   const key = env.run.step.key ?? env.run.task.key;
-  if (piece?.kind !== "picture" || key === undefined) return null;
+  if (piece === undefined || key === undefined) return null;
   const l = await marketingKeptAll(tx, env.run.client, "document", (d) =>
     d.envelope.artifact === "content-calendar"
     && d.envelope.status === "released");
   if (l.is === "unread") return marketingRefuse("not-ready", l.why);
   for (const r of l.records) {
     const slot = marketingSlotOf(r.record.body, key);
-    const gap = slot && marketingPlanRatioGap(piece.ratios ?? [], slot);
+    const gap = slot && stillGap(piece, slot);
     if (gap) return marketingRefuse("not-ready", `the slot's platform `
       + `${slot.platform}: ${gap}`);
   }
