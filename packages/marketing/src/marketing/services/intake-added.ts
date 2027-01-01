@@ -43,6 +43,7 @@ export async function marketingSpoken(d: { io: MarketingChatIo;
   reopen: (reason: string) => Promise<{ ok: boolean }> }, ref: string,
 change: (now: State) => State) {
   let closed = false;
+  // it goes round only where another write shut the chat again
   for (;;) {
     const r = await marketingAdded(d.io, ref, (now) =>
       closed || now.status === "open" ? change(now) : now);
