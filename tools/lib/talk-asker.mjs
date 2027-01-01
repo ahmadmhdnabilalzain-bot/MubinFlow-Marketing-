@@ -49,13 +49,20 @@ const filing = new AsyncLocalStorage();
 export const keepingMade = (file, at, run) => filing.run({ file, at }, run);
 
 /** `made` filed on `t` before the one who asked is called: a run that dies
- * there makes nothing again, and the next one reads this work. */
+ * there makes nothing again, and the next one reads this work. Gives what
+ * to call once the asker was heard, answer or silence: the note is done. */
 export async function madeBeforeRead(t, made) {
   const to = filing.getStore();
-  if (!to) return;
-  t.turns.push({ by: t.to, kind: 'event', at: to.at, made, unread: true,
-    text: 'The new work is kept until it is read.' });
+  if (!to) return () => {};
+  const turn = { by: t.to, kind: 'event', at: to.at, made, unread: true,
+    text: 'The new work is kept until it is read.' };
+  t.turns.push(turn);
   await to.file(t);
+  // the turn stays, as calls count turns: only what it holds goes
+  return () => {
+    delete turn.made;
+    delete turn.unread;
+  };
 }
 
 /** The silent turn a check of `now` added since `had` turns, stamped with

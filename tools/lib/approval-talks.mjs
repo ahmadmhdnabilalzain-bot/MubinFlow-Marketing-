@@ -9,7 +9,7 @@ import { LATER, settle, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { later, sameWork } from './talk-outcome.mjs';
 import { unfinished } from './talk-unfinished.mjs';
-import { askerCheck, checked } from './talk-seat.mjs';
+import { checked } from './talk-seat.mjs';
 import { otherWork } from './talk-second.mjs';
 import { ruledText, sentBack } from './talk-state.mjs';
 import { printsOf } from './work-print.mjs';

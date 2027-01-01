@@ -42,6 +42,8 @@
     "tools/lib/silent-catch.mjs: parses our own code to list catches.",
     "packages/host-prod/src/job-usage.ts: reads our own door's refusal",
     "to file a team row; no word of a text.",
+    "tools/lib/every-task-round.mjs: finds writes that go round a door",
+    "in our own source, by path and syntax. No client or agent words.",
     "legal-must-rows.ts: reads a licence or permit answer that says",
     "there is none. It drops nothing: it asks our team, who release it."
   ],
@@ -59,6 +61,7 @@
     "tools/lib/work-read.mjs",
     "tools/lib/strict-answer.mjs",
     "tools/lib/hard-words.mjs",
+    "tools/lib/every-task-round.mjs",
     "packages/ai-visibility/src/llms-txt.ts",
     "packages/arabic-gate/src/protocol.ts",
     "packages/asset-pipe/src/fetch.ts",

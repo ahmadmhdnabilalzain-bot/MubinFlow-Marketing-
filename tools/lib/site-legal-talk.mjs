@@ -57,8 +57,8 @@ function taken(ctx, f, t, to) {
 
 /** The writer's noes so far. It names a ruled asking, so a run that
  * stopped before the writer answered is handed the kept sentence again. */
-const noes = (t) => t.turns
-  .filter((x) => x.by === t.asker && x.kind === 'again').length;
+const noes = (turns, asker) => turns
+  .filter((x) => x.by === asker && x.kind === 'again').length;
 
 /** A ruled edit: the editor's new sentence, taken by the writer. The
  * same one, or a refused one, is no new work. */
@@ -68,7 +68,7 @@ function onRuling(ctx, f, c, id, check) {
     ?? lastAnswer(talksOf(ctx).find((t) => t.id === id));
   const act = checked(onNewWork(now, async (order, t) => {
     const to = await redone(ctx, f, { ...c, to: now() },
-      { words: order, turn: noes(t) }, check);
+      { words: order, turn: noes(t.turns, t.asker) }, check);
     // the refused words respaced by their maker are no new work
     if (bare(to) === bare(now())) return undefined;
     made = to;

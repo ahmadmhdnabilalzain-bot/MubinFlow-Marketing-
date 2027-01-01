@@ -166,7 +166,7 @@ test('the check itself says not due aloud, never a falsy answer',
 /** Every caller, by the road that covers it. `own`: it runs outside a
  * talk's move and holds by itself. */
 const CALLERS = {
-  'approval-talks': 'checked', 'brief-arabic-talk': 'checked',
+  'approve-remake': 'checked', 'brief-arabic-talk': 'checked',
   'card-preview-talk': 'checked', 'cards-drop-talk': 'checked',
   'cards-talk': 'checked', 'chat-talk': 'checked',
   'concept-bar-talk': 'checked', 'concept-edit-talk': 'checked',

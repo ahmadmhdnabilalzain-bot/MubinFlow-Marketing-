@@ -77,7 +77,8 @@ export async function ruling(r, t, spec, at) {
     return LATER;
   }
   const v = ruleOf(reply);
-  end(v ? 'answered' : 'silent');
+  // what the engine refuses is no answer: taken first, then filed
+  end(v && !r.marketingTalkSaysNothing(t, v.words) ? 'answered' : 'silent');
   if (v) {
     const m = r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
     // words that say nothing are no ruling: asked again, and counted
@@ -114,11 +115,26 @@ const haveRead = (reply) => {
 
 /** The manager's answer to `who`'s question on the ruling, or LATER. */
 const answered = (now, spec, shown, file, read = ruleOf, asked,
-  who = now.ruler) => askUntil(
+  who = now.ruler, refused = () => false) => askUntil(
   now, who,
   async () => asRuling(() => spec.rule(shown), await workNow(spec), asked),
-  (x) => read(x) ?? undefined,
+  (x) => {
+    const got = read(x) ?? undefined;
+    return got && refused(got.words, x) ? undefined : got;
+  },
   () => file(now));
+
+/** Words the engine takes for no ruling: filed with why and the reply, so
+ * the manager's next asking carries both. */
+const saysNothing = (r, now, at) => (words, reply) => {
+  if (!r.marketingTalkSaysNothing(now, words)) return false;
+  now.turns.push({ by: now.ruler, kind: 'event', at: at(), text: NOT_TAKEN,
+    reply: JSON.stringify(reply) });
+  return true;
+};
+
+const NOT_TAKEN = 'Your words were not taken: a ruling says something, not '
+  + 'punctuation and not the question said back.';
 
 /** One side's word on the ruling. A side does not refuse it: where it does
  * not confirm, its words are a question, the manager answers each new one
@@ -189,7 +205,7 @@ async function sideHad(r, t, spec, at, file, who) {
   let now = structuredClone(t);
   let shown = now;
   const ask = (seen, read, asked) => answered(now, spec, seen, file, read,
-    asked);
+    asked, now.ruler, saysNothing(r, now, at));
   const owed = takeBackOwed(now);
   const unread = owed ? undefined : openQuestion(now);
   // another side's question is the manager's own matter: this side is due
@@ -223,7 +239,8 @@ async function sideHad(r, t, spec, at, file, who) {
   const put = async (said) => {
     const none = () => ({ end: holding(now, at, who,
       `${NO_ANSWER}${who}: ${said}`, { silent: true }) });
-    const got = await answered(now, spec, now, file);
+    const got = await answered(now, spec, now, file, ruleOf, undefined,
+      now.ruler, saysNothing(r, now, at));
     if (got === LATER) return { end: later() };
     if (!got) return none();
     const again = await ruledOnQuestion(r, now, `${who} asked: ${said}`,
@@ -308,7 +325,8 @@ async function again(r, t, spec, at, file) {
   const now = structuredClone(t);
   const q = secondAsk(now, await workNow(spec));
   const prints = printsOf(await inHand(spec));
-  const got = await answered(now, spec, q.shown, file, takeBackOf, q.ask);
+  const got = await answered(now, spec, q.shown, file, takeBackOf, q.ask,
+    now.ruler, saysNothing(r, now, at));
   if (got === LATER) return LATER;
   if (!got) {
     return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
@@ -362,6 +380,14 @@ async function forAsker(r, t, spec, at, file, act, made) {
     { yes: got.stands, words: got.words, by: who },
     () => act.check(now, made.words));
   if (yes) return r.marketingTalkActed(now, made, at());
+  return readNo(now, at);
+}
+
+/** The kept work was read and is not met: it is owed no second reading,
+ * also where the road's own check said no with nothing asked of anyone. */
+function readNo(now, at) {
+  // every silence noted the same work: none of them is owed after this
+  for (const x of now.turns) delete x.made;
   return unmet(now, undefined, at(), spent(now));
 }
 
@@ -383,7 +409,7 @@ async function recheck(r, t, spec, at, file, act) {
   if (muteKept(now, t.turns.length, made, at())) {
     return { ok: true, held: true, talk: now };
   }
-  return unmet(now, undefined, at(), spent(now));
+  return readNo(now, at);
 }
 
 /** A ruling that does not stand: the maker does what it says (`act`, else
