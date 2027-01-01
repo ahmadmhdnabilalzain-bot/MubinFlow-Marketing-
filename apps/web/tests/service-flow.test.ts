@@ -16,8 +16,12 @@ import { SERVICE_HOOKS, startServiceOrder } from
   "../src/server/service-hooks";
 import { SERVICE_CHATS } from "../src/lib/service-chats";
 import { CLIENT, jobWorld } from "./job-world";
-import { allOf, holding, opening, yesReviewer, STORY } from
+import { allOf, holding, opening, STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
+import { honest } from
+  "../../../packages/marketing/tests/marketing/services/honest-reader";
+import { LICENCE, PERMIT } from
+  "../../../packages/marketing/tests/marketing/services/true-answers";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 // no page here: the test declares that it shows no list
@@ -53,7 +57,8 @@ const floorOf = (service: MarketingIntakeService) => {
 };
 const peopleFor = (service: MarketingIntakeService): ChatPeople => {
   let n = 0;
-  return { reviewer: yesReviewer,
+  // the reader proves a legal line from what the client said, or not
+  return { reviewer: honest,
   agent: holding(opening(async () => n++ < 1 ? { say: "Tell me about it." }
     : { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", positioning: POSITIONING,
@@ -155,7 +160,9 @@ describe("the signed intake starts the order machine (5di)", () => {
         client: CLIENT, order: job!.order ?? "o", service: s });
       const rp = await chatAct(ports, p, { kind: "reply",
         client: CLIENT, service: s,
-        text: `all, I like example.com. ${STORY}` });
+        // a legal line is saved only on the client's own word for it
+        text: `all, I like example.com. We hold ${LICENCE} and `
+          + `${PERMIT}. ${STORY}` });
       const cf = await chatAct(ports, p, { kind: "confirm", ...shownNone,
         client: CLIENT, text: "Confirmed", service: s });
       expect([st.ok, rp.ok, cf.ok], JSON.stringify([st, rp, cf]))
