@@ -163,8 +163,9 @@ test('taken back and then ruled again: the whole ruling is followed',
     assert.ok(acted[0].includes('No: say the hour.'));
     // what was taken back is no longer ordered
     assert.ok(!acted[0].includes('Say the hour.'), acted[0]);
-    // the last ruling only answered the director: the other yes is kept
-    assert.deepEqual(confirms(t), ['creative-director']);
+    // other words than the ones taken: both confirm them (rule a)
+    assert.deepEqual(confirms(t),
+      ['copywriter', 'creative-director']);
     assert.ok(t.turns.some((x) => x.kind === 'confirm'
       && x.by === 'copywriter'));
     assert.ok(heard.at(-1)[1].includes('No: say the hour.'));

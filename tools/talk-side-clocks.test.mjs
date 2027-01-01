@@ -1,6 +1,6 @@
 // Each side of a ruled talk has its own clock: a side that repeats never
 // hides or delays the other's question or word, at a tick every side due
-// is asked, and a yes is kept while the other still asks. One table of
+// is asked, and a yes is for the ruling's own words only. One table of
 // cases, eight days, the engine and the tools alike. A road is stepped
 // only where its clock says a talk is due; one case takes every tick.
 import test from 'node:test';
@@ -111,7 +111,11 @@ function paced(calls, who, label) {
 
 function judged(kinds, { s, x }, label) {
   [ASKER, MAKER].forEach((who, i) => {
-    if (kinds[i] !== 'then') return paced(s.seen.calls, who, label);
+    // a ruling in new words asks the side that took the last one again
+    // (rule a), on the same pacing
+    if (kinds[i] !== 'then' || kinds.includes('new')) {
+      return paced(s.seen.calls, who, label);
+    }
     const last = s.seen.calls[who].at(-1);
     assert.ok(last >= 3 * DAY && last < 4 * DAY,
       `${label}: ${who} took at ${last}`);
