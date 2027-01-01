@@ -257,3 +257,47 @@ describe("a post that waits is a row", () => {
       .toBe(false);
   });
 });
+
+describe("a signed piece with no exported file", () => {
+  const rows = async (r: R) => ((await S(r).list(r.client, "alarm")) as any)
+    .records.map((x: any) => x.record)
+    .filter((a: any) => a.subject.startsWith("export "));
+  const signedPiece = async () => {
+    const r = await rigged();
+    await put(r, "design-deliverable", {}, KEY, "C-0001-J001");
+    await put(r, "copy-deliverable", SIGNED, KEY);
+    return r;
+  };
+  const task = async (r: R, state: string) => {
+    const w = await S(r).create(r.client, "task", { id:
+      "00000000-0000-4000-8000-0000000000a1", client: r.client,
+    jobNumber: "C-0001-J001", agent: "graphic-designer",
+    artifact: "design-deliverable", step: "start", version: 2, key: KEY,
+    todo: "Make it.", builtFrom: [], period: "2027-02-01-30d", state,
+    createdAt: "2026-12-06T09:00:00Z" } as never);
+    if (!w.ok) throw new Error(w.message);
+  };
+
+  for (const state of ["queued", "running", "failed"]) {
+    it(`files no row while its maker's task is ${state}`, async () => {
+      const r = await signedPiece();
+      await task(r, state);
+      await marketingMakePosts(S(r) as any, r.client);
+      expect(await rows(r)).toEqual([]);
+    });
+  }
+
+  it("files one row, which closes by itself when the file comes",
+    async () => {
+      const r = await signedPiece();
+      await task(r, "done");
+      await marketingMakePosts(S(r) as any, r.client);
+      await marketingMakePosts(S(r) as any, r.client);
+      expect(await rows(r)).toHaveLength(1);
+      await exported(r, 1, "instagram.feed-image",
+        `${r.client}/media/a1.jpg`);
+      await marketingMakePosts(S(r) as any, r.client);
+      await marketingConsentLift(S(r), r.client, "2026-12-07T07:30:00.000Z");
+      expect((await rows(r))[0].closedAt).toBeDefined();
+    });
+});

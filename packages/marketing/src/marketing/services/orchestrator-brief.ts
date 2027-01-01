@@ -1,6 +1,7 @@
 // The brief's facts in a maker's task (LEDGER 4ol): the judge scores a
 // claim against the brief's facts and real results, so the maker is told
 // the same lists, read by the same function (marketingBriefFacts).
+import { marketingOrderBrief } from "./task-returned";
 import {
   marketingBriefFacts, marketingVisualKindOf,
   type MarketingClientBriefBody,
@@ -10,11 +11,11 @@ import type { MarketingView } from "./orchestrator-facts";
 
 /** The words of the brief's facts for a maker's step on a judged piece;
  * "" for any other step, or where the brief is not on file. */
-export function marketingBriefLine(s: MarketingStep, v: MarketingView):
-  string {
+export function marketingBriefLine(s: MarketingStep, v: MarketingView,
+  job?: string): string {
   if ((s.kind !== "start" && s.kind !== "submit")
     || marketingVisualKindOf(s.artifact) === null) return "";
-  const doc = v.docs.find((d) => d.envelope.artifact === "client-brief");
+  const doc = marketingOrderBrief(v, job);
   if (!doc) return "";
   const f = marketingBriefFacts(doc.body as Partial<
     MarketingClientBriefBody>);

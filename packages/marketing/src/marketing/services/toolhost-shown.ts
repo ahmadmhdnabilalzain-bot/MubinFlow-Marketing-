@@ -148,10 +148,13 @@ const ISO = /\b\d{4}-\d{2}-\d{2}\b/g;
  * and the first end date it entered that is not past. None when the
  * client entered no terms: an offer then has no record. */
 async function offerOf(tx: MarketingStoreOps, client: string,
-  today: string) {
+  today: string, job: string | undefined) {
   const b = await tx.list(client, "document", (d) =>
     d.envelope.artifact === "client-brief"
-    && SIGNED.includes(d.envelope.status));
+    && SIGNED.includes(d.envelope.status)
+    // the order's own brief, or one of no order
+    && (job === undefined || d.jobNumber === undefined
+      || d.jobNumber === job));
   const top = b.ok ? b.records.map((r) => r.record).sort((x, y) =>
     y.envelope.version - x.envelope.version)[0] : undefined;
   const terms = (top?.body as any)?.offerAndSalesProcess?.offerTerms;
@@ -184,7 +187,8 @@ async function offersHeld(env: MarketingToolEnv, tx: MarketingStoreOps,
   if (!day.ok) return `the offers gate cannot read the date: ${day.message}`;
   const texts = pieceWords(artifact, body);
   if (texts.length === 0) return null;
-  const offer = await offerOf(tx, env.run.client, day.date);
+  const offer = await offerOf(tx, env.run.client, day.date,
+    env.run.task.jobNumber);
   for (const text of texts) {
     const hold = marketingOffersHold({ text, today: day.date,
       ...(offer ? { offer } : {}) });
