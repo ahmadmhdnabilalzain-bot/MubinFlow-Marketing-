@@ -2,7 +2,8 @@
 // records the flow keeps, the replies the client may make, and the
 // delivered zip. The seat's own client only; the Identity port decides.
 import { jobHeld } from "../made-work";
-import { marketingBriefHash, marketingBriefShown, marketingOwedOnce }
+import { marketingBriefHash, marketingBriefShown, marketingOwedOnce,
+  marketingPayNeeds }
   from "@payroll/marketing/marketing";
 import { createHash } from "node:crypto";
 import { marketingChatKey, type MarketingClientMessage }
@@ -46,7 +47,9 @@ export type Thread = { entries: ThreadEntry[]; unread: number;
     notice: string | null; list: string | null;
     /** The whole brief, shown for the client's one yes. */
     brief: { text: string; hash: string } | null;
-    owed: boolean } | null };
+    owed: boolean;
+    /** What is still open before payment, with our question on it. */
+    need: { line: string; asked: string | null }[] } | null };
 
 /** The person's own inbox address, and the owner's, where the live
  * check puts its notices (the same person for an owner). */
@@ -166,6 +169,11 @@ async function gather(k: HostKit, seat: Seat, client: string,
     marks: [...m.marks, ...n.marks] };
 }
 
+/** Nothing is listed once the chat is the client's confirmed one. */
+const stillNeeded = (s: Parameters<typeof marketingPayNeeds>[0]) =>
+  s.status !== "open" ? [] : marketingPayNeeds(s).map((line) => ({ line,
+    asked: s.musts?.[line]?.question ?? null }));
+
 const shownBrief = (s: Parameters<typeof marketingBriefShown>[0],
   owed: boolean) => s.status === "open" && s.ready || owed
     ? { text: marketingBriefShown(s), hash: marketingBriefHash(s) } : null;
@@ -198,7 +206,8 @@ export async function threadOf(seat: Seat, client: string,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
       notice: g.chat.notice ?? null,
       list: g.chat.deliverables?.sha256 ?? null,
-      brief: shownBrief(g.chat, owed), owed } : null });
+      brief: shownBrief(g.chat, owed), owed,
+      need: stillNeeded(g.chat) } : null });
 }
 
 export async function openingChat(seat: Seat, client: string):

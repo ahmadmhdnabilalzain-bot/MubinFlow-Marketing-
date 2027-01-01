@@ -215,9 +215,8 @@ export const MarketingIntakeChatState = z.strictObject({
     opening: z.number().int().min(0).optional(),
     /** The line closed since: opening again files a new row. */
     closed: z.literal(true).optional(),
-    /** They have none: the client is told what is waited for. */
+    /** They have none. */
     lack: z.literal(true).optional(),
-    told: z.literal(true).optional(),
     ruling: z.strictObject({ row: marketingData(60),
       by: marketingData(40), answer: WHOLE,
       // what it was given on

@@ -1,8 +1,7 @@
 // A must a chat could not close (5dq): one row for our team, before
 // payment, with their words and our question. "We have none" to the
-// licence, and a licence the reader finds unheld, go at once, and the
-// client is told what is waited for.
-import { marketingClientLine, marketingPeriodFrom, marketingPeriodKey,
+// licence, and a licence the reader finds unheld, go at once.
+import { marketingPeriodFrom, marketingPeriodKey,
   type MarketingIntakeChatState, type MarketingTask }
   from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingStore }
@@ -31,34 +30,6 @@ export const marketingMustRow = (client: string, id: string, at: string,
   version: 1, key: marketingAskRowKey("legal", id), builtFrom: [],
   period: marketingPeriodKey(marketingPeriodFrom(at.slice(0, 10), 30)!),
   state: "waiting-for-person", createdAt: at, todo });
-
-/** What a client who has no licence is told, once, in their language. */
-/** The chat with the client told of each must that waits on our team
- * and was not yet said. The line goes before our own last message, so
- * that message's question stays last. */
-export function marketingWaitTold(st: MarketingIntakeChatState):
-  MarketingIntakeChatState {
-  const due = Object.entries(st.musts ?? {})
-    .filter(([, m]) => m.lack && !m.told && !m.closed);
-  if (due.length === 0) return st;
-  const at = st.turns.at(-1)?.at ?? new Date(0).toISOString();
-  const lines = due.map(([, m]) => ({ from: "agent" as const, at,
-    text: marketingClientLine("intake-musts.licence")[
-      /\p{Script=Arabic}/u.test(m.words) ? "ar" : "en"] }));
-  const cut = st.turns.at(-1)?.from === "agent"
-    ? st.turns.length - 1 : st.turns.length;
-  return { ...st, musts: { ...st.musts, ...Object.fromEntries(due
-    .map(([line, m]) => [line, { ...m, told: true as const }])) },
-  turns: [...st.turns.slice(0, cut), ...lines, ...st.turns.slice(cut)] };
-}
-
-/** Whether a line this reply asks is one our own text is about to say we
- * wait for: then ours alone is shown. */
-export const marketingWaitSaid = (st: MarketingIntakeChatState,
-  asking: readonly string[] | undefined) => (asking ?? []).some((line) => {
-  const m = st.musts?.[line];
-  return !!m?.lack && !m.told && !m.closed;
-});
 
 export const marketingMustConsent = (st: MarketingIntakeChatState,
   line: string) =>

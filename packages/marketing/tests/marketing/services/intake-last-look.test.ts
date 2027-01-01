@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { MARKETING_INTAKE_SERVICES, marketingChatKey,
   type MarketingIntakeChatState }
   from "@payroll/contract";
-import { marketingAsks, marketingListMissing, marketingReadLines }
+import { marketingAsks, marketingListMissing, marketingPayNeeds,
+  marketingReadLines }
   from "../../../src/marketing";
 import { marketingFloorOf }
   from "../../../src/marketing/services/intake-chat-floor";
@@ -173,8 +174,10 @@ async function read(field: string, value: string,
   const rows = async () => (await marketingAsks(h.r.ports.store, CLIENT))
     .filter((a) => a.words.includes(`${field} is not in hand`));
   const st = await record(h as never);
-  return { h, st, rows, told: (words: string) =>
-    st.turns.filter((t) => t.from === "agent" && t.text.includes(words)) };
+  // no line of ours is added: the item is listed on their page
+  const ours = st.turns.filter((t) => t.from === "agent"
+    && t.text.includes("We still need your"));
+  return { h, st, rows, ours, need: marketingPayNeeds(st) };
 }
 
 const NOT_HELD = ["no trade licence, cancelled in 2025",
@@ -189,7 +192,8 @@ describe("a licence the sector needs closes on the reader's yes alone",
       const [row, ...more] = await x.rows();
       expect(more).toEqual([]);
       expect(row!.words).toContain(v);
-      expect(x.told("We still need your trade licence")).toHaveLength(1);
+      expect(x.ours).toEqual([]);
+      expect(x.need).toContain("licence");
       expect((await door(x.h as never)).join()).toContain("licence");
     });
     it("stays shut where the reader cannot tell", async () => {
@@ -215,7 +219,8 @@ describe("the logo line closes on the reader's yes about the file", () => {
     async () => {
       const x = await read("logoFiles", WORDS, { logoFiles: "no" });
       expect(x.st.floor["logoFiles"]).toBeUndefined();
-      expect(x.told("We still need your logo file")).toHaveLength(1);
+      expect(x.ours).toEqual([]);
+      expect(x.need).toContain("logoFiles");
       expect((await door(x.h as never)).join()).toContain("logo");
     });
   it("is judged with the file beside the words", async () => {

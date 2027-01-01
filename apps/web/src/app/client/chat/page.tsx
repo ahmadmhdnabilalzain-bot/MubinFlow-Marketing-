@@ -174,6 +174,8 @@ export default async function Messages({ searchParams }: {
         </details> : null}</Card>
         : th && th.entries.length > 0 ? <p className="app-t-small"
           data-testid="no-reply">{t("noReply")}</p> : null}
+      {intake && intake.need.length > 0 ? <NeedList need={intake.need}
+        words={c.raw("need") as NeedWords} /> : null}
       {other ? <Link href={other.service.route!} data-testid="write-there"
         className="app-focus inline-flex min-h-11 items-center underline">
         {shortName(other.service.name[lang])} · {labels.job(other.job)}
@@ -209,6 +211,21 @@ export default async function Messages({ searchParams }: {
   </div>;
 }
 
+
+type NeedWords = Record<"title" | "licence" | "logo" | "other", string>;
+
+/** What is still needed before payment, beside the talk. */
+function NeedList({ need, words }: {
+  need: { line: string; asked: string | null }[]; words: NeedWords }) {
+  const said = (x: { line: string; asked: string | null }) =>
+    x.line === "licence" ? words.licence
+      : x.line === "logoFiles" ? words.logo : x.asked ?? words.other;
+  return <Card data-testid="still-needed" className="grid gap-2 p-3">
+    <h2 className="app-t-small font-medium">{words.title}</h2>
+    <ul className="list-disc ps-5 app-t-small">
+      {need.map((x) => <li key={x.line} dir="auto">{said(x)}</li>)}
+    </ul></Card>;
+}
 
 /** The name before its parenthesis, for a short link. */
 const shortName = (n: string) => n.replace(/\s*[(（].*$/, "");

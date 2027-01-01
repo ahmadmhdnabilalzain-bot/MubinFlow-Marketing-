@@ -5143,19 +5143,11 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Local details
   AR: التفاصيل المحلية
 
-### intake-musts (3 lines, waiting)
+### intake-musts (1 line, waiting)
 
 - `intake-musts.still`
   EN: We still need this from you before payment: {question}
   AR: ما زلنا نحتاج هذا منك قبل الدفع: {question}
-- `intake-musts.licence`
-  EN: We still need your trade licence before payment. Our account manager has
-  your answer, and nothing is charged.
-  AR: ما زلنا نحتاج رخصتك التجارية قبل الدفع. مدير حسابك استلم ردك، ولن يُخصم
-  أي مبلغ.
-- `intake-musts.logo`
-  EN: We still need your logo file before payment. Attach it here.
-  AR: ما زلنا نحتاج ملف شعارك قبل الدفع. أرفقه هنا.
 
 ### intake-organic-social (17 lines, waiting)
 
@@ -7088,7 +7080,7 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-75 lines sit in gated parts; 1444 lines sit in parts with no gate record at
+75 lines sit in gated parts; 1448 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 69
@@ -7108,7 +7100,7 @@ all and are served as they are. Lines per part:
 - me.adsRead: 9
 - me.agent: 1
 - me.ask: 6
-- me.chat: 18
+- me.chat: 22
 - me.connect: 23
 - me.figures: 144
 - me.googleAds: 5

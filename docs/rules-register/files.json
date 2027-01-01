@@ -30955,7 +30955,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* is ours to try again: the client is never told it is not ",
@@ -31846,12 +31846,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/legal-must-rows.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// A must a chat could not close (5dq): one row for our ",
-    "team, before ⏎ /** The chat with the client told of each ",
-    "must that waits on our team"
+    "team, before ⏎ /** One row for each must a chat could not ",
+    "close, with their words and"
    ],
    "check": "code",
    "evidence": [
@@ -32382,6 +32382,21 @@
     "// says what must be mended, what is advice, and what it ",
     "could not check. ⏎ /** On the client's own legal text a ",
     "finding is told, never refused. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/pay-needs.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The lines listed although no must is open on them yet. ",
+    "*/"
    ],
    "check": "review",
    "reasonKey": "guidance",

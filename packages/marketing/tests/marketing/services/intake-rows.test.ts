@@ -4,15 +4,14 @@
 import { marketingReadApply, marketingReadLines }
   from "../../../src/marketing";
 import { describe, expect, it } from "vitest";
-import { marketingClientLine } from "@payroll/contract";
 import type { MarketingIntakeChatState } from "@payroll/contract";
 import { marketingFloorOf }
   from "../../../src/marketing/services/intake-chat-floor";
-import { marketingMustRows, marketingWaitTold }
+import { marketingMustRows }
   from "../../../src/marketing/services/legal-must-rows";
 import { marketingMustRuled }
   from "../../../src/marketing/services/must-rulings";
-import { marketingAskAnswer, marketingAsks }
+import { marketingAskAnswer, marketingAsks, marketingPayNeeds }
   from "../../../src/marketing";
 import { chatRig, CLIENT } from "./intake-chat-kit";
 
@@ -101,10 +100,7 @@ describe("we have no licence", () => {
     const st = turn(chat(), "licence", words);
     expect(st.floor["licence"]).toBeUndefined();
     expect(st.musts?.["licence"]?.lack).toBe(true);
-    const told = marketingWaitTold(st);
-    const lines = told.turns.length - st.turns.length;
-    expect(lines).toBe(1);
-    expect(marketingWaitTold(told)).toBe(told);
+    expect(marketingPayNeeds(st)).toContain("licence");
   });
 
   it.each(["no", "لا", "in process", "applied, not issued",
@@ -113,14 +109,10 @@ describe("we have no licence", () => {
       .toBeUndefined();
   });
 
-  it("is told in the client's language, before our question", () => {
+  it("adds nothing of ours to the talk", () => {
     const st = turn(chat(), "licence", "ما عندنا رخصة");
-    const asked = { ...st, turns: [...st.turns,
-      { from: "agent" as const, text: "And your offer?", at: AT }] };
-    const told = marketingWaitTold(asked).turns;
-    expect(told.at(-1)?.text).toBe("And your offer?");
-    // the store gives the English until the group has passed the gate
-    expect(told.at(-2)?.text)
-      .toBe(marketingClientLine("intake-musts.licence").ar);
+    expect(st.turns.filter((t) => /رخصتك|We still need/.test(t.text)))
+      .toEqual([]);
+    expect(marketingPayNeeds(st)).toContain("licence");
   });
 });

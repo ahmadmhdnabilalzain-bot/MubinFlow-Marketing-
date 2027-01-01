@@ -2,7 +2,8 @@
 // never keeps it. The second time the line stays open and our team gets
 // one row; the client's file, value or our ruling closes it.
 import { describe, expect, it } from "vitest";
-import { marketingAskAnswer, marketingAsks } from "../../../src/marketing";
+import { marketingAskAnswer, marketingAsks, marketingPayNeeds }
+  from "../../../src/marketing";
 import { marketingChatKey, marketingClientLine }
   from "@payroll/contract";
 import { marketingMustRows }
@@ -52,10 +53,11 @@ describe("a licence the sector requires", () => {
       const [row, ...more] = await say.rows();
       expect(more).toEqual([]);
       expect(row!.words).toContain(v);
-      expect(say.notices().filter((n) => n.includes("do not ask it again")))
+      expect(say.notices().filter((n) => n.includes("do not ask it twice")))
         .toHaveLength(1);
-      expect(st.turns.filter((x) => x.text.includes("We still need your "
-        + "trade licence"))).toHaveLength(1);
+      expect(st.turns.filter((x) => x.text.includes("We still need your ")))
+        .toEqual([]);
+      expect(marketingPayNeeds(st)).toContain("licence");
     });
   it("closes on their number, and the row with it", async () => {
     const say = await chat("licence", "in process",

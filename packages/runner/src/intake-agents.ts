@@ -20,7 +20,8 @@ import type {
   MarketingIntakeAgent, MarketingIntakeAgentInput,
   MarketingIntakeReviewer, MarketingIntakeReviewerInput,
 } from "@payroll/marketing/marketing";
-import { marketingDistinctFiles } from "@payroll/marketing/marketing";
+import { marketingDistinctFiles, marketingPayNeeds }
+  from "@payroll/marketing/marketing";
 import { priced } from "./model-cost";
 import { longRead } from "./long-read";
 import { readAgentFile, type AgentFile } from "./definition";
@@ -324,6 +325,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       benchmarks: s.benchmarks,
       assetsMissing: s.assetsMissing, deliverables: s.deliverables?.list,
       requiredStillMissing: i.floorMissing, open: i.open,
+      neededBeforePayment: marketingPayNeeds(s),
       ...(i.colleagues ? { colleagues: i.colleagues } : {}),
       toConfirmWithClient: i.prefilled,
       draftBrief: s.brief,

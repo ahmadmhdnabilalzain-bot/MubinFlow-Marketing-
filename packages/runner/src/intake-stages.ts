@@ -144,6 +144,9 @@ export function stagedChatRules(
     + "an open question and never offered as a list). The line marked "
     + "`askLast` is the read-back, so it waits until the rest is in "
     + "hand.",
+    "`neededBeforePayment` is what is still open before they can pay; "
+    + "their page lists it. Ask for it in your own words, and never ask "
+    + "the same thing twice in one message.",
     need.site ? "First settle whether the client has a website and its "
       + "address, and record `site` (a web address, or exactly the word "
       + "none when the client has no website, whatever words the client "

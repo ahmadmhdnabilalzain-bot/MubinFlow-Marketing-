@@ -1,8 +1,7 @@
 // The two lines no word list or digit may close (5dq): a licence the
 // sector needs, and the logo file. The closing reader answers one more
 // thing of each, and only its yes closes.
-import { marketingClientLine,
-  type MarketingIntakeChatState } from "@payroll/contract";
+import { type MarketingIntakeChatState } from "@payroll/contract";
 import { marketingIntakeLine, type MarketingIntakeAsked }
   from "./intake-lines";
 import { marketingLatest, marketingLineWords,
@@ -70,16 +69,6 @@ export async function marketingProofPictures<L extends
   }));
 }
 
-/** The client told, once, before our own last message. */
-function told(st: State, text: string): State {
-  if (st.turns.some((t) => t.text === text)) return st;
-  const at = st.turns.at(-1)?.at ?? new Date(0).toISOString();
-  const cut = st.turns.at(-1)?.from === "agent"
-    ? st.turns.length - 1 : st.turns.length;
-  return { ...st, turns: [...st.turns.slice(0, cut),
-    { from: "agent", at, text }, ...st.turns.slice(cut)] };
-}
-
 /** The words of a row opened again: the old ones and the latest. */
 function after(st: State, was: string) {
   const newer = marketingLatest(st);
@@ -99,19 +88,15 @@ export function marketingOutruled(st: State, field: string): State {
 }
 
 /** The record after a line the reader did not find proven: a licence
- * goes to our team, once; the client is told what is still wanted. */
+ * goes to our team, once. */
 export function marketingUnproven(st: State, field: string,
   asked: string): State {
   const at = st.floor[field]!;
   const words = at.toRead?.reply ?? at.value;
   const outruled = marketingOutruled(st, field);
   if (outruled !== st) return outruled;
-  if (field === "logoFiles") {
-    // a reply we still ask about says so itself
-    if (at.toRead) return st;
-    return told(st, marketingClientLine("intake-musts.logo")[
-      /\p{Script=Arabic}/u.test(words) ? "ar" : "en"]);
-  }
+  // the logo is asked for again by the seat, and listed on their page
+  if (field === "logoFiles") return st;
   const was = st.musts?.[field];
   // an open row is renewed by newer words, never left quoting the old
   const newer = marketingLatest(st);

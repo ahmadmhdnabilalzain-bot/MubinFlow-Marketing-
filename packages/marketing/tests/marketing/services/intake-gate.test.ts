@@ -1,7 +1,8 @@
 // LEDGER 5dq: one gate. Payment opens only on a verdict that read all
 // that stands now; anything said, sent or ruled since makes it void.
 import { describe, expect, it } from "vitest";
-import { marketingAskAnswer, marketingReadApply, marketingReadLines }
+import { marketingAskAnswer, marketingPayNeeds, marketingReadApply,
+  marketingReadLines }
   from "../../../src/marketing";
 import { CLIENT } from "./intake-chat-kit";
 import { again, gateChat as chat, licence, ready, rest, talk }
@@ -89,16 +90,19 @@ describe("the gate", () => {
     await c.start("o-2");
     expect(await c.door("o-2")).not.toEqual([]);
   });
-  it("F: one line is not asked twice in one message", async () => {
+  it("F: our code adds nothing to the seat's reply", async () => {
     const c = await chat();
-    // sent back, the seat asks the very line we tell them we wait for
-    await c.say("We have none", licence("We have none"), false,
-      { say: "What is your licence number?", asking: ["licence"] });
-    const turns = (await c.record()).turns;
-    const from = turns.map((t) => t.from).lastIndexOf("client");
-    const said = turns.slice(from + 1).map((t) => t.text).join(" ");
-    expect(said.match(/licence/gi)).toHaveLength(1);
+    const reply = { say: "What is your licence number?" };
+    await c.say("We have none", licence("We have none"), false, reply);
+    const now = await c.record();
+    const from = now.turns.map((t) => t.from).lastIndexOf("client");
+    const said = now.turns.slice(from + 1).map((t) => t.text);
+    expect(said).toHaveLength(1);
+    expect(said[0]).toMatch(/^What is your licence number\?/);
+    // the seat is told what is open, and the page lists it
+    expect(marketingPayNeeds(now)).toContain("licence");
   });
+
   it("G: words no reader has read get their row at the next pass",
     async () => {
       const c = await chat();

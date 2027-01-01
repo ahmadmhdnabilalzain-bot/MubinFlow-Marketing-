@@ -3,7 +3,7 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
-import { marketingMustRows, marketingWaitSaid, marketingWaitTold }
+import { marketingMustRows }
   from "./legal-must-rows";
 import { marketingMustRuled } from "./must-rulings";
 import { marketingStudyFault } from "./intake-study-gate";
@@ -144,9 +144,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   };
   /** Writes the record only over the one this call read (`base`;
    * null: there was none), so a slow call never undoes a newer one. */
-  const save = async (given: State, base: State | null) => {
-    // every road that saves the chat tells what a must waits for
-    const st = marketingWaitTold(given);
+  const save = async (st: State, base: State | null) => {
     // an answer going missing closes the payment page first
     const why = base && marketingAnswerLost(base, st)
       ? await d.beforeChange?.() : undefined;
@@ -177,8 +175,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   const failed = (w: { code: string; message: string }) => marketingRefuse(
     w.code === "changed" || w.code === "payment-page-open" ? w.code
       : "store-failed", w.message);
-  async function keep(given: State, base: State | null) {
-    const st = marketingWaitTold(given);
+  async function keep(st: State, base: State | null) {
     const w = await save(st, base);
     return w.ok ? marketingOk({ state: st, say: lastSaid(st) }) : failed(w);
   }
@@ -385,9 +382,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       : r.cur.turns;
     const say = r.cur.ready
       ? marketingLogoUnsaid(t.say, r.cur.deliverables) : t.say;
-    const own = marketingWaitSaid(r.cur, t.asking) ? "" : say;
     const told2 = secret || t.secretSeen
-      ? `${MARKETING_SECRET_SAID} ${own}`.trim() : own;
+      ? `${MARKETING_SECRET_SAID} ${say}`.trim() : say;
     const answers = d.answers?.();
     const said = [...marketingWordTurns("agent" as const, told2, at),
       ...marketingWordTurns("agent" as const, back, at)]

@@ -240,7 +240,7 @@ export function marketingFloorOf(had: MarketingIntakeChatState,
           || "(asked in the chat)", said, ...openingOf(musts[f.field]),
         ...(lack ? { lack } : {}) };
         problems.push(`"${f.field}" is with our account manager now: `
-          + (lack ? "they are told so for you; do not ask it again"
+          + (lack ? "it stays open on their page; do not ask it twice"
             : "tell the client, once, that we look at it with them"));
       }
       // a held line answered in other words: the closing read's to judge
