@@ -239,10 +239,10 @@ export async function runs(from, to, one) {
     for (const x of got) {
       by.set(kind(x), [...by.get(kind(x)) ?? [], seed]);
     }
-    if (got.length) bad.push(`seed ${seed}: ${got.join('; ').slice(0, 200)}`);
+    if (got.length) bad.push(`seed ${seed}: ${got.join('; ')}`);
   }
   if (!bad.length) return 'no run fails';
   const rules = [...by].map(([k, s]) =>
     `${s.length} runs: ${k} (seeds ${s.slice(0, 6).join(',')})`);
-  return [`${bad.length} runs fail`, ...rules, ...bad.slice(0, 6)].join('\n');
+  return [`${bad.length} runs fail`, ...rules, ...bad].join('\n');
 }

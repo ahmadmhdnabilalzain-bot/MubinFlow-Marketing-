@@ -207,6 +207,7 @@
   "tools/lib/talk-due.mjs",
   "tools/lib/talk-manager.mjs",
   "tools/lib/talk-release.mjs",
+  "tools/lib/talk-question.mjs",
   "tools/lib/talk-ruling.mjs",
   "tools/lib/talk-second.mjs",
   "tools/lib/talk-state.mjs",
