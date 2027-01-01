@@ -11,7 +11,7 @@ import { marketingKeyedId } from "./common";
 import { MARKETING_PENDING } from "./intake-guards";
 import { marketingIntakeLine, marketingLinesMissing }
   from "./intake-lines";
-import { marketingPromised, marketingSaidBare, marketingSaidPlain }
+import { marketingPromised, marketingSaidPlain }
   from "./intake-words";
 
 // a bare no is not here: it may only be turning the question down
@@ -99,15 +99,15 @@ const given = (st: MarketingIntakeChatState, line: string) => {
 const permitRowId = (client: string, order: string) =>
   marketingKeyedId("legal-lack", client, order, "permits", "none");
 
-/** "We have none" to the permit question is an answer (4gk): the line
- * closes, and our team is asked at once whether one is needed. Nothing
- * waits on the row. */
+/** The permit question is put only where the sector may need one, so an
+ * answer that closes it without a permit number goes to our team at once
+ * to say whether one is needed (4gk). Nothing waits on the row. */
 async function permitRow(store: MarketingStore,
   st: MarketingIntakeChatState, at: string): Promise<boolean> {
   const { client, order } = st;
   const held = st.floor["permits"];
-  if (held?.said === undefined || !(saysNone(held.value)
-    || /^(no|لا)$/u.test(marketingSaidBare(held.value)))) return true;
+  if (held?.said === undefined || held.toRead || /\p{Nd}/u.test(held.value)
+    || marketingLinesMissing(st).includes("permits")) return true;
   const words = held.said.split(",")
     .map((n) => st.turns[Number(n)]?.text ?? "").join("\n").trim();
   const r = await store.transaction(client, async (tx) => {
@@ -120,8 +120,8 @@ async function permitRow(store: MarketingStore,
     const jobs = await tx.list(client, "job", (j) => j.order === order);
     if (!jobs.ok) return marketingRefuse("store-failed", jobs.message);
     return tx.create(client, "task", rowOf(client, id, at,
-      `Permit question (order ${order}): the client says they have no `
-      + `permit. Their words: ${quoted(words || held.value)} Check `
+      `Permit question (order ${order}): the client's answer has no `
+      + `permit number. Their words: ${quoted(words || held.value)} Check `
       + "whether this order's subject needs one. Nothing waits on this "
       + "row.", jobs.records[0]?.record.number));
   });

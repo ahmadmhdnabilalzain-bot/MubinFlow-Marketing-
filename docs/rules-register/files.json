@@ -32002,12 +32002,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/must-rulings.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// The team's answer to a must's row (5dq). It closes the ",
-    "line only as ⏎ * client's own words are never the value. ",
-    "*/"
+    "line only as ⏎ /** What the line was asked and answered, ",
+    "as a must holds it. */"
    ],
    "check": "code",
    "evidence": [

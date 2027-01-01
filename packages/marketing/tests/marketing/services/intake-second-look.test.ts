@@ -67,7 +67,8 @@ const rowsOf = async (s: Awaited<ReturnType<typeof store>>) =>
   (await marketingAsks(s, CLIENT)).filter((r) => /permit/.test(r.words));
 
 describe("\"we have none\" to the permit question", () => {
-  it.each(["We have none", "no", "We don’t have one", "لا يوجد"])(
+  it.each(["We have none", "no", "We don’t have one", "لا يوجد",
+    "No permit.", "not applicable", "we don't need one"])(
     "%s closes the line and tells our team once", async (words) => {
       const s = await store();
       let st = turn(chat(), "permits", words);
@@ -81,6 +82,12 @@ describe("\"we have none\" to the permit question", () => {
       expect(rows[0]!.words).toContain(JSON.stringify(words));
       expect(rows[0]!.words).toContain("subject needs one");
     });
+  it("tells our team nothing when the answer has a number", async () => {
+    const s = await store();
+    const st = turn(chat(), "permits", "DM food permit 22, ends 2027");
+    await marketingMustRows(s, st, AT);
+    expect(await rowsOf(s)).toEqual([]);
+  });
   it("closes on the team's answer and is not opened again", async () => {
     const s = await store();
     const st = turn(chat(), "permits", "We have none");

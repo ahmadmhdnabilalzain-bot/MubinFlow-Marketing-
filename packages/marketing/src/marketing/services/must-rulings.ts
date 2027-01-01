@@ -5,6 +5,8 @@ import { MARKETING_INTAKE_SERVICES, marketingChatKey,
   type MarketingIntakeChatState } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingAskAnswer, marketingAskGiven } from "./asked-row";
+import { marketingKeyedId } from "./common";
+import { marketingIntakeLine } from "./intake-lines";
 import { marketingLegalRowId, marketingMustConsent }
   from "./legal-must-rows";
 
@@ -18,6 +20,46 @@ function settledOn(given: string): string | undefined {
 
 const stands = (answer: string): string | undefined =>
   /^settled\s*[:：]\s*(\S.*)$/is.exec(answer.trim())?.[1]?.trim();
+
+/** The lines an earlier road filed a row for, by client and line. */
+const EARLIER = ["licence", "permits"];
+const earlierId = (client: string, line: string) =>
+  marketingKeyedId("legal-lack", client, line);
+
+/** That road's row for this chat's line, where it names its order. */
+async function earlierRow(store: Pick<MarketingStore, "get">,
+  st: MarketingIntakeChatState, line: string) {
+  const row = await store.get(st.client, "task", earlierId(st.client, line));
+  if (!row.ok && row.code !== "not-found") throw new Error(row.message);
+  return row.ok && row.record.todo.includes(`(order ${st.order}):`)
+    ? row.record : undefined;
+}
+
+/** What the line was asked and answered, as a must holds it. */
+function earlierMust(st: MarketingIntakeChatState, line: string) {
+  const at = st.floor[line];
+  if (at?.said === undefined) return undefined;
+  const what = marketingIntakeLine(st.service, line)?.what ?? line;
+  return { words: at.value, question: [what].flat().join(" "),
+    said: at.said };
+}
+
+/** An earlier road's settled row, kept as a ruling on its order's line. */
+async function earlierRuled(store: Pick<MarketingStore, "get">,
+  st: MarketingIntakeChatState): Promise<MarketingIntakeChatState> {
+  let next = st;
+  for (const line of EARLIER) {
+    const must = earlierMust(st, line);
+    if (!must || st.musts?.[line]?.ruling) continue;
+    const row = await earlierRow(store, st, line);
+    const answer = row ? marketingAskGiven(row) : null;
+    if (!row || answer === null || settledOn(answer) === undefined) continue;
+    next = { ...next, musts: { ...next.musts, [line]: {
+      ...next.musts?.[line], ...must,
+      ruling: { row: row.id, by: row.agent, answer } } } };
+  }
+  return next;
+}
 
 /** The record with each settled row's ruling laid on its line. The
  * client's own words are never the value. */
@@ -42,7 +84,7 @@ export async function marketingMustRuled(store:
       ruling: { row: id, by: row.record.agent,
         answer: answer! } } } };
   }
-  return next;
+  return earlierRuled(store, next);
 }
 
 /** In the language the client wrote in. */
@@ -63,6 +105,13 @@ async function waiting(store: MarketingStore, client: string, id: string) {
     if (hit) {
       return { st, version: had.version, line: hit[0], must: hit[1] };
     }
+    for (const line of EARLIER) {
+      const must = id === earlierId(client, line)
+        ? earlierMust(st, line) : undefined;
+      if (must && await earlierRow(store, st, line)) {
+        return { st, version: had.version, line, must };
+      }
+    }
   }
   return undefined;
 }
@@ -70,7 +119,7 @@ async function waiting(store: MarketingStore, client: string, id: string) {
 /** An answer that settles nothing is noted on the row, which waits on,
  * and the client is told once. */
 async function noted(store: MarketingStore, client: string, id: string,
-  answer: string, on: NonNullable<Awaited<ReturnType<typeof waiting>>>):
+  answer: string, on: Awaited<ReturnType<typeof waiting>>):
   Promise<boolean> {
   const row = await store.get(client, "task", id);
   if (!row.ok || row.record.state !== "waiting-for-person") return false;
@@ -80,6 +129,7 @@ async function noted(store: MarketingStore, client: string, id: string,
       { ...row.record, todo: `${row.record.todo}${note}` }, row.version);
     if (!w.ok) return false;
   }
+  if (!on) return true;
   const text = still(on.must.words, on.must.question);
   if (on.st.floor[on.line] !== undefined
     || on.st.turns.some((t) => t.text === text)) return true;
@@ -95,7 +145,11 @@ async function noted(store: MarketingStore, client: string, id: string,
 export async function marketingRowAnswer(store: MarketingStore,
   client: string, id: string, answer: string): Promise<boolean> {
   const on = await waiting(store, client, id);
-  if (on && (marketingMustConsent(on.st, on.line) || !stands(answer))) {
+  // an earlier road's row may outlive its chat: it waits all the same
+  const held = on !== undefined
+    || EARLIER.some((line) => id === earlierId(client, line));
+  if (held && (!stands(answer)
+    || on !== undefined && marketingMustConsent(on.st, on.line))) {
     return noted(store, client, id, answer, on);
   }
   return marketingAskAnswer(store, client, id, answer);
