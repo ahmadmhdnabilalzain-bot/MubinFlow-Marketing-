@@ -411,3 +411,69 @@ describe("a signed piece with no exported file", () => {
       expect((await rows(r))[0].closedAt).toBeDefined();
     });
 });
+
+describe("a pulled slot", () => {
+  const pulled = async (r: R, status = "pulled") => {
+    const l: any = await S(r).list(r.client, "document");
+    const got = l.records.find((x: any) =>
+      x.record.envelope.artifact === "content-calendar");
+    const body = structuredClone(got.record.body);
+    body.postAssetsAndApprovals[0].publishStatus = status;
+    const w: any = await S(r).replace(r.client, "document",
+      { ...got.record, body }, got.version);
+    expect(w.message).toBeUndefined();
+  };
+  const signed = async () => {
+    const r = await rigged();
+    await put(r, "design-deliverable", {}, KEY);
+    await put(r, "copy-deliverable", SIGNED, KEY);
+    await exported(r, 1, "instagram.carousel-item",
+      `${r.client}/media/a1.jpg`);
+    return r;
+  };
+
+  it("gets no post and no row, and gets its post set back", async () => {
+    const r = await signed();
+    await pulled(r);
+    const out = await marketingMakePosts(S(r) as any, r.client);
+    expect(out.map((x) => x.slot)).not.toContain(SLOT);
+    expect(await posts(r)).toEqual([]);
+    const rows: any = await S(r).list(r.client, "alarm");
+    expect(rows.records.filter((x: any) => !x.record.closedAt
+      && x.record.subject.startsWith("order "))).toEqual([]);
+    await pulled(r, "planned");
+    await marketingMakePosts(S(r) as any, r.client);
+    expect(await posts(r)).toHaveLength(1);
+  });
+  const open = async (r: R) => ((await S(r).list(r.client, "alarm")) as any)
+    .records.map((x: any) => x.record).filter((x: any) => !x.closedAt)
+    .map((x: any) => String(x.subject).split(" ")[0]);
+
+  it("tells our team once of a post the platform already has", async () => {
+    const r = await signed();
+    await marketingMakePosts(S(r) as any, r.client);
+    const [p] = await posts(r);
+    const g: any = await S(r).get(r.client, "post", p.id);
+    expect(await S(r).replace(r.client, "post", { ...g.record,
+      state: "publishing" }, g.version)).toMatchObject({ ok: true });
+    await pulled(r);
+    await marketingMakePosts(S(r) as any, r.client);
+    await marketingMakePosts(S(r) as any, r.client);
+    expect((await open(r)).filter((x: string) => x === "pulled"))
+      .toHaveLength(1);
+    expect((await posts(r))[0].state).toBe("publishing");
+  });
+
+  it("closes the row that waited for the slot", async () => {
+    const r = await rigged();
+    await put(r, "design-deliverable", {}, KEY);
+    await marketingMakePosts(S(r) as any, r.client, "2027-03-01T00:00:00Z");
+    const waiting = async () => (await open(r))
+      .filter((x: string) => x === "unsigned").length;
+    const before = await waiting();
+    await pulled(r);
+    await marketingMakePosts(S(r) as any, r.client, "2027-03-01T00:00:00Z");
+    // the pulled slot's own row alone
+    expect(await waiting()).toBe(before - 1);
+  });
+});

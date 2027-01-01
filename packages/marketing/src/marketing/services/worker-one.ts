@@ -1,6 +1,7 @@
 // One action's last steps: today's level, link and setting are read
 // again, its payload is read again, its time is checked, the claim is
 // made, and its time is checked once more, immediately before the call.
+import { marketingSlotGoneIn } from "./slot-live";
 import {
   MARKETING_ACTION_CLASSES, type MarketingAction,
 } from "@payroll/contract";
@@ -116,6 +117,13 @@ export async function carryOne(r: MarketingWorkerRun, l: Lease,
   const f = fresh.facts;
   const closed = shut(f, a);
   if (closed) return stop(r, l, closed);
+  // waits in silence: set back to live, it goes by itself
+  if (a.payload.type === "post" && a.item?.type === "calendar-slot"
+    && await marketingSlotGoneIn(r.c.deps.store, a.client, a.item.id, a)) {
+    await r.c.deps.store.returnLease(a.client, a.id, l.version);
+    return { client: a.client, action: a.id, outcome: "put-back" as const,
+      code: "slot-gone" };
+  }
   if (await late(r, a)) return expire(r, l);
   const again = await reread(r, l);
   if (again.end) return again.end;
