@@ -33,13 +33,19 @@ export function confirmed([opener, to] = [ASKER, MAKER]) {
 
 /** One talk driven by the clock; `plan(n)` is the asker's n-th check. */
 export function walk(t, plan, word = 'Keep it warm.', stands = true,
-  manager = () => ruled(word, stands), start = confirmed()) {
+  manager = () => ruled(word, stands), start = confirmed(),
+  kept = () => {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'silences-'));
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, '{"jobNumber":"o1","approvals":[]}');
   const talks = [start];
-  atHome(talks, { rows: file, job: 'o1' });
-  fromList(talks, talks[0]);
+  /** `t` as the talk the next run takes up. */
+  const load = (t) => {
+    talks.splice(0, talks.length, t);
+    atHome(talks, { rows: file, job: 'o1' });
+    fromList(talks, talks[0]);
+  };
+  load(start);
   const seen = { made: 0, checks: 0, manager: 0, asked: [] };
   const act = checked(onNewWork(() => seen.made, async () => {
     seen.made += 1;
@@ -48,10 +54,12 @@ export function walk(t, plan, word = 'Keep it warm.', stands = true,
     seen.checks += 1;
     const got = plan(seen.checks);
     if (got === 'down') throw new Error('the service failed');
+    // the process stops: nothing after this is saved
+    if (got === 'killed') throw new Error('the run was killed');
     if (got === 'mute') throw noAnswer('no answer');
     if (got === 'no') return '{"settled":false,"words":"Still cold."}';
     return '{"settled":true,"words":"Warm now."}';
-  }, { work: 'new' }, () => {}));
+  }, { work: 'new' }, () => kept(talks[0])));
   t.mock.timers.enable({ apis: ['Date'], now: T0 });
   const run = async (min) => {
     t.mock.timers.setTime(T0 + min * 60_000);
@@ -66,10 +74,10 @@ export function walk(t, plan, word = 'Keep it warm.', stands = true,
       },
       have: async () => pointed('receipt',
         { confirmed: true, words: 'I have it.' }),
-      act, save: () => {} }, () => iso(min)).catch((e) => {
+      act, save: () => kept(talks[0]) }, () => iso(min)).catch((e) => {
       // a silent seat's throw is the job runner's: it asks again later
       if (!e.noAnswer && !/service failed|held/i.test(e.message)) throw e;
     });
   };
-  return { seen, run, talk: () => talks[0], dir, file };
+  return { seen, run, load, talk: () => talks[0], dir, file };
 }
