@@ -87,7 +87,8 @@ export async function ruling(r, t, spec, at) {
   const now = r.marketingTalkEvent(t, t.ruler, RULE_AGAIN, at());
   // the reply goes back to the manager with the next asking
   if (now !== t) now.turns.at(-1).reply = JSON.stringify(reply);
-  return { ok: true, talk: now, stop: `${stop}; the talk is kept` };
+  return { ok: true, talk: now,
+    stop: `${stop}; the talk is kept for the clock or a person` };
 }
 
 /** The work as it stands now, as the channel holds it. A ruling is never
