@@ -28,12 +28,14 @@ async function write(claude, task, stills) {
 /** { text, model, costUsd } of the study report. `sheets(why)` has the
  * reader watch the reels; `task(parts)` is the report's task. */
 export async function studyReport({ dir, sheets, task, stills, claude }) {
-  let parts = await sheets();
-  if (!parts.length) return claude({ task: task(parts), stills });
   const { talks, save, beside } = fileTalks(path.join(dir, 'talks.json'));
-  // sheets made on a ruling wait here until the analyst has read them
-  const unread = beside('ruled-sheets');
-  const material = () => (unread.get() ?? parts)
+  // sheets made again wait here until the analyst has read them, with the
+  // ruling they were made on, where there was one
+  const unread = beside('unread-sheets');
+  const had = unread.get();
+  let parts = had && !had.order ? had.parts : await sheets();
+  if (!parts.length) return claude({ task: task(parts), stills });
+  const material = () => (unread.get()?.parts ?? parts)
     .map((p) => `${p.title}: ${p.text}`).join('\n');
   const onRuling = (sheet, order) => `${task(sheet)}\n\nThe ruling on the `
     + `reel sheets, to be followed:\n${order}`;
@@ -45,15 +47,16 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
   };
   // new sheets on a ruling, never watched a second time while unread
   const watched = onNewWork(() => parts, async (order) => {
-    const next = unread.get() ?? await sheets(order);
+    const made = unread.get();
+    const next = made?.order === order ? made.parts : await sheets(order);
     report = undefined;
     if (JSON.stringify(next) === JSON.stringify(parts)) return;
-    unread.put(next);
+    unread.put({ order, parts: next });
     parts = next;
   });
   // the report call made anyway carries the analyst's verdict on them
   const taken = async (t) => {
-    const next = unread.get();
+    const next = unread.get().parts;
     const had = t.turns.length;
     let got;
     const yes = await askerCheck(t, async () => {
@@ -73,6 +76,7 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
     answer: material(), material, save, read,
     again: async (why) => {
       parts = await sheets(why);
+      unread.put({ parts });
       return material();
     },
     act: checked(watched, taken),

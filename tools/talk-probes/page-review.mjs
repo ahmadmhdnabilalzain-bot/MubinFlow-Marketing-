@@ -85,7 +85,9 @@ export function world({ stands = false } = {}) {
         model: 'judge-probe' };
     }
     calls.push(q.step);
-    if (q.step === lost) throw new Error('the seat run failed');
+    if (typeof lost === 'function' ? lost(q) : q.step === lost) {
+      throw new Error('the seat run failed');
+    }
     if (q.step === 'rubric') {
       return { text: rubric, costUsd: 0, model: 'judge-probe' };
     }
@@ -114,7 +116,7 @@ export function world({ stands = false } = {}) {
     ask: counted(ask(ours, lost)), fileVerdict: async () => {} } });
   const run = (ours, lost) => pageReviewStep(ctx(ours, lost));
   // in the walk to `acted` the repair passes the score: `met` alone decides
-  const back = () => reviewed(ctx(walking() ? 9 : 3));
+  const back = (lost, ours = walking() ? 9 : 3) => reviewed(ctx(ours, lost));
   return { run, back, build, builds, read, calls, file, idle };
 }
 
