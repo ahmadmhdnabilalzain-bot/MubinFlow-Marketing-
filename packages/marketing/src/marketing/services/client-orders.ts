@@ -125,6 +125,39 @@ export async function marketingClientOrders(
   });
 }
 
+export type MarketingJobRef = { number: string;
+  order?: string | undefined; kind?: string | undefined };
+export type MarketingNamedOrder = { id: string; job?: string;
+  service?: string | undefined; from?: string | undefined;
+  to?: string | undefined };
+
+/** The paid orders among those the records name, each by its job; one
+ * with none yet is told by its record or its intake chat. `serviceOf`
+ * reads a job's kind as a service. */
+export async function marketingNamedOrders(
+  store: Pick<MarketingStoreOps, "list">, client: string,
+  jobs: readonly MarketingJobRef[], named: ReadonlySet<string>,
+  serviceOf: (kind: string | undefined) => string | undefined):
+  Promise<MarketingNamedOrder[]> {
+  const signups = await store.list(client, "signup-order");
+  if (!signups.ok) throw new Error(`the orders: ${signups.message}`);
+  const rows = await marketingClientOrders(store, client);
+  const chats = await store.list(client, "intake-chat");
+  if (!chats.ok) throw new Error(`the orders' chats: ${chats.message}`);
+  return [...named].flatMap((id): MarketingNamedOrder[] => {
+    const own = signups.records.find((r) => r.record.id === id)?.record;
+    if (own && own.state !== "paid") return [];
+    const job = jobs.find((j) => j.order === id);
+    const chat = chats.records.find((r) => r.record.order === id)?.record;
+    const service = own?.service ?? chat?.service ?? serviceOf(job?.kind);
+    // no job, no window: bought again, it is over
+    if (!job) return own?.replacedBy ? [] : [{ id, service }];
+    const row = rows.find((r) => r.jobNumber === job.number);
+    return row ? [{ id, job: job.number, service, from: row.from,
+      to: row.to }] : [];
+  });
+}
+
 /** The paid orders of a period, not bought again, each with its job where
  * one names it; null where they cannot be read. */
 export async function marketingServiceOrders(

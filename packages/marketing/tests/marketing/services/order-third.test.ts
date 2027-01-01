@@ -8,7 +8,7 @@ import {
 } from "../../../src/marketing";
 import { marketingSameOrder }
   from "../../../src/marketing/services/order-of";
-import { marketingServicesMaking }
+import { marketingClientOrders, marketingServicesMaking }
   from "../../../src/marketing/services/client-orders";
 import { marketingIdsCheck }
   from "../../../src/marketing/services/toolhost-ids";
@@ -106,7 +106,12 @@ const OTHER_READERS = ["ads-yes.ts", "orchestrator-paid-gate.ts",
   "period-at.ts", "queue-list.ts", "talk-door.ts"];
 
 describe("who reads paid orders", () => {
-  it("is the one reader, for whose a piece is", () => {
+  it("is the one reader, for whose a piece is", async () => {
+    // the reader itself: a checkout never paid is no order
+    expect(await marketingClientOrders(fakeStore({
+      job: [{ number: J1, id: J1, order: "o-1" }],
+      "signup-order": [{ id: "o-1", state: "awaiting-payment" }] }),
+    CLIENT)).toEqual([]);
     const dir = new URL("../../../src/marketing/services/",
       import.meta.url);
     const found = readdirSync(dir).filter((f) => f.endsWith(".ts")

@@ -10,7 +10,8 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
 import {
-  marketingClientOrders, marketingRunning, marketingSpan,
+  marketingNamedOrders, marketingRunning, marketingSpan,
+  type MarketingJobRef, type MarketingNamedOrder,
 } from "./client-orders";
 import { marketingHeldOver } from "./talks-held";
 import { marketingAskOrder, marketingOrderSaid } from "./order-of";
@@ -29,44 +30,17 @@ const SIGNUP: Readonly<Record<string, string>> = { paid: "paid-social",
 export const marketingOrderService = (s: string | undefined) =>
   s === undefined || s === "always" ? undefined : SIGNUP[s] ?? s;
 
-type Job = { number: string; order?: string | undefined;
-  kind?: string | undefined };
-type Order = { id: string; job?: string; service?: string | undefined;
-  from?: string | undefined; to?: string | undefined };
-
-/** The paid orders among those the records name, each by its job. */
-async function paid(store: MarketingStore, client: string,
-  jobs: readonly Job[], named: ReadonlySet<string>): Promise<Order[]> {
-  const signups = await store.list(client, "signup-order");
-  if (!signups.ok) throw new Error(`the orders: ${signups.message}`);
-  const rows = await marketingClientOrders(store, client);
-  const chats = await store.list(client, "intake-chat");
-  if (!chats.ok) throw new Error(`the orders' chats: ${chats.message}`);
-  return [...named].flatMap((id): Order[] => {
-    const own = signups.records.find((r) => r.record.id === id)?.record;
-    if (own && own.state !== "paid") return [];
-    const job = jobs.find((j) => j.order === id);
-    const chat = chats.records.find((r) => r.record.order === id)?.record;
-    const service = own?.service ?? chat?.service
-      ?? marketingOrderService(job?.kind);
-    // no job, no window: bought again, it is over
-    if (!job) return own?.replacedBy ? [] : [{ id, service }];
-    const row = rows.find((r) => r.jobNumber === job.number);
-    return row ? [{ id, job: job.number, service, from: row.from,
-      to: row.to }] : [];
-  });
-}
-
 /** The order the team answered this matter's row with. */
 async function answered(store: MarketingStore, client: string,
-  subject: string, orders: readonly Order[]) {
+  subject: string, orders: readonly MarketingNamedOrder[]) {
   const said = await marketingOrderSaid(store, client, subject);
   return said === undefined ? undefined
     : orders.find((o) => o.job === said);
 }
 
 async function held(store: MarketingStore, client: string,
-  subject: string, orders: readonly Order[]): Promise<Order> {
+  subject: string, orders: readonly MarketingNamedOrder[]):
+  Promise<MarketingNamedOrder> {
   const now = new Date().toISOString();
   const named = await answered(store, client, subject, orders);
   if (named) {
@@ -84,7 +58,8 @@ async function held(store: MarketingStore, client: string,
 }
 
 /** The orders the matter may be of, and those over before its date. */
-function told(all: readonly Order[], about: MarketingMatterAbout) {
+function told(all: readonly MarketingNamedOrder[],
+  about: MarketingMatterAbout) {
   const date = about.period ?? (about.on === undefined ? undefined
     : marketingDubaiDay(about.on));
   const from = marketingSpan(about.period)?.from ?? date
@@ -95,8 +70,8 @@ function told(all: readonly Order[], about: MarketingMatterAbout) {
   // client-orders.ts says which run on that date; none known narrows none
   const period = date === undefined || /-\d+d$/.test(date) ? date
     : `${date.slice(0, 10)}-1d`;
-  const runs = (orders: readonly Order[], s?: string) =>
-    marketingRunning(orders, period, s) as Order[];
+  const runs = (orders: readonly MarketingNamedOrder[], s?: string) =>
+    marketingRunning(orders, period, s) as MarketingNamedOrder[];
   const mine = all.filter((o) => !service || !o.service
     || o.service === service);
   // none of its service at all: the client's others, on that date
@@ -113,10 +88,11 @@ function told(all: readonly Order[], about: MarketingMatterAbout) {
  * whole, or no order is paid. `count`: the orders there are. `ended`:
  * those over before the matter's date. */
 export async function marketingMatterOrder(store: MarketingStore,
-  client: string, jobs: readonly Job[], named: ReadonlySet<string>,
+  client: string, jobs: readonly MarketingJobRef[], named: ReadonlySet<string>,
   about: MarketingMatterAbout):
   Promise<{ count: number; of?: string; ended: ReadonlySet<string> }> {
-  const all = await paid(store, client, jobs, named);
+  const all = await marketingNamedOrders(store, client, jobs, named,
+    marketingOrderService);
   const { set, ended } = told(all, about);
   const count = all.length;
   if (set.length === 1) return { count, of: set[0]!.id, ended };
