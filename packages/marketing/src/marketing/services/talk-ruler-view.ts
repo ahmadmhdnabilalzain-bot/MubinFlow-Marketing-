@@ -102,7 +102,8 @@ export class MarketingUnshown extends Error {
 export async function marketingRulerTodo(tx: MarketingStoreOps,
   t: MarketingTalk, todo: string): Promise<string> {
   const store = tx as unknown as MarketingStore;
-  const of = t.jobNumber ?? await jobOf(tx, t);
+  // an intake chat's talk keeps its order, before that has a job
+  const of = t.jobNumber ?? await jobOf(tx, t) ?? t.order;
   // a matter raised on no job, document or task is the client's as a whole
   const whole = of === undefined && !(t.refs ?? t.ref)
     && (t.askedIn ?? t.askerTask) === t.id;

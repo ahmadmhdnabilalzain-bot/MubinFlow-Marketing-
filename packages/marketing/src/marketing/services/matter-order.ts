@@ -116,7 +116,7 @@ export async function marketingTalkAbout(
   const got = await store.get(t.client, "task", t.askedIn ?? t.askerTask);
   const task = got.ok ? got.record : undefined;
   return { matter: t.id, period: task?.period, on: t.turns[0]?.at,
-    service: CHANNEL[t.channel] ?? (task
+    service: CHANNEL[t.channel] ?? t.service ?? (task
       ? marketingServiceOf(task.artifact as MarketingArtifactId)
       : undefined) };
 }

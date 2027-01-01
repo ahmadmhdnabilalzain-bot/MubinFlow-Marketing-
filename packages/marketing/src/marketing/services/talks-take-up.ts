@@ -49,11 +49,13 @@ async function placed(ops: MarketingStoreOps, client: string,
 
 /** Follows one talk again; true when a move has a new task. */
 async function again(ops: MarketingStoreOps, client: string, id: string,
-  at: MarketingTalkAfter) {
+  at: MarketingTalkAfter, job?: string) {
   const got = await ops.get(client, "consult", id);
   if (!got.ok) return marketingRefuse("store-failed", got.message);
-  const bad = await marketingTalkFollow(ops as Tx, got.record,
-    got.version, at);
+  // a job that a lost task's colleague knew stays on the talk
+  const talk = job === undefined || got.record.jobNumber !== undefined
+    ? got.record : { ...got.record, jobNumber: job };
+  const bad = await marketingTalkFollow(ops as Tx, talk, got.version, at);
   if (bad !== null) return bad;
   const now = await ops.get(client, "consult", id);
   return now.ok && (now.record.askerTask !== got.record.askerTask
@@ -85,7 +87,8 @@ async function whereAsked(tx: Tx, old: MarketingTalk, now: string) {
   const period = other.ok ? other.record.period
     : await marketingPeriodAt(tx, old.client, marketingGulfDay(now))
       ?? undefined;
-  return { jobNumber: undefined, period };
+  return { jobNumber: other.ok ? other.record.jobNumber : undefined,
+    period };
 }
 
 const ABOUT_A_PIECE = ["hand-over", "review-point", "return", "override"];
@@ -155,7 +158,7 @@ async function takeUp(ops: MarketingStore, client: string,
       const at = await whereAsked(ops as Tx, c, now);
       if (at.period !== undefined
         && await again(ops, client, c.id,
-          { now, period: at.period }) === true) taken += 1;
+          { now, period: at.period }, at.jobNumber) === true) taken += 1;
       continue;
     }
     for (const who of marketingTalkWaits(c)) {

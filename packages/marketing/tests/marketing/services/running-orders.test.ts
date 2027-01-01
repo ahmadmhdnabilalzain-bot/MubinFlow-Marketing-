@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import { marketingMemoryStore } from "../../../src/marketing/memory/store";
 import { marketingTalkAbout }
   from "../../../src/marketing/services/matter-order";
+import { marketingRulerTodo }
+  from "../../../src/marketing/services/talk-ruler-view";
 import { marketingOrderWords }
   from "../../../src/marketing/services/order-words";
 
@@ -104,3 +106,14 @@ it("a talk is told by its task's document: a calendar is never the site",
       period: "2026-11-01-30d", matter: "talk-9" });
     expect(await read(s, about)).toEqual(["POSTS"]);
   });
+
+it("an intake chat's talk is ruled on its own order", async () => {
+  const s = client([site("w1", "FIRST"), site("w2", "SECOND")]);
+  const shown = await marketingRulerTodo(s as never, { client: "c1",
+    id: "talk-9", channel: "intake-watch", askerTask: "talk-9",
+    order: "w2", asker: "account-manager", to: "client-onboarding",
+    service: "website", question: "Q",
+    turns: [{ at: "2026-11-10T09:00:00.000Z" }] } as never, "RULE");
+  expect(shown).toContain("SECOND");
+  expect(shown).not.toContain("FIRST");
+});
