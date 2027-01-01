@@ -8,7 +8,7 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { readZip as unzip }
   from "../../../../packages/marketing/tests/marketing/zip-kit";
-import { chromium, mainText, makeRun, signInAs, startApp, type Server }
+import { chromium, mainText, makeRun, signInAs, startApp, type Server, loaded }
   from "./kit";
 
 const WEB = path.resolve(import.meta.dirname, "../..");
@@ -61,6 +61,7 @@ describe("a delivered search pack", () => {
   it("has no button before delivery, then downloads whole", async () => {
     const { p, ctx } = await signedIn();
     await p.goto(`${app.url}/client/messages?piece=search/S1`);
+    await loaded(p);
     expect(await p.locator("[data-testid=order-download]").count()).toBe(0);
     await p.click("button:has-text('Approve the change set')");
     await p.waitForSelector("main [role=status]");
