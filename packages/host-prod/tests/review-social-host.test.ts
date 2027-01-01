@@ -51,26 +51,46 @@ describe("a post or reel link is not a profile", () => {
 });
 
 describe("a study unit with no order in it", () => {
-  it("fails for good and keeps no record under a made-up order",
-    async () => {
-      const { getUnit, workRound } = await import(
-        "@payroll/marketing-queue");
-      const { pgRecords } = await import("../src/kv");
-      const { STUDY_KIND } = await import("../src/study-record");
-      const { CLIENT, freshDb, host } = await import("./kit");
-      const db = await freshDb();
-      const h = await host(db, { study: { read: async () => 1,
-        report: (e: unknown) => e } as never });
-      const u = await h.queue.enqueue({ client: CLIENT, kind: STUDY_KIND,
-        key: "study:none", payload: {} });
-      await workRound({ db: h.db, now: h.time.ms as never,
-        handlers: h.queue.handlers, id: "w1", slots: 2,
-        settings: h.queue.settings });
-      const got = await getUnit(h.db, u.unit.id);
-      expect(got!.state).not.toBe("done");
-      expect(JSON.stringify(got)).toContain("no order");
-      const recs = await pgRecords(h.db, h.time.iso).list("social-study");
-      expect(recs).toEqual([]);
-      await h.close();
-    }, 60_000);
+  const rig = async () => {
+    const { STUDY_KIND } = await import("../src/study-record");
+    const { CLIENT, freshDb, host } = await import("./kit");
+    const db = await freshDb();
+    const h = await host(db, { study: { read: async () => 1,
+      report: (e: unknown) => e } as never });
+    const { pgRecords } = await import("../src/kv");
+    const records = () => pgRecords(h.db, h.time.iso).list("social-study");
+    return { STUDY_KIND, CLIENT, h, records };
+  };
+
+  it("is refused at the door: no unit and no record", async () => {
+    const { STUDY_KIND, CLIENT, h, records } = await rig();
+    await expect(h.queue.enqueue({ client: CLIENT, kind: STUDY_KIND,
+      key: "study:none", payload: {} })).rejects.toThrow("names no order");
+    expect((await h.db.query("select id from queue_units")).rows)
+      .toEqual([]);
+    expect(await records()).toEqual([]);
+    await h.close();
+  }, 60_000);
+
+  it("stored before the rule, fails for good, keeps no record and is "
+    + "told under its own id", async () => {
+    const { STUDY_KIND, CLIENT, h, records } = await rig();
+    const { enqueue, getUnit, workRound } = await import(
+      "@payroll/marketing-queue");
+    const { unitStopped } = await import("../src/stopped");
+    const u = await enqueue(h.db, h.time.ms as never, { id: "u-old",
+      client: CLIENT, kind: STUDY_KIND, priority: 5, payload: {} });
+    await workRound({ db: h.db, now: h.time.ms as never,
+      handlers: h.queue.handlers, id: "w1", slots: 2,
+      onStopped: unitStopped(h), settings: h.queue.settings });
+    const got = await getUnit(h.db, u.unit.id);
+    expect(got!.state).toBe("failed");
+    expect(JSON.stringify(got)).toContain("no order");
+    expect(await records()).toEqual([]);
+    const { pgRecords } = await import("../src/kv");
+    expect(await pgRecords(h.db, h.time.iso).get("senior-queue",
+      `${CLIENT}/stopped/${STUDY_KIND}-u-old`)).toMatchObject(
+      { status: "open" });
+    await h.close();
+  }, 60_000);
 });

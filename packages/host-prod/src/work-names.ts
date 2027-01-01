@@ -92,3 +92,17 @@ export function rowNameOf(u: { kind: string; payload?: unknown }): string {
   if (of === PASS) return u.kind;
   return `${u.kind}-${of((u.payload ?? {}) as unknown)}`;
 }
+
+/** The name for a unit already in the queue. One stored before its kind
+ * had to name its work is named by its kind and its own id, so that its
+ * stop still has a row and the round goes on. */
+export function storedRowName(u: { kind: string; payload?: unknown;
+  id?: string }): string {
+  try {
+    return rowNameOf(u);
+  } catch (e) {
+    if (!u.id) throw e;
+    console.warn(`the unit ${u.id} is named by its id: ${String(e)}`);
+    return `${u.kind}-${u.id}`;
+  }
+}

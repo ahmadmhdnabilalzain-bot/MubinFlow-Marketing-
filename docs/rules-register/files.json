@@ -30462,11 +30462,12 @@
     "// keyed, so that a cut before the row never tells them ",
     "twice"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/two-months-a",
+     "ds.test.ts"
+    ]
    ]
   },
   {

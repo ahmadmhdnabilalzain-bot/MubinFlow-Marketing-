@@ -15,7 +15,7 @@ import type { Unit } from "@payroll/marketing-queue";
 import type { ProdHost } from "./build";
 import { agentOfUnit } from "./config";
 import { CLOSES, GIVEN_UP } from "./day-reads";
-import { rowNameOf } from "./work-names";
+import { storedRowName } from "./work-names";
 import { pgRecords } from "./kv";
 import { serviceHost } from "./service-host";
 
@@ -207,8 +207,8 @@ export const unitRan = (h: ProdHost) =>
     if (!["done", "not-done", "failed"].includes(how)) return;
     return (async () => {
       await over(h, `unwritten-${u.id}`, client);
-      if (how === "done" && !await lostDay(h, client, rowNameOf(u))) {
-        await over(h, rowNameOf(u), client);
+      if (how === "done" && !await lostDay(h, client, storedRowName(u))) {
+        await over(h, storedRowName(u), client);
       }
     })().catch((e) =>
       console.error(`the row of ${kind} was not cleared: ${String(e)}`));
@@ -235,6 +235,9 @@ const CLOSED_BY: Record<string, string> = {
     + "person closes it where the provider settled the payment otherwise.",
 };
 
+const seatOf = (h: ProdHost, u: Work) => rowSeat(agentOfUnit(u,
+  h.config?.kinds) ?? "account-manager", `the unit of kind ${u.kind}`);
+
 /** A unit that is out of tries: told once a day for each client, kind
  * and reason (ids and dates left out of the reason's name). */
 export const unitStopped = (h: ProdHost) =>
@@ -243,13 +246,12 @@ export const unitStopped = (h: ProdHost) =>
       .replace(/\s+/g, " ");
     const client = u.client === "host" ? null : u.client;
     const day = dayOf(h);
-    const agent = rowSeat(agentOfUnit(u, h.config?.kinds),
-      `the unit of kind ${u.kind}`);
+    const agent = seatOf(h, u);
     await tellTeam(h, agent,
       `work-stopped:${u.kind}:${u.client}:${day}:${reason}`, client, u.kind,
       `Work of the kind ${u.kind} for ${u.client} stopped after its last `
       + `try: ${cause}`);
-    await toAgent(h, rowNameOf(u), u.client, agent,
+    await toAgent(h, storedRowName(u), u.client, agent,
       `Work of the kind ${u.kind} stopped after its last try: ${cause}`
       + (CLOSED_BY[u.kind] ?? ""));
     if (client && (WAITED_FOR.includes(u.kind) || /no scope/.test(cause))) {
@@ -262,8 +264,7 @@ export const unitStopped = (h: ProdHost) =>
  * unit; it is not run again and the client is told nothing. */
 export const unitStuck = (h: ProdHost) =>
   async (u: Work & { id: string }, cause: string) => {
-    const agent = rowSeat(agentOfUnit(u, h.config?.kinds),
-      `the unit of kind ${u.kind}`);
+    const agent = seatOf(h, u);
     await tellWork(h, agent, `work-unwritten:${u.id}`,
       u.client === "host" ? null : u.client, u.kind,
       `Work of the kind ${u.kind} for ${u.client} has run and its end `
