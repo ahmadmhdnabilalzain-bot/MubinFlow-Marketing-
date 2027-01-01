@@ -74,7 +74,10 @@ export async function stillWaits(t, who) {
     const { marketingTalkDue } = await import(
       '../../packages/engine/src/marketing/talks.ts');
     // a side's move, also where that side is the manager who asked
-    if ((who !== t.ruler || who === t.asker) && marketingTalkDue(t)) {
+    // a ruling that lets the work stand owes the asker nothing here, and
+    // a road that checks changed work on it all the same is timed as one
+    if ((who !== t.ruler || who === t.asker)
+      && (marketingTalkDue(t) || (who === t.asker && t.stands === true))) {
       return moveWaits(r, t, who);
     }
     return Boolean(t.ruler) && !askedSince(r, t, who, marketingTalkDue);

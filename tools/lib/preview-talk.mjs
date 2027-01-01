@@ -13,7 +13,8 @@ import { agentSeat, doorSeats, filedAs, laterAnswer, metByWork, settleSoFar,
   talkFor,
   spokeOf,
   talksAt, talksUnder, versionTag, wasRuled } from './talk-seats.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
+import { owedCheck } from './talk-asker.mjs';
 import { keepJson, LATER, readKept, settle } from './talks.mjs';
 import { standRow } from './floor-hold.mjs';
 import { holds } from './talk-say.mjs';
@@ -71,7 +72,7 @@ export function previewTalk({ dir, job, concept, ask, orderFile, root: at,
   // while a paid try is left the new picture is what follows the ruling;
   // with none, the writer says what is made in its place, and the
   // director's own yes on those words meets the ruling
-  const act = Object.assign(async (order, t) => {
+  const written = Object.assign(async (order, t) => {
     if (room()) return LATER;
     const said = await lastWords(`The ruling, which you follow: ${order}`,
       work?.());
@@ -79,16 +80,19 @@ export function previewTalk({ dir, job, concept, ask, orderFile, root: at,
     if (!words || t.turns.some((x) => x.text === words)) {
       return sameWork('');
     }
-    const took = await askerCheck(t, judges, { ruling: order, words },
-      store.save);
     // the talk ends saying so: nothing was drawn to the ruling
-    return took ? acted({ event: 'No picture was made: no paid try is left. '
-      + 'The refused picture is used nowhere.', words }) : sameWork('');
+    return acted({ event: 'No picture was made: no paid try is left. '
+      + 'The refused picture is used nowhere.', words });
   }, { counted: true });
+  // the words are kept on the talk until the director has read them
+  const act = checked(written, (t, words) => askerCheck(t, judges,
+    { ruling: ruledText(t), words }, store.save));
   // the last picture read in this run; after a restart that is said
   let last = 'No picture was read in this run: the talk holds its verdicts.';
   const spec = (id, about) => ({ id, channel: 'picture-judge',
-    material: () => last,
+    // words not yet read are what the manager reads in the director's place
+    material: () => owedCheck(store.talks.find((t) => t.id === id) ?? {
+      turns: [] })?.made.words ?? last,
     opener: JUDGE, answerer: MAKER, about, save: store.save, act,
     ...seats, handedOver: true });
   return {
@@ -152,7 +156,9 @@ export function previewTalk({ dir, job, concept, ask, orderFile, root: at,
      * not content, and after three rounds the manager above both rules. */
     async giveUp() {
       const had = talksUnder(store.talks, root).at(-1);
-      if (!had || had.state === 'confirmed') return;
+      if (!had || (had.state === 'confirmed' && !owedCheck(had))) {
+        return;
+      }
       const refused = had.turns.findLast((x) => ['ask', 'again']
         .includes(x.kind)).text;
       return rulingOf(await settle(store.talks, {
