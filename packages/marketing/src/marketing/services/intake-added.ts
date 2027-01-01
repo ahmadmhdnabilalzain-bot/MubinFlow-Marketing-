@@ -3,7 +3,8 @@
 // refused or written over.
 import type { MarketingIntakeChatState } from "@payroll/contract";
 import { marketingKeyedId } from "./common";
-import { marketingMustRow } from "./legal-must-rows";
+import { marketingMustRow, marketingOrderJob }
+  from "./legal-must-rows";
 import type { MarketingStore } from "../ports";
 
 type State = MarketingIntakeChatState;
@@ -68,7 +69,7 @@ async function rowed(store: MarketingStore, st: State, at: string) {
       : tx.create(st.client, "task", marketingMustRow(st.client, id, at,
         `Late words (order ${st.order}): the client wrote after paying, `
         + "or while its payment was open. Read the chat and answer them.",
-        undefined));
+        await marketingOrderJob(tx, st.client, st.order)));
   });
   return r.ok;
 }

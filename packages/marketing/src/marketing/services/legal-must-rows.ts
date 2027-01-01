@@ -25,7 +25,9 @@ const quoted = (value: string) => value.length <= 600
 export const marketingMustRow = (client: string, id: string, at: string,
   todo: string,
   job: string | undefined): MarketingTask => ({ id, client,
-  ...(job === undefined ? {} : { jobNumber: job }),
+  // no job filed yet: said outright, as a strict folder asks (4ki)
+  ...(job === undefined ? { noOrder: true as const }
+    : { jobNumber: job }),
   agent: "account-manager", artifact: "escalation", step: "start",
   version: 1, key: marketingAskRowKey("legal", id), builtFrom: [],
   period: marketingPeriodKey(marketingPeriodFrom(at.slice(0, 10), 30)!),
@@ -34,6 +36,13 @@ export const marketingMustRow = (client: string, id: string, at: string,
 export const marketingMustConsent = (st: MarketingIntakeChatState,
   line: string) =>
   marketingIntakeLine(st.service, line)?.answer === "consent";
+
+/** The number of the order's job, where one is filed. */
+export async function marketingOrderJob(
+  tx: Pick<MarketingStore, "list">, client: string, order: string) {
+  const jobs = await tx.list(client, "job", (j) => j.order === order);
+  return jobs.ok ? jobs.records[0]?.record.number : undefined;
+}
 
 /** What the row asks of the account manager. */
 const asked = (st: MarketingIntakeChatState, line: string) =>

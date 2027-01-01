@@ -8,7 +8,8 @@ import { marketingPackNotes } from "./chat-words";
 import { marketingChatTongue, marketingUnreadNote,
   MARKETING_READ_LIMIT_MS } from "./intake-chat-file";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
-import { marketingMustRow } from "./legal-must-rows";
+import { marketingMustRow, marketingOrderJob }
+  from "./legal-must-rows";
 import type { MarketingStore } from "../ports";
 
 type State = MarketingIntakeChatState;
@@ -54,7 +55,8 @@ export async function marketingUnreadRows(store: MarketingStore,
         : tx.create(st.client, "task", marketingMustRow(st.client, id, at,
           `A file the client sent (order ${st.order}): `
           + `${got.upload.name} could not be read. Open it and say what `
-          + "it holds. Nothing waits on this row.", undefined));
+          + "it holds. Nothing waits on this row.",
+          await marketingOrderJob(tx, st.client, st.order)));
     });
   }
 }
