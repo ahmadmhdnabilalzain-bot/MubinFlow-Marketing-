@@ -2,7 +2,7 @@
 // made only on the client's yes to its exact words, a health business
 // states its wording before paying, and an Arabic-only name is held
 // before payment. The chat and the kit are the real code.
-import { LICENCE }
+import { LICENCE, PERMIT }
   from "../../marketing/tests/marketing/services/true-answers";
 import { marketingLogoLines, marketingLogoOwnList,
   marketingLogoStampWaits, marketingLogoUnstamped, marketingStampLine }
@@ -14,7 +14,7 @@ import { marketingChatKey } from "@payroll/contract";
 import { parseSheet } from "../../business-kit/src/types";
 import { sheetGaps } from "../../business-kit/src/gate";
 import {
-  BRIEF, CLIENT, allOf, chatRig,
+  BRIEF, CLIENT, HELD, allOf, chatRig,
 } from "../../marketing/tests/marketing/services/intake-chat-kit";
 import { logoSheet, type Asked } from "../src/logo-sheet";
 
@@ -51,7 +51,8 @@ const LIST = ["Logo in English and Arabic", "Business cards"];
 async function intake(more: Record<string, string> = {},
   sector = "hospitality", typed = { ...ARABIC, ...more }) {
   const floor = allOf("logo-identity", Object.entries(
-    { ...ANSWERS, ...ARABIC, ...more })
+    { ...ANSWERS, ...ARABIC, ...(sector === "health"
+      ? { permits: PERMIT } : {}), ...more })
     .map(([field, value]) => ({ field, value })))
     .filter((f) => f.value !== "");
   const turn = { say: `Shall we? We deliver: ${LIST.join(", ")}.`, floor,
@@ -59,7 +60,10 @@ async function intake(more: Record<string, string> = {},
     brief: BRIEF, benchmarks: [{ url: "https://example.com/cakes",
       like: "calm" }], assets: { copy: true, photos: false, logo: false },
     deliverables: LIST, ready: true };
-  const rig = await chatRig([() => ({ say: "Tell me." }), () => turn]);
+  // sent back for what is missing, the seat asks the client for it
+  const rig = await chatRig([() => ({ say: "Tell me." }), (i) =>
+    i.notice ? { ...turn, ready: false, say: "One more thing?" }
+      : turn], [HELD]);
   const s = await rig.chat.start({ client: CLIENT, order: "o-1",
     service: "logo-identity" });
   if (!s.ok) throw new Error(`start: ${s.message}`);
@@ -68,7 +72,8 @@ async function intake(more: Record<string, string> = {},
     ...Object.keys(ARABIC).map((k) => typed[k] ?? "")].join("\n"));
   const yes = await rig.chat.confirm(ref, "yes");
   const state = r.ok ? r.state : undefined;
-  return { state: state!, held: r.ok ? "" : r.message, yes,
+  return { state: state!, yes,
+    held: rig.seen.map((i) => i.notice ?? "").join("\n"),
     seen: rig.seen };
 }
 

@@ -6,6 +6,7 @@
 // client, and the pieces it names. No limit ends a talk (5ds). Let by,
 // by name at their callers: a notice of a delay, an answer in a live
 // chat, and what only stops or takes back.
+import { marketingGoneTalks } from "./slot-live";
 import { marketingTalkHeld, type MarketingTalk }
   from "@payroll/engine/marketing";
 import {
@@ -117,8 +118,12 @@ export async function marketingTalkDeliveryRule(ops: Reads,
   client: string, order: MarketingOrderRef):
   Promise<((t: MarketingTalk) => boolean) | null> {
   const m = await meant(ops, client, order);
-  if (m === null) return null;
-  return (t) => holds(t, marketingAboutDelivery(order), m);
+  const all = await ops.list(client, "consult");
+  if (m === null || !all.ok) return null;
+  const gone = await marketingGoneTalks(ops, client,
+    all.records.map((r) => r.record));
+  return (t) => !gone.has(t.id)
+    && holds(t, marketingAboutDelivery(order), m);
 }
 
 /** Why it may not go, or null. */
@@ -130,9 +135,12 @@ export async function marketingTalkShut(ops: Reads, client: string,
   if (open.records.length === 0) return null;
   const m = await meant(ops, client, about.order);
   if (m === null) return UNREAD;
-  const held = (await marketingFigureTalks(ops, client,
-    open.records.map((r) => r.record)))
-    .filter((t) => holds(t, about, m));
+  const talks = open.records.map((r) => r.record);
+  // a gone slot's talk holds nothing of the delivery, only its own work
+  const gone = about.delivery
+    ? await marketingGoneTalks(ops, client, talks) : new Set<string>();
+  const held = (await marketingFigureTalks(ops, client, talks))
+    .filter((t) => !gone.has(t.id) && holds(t, about, m));
   return held.length === 0 ? null : "a talk about it is not yet "
     + `confirmed (${held.map((t) => t.jobNumber ?? t.order ? t.id
       : `${t.id}, which names no order`).join("; ")})`;

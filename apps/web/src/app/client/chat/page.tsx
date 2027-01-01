@@ -114,7 +114,7 @@ export default async function Messages({ searchParams }: {
           + "app-t-small " + (x.id === (asked?.id ?? "website")
             ? "bg-app-sunken font-medium" : "")}
         aria-current={x.id === (asked?.id ?? "website") ? "page"
-          : undefined}>{shortName(x.name[lang])}</Link>)}
+          : undefined}><bdi>{shortName(x.name[lang])}</bdi></Link>)}
     </nav>
     <div className="mt-4"><Notice q={q} />
     </div>

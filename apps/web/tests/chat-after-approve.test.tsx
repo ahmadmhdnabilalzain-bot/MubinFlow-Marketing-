@@ -181,4 +181,14 @@ describe("a repeat buyer", () => {
     expect((await marketingAsks(w.kit.ports.store, CLIENT))
       .filter((a) => a.words.includes("after paying"))).toHaveLength(1);
   });
+  it("keeps words from the brief's reply box left open past paying",
+    async () => {
+      await approved({ order: w.orderId });
+      await markPaid(w.kit, w.orderId);
+      const t = await threadOf(w.owner, CLIENT, "website");
+      expect(t.ok && t.value.reply?.chat).not.toBe("intake");
+      expect(await threadSay(w.owner, CLIENT, { chat: "intake" },
+        "Add our parking.", "website")).toMatchObject({ ok: true });
+      expect(await theirs()).toContain("Add our parking.");
+    });
 });

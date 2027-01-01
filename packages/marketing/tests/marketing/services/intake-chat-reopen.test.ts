@@ -80,7 +80,9 @@ describe("reopen", () => {
       await rig.chat.reopen(CLIENT, "add a second page");
       expect(await rig.chat.handOver(CLIENT)).toMatchObject({ ok: false,
         code: "not-ready" });
-      expect((await rig.chat.confirm(CLIENT, "one more page")).ok).toBe(false);
+      // other words are kept, and hand nothing over
+      await rig.chat.confirm(CLIENT, "one more page");
+      expect((await rig.chat.handOver(CLIENT)).ok).toBe(false);
       expect((await rig.chat.confirm(CLIENT, "Confirmed")).ok).toBe(true);
       const h = await rig.chat.handOver(CLIENT);
       expect(h.ok && h.signed.deliverables.list).toEqual(LIST2);

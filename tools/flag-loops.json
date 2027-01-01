@@ -457,5 +457,13 @@
  "tools/lib/lost-cut-testkit.mjs": [
   {"loop": "writes.length",
    "ends": ["each pass takes one off the list"]}
+ ],
+ "tools/talk-row.mjs": [
+  {"loop": "queue.length",
+   "ends": ["each pass takes one off the queue"]}
+ ],
+ "packages/marketing/src/marketing/services/legal-must-rows.ts": [
+  {"loop": "given(st, \"permits\")",
+   "ends": ["it breaks at the first row number that is not on file"]}
  ]
 }

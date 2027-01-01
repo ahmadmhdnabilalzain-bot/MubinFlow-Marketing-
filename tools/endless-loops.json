@@ -120,5 +120,12 @@
   ["if (still === NO_FURTHER) {"],
   "packages/marketing/src/marketing/services/talk-seen.ts": [
     "if (!got.ok || !got.record.answer) return subject;"
+  ],
+ "packages/marketing/src/marketing/services/intake-added.ts": [
+    "if (w.code !== \"changed\") return w;",
+    "if (st.status === \"open\") return r;"
+  ],
+ "packages/marketing/src/marketing/services/legal-must-rows.ts": [
+    "if (!was.ok) return marketingOk({});"
   ]
 }

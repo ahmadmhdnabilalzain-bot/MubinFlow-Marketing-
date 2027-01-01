@@ -20,6 +20,7 @@ import { marketingBriefUnknownOf } from "./orchestrator-facts";
 import {
   marketingStoredFactsOf,
 } from "./stored-facts";
+import { marketingClientOrders } from "./client-orders";
 import {
   marketingGatherFacts, type MarketingFacts, type MarketingItemFacts,
 } from "./queue-facts";
@@ -77,7 +78,8 @@ async function documentEntries(r: Reads, client: string, today: string,
       paid: x.record.state === "paid" })) : [],
     briefUnknown: marketingBriefUnknownOf(docs.records.map((x) =>
       x.record)),
-    ...marketingStoredFactsOf(docs.records.map((x) => x.record)),
+    ...marketingStoredFactsOf(docs.records.map((x) => x.record),
+      await marketingClientOrders(r, client), today),
     ...(lvl.why ? { hold: lvl.why.reason === "paused" ? "paused" as const
       : "no-plan" as const } : {}) });
   if (!steps.ok) return [];

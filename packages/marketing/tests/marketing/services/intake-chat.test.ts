@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { MarketingSignedIntake } from "@payroll/contract";
 import {
   marketingChatProblems, marketingChatTurnShape, marketingLogoFound,
+  marketingLogoApproved,
   marketingSignIntake,
 } from "../../../src/marketing";
 import {
@@ -19,6 +20,15 @@ const OPEN = { client: CLIENT, order: "o-1", service: "website" as const };
 const ask = (say: string) => () => ({ say });
 const fin = { say: `Shall I send this? ${READBACK}`, floor: NEW_FLOOR,
   brief: BRIEF, brandSource: BRAND_NONE, ...GUARD, ready: true };
+
+/** A client with no brand gave no logo file: the website then waits for
+ * a logo of ours, and stands on it once they approve it. */
+const unfiled = (floor: typeof NEW_FLOOR) =>
+  floor.filter((f) => f.field !== "logoFiles");
+async function ourLogo(rig: Awaited<ReturnType<typeof chatRig>>) {
+  await marketingLogoApproved(rig.r.ports.store, CLIENT,
+    "2026-12-16T09:00:00.000Z");
+}
 
 async function ready(rig: Awaited<ReturnType<typeof chatRig>>) {
   await rig.chat.start(OPEN);
@@ -290,13 +300,14 @@ describe("the brand source (LEDGER 4lu)", () => {
   });
   it("is never none on an upgrade unless the survey found no logo",
     async () => {
-      const give = UPGRADE_FLOOR;
+      const give = unfiled(UPGRADE_FLOOR);
       const rig = await heldRig([ask("Site?"), () => ({ say: "Looking.",
         floor: give, brief: BRIEF }), ask("I see your site."),
       () => ({ say: `Do you have a logo? ${READBACK}`,
         brandSource: BRAND_NONE, ...GUARD, ready: true }),
       ask("Is that your logo on the site?")]);
       await rig.chat.start(OPEN);
+      await ourLogo(rig);
       await rig.chat.reply(CLIENT, SITE);
       const r = await rig.chat.reply(CLIENT, "no logo, I think");
       expect(r.ok && r.state.ready).toBe(false);
@@ -307,8 +318,14 @@ describe("the brand source (LEDGER 4lu)", () => {
   it("is carried by the signed intake, existing or none", async () => {
     for (const b of [BRAND_NONE, BRAND_OWN]) {
       const rig = await heldRig([ask("x"), () => ({ ...fin,
-        brandSource: b })]);
-      await ready(rig);
+        brandSource: b, floor: b === BRAND_NONE ? unfiled(NEW_FLOOR)
+          : NEW_FLOOR })]);
+      if (b === BRAND_NONE) {
+        await rig.chat.start(OPEN);
+        await ourLogo(rig);
+        const r = await rig.chat.reply(CLIENT, "Everything, in one go.");
+        expect(r.ok, r.ok ? "" : r.message).toBe(true);
+      } else await ready(rig);
       await rig.chat.confirm(CLIENT, "Confirmed");
       const h = await rig.chat.handOver(CLIENT);
       expect(h.ok && h.signed.brandSource).toMatchObject(b);
@@ -420,10 +437,12 @@ describe("the logo the survey found (LEDGER 4lx, 4lz-a)", () => {
     const run = async (logos: { address: string; hint: "icon" }[],
       noLogo: boolean) => {
       const rig = await heldRig([ask("Site?"), () => ({ say: "Looking.",
-        floor: give, brief: BRIEF }), ask("I see."), () => ({ ...fin,
+        floor: unfiled(give), brief: BRIEF }), ask("I see."),
+      () => ({ ...fin,
         floor: [], brandSource: BRAND_NONE, noLogo }),
       ask("Is that your logo?")], [HELD], { logos: { logos } });
       await rig.chat.start(OPEN);
+      await ourLogo(rig);
       await rig.chat.reply(CLIENT, SITE);
       const r = await rig.chat.reply(CLIENT, "I have no logo");
       return r.ok && r.state.ready;

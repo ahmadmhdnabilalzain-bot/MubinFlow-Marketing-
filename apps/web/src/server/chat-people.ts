@@ -5,6 +5,7 @@
 import path from "node:path";
 import { MARKETING_SIGNUP_SERVICES } from "@payroll/contract";
 import { createIntakeReader, sdkSee } from "@payroll/marketing-intake-reader";
+import { logoColours } from "@payroll/marketing-intake-reader/colours";
 import {
   runnerAdjustAgent, runnerConceptAgent, runnerIntakeSeats,
   runnerSceneAgent, runnerScopeAgent, runnerIntakeLooker,
@@ -42,7 +43,8 @@ export function runnerChatPeople(
   } };
   return { ...seats, watch, looker: runnerIntakeLooker(cfg, seats.stats),
     second: runnerSecondSeatOf(root, seats.stats),
-    reader: createIntakeReader({ see: sdkSee() }).reader };
+    reader: createIntakeReader({ see: sdkSee() }).reader,
+    colours: logoColours };
 }
 
 // the knowledge pool of the service the document came in through

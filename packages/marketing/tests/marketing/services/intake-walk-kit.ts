@@ -1,5 +1,6 @@
 // The walk's world: dice, what a client says, files whose words matter
 // and whose reads are slow, fail or never end, and what must always hold.
+import { marketingChatKey } from "@payroll/contract";
 import { marketingListMissing, marketingRecordOf }
   from "../../../src/marketing";
 import { marketingMustRuled }
@@ -114,9 +115,33 @@ export async function settled(c: Walked, turned: boolean) {
   return undefined;
 }
 
-/** Looks, and sometimes presses Approve, before each write of the chat. */
+/** As the chat desk does for every client's message: while the chat is
+ * open and their words have no reply, the turn is run again. */
+export async function deskResumes(c: Walked) {
+  for (let n = 0; n < 4; n += 1) {
+    const st = await c.record();
+    if (st.status !== "open" || st.turns.at(-1)?.from !== "client") return;
+    await c.h.chat.resume(CLIENT);
+  }
+}
+
+/** Words from another tab land on a chat that still owes an answer. */
+async function movedOn(c: Walked) {
+  const key = marketingChatKey(CLIENT, "website");
+  const had = await c.store.get(CLIENT, "intake-chat", key);
+  const last = had.ok ? had.record.turns.at(-1) : undefined;
+  // on an approved chat a client's words reopen it: never written so
+  if (had.ok && had.record.status === "open" && last?.from === "client") {
+    await c.store.replace(CLIENT, "intake-chat", { ...had.record,
+      turns: [...had.record.turns, { ...last, text: "One more thing." }],
+    }, had.version);
+  }
+}
+
+/** Looks, and sometimes presses Approve or lands another act, before
+ * each write of the chat. */
 export function betweenWrites(c: Walked, roll: () => number,
-  look: () => Promise<void>) {
+  other: () => number, look: () => Promise<void>) {
   const write = c.store.transaction.bind(c.store);
   let inside = false;
   c.store.transaction = (async (...a: Parameters<typeof write>) => {
@@ -125,6 +150,7 @@ export function betweenWrites(c: Walked, roll: () => number,
       try {
         if (roll() < 0.1) await c.h.chat.approve(CLIENT);
         await look();
+        if (other() < 0.05) await movedOn(c);
       } finally {
         inside = false;
       }

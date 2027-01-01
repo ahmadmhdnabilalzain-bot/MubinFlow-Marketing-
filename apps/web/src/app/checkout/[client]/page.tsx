@@ -84,35 +84,40 @@ export default async function Checkout({ params, searchParams }: {
       (x) => x.for === "client").map((x) => askLabel(x))} /> : null}
     <Card><form action={orderService} className="flex flex-col gap-2">
       <input type="hidden" name="client" value={client} />
-      <label className="grid gap-1 text-sm">{held("start")}
+      <label className="grid gap-1 text-sm">
+        <span dir="auto">{held("start")}</span>
         <input type="date" name="start" required dir="ltr"
           defaultValue={uaeDayAt()} min={uaeDayAt()}
           className="min-h-11 rounded-xl border border-line px-3" />
       </label>
-      <label className="grid gap-1 text-sm">{held("days")}
+      <label className="grid gap-1 text-sm">
+        <span dir="auto">{held("days")}</span>
         <input type="number" name="days" required min={1} max={366}
           step={1} inputMode="numeric" dir="ltr"
           className="min-h-11 rounded-xl border border-line px-3" />
       </label>
       <fieldset className="grid gap-1 text-sm" data-testid="services">
-        <legend>{held("servicePick")}</legend>
+        <legend dir="auto">{held("servicePick")}</legend>
         {SERVICE_CHATS.filter((x) => x.launch && x.intake).map((x) =>
           <label key={x.id} className="flex min-h-11 items-center gap-2">
             <input type="radio" name="service" value={x.intake!} required
               defaultChecked={x.intake === chosen} />
-            {x.name[locale === "ar" ? "ar" : "en"]}</label>)}
+            <span dir="auto">
+              {x.name[locale === "ar" ? "ar" : "en"]}</span></label>)}
       </fieldset>
       {order && order.state !== "paid" && !order.held ? <fieldset
         className="grid gap-1 text-sm" data-testid="changes">
-        <legend>{change("title")}</legend>
+        <legend dir="auto">{change("title")}</legend>
         {[["own", order.id], ["more", "new"]].map(([k, v]) => <label
           key={k} className="flex min-h-11 items-center gap-2">
           <input type="radio" name="changes" value={v} required />
-          {change(k as "own" | "more")}</label>)}
+          <span dir="auto">
+            {change(k as "own" | "more")}</span></label>)}
       </fieldset> : null}
       <button data-testid="order-service"
         className={"min-h-11 rounded-xl border border-line px-3 "
-          + "text-start hover:bg-wash"}>{held("order")}</button>
+          + "text-start hover:bg-wash"}>
+        <span dir="auto">{held("order")}</span></button>
     </form></Card>
     {unnamed ? <Card data-testid="order">
       <PayStep client={client} order={order!.id} action={startPayment}
@@ -125,7 +130,7 @@ export default async function Checkout({ params, searchParams }: {
         <span>{range(locale, order.period.start, order.period.end)}</span>
         </h2>
       {!w.shows(order) ? <p className="mt-3 text-sm"
-        data-testid="price-later">{held("priceLater")}</p>
+        data-testid="price-later" dir="auto">{held("priceLater")}</p>
       : <table className="mt-3 w-full text-sm"><tbody>
         {order.lines.map((l, i) => <tr key={i}
           className="border-t border-line">
@@ -138,12 +143,13 @@ export default async function Checkout({ params, searchParams }: {
           </td>
           <td className="text-end" dir="ltr">{aed(l.netFils)}</td></tr>)}
         <tr className="border-t border-line font-semibold">
-          <td colSpan={2}>{t("total")}</td>
+          <td colSpan={2}><span dir="auto">{t("total")}</span></td>
           <td className="text-end" dir="ltr" data-testid="gross">
             {aed(order.grossFils)}</td></tr></tbody></table>}
       {order.state === "paid" ? <p className="mt-3" role="status">
-        {t("paid")} <Link className="underline"
-          href={`/invoices/${client}`}>{t("invoices")}</Link></p>
+        <bdi>{t("paid")}</bdi> <Link className="underline"
+          href={`/invoices/${client}`}><bdi>{t("invoices")}</bdi>
+        </Link></p>
         : <PayStep client={client} order={order.id} action={startPayment}
           received={order.held?.why}
           waiting={paying.ok ? null : paying.code}
@@ -154,7 +160,7 @@ export default async function Checkout({ params, searchParams }: {
             : payMend(paying.code, order.service
               ?? "", order.id)} />}
       {!gate.ok && !order.held ? <p className="mt-2 text-xs text-ink-3"
-        data-testid="gate">{t("held")}</p> : null}
+        data-testid="gate" dir="auto">{t("held")}</p> : null}
     </Card> : null}
   </Frame>;
 }

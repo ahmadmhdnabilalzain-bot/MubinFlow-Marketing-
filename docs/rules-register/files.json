@@ -25974,10 +25974,11 @@
   },
   {
    "id": "packages/field-library/src/match.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* stay); one of three letters or fewer must be the whole ",
+    "/** Never a stem: \"hospitality\" is no hospital. */ ⏎ * ",
+    "stay); one of three letters or fewer must be the whole ",
     "word. Arabic"
    ],
    "check": "code",
@@ -27585,6 +27586,21 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/study-trade.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// chat's list is never a word of theirs. With no field ",
+    "from any, one row"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/study.ts",
    "rules": 1,
    "kinds": "all",
@@ -27854,6 +27870,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/intake-reader/src/colours.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// an SVG or a picture. What cannot be drawn gives none, ",
+    "never a guess."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/intake-reader/tests/colours.test.ts"
    ]
   },
   {
@@ -28977,6 +29006,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/calendar-numbers.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A new version of an order's calendar never drops the ",
+    "number of a slot"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/changes-post.ts",
    "rules": 2,
    "kinds": "all",
@@ -29568,6 +29612,23 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/marketing/services/date-row.test.ts"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/doc-pick.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A slot's work never takes another slot's document: it ",
+    "would build on"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/one-finder.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/task-built-o",
+     "rder.test.ts"
+    ]
    ]
   },
   {
@@ -30176,12 +30237,12 @@
     "packages/marketing/src/marketing/services/intake-chat-fi",
     "elds.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** One clean line, whole: a caller that has a maximum ",
-    "refuses what passes ⏎ * questions). Counted, never ",
-    "enforced by the chat. */"
+    "refuses what passes ⏎ // their own logo on the line is ",
+    "their brand: never \"none\" (4lu)"
    ],
    "check": "code",
    "evidence": [
@@ -30497,11 +30558,12 @@
     "* \"ok\", \"approve\", \"نعم\", \"موافق\"). The reviewer's yes ",
     "must stand"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/worker-scan.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -30657,6 +30719,25 @@
    ]
   },
   {
+   "id": [
+    "packages/marketing/src/marketing/services/intake-logo-co",
+    "lours.ts"
+   ],
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// as code counted them when it came in: never an empty ",
+    "list (4lu)."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-gate-",
+     "logo-brand.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-logo.ts",
    "rules": 2,
    "kinds": "logo-and-identity",
@@ -30710,8 +30791,8 @@
    "kinds": "all",
    "words": [
     "// A permit asked for and never answered is counted by the ",
-    "turns alone, ⏎ * A must with its answer in hand waits only ",
-    "on the closing read, which"
+    "turns alone, ⏎ * asked. A must with its answer in hand ",
+    "waits only on the closing read,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30887,11 +30968,12 @@
    "words": [
     "* quotes their own words, never the seat's value. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/brief-yes-do",
+     "or.test.ts"
+    ]
    ]
   },
   {
@@ -32380,6 +32462,27 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/slot-live.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* key no calendar names is not a slot's, and is never ",
+    "gone. */ ⏎ /** The client's calendars. Unread is never ",
+    "\"nothing is gone\". */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/slot-pulled-",
+     "talks.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/slot-pulled.",
+     "test.ts"
+    ]
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/social-report-",
     "check.ts"
@@ -32484,6 +32587,22 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/stored-facts.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* order never lifts another's hold, and an ended order's ",
+    "holds nothing."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/stored-facts",
+     ".test.ts"
+    ]
    ]
   },
   {
@@ -32712,8 +32831,8 @@
      "ail.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/talk-figures",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/slot-pulled-",
+     "talks.test.ts"
     ]
    ]
   },
@@ -33098,8 +33217,8 @@
      "ar.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/figures-wire",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/expected-of-",
+     "order.test.ts"
     ]
    ]
   },

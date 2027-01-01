@@ -49,17 +49,21 @@ describe("confirming", () => {
       .toBe("[the client pressed Approve]");
     expect((await rig.chat.handOver(CLIENT)).ok).toBe(true);
   });
-  it("refuses anything else in plain, friendly words", async () => {
-    const rig = await confirmable();
+  it("keeps any other words in the chat, and confirms nothing", async () => {
     for (const no of ["Confirmed, but add a blog", "maybe", ""]) {
-      const r = await rig.chat.confirm(CLIENT, no);
-      expect(r).toMatchObject({ ok: false, code: "not-a-yes" });
-      if (!r.ok) expect(r.message).toMatch(/press Approve, or say yes/);
-      if (!r.ok) expect(r.message).not.toMatch(
-        /intake|reviewer|process|record|gate|required/i);
+      const rig = await confirmable();
+      await rig.chat.confirm(CLIENT, no);
+      const st = await rig.chat.state(CLIENT);
+      if (!st.ok) throw new Error("no state");
+      expect(st.record.status, no).toBe("open");
+      expect(st.record.confirmedAt, no).toBeUndefined();
+      // what they typed is never dropped
+      if (no) {
+        expect(st.record.turns.some((t) => t.from === "client"
+          && t.text === no), no).toBe(true);
+      }
+      expect((await rig.chat.handOver(CLIENT)).ok, no).toBe(false);
     }
-    const st = await rig.chat.state(CLIENT);
-    expect(st.ok && st.record.status).toBe("open");
   });
   it("says nothing of the process when it is not ready yet", async () => {
     const rig = await heldRig([() => ({ say: "What does the business do?" })]);
@@ -101,10 +105,11 @@ describe("the permit", () => {
       ready(noLicence, { words: "A dental clinic in Dubai", id: "health" })]);
     await rig.chat.start(OPEN);
     const r = await rig.chat.reply(CLIENT, "A dental clinic");
-    expect(r).toMatchObject({ ok: false, code: "agent-refused" });
+    // the seat never asks it: the app does, and nothing is ready
+    expect(r.ok && r.state.ready).toBe(false);
     const st = await rig.chat.state(CLIENT);
     if (!st.ok) throw new Error("no state");
-    expect(st.record.notice).toMatch(/permits/);
+    expect(st.record.turns.at(-1)!.text).toMatch(/needs a permit/);
     expect(marketingChatMissing(st.record)).toEqual(["permits"]);
     // a software house needs no permit (5dq)
     const soft = { ...st.record, sector: "software" };

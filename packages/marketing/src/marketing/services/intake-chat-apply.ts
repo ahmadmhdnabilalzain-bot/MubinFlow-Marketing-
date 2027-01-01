@@ -27,6 +27,8 @@ import {
   marketingFloorOf, marketingIntakeSpoke as spoke, tooLong,
 } from "./intake-chat-floor";
 import { marketingLogoListed } from "./intake-logo";
+import { marketingColourless, marketingLogoColoured }
+  from "./intake-logo-colours";
 import {
   marketingPositioningTaken, marketingPositioningUnshown,
 } from "./intake-chat-positioning";
@@ -189,9 +191,13 @@ function brandOf(st: MarketingIntakeChatState,
   if (t.brandSource === undefined) {
     return { value: st.brandSource, problems: [] as string[] };
   }
-  const p = MarketingBrandSource.safeParse(t.brandSource);
+  const read = marketingLogoColoured(st, t.brandSource);
+  const p = MarketingBrandSource.safeParse(read);
   const unsure = p.success && p.data.kind === "existing"
     && !p.data.confirmedByClient;
+  if (marketingColourless(read)) return { value: st.brandSource, problems: [
+    "brandSource: their logo file gave no colours we can read: ask them "
+    + "once for their brand colours and record them"] };
   if (!p.success || unsure) return { value: st.brandSource, problems: [
     "brandSource: existing needs the logo, colours and the client's "
     + "confirmation (confirmedByClient true); none is {kind: none}"] };
@@ -252,7 +258,6 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     ...(f.musts ? { musts: f.musts } : {}),
     ...(f.askedLogo ? { askedLogo: f.askedLogo } : {}),
     ...(f.permitUnclear ? { permitUnclear: f.permitUnclear } : {}),
-    ...permitAsked(st, f.floor, t),
     askedBack: marketingAsking(st, f.sentBack, t.asksBack),
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
@@ -277,13 +282,6 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   return { ok: true, state: kept, site: f.site,
     wantsReview: t.ready === true };
 }
-
-/** Where the permit was first asked for, while none is on record. */
-const permitAsked = (st: MarketingIntakeChatState,
-  floor: MarketingIntakeChatState["floor"], t: { asking?:
-  string[] | undefined }) => t.asking?.includes("permits")
-  && floor["permits"] === undefined && st.permitAsked === undefined
-  ? { permitAsked: st.turns.length } : {};
 
 /** What outlives a refused turn: the words a guard sent back, and an
  * answer the client took back, to confirm. */

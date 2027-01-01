@@ -1,6 +1,7 @@
 // The one reader of due talks (LEDGER 5dp): the host timer calls it. A
 // talk held by silence is due at its own time; then each seat due is
 // asked once. It makes nothing and pays for nothing, and no count ends a talk.
+import { marketingGoneTalks } from "./slot-live";
 import { MARKETING_TALK_FAILED,
   marketingTalkNeedsPerson, marketingTalkNoes, marketingTalkStillAsks,
   marketingTalkWake,
@@ -82,7 +83,8 @@ const wentUp = (was: MarketingTalk, now: MarketingTalk) =>
  * is due, else as it is. The caller stores it before asking. */
 export async function marketingTalkWoken(store: MarketingStore,
   client: string, t: MarketingTalk, at: string): Promise<MarketingTalk> {
-  if (!isDue(t, at)) return t;
+  if (!isDue(t, at)
+    || (await marketingGoneTalks(store, client, [t])).size) return t;
   const { talk, who } = marketingTalkWake(t, at);
   if (who === undefined || talk === t) return t;
   if (toTell(t)) {
@@ -102,7 +104,10 @@ export async function marketingTalksWake(store: MarketingStore,
   const l = await store.list(client, "consult",
     (c) => isDue(c, at, clientAt));
   if (!l.ok) throw new Error(`the talks could not be read: ${l.message}`);
+  const gone = await marketingGoneTalks(store, client,
+    l.records.map((r) => r.record));
   for (const { record, version } of l.records) {
+    if (gone.has(record.id)) continue;
     const ask = askers[record.channel];
     if (!ask) {
       unasked.push(record.id);

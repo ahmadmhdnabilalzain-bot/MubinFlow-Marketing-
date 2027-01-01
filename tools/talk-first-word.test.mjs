@@ -16,6 +16,8 @@ const FIRST_WORD = [
 const SERVICES = 'packages/marketing/src/marketing/services';
 const KNOWN = {
   [`${SERVICES}/council-rehearsal.ts`]: 'reads our own prompt, no reply',
+  [`${SERVICES}/intake-guards.ts`]:
+    'a client typing that they have none of a thing, no ruling',
   'packages/arabic-gate/src/protocol.ts':
     "a reader's VERDICT field, not a ruling",
 };

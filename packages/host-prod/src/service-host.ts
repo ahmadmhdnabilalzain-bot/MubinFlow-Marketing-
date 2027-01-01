@@ -7,6 +7,7 @@ import { pgRecords } from "./kv";
 import type { FilmCheck } from "@payroll/marketing-worker-service";
 import { profileCheck } from "./check";
 import { orderFileBusy } from "./order-file-lock";
+import { finishOpen } from "./finish-jobs";
 import {
   marketingBilling, marketingMeter, marketingOrchestrator,
 } from "@payroll/marketing/marketing";
@@ -110,6 +111,7 @@ export function serviceHost(h: ProdHost, site = h.launch):
       + "held_reason like 'payment:%'))"))
       .rows.map((x) => String(x.client)),
     fileBusy: (client) => orderFileBusy(h.db, client),
+    finishing: (client, key, job) => finishOpen(h.db, client, key, job),
     runDue: async () => {
       const all = await h.ports.store.operatorViewClientIds();
       if (!all.ok) return { ok: false, message: all.message };

@@ -48,7 +48,7 @@ function people(lines: Lines) {
 
 async function talk(lines: Lines, ports: Ports = marketingMemoryHost({
   start: "2026-12-16T09:00:00.000Z" }).ports, order = "o-1",
-client = "demo-bakery") {
+client = "demo-bakery", until?: "permit") {
   const at = { client, service: "website" };
   const who = people(lines);
   await chatAct(ports, who, { kind: "start", order, ...at });
@@ -60,22 +60,30 @@ client = "demo-bakery") {
     files: [{ name: "logo.svg", bytes: new TextEncoder().encode(
       "<svg xmlns='http://www.w3.org/2000/svg'/>") }] });
   const view = () => chatView(ports, client, at.service);
+  const kept = async () => {
+    const had = await ports.store.get(client, "intake-chat",
+      marketingChatKey(client, "website"));
+    if (!had.ok) throw new Error(had.message);
+    return had.record;
+  };
   // one question a turn: yes to each consent as it is asked
   const agree = async () => {
     for (let n = 0; n < 4; n += 1) {
       if ((await view())?.ready) break;
+      if (until && (await kept()).permitAsked !== undefined) break;
       await say("Yes.");
     }
   };
   await agree();
   const confirm = () => chatAct(ports, who, { kind: "confirm", ...at,
     text: "Confirmed", shown: MARKETING_NO_LIST_SHOWN });
-  return { say, agree, confirm, view,
+  return { say, agree, confirm, view, kept,
     ready: async () => (await view())?.ready };
 }
 
 /** A real order on which the client says this of the licence. */
-async function real(licence: string) {
+async function real(licence: string | null, more: Lines = {},
+  until?: "permit") {
   // each case its own records: the host is kept for the process
   const kept = (globalThis as { __mubin?: { config?: unknown; kit?:
     Promise<{ close(): Promise<void> }> | undefined } }).__mubin;
@@ -86,8 +94,8 @@ async function real(licence: string) {
   }
   const w = await jobWorld({ before: true });
   // the permit is in hand: its own row is not what these cases are about
-  const lines: Lines = { licence, permits: PERMIT };
-  const t = await talk(lines, w.kit.ports, w.orderId, CLIENT);
+  const lines: Lines = { licence, permits: PERMIT, ...more };
+  const t = await talk(lines, w.kit.ports, w.orderId, CLIENT, until);
   const rows = async () => (await marketingAsks(w.kit.ports.store, CLIENT))
     .filter((x) => x.words.includes("licence"));
   const pay = async () => (await w.w.flow.pay(CLIENT, w.orderId,
@@ -133,12 +141,50 @@ const NONES = ["None.", "We have none yet.", "We don't have one.",
   "لا يوجد", "ما عندنا رخصة"];
 
 describe("a legal must of the order", () => {
-  it.each(["licence", "permits"])("%s unanswered: not ready, and the "
-    + "yes is refused", async (field) => {
-    const t = await talk({ [field]: null });
+  it("the licence unanswered, asked twice over: payment stays shut",
+    async () => {
+      const t = await real(null);
+      for (const word of ["Yes.", "Yes."]) await t.say(word);
+      expect(await t.ready()).toBe(false);
+      expect(await t.confirm()).toMatchObject({ ok: false });
+      expect(await t.pay()).toBe(false);
+    }, 240_000);
+
+  it("a permit holds nothing: asked again after one unclear answer, "
+    + "one team row after two, marked when the number comes", async () => {
+    const t = await real(GIVEN, { permits: null }, "permit");
+    const rows = async () => (await marketingAsks(t.w.kit.ports.store,
+      CLIENT)).filter((x) => x.words.includes("permit number"));
+    const asked = async () => (await t.kept()).turns
+      .filter((x) => x.from === "agent" && /permit/i.test(x.text)).length;
+    expect(await asked()).toBe(1);
+    await t.say("Maybe.");
     expect(await t.ready()).toBe(false);
     expect(await t.confirm()).toMatchObject({ ok: false });
-  });
+    expect(await t.pay()).toBe(false);
+    expect(await asked()).toBe(2);
+    expect(await rows()).toEqual([]);
+    await t.say("Not sure about that.");
+    expect(await t.ready()).toBe(true);
+    const [row, ...others] = await rows();
+    expect(others).toEqual([]);
+    expect(row!.words).toMatch(/We asked: ".*permit.*\?.*"/is);
+    expect(row!.words).toContain("Maybe.");
+    expect(row!.words).toContain("Not sure about that.");
+    expect(await t.confirm()).toMatchObject({ ok: true });
+    expect(await t.pay()).toBe(true);
+    t.lines["permits"] = PERMIT;
+    await chatAct(t.w.kit.ports, people(t.lines), { kind: "reopen",
+      client: CLIENT, service: "website", text: PERMIT });
+    await t.say(`Here it is: ${PERMIT}`);
+    // closed: no open row, and the one row says why
+    expect(await rows()).toEqual([]);
+    const all = await t.w.kit.ports.store.list(CLIENT, "task",
+      (x) => x.todo.includes("Permit question"));
+    expect(all.ok && all.records.map((r) => r.record)).toMatchObject([{
+      state: "done", todo: expect.stringContaining(
+        "A permit number was given since.") }]);
+  }, 240_000);
 
   it.each(NONES)("answered %s, then gives it: paid only then",
     async (none) => {

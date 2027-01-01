@@ -8,8 +8,10 @@ import { describe, expect, it } from "vitest";
 import { marketingAskAnswer } from "../../../src/marketing";
 import { CLIENT } from "./intake-chat-kit";
 import { again, licence, rest, talk } from "./intake-gate-kit";
-import { betweenWrites, broken, CHAT, dice, type Fate, isPaid, PADDING,
-  pay, settled, walked, WORDS, yesAgain } from "./intake-walk-kit";
+import {
+  betweenWrites, broken, CHAT, deskResumes, dice, type Fate, isPaid,
+  PADDING, pay, settled, walked, WORDS, yesAgain,
+} from "./intake-walk-kit";
 
 const SEEDS = Number(process.env["SEEDS"] ?? 300);
 const STEPS = 10;
@@ -56,7 +58,8 @@ async function walk(seed: number, tally: Tally) {
     c.sent.files.push(name);
     await afterYes("file");
     return c.h.chat.upload(CLIENT, [{ name,
-      bytes: new TextEncoder().encode(`${inside} ${name}`) }], "");
+      bytes: new TextEncoder().encode(`${inside} ${name}`) }], "")
+      .then(() => deskResumes(c));
   };
   /** Until the file is listed, or its sending is over. */
   const listed = async (name: string, sending: Promise<unknown>) => {
@@ -75,10 +78,12 @@ async function walk(seed: number, tally: Tally) {
     c.sent.words.push(words);
     // kept words are never answered as if they were not
     if (!r.ok && r.code === "changed") note(`kept words: ${r.message}`);
+    await deskResumes(c);
     turned = true;
   };
   await say("Here is the rest.", { ...answers, ready: false }, false);
-  betweenWrites(c, roll, async () => note(await broken(c, order, ruled)));
+  betweenWrites(c, roll, dice(seed + SEEDS),
+    async () => note(await broken(c, order, ruled)));
   const seat = (words: string | undefined) => {
     const full = roll() < 0.6;
     // a seat does not always map what was said onto the line
@@ -185,6 +190,7 @@ async function walk(seed: number, tally: Tally) {
         await afterYes("words");
         const r = await c.h.chat.confirm(CLIENT, words);
         c.sent.words.push(words);
+        await deskResumes(c);
         turned = true;
         ruled = false;
         if (!r.ok && r.code !== "agent-refused") {
@@ -219,10 +225,16 @@ async function walk(seed: number, tally: Tally) {
   const all = { ...answers, floor: [...answers.floor,
     { field: "licence", value: "DED 4432" }] };
   // told to leave the held line to the reader, it then leaves it out
-  for (const [words, turn] of [["Our licence is DED 4432", all],
-    ["That is all.", answers], ["That is all.", answers]] as const) {
+  // words from another tab may follow a yes, which is then asked again
+  const more = ["That is all.", answers] as const;
+  for (const [words, turn] of [["Our licence is DED 4432", all] as const,
+    ...Array<typeof more>(7).fill(more)]) {
     for (const h of c.slow.splice(0)) h.free();
-    await say(words, turn, false);
+    // words from another tab left them unanswered: they say it again
+    for (let k = 0; k < 3; k++) {
+      await say(words, turn, false);
+      if ((await c.record()).turns.at(-1)?.from !== "client") break;
+    }
     await c.h.chat.approve(CLIENT);
     if ((await c.door(order)).length === 0) break;
   }

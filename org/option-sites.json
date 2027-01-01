@@ -93,6 +93,10 @@
   }
  ],
  "exempt": [
+  {"dir": "apps/web/src/server",
+    "file": "chat-desk-state.ts", "export": "failedShown",
+    "why": ["says which line shows that a try failed; nothing is offered",
+      "to pick"]},
   {"dir": "packages/marketing/src/marketing/services",
     "file": "order-words.ts", "export": "marketingWordsShown",
     "why": ["lays out what was said, for the manager to read before a",
@@ -131,7 +135,8 @@
   {"dir": "tools/lib", "file": "preview-kept.mjs",
     "export": "shown",
     "why": ["copies the one picture of a round to preview.png; no set"]},
-  {"dir": "packages/marketing/src/marketing/services", "file": "intake-chat.ts",
+  {"dir": "packages/marketing/src/marketing/services",
+    "file": "intake-confirm.ts",
     "export": "MARKETING_NO_LIST_SHOWN",
     "why": ["a mark that the caller's page showed no list; it shows nothing"]},
   {"dir": "packages/marketing/src/marketing/services",

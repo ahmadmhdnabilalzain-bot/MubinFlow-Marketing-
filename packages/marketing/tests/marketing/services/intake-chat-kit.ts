@@ -1,7 +1,7 @@
 // The rig of the intake chat tests: the made-up site of the survey
 // tests behind a fake viewer, an agent that plays a script and a
 // reviewer that plays a list of verdicts; both keep what they got.
-import { LICENCE } from "./true-answers";
+import { branded, LICENCE } from "./true-answers";
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
 } from "@payroll/contract";
@@ -112,8 +112,8 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
     const filed = said.floor?.map((f) => f.field === "logoFiles"
       && f.value.includes("logoFiles")
       ? { ...f, file: i.state.uploads[0]!.ref } : f);
-    const out = studied(i, filed
-      ? { ...said, floor: heldAlready(i, filed) } : said);
+    const out = studied(i, branded(i.state, filed
+      ? { ...said, floor: heldAlready(i, filed) } : said));
     return first && spoke && i.state.sector === undefined
       && out.sector === undefined ? { ...out, sector: SECTOR } : out;
   };
@@ -164,7 +164,8 @@ export async function chatRig(steps: Script[],
     saying?: () => string[] | undefined;
     honest?: MarketingIntakeReviewer;
     /** A file reader of the test's own, and how long it may take. */
-    read?: MarketingIntakeChatDeps["reader"]; readLimitMs?: number } = {}) {
+    read?: MarketingIntakeChatDeps["reader"]; readLimitMs?: number;
+    profile?: MarketingIntakeChatDeps["profile"] } = {}) {
   const r = await t9Rig({ site: { world: worldAnswers(worldPages(),
     o.logos ?? {}) } });
   const s = scripted(...steps);
@@ -175,6 +176,7 @@ export async function chatRig(steps: Script[],
     ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
       text: new TextDecoder().decode(bytes) }) } : {}),
     ...(o.read ? { reader: o.read } : {}),
+    ...(o.profile ? { profile: o.profile } : {}),
     ...(o.readLimitMs ? { readLimitMs: o.readLimitMs } : {}) });
   /** The client always names its favourite page, so the references the
    * scripts record are ones the client typed (LEDGER 4pj). */

@@ -3,6 +3,8 @@
 // order's (month two of a client once cited month one's video brief).
 import { describe, expect, it } from "vitest";
 import type { MarketingStep } from "@payroll/engine/marketing";
+import { marketingPickDoc } from
+  "../../../src/marketing/services/doc-pick";
 import { marketingStepOrder } from "../../../src/marketing/services/job-of";
 import {
   marketingStepBuilt,
@@ -70,5 +72,34 @@ describe("two social orders side by side in one month", () => {
       expect(names(marketingStepBuilt(s, view, order?.jobNumber)))
         .toContain(`content-calendar@${version}`);
     }
+  });
+});
+
+describe("a slot's task takes no other slot's document", () => {
+  const mine = "rim-202701-003", other = "rim-202701-002";
+  const plan = (key: string) => ({ key, jobNumber: ONE, period: "2027-01",
+    envelope: { artifact: "generation-plan", version: 1 } });
+  const s = { kind: "start", artifact: "design-deliverable", version: 1,
+    period: "2027-01", key: mine } as MarketingStep;
+  const view = (docs: object[]) => ({ docs,
+    have: docs.map((d: any) => ({ ...d.envelope, key: d.key,
+      period: d.period })) }) as unknown as MarketingView;
+
+  it("is built from its own slot's plan or from none", () => {
+    expect(names(marketingStepBuilt(s, view([plan(other)]), ONE)))
+      .toEqual([]);
+    expect(names(marketingStepBuilt(s, view([plan(other), plan(mine)]),
+      ONE))).toEqual(["generation-plan@1"]);
+  });
+
+  it("picks the same document whatever the store's order", () => {
+    const rows = [plan(other), plan(mine)].map((record) => ({ record }));
+    const at = { artifact: "design-deliverable", key: mine,
+      period: "2027-01", jobNumber: ONE };
+    for (const list of [rows, [...rows].reverse()]) {
+      expect(marketingPickDoc(list as never, at)?.record)
+        .toMatchObject({ key: mine });
+    }
+    expect(marketingPickDoc([rows[0]] as never, at)).toBeNull();
   });
 });

@@ -1,6 +1,7 @@
 // The engine's list of open steps for a view, with the triggers that
 // call for work. The reviewers asked are those in scope; a version that
 // carries Arabic is marked so, and the engine adds the Arabic editor.
+import { marketingLiveBody } from "./slot-live";
 import { marketingHaveOf } from "./orchestrator-facts";
 import { marketingSameOrder } from "./order-of";
 import { marketingKeptAll } from "./talks-read";
@@ -60,7 +61,8 @@ function released(v: MarketingView) {
       ...(d.key === undefined ? {} : { key: d.key }),
       // its own, never that of another document of the same version
       period: d.period ?? v.period,
-      body: d.body }));
+      body: d.envelope.artifact === "content-calendar"
+        ? marketingLiveBody(d, v.docs) : d.body }));
 }
 
 /** The order of the document that opened a step: the one it is on, or

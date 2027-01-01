@@ -77,13 +77,16 @@ import {
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
 import { marketingStoredOnce } from "./chat-once";
-import { marketingPermitCounted } from "./intake-permit";
+import { MARKETING_PERMIT_BACK, marketingPermitAsk,
+  marketingPermitCounted, marketingPermitMarked,
+  marketingPermitUnasked } from "./intake-permit";
 import { marketingActionsFault, marketingActionsKept }
   from "./intake-chat-actions";
 import { marketingFormFault, marketingFormGuide }
   from "./intake-chat-order-form";
 import { marketingProofPictures } from "./intake-prove";
-import { marketingLateRead } from "./intake-late-read";
+import { marketingLateRead, marketingReadFailed }
+  from "./intake-late-read";
 import { marketingStandingPrint, marketingRecordOf } from "./intake-verdict";
 import { marketingReadApply, marketingReadLines }
   from "./intake-chat-read";
@@ -110,11 +113,14 @@ type Run = { was: State; cur: State; notice: string | undefined;
   /** The consent field was asked for once more. */
   consentAsked?: boolean;
   nameAsked?: boolean;
+  /** The permit question was sent back to the seat once. */
+  permitSent?: boolean;
   /** A seat gave no answer: the turn is no try (chat-silence.ts). */
   fault?: unknown;
   /** The watch, already reading beside the final review. */
   reading?: Promise<MarketingWatchVerdict | Error> | undefined };
-type Go = "again" | "stop" | "on";
+/** "ask": the app puts the permit question itself. */
+type Go = "again" | "stop" | "on" | "ask";
 
 /** What the agent last said: every part of a long reply. */
 function lastSaid(st: State): string {
@@ -186,8 +192,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   async function review(st: State, at: string, words?: string) {
     d.step?.("checking-brief");
     const talk = { client: st.client, order: st.order, at };
-    const work = reviewInput(
-      await marketingWithoutRemoved(d.profile, st));
+    const kept = await marketingWithoutRemoved(d.profile, st);
+    const work = reviewInput(kept);
     const asked = await marketingIntakeAsked(d.ports.store,
       { ...talk, words, work });
     if (asked.unread) return { error: asked.unread };
@@ -196,7 +202,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const input = { ...work, ...(open.length ? { open } : {}),
       record: marketingRecordOf(st), lines: marketingReadLines(st) };
     const shown = { ...input, lines: await marketingProofPictures(
-      d.ports.files, st.client, input.lines) };
+      d.ports.files, kept, input.lines) };
     const ask = () => d.reviewer(shown).catch(asError);
     let v = await ask();
     // a verdict on open points carries the reviewer's own words, and a
@@ -329,6 +335,12 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       r.cur = await marketingResearched(d.research, r.cur, at);
     }
     if (a.site) return "again";
+    if (marketingPermitUnasked(r.cur, t)) {
+      if (r.permitSent) return "ask";
+      r.permitSent = true;
+      r.notice = MARKETING_PERMIT_BACK;
+      return "again";
+    }
     return a.wantsReview ? "review" : "on";
   }
 
@@ -393,7 +405,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const unasked = await marketingColleagueAsked(d.ports.store, r.cur, t,
       at);
     if (unasked) return marketingRefuse("store-failed", unasked);
-    const next = await late(r, { ...r.cur, turns: [...kept, ...said] });
+    const next = await late(r, { ...r.cur,
+      ...marketingPermitMarked(r.cur, t), turns: [...kept, ...said] });
     delete (next as { notice?: string }).notice;
     delete (next as { silences?: number }).silences;
     if (r.sa && r.sa !== before) {
@@ -412,7 +425,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   }
 
   const late = (r: Run, st: State) => marketingLateRead(d.reviewer, st,
-    () => reviewInput(r.cur));
+    () => reviewInput(r.cur),
+    marketingReadFailed(d.ports.store, r.cur, () => stamp(d.ports)));
 
   const heard = (r: Run, at: string) => marketingChatHeard(d.ports.store,
     r.cur.client, `intake/${r.cur.service}`, r.was.silences, at);
@@ -574,6 +588,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       if (go === "safe") return safely(r, at, base, files, known);
       if (go === "stop") break;
       if (go === "on") return close(r, t, at, sw, base, secret);
+      if (go === "ask") {
+        return close(r, { ...marketingPermitAsk(r.cur),
+          secretSeen: t.secretSeen }, at, sw, base, secret);
+      }
       if (r.notice) why.add(r.notice);
     }
     return r.fault ? quiet(r, base) : hold(r, base);
