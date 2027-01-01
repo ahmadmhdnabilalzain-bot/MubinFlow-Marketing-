@@ -1,9 +1,9 @@
 # Handover
 
-Updated: 2027-01-01T17:00Z
+Updated: 2027-01-01T18:55Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
-and task 3 are on main, nine proofs there passed; two mends are open. File
+and task 3 are on main, nine proofs there passed; their mends are open. File
 renewed every 2 hours (5en). The owner is awake since 02:51Z. Their order of
 17:45Z stands (5eo): finish all five tasks, each tested, green, merged and
 proven on main; then save this file and wait for their next word.
@@ -34,70 +34,64 @@ stands here or in the files below.
 9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
    needed, finish all five tasks today, archive the finished ones.
 
-## NOW, 1 JANUARY 2027, 17:00Z
+## NOW, 1 JANUARY 2027, 18:55Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, checked
   77 of 77 and proven before it (`docs/verification/task3-proof/before-main-*`).
-- STEP 2 AND TASK 3 ARE NOT "DONE". All nine proofs on main PASS
-  (`after-main-*` there); main's own check 77 of 77 green at 16:36Z.
-- TWO MENDS go in before they are done, all from task 4's 920c6363e8:
-  1. First chat, `claude/w-chat-gates` 679d37e210 (2gk4rTo8o345jBYriQ).
-  The eight rulings of 15:00Z are built. The looker (the lead's own agent,
-  tree rev6) walked it: NOT SAFE, three faults left. RULED 16:50Z, being
-  built: words typed under an unpaid brief go to THAT brief, never to an
-  older paid order's chat; words in ANY box, the confirm box of a stale tab
-  too, take the one road that keeps them; a second bare yes on an approved
-  or handed-over brief is answered yes; our bracket lines never show to a
-  client; two answers while the permit alone holds payment make it unclear.
-  It merges `claude/w-join-4` itself; then the looker walks it again.
-  2. Talks. THE RULE stands at the head of `talk-calls.ts`. Joined on
-  `claude/w-join-4` 3bc351d3ea with steps 3 and 4, the dated tests, one
-  stall mended (the manager's second no in the checker's place) and nine
-  small test reds. Full check 53158697205 runs on the older 680f786739: its
-  one red still open is the 30-day road. Still out:
-  - `claude/w-join-4-road` (the lead's own agent, tree rev4): that road.
-  RULED: a signed piece with no file is told once a post (never while its
-  export is on its way); TikTok and X cannot give back a lost day. Traced
-  now: a post never published, a month 2 plan that stands blocked.
-  - `claude/w-talk-whole-4` (worker 4, 2gXixRDe4RrbHqewgN): two more stalls
-  (a ruling the engine refuses; silence at a due ruling) and the last roads
-  of kept work. NEVER TAKE 1356530df7: it makes a card test hang.
-  - `claude/w-talk-whole-2` 7a24eba3fb (worker 2, 2ctvoXV3EVDzgLyXeZ): a
-  paid website order the hard way, not yet through once.
-  - `claude/w-talk-roads-3` (worker 3, 2dZBSRezTd2M5ezsYT): kept work on the
-  other roads; not pushed yet.
-  - Worker 1 (2fPSbuzpABQ3phnLpj) reviews 8126d9d8e7..3bc351d3ea: orders,
-  standstill, nothing twice. It changes nothing.
-  RULED: a side's yes holds only for the SAME ruling words on the SAME
-  work, and its own later question withdraws it; made work is kept until
+- STEP 2 AND TASK 3 ARE NOT "DONE": all nine proofs on main PASS
+  (`after-main-*` there), main's own check is 77 of 77 green, but mends of
+  the talks and the first chat go in first.
+- THE ONE JOINED VERSION IS `claude/w-join-4`, pushed at 5d0c9a67d8. It holds
+  task 4 (`claude/w-every-task-2` a75be312da), the talks, the orders and the
+  kept-work mends of today, each read and its tests rerun by the lead. In
+  the lead's tree rev3, tested now and pushed when green: 0f7e8e0967 =
+  that plus
+  - `claude/w-chat-gates` be2430195c (first chat, 2gk4rTo8o345jBYriQ): the
+  looker's seven faults mended; the looker walks it again in tree rev6;
+  - `claude/w-talk-roads-5` c57efc006a (2fHTC1iQwior726yeX): only a clear yes
+  passes a card's picture;
+  - `claude/w-talk-whole-2` 3951592cad (2ctvoXV3EVDzgLyXeZ): a paid website
+  order the hard way, through to the hand-over
+  (`docs/verification/task3-mends/website-hard.txt`);
+  - `claude/w-talk-whole-4` 0cea0d66c4 (2gXixRDe4RrbHqewgN).
+- STILL OUT, then the version is final:
+  - the 30-day road (the lead's own agent, tree rev4,
+  `claude/w-join-4-road`): red only at step 20, two talks left open a road;
+  - results of wide runs: workers 1 (2fPSbuzpABQ3phnLpj, all of marketing),
+  3 (2dZBSRezTd2M5ezsYT, all tools) and 4 (table of every checked road).
+- THEN: quick doors, random talks, a full check by hand, every proof on that
+  exact head, one pull request, merge, proof on main. Tell the owner of
+  the duties no step does and of what is not built (private notes): a paid
+  picture whose run died is told after an hour and, settled by a person, is
+  made again; fetching that same picture is NOT built.
+- Full check 53158697205 of the older 680f786739: 69 passed, 12 red, each
+  cause known and mended but the road's step 20. 53178675790 (2be45ac8bf)
+  was stopped by the lead at 18:41Z as outdated: 7 passed, the road red.
+  GitHub gives three machines at a time: a full check takes hours.
+- RULED, in force: a side's yes holds only for the SAME ruling words on the
+  SAME work, its own later question withdraws it; made work is kept until
   its checker has read it, never bought twice, silence costs no try; a
   checker silent four times, then the ruler, then each seat above reads the
   work; a person's release buys one answer of the manager; "not due" is
-  never a no.
-- RULED 04:25Z, for mend 3 and task 4 alike: a piece or matter belongs to
-  the PAID order of its service that ran ON ITS DATE; an ended order counts
-  for its own time only; two alike or none: held, one row, the team names
-  it. One table of eight cases in both; one reader stays at the join.
-- TESTS BOUND TO A DECEMBER DATE are red since 1 January, on main too: the
-  test's clock is pinned, never the product changed. All suites are run ten
-  days ahead on `claude/w-test-dates` 840778f634 (2dqaQxp1hYZsZcdyPA).
+  never a no. NEVER TAKE 1356530df7. TikTok and X cannot give back a lost
+  day. Two slots of one calendar are two posts, one picture or not; a
+  renamed slot is its earlier post; another order's post with the file is
+  one row. Words under an unpaid brief go to THAT brief.
+- RULED 04:25Z: a piece or matter belongs to the PAID order of its service
+  that ran ON ITS DATE; an ended order counts for its own time only; two
+  alike or none: held, one row, the team names it.
+- TESTS BOUND TO A DECEMBER DATE are red on main since 1 January: the test's
+  clock is pinned on w-join-4, never the product changed.
 - The limit of sessions is shared with their jewelry project: not touched.
 - How to run them: `docs/briefs/next-lead/2-proof.md`, with
   `claude/w-prove` a15e6052e4, then step 2's `proof-tools.patch`, then
   `docs/verification/task3-proof/runner-mends.patch` (after the clean-up
   read both patches from commit 783e564d98).
-- Task 4: `claude/w-every-task-2` a75be312da: 960 tasks listed, one door for
-  each kind of task; ONE function says same order, yes, no or unknown;
-  unknown waits with one row; two orders' revisions are added up; a slot is
-  posted once; a closed order posts nothing. Read and accepted by the lead
-  08:38Z. `claude/w-join-4` holds it with the talks. When the first chat
-  and the branches above are in, w-join-4 is the version: quick doors,
-  full check, proof on that head, one pull request, merge, proof on main.
-  Tell the owner of the duties no step does (private notes).
-- Task 5: `claude/w-clean-join` d4049eab5d (2dqaQxp1hYZsZcdyPA): the
-  clean-up already laid on the joined version. Joined last, after
-  task 4; on a clash take theirs and run its delete tool again;
-  a short last look (2dZBSRezTd2M5ezsYT), own check, merge, proof.
+- Task 5: `claude/w-clean-join` 7d13fc18c9 (2dqaQxp1hYZsZcdyPA): the
+  clean-up laid on 680f786739; takes the final version when the lead names
+  it. Joined last, after task 4; on a clash take theirs and run its delete
+  tool again; a short last look (2dZBSRezTd2M5ezsYT), own check, merge,
+  proof.
   A thing stays only with a live caller, a sold line or an order; skills/ is
   not touched (and is no caller); kept screens: Insurance Brokers and
   Projects only (5do).
