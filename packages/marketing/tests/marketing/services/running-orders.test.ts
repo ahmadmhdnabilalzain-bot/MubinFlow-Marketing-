@@ -2,6 +2,10 @@
 // ended, of its service and of its period; only two of one service and
 // period are held, on one row the team answers with the job number.
 import { describe, expect, it } from "vitest";
+import { marketingTalkOpen, marketingTalkRaise }
+  from "@payroll/engine/marketing";
+import { marketingTalksTakeUp }
+  from "../../../src/marketing/services/talks-take-up";
 import { marketingMemoryStore } from "../../../src/marketing/memory/store";
 import { marketingTalkAbout }
   from "../../../src/marketing/services/matter-order";
@@ -26,7 +30,10 @@ function client(orders: Order[]) {
     "intake-chat": orders.map((o) => ({ client: "c1", order: o.id,
       service: o.service, turns: [{ from: "client", text: o.words,
         at: `${o.paid ?? "2026-11-01"}T10:00:00.000Z` }] })),
-    "job-history": [], task: [{ id: "task-1", artifact: "content-calendar",
+    "job-history": [], document: [{ jobNumber: "C-0001-J002", body: {},
+      envelope: { artifact: "client-brief", status: "signed-off",
+        version: 1, clientApproval: {} } }],
+    task: [{ id: "task-1", artifact: "content-calendar",
       client: "c1", period: "2026-11-01-30d", todo: "the month" }] };
   const task = async () => ({ ok: true, version: 1,
     record: rows["task"]![0] });
@@ -35,8 +42,9 @@ function client(orders: Order[]) {
       ? task() : s.get(c, kind as never, key)
     : k !== "list" ? Reflect.get(s, k)
     : (c: string, kind: string, keep?: never) => kind in rows
-        ? Promise.resolve({ ok: true, records: rows[kind]!.map((record) =>
-          ({ record, version: 1 })) })
+        ? Promise.resolve({ ok: true, records: rows[kind]!
+          .filter((r) => !keep || (keep as (x: object) => boolean)(r))
+          .map((record) => ({ record, version: 1 })) })
         : s.list(c, kind as never, keep) });
 }
 const read = async (store: ReturnType<typeof client>, about: object) =>
@@ -117,3 +125,38 @@ it("an intake chat's talk is ruled on its own order", async () => {
   expect(shown).toContain("SECOND");
   expect(shown).not.toContain("FIRST");
 });
+
+it("a held talk goes on at the next wake after the team's answer",
+  async () => {
+    const AT = "2026-11-10T09:00:00.000Z";
+    const base = client([social("s1", "FIRST"), social("s2", "SECOND")]);
+    const filed: { todo: string }[] = [];
+    const s = new Proxy(base, { get: (t, k) => k !== "create"
+      ? Reflect.get(t, k) : (c: string, kind: string, rec: never) =>
+        kind === "task" ? Promise.resolve({ ok: !!filed.push(rec) })
+          : t.create(c, kind as never, rec) });
+    const up = marketingTalkRaise(marketingTalkOpen({ id: "talk-1",
+      client: "c1", channel: "consult", opener: "account-manager",
+      to: "marketing-strategist", question: "Q", askerTask: "task-1",
+      consultTask: "task-1" }, AT));
+    if (!up.ok) throw new Error(up.why);
+    await s.create("c1", "consult", { ...up.talk, unshown: true });
+    const rows = async () => {
+      const l = await s.list("c1", "alarm");
+      return l.ok ? l.records : [];
+    };
+    await marketingTalksTakeUp(s, "c1", AT);
+    await marketingTalksTakeUp(s, "c1", AT);
+    expect(filed).toHaveLength(0);
+    expect((await rows()).map((r) => r.record.subject))
+      .toEqual(["which order talk-1"]);
+    const [row] = await rows();
+    await s.replace("c1", "alarm", { ...row!.record, answer: {
+      by: "account-manager", kind: "action", at: AT,
+      words: "C-0001-J002" } }, row!.version);
+    await marketingTalksTakeUp(s, "c1", AT);
+    expect(filed.length).toBeGreaterThan(0);
+    expect(filed[0]!.todo).toContain("SECOND");
+    expect(filed[0]!.todo).not.toContain("FIRST");
+    expect((await rows())[0]!.record).toHaveProperty("closedAt");
+  });
