@@ -4,7 +4,8 @@ import { MARKETING_INTAKE_FIELDS } from "@payroll/contract";
 import { marketingMemoryHost } from "@payroll/marketing/marketing";
 import { chatAct, chatView } from "../src/server/chat-run";
 import { chatStandIn } from "../src/server/chat-standin";
-import { logoFiles } from "./logo-send";
+import { logoFile } from
+  "../../../packages/marketing/tests/marketing/services/true-answers";
 import { STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
@@ -22,7 +23,7 @@ describe("the chat stand-in", () => {
     const reply = await chatAct(ports, who, { client: C, service,
       // a logo order is for a client who has none
       ...(service === "logo-identity" ? { kind: "reply" }
-        : { kind: "upload", files: logoFiles() }), text:
+        : { kind: "upload", files: [logoFile()] }), text:
         "A home bakery. Yes to all of these. https://example.com/ "
         + `@walkcafe ${STORY}` } as never);
     expect(reply.message ?? "").toBe("");

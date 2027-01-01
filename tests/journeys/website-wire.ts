@@ -2,6 +2,8 @@
 // chat run for real over the production store (its agent and reviewer
 // are recorded stand-ins, 4sm), confirmed by the client and handed over
 // as the signed intake the flow's `init` opens the order file from.
+import { LICENCE } from
+  "../../packages/marketing/tests/marketing/services/true-answers";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -37,7 +39,7 @@ const own = (lang: Lang) => [
   { field: "domain", value: "None yet: we will buy demobakery.ae" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "enquiries", value: "WhatsApp, answered by Noor" },
-  { field: "licence", value: "Trade licence 1234567, Dubai" }];
+  { field: "licence", value: LICENCE }];
 /** The whole list, the walk's own words over the stand-in's. */
 const floor = (lang: Lang) => {
   const mine = own(lang);

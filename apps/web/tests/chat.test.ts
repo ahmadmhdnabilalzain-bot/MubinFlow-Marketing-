@@ -15,10 +15,14 @@ import {
 } from "../src/server/chat-run";
 import { ACTIONS, allOf, holding, opening, verdicts, STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
-import { logoFiles, naming } from "./logo-send";
+import { named, logoFile } from
+  "../../../packages/marketing/tests/marketing/services/true-answers";
 import { ASKED, DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 // no page here: the test declares that it shows no list
+/** The attached file named on the logo line, as the seat does. */
+const naming = (agent: MarketingIntakeAgent): MarketingIntakeAgent =>
+  async (i) => named(i.state.uploads, await agent(i));
 const shownNone = { shown: MARKETING_NO_LIST_SHOWN };
 
 const C = "demo-bakery";
@@ -61,7 +65,7 @@ describe("the chat page's hand-over gate", () => {
         { say: "Do you have photos?" }) };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       await act(ports, who, { kind: "upload", client: C,
-        files: logoFiles(), text: `all, I like example.com. ${STORY}` });
+        files: [logoFile()], text: `all, I like example.com. ${STORY}` });
       const v = await chatView(ports, C);
       expect(v).toMatchObject({ status: "open", ready: false });
       expect(await act(ports, who, { kind: "confirm", ...shownNone, client: C,
@@ -79,7 +83,7 @@ describe("the chat page's hand-over gate", () => {
           ...GUARD }) };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       await act(ports, who, { kind: "upload", client: C,
-        files: logoFiles(), text: `all, I like example.com. ${STORY}` });
+        files: [logoFile()], text: `all, I like example.com. ${STORY}` });
       expect((await chatView(ports, C))?.ready).toBe(true);
       expect((await act(ports, who, { kind: "hand-over", client: C })).ok)
         .toBe(false);
@@ -100,7 +104,7 @@ describe("the chat page's hand-over gate", () => {
       text: "x" })).toMatchObject({ ok: false, code: "no-chat" });
     await act(ports, who, { kind: "start", client: C, order: "o-1" });
     await act(ports, who, { kind: "upload", client: C,
-      files: logoFiles(), text: `all, I like example.com. ${STORY}` });
+      files: [logoFile()], text: `all, I like example.com. ${STORY}` });
     expect(await act(ports, who, { kind: "reopen", client: C,
       text: "x" })).toMatchObject({ ok: false, code: "not-confirmed" });
     await act(ports, who, { kind: "confirm", ...shownNone, client: C,
@@ -126,7 +130,7 @@ describe("the chat page's hand-over gate", () => {
       reviewer: noChatReviewer };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       const r = await act(ports, who, { kind: "upload", client: C,
-        files: logoFiles(), text: `all, I like example.com. ${STORY}` });
+        files: [logoFile()], text: `all, I like example.com. ${STORY}` });
       expect(r.message).toMatch(/reviewer failed.*not connected/);
     });
 });

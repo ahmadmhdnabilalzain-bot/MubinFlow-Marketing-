@@ -6,6 +6,8 @@
 // 4ts) and the intake agent's turns (recorded, 4sm). No paid call, no
 // real account, nothing published, nobody contacted. LOGO_LAUNCH_OUT
 // keeps the printed story of the walk.
+import { LICENCE } from
+  "../../packages/marketing/tests/marketing/services/true-answers";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -63,7 +65,7 @@ const SAID = (l: Lang) => [
   { field: "approver", value: "Noor approves within a day" },
   { field: "files", value: "SVG and PNG" },
   { field: "launch", value: "Sunday 3 January" },
-  { field: "licence", value: "Trade licence 1234567, Dubai" },
+  { field: "licence", value: LICENCE },
   // what both languages' files print, in the client's own words
   { field: "services", value: "Custom cakes, Cupcakes" },
   ...Object.entries(OWN_ARABIC).map(([field, value]) =>

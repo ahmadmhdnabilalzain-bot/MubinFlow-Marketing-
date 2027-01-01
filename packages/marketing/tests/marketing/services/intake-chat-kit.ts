@@ -1,6 +1,7 @@
 // The rig of the intake chat tests: the made-up site of the survey
 // tests behind a fake viewer, an agent that plays a script and a
 // reviewer that plays a list of verdicts; both keep what they got.
+import { LICENCE } from "./true-answers";
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
 } from "@payroll/contract";
@@ -216,7 +217,7 @@ export function inFull(service: MarketingIntakeService, field: string,
   if (line?.ruled) return CANONICAL[field] ?? "none";
   if (line?.oneOf) return line.oneOf[0]!;
   // a licence has its number
-  if (field === "licence") return `DED licence 100200, ${said}`;
+  if (field === "licence") return `${LICENCE}, ${said}`;
   const words = line?.minWords ?? 0;
   const times = 1 + Math.floor(words / said.split(" ").length);
   return Array.from({ length: times }, () => said).join(", ");

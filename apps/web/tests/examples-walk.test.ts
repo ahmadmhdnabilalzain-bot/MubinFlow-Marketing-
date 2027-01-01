@@ -11,7 +11,8 @@ import {
 } from "@payroll/marketing/marketing";
 import { chatAct, chatView } from "../src/server/chat-run";
 import { chatStandIn } from "../src/server/chat-standin";
-import { logoFiles } from "./logo-send";
+import { logoFile } from
+  "../../../packages/marketing/tests/marketing/services/true-answers";
 import { STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
@@ -52,7 +53,8 @@ async function yesToTheRest(ports: Parameters<typeof chatAct>[0],
 
 /** Their first message, with their logo where they have one. */
 const sent = (service: string) => service === "logo-identity"
-  ? { kind: "reply" } : { kind: "upload", files: logoFiles() };
+  ? { kind: "reply" as const }
+  : { kind: "upload" as const, files: [logoFile()] };
 
 async function talk(service: string, words: string, p:
   ReturnType<typeof people>) {

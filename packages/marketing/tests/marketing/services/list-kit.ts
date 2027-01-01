@@ -7,13 +7,14 @@ import {
 import { marketingIntakeLine }
   from "../../../src/marketing/services/intake-lines";
 import { inFull } from "./intake-chat-kit";
+import { LICENCE } from "./true-answers";
 
 const AT = "2026-12-07T09:00:00.000Z";
 const RECORDS = ["assets", "deliverables"];
 const HASH = "a".repeat(64);
 /** The lines a maker reads by their shape; the rest are words. */
 export const SHAPED: Readonly<Record<string, string>> = {
-  names: "Noor Oven", language: "english", licence: "DED licence 100200",
+  names: "Noor Oven", language: "english", licence: LICENCE,
   publicPhone: "+971 4 555 0182", publicEmail: "hello@noor-oven.example" };
 
 /** A value a line may hold: a line with a list takes one of its names. */

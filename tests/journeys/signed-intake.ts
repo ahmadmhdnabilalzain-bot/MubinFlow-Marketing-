@@ -19,6 +19,8 @@ import {
 } from "../../packages/contract/src";
 import { allOf, holding, inFull, opening, yesReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
+import { logoFile, named as namedOn } from
+  "../../packages/marketing/tests/marketing/services/true-answers";
 import { loadFixture } from
   "../../packages/contract/tests/marketing-fixture";
 import { POSITIONING, wholeTurn } from
@@ -102,24 +104,14 @@ export function turnsOf(s: MarketingIntakeService, site: string) {
         : {}) }];
 }
 
-const LOGO_NAME = "logo.svg";
-const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 10">'
-  + '<rect width="40" height="10" fill="#0E3A53"/></svg>';
-/** The client's logo, attached in the chat as a client does. */
-export const logoFile = () =>
-  ({ name: LOGO_NAME, bytes: new TextEncoder().encode(LOGO) });
-
-/** As the seat must: the logo line is recorded from the attached file,
- * which it names; with no file it records none. A logo order is for a
- * client who has none: its line stays as they said it. */
-export function named(t: MarketingIntakeAgentTurn,
-  i: MarketingIntakeAgentInput): MarketingIntakeAgentTurn {
-  const file = i.state.uploads.find((u) => u.name === LOGO_NAME)?.ref;
-  if (!t.floor || i.state.service === "logo-identity") return t;
-  return { ...t, floor: file
-    ? t.floor.map((f) => f.field === "logoFiles" ? { ...f, file } : f)
-    : t.floor.filter((f) => f.field !== "logoFiles") };
-}
+/** The attached file named on the logo line, and no logo line before
+ * one is attached. A logo order is for a client who has none: its line
+ * stays as they said it. */
+export const named = (t: MarketingIntakeAgentTurn,
+  i: MarketingIntakeAgentInput): MarketingIntakeAgentTurn =>
+  i.state.service === "logo-identity" ? t
+    : namedOn(i.state.uploads, t, "leave");
+export { logoFile };
 
 /** The client answers, says yes and the intake is handed over. */
 export async function signedChat(w: World, client: string, order: string,

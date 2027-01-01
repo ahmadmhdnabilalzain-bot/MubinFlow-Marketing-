@@ -11,11 +11,15 @@ import { memoryRecords } from "@payroll/marketing-worker-service";
 import { marketingIntakeLine }
   from "../../../packages/marketing/src/marketing/services/intake-lines";
 import { chatAct, type ChatPeople } from "../src/server/chat-run";
-import { logoFiles, naming } from "./logo-send";
+import { named, logoFile, LICENCE } from
+  "../../../packages/marketing/tests/marketing/services/true-answers";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 import { STORY, yesReviewer } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
+/** The attached file named on the logo line, as the seat does. */
+const naming = (agent: MarketingIntakeAgent): MarketingIntakeAgent =>
+  async (i) => named(i.state.uploads, await agent(i));
 const at = "2026-12-20T09:00:00.000Z";
 const S = "search-optimisation" as const, C = "c1";
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
@@ -33,7 +37,7 @@ function people(said: Record<string, string>): ChatPeople {
   const lines = () => [...f.required, ...f.optional]
     .filter((x) => !(heard && consent(x))).map((field) => ({
     field, value: said[field] ?? (field === "notReady" ? "nothing"
-      : field === "licence" ? "DED licence 100200"
+      : field === "licence" ? LICENCE
       : `answer for ${field}`),
     // a consent line says the answer and the question that asked for it
     answer: "yes" as const, question: "Tell me about it." }));
@@ -72,7 +76,7 @@ async function handOver(said: Record<string, string>, onFile?: string) {
     if (!w.ok) throw new Error(w.message);
   };
   for (const [kind, more] of [["start", {}],
-    ["upload", { files: logoFiles(),
+    ["upload", { files: [logoFile()],
       text: `all, I like example.com. ${STORY}` }],
     ["confirm", { text: "Confirmed",
       // the page showed no list to approve

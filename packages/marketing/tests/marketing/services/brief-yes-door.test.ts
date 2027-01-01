@@ -16,8 +16,10 @@ const SERVICES = ["website", "logo-identity", "organic-social",
 async function world(service: (typeof SERVICES)[number]) {
   let rec: any;
   const store = {
-    get: async () => rec ? { ok: true, record: rec, version: 1 }
-      : { ok: false },
+    // no row of our team's is on file
+    get: async (_c: string, kind: string) => rec && kind !== "task"
+      ? { ok: true, record: rec, version: 1 }
+      : { ok: false, code: "not-found" },
     create: async (_c: string, _k: string, r: any) => {
       rec = r; return { ok: true };
     },

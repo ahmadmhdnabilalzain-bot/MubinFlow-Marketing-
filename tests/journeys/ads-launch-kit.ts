@@ -23,6 +23,8 @@ import { wholeTurn } from
 import { allOf, holding, opening, yesReviewer }
   from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { logoFile, named } from "./signed-intake";
+import { LICENCE } from
+  "../../packages/marketing/tests/marketing/services/true-answers";
 
 export const PLATFORMS: AdsPlatform[] = ["meta", "tiktok", "google"];
 export const DAY = 864e5, D0 = Date.UTC(2026, 11, 21);
@@ -119,8 +121,8 @@ const FLOOR = [["contact", "Noor, 0500000001"], ["offer", "Custom cakes "
 ["channels", "Instagram, TikTok, Google"], ["budget", "AED 18000 a month"],
 ["audience", "Families in Dubai and Sharjah"], ["language", "English "
   + "and Arabic"], ["destination", "WhatsApp"], ["access", "Admin held"],
-["launch", "Monday 21 December"], ["licence", "Trade licence "
-  + "1234567, Dubai"]].map(([field, value]) => ({ field, value }));
+["launch", "Monday 21 December"],
+["licence", LICENCE]].map(([field, value]) => ({ field, value }));
 const DELIVER = ["3 platforms, your ad budget of AED 18000 a month, paid "
   + "to the platforms", "ads shown first"];
 
