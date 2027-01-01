@@ -53,7 +53,8 @@ function mayRender(env: MarketingToolEnv, piece: string, route: string):
     + "this piece's video or design deliverable renders it, in its task");
 }
 
-async function planSigned(env: MarketingToolEnv, piece: string):
+/** Whether the order's own production plan is signed. */
+export async function marketingPlanSigned(env: MarketingToolEnv, piece: string):
   Promise<MarketingToolAnswer | null> {
   const { run, ports } = env;
   // A site build has no production plan: its renders are bounded by
@@ -92,7 +93,7 @@ type Ctx = { env: MarketingToolEnv; i: MarketingMediaRenderInput;
 export async function marketingToolRender(env: MarketingToolEnv,
   i: MarketingMediaRenderInput): Promise<MarketingToolAnswer> {
   const early = mayRender(env, i.piece, i.route)
-    ?? await planSigned(env, i.piece);
+    ?? await marketingPlanSigned(env, i.piece);
   if (early) return early;
   const { run, ports } = env;
   const now = await ports.clock.now();

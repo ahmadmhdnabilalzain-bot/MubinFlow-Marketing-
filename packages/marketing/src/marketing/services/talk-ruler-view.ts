@@ -2,6 +2,7 @@
 // brief, the client's own words and the work, each whole. A client who
 // never wrote is said to have written nothing; a part that should be
 // there and cannot be read is a fault, told.
+import { marketingMine } from "./piece-work";
 import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import {
   marketingSeenText, type MarketingTalk,
@@ -47,22 +48,24 @@ async function workOf(tx: MarketingStoreOps, t: MarketingTalk) {
     throw new Error(`the work is gone: task ${asking} (${got.message})`);
   }
   const task = got?.record;
-  const docs = await tx.list(t.client, "document", (d) =>
-    (t.jobNumber === undefined || d.jobNumber === t.jobNumber)
-    && (task
+  const found = await tx.list(t.client, "document", (d) =>
+    (task
       ? d.envelope.artifact === task.artifact && d.key === task.key
         && d.envelope.version === task.version
       : refs.some((r) => d.envelope.artifact === r.artifact
         && d.envelope.version === r.version)));
-  if (!docs.ok) throw new Error(`the work: ${docs.message}`);
-  if (docs.records.length === 0 && !task) {
+  if (!found.ok) throw new Error(`the work: ${found.message}`);
+  const rows = found.records.map((r) => r.record);
+  const docs = t.jobNumber === undefined ? rows
+    : await marketingMine(tx, t.client, task?.key, rows, t);
+  if (docs.length === 0 && !task) {
     throw new Error("the work is gone: none of the documents the talk "
       + "names can be read");
   }
-  return docs.records.length === 0
+  return docs.length === 0
     ? `This ${task!.artifact} is not filed yet. What was asked for: `
       + task!.todo
-    : docs.records.map(({ record: d }) => `${d.envelope.artifact}@`
+    : docs.map((d) => `${d.envelope.artifact}@`
       + `${d.envelope.version}: ${JSON.stringify(d.body)}`).join("\n");
 }
 

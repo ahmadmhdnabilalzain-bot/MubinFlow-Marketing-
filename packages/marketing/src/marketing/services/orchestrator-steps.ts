@@ -51,6 +51,27 @@ function released(v: MarketingView) {
       body: d.body }));
 }
 
+/** The order of the document that opened a step: the one it is on, or
+ * the one whose release started it. `null` where none opened it. */
+export function marketingOpenerOf(v: MarketingView, s: MarketingStep):
+  { jobNumber?: string | undefined } | null {
+  const on = (artifact: string, version: number, period?: string,
+    key?: string) => v.docs.find((d) => d.envelope.artifact === artifact
+    && d.envelope.version === version
+    && (!period || !d.period || d.period === period)
+    && (key === undefined || d.key === undefined || d.key === key));
+  if (s.kind !== "start") {
+    return on(s.artifact, s.version, s.period, s.key) ?? null;
+  }
+  if (s.key === undefined) return null;
+  const t = marketingPlanTriggers(released(v)).find((x) =>
+    x.artifact === s.artifact && x.key === s.key
+    && (!s.period || x.period === s.period));
+  const from = t && "document" in t.from ? t.from.document : undefined;
+  return from ? on(from.artifact, from.version, t!.period, s.key) ?? null
+    : null;
+}
+
 const DECLARES = ["piece-is-generated", "piece-needs-compositing"];
 
 /** What a slot's own production plan declares of the piece: the latest

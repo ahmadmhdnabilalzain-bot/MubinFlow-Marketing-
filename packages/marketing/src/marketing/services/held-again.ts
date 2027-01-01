@@ -1,5 +1,6 @@
 // "goOn" on a held task's row gives its maker one run more, on the same
 // task; the row rises again if that run hands nothing in.
+import { marketingMine } from "./piece-work";
 import type { MarketingStoreOps } from "../ports";
 
 export const MARKETING_HELD = "held ";
@@ -47,5 +48,7 @@ export async function marketingHeldBack(tx: MarketingStoreOps,
     d.envelope.artifact === t.artifact && d.key === t.key
     && d.envelope.version === t.version
     && d.envelope.status === "changes-requested");
-  return !l.ok || l.records.length > 0;
+  if (!l.ok) return true;
+  return (await marketingMine(tx, client, t.key,
+    l.records.map((r) => r.record), t)).length > 0;
 }

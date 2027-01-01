@@ -15,7 +15,7 @@ import {
 } from "./answer-window";
 import {
   marketingAboutDocument, marketingKeyedId, marketingOk, marketingPieceIdOf,
-  marketingRefuse, marketingTalkShut,
+  marketingMine, marketingRefuse, marketingTalkShut,
 } from "@payroll/marketing/marketing";
 import { clientTold } from "./client-told";
 import { mailPiece } from "./piece-mail";
@@ -110,7 +110,11 @@ async function move(ports: ServicePorts, w: ClientWork, s: MarketingStep,
     const l = await t.list(w.client, "document", (d) =>
       d.envelope.artifact === s.artifact && d.envelope.version === s.version
       && d.key === s.key);
-    const d = l.ok ? l.records[0] : undefined;
+    // silence never approves one order's piece for another's
+    const mine = l.ok ? await marketingMine(t, w.client, undefined,
+      l.records.map((r) => r.record), { period: s.period },
+      { subject: `order silence ${s.artifact} ${s.key ?? s.version}` }) : [];
+    const d = l.ok ? l.records.find((r) => r.record === mine[0]) : undefined;
     if (!d) return marketingRefuse("not-found", "the piece is gone");
     const approval = { name: SILENCE_NAME, role: SILENCE_ROLE,
       date: today, proof };

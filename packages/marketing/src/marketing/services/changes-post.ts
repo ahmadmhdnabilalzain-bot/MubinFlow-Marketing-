@@ -2,6 +2,7 @@
 // a returned document takes. Code never decides by the client's words:
 // both its parts go back, and each maker says whether theirs changes.
 import type { MarketingSigner } from "@payroll/contract";
+import { marketingMine } from "./piece-work";
 import { marketingFindDocument } from "./queue-docs";
 import { marketingReturnDocument, marketingReturnPostDocument }
   from "./queue-document";
@@ -16,15 +17,16 @@ type Part = typeof PARTS[number][number];
 
 /** The signed version that stands now, where the post's own has been
  * replaced since. */
-async function current(s: MarketingStoreOps, client: string,
+export async function marketingPartNow(s: MarketingStoreOps, client: string,
   kinds: readonly string[], key: string | undefined,
   job: string | undefined) {
   const l = await s.list(client, "document", (d) =>
     kinds.includes(d.envelope.artifact) && d.key === key
-    && ["signed-off", "released"].includes(d.envelope.status)
-    && (!job || !d.jobNumber || d.jobNumber === job));
+    && ["signed-off", "released"].includes(d.envelope.status));
   if (!l.ok) return "unread" as const;
-  return l.records.map((r) => r.record.envelope)
+  const mine = await marketingMine(s, client, key,
+    l.records.map((r) => r.record), { jobNumber: job });
+  return mine.map((d) => d.envelope)
     .sort((a, b) => b.version - a.version)[0];
 }
 
@@ -64,7 +66,7 @@ export async function marketingPostToMaker(s: MarketingStoreOps,
     if (!ref) continue;
     let went = await back(ref.artifact as Part, ref.version);
     if (!went) {
-      const now = await current(s, client, kinds, key,
+      const now = await marketingPartNow(s, client, kinds, key,
         post.jobNumber);
       if (now === "unread") {
         unread = true;

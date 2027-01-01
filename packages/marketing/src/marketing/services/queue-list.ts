@@ -1,6 +1,7 @@
 // What waits for a signed-in person: documents the engine says the
 // client must act on, stored actions that still need a person's
 // release, and tasks an agent could not finish.
+import { marketingOrdersOf } from "./order-of";
 import type {
   MarketingAction, MarketingRelease, MarketingStoredDocument,
 } from "@payroll/contract";
@@ -81,9 +82,12 @@ async function documentEntries(r: Reads, client: string, today: string,
       : "no-plan" as const } : {}) });
   if (!steps.ok) return [];
   return steps.steps.filter((s) => s.person === "client").map((s) => {
-    const d = docs.records.find((x) => x.record.envelope.artifact
+    // two orders' documents of one name: neither is shown as the other
+    const found = docs.records.filter((x) => x.record.envelope.artifact
       === s.artifact && x.record.envelope.version === s.version
       && x.record.period === s.period && x.record.key === s.key);
+    const d = marketingOrdersOf(found.map((x) => x.record)).length > 1
+      ? undefined : found[0];
     return marketingDocumentEntry(client, s,
       seat.kind === "client" && seat.owner,
       d ? { status: d.record.envelope.status, body: d.record.body } : null);

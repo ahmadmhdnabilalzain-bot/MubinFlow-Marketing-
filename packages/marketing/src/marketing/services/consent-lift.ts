@@ -7,6 +7,7 @@ import { marketingConsentSettle } from "./consent-record";
 import { marketingMessageKey, MARKETING_STANDING }
   from "./consent-state";
 import { marketingNewestBack } from "./newest-back";
+import { marketingPartBack } from "./sent-back-unmade";
 import type { MarketingStore } from "../ports";
 
 const WORDS = "consent words ";
@@ -58,9 +59,10 @@ async function handedIn(store: MarketingStore, client: string,
   const docs = await store.list(client, "document", (d) =>
     d.envelope.artifact === of.artifact && d.key === of.key);
   if (!docs.ok) return false;
-  return docs.records.length > 0
-    && !marketingNewestBack(docs.records.map((r) => r.record))
-      .some((d) => d.envelope.version === of.version);
+  return docs.records.length > 0 && !await marketingPartBack(store,
+    change.record, { version: of.version,
+      period: "period" in of ? of.period : undefined },
+    docs.records.map((r) => r.record));
 }
 
 type Cause = (subject: string) => Promise<boolean>;

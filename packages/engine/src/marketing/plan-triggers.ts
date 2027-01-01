@@ -50,9 +50,10 @@ function mark(name: string): string {
   }
   return h.toString(16).padStart(8, "0");
 }
-/** A name's key. One written in another script, in whole or in part,
- * carries its mark, so that two such names never share a key. */
-function slug(name: string): string {
+/** A campaign's key, from its name. One written in another script, in
+ * whole or in part, carries its mark, so that two such names never share
+ * a key. */
+export function marketingCampaignKey(name: string): string {
   const whole = name.normalize("NFKC").trim();
   const other = [...whole].some((c) => c > "\x7f" && /[\p{L}\p{N}]/u.test(c));
   if (!other) return latin(whole);
@@ -183,7 +184,7 @@ function rowsOf(d: z.output<typeof Released>):
   if (d.artifact === "paid-media-plan") {
     const c = marketingParse(Campaigns, d.body);
     return c.ok ? { blocked: [], rows: c.data.structure.campaigns
-      .map((x) => slug(x.name)).filter((k) => k.length > 0).map((key) => ({
+      .map((x) => marketingCampaignKey(x.name)).filter((k) => k.length > 0).map((key) => ({
         key, artifacts: MARKETING_CAMPAIGN_DOCUMENTS })) } : null;
   }
   return null;
@@ -227,7 +228,7 @@ function startedBy(d: z.output<typeof Released>): Row[] {
       : true;
     if (!said) continue;
     const keys = rule.each
-      ? tableAt(d.body, rule.each.path).map((r) => slug(String(
+      ? tableAt(d.body, rule.each.path).map((r) => marketingCampaignKey(String(
         (r as Record<string, unknown> | null)?.[rule.each?.name ?? ""]
         ?? ""))).filter((k) => k.length > 0)
       : d.key === undefined ? [] : [d.key];

@@ -3,6 +3,7 @@
 // with `artifact_read`. The hand-in carries the receiver's own sentence
 // for each at that version, or the doubt that goes to its maker. A right
 // to read that nobody uses is no talk, and no run is made for any of it.
+import { marketingRowsOf } from "./order-of";
 import type { MarketingToolEnv } from "./toolhost-types";
 import {
   marketingHandOverHold, marketingQuestioned,
@@ -167,7 +168,7 @@ export async function marketingHandOverMoved(ops: MarketingStoreOps,
   for (const { ref, doc } of used) {
     const all = await docsOf(ops, run.client, ref.artifact);
     if (all === null) return UNREAD;
-    const newer = all
+    const newer = marketingRowsOf(all, doc).mine
       .filter((d) => d.key === doc.key && d.period === doc.period
         && PASSED.includes(d.envelope.status))
       .map((d) => d.envelope.version)

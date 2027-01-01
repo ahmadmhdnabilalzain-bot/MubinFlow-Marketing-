@@ -18,6 +18,9 @@ export function marketingSameOrder(a: MarketingWork, b: MarketingWork,
   if (a.jobNumber && b.jobNumber) {
     return a.jobNumber === b.jobNumber ? "yes" : "no";
   }
+  // two old records of one month, where no order of any job names it
+  if (!a.jobNumber && !b.jobNumber && a.period && a.period === b.period
+    && !named.some((w) => w.jobNumber)) return "yes";
   return named.length <= 1 ? "yes" : "unknown";
 }
 
@@ -60,9 +63,10 @@ export async function marketingAskOrder(store: MarketingStore,
   at: string): Promise<boolean> {
   const words = `It cannot be told which order this is of: ${
     orders.join(" or ")}. It waits. Answer with the order's number only.`;
+  const jobs = orders.filter((o) => marketingTagWork(o).jobNumber);
   return marketingHeldAlarm(store, client, subject, subject, words, at,
     "run", HELD_TO, undefined, undefined,
-    orders as MarketingAlarm["asked"]);
+    (jobs.length ? jobs : undefined) as MarketingAlarm["asked"]);
 }
 
 /** The order a person answered that row with, if they have. */

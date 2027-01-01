@@ -4,6 +4,7 @@
 // work, export, post, attempt or render checks the order too: the job
 // number, and the period where there is no job. The order that named an
 // id first keeps the plain piece; any later one has a piece of its own.
+import type { MarketingClientChange } from "@payroll/contract";
 import { marketingPeriodHas } from "@payroll/contract";
 import { marketingGulfDay } from "./period-at";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
@@ -113,6 +114,20 @@ export async function marketingMine<T extends MarketingWork>(
     throw new Error(`nobody could be asked which order ${subject} is of`);
   }
   return mine;
+}
+
+/** The order a returned part is of: its post's, where a post sent it
+ * back, else its own period. */
+export async function marketingChangeWork(
+  ops: Pick<MarketingStoreOps, "get">, c: MarketingClientChange,
+  period?: string | undefined): Promise<MarketingWork> {
+  if (c.about.type === "piece") {
+    const post = await ops.get(c.client, "post", c.about.post);
+    if (post.ok && post.record.jobNumber) {
+      return { jobNumber: post.record.jobNumber, period };
+    }
+  }
+  return { period };
 }
 
 /** The order a post is of: its job, or for one with none the period of

@@ -4,6 +4,7 @@
 // is held, naming each and the next free one. A new version of the same
 // document keeps its own, and so does a later month of one ads order.
 import type { MarketingArtifactSubmitInput } from "@payroll/contract";
+import { marketingCampaignKey } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingOrdersOf, marketingSameOrder, type MarketingWork }
   from "./order-of";
@@ -14,16 +15,28 @@ import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 type Body = { postSlots?: { id?: unknown }[];
   structure?: { campaigns?: { name?: unknown }[] } };
 
-/** The campaign's key, as the plan's triggers make it from its name. */
-const slug = (name: string) => name.toLowerCase()
-  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const writtenOf = (artifact: string, body: Body) =>
+  artifact === "content-calendar"
+    ? (body.postSlots ?? []).map((s) => String(s.id))
+    : (body.structure?.campaigns ?? []).map((c) => String(c.name));
+
+/** Two names of one plan that make one key, or null. */
+function twice(body: Body): string | null {
+  const seen = new Map<string, string>();
+  for (const name of writtenOf("paid-media-plan", body)) {
+    const key = marketingCampaignKey(name);
+    const first = seen.get(key);
+    if (key && first !== undefined) return `${first} and ${name}`;
+    seen.set(key, name);
+  }
+  return null;
+}
 
 /** The keys a body takes: how each is written, by its one spelling. */
 function keysOf(artifact: string, body: Body): Map<string, string> {
-  const written = artifact === "content-calendar"
-    ? (body.postSlots ?? []).map((s) => String(s.id))
-    : (body.structure?.campaigns ?? []).map((c) => String(c.name));
-  const key = artifact === "content-calendar" ? marketingSlotKey : slug;
+  const written = writtenOf(artifact, body);
+  const key = artifact === "content-calendar"
+    ? marketingSlotKey : marketingCampaignKey;
   return new Map(written.map((w) => [key(w), w]));
 }
 
@@ -34,11 +47,32 @@ function nextFree(artifact: string, was: string, taken: Set<string>) {
     ? /^(.*_)(\d{3})$/.exec(was) : null;
   const make = (n: number) => slot
     ? `${slot[1]}${String(n).padStart(3, "0")}` : `${was} ${n}`;
-  const key = artifact === "content-calendar" ? marketingSlotKey : slug;
+  const key = artifact === "content-calendar"
+    ? marketingSlotKey : marketingCampaignKey;
   let n = slot ? 1 : 2;
   while (taken.has(key(make(n)))) n += 1;
   taken.add(key(make(n)));
   return make(n);
+}
+
+/** A calendar or paid plan is of one order: a task with none files none,
+ * save a new version of one already on file without. */
+async function noOrder(env: MarketingToolEnv, tx: MarketingStoreOps,
+  i: MarketingArtifactSubmitInput) {
+  const { client, task } = env.run;
+  if (task.jobNumber !== undefined) return null;
+  const { artifact, version } = i.document.envelope;
+  const [jobs, before] = await Promise.all([tx.list(client, "job"),
+    tx.list(client, "document", (d) => d.envelope.artifact === artifact
+      && d.envelope.version < version && d.period === task.period)]);
+  if (!jobs.ok || !before.ok) {
+    return marketingToolNo("store-failed", "the orders could not be read: "
+      + "submit it again");
+  }
+  if (jobs.records.length === 0 || before.records.length > 0) return null;
+  return marketingToolNo("not-ready", "held: this task has no order, and "
+    + "a calendar or paid plan is filed for one order; the account manager "
+    + "says which: end your run");
 }
 
 /** The refusal of a calendar or paid plan that takes another order's id,
@@ -50,6 +84,14 @@ export async function marketingIdsCheck(env: MarketingToolEnv,
     return null;
   }
   const { client, task } = env.run;
+  const both = artifact === "paid-media-plan"
+    ? twice(i.document.body as Body) : null;
+  if (both) {
+    return marketingToolNo("not-ready", `held: ${both} make one campaign `
+      + "key; give each campaign a name of its own");
+  }
+  const none = await noOrder(env, tx, i);
+  if (none) return none;
   const l = await marketingKeptAll(tx, client, "document",
     (d) => d.envelope.artifact === artifact);
   if (l.is === "unread") {

@@ -184,6 +184,10 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
 export async function marketingFinishAct(d: {
   ports: MarketingToolEnv["ports"]; runner: FinishRunner },
 p: FinishPayload): Promise<FinishJob> {
+  if (!p?.run?.client || !p.job?.act || !p.input) {
+    throw new Error("the finishing act is refused: its payload names no "
+      + "run, job or input");
+  }
   const env = { ports: d.ports, run: p.run, flagger: {
     flagAction: async () => ({ ok: true }) } as never,
   opts: { finish: { runner: d.runner } } } as MarketingToolEnv;

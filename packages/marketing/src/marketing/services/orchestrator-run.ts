@@ -1,4 +1,6 @@
 // One step: its task, the budget rule, the run, the cost and the stop.
+import type { MarketingView } from "./orchestrator-facts";
+import { marketingOpenerOf } from "./orchestrator-steps";
 import { marketingClientRow } from "./consent-row";
 import { MARKETING_HELD, marketingHeldReopened } from "./held-again";
 import { marketingAlarmTask } from "./orchestrator-figures";
@@ -10,7 +12,6 @@ import { marketingVisualKindOf } from "@payroll/contract";
 import { marketingKeyedId } from "./common";
 import { marketingResumePaid, marketingStepGate } from "./pay-period";
 import { marketingPieceIdFor, marketingPieceIdOf } from "./piece-id";
-import type { MarketingView } from "./orchestrator-facts";
 import type {
   MarketingOrchestratorDeps, MarketingOrchestratorPorts, MarketingWalk,
 } from "./orchestrator";
@@ -44,12 +45,12 @@ export { marketingPieceIdOf };
  * piece is the piece's next declared step with no accepted job; it may
  * not be attempted, or a fact is unreadable, and the run is refused. */
 async function budgetOk(p: Ports, d: Deps, client: string,
-  s: MarketingStep): Promise<"free" | "paid" | "no"> {
+  s: MarketingStep, v: MarketingView): Promise<"free" | "paid" | "no"> {
   if (s.key === undefined) return "free";
   // which order's piece cannot be read: the unread is noted where it is
   // read, and the run is refused
   const id = await marketingPieceIdFor(p.store, client, s.key, s.artifact,
-    s.period === undefined ? undefined : { period: s.period })
+    { ...marketingOpenerOf(v, s), period: s.period })
     .catch(() => null);
   if (id === null) return "no";
   const piece = await p.store.get(client, "piece", id);
@@ -204,7 +205,7 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
     }
     return "bound";
   }
-  const money = await budgetOk(p, d, v.client, s);
+  const money = await budgetOk(p, d, v.client, s, v);
   if (money === "no") {
     const since = await marketingBlockedSince(p, v.client, o.task.id, "budget",
       now.instant);
