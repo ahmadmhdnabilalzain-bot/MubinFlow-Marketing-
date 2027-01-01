@@ -1,6 +1,6 @@
 // The judges' talk (floor, effects, scenes, mockups): a manager's ruling
 // against the piece is filed with its flag and holds the work.
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -11,6 +11,13 @@ import { pointedText } from './lib/points-testkit.mjs';
 import { held, reopen } from './lib/talk-ruling.mjs';
 import { marketingTalkHeld, marketingTalkJudged }
   from '../packages/engine/src/marketing/talk-verdict.ts';
+
+// each pass is its own time, and calls are stamped by the process's clock
+mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-01-01') });
+const pass = (shelf, v, seats) => {
+  mock.timers.setTime(Date.parse(v.at));
+  return marketingTalkJudged(shelf, v, seats);
+};
 
 const ruled = pointedText(JSON.stringify({ stands: false,
   words: 'Cut the second panel.' }));
@@ -26,7 +33,7 @@ test('a ruling that the piece does not stand holds it', async () => {
   let talk;
   // handed over, then refused three times: the manager rules
   for (let n = 1; n <= 4; n += 1) {
-    talk = await marketingTalkJudged(shelf, { id: 'f1', client: 'c',
+    talk = await pass(shelf, { id: 'f1', client: 'c',
       channel: 'floor-judge', opener: 'creative-director',
       answerer: 'web-developer', at: `2026-01-0${n}T00:00:00Z`,
       open: 'Still crowded.', words: 'Still crowded.',
@@ -45,20 +52,22 @@ test('a ruling with no flag is asked twice, then the piece stays held',
       asked.push(task);
       return 'Cut the second panel.';
     } });
-    const run = (n) => marketingTalkJudged(shelf, { id: 'f2', client: 'c',
+    const run = (n) => pass(shelf, { id: 'f2', client: 'c',
       channel: 'floor-judge', opener: 'creative-director',
       answerer: 'web-developer', at: `2026-01-0${n}T00:00:00Z`,
       open: 'Still crowded.', words: 'Still crowded.',
       mended: n > 1 ? 'I moved it.' : undefined }, seats);
-    await assert.rejects(async () => {
-      for (let n = 1; n <= 4; n += 1) await run(n);
-    }, /did not say the work stands or not/);
-    assert.equal(asked.length, 2);
+    for (let n = 1; n <= 3; n += 1) await run(n);
+    // asked once a pass: the second asking is the next pass's
+    for (const n of [4, 5]) {
+      await assert.rejects(run(n), /did not say the work stands or not/);
+      assert.equal(asked.length, n - 3);
+    }
     assert.doesNotMatch(asked[0], /two sentences/);
     assert.ok(marketingTalkHeld([await shelf.get('f2')]));
   });
 
-const judged = (shelf, seats, n) => marketingTalkJudged(shelf, { id: 'f3',
+const judged = (shelf, seats, n) => pass(shelf, { id: 'f3',
   client: 'c', channel: 'floor-judge', opener: 'creative-director',
   answerer: 'web-developer', at: `2026-01-0${n}T00:00:00Z`,
   open: 'Still crowded.', words: 'Still crowded.',
@@ -79,14 +88,15 @@ for (const [name, reply] of [
       return answer;
     } });
     let talk;
-    for (let n = 1; n <= 4; n += 1) talk = await judged(shelf, seats, n);
+    // ruled on the fourth pass, then one asking a pass: held on the third
+    for (let n = 1; n <= 6; n += 1) talk = await judged(shelf, seats, n);
     assert.ok(held(talk), 'held, so its row is filed');
     const before = asked;
-    await judged(shelf, seats, 4);
+    await judged(shelf, seats, 6);
     assert.equal(asked, before, 'a held talk asks nobody');
     shelf.put(reopen(talk, 'Look again.'));
     answer = had;
-    talk = await judged(shelf, seats, 6);
+    talk = await judged(shelf, seats, 7);
     assert.equal(talk.state, 'confirmed');
     assert.ok(!held(talk));
   });
@@ -104,16 +114,16 @@ test('a silent side comes back by itself: asked again after 10 minutes, '
     return answer;
   } });
   const at = (min) => `2026-01-04T00:${String(min).padStart(2, '0')}:00Z`;
-  const run = (time, n = 4) => marketingTalkJudged(shelf, { id: 'f4',
+  const run = (time, n = 4) => pass(shelf, { id: 'f4',
     client: 'c', channel: 'floor-judge', opener: 'creative-director',
     answerer: 'web-developer', at: time, open: 'Still crowded.',
     words: 'Still crowded.', mended: n > 1 ? 'I moved it.' : undefined },
   seats);
   for (let n = 1; n <= 3; n += 1) await run(`2026-01-0${n}T00:00:00Z`, n);
-  assert.ok(held(await run(at(0))));
+  assert.ok(marketingTalkHeld([await run(at(0))]));
   const before = { ...made };
   answer = had;
-  assert.ok(held(await run(at(9))));
+  assert.ok(marketingTalkHeld([await run(at(9))]));
   assert.deepEqual(made, before, 'not due: nobody asked');
   const talk = await run(at(11));
   assert.equal(talk.state, 'confirmed');

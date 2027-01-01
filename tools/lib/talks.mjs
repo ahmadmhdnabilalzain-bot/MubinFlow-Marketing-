@@ -26,7 +26,7 @@
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
 import { leftToClock } from './talk-left.mjs';
-import { NotDue, runTime } from './talk-ask.mjs';
+import { NotDue, runTime, silentCall } from './talk-ask.mjs';
 import { asTalk, setKeepable } from './paid-held.mjs';
 import { aloneOf, objectOf, settledOf, worded } from './strict-answer.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
@@ -393,6 +393,7 @@ async function move(r, t, spec, at, file) {
   const said = spokenOf(v);
   // still none: the seat is silent, and code settles nothing for it
   if (said === undefined) {
+    await silentCall(t, t.asker);
     await file(unsaid(t, t.asker, at()));
     return LATER;
   }

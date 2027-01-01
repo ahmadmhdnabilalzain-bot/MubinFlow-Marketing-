@@ -90,14 +90,18 @@ test('still silent: asked again after 10 minutes, 1 hour, then every 6; '
   assert.deepEqual(asked, [11, 75, 440, 805]);
 });
 
-test('a new answer asks at once, and the closed talk leaves no row',
+test('a new answer waits for a silent side, and the closed talk leaves no '
+  + 'row',
   async () => {
     const talks = await left();
     const order = {};
     await assert.rejects(run(talks, silent, true, { minute: 0, order }).done);
     talks[0].turns.push({ by: 'copywriter', kind: 'answer', text: 'Cut.',
       at: atMinute(1)() });
-    const r = run(talks, async () => YES, true, { minute: 2, order });
+    const early = run(talks, async () => YES, true, { minute: 2, order });
+    await assert.rejects(early.done, { name: 'TalkHeld' });
+    assert.deepEqual(early.asked, [], 'silent: its wait runs through news');
+    const r = run(talks, async () => YES, true, { minute: 11, order });
     assert.equal(await r.done, 'closed');
     assert.ok(r.asked.length);
     assert.deepEqual(r.rows(), []);
@@ -184,7 +188,8 @@ test('an asker silent on unruled work: held with a row, asked again in time',
       confirm: async () => { asks += 1; return says; } });
     await assert.rejects(go(0), { name: 'TalkHeld' });
     await assert.rejects(go(1), { name: 'TalkHeld' });
-    assert.equal(asks, 3);
+    // the same matter is asked once a pass
+    assert.equal(asks, 1);
     assert.equal(order.approvals.length, 1);
     says = YES;
     assert.equal(await go(20), 'closed');
