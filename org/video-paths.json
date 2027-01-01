@@ -412,6 +412,16 @@
     "path": "tools/props-3d.mjs",
     "status": "not-claude",
     "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "tools/lib/shaders-beat.mjs",
+   "status": "notes",
+   "why": "code pixel check; judge gets the film note"
+  },
+  {
+   "path": "tools/shaders-beat.mjs",
+   "status": "notes",
+   "why": "rival film goes to the judge as its note"
   }
  ]
 }

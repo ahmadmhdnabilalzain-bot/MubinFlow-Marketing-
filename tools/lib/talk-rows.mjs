@@ -7,7 +7,7 @@ import { execFile } from 'node:child_process';
 export const ROOT = new URL('../..', import.meta.url).pathname;
 const RUN = path.join(ROOT, 'tools/talk-probes/plant-run.mjs');
 const CASES = ['approval-seats', 'arabic-gate', 'hand-over', 'talk-shelf',
-  'carried', 'brief-arabic', 'preview', 'ideas',
+  'carried', 'brief-arabic', 'preview', 'field-repair', 'ideas',
   'used', 'app-judging', 'copy-command'].map((n) => `ruled-${n}`);
 
 export const rows = () => [...JSON.parse(fs.readFileSync(path.join(ROOT,
