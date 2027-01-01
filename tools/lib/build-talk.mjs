@@ -275,11 +275,19 @@ export async function buildAsked(ctx, kind) {
     && (t.ruler !== undefined || silentHeld(t))).map((t) => t.id));
   if (!missing.size) return;
   const { say: _say, ...seats } = seatsOf(ctx);
-  await unfinished({ talks, order: ctx.jobNumber, matter: kind,
-    of: (t) => missing.has(t.id), file: ctx.file, ...seats,
-    nextRun: true,
-    material: () => builtOf(ctx, `${kind}: the build as it stands.`),
-    save });
+  const shown = buildOf(readOrder(ctx.file), ctx.file)?.sha256;
+  try {
+    await unfinished({ talks, order: ctx.jobNumber, matter: kind,
+      of: (t) => missing.has(t.id), file: ctx.file, ...seats,
+      nextRun: true,
+      material: () => builtOf(ctx, `${kind}: the build as it stands.`),
+      save });
+  } finally {
+    // a ruling that comes late is of the bytes it was shown, like any
+    const marked = talks.filter((t) => missing.has(t.id))
+      .map((t) => markRuled(t, shown));
+    if (marked.some(Boolean)) save();
+  }
 }
 
 /** The builder's latest talk on this comparison. */

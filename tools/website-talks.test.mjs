@@ -8,7 +8,7 @@ import path from 'node:path';
 import { matchDue, buildMatchProblems } from './lib/build-match.mjs';
 import { buildTalks, ranked } from './lib/build-talk.mjs';
 import { deps, scratch } from './lib/interaction-testkit.mjs';
-import { builder, page, read, run, seat, world }
+import { builder, page, read, run, seat, TIGHTER, world }
   from './lib/build-match-testkit.mjs';
 import { interactionStep, PLAN_DOC }
   from './lib/website-interaction.mjs';
@@ -77,8 +77,8 @@ test('R7: a refused repair ends in a ruling, not an open talk', async () => {
   assert.deepEqual(read(w.file).talks.map(ruled), [true]);
 });
 
-test('R7: a repair that changes nothing ends in a ruling', async () => {
-  const w = world();
+/** A repair that puts up the page already shown. */
+const samePage = (w) => {
   const b = builder(w);
   const inner = b.maker;
   b.maker = async (c) => {
@@ -86,7 +86,35 @@ test('R7: a repair that changes nothing ends in a ruling', async () => {
     fs.writeFileSync(path.join(w.dir, 'build', 'index.html'), page(1));
     return made;
   };
-  const r = await run(w, { ask: seat(['differs']) }, b);
+  return b;
+};
+
+test('a "stands" that comes after a same-page repair still counts',
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    const w = world();
+    const well = seat(['differs'], [], true, TIGHTER);
+    let garbled = false;
+    // the manager's first answer cannot be read; the next one rules
+    const ask = async (q) => {
+      const ruling = !garbled && q.task?.includes('"stands"');
+      if (!ruling) return well(q);
+      garbled = true;
+      return { model: 'claude-opus-5-6', costUsd: 0, text: 'Not now.' };
+    };
+    const b = samePage(w);
+    assert.equal((await run(w, { ask }, b)).ok, false);
+    t.mock.timers.tick(11 * 60_000);
+    const later = await run(w, { ask }, b);
+    assert.equal(later.ok, true, later.message);
+    const held = (read(w.file).approvals ?? [])
+      .filter((x) => x.kind === 'held');
+    assert.deepEqual(held, []);
+  });
+
+test('R7: a repair that changes nothing ends in a ruling', async () => {
+  const w = world();
+  const r = await run(w, { ask: seat(['differs']) }, samePage(w));
   assert.match(r.message, /built the same page/);
   assert.deepEqual(read(w.file).talks.map(ruled), [true]);
 });
