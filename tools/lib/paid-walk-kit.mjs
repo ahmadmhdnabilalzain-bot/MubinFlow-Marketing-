@@ -1,5 +1,6 @@
-// Kill at every file write of a real command, then two clean reruns: the
-// paid calls are those of a clean run and at most the one in flight.
+// Kill at every file write of a real command, then two clean reruns, the
+// second after the wait a talk sets on a call that died: the paid calls are
+// those of a clean run and at most the one in flight.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -19,14 +20,19 @@ const WIDE = Math.max(2, Math.min(6, os.cpus().length));
 // a walk too long for one file is run in parts: writes PART, PART + OF, ...
 const [PART, OF] = (process.env.WALK_PART ?? '1/1').split('/').map(Number);
 
-/** One run of `kind` in the world `at`, killed at write `kill`. */
-function run(kind, at, kill = 0) {
+/** Just past the talk clock's first wait, in minutes. */
+const WOKEN = 11;
+
+/** One run of `kind` in the world `at`, killed at write `kill`, `ahead`
+ * minutes from now. */
+function run(kind, at, kill = 0, ahead = 0) {
   const root = path.join(at, 'root');
   fs.mkdirSync(root, { recursive: true });
   const env = { ...process.env, PATH: `${path.join(dir, 'bin')}${
     path.delimiter}${process.env.PATH}`, WALK_ROOT: root,
     WALK_LOG: path.join(at, 'log'), WALK_COUNT: path.join(at, 'count'),
     WALK_KILL: String(kill), WALK_FIX: path.join(root, 'fix.json'),
+    WALK_AHEAD: String(ahead),
     MF_JOBS_ROOT: path.join(root, 'jobs'),
     MF_SPEND_ROOT: path.join(root, 'spend'),
     MF_WARM_FILE: path.join(root, 'warm.json'),
@@ -113,7 +119,7 @@ async function walk(kind) {
       const lost = sentUnnamed(at);
       const before = paid(at);
       await run(kind, at);
-      const last = await run(kind, at);
+      const last = await run(kind, at, 0, WOKEN);
       const honest = lost && last.code !== 0
         && heldHonestly(at, last, before);
       if (honest) lostAt.push(k);
