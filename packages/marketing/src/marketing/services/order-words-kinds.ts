@@ -16,7 +16,8 @@ export type MarketingSaidState = "open" | "done" | "refused";
 export type MarketingKind = { order?: string | undefined;
   job?: string | undefined; said: MarketingSaid[];
   /** Said where the record names no order: by date and kind. */
-  loose?: { at: string; text: string }[] | undefined };
+  loose?: { at: string; text: string;
+    state?: MarketingSaidState | undefined }[] | undefined };
 
 /** The job a piece's action or a document belongs to. */
 export type MarketingLinks = {

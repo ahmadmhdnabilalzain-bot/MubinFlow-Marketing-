@@ -11,7 +11,6 @@ import {
   marketingKeyedId, marketingTeamTalkId, marketingTeamTalkOpen,
   marketingTeamTalkRun,
   MarketingTeamActFailed, type MarketingTeamSeats, marketingMatterSeen,
-  marketingSoldOrder,
 } from "@payroll/marketing/marketing";
 import {
   marketingSeenText, marketingTalkRuled,
@@ -96,11 +95,11 @@ async function caseOf(d: DecideDeps, client: string, t: Talk,
   const waits = found && await waitingMessage(d, found.key, found.value);
   const work = m ? JSON.stringify({ matter: m, decisionWaiting:
     waits?.choice ?? "none" }) : `The matter, as it was raised: ${t.question}`;
-  // an order nothing was sold under has no brief to wait for
-  const of = await marketingSoldOrder(d.store, client,
-    m ? m.order : t.order);
+  const named = m ? m.order : t.order;
+  const of = named && named !== "no-order" ? named : undefined;
+  // a matter on no piece of work is the client's as a whole
   return `${marketingSeenText(await marketingMatterSeen(d.store, client,
-    of, work))}\nThe talk, as data:\n`;
+    of, work, of === undefined && !m?.piece))}\nThe talk, as data:\n`;
 }
 
 type Ask = NonNullable<Awaited<ReturnType<DecideDeps["seat"]>>>;

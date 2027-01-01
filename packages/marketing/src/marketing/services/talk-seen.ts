@@ -156,25 +156,40 @@ export const marketingSignedBrief = (store: Store, client: string,
 
 export const MARKETING_NO_ORDER = "No order is tied to this.";
 
-/** `of` where something was sold under it: a job is opened or a signed
- * brief stands. A matter from before that has no brief to wait for. */
-export async function marketingSoldOrder(store: Store, client: string,
-  of: string | undefined): Promise<string | undefined> {
-  if (of === undefined) return undefined;
-  const jobs = await store.list(client, "job", (j) => j.order === of
-    || j.number === of);
+export const MARKETING_WHOLE_CLIENT = "This matter is the client's as a "
+  + "whole: no one order's brief goes with it.";
+const NOT_YET = "No signed brief is on file for this order yet.";
+
+/** The brief of a matter: of the order named, else of the client's one
+ * order. Something sold under a named order (a job) must have its signed
+ * brief; before that there is none to wait for. */
+async function matterBrief(store: Store, client: string,
+  of: string | undefined): Promise<string> {
+  const jobs = await store.list(client, "job");
   if (!jobs.ok) throw new Error(`the order's job: ${jobs.message}`);
-  if (jobs.records.length) return of;
-  return await marketingBriefOnFile(store, client, of) === null
-    ? undefined : of;
+  const all = jobs.records.map((r) => r.record);
+  const orders = [...new Set(all.flatMap((j) => j.order ?? []))];
+  if (of === undefined) {
+    if ((await marketingOrderWords(store, client, of, true)).several) {
+      return MARKETING_WHOLE_CLIENT;
+    }
+    if (orders.length !== 1) return MARKETING_NO_ORDER;
+  }
+  if (of !== undefined
+    && all.some((j) => j.order === of || j.number === of)) {
+    return marketingSignedBrief(store, client, of);
+  }
+  return await marketingBriefOnFile(store, client, of ?? orders[0]!)
+    ?? NOT_YET;
 }
 
-/** The ruler's view of a matter that may have no order. */
+/** The ruler's view of a matter that may name no order. `whole`: the
+ * matter is the client's as a whole, not one piece of work. */
 export async function marketingMatterSeen(store: Store, client: string,
-  of: string | undefined, work: string) {
-  return { brief: of === undefined ? MARKETING_NO_ORDER
-    : await marketingSignedBrief(store, client, of),
-  client: await marketingRulerWords(store, client, of), work };
+  of: string | undefined, work: string, whole = false) {
+  const said = await marketingRulerWords(store, client, of, {}, [], whole);
+  return { brief: await matterBrief(store, client, of), client: said,
+    work };
 }
 
 /** The ruler's view of a job whose work is `work` (with its versions).

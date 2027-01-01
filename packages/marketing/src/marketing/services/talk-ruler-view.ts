@@ -9,7 +9,7 @@ import {
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 import { marketingIntakeTalk } from "./talk-before-payment";
 import {
-  MARKETING_NO_ORDER, marketingBriefOnFile, marketingRulerWords,
+  marketingBriefOnFile, marketingMatterSeen, marketingRulerWords,
   marketingSignedBrief,
 } from "./talk-seen";
 
@@ -18,8 +18,13 @@ export const MARKETING_NO_BRIEF_YET = "No brief stands yet: the client's "
 
 /** The signed brief. Before one stands, an intake talk says so and shows
  * the list as filled so far. */
-async function briefOf(store: MarketingStore, t: MarketingTalk) {
-  if (t.jobNumber === undefined) return MARKETING_NO_ORDER;
+async function briefOf(store: MarketingStore, t: MarketingTalk,
+  whole: boolean) {
+  if (t.jobNumber === undefined) {
+    const got = await marketingMatterSeen(store, t.client, undefined, "",
+      whole);
+    return got.brief;
+  }
   if (!marketingIntakeTalk(t)) {
     return marketingSignedBrief(store, t.client, t.jobNumber);
   }
@@ -34,6 +39,19 @@ async function briefOf(store: MarketingStore, t: MarketingTalk) {
   if (!chats.ok) throw new Error(`the list so far: ${chats.message}`);
   return `${MARKETING_NO_BRIEF_YET} The list as filled so far: `
     + JSON.stringify(chats.records.map((r) => r.record.brief));
+}
+
+/** The one job of the documents the talk names, or of the asking task. */
+async function jobOf(tx: MarketingStoreOps, t: MarketingTalk) {
+  const refs = t.refs ?? (t.ref ? [t.ref] : []);
+  const docs = refs.length ? await tx.list(t.client, "document", (d) =>
+    refs.some((r) => d.envelope.artifact === r.artifact
+      && d.envelope.version === r.version)) : undefined;
+  if (docs && !docs.ok) throw new Error(`the work: ${docs.message}`);
+  const task = await tx.get(t.client, "task", t.askedIn ?? t.askerTask);
+  const jobs = new Set([...docs?.records.map((d) => d.record.jobNumber)
+    ?? [], task.ok ? task.record.jobNumber : undefined].filter(Boolean));
+  return jobs.size === 1 ? [...jobs][0] : undefined;
 }
 
 /** The documents the talk names, else the asking task's filed one, else
@@ -83,9 +101,14 @@ export class MarketingUnshown extends Error {
 export async function marketingRulerTodo(tx: MarketingStoreOps,
   t: MarketingTalk, todo: string): Promise<string> {
   const store = tx as unknown as MarketingStore;
+  const of = t.jobNumber ?? await jobOf(tx, t);
+  // a matter raised on no job, document or task is the client's as a whole
+  const whole = of === undefined && !(t.refs ?? t.ref)
+    && (t.askedIn ?? t.askerTask) === t.id;
+  const on = { ...t, jobNumber: of };
   const view = marketingSeenText({
-    brief: await briefOf(store, t),
-    client: await marketingRulerWords(store, t.client, t.jobNumber),
+    brief: await briefOf(store, on as MarketingTalk, whole),
+    client: await marketingRulerWords(store, t.client, of, {}, [], whole),
     work: await workOf(tx, t),
   });
   const all = `${view}\n\n${todo}`;
