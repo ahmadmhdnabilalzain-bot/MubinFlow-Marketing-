@@ -7,7 +7,8 @@
 import { keptRefused } from './lift-gate.mjs';
 import { fileWork } from './ruling-case.mjs';
 import path from 'node:path';
-import { handInWhy } from './hand-in.mjs';
+import { handInWhy, releaseThenHandInWhy } from './hand-in.mjs';
+import { held, silent } from './talk-held.mjs';
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { createHash } from 'node:crypto';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, SAME_WORK, upSeats }
@@ -150,7 +151,7 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   const ruled = had?.ruler && !unsettled(had) && !old;
   if (ruled && (passed || had.turns.some((x) => x.text === words))) {
     // a run that died after closing left the row
-    handInRow(had, maker, job);
+    handInRow(had, maker, job, file);
     return had;
   }
   // a version still found wanting is the judge's no, in its filed words
@@ -185,18 +186,21 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   // the version the judge has had, for noNewPiece
   rec.judged = { ...rec.judged, [base]: v.version };
   save();
-  handInRow(talk, maker, job);
+  handInRow(talk, maker, job, file);
   return talk;
 }
 
 /** The open row of a ruled piece not yet handed in again; gone once it is.
  * `job` names the order the row holds, in the jobs folder. */
-function handInRow(talk, maker, job) {
+function handInRow(talk, maker, job, file) {
   const root = process.env.MF_JOBS_ROOT;
   if (!job || !root || !talk) return;
   const dir = jobHome(root, job);
   if (ruledStop(talk) && !talk.acted) {
-    fileHeldIn(dir, { order: job, matter: talk.id, seat: maker,
-      why: handInWhy(talk, maker), clock: true });
+    // with the tries used, only a release lets a new piece be read
+    const why = held(talk) && !silent(talk)
+      ? releaseThenHandInWhy(talk, file) : handInWhy(talk, maker);
+    fileHeldIn(dir, { order: job, matter: talk.id, seat: maker, why,
+      clock: true });
   } else rowGoneIn(dir, talk.id);
 }

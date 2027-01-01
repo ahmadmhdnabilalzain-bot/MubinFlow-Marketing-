@@ -4,6 +4,7 @@
 import 'tsx';
 import './lib/open-hold-for-tests.mjs';
 import assert from 'node:assert/strict';
+import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -83,7 +84,9 @@ async function road(t) {
   take('ruled');
   const release = () => releaseFile(at('J1-pictures.talks.json'),
     'One more take.', 'account-manager', talk().id);
-  return { state, run, take, talk, release };
+  const row = () => JSON.parse(fs.readFileSync(at('order.json'), 'utf8'))
+    .approvals.find((r) => r.matter === talk().id);
+  return { state, run, take, talk, release, row };
 }
 
 test('killed before the read: the take is read, nothing bought again',
@@ -130,6 +133,24 @@ test('silent, then no: held with a row; released, a new take closes it',
     assert.equal(w.state.read.at(-1), 'yes');
     assert.ok(w.talk().acted, JSON.stringify(w.talk().turns));
   });
+
+test('after the no, the row alone gets the new file read', async (t) => {
+  const w = await road(t);
+  const said = ['no'];
+  w.state.said = () => said.shift() ?? 'yes';
+  await w.run();
+  const { why } = w.row();
+  const cmd = (name) => new RegExp(`${name} with: (cd .*?) #`).exec(why)?.[1];
+  const [release, handIn] = [cmd('Release it'), cmd('hand it in')];
+  assert.ok(release && handIn, why);
+  assert.ok(why.indexOf(release) < why.indexOf(handIn), why);
+  // step one, exactly as printed; step two is this review, run again
+  execSync(release, { stdio: 'pipe' });
+  w.take('after the release');
+  await w.run();
+  assert.equal(w.state.read.at(-1), 'yes', why);
+  assert.ok(w.talk().acted, JSON.stringify(w.talk().turns));
+});
 
 test('a checker silent four times: the manager reads in its place',
   async (t) => {
