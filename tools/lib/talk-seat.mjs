@@ -3,7 +3,8 @@
 // own seat, the "received and usable" talk, and a talk file on disk.
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
-import { verdictInPlace } from './talk-asker.mjs';
+import { madeBeforeRead, verdictInPlace }
+  from './talk-asker.mjs';
 import { isSilence } from './seat-silence.mjs';
 import { stillHolds } from './talk-state.mjs';
 import { HONEST } from './strict-answer.mjs';
@@ -174,6 +175,7 @@ export const checked = (act, ask, failed = raise, no = undefined) => {
   // only new work is put to the one who asked
   if (did === LATER || did?.nothing
     || (isOutcome(did) && did.outcome !== 'acted')) return did;
+  await madeBeforeRead(t, madeOf(did));
   const had = t.turns.length;
   let yes;
   try { yes = await check(t, did?.words); } catch (e) {

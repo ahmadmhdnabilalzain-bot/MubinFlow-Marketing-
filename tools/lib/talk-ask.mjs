@@ -7,6 +7,7 @@ import { isSilence } from './seat-silence.mjs';
 import { Unpointed } from './talk-door.mjs';
 import { ASKS } from './talk-question.mjs';
 import { askerSpent } from './talk-asker.mjs';
+import { askerNo } from './talk-state.mjs';
 
 /** An ask whose call broke: no other follows it before the clock. */
 export const BROKE = Symbol('the call broke');
@@ -136,7 +137,7 @@ function askedSince(r, t, who, due) {
   const since = t.turns.slice(last.seen);
   if (since.some((x) => x.reasked && (x.wakes ?? x.by) === who)) return true;
   return last.end === 'answered' && since.some((x) => x.released
-    || (x.by === t.asker && x.refusal && !x.silent)
+    || askerNo(t, x)
     || (x.by === t.to && x.text.startsWith(ASKS)));
 }
 
