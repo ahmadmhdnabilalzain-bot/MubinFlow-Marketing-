@@ -26322,7 +26322,7 @@
   },
   {
    "id": "packages/engine/src/marketing/talks.ts",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "// refuse. Silence, time or a finished task is never a ",
@@ -27964,8 +27964,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/order-words-changes.test.ts",
-    "packages/host-prod/tests/order-words-chat.test.ts"
+    "packages/host-prod/tests/order-words-amended.test.ts",
+    "packages/host-prod/tests/order-words-changes.test.ts"
    ]
   },
   {
@@ -29235,7 +29235,10 @@
      "packages/marketing/tests/marketing/services/failed-roads",
      ".test.ts"
     ],
-    "packages/marketing/tests/marketing/services/no-after-ruling.ts"
+    [
+     "packages/marketing/tests/marketing/services/gate-piece-d",
+     "ate.test.ts"
+    ]
    ]
   },
   {
@@ -29580,7 +29583,10 @@
      "packages/marketing/tests/marketing/services/failed-roads",
      ".test.ts"
     ],
-    "packages/marketing/tests/marketing/services/no-after-ruling.ts"
+    [
+     "packages/marketing/tests/marketing/services/gate-piece-d",
+     "ate.test.ts"
+    ]
    ]
   },
   {
@@ -29890,6 +29896,21 @@
    "words": [
     "// LEDGER 4ui: no money cap stops or refuses a Claude ",
     "call, ever (it"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/client-orders.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never paid is no order. A monthly order runs its ",
+    "period; a site or a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32137,6 +32158,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/order-of.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "// before every task carried its order) they are the same ",
+    "only if one ⏎ // order of the client ran at their date ",
+    "(client-orders.ts), never judged"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/pack-gate-pieces.ts",
    "rules": 2,
    "kinds": "all",
@@ -33118,6 +33155,10 @@
     [
      "packages/marketing/tests/marketing/services/order-writte",
      "n.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/running-orde",
+     "rs.test.ts"
     ]
    ]
   },
@@ -33136,7 +33177,10 @@
      "packages/marketing/tests/marketing/services/matter-seen.",
      "test.ts"
     ],
-    "packages/marketing/tests/marketing/services/ruler-text.test.ts"
+    [
+     "packages/marketing/tests/marketing/services/orders-on-da",
+     "te.test.ts"
+    ]
    ]
   },
   {

@@ -3,7 +3,8 @@
 import { pointedSeats } from "../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
-  marketingTalkForced, marketingTalkOpen,
+  marketingTalkConfirm, marketingTalkForced, marketingTalkOpen,
+  marketingTalkRule, marketingTalkRuledAgain, marketingTalkWaits,
   marketingTalkUp, marketingTalkWake, marketingTalkWakeAt,
   type MarketingTalk, type MarketingTalkSeats,
 } from "../../src/marketing";
@@ -57,6 +58,27 @@ describe("a side that keeps asking new questions", () => {
     }
     // the maker is asked on every ruling it was given the time for
     expect(calls[MAKER]!.length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("the same words ruled again over both yeses", () => {
+  it("leaves no talk open with nobody owing", () => {
+    let t = opened();
+    const move = (m: { ok: boolean; talk?: MarketingTalk }) => {
+      expect(m.ok).toBe(true);
+      t = m.talk!;
+    };
+    move(marketingTalkRule(t, t.ruler!, "Warm it.", iso(0), false));
+    for (const who of [ASKER, MAKER]) {
+      move(marketingTalkConfirm(t, who, "Kept.", iso(1)));
+    }
+    move(marketingTalkRuledAgain(t, t.ruler!, "Warm it.", iso(2), false));
+    expect(marketingTalkWaits(t)).toEqual([]);
+    expect(t.state).toBe("confirmed");
+    // other words ask both again
+    move(marketingTalkRuledAgain(t, t.ruler!, "Cool it.", iso(3), false));
+    expect(marketingTalkWaits(t)).toEqual([ASKER, MAKER]);
+    expect(t.state).toBe("answered");
   });
 });
 

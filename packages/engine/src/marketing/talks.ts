@@ -357,10 +357,16 @@ export function marketingTalkRule(t: MarketingTalk, by: string,
   const kept = stands ?? t.stands;
   // a new ruling says for itself whether the work stands
   const { stands: _, ...was } = t;
-  return yes({ ...add(was, t.ruler, "ruling", text, at), state: "answered",
-    answer: text, answeredAt: at,
-    ...(kept === undefined ? {} : { stands: kept }) });
+  return yes(closedWhereSaid({ ...add(was, t.ruler, "ruling", text, at),
+    state: "answered", answer: text, answeredAt: at,
+    ...(kept === undefined ? {} : { stands: kept }) }));
 }
+
+/** A ruling in the very words both sides have already said yes to leaves
+ * nobody to ask: the talk is closed, never left open with no one owing. */
+const closedWhereSaid = (t: MarketingTalk): MarketingTalk =>
+  marketingTalkSides(t).length === 0 && !marketingTalkTakeBackOwed(t)
+    ? { ...t, state: "confirmed" } : t;
 
 export const TAKE_BACK_ASKED = "the earlier decision is asked about again";
 const OWED = "the take-back question is not answered yet";
@@ -576,8 +582,9 @@ export function marketingTalkRuledAgain(t: MarketingTalk, by: string,
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
   if (marketingTalkSaysNothing(t, text)) return no(NOTHING);
   if (stands && !marketingTalkTookBack(t)) return no(LIFTS);
-  return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
-    answer: `${t.answer}\n${text}`, answeredAt: at, stands });
+  return yes(closedWhereSaid({ ...add(t, t.ruler, "ruling", text, at),
+    state: "answered", answer: `${t.answer}\n${text}`, answeredAt: at,
+    stands }));
 }
 
 /** A ruling that the work does not stand, not yet acted on. */
