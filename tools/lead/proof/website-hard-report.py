@@ -61,7 +61,9 @@ def head():
     line('Stood in: every model seat and the picture model, the payment event '
          'and the client\'s replies. The council, the five concepts, their '
          'previews, the business read and the site documents\' sign-offs are '
-         'filed as recorded answers: their talks are not run here.', '')
+         'filed as recorded answers. Not covered here: real flow runs of the '
+         'council, the concepts and the sign-offs; other proofs walk them.',
+         '')
     line('Planted once each: a lost call for the seats in the timeline, a '
          'refusal where the seat makes or judges, and one ruling against the '
          'build that the manager then takes back. No process is killed here; '
