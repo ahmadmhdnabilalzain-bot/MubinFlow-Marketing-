@@ -57,6 +57,7 @@ export const ROADS = {
   'ruled-ideas': road(/Start from the buyer/, 'set 1 line 1'),
   'ruled-used': road(/what you wrote cannot stay/, 'the menu is hidden'),
   'ruled-app-judging': road(/"job":"APP-1"\}/, '"screen":"states"'),
+  'ruled-field-repair': road(/You repair one passage/, 'approved UAE'),
   'ruled-copy-command': road(/^\["Home",/, '"heading":"H"'),
   'screen-choice': road(/"seat":"choose"/, 'The views home'),
   'site-legal': road(/The writer is not content with your edit/, 'edit'),

@@ -12,7 +12,7 @@ const CASE = { 'ruled-approval-seats': 'approval-consult',
   'ruled-arabic-gate': 'arabic-pass', 'ruled-hand-over': 'hand-over',
   'ruled-talk-shelf': 'floor-judge', 'ruled-carried': 'app-look',
   'ruled-brief-arabic': 'arabic-pass', 'ruled-preview': 'picture-judge',
-  'ruled-ideas': 'stranger-buyer',
+  'ruled-field-repair': 'site-return', 'ruled-ideas': 'stranger-buyer',
   'ruled-used': 'hand-over', 'ruled-app-judging': 'app-look',
   'ruled-copy-command': 'copy-review' };
 

@@ -68,7 +68,6 @@ export {
 export type { AutoLiveDeps, LiveNotice } from "./live-auto";
 export type { BuiltPage, LiveInput, LiveResult } from "./live-check";
 export { checkLaunchAccess, LAUNCH_RIGHTS } from "./launch/access";
-export { checkHostAccess, hostFacts } from "./launch/host-check";
 export { goLiveElsewhere, type ElsewhereInput } from "./launch/elsewhere";
 export { placeOf, rollbackElsewhere, settleElsewhere,
   type BackInput }

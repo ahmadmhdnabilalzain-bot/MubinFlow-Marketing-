@@ -359,11 +359,6 @@
    "why": "pictures of a website visit; no model call"
   },
   {
-   "path": "tools/lib/genfilm-standins.mjs",
-   "status": "not-claude",
-   "why": "a grey stand-in picture; no model judges it"
-  },
-  {
    "path": "tools/lib/social-genfilm-block.mjs",
    "status": "not-claude",
    "why": "joins Blender renders with ffmpeg; no model call"
@@ -412,11 +407,6 @@
     "path": "tools/lib/export-probe.mjs",
     "status": "not-claude",
     "why": "reads a frame header of an export; no model call"
-  },
-  {
-    "path": "tools/lib/pace-review.mjs",
-    "status": "not-claude",
-    "why": "measures frame change in code; no model call"
   },
   {
     "path": "tools/props-3d.mjs",

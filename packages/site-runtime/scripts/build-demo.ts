@@ -1,14 +1,12 @@
 // Builds the demo into dist/demo: pages, bundle, poster, GLB, video.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { pages } from "./demo-pages";
 import { scenePages } from "./demo-scenes";
 import { interactPages } from "./interact-page";
-import { consentPages } from "./consent-page";
 import { makeGlb } from "./make-glb";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -32,19 +30,14 @@ export async function buildDemo(): Promise<string> {
     entryPoints: [join(root, "demo", "main.ts"),
       join(root, "demo", "scenes.ts"),
       join(root, "demo", "scroll.ts"),
-      join(root, "demo", "interact.ts"),
-      join(root, "demo", "consent.ts")], outdir: OUT,
+      join(root, "demo", "interact.ts")], outdir: OUT,
     bundle: true, format: "esm", splitting: true, minify: true,
     target: "es2022", platform: "browser", logLevel: "error",
   });
-  const all = { ...pages, ...scenePages, ...interactPages,
-    ...consentPages };
+  const all = { ...pages, ...scenePages, ...interactPages };
   for (const [n, html] of Object.entries(all)) {
     writeFileSync(join(OUT, n), html);
   }
-  copyFileSync(createRequire(import.meta.url).resolve(
-    "vanilla-cookieconsent/dist/cookieconsent.css"),
-    join(OUT, "cookieconsent.css"));
   writeFileSync(join(OUT, "poster.svg"), POSTER);
   writeFileSync(join(OUT, "hero.glb"), makeGlb());
   video(join(OUT, "hero.webm"));

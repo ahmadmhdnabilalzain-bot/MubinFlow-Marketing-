@@ -4,8 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const FILES = ['packages/runner/src/intake-ruler.ts',
-  'packages/runner/src/guide-agents.ts'];
+const FILES = ['packages/runner/src/intake-ruler.ts'];
 /** The words of a source file, its string pieces joined. */
 const words = (s) => s.replace(/["']\s*\n\s*\+\s*["']/g, '')
   .replace(/\s+/g, ' ');

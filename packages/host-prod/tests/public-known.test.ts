@@ -10,6 +10,10 @@ import { describe, expect, it } from "vitest";
 import { marketingAllowedOf, marketingAnswerLines, marketingAnswersBlock,
   marketingContactRefusal, marketingPrivateQuestion }
   from "@payroll/contract";
+import { pauseWords } from "../../../tools/lib/web-words.mjs";
+import { bundle, runtimeSource }
+  from "../../../tools/lib/web-bundle.mjs";
+import { ADAPTERS } from "../../../tools/lib/web-runtime/registry.mjs";
 import { briefGated } from "../src/ads-replies-door";
 import { deliveryGate } from "../src/publish-gate";
 import { publishSite } from "../src/site-publish";
@@ -73,15 +77,29 @@ describe("every file and reply", () => {
     expect(site({ "c.vcf": Buffer.from("\ufeffTEL:055 987 6543",
       "utf16le") })).toThrow("phone number");
   });
-  it("publishes every tracked runtime file and random ids", () => {
-    const found = execSync("git ls-files", { cwd: ROOT, maxBuffer: 1e8 })
-      .toString().split("\n")
-      .filter((f) => /mf-runtime[^/]*\.js$/.test(f));
-    expect(found.length).toBeGreaterThan(11);
-    for (const f of found) {
-      expect(site({ "mf-runtime.js":
-        fs.readFileSync(path.join(ROOT, f), "utf8") }), f).not.toThrow();
+  it("publishes every runtime the site builder can make", async () => {
+    // each block of the builder's own list alone, then all of them
+    const all = Object.keys(ADAPTERS);
+    const sets = [...all.map((id) => [id]), all];
+    const words = await pauseWords();
+    const built: [string, string][] = [];
+    for (let i = 0; i < sets.length; i += 8) {
+      built.push(...await Promise.all(sets.slice(i, i + 8).map(
+        async (ids): Promise<[string, string]> => [ids.join().slice(0, 60),
+          await bundle(runtimeSource(ids, {}, words,
+            ids.length > 1))])));
     }
+    const tracked = execSync("git ls-files 'lab/cap/*mf-runtime*.js'",
+      { cwd: ROOT }).toString().split("\n").filter(Boolean);
+    for (const f of tracked) {
+      built.push([f, fs.readFileSync(path.join(ROOT, f), "utf8")]);
+    }
+    expect(built.length).toBe(all.length + 1 + tracked.length);
+    for (const [name, code] of built) {
+      expect(site({ "mf-runtime.js": code }), name).not.toThrow();
+    }
+  }, 600_000);
+  it("publishes random ids", () => {
     const ids = Array.from({ length: 10000 }, () =>
       `${randomUUID()} ${randomBytes(8).toString("hex")}.png`).join("\n");
     expect(site({ "ids.js": ids })).not.toThrow();

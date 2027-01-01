@@ -47,7 +47,7 @@ A can's label is a picture wrapped once round it. Only about a third of
 the circumference faces the camera, so keep everything that must be read
 inside the middle third of the texture and turn the can so that the
 middle faces the camera at the moment you want it read
-(`assets/label-demo.png`, `scripts/make-label.cjs`).
+(`assets/label-demo.png`).
 
 - `pour` (instead of `scatter`) lets `count` beans leave a narrow
   source over time: `source`, `radius`, `from`, `until`, `speed`. Give
@@ -88,8 +88,7 @@ What makes it read as heavy rather than drawn:
 
 A can turns at 90 degrees a second while a soft light sweeps across it
 from the left to the right and a cool rim light holds still. The label
-is a real texture (`assets/label-demo.png`, drawn by
-`scripts/make-label.cjs`); the ends are metal and pick up the
+is a real texture (`assets/label-demo.png`); the ends are metal and pick up the
 environment; the floor is glossy black and shows a reflection. The
 camera pushes in a little.
 
@@ -145,8 +144,8 @@ on the front face), `glow` (how strongly the picture shines, as a screen
 does) and `finish`: `glass` (black, coated, a mirror-clear face),
 `plastic` or `anodised` (metal with a fine brushed bump). Glass is a
 coated, reflective surface, not a refracting one: Blender does not trace
-refraction here and Three.js cannot. The pictures are drawn by
-`scripts/make-interface.cjs` from a made-up interface for a fixture
+refraction here and Three.js cannot. The pictures were drawn
+from a made-up interface for a fixture
 client.
 
 `camera.focusPull` keys the focus over time: `keys` of `{ at, focus }`

@@ -209,6 +209,7 @@
   "tools/lib/talk-second.mjs",
   "tools/lib/talk-state.mjs",
   "tools/lib/talks.mjs",
-  "tools/lib/website-interaction.mjs"
+  "tools/lib/website-interaction.mjs",
+  "tools/site-field-repair.mjs"
  ]
 }

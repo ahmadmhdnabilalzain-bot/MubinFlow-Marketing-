@@ -35,10 +35,9 @@ avoid a duplicate live check, run it from one place at a time.
 
 ## Entry points
 
-- `tools/scheduler-tick.mjs <host folder> [--builds dir]`
-  runs one pass and prints a JSON report. Call it from cron, a platform
-  cron job or a systemd timer:
-  `*/10 * * * * node --import tsx tools/scheduler-tick.mjs /srv/host`.
+- The host's runner runs it (`packages/host-prod/src/runner-steps.ts`,
+  step `scheduler`, every 10 minutes): `pnpm --filter
+  ./packages/host-prod run runner`.
 - `runScheduler(deps)` in `packages/site-deploy` is the function; the
   service (`createService({ timed })`) can call it for each client on
   its own tick instead.

@@ -87,6 +87,5 @@ app is told by the runner.
 
 ## Check it
 
-`node --import tsx packages/host-prod/scripts/w-f2-run.ts` runs two
-runners over one in-process PostgreSQL for a simulated three days and
-writes `docs/verification/w-f2-run.txt`.
+`pnpm --filter ./packages/host-prod exec vitest run tests/runner` runs
+the runner's steps over an in-process PostgreSQL.

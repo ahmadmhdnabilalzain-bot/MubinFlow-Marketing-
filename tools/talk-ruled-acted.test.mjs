@@ -8,7 +8,7 @@ import { planted } from './lib/talk-rows.mjs';
 process.env.TALK_CLOCK = '1';
 const KINDS = ['make-return', 'module-review', 'open-talk', 'people-judge',
   'picture-judge', 'rule-read', 'ruled-arabic-gate', 'ruled-brief-arabic',
-  'ruled-ideas', 'site-legal', 'stranger-buyer',
+  'ruled-field-repair', 'ruled-ideas', 'site-legal', 'stranger-buyer',
   'studies-choice'];
 // open-talk: its maker is handed the ruling twice, in the order and in the
 // talk's history; only with both taken away does it go red.

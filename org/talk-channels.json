@@ -419,6 +419,7 @@
     "tools/lib/site-return-edits.mjs",
     "tools/lib/site-copy-points.mjs",
     "tools/lib/site-doc-file.mjs",
+    "tools/site-field-repair.mjs",
     "tools/lib/site-copy-return.mjs",
     "tools/lib/site-return-talk.mjs",
     "tools/lib/site-ruled.mjs",
@@ -826,6 +827,8 @@
    "confirm": "the judge sees the mended piece: settled or open",
    "sites": [
     "tools/lib/logo-pair.mjs",
+    "tools/logo-beat.mjs",
+    "tools/pack-beat.mjs",
     "tools/lib/pair-talk.mjs",
     "tools/lib/judge-talk.mjs"
    ]
@@ -875,7 +878,8 @@
     "tools/floor-gate.mjs",
     "tools/floor-all.mjs",
     "tools/effects-beat.mjs",
-    "tools/effects-imagery-judge.mjs"
+    "tools/effects-imagery-judge.mjs",
+    "tools/mockup-beat.mjs"
    ]
   },
   {
@@ -1018,7 +1022,6 @@
     "packages/marketing/src/marketing/services/talks-s.ts",
     "tools/lib/adjust-check.mjs",
     "packages/domain-connect/src/guide-talk.ts",
-    "packages/runner/src/guide-agents.ts",
     "tools/lib/delivery-cli.mjs"
    ]
   },
@@ -1398,6 +1401,7 @@
     "tools/lib/motion-gemini.mjs",
     "tools/lib/sector-notes.mjs",
     "tools/motion-notes.mjs",
+    "tools/template-art.mjs",
     "packages/media-gen/src/index.ts",
     "packages/media-gen/src/take-check.ts",
     "packages/media-gen/src/written.ts",
@@ -1422,6 +1426,7 @@
     "tools/talk-probes/comment-reading.mjs",
     "tools/talk-probes/copy-review.mjs",
     "tools/talk-probes/ruled-app-judging.mjs",
+    "tools/talk-probes/ruled-field-repair.mjs",
     "tools/talk-probes/ruled-copy-command.mjs",
     "tools/talk-probes/document-sheet.mjs",
     "tools/talk-probes/film-seats.mjs",

@@ -1,6 +1,6 @@
 // 95 printable ASCII glyphs, 8x14, four-bit coverage, drawn from
 // JetBrains Mono Medium (SIL Open Font Licence 1.1) by
-// scripts/gen-font.py. Two hex strings a glyph, rows left to right.
+// The glyph table: Two hex strings a glyph, rows left to right.
 export const MARKETING_GLYPH_W = 8;
 export const MARKETING_GLYPH_H = 14;
 export const MARKETING_GLYPH_FIRST = 32;

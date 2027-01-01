@@ -78,9 +78,6 @@ no claim that a site meets any law or standard.
   `gateScripts` (runs `<script type="text/plain" data-consent="...">`
   only once allowed, once), `syncConsentMode` (default denied, then
   updates, pushed to `dataLayer`).
-- `banner.ts`: `mountConsent({ store, lang })`; Accept all and Reject
-  all are equal buttons; `showPreferences()` for a footer link. The
-  page must load `vanilla-cookieconsent/dist/cookieconsent.css`.
 - `texts.ts`: English and Arabic; the Arabic dialog is right to left.
   Arabic wording is layout text until the attested-usage check (4cx).
 - For `packages/conversions` (CNV1): import `fromCookieHeader` and
@@ -89,8 +86,6 @@ no claim that a site meets any law or standard.
 - Keyboard: focus moves into the open dialog and stays there, Tab and
   Shift+Tab move, Enter and Space act, Escape closes the panel (tested).
   Screen-reader and device checks are not done; automated checks only.
-
-Demo: `/consent.en.html` and `/consent.ar.html`.
 
 ## Web-b blocks (`src/web-b/`, R1)
 

@@ -62,7 +62,7 @@ row of the catalogue. No photograph and no generated picture is used.
   page, judged blind (the floor's scale and margin). `tools/pack-beat.mjs`
   does the same for the packs.
 - `pnpm --filter @payroll/marketing-logo-library sheet <out.png> [ids]`
-  draws a contact sheet; `live/packs.ts` builds the ten packs.
+  draws a contact sheet.
 
 ## Starting geometry only (LEDGER 4ta, ruling 4)
 

@@ -120,7 +120,6 @@
   "packages/queue/src/lease.ts": [4, "d"],
   "packages/queue/src/metered-session.ts": [1, "d"],
   "packages/queue/src/post-units.ts": [1, "i"],
-  "packages/runner/src/guide-agents.ts": [1, "t"],
   "packages/runner/src/packs.ts": [4, "p"],
   "packages/runner/src/runner.ts": [2, "d"],
   "packages/runner/src/sdk-session.ts": [2, "p"],

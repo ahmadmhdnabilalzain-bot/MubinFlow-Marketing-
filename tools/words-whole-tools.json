@@ -51,10 +51,7 @@
       "rival scan"],
     "files": [
       "lib/rival-scan.mjs",
-      "social-study-collect.mjs",
-      "social-study-ig.mjs",
-      "social-study-probe.mjs",
-      "social-study-tt.mjs"
+      "social-study-collect.mjs"
     ]
   },
   {
@@ -69,6 +66,7 @@
   {
     "who": ["an art script's HTTP error; the person running it"],
     "files": [
+      "template-art.mjs",
       "social-study-read.mjs"
     ]
   },

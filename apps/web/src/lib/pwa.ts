@@ -1,5 +1,5 @@
 // The web app manifest and the service worker's address. Names in both
-// languages; icons are drawn by scripts/make-icons.ts into public/.
+// languages; icons are drawn by hand into public/.
 import type { Locale } from "../i18n/config";
 import { dirOf } from "../i18n/config";
 import ar from "../messages/ar.json";

@@ -27192,11 +27192,9 @@
     "// demonstration connector is never behind it: nothing ",
     "here acts for a"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/public-known.test.ts"
    ]
   },
   {
@@ -36863,21 +36861,6 @@
    ]
   },
   {
-   "id": "packages/runner/src/guide-agents.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// was read; the model's own words about a page are never ",
-    "trusted."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/runner/src/intake-agents.ts",
    "rules": 1,
    "kinds": "all",
@@ -38436,20 +38419,6 @@
    ]
   },
   {
-   "id": "packages/site-deploy/src/launch/host-check.ts",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "* sealed. `refuse` codes name the field that is wrong. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/site-deploy/src/launch/names.ts",
    "rules": 1,
    "kinds": "website",
@@ -39033,21 +39002,6 @@
    "check": "code",
    "evidence": [
     "packages/site-look/tests/wall.test.ts"
-   ]
-  },
-  {
-   "id": "packages/site-runtime/src/consent/focus.ts",
-   "rules": 2,
-   "kinds": "website",
-   "words": [
-    "// after the library's own attempt, never before it ⏎ // ",
-    "only when the close would leave the visitor nowhere"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
