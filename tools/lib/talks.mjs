@@ -29,6 +29,7 @@ import { leftToClock } from './talk-left.mjs';
 import { NotDue, recorded, runTime } from './talk-ask.mjs';
 import { asTalk, setKeepable } from './paid-held.mjs';
 import { aloneOf, objectOf, settledOf, worded } from './strict-answer.mjs';
+import { allJobs } from './held-rows.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
@@ -516,7 +517,9 @@ async function settled(talks, spec, at) {
 
 function told(t, { nextRun }, clock) {
   if (!unsettled(t)) return rowClosed(t);
-  if (t.ruler === undefined && !silentHeld(t) && !clock) return false;
+  // a talk that only waits, with nowhere at all to file, wakes nothing
+  if (t.ruler === undefined && !silentHeld(t)
+    && !(clock && (homeOf(t) ?? allJobs()))) return false;
   talkRow(t, { nextRun, clock });
   return Boolean(homeOf(t)?.on);
 }
