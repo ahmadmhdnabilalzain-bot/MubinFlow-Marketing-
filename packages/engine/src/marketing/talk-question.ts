@@ -6,11 +6,9 @@ import {
 } from "./talks";
 import {
   marketingTalkHold as hold, marketingTalkNote as note,
+  MARKETING_TALK_ASKS_HEAD,
   MARKETING_TALK_RETRY as RETRY,
 } from "./talk-asked";
-
-/** Heads the event of a maker's question over the ruled work. */
-const ASKS = "Asks about the ruling: ";
 
 /** The maker asked `words` as the work was put to it. `answer(shown)` asks
  * the manager; without one the question waits on the talk. */
@@ -18,7 +16,7 @@ export async function marketingTalkQuestioned(t: MarketingTalk,
   words: string, at: string, answer?: (shown: MarketingTalk) =>
     Promise<{ talk: MarketingTalk; words: string | null }>):
   Promise<MarketingTalk> {
-  const text = `${ASKS}${words}`;
+  const text = `${MARKETING_TALK_ASKS_HEAD}${words}`;
   const still = `${t.to} still asks: ${words}`;
   const rests = (silent: boolean, on = t) =>
     hold(on, t.to, still, at, { silent });
