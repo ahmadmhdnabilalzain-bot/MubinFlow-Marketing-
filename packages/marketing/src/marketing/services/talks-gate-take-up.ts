@@ -94,7 +94,6 @@ function left(t: MarketingTalk, now: string): boolean {
       >= MARKETING_GATE_TALK_LEFT_MS;
 }
 
-/** How many were finished. One that fails is asked again next time. */
 /** `t` taken up by its manager, who may say nothing: it then waits. */
 async function up(t: MarketingTalk, seats: MarketingTalkSeats, now: string,
   shelf: MarketingTalkShelf) {
@@ -105,10 +104,11 @@ async function up(t: MarketingTalk, seats: MarketingTalkSeats, now: string,
   } catch (e) {
     await shelf.put(heldForRuler<MarketingTalk>({ marketingTalkCalls,
       marketingTalkMute, marketingTalkNotYet, marketingTalkSilenced },
-    last, now, e));
+    last, now, e, t));
   }
 }
 
+/** How many were finished. One that fails is asked again next time. */
 export async function marketingGateTalksTakeUp(
   store: MarketingPorts["store"],
   client: string, seats: MarketingTalkSeats, now: string,

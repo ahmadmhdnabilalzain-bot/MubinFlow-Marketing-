@@ -214,7 +214,7 @@ async function release(v, t, seats, put, words, by) {
       freed, seats ?? judgeSeats({ job: v.jobNumber }), now, keep));
   } catch (e) {
     // a silent manager is no error to the person: held for the clock
-    after = heldForRuler(engine, last, now(), e);
+    after = heldForRuler(engine, last, now(), e, freed);
   }
   put(engine.marketingTalkEnded(after, now()));
 }

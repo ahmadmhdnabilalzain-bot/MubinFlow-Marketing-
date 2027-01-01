@@ -362,6 +362,10 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
 const said = (r: string | MarketingTalkRuling) =>
   typeof r === "string" ? r : r.words;
 
+/** The manager gave no ruling: the caller may hold the talk for it. */
+const noRuling = (why: string) =>
+  Object.assign(new Error(why), { noRuling: true });
+
 /** The manager's ruling put on the talk. One with nothing to say, or
  * with no word on whether the work stands, throws every time; neither is
  * bought past its count. */
@@ -381,7 +385,7 @@ async function rule(was: MarketingTalk, by: string,
     // its flagless ruling is no silence: the next pass asks it again
     if (got === null) {
       if (unclear) break;
-      throw new Error(`talk ${was.id}: ${by} gave no words`);
+      throw noRuling(`talk ${was.id}: ${by} gave no words`);
     }
     const r = got as MarketingTalkRuling;
     if (typeof r.stands === "boolean" || r.stands === null) {
@@ -396,7 +400,7 @@ async function rule(was: MarketingTalk, by: string,
     await keep(talk);
     unclear = true;
   }
-  throw new Error(`talk ${was.id}: ${by} did not say the work `
+  throw noRuling(`talk ${was.id}: ${by} did not say the work `
     + "stands or not; it waits for a person");
 }
 
@@ -410,7 +414,7 @@ async function takeBack(was: MarketingTalk, by: string,
     ? marketingTakeBackRead(await ask(u,
       marketingTalkTakeBackQuestion(u), seen)) : null,
   (x) => x !== null, now, keep, "takeback");
-  if (got === null) throw new Error(`talk ${was.id}: ${by} gave no words`);
+  if (got === null) throw noRuling(`talk ${was.id}: ${by} gave no words`);
   const next = marketingTalkPointed(
     took(marketingTalkTakeBack(talk, by, got, now())), by, got);
   await keep(next);
