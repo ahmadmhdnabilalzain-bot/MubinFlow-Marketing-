@@ -69,3 +69,10 @@ test('5ee: the command removes what is listed, never a changed file', () => {
     { file: 'kept', id: 'aaaa' }];
   assert.deepEqual(plan(list, files), { remove: ['a'], changed: ['b'] });
 });
+
+test('5ee: a paper of the owner is kept even when it is listed', () => {
+  const file = 'docs/owner/letters-to-vendors.md';
+  const list = rows(`${file} | w | s | 1 | aaaa`);
+  assert.deepEqual(plan(list, [{ file, id: 'aaaa' }]),
+    { remove: [], changed: [] });
+});

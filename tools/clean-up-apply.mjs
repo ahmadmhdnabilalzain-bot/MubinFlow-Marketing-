@@ -9,6 +9,8 @@ import { pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 export const LIST = 'docs/verification/clean-up/files.txt';
+// never removed, listed or not: the owner's own papers
+export const KEEP = ['docs/owner/'];
 
 export const rows = (text) => text.split('\n')
   .map((l) => l.split(' | ')).filter((c) => c.length === 5
@@ -24,7 +26,8 @@ export const staged = (root) => execFileSync('git', ['ls-files', '-s', '-z'],
 /** The listed files that stand: those to remove and those that changed. */
 export function plan(list, files) {
   const want = new Map(list.map((r) => [r.file, r.id]));
-  const here = files.filter((f) => want.has(f.file));
+  const here = files.filter((f) => want.has(f.file)
+    && !KEEP.some((k) => f.file.startsWith(k)));
   return {
     remove: here.filter((f) => want.get(f.file) === f.id).map((f) => f.file),
     changed: here.filter((f) => want.get(f.file) !== f.id).map((f) => f.file),
