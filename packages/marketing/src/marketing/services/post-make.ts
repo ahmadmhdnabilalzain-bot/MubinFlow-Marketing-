@@ -261,8 +261,7 @@ async function besideIds(s: MarketingStoreOps, client: string, cal: Doc,
   return ids;
 }
 
-/** A post that cannot be made is told to the account manager, outside
- * the rolled-back making. */
+/** The slot's named client file has not come, or is still unread. */
 async function clientsWait(store: Pick<
   import("../ports").MarketingStore, "list">, client: string, cal: Doc,
 slot: Slot) {
@@ -271,6 +270,8 @@ slot: Slot) {
     f.key === key && (!f.jobNumber || f.jobNumber === cal.jobNumber));
 }
 
+/** A post that cannot be made is told to the account manager, outside
+ * the rolled-back making. */
 async function waitingOnFiles(store: Pick<
   import("../ports").MarketingStore, "get" | "list">, client: string,
 cal: Doc, slot: Slot, made: MarketingMadePost | undefined, id: string,
