@@ -8,7 +8,8 @@ import type { MarketingOrderYes } from "../ports/built-from-rule";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { MarketingClientId } from "@payroll/contract";
 import {
-  marketingGuard, marketingOk, marketingRefuse, type MarketingClock,
+  marketingGuard, marketingOk, marketingRefuse, marketingRowsKept,
+  type MarketingClock,
   type MarketingStore,
 } from "../ports";
 import {
@@ -68,7 +69,7 @@ export function marketingMemoryStore(
       locked(client, () => (op as (...x: unknown[]) => Promise<unknown>)(
         client, ...a))],
   )) as unknown as typeof plain;
-  return marketingGuard({
+  const store: MarketingStore = marketingGuard({
     ...wrapped,
     ...marketingStoreCoord(options.clock ?? systemClock),
     transaction: (client, step) => {
@@ -77,7 +78,7 @@ export function marketingMemoryStore(
         return Promise.resolve(marketingRefuse("transaction-failed",
           "a client and a step are needed"));
       }
-      return locked(client, async () => {
+      return marketingRowsKept(() => store, () => locked(client, async () => {
         const work: MarketingClientData = structuredClone(data(client));
         let open = true;
         const tx = marketingStoreOps(() => work, client, () => open,
@@ -107,11 +108,12 @@ export function marketingMemoryStore(
           open = false;
           clearTimeout(timer.id);
         }
-      });
+      }));
     },
     operatorViewClientIds: async () => marketingOk({
       clients: [...clients].filter(([, d]) => [...d.values()]
         .some((t) => t.size > 0)).map(([c]) => c).sort(),
     }),
   }, "invalid-record");
+  return store;
 }

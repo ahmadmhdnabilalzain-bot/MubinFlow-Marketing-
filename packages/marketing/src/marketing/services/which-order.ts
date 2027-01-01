@@ -50,7 +50,7 @@ async function openOf(store: MarketingStore, client: string,
 const wordsOf = (artifact: string, orders: readonly string[],
   open: readonly string[]) => `${artifact} is on file under ${
   orders.join(", ")}: answer with the number only: ${
-  open.join(" or ") || "none open"}`;
+  open.join(" or ")}`;
 
 /** Files the question with the orders it asks about, in one write. */
 const raise = (store: MarketingStore, client: string, subject: string,
@@ -62,7 +62,9 @@ const raise = (store: MarketingStore, client: string, subject: string,
 async function meant(env: MarketingToolEnv, artifact: string,
   orders: string[]): Promise<{ job: string } | { asked: string }> {
   const { ports, run } = env;
-  const open = await openOf(ports.store, run.client, orders);
+  const running = await openOf(ports.store, run.client, orders);
+  // all ended: they are still the choice, never an empty one
+  const open = running.length ? running : orders;
   let why = "";
   for (let n = 1; ; n++) {
     const subject = `which-order ${run.task.id} ${artifact} ${n}`;
@@ -111,15 +113,22 @@ async function closedSince(env: MarketingToolEnv): Promise<boolean> {
   if (job === undefined) return false;
   const l = await ports.store.list(run.client, "alarm", (a) =>
     a.subject.startsWith(`which-order ${run.task.id} `));
-  return l.ok && l.records.length > 0
-    && (await openOf(ports.store, run.client, [job])).length === 0;
+  if (!l.ok || l.records.length === 0
+    || (await openOf(ports.store, run.client, [job])).length > 0) {
+    return false;
+  }
+  // with no order open, the ended one that was answered stands
+  const all = await marketingClientOrders(ports.store, run.client);
+  return (await openOf(ports.store, run.client,
+    all.map((w) => w.jobNumber!))).length > 0;
 }
 
 /** The orders one of which a calendar or paid plan being filed by a task
  * with no order is for: every order of the client, unless an earlier
  * version of the period is on file without. */
 async function unfiled(env: MarketingToolEnv, tool: string,
-  input: unknown): Promise<{ artifact: string; orders: string[] } | null> {
+  input: unknown): Promise<{ artifact: string; orders: string[];
+    none: boolean } | null> {
   const e = (input as { document?: { envelope?: { artifact?: string;
     version?: number } } }).document?.envelope;
   const { run, ports } = env;
@@ -130,12 +139,15 @@ async function unfiled(env: MarketingToolEnv, tool: string,
     d.envelope.artifact === e.artifact && d.period === run.task.period
     && d.envelope.version < (e.version ?? 1));
   if (!before.ok || before.records.length > 0) return null;
-  // only an order that runs then, of the piece's own service
-  const orders = marketingRunning(
-    await marketingClientOrders(ports.store, run.client), run.task.period,
-    e.artifact === "content-calendar" ? "organic-social" : "paid-social")
+  // an order that runs then, of the piece's own service; where none does,
+  // every paid one is offered and the person says, even if there is one
+  const all = await marketingClientOrders(ports.store, run.client);
+  const running = marketingRunning(all, run.task.period,
+    e.artifact === "content-calendar" ? "organic-social" : "paid-social");
+  const orders = (running.length ? running : all)
     .map((w) => w.jobNumber!).sort();
-  return orders.length === 0 ? null : { artifact: e.artifact, orders };
+  return orders.length === 0 ? null
+    : { artifact: e.artifact, orders, none: running.length === 0 };
 }
 
 /** The task's order written on it, and on this call. */
@@ -159,7 +171,7 @@ export async function marketingOrderMeant(env: MarketingToolEnv,
     ? await unfiled(env, tool, input) : null;
   if (filing) {
     const [only, ...more] = filing.orders;
-    if (more.length === 0) return given(env, only!);
+    if (more.length === 0 && !filing.none) return given(env, only!);
     const got = await meant(env, filing.artifact, filing.orders);
     return "asked" in got ? no(got.asked) : given(env, got.job);
   }

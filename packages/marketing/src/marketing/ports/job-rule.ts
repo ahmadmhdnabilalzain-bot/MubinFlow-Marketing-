@@ -17,9 +17,11 @@ export function marketingJobNamed(record: unknown): string | undefined {
 }
 
 /** The kinds that are the client's and of no order: a matter raised by an
- * event, a request, or what is learnt of the client. */
+ * event, a request, what is learnt of the client, and what is watched or
+ * kept for the client as a whole. */
 export const MARKETING_CLIENT_WIDE: readonly string[] = [
-  "escalation", "work-request", "learning-log"];
+  "escalation", "work-request", "learning-log", "trend-watch",
+  "competitor-watch", "task-log", "access-checklist", "community-rules"];
 
 /** "No order", said outright: a task of a client-wide kind or of the
  * account manager's support work, its run, and a client-wide document.
@@ -29,6 +31,10 @@ function clientWide(collection: unknown, record: unknown): boolean {
     artifact?: string; envelope?: { artifact?: string } };
   if (collection === "document") {
     return MARKETING_CLIENT_WIDE.includes(r.envelope?.artifact ?? "");
+  }
+  // the cost of such a run says its kind, and has no order to name
+  if (collection === "cost-entry") {
+    return MARKETING_CLIENT_WIDE.includes(r.artifact ?? "");
   }
   if (r.noOrder !== true) return false;
   return collection === "agent-run" || collection === "task"

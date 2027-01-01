@@ -206,7 +206,7 @@ describe("a task the store refuses", () => {
       createdAt: "2026-12-06T09:00:00.000Z" } as never);
     const w = { stopped: [] as { task: string; why: string }[] };
     // an order's work: an escalation is of the whole client and passes
-    const step = { kind: "start", artifact: "community-rules", version: 1,
+    const step = { kind: "start", artifact: "content-calendar", version: 1,
       period: PERIOD, key: "a1", by: "operations-manager" };
     expect(await marketingPrepareStep(r.ports, {} as never,
       { client: CLIENT, docs: [], have: [], period: PERIOD } as never,

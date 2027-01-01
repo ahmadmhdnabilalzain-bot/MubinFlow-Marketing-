@@ -11,7 +11,7 @@ export type MarketingWork = { jobNumber?: string | undefined;
 /** `from` and `to` are days, both inside; absent is open. */
 export type MarketingOrder = MarketingWork & {
   service?: string | undefined; from?: string | undefined;
-  to?: string | undefined };
+  to?: string | undefined; paid?: string | undefined };
 
 const MONTHLY: readonly string[] =
   ["organic-social", "paid-social", "search-optimisation"];
@@ -31,7 +31,9 @@ const earlier = (a: string | undefined, b: string | undefined) =>
   a === undefined || (b !== undefined && b < a) ? b : a;
 
 /** The orders that run on some day of `period` and are of `service`;
- * either one unknown does not narrow. */
+ * either one unknown does not narrow. The service is known only where the
+ * kind of the piece tells it (a calendar, a paid plan, the ads budget):
+ * every other piece is held against orders of all services. */
 export function marketingRunning(orders: readonly MarketingOrder[],
   period: string | undefined, service?: string): MarketingOrder[] {
   const at = marketingSpan(period);
@@ -73,6 +75,7 @@ export async function marketingClientOrders(
     if (next?.state === "paid" && next.paidAt) {
       to = earlier(to, shift(day(next.paidAt)!, -1));
     }
-    return [{ jobNumber: job.number, service: order?.service, from, to }];
+    return [{ jobNumber: job.number, service: order?.service, from, to,
+      paid: order?.paidAt ?? job.openedAt }];
   });
 }

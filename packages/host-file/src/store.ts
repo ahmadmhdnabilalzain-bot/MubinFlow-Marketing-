@@ -6,7 +6,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { mkdir, readdir } from "node:fs/promises";
 import {
-  marketingMemoryStore, marketingOk, marketingRefuse,
+  marketingMemoryStore, marketingOk, marketingRefuse, marketingRowsKept,
   type MarketingAnswer, type MarketingClock, type MarketingStore,
   type MarketingStoreOps, type MarketingOrderYes,
 } from "@payroll/marketing/marketing";
@@ -154,14 +154,17 @@ function wrap(
     return done(INVOICES, made && at ? [{ op: "issueInvoiceNumber",
       args: [input], at }] : [], r);
   }
+  // outside the queue: a question a refused step raised is filed here
   port.transaction = (client: string, step: Parameters<
-    MarketingStore["transaction"]>[1]) => serial(client, async () => {
-    if (dead) return gone();
-    const ops: Op[] = [];
-    const r = await mem.transaction(client, (tx) => inTx.run(true,
-      () => step(recording(tx, ops))));
-    return done(client, ops, r);
-  });
+    MarketingStore["transaction"]>[1]) => marketingRowsKept(
+    () => port as unknown as MarketingStore, () => serial(client,
+      async () => {
+        if (dead) return gone();
+        const ops: Op[] = [];
+        const r = await mem.transaction(client, (tx) => inTx.run(true,
+          () => step(recording(tx, ops))));
+        return done(client, ops, r);
+      }));
   return { port: port as unknown as MarketingStore, torn,
     close: async () => {
       await Promise.all([...tails.values()]);

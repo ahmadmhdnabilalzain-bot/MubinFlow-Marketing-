@@ -18,7 +18,9 @@ import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
 
 const SOLD: readonly [string, MarketingSignupService][] = [
   ["content-calendar", "organic-social"],
-  ["paid-media-plan", "paid-social"]];
+  ["paid-media-plan", "paid-social"],
+  // the ads budget is of the paid ads order it is for
+  ["budget-allocation", "paid-social"]];
 
 /** One paid order of a service: its place among them, and its job. */
 type Order = { id: string; k: number; job: string | undefined;
@@ -107,6 +109,8 @@ export async function marketingServiceSteps(store: MarketingStore,
       jobs.records.map((r) => r.record));
     const keys = keysOf(v, artifact);
     const mine = (s: MarketingStep) => ofRelease(s, artifact, keys);
+    // no paid ads order: the budget is set up as any other set-up work
+    if (artifact === "budget-allocation" && orders?.length === 0) continue;
     // unread, or none of this service: nothing of it is started
     if (orders === null || orders.length === 0) {
       out = out.filter((s) => s.artifact !== artifact || s.kind !== "start");

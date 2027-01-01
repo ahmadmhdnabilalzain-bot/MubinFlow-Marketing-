@@ -6,7 +6,9 @@
 // taken as yes: the account manager is asked, once.
 import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingAlarm } from "@payroll/contract";
-import type { MarketingStore, MarketingStoreOps } from "../ports";
+import {
+  marketingRaised, type MarketingStore, type MarketingStoreOps,
+} from "../ports";
 import { marketingHeldAlarm } from "./talks-held";
 import {
   marketingClientOrders, marketingRunning, type MarketingOrder,
@@ -23,6 +25,7 @@ export type MarketingAsked = { period?: string | undefined;
 
 const SERVICE_OF: Readonly<Record<string, string>> = {
   "content-calendar": "organic-social",
+  "budget-allocation": "paid-social",
   "paid-media-plan": "paid-social" };
 const artifactOf = (w: MarketingWork) => (w as {
   envelope?: { artifact?: string } }).envelope?.artifact ?? "";
@@ -87,6 +90,8 @@ export async function marketingAskOrder(store: MarketingStore,
   const words = `It cannot be told which order this is of: ${
     orders.join(" or ")}. It waits. Answer with the order's number only.`;
   const jobs = orders.filter((o) => marketingTagWork(o).jobNumber);
+  // asked in a step: kept though the step is refused or fails
+  marketingRaised((s) => marketingAskOrder(s, client, subject, orders, at));
   return marketingHeldAlarm(store, client, subject, subject, words, at,
     "run", HELD_TO, undefined, undefined,
     (jobs.length ? jobs : undefined) as MarketingAlarm["asked"]);

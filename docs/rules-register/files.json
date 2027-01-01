@@ -34464,10 +34464,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/which-order.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* in either case, with at most one full stop after it. */"
+    "* in either case, with at most one full stop after it. */ ",
+    "⏎ // all ended: they are still the choice, never an empty ",
+    "one"
    ],
    "check": "code",
    "evidence": [
