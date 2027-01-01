@@ -76,7 +76,8 @@ stands here or in the files below.
   agent inside the lead's session, tree rev4): one door for each kind of
   task, rows that close only with their own work; a calendar id is given
   once per client and every lookup checks the order; proofs in docs/proof,
-  `w-task-doors-run` and `w-two-orders-run`. Owed: host-prod whole, an independent look. Then
+  `w-task-doors-run` and `w-two-orders-run`.
+  Owed: host-prod whole, an independent look. Then
   the three mends and the doors join into w-every-task-2: quick doors, proof
   on that head, one pull request, check, merge, proof on main. Tell the
   owner of the duties no step does (private notes).
