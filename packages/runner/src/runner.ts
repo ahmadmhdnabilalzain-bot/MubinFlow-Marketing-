@@ -23,6 +23,7 @@ import {
 } from "@payroll/contract/ruling";
 import { buildFirstMessage } from "./standards";
 import { scrub, scrubText } from "./scrub";
+import { saidOf } from "./said";
 import { toolNamesFor, loopOf } from "./subsets";
 import { makeDispatch, nativeTools, sessionTools } from "./tools";
 import type {
@@ -182,6 +183,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const t0 = Date.now();
   let chain: Promise<unknown> = Promise.resolve();
   let lost = false;
+  let last = "";
   const record = (e: RunEvent) => {
     chain = chain.then(() => cfg.sink.event(scrub(e))).catch(() => {
       lost = true;
@@ -234,6 +236,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       emit: (e) => {
         if (e.kind === "message") {
           long.said(e.text);
+          last = e.text;
           record({ kind: "message", at: new Date().toISOString(),
             role: "assistant", text: e.text });
         } else if (e.kind === "init") {
@@ -290,5 +293,5 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       cachedTokens: end.usage.cachedTokens },
     actualCost: end.costMicros, startedAt, endedAt,
     ...(reason ? { errorData: scrubText(reason).replace(/[^\x20-\x7e]/g,
-      "?") } : {}) });
+      "?") } : {}), ...saidOf(t, last) });
 }

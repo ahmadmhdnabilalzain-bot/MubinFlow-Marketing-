@@ -246,18 +246,18 @@ export async function marketingKeepRun(p: Ports, d: Deps,
   task: MarketingTask, r: Asked): Promise<string> {
   const state = await keepRun(p, d, task, r);
   if (state !== "pending" && marketingTalkTask(task)) {
-    // a call this run left open ends as the run did
+    // a call left open: silent only where the run ended done
     const l = await p.store.list(task.client, "consult", (c) =>
       c.askerTask === task.id || c.consultTask === task.id);
     if (l.ok) {
       await marketingTalkHangUp(p.store, task.client,
         l.records.map((x) => x.record.id), task.agent,
-        r.ok ? "silent" : "failed", await marketingRunInstant(p));
+        state === "done" ? "silent" : "failed", await marketingRunInstant(p),
+        r.ok ? r.run.saidData : undefined);
     }
   }
   return state;
 }
-
 async function keepRun(p: Ports, d: Deps, task: MarketingTask, r: Asked):
   Promise<string> {
   const client = task.client;

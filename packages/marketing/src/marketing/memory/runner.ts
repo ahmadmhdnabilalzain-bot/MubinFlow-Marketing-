@@ -21,6 +21,8 @@ export type MarketingScript = {
   usage?: { inputTokens: number; outputTokens: number;
     cachedTokens: number };
   actualCost?: number;
+  /** Words said beside the calls. */
+  saidData?: string;
 };
 
 /** Makes a runner that plays `scriptFor(task)`; none is a refusal. */
@@ -55,6 +57,7 @@ export function marketingScriptedRunner(deps: {
         actualCost: script.actualCost ?? 0, startedAt,
         endedAt: await stamp(),
         ...(errorData ? { errorData } : {}),
+        ...(script.saidData ? { saidData: script.saidData } : {}),
       });
       return marketingOk({ run });
     },

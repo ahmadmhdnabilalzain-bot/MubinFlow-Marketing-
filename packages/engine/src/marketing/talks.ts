@@ -163,12 +163,15 @@ export const marketingTalkFirstNew = (t: MarketingTalk) => {
 /** True where `side` last asked what it had asked before: the very same
  * words again are not new matter, woken since or not. */
 export const marketingTalkSameAgain = (t: MarketingTalk, side: string) => {
-  // across rulings: a new ruling answers it, the words stay the same
-  const said = since(t).filter((x) => x.by === side
+  // across rulings: a new ruling answers it, the words stay the same; on a
+  // ruled talk what was said before the first one was no question on one
+  const now = since(t);
+  const ruled = now.findIndex((x) => x.kind === "ruling");
+  const said = now.slice(Math.max(0, ruled)).filter((x) => x.by === side
     && (x.kind === "again" || x.kind === "confirm"));
   const last = said.at(-1);
-  return last?.kind === "again" && said.slice(0, -1)
-    .some((x) => x.kind === "again" && x.text === last.text);
+  return last?.kind === "again" && said.slice(0, -1).some((x) =>
+    x.kind === "again" && marketingSameWords(x.text!, last.text!));
 };
 
 /** True where each open no is the very same question the manager already
@@ -178,7 +181,8 @@ export const marketingTalkAskedAgain = (t: MarketingTalk) => {
   return noes.length > 0 && noes.every((x) => answeredOnce(t, x));
 };
 
-/** Whether `x`'s words were said before a ruling that followed them. */
+/** Whether `x`'s words were said of a ruling before the one that followed
+ * them, however they are marked. */
 function answeredOnce(t: MarketingTalk, x: MarketingTalkTurn) {
   const now = since(t);
   const kinds = now.map((y) => y.kind);
@@ -186,7 +190,7 @@ function answeredOnce(t: MarketingTalk, x: MarketingTalkTurn) {
   const first = kinds.indexOf("ruling");
   const last = kinds.lastIndexOf("ruling");
   return first >= 0 && now.slice(first, last).some((y) => y.kind === "again"
-    && y.by === x.by && y.text === x.text);
+    && y.by === x.by && marketingSameWords(y.text!, x.text!));
 }
 
 /** Who last asked about the ruling in force, woken since or not. */
