@@ -155,7 +155,20 @@ export async function confirmHad(r, t, spec, at, file) {
   }
   // thrown only where nobody moved: a move made is filed first
   if (broke && out === LATER) throw broke;
-  return whole(out, filed);
+  const done = whole(out, filed);
+  // a ruling made in this pass after a side was asked goes to it at once
+  return done?.held && missed(r, done.talk, t.turns.length)
+    ? { ...done, held: false } : done;
+}
+
+/** True where a side that owes its word was last called before a ruling
+ * added at or past turn `from`. */
+function missed(r, t, from) {
+  const ruled = t.turns.map((x) => x.kind).lastIndexOf('ruling');
+  return ruled >= from && r.marketingTalkSides(t).some((who) => {
+    const last = (t.calls ?? []).findLast((c) => c.by === who);
+    return last !== undefined && last.seen <= ruled;
+  });
 }
 
 /** `out` with what was filed after its move: the words and the calls of a
