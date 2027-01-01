@@ -7,7 +7,7 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   addPaidOrders, chromium, mainText, makeRun, signInAs, startApp,
-  type Server,
+  type Server, loaded
 } from "./kit";
 
 const PORT = 3157;
@@ -43,6 +43,7 @@ describe.each(Object.entries(SIZES))("on a %s", (size, viewport) => {
     for (const id of ["threads", "google-ads"]) {
       await p.goto(`${app.url}/client/connect/${id}`);
       await shot(`${id}-connect`);
+      await loaded(p);
       if (await p.locator("[data-testid=agree]").count()) {
         await p.click("[data-testid=agree]");
         await p.waitForURL(/r=ok|google-ads-account/);

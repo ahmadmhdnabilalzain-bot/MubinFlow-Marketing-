@@ -3,7 +3,7 @@
 import { isSilence } from './seat-silence.mjs';
 import { asTalk } from './paid-held.mjs';
 import { asRuling } from './ruling-model.mjs';
-import { askUntil, NotDue, recorded, stillWaits }
+import { askUntil, checkWaits, NotDue, recorded, stillWaits }
   from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
 import { askerOwes, askerSpent, muteKept, owedCheck }
@@ -370,7 +370,7 @@ export async function carryOut(r, t, spec, at, file) {
   // ruling waits for one that does
   if (act === undefined && !spec.rule) return LATER;
   // the check the act leads to is still waiting: nothing is made for it
-  if (await stillWaits(t, t.asker)) return LATER;
+  if (await checkWaits(t)) return LATER;
   // work already made waits only on the asker: nothing is made again
   if (act?.check && owedCheck(t)) {
     return askerOwes(t) ? LATER : recheck(r, t, spec, at, file, act);

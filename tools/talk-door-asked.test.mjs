@@ -75,7 +75,7 @@ test('a no with a field missing still goes back', async () => {
 const OFFERS = /"(settled|confirmed|stands)":\s*t/g;
 const SAID = /holds\(\s*'\w+'|(HAVE|RULE)_ASK\b/;
 
-test('no prompt offers a flag without saying its fields', () => {
+test('no prompt offers a flag without saying its fields', async () => {
   const bare = fs.readdirSync(LIB, { recursive: true })
     .filter((f) => f.endsWith('.mjs') && !SKIP.test(f)
       && f !== 'talk-door.mjs')
@@ -88,6 +88,10 @@ test('no prompt offers a flag without saying its fields', () => {
         .map((m) => `${f}: ${m[1]}`);
     });
   assert.deepEqual(bare, []);
+  // and the door refuses an answer to such a prompt that holds none
+  const planted = 'Answer one JSON object: {"settled":true|false}.';
+  await assert.rejects(through(planted, '{"settled":true,"words":"Yes."}'),
+    { name: 'Unpointed' });
 });
 
 test('the shared asks say their fields, and only one order each', () => {

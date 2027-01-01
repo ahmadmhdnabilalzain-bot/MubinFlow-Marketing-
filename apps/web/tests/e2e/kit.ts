@@ -69,14 +69,21 @@ export async function signInAs(page: import("playwright").Page,
     { state: "attached", timeout: SIGN_IN_MS });
 }
 
-/** The text of a page's main part once its loading skeleton is gone: a
- * page streams in after "load", and dev compiles it on first use. */
-export async function mainText(page: import("playwright").Page):
-  Promise<string> {
+/** Returns once a page's loading skeleton is gone: a page streams in
+ * after "load", and dev compiles it on first use. The skeleton says it is
+ * busy in every language. Needed before a read that does not wait. */
+export async function loaded(page: import("playwright").Page):
+  Promise<void> {
   await page.waitForFunction(() => {
     const m = document.querySelector("main");
-    return m !== null && !/Loading your page/.test(m.innerText);
+    return m !== null && !m.querySelector("[role=status][aria-busy=true]");
   }, null, { timeout: 90_000 });
+}
+
+/** The text of a page's main part, once loaded. */
+export async function mainText(page: import("playwright").Page):
+  Promise<string> {
+  await loaded(page);
   return page.locator("main").innerText();
 }
 

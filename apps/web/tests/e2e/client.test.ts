@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { chromium, mainText, makeRun, signInAs, startApp, type Server }
+import { chromium, mainText, makeRun, signInAs, startApp, type Server, loaded }
   from "./kit";
 
 const WEB = path.resolve(import.meta.dirname, "../..");
@@ -43,6 +43,7 @@ describe("the client's side", () => {
     async () => {
       const { p, ctx } = await as("owner");
       await p.goto(`${app.url}/client/waiting`);
+      await loaded(p);
       expect(await p.locator("figure").count()).toBe(2);
       expect(await p.locator("figure img").first().evaluate(
         (i: HTMLImageElement) => i.complete && i.naturalWidth > 0))
