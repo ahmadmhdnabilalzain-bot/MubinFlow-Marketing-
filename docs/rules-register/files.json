@@ -29873,11 +29873,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/awaited-files.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// The client's own files a signed still plan names and we ",
-    "do not have"
+    "do not have ⏎ // yet. Code never judges what a file shows. ",
+    "Once any file of the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31479,12 +31480,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// the act that won may have answered: never a second ",
-    "reply ⏎ * recorded. The agent reads the list back; the ",
-    "client must type"
+    "// it: never a second reply ⏎ // the act that won may have ",
+    "answered: never a second reply"
    ],
    "check": "review",
    "reasonKey": "guidance",
