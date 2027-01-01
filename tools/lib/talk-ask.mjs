@@ -58,10 +58,8 @@ export class NotDue extends Error {
 
 /** True where `who` is not to be asked now, by the engine's one clock:
  * its wait since its last call is still running, or a ruled talk asks
- * nothing of it.
- * `move`: the asker's check of ruled work is meant, which is no ruler's
- * word even where the asker is the ruler. */
-export async function stillWaits(t, who, move = false) {
+ * nothing of it. */
+export async function stillWaits(t, who) {
   // a count kept outside a talk, or nothing said on it, has no clock
   if (!t.turns?.length) return false;
   const r = await records();
@@ -75,7 +73,8 @@ export async function stillWaits(t, who, move = false) {
     // talks.ts holds what a ruled talk has still to be done
     const { marketingTalkDue } = await import(
       '../../packages/engine/src/marketing/talks.ts');
-    if ((move || who !== t.ruler) && marketingTalkDue(t)) {
+    // a side's move, also where that side is the manager who asked
+    if ((who !== t.ruler || who === t.asker) && marketingTalkDue(t)) {
       return moveWaits(r, t, who);
     }
     return Boolean(t.ruler) && !askedSince(r, t, who, marketingTalkDue);
@@ -130,8 +129,8 @@ function askedSince(r, t, who, due) {
  * talk and filed by `save` before it is made, so a run that dies has made
  * it. `read` gives undefined for a reply that is not readable: undefined,
  * as for a broken call. LATER where the seat is not to be asked now. */
-export async function askUntil(t, who, ask, read, save, move) {
-  if (await stillWaits(t, who, move)) return LATER;
+export async function askUntil(t, who, ask, read, save) {
+  if (await stillWaits(t, who)) return LATER;
   const end = await recorded(t, who);
   await save?.();
   let reply;

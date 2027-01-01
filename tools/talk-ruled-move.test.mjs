@@ -43,8 +43,11 @@ for (const who of SIDES) {
   });
 }
 
-test('a ruler who asked is not held back from checking the work', async () => {
-  const t = { ...owed(), asker: 'managing-director' };
+// a second read: the manager who rules is also the one who asked
+test('a manager who asked is not held back from its check', async () => {
+  const t = owed();
+  const by = (x) => (x.by === t.asker ? { ...x, by: t.ruler } : x);
+  Object.assign(t, { asker: t.ruler, turns: t.turns.map(by) });
   (await recorded(t, t.asker))('answered');
-  assert.equal(await stillWaits(t, t.asker, true), false);
+  assert.equal(await stillWaits(t, t.asker), false);
 });
