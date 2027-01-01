@@ -1,6 +1,8 @@
 // LEDGER 5dp: the exact words a ruler's seat gets. Only the order's own,
 // nothing false about what was written, each line dated and with its state.
 import { describe, expect, it } from "vitest";
+import { marketingWordsShown }
+  from "../../../src/marketing/services/order-words";
 import { marketingRulerWords }
   from "../../../src/marketing/services/talk-seen";
 
@@ -54,6 +56,19 @@ describe("a rebought service whose older order left no record", () => {
   });
 });
 
+describe("what stands now", () => {
+  const line = (text: string, d: number, state?: "open" | "done"
+    | "refused") => ({ from: "client", text, at: at(d), state });
+  it("names an open ask beside a newer done one", () => {
+    const shown = marketingWordsShown({ several: false, loose: [],
+      said: [line("ASK", 1, "open"), line("MADE", 2, "done"),
+        line("NO", 3, "refused")] });
+    expect(shown.slice(3)).toEqual([
+      "What stands now: 2026-12-02, Client: MADE [done]",
+      "Still open: 2026-12-01, Client: ASK [open]"]);
+  });
+});
+
 const PORK: Db = { job: TWO["job"]!,
   "client-request": [{ order: "w1", wordsData: "never post pork",
     at: at(4) }],
@@ -94,7 +109,8 @@ it("says each line's state and what stands now", async () => {
     "2026-12-01, Client: ADD GOLD [open]",
     "2026-12-02, Client: FIX LOGO [done]",
     "2026-12-03, Client: ALL BLACK [refused]",
-    "What stands now: 2026-12-02, Client: FIX LOGO [done]"].join("\n"));
+    "What stands now: 2026-12-02, Client: FIX LOGO [done]",
+    "Still open: 2026-12-01, Client: ADD GOLD [open]"].join("\n"));
 });
 
 it("keeps no heading for words naming no order where there is one",

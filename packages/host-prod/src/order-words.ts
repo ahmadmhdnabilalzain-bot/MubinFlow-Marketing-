@@ -57,7 +57,11 @@ async function orderCase(h: Host, client: string, of: string) {
   const brief = await marketingBriefOnFile(h.ports.store, client, order)
     ?? "No signed brief is on file yet. The answers so far: "
     + JSON.stringify(floors);
-  return { brief, words: marketingWordsShown(got) };
+  // the order file's amendments stand in the one list, by date
+  return { brief, words: marketingWordsShown(got),
+    merged: (later: typeof got.said) => marketingWordsShown({ ...got,
+      said: [...got.said, ...later]
+        .sort((a, b) => a.at.localeCompare(b.at)) }) };
 }
 
 /** A ruling with no order is our fault, not the client's: one row for

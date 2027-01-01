@@ -144,12 +144,16 @@ export const marketingSaidLine = (t: MarketingSaid): string =>
 
 const LOOSE = "The client's words that name no order:";
 
-/** One order's lines, then the newest of the client's that still stands. */
+/** One order's lines, then the newest of the client's that still stands,
+ * and every other ask of theirs still open. */
 function block(said: readonly MarketingSaid[]): string[] {
-  const last = said.filter((t) => t.from === "client"
-    && t.state !== "refused").at(-1);
+  const theirs = said.filter((t) => t.from === "client"
+    && t.state !== "refused");
+  const last = theirs.at(-1);
   return [...said.map(marketingSaidLine), ...last
-    ? [`What stands now: ${marketingSaidLine(last)}`] : []];
+    ? [`What stands now: ${marketingSaidLine(last)}`] : [],
+  ...theirs.filter((t) => t !== last && t.state === "open")
+    .map((t) => `Still open: ${marketingSaidLine(t)}`)];
 }
 
 /** All a ruler reads of what was said. Words that name no order stand
