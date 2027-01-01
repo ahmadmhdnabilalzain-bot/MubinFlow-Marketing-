@@ -64,8 +64,9 @@ export async function finishPicture(r: Road) {
       w, client, plain), profiles: ["instagram.feed-image"] });
   expect(a.ok).toBe(false);
   expect(a.message).toContain("no production-plan");
-  // a generated picture has one; the scripted plan is a video plan and
-  // names no ratio, so the job is refused in the engine's words
+  // a generated still slot has one, a picture's with its ratio: the
+  // picture is finished
+  expect(generated).toBe("rim-202612-005");
   const t2 = await asDesigner(generated);
   const b: any = await t2.call("film_finish", { client, piece: generated,
     act: "export-picture", key: "key-pic-road-2", timeline: await sheet(
@@ -73,19 +74,18 @@ export async function finishPicture(r: Road) {
   expect(b.ok, b.message).toBe(true);
   const done: any = await t2.call("film_finish", { client,
     piece: generated, act: "wait", job: b.output.job });
-  expect(done.output.state).toBe("refused");
-  expect(String(done.output.why)).toContain("names no ratio");
+  expect(done.output.state, done.output.why).toBe("done");
+  expect(done.output.deliverable).toBe(true);
+  expect(done.output.pictures).toHaveLength(1);
   r.acct.add("A picture is not finished", "Two designs were exported "
-    + "through film_finish. One has no production plan (only a generated "
-    + "or video piece gets one) and the export needs one signed: "
-    + "refused. The other has a plan, a queued unit ran, and the engine "
-    + "refused it: the plan names no ratio.", { plain, generated,
-    why: done.output.why },
-  "the rules (production-plan is started only for a generated or video "
-    + "piece; export-picture needs a signed production plan, so a "
-    + "picture that is not generated cannot be exported or made a post) "
-    + "and the scripted plan (a video plan, with no ratios); no tool "
-    + "stores the request sheet, so the road stored it");
+    + "through film_finish. The generated one has a signed picture plan "
+    + "and is finished. The other has no production plan (only a generated "
+    + "or video piece gets one) and the export needs one signed: refused.",
+  { plain, generated },
+  "the rules: production-plan is started only for a generated or video "
+    + "piece and export-picture needs a signed production plan, so a "
+    + "picture that is not generated cannot be exported or made a post; "
+    + "no tool stores the request sheet, so the road stored it");
 }
 
 export async function filmFinishRefused(r: Road) {
