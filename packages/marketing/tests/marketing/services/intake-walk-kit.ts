@@ -90,6 +90,9 @@ export async function settled(c: Walked, turned: boolean) {
   const st = await marketingMustRuled(c.store, await c.record());
   const theirs = st.turns.filter((t) => t.from === "client")
     .map((t) => t.text).join("").replace(/\s+/g, "");
+  if (st.turns.some((t) => t.text.startsWith("[the client ") && !t.event)) {
+    return "a note of ours a client page would show";
+  }
   const lost = c.sent.words.find((w) =>
     !theirs.includes(w.replace(/\s+/g, "").slice(0, 60)));
   if (lost) return `words lost: ${lost.slice(0, 60)}`;
@@ -128,4 +131,12 @@ export function betweenWrites(c: Walked, roll: () => number,
     }
     return write(...a);
   }) as never;
+}
+
+/** Approve got through: a bare yes after it, handed over or not, is
+ * answered yes. */
+export async function yesAgain(c: Walked, handOver: boolean) {
+  if (handOver) await c.h.chat.handOver(CLIENT);
+  const again = await c.h.chat.confirm(CLIENT, "yes");
+  return again.ok ? undefined : `second yes refused: ${again.message}`;
 }

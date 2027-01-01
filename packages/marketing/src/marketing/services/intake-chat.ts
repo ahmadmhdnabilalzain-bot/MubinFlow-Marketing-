@@ -66,14 +66,17 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   const after = marketingAfterYes(d, { load, save, keep });
   const { takes, spoken, told } = after;
   /** The seat's turn on kept words. Where its write lost to another
-   * act, it runs once more; the words stay kept either way. */
+   * act, it runs once more where they are still unanswered; the words
+   * stay kept either way. */
   const answered = async (ref: string, state: MarketingIntakeChatState,
     seen?: boolean, fault?: unknown) => {
     const one = await advance(state, structuredClone(state), seen, fault);
     if (one.ok || one.code !== "changed") return one;
     const now = await load(ref);
     if (!now.ok) return one;
+    // the act that won may have answered: never a second reply
     const two = now.record.status === "open"
+      && now.record.turns.at(-1)?.from === "client"
       ? await advance(now.record, structuredClone(now.record), seen) : null;
     return two && (two.ok || two.code !== "changed") ? two
       : marketingOk({ state: now.record, say: "" });

@@ -22,10 +22,13 @@ function answers(st: State, from: number): number[][] {
   return runs;
 }
 
-/** Asked in no marked way, but the one thing left: counted from here. */
+/** Asked in no marked way, but the one thing left: counted from here.
+ * A must with its answer in hand waits only on the closing read, which
+ * waits on this line: it does not hold the count. */
 const onlyPermit = (st: State) => {
   const owed = [...marketingLinesMissing(st),
-    ...Object.entries(st.musts ?? {}).filter(([, m]) => !m.closed)
+    ...Object.entries(st.musts ?? {})
+      .filter(([line, m]) => !m.closed && st.floor[line] === undefined)
       .map(([line]) => line)];
   return st.turns.some((t) => t.from === "client") && owed.length > 0
     && owed.every((line) => line === "permits");

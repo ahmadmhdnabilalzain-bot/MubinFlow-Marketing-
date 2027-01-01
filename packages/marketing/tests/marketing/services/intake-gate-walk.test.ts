@@ -9,7 +9,7 @@ import { marketingAskAnswer } from "../../../src/marketing";
 import { CLIENT } from "./intake-chat-kit";
 import { again, licence, rest, talk } from "./intake-gate-kit";
 import { betweenWrites, broken, CHAT, dice, type Fate, isPaid, PADDING,
-  pay, settled, walked, WORDS } from "./intake-walk-kit";
+  pay, settled, walked, WORDS, yesAgain } from "./intake-walk-kit";
 
 const SEEDS = Number(process.env["SEEDS"] ?? 300);
 const STEPS = 10;
@@ -19,6 +19,9 @@ type Tally = { chats: number; steps: number; opened: number;
   rulings: number; late: number; uploads: number; long: number;
   /** Words and files sent after the yes, unpaid and paid. */
   after: Record<"words" | "file" | "paidWords" | "paidFile", number>;
+  /** Words typed in the confirm box, second yeses, and chats whose seat
+   * never marks the permit as asked. */
+  box: number; yesAgain: number; mute: number;
   /** Reads that were slow, failed or never ended. */
   reads: Record<string, number>;
   second: number; breaks: string[]; stuck: string[] };
@@ -27,6 +30,11 @@ async function walk(seed: number, tally: Tally) {
   const roll = dice(seed);
   const pick = <T>(list: T[]) => list[Math.floor(roll() * list.length)]!;
   const c = await walked(roll);
+  // this seat neither records the permit nor marks it as asked
+  const mute = roll() < 0.2;
+  tally.mute += mute ? 1 : 0;
+  const answers = { ...rest, floor: rest.floor
+    .filter((f) => !mute || f.field !== "permits") };
   let order = "o-1";
   let ruled = false;
   let turned = true;
@@ -63,11 +71,13 @@ async function walk(seed: number, tally: Tally) {
   };
   const say = async (words: string, turn: object, bare = true) => {
     await afterYes("words");
-    await c.say(words, turn, bare);
+    const r = await c.say(words, turn, bare);
     c.sent.words.push(words);
+    // kept words are never answered as if they were not
+    if (!r.ok && r.code === "changed") note(`kept words: ${r.message}`);
     turned = true;
   };
-  await say("Here is the rest.", { ...rest, ready: false }, false);
+  await say("Here is the rest.", { ...answers, ready: false }, false);
   betweenWrites(c, roll, async () => note(await broken(c, order, ruled)));
   const seat = (words: string | undefined) => {
     const full = roll() < 0.6;
@@ -83,16 +93,21 @@ async function walk(seed: number, tally: Tally) {
       && (await c.door(order)).length === 0 && roll() < 0.5) {
       trail.push("pays");
       await pay(c, order);
+      if (roll() < 0.5) {
+        trail.push("sends a file after paying");
+        tally.uploads += 1;
+        await send(`p${n}.txt`, "Our menu.");
+      }
     }
     const what = roll();
     tally.steps += 1;
     if (roll() < 0.1) {
       // they finish, then a last file is still being read as they approve
       trail.push("finishes, last file slow, approve");
-      await say("Our licence is DED 9911", { ...rest,
-        floor: [...rest.floor,
+      await say("Our licence is DED 9911", { ...answers,
+        floor: [...answers.floor,
           { field: "licence", value: "DED 9911" }] }, false);
-      await say("Here it all is.", rest, false);
+      await say("Here it all is.", answers, false);
       const name = `g${n}.txt`;
       c.fates.set(name, "slow");
       const last = send(name, "We have no licence");
@@ -156,7 +171,26 @@ async function walk(seed: number, tally: Tally) {
         await say("That is all.", again);
       }
       trail.push("approve");
-      await c.h.chat.approve(CLIENT);
+      const yes = await c.h.chat.approve(CLIENT);
+      if (yes.ok && roll() < 0.7) {
+        trail.push("yes again");
+        tally.yesAgain += 1;
+        note(await yesAgain(c, roll() < 0.7));
+      }
+      // a page left open: words typed where the yes goes
+      if (yes.ok && roll() < 0.4) {
+        const words = `Also add Saturday ${n}.`;
+        trail.push(`box: ${words}`);
+        tally.box += 1;
+        await afterYes("words");
+        const r = await c.h.chat.confirm(CLIENT, words);
+        c.sent.words.push(words);
+        turned = true;
+        ruled = false;
+        if (!r.ok && r.code !== "agent-refused") {
+          note(`box words: ${r.message}`);
+        }
+      }
     } else if (order === "o-1") {
       trail.push("second order");
       tally.second += 1;
@@ -182,11 +216,11 @@ async function walk(seed: number, tally: Tally) {
   }
   // they hold everything: say so, give what is owed, approve. A seat
   // that is sent back gives its answers again with their next message
-  const all = { ...rest, floor: [...rest.floor,
+  const all = { ...answers, floor: [...answers.floor,
     { field: "licence", value: "DED 4432" }] };
   // told to leave the held line to the reader, it then leaves it out
   for (const [words, turn] of [["Our licence is DED 4432", all],
-    ["That is all.", rest]] as const) {
+    ["That is all.", answers], ["That is all.", answers]] as const) {
     for (const h of c.slow.splice(0)) h.free();
     await say(words, turn, false);
     await c.h.chat.approve(CLIENT);
@@ -204,7 +238,8 @@ describe("the gate, walked", () => {
     const tally: Tally = { chats: 0, steps: 0, opened: 0, rulings: 0,
       late: 0, uploads: 0, long: 0,
       after: { words: 0, file: 0, paidWords: 0, paidFile: 0 },
-      reads: {}, second: 0, breaks: [], stuck: [] };
+      reads: {}, second: 0, box: 0, yesAgain: 0, mute: 0,
+      breaks: [], stuck: [] };
     for (let seed = 1; seed <= SEEDS; seed += 1) {
       await walk(seed, tally);
       tally.chats += 1;
@@ -213,7 +248,8 @@ describe("the gate, walked", () => {
       breaks: tally.breaks.length, stuck: tally.stuck.length }));
     expect(tally.breaks.slice(0, 5)).toEqual([]);
     expect(tally.stuck.slice(0, 5)).toEqual([]);
-    for (const n of Object.values(tally.after)) {
+    for (const n of [...Object.values(tally.after), tally.box,
+      tally.yesAgain, tally.mute]) {
       expect(n).toBeGreaterThan(0);
     }
     // the walk is worth nothing if no read was ever out of the ordinary

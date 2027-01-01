@@ -55,3 +55,18 @@ describe("the permit the only thing left, asked in no marked way", () => {
     expect(await rowsOf(c.store)).toHaveLength(1);
   });
 });
+
+describe("a licence given late, the permit never marked as asked", () => {
+  it("does not wait on each other", async () => {
+    const c = await gateChat();
+    const all = floorOf(HELD).filter((f) => f.field !== "permits");
+    const mute = { ...base, floor: all, say: "Anything else?" };
+    await c.say("We have no licence.", { ...mute,
+      floor: floorOf({ licence: "We have none" })
+        .filter((f) => f.field !== "permits") });
+    await c.say(LIC, mute);
+    await c.say("Let me think.");
+    await c.say("What do you mean?");
+    expect(await rowsOf(c.store)).toHaveLength(1);
+  });
+});
