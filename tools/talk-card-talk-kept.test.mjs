@@ -3,9 +3,11 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { runCardStep } from './lib/card-steps.mjs';
+import { cardTalksKept } from './lib/card-talks-kept.mjs';
 import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 import { rankSystem } from './lib/concept-select.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
@@ -77,3 +79,19 @@ test('killed as the ranker reads: the talk is on file with the work',
     assert.ok(r.ok, r.message);
     assert.ok(!fs.existsSync(w.kept), 'gone once the record is filed');
   });
+
+test('a kept talk older than the record does not hide it', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kept-talk-'));
+  const file = path.join(dir, 'order.json');
+  const talk = (id, ...at) => ({ id, turns: at.map((x) => ({ at: x })) });
+  const was = cardTalksKept(file);
+  was.save([talk('released', '1'), talk('ahead', '1', '2'),
+    talk('tied', '1'), talk('alone', '1')]);
+  const { filed } = cardTalksKept(file, [talk('released', '1', '2'),
+    talk('ahead', '1'), talk('tied', '3'), talk('record', '1')]);
+  const got = Object.fromEntries(filed.map((t) => [t.id,
+    t.turns.map((x) => x.at).join()]));
+  assert.equal(filed.length, 5, 'one copy of each talk');
+  assert.deepEqual(got, { released: '1,2', ahead: '1,2', tied: '3',
+    alone: '1', record: '1' });
+});
