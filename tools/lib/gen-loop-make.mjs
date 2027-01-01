@@ -17,6 +17,7 @@ import { shelfOf } from "./gen-loop-shelf.mjs";
 import { alive, askedAt, jobKey, letGo, openAtSlot } from "./paid-jobs.mjs";
 import { atPlace, placeUnder } from "./paid-place.mjs";
 import { unknownRow } from "./paid-call.mjs";
+import { leftToClock } from "./talk-left.mjs";
 import { askerOwes } from "./talk-asker.mjs";
 import { mostMakes } from "./make-count.mjs";
 import { unsettled } from "./talk-state.mjs";
@@ -332,7 +333,9 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
     rebuy: remake(ctx, shelf, at, steps) }, steps.seats);
   // an asker who owes a word on the new work has stopped nothing yet
   // "still faulty" is never said of a make nobody has read
+  // nor while only the clock can move the talk: its check is still owed
   const why = askerOwes(talk) || at.status === "made"
+    || await leftToClock(talk, new Date().toISOString())
     ? null : stopped(talk, at.n);
   // a talk still open passes nothing: the make waits as it is
   if (!why && unsettled(talk)) {

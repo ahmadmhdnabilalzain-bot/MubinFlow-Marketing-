@@ -25,7 +25,8 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
-import { runTime } from './talk-ask.mjs';
+import { leftToClock } from './talk-left.mjs';
+import { NotDue, runTime } from './talk-ask.mjs';
 import { asTalk, setKeepable } from './paid-held.mjs';
 import { aloneOf, objectOf, settledOf, worded } from './strict-answer.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
@@ -470,7 +471,8 @@ async function settled(talks, spec, at) {
     // line): a talk left ruled or silent has told, a closed one is off
     fromList(talks, talks[i]);
     // a row on the order in memory is saved with it
-    if (told(talks[i], spec)) await spec.save?.();
+    const clock = await leftToClock(talks[i], at());
+    if (told(talks[i], spec, clock)) await spec.save?.();
   }
   // the work may have moved since the move that confirmed it
   if (stamp(talks, i, spec)) await kept(talks, i, spec);
@@ -478,8 +480,13 @@ async function settled(talks, spec, at) {
 
   async function moves() {
     while (talks[i].state !== 'confirmed' || r.marketingTalkDue(talks[i])) {
-      const m = await (talks[i].state === 'confirmed' ? carryOut : move)(r,
-        talks[i], spec, at, file);
+      let m = LATER;
+      try {
+        m = await (talks[i].state === 'confirmed' ? carryOut : move)(r,
+          talks[i], spec, at, file);
+      } catch (e) {
+        if (!(e instanceof NotDue)) throw e;
+      }
       if (m === LATER) break;
       if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
       // the same talk would ask the same move again, and pay for it
@@ -500,10 +507,10 @@ async function settled(talks, spec, at) {
   }
 }
 
-function told(t, { nextRun }) {
+function told(t, { nextRun }, clock) {
   if (!unsettled(t)) return rowClosed(t);
-  if (t.ruler === undefined && !silentHeld(t)) return false;
-  talkRow(t, { nextRun });
+  if (t.ruler === undefined && !silentHeld(t) && !clock) return false;
+  talkRow(t, { nextRun, clock });
   return Boolean(homeOf(t)?.on);
 }
 

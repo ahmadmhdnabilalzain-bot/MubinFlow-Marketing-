@@ -20,6 +20,7 @@ import { atHomeIfNone } from './talk-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { askUntil } from './talk-ask.mjs';
+import { leftToClock } from './talk-left.mjs';
 import { fileHeld, fileHeldIn, rowOn } from './held-file.mjs';
 import { afterTalk, doorsRow, joinRows, sameHold }
   from './held-join.mjs';
@@ -225,6 +226,7 @@ export async function unfinished(o) {
   let first;
   // the rows follow the talks: one for each that holds, none for the rest
   for (const t of mine()) {
+    const clock = await leftToClock(t, at()) && { clock: true };
     const why = taken.has(t.id) ? stays(t)
       : (held(t) || failing(t) || unlifted(t) || unasked(t)
         ? talkProblems([t])[0] : undefined);
@@ -234,7 +236,14 @@ export async function unfinished(o) {
       if (owedCheck(t)) {
         note(rows, { ...o, at }, key(t.id), waitsFor(t),
           `${o.matter} is held: the new work is not read yet${o.note ?? ''}`, 0,
-          { talk: t.id, owner: 'door' });
+          { talk: t.id, owner: 'door', ...clock });
+        continue;
+      }
+      // open, and its seat not yet due: the row stays for the clock
+      if (clock) {
+        note(rows, { ...o, at }, key(t.id), waitsFor(t),
+          `${o.matter} is held: ${talkProblems([t])[0]}${o.note ?? ''}`, 0,
+          { talk: t.id, owner: 'door', ...clock });
         continue;
       }
       rows.drop(key(t.id), t.id);
@@ -243,7 +252,7 @@ export async function unfinished(o) {
     const row = note(rows, { ...o, at }, key(t.id), waitsFor(t),
       `${o.matter} is held: ${why}${o.note ?? ''}`, raised(t),
       // these words are the talk's: the door's own take their place
-      { talk: t.id, owner: 'door' });
+      { talk: t.id, owner: 'door', ...clock });
     // a failed make whose time has come has its row and stops no one: the
     // caller's own run is the next try
     if (!(failing(t) && !held(t) && at() >= (t.notBefore ?? ''))) {

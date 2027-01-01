@@ -143,11 +143,16 @@ function homelessClosed(talk) {
   return false;
 }
 
+/** A caller that does not say leaves an open talk's clock mark be. */
+const kept = (had, talk) => had?.clock && talk.state !== 'confirmed'
+  && talk.ruler === undefined;
+
 /** `nextRun`: the road's maker makes again in its normal next run, so a
  * ruled talk that only waits for that run files no row (LEDGER 5ef). Once
  * the run has not answered (tries used) it is held and has its row. */
-export function talkRow(talk, { nextRun = false } = {}) {
-  if (nextRun && waits(talk) && !held(talk)) {
+export function talkRow(talk, { nextRun = false, clock } = {}) {
+  // the next run acts on it at once, unless only the clock can move it
+  if (nextRun && !clock && waits(talk) && !held(talk)) {
     rowClosed(talk);
     return;
   }
@@ -163,6 +168,7 @@ export function talkRow(talk, { nextRun = false } = {}) {
   // what the step hands over with the hold: its release data and piece
   // seats of a "stands" still silent: the order's clock comes back to it
   const given = { ...home.data, ...(home.piece && { piece: home.piece }),
+    ...((clock ?? kept(had, talk)) && { clock: true }),
     ...((talk.liftWaits || unended(talk)) && { clock: true }) };
   // exactly one row a talk, naming who owes the answer now, and why
   if (had && !more.length && had.seat === waitsFor(talk)
