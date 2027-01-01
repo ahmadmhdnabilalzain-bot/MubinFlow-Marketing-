@@ -35,6 +35,11 @@ Readonly<Record<MarketingTalkChannel, MarketingTalkAct>> = {
   "click-cap": "own",
 };
 
+/** The acts that are a tool's own work: no document's, no meeting's. The
+ * app calls the maker for them, and it owes them until one is filed. */
+export const marketingTalkByTool = (channel: string | undefined): boolean =>
+  ["attempt", "changed"].includes(marketingTalkAct(channel) ?? "");
+
 export const marketingTalkAct = (channel: string | undefined):
   MarketingTalkAct | undefined =>
   (MARKETING_TALK_ACTS as Record<string, MarketingTalkAct>)[

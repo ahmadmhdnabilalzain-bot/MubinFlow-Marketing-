@@ -24,6 +24,7 @@ import {
 } from "./orchestrator-seat-release";
 import { marketingBriefYesGiven } from "./orchestrator-brief-yes";
 import { marketingConsultSteps } from "./orchestrator-consult";
+import { marketingOwnOwedTold } from "./talks-own-owed";
 import { marketingAlarmTask, marketingFigureSteps }
   from "./orchestrator-figures";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
@@ -125,6 +126,7 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       }
       s.steps.push(...await marketingConsultSteps(ports.store, client,
         period, talksOnly));
+      if (at.ok) await marketingOwnOwedTold(ports.store, client, at.instant);
       s.steps = await marketingBriefSteps(ports.store, v.view, s.steps);
       s.steps = marketingByDependency(await marketingServiceSteps(
         ports.store, v.view, s.steps, at.ok ? at.instant : undefined));
