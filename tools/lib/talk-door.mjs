@@ -180,15 +180,17 @@ function readJson(text, kind = 'answer', name = 'points', pair) {
   // an answer in "reasons" is filed as they read, joined
   const spoken = (v) => v?.words ?? value?.words
     ?? (Array.isArray(v?.reasons) ? v.reasons.join('; ').trim() : undefined);
+  // one entry alone may have its points beside it
+  const beside = listed.length === 1 ? value?.[name] : undefined;
   const turns = (listed.length ? listed : [value]).map((v) => ({
-    words: spoken(v), points: v?.[name], v }));
+    words: spoken(v), points: v?.[name] ?? beside, v }));
   const why = turns.flatMap(({ points, v }) => {
     const held = points && !Array.isArray(points) ? points : {};
     if (!pair) return holes(kindOf(v) ?? kind, held);
     return holes(sideOf(v, pair) ?? eitherOf(pair, held), held);
   });
   if (why.length || !value) return { text, why, turns };
-  for (const { v } of turns) if (v) delete v[name];
+  for (const v of [value, ...turns.map((x) => x.v)]) if (v) delete v[name];
   return { text: got.beside ? text : JSON.stringify(value), why, turns };
 }
 

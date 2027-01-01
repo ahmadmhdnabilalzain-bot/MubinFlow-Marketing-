@@ -102,3 +102,14 @@ test('the shared asks say their fields, and only one order each', () => {
     assert.equal(read.match(/Where yes:/g).length, 1);
   }
 });
+
+test('one entry may have its points beside it, and two may not', async () => {
+  const r = { flag: 'usable', yes: 'approval', no: 'question' };
+  const points = pointsFor('approval');
+  const entry = { usable: true, words: 'Usable.' };
+  await assert.doesNotReject(through(ask(r),
+    JSON.stringify({ copy: entry, points })));
+  await assert.rejects(through(ask(r),
+    JSON.stringify({ copy: entry, design: entry, points })),
+  { name: 'Unpointed' });
+});
