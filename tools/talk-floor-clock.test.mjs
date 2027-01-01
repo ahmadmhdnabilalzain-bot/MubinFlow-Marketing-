@@ -64,12 +64,17 @@ test('the row of a silent maker is marked for the clock', async () => {
 });
 
 test('the clock asks the silent maker once, in nobody else\'s words',
-  async () => {
+  async (c) => {
+    c.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const f = await filed();
     await f.release(SILENT);
     assert.deepEqual(f.asked, ['graphic-designer']);
     assert.ok(!f.talk().turns.some((x) => x.released));
     assert.equal(f.rows().length, 1);
+    await f.release(SILENT);
+    assert.equal(f.asked.length, 1, 'not before its time');
+    assert.equal(f.rows().length, 1);
+    c.mock.timers.tick(50 * 60_000);
     await f.release(SILENT);
     assert.equal(f.asked.length, 2);
     assert.equal(f.rows()[0].clock, true);
@@ -145,9 +150,10 @@ test('a "stands" the two seats do not lift keeps the row, and says why',
   });
 
 test('a maker silent on a ruling, 30 h: asked on the clock, one row',
-  async () => {
+  async (c) => {
+    c.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const f = await filed();
-    const [first] = f.talk().turns.filter((x) => x.refusal);
+    const first = f.talk().calls.at(-1);
     const at = (min) => new Date(Date.parse(first.at) + min * 60_000)
       .toISOString();
     let talk = f.talk();
@@ -157,6 +163,7 @@ test('a maker silent on a ruling, 30 h: asked on the clock, one row',
     const times = [];
     for (let min = 0; min <= 30 * 60; min += 5) {
       const before = asked.length;
+      c.mock.timers.setTime(Date.parse(at(min)));
       talk = await come(talk, at(min));
       if (asked.length > before) times.push(min);
     }

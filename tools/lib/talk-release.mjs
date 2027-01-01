@@ -15,6 +15,7 @@ import { grant } from './paid-pictures.mjs';
 import { releaseSend, stands } from './paid-release.mjs';
 import { freeTakes } from './lost-takes.mjs';
 import { refreshTalks } from './talk-seat.mjs';
+import { stillWaits } from './talk-ask.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
 import { releasePaid as releasePaidFile } from './needed-file.mjs';
@@ -260,7 +261,9 @@ const floorTalk = (verdict) => talkShelf(path.dirname(verdict))
  * about ('ask'), or an asking cut off before a word came ('cut'). */
 const waiting = (t) => {
   const last = t?.turns.at(-1);
-  if (t && (held(t) || owedYes(t) || last?.reasked)) return 'ask';
+  // ruled work a seat was asked about and gave nothing on still waits
+  const mute = t && !t.acted && resting(t);
+  if (t && (held(t) || owedYes(t) || last?.reasked || mute)) return 'ask';
   return last?.released ? 'cut' : undefined;
 };
 
@@ -305,7 +308,11 @@ export async function releaseRow(orderFile, job, said, seats) {
   for (const file of new Set(verdicts)) {
     // the clock also owes a seat still silent over a "stands"
     const owed = () => said.clock && floorTalk(file)?.liftWaits;
-    if (waiting(floorTalk(file)) === 'ask' || owed()) {
+    // the clock leaves a mute seat alone until its time has come
+    const now = floorTalk(file);
+    const early = said.clock && now && !now.acted && resting(now)
+      && await stillWaits(now, now.calls.at(-1).by);
+    if (!early && (waiting(now) === 'ask' || owed())) {
       await reopenAny({ file, words, by, clock: said.clock }, seats);
     }
     // its row stays until a word has come
