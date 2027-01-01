@@ -81,8 +81,36 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     return two && (two.ok || two.code !== "changed") ? two
       : marketingOk({ state: now.record, say: "" });
   };
-  const confirm = marketingConfirm(d, { core, after,
-    reply: (client, words) => chat.reply(client, words) });
+  /** The client says something; the agent answers. */
+  const reply = async (client: string, words: string) => {
+    const card = marketingCardRefusal(words);
+    if (card) return card;
+    const had = await load(client);
+    const road = had.ok ? had.record.safeRoad : undefined;
+    // a new order waits on the hand-over: the words are kept with it
+    const waits = road?.again && !road.passed ? road.again : undefined;
+    const held = waits && had.ok ? had : await takes(client);
+    const at = await stamp(d.ports);
+    if (!held.ok) return held;
+    const safe = marketingScrubbed(words);
+    const said = at ? marketingHolding(marketingWordTurns(
+      "client" as const, safe.words, at), d.saying?.()) : [];
+    if (!at || said.length === 0) {
+      return marketingRefuse("empty", "say something");
+    }
+    if (waits) {
+      return marketingRoadWaits(d.ports.store, save, held.record,
+        waits.order, at, said);
+    }
+    await marketingProfileLinks(d.profile, held.record, safe.words);
+    const kept = await spoken(client, at, (now) => ({ ...now,
+      ready: false, turns: [...now.turns, ...said] }));
+    if (!kept.ok) return marketingRefuse("store-failed", kept.message);
+    return kept.state.status !== "open"
+      ? told(client, at, safe.words)
+      : answered(client, kept.state, safe.seen);
+  };
+  const confirm = marketingConfirm(d, { core, after, words: reply });
 
   const chat = {
     /** Opens the chat of an order; the agent speaks first. */
@@ -125,35 +153,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       return advance({ ...first, scenario: marketingChatScenario(first) },
         null);
     },
-    /** The client says something; the agent answers. */
-    async reply(client: string, words: string) {
-      const card = marketingCardRefusal(words);
-      if (card) return card;
-      const had = await load(client);
-      const road = had.ok ? had.record.safeRoad : undefined;
-      // a new order waits on the hand-over: the words are kept with it
-      const waits = road?.again && !road.passed ? road.again : undefined;
-      const held = waits && had.ok ? had : await takes(client);
-      const at = await stamp(d.ports);
-      if (!held.ok) return held;
-      const safe = marketingScrubbed(words);
-      const said = at ? marketingHolding(marketingWordTurns(
-        "client" as const, safe.words, at), d.saying?.()) : [];
-      if (!at || said.length === 0) {
-        return marketingRefuse("empty", "say something");
-      }
-      if (waits) {
-        return marketingRoadWaits(d.ports.store, save, held.record,
-          waits.order, at, said);
-      }
-      await marketingProfileLinks(d.profile, held.record, safe.words);
-      const kept = await spoken(client, at, (now) => ({ ...now,
-        ready: false, turns: [...now.turns, ...said] }));
-      if (!kept.ok) return marketingRefuse("store-failed", kept.message);
-      return kept.state.status !== "open"
-        ? told(client, at, safe.words)
-        : answered(client, kept.state, safe.seen);
-    },
+    reply,
     /** The client hands over files, with words if it likes: kept,
      * read, and the agent answers once. */
     async upload(ref: string, files: { name: string;
@@ -172,7 +172,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         const full = `A chat holds ${UPLOADS_HELD} files, so none of `
           + "these were added.";
         if (!words.trim()) return marketingRefuse("too-many", full);
-        const said = await this.reply(client, words);
+        const said = await reply(client, words);
         return said.ok ? marketingRefuse("too-many",
           `We kept your message. ${full}`) : said;
       }
