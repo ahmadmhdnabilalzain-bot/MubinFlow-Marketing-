@@ -54,9 +54,15 @@ const secret = (got: Awaited<ReturnType<typeof seen>>) =>
 
 /** The summary of a file not kept for what it holds. */
 const SECRET = "holds a password or secret, so it was not kept";
+/** The language of what the client last typed: our lines to them. */
+export const marketingChatTongue = (st: State): "en" | "ar" =>
+  /\p{Script=Arabic}/u.test([...st.turns].reverse().find((t) =>
+    t.from === "client" && !t.text.startsWith("["))?.text ?? "")
+    ? "ar" : "en";
+
 /** What the client reads of such a file. */
-const secretSaid = (name: string) =>
-  marketingClientLine("app-client-chat.file-secret", { name }).en;
+const secretSaid = (name: string, st: State) => marketingClientLine(
+  "app-client-chat.file-secret", { name })[marketingChatTongue(st)];
 
 /** The record of a file as read; the whole document becomes a fact sheet
  * in the profile (4zq); a rival's logo is not a fact about the client. */
@@ -115,7 +121,7 @@ export async function marketingReadFile(d: MarketingIntakeChatDeps,
   if (secret(got)) {
     await d.ports.files.remove(st.client, u.ref);
     return { upload: { ...kept, summary: SECRET },
-      refused: secretSaid(u.name) };
+      refused: secretSaid(u.name, st) };
   }
   if ("fault" in got) {
     return { upload: { ...kept, waiting: true as const },
@@ -156,7 +162,7 @@ export async function marketingWaitingRead(d: MarketingIntakeChatDeps,
   }
   // a file dropped after its turn is said to the client, once
   const unsaid = now.uploads.filter((u) => u.summary === SECRET)
-    .map((u) => secretSaid(u.name)).filter((line) =>
+    .map((u) => secretSaid(u.name, now)).filter((line) =>
       !now.turns.some((t) => t.text.includes(line)));
   return { state: unsaid.length === 0 ? now : { ...now,
     turns: [...now.turns, ...unsaid.map((text) =>

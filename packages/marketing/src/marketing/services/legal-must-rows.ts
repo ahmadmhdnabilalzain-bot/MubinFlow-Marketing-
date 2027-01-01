@@ -55,38 +55,55 @@ const given = (st: MarketingIntakeChatState, line: string) => {
     || number && !st.permitUnclear?.team);
 };
 
-const permitRowId = (client: string, order: string) =>
-  marketingKeyedId("legal-lack", client, order, "permits", "none");
+const permitRowId = (client: string, order: string, n: number) =>
+  marketingKeyedId("legal-lack", client, order, "permits", "none",
+    ...(n ? [String(n)] : []));
+/** Marks a row whose answer a number has since replaced. */
+const GIVEN = "\nA permit number was given since.";
 
 /** The permit question is put only where the sector may need one, so an
  * answer that closes it without a permit number goes to our team at once
- * to say whether one is needed (4gk). Nothing waits on the row. */
+ * to say whether one is needed (4gk). Nothing waits on the row. Every
+ * turn goes by the value as it is: none again after a number is a new
+ * row. */
 async function permitRow(store: MarketingStore,
   st: MarketingIntakeChatState, at: string): Promise<boolean> {
   const { client, order } = st;
   const held = st.floor["permits"];
   const unclear = st.permitUnclear?.team;
-  if (held?.said === undefined || held.toRead
-    || !unclear && /\p{Nd}/u.test(held.value)
-    || marketingLinesMissing(st).includes("permits")) return true;
-  const words = held.said.split(",")
+  const said = held?.said ?? (unclear ? st.permitUnclear!.said : undefined);
+  if (said === undefined || held?.toRead) return true;
+  const numbered = !unclear && /\p{Nd}/u.test(held!.value);
+  if (!unclear && !numbered
+    && marketingLinesMissing(st).includes("permits")) return true;
+  const words = said.split(",")
     .map((n) => st.turns[Number(n)]?.text ?? "").join("\n").trim();
   const r = await store.transaction(client, async (tx) => {
-    const id = permitRowId(client, order);
-    const was = await tx.get(client, "task", id);
-    if (was.ok) return was;
-    if (was.code !== "not-found") {
-      return marketingRefuse("store-failed", was.message);
+    for (let n = 0; ; n += 1) {
+      const id = permitRowId(client, order, n);
+      const was = await tx.get(client, "task", id);
+      if (!was.ok && was.code !== "not-found") {
+        return marketingRefuse("store-failed", was.message);
+      }
+      const spent = was.ok && was.record.todo.includes(GIVEN);
+      if (numbered) {
+        if (!was.ok) return marketingOk({});
+        const w = spent ? was : await tx.replace(client, "task",
+          { ...was.record, todo: was.record.todo + GIVEN }, was.version);
+        if (!w.ok) return w;
+        continue;
+      }
+      if (spent) continue;
+      if (was.ok) return was;
+      const jobs = await tx.list(client, "job", (j) => j.order === order);
+      if (!jobs.ok) return marketingRefuse("store-failed", jobs.message);
+      return tx.create(client, "task", marketingMustRow(client, id, at,
+        `Permit question (order ${order}): the client's answer has no `
+        + `permit number${unclear ? " and is still unclear" : ""}. `
+        + `Their words: ${quoted(words || held?.value || "")} Check `
+        + "whether this order's subject needs one. Nothing waits on "
+        + "this row.", jobs.records[0]?.record.number));
     }
-    const jobs = await tx.list(client, "job", (j) => j.order === order);
-    if (!jobs.ok) return marketingRefuse("store-failed", jobs.message);
-    const row = marketingMustRow(client, id, at,
-      `Permit question (order ${order}): the client's answer has no `
-      + `permit number${unclear ? " and is still unclear" : ""}. `
-      + `Their words: ${quoted(words || held.value)} Check `
-      + "whether this order's subject needs one. Nothing waits on this "
-      + "row.", jobs.records[0]?.record.number);
-    return tx.create(client, "task", row);
   });
   return r.ok;
 }
@@ -97,8 +114,13 @@ async function givenRows(store: MarketingStore,
   st: MarketingIntakeChatState): Promise<boolean> {
   const { client, order } = st;
   const ids = ["licence", "permits"].filter((line) => given(st, line))
-    .flatMap((line) => [marketingKeyedId("legal-lack", client, line),
-      ...(line === "permits" ? [permitRowId(client, order)] : [])]);
+    .map((line) => marketingKeyedId("legal-lack", client, line));
+  // every permit row of this order, however many answers it took
+  for (let n = 0; given(st, "permits"); n += 1) {
+    const id = permitRowId(client, order, n);
+    if (!(await store.get(client, "task", id)).ok) break;
+    ids.push(id);
+  }
   for (const id of ids) {
     const r = await store.transaction(client, async (tx) => {
       const was = await tx.get(client, "task", id);

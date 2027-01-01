@@ -129,8 +129,11 @@ export function verdicts(...v: (Verdict | Error)[]) {
   const seen: MarketingIntakeReviewerInput[] = [];
   let n = 0;
   const reviewer: MarketingIntakeReviewer = async (i) => {
-    // `seen` holds the verdicts over all, not the end-of-turn reads
-    if (!i.late) seen.push(i);
+    // `seen` holds the verdicts over all, not the end-of-turn read of
+    // the licence alone
+    if (i.lines?.length !== 1 || i.lines[0]!.field !== "licence") {
+      seen.push(i);
+    }
     const x = v[Math.min(n++, v.length - 1)]!;
     if (x instanceof Error) throw x;
     return { lines: (i.lines ?? []).map((l) =>

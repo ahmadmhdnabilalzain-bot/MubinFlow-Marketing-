@@ -3,8 +3,6 @@
 // each holding `en` and `ar`). Merged into the store by
 // marketing-client-arabic.ts, so each page is gated on its own.
 
-import gIntakeMusts from
-  "../../../org/client-arabic/groups/intake-musts.json";
 import gStart from
   "../../../org/client-arabic/groups/guide-start.json";
 import gGodaddy from
@@ -230,7 +228,6 @@ const FILES: Readonly<Record<string, File>> = {
   "app-setup": gAppSetup,
   "app-finish": gAppFinish,
   "app-orders": gAppOrders,
-  "intake-musts": gIntakeMusts,
 };
 
 /** The groups held as files, in one language. */

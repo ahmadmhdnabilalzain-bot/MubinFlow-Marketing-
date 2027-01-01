@@ -26,12 +26,8 @@ export async function talkDoor(seat: Client, n: TalkName,
   const k = await seatFor(seat, seat.client, roles);
   if (!k.ok) return no(k.code);
   const s = k.value.ports.store;
-  if (n.kind === "intake") {
-    if (!write) return { ok: true };
-    const held = await viewChat(seat.client, n.service);
-    return !held || held.status === "open" ? { ok: true }
-      : no("closed");
-  }
+  // an approved chat still takes words: the chat itself keeps them
+  if (n.kind === "intake") return { ok: true };
   const job = await s.get(seat.client, "job", n.job);
   if (!job.ok) return no("not-found");
   if (n.kind !== "concept" || !write) return { ok: true };

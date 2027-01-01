@@ -3,7 +3,7 @@
 // delivered zip. The seat's own client only; the Identity port decides.
 import { jobHeld } from "../made-work";
 import { marketingBriefHash, marketingBriefShown, marketingOwedOnce,
-  marketingPayNeeds }
+  marketingPayNeedName, marketingPayNeeds }
   from "@payroll/marketing/marketing";
 import { createHash } from "node:crypto";
 import { marketingChatKey, type MarketingClientMessage }
@@ -49,7 +49,7 @@ export type Thread = { entries: ThreadEntry[]; unread: number;
     brief: { text: string; hash: string } | null;
     owed: boolean;
     /** What is still open before payment, with our question on it. */
-    need: { line: string; asked: string | null }[] } | null };
+    need: { line: string; name: string }[] } | null };
 
 /** The person's own inbox address, and the owner's, where the live
  * check puts its notices (the same person for an owner). */
@@ -171,8 +171,8 @@ async function gather(k: HostKit, seat: Seat, client: string,
 
 /** Nothing is listed once the chat is the client's confirmed one. */
 const stillNeeded = (s: Parameters<typeof marketingPayNeeds>[0]) =>
-  s.status !== "open" ? [] : marketingPayNeeds(s).map((line) => ({ line,
-    asked: s.musts?.[line]?.question ?? null }));
+  s.status !== "open" ? [] : marketingPayNeeds(s).map((line) =>
+    ({ line, name: marketingPayNeedName(s, line) }));
 
 const shownBrief = (s: Parameters<typeof marketingBriefShown>[0],
   owed: boolean) => s.status === "open" && s.ready || owed
@@ -193,15 +193,18 @@ export async function threadOf(seat: Seat, client: string,
     adjust: await Promise.all(g.input.adjust.map(async (a) => ({ ...a,
       turns: withAsides(a.turns, await asidesOf(`adjust:${a.job}`)) }))) });
   const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
-  const reply: ReplyTarget | null = g.chat?.status === "open"
-    ? { chat: "intake", job: null }
-    : job ? { chat: "adjust", job }
-      : await replyToOrder(s.value, seat, client, service);
-  // approved, not paid, and no verdict over all: one press is owed
   const paid = g.chat ? await s.value.ports.store.get(client, "signup-order",
     g.chat.order) : null;
-  const owed = g.chat !== null && marketingOwedOnce(g.chat)
+  const unpaid = g.chat !== null
     && !(paid?.ok && paid.record.state === "paid");
+  // an approved chat not yet paid still takes their words: it reopens
+  const intakeReply: ReplyTarget = { chat: "intake", job: null };
+  const reply: ReplyTarget | null = g.chat?.status === "open" ? intakeReply
+    : job ? { chat: "adjust", job }
+      : await replyToOrder(s.value, seat, client, service)
+        ?? (unpaid ? intakeReply : null);
+  // approved, not paid, and no verdict over all: one press is owed
+  const owed = g.chat !== null && unpaid && marketingOwedOnce(g.chat);
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
       notice: g.chat.notice ?? null,

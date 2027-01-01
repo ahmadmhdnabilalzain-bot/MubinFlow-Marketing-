@@ -8,15 +8,20 @@ import {
 import { marketingListMissing }
   from "../../../src/marketing";
 import records from "../../fixtures/main-records.json";
+import { attachLogo } from "./list-kit";
 import { chatRig, HELD, YES } from "./intake-chat-kit";
 
 const WHO = "client-main";
 const ONCE = "your approval once more: open the chat, read your answers "
   + "and press Approve";
 
+/** Main's record, with the logo file its logo line speaks of. */
 const main = () => {
   const raw = (records as unknown as Record<string, any>)["website"];
-  return MarketingIntakeChatState.parse({ ...raw,
+  const st = { ...raw, floor: { ...raw.floor,
+    logoFiles: { ...raw.floor.logoFiles } } };
+  attachLogo(st);
+  return MarketingIntakeChatState.parse({ ...st,
     status: "handed-over", review: { ...raw.review,
       whole: raw.review.whole.map((m: string[]) => m.join(":")) } });
 };
@@ -96,12 +101,21 @@ describe("a chat approved before the gate", () => {
       (await r).code;
     expect(await codes(c.h.chat.approve(c.ref, "0".repeat(64))))
       .toBe("list-changed");
-    expect(await codes(c.h.chat.confirm(c.ref, "maybe later")))
-      .toBe("not-a-yes");
     const stale = await c.h.chat.confirm(c.ref, "", true, undefined,
       { seen: "0".repeat(64) });
     expect(stale.ok ? "" : stale.message).toContain("changed");
     expect(c.h.reviews).toHaveLength(0);
     expect(await c.door()).toEqual([ONCE]);
   });
+  it("one press on an old yes with no logo file opens the chat",
+    async () => {
+      const c = await old();
+      const had: any = await c.store.list(WHO, "intake-chat");
+      const { record, version } = had.records[0];
+      await c.store.replace(WHO, "intake-chat",
+        { ...record, uploads: [] }, version);
+      const y = await c.approve();
+      expect(y.ok ? "" : y.message).toMatch(/logo/i);
+      expect((await c.record()).status).toBe("open");
+    });
 });

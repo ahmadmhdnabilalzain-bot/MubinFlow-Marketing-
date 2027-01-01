@@ -60,14 +60,15 @@ change: (now: State) => State) {
 }
 
 async function rowed(store: MarketingStore, st: State, at: string) {
-  const id = marketingKeyedId("late-words", st.client, st.order,
-    String(st.turns.length));
+  // one row for all one message brought
+  const id = marketingKeyedId("late-words", st.client, st.order, at);
   const r = await store.transaction(st.client, async (tx) => {
     const was = await tx.get(st.client, "task", id);
     return was.ok || was.code !== "not-found" ? was
       : tx.create(st.client, "task", marketingMustRow(st.client, id, at,
-        `Late words (order ${st.order}): the client wrote after paying. `
-        + "Read the chat and answer them.", undefined));
+        `Late words (order ${st.order}): the client wrote after paying, `
+        + "or while its payment was open. Read the chat and answer them.",
+        undefined));
   });
   return r.ok;
 }

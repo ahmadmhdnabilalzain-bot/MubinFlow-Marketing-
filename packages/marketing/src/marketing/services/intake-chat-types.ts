@@ -103,8 +103,6 @@ export type MarketingIntakeReviewerInput = {
   /** The closing read: each line to say whole or not. */
   lines?: MarketingClosingLine[];
   /** All the client said and our team ruled, oldest first. */
-  /** The end-of-turn read of one licence line, not a verdict over all. */
-  late?: true;
   record?: MarketingRecordLine[];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */

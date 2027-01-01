@@ -2,7 +2,7 @@
 // "settled: <what it stands on>"; any other leaves it open and the client
 // is told. A consent is the client's own.
 import { MARKETING_INTAKE_SERVICES, marketingChatKey,
-  marketingClientLine, type MarketingIntakeChatState }
+  type MarketingIntakeChatState }
   from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingAskAnswer, marketingAskGiven } from "./asked-row";
@@ -90,11 +90,6 @@ export async function marketingMustRuled(store:
   return earlierRuled(store, next);
 }
 
-/** In the language the client wrote in. */
-const still = (words: string, question: string) =>
-  marketingClientLine("intake-musts.still", { question })[
-    /\p{Script=Arabic}/u.test(words) ? "ar" : "en"];
-
 /** The chat and the line a row waits on, if it is a must's row. */
 async function waiting(store: MarketingStore, client: string, id: string) {
   for (const service of MARKETING_INTAKE_SERVICES) {
@@ -118,28 +113,17 @@ async function waiting(store: MarketingStore, client: string, id: string) {
   return undefined;
 }
 
-/** An answer that settles nothing is noted on the row, which waits on,
- * and the client is told once. */
+/** An answer that settles nothing is noted on the row, which waits on.
+ * The line stays open, and the seat is told it is still needed. */
 async function noted(store: MarketingStore, client: string, id: string,
-  answer: string, on: Awaited<ReturnType<typeof waiting>>):
-  Promise<boolean> {
+  answer: string): Promise<boolean> {
   const row = await store.get(client, "task", id);
   if (!row.ok || row.record.state !== "waiting-for-person") return false;
   const note = `\nNoted, settling nothing: ${JSON.stringify(answer.trim())}`;
-  if (!row.record.todo.includes(note)) {
-    const w = await store.replace(client, "task",
-      { ...row.record, todo: `${row.record.todo}${note}` }, row.version);
-    if (!w.ok) return false;
-  }
-  if (!on) return true;
-  const text = still(on.must.words, on.must.question);
-  if (on.st.floor[on.line] !== undefined
-    || on.st.turns.some((t) => t.text === text)) return true;
-  const w = await store.replace(client, "intake-chat", { ...on.st,
-    turns: [...on.st.turns, { from: "agent" as const,
-      at: row.record.createdAt, text }] }, on.version);
-  if (!w.ok) throw new Error(w.message);
-  return true;
+  if (row.record.todo.includes(note)) return true;
+  const w = await store.replace(client, "task",
+    { ...row.record, todo: `${row.record.todo}${note}` }, row.version);
+  return w.ok;
 }
 
 /** The team's answer to a row, and what it means for the client. A must's
@@ -152,7 +136,7 @@ export async function marketingRowAnswer(store: MarketingStore,
     || EARLIER.some((line) => id === earlierId(client, line));
   if (held && (!stands(answer)
     || on !== undefined && marketingMustConsent(on.st, on.line))) {
-    return noted(store, client, id, answer, on);
+    return noted(store, client, id, answer);
   }
   return marketingAskAnswer(store, client, id, answer);
 }

@@ -51,11 +51,27 @@ export async function walked(roll: () => number) {
 }
 export type Walked = Awaited<ReturnType<typeof walked>>;
 
+/** Whether the order's money is in. */
+export async function isPaid(c: Walked, order: string) {
+  const r = await c.store.get(CLIENT, "signup-order", order);
+  return r.ok && r.record.state === "paid";
+}
+
+export async function pay(c: Walked, order: string) {
+  await c.store.create(CLIENT, "signup-order", { id: order,
+    client: CLIENT, period: { start: "2026-12-01", end: "2026-12-31",
+      days: 31 }, lines: [{ kind: "service", description: "Site",
+      quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
+    grossFils: 100, state: "paid", notices: [],
+    createdAt: "2026-12-01T08:00:00.000Z" } as never);
+}
+
 /** What is wrong with the chat as it stands now, if anything. Payment
  * open is read first, so a write landing meanwhile cannot excuse it. */
 export async function broken(c: Walked, order: string, ruled: boolean) {
-  const open = (await marketingListMissing(c.store, CLIENT, "website",
-    order)).length === 0;
+  // a paid order takes no money again, whatever is written after
+  const open = !await isPaid(c, order) && (await marketingListMissing(
+    c.store, CLIENT, "website", order)).length === 0;
   if (!open) return undefined;
   const st = await c.record();
   if (st.uploads.some((u) => u.reading || u.waiting)) {

@@ -8,17 +8,13 @@ const UPLOADS_HELD = 40;
 // own site for an upgrade, a second agent's recorded yes on the brief
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
-import { marketingOwedOnce, marketingRecheck } from "./intake-recheck";
-import { marketingAdded, marketingSpoken } from "./intake-added";
-import { marketingReadingsLaid, marketingUnreadRows,
-  marketingStale, type MarketingReading } from "./intake-unread";
-import { marketingStandingPrint, marketingUnreadYet,
-  marketingVerdictStands }
-  from "./intake-verdict";
-import { marketingLinesAsked } from "./intake-lines";
-import { marketingMustRuled } from "./must-rulings";
+import { MARKETING_NO_LIST_SHOWN, marketingConfirm,
+  type MarketingShownList } from "./intake-confirm";
+import { marketingAfterYes } from "./intake-after";
+import {
+  marketingReadingsLaid, marketingUnreadRows, type MarketingReading,
+} from "./intake-unread";
 import { marketingHolding } from "./chat-once";
-import { marketingLogoHoldsOf } from "./intake-logo";
 import { marketingCardRefusal } from "./card-words";
 import { marketingChatHeard } from "./chat-silence";
 import { marketingReadFile, marketingStoreFile }
@@ -32,38 +28,21 @@ import {
   marketingPrefillFromProfile, marketingProfileLinks,
 } from "./intake-chat-profile";
 import { marketingOk, marketingRefuse } from "../ports";
-import { marketingChatCore, marketingChatUnheld } from "./intake-chat-core";
+import { marketingChatCore } from "./intake-chat-core";
+import { marketingChatScenario } from "./intake-chat-fields";
 import {
-  marketingChatClean, marketingChatProblems, marketingChatReviewed,
-  marketingChatScenario,
-} from "./intake-chat-fields";
-import {
-  marketingPackNotes, marketingWordParts, marketingWords,
-  marketingWordTurns,
+  marketingPackNotes, marketingWordParts, marketingWordTurns,
 } from "./chat-words";
 import { marketingPrefillAtStart } from "./intake-chat-prefill";
-import {
-  MARKETING_CONFIRM_HINT, MARKETING_LIST_CHANGED, MARKETING_NOT_YET,
-  marketingDeliverablesHash,
-  marketingIntakeSet, marketingIsConfirmWord,
-} from "./intake-chat-sets";
+import { MARKETING_NOT_YET } from "./intake-chat-sets";
 import { marketingMarkUploads } from "./consent-mark";
-import { marketingFormFiled } from "./intake-chat-order-form";
-import { marketingBriefHash } from "./intake-chat-brief";
-import { marketingSiteKept } from "./intake-chat-study";
 import {
   MARKETING_COLLEAGUE_OPEN, marketingColleagueOpen,
 } from "./intake-chat-colleague";
-import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
-import { marketingReopenedState } from "./intake-chat-reopened";
-import {
-  marketingYesOnOrder,
-} from "./intake-chat-yes";
 import { marketingRoadLeft, marketingRoadWaits }
   from "./intake-road-again";
 import { MARKETING_NOT_RELEASED } from "./intake-release";
-import { MARKETING_SAFE_ROAD } from "./intake-chat-watch";
 import { stamp } from "./intake-chat-turn";
 import { marketingScrubbed } from "./intake-scrub";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
@@ -82,23 +61,14 @@ export {
 } from "./intake-chat-browse";
 
 export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
-  const { load, save, keep, advance, socialOf, surveyed, open } =
-    marketingChatCore(d);
-  /** A reopening takes the client's yes away: its page closes before
-   * the agent is asked. Any other loss is seen when the record is saved. */
-  const notTaken = async () => {
-    const why = await d.beforeChange?.();
-    return why ? marketingRefuse("payment-page-open", why) : null;
-  };
+  const core = marketingChatCore(d);
+  const { load, save, keep, advance, surveyed, open } = core;
+  const after = marketingAfterYes(d, { load, save, keep });
+  const { takes, spoken, told } = after;
+  const confirm = marketingConfirm(d, { core, after,
+    reply: (client, words) => chat.reply(client, words) });
 
-  /** What the client sent, added to their chat whatever became of it. */
-  const spoken = (chat: { reopen: (ref: string, why: string) =>
-    Promise<{ ok: boolean }> }, ref: string, at: string,
-  change: Parameters<typeof marketingSpoken>[2]) => marketingSpoken({
-    io: { load, save }, store: d.ports.store, at,
-    reopen: (why) => chat.reopen(ref, why) }, ref, change);
-
-  return {
+  const chat = {
     /** Opens the chat of an order; the agent speaks first. */
     async start(i: { client: string; order: string;
       service: MarketingIntakeService; product?: string | undefined }) {
@@ -147,7 +117,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const road = had.ok ? had.record.safeRoad : undefined;
       // a new order waits on the hand-over: the words are kept with it
       const waits = road?.again && !road.passed ? road.again : undefined;
-      const held = waits && had.ok ? had : await open(client);
+      const held = waits && had.ok ? had : await takes(client);
       const at = await stamp(d.ports);
       if (!held.ok) return held;
       const safe = marketingScrubbed(words);
@@ -161,11 +131,11 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           waits.order, at, said);
       }
       await marketingProfileLinks(d.profile, held.record, safe.words);
-      const kept = await spoken(this, client, at, (now) => ({ ...now,
+      const kept = await spoken(client, at, (now) => ({ ...now,
         ready: false, turns: [...now.turns, ...said] }));
       if (!kept.ok) return marketingRefuse("store-failed", kept.message);
       return kept.state.status !== "open"
-        ? marketingOk({ state: kept.state, say: "" })
+        ? told(client, at, safe.words)
         : advance(kept.state, structuredClone(kept.state), safe.seen);
     },
     /** The client hands over files, with words if it likes: kept,
@@ -176,15 +146,19 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const card = marketingCardRefusal(words);
       if (card) return card;
       const { client } = marketingChatSplit(ref);
-      const held = await open(ref);
+      const held = await takes(ref);
       const at = await stamp(d.ports);
       if (!held.ok) return held;
       if (!at || files.length === 0) {
         return marketingRefuse("empty", "no file given");
       }
       if (held.record.uploads.length + files.length > UPLOADS_HELD) {
-        return marketingRefuse("too-many", `a chat keeps ${UPLOADS_HELD} `
-          + "files; nothing was taken");
+        const full = `A chat holds ${UPLOADS_HELD} files, so none of `
+          + "these were added.";
+        if (!words.trim()) return marketingRefuse("too-many", full);
+        const said = await this.reply(client, words);
+        return said.ok ? marketingRefuse("too-many",
+          `We kept your message. ${full}`) : said;
       }
       // what they said is kept first; the files are listed as they are
       // stored, and read only then
@@ -193,7 +167,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         ({ from: "client" as const, text, at })), d.saying?.());
       const first = held.record;
       const add = (change: (now: typeof first) => typeof first) =>
-        spoken(this, ref, at, change);
+        spoken(ref, at, change);
       const said = note(marketingWordParts(safe.words));
       const words1 = await add((now) => ({ ...now, ready: false,
         turns: [...now.turns, ...said] }));
@@ -227,7 +201,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (refused) return marketingRefuse("upload-refused", refused);
       const fault = readings.map((r) => r.fault).find(Boolean);
       if (read.state.status !== "open") {
-        return marketingOk({ state: read.state, say: "" });
+        return told(ref, at, safe.words);
       }
       // its own copy: the turn edits the one it is given
       return advance(read.state, structuredClone(read.state), safe.seen,
@@ -247,129 +221,11 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       return held;
     },
     state: (client: string) => load(client),
-    /** The client confirms the list: one click on Approve (`click`),
-     * or a yes in the set's confirming word or a short synonym ("yes",
-     * "ok", "approve", "نعم", "موافق"). The reviewer's yes must stand
-     * for this brief and the word is taken on the deliverable list as
-     * it now is. `shown` is the print of the list the client's page
-     * showed: an answer to an older list confirms nothing, and a caller
-     * that shows no list says so. `who` says who said yes and the print
-     * of the whole brief they saw. The turn keeps the exact words and
-     * the time. */
-    async confirm(client: string, typed: string, click = false,
-      shown?: MarketingShownList,
-      who: { by?: string | undefined; seen?: string | undefined } = {}) {
-      const held = await load(client);
-      const at = await stamp(d.ports);
-      if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
-      // paid comes first: nothing of a paid order is read or opened
-      const order = await d.ports.store.get(held.record.client,
-        "signup-order", held.record.order);
-      if (!order.ok && order.code !== "not-found") {
-        return marketingRefuse("store-failed", order.message);
-      }
-      if (held.record.confirmedAt && order.ok
-        && order.record.state === "paid") {
-        return marketingRefuse("not-ready", MARKETING_PAID);
-      }
-      let st = await marketingMustRuled(d.ports.store, held.record);
-      // a file a dead run left unread is filed before any yes
-      const stale = marketingStale(d, st, at);
-      if (stale.length > 0) {
-        await marketingUnreadRows(d.ports.store, st, stale, at);
-        const filed = await marketingAdded({ load, save }, client,
-          (now) => marketingReadingsLaid(now, stale, at));
-        if (!filed.ok) return marketingRefuse("store-failed",
-          filed.message);
-        return marketingRefuse("not-ready", MARKETING_NOT_YET);
-      }
-      const unread = marketingUnreadYet(st);
-      if (unread.length > 0) {
-        return marketingRefuse("not-ready", "We are still reading your "
-          + `file (${unread.join(", ")}). Press Approve once we have.`);
-      }
-      if (st.safeRoad) {
-        return marketingRefuse("safe-road", MARKETING_SAFE_ROAD);
-      }
-      const set = marketingIntakeSet(st.service);
-      const problems = marketingChatProblems(st, true);
-      const sa = await socialOf(st);
-      if (sa) problems.push(...marketingSocialOpen(sa));
-      if (!marketingChatReviewed(st)) problems.push("no recorded yes of "
-        + "the reviewer for this brief");
-      const said = click ? "[the client pressed Approve]"
-        : marketingChatClean(typed);
-      const owed = marketingOwedOnce(st);
-      if (!owed && st.status !== "open" || st.deliverables === undefined) {
-        return marketingRefuse("not-ready", MARKETING_NOT_YET);
-      }
-      if (shown !== MARKETING_NO_LIST_SHOWN
-        && shown !== st.deliverables.sha256) {
-        return marketingRefuse("list-changed", MARKETING_LIST_CHANGED);
-      }
-      if (!click && !marketingIsConfirmWord(set, typed)) {
-        return marketingRefuse("not-a-yes", MARKETING_CONFIRM_HINT);
-      }
-      // a page left open shows an older brief: its yes is not for this
-      const moved = () => who.seen !== undefined && who.seen !== ""
-        && who.seen !== marketingBriefHash(st);
-      if (owed) {
-        if (moved()) {
-          return marketingRefuse("not-ready", MARKETING_BRIEF_MOVED);
-        }
-        if (await marketingColleagueOpen(d.ports.store, st)) {
-          return marketingRefuse("not-ready", MARKETING_COLLEAGUE_OPEN);
-        }
-        const read = await marketingRecheck(d, st, at);
-        if (read === "silent") {
-          return marketingRefuse("not-ready", MARKETING_NOT_YET);
-        }
-        if (read !== "short") return keep(read, held.record);
-        const back = await this.reopen(client, ONE_MORE);
-        return back.ok ? marketingRefuse("not-ready", ONE_MORE) : back;
-      }
-      if (!st.ready && st.turns.at(-1)?.from === "client") {
-        return marketingRefuse("not-ready", MARKETING_UNANSWERED);
-      }
-      if (!st.ready || problems.length > 0 || !marketingVerdictStands(st)) {
-        // the client is told by name what is still missing
-        const due = problems.filter((p) => p.startsWith("still needed"));
-        return marketingRefuse("not-ready", [MARKETING_NOT_YET,
-          ...marketingLogoHoldsOf(st), ...due].join(" "));
-      }
-      if (await marketingColleagueOpen(d.ports.store, st)) {
-        return marketingRefuse("not-ready", MARKETING_COLLEAGUE_OPEN);
-      }
-      if (moved()) {
-        return marketingRefuse("not-ready", MARKETING_BRIEF_MOVED);
-      }
-      const hash = marketingBriefHash(st);
-      const unfiled = await marketingFormFiled(d.forms, st);
-      if (unfiled) return marketingRefuse("not-ready", unfiled);
-      await marketingSiteKept(d.ports, st, at);
-      const list = st.deliverables;
-      const yes = { at, by: who.by ?? client, hash };
-      const ad = st.service === "paid-social"
-        ? Number(st.orderForm?.["monthlyAdBudgetAed"]) : 0;
-      const agreed = ad > 0 && Number.isInteger(ad) ? ad : undefined;
-      if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
-        yes, st.orderForm, agreed)) return marketingRefuse("store-failed",
-        "your yes was not kept: say yes again");
-      const agreedState: typeof st = { ...st, status: "confirmed",
-        confirmedAt: at,
-        confirmedLines: marketingLinesAsked(st),
-        briefYes: { order: st.order, ...yes },
-        deliverables: { ...list, confirmedAt: at,
-          confirmedSha256: marketingDeliverablesHash(list.list) },
-        turns: [...st.turns, { from: "client", text: said, at }] };
-      // their yes is the one thing added to what the verdict read
-      return keep({ ...agreedState, review: { ...st.review!,
-        print: marketingStandingPrint(agreedState) } }, held.record);
-    },
+    confirm,
     /** One click on Approve: the same as typing yes. */
     approve(client: string, shown?: MarketingShownList,
       who?: { by?: string; seen?: string }) {
-      return this.confirm(client, "", true, shown, who);
+      return confirm(client, "", true, shown, who);
     },
     /** The client changes the list after confirming: the chat opens
      * again, the confirmation and the review are cleared, a signed
@@ -377,31 +233,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
      * recorded. The agent reads the list back; the client must type
      * the confirming word again before a new intake is signed. */
     async reopen(client: string, reason: string) {
-      const card = marketingCardRefusal(reason);
-      if (card) return card;
-      const held = await load(client);
-      const at = await stamp(d.ports);
-      if (!held.ok) return marketingChatUnheld(held);
-      const st = held.record;
-      if (st.status === "open" || st.confirmedAt === undefined) {
-        return marketingRefuse("not-confirmed", "the intake was never "
-          + "confirmed: there is nothing to reopen");
-      }
-      const why = marketingWords(reason);
-      if (why === "" || !at) return marketingRefuse("empty", "say why");
-      const refused = await notTaken();
-      if (refused) return refused;
-      const { review: _r, ...open } = marketingReopenedState(st, why, at,
-        `[the client reopened the confirmed intake: ${why}]`);
-      // the first write takes the confirmation away: a run that dies
-      // after it leaves the payment page shut
-      const shut = await keep({ ...open, ready: false }, st);
-      if (!shut.ok) return shut;
-      if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
-        null)) return marketingRefuse("store-failed", "not reopened");
-      const now = await load(client);
-      if (!now.ok) return marketingChatUnheld(now);
-      return advance(now.record, now.record);
+      const now = await after.shut(client, reason);
+      return now.ok ? advance(now.record, now.record) : now;
     },
     /** Signs the intake of a confirmed chat and keeps it as a file. */
     async handOver(ref: string) {
@@ -410,7 +243,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
       const s = marketingSignIntake(held.record, at);
-      if (!s.ok) return marketingRefuse("not-ready", s.problems.join("; "));
+      // our own reasons are not the client's to read
+      if (!s.ok) return marketingRefuse("not-ready", MARKETING_NOT_YET);
       if (await marketingColleagueOpen(d.ports.store, held.record)) {
         return marketingRefuse("not-ready", MARKETING_COLLEAGUE_OPEN);
       }
@@ -428,25 +262,10 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         ref: f.ref }) : marketingRefuse("store-failed", w.message);
     },
   };
+  return chat;
 }
 
-/** What the caller's page showed: the list's print, or that it shows
- * none. Left out, the list is asked again. */
-export const MARKETING_NO_LIST_SHOWN = { noList: true } as const;
-export type MarketingShownList = string | typeof MARKETING_NO_LIST_SHOWN;
-
-const ONE_MORE = "We need one more answer before you approve: please "
-  + "look at our last message in the chat.";
-
-const MARKETING_UNANSWERED = "We have not answered your last message "
-  + "yet. Press Approve once we have.";
-
-const MARKETING_PAID = "This order is paid: there is nothing more to "
-  + "approve.";
-
-const MARKETING_BRIEF_MOVED = "The brief has changed since this page "
-  + "was opened. Read it again, then say yes.";
-
+export { MARKETING_NO_LIST_SHOWN, type MarketingShownList };
 
 /** The chat service. */
 export type MarketingIntakeChat = ReturnType<typeof marketingIntakeChat>;

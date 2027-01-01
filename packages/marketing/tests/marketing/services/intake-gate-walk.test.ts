@@ -8,8 +8,8 @@ import { describe, expect, it } from "vitest";
 import { marketingAskAnswer } from "../../../src/marketing";
 import { CLIENT } from "./intake-chat-kit";
 import { again, licence, rest, talk } from "./intake-gate-kit";
-import { betweenWrites, broken, CHAT, dice, type Fate, PADDING, settled,
-  walked, WORDS } from "./intake-walk-kit";
+import { betweenWrites, broken, CHAT, dice, type Fate, isPaid, PADDING,
+  pay, settled, walked, WORDS } from "./intake-walk-kit";
 
 const SEEDS = Number(process.env["SEEDS"] ?? 300);
 const STEPS = 10;
@@ -17,6 +17,8 @@ const FATES: Fate[] = ["read", "slow", "fails", "never"];
 
 type Tally = { chats: number; steps: number; opened: number;
   rulings: number; late: number; uploads: number; long: number;
+  /** Words and files sent after the yes, unpaid and paid. */
+  after: Record<"words" | "file" | "paidWords" | "paidFile", number>;
   /** Reads that were slow, failed or never ended. */
   reads: Record<string, number>;
   second: number; breaks: string[]; stuck: string[] };
@@ -35,17 +37,18 @@ async function walk(seed: number, tally: Tally) {
   };
   const inFlight: Promise<unknown>[] = [];
   const confirmed = async () => (await c.record()).confirmedAt;
-  /** A file sent after approval is refused openly: not on record. */
-  const send = (name: string, inside: string) => {
+  /** What is sent after the yes is counted, and none of it is let go. */
+  const afterYes = async (what: "words" | "file") => {
+    if (!await confirmed()) return;
+    const paid = await isPaid(c, order);
+    tally.after[paid ? what === "words" ? "paidWords" : "paidFile"
+      : what] += 1;
+  };
+  const send = async (name: string, inside: string) => {
     c.sent.files.push(name);
+    await afterYes("file");
     return c.h.chat.upload(CLIENT, [{ name,
-      bytes: new TextEncoder().encode(`${inside} ${name}`) }], "")
-      .then((r) => {
-        if (!r.ok && r.code === "closed") {
-          c.sent.files.splice(c.sent.files.indexOf(name), 1);
-        }
-        return r;
-      });
+      bytes: new TextEncoder().encode(`${inside} ${name}`) }], "");
   };
   /** Until the file is listed, or its sending is over. */
   const listed = async (name: string, sending: Promise<unknown>) => {
@@ -59,10 +62,8 @@ async function walk(seed: number, tally: Tally) {
     }
   };
   const say = async (words: string, turn: object, bare = true) => {
-    if (await confirmed()) await c.h.chat.reopen(CLIENT, "a change");
-    const got = await c.say(words, turn, bare);
-    // approved before it arrived: refused openly, so not on the record
-    if (!got.ok && got.code === "closed") return;
+    await afterYes("words");
+    await c.say(words, turn, bare);
     c.sent.words.push(words);
     turned = true;
   };
@@ -77,6 +78,12 @@ async function walk(seed: number, tally: Tally) {
       : full ? again : talk("Noted.");
   };
   for (let n = 0; n < STEPS && found.size === 0; n += 1) {
+    // wherever an Approve got through, the client may pay
+    if (await confirmed() && !await isPaid(c, order)
+      && (await c.door(order)).length === 0 && roll() < 0.5) {
+      trail.push("pays");
+      await pay(c, order);
+    }
     const what = roll();
     tally.steps += 1;
     if (roll() < 0.1) {
@@ -126,7 +133,6 @@ async function walk(seed: number, tally: Tally) {
       const name = `f${n}.txt`;
       trail.push(`file ${name} (${fate}): ${inside}`);
       tally.uploads += 1;
-      if (await confirmed()) await c.h.chat.reopen(CLIENT, "a change");
       c.fates.set(name, fate);
       if (fate === "read" && inside !== "A picture of our shop.") {
         ruled = false;
@@ -186,7 +192,7 @@ async function walk(seed: number, tally: Tally) {
     await c.h.chat.approve(CLIENT);
     if ((await c.door(order)).length === 0) break;
   }
-  const owed = await c.door(order);
+  const owed = await isPaid(c, order) ? [] : await c.door(order);
   if (owed.length === 0) tally.opened += 1;
   if (owed.length > 0) {
     tally.stuck.push(`${seed}: ${owed.join(", ")} <- ${trail.join(" / ")}`);
@@ -197,6 +203,7 @@ describe("the gate, walked", () => {
   it(`holds over ${SEEDS} random chats`, async () => {
     const tally: Tally = { chats: 0, steps: 0, opened: 0, rulings: 0,
       late: 0, uploads: 0, long: 0,
+      after: { words: 0, file: 0, paidWords: 0, paidFile: 0 },
       reads: {}, second: 0, breaks: [], stuck: [] };
     for (let seed = 1; seed <= SEEDS; seed += 1) {
       await walk(seed, tally);
@@ -206,6 +213,9 @@ describe("the gate, walked", () => {
       breaks: tally.breaks.length, stuck: tally.stuck.length }));
     expect(tally.breaks.slice(0, 5)).toEqual([]);
     expect(tally.stuck.slice(0, 5)).toEqual([]);
+    for (const n of Object.values(tally.after)) {
+      expect(n).toBeGreaterThan(0);
+    }
     // the walk is worth nothing if no read was ever out of the ordinary
     for (const k of ["slow", "fails", "never"]) {
       expect(tally.reads[k] ?? 0).toBeGreaterThan(0);

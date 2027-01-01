@@ -29819,11 +29819,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/billing.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// Billing: the only code that charges a card. It never ",
-    "refunds or"
+    "refunds or ⏎ // new money on an order that runs: its own ",
+    "chat never blocks it"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30845,6 +30846,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-after.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// What a client sends after their yes is never refused or ",
+    "lost: unpaid,"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-ask-once.ts",
    "rules": 1,
    "kinds": "all",
@@ -31285,12 +31301,26 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat.ts",
-   "rules": 2,
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* recorded. The agent reads the list back; the client must ",
+    "type"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-confirm.ts",
+   "rules": 1,
    "kinds": "all",
    "words": [
     "* \"ok\", \"approve\", \"نعم\", \"موافق\"). The reviewer's yes ",
-    "must stand ⏎ * recorded. The agent reads the list back; ",
-    "the client must type"
+    "must stand"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31491,6 +31521,21 @@
    "words": [
     "/** The text cut into parts of at most `size` characters, ",
     "at line ends"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-permit.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A permit asked for and never answered is counted by the ",
+    "turns alone,"
    ],
    "check": "review",
    "reasonKey": "guidance",

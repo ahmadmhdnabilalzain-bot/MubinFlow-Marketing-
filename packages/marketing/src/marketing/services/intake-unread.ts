@@ -5,7 +5,7 @@ import { marketingClientLine, type MarketingIntakeChatState,
   type MarketingIntakeUpload } from "@payroll/contract";
 import { marketingKeyedId } from "./common";
 import { marketingPackNotes } from "./chat-words";
-import { marketingUnreadNote,
+import { marketingChatTongue, marketingUnreadNote,
   MARKETING_READ_LIMIT_MS } from "./intake-chat-file";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
 import { marketingMustRow } from "./legal-must-rows";
@@ -31,7 +31,7 @@ export function marketingReadingsLaid(st: State,
       : u.summary || marketingUnreadNote(u)}]`;
     const told = got.failed
       ? marketingClientLine("app-client-chat.file-unread",
-        { name: u.name }).en : undefined;
+        { name: u.name })[marketingChatTongue(st)] : undefined;
     now = { ...now,
       uploads: now.uploads.map((x) => pending(x) ? u : x),
       turns: [...now.turns, ...marketingPackNotes([note]).map((text) =>

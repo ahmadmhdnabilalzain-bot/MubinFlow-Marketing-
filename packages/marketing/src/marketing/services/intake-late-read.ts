@@ -27,7 +27,7 @@ export async function marketingLateRead(reviewer: MarketingIntakeReviewer,
   if (!field) return st;
   const lines = marketingReadLines(st).filter((l) => l.field === field);
   const v = await reviewer({ ...input(), record: marketingRecordOf(st),
-    late: true, lines }).catch(() => undefined);
+    lines }).catch(() => undefined);
   const said = v?.lines?.find((l) => l.field === field);
   // a silent reader decides nothing: the door stays shut as it is
   if (!said || said.whole && said.proven === "yes") return st;

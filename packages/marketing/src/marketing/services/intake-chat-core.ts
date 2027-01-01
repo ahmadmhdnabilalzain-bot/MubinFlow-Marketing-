@@ -77,6 +77,7 @@ import {
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
 import { marketingStoredOnce } from "./chat-once";
+import { marketingPermitCounted } from "./intake-permit";
 import { marketingActionsFault, marketingActionsKept }
   from "./intake-chat-actions";
 import { marketingFormFault, marketingFormGuide }
@@ -144,7 +145,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   };
   /** Writes the record only over the one this call read (`base`;
    * null: there was none), so a slow call never undoes a newer one. */
-  const save = async (st: State, base: State | null) => {
+  const save = async (next: State, base: State | null) => {
+    const st = marketingPermitCounted(next);
     // an answer going missing closes the payment page first
     const why = base && marketingAnswerLost(base, st)
       ? await d.beforeChange?.() : undefined;

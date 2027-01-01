@@ -196,6 +196,8 @@ export const MarketingIntakeChatState = z.strictObject({
    * and with our team once it is still unclear (4gk). */
   permitUnclear: z.object({ said: z.string(),
     team: z.literal(true).optional() }).strict().optional(),
+  /** The turn that first asked for a permit not yet on the record. */
+  permitAsked: z.number().int().nonnegative().optional(),
   /** Which assets the client lacks; absent until recorded. */
   assetsMissing: MarketingAssetsMissing.optional(),
   /** The exact list of what will be delivered, and its confirmation. */

@@ -167,13 +167,17 @@ describe("the reviewer's gate", () => {
     expect(r).toMatchObject({ ok: false, code: "agent-refused" });
     expect((r as { message: string }).message).toMatch(/reviewer down/);
   });
-  it("closes the chat after the client confirms", async () => {
-    const rig = await heldRig([ask("x"), () => fin]);
-    await ready(rig);
-    await rig.chat.confirm(CLIENT, "Confirmed");
-    expect(await rig.chat.reply(CLIENT, "wait")).toMatchObject({
-      ok: false, code: "closed" });
-  });
+  it("takes words after the client confirms: nothing is lost",
+    async () => {
+      const rig = await heldRig([ask("x"), () => fin, ask("Noted")]);
+      await ready(rig);
+      await rig.chat.confirm(CLIENT, "Confirmed");
+      const r = await rig.chat.reply(CLIENT, "wait");
+      if (!r.ok) throw new Error(r.message);
+      expect(r.state.status).toBe("open");
+      expect(r.state.turns.filter((t) => t.from === "client"
+        && t.text.startsWith("wait "))).toHaveLength(1);
+    });
 });
 
 describe("uploads", () => {

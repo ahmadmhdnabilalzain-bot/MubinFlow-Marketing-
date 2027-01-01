@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingAskAnswer, marketingAsks, marketingPayNeeds }
   from "../../../src/marketing";
-import { marketingChatKey, marketingClientLine }
+import { marketingChatKey }
   from "@payroll/contract";
 import { marketingMustRows }
   from "../../../src/marketing/services/legal-must-rows";
@@ -80,13 +80,13 @@ async function ruled(answer: string, words = "We have none") {
     .toBe(true);
   const door = async () => (await marketingListMissing(say.store,
     CLIENT, "website")).join(" | ");
-  const last = async () => {
+  const record = async () => {
     const r = await say.store.get(CLIENT, "intake-chat",
       marketingChatKey(CLIENT, "website"));
     if (!r.ok) throw new Error(r.message);
-    return r.record.turns.at(-1)!;
+    return r.record;
   };
-  return { say, row: row!, door, last };
+  return { say, row: row!, door, record };
 }
 
 describe("the account manager's ruling on a must's row", () => {
@@ -101,22 +101,18 @@ describe("the account manager's ruling on a must's row", () => {
     });
   it.each(["not settled", "Applied, we take it.", "no", "ok", "settled:",
     "not settled: they have applied"])(
-    "leaves it open and tells the client: %s", async (answer) => {
-      const { say, door, last } = await ruled(answer);
+    "leaves it open, adds no line of ours, and the seat is told: %s",
+    async (answer) => {
+      const { say, door, record } = await ruled(answer);
       expect(await door()).toContain("trade licence");
-      expect(await last()).toMatchObject({ from: "agent" });
-      expect((await last()).text).toContain("We still need");
-      expect((await last()).text).toContain("Tell me.");
-      const st = await say("Any news?");
-      expect(st.floor["licence"]).toBeUndefined();
-      expect(st.musts?.["licence"]?.ruling).toBeUndefined();
+      const st = await record();
+      expect(st.turns.map((x) => x.text).join("\n"))
+        .not.toContain("We still need");
+      expect(marketingPayNeeds(st)).toContain("licence");
+      const next = await say("Any news?");
+      expect(next.floor["licence"]).toBeUndefined();
+      expect(next.musts?.["licence"]?.ruling).toBeUndefined();
     });
-  // the store gives the English until the group has passed the gate
-  it("tells a client who writes Arabic the store's Arabic line", async () => {
-    const { last } = await ruled("not settled", "لا يوجد");
-    expect((await last()).text).toContain(
-      marketingClientLine("intake-musts.still", { question: "" }).ar);
-  });
   it("never gives a client's consent", async () => {
     const h = await chatRig([], []);
     const store = h.r.ports.store;

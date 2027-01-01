@@ -118,7 +118,7 @@ describe("a change that trips a word guard", () => {
 
 describe("a team answer that settles nothing", () => {
   it.each(["not settled", "I will call them", "ok"])(
-    "leaves the row waiting, noted, and the client told once: %s",
+    "leaves the row waiting, noted, with no line of ours: %s",
     async (answer) => {
       const s = (await chatRig([], [])).r.ports.store;
       const st = turn(chat(), "licence", "none");
@@ -135,7 +135,8 @@ describe("a team answer that settles nothing", () => {
       expect(still?.words).toContain(answer);
       const kept = await s.get(CLIENT, "intake-chat", CLIENT);
       expect(kept.ok && kept.record.turns.filter((x) =>
-        x.text.startsWith("We still need this")).length).toBe(1);
+        x.from === "agent")).toEqual(st.turns.filter((x) =>
+        x.from === "agent"));
       expect(await marketingAskAnswer(s, CLIENT, row!.id,
         "settled: needs none")).toBe(true);
       expect(await marketingAsks(s, CLIENT)).toEqual([]);

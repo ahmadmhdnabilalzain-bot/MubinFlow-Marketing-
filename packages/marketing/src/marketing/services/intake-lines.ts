@@ -145,6 +145,15 @@ function marketingUnmet(st: MarketingIntakeChatState, field: string) {
       marketingMustFacts(st)) !== undefined;
 }
 
+/** A logo a service waits for that names no file the chat holds. */
+export function marketingLogoUnfiled(st: MarketingIntakeChatState) {
+  const at = st.floor["logoFiles"];
+  return at !== undefined
+    && marketingIntakeLine(st.service, "logoFiles")?.waitsFor !== undefined
+    && !(at.said === undefined && at.value === MARKETING_OUR_LOGO)
+    && !st.uploads.some((u) => u.ref === at.file);
+}
+
 /** A confirmed chat whose licence, needed by its sector, is not the
  * thing: an earlier road let it close on "none". */
 export const marketingLicenceUnheld = (st: MarketingIntakeChatState) =>
@@ -155,7 +164,9 @@ export const marketingLicenceUnheld = (st: MarketingIntakeChatState) =>
 export function marketingLinesMissing(st: MarketingIntakeChatState):
 string[] {
   return needed(st).filter((f) => (st.floor[f] === undefined
-      || st.confirmedAt === undefined && marketingUnmet(st, f))
+      && !(f === "permits" && st.permitUnclear?.team)
+      || st.floor[f] !== undefined && st.confirmedAt === undefined
+        && marketingUnmet(st, f))
     && !(st.confirmedAt !== undefined && (
       marketingIntakeLine(st.service, f)?.addedLater === true
       || st.confirmedLines?.includes(f) === false)));

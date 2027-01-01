@@ -2690,6 +2690,9 @@
    "file-unread": [
     "We could not read {name}. Please send it again."
    ],
+   "late-words": [
+    "Thank you. Our team reads this and answers you."
+   ],
    "approve-once": [
     "Before you pay, please read your answers once more and press ",
     "Approve."

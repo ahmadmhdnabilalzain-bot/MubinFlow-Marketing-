@@ -175,7 +175,8 @@ export default async function Messages({ searchParams }: {
         : th && th.entries.length > 0 ? <p className="app-t-small"
           data-testid="no-reply">{t("noReply")}</p> : null}
       {intake && intake.need.length > 0 ? <NeedList need={intake.need}
-        words={c.raw("need") as NeedWords} /> : null}
+        words={c.raw("need") as NeedWords} lang={lang} />
+        : null}
       {other ? <Link href={other.service.route!} data-testid="write-there"
         className="app-focus inline-flex min-h-11 items-center underline">
         {shortName(other.service.name[lang])} · {labels.job(other.job)}
@@ -201,7 +202,8 @@ export default async function Messages({ searchParams }: {
             placeholder={c("confirmWord")} />
           <Button type="submit" data-testid="confirm">{c("confirm")}
           </Button></form></> : null}
-      {intake?.status === "confirmed" ? <form action={handOverChat}>{svcField}
+      {intake?.status === "confirmed" && !intake.owed
+        ? <form action={handOverChat}>{svcField}
         <Button type="submit" data-testid="hand-over">{c("handOver")}
         </Button></form> : null}
       {intake?.status === "handed-over" && !intake.owed ? <p role="status"
@@ -215,11 +217,14 @@ export default async function Messages({ searchParams }: {
 type NeedWords = Record<"title" | "licence" | "logo" | "other", string>;
 
 /** What is still needed before payment, beside the talk. */
-function NeedList({ need, words }: {
-  need: { line: string; asked: string | null }[]; words: NeedWords }) {
-  const said = (x: { line: string; asked: string | null }) =>
+function NeedList({ need, words, lang }: {
+  need: { line: string; name: string }[]; words: NeedWords;
+  lang: string }) {
+  // the names of our questions are held in English only
+  const said = (x: { line: string; name: string }) =>
     x.line === "licence" ? words.licence
-      : x.line === "logoFiles" ? words.logo : x.asked ?? words.other;
+      : x.line === "logoFiles" ? words.logo
+        : lang === "en" ? x.name : words.other;
   return <Card data-testid="still-needed" className="grid gap-2 p-3">
     <h2 className="app-t-small font-medium">{words.title}</h2>
     <ul className="list-disc ps-5 app-t-small">
