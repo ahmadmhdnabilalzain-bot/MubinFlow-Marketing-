@@ -8,14 +8,40 @@ import {
 import {
   onLostRuling, requireOrderWords, withOrderWords,
 } from "../../../tools/lib/ruling-case.mjs";
+import { noAnswer } from "../../../tools/lib/seat-silence.mjs";
 import type { ProdHost } from "./build";
 
 requireOrderWords();
 
 type Host = Pick<ProdHost, "ports" | "time">;
+/** `work()`; where it cannot be done the ruling call is silent, never
+ * failed, with one row that closes once it can. */
+async function held<T>(h: Host, client: string, subject: string,
+  work: () => Promise<T>): Promise<T> {
+  let got: T;
+  try {
+    got = await work();
+  } catch (e) {
+    if ((e as { noAnswer?: boolean }).noAnswer) throw e;
+    const why = (e as Error).message;
+    await marketingHeldAlarm(h.ports.store, client, subject, "a ruling",
+      `${why}. Nothing on it is ruled until this is put right.`,
+      h.time.iso(), "run", "operations-manager")
+      .catch((x: unknown) => console.error(`[rulings] no row: ${String(x)}`));
+    throw noAnswer(why);
+  }
+  await marketingHeldOver(h.ports.store, client, subject,
+    "it can be read", h.time.iso());
+  return got;
+}
+
 /** The brief and words of one order; `of` is its id or one of its job
  * numbers. With no word of the client there is nothing to rule on. */
-async function read(h: Host, client: string, of: string) {
+const read = (h: Host, client: string, of: string) => held(h, client,
+  `ruling held: order ${of} cannot be read`,
+  () => orderCase(h, client, of));
+
+async function orderCase(h: Host, client: string, of: string) {
   const got = await marketingOrderWords(h.ports.store, client, of);
   const { order = of, said: turns, floors } = got;
   const subject = `no words for order ${order}`;
@@ -24,7 +50,7 @@ async function read(h: Host, client: string, of: string) {
       `Order ${order} has no words of the client on file, so nothing on it `
       + "is ruled.", h.time.iso(), "client-words", "account-manager",
       undefined, undefined, undefined, order);
-    throw new Error(`no ruling: no words of the client on order ${order}`);
+    throw noAnswer(`no ruling: no words of the client on order ${order}`);
   }
   await marketingHeldOver(h.ports.store, client, subject,
     "the words are on file", h.time.iso());
@@ -72,7 +98,12 @@ export const forOrder = <T>(h: Host, client: string, order: string,
 type Chat = { client: string; order: string; service: string };
 /** The order of a chat: its job's where it works on one, else that of the
  * client's one chat of the service. */
-async function chatOrder(h: Host, client: string,
+const chatOrder = (h: Host, client: string,
+  of: { job?: string | undefined; service?: string | undefined }) =>
+  held(h, client, "ruling held: the chat names no one order",
+    () => oneChatOrder(h, client, of));
+
+async function oneChatOrder(h: Host, client: string,
   of: { job?: string | undefined; service?: string | undefined }) {
   if (of.job && !of.job.startsWith("INT-")) return of.job;
   const l = await h.ports.store.list(client, "intake-chat", (c) =>
