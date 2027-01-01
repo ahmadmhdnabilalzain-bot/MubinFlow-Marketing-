@@ -42,7 +42,9 @@ export async function stillWaits(t, who) {
   const r = await records();
   // a take-back question is new matter the engine does not see
   if (who === t.ruler && await takeBackNew(r, t)) return false;
-  const due = r.marketingTalkDueAt(t, who);
+  // nothing said yet: nothing to have waited from
+  const due = t.turns.length ? r.marketingTalkDueAt(t, who) : undefined;
+  if (!t.turns.length) return false;
   if (due === undefined) {
     // talks.ts holds what a ruled talk has still to be done
     const { marketingTalkDue } = await import(
