@@ -10,9 +10,11 @@ import { describe, expect, it } from "vitest";
 import { marketingAllowedOf, marketingAnswerLines, marketingAnswersBlock,
   marketingContactRefusal, marketingPrivateQuestion }
   from "@payroll/contract";
+// @ts-expect-error plain script, no types
 import { pauseWords } from "../../../tools/lib/web-words.mjs";
-import { bundle, runtimeSource }
-  from "../../../tools/lib/web-bundle.mjs";
+// @ts-expect-error plain script, no types
+import { bundle, runtimeSource } from "../../../tools/lib/web-bundle.mjs";
+// @ts-expect-error plain script, no types
 import { ADAPTERS } from "../../../tools/lib/web-runtime/registry.mjs";
 import { briefGated } from "../src/ads-replies-door";
 import { deliveryGate } from "../src/publish-gate";
