@@ -14,6 +14,7 @@ import { openRows } from './lib/held-rows.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { HAVE_ASK } from './lib/talks.mjs';
+import { DROP_READ } from './lib/cards-drop-talk.mjs';
 
 const no = JSON.stringify({ confirmed: false, words: 'Say it again.' });
 
@@ -43,7 +44,8 @@ function order(seat) {
     return { ...r, text: JSON.stringify(body) };
   };
   const ask = async (q) => {
-    const have = q.task.includes(HAVE_ASK);
+    // the dropper's read of the writer's answer says its own fields
+    const have = q.task.includes(HAVE_ASK) || q.task.startsWith(DROP_READ);
     const rework = q.task.includes('Ruling to follow');
     calls.push(have ? 'have' : rework ? 'rework'
       : `${q.channel} ${q.task.slice(0, 60)}`);
