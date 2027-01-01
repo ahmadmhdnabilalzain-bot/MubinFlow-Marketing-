@@ -387,6 +387,16 @@ describe("a signed piece with no exported file", () => {
     });
   }
 
+  it("files no row while the host holds a finishing job of it", async () => {
+    const r = await signedPiece();
+    await task(r, "done");
+    const asked: unknown[] = [];
+    await marketingMakePosts(S(r) as any, r.client, undefined,
+      async (...a) => { asked.push(a); return true; });
+    expect(await rows(r)).toEqual([]);
+    expect(asked).toEqual([[r.client, KEY, "C-0001-J001"]]);
+  });
+
   it("files one row, which closes by itself when the file comes",
     async () => {
       const r = await signedPiece();

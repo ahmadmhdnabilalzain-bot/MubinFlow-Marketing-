@@ -98,13 +98,20 @@ export async function marketingExportRowsOver(store: MarketingStore,
 
 const MAKING = ["queued", "running", "failed"];
 
+/** Whether the host still holds a finishing job of a piece's key, queued
+ * or running, for the order: its file is yet to come. */
+export type MarketingFinishing = (client: string, key: string,
+  jobNumber: string | undefined) => Promise<boolean>;
+
 /** Whether the task that makes this slot's piece, and so exports its
- * file, is still open: a file on its way is nobody's to be told of.
- * Unread counts as open; the next pass asks again. */
+ * file, is still open, or a finishing job of it is: a file on its way is
+ * nobody's to be told of. Unread counts as open; the next pass asks
+ * again. */
 export async function marketingStillMaking(
   s: Pick<MarketingStoreOps, "list">, client: string, cal: Doc,
-  slot: Slot): Promise<boolean> {
+  slot: Slot, finishing?: MarketingFinishing): Promise<boolean> {
   const key = marketingSlotKey(slot.id);
+  if (await finishing?.(client, key, cal.jobNumber)) return true;
   const l = await s.list(client, "task", (t) => t.key === key
     && /^(design|video)-deliverable$/.test(t.artifact)
     && ["start", "submit"].includes(t.step) && MAKING.includes(t.state)
