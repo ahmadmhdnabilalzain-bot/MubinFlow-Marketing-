@@ -5,7 +5,8 @@ import { describe, expect, it } from "vitest";
 import { marketingChatKey, marketingPeriodFrom, marketingPeriodKey,
   type MarketingIntakeChatState } from "@payroll/contract";
 import { marketingAskAnswer, marketingAsks, marketingIntakeOpen,
-  marketingListMissing, marketingReadApply, marketingReadLines }
+  marketingListMissing, marketingReadApply, marketingReadLines,
+  marketingStandingPrint }
   from "../../../src/marketing";
 import { marketingAskRowKey }
   from "../../../src/marketing/services/asked-row";
@@ -106,6 +107,13 @@ describe("\"we have none\" to the permit question", () => {
     await marketingMustRows(s, st, AT);
     const [row] = await rowsOf(s);
     st = turn(st, "permits", "DM food permit 22, ours, ends 2027");
+    // the row closes on the gate's verdict, not on the digits alone
+    await marketingMustRows(s, st, AT);
+    const open = await s.get(CLIENT, "task", row!.id);
+    expect(open.ok && open.record.state).toBe("waiting-for-person");
+    st = { ...st, review: { enough: true, gaps: [], later: [],
+      by: "account-manager", briefVersion: 0, scenario: "new", at: AT,
+      whole: [], print: marketingStandingPrint(st) } };
     await marketingMustRows(s, st, AT);
     const now = await s.get(CLIENT, "task", row!.id);
     expect(now.ok && now.record.state).toBe("done");

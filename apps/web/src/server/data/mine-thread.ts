@@ -2,7 +2,7 @@
 // records the flow keeps, the replies the client may make, and the
 // delivered zip. The seat's own client only; the Identity port decides.
 import { jobHeld } from "../made-work";
-import { marketingBriefHash, marketingBriefShown }
+import { marketingBriefHash, marketingBriefShown, marketingOwedOnce }
   from "@payroll/marketing/marketing";
 import { createHash } from "node:crypto";
 import { marketingChatKey, type MarketingClientMessage }
@@ -45,7 +45,8 @@ export type Thread = { entries: ThreadEntry[]; unread: number;
   reply: ReplyTarget | null; intake: { status: string; ready: boolean;
     notice: string | null; list: string | null;
     /** The whole brief, shown for the client's one yes. */
-    brief: { text: string; hash: string } | null } | null };
+    brief: { text: string; hash: string } | null;
+    owed: boolean } | null };
 
 /** The person's own inbox address, and the owner's, where the live
  * check puts its notices (the same person for an owner). */
@@ -165,8 +166,8 @@ async function gather(k: HostKit, seat: Seat, client: string,
     marks: [...m.marks, ...n.marks] };
 }
 
-const shownBrief = (s: Parameters<typeof marketingBriefShown>[0]) =>
-  s.status === "open" && s.ready
+const shownBrief = (s: Parameters<typeof marketingBriefShown>[0],
+  owed: boolean) => s.status === "open" && s.ready || owed
     ? { text: marketingBriefShown(s), hash: marketingBriefHash(s) } : null;
 
 /** The client's thread, newest last, with where a reply may go. */
@@ -188,11 +189,16 @@ export async function threadOf(seat: Seat, client: string,
     ? { chat: "intake", job: null }
     : job ? { chat: "adjust", job }
       : await replyToOrder(s.value, seat, client, service);
+  // approved, not paid, and no verdict over all: one press is owed
+  const paid = g.chat ? await s.value.ports.store.get(client, "signup-order",
+    g.chat.order) : null;
+  const owed = g.chat !== null && marketingOwedOnce(g.chat)
+    && !(paid?.ok && paid.record.state === "paid");
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
       notice: g.chat.notice ?? null,
       list: g.chat.deliverables?.sha256 ?? null,
-      brief: shownBrief(g.chat) } : null });
+      brief: shownBrief(g.chat, owed), owed } : null });
 }
 
 export async function openingChat(seat: Seat, client: string):

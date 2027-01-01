@@ -24,7 +24,8 @@ const stored = async (service: never) => {
   return { store, r };
 };
 
-const UNREAD = "our check of your latest answers";
+const UNREAD = "your approval once more: open the chat, read your answers "
+      + "and press Approve";
 
 describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
   it("sends each line with what it must hold and the words", async () => {

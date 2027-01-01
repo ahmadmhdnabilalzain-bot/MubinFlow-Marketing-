@@ -44,6 +44,9 @@ async function world(service: (typeof SERVICES)[number]) {
     key: marketingChatKey("c", service) };
 }
 
+const ONCE = "your approval once more: open the chat, read your "
+  + "answers and press Approve";
+
 describe("the yes to the whole brief, asked at the door", () => {
   it.each(SERVICES)("%s: shut without it, open with it, shut again "
     + "when an answer changes", async (service) => {
@@ -55,7 +58,7 @@ describe("the yes to the whole brief, asked at the door", () => {
     expect(await w.missing()).toEqual([]);
     const [field] = Object.keys(w.rec().floor);
     w.rec().floor[field!].value = "Changed after the yes";
-    expect(await w.missing()).toEqual(["our check of your latest answers"]);
+    expect(await w.missing()).toEqual([ONCE]);
     readWhole(w.rec());
     expect(await w.missing()).toEqual([]);
   });

@@ -9,7 +9,8 @@ import { marketingListed } from "./intake-guards";
 import { marketingIntakeLine } from "./intake-lines";
 import { marketingRulingStands } from "./intake-ruled";
 import { marketingProofFile, marketingProve, marketingProven,
-  marketingOutruled, marketingUnproven } from "./intake-prove";
+  marketingOutruled, marketingNoPermit, marketingUnproven }
+  from "./intake-prove";
 import { marketingVerdictStands } from "./intake-verdict";
 import { marketingSaidBare } from "./intake-words";
 
@@ -135,7 +136,10 @@ export function marketingReadApply(st: State,
       ? marketingListed(q, marketingSaidBare(final), final) : undefined;
     if (why) by.set(l.field, { field: l.field, whole: false, missing: why });
     // a line to prove closes on a yes to that, and on nothing else
-    if (l.prove && a && a.proven !== "yes") {
+    // a permit closes on has it or has none: none is a true answer (4gk)
+    const closes = a?.proven === "yes"
+      || l.field === "permits" && a?.proven === "no";
+    if (l.prove && a && !closes) {
       by.set(l.field, { ...a, whole: false,
         missing: a.missing?.trim() || "their own word that they have it" });
     }
@@ -164,15 +168,22 @@ export function marketingReadApply(st: State,
       whole.push(marketingReadMark(st, l.field, floor[l.field]!));
       // only here is a must closed
       next = marketingProven(next, l.field);
+      if (l.field === "permits" && a.proven === "no") {
+        next = marketingNoPermit(next);
+        floor[l.field] = next.floor[l.field]!;
+        whole[whole.length - 1] = marketingReadMark(st, l.field,
+          floor[l.field]!);
+      }
       continue;
     }
     // the licence goes to our team; the logo is asked for, as ever
-    if (l.prove) {
+    const must = l.prove && l.field !== "permits";
+    if (must) {
       next = marketingUnproven(next, l.field, l.asked
         ?? String(marketingIntakeLine(st.service, l.field)!.what));
       if (l.field === "licence") delete next.floor[l.field];
     }
-    if (!l.prove) next = marketingOutruled(next, l.field);
+    if (!must) next = marketingOutruled(next, l.field);
     short.push(`${l.field}: missing ${a.missing!.trim()} (you had saved: ${
       l.saved})${st.floor[l.field]!.toRead
       ? undecided(st, next, l.field) : ""}`);

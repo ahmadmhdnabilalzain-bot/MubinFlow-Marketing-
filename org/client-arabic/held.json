@@ -2686,6 +2686,10 @@
    "answers-in": [
     "Thank you. Your answers are in. We will tell you when work ",
     "on your order starts."
+   ],
+   "approve-once": [
+    "Before you pay, please read your answers once more and press ",
+    "Approve."
    ]
   },
   "app-setup": {

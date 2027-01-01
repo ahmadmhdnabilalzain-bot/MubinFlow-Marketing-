@@ -182,6 +182,9 @@ export default async function Messages({ searchParams }: {
         card={{ ...scene.value, turns: sceneTurns }} lang={lang}
         live={sceneLive} /> : null}
       {intake?.brief ? <>
+        {intake.owed ? <p role="status" data-testid="approve-once"
+          dir="auto">{appLine("app-client-chat", "approve-once", lang)}</p>
+          : null}
         <p className="app-t-small whitespace-pre-line" dir="auto"
           data-testid="brief-shown">{intake.brief.text}</p>
         <form action={approveChat}>{svcField}{listField}{seenField}
@@ -199,7 +202,7 @@ export default async function Messages({ searchParams }: {
       {intake?.status === "confirmed" ? <form action={handOverChat}>{svcField}
         <Button type="submit" data-testid="hand-over">{c("handOver")}
         </Button></form> : null}
-      {intake?.status === "handed-over" ? <p role="status"
+      {intake?.status === "handed-over" && !intake.owed ? <p role="status"
         data-testid="chat-done" dir="auto">{appLine("app-client-chat",
           "answers-in", lang)}</p> : null}
     </div>

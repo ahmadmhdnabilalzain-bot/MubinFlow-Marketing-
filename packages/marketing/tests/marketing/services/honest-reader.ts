@@ -17,16 +17,27 @@ function heard(i: any, line: any): string[] {
 
 export function licenceSaid(words: readonly string[]) {
   for (const text of [...words].reverse()) {
+    // what is said of a permit alone says nothing of the licence
+    if (/permit/i.test(text) && !/licen[cs]e/i.test(text)) continue;
     if (NO.test(text)) return "no" as const;
     if (YES.test(text)) return "yes" as const;
   }
   return "unclear" as const;
 }
 
+/** A permit: has it, has none, or they cannot say. */
+function permitSaid(i: any, line: any) {
+  if (heard(i, line).some((t) => /permit.*cancelled/i.test(t))) return "no";
+  if (/not sure/i.test(line.saved)) return "unclear";
+  return /\bnone\b|no permit/i.test(line.saved) ? "no" as const
+    : "yes" as const;
+}
+
 export const honestAnswer = (i: MarketingIntakeReviewerInput,
   l: any) => ({ field: l.field as string, whole: true,
   ...(l.prove ? { proven: l.field === "licence"
-    ? licenceSaid(heard(i, l)) : "yes" as const } : {}) });
+    ? licenceSaid(heard(i, l)) : l.field === "permits"
+      ? permitSaid(i, l) : "yes" as const } : {}) });
 
 export const honest: MarketingIntakeReviewer = async (i) => ({
   enough: true, gaps: [],

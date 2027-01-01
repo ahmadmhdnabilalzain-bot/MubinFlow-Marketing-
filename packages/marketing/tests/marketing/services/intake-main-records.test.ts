@@ -20,6 +20,9 @@ const open = (st: State, floor: State["floor"], ready: boolean): State => {
   return { ...rest, status: "open", ready, floor };
 };
 
+const ONCE = "your approval once more: open the chat, read your "
+  + "answers and press Approve";
+
 describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
   const main = () => {
     const raw = (records as unknown as Record<string, any>)[service];
@@ -39,7 +42,7 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     // confirmed with no verdict over all that stands: one is owed
     const door = () => marketingListMissing(host.ports.store,
       "client-main", service);
-    expect(await door()).toEqual(["our check of your latest answers"]);
+    expect(await door()).toEqual([ONCE]);
     if (!got.ok) return;
     const now = got.record;
     await host.ports.store.replace("client-main", "intake-chat", { ...now,
@@ -57,7 +60,7 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
       await host.ports.store.create("client-main", "intake-chat",
         { ...st, floor: { ...st.floor, offer } });
       expect(await marketingListMissing(host.ports.store, "client-main",
-        service)).toEqual(["our check of your latest answers"]);
+        service)).toEqual([ONCE]);
     });
 
   it("started, mid-chat or ready, it is asked what is new", () => {

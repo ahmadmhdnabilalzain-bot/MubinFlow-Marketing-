@@ -23,12 +23,20 @@ const LOGO = "Is the file in `file` THEIR OWN logo, by their words and by "
   + "what it shows? `proven`: yes, no or unclear. A photo of a shop, a "
   + "person or a product is no.";
 
+const PERMIT = "Do they say they hold the permit? `proven`: yes, they "
+  + "hold it; no, they say they have none or need none, which is a true "
+  + "answer; unclear, anything else, or an older answer they took back.";
+
 /** What the reader must answer of this line, or nothing. */
 export function marketingProve(st: Pick<State, "service" | "sector"
   | "floor">, field: string): string | undefined {
   const q = marketingIntakeLine(st.service, field);
   if (!q) return undefined;
   if (marketingLicenceNeeded(q, st.sector)) return LICENCE;
+  if (field === "permits") {
+    return st.sector && q.requiredFor?.includes(st.sector)
+      ? PERMIT : undefined;
+  }
   // our own approval wrote the logo it names: nothing of theirs to read
   const at = st.floor[field];
   return field === "logoFiles" && q.waitsFor !== undefined
@@ -118,6 +126,18 @@ export function marketingUnproven(st: State, field: string,
   return { ...st, musts: { ...st.musts, [field]: { ...own,
     question: asked, lack: true,
     ...(was ? { opening: (was.opening ?? 0) + 1 } : {}) } } };
+}
+
+/** A permit they say they have none of, where a number was saved: the
+ * value says none, and their latest words stand beside it. */
+export function marketingNoPermit(st: State): State {
+  const at = st.floor["permits"]!;
+  if (!/\p{Nd}/u.test(at.value)) return st;
+  const newer = marketingLatest(st)?.said;
+  const said = [at.said, newer && !at.said?.split(",").includes(newer)
+    ? newer : undefined].filter(Boolean).join(",");
+  return { ...st, floor: { ...st.floor,
+    permits: { ...at, value: "none", said } } };
 }
 
 /** The must of a line the reader found whole is over. */

@@ -17,6 +17,9 @@ import { giveList, readWhole } from "./list-kit";
 
 const AT = "2026-12-07T09:00:00.000Z";
 
+const ONCE = "your approval once more: open the chat, read your "
+  + "answers and press Approve";
+
 describe("a row the earlier road left", () => {
   it("is read, listed and answered; its chat still loads", async () => {
     const { r, chat } = await chatRig([], []);
@@ -90,7 +93,7 @@ describe("the team's answer to an earlier row", () => {
       "settled: exempt, DET letter seen")).toBe(true);
     expect(await x.state()).toBe("queued");
     // the ruling came after the verdict: one over it is owed
-    expect(await x.door()).toEqual(["our check of your latest answers"]);
+    expect(await x.door()).toEqual([ONCE]);
     const got = await x.s.get(CLIENT, "intake-chat", x.key);
     if (!got.ok) throw new Error(got.message);
     const ruled = await marketingMustRuled(x.s, got.record);

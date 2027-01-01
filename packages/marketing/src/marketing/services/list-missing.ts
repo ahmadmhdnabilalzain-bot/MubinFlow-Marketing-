@@ -56,6 +56,8 @@ export async function marketingListMissing(
   const yes = r.record.briefYes;
   // taken off the order, it is gone whatever the chat still says
   const onOrder = await orderOf(s, client, r.record.order);
+  // paid, it is never shut or asked again
+  if (r.record.confirmedAt && onOrder?.state === "paid") return [];
   if (!r.record.confirmedAt) {
     out.push(`your confirmation of the ${name} answers`);
   } else if (out.length === 0 && (yes?.order !== r.record.order
@@ -69,7 +71,8 @@ export async function marketingListMissing(
   // no money without the closing reader's yes to each value as it is
   if (out.length === 0 && (!marketingVerdictStands(record)
     || marketingReadLines(record).length > 0)) {
-    out.push("our check of your latest answers");
+    out.push("your approval once more: open the chat, read your answers "
+      + "and press Approve");
   }
   return out;
 }

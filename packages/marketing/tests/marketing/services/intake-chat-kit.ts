@@ -143,7 +143,7 @@ export const YES: MarketingIntakeVerdict = { enough: true, gaps: [] };
 /** A yes that also says the licence and the logo file are theirs: a test
  * whose client holds them says so with this. */
 export const HELD: Verdict = { ...YES,
-  proven: { licence: "yes", logoFiles: "yes" } };
+  proven: { licence: "yes", logoFiles: "yes", permits: "yes" } };
 /** The chat of a client who holds their licence and their logo. */
 export const heldRig: typeof chatRig = (steps, v = [HELD], o) =>
   chatRig(steps, v, o);

@@ -8,6 +8,7 @@ const UPLOADS_HELD = 40;
 // own site for an upgrade, a second agent's recorded yes on the brief
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
+import { marketingOwedOnce, marketingRecheck } from "./intake-recheck";
 import { marketingStandingPrint, marketingVerdictStands }
   from "./intake-verdict";
 import { marketingLinesAsked } from "./intake-lines";
@@ -241,6 +242,15 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         + "the reviewer for this brief");
       const said = click ? "[the client pressed Approve]"
         : marketingChatClean(typed);
+      if (marketingOwedOnce(st)) {
+        const read = await marketingRecheck(d, st, at);
+        if (read === "silent") {
+          return marketingRefuse("not-ready", MARKETING_NOT_YET);
+        }
+        if (read !== "short") return keep(read, held.record);
+        const back = await this.reopen(client, ONE_MORE);
+        return back.ok ? marketingRefuse("not-ready", ONE_MORE) : back;
+      }
       if (st.status !== "open" || st.deliverables === undefined) {
         return marketingRefuse("not-ready", MARKETING_NOT_YET);
       }
@@ -358,6 +368,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
  * none. Left out, the list is asked again. */
 export const MARKETING_NO_LIST_SHOWN = { noList: true } as const;
 export type MarketingShownList = string | typeof MARKETING_NO_LIST_SHOWN;
+
+const ONE_MORE = "We need one more answer before you approve: please "
+  + "look at our last message in the chat.";
 
 const MARKETING_UNANSWERED = "We have not answered your last message "
   + "yet. Press Approve once we have.";

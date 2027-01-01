@@ -76,8 +76,10 @@ const given = (st: MarketingIntakeChatState, line: string) => {
   const at = st.floor[line];
   if (at?.said === undefined || at.toRead
     || marketingLinesMissing(st).includes(line)) return false;
-  return marketingProve(st, line)
-    ? marketingVerdictStands(st) : /\p{Nd}/u.test(at.value);
+  const number = /\p{Nd}/u.test(at.value);
+  if (!marketingProve(st, line)) return number;
+  // "none" of a permit is read whole and still asks our team
+  return marketingVerdictStands(st) && (line !== "permits" || number);
 };
 
 const permitRowId = (client: string, order: string) =>
