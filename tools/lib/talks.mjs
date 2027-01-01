@@ -94,16 +94,21 @@ const stillAsked = (t) => {
   return '';
 };
 
+/** Why an unconfirmed talk rests. One side's standing no is told before
+ * the other's silence, which the clock asks about by itself. */
+const whyOpen = (t) => {
+  if (!silentHeld(t)) return noRuling(t) || stillAsked(t);
+  const mute = t.turns.findLast((x) => x.refusal);
+  const asks = stillAsked(t);
+  return asks && !asks.startsWith(` (${mute.by} `) ? asks : ` (${mute.text})`;
+};
+
 const heldBy = (t) => {
   // another build is on its way through: that is what is waited for
   if (unlifted(t) && t.judging) return 'waiting: a new build is being judged';
   if (unlifted(t)) return 'ruled "stands", not lifted';
   if (unasked(t)) return 'ruled "stands", not yet looked at';
-  if (!waits(t)) {
-    const why = silentHeld(t) ? ` (${t.turns.findLast((x) => x.refusal)
-      .text})` : noRuling(t) || stillAsked(t);
-    return `${t.state}, not confirmed${why}`;
-  }
+  if (!waits(t)) return `${t.state}, not confirmed${whyOpen(t)}`;
   if (onFile(t)) return `held: ${fileSaid(t)}`;
   const tries = failedTries(t);
   return `ruled and not acted on${tries ? ` (${tries})` : ''}: the ruling is "${
