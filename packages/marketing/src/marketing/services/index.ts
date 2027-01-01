@@ -85,6 +85,7 @@ export { marketingKeptApprovals } from "./gate-kept";
 export { marketingPieceIdOf, marketingSlotKey } from "./piece-id";
 export { marketingJudged, marketingMine } from "./piece-work";
 export { marketingAskOrder, marketingClientOrders,
+  marketingRunning,
   marketingOrdersOf, marketingRowsOf,
   marketingSameOrder }
   from "./order-of";

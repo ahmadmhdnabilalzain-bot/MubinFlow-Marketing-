@@ -42,6 +42,15 @@ describe("the door of a calendar", () => {
   it("refuses ids an old calendar with no order holds", async () => {
     RIG.job = J1;
     const r = await m2aRig();
+    // the first order was paid: an unpaid one is no order of the client
+    const l: any = await r.ports.store.list(r.client, "signup-order",
+      (o) => o.state !== "paid");
+    for (const g of l.records) {
+      const put = await r.ports.store.replace(r.client, "signup-order",
+        { ...g.record, state: "paid",
+          paidAt: "2026-11-20T00:00:00Z" }, g.version);
+      expect(put.ok).toBe(true);
+    }
     await r.ports.store.create(r.client, "job", { client: r.client,
       number: J2, n: 2, kind: "website", title: "Second",
       openedBy: { kind: "system", id: "test" },

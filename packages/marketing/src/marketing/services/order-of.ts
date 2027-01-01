@@ -1,38 +1,49 @@
 // The one answer to "same order?": yes, no or unknown. Two records that
 // both name a job are compared. Where one or both name none (records from
-// before every task carried its order) they are the same only if the
-// client has one order in all, read from its job records and never from
-// the records being judged; else it cannot be told, and unknown is never
+// before every task carried its order) they are the same only if one
+// order of the client ran at their date (client-orders.ts), never judged
+// from the records themselves; else it cannot be told, and unknown is never
 // taken as yes: the account manager is asked, once.
 import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingAlarm } from "@payroll/contract";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
-import { marketingUnreadNote } from "./talks-read";
 import { marketingHeldAlarm } from "./talks-held";
+import {
+  marketingClientOrders, marketingRunning, type MarketingOrder,
+  type MarketingWork,
+} from "./client-orders";
 
-export type MarketingWork = { jobNumber?: string | undefined;
-  period?: string | undefined };
+export { marketingClientOrders, marketingRunning };
+export type { MarketingOrder, MarketingWork };
 export type MarketingSame = "yes" | "no" | "unknown";
 
-/** The client's orders, from its job records: the one reader. */
-export async function marketingClientOrders(
-  store: Pick<MarketingStoreOps, "list">, client: string):
-  Promise<MarketingWork[]> {
-  const l = await store.list(client, "job");
-  // unread, no order can be told: the step stops
-  if (!l.ok) throw new Error(marketingUnreadNote(client,
-    "the job records").why);
-  return l.records.map((r) => ({ jobNumber: r.record.number }));
-}
+/** What is asked about, where the records do not say it themselves. */
+export type MarketingAsked = { period?: string | undefined;
+  service?: string | undefined };
 
-/** `orders`: the client's (`marketingClientOrders`). The order asking,
- * and one a record names, count too. */
+const SERVICE_OF: Readonly<Record<string, string>> = {
+  "content-calendar": "organic-social",
+  "paid-media-plan": "paid-social" };
+const artifactOf = (w: MarketingWork) => (w as {
+  envelope?: { artifact?: string } }).envelope?.artifact ?? "";
+
+/** `orders`: the client's (`marketingClientOrders`), of which only those
+ * running on the date of the piece, of its service, count. The order
+ * asking, and one a record names, count too. */
 export function marketingSameOrder(a: MarketingWork, b: MarketingWork,
-  orders: readonly MarketingWork[]): MarketingSame {
+  orders: readonly MarketingOrder[], of: MarketingAsked = {}):
+  MarketingSame {
   if (a.jobNumber && b.jobNumber) {
     return a.jobNumber === b.jobNumber ? "yes" : "no";
   }
-  const all = new Set([...orders, a, b].flatMap((w) => w.jobNumber ?? []));
+  // the date is that of the record that names no order
+  const [bare, named] = a.jobNumber ? [b, a] : [a, b];
+  const running = marketingRunning(orders, of.period ?? bare.period
+    ?? named.period, of.service ?? SERVICE_OF[artifactOf(bare)]
+    ?? SERVICE_OF[artifactOf(named)]);
+  // orders, and none of them running then: it is held
+  if (orders.length && !running.length) return "unknown";
+  const all = new Set([...running, named].flatMap((w) => w.jobNumber ?? []));
   return all.size <= 1 ? "yes" : "unknown";
 }
 

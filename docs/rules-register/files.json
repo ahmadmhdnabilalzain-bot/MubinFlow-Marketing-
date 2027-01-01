@@ -32216,12 +32216,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/order-of.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// before every task carried its order) they are the same ",
-    "only if the ⏎ // client has one order in all, read from ",
-    "its job records and never from"
+    "only if one ⏎ // order of the client ran at their date ",
+    "(client-orders.ts), never judged"
    ],
    "check": "code",
    "evidence": [

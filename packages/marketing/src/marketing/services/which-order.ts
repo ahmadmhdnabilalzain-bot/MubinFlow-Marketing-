@@ -6,7 +6,7 @@ import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingAlarm } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingLastJobEvent } from "./job";
-import { marketingClientOrders } from "./order-of";
+import { marketingClientOrders, marketingRunning } from "./order-of";
 import { marketingOrdersAsked } from "./doc-pick";
 import { marketingStandingRow } from "./standing-row";
 import { marketingHeldAlarm, marketingHeldOver } from "./talks-held";
@@ -130,7 +130,10 @@ async function unfiled(env: MarketingToolEnv, tool: string,
     d.envelope.artifact === e.artifact && d.period === run.task.period
     && d.envelope.version < (e.version ?? 1));
   if (!before.ok || before.records.length > 0) return null;
-  const orders = (await marketingClientOrders(ports.store, run.client))
+  // only an order that runs then, of the piece's own service
+  const orders = marketingRunning(
+    await marketingClientOrders(ports.store, run.client), run.task.period,
+    e.artifact === "content-calendar" ? "organic-social" : "paid-social")
     .map((w) => w.jobNumber!).sort();
   return orders.length === 0 ? null : { artifact: e.artifact, orders };
 }
