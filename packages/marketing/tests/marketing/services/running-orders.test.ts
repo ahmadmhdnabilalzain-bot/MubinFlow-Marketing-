@@ -11,6 +11,8 @@ import { marketingTalkAbout }
   from "../../../src/marketing/services/matter-order";
 import { marketingRulerTodo }
   from "../../../src/marketing/services/talk-ruler-view";
+import { marketingRulerWords }
+  from "../../../src/marketing/services/talk-seen";
 import { marketingOrderWords }
   from "../../../src/marketing/services/order-words";
 
@@ -18,7 +20,7 @@ type Order = { id: string; service: string; state?: string; paid?: string;
   start?: string; job?: string; words: string };
 
 /** A client's orders, each with its job and its chat. */
-function client(orders: Order[]) {
+function client(orders: Order[], closed?: string) {
   const real = marketingMemoryStore();
   const rows: Record<string, object[]> = {
     job: orders.map((o, n) => ({ number: `C-0001-J00${n + 1}`,
@@ -30,7 +32,9 @@ function client(orders: Order[]) {
     "intake-chat": orders.map((o) => ({ client: "c1", order: o.id,
       service: o.service, turns: [{ from: "client", text: o.words,
         at: `${o.paid ?? "2026-11-01"}T10:00:00.000Z` }] })),
-    "job-history": [], document: [{ jobNumber: "C-0001-J002", body: {},
+    "job-history": closed ? [{ jobNumber: "C-0001-J001", seq: 1,
+      kind: "closed", at: `${closed}T09:00:00.000Z` }] : [],
+    document: [{ jobNumber: "C-0001-J002", body: {},
       envelope: { artifact: "client-brief", status: "signed-off",
         version: 1, clientApproval: {} } }],
     task: [{ id: "task-1", artifact: "content-calendar",
@@ -159,4 +163,21 @@ it("a held talk goes on at the next wake after the team's answer",
     expect(filed[0]!.todo).toContain("SECOND");
     expect(filed[0]!.todo).not.toContain("FIRST");
     expect((await rows())[0]!.record).toHaveProperty("closedAt");
+  });
+
+it("a matter after its only order ended is told it, marked ended",
+  async () => {
+    const s = client([site("w1", "RAN"),
+      site("w2", "ABANDONED", { state: "awaiting-payment" })], "2026-11-05");
+    const shown = await marketingRulerWords(s as never, "c1", undefined, {},
+      [], false, { service: "website", on: "2026-12-20" });
+    expect(shown).toContain("This order has ended.");
+    expect(shown).toContain("RAN");
+    expect(shown).not.toContain("ABANDONED");
+  });
+it("a matter of no known date is not given the live order over a closed",
+  async () => {
+    const s = client([site("w1", "OLD"), site("w2", "NEW")], "2026-10-01");
+    await expect(read(s, { service: "website" })).rejects
+      .toThrow(/which of the client's 2 orders/);
   });

@@ -28,7 +28,8 @@ export async function marketingChatted(store: Store, client: string,
     .map((t) => ({ ...t, order: got.order }))]
     .sort((a, b) => a.at.localeCompare(b.at));
   return loose.length || all.some((t) => t.from === "client")
-    ? marketingWordsShown({ said: all, loose, several },
+    ? marketingWordsShown({ said: all, loose, several, order: got.order,
+      ended: got.ended },
       of === undefined && got.order === undefined) : [];
 }
 

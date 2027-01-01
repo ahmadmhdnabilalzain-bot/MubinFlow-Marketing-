@@ -84,6 +84,8 @@ async function whereAsked(tx: Tx, old: MarketingTalk, now: string) {
   const asked = await tx.get(old.client, "task", old.askerTask);
   if (asked.ok) return asked.record;
   const other = await tx.get(old.client, "task", old.consultTask);
+  // unread, nothing is placed: a later pass looks again
+  if (!other.ok && other.code !== "not-found") return null;
   const period = other.ok ? other.record.period
     : await marketingPeriodAt(tx, old.client, marketingGulfDay(now))
       ?? undefined;
@@ -156,7 +158,7 @@ async function takeUp(ops: MarketingStore, client: string,
   for (const { record: c } of l.records) {
     if (c.unshown) {
       const at = await whereAsked(ops as Tx, c, now);
-      if (at.period !== undefined
+      if (at?.period !== undefined
         && await again(ops, client, c.id,
           { now, period: at.period }, at.jobNumber) === true) taken += 1;
       continue;
@@ -186,9 +188,10 @@ async function takeUp(ops: MarketingStore, client: string,
         || !(["done", "cancelled"].includes(t.record.state)
           || t.record.blockedNote === MARKETING_TALK_WAIT)
         : t.code !== "not-found";
-      const r = stays ? undefined : await again(ops, client, c.id,
-        { now, period: t.ok ? t.record.period!
-          : (await whereAsked(ops as Tx, c, now)).period! });
+      const period = t.ok ? t.record.period
+        : (await whereAsked(ops as Tx, c, now))?.period;
+      const r = stays || period === undefined ? undefined
+        : await again(ops, client, c.id, { now, period });
       // a failed read is never "nothing to do": told, and asked again
       if (!t.ok && (!quiet || r !== true)
         && !await marketingTalkHeldAlarm(ops, client, c,

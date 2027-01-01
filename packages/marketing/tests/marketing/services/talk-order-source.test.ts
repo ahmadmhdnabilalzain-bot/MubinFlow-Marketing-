@@ -3,6 +3,8 @@
 import { describe, expect, it } from "vitest";
 import { marketingTalkOpen } from "@payroll/engine/marketing";
 import { marketingMemoryStore } from "../../../src/marketing/memory/store";
+import { marketingRulerTodo }
+  from "../../../src/marketing/services/talk-ruler-view";
 import { marketingTalkAbout }
   from "../../../src/marketing/services/matter-order";
 import { marketingHeldAlarm, marketingHeldToldUp }
@@ -73,4 +75,32 @@ describe("a talk's order", () => {
     const id = row.ok ? row.record.toldUp![0]!.talk! : "";
     expect((await talk(s, id)).jobNumber).toBe(JOB);
   });
+});
+
+const unread = (s: ReturnType<typeof world>) => new Proxy(s, {
+  get: (t, k) => k === "get"
+    ? (c: string, kind: string, key: string) => kind === "task"
+      ? Promise.resolve({ ok: false, code: "unavailable", message: "down" })
+      : t.get(c, kind as never, key)
+    : Reflect.get(t, k) });
+
+it("places nothing where the old task cannot be read", async () => {
+  const s = world();
+  await s.create("c1", "consult", { ...marketingTalkOpen({ ...START,
+    askerTask: "gone", consultTask: "other" }, AT), unshown: true });
+  await marketingTalksTakeUp(unread(s), "c1", AT);
+  const kept = await talk(s, "talk-1");
+  expect([kept.jobNumber, kept.askerTask]).toEqual([undefined, "gone"]);
+});
+
+it("shows a ruler nothing where its task cannot be read", async () => {
+  await expect(marketingRulerTodo(unread(world()),
+    marketingTalkOpen(START, AT), "RULE")).rejects.toThrow(/down/);
+});
+
+it("holds where the task of a talk cannot be read", async () => {
+  const s = { get: async () => ({ ok: false, code: "unavailable",
+    message: "down" }) };
+  await expect(marketingTalkAbout(s as never, marketingTalkOpen(START, AT)))
+    .rejects.toThrow(/down/);
 });

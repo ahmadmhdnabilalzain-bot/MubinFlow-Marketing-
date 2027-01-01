@@ -50,6 +50,9 @@ async function jobOf(tx: MarketingStoreOps, t: MarketingTalk) {
       && d.envelope.version === r.version)) : undefined;
   if (docs && !docs.ok) throw new Error(`the work: ${docs.message}`);
   const task = await tx.get(t.client, "task", t.askedIn ?? t.askerTask);
+  if (!task.ok && task.code !== "not-found") {
+    throw new Error(`the work: ${task.message}`);
+  }
   const jobs = new Set([...docs?.records.map((d) => d.record.jobNumber)
     ?? [], task.ok ? task.record.jobNumber : undefined].filter(Boolean));
   return jobs.size === 1 ? [...jobs][0] : undefined;

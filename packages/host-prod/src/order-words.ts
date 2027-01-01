@@ -128,7 +128,8 @@ async function oneChatOrder(h: Host, client: string,
   const jobs = await h.ports.store.list(client, "job");
   if (!jobs.ok) throw new Error(`the client's jobs: ${jobs.message}`);
   const told = await marketingMatterOrder(h.ports.store, client,
-    jobs.records.map((r) => r.record), orders, { service: of.service });
+    jobs.records.map((r) => r.record), orders,
+    { service: of.service, on: h.time.iso() });
   if (told.of) return told.of;
   throw new Error(`no ruling: the chat of ${client} names no one order`);
 }
