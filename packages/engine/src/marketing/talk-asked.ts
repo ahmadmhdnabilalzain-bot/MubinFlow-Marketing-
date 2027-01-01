@@ -1,5 +1,5 @@
 // A seat asked for its word: each asking is filed before it is made, so a
-// run that dies has used it, and three in all is the end of it.
+// run that dies has used it, and three with no word back end the asking.
 import type { MarketingTalkPoints } from "@payroll/contract";
 import type { MarketingTalk } from "./talks";
 import { marketingSaid } from "./talk-verdict";
@@ -41,15 +41,21 @@ export const marketingTalkStuck = (t: MarketingTalk): boolean => {
 const retried = (x: MarketingTalkTurn) =>
   x.kind === "event" && x.text === MARKETING_TALK_RETRY;
 
-/** Whether `by` may still be asked for `mark`: three times, and once
- * after a wake, until it next speaks. A person's try asks it anew. */
+/** True where `x` is `by` speaking: an answer, or a question on the
+ * ruled work. */
+const spoke = (x: MarketingTalkTurn, by: string) => x.by === by
+  && (SPOKEN.includes(x.kind) || x.text.startsWith(MARKETING_TALK_ASKS_HEAD)
+    || x.text.startsWith(`${by} still asks: `));
+
+/** Whether `by` may still be asked for `mark`: three askings with no word
+ * back, and once after a wake. Its word, or a person's try, starts the
+ * count again. */
 function open(t: MarketingTalk, by: string, mark: string): boolean {
   const turns = marketingTalkSince(t);
-  const from = turns.map((x) => retried(x) || (x.by === by
-    && (x.reasked === true || SPOKEN.includes(x.kind)))).lastIndexOf(true);
+  const from = turns.map((x) => retried(x) || spoke(x, by)
+    || (x.by === by && x.reasked === true)).lastIndexOf(true);
   const woken = from >= 0 && turns[from]!.reasked === true;
-  const anew = woken || (from >= 0 && retried(turns[from]!));
-  return turns.slice(anew ? from + 1 : 0)
+  return turns.slice(from + 1)
     .filter((x) => x.text === mark).length < (woken ? 1 : ASKS);
 }
 

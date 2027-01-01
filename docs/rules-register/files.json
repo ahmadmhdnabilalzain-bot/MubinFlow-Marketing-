@@ -26291,6 +26291,20 @@
    ]
   },
   {
+   "id": "packages/engine/src/marketing/talk-calls.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// is owed its next asking by the clock: it is never left ",
+    "with none."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/talk-never-stranded.test.ts",
+    "packages/engine/tests/marketing/talk-wake.test.ts"
+   ]
+  },
+  {
    "id": "packages/engine/src/marketing/talk-filing.ts",
    "rules": 1,
    "kinds": "all",

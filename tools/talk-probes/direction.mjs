@@ -12,6 +12,7 @@ import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { step, makes, seesNew, walkingRuled }
   from './plant.mjs';
+import { died } from './shelf.mjs';
 
 const THREE = JSON.stringify({ pick: 1, options: [
   { say: 'Bread arrives before the first guest sits down', why: 'Mornings' },
@@ -43,7 +44,7 @@ function run({ takes, lost },
     ask: counted(async (q) => ({ text: walkingRuled() ? THREE.replace(
       'sits down', `sits down${makes(q)}`) : THREE })),
     brief: {}, say: counted(say), order: 'J1', dir, ...fileTalks(file) });
-  return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')),
+  return { done, dir, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')),
     again: () => run({ takes, lost }, dir).done };
 }
 
@@ -51,6 +52,7 @@ export default async function probe() {
   const cut = run({ takes: 0, lost: true });
   await assert.rejects(cut.done, /writer run failed/);
   const block = talkProblems(cut.talks());
+  died(cut.dir);
   const good = run({ takes: 1 });
   await good.done;
   const never = run({ takes: 99 });
