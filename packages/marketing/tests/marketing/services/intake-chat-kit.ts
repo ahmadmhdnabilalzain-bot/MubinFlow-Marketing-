@@ -10,7 +10,8 @@ import {
   MARKETING_UNDERSTOOD,
   type MarketingShownList, type MarketingIntakeAgent,
   type MarketingIntakeAgentInput, type MarketingIntakeAgentTurn,
-  type MarketingIntakeReviewer, type MarketingIntakeChatDeps, MarketingIntakeReviewerInput,
+  type MarketingIntakeReviewer, type MarketingIntakeChatDeps,
+  MarketingIntakeReviewerInput,
   type MarketingIntakeVerdict,
 } from "../../../src/marketing";
 import { marketingIntakeLine }
