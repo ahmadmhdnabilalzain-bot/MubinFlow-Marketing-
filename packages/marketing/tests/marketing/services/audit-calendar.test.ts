@@ -16,9 +16,10 @@ describe("marketingExpectedForPost", () => {
   it("reads the latest period first", async () => {
     const records = [calendar("2026-11-01-30d", 3, 10),
       calendar("2026-12-01-31d", 1, 500)];
-    const store = { list: async (_c: string, _n: string,
-      f: (d: unknown) => boolean) => ({ ok: true, records: records.filter(
-      (r) => f(r.record)) }) };
+    // a client with no orders: only its documents
+    const store = { list: async (_c: string, n: string,
+      f: (d: unknown) => boolean) => ({ ok: true, records:
+      n === "document" ? records.filter((r) => f(r.record)) : [] }) };
     const got = await marketingExpectedForPost(store as never, "c",
       { platform: "instagram", kind: "carousel" });
     expect(got?.low).toBe(500);
