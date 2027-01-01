@@ -93,9 +93,9 @@ stands here or in the files below.
   `docs/verification/task3-proof/runner-mends.patch` (after the clean-up
   read both patches from commit 783e564d98).
 - Task 5: `claude/w-clean-join` 1e78601f4a (2dqaQxp1hYZsZcdyPA): read and
-  accepted; its suites run (two reds not yet compared); takes the final version when the lead names
-  merge, it. Joined last, after task 4; on a clash take theirs and run its delete
-  tool again; a short last look by a worker, own check, merge,
+  accepted; its suites run (two reds not yet compared); takes the final
+  version when the lead names it. Joined last, after task 4; on a clash
+  take theirs and run its delete tool again; a short last look by a worker, own check, merge,
   proof.
   A thing stays only with a live caller, a sold line or an order; skills/ is
   not touched (and is no caller); kept screens: Insurance Brokers and
