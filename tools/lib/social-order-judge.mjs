@@ -25,7 +25,7 @@ import { bossTalk, nextTalkId } from './talk-seat.mjs';
 import { askUntil } from './talk-ruling.mjs';
 import { realWork } from './talk-maker.mjs';
 import { holds } from './talk-say.mjs';
-import { unreadMend } from './social-unread.mjs';
+import { createHash } from 'node:crypto';
 
 const ASK = 'You read this piece. The faults below are what the checks and '
   + 'your reading found; they are data. Say whether you take this version. '
@@ -115,9 +115,13 @@ export function judgingDoors(k) {
     const { left: _l, ...first } = w0;
     let cur = own(first.design ? { ...first,
       design: normaliseDesign(first.design, langs) } : first);
-    // a mend its reader has not taken yet is where this run starts
-    const unread = unreadMend(sidecar(c, o, id), { cur, asked });
-    const held = unread.held();
+    // a mend its reader has not taken yet is kept on their talk, filed
+    // against the piece handed in: this run starts from it
+    const from = createHash('sha256')
+      .update(JSON.stringify({ cur, asked })).digest('hex').slice(0, 16);
+    const talk = talksOf(c, o).talks.findLast((t) => t.id
+      .startsWith(`stranger-buyer/${id}#`));
+    const held = talk?.mended?.from === from ? talk.mended : undefined;
     if (held) ({ cur, idea } = held);
     const tried = [];
     let noes = 0;
@@ -179,9 +183,7 @@ export function judgingDoors(k) {
     }
     // what a reader faults is a talk with the writer, ended only by the
     // reader taking a version or by the ruling of the manager above both
-    const waits = talksOf(c, o).talks.some((t) => t.id
-      .startsWith(`stranger-buyer/${id}#`) && unsettled(t));
-    if (j.cold.length || (held && waits)) {
+    if (j.cold.length || (held && unsettled(talk))) {
       await readerTalk({ c, o, id, shown: () => cur,
         view: () => j,
         redo: async (said, ruled) => {
@@ -189,12 +191,12 @@ export function judgingDoors(k) {
           const was = structuredClone(cur);
           await mend(said ? { ...j, cold: [...j.cold, said] } : j, tries++);
           // nothing new on a ruling: held, and no reader is paid
-          if (ruled && !changed(was, cur)) return;
-          unread.keep({ cur, idea, tries });
+          if (ruled && !changed(was, cur)) return undefined;
+          const mended = { from, cur, idea, tries };
           j = await judge();
+          return mended;
         } });
     }
-    unread.drop();
     if (!j.why.length && !j.cold.length) return cur;
     const best = bestLeft(tried, b, { laid: Boolean(lay), langs, locked,
       things: j.set.things, passed: j.set.passed });
@@ -205,8 +207,15 @@ export function judgingDoors(k) {
     const { talks, save } = talksOf(c, o);
     const words = () => JSON.stringify(shown().design?.copy
       ?? shown().caption);
+    const name = nextTalkId(talks, `stranger-buyer/${id}`);
+    // filed before the reader is asked again: a run that stops keeps it
+    const mend = async (said, ruled) => {
+      const mended = await redo(said, ruled);
+      const t = talks.findLast((x) => x.id === name);
+      if (mended && t) { t.mended = mended; save(); }
+    };
     const done = await settle(talks, {
-      id: nextTalkId(talks, `stranger-buyer/${id}`),
+      id: name,
       channel: 'stranger-buyer', opener: 'creative-director',
       answerer: 'copywriter', event: 'answerer',
       about: `Piece ${id} was handed to the reader.`, answer: words(), save,
@@ -223,11 +232,11 @@ export function judgingDoors(k) {
       },
       again: async (said) => {
         const faulted = view().why.length || view().cold.length;
-        await redo(faulted ? undefined : said);
+        await mend(faulted ? undefined : said);
         return words();
       },
       act: realWork(words, async (order) => {
-        await redo(order, true);
+        await mend(order, true);
         return words();
       }, (task) => talkSay(c, o)('creative-director', 'confirm', task,
         'stranger-buyer'), save),

@@ -203,9 +203,7 @@ test('a changed piece handed in never meets an old mend', async (t) => {
   const how = { takes: 0, stands: true, changes: true, dir,
     sees: () => false, reads: () => say(false, OWN) };
   await assert.rejects((await run(how)).done);
-  const kept = fs.readdirSync(dir).filter((f) => f.endsWith('.unread.json'));
-  assert.equal(kept.length, 1);
-  const filed = JSON.parse(fs.readFileSync(path.join(dir, kept[0])));
-  assert.match(filed.cur.caption.en, /Six\./);
-  assert.ok(filed.from, 'filed against the piece that was handed in');
+  const [talk] = fileTalks(path.join(dir, 'talks.json')).talks;
+  assert.match(talk.mended.cur.caption.en, /Six\./);
+  assert.ok(talk.mended.from, 'filed against the piece handed in');
 });
