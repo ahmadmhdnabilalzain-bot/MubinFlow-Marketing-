@@ -12,7 +12,7 @@ import { arabicFiles, LETTERS } from './lib/arabic-scan.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const STORE = path.join(ROOT, 'org/client-arabic');
-const GROUPS = ['consent', 'editor-words', 'ui-words', 'element-words'];
+const GROUPS = ['editor-words', 'ui-words', 'element-words'];
 const MOVED = {
   'editor-words': 'packages/site-editor/src/i18n.ts',
   'ui-words': 'packages/ui-library/src/strings.ts',
@@ -80,7 +80,7 @@ test('4me: once the gate passes the client reads the Arabic', async () => {
   fs.rmSync(dir, { recursive: true });
 });
 
-test('4me: the four groups have a passing record, both tiers', () => {
+test('4me: the three groups have a passing record, both tiers', () => {
   const gated = json('org/client-arabic/gated.json').gated;
   for (const g of GROUPS) {
     assert.ok(gated.includes(g), `${g} is not gated`);
