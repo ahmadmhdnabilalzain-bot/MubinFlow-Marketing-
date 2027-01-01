@@ -119,7 +119,7 @@ function killNext(t, w) {
   };
   t.mock.method(fs, 'writeFileSync', (file, ...rest) => {
     writeFileSync(file, ...rest);
-    die(String(file).includes('.ruled-take'));
+    die(/\.ruled-take|\.met-/.test(String(file)));
   });
   t.mock.method(fs, 'renameSync', (from, to) => {
     renameSync(from, to);
@@ -150,6 +150,21 @@ test('killed at the first change after the no: the no is not lost',
     w.take('after the release');
     await w.run();
     await w.run();
+    assert.ok(w.talk().acted, JSON.stringify(w.talk().turns.slice(-5)));
+  });
+
+test('killed at the first change after the yes: the talk still closes',
+  async (t) => {
+    const w = await road(t);
+    w.state.said = () => {
+      w.armed = !w.killed;
+      return 'yes';
+    };
+    const had = w.state.reviews;
+    killNext(t, w);
+    for (let i = 0; i < 3; i += 1) await w.run();
+    assert.ok(w.killed);
+    assert.equal(w.state.reviews, had + 1, 'one judgement of the take');
     assert.ok(w.talk().acted, JSON.stringify(w.talk().turns.slice(-5)));
   });
 
