@@ -13,6 +13,7 @@ import {
 import { marketingChangeWork, marketingMine } from "./piece-work";
 import type { MarketingView } from "./orchestrator-facts";
 import type { MarketingReturned } from "./orchestrator-todo";
+import { marketingOtherSlot } from "./doc-pick";
 
 /** The newest brief of the order, or of no order: another order's
  * brief says nothing of this one's work. */
@@ -43,7 +44,7 @@ export function marketingStepBuilt(s: MarketingStep, v: MarketingView,
       d.jobNumber !== undefined && d.jobNumber !== job);
   };
   return [...new Set(named)].flatMap((a) => v.have.filter((h) =>
-    h.artifact === a && !others(h))
+    h.artifact === a && !marketingOtherSlot(h.key, s.key) && !others(h))
     .sort((x, y) => y.version - x.version).slice(0, 1)
     .map((h) => ({ artifact: h.artifact, version: h.version })));
 }
