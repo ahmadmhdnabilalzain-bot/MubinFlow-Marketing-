@@ -33,7 +33,8 @@ export const owedCheck = (t) => kept(t).turn;
 /** True where the talk rests on the asker's silence, not yet woken. */
 export const askerOwes = (t) => {
   const { turn, after } = kept(t);
-  return !!turn && !after.some((x) => x.reasked);
+  // work filed and not yet put to the asker rests on nobody's silence
+  return !!turn && !turn.unread && !after.some((x) => x.reasked);
 };
 
 /** True where the manager reads the kept work in the asker's place: the
@@ -41,6 +42,28 @@ export const askerOwes = (t) => {
  * node loads this file with no loader). */
 export const askerSpent = (r, t) => !!kept(t).turn
   && r.marketingTalkReader(t) !== t.asker;
+
+const filing = new AsyncLocalStorage();
+
+/** `run`, where new work of it is kept on the talk by `file`, as of `at`. */
+export const keepingMade = (file, at, run) => filing.run({ file, at }, run);
+
+/** `made` filed on `t` before the one who asked is called: a run that dies
+ * there makes nothing again, and the next one reads this work. Gives what
+ * to call once the asker was heard, answer or silence: the note is done. */
+export async function madeBeforeRead(t, made) {
+  const to = filing.getStore();
+  if (!to) return () => {};
+  const turn = { by: t.to, kind: 'event', at: to.at, made, unread: true,
+    text: 'The new work is kept until it is read.' };
+  t.turns.push(turn);
+  await to.file(t);
+  // the turn stays, as calls count turns: only what it holds goes
+  return () => {
+    delete turn.made;
+    delete turn.unread;
+  };
+}
 
 /** The silent turn a check of `now` added since `had` turns, stamped with
  * the talk's own time and the work it was asked about. */

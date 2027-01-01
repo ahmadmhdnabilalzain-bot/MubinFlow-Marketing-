@@ -6,7 +6,8 @@ import { asRuling } from './ruling-model.mjs';
 import { askUntil, checkWaits, NotDue, recorded, stillWaits }
   from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
-import { askerOwes, askerSpent, inPlaceOfAsker, muteKept, owedCheck }
+import { askerOwes, askerSpent, inPlaceOfAsker, keepingMade, muteKept,
+  owedCheck }
   from './talk-asker.mjs';
 import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
   tookBack } from './talk-second.mjs';
@@ -385,7 +386,8 @@ async function forAsker(r, t, spec, at, file, act, made) {
 /** The kept work was read and is not met: it is owed no second reading,
  * also where the road's own check said no with nothing asked of anyone. */
 function readNo(now, at) {
-  delete owedCheck(now)?.made;
+  // every silence noted the same work: none of them is owed after this
+  for (const x of now.turns) delete x.made;
   return unmet(now, undefined, at(), spent(now));
 }
 
@@ -468,9 +470,10 @@ export async function carryOut(r, t, spec, at, file) {
     ? noted(t, act.free ? FREE_TRIED : PAID_TRIED, at()) : t;
   if (now !== t) await file(now);
   for (let n = 0; n < 2; n += 1) {
-    const said = await act(order, now);
+    const said = await keepingMade(file, at(), () => act(order, now));
     if (said === LATER) {
-      if (now !== t) await file(t);
+      // work made and not yet due to be read stays on file
+      if (now !== t) await file(owedCheck(now)?.unread ? now : t);
       return LATER;
     }
     if (said?.outcome === 'question') {
