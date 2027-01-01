@@ -32,13 +32,11 @@
      "&& n < (o.tries ?? 30)"],
    "ends": ["n rises each pass, to the tries allowed"]}
  ],
- "packages/engine/src/marketing/talk-asked.ts": [
-  {"loop": "open(t, by, mark)",
-   "ends": ["each pass files the mark open() counts, up to the asking limit"]}
- ],
  "packages/engine/src/marketing/talk-verdict.ts": [
-  {"loop": "!marketingTalkSilent(talk, who)",
-   "ends": ["every asking is counted, and a talk that takes no note breaks"]},
+  {"loop": ["!marketingTalkSilent(talk, who) &&",
+    "!marketingTalkNotYet(talk, seat, now())"],
+   "ends": ["every asking is counted, a talk that takes no note breaks, and",
+     "a call just made has its wait running"]},
   {"loop": "!marketingTalkUnclear(talk, by)",
    "ends": ["each pass that does not return files an unclear note that is",
      "counted"]},
