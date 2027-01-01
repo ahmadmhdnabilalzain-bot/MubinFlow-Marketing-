@@ -47,6 +47,8 @@ const NO_MAKER = {
   'hand-in': 'the row that names the maker who hands a piece in',
   'talk-against': 'why a ruled document is not taken on',
   'talk-held': 'whether the talk is held',
+  'talk-baseline': 'marks what a ruling was made on; the maker has the '
+    + 'engine\'s order',
   'read-back-talk': 'marks the page written on the ruling; the writer '
     + 'has the engine\'s order',
   'ledger-digest': 'a ledger entry, no talk',
