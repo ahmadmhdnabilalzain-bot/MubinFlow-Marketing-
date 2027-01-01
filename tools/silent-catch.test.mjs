@@ -15,6 +15,8 @@ const M = 'marketing/src/marketing/services';
 const ALLOWED = {
   [`${M}/flagger-text.ts {env.ports.classifier.classify}`]:
     'no reading is "unanswered": the message is held for a person',
+  [`${M}/intake-recheck.ts {d.reviewer reviewInput}`]:
+    'every fault is counted on the chat; a refused key files its row',
   [`${M}/intake-sort-screen.ts {classifier.classify}`]:
     'no reading is "not routine": the message goes to a person',
   [`${M}/intake-chat-core.ts {d.reviewer}`]:

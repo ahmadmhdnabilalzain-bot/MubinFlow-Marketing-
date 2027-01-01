@@ -2666,6 +2666,10 @@
    "last-check": [
     "We have your approval. We are finishing our own last check."
    ],
+   "press-again": [
+    "We could not finish our last check, so your yes is not recorded ",
+    "yet. Please press Approve again shortly."
+   ],
    "change-first": [
     "The change you asked for is being made first. You can ",
     "approve after you have seen it."

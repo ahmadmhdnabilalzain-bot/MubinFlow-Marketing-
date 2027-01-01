@@ -1,5 +1,5 @@
 // A reviewer call that our key was refused for tells the team, whichever
-// reading asked; any other failure decides nothing and files no row.
+// reading asked; one plain failure decides nothing and files no row yet.
 import { describe, expect, it } from "vitest";
 import { accountFault } from "../../../../../tools/lib/seat-silence.mjs";
 import { marketingRecheck }
@@ -25,11 +25,11 @@ async function rows(fault: Error) {
 describe("the recheck of a confirmed chat", () => {
   it("tells the team where our key was refused", async () => {
     const x = await rows(accountFault("no key"));
-    expect(x.got).toBe("silent");
+    expect(x.got).toEqual({ unread: 1 });
     expect(x.told.join()).toContain("our key or credit was refused");
   });
   it("files nothing for a plain failure", async () => {
     const x = await rows(new Error("broke"));
-    expect(x).toEqual({ got: "silent", told: [] });
+    expect(x).toEqual({ got: { unread: 1 }, told: [] });
   });
 });

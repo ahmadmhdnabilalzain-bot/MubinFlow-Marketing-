@@ -405,10 +405,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const unasked = await marketingColleagueAsked(d.ports.store, r.cur, t,
       at);
     if (unasked) return marketingRefuse("store-failed", unasked);
-    const next = await late(r, { ...r.cur,
-      ...marketingPermitMarked(r.cur, t), turns: [...kept, ...said] });
-    delete (next as { notice?: string }).notice;
-    delete (next as { silences?: number }).silences;
+    const { notice: _n, silences: _s, ...turned } = { ...r.cur,
+      ...marketingPermitMarked(r.cur, t), turns: [...kept, ...said] };
+    const next = await late(r, turned);
     if (r.sa && r.sa !== before) {
       const w = await d.social!.write(r.cur.client, r.cur.order, r.sa);
       if (!w.ok) return marketingRefuse("store-failed", w.message);
@@ -418,18 +417,25 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       t.remember?.map((x) => marketingScrubbed(x).words));
     const kept2 = await keep(product ? { ...next, product } : next, base);
     if (kept2.ok) {
-      await heard(r, at);
+      await heard(r, next, at);
       await marketingAsked(d, next, t.asks, told2, at);
     }
     return kept2;
   }
 
   const late = (r: Run, st: State) => marketingLateRead(d.reviewer, st,
-    () => reviewInput(r.cur),
-    marketingReadFailed(d.ports.store, r.cur, () => stamp(d.ports)));
+    () => reviewInput(r.cur), async (e) => {
+      const at = await stamp(d.ports);
+      return at ? marketingReadFailed(d.ports.store, r.cur, r.was.silences,
+        e, at, "The chat's next turn asks again.") : undefined;
+    });
 
-  const heard = (r: Run, at: string) => marketingChatHeard(d.ports.store,
-    r.cur.client, `intake/${r.cur.service}`, r.was.silences, at);
+  /** The row closes with an answer, not where the reader just failed. */
+  const heard = async (r: Run, kept: State, at: string) => {
+    if (kept.silences) return;
+    await marketingChatHeard(d.ports.store, r.cur.client,
+      `intake/${r.cur.service}`, r.was.silences, at);
+  };
 
   const ask = (r: Run, t: Turn, st: State) => d.watch!.read(
     marketingWatchInput(st, t.say, r.refused > 0, sourcesOf(st, r.form)))
@@ -465,8 +471,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const told0 = say ? { ...st, turns: [...st.turns,
       ...marketingWordTurns("agent" as const, say, at)] } : st;
     const { silences: _s, ...told } = told0;
-    const kept = await keep(await late(r, told), base);
-    if (kept.ok) await heard(r, at);
+    const answered = await late(r, told);
+    const kept = await keep(answered, base);
+    if (kept.ok) await heard(r, answered, at);
     return kept;
   }
 

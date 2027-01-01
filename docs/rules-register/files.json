@@ -31582,11 +31582,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-late-read.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// every turn, so its row never waits for the seat to call ",
-    "the brief"
+    "the brief ⏎ * team's row at the third, at once where a ",
+    "person must act. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
