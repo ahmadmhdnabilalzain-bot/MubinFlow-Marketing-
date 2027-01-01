@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2027-01-01T02:38Z
+Updated: 2027-01-01T04:32Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 and task 3 are on main, nine proofs there passed; two mends are open. File
@@ -35,7 +35,7 @@ stands here or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 1 JANUARY 2027, 02:38Z
+## NOW, 1 JANUARY 2027, 04:32Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, its
   tree equal to the version checked (4165e32c28, 77 parts of 77 green) and
@@ -45,21 +45,29 @@ stands here or in the files below.
   52976420617, second start: 77 of 77 green at 16:36Z.
 - THREE MENDS go in before they are done, all from task 4's 920c6363e8. None
   is ready; the independent looks sent each back:
-  1. First chat, `claude/w-chat-gates` 5c57372707 (2gk4rTo8o345jBYriQ).
+  1. First chat, `claude/w-chat-gates` 534e8e25f1 (2gk4rTo8o345jBYriQ).
   Ruled: a must is never closed by repeating; code never judges meaning; "no
   licence" where the sector needs one keeps payment SHUT, one row; a permit
   answered as none closes, one row, holds nothing (4gk); an answer changed
   with no new yes opens nothing: EVERY writer refuses or reopens. Two looks
-  passed its rules. Owed: that writers' test, launch walks, journeys, runs.
+  passed its rules. Its last long runs go; then a short last look.
   2. Talks. THE RULE stands at the head of `talk-calls.ts`. packages/:
-  `claude/w-talk-tests` 5e1be31940, done. tools/: `claude/w-talk-whole`
-  6424259551 (2fPSbuzpABQ3phnLpj). Check run 53070738771 on its 21bb262222
-  lists what is left: the app did not build (tsx loaded in tools/lib), the
-  take-back, a kill at the last yes. Then the looker's walk once more.
-  3. A ruler's words, `claude/w-talk-asks` 74c0138dac (2ejoSGLxYuHDmuktdC).
-  Its look: not yet; nine points with rulings are with it: only that
-  order's words, dated and with their state; never "has written nothing"
-  when that is untrue; an order that cannot be told: held, one row.
+  `claude/w-talk-tests` 5e1be31940, done. tools/: two workers,
+  `claude/w-talk-whole` 00a9e5993e (2fPSbuzpABQ3phnLpj) and
+  `claude/w-talk-whole-2` 14bd964b (2ctvoXV3EVDzgLyXeZ). The second joins
+  both, mend 3 and 50f4702169 on ITS branch and names the head; the lead
+  starts check.yml on it by hand. Run 53070738771 (35 parts red) was on an
+  older head: the app build is mended since. Then the looker's walk.
+  3. A ruler's words, `claude/w-talk-asks` 860d4bfed8 (2ejoSGLxYuHDmuktdC).
+  Second look: no leak on any road; holds that should not be, rows that
+  stay open: six points are with it. Then a short last look.
+- RULED 04:25Z, for mend 3 and task 4 alike: a piece or matter belongs to
+  the PAID order of its service that ran ON ITS DATE; an ended order counts
+  for its own time only; two alike or none: held, one row, the team names
+  it. One table of eight cases in both; one reader stays at the join.
+- TESTS BOUND TO A DECEMBER DATE are red since 1 January, on main too
+  (par-kill in packages/pilot, run by the lead on main): the test's clock is
+  pinned inside its period, the product is never changed for it.
 - The check now has 81 parts: package suites over 24 shards, 50f4702169.
 - The limit of running sessions of the account is shared with their jewelry
   project (never touched). A worker that gets no machine is asked again by a
@@ -71,21 +79,21 @@ stands here or in the files below.
   date, not the product: a stand-in seat gives its points, a silent one
   carries the mark `noAnswer`, an order is placed without the old tiers.
 - Task 4: `claude/w-every-task-2` 6afa8cf88d: 960 tasks listed. An
-  independent look asked for more; `claude/w-task-doors` a0fe43d5e6 (an
+  independent look asked for more; `claude/w-task-doors` 50500285ee (an
   agent inside the lead's session, tree rev4): one door for each kind of
-  task; a calendar id is given once per client. Its look: not yet; ruled: a
-  task carries its opener's order; ONE function says same order, yes, no or
-  unknown; unknown waits with one row, never guessed, never lost; random
-  orders as a test. Then the same looker, then the three mends and the
-  doors join into w-every-task-2: quick doors, proof on that head, one pull
-  request, check, merge, proof on main. Tell the owner of the duties no
-  step does (private notes).
-- Task 5: `claude/w-clean-code` 8d996ee028 (2dqaQxp1hYZsZcdyPA) holds
-  w-clean-own-order and w-clean-names. The looker (2dZBSRezTd2M5ezsYT) has
-  run every suite: two lists are with the builder, then a short third look.
-  Joined last, after task 4: own check, merge, proof. A thing stays only
-  with a live caller, a sold line or an order; skills/ is not touched (and
-  is no caller); kept screens: Insurance Brokers and Projects only (5do).
+  task; ONE function says same order, yes, no or unknown; unknown waits
+  with one row, never guessed, never lost; random orders as a test. Two
+  looks: not yet; round 5 runs, then the same looker a third time. Then the
+  three mends and the doors join into w-every-task-2: quick doors, proof on
+  that head, one pull request, check, merge, proof on main. Tell the owner
+  of the duties no step does (private notes).
+- Task 5: `claude/w-clean-code` 88df5cee44 (2dqaQxp1hYZsZcdyPA). Third look
+  (2dZBSRezTd2M5ezsYT): no red of its own; five small leftovers are with the
+  builder, and about 870 tools test files. Joined last, after task 4, on a
+  clash take theirs and run its delete tool again; own check, merge, proof.
+  A thing stays only with a live caller, a sold line or an order; skills/ is
+  not touched (and is no caller); kept screens: Insurance Brokers and
+  Projects only (5do).
 - DATES: rows 5el, 5em, 5eo (`org/ledger-debt.json`) and 5do
   (`org/old-ways.json`) are due 1 January: red from the 2nd. At the join
   close what is done and re-date the rest the way the test allows.
@@ -93,9 +101,6 @@ stands here or in the files below.
   main (never the 233 old ones); the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker; save this file, tell the owner,
   WAIT for their next word (5eo).
-- Owed to the owner: main before step 2 had the same website refusal (read
-  in code, not run); the earlier walks missed it because their website
-  agents were stand-ins behind the paid door.
 - Every worker is a sub-session of this one (list_sessions); its brief is in
   `docs/briefs/day-30/` and names its branch. The shared trunk is
   `claude/w-closed-loop`; the lead's branch is kept equal to it.
