@@ -128,6 +128,10 @@ for (const [who, [name, seat]] of Object.entries(SEATS)) {
         assert.deepEqual(at.slice(0, 4), [0, 10, 60, 360]);
         assert.ok(at.at(-1) >= 1440, `asked at ${at}`);
         assert.equal(w.calls.rule, 2);
+      } else if (who === 'manager') {
+        // four silences, then the one above, on waits of its own
+        assert.deepEqual(at,
+          [0, 10, 60, 360, 720, 730, 780, 1080, 1440, 1800]);
       } else {
         assert.ok(at.length >= 4 && at.length <= 9, `asked ${at.length}`);
       }
