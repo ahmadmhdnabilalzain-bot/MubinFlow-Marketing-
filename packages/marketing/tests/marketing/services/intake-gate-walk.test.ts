@@ -8,9 +8,8 @@ import { describe, expect, it } from "vitest";
 import { marketingAskAnswer } from "../../../src/marketing";
 import { CLIENT } from "./intake-chat-kit";
 import { again, licence, rest, talk } from "./intake-gate-kit";
-import { betweenWrites, broken, CHAT, deskResumes, dice, type Fate,
-  isPaid, PADDING, pay, settled, walked, WORDS, yesAgain }
-  from "./intake-walk-kit";
+import { betweenWrites, broken, CHAT, dice, type Fate, isPaid, PADDING,
+  pay, settled, walked, WORDS, yesAgain } from "./intake-walk-kit";
 
 const SEEDS = Number(process.env["SEEDS"] ?? 300);
 const STEPS = 10;
@@ -57,8 +56,7 @@ async function walk(seed: number, tally: Tally) {
     c.sent.files.push(name);
     await afterYes("file");
     return c.h.chat.upload(CLIENT, [{ name,
-      bytes: new TextEncoder().encode(`${inside} ${name}`) }], "")
-      .then(() => deskResumes(c));
+      bytes: new TextEncoder().encode(`${inside} ${name}`) }], "");
   };
   /** Until the file is listed, or its sending is over. */
   const listed = async (name: string, sending: Promise<unknown>) => {
@@ -77,7 +75,6 @@ async function walk(seed: number, tally: Tally) {
     c.sent.words.push(words);
     // kept words are never answered as if they were not
     if (!r.ok && r.code === "changed") note(`kept words: ${r.message}`);
-    await deskResumes(c);
     turned = true;
   };
   await say("Here is the rest.", { ...answers, ready: false }, false);
@@ -189,7 +186,6 @@ async function walk(seed: number, tally: Tally) {
         await afterYes("words");
         const r = await c.h.chat.confirm(CLIENT, words);
         c.sent.words.push(words);
-        await deskResumes(c);
         turned = true;
         ruled = false;
         if (!r.ok && r.code !== "agent-refused") {
