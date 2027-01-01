@@ -252,7 +252,6 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     ...(f.musts ? { musts: f.musts } : {}),
     ...(f.askedLogo ? { askedLogo: f.askedLogo } : {}),
     ...(f.permitUnclear ? { permitUnclear: f.permitUnclear } : {}),
-    ...permitAsked(st, f.floor, t),
     askedBack: marketingAsking(st, f.sentBack, t.asksBack),
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
@@ -277,13 +276,6 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   return { ok: true, state: kept, site: f.site,
     wantsReview: t.ready === true };
 }
-
-/** Where the permit was first asked for, while none is on record. */
-const permitAsked = (st: MarketingIntakeChatState,
-  floor: MarketingIntakeChatState["floor"], t: { asking?:
-  string[] | undefined }) => t.asking?.includes("permits")
-  && floor["permits"] === undefined && st.permitAsked === undefined
-  ? { permitAsked: st.turns.length } : {};
 
 /** What outlives a refused turn: the words a guard sent back, and an
  * answer the client took back, to confirm. */

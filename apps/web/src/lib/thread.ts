@@ -4,6 +4,7 @@
 // in time order. Pure: the loader reads the records and hands them
 // here, so a test can build a thread from plain facts.
 import { liveNotice } from "@payroll/marketing-site-deploy";
+import { rowsOf, type SentFile } from "./thread-files";
 
 export type Both = { en: string; ar: string };
 export type ThreadKind = "intake" | "adjust" | "delivery" | "reminder"
@@ -18,6 +19,8 @@ export type ThreadEntry = {
   unread: boolean;
   /** A page to open for this entry (a post waiting to be answered). */
   link: string | null;
+  /** The names of the files sent in this entry. */
+  files?: string[];
   download: { job: string; version: number; name: string; bytes: number;
     sha256: string; url: string; of: Delivered } | null;
 };
@@ -28,7 +31,8 @@ type Turn = { from: "agent" | "client"; text: string; at: string;
  * kit). Its button names what is downloaded. */
 type Delivered = "website" | "files";
 export type ThreadInput = {
-  intake: { status: string; turns: Turn[] } | null;
+  intake: { status: string; turns: Turn[];
+    uploads?: SentFile[] } | null;
   adjust: { job: string; turns: Turn[]; open: boolean }[];
   messages: { id: string; job?: string | undefined; reason: string;
     text: Both; delivery?: string | undefined; at: string;
@@ -81,15 +85,14 @@ export function withAsides<T extends { from: string; text: string }>(
 }
 
 function turnsOf(kind: "intake" | "adjust", job: string | null,
-  turns: Turn[], open: boolean): ThreadEntry[] {
-  const last = turns.length - 1;
-  // numbered before our notes are left out, so an id never moves
-  return turns.map((t, i) => ({ id: `${kind}:${job ?? "intake"}:${i}`,
-    at: t.at, kind, from: t.from === "agent" ? "agent" as const
-      : "you" as const,
-    text: same(t.text), job, download: null, link: null,
-    unread: open && t.from === "agent" && i === last }))
-    .filter((_, i) => !turns[i]!.event);
+  turns: Turn[], open: boolean, uploads?: SentFile[]): ThreadEntry[] {
+  // rows are keyed by the turn, our notes counted: an id never moves
+  return rowsOf(turns, uploads).map((r) => ({
+    id: `${kind}:${job ?? "intake"}:${r.key}`, at: r.at, kind,
+    from: r.from === "agent" ? "agent" as const : "you" as const,
+    text: same(r.text), job, download: null, link: null,
+    ...(r.files.length ? { files: r.files } : {}),
+    unread: open && r.from === "agent" && r.last }));
 }
 
 /** What a queued message is, by the reason the flow gave it. */
@@ -128,7 +131,7 @@ export function buildThread(i: ThreadInput): ThreadEntry[] {
     [`${d.job}/v${d.version}`, d]));
   const all: ThreadEntry[] = [
     ...(i.intake ? turnsOf("intake", null, i.intake.turns,
-      i.intake.status === "open") : []),
+      i.intake.status === "open", i.intake.uploads) : []),
     ...i.adjust.flatMap((a) => turnsOf("adjust", a.job, a.turns, a.open)),
     ...i.messages.filter((m) => !mirror(m.id))
       .map((m) => messageEntry(m, by)),
