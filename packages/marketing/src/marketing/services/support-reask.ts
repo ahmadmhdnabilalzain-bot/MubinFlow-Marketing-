@@ -7,6 +7,7 @@ import {
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkAnswer,
   marketingTalkBookkeeping, marketingTalkRetries, marketingTalkUnheard,
+  MARKETING_TALK_FAILED, MARKETING_TALK_SILENT,
   marketingTalkWakeSlot, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStore } from "../ports";
@@ -68,7 +69,8 @@ export function marketingSupportFailed(t: MarketingTalk): string[] {
   const spoke = t.turns.map((x) => marketingTalkBookkeeping(x))
     .lastIndexOf(false);
   return t.turns.slice(spoke + 1).filter((x) => x.by === t.to
-    && x.kind === "event" && x.text.includes("gave no words"))
+    && x.kind === "event" && (x.text.includes(MARKETING_TALK_SILENT)
+      || x.text.includes(MARKETING_TALK_FAILED)))
     .map((x) => x.at);
 }
 

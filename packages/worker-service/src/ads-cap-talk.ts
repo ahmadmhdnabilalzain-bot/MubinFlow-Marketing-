@@ -275,8 +275,9 @@ async function release(o: Run) {
  * an aim, never a limit, so neither is left out. */
 function counted(t: Kept["talk"], row: string) {
   // each asking that brought nothing left the engine's mark of silence
-  const n = t.turns.filter((x) => x.text === marketingTalkUnheard(t, x.by,
-    x.at).turns.at(-1)!.text).length;
+  const marks = (by: string, at: string) => [false, true].map((failed) =>
+    marketingTalkUnheard(t, by, at, failed).turns.at(-1)!.text);
+  const n = t.turns.filter((x) => marks(x.by, x.at).includes(x.text)).length;
   return n > 1 ? `${row} (asked ${n} times)` : row;
 }
 
