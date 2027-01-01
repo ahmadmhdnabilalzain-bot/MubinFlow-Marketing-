@@ -4,6 +4,7 @@
 import type { MarketingIntakeChatState } from "@payroll/contract";
 import { marketingReadApply, marketingReadLines } from "./intake-chat-read";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
+import { marketingWithoutRemoved } from "./intake-chat-profile";
 import { reviewInput } from "./intake-chat-turn";
 import { marketingProofPictures } from "./intake-prove";
 import { marketingRecordOf, marketingStandingPrint,
@@ -19,9 +20,10 @@ export const marketingOwedOnce = (st: State) => st.status !== "open"
 export async function marketingRecheck(d: MarketingIntakeChatDeps,
   st: State, at: string): Promise<State | "silent" | "short"> {
   // the lines the closing read would ask: legal ones, and any changed
-  const lines = await marketingProofPictures(d.ports.files, st.client,
+  const kept = await marketingWithoutRemoved(d.profile, st);
+  const lines = await marketingProofPictures(d.ports.files, kept,
     marketingReadLines(st));
-  const v = await d.reviewer({ ...reviewInput(st),
+  const v = await d.reviewer({ ...reviewInput(kept),
     record: marketingRecordOf(st), lines }).catch(() => undefined);
   if (!v) return "silent";
   const read = marketingReadApply(st, v.lines);
