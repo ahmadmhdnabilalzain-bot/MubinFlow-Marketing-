@@ -55,13 +55,31 @@ export const chatFirst = (ask) => {
     .then((got) => held.said.run(got, ask)) : ask();
 };
 
+// the order file a step holds; the app keeps it outside the job's folder
+const orderOf = (dir) => {
+  const file = orderFileInHand()
+    ?? (dir ? path.join(dir, 'order.json') : null);
+  return file && fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+};
+
+// the client's later changes are kept on the order file only
+function amended(at) {
+  const dir = at.job && at.root ? jobDir(at.root, at.job) : null;
+  const order = orderOf(dir);
+  const said = order ? contextParts(order).amendments : 'none recorded';
+  return !said || said === 'none recorded' ? []
+    : ['--- later changes on this order ---', said];
+}
+
 // what a ruling is shown of the order in hand, or a stop
 function caseInHand(at) {
   const got = held.said.getStore();
   if (got?.words?.length) {
     held.found?.(at);
     return ['--- the client\'s brief ---', got.brief,
-      '--- the client\'s own words ---', got.words.join('\n')].join('\n\n');
+      '--- the client\'s own words ---', got.words.join('\n'),
+      ...amended(at)].join('\n\n');
   }
   if (held.order.getStore() || (held.strict && !ours(at.job))) {
     if (!held.order.getStore()) held.lost?.(at);
@@ -74,14 +92,9 @@ function caseInHand(at) {
 
 const NONE = 'The client\'s own words are not attached: ';
 
-// the order file a step holds; the app keeps it outside the job's folder
 function wordsSaid(dir, job) {
-  const file = orderFileInHand()
-    ?? (dir ? path.join(dir, 'order.json') : null);
-  if (!file || !fs.existsSync(file)) {
-    return `${NONE}the order has no order.json yet.`;
-  }
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const order = orderOf(dir);
+  if (!order) return `${NONE}the order has no order.json yet.`;
   const { amendments } = contextParts(order);
   // every chat of the client, where the host wrote them on the order
   const talk = order.chatSaid?.join('\n') || chatOf(order);
