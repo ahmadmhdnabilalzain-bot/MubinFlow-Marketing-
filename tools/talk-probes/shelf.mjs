@@ -126,10 +126,10 @@ function talksOnFile() {
 
 /** How every ruled talk on file ended, for the silent checker. */
 export const talkEnds = () => talksOnFile().filter((t) => t.ruler)
-  .map((t) => ({ id: t.id.slice(0, 40), acted: Boolean(t.acted),
+  .map((t) => ({ id: t.id, acted: Boolean(t.acted),
     takes: t.turns.filter((x) => x.takes).length,
     mute: t.turns.filter((x) => x.silent).length,
-    last: t.turns.at(-1)?.text.slice(0, 60) }));
+    last: t.turns.at(-1)?.text }));
 
 /** The most times the account manager was told of one matter. */
 export const told = () => {
