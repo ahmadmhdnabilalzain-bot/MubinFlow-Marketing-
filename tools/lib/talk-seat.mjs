@@ -11,6 +11,7 @@ import { talkRow } from './talk-row.mjs';
 import { atHome } from './talk-home.mjs';
 import { waitingAt } from './waiting-work.mjs';
 import { readAs } from './file-lock.mjs';
+import { now } from './talk-ask.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isOutcome, later, sameWork } from './talk-outcome.mjs';
@@ -82,7 +83,8 @@ const turn = (t, kind, text, more) => ({ by: t.asker, kind, text,
 async function toRead(t) {
   const r = await import('../../packages/engine/src/marketing/index.ts');
   if (!r.marketingTalkDue(t) || r.marketingTalkFiled(t)) return;
-  const m = r.marketingTalkFile(t, 'the new work', new Date().toISOString());
+  // the run's clock, which every other turn is read by
+  const m = r.marketingTalkFile(t, 'the new work', now());
   if (m.ok) t.turns.push(m.talk.turns.at(-1));
 }
 

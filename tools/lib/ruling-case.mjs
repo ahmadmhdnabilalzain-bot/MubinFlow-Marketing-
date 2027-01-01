@@ -44,8 +44,13 @@ export const chatFirst = (ask) => {
 const orderOf = (dir) => {
   const file = orderFileInHand()
     ?? (dir ? path.join(dir, 'order.json') : null);
-  return file && fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  // only a file that is not there is none: any other failure is thrown
+  try {
+    return file ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+    return null;
+  }
 };
 
 // the client's later changes are kept on the order file only
