@@ -22,6 +22,7 @@ type Built = { artifact: string; version: number };
  * the newer order away. */
 export function marketingStepOrder(v: MarketingView, s: MarketingStep,
   built: readonly Built[]): { jobNumber?: string } | undefined {
+  if (s.order !== undefined) return { jobNumber: s.order };
   const opener = marketingOpenerOf(v, s);
   if (opener) {
     return opener.jobNumber ? { jobNumber: opener.jobNumber } : {};
@@ -34,3 +35,13 @@ export function marketingStepOrder(v: MarketingView, s: MarketingStep,
     .sort().at(-1);
   return top === undefined ? undefined : { jobNumber: top };
 }
+
+/** The kinds that are the client's and of no order: a matter raised by an
+ * event, a request, or what is learnt of the client. A task of one files
+ * nothing of a slot or a campaign; no other kind is let through as one. */
+export const MARKETING_CLIENT_WIDE: readonly string[] = [
+  "escalation", "work-request", "learning-log"];
+
+export const marketingClientWide = (s: MarketingStep):
+  { noOrder?: true } => MARKETING_CLIENT_WIDE.includes(s.artifact)
+  ? { noOrder: true } : {};

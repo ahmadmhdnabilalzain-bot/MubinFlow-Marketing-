@@ -76,7 +76,7 @@ const DECLARES = ["piece-is-generated", "piece-needs-compositing"];
 
 /** What a slot's own production plan declares of the piece: the latest
  * plan of its key that is signed off, read from its body. */
-function declaredOf(v: MarketingView, key: string,
+export function declaredOf(v: MarketingView, key: string,
   jobNumber: string | undefined): string[] {
   const plan = v.docs.filter((d) => d.envelope.artifact === "production-plan"
     && d.key === key && ["signed-off", "released"].includes(d.envelope.status)

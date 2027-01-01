@@ -104,7 +104,7 @@ export async function ownerOf(ports: ServicePorts, client: string) {
   return sw.ok ? sw.record.changedBy.userId : undefined;
 }
 
-async function move(ports: ServicePorts, w: ClientWork, s: MarketingStep,
+export async function move(ports: ServicePorts, w: ClientWork, s: MarketingStep,
   proof: string, today: string): Promise<boolean> {
   const tx = await ports.store.transaction(w.client, async (t) => {
     const l = await t.list(w.client, "document", (d) =>

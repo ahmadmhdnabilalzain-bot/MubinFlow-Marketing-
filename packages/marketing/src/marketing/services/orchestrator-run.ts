@@ -44,13 +44,14 @@ export { marketingPieceIdOf };
 /** Whether the run the step asks for may be made. A step on a stored
  * piece is the piece's next declared step with no accepted job; it may
  * not be attempted, or a fact is unreadable, and the run is refused. */
-async function budgetOk(p: Ports, d: Deps, client: string,
+export async function budgetOk(p: Ports, d: Deps, client: string,
   s: MarketingStep, v: MarketingView): Promise<"free" | "paid" | "no"> {
   if (s.key === undefined) return "free";
   // which order's piece cannot be read: the unread is noted where it is
   // read, and the run is refused
   const id = await marketingPieceIdFor(p.store, client, s.key, s.artifact,
-    { ...marketingOpenerOf(v, s), period: s.period })
+    { ...marketingOpenerOf(v, s),
+      ...(s.order ? { jobNumber: s.order } : {}), period: s.period })
     .catch(() => null);
   if (id === null) return "no";
   const piece = await p.store.get(client, "piece", id);
