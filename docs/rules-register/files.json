@@ -31402,11 +31402,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* recorded. The agent reads the list back; the client must ",
-    "type"
+    "// the act that won may have answered: never a second ",
+    "reply ⏎ * recorded. The agent reads the list back; the ",
+    "client must type"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31632,11 +31633,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-permit.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// A permit asked for and never answered is counted by the ",
-    "turns alone,"
+    "turns alone, ⏎ * A must with its answer in hand waits only ",
+    "on the closing read, which"
    ],
    "check": "review",
    "reasonKey": "guidance",
