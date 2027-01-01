@@ -11,7 +11,6 @@ import {
 import type { MarketingStore } from "../ports";
 import {
   marketingClientOrders, marketingRunning, marketingSpan,
-  type MarketingOrder,
 } from "./client-orders";
 import { marketingHeldOver } from "./talks-held";
 import { marketingAskOrder, marketingOrderSaid } from "./order-of";
@@ -29,17 +28,6 @@ const SIGNUP: Readonly<Record<string, string>> = { paid: "paid-social",
 /** A document's or a talk's service, by the name an order says. */
 export const marketingOrderService = (s: string | undefined) =>
   s === undefined || s === "always" ? undefined : SIGNUP[s] ?? s;
-
-/** The one rule every road asks: the paid orders of `service` running on
- * `date` (a day, or a period key); a date not known narrows nothing. One
- * is the matter's; none or several are held. */
-export function marketingOrdersFor<T extends MarketingOrder>(
-  orders: readonly T[], service: string | undefined,
-  date: string | undefined): T[] {
-  const period = date === undefined || /-\d+d$/.test(date) ? date
-    : `${date.slice(0, 10)}-1d`;
-  return marketingRunning(orders, period, service) as T[];
-}
 
 type Job = { number: string; order?: string | undefined;
   kind?: string | undefined };
@@ -104,13 +92,18 @@ function told(all: readonly Order[], about: MarketingMatterAbout) {
   const ended = new Set(all.filter((o) => o.to !== undefined
     && o.to < from).map((o) => o.id));
   const service = marketingOrderService(about.service);
+  // client-orders.ts says which run on that date; none known narrows none
+  const period = date === undefined || /-\d+d$/.test(date) ? date
+    : `${date.slice(0, 10)}-1d`;
+  const runs = (orders: readonly Order[], s?: string) =>
+    marketingRunning(orders, period, s) as Order[];
   const mine = all.filter((o) => !service || !o.service
     || o.service === service);
   // none of its service at all: the client's others, on that date
   if (!mine.length) {
-    return { ended, set: marketingOrdersFor(all, undefined, date) };
+    return { ended, set: runs(all) };
   }
-  let set = marketingOrdersFor(mine, service, date);
+  let set = runs(mine, service);
   // over by then: the ones that ran are told; else none had begun
   if (!set.length) set = mine.filter((o) => ended.has(o.id));
   return { ended, set: set.length ? set : mine };
