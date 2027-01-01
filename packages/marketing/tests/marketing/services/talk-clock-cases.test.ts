@@ -8,7 +8,7 @@ import {
 } from "../../../../../tools/lib/talk-clock-kit.mjs";
 import { appRoad, gateRoad } from "./talk-clock-roads";
 import { engineRoad, toolsRoad } from "./talk-clock-roads-pure";
-import { asksNewThenRepeats, readerBecomesRuler }
+import { asksNewThenRepeats, readerBecomesRuler, refusedThenRuled }
   from "./talk-clock-history";
 
 const ALL: [string,
@@ -76,11 +76,7 @@ describe.each(ALL)("%s road", (_, road) => {
     expect(got.talk.state).toBe("confirmed");
     expect(got.bad).toEqual([]);
   });
-});
-
-// the other order of G: the roads the engine's flow runs
-describe.each(ALL.filter(([name]) => name !== "tools"))("%s road",
-  (_, road) => {
+  // the other order of G
   it("I: a reader the talk goes up to rules at once", async () => {
     const w = world(1, { asker: ["yes"], maker: ["yes"], ruler: ["yes"] });
     const x = await road(w, readerBecomesRuler(await (await road(w))
@@ -103,7 +99,35 @@ describe.each(ALL.filter(([name]) => name !== "tools"))("%s road",
     expect((await x.talk()).state).toBe("confirmed");
     expect(got.bad).toEqual([]);
   });
+  it("L: a refusal after it holds the talk: no seat is called", async () => {
+    const w = world(1, { asker: ["yes"], maker: ["yes"], ruler: ["yes"] });
+    const x = await road(w, refusedThenRuled(await (await road(w))
+      .talk(), false));
+    for (const min of [0, 10, 60, 360, 1440]) await x.tick(min);
+    expect(w.seen.calls).toEqual([]);
+    expect((await x.talk()).state).toBe("answered");
+    // the gate road's pass is where its row is filed
+    if (road !== gateRoad) return;
+    const { store } = x as Awaited<ReturnType<typeof gateRoad>>;
+    const rows = await store.list("demo-bakery", "alarm");
+    expect(rows.ok && rows.records.map((r) => r.record.kind))
+      .toContain("talk-held");
   });
+});
+
+// the tools road reckons a refusal by a reading of its own
+describe.each(ALL.filter(([name]) => name !== "tools"))("%s road",
+  (_, road) => {
+  it("K: a refusal before the last ruling holds nobody", async () => {
+    const w = world(1, { asker: ["yes"], maker: ["yes"], ruler: ["yes"] });
+    const x = await road(w, refusedThenRuled(await (await road(w))
+      .talk()));
+    await x.tick(0);
+    expect(w.seen.calls.map((c) => c.who).sort())
+      .toEqual(["asker", "maker"]);
+    expect((await x.talk()).state).toBe("confirmed");
+  });
+});
 
 /** A call is made by the first pass at or after its own due time. */
 const PASS = 10;

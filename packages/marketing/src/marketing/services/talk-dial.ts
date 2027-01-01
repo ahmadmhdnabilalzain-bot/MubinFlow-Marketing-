@@ -4,7 +4,8 @@
 // without the call made here.
 import {
   marketingTalkCalled, marketingTalkCallEnded, marketingTalkCalls,
-  marketingTalkDueAt, marketingTalkNotYet, marketingTalkUnheard,
+  marketingTalkDueAt, marketingTalkNothing, marketingTalkNotYet,
+  marketingTalkSentBack, marketingTalkUnheard,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type { MarketingTask } from "@payroll/contract";
@@ -60,11 +61,32 @@ export async function marketingTalkTaskDial(store: MarketingStoreOps,
     owed.map((t) => t.id), task.agent, at) : "free";
 }
 
+/** True where the talk waits for an answer of `who`, not its yes. */
+export function marketingTalkAnswers(t: MarketingTalk, who: string) {
+  const since = t.turns.slice(t.cancelled?.after ?? 0).map((x) => x.kind);
+  return t.state === "open" || (who === t.ruler
+    && since.lastIndexOf("again") >= since.lastIndexOf("ruling"));
+}
+
+/** `t` with the silence of `who` on it, and with what it said where the
+ * run filed nothing else for this call. */
+function quiet(t: MarketingTalk, who: Agent, seen: number, at: string,
+  words?: string) {
+  if (!words?.trim()
+    || t.turns.slice(seen).some((x) => marketingTalkNothing(x, who))) {
+    return marketingTalkUnheard(t, who, at);
+  }
+  const tool = marketingTalkAnswers(t, who)
+    ? "consult_answer" : "talk_close";
+  return marketingTalkSentBack(t, who,
+    [`Words alone file nothing: file it with \`${tool}\`.`], at, words);
+}
+
 /** Ends each call of `who` that the run left open: silent where the seat
- * ran and filed nothing, failed where it did not run through. */
+ * ran through and filed nothing, failed where the run did not end done. */
 export async function marketingTalkHangUp(store: MarketingStoreOps,
   client: string, ids: readonly string[], who: Agent,
-  how: "silent" | "failed", at: string): Promise<void> {
+  how: "silent" | "failed", at: string, words?: string): Promise<void> {
   for (const id of ids) {
     const got = await store.get(client, "consult", id);
     if (!got.ok) continue;
@@ -72,7 +94,7 @@ export async function marketingTalkHangUp(store: MarketingStoreOps,
     const last = marketingTalkCalls(t).filter((c) => c.by === who).at(-1);
     if (!last || last.end !== undefined) continue;
     const ended = marketingTalkCallEnded(how === "silent"
-      ? marketingTalkUnheard(t, who, at) : t, who, how);
+      ? quiet(t, who, last.seen, at, words) : t, who, how);
     const w = await store.replace(client, "consult", ended, got.version);
     if (!w.ok) console.error(`talk ${id}: ${w.message}`);
   }

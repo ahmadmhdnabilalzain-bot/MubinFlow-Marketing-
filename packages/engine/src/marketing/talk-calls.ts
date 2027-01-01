@@ -1,6 +1,18 @@
 // The clock of a ruled talk. Every call to a seat leaves one record on the
 // talk, and one function says from those records who owes what and when
-// each is due: asker, maker and ruler, each alone. No clock reads a text.
+// each is due: asker, maker and ruler, each alone.
+//
+// The rule, written here once:
+// (a) on the same matter a seat is called once a pass. New matter is taken
+//     at once, in the same pass too, up to MARKETING_TALK_ROUNDS rulings;
+//     then each next new question waits, longer after each ruling (up to
+//     six hours), and no count ends it. The take-back question is new
+//     matter; words a side has said of a ruling before are not.
+// (b) a silent, failing or repeating seat's waits go on through new matter.
+// (c) a wait runs from the seat's last call; past the rounds, a new
+//     question's wait runs from the question.
+// (d) a ruler silent MARKETING_RULER_SILENCES times (four), each with its
+//     whole wait, gives way to the one above. A failure is no silence.
 import {
   marketingTalkNoes, marketingTalkFirstNew,
   marketingTalkRepeats, marketingTalkRuled,
@@ -22,10 +34,9 @@ type Agent = MarketingTalk["asker"];
 type What = MarketingTalkCall["what"];
 type End = NonNullable<MarketingTalkCall["end"]>;
 
-/** Minutes a party waits after its first, second, third and later calls
- * on the same matter: due 10, 60, 360, 720, ... after the first. */
+/** Minutes a party waits after its first, second, third and later calls:
+ * on time, due 10, 60, 360, 720, ... after the first. */
 const GAPS = [10, 50, 300, 360];
-/** Silent times the ruler is allowed before the one above is asked. */
 export const MARKETING_RULER_SILENCES = 4;
 
 export const marketingTalkCalls = (t: MarketingTalk) =>
@@ -46,7 +57,8 @@ export const marketingTalkOnFile = (t: MarketingTalk): MarketingTalk =>
   t.calls !== undefined ? t : { ...t, calls: marketingTalkCalls(t),
     turns: t.turns.map((x) => oldTry(t, x) ? { ...x, tried: true } : x) };
 
-/** A person's release or try: everyone starts afresh from it. */
+/** A person's release or try: everyone's waits start afresh from it. A
+ * question not yet answered stays the manager's, and its side waits. */
 const freed = (t: MarketingTalk) => t.turns.map((x) => x.released === true
   || x.tried === true || oldTry(t, x)).lastIndexOf(true);
 
@@ -82,11 +94,19 @@ const sentUp = (t: MarketingTalk) => t.turns.map((x, i) =>
   && !t.turns.slice(0, i).some((y) => y.by === x.by
     && marketingSameWords(y.text, x.text))).lastIndexOf(true);
 
+/** True where a refusal holds the talk for a person: one said since the
+ * last ruling and since a person last freed the talk. */
+export function marketingTalkRefusalHolds(t: MarketingTalk): boolean {
+  const from = Math.max(freed(t),
+    t.turns.map((x) => x.kind).lastIndexOf("ruling"));
+  return t.turns.slice(from + 1).some((x) => x.refusal && !x.silent);
+}
+
 /** The turn that gave `who` something new to answer; undefined where it
  * owes nothing. */
 function given(t: MarketingTalk, who: Agent): number | undefined {
   if (t.state === "confirmed") return afterEnd(t, who);
-  if (t.turns.some((x) => x.refusal && !x.silent)) return undefined;
+  if (marketingTalkRefusalHolds(t)) return undefined;
   // held by a seat's silence on a judge's shelf: that seat alone
   // a ruled talk has each party reckoned alone
   if (t.ruler === undefined && marketingTalkStuck(t)
@@ -138,7 +158,11 @@ export function marketingTalkDueAt(t: MarketingTalk, who: Agent):
   }
   if (last === undefined) return news;
   // something new for a party that speaks: at once
-  if (last.end === "answered" && !calls.some((c) => c.seen > from)) return news;
+  // a side that says the very same words waits through what is new
+  if (last.end === "answered" && !calls.some((c) => c.seen > from)
+    // on a talk not yet ruled the rounds to the manager go at once
+    && (who === t.ruler || !marketingTalkRuled(t)
+      || !marketingTalkSameAgain(t, who))) return news;
   const wait = later(last.at, GAPS[Math.min(last.n, GAPS.length) - 1]!);
   return wait > news ? wait : news;
 }

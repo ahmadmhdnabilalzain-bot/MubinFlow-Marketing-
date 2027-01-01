@@ -26,11 +26,17 @@ const SPOKEN = ["answer", "ruling", "confirm", "again"];
 export const MARKETING_TALK_RETRY = "another try was asked for";
 
 /** True where the talk is held: a silent hold until a wake or a person's
- * try again, a no never is. */
-export const marketingTalkStuck = (t: MarketingTalk): boolean =>
-  marketingTalkSince(t).some((x, i, all) => x.refusal
+ * try again, a no never is. A new ruling, and a person's try after one,
+ * leave behind what was refused before. */
+export const marketingTalkStuck = (t: MarketingTalk): boolean => {
+  const now = marketingTalkSince(t);
+  const ruled = now.map((x) => x.kind).lastIndexOf("ruling");
+  const cut = ruled < 0 ? -1
+    : Math.max(ruled, now.map(retried).lastIndexOf(true));
+  return now.slice(cut + 1).some((x, i, all) => x.refusal
     && !(x.silent && all.slice(i + 1)
       .some((y) => y.reasked || retried(y))));
+};
 
 const retried = (x: MarketingTalkTurn) =>
   x.kind === "event" && x.text === MARKETING_TALK_RETRY;

@@ -34,3 +34,22 @@ every seat answering).
 Over 300 lines
 talks.ts and talk-verdict.ts of the engine, and several service files
 listed in the report, were near or over 300 lines before this work.
+
+At commit 4ac4ec2abd (after the later mends)
+marketing: talk-clock sweeps, gate and app roads,
+  seeds 1-200, half with passes 10-25 minutes apart  no run fails
+marketing: talk-clock-cases                          48 pass
+marketing: talk, consult, meeting, alarm, held and
+  unread-walk files, clock files apart               109 files, 1072 pass
+engine: talk and consult files                       23 files, 142 pass
+worker-service: talk files                           18 files, 103 pass
+host-prod: talk, consult, meeting, wake, alarm, held 26 files, 109 pass
+typecheck: engine, marketing, worker-service,
+  host-prod, contract, runner, apps/web              all exit 0
+contract talk sets and runner files (at 6135d3eb05)  12 and 26 pass
+
+Red, not committed as a test (replaces the note above on case H,
+which now passes on the tools road)
+tools road, case K: a side's refusal said before the last ruling. At
+the first pass only the asker is called; the maker, due by the engine,
+is not (world seed 1, every seat answering).
