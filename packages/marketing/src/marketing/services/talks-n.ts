@@ -4,12 +4,15 @@
 // `attempt-judge` (the quality reviewer's refusal of an attempt,
 // answered by the maker's next attempt). The reviewer's next verdict
 // confirms or asks again; the third refusal goes up.
+import { heldForRuler } from "../../../../../tools/lib/ruler-quiet.mjs";
 import { MARKETING_NO_BRIEF_YET } from "./talk-ruler-view";
 import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
   marketingSaid,
   marketingTalkActed, marketingTalkDue, marketingTalkHeld, marketingTalkUp,
+  marketingTalkCalls, marketingTalkMute, marketingTalkNotYet,
+  marketingTalkSilenced,
   marketingTalkVerdict, marketingMarkOf, marketingTalkOnRuling,
   marketingTalkFile, marketingTalkFiled, marketingTalkRead,
   marketingTalkMended, type MarketingSeen, type MarketingTalk,
@@ -224,10 +227,19 @@ async function judged(store: MarketingStore,
         return { words: r.words, stands: r.enough,
           points: (r as { points?: unknown }).points };
       }) };
-    t = await marketingTalkUp(t, seats, () => c.at, async (x) => {
-      const w = await save(store, x);
+    let last: MarketingTalk = t;
+    const keep = async (x: MarketingTalk) => {
+      const w = await save(store, last = x);
       if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
-    });
+    };
+    try {
+      t = await marketingTalkUp(t, seats, () => c.at, keep);
+    } catch (e) {
+      // a silent manager fails no run: the talk is held for the clock
+      t = heldForRuler<MarketingTalk>({ marketingTalkCalls,
+        marketingTalkMute, marketingTalkNotYet, marketingTalkSilenced },
+      last, c.at, e);
+    }
     // a ruling stored before this run says whether the brief stands
     enough = t.stands === true;
   }

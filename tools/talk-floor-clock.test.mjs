@@ -102,11 +102,14 @@ async function muteRuler(lift = LIFTS) {
     have: HAD,
     take: async () => ({ takes: true, words: 'I do it.' }),
     answer: async () => 'I changed it.', lift };
+  // each round comes when the manager is next due: 10, then 60 minutes
+  // after the first call; sooner it is not called at all
   let talk;
-  for (let n = 1; n <= 3; n += 1) {
+  for (const [n, minutes] of [[1, 0], [2, 10], [3, 60]]) {
+    const at = new Date(Date.parse(AT) + minutes * 60_000).toISOString();
     talk = await marketingFloorTalk({ talks: shelf, seats }, { id: ID,
       maker: 'graphic-designer', open: 'Crowded.', words: 'Crowded.',
-      made: `Version ${n}.`, version: `round ${n}`, at: AT });
+      made: `Version ${n}.`, version: `round ${n}`, at });
   }
   keepJson(out, { jobNumber: 'WL-15', talk, orderFile: w.order });
   holdRuled({ out, job: 'WL-15', kind: 'logo', subject: 'the mark' }, talk);
@@ -115,7 +118,7 @@ async function muteRuler(lift = LIFTS) {
     { matter: rows()[0].matter, words: '', by: 'clock', clock: true },
     { ...seats, ...ruling && { rule: async (t) => {
       asked.push(t.ruler); return pointed('ruling', ruling); } } });
-  return { rows, asked, clock, talk: () => shelf.get(ID) };
+  return { rows, asked, clock, order: w.order, talk: () => shelf.get(ID) };
 }
 
 test('a manager silent mid-judging holds it, for the clock', async () => {
@@ -125,22 +128,23 @@ test('a manager silent mid-judging holds it, for the clock', async () => {
 });
 
 test('nobody is above: the clock asks the same manager each time',
-  async (c) => {
-    c.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const f = await muteRuler();
-    // the piece is dated long ago, so the first look is due at once; each
-    // next one waits its own gap after the call before it
-    for (const [n, gap] of [[1, 0], [2, 50]]) {
+    for (const n of [1, 2]) {
+      // the manager's whole wait since its last call (6 h at most)
+      t.mock.timers.tick(360 * 60_000);
       const before = f.asked.length;
-      c.mock.timers.tick(gap * 60_000);
       await f.clock();
       assert.equal(f.asked.length, before + 1, `asking ${n}`);
       assert.equal(f.rows().length, 1);
-      await f.clock();
-      assert.equal(f.asked.length, before + 1, 'not before its time');
     }
     assert.ok(f.asked.every((x) => x === BOSS));
-    c.mock.timers.tick(300 * 60_000);
+    // sooner than that it is not called, and nothing fails
+    const asked = f.asked.length;
+    await f.clock();
+    assert.deepEqual([f.asked.length, f.rows().length], [asked, 1]);
+    t.mock.timers.tick(360 * 60_000);
     await f.clock({ stands: true, words: 'It stands.' });
     assert.equal(f.talk().state, 'confirmed');
     assert.deepEqual(f.rows(), []);
@@ -211,3 +215,13 @@ test('a person releases a side that never gave its points', async () => {
   assert.equal(f.talk().state, 'confirmed');
   assert.deepEqual(f.rows(), []);
 });
+
+test('a person releases and the manager still says nothing: one row',
+  async () => {
+    const f = await muteRuler();
+    await releaseRow(f.order, 'WL-15', { matter: f.rows()[0].matter,
+      words: 'Try again.', by: 'account-manager' }, { have: HAD,
+      rule: async () => '', lift: LIFTS });
+    assert.equal(f.rows().length, 1);
+    assert.equal(f.rows()[0].clock, true);
+  });

@@ -6,12 +6,16 @@
 // and the manager's silence (talk-manager). The same command run again
 // (`rerun`) asks a side's no again too, on the same rhythm: a yes not
 // given may be given.
+// first: plain node reads the engine's sources with it
+import './node-ts.mjs';
 import { managerOwes, RULE_AGAIN } from './talk-manager.mjs';
 import { askerOwes } from './talk-asker.mjs';
 import { heldSides, makerOwes, NOTHING_NEW, sideHeld }
   from './talk-held.mjs';
 import { reasked } from './talk-ruling.mjs';
-import { talkCalls } from './talk-engine.mjs';
+
+const { marketingTalkParties } = await import(
+  '../../packages/engine/src/marketing/talk-calls.ts');
 
 /** The come-back rhythm, in minutes after the hold; the last repeats. */
 export const COME_BACK = [10, 60, 360];
@@ -80,7 +84,7 @@ function ripe(t, held, side, at, rerun) {
  * reading of it are the flow's own tries. */
 const seats = (t) => t.state !== 'confirmed' && !askerOwes(t);
 
-const partiesDue = (t, at) => talkCalls().marketingTalkParties(t)
+const partiesDue = (t, at) => marketingTalkParties(t)
   .filter((p) => p.due <= at).map((p) => p.who);
 
 /** True where the clock asks `t` again at `at`. */

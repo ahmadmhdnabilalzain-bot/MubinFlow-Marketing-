@@ -2,17 +2,20 @@
 // client's brief and the client's own words, read from the order's folder
 // in this one place. Where the order has no such thing yet, that is said
 // in words with the reason; nothing is cut.
-import { AsyncLocalStorage } from 'node:async_hooks';
 import fs from 'node:fs';
 import path from 'node:path';
 import { briefOf, DoorRefusal } from './model-door.mjs';
 import { chatOf, contextParts } from './order-context.mjs';
 import { deciding, modelNow, questionDecided, workDecided }
   from './ruling-model.mjs';
+import { held } from './order-words-held.mjs';
 import { noAnswer } from './seat-silence.mjs';
 import { orderFileInHand } from './sector-bar-door.mjs';
 import { workOf } from './work-read.mjs';
 import { jobDir, usageContext } from './usage.mjs';
+
+export { onLostRuling, requireOrderWords, withOrderWords }
+  from './order-words-held.mjs';
 
 const briefSaid = (job, dir) => {
   try { return briefOf(job, dir).text; } catch (e) {
@@ -23,30 +26,12 @@ const briefSaid = (job, dir) => {
   }
 };
 
-// one for the process, however this module was loaded
-const HELD = Symbol.for('mf.order-words');
-globalThis[HELD] ??= { order: new AsyncLocalStorage(),
-  said: new AsyncLocalStorage(), strict: false };
-const held = globalThis[HELD];
 // our own jobs that serve no client, the only ones ruled with no order
 const OURS = [
   /^INT-practice/, // our seats practising on made-up cases
   /^INT-motion-notes$/, // our own notes on film craft
 ];
 const ours = (job) => OURS.some((name) => name.test(job ?? ''));
-
-/** `work()` on one client's order: `read()` gives that order's
- * { brief, words } right before each ruling in it. */
-export const withOrderWords = (of, read, work) =>
-  held.order.run({ ...of, read }, work);
-
-/** The app's switch: a ruling with no order in hand stops. */
-export const requireOrderWords = () => { held.strict = true; };
-
-/** Who is told of a ruling stopped for want of an order. */
-export const onLostRuling = (tell, found) => {
-  Object.assign(held, { lost: tell, found });
-};
 
 /** `ask()`, after the order's words are read where an order is in hand. */
 export const chatFirst = (ask) => {
