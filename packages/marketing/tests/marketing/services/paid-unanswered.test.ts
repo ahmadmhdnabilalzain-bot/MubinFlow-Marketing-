@@ -40,7 +40,7 @@ describe("a paid call that was never answered", () => {
     const told = await rows(r);
     expect(told).toHaveLength(1);
     expect(told[0].figures).toContain("still-one");
-    expect(told[0].figures).toContain("USD");
+    expect(told[0].figures).toContain("USD 0.04,");
     const [a] = await pending(r);
     const got: any = await r.ports.store.get(CLIENT, "media-attempt",
       `${a.piece}/${a.asset}/${a.attempt}`);
