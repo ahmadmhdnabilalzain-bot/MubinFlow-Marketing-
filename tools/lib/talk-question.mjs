@@ -39,7 +39,7 @@ const cameBack = (t) => t.turns.slice(lastRuling(t) + 1)
   .some((x) => x.reasked);
 
 /** The maker asked `words` over the work: the manager's answer is the
- * ruling as it now is. `ask(shown)` asks the manager, `hold` files why
+ * ruling as it now is. `ask(shown, on)` asks the manager, `hold` files why
  * the talk rests. After three rulings the next waits for the talk to
  * come back, as a silence does. */
 export async function askedBack({ r, now, at, words, ask, hold, later }) {
@@ -57,8 +57,9 @@ export async function askedBack({ r, now, at, words, ask, hold, later }) {
   }
   const asked = { ...now,
     turns: [...now.turns, { by: who, kind: 'event', at: at(), text }] };
+  // the manager's call is filed on the talk that holds the question
   const got = await ask({ ...asked,
-    answer: `${asked.answer}\n\n${who} ${text}` });
+    answer: `${asked.answer}\n\n${who} ${text}` }, asked);
   if (got === later) return later;
   if (!got) {
     return hold(asked, who, `${NO_ANSWER}${who}: ${words}`,

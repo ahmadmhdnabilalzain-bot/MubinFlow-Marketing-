@@ -5,6 +5,7 @@ import { asTalk } from './paid-held.mjs';
 import { LATER } from './talks.mjs';
 import { isSilence } from './seat-silence.mjs';
 import { Unpointed } from './talk-door.mjs';
+import { ASKS } from './talk-question.mjs';
 
 /** An ask whose call broke: no other follows it before the clock. */
 export const BROKE = Symbol('the call broke');
@@ -37,8 +38,8 @@ export async function recorded(t, who) {
  * its wait since its last call is still running, or a ruled talk asks
  * nothing of it. */
 export async function stillWaits(t, who) {
-  // a count kept outside a talk has no clock
-  if (!t.turns) return false;
+  // a count kept outside a talk, or nothing said on it, has no clock
+  if (!t.turns?.length) return false;
   const r = await records();
   const due = r.marketingTalkDueAt(t, who);
   if (due === undefined) {
@@ -52,14 +53,15 @@ export async function stillWaits(t, who) {
     && r.marketingTalkNotYet(t, who, now());
 }
 
-/** The engine does not time the manager's second word on work refused
- * after its ruling was confirmed: it is asked where the manager was never
- * called, or answered and the work was refused since. */
+/** The engine does not time the manager's word once its ruling is
+ * confirmed: it is asked where the manager was never called, or answered
+ * and since then the work was refused or its maker asked about it. */
 function refusedSince(r, t, who, due) {
   if (who !== t.ruler || !due(t)) return false;
   const last = r.marketingTalkCalls(t).filter((c) => c.by === who).at(-1);
   return !last || (last.end === 'answered' && t.turns.slice(last.seen)
-    .some((x) => x.by === t.asker && x.refusal && !x.silent));
+    .some((x) => (x.by === t.asker && x.refusal && !x.silent)
+      || (x.by === t.to && x.text.startsWith(ASKS))));
 }
 
 /** `read` of `who`'s answer to `ask()`, asked once. The call is on the

@@ -400,7 +400,7 @@ export async function carryOut(r, t, spec, at, file) {
     }
     if (said?.outcome === 'question') {
       return askedBack({ r, now, at, words: said.words, later: LATER,
-        ask: (shown) => answered(now, spec, shown, file),
+        ask: (shown, on) => answered(on, spec, shown, file),
         hold: (talk, who, why, o) => holding(talk, at, who, why, o) });
     }
     if (isOutcome(said) && !said.made && said.outcome !== 'same-work') {
