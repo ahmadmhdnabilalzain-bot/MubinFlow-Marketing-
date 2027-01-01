@@ -9,6 +9,7 @@ import {
   marketingRowStep,
 } from "@payroll/marketing/marketing";
 import type { MarketingAlarm } from "@payroll/contract";
+import { MARKETING_TALK_GAPS } from "@payroll/engine/marketing";
 import type { JobEnv } from "./jobs";
 import type { OrderKind, OrderRecord } from "./order-kind";
 import type { JobResult } from "./types";
@@ -16,10 +17,16 @@ import type { JobResult } from "./types";
 type HeldResult = Extract<JobResult, { code: "held" }>;
 export type Noted = NonNullable<OrderRecord["held"]>[number];
 
-/** Minutes after a silent hold that its asking `n` (from 0) is due: 10,
- * 60, then every 360 (tools/lib/talk-unfinished.mjs keeps the same). */
-export const dueAfter = (n: number) =>
-  n === 0 ? 10 : n === 1 ? 60 : 360 * (n - 1);
+/** Minutes after a silent hold that its asking `n` (from 0) is due: the
+ * talk's own waits added up, the last one repeating. */
+export const dueAfter = (n: number) => {
+  let minutes = 0;
+  for (let i = 0; i <= n; i += 1) {
+    minutes += MARKETING_TALK_GAPS[Math.min(i,
+      MARKETING_TALK_GAPS.length - 1)]!;
+  }
+  return minutes;
+};
 
 /** The note of a row: a matter held before keeps its alarm, its first
  * time and its count, so it is told once and asked on one clock. */

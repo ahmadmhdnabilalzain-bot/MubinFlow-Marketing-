@@ -108,20 +108,34 @@ function unread(t: MarketingTalk, who: Agent): number {
   return new Set(silent.map((c) => c.at)).size;
 }
 
-/** Rule (e): who reads the work made on a ruling now. */
-export function marketingTalkReader(t: MarketingTalk): Agent {
-  if (t.ruler === undefined || t.ruler === t.asker) return t.asker;
-  return unread(t, t.asker) >= MARKETING_RULER_SILENCES ? t.ruler : t.asker;
+/** The seats passed, spent, up to the one who reads now: the checker, the
+ * ruler, then each seat above. It stops on a seat already passed. */
+function readers(t: MarketingTalk): { who: Agent; stuck: boolean } {
+  let who = t.asker;
+  const passed = new Set<Agent>([who]);
+  if (t.ruler === undefined) return { who, stuck: false };
+  while (unread(t, who) >= MARKETING_RULER_SILENCES) {
+    const next = who === t.asker && t.ruler !== t.asker ? t.ruler
+      : marketingSeatsAbove(who)[0] as Agent | undefined;
+    if (!next || passed.has(next)) return { who, stuck: true };
+    passed.add(who = next);
+  }
+  return { who, stuck: false };
 }
 
-/** True where the reader of filed work was silent as often as allowed and
- * nobody is above it: one row holds the talk for a person. */
-export function marketingTalkReadStuck(t: MarketingTalk): boolean {
-  if (!marketingTalkFiled(t)) return false;
-  const who = marketingTalkReader(t);
-  return !marketingSeatsAbove(who).length
-    && unread(t, who) >= MARKETING_RULER_SILENCES;
-}
+/** Rule (e): who reads the work made on a ruling now. */
+export const marketingTalkReader = (t: MarketingTalk): Agent =>
+  readers(t).who;
+
+/** True where `who` reads filed work in the silent checker's place. */
+export const marketingTalkReadsInPlace = (t: MarketingTalk, who: string) =>
+  who !== t.asker && marketingTalkFiled(t)
+  && marketingTalkReader(t) === who;
+
+/** True where the reading is spent and there is no seat left to pass it
+ * to: one row holds the talk for a person. */
+export const marketingTalkReadStuck = (t: MarketingTalk): boolean =>
+  marketingTalkFiled(t) && readers(t).stuck;
 
 /** After a ruling that stops the work: the asker who has a new version
  * to read, and the maker who was silent about acting on it. */
@@ -245,7 +259,8 @@ export function marketingTalkDueAt(t: MarketingTalk, who: Agent):
 /** Each party that owes, the earliest due first. */
 export function marketingTalkParties(t: MarketingTalk):
   { who: Agent; due: string }[] {
-  const parties = new Set([t.asker, t.to, ...(t.ruler ? [t.ruler] : [])]);
+  const parties = new Set([t.asker, t.to, ...(t.ruler ? [t.ruler] : []),
+    ...(marketingTalkFiled(t) ? [marketingTalkReader(t)] : [])]);
   return [...parties].flatMap((who) => {
     const due = marketingTalkDueAt(t, who);
     return due === undefined ? [] : [{ who, due }];

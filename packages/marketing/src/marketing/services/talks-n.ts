@@ -17,7 +17,7 @@ import {
   marketingTalkFile, marketingTalkFiled, marketingTalkRead,
   marketingTalkMended, type MarketingSeen, type MarketingTalk,
   type MarketingTalkSeats,
-  type MarketingTalkShelf,
+  type MarketingTalkShelf, marketingTalkReader,
 } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
@@ -332,7 +332,7 @@ export async function marketingAttemptOwes(env: MarketingToolEnv,
   if (!t) return null;
   const rereads = marketingTalkDue(t) && marketingTalkFiled(t);
   if (t.ruler !== undefined && !rereads) return null;
-  const owed = rereads ? t.asker : t.state === "open" ? t.to
+  const owed = rereads ? marketingTalkReader(t) : t.state === "open" ? t.to
     : t.state === "answered" ? t.asker : null;
   return owed !== env.run.agent ? null : "a talk on this asset waits for "
     + "you: give `words`, your own words to the other seat: each point, "
