@@ -6,6 +6,7 @@ import { marketingChatKey } from "@payroll/contract";
 import { setChatPeople } from "../src/server/chat";
 import { noChatReviewer } from "../src/server/chat-run";
 import { desk } from "../src/server/chat-desk-host";
+import { deskEngine } from "../src/server/chat-desk-engine";
 import { postFiles } from "../src/server/chat-desk-post";
 import { CLIENT, jobWorld } from "./job-world";
 import { seedThread } from "./thread-world";
@@ -29,3 +30,27 @@ it("a file handed over is still there after the turn", async () => {
   const ref = g.ok ? g.record.uploads.at(-1)!.ref : "";
   expect((await w.kit.ports.files.read(CLIENT, ref)).ok).toBe(true);
 }, 120_000);
+
+// after the other test: its world is the one used here
+it("a turn stopped while it ran leaves the file for the next try",
+  async () => {
+    const s = w.kit.ports.store as any;
+    const put = await w.kit.ports.files.put(CLIENT, { purpose: "other",
+      bytes: new TextEncoder().encode("our menu"), extension: "txt" });
+    if (!put.ok) throw new Error(put.message);
+    // the desk stops the turn once its words are on the record
+    let stopped = false;
+    const own = s.transaction.bind(s);
+    const replace = s.replace.bind(s);
+    s.transaction = async (...a: unknown[]) =>
+      own(...a).finally(() => { stopped = true; });
+    s.replace = async (...a: unknown[]) =>
+      replace(...a).finally(() => { stopped = true; });
+    const said = await (await deskEngine()).upload(CLIENT, "website", "",
+      [{ name: "menu.txt", ref: put.ref }], () => {}, () => !stopped,
+      w.owner.signer.userId);
+    s.transaction = own;
+    s.replace = replace;
+    expect([stopped, said.ok]).toEqual([true, false]);
+    expect((await w.kit.ports.files.read(CLIENT, put.ref)).ok).toBe(true);
+  }, 60_000);

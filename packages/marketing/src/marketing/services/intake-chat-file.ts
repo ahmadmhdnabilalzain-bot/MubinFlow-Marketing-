@@ -77,6 +77,8 @@ async function recorded(d: MarketingIntakeChatDeps, st: State,
       text: r?.ok ? r.text : "", order: st.order, service: st.service,
       product: st.product });
   }
+  const colours = d.colours
+    ? await d.colours(bytes, extOf(u.name)) : undefined;
   const saw = look ? `${look.shows}${look.own ? "" : "; NOT the client's"}${
     look.sharp ? "" : "; NOT sharp or large enough"}${look.privateData
     ? "; SHOWS PRIVATE DATA" : ""}` : "";
@@ -84,7 +86,9 @@ async function recorded(d: MarketingIntakeChatDeps, st: State,
     read: r?.ok === true || (look ?? null) !== null,
     summary: r?.ok ? summaryOf(r.text) : summaryOf(saw),
     ...(u.field ? { field: u.field } : {}),
-    ...(look ? { look } : {}) } satisfies MarketingIntakeUpload;
+    ...(look ? { look } : {}),
+    ...(colours?.length ? { colours } : {}) } satisfies
+    MarketingIntakeUpload;
 }
 
 /** How long one file may take to read. */

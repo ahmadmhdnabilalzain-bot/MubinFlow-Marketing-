@@ -28800,6 +28800,19 @@
    ]
   },
   {
+   "id": "packages/intake-reader/src/colours.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// an SVG or a picture. What cannot be drawn gives none, ",
+    "never a guess."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/intake-reader/tests/colours.test.ts"
+   ]
+  },
+  {
    "id": "packages/intake-reader/src/fields.ts",
    "rules": 1,
    "kinds": "all",
@@ -31151,12 +31164,12 @@
     "packages/marketing/src/marketing/services/intake-chat-fi",
     "elds.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** One clean line, whole: a caller that has a maximum ",
-    "refuses what passes ⏎ * questions). Counted, never ",
-    "enforced by the chat. */"
+    "refuses what passes ⏎ // their own logo on the line is ",
+    "their brand: never \"none\" (4lu)"
    ],
    "check": "code",
    "evidence": [
@@ -31630,6 +31643,25 @@
     [
      "packages/marketing/tests/marketing/services/intake-ask-o",
      "nce.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/intake-logo-co",
+    "lours.ts"
+   ],
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// as code counted them when it came in: never an empty ",
+    "list (4lu)."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-gate-",
+     "logo-brand.test.ts"
     ]
    ]
   },
