@@ -7,6 +7,8 @@ import {
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingYesOnOrder } from "./intake-chat-yes";
+import { marketingStandingPrint, marketingVerdictStands }
+  from "./intake-verdict";
 
 /** The chat with its confirmation and signed intake set aside. */
 export function marketingReopenedState(st: MarketingIntakeChatState,
@@ -36,8 +38,12 @@ export async function marketingFormChanged(store: MarketingStore,
   if (!had.ok && had.code !== "not-found") throw new Error(had.message);
   if (!had.ok || had.record.order !== p.order) return;
   const st = marketingRowsKept({ ...had.record, orderForm: p.fields });
-  const next = st.status === "open" ? st : marketingReopenedState(st,
+  const open = st.status === "open" ? st : marketingReopenedState(st,
     "the ads form was changed", p.at, "[the client changed the ads form]");
+  // a verdict that stood before our own line on the change stands after
+  const next = open.review && marketingVerdictStands(had.record)
+    ? { ...open, review: { ...open.review,
+      print: marketingStandingPrint(open) } } : open;
   const w = await store.replace(p.client, "intake-chat", next,
     had.version);
   if (!w.ok) throw new Error(w.message);
