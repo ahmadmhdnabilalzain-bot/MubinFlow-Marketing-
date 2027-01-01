@@ -114,6 +114,10 @@ export const silent = (t) => (silentHeld(t)
 export const held = (t) => silentHeld(t) || managerOwes(t)
   || (waits(t) && (spent(t) || onFile(t)));
 
+/** Neither ended nor held for a person: a seat's next time is still to
+ * come, so the order's clock comes back to it. */
+export const unended = (t) => t.state !== 'confirmed' && !held(t);
+
 /** Waiting on the clock: a seat gave nothing on its last call, or the talk
  * rests on a question already answered. A person frees it as a hold. */
 export const resting = (t) => {

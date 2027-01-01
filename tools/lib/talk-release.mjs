@@ -21,7 +21,7 @@ import { releasePaid as releasePaidFile } from './needed-file.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { held, keepsRow, reasked, reopen, silent }
   from './talk-ruling.mjs';
-import { resting } from './talk-held.mjs';
+import { resting, unended } from './talk-held.mjs';
 import { refusedWhy } from './lift-words.mjs';
 import { handedBack, superseded } from './talk-superseded.mjs';
 import { owedYes, unlifted } from './talk-state.mjs';
@@ -65,7 +65,8 @@ function released(value, how, done) {
   }
   if (isTalk(value)) {
     if (how.clock) {
-      if (!silent(value) || !how.wanted(value.id)) return value;
+      if (!(silent(value) || unended(value))
+        || !how.wanted(value.id)) return value;
       done.push(value.id);
       return reasked(value, new Date().toISOString());
     }

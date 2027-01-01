@@ -32,6 +32,7 @@ function world() {
     confirm: async () => (w.quiet ? '' : w.said),
     rule: async () => ruled('Say only what the facts hold.', false),
     have: async () => had('I have the ruling.') };
+  io.home = { rows: order, job: 'INT-c' };
   w.io = io;
   w.talk = () => JSON.parse(fs.readFileSync(kept, 'utf8')).talks[0];
   w.run = () => {
@@ -46,10 +47,24 @@ function world() {
   return w;
 }
 
-test('new pages the director does not pass leave the ruling unmet: held, '
-  + 'one row, and a second run makes nothing', async () => {
-  const w = world();
+/** The director says the same words, so their next time is waited for
+ * before the last try; `waiting` sees the rows meanwhile. */
+async function toHold(c, w, waiting = () => {}) {
+  c.mock.timers.enable({ apis: ['Date'],
+    now: Date.parse('2026-12-07T09:00:00Z') });
   await w.run().catch(() => {});
+  waiting(w.rows());
+  c.mock.timers.tick(20 * 60000);
+  await w.run().catch(() => {});
+}
+
+test('new pages the director does not pass leave the ruling unmet: held, '
+  + 'one row, and a second run makes nothing', async (c) => {
+  const w = world();
+  await toHold(c, w, (rows) => {
+    assert.deepEqual(rows.map((r) => r.clock), [true],
+      'while a seat waits, the clock comes back');
+  });
   const t = w.talk();
   assert.equal(t.stands, false);
   assert.equal(t.acted, undefined, 'a no is not acted on');
@@ -63,9 +78,9 @@ test('new pages the director does not pass leave the ruling unmet: held, '
 });
 
 test('a release reaches it; the director\'s yes, in their words, ends it',
-  async () => {
+  async (c) => {
     const w = world();
-    await w.run().catch(() => {});
+    await toHold(c, w);
     const [row] = w.rows();
     await releaseRow(w.order, 'INT-c', { matter: row.matter,
       words: 'Cut the claim.', by: 'account-manager' });
@@ -82,7 +97,7 @@ test('a release reaches it; the director\'s yes, in their words, ends it',
   });
 
 test('a release with a change is one new rewrite, told the words',
-  async () => {
+  async (c) => {
     const w = world();
     const asked = [];
     const rewrite = w.io.rewrite;
@@ -90,7 +105,7 @@ test('a release with a change is one new rewrite, told the words',
       asked.push(String(asks));
       return rewrite();
     };
-    await w.run().catch(() => {});
+    await toHold(c, w);
     const [row] = w.rows();
     const made = w.made;
     await releaseRow(w.order, 'INT-c', { matter: row.matter,
