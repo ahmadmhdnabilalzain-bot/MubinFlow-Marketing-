@@ -16,6 +16,9 @@ export const changedOrder = (orders: readonly Order[],
   orders.find((o) => o.id === changes && o.id !== id
     && o.state !== "paid");
 
+export const replaced = () => refuse("order-replaced", "You changed the "
+  + "dates: pay the newer order instead.");
+
 /** Gives the order back when the change did not go through. */
 export const unclaim = (book: Book, o: Order, id: string) =>
   book.amend(o.client, o.id, (now) => now.replacedBy === id
@@ -46,6 +49,11 @@ export async function replaceOrder(d: { book: Book; pay: PayPort },
   if (!shut.ok) {
     await unclaim(d.book, old, id);
     return refuse("payment-page-open", shut.message);
+  }
+  // money that came for it meanwhile opened it and dropped the claim
+  const now = await d.book.order(old.client, old.id);
+  if (now?.replacedBy !== id) {
+    return refuse("order-replaced", "That order has already changed.");
   }
   return { ok: true };
 }

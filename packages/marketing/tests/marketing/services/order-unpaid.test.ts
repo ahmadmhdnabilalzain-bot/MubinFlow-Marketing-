@@ -9,14 +9,13 @@ import { CLIENT, fakeStore, J1, J2 } from "./fake-kit";
 const DEC = "2026-12-01-31d", JAN = "2027-01-01-31d";
 const MAR = "2027-03-01-31d";
 type Bought = { job: string; service?: string; period?: string;
-  state?: string; paidAt?: string; closed?: string; next?: string };
+  state?: string; paidAt?: string; closed?: string };
 
 const read = (bought: Bought[]) => marketingClientOrders(fakeStore({
   job: bought.map((b) => ({ number: b.job, order: `o-${b.job}` })),
   "signup-order": bought.map((b) => ({ id: `o-${b.job}`,
     state: b.state ?? "paid", service: b.service ?? "organic-social",
-    planned: b.period ?? DEC, paidAt: b.paidAt ?? "2026-11-20T00:00:00Z",
-    ...(b.next ? { replacedBy: `o-${b.next}` } : {}) })),
+    planned: b.period ?? DEC, paidAt: b.paidAt ?? "2026-11-20T00:00:00Z", })),
   "job-history": bought.flatMap((b) => b.closed ? [{ jobNumber: b.job,
     seq: 2, kind: "closed", at: `${b.closed}T00:00:00Z` }] : []) }), CLIENT);
 
@@ -34,11 +33,6 @@ const CASES: [string, Bought[], string | undefined, string, string][] = [
     "2026-11-05-1d", J2, "unknown"],
   ["paid and unpaid: the paid one",
     [{ job: J1 }, { job: J2, state: "awaiting-payment" }], DEC, J1, "yes"],
-  ["renewal: before the change", [{ job: J1, ...site, next: J2 },
-    { job: J2, ...site, paidAt: "2027-01-05T00:00:00Z" }], DEC, J1, "yes"],
-  ["renewal: after the change", [{ job: J1, ...site, next: J2 },
-    { job: J2, ...site, paidAt: "2027-01-05T00:00:00Z" }],
-  "2027-02-01-28d", J2, "yes"],
   ["two services", [{ job: J1 }, { job: J2, service: "paid-social" }],
     DEC, J1, "yes"],
   ["two of one service at once: held", [{ job: J1 }, { job: J2 }],

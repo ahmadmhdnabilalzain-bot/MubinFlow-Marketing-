@@ -1,7 +1,7 @@
 // A client's orders and when each runs: the one reader. A pick of a plan
 // opens its job before any payment, so the job of a checkout that was
 // never paid is no order. A monthly order runs its period; a site or a
-// logo from its payment. A closed job, or an order bought again, ends.
+// logo from its payment. A closed job ends.
 import {
   MARKETING_PIECE_DOCUMENTS, MARKETING_SERVICES, MARKETING_SIGNUP_SERVICES,
   marketingOrderPlanKey, type MarketingSignupService,
@@ -115,11 +115,6 @@ export async function marketingClientOrders(
       to = span?.to;
     }
     if (closed) to = earlier(to, day(closed));
-    const next = order?.replacedBy === undefined ? undefined
-      : paid.get(order.replacedBy);
-    if (next?.state === "paid" && next.paidAt) {
-      to = earlier(to, shift(day(next.paidAt)!, -1));
-    }
     return [{ jobNumber: job.number, service: order?.service, from, to,
       paid: order?.paidAt ?? job.openedAt }];
   });
@@ -150,16 +145,15 @@ export async function marketingNamedOrders(
     const job = jobs.find((j) => j.order === id);
     const chat = chats.records.find((r) => r.record.order === id)?.record;
     const service = own?.service ?? chat?.service ?? serviceOf(job?.kind);
-    // no job, no window: bought again, it is over
-    if (!job) return own?.replacedBy ? [] : [{ id, service }];
+    if (!job) return [{ id, service }];
     const row = rows.find((r) => r.jobNumber === job.number);
     return row ? [{ id, job: job.number, service, from: row.from,
       to: row.to }] : [];
   });
 }
 
-/** The paid orders of a period, not bought again, each with its job where
- * one names it; null where they cannot be read. */
+/** The paid orders of a period, each with its job where one names it;
+ * null where they cannot be read. */
 export async function marketingServiceOrders(
   store: Pick<MarketingStoreOps, "list">, client: string,
   of: { period: string; service?: MarketingSignupService }):
@@ -177,8 +171,8 @@ export async function marketingServiceOrders(
   });
 }
 
-/** The jobs whose order makes and sends nothing more: closed, or bought
- * again. `before`: those of them a job's own order came after. */
+/** The jobs whose order makes and sends nothing more: the closed ones.
+ * `before`: those of them a job's own order came after. */
 export async function marketingEndedOrders(
   store: Pick<MarketingStoreOps, "list">, client: string) {
   const jobs = await store.list(client, "job");
@@ -193,21 +187,17 @@ export async function marketingEndedOrders(
       : orders.get(job.order);
     const closed = marketingClosedAt(h.records.map((r) => r.record)
       .filter((e) => e.jobNumber === job.number));
-    const next = order?.replacedBy !== undefined
-      && orders.get(order.replacedBy)?.state === "paid"
-      ? order.replacedBy : undefined;
-    return { job: job.number as string, order, closed, next };
+    return { job: job.number as string, order, closed };
   });
-  const over = rows.filter((r) => r.closed || r.next);
+  const over = rows.filter((r) => r.closed);
   return {
     /** The client has one job: a calendar with none can only be its. */
     only: rows.length === 1,
     ended: new Set(over.map((r) => r.job)) as ReadonlySet<string>,
     before(job: string | undefined): ReadonlySet<string> {
       const mine = rows.find((r) => r.job === job)?.order;
-      return new Set(over.filter((r) => mine && (r.next === mine.id
-        || (r.closed !== undefined && r.closed <= (mine.paidAt ?? ""))))
-        .map((r) => r.job));
+      return new Set(over.filter((r) => mine
+        && r.closed! <= (mine.paidAt ?? "")).map((r) => r.job));
     },
   };
 }

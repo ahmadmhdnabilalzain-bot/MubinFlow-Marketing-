@@ -6,7 +6,10 @@ import { finishPaid } from "./callback";
 import type { Order } from "./book";
 import type { FlowDeps } from "./flow";
 import { servicesOf } from "./list-door";
+import { replaced } from "./replace";
 import { refuse, type R } from "./result";
+
+const notFree = () => refuse("not-free", "This order has a price to pay.");
 
 export const settleFree = (d: FlowDeps) =>
   async (client: string, id: string): Promise<R<object>> => {
@@ -15,12 +18,18 @@ export const settleFree = (d: FlowDeps) =>
     // asked here, where paid is written, and not only by the caller
     const free = o.grossFils === 0
       && (await d.practice?.(client)) === true;
-    if (!free) return refuse("not-free", "This order has a price to pay.");
+    if (!free) return notFree();
     const at = d.now().toISOString();
-    const paid: Order = { ...o, state: "paid", paidAt: at };
+    // judged on the order as it is where paid is written: a change of
+    // dates or of price meanwhile leaves nothing written
+    let stopped: R<never> | undefined;
     await d.book.settle({ id: `free-${id}`, client, order: id,
-      kind: "paid", amountFils: 0, at }, paid);
-    return { ok: true };
+      kind: "paid", amountFils: 0, at }, (now) => {
+      stopped = now.replacedBy ? replaced()
+        : now.grossFils !== 0 ? notFree() : undefined;
+      return stopped ? null : { ...now, state: "paid", paidAt: at };
+    });
+    return stopped ?? { ok: true };
   };
 
 /** LEDGER 5dp: what the client still owes an order, the one question of

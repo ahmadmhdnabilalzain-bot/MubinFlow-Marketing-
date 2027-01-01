@@ -26,7 +26,7 @@ export async function portMatters(e: JobEnv, client: string, at: string):
   if (!got.ok) throw new Error(`orders not read: ${got.message}`);
   const out: JobRan[] = [];
   for (const { record: o } of got.records) {
-    if (o.state !== "paid" || o.replacedBy !== undefined) continue;
+    if (o.state !== "paid") continue;
     const why = jobsOf(o.service ?? "").filter((j) => lacking.has(j)).map(
       (j) => `${j} cannot run: no ${lacking.get(j)!.join(", ")} is joined`);
     const key = `${client}/no-port/${o.id}`;

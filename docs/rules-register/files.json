@@ -34669,8 +34669,8 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/order-replac",
-     "ed-posts.test.ts"
+     "packages/marketing/tests/marketing/services/order-closed",
+     "-posts.test.ts"
     ],
     "packages/marketing/tests/marketing/services/sync-spend.test.ts"
    ]

@@ -1,5 +1,5 @@
 // One slot of a client, on one day and channel, is posted once, by the
-// order running then (LEDGER 4kg walk: a replaced order, two side by
+// order running then (LEDGER 4kg walk: a closed order, two side by
 // side, a calendar with no job beside the order's own).
 import type { MarketingPost, MarketingStoredDocument }
   from "@payroll/contract";

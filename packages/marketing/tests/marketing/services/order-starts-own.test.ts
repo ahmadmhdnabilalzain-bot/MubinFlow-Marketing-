@@ -1,5 +1,5 @@
-// A start is its order's own: no start moves when another order is added,
-// replaced or closed, and a closed order stays closed.
+// A start is its order's own: no start moves when another order is added
+// or closed, and a closed order stays closed.
 import { describe, expect, it } from "vitest";
 import { marketingEnsureTask }
   from "../../../src/marketing/services/orchestrator-tasks";
@@ -8,7 +8,6 @@ import { marketingClientOrders, marketingClosedAt }
 import { CAL, closed, J, job, NOW, opened, rig, START, stepsOf }
   from "./order-starts-kit";
 import type { M2aRig } from "./m2a-kit";
-import { paidOrder } from "./paid-kit";
 
 const ids = async (r: M2aRig) => {
   const l = await r.ports.store.list(r.client, "task",
@@ -17,33 +16,8 @@ const ids = async (r: M2aRig) => {
     .records.map((x) => [x.record.jobNumber, x.record.id]));
 };
 
-/** Order `n` is paid and takes the place of order `old`. */
-async function replace(r: M2aRig, old: number, n: number) {
-  await paidOrder(r as never, { id: `order-${n}`,
-    service: "organic-social" });
-  await job(r, n, `order-${n}`);
-  const got: any = await r.ports.store.get(r.client, "signup-order",
-    `order-${old}`);
-  await r.ports.store.replace(r.client, "signup-order",
-    { ...got.record, replacedBy: `order-${n}` }, got.version);
-}
-
-describe("an order bought again", () => {
-  it.each([["the only one", 1, 1], ["the second of two", 2, 2],
-    ["the first of two", 2, 1]])(
-    "has a start of its own: %s", async (_name, count, old) => {
-      const r = await rig(count);
-      await opened(r, 1);
-      const before = await ids(r);
-      await replace(r, old, count + 1);
-      expect(await opened(r, 2)).toEqual(
-        [...Array(count + 1)].map((_, i) => J(i + 1)));
-      const after = await ids(r);
-      expect(after).toMatchObject(before);
-      expect(new Set(Object.values(after)).size).toBe(count + 1);
-    });
-
-  it("keeps a start filed without the job in its id", async () => {
+describe("a start filed without the job in its id", () => {
+  it("is kept", async () => {
     const r = await rig(1, "organic-social", false);
     await job(r, 2, "order-1");
     const got = await stepsOf(r, CAL, []);

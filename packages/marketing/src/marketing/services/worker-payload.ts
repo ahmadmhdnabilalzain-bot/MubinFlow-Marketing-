@@ -221,11 +221,11 @@ export async function marketingWorkerPayload(
     return no("amount-mismatch", "the amount is not the payload's money");
   }
   const p = m.payload;
-  // a closed or replaced order sends nothing it had not sent
+  // a closed order sends nothing it had not sent
   if (p.op === "publish" && p.post.jobNumber && !marketingWorkerAlready(p)
     && (await marketingEndedOrders(store, a.client)).ended
       .has(p.post.jobNumber)) {
-    return no("order-ended", "the post's order is closed or replaced");
+    return no("order-ended", "the post's order is closed");
   }
   const money = await adsYes(store, a, m.payload);
   return money ? no(money.code, money.message)

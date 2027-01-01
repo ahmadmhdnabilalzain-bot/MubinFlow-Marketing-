@@ -1,6 +1,6 @@
 // One slot of a client, on one day and channel, is posted once, by the
-// order running then: an order closed or bought again makes and sends
-// nothing more, and two orders side by side each post their own.
+// order running then: a closed order makes and sends nothing more, and
+// two orders side by side each post their own.
 import { describe, expect, it } from "vitest";
 import { marketingWorkerPayload }
   from "../../../src/marketing/services/worker-payload";
@@ -27,15 +27,16 @@ async function rig(jobs: string[] = [J1, J2]) {
   }
   return r;
 }
-const replaced = async (r: R) => {
-  const got: any = await S(r).get(r.client, "signup-order", "o-1");
-  await S(r).replace(r.client, "signup-order",
-    { ...got.record, replacedBy: "o-2" }, got.version);
-};
 const closed = (r: R) => S(r).create(r.client, "job-history", { client:
   r.client, jobNumber: J1, seq: 1, at: "2026-12-07T09:00:00Z",
   by: { kind: "system", id: "t" }, kind: "closed",
   what: "closed" } as never);
+/** The second order, paid after the first closed. */
+const boughtAfter = async (r: R) => {
+  const got: any = await S(r).get(r.client, "signup-order", "o-2");
+  await S(r).replace(r.client, "signup-order",
+    { ...got.record, paidAt: "2026-12-08T09:00:00.000Z" }, got.version);
+};
 /** An order's calendar, its signed pieces and their exported file. */
 async function whole(r: R, job: string, file: string) {
   await put(r, "content-calendar", job, P1);
@@ -44,12 +45,12 @@ async function whole(r: R, job: string, file: string) {
 }
 const files = async (r: R) => (await posts(r)).map((p: string[]) => p[1]);
 
-describe("an order replaced", () => {
-  it("leaves one post, the new order's", async () => {
+describe("an order closed", () => {
+  it("leaves one post, the running order's", async () => {
     const r = await rig();
     await whole(r, J1, "a.png");
     await whole(r, J2, "b.png");
-    await replaced(r);
+    await closed(r);
     await make(r);
     await make(r);
     expect(await posts(r)).toEqual([[J2, "b.png"]]);
@@ -62,14 +63,14 @@ describe("an order replaced", () => {
     const [one] = ((await S(r).list(r.client, "post")) as any).records;
     await S(r).replace(r.client, "post", { ...one.record, state: "public",
       platformPostId: "p-1" }, one.version);
-    await replaced(r);
+    await closed(r);
+    await boughtAfter(r);
     await whole(r, J2, "b.png");
     await make(r);
     expect(await files(r)).toEqual(["a.png"]);
   });
 
-  it.each([["replaced", replaced], ["closed", closed]])(
-    "sends nothing it had made once %s", async (_name, end) => {
+  it("sends nothing it had made once closed", async () => {
       const r = await rig();
       await whole(r, J1, "a.png");
       await make(r);
@@ -77,7 +78,7 @@ describe("an order replaced", () => {
         .map((x: any) => x.record)
         .filter((x: any) => x.payload.type === "post");
       expect((await marketingWorkerPayload(S(r), a)).ok).toBe(true);
-      await end(r);
+      await closed(r);
       expect(await marketingWorkerPayload(S(r), a))
         .toMatchObject({ ok: false, code: "order-ended" });
     });

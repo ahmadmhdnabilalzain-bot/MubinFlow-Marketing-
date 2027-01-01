@@ -179,6 +179,8 @@ export async function finishPaid(d: CallbackDeps, client: string,
 
 const paid = (o: Order, at: string, invoice?: PayEvent["invoice"]):
   Order => ({ ...o, state: "paid", paidAt: at,
+  // money on its own page: a change of dates still under way is dropped
+  replacedBy: undefined,
   ...(invoice ? { providerInvoice: invoice } : {}),
   // money in: the lines that said no work had started are not kept
   notices: [...o.notices.filter((n) => n.kind === "paid"), { kind: "paid",
