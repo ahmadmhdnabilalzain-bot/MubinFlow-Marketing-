@@ -200,7 +200,7 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
 - Backed by: skills/compositing/playbooks/repair-generated-faults.md,
   skills/compositing/playbooks/brief-enlarge-and-repair.md,
   packages/edit/tests/colour.test.ts,
-  packages/finish/src/stabilise-apply.ts
+  packages/edit/src/fix.ts
 - Taught in: playbooks/repair-generated-faults.md; briefing in
   playbooks/brief-enlarge-and-repair.md.
 - Gap: steady and denoise proved; warped parts are not repaired.

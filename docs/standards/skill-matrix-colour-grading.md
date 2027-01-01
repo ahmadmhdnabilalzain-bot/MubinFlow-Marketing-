@@ -104,7 +104,6 @@ C13 to C18 are new.
 - State: partly built
 - Backed by: skills/colour-grading/playbooks/build-a-look.md,
   skills/colour-grading/frameworks/looks-by-sector.md,
-  packages/finish/src/grade-look.ts,
   packages/edit/src/lut.ts
 - Taught in: the build steps in `build-a-look.md`; starting points by
   business in `looks-by-sector.md`; one brand across film, stills and
@@ -166,7 +165,7 @@ C13 to C18 are new.
   Reference: published broadcast legal-range practice.
 - State: partly built
 - Backed by: skills/colour-grading/frameworks/reading-scopes.md,
-  packages/finish/src/grade-measure.ts,
+  packages/edit/src/review.ts,
   packages/finish/tests/proof.test.ts
 - Taught in: reading a frame by its measures in `reading-scopes.md`;
   every number the pack uses in `measures-and-tolerances.md`.
@@ -187,8 +186,7 @@ C13 to C18 are new.
 - State: partly built
 - Backed by: skills/colour-grading/frameworks/generated-footage-faults.md,
   skills/colour-grading/playbooks/grade-generated-footage.md,
-  packages/finish/src/denoise-apply.ts,
-  packages/finish/src/stabilise-apply.ts,
+  packages/edit/src/fix.ts,
   packages/edit/tests/colour.test.ts
 - Taught in: naming a fault and its cure in `generated-footage-
   faults.md`; the pass for model-made shots in `grade-generated-
@@ -267,7 +265,7 @@ C13 to C18 are new.
 - State: partly built
 - Backed by: skills/colour-grading/playbooks/keep-the-product-true.md,
   skills/colour-grading/playbooks/grade-to-the-real-place.md,
-  packages/finish/src/grade-measure.ts
+  packages/edit/src/review.ts
 - Taught in: when colour is a claim, and when to apply no look, in
   `keep-the-product-true.md`; the place and hour in `grade-to-the-
   real-place.md`.
@@ -287,8 +285,8 @@ C13 to C18 are new.
 - State: partly built
 - Backed by: skills/colour-grading/playbooks/prove-consistency.md,
   skills/colour-grading/checklists/pre-handoff.md,
-  packages/finish/src/grade-frames.ts,
-  packages/finish/tests/finish-clip.test.ts
+  packages/edit/src/grade.ts,
+  packages/edit/tests/colour.test.ts
 - Taught in: the before-and-after sheet and spread in `prove-
   consistency.md`; the evidence list in `checklists/pre-handoff.md`.
 - Gap: the sheet and measures exist; no spread rule and no trial.
@@ -376,8 +374,7 @@ campaign, the grade's record, and a check that runs with no person.
 - Backed by: skills/colour-grading/playbooks/build-a-look.md,
   skills/colour-grading/templates/grade-pass.md,
   packages/edit/src/cdl.ts,
-  packages/edit/src/lut.ts,
-  packages/finish/src/grade-look.ts
+  packages/edit/src/lut.ts
 - Taught in: a stored look reused for a new piece in `variants-and-
   same-day.md`; the look record in `templates/grade-pass.md`; media
   beyond film in `brand-across-media.md`.
@@ -417,8 +414,7 @@ campaign, the grade's record, and a check that runs with no person.
 - State: partly built
 - Backed by: skills/colour-grading/checklists/review-check.md,
   packages/edit/src/review.ts,
-  packages/viewer-frames/src/questions.ts,
-  packages/finish/src/grade-measure.ts
+  packages/viewer-frames/src/questions.ts
 - Taught in: the checks a reviewer runs in `checklists/review-
   check.md`; the pre-send gate in `checklists/pre-handoff.md`;
   answering a refusal in `rework-after-refusal.md`.
@@ -446,7 +442,7 @@ where it is taught; neither has a proof that has run.
 - State: partly built
 - Backed by: skills/colour-grading/playbooks/resolve-node-finishing.md,
   skills/colour-grading/playbooks/secondary-grading.md,
-  packages/finish/src/grade-look.ts
+  packages/edit/src/lut.ts
 - Taught in: the node order and ACES set-up in
   `resolve-node-finishing.md`; windows, keys, tracking and the
   refusals in `secondary-grading.md`.

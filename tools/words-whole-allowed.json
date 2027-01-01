@@ -160,7 +160,6 @@
       "files": [
         "apps/web/src/server/connect.ts",
         "apps/web/src/server/directory.ts",
-        "apps/web/src/server/host-backup-node.ts",
         "tools/lib/client-pictures.mjs", "tools/lib/order-profile.mjs",
         "tools/lib/talk-shelf.mjs"]},
     {"why": "a provider's own refusal words, no client's or seat's",
@@ -178,18 +177,14 @@
     {"why": "a count of items, pictures or lines; no words shortened",
       "files": [
         "tools/lib/flow-map-roles.mjs", "tools/lib/layout-fingerprint.mjs",
-        "tools/lib/logo-pair.mjs", "tools/lib/meaning-pick.mjs",
+        "tools/lib/logo-pair.mjs",
         "tools/lib/page-rate.mjs", "tools/lib/seat-eyes.mjs",
         "tools/lib/site-rows.mjs", "tools/lib/workflow-gaps.mjs",
-        "tools/live/parity-fx/kit.mjs", "tools/props-judge.mjs",
-        "tools/social-order-scenario.mjs"]},
+        "tools/live/parity-fx/kit.mjs", "tools/props-judge.mjs"]},
     {"why": "a picture, a film or a file path cut to size, not words",
       "files": [
         "tools/lib/screen-bands.mjs", "tools/lib/web-bundle.mjs",
         "tools/lib/website-motion-maker.mjs", "tools/lib/social-safe.mjs"]},
-    {"why": "a public page or product's answer set before a lab judge",
-      "files": [
-        "tools/interface-beat.mjs", "tools/lib/interface-beat.mjs"]},
     {"why": "a page's meta description, kept to what a search shows",
       "files": ["tools/lib/site-layer-spec.mjs"]},
     {"why": "our own records for the lead: a ledger card or a rule sweep",
@@ -198,10 +193,6 @@
         "tools/lib/brand-rules.mjs"]},
     {"why": "a line printed for whoever runs a probe, a test or a proof",
       "files": [
-        "tools/live/web-adapters/measure-markup.mjs",
-        "tools/live/web-assemble/measure.mjs",
-        "tools/live/web-blocks/report.mjs",
-        "tools/live/web-depth-order/proof.mjs",
         "tools/talk-probes/lift-road.mjs", "tools/talk-probes/plant-run.mjs",
         "tools/talk-probes/plant.mjs", "tools/tests/walk-stand.mjs",
         "tools/lead/proof/silent-search.rig.ts",
