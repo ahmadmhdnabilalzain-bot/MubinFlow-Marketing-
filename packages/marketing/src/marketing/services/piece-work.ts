@@ -6,23 +6,14 @@
 // id first keeps the plain piece; any later one has a piece of its own.
 import { marketingPeriodHas } from "@payroll/contract";
 import { marketingGulfDay } from "./period-at";
-import type { MarketingStoreOps } from "../ports";
+import type { MarketingStore, MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingUnreadNote } from "./talks-read";
+import { marketingAskOrder, marketingOrderSaid, marketingOrdersOf,
+  marketingRowsOf, marketingSameOrder, marketingWorkTag,
+  type MarketingWork } from "./order-of";
 
-export type MarketingWork = { jobNumber?: string | undefined;
-  period?: string | undefined };
-
-/** Whether two records are one order's work. What names neither a job
- * nor a period cannot be told apart, and is taken as the same. */
-export function marketingSameWork(a: MarketingWork, b: MarketingWork):
-  boolean {
-  if (a.jobNumber && b.jobNumber) return a.jobNumber === b.jobNumber;
-  return !a.period || !b.period || a.period === b.period;
-}
-
-export const marketingWorkTag = (w: MarketingWork): string =>
-  w.jobNumber ?? w.period ?? "";
+export { marketingWorkTag, type MarketingWork };
 
 /** The one spelling of a calendar slot's key: with hyphens. */
 export const marketingSlotKey = (id: string): string =>
@@ -59,21 +50,16 @@ export async function marketingKeyWorks(ops: MarketingStoreOps,
     .map((d) => ({ jobNumber: d.jobNumber, period: d.period,
       date: d.envelope.date }))
     .sort((a, b) => at(a).localeCompare(at(b)));
-  // what names no job is one of the jobbed orders of its period
-  const jobbed = all.filter((w) => w.jobNumber);
-  return all.filter((w, i) => w.jobNumber
-    ? jobbed.findIndex((x) => x.jobNumber === w.jobNumber)
-      === jobbed.indexOf(w)
-    : !jobbed.some((x) => marketingSameWork(x, w))
-      && all.findIndex((x) => !x.jobNumber && marketingSameWork(x, w)) === i);
+  return marketingOrdersOf(all);
 }
 
 /** The key the piece records of one order's `key` are filed under: the
  * key itself for the order that named it first, else one of its own. */
 export async function marketingPieceKeyIn(ops: MarketingStoreOps,
   client: string, key: string, work: MarketingWork): Promise<string> {
-  const [first] = await marketingKeyWorks(ops, client, key);
-  return !first || marketingSameWork(first, work) ? key
+  const named = await marketingKeyWorks(ops, client, key);
+  const [first] = named;
+  return !first || marketingSameOrder(first, work, named) === "yes" ? key
     : `${key}~${marketingWorkTag(work)}`;
 }
 
@@ -96,12 +82,37 @@ export async function marketingPostIdFor(ops: MarketingStoreOps,
     slot.platform, marketingWorkTag(cal));
 }
 
-/** The rows of this period where it has any, else all: a later month of
- * one ads order reads its own signed documents under the same key. */
-export function marketingOwnPeriod<T extends { period?: string | undefined }>(
-  rows: T[], period: string | undefined): T[] {
-  const own = rows.filter((r) => r.period === period);
-  return own.length > 0 ? own : rows;
+/** What is filed for this period, or for none: a later month of an ads
+ * order never passes on an earlier month's documents. */
+export const marketingThisPeriod = <T extends MarketingWork>(rows: T[],
+  period: string | undefined): T[] => rows.filter((r) => !r.period
+  || !period || r.period === period);
+
+/** The rows that are of `work`'s order, among those that name `key` (or,
+ * for work with no id, among these rows). Where none can be told, the
+ * account manager is asked in one row, and the answer settles it. */
+export async function marketingMine<T extends MarketingWork>(
+  ops: MarketingStoreOps, client: string, key: string | undefined,
+  rows: readonly T[], work: MarketingWork,
+  ask: { subject?: string; at?: string } = {}): Promise<T[]> {
+  const told = work.jobNumber && rows.every((r) => r.jobNumber);
+  const named = key === undefined || told ? marketingOrdersOf<MarketingWork>(
+    rows) : await marketingKeyWorks(ops, client, key);
+  const { mine, unknown } = marketingRowsOf(rows, work, named);
+  if (unknown.length === 0) return mine;
+  const subject = ask.subject
+    ?? `order ${key ?? "work"} ${marketingWorkTag(work)}`.trim();
+  const store = ops as unknown as MarketingStore;
+  const said = await marketingOrderSaid(store, client, subject);
+  if (said !== undefined) {
+    return [...mine, ...unknown.filter((r) => work.jobNumber
+      ? said === work.jobNumber : r.jobNumber === said)];
+  }
+  if (mine.length === 0 && !await marketingAskOrder(store, client, subject,
+    named.map(marketingWorkTag), ask.at ?? new Date(0).toISOString())) {
+    throw new Error(`nobody could be asked which order ${subject} is of`);
+  }
+  return mine;
 }
 
 /** The order a post is of: its job, or for one with none the period of

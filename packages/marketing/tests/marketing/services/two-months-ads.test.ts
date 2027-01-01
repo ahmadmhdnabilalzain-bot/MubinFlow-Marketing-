@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingPieceIdFor }
   from "../../../src/marketing/services/piece-id";
-import { marketingOwnPeriod, marketingPostWork }
+import { marketingThisPeriod, marketingPostWork }
   from "../../../src/marketing/services/piece-work";
 import { marketingIdsCheck }
   from "../../../src/marketing/services/toolhost-ids";
@@ -53,7 +53,9 @@ describe("an ads order across two months", () => {
       x.name, "paid-media-plan", { jobNumber: J1, period });
     expect(await piece(P2)).toBe(await piece(P1));
     const rows = [{ period: P1, v: 2 }, { period: P2, v: 1 }];
-    expect(marketingOwnPeriod(rows, P2)).toEqual([{ period: P2, v: 1 }]);
+    expect(marketingThisPeriod(rows, P2)).toEqual([{ period: P2, v: 1 }]);
+    // month 2 with none of its own never takes month 1's
+    expect(marketingThisPeriod([rows[0]!], P2)).toEqual([]);
   });
 
   it("refuses a second ads order that takes the name", async () => {

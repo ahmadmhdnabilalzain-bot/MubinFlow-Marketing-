@@ -12,7 +12,7 @@ import {
 } from "@payroll/contract";
 import { marketingPlanSlots } from "@payroll/engine/marketing";
 import {
-  marketingSameWork, marketingSlotKey, type MarketingStoreOps,
+  marketingRowsOf, marketingSlotKey, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
 import { filesOf, type Job } from "./approved-files";
 import { tooLong, wordsOf } from "./approved-words";
@@ -98,9 +98,9 @@ type Made = { slot: Slot; media: string[]; words: string;
 function madeOf(c: Ctx, d: Doc): Made | { why: string } {
   const released = newest(c.docs, (x) => x.envelope.status === "released");
   // of this piece's own order, never another's (piece-work.ts)
-  const calendar = [...released.values()].find((x) =>
-    x.envelope.artifact === "content-calendar" && x.period === d.period
-    && marketingSameWork(x, d));
+  const calendar = marketingRowsOf([...released.values()].filter((x) =>
+    x.envelope.artifact === "content-calendar" && x.period === d.period),
+  d).mine[0];
   const slot = slotOf(calendar, d.key!);
   if (!slot) return { why: "no released calendar slot" };
   const type = String(slot.content.contentType);
@@ -108,9 +108,9 @@ function madeOf(c: Ctx, d: Doc): Made | { why: string } {
   const files = filesOf(d.body.files ?? d.body.assets?.files ?? [],
     c.jobs, type, String(slot.message.language));
   if ("why" in files) return files;
-  const copy = [...newest(c.docs, (x) => marketingSameWork(x, d)).values()]
-    .find((x) => x.envelope.artifact === "copy-deliverable"
-      && x.key === d.key);
+  const copy = marketingRowsOf([...newest(c.docs, () => true).values()]
+    .filter((x) => x.envelope.artifact === "copy-deliverable"
+      && x.key === d.key), d).mine[0];
   const said = wordsOf(copy, planned(calendar!, d.key!), slot.message);
   if ("why" in said) return said;
   const long = tooLong(slot.slot.platform, said.words, c.rows);

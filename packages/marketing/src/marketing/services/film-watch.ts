@@ -3,7 +3,8 @@
 // unsent. "Not good" takes the post off the client's screen and sends
 // the film back to its maker, once, with the team's words. The record,
 // the action and the document move in one transaction.
-import { marketingSameWork, type MarketingWork } from "./piece-work";
+import { marketingMine } from "./piece-work";
+import type { MarketingWork } from "./order-of";
 import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingAction } from "@payroll/contract";
 import {
@@ -70,7 +71,8 @@ async function hadRound(tx: MarketingStoreOps, client: string,
   if (!l.ok) return true;
   for (const w of l.records) {
     const job = await workOf(tx, client, w.record.action);
-    if (marketingSameWork(job, work)) return true;
+    const mine = await marketingMine(tx, client, piece, [job], work);
+    if (mine.length > 0) return true;
   }
   return false;
 }
@@ -88,9 +90,9 @@ async function toMaker(tx: MarketingStoreOps, client: string,
   const l = await tx.list(client, "document", (d) =>
     d.envelope.artifact === "video-deliverable"
     && d.envelope.version === p.version
-    && marketingSlotKey(d.key ?? "") === piece
-    && marketingSameWork(d, work));
-  const key = l.ok ? l.records[0]?.record.key : undefined;
+    && marketingSlotKey(d.key ?? "") === piece);
+  const key = l.ok ? (await marketingMine(tx, client, piece,
+    l.records.map((r) => r.record), work))[0]?.key : undefined;
   if (key === undefined) return false;
   const r = await marketingReturnPostDocument(tx, { client, today,
     signer: { ...p.by, role: "operator" }, artifact: "video-deliverable",
@@ -255,7 +257,9 @@ export async function marketingFilmWords<B extends Back>(
   const said: string[] = [];
   for (const { record } of l.records) {
     const of = await workOf(tx, client, record.action);
-    if (!marketingSameWork(of, work)) continue;
+    if ((await marketingMine(tx, client, key, [of], work)).length === 0) {
+      continue;
+    }
     said.push(`our team watched the film and said: ${record.words}`);
   }
   return said.length === 0 ? back

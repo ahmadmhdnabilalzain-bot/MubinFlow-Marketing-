@@ -6,7 +6,9 @@
 // platform; where none exists the post is not made and the reason is
 // named. A returned piece's new version replaces the post's content and
 // asks the client again.
-import { marketingPostIdFor, marketingSameWork, marketingSlotKey }
+import { marketingAskOrder, marketingOrdersOf,
+  marketingRowsOf, type MarketingWork } from "./order-of";
+import { marketingPostIdFor, marketingSlotKey }
   from "./piece-work";
 import { MARKETING_OTHERS, MARKETING_UNKNOWN, marketingPostFiles }
   from "./post-files";
@@ -41,19 +43,27 @@ export type MarketingMadePost = { slot: string; platform: string;
   /** No file was exported: the post waits for one. */
   noFile?: true;
   /** Only another order's work is there: it is not taken. */
-  clash?: true };
+  clash?: true;
+  /** Exports whose order cannot be told. */
+  untold?: { subject: string; orders: string[] }[] };
 
 const gulf = (t: string) => new Date(Date.parse(`${t.replace(" ", "T")}:00Z`)
   - 4 * HOUR).toISOString();
 const rows = (b: unknown, k: string): Record<string, any>[] =>
   Array.isArray((b as any)?.[k]) ? (b as any)[k] : [];
 
-/** The newest signed document of this slot and of the calendar's own
- * order: another order's work is never taken. */
-function signed(docs: Doc[], artifact: string, key: string, cal: Doc) {
+/** The signed documents of this slot, of any order. */
+function signedAll(docs: Doc[], artifact: string, key: string) {
   return docs.filter((d) => d.envelope.artifact === artifact
-    && d.key === key && DONE.includes(d.envelope.status)
-    && marketingSameWork(d, cal))
+    && d.key === key && DONE.includes(d.envelope.status));
+}
+
+/** The newest of them that is of the calendar's order. */
+function signed(docs: Doc[], artifact: string, key: string, cal: Doc) {
+  const all = signedAll(docs, artifact, key);
+  const named = marketingOrdersOf<MarketingWork>(docs.filter((d) =>
+    d.key === key));
+  return marketingRowsOf(all, cal, named).mine
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
 }
 
@@ -132,9 +142,7 @@ async function one(s: MarketingStoreOps, client: string, cal: Doc,
   const lacks = !made && !text ? [artifact, "deliverable"] as const
     : !copy && !text ? ["copy-deliverable", "copy"] as const : undefined;
   if (lacks) {
-    const other = docs.some((d) => d.envelope.artifact === lacks[0]
-      && d.key === key && DONE.includes(d.envelope.status)
-      && !marketingSameWork(d, cal));
+    const other = signedAll(docs, lacks[0], key).length > 0;
     return { ...out, ...(other ? { clash: true as const } : {}),
       why: `the ${lacks[1]} is not signed` + (other
         ? `: ${MARKETING_OTHERS}its signed one is not taken` : "") };
@@ -142,14 +150,15 @@ async function one(s: MarketingStoreOps, client: string, cal: Doc,
   const lang = rows(cal.body, "postMessage").find((r) => r["id"]
     === slot.id)?.["language"] ?? "en";
   const kind = KINDS[String(content?.["contentType"])] ?? "image";
-  const { media, classes, holds, unknown, strangers } = text
-    ? { media: [], classes: [], holds: {}, unknown: false, strangers: false }
+  const id = await marketingPostIdFor(s, client, cal, slot);
+  const { media, classes, holds, unknown, untold } = text
+    ? { media: [], classes: [], holds: {}, unknown: false, untold: [] }
     : await marketingPostFiles(s, client, slot, cal,
       kind === "carousel" || kind === "story",
       made?.envelope.version ?? 1);
-  if (!text && media.length === 0 && strangers) {
-    return { ...out, clash: true, why: MARKETING_OTHERS
-      + `an export that names no order is not taken for ${slot.platform}` };
+  if (!text && media.length === 0 && untold.length > 0) {
+    return { ...out, untold, why: MARKETING_OTHERS
+      + `an export is not taken for ${slot.platform} until it is told` };
   }
   if (!text && media.length === 0) return { ...out, noFile: true,
     why: `no file is exported for ${slot.platform}`
@@ -244,20 +253,23 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
     : { ...out, why: a.message };
 }
 
-/** A post sent back that cannot be made for want of its new files is
- * told to the account manager, outside the rolled-back making. */
+/** A post that cannot be made is told to the account manager, outside
+ * the rolled-back making. */
 async function waitingOnFiles(store: Pick<
   import("../ports").MarketingStore, "get">, client: string, cal: Doc,
 slot: Slot, made: MarketingMadePost | undefined, id: string) {
+  for (const u of made?.untold ?? []) {
+    await marketingAskOrder(store as never, client, u.subject, u.orders,
+      `${cal.envelope.date}T00:00:00Z`);
+  }
   if (made?.clash) {
     // one row a post, to whoever looks after the client
     await marketingClientRow(store as never, client, `order ${id}`,
       `A post waits: ${made.why}.`, `${cal.envelope.date}T00:00:00Z`);
   }
   if (!made?.noFile || !made.why) return;
-  const post = await store.get(client, "post", id);
-  const back = post.ok && post.record.state === "changes-requested";
-  if (!back && !made.why.endsWith(MARKETING_UNKNOWN)) return;
+  // the piece is signed and its making is over: a post that has no file
+  // is never left in silence
   await marketingClientRow(store as never, client, `export ${id}`,
     `A post waits: ${made.why}.`,
     `${cal.envelope.date}T00:00:00Z`);

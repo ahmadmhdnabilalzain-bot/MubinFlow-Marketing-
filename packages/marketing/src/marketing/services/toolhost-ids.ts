@@ -5,8 +5,9 @@
 // document keeps its own, and so does a later month of one ads order.
 import type { MarketingArtifactSubmitInput } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
-import { marketingSameWork, marketingSlotKey, type MarketingWork }
-  from "./piece-work";
+import { marketingOrdersOf, marketingSameOrder, type MarketingWork }
+  from "./order-of";
+import { marketingSlotKey } from "./piece-work";
 import { marketingKeptAll } from "./talks-read";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
@@ -58,12 +59,15 @@ export async function marketingIdsCheck(env: MarketingToolEnv,
   const mine: MarketingWork = task;
   const theirs = new Set<string>();
   const own = new Set<string>();
+  const named = marketingOrdersOf<MarketingWork>(
+    l.records.map((r) => r.record));
   for (const { record } of l.records) {
     // a campaign goes on into its order's next month under its name; a
     // slot id is new in every period
     const same = artifact === "paid-media-plan" && record.jobNumber
       && task.jobNumber ? record.jobNumber === task.jobNumber
-      : marketingSameWork(record, mine) && record.period === task.period;
+      : marketingSameOrder(record, mine, named) === "yes"
+        && record.period === task.period;
     for (const k of keysOf(artifact, record.body as Body).keys()) {
       (same ? own : theirs).add(k);
     }

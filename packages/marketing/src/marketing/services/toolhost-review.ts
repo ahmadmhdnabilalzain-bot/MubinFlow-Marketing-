@@ -4,8 +4,8 @@
 // the hash is that of the latest final of the piece, the analysis
 // stored for that file holds a viewer report, `none` is refused when a
 // final exists, and the platform expert read is by the right person.
-import { marketingPostWork, marketingSameWork, type MarketingWork }
-  from "./piece-work";
+import { marketingPostWork, type MarketingWork } from "./piece-work";
+import { marketingRowsOf } from "./order-of";
 import {
   MARKETING_ATTENTION_QUESTIONS, type MarketingArtifactSubmitInput,
 } from "@payroll/contract";
@@ -249,9 +249,9 @@ export async function marketingAttentionShown(r: Reads, client: string,
   const key = item?.type === "calendar-slot"
     ? marketingSlotKey(item.id) : item?.id;
   const docs = await r.list(client, "document", (d) =>
-    d.envelope.artifact === "review-decision" && d.key === key
-    && marketingSameWork(d, work ?? {}));
-  const top = docs.ok ? docs.records.map((x) => x.record).sort((a, b) =>
+    d.envelope.artifact === "review-decision" && d.key === key);
+  const top = docs.ok ? marketingRowsOf(docs.records.map((x) => x.record),
+    work ?? {}).mine.sort((a, b) =>
     b.envelope.version - a.envelope.version)[0] : undefined;
   const rows = (top?.body as { attentionReview?: { onViewer?: unknown } })
     ?.attentionReview?.onViewer;

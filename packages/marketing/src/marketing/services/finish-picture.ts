@@ -2,7 +2,7 @@
 // signed production plan designed the piece for, and the brand
 // colours of the signed design specification. The agent names
 // neither; a plan or design that says nothing is a refusal.
-import { marketingOwnPeriod, marketingSameWork } from "./piece-work";
+import { marketingMine, marketingThisPeriod } from "./piece-work";
 import { MARKETING_FINISH_PASS } from "@payroll/contract";
 import type { FinishJob } from "./finish-types";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
@@ -16,11 +16,11 @@ type Doc = { envelope: { version: number }; body: unknown };
 async function latest(env: MarketingToolEnv, artifact: string,
   piece: string): Promise<Doc | "unread" | undefined> {
   const l = await marketingKeptAll(env.ports.store, env.run.client,
-    "document", (d) => d.envelope.artifact === artifact && d.key === piece
-    && marketingSameWork(d, env.run.task));
+    "document", (d) => d.envelope.artifact === artifact && d.key === piece);
   if (l.is === "unread") return "unread";
-  return marketingOwnPeriod(l.records.map((r) => r.record),
-    env.run.task.period).map((d) => d as unknown as Doc)
+  return (await marketingMine(env.ports.store, env.run.client, piece,
+    marketingThisPeriod(l.records.map((r) => r.record), env.run.task.period),
+    env.run.task)).map((d) => d as unknown as Doc)
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
 }
 

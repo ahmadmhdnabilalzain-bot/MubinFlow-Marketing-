@@ -1,7 +1,7 @@
 // What our team said of one film: who, when, for exactly this file and
 // this version of the piece. Written once, so of two answers one stands;
 // a new version or other bytes have no record and are unwatched.
-import { marketingSameWork, type MarketingWork } from "./piece-work";
+import { marketingRowsOf, type MarketingWork } from "./order-of";
 import {
   MarketingClientId, marketingProse, Timestamp,
 } from "@payroll/contract";
@@ -45,10 +45,10 @@ export async function marketingFilmVersion(r: Reads, client: string,
   const l = await r.list(client, "document", (d) =>
     d.envelope.artifact === "video-deliverable"
     && d.envelope.status === "released"
-    && d.key !== undefined && marketingSlotKey(d.key) === key
-    && marketingSameWork(d, work));
+    && d.key !== undefined && marketingSlotKey(d.key) === key);
   if (!l.ok) return "unread";
-  const all = l.records.map((x) => x.record.envelope.version);
+  const all = marketingRowsOf(l.records.map((x) => x.record), work).mine
+    .map((d) => d.envelope.version);
   return all.length === 0 ? undefined : Math.max(...all);
 }
 
