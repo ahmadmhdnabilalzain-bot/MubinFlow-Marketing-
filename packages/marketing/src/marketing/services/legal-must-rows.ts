@@ -87,6 +87,12 @@ async function permitRow(store: MarketingStore,
     && marketingLinesMissing(st).includes("permits")) return true;
   const words = said.split(",")
     .map((n) => st.turns[Number(n)]?.text ?? "").join("\n").trim();
+  // still unclear after a marked asking: what was asked stands beside it
+  const put = unclear && st.permitAsked !== undefined
+    ? st.turns[st.permitAsked] : undefined;
+  const asking = put ? `We asked: ${quoted(st.turns
+    .filter((t) => t.from === "agent" && t.at === put.at)
+    .map((t) => t.text).join(" "))} ` : "";
   const r = await store.transaction(client, async (tx) => {
     for (let n = 0; ; n += 1) {
       const id = permitRowId(client, order, n);
@@ -109,7 +115,8 @@ async function permitRow(store: MarketingStore,
       return tx.create(client, "task", marketingMustRow(client, id, at,
         `Permit question (order ${order}): the client's answer has no `
         + `permit number${unclear ? " and is still unclear" : ""}. `
-        + `Their words: ${quoted(words || held?.value || "")} Check `
+        + `${asking}Their words: ${
+          quoted(words || held?.value || "")} Check `
         + "whether this order's subject needs one. Nothing waits on "
         + "this row.", jobs.records[0]?.record.number));
     }

@@ -101,10 +101,11 @@ describe("the permit", () => {
       ready(noLicence, { words: "A dental clinic in Dubai", id: "health" })]);
     await rig.chat.start(OPEN);
     const r = await rig.chat.reply(CLIENT, "A dental clinic");
-    expect(r).toMatchObject({ ok: false, code: "agent-refused" });
+    // the seat never asks it: the app does, and nothing is ready
+    expect(r.ok && r.state.ready).toBe(false);
     const st = await rig.chat.state(CLIENT);
     if (!st.ok) throw new Error("no state");
-    expect(st.record.notice).toMatch(/permits/);
+    expect(st.record.turns.at(-1)!.text).toMatch(/needs a permit/);
     expect(marketingChatMissing(st.record)).toEqual(["permits"]);
     // a software house needs no permit (5dq)
     const soft = { ...st.record, sector: "software" };
