@@ -51,7 +51,13 @@ export async function marketingKeyWorks(ops: MarketingStoreOps,
     .map((d) => ({ jobNumber: d.jobNumber, period: d.period,
       date: d.envelope.date }))
     .sort((a, b) => at(a).localeCompare(at(b)));
-  return marketingOrdersOf(all);
+  // one calendar is one order: a calendar with no job beside another
+  // order's of its month is not that order
+  const cals = l.records.map((r) => r.record).filter((d) =>
+    d.envelope.artifact === "content-calendar");
+  const two = new Set(cals.filter((d) => !d.jobNumber && cals.some((x) =>
+    x.jobNumber && x.period === d.period)).map((d) => d.period));
+  return marketingOrdersOf(all, (w) => two.has(w.period));
 }
 
 /** The key the piece records of one order's `key` are filed under: the
@@ -76,6 +82,16 @@ export async function marketingPostIdFor(ops: MarketingStoreOps,
   }
   const job = have.ok ? have.record.jobNumber : undefined;
   if (job && job === cal.jobNumber) return plain;
+  // two calendars naming a slot are two posts, whatever is on record
+  const l = await ops.list(client, "document", (d) =>
+    d.envelope.artifact === "content-calendar" && names(d as Named, marketingSlotKey(slot.id)));
+  if (!l.ok) throw new Error(marketingUnreadNote(client,
+    "the document records").why);
+  const theirs = new Set(l.records.map((r) => r.record.jobNumber ?? ""));
+  if (have.ok && theirs.size > 1 && (job !== undefined || theirs.has(""))) {
+    return job === cal.jobNumber ? plain : marketingKeyedId("post", client,
+      slot.id, slot.platform, marketingWorkTag(cal));
+  }
   const key = await marketingPieceKeyIn(ops, client, slot.id, cal);
   const own = key === slot.id
     && (!job || !cal.jobNumber);

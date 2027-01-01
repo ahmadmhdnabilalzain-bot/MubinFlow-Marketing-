@@ -36,9 +36,11 @@ export const signedWork = async (r: R, job?: string, period?: string) => {
 /** An export, filed as the finishing tool files it; `work` undefined is
  * an act of the code before acts carried their order. */
 export async function exported(r: R, of: { piece?: string; n?: number;
-  work?: string | undefined; docVersion?: number; at?: string },
+  work?: string | undefined; docVersion?: number; at?: string;
+  key?: string },
   file: string) {
-  const piece = await marketingPieceIdFor(S(r), r.client, KEY,
+  const key = of.key ?? KEY;
+  const piece = await marketingPieceIdFor(S(r), r.client, key,
     "video-deliverable", of.piece ? { jobNumber: of.piece } : undefined);
   const w = await marketingRecordAct(S(r), { client: r.client, piece,
     pass: "video-deliverable", n: of.n ?? 1, act: "export",

@@ -4,7 +4,7 @@ import type { MarketingFinishingAct, MarketingPost,
   MarketingStoredDocument } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 import { marketingPieceIdOf } from "./piece-id";
-import { marketingOrderSaid, marketingOrdersOf, marketingSameOrder,
+import { marketingOrderSaid, marketingSameOrder,
   marketingTagWork, marketingWorkTag, type MarketingWork }
   from "./order-of";
 import { marketingKeyWorks, marketingPieceKeyIn, marketingSlotKey }
@@ -42,8 +42,9 @@ async function madeFor(s: MarketingStoreOps, client: string, key: string,
     .map((r) => r.record.task));
   for (const rows of [tasks.records.map((t) => t.record)
     .filter((t) => ran.has(t.id)), docs.records.map((d) => d.record)]) {
-    const [one, ...more] = marketingOrdersOf<MarketingWork>(rows);
-    if (one && more.length === 0) return one;
+    // one name only: records with a job and without are never joined
+    const names = new Set(rows.map(marketingWorkTag));
+    if (names.size === 1) return rows[0]!;
   }
   return {};
 }
@@ -76,7 +77,11 @@ export async function marketingPostFiles(s: MarketingStoreOps,
       const subject = `order export ${piece} ${a.n}`;
       if (same === "unknown") {
         const said = await marketingOrderSaid(s as never, client, subject);
-        if (said) same = said === cal.jobNumber ? "yes" : "no";
+        if (said) {
+          // an answer naming no order on record is the jobless one's
+          same = said === cal.jobNumber || !cal.jobNumber
+            && !named.some((w) => w.jobNumber === said) ? "yes" : "no";
+        }
       }
       if (same === "yes") all.push(a);
       if (same === "unknown") {

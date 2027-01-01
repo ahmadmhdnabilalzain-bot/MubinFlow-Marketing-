@@ -32,15 +32,16 @@ export const marketingTagWork = (tag: string): MarketingWork =>
   /^C-\d{4}-J\d{3}$/.test(tag) ? { jobNumber: tag } : { period: tag };
 
 /** The orders a set of records speaks of, in their order. What names no
- * job is one of the jobbed orders of its period, where there is one. */
+ * job is one of the jobbed orders of its period, where there is one, save
+ * where `apart` says it is an order of its own. */
 export function marketingOrdersOf<T extends MarketingWork>(
-  rows: readonly T[]): T[] {
+  rows: readonly T[], apart: (w: T) => boolean = () => false): T[] {
   const jobbed = rows.filter((w) => w.jobNumber);
   const near = (a: T, b: T) => !a.period || !b.period
     || a.period === b.period;
   return rows.filter((w, i) => w.jobNumber
     ? rows.findIndex((x) => x.jobNumber === w.jobNumber) === i
-    : !jobbed.some((x) => near(x, w))
+    : (apart(w) || !jobbed.some((x) => near(x, w)))
       && rows.findIndex((x) => !x.jobNumber && near(x, w)) === i);
 }
 
