@@ -107,6 +107,8 @@ async function firstMessage(p: Page, intake: string, words: string) {
     await p.locator('[data-testid="reply"] form button').first().click();
     return;
   }
+  // the file form is behind the card's "attach" line: open it first
+  await p.locator('[data-testid="reply"] details summary').click();
   const form = p.locator("form", { has: p.locator("input[name=files]") });
   const logo = logoFile();
   await form.locator("input[name=files]").setInputFiles({ name: logo.name,
