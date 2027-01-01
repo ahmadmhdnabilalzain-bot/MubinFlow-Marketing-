@@ -41,10 +41,25 @@ export async function stillWaits(t, who) {
   if (!t.turns) return false;
   const r = await records();
   const due = r.marketingTalkDueAt(t, who);
-  if (due === undefined) return Boolean(t.ruler);
+  if (due === undefined) {
+    // talks.ts holds what a ruled talk has still to be done
+    const { marketingTalkDue } = await import(
+      '../../packages/engine/src/marketing/talks.ts');
+    return Boolean(t.ruler) && !refusedSince(r, t, who, marketingTalkDue);
+  }
   // a talk filed before calls were kept has them read from its turns
   return r.marketingTalkCalls(t).some((c) => c.by === who)
     && r.marketingTalkNotYet(t, who, now());
+}
+
+/** The engine does not time the manager's second word on work refused
+ * after its ruling was confirmed: it is asked where the manager was never
+ * called, or answered and the work was refused since. */
+function refusedSince(r, t, who, due) {
+  if (who !== t.ruler || !due(t)) return false;
+  const last = r.marketingTalkCalls(t).filter((c) => c.by === who).at(-1);
+  return !last || (last.end === 'answered' && t.turns.slice(last.seen)
+    .some((x) => x.by === t.asker && x.refusal && !x.silent));
 }
 
 /** `read` of `who`'s answer to `ask()`, asked once. The call is on the

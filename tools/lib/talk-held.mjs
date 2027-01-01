@@ -1,6 +1,6 @@
 // When a ruled talk is held and by whose silence, what releases it, and
 // how many tries the ruled work has had.
-import { ASKS } from './talk-question.mjs';
+import { answeredBefore, ASKS } from './talk-question.mjs';
 import { onFile, TRIED } from './work-print.mjs';
 import { askerOwes } from './talk-asker.mjs';
 import { askManagerAgain, managerOwes, marked,
@@ -106,12 +106,20 @@ export const silent = (t) => (silentHeld(t)
 export const held = (t) => silentHeld(t) || managerOwes(t)
   || (waits(t) && (spent(t) || onFile(t)));
 
+/** Resting on a question already answered: nothing is filed for it, and a
+ * person frees it as they free a hold. */
+export const resting = (t) => {
+  const x = t.turns.at(-1);
+  return t.state !== 'confirmed' && x?.kind === 'again'
+    && answeredBefore(t, x.by, x.text);
+};
+
 /** The talk with its hold released: fresh tries under the same limits,
  * `words` filed as `by`'s own turn. Called by the answer to the talk-held
  * alarm and nothing else; the caller saves what it gets. */
 export function reopen(t, words, by = 'person') {
   // a run that died while asking again left the row and no refusal yet
-  if (!held(t) && !t.turns.at(-1)?.reasked) {
+  if (!held(t) && !resting(t) && !t.turns.at(-1)?.reasked) {
     throw new Error(`talk ${t.id} is not held: nothing to reopen`);
   }
   const text = String(words ?? '').trim();
