@@ -31682,15 +31682,19 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/job-of.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// made from. Named only where they agree: a number is ",
-    "never guessed. ⏎ * where that names none (an old record is ",
-    "never guessed). A row's step,"
+    "never guessed. ⏎ /** Job numbers by their number: J1000 ",
+    "after J999, never by text. */"
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/job-numbers-",
+     "long.test.ts"
+    ],
     [
      "packages/marketing/tests/marketing/services/order-starts",
      ".test.ts"
