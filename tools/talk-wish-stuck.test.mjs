@@ -15,7 +15,7 @@ const BAD = { caption: 'Come and see it' };
 const GOOD = { caption: 'Come and try it' };
 
 test('a ruled, unconfirmed wish talk can still end', async () => {
-  const held = {};
+  const held = { talks: jobTalks() };
   let willing = false;
   let asked = 0;
   const say = async (_seat, system) => {
@@ -67,7 +67,8 @@ function homed(talks = []) {
   return { talks, rows: () => (order.approvals ?? []).map((x) => x.talk) };
 }
 
-test('held, then asked again by the run after a crash', async () => {
+test('held, then asked again by the run after a crash', async (tc) => {
+  tc.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const o = { willing: false, asked: 0, stands: true };
   const held = { talks: jobTalks() };
   const first = await pass(o, held, async () => BAD);
@@ -76,6 +77,8 @@ test('held, then asked again by the run after a crash', async () => {
   const home = homed(JSON.parse(JSON.stringify(held)).talks);
   o.willing = true;
   o.asked = 0;
+  // the side's next call is due 10 minutes after its last, not before
+  tc.mock.timers.tick(11 * 60_000);
   const told = [];
   const second = await pass(o, home, async (_p, why) => {
     told.push(why.join(' | '));
