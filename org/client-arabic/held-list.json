@@ -110,6 +110,8 @@
   "app-client-chat.file-secret",
  "app-client-chat.file-unread",
   "app-client-chat.late-words",
+  "app-client-chat.logo-colours-ask",
+  "app-client-chat.logo-colours-team",
   "app-client-job.change-first",
   "app-client-job.held-note",
   "app-client-job.held-step",

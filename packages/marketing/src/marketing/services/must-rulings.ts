@@ -8,6 +8,8 @@ import type { MarketingStore } from "../ports";
 import { marketingAskAnswer, marketingAskGiven } from "./asked-row";
 import { marketingKeyedId } from "./common";
 import { marketingIntakeLine } from "./intake-lines";
+import { marketingColourRowId, marketingColoursIn,
+  marketingColoursRuled } from "./intake-logo-colours";
 import { marketingLegalRowId, marketingMustConsent }
   from "./legal-must-rows";
 
@@ -87,7 +89,19 @@ export async function marketingMustRuled(store:
     musts: { ...next.musts, [line]: { ...m, ruling: { row: id,
       by: row.record.agent, answer: answer!, ...held } } } };
   }
-  return earlierRuled(store, next);
+  return marketingColoursRuled(store, await earlierRuled(store, next));
+}
+
+/** Whether the row waits on a logo's colours. */
+async function coloursRow(store: Pick<MarketingStore, "get">,
+  client: string, id: string): Promise<boolean> {
+  for (const service of MARKETING_INTAKE_SERVICES) {
+    const had = await store.get(client, "intake-chat",
+      marketingChatKey(client, service));
+    if (had.ok && had.record.logoColours?.team
+      && marketingColourRowId(had.record) === id) return true;
+  }
+  return false;
 }
 
 /** The chat and the line a row waits on, if it is a must's row. */
@@ -130,6 +144,10 @@ async function noted(store: MarketingStore, client: string, id: string,
  * row ends only on "settled: ...", a consent's only on the client's yes. */
 export async function marketingRowAnswer(store: MarketingStore,
   client: string, id: string, answer: string): Promise<boolean> {
+  if (await coloursRow(store, client, id)
+    && marketingColoursIn(answer).length === 0) {
+    return noted(store, client, id, answer);
+  }
   const on = await waiting(store, client, id);
   // an earlier road's row may outlive its chat: it waits all the same
   const held = on !== undefined

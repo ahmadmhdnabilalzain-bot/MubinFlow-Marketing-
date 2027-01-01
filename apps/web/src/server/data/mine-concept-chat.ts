@@ -18,7 +18,8 @@ type Body = Parameters<Say["conceptSay"]>[5];
 type Doc = { jobNumber?: string; envelope: { artifact: string;
   version: number }; body: Body & Record<string, unknown> };
 
-export type ConceptChatView = { turns: { from: string; text: string }[];
+export type ConceptChatView = {
+  turns: { from: string; text: string; files?: string[] }[];
   pending: { concept: string; change: string } | null };
 
 /** The newest concept document of a job: what the client was shown. */

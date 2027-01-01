@@ -1,7 +1,7 @@
 // One file a client hands over in the chat: kept, then read and looked
 // at. A seat that is silent leaves it waiting: it is never "could not be
 // read" for that, and it is read again when the chat is next taken up.
-import {
+import { MARKETING_INTAKE_FIELDS,
   marketingClientLine, type MarketingIntakeChatState,
   type MarketingIntakeUpload,
 } from "@payroll/contract";
@@ -87,7 +87,7 @@ async function recorded(d: MarketingIntakeChatDeps, st: State,
     summary: r?.ok ? summaryOf(r.text) : summaryOf(saw),
     ...(u.field ? { field: u.field } : {}),
     ...(look ? { look } : {}),
-    ...(colours?.length ? { colours } : {}) } satisfies
+    ...(colours ? { colours } : {}) } satisfies
     MarketingIntakeUpload;
 }
 
@@ -183,4 +183,26 @@ function summaryOf(text: string): string {
   const [first = "", ...rest] = marketingWordParts(text,
     SUMMARY_HELD - IN_FILE.length);
   return rest.length === 0 ? first : `${first}${IN_FILE}`;
+}
+
+/** A logo on file that was never read for colours (an older record, or
+ * no reader then) is read now from the kept file. None found, or the
+ * file not read, stands as none: it is asked about, never stuck. */
+export async function marketingLogoRead(d: MarketingIntakeChatDeps,
+  st: MarketingIntakeChatState, t: {
+    floor?: { field: string; file?: string | undefined }[] | undefined;
+    brandSource?: unknown }): Promise<MarketingIntakeChatState> {
+  if (!MARKETING_INTAKE_FIELDS[st.service].brandSource
+    || st.brandSource?.kind === "existing") return st;
+  const b = t.brandSource as { logo?: { file?: unknown } } | undefined;
+  const named = new Set([b?.logo?.file, st.floor["logoFiles"]?.file,
+    t.floor?.find((f) => f.field === "logoFiles")?.file].flat());
+  const uploads = await Promise.all(st.uploads.map(async (u) => {
+    if (u.colours || !named.has(u.ref) && !named.has(u.name)) return u;
+    const kept = await d.ports.files.read(st.client, u.ref);
+    const colours = kept.ok
+      ? await d.colours?.(kept.bytes, extOf(u.name)) : undefined;
+    return { ...u, colours: colours ?? [] };
+  }));
+  return { ...st, uploads };
 }
