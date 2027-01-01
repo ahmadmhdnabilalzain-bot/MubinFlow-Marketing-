@@ -33,10 +33,21 @@ function promotedOf(docs: readonly Doc[]): string[] {
       "promotedProducts"))])];
 }
 
-/** The stock holds of what the plan and the build promote. */
+/** One order's stock holds: its own documents and those of none. */
+function holdsOf(docs: readonly Doc[]): StockHold[] {
+  const brief = latest(docs, "client-brief", true);
+  return brief === undefined ? []
+    : marketingStockHolds(brief.body, promotedOf(docs));
+}
+
+/** The stock holds of what each order's plan and build promote: a newer
+ * document of one order never lifts another's hold. */
 export function marketingStoredFactsOf(docs: readonly Doc[]):
   { stockHolds: StockHold[] } {
-  const brief = latest(docs, "client-brief", true);
-  return { stockHolds: brief === undefined ? []
-    : marketingStockHolds(brief.body, promotedOf(docs)) };
+  const jobs = [...new Set(docs.flatMap((d) => d.jobNumber ?? []))];
+  const views = jobs.length < 2 ? [docs] : jobs.map((job) => docs.filter(
+    (d) => d.jobNumber === undefined || d.jobNumber === job));
+  const holds = new Map(views.flatMap(holdsOf).map((h) =>
+    [`${h.product}/${h.why}`, h]));
+  return { stockHolds: [...holds.values()] };
 }

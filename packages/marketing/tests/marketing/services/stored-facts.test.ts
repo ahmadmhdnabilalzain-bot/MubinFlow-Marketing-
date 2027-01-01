@@ -31,4 +31,13 @@ describe("what stock holds read from the stored documents", () => {
     expect(marketingStoredFactsOf([draft]))
       .toEqual({ stockHolds: [] });
   });
+  it("keeps one order's hold when another's brief is newer", () => {
+    const of = (jobNumber: string, d: any) => ({ ...d, jobNumber });
+    const plan = doc("paid-media-plan", 1, { creativeAndOffer: {
+      promotedProducts: ["Infant sleep basket"] } }, "draft");
+    const later = doc("client-brief", 101, { offerAndSalesProcess: {} });
+    expect(marketingStoredFactsOf([of("C-0001-J001", brief),
+      of("C-0001-J001", plan), of("C-0001-J002", later)]).stockHolds)
+      .toEqual([{ product: "Infant sleep basket", why: "out-of-stock" }]);
+  });
 });
