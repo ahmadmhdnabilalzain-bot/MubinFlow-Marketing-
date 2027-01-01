@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2027-01-01T04:32Z
+Updated: 2027-01-01T06:13Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 and task 3 are on main, nine proofs there passed; two mends are open. File
@@ -35,7 +35,7 @@ stands here or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 1 JANUARY 2027, 04:32Z
+## NOW, 1 JANUARY 2027, 06:13Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, its
   tree equal to the version checked (4165e32c28, 77 parts of 77 green) and
@@ -43,24 +43,30 @@ stands here or in the files below.
 - STEP 2 AND TASK 3 ARE NOT "DONE". All nine proofs on main PASS
   (`docs/verification/task3-proof/after-main-*`). Main's own check: run
   52976420617, second start: 77 of 77 green at 16:36Z.
-- THREE MENDS go in before they are done, all from task 4's 920c6363e8. None
-  is ready; the independent looks sent each back:
+- THREE MENDS go in before they are done, all from task 4's 920c6363e8:
   1. First chat, `claude/w-chat-gates` 534e8e25f1 (2gk4rTo8o345jBYriQ).
   Ruled: a must is never closed by repeating; code never judges meaning; "no
   licence" where the sector needs one keeps payment SHUT, one row; a permit
-  answered as none closes, one row, holds nothing (4gk); an answer changed
-  with no new yes opens nothing: EVERY writer refuses or reopens. Two looks
-  passed its rules. Its last long runs go; then a short last look.
-  2. Talks. THE RULE stands at the head of `talk-calls.ts`. packages/:
-  `claude/w-talk-tests` 5e1be31940, done. tools/: two workers,
-  `claude/w-talk-whole` 00a9e5993e (2fPSbuzpABQ3phnLpj) and
-  `claude/w-talk-whole-2` 14bd964b (2ctvoXV3EVDzgLyXeZ). The second joins
-  both, mend 3 and 50f4702169 on ITS branch and names the head; the lead
-  starts check.yml on it by hand. Run 53070738771 (35 parts red) was on an
-  older head: the app build is mended since. Then the looker's walk.
-  3. A ruler's words, `claude/w-talk-asks` 860d4bfed8 (2ejoSGLxYuHDmuktdC).
-  Second look: no leak on any road; holds that should not be, rows that
-  stay open: six points are with it. Then a short last look.
+  answered as none closes, one row, holds nothing (4gk); EVERY writer of a
+  changed answer refuses or reopens. All its own suites pass; 5 tools tests
+  and packages/road (a logo line with no file) are being mended; then a
+  short last look.
+  2. Talks. THE RULE stands at the head of `talk-calls.ts`. Run 53090040538
+  on e343e36806 (the first join): 48 of 81 parts green, all 14 tools parts
+  red, about 180 tests. Four workers share them: `claude/w-talk-whole`
+  b44c5c04d3 (2fPSbuzpABQ3phnLpj: parts 1 3 5 7 11 13), -2
+  62979261f9 (2ctvoXV3EVDzgLyXeZ: 2 6 8), -3 f599cdc63f
+  (2dZBSRezTd2M5ezsYT: 10 12 14, kill walks), -4 63efe1975a
+  (2gXixRDe4RrbHqewgN: 4 9). Each merges the others. Mended so far: the app's
+  500 (order-words.ts pulled the making flow in), a confirmed ruling never
+  acted on, an open talk held with no row, a release that asked nobody.
+  RULED 05:45Z: a side's yes holds only for a ruling with the SAME words on
+  the SAME work; any other new ruling: both are asked. The lead's walk of
+  600 random talks was clean on 26c5d817ba; it runs again on bcb8c3232f.
+  Then one joined head, the full check by hand, the walk once more.
+  3. A ruler's words, `claude/w-talk-asks` d5ecd81e2e
+  (2ejoSGLxYuHDmuktdC). Last look: five of six hold, no leak; the last
+  point and two small ones are mended; its full suites run.
 - RULED 04:25Z, for mend 3 and task 4 alike: a piece or matter belongs to
   the PAID order of its service that ran ON ITS DATE; an ended order counts
   for its own time only; two alike or none: held, one row, the team names
@@ -68,10 +74,8 @@ stands here or in the files below.
 - TESTS BOUND TO A DECEMBER DATE are red since 1 January, on main too
   (par-kill in packages/pilot, run by the lead on main): the test's clock is
   pinned inside its period, the product is never changed for it.
-- The check now has 81 parts: package suites over 24 shards, 50f4702169.
-- The limit of running sessions of the account is shared with their jewelry
-  project (never touched). A worker that gets no machine is asked again by a
-  short message; a finished worker's machine takes the next unit.
+- The account's limit of sessions is shared with their jewelry project
+  (never touched). A worker with no machine: ask again by a short message.
 - How to run them: `docs/briefs/next-lead/2-proof.md`, with
   `claude/w-prove` a15e6052e4, then step 2's `proof-tools.patch`, then
   `docs/verification/task3-proof/runner-mends.patch` (after the clean-up
@@ -79,18 +83,20 @@ stands here or in the files below.
   date, not the product: a stand-in seat gives its points, a silent one
   carries the mark `noAnswer`, an order is placed without the old tiers.
 - Task 4: `claude/w-every-task-2` 6afa8cf88d: 960 tasks listed. An
-  independent look asked for more; `claude/w-task-doors` 50500285ee (an
+  independent look asked for more; `claude/w-task-doors` 95c9c1b51c (an
   agent inside the lead's session, tree rev4): one door for each kind of
   task; ONE function says same order, yes, no or unknown; unknown waits
-  with one row, never guessed, never lost; random orders as a test. Two
-  looks: not yet; round 5 runs, then the same looker a third time. Then the
-  three mends and the doors join into w-every-task-2: quick doors, proof on
-  that head, one pull request, check, merge, proof on main. Tell the owner
-  of the duties no step does (private notes).
-- Task 5: `claude/w-clean-code` 88df5cee44 (2dqaQxp1hYZsZcdyPA). Third look
-  (2dZBSRezTd2M5ezsYT): no red of its own; five small leftovers are with the
-  builder, and about 870 tools test files. Joined last, after task 4, on a
-  clash take theirs and run its delete tool again; own check, merge, proof.
+  with one row, never guessed, never lost. Third look: not yet, six points
+  (an order replaced in mid-month got no calendar: a start's identity
+  carries the ORDER, never its place); round 6 runs, then the same looker.
+  Then the three mends and the doors join into w-every-task-2: quick doors,
+  proof on that head, one pull request, check, merge, proof on main. Tell
+  the owner of the duties no step does (private notes).
+- Task 5: `claude/w-clean-code` 0ee55bbd30 (2dqaQxp1hYZsZcdyPA). Third
+  look: no red of its own; its five leftovers are done. GitHub's full check
+  runs on it: 53098348707. Joined last, after task 4; on a clash take
+  theirs and run its delete tool again; a short last look
+  (2dZBSRezTd2M5ezsYT), own check, merge, proof.
   A thing stays only with a live caller, a sold line or an order; skills/ is
   not touched (and is no caller); kept screens: Insurance Brokers and
   Projects only (5do).
@@ -101,12 +107,10 @@ stands here or in the files below.
   main (never the 233 old ones); the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker; save this file, tell the owner,
   WAIT for their next word (5eo).
-- Every worker is a sub-session of this one (list_sessions); its brief is in
-  `docs/briefs/day-30/` and names its branch. The shared trunk is
-  `claude/w-closed-loop`; the lead's branch is kept equal to it.
-- A push of notes: [skip ci]. The whole check of any branch by hand: the
-  workflow check.yml has a dispatch. Push nothing to a branch while its
-  check runs.
+- Every worker is a sub-session of this one; briefs: `docs/briefs/day-30/`.
+  The trunk `claude/w-closed-loop` is kept equal to the lead's branch.
+- A push of notes: [skip ci]. The check of a branch by hand: check.yml's
+  dispatch, 81 parts. Push nothing to a branch while its check runs.
 - Tools tests run ONLY through `node tools/tmp.mjs --tsx node --test ...`:
   a plain start has no stand-in for the points and is red for nothing. Run
   `npm run gen:text` after EVERY change of this file.
@@ -137,8 +141,7 @@ Merges: first 75bd4e8a (23 agents), second 030b8e90 (step 1, pull request
 70), third 97cef1d343 (step 2, pull request 71), fourth 34e8e7c494 (task 3,
 pull request 72). MAIN IS 34e8e7c494. Then task 4, the clean-up.
 
-- Main now reads the records of older code; older code does not read what
-  main writes: never roll back over a store. No client exists yet.
+- Older code cannot read what main writes: never roll back over a store.
 
 ## STEP 2, WHAT NEVER GOES IN
 
@@ -161,8 +164,8 @@ and commit from before 25 December 2026, 00:45 UTC, that is not on main;
 233 branches, the known ones named below. No message, no resuming, no
 merge, no pick of a commit, no deleting, until the owner says so in chat.
 An older line anywhere that says one of them "waits to join" is void. No
-commit written before that time is in a version now being made (checked
-26 December, 04:41Z, 16 versions); `tools/old-work.test.mjs` refuses one.
+commit written before that time is in a version now being made;
+`tools/old-work.test.mjs` refuses one.
 Main itself was built on the work of 23 to 25 December (merge 1).
 `w-clear-out` a1f64c9cd0 is shut too.
 Prefix claude/w-, session prefix session_013JoX; each session is idle.
@@ -227,7 +230,6 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
   the endpoint `gpu-studio`. Nothing in the store is deleted.
 - LATER, on their word: packages/site-deploy still publishes a client's
   site; we never host (4qt). Never join `claude/w-measured-costs`.
-- Ledger row 5el is due 1 January.
 - Ledger rows of step 2 (5df, 5dg, 5ea, 5eb, 5ed to 5ek) are due 10
   January 2027, moved by 5ek; paused work 15 January. The ledger's test
   goes red the day after: settle them, or ask the owner for a new day.
