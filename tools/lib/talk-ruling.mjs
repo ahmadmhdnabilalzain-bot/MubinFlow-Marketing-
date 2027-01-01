@@ -1,33 +1,36 @@
 // The manager's ruling and what is done with it: the two moves of a talk
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
+import { isSilence } from './seat-silence.mjs';
 import { asTalk } from './paid-held.mjs';
 import { asRuling } from './ruling-model.mjs';
-import { ASKINGS, askUntil } from './talk-ask.mjs';
+import { askUntil, NotDue, recorded, stillWaits }
+  from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
 import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
 import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
   tookBack } from './talk-second.mjs';
 import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, PAID_TRIED, reasked,
-  reopen, silent, silentHeld, spent, TRIED } from './talk-held.mjs';
+  reopen, sideHeld, silent, silentHeld, spent, TRIED } from './talk-held.mjs';
 import { askerNo, unasked, unlifted } from './talk-state.mjs';
 import { orderOf } from './ruled-order.mjs';
 import { missingFiles } from './work-read.mjs';
 import { changedSays, changedSince, heldOnFile, notRulable, printsOf,
   releasedSince, rulable } from './work-print.mjs';
-import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
+import { NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
   from './talk-manager.mjs';
 import { watch } from './usage-watch.mjs';
-import { broken, BY_OUTCOME, holding, LOST, noted, Refused, unmet }
+import { Asked, broken, BY_OUTCOME, holding, LOST, noted, Refused, unmet }
   from './talk-by-outcome.mjs';
-export { broken, Refused };
+import { answeredBefore, askedBack } from './talk-question.mjs';
+export { Asked, broken, Refused };
 import { haveOf, LATER, ruleOf, takeBackOf, words }
   from './talks.mjs';
 import { acted, isOutcome, later, sameWork }
   from './talk-outcome.mjs';
 
-export { ASKINGS, askUntil };
+export { askUntil };
 export { against, AGREED, disowned, stopped, UNREAD }
   from './talk-against.mjs';
 export { held, makerOwes, NOTHING_NEW, reasked, reopen, silent, silentHeld,
@@ -39,25 +42,40 @@ export { held, makerOwes, NOTHING_NEW, reasked, reopen, silent, silentHeld,
 export const keepsRow = (t) => held(t) || unlifted(t) || unasked(t);
 export { PERSON_ASKS } from './talk-manager.mjs';
 
-/** The manager's ruling, asked once more where it does not say whether
- * the work stands. Each such answer is filed: two in all, over every run,
- * and after them nothing more is bought until a person asks again. */
+/** The manager's ruling, asked once a move. An answer that does not say
+ * whether the work stands is filed and holds the talk: the clock's wake,
+ * or a person, has it asked again. */
 export async function ruling(r, t, spec, at) {
-  const limit = askLimit(t);
   const stop = `talk ${spec.id}: ${t.ruler} gave no ruling of stands or `
     + 'not';
-  if (rulerAsks(t) >= limit) {
+  if (rulerAsks(t)) {
     throw new Error(`${stop}; the talk is kept for the clock or a person`);
   }
   // a call that only opens a talk has no one to ask
-  if (!spec.rule) return LATER;
+  if (!spec.rule || await stillWaits(t, t.ruler)) return LATER;
   // one ask a move: the mark is saved before the next is bought
   const work = await workNow(spec);
   // taken before the manager is asked: what they are shown
   const prints = printsOf(await inHand(spec));
-  const reply = await asTalk(() => asRuling(() => spec.rule(t), work), t);
-  if (reply === LATER) return LATER;
+  const end = await recorded(t, t.ruler);
+  // the record alone is saved: no row is filed for a call being made
+  await spec.save?.();
+  let reply;
+  try {
+    reply = await asTalk(() => asRuling(() => spec.rule(t), work), t);
+  } catch (e) {
+    // a ruling held for want of its order is a silence, not a failed call
+    end(isSilence(e) ? 'silent' : 'failed');
+    await spec.save?.();
+    throw e;
+  }
+  if (reply === LATER) {
+    end(undefined);
+    await spec.save?.();
+    return LATER;
+  }
   const v = ruleOf(reply);
+  end(v ? 'answered' : 'silent');
   if (v) {
     const m = r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
     // words that say nothing are no ruling: asked again, and counted
@@ -67,8 +85,10 @@ export async function ruling(r, t, spec, at) {
     }
   }
   const now = r.marketingTalkEvent(t, t.ruler, RULE_AGAIN, at());
+  // the reply goes back to the manager with the next asking
+  if (now !== t) now.turns.at(-1).reply = JSON.stringify(reply);
   return { ok: true, talk: now,
-    ...(rulerAsks(now) >= limit ? { stop: `${stop}; the talk is kept` } : {}) };
+    stop: `${stop}; the talk is kept for the clock or a person` };
 }
 
 /** The work as it stands now, as the channel holds it. A ruling is never
@@ -97,33 +117,81 @@ const answered = (now, spec, shown, file, read = ruleOf, asked) => askUntil(
   (x) => read(x) ?? undefined,
   () => file(now));
 
-/** True where a side's question waited for the talk to come back, and
- * has: asked again and still asking, it is answered now. */
-const cameBack = (t) => {
-  const turns = sinceRelease(t);
-  const i = turns.findLastIndex((x) => x.kind === 'again'
-    && x.by !== t.ruler);
-  return i > turns.findLastIndex((x) => x.kind === 'ruling')
-    && turns.slice(i + 1).some((x) => x.reasked);
-};
-
 /** One side's word on the ruling. A side does not refuse it: where it does
- * not confirm, its words are a question, the manager answers in full and
- * the side is asked again. The answer is the ruling as it now is, "stands"
- * and all. No count of questions ends the talk (LEDGER 5dg): a second
- * question, and any after the third ruling, waits for the talk to come
- * back, and the manager answers it then. `file` keeps each asking. */
+ * not confirm, its words are a question, the manager answers each new one
+ * in full and the side is asked again. The answer is the ruling as it now
+ * is, "stands" and all. No count of questions ends the talk (LEDGER 5dg):
+ * the very same question, already answered, rests on one row, and the
+ * engine's clock says when the manager is asked again. `file` keeps
+ * each asking. */
 export async function confirmHad(r, t, spec, at, file) {
-  if (silentHeld(t)) return LATER;
   // whose confirmation, not whose move: a no may be the manager's to answer
-  const who = r.marketingTalkSides(t)[0] ?? r.marketingTalkWaits(t)[0];
+  const owing = r.marketingTalkSides(t);
+  if (!owing.length) {
+    return silentHeld(t) ? LATER
+      : sideHad(r, t, spec, at, file, r.marketingTalkWaits(t)[0]);
+  }
+  // one side held never keeps the other from being asked
+  let out = LATER, broke, filed = t;
+  // what one side's asking put on record stays, however it ended
+  const keep = async (x) => {
+    filed = x;
+    await file(x);
+  };
+  for (const who of owing) {
+    const now = out === LATER ? filed : out.talk;
+    if (sideHeld(now, who).length
+      || !r.marketingTalkSides(now).includes(who)) continue;
+    let move;
+    try { move = await sideHad(r, now, spec, at, keep, who); } catch (e) {
+      broke ??= e;
+      continue;
+    }
+    // one side not yet due never keeps the other from being asked
+    if (move === LATER) continue;
+    if (!move.ok) return move;
+    out = out?.held ? { ...move, held: true } : move;
+    if (!out.held) break;
+  }
+  // thrown only where nobody moved: a move made is filed first
+  if (broke && out === LATER) throw broke;
+  const done = whole(out, filed);
+  // a ruling made in this pass after a side was asked goes to it at once
+  return done?.held && missed(r, done.talk, t.turns.length)
+    ? { ...done, held: false } : done;
+}
+
+/** True where a side that owes its word was last called before a ruling
+ * added at or past turn `from`. */
+function missed(r, t, from) {
+  const ruled = t.turns.map((x) => x.kind).lastIndexOf('ruling');
+  return ruled >= from && r.marketingTalkSides(t).some((who) => {
+    const last = (t.calls ?? []).findLast((c) => c.by === who);
+    return last !== undefined && last.seen <= ruled;
+  });
+}
+
+/** `out` with what was filed after its move: the words and the calls of a
+ * side whose own move never came stay on the talk. */
+function whole(out, filed) {
+  if (out === LATER || !out.talk) return out;
+  const more = (k) => (filed[k]?.length ?? 0) > (out.talk[k]?.length ?? 0);
+  if (more('turns')) return { ...out, talk: filed };
+  return more('calls')
+    ? { ...out, talk: { ...out.talk, calls: filed.calls } } : out;
+}
+
+/** The word of the one side `who`. */
+async function sideHad(r, t, spec, at, file, who) {
   let now = structuredClone(t);
   let shown = now;
   const ask = (seen, read, asked) => answered(now, spec, seen, file, read,
     asked);
   const owed = takeBackOwed(now);
-  const open = owed ? undefined : openQuestion(now);
-  const back = cameBack(now);
+  const unread = owed ? undefined : openQuestion(now);
+  // another side's question is the manager's own matter: this side is due
+  const open = unread?.startsWith(`${NO_ANSWER}${who}: `) ? unread
+    : undefined;
   if (owed || open) {
     let again;
     if (owed) {
@@ -131,7 +199,8 @@ export async function confirmHad(r, t, spec, at, file) {
     } else {
       const got = await ask({ ...now, answer: `${now.answer}\n\n${open}` });
       if (got === LATER) return LATER;
-      if (!got) return holding(now, at, who, open);
+      // nothing came: silence, woken by the clock like any other
+      if (!got) return holding(now, at, who, open, { silent: true });
       again = await ruledOnQuestion(r, now, open, got, at, ask);
     }
     if (again.later) return LATER;
@@ -143,11 +212,42 @@ export async function confirmHad(r, t, spec, at, file) {
     now = again.talk;
     shown = now;
   }
-  // one question answered a run; the next waits for the talk to come back
-  for (let n = 0; ; n += 1) {
+  // nobody is asked for now: what was said so far stays on the talk
+  const later = () => (now.turns.length > t.turns.length
+    ? { ok: true, talk: now, held: true } : LATER);
+  // the manager answers `said` and the talk goes on on that ruling; else
+  // `end` is what the step returns
+  const put = async (said) => {
+    const none = () => ({ end: holding(now, at, who,
+      `${NO_ANSWER}${who}: ${said}`, { silent: true }) });
+    const got = await answered(now, spec, now, file);
+    if (got === LATER) return { end: later() };
+    if (!got) return none();
+    const again = await ruledOnQuestion(r, now, `${who} asked: ${said}`,
+      got, at, ask);
+    if (again.later) return { end: later() };
+    if (again.silent) return none();
+    if (!again.ok) return { end: again };
+    now = again.talk;
+    shown = { ...now, answer: `${now.answer}\n\nYou asked: ${said}\n`
+      + `The manager answers: ${got.words}` };
+    return {};
+  };
+  // a new question still waiting is ruled on before its side is asked,
+  // whatever that side said after it
+  const ruled = now.turns.findLastIndex((x) => x.kind === 'ruling');
+  const waiting = r.marketingTalkNoes(now).includes(who)
+    && now.turns.slice(ruled + 1).find((x) => x.kind === 'again'
+      && x.by === who && !answeredBefore(now, who, x.text))?.text;
+  // where the manager is not to be asked, the side's own turn goes on
+  if (waiting && !await stillWaits(now, now.ruler)) {
+    const move = await put(waiting);
+    if ('end' in move) return move.end;
+  }
+  for (;;) {
     const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
       () => file(now));
-    if (h === LATER) return LATER;
+    if (h === LATER) return later();
     if (!h) return holding(now, at, who, `${who} gave no confirmation.`,
       { silent: true });
     const said = words(h.words, who);
@@ -155,28 +255,12 @@ export async function confirmHad(r, t, spec, at, file) {
     const no = r.marketingTalkRefused(now, who, said, at());
     if (!no.ok) return no;
     now = no.talk;
-    if (n || (!back && r.marketingTalkSlow(now))) {
-      // no refusal and no confirmation: the clock asks again (4rd)
-      return holding(now, at, who, `${who} still asks: ${said}`,
-        { silent: true });
+    if (answeredBefore(now, who, said)) {
+      // the question is on the talk: the engine's clock asks again
+      return { ok: true, talk: now, held: true };
     }
-    const got = await answered(now, spec, now, file);
-    if (got === LATER) return LATER;
-    if (!got) {
-      return holding(now, at, who, `${NO_ANSWER}${who}: ${said}`,
-        { silent: true });
-    }
-    const again = await ruledOnQuestion(r, now, `${who} asked: ${said}`,
-      got, at, ask);
-    if (again.later) return LATER;
-    if (again.silent) {
-      return holding(now, at, who, `${NO_ANSWER}${who}: ${said}`,
-        { silent: true });
-    }
-    if (!again.ok) return again;
-    now = again.talk;
-    shown = { ...now, answer: `${now.answer}\n\nYou asked: ${said}\n`
-      + `The manager answers: ${got.words}` };
+    const move = await put(said);
+    if ('end' in move) return move.end;
   }
 }
 
@@ -197,6 +281,7 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
   try {
     words = await watch(sent, () => make(order, t));
   } catch (e) {
+    if (e instanceof NotDue) return later();
     return broken(e, sent);
   }
   if (words === LATER) return later();
@@ -260,9 +345,13 @@ async function recheck(r, t, spec, at, file, act) {
   if (askerSpent(t)) return again(r, t, spec, at, file);
   const { made } = owedCheck(t);
   const now = structuredClone(t);
-  if (await act.check(now, made.words)) {
-    return r.marketingTalkActed(now, made, at());
+  let yes;
+  try { yes = await act.check(now, made.words); } catch (e) {
+    // not to be asked now: the made work stays, and no try is used
+    if (e instanceof NotDue) return LATER;
+    throw e;
   }
+  if (yes) return r.marketingTalkActed(now, made, at());
   if (muteKept(now, t.turns.length, made, at())) {
     return { ok: true, held: true, talk: now };
   }
@@ -280,6 +369,8 @@ export async function carryOut(r, t, spec, at, file) {
   // a call that only opens a talk brings neither ruler nor maker: the
   // ruling waits for one that does
   if (act === undefined && !spec.rule) return LATER;
+  // the check the act leads to is still waiting: nothing is made for it
+  if (await stillWaits(t, t.asker)) return LATER;
   // work already made waits only on the asker: nothing is made again
   if (act?.check && owedCheck(t)) {
     return askerOwes(t) ? LATER : recheck(r, t, spec, at, file, act);
@@ -329,6 +420,11 @@ export async function carryOut(r, t, spec, at, file) {
     if (said === LATER) {
       if (now !== t) await file(t);
       return LATER;
+    }
+    if (said?.outcome === 'question') {
+      return askedBack({ r, now, at, words: said.words, later: LATER,
+        ask: (shown, on) => answered(on, spec, shown, file),
+        hold: (talk, who, why, o) => holding(talk, at, who, why, o) });
     }
     if (isOutcome(said) && !said.made && said.outcome !== 'same-work') {
       return BY_OUTCOME[said.outcome]({ r, t, now, at, said, file });

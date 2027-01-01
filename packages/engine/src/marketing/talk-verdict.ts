@@ -25,6 +25,10 @@ import {
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
 import {
+  marketingTalkCalled, marketingTalkCallEnded, marketingTalkNotYet,
+  marketingTalkRefusalHolds,
+} from "./talk-calls";
+import {
   marketingTakeBackRead, marketingTalkTakeBack,
   marketingTalkTakeBackQuestion,
 } from "./talk-take-back";
@@ -37,6 +41,7 @@ import {
   marketingTalkNote as note, marketingTalkSince as sinceRelease,
   marketingTalkStuck as stuck,
 } from "./talk-asked";
+import { marketingTalkQuestioned } from "./talk-question";
 
 /** Where a talk is kept between runs. */
 export type MarketingTalkShelf = {
@@ -86,8 +91,10 @@ export type MarketingTalkSeats = {
   /** The opener's yes, where it passed a piece and said nothing. */
   confirm?: (t: MarketingTalk) => Promise<MarketingTalkHave>;
   /** A held talk asked again where its time has come (10 minutes, an
-   * hour, then every six); the talk as it now is. */
-  back?: (t: MarketingTalk, at: string) => Promise<MarketingTalk>;
+   * hour, then every six); the talk as it now is. Every call is filed
+   * with `keep` before it is made. */
+  back?: (t: MarketingTalk, at: string,
+    keep: MarketingTalkShelf["put"]) => Promise<MarketingTalk>;
   /** A side that was silent before any ruling, asked for its word. */
   word?: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
 };
@@ -202,9 +209,22 @@ export async function marketingTalkTake(t: MarketingTalk,
   if (got?.takes) {
     return note(asked.t, t.to, TAKES + marketingSaid(got.words, t.to), at);
   }
-  return hold(asked.t, t.to, `${t.to} did not take the ruling: ${
-    got?.words ?? "asked three times, it said nothing"}`, at,
-  { silent: got === null });
+  if (got === null) {
+    return !asked.used ? asked.t
+      : hold(asked.t, t.to, `${t.to} did not take the ruling: asked `
+      + "three times, it said nothing", at, { silent: true });
+  }
+  // a "no" is a question, and the manager answers it
+  return marketingTalkQuestioned(asked.t, got.words, at,
+    seats.rule && (async (shown) => {
+      const seen = await shownTo(seats);
+      const a = await marketingTalkAsk(shown, t.ruler!,
+        (u) => seats.rule(u, seen), (r) => spoke(said(r)), () => at, keep,
+        "ruling");
+      return { talk: a.talk,
+        words: a.got === null ? null : marketingSaid(
+          said(a.got as MarketingTalkRuling), t.ruler!) };
+    }));
 }
 
 /** The judge's reading of the piece the maker worked on again: its yes
@@ -275,6 +295,15 @@ export function marketingTalkNeedsPerson(t: MarketingTalk): boolean {
     || (t.ruler !== undefined && marketingTalkUnclear(t, t.ruler));
 }
 
+const NO_ANSWER = "It did not answer the matter.";
+
+/** The words of a reply, whatever shape it came in. */
+const replied = (got: unknown): string => {
+  const words = typeof got === "string" ? got
+    : (got as { words?: unknown } | null)?.words;
+  return typeof words === "string" ? words.trim() : "";
+};
+
 /** `who` asked until it gives words or the record holds every asking:
  * the one count for every seat of every talk. `got` is null where it has
  * said nothing and may not be called again. With a `move`, words that
@@ -286,8 +315,15 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
   move?: MarketingMove):
   Promise<{ talk: MarketingTalk; got: T | null }> {
   let talk = was;
-  while (!marketingTalkSilent(talk, who)) {
+  const seat = who as MarketingTalk["asker"];
+  const sort = move === "ruling" || move === "takeback" ? "ruling" : "yes";
+  while (!marketingTalkSilent(talk, who)
+    && !marketingTalkNotYet(talk, seat, now())) {
     const why = marketingTalkSentWhy(talk, who);
+    talk = marketingTalkCalled(talk, seat, sort, now());
+    await keep(talk);
+    const ended = (t: MarketingTalk, end: "answered" | "silent" | "failed") =>
+      marketingTalkCallEnded(t, seat, end);
     let got: T;
     try {
       // the talk as it stands: an asking may have noted itself on it
@@ -296,18 +332,27 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
     } catch (e) {
       // a broken answer is an unanswered ask: counted, not bought again
       // in this pass
-      const counted = marketingTalkUnheard(talk, who, now());
-      if (counted !== talk) await keep(counted);
+      await keep(ended(marketingTalkUnheard(talk, who, now(), true),
+        "failed"));
       throw e;
     }
     const said = spoken(got);
     const lacks = said && move ? marketingPointsHoles(move, got) : [];
-    if (said && !lacks.length) return { talk, got };
+    if (said && !lacks.length) {
+      return { talk: ended(talk, "answered"), got };
+    }
+    talk = ended(talk, "silent");
+    // words that were no answer go back with their why, as a lack does
+    const reply = replied(got);
     const next = lacks.length
-      ? marketingTalkSentBack(talk, who, lacks, now())
+      ? marketingTalkSentBack(talk, who, lacks, now(), reply)
+      : reply ? marketingTalkSentBack(talk, who, [NO_ANSWER], now(), reply)
       : marketingTalkUnheard(talk, who, now());
     // a talk that takes no note cannot count: no second call on it
-    if (next === talk) break;
+    if (next === talk) {
+      await keep(talk);
+      break;
+    }
     talk = next;
     await keep(talk);
   }
@@ -317,6 +362,10 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
 const said = (r: string | MarketingTalkRuling) =>
   typeof r === "string" ? r : r.words;
 
+/** The manager gave no ruling: the caller may hold the talk for it. */
+const noRuling = (why: string) =>
+  Object.assign(new Error(why), { noRuling: true });
+
 /** The manager's ruling put on the talk. One with nothing to say, or
  * with no word on whether the work stands, throws every time; neither is
  * bought past its count. */
@@ -325,6 +374,7 @@ async function rule(was: MarketingTalk, by: string,
   keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
   let talk = was;
   const seen = await shownTo(seats);
+  let unclear = false;
   while (!marketingTalkUnclear(talk, by)) {
     const a = await marketingTalkAsk(talk, by, (u) => seats.rule(u, seen),
       // an echo of the question is no ruling: counted like silence
@@ -332,7 +382,11 @@ async function rule(was: MarketingTalk, by: string,
       now, keep, "ruling");
     talk = a.talk;
     const got = a.got;
-    if (got === null) throw new Error(`talk ${was.id}: ${by} gave no words`);
+    // its flagless ruling is no silence: the next pass asks it again
+    if (got === null) {
+      if (unclear) break;
+      throw noRuling(`talk ${was.id}: ${by} gave no words`);
+    }
     const r = got as MarketingTalkRuling;
     if (typeof r.stands === "boolean" || r.stands === null) {
       const next = marketingTalkPointed(took(marketingTalkRule(talk, by,
@@ -340,10 +394,13 @@ async function rule(was: MarketingTalk, by: string,
       await keep(next);
       return next;
     }
-    talk = marketingTalkVague(talk, by, now());
+    talk = marketingTalkCallEnded(marketingTalkVague(talk, by, now(),
+      replied(got)),
+      by as MarketingTalk["asker"], "silent");
     await keep(talk);
+    unclear = true;
   }
-  throw new Error(`talk ${was.id}: ${by} did not say the work `
+  throw noRuling(`talk ${was.id}: ${by} did not say the work `
     + "stands or not; it waits for a person");
 }
 
@@ -357,7 +414,7 @@ async function takeBack(was: MarketingTalk, by: string,
     ? marketingTakeBackRead(await ask(u,
       marketingTalkTakeBackQuestion(u), seen)) : null,
   (x) => x !== null, now, keep, "takeback");
-  if (got === null) throw new Error(`talk ${was.id}: ${by} gave no words`);
+  if (got === null) throw noRuling(`talk ${was.id}: ${by} gave no words`);
   const next = marketingTalkPointed(
     took(marketingTalkTakeBack(talk, by, got, now())), by, got);
   await keep(next);
@@ -381,10 +438,29 @@ export async function marketingTalkUp(was: MarketingTalk,
   let t = was;
   const by = t.ruler;
   if (by === undefined) return t;
-  if (t.state === "confirmed") return marketingTalkTake(t, seats, now(), keep);
-  for (let due = !marketingTalkRuled(t); ; due = true) {
+  if (t.state !== "confirmed" && marketingTalkRefusalHolds(t)) return t;
+  if (t.state === "confirmed") {
+    t = await marketingTalkTake(t, seats, now(), keep);
+    // an answered question is a new ruling: both sides are asked on it
+    if (t.state === "confirmed" || !marketingTalkRuled(t)) return t;
+    await keep(t);
+    return marketingTalkUp(t, seats, now, keep);
+  }
+  for (let due = !marketingTalkRuled(t) || marketingTalkNoDue(t); ;
+    due = true) {
+    // a manager that fails holds back no side that is due
+    let failed: unknown;
     if (due && !marketingTalkTakeBackOwed(t)) {
-      t = await rule(t, by, seats, now, keep);
+      const was = t;
+      try {
+        t = await rule(t, by, seats, now, async (u) => {
+          t = u;
+          await keep(u);
+        });
+      } catch (e) {
+        if (!marketingTalkRuled(was)) throw e;
+        failed = e;
+      }
     }
     if (marketingTalkTakeBackOwed(t)) {
       t = await takeBack(t, by, seats, now, keep);
@@ -392,9 +468,17 @@ export async function marketingTalkUp(was: MarketingTalk,
     const noes = marketingTalkNoes(t);
     for (const who of marketingTalkSides(t)) {
       if (noes.includes(who)) continue;
-      const { talk, got } = await marketingTalkAsk(t, who,
-        (u) => seats.have(who, u), (x) => spoke(x.words), now, keep,
-        "receipt");
+      // each asking stands alone: one that throws stops no other
+      let asked: { talk: MarketingTalk; got: MarketingTalkHave | null };
+      try {
+        asked = await marketingTalkAsk(t, who, (u) => seats.have(who, u),
+          (x) => spoke(x.words), now, async (u) => { t = u; await keep(u); },
+          "receipt");
+      } catch (e) {
+        failed ??= e;
+        continue;
+      }
+      const { talk, got } = asked;
       t = talk;
       if (got === null) continue;
       const move = got.confirmed === true ? marketingTalkConfirm
@@ -403,8 +487,14 @@ export async function marketingTalkUp(was: MarketingTalk,
         took(move(t, who, marketingSaid(got.words, who), now())), who, got);
       await keep(t);
     }
+    if (failed !== undefined) throw failed;
     if (!marketingTalkNoDue(t)) {
-      return marketingTalkTake(t, seats, now(), keep);
+      const done = await marketingTalkTake(t, seats, now(), keep);
+      if (done.state === "confirmed") return done;
+      // still waiting on a side: the talk rests as it is
+      if (done === t || !marketingTalkRuled(done)) return done;
+      await keep(done);
+      return marketingTalkUp(done, seats, now, keep);
     }
   }
 }
@@ -421,8 +511,9 @@ async function makersWord(t: MarketingTalk, v: MarketingTalkVerdict,
     v.at, keep, (x) => answer(x, v.event ?? ""), spoke);
   if (asked.got !== null) return { t: asked.t, v: { ...v,
     mended: asked.got } };
-  return { t: hold(asked.t, t.to, `${t.to} was asked three times and said `
-    + "nothing on the new work", v.at, { silent: true }), v: null };
+  return { t: !asked.used ? asked.t
+    : hold(asked.t, t.to, `${t.to} was asked three times and said `
+      + "nothing on the new work", v.at, { silent: true }), v: null };
 }
 
 /** A passed piece whose judge said nothing: the judge is asked for its
@@ -439,10 +530,14 @@ async function openersWord(t: MarketingTalk, v: MarketingTalkVerdict,
       heard ||= spoke(x.words);
       return x.confirmed && spoke(x.words);
     });
-  return asked.got ? took(marketingTalkConfirm(asked.t, t.asker,
-    marketingSaid(asked.got.words, t.asker), v.at))
-    : hold(asked.t, t.asker, `${t.asker} passed the work and did not say `
-      + "the matter is closed", v.at, { silent: !heard });
+  if (asked.got) {
+    return took(marketingTalkConfirm(asked.t, t.asker,
+      marketingSaid(asked.got.words, t.asker), v.at));
+  }
+  // a no in words holds at once; silence only when its askings are used
+  return heard || asked.used ? hold(asked.t, t.asker,
+    `${t.asker} passed the work and did not say `
+      + "the matter is closed", v.at, { silent: !heard }) : asked.t;
 }
 
 /** A ruled talk this pass can move no further, a side silent or its
@@ -478,7 +573,7 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   let read: MarketingTalkVerdict | null = over
     ? { ...v, id: `${v.id}:${line.length + 1}` } : v;
   if (was !== undefined && seats?.back && stuck(was)) {
-    was = await seats.back(was, v.at);
+    was = await seats.back(was, v.at, shelf.put);
     await shelf.put(was);
   }
   if (was !== undefined && seats !== undefined) {

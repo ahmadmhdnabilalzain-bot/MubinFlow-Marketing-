@@ -55,14 +55,23 @@ function isRuled(t, sent) {
   assert.ok(sent.reasons.includes(RULING), sent.reasons.join('; '));
 }
 
-test('a talk left open by the last failed reading is ruled', async () => {
-  const c = await spent(false);
+/** The runs that follow a spent talk, once the asker's wait is over. */
+async function later(t, stands) {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const c = await spent(false, stands);
+  t.mock.timers.tick(360 * 60_000);
+  await c.run();
+  return c;
+}
+
+test('a talk left open by the last failed reading is ruled', async (t) => {
+  const c = await later(t);
   isRuled(await c.talk(), await c.sent());
 });
 
 // no reading came, so no maker can act: the senior has the ruling
-test('a ruling that does not stand still reaches the senior', async () => {
-  const c = await spent(false, false);
+test('a ruling that does not stand still reaches the senior', async (t) => {
+  const c = await later(t, false);
   isRuled(await c.talk(), await c.sent());
 });
 
@@ -70,38 +79,50 @@ test('a ruling that does not stand still reaches the senior', async () => {
 const done = async (c) => c.records.put('senior-queue-work',
   'c/a1/unread', { of: (await c.sent()).at, done: { note: 'ask again' } });
 
-test('two asks, then it waits for a person, not for the next run',
-  async () => {
+/** A ruler whose call breaks three times, the clock moved to each next
+ * time: the Account Manager has the row from the third. */
+async function thrice(t) {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const c = await spent(true);
+  for (const min of [10, 60]) {
+    t.mock.timers.tick(min * 60_000);
+    await c.run();
+  }
+  return c;
+}
+
+test('a broken ruler is asked by the clock, never left for a person',
+  async (t) => {
     const c = await spent(true);
-    assert.equal(c.state.asked, 2);
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    assert.equal(c.state.asked, 1);
     await c.run();
-    await c.run();
-    assert.equal(c.state.asked, 2, 'asked again with nobody acting');
+    assert.equal(c.state.asked, 1, 'not before its time');
+    assert.equal(await c.sent(), undefined, 'nobody is told yet');
+    for (const [n, min] of [10, 60, 360, 720].entries()) {
+      t.mock.timers.tick(min * 60_000);
+      await c.run();
+      assert.equal(c.state.asked, n + 2, `at +${min}`);
+    }
+    const sent = await c.sent();
+    assert.equal(sent.seat, 'account-manager');
+    assert.match(sent.reasons.join(' '), /asked again by itself/);
     assert.notEqual((await c.talk()).state, 'confirmed');
-    assert.match((await c.sent()).reasons.join(' '), /mark it done/);
   });
 
-// a clock that does not move still files each matter apart
-test('marked done in the same instant, it is not asked without end',
+test('marked done, it is asked once at once, and not without end',
   async (t) => {
-    t.mock.timers.enable({ apis: ['Date'], now: 1000 });
-    const c = await spent(true);
+    const c = await thrice(t);
+    assert.equal(c.state.asked, 3);
     await done(c);
+    await c.run();
     await c.run();
     await c.run();
     assert.equal(c.state.asked, 4);
   });
 
-test('marked done, it is asked twice more and waits again', async () => {
-  const c = await spent(true);
-  await done(c);
-  await c.run();
-  await c.run();
-  assert.equal(c.state.asked, 4);
-});
-
-test('once a person acts, the same talk is ruled', async () => {
-  const c = await spent(true);
+test('once a person acts, the same talk is ruled', async (t) => {
+  const c = await thrice(t);
   c.state.down = false;
   await done(c);
   await c.run();

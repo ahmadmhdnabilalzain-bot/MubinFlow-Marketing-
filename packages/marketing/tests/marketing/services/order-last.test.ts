@@ -2,11 +2,14 @@
 // that cannot be filed is said; one order not running is still asked.
 import { describe, expect, it } from "vitest";
 import {
-  marketingMemoryStore, marketingRefuse, marketingRowsKept,
+  marketingAnswerAlarm, marketingMemoryStore, marketingRefuse,
+  marketingRowsKept,
 } from "../../../src/marketing";
 import { marketingRevisionState }
   from "../../../src/marketing/services/revisions";
-import { marketingTagWork }
+import {
+  marketingAskOrder, marketingOrderSaid, marketingTagWork,
+}
   from "../../../src/marketing/services/order-of";
 import { marketingAskWhich, marketingOrderMeant }
   from "../../../src/marketing/services/which-order";
@@ -76,4 +79,24 @@ describe("a job number past a thousand", () => {
     expect(marketingTagWork("C-0001-J1000"))
       .toEqual({ jobNumber: "C-0001-J1000" });
   });
+});
+
+describe("an answer to a which-order row", () => {
+  it.each([
+    ["a matter's row", "which order talk-1", "C-0001-J001"],
+    ["a number past a thousand", "order export p 1", "C-0001-J1000"],
+  ])("is taken as one offered number alone: %s",
+    async (_name, subject, job) => {
+      const store = marketingMemoryStore();
+      const at = "2026-12-06T09:00:00.000Z";
+      await marketingAskOrder(store, CLIENT, subject,
+        [job, "C-0001-J002"], at);
+      const answer = (words: string) => marketingAnswerAlarm(store, CLIENT,
+        "talk-held", subject, at, "account-manager",
+        { kind: "action", words });
+      expect((await answer("the newer one")).ok).toBe(false);
+      expect(await answer(`it is ${job.toLowerCase()} please`))
+        .toMatchObject({ ok: true });
+      expect(await marketingOrderSaid(store, CLIENT, subject)).toBe(job);
+    });
 });

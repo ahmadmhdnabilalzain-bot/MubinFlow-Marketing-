@@ -17,7 +17,8 @@ import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge } from "./model-door.mjs";
-import { asDecided } from "./ruling-case.mjs";
+import { asDecided, chatFirst } from "./ruling-case.mjs";
+import { deciding } from "./ruling-model.mjs";
 import { accepts, answered, doorIn } from "./paid-answers.mjs";
 import { gatedCommand, usageContext } from "./usage.mjs";
 import { askedIn, openAsk } from "./open-talk.mjs";
@@ -156,9 +157,11 @@ function warmth(k, system, model) {
 export function claudeAsk(o) {
   noteHanded(o.files);
   const why = unnamedProblem(o);
-  return why ? Promise.reject(new Error(why))
-    : openAsk(asDecided(o), pointed(askOnce,
+  if (why) return Promise.reject(new Error(why));
+  const send = () => openAsk(asDecided(o), pointed(askOnce,
     () => usageContext().role));
+  // a ruling is sent after the app's chat is written again (5dp)
+  return deciding() ? chatFirst(send) : send();
 }
 
 /** The one metered call; `invite` tells the seat it may ask. */

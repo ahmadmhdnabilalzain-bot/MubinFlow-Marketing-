@@ -62,6 +62,8 @@ const NO_MAKER = {
   'talk-rework': 'reads the turns since the ruling; the writer has the '
     + 'engine\'s order',
   'talk-points': 'names which kind of message a turn is',
+  'talk-question': 'finds the ruling in force; the question goes to the '
+    + 'manager',
   'talk-ruled': 'asks whether a ruling is there',
   'talk-seats': 'gives the words to the roads named here',
   'talk-superseded': 'files a released finding again as the ruling; the '

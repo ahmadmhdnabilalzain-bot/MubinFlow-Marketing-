@@ -16,6 +16,7 @@ const CLIENT_LEVEL: Record<string, string> = {
   "consent-row.ts": "a client's words and pictures, for every order",
   "worker-finish.ts": "a post's send: its action names no order",
   "talk-seen.ts": "no words of the client on record",
+  "order-words.ts": "a ruling that had no order in hand to name",
   "plan-held.ts": "the client is not priced, for every order",
   "orchestrator-unheard.ts":
     "one row for all the client's tasks; the clock asks each again",

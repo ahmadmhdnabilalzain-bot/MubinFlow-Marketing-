@@ -100,6 +100,10 @@
   }
  ],
  "exempt": [
+  {"dir": "packages/marketing/src/marketing/services",
+    "file": "order-words.ts", "export": "marketingWordsShown",
+    "why": ["lays out what was said, for the manager to read before a",
+      "ruling; nothing is offered to pick"]},
   {
    "dir": "packages/marketing/src/marketing/services",
    "file": "toolhost-shown.ts",

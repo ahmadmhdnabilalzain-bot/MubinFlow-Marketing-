@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkAnswer, marketingTalkOpen, marketingTalkRuler,
-  marketingTalkUnheard, marketingTalkWakeAt, type MarketingTalk,
+  marketingTalkUnheard, marketingTalkNeedsPerson,
+  marketingTalkWakeAt, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingTalkAskers } from
   "../../../src/marketing/services/talks-ask";
@@ -54,10 +55,10 @@ function silent(channel: MarketingTalk["channel"],
   }
   const who = side === "manager" ? t.ruler!
     : side === "opener" ? t.asker : t.to;
-  for (let n = 0; n < 9 && !marketingTalkWakeAt(t); n += 1) {
+  for (let n = 0; n < 9 && !marketingTalkNeedsPerson(t); n += 1) {
     t = marketingTalkUnheard(t, who, AT);
   }
-  if (!marketingTalkWakeAt(t)) throw new Error("not held by silence");
+  if (!marketingTalkNeedsPerson(t)) throw new Error("not held by silence");
   return t;
 }
 

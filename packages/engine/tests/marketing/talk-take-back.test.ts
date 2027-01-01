@@ -49,9 +49,13 @@ async function judged(s: MarketingTalkSeats) {
   for (const x of ["v2", "v3"]) {
     await marketingTalkJudged(shelf, { ...v, mended: x });
   }
-  const run = () => marketingTalkJudged(shelf, { ...v, mended: "v4" }, s);
-  const out = await run().catch(() => undefined);
-  return { t: (out ?? await shelf.get(v.id))! };
+  // one asking a pass: a pass at 0 and at each time a seat is due again
+  for (const min of [0, 10, 60]) {
+    const now = new Date(Date.parse(AT) + min * 60_000).toISOString();
+    await marketingTalkJudged(shelf, { ...v, at: now, mended: "v4" }, s)
+      .catch(() => undefined);
+  }
+  return { t: (await shelf.get(v.id))! };
 }
 
 describe("a ruling that does not stand", () => {

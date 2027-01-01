@@ -4,6 +4,7 @@ import { marketingTalkOpen } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import { marketingTalkHeldAlarm } from "../../../src/marketing";
 import { CLIENT, m2aRig, PERIOD } from "./m2a-kit";
+import { laterBy } from "./talk-hour-kit";
 
 const K = "00000000-0000-4000-8000-00000000000a";
 const ASKER = "00000000-0000-4000-8000-00000000000b";
@@ -74,7 +75,8 @@ async function world(channel: string, opener: string, to: string,
     (x: any) => x.closedAt === undefined
       && x.subject === `talk ${K}`)).records.map((x: any) =>
     x.record.figures);
-  return { kept, walk, rows, hold, figures, runs: () => runs,
+  return { kept, walk, rows, later: () => laterBy(r), hold, figures,
+    runs: () => runs,
     mute: (x: boolean) => { mute = x; }, up: () => { down = false; } };
 }
 
@@ -89,6 +91,8 @@ describe.each(TALKS)("a %s talk", (channel, opener, to, artifact) => {
       // nothing is bought again while the run cannot be written
       expect(w.runs()).toBe(broken === "agent-run" ? 1 : 0);
       w.up();
+      // the seat's next turn is due by the next hour
+      await w.later();
       await w.walk(1);
       expect(await w.rows()).toEqual([]);
       // every run bought is on the books: the held one is not bought anew

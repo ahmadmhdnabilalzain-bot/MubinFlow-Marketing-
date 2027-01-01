@@ -1,0 +1,9 @@
+// The clock on the app road: random runs over five days, seeds 41 to 80,
+// every other one with the process dying inside a call. The road's state is
+// in the store, so each pass is a restart.
+import { expect, it } from "vitest";
+import { sweep } from "./talk-clock-property-runs";
+
+it("app road: seeds 41 to 80 keep every clock", async () => {
+  expect(await sweep("app", 41, 80)).toBe("no run fails");
+}, 170_000);

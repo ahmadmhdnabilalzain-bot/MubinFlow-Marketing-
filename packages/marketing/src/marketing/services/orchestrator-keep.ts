@@ -26,6 +26,7 @@ import {
 import {
   marketingTalksOwed, marketingTalkTask, marketingUnclosedMark,
 } from "./talks-unclosed";
+import { marketingTalkHangUp } from "./talk-dial";
 
 type Ports = MarketingOrchestratorPorts;
 type Deps = MarketingOrchestratorDeps;
@@ -243,6 +244,22 @@ type Asked = { ok: true; run: MarketingAgentRun }
  * is, its start on file. */
 export async function marketingKeepRun(p: Ports, d: Deps,
   task: MarketingTask, r: Asked): Promise<string> {
+  const state = await keepRun(p, d, task, r);
+  if (state !== "pending" && marketingTalkTask(task)) {
+    // a call left open: silent only where the run ended done
+    const l = await p.store.list(task.client, "consult", (c) =>
+      c.askerTask === task.id || c.consultTask === task.id);
+    if (l.ok) {
+      await marketingTalkHangUp(p.store, task.client,
+        l.records.map((x) => x.record.id), task.agent,
+        state === "done" ? "silent" : "failed", await marketingRunInstant(p),
+        r.ok ? r.run.saidData : undefined);
+    }
+  }
+  return state;
+}
+async function keepRun(p: Ports, d: Deps, task: MarketingTask, r: Asked):
+  Promise<string> {
   const client = task.client;
   if (!r.ok && r.code === "pending") return "pending";
   const start = await marketingKept(p.store, client, "run-start", task.id);

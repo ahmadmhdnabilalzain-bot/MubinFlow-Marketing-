@@ -15,11 +15,10 @@ import { folders, heldRows, released, ruledTalks,
   talkChannels, told, unconfirmed }
   from './shelf.mjs';
 
-import { walkEnd } from './held-end.mjs';
+import { end, walkEnd } from './held-end.mjs';
 import { renewed } from './renewed.mjs';
 import { onReplay } from '../lib/call-journal.mjs';
 import { TALK } from './talk-asks.mjs';
-import { ASKED_ON_CLOCK } from '../lib/talk-exceptions.mjs';
 
 export const SHORT = 'PLANTED-RULING 7Q: move the thing that was named';
 /** A ruling of 2,500 characters and more, its last sentence its own. */
@@ -222,7 +221,7 @@ async function later(fn, read) {
 
 /** The clock as it stands after `minutes` more; gives back what puts it
  * right. */
-function movedOn(minutes) {
+export function movedOn(minutes) {
   const Real = Date;
   const now = () => Real.now() + minutes * 60_000;
   globalThis.Date = class extends Real {
@@ -268,9 +267,13 @@ export async function step(fn, read = () => '', again) {
       ? JSON.parse(fs.readFileSync(team, 'utf8')).length : 0;
     if (mode()?.startsWith('late')) seen.released += await released();
     // TALK_NOWAIT: the list's own test leaves a listed kind unmoved
+    // a stopped call waits its gap like any: the clock moves past it,
+    // but not where the road says nobody is to be asked. A side that has
+    // said the same words twice waits 50 minutes, the longest these
+    // roads reach
     const due = quiet() || (stops() && !process.env.TALK_NOWAIT
-      && process.argv[2] in ASKED_ON_CLOCK);
-    const back = due ? movedOn(11) : undefined;
+      && !end.truth?.stop?.asks?.every((n) => n === 0));
+    const back = due ? movedOn(51) : undefined;
     if (back) await swept();
     // where the tree has the clock's release (TALK_CLOCK=1), use it
     if (back && process.env.TALK_CLOCK) await released(true);

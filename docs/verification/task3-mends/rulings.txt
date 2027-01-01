@@ -1,0 +1,103 @@
+A forced dispute in each service: maker and checker disagree, the manager rules.
+Stand-in seats, no model call. Below is the whole prompt the manager got.
+Four other orders of the same client are on file; none of their words may show.
+
+== website (websiteOrders.release, stand-in website port)
+
+--- the client's brief ---
+
+{"goal":"BRIEF of website"}
+
+--- the client's own words ---
+
+Client (website): FIRST WORD of website
+Agency (website): Noted.
+Client (website): LAST WORD of website
+
+--- the question now put to you ---
+
+The dispute:
+creative-director: The first line is too long.
+copywriter: It stays as written.
+creative-director: It is still too long.
+Does the work stand?
+
+== organic-social (the wrapper socialOf uses, stand-in port)
+
+--- the client's brief ---
+
+{"goal":"BRIEF of organic-social"}
+
+--- the client's own words ---
+
+Client (organic-social): FIRST WORD of organic-social
+Agency (organic-social): Noted.
+Client (organic-social): LAST WORD of organic-social
+
+--- the question now put to you ---
+
+The dispute:
+creative-director: The first line is too long.
+copywriter: It stays as written.
+creative-director: It is still too long.
+Does the work stand?
+
+== logo-identity (logoWiring jobs, stand-in logo makers)
+
+--- the client's brief ---
+
+{"goal":"BRIEF of logo-identity"}
+
+--- the client's own words ---
+
+Client (logo-identity): FIRST WORD of logo-identity
+Agency (logo-identity): Noted.
+Client (logo-identity): LAST WORD of logo-identity
+
+--- the question now put to you ---
+
+The dispute:
+creative-director: The first line is too long.
+copywriter: It stays as written.
+creative-director: It is still too long.
+Does the work stand?
+
+== search-optimisation (the wrapper wiringOf uses, stand-in port)
+
+--- the client's brief ---
+
+{"goal":"BRIEF of search-optimisation"}
+
+--- the client's own words ---
+
+Client (search-optimisation): FIRST WORD of search-optimisation
+Agency (search-optimisation): Noted.
+Client (search-optimisation): LAST WORD of search-optimisation
+
+--- the question now put to you ---
+
+The dispute:
+creative-director: The first line is too long.
+copywriter: It stays as written.
+creative-director: It is still too long.
+Does the work stand?
+
+== paid-social (adsDoorsOf, stand-in campaign writer)
+
+--- the client's brief ---
+
+{"goal":"BRIEF of paid-social"}
+
+--- the client's own words ---
+
+Client (paid-social): FIRST WORD of paid-social
+Agency (paid-social): Noted.
+Client (paid-social): LAST WORD of paid-social
+
+--- the question now put to you ---
+
+The dispute:
+creative-director: The first line is too long.
+copywriter: It stays as written.
+creative-director: It is still too long.
+Does the work stand?

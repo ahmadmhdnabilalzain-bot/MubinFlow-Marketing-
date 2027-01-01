@@ -167,7 +167,7 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id,
   const first = new Set(held.wrote);
   return { facts: sheet.filter((f) => first.has(f.say)),
     lost: sheet.filter((f) => !first.has(f.say)),
-    leftOut: leftOut.map((x) => String(x).slice(0, 400)) };
+    leftOut: leftOut.map(String) };
 }
 
 /** Where an unread check files its row: the order's job folder, where the
@@ -204,7 +204,7 @@ export function pagesOf(text) {
   const marks = new Set([...t.matchAll(/^\[Page (\d+)[, ]/gm)].map((m) =>
     m[1]));
   const unread = [...t.matchAll(/^\[([^\]\n]*\bnot read\b[^\]\n]*)\]$/gm)]
-    .map((m) => m[1].slice(0, 400));
+    .map((m) => m[1]);
   return { ...(marks.size ? { pages: marks.size } : {}),
     ...(unread.length ? { unread } : {}) };
 }
@@ -241,7 +241,7 @@ export async function fileDocument(records, client, d, { ask, now } = {}) {
           f.area === 'business' && !f.removedAt && !f.replacedBy)?.say });
     } catch (e) { why = `the sheet was not made: ${e.message}`; }
   }
-  return keep(records, client, base, made, why.slice(0, 400), at);
+  return keep(records, client, base, made, why, at);
 }
 
 // the sheet is made first; the profile is read and written only now

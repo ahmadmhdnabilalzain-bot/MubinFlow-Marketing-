@@ -7,12 +7,24 @@
  },
  "wish": "A wish of taste is no change: say which part, from what to what.",
  "wishes": {
-  "words": ["more", "less", "very", "much", "bit", "a", "it", "the",
-   "make", "and", "or", "please", "feel", "look", "looking", "luxurious",
+  "words": ["more", "less", "very", "much", "bit", "a", "an", "it", "the",
+   "make", "and", "or", "please", "feel", "feels", "feeling", "look",
+   "looks", "looking", "give", "gives", "needs", "need", "some",
+   "something", "this", "that", "to", "be", "of", "is", "should", "so",
+   "just", "vibe", "touch", "overall", "its", "them", "they", "luxurious",
    "luxury", "premium", "modern", "clean", "cleaner", "simple", "simpler",
-   "better", "nicer", "good", "bold", "bolder", "elegant", "fresh",
-   "pop", "stronger", "professional", "classy", "sleek", "improve"],
-  "rule": "A value made of these words alone names no thing."
+   "better", "nicer", "good", "nice",  "bolder", "elegant", "fresh",
+   "pop", "stronger", "professional", "classy", "sleek", "improve",
+   "improved", "rich", "richer", "expensive", "wow", "high", "quality",
+   "class", "polished", "refined", "sophisticated", "tbd", "tbc", "fix",
+   "redo", "tweak", "change", "different", "beautiful",
+   "a7san"],
+  "wholes": ["design", "page", "post", "piece", "work", "thing", "site",
+   "website"],
+  "phrases": [
+   "high end", "high-end", "as discussed", "like we said", "try again",
+   "do better", "do it again", "i don t like"],
+  "rule": "A value of wish and filler words alone names no thing."
  },
  "moves": {
   "verdict": {

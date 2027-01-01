@@ -62,7 +62,7 @@ async function walked(mode: Mode) {
   };
   const rows = async () => {
     const l = await store.list(CLIENT, "alarm",
-      (a) => a.subject.startsWith("talk "));
+      (a) => a.subject.startsWith("talk ") && !a.closedAt);
     if (!l.ok) throw new Error(l.message);
     return l.records.map((x) => x.record.owner);
   };
@@ -74,7 +74,8 @@ async function walked(mode: Mode) {
       await r.make().runClient({ client: CLIENT, period: PERIOD });
     }
     await r.make().wakeTalks(CLIENT);
-    if (h % 24 === 0) {
+    // hourly walks make the askings due at 0, 10 and 60 in three hours
+    if (h % 24 === 2) {
       day.push({ asks: made.asks, steps: await steps(),
         rows: await rows() });
     }
@@ -89,15 +90,17 @@ describe("a no to a ruling, walked", () => {
     const got = await walked("answers");
     expect(got.t.state).toBe("confirmed");
     expect(got.made).toMatchObject({ rulings: 2, noes: 4, asks: 2 });
-    expect(got.hold).not.toContain(`${got.t.id} (`);
+    expect(got.hold ?? "").not.toContain(`${got.t.id} (`);
   }, 60000);
 
   it("with a silent manager has a row on day one, asked on", async () => {
     const got = await walked("silent");
     expect(got.t.state).toBe("answered");
-    for (const d of got.day) {
-      expect(d.steps).toEqual([MD]);
-      expect(d.rows).toEqual(["account-manager"]);
+    for (const [i, d] of got.day.entries()) {
+      // the hand-over's receiver still owes its word on the first day
+      expect(d.steps).toEqual(i ? [MD] : [MD, "marketing-strategist"]);
+      // and its row, until that word is given
+      expect(d.rows).toEqual(Array(i ? 1 : 2).fill("account-manager"));
     }
     // four times a day after the first six hours, and no count ends it
     expect(got.day.at(-1)!.asks - got.day.at(-2)!.asks).toBe(4);
@@ -109,7 +112,9 @@ describe("a no to a ruling, walked", () => {
     + "back", async () => {
     const got = await walked("always-no");
     expect(got.t.state).toBe("answered");
-    for (const d of got.day) expect(d.rows).toEqual(["account-manager"]);
+    for (const [i, d] of got.day.entries()) {
+      expect(d.rows).toEqual(Array(i ? 1 : 2).fill("account-manager"));
+    }
     // no count ends it (LEDGER 5dg), and no run spends without a pause
     const bought = got.day.at(-1)!.asks - got.day.at(-2)!.asks;
     expect(bought).toBeGreaterThan(0);

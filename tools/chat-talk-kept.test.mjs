@@ -68,7 +68,8 @@ test('two chats of one order: two rows, one confirmed leaves the other',
     for (const f of fs.readdirSync(path.join(dir, 'talks'))) {
       const at = path.join(dir, 'talks', f);
       const talks = JSON.parse(fs.readFileSync(at, 'utf8'));
-      for (const x of talks.flatMap((t) => t.turns)) {
+      for (const x of talks.flatMap(
+        (t) => [...t.turns, ...t.calls ?? []])) {
         x.at = new Date(Date.parse(x.at) - 11 * 60_000).toISOString();
       }
       fs.writeFileSync(at, JSON.stringify(talks));

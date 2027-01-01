@@ -21,6 +21,18 @@ export function disowned(t) {
     .find((x) => x.includes(AGREED) || x.includes(UNREAD));
 }
 
+/** The maker's silence on a doubt nobody has ruled on, with no answer
+ * since the asker last spoke: its words, else undefined. */
+export function unanswered(t) {
+  const turns = t.turns ?? [];
+  if (turns.some((x) => x.kind === 'ruling')) return undefined;
+  const asked = turns.findLastIndex((x) => x.by === t.asker
+    && x.kind !== 'event');
+  const since = turns.slice(asked + 1).filter((x) => x.by === t.to);
+  if (since.some((x) => x.kind !== 'event')) return undefined;
+  return since.find((x) => x.silent)?.text;
+}
+
 /** Ruled against, and the maker has not acted on it yet. */
 const due = (t) => t.stands === false && t.state === 'confirmed' && !t.acted
   && t.replacedBy === undefined;
@@ -43,7 +55,8 @@ function refusedBy(t) {
     const r = t.turns.findLast((x) => x.kind === 'ruling');
     return `${r.by} ruled it must be corrected: ${ruledText(t)}`;
   }
-  return t.state !== 'confirmed' ? disowned(t) : undefined;
+  return t.state !== 'confirmed'
+    ? disowned(t) ?? unanswered(t) : undefined;
 }
 
 /** The one place that says whether a version of a document stands: why

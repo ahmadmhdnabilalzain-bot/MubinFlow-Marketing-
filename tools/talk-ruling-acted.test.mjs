@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { reviewTalk } from './lib/picture-talk.mjs';
 import { settle, talkProblems } from './lib/talks.mjs';
+import { reasked } from './lib/talk-held.mjs';
 
 const spec = (over = {}) => ({ id: 'k1', channel: 'x',
   opener: 'creative-director', answerer: 'copywriter', about: 'the words',
@@ -37,22 +38,33 @@ test('a maker that returns nothing is asked once more, then it stops',
     assert.deepEqual(talkProblems(talks), []);
   });
 
-test('a ruling with no flag is paid for twice in all, on record',
-  async () => {
+/** The clock's wake of the silent manager, their time come. */
+const woken = (t, talks) => {
+  t.mock.timers.tick(12 * 60 * 60_000);
+  talks[0] = reasked(talks[0], new Date().toISOString());
+};
+
+test('a ruling with no flag is paid for once a pass, on record',
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const talks = jobTalks();
     let bought = 0;
     let saved;
     const bare = spec({ rule: async () => { bought += 1; return 'Cut.'; },
       save: () => { saved = structuredClone(talks); } });
     await assert.rejects(settle(talks, bare), /no ruling of stands/);
-    assert.equal(bought, 2);
+    assert.equal(bought, 1);
     const kept = jobTalks(structuredClone(saved));
     await assert.rejects(settle(kept, bare), /a person/);
     await assert.rejects(settle(kept, bare), /a person/);
-    assert.equal(bought, 2, 'a later run buys nothing');
+    assert.equal(bought, 1, 'a later run buys nothing');
+    woken(t, kept);
+    await assert.rejects(settle(kept, bare), /no ruling of stands/);
+    assert.equal(bought, 2, 'the clock has it asked again');
   });
 
-test('a run lost between the two asks has one ask left', async () => {
+test('a run lost between two asks is no answer', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const talks = jobTalks();
   let bought = 0;
   const rule = async () => {
@@ -60,9 +72,13 @@ test('a run lost between the two asks has one ask left', async () => {
     if (bought === 2) throw new Error('lost');
     return 'Cut.';
   };
-  await assert.rejects(settle(talks, spec({ rule })), /lost/);
-  await assert.rejects(settle(talks, spec({ rule })), /no ruling|a person/);
+  const go = () => settle(talks, spec({ rule }));
+  await assert.rejects(go(), /no ruling of stands/);
+  woken(t, talks);
+  await assert.rejects(go(), /lost/);
+  woken(t, talks);
+  await assert.rejects(go(), /no ruling|a person/);
   assert.equal(bought, 3, 'the lost call was not an answer');
-  await assert.rejects(settle(talks, spec({ rule })), /a person/);
+  await assert.rejects(go(), /a person/);
   assert.equal(bought, 3);
 });

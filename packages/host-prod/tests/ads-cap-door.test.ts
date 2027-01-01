@@ -47,9 +47,11 @@ describe("a held click-cap talk on the real host", () => {
       for (const hour of [0, 1, 2]) {
         await expect(r.pass(hour)).rejects.toThrow("service down:");
       }
-      // its wake time is past at hour 3: asked once; at hour 4 it is not
-      await expect(r.pass(3)).rejects.toThrow("service down:");
-      await expect(r.pass(4)).rejects.toThrow("asked again later");
+      // calls at hours 0, 1 and 2: the third waits 300 minutes
+      // (talk-calls.ts, (b) and (c)), so the next is due at hour 7
+      await expect(r.pass(3)).rejects.toThrow("asked again later");
+      await expect(r.pass(7)).rejects.toThrow("service down:");
+      await expect(r.pass(8)).rejects.toThrow("asked again later");
       expect(r.seat.asked).toBe(4);
       const l = await r.h.ports.store.list(CLIENT, "alarm");
       const alarms = l.ok ? l.records.map((x) => x.record) : [];
@@ -66,10 +68,10 @@ describe("a held click-cap talk on the real host", () => {
         `${CLIENT}/${ORDER}/ads-click-cap/held`)).toBeUndefined();
       r.seat.down = false;
       expect(await answerAlarm({ store: r.h.ports.store,
-        now: async () => at(4) } as never, CLIENT, "talk-held",
+        now: async () => at(8) } as never, CLIENT, "talk-held",
       alarms[0]!.subject, { kind: "action",
         words: "The service is back; ask again." })).toBe(true);
-      expect((await r.pass(5)).platforms[0]!.bid.aed).toBe(1);
+      expect((await r.pass(9)).platforms[0]!.bid.aed).toBe(1);
       expect(r.seat.asked).toBe(5);
       await r.h.close();
     }, 60_000);
@@ -86,7 +88,8 @@ describe("a held click-cap talk on the real host", () => {
     const row = (n: number) =>
       `order ${r.number}, the click cap: service down (asked ${n} times)`;
     expect(await figures()).toBe(row(3));
-    await expect(r.pass(3)).rejects.toThrow("service down");
+    // due 300 minutes after the third call (talk-calls.ts, (c))
+    await expect(r.pass(7)).rejects.toThrow("service down");
     expect(await figures()).toBe(row(4));
     await r.h.close();
   }, 60_000);

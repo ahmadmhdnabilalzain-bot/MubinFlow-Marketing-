@@ -4,7 +4,7 @@
 // imported, not read: the web app bundles this file
 import { aloneOf } from './strict-answer.mjs';
 import DATA from '../../org/talk-content.json' with { type: 'json' };
-import { ASKINGS, hollow } from './talk-hollow.mjs';
+import { ASKINGS, hollowAt } from './talk-hollow.mjs';
 
 export const CONTENT = DATA;
 
@@ -101,7 +101,8 @@ export function lineHoles(kind, words) {
   const got = labelled(words, new Set(labels(kind).map((p) => p.id)));
   const lacks = (from, p, entries = 1) => {
     const values = got.get(p.id) ?? [];
-    return values.length >= entries && !values.some((v) => hollow(v.trim()))
+    const bare = values.some((v) => hollowAt(p.id, v.trim()));
+    return values.length >= entries && !bare
       ? [] : [`${refusal(from, p)} (line "${p.id}:")`];
   };
   // every entry of a list carries every one of its lines
@@ -137,7 +138,7 @@ const parsed = (reply) => {
 function entryHoles(kind, v, none) {
   if (!Array.isArray(v) || !v.length) return [refusal(kind, none)];
   return v.flatMap((entry, i) => entryPoints(kind)
-    .filter((p) => hollow(entry?.[p.id] ?? ''))
+    .filter((p) => hollowAt(p.id, entry?.[p.id] ?? ''))
     .map((p) => `${refusal(kind, p)} (entry ${i + 1})`));
 }
 
@@ -153,7 +154,7 @@ export function holes(kind, message, opts = {}) {
     if (p.as) {
       return noneBecause(m[p.id]) ? [] : entryHoles(p.as, m[p.id], p);
     }
-    return hollow(m[p.id] ?? '') ? [refusal(kind, p)] : [];
+    return hollowAt(p.id, m[p.id] ?? '') ? [refusal(kind, p)] : [];
   });
   if (!each) return own;
   const listed = entryHoles(kind, m[each.field],

@@ -133,9 +133,12 @@ export const unrowed = [];
 
 async function named(row) {
   const { held } = await import('../lib/talk-ruling.mjs');
+  const { resting } = await import('../lib/talk-held.mjs');
   const talks = [...talksOnFile(), ...lists.flat()];
+  // what a release by name opens: held, or waiting on a silence or a repeat
   return talks.some((t) => (t.id === row.matter
-    || t.id.startsWith(`${row.matter}#`)) && held(t));
+    || t.id.startsWith(`${row.matter}#`)) && (held(t) || resting(t)
+    || t.turns.at(-1)?.reasked));
 }
 
 /** The account manager's release, over all of it; how many it opened.

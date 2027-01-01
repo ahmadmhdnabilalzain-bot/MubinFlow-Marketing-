@@ -258,7 +258,7 @@ describe("a new blocking point with no ground", () => {
         ? [point("g1", "blocking", SUM, "fact")] : [] });
     }
     await decide(r, 1, "return",
-      [{ item: "Fix it", owner: MAKER }]);
+      [{ item: "Restate the summary figure", owner: MAKER }]);
     await revise(r, 1, [SUM], ["g1", "s1-1"]);
     return r;
   };

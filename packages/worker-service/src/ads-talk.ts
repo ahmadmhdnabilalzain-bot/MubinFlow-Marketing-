@@ -4,7 +4,8 @@
 // and only its pass confirms. Three rewrites not passed go up to the
 // lowest manager above both, whose ruling both act on. No ad reaches the
 // client while its talk is not confirmed.
-import { marketingSpoken } from "@payroll/contract";
+import { marketingSpoken, MARKETING_RULING_STANDS as STANDS }
+  from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingSaid, marketingSeenText,
@@ -177,11 +178,8 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
       const got = await seat(who === x.to
         ? "You write paid social ads and answered points on this one."
         : "You read paid social ads and raised points on this one.",
-      who === x.to
-        ? "The manager has ruled. Say clear if you accept the ruling and "
-        + "work by it, stop if not, and in full what you now do."
-        : "The manager has ruled. Say clear if you have the ruling and "
-        + "accept it, stop if not, and in full what you now accept.",
+      `The manager has ruled. ${STANDS} Say clear with what you now do, `
+        + "in full; stop only to ask that one thing.",
       `${history(x)}\nthe ad now: ${said(state.creatives[n]!)}`);
       return { confirmed: got.clear, words: got.words, points: got.points };
     },

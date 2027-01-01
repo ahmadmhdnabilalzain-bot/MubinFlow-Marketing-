@@ -54,7 +54,7 @@ async function answer(seat: Seat, client: string, job: string, env: Env,
   if (!got) return no("no-order", "there is no website order to answer");
   const said = act(await flow(env), got.f);
   return said.ok ? yes(true)
-    : no("refused", String(said.reason).slice(0, 200));
+    : no("refused", String(said.reason));
 }
 
 export const approveScript = (seat: Seat, client: string, job: string,

@@ -60,11 +60,12 @@ describe("a team matter gone up", () => {
     expect(await world(true)).toEqual([]);
   });
   it.each([
-    ["no order at all", {}],
-    ["an order never paid for", { order: "o9", kind: "price-not-set" }],
-  ])("is ruled with %s: no brief is waited for", async (_n, matter) => {
+    ["no order at all", {}, "No order is tied to this."],
+    ["an order never paid for", { order: "o9", kind: "price-not-set" },
+      "No signed brief is on file for this order yet."],
+  ])("is ruled with %s: no brief is waited for", async (_n, matter, said) => {
     const [first] = await world(false, matter);
-    expect(first!.task).toContain("No order is tied to this.");
+    expect(first!.task).toContain(said);
     expect(first!.task).toContain("decisionWaiting");
   });
   it("waits for the brief where the order's job is opened", async () => {

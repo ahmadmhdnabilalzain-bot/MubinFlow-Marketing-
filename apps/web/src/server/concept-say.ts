@@ -8,6 +8,7 @@ import {
   marketingConceptChat, type MarketingConceptAgent,
   type MarketingConceptShown,
 } from "@payroll/marketing/marketing";
+import { inAppChat } from "@payroll/marketing-host-prod/order-words";
 import { withOrder } from "./job-call";
 import { withUsage } from "./usage-context";
 import { loadServer } from "./load";
@@ -64,9 +65,10 @@ export async function conceptSay(k: HostKit, seat: Seat, client: string,
     agent: await agentOf(), heard, answers: turnAnswers, saying: turnSaying,
     second: await secondSeat() });
   // the call names its job, step and role: the door (4sk) needs them
-  return withOrder(client, () => withUsage({ job, step: "concept-chat",
+  return inAppChat(k.ports, client, { job }, () => withOrder(client,
+    () => withUsage({ job, step: "concept-chat",
     role: "account-manager", service: "website" },
     () => chat.reply(client, job, words, { kind: "client",
       id: seat.signer.userId }, { ...shownIn(body),
-      ...(lockedTo ? { lockedTo } : {}) })));
+      ...(lockedTo ? { lockedTo } : {}) }))));
 }

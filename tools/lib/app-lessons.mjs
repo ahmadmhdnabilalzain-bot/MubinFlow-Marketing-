@@ -74,7 +74,7 @@ function build(l, { client, comment, terms, at }) {
     id: uuid(`${l.judge}|${rule}`), client, scope: 'agency',
     roles: [SEAT[l.judge]], artifacts: [], trigger: 'client-amend',
     ground: l.ground, rule,
-    evidence: scrub(comment, terms).slice(0, 160) || 'a comment',
+    evidence: scrub(comment, terms) || 'a comment',
     status: 'proposed', proposedBy: 'account-manager', createdAt: at,
     hits: 0, repeats: 0, held: 0, reach: 1 });
   return made.success ? made.data : null;

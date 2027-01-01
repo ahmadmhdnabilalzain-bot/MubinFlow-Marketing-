@@ -23207,12 +23207,12 @@
   },
   {
    "id": "packages/contract/src/marketing-rounds.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* text is held: it never approves one. It is the most one ",
-    "text needed. */ ⏎ * a \"stands\" can never be read as one. ",
-    "*/"
+    "text needed. */ ⏎ /** A vague point is asked about, never ",
+    "guessed at (LEDGER 5df). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26281,11 +26281,13 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "* no never is. */ ⏎ * words, never in them. */"
+    "* try again, a no never is. A new ruling, and a person's ",
+    "try after one, ⏎ * words, never in them. */"
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/talk-wake.test.ts"
+    "packages/engine/tests/marketing/talk-refusal-ruled.test.ts",
+    "packages/engine/tests/marketing/talk-reply-back.test.ts"
    ]
   },
   {
@@ -26305,7 +26307,7 @@
   },
   {
    "id": "packages/engine/src/marketing/talk-verdict.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** A machine fact about the answerer's work: filed, never ",
@@ -26315,24 +26317,12 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/talk-cancel-ruled.test.ts",
-    "packages/engine/tests/marketing/talk-wake.test.ts"
-   ]
-  },
-  {
-   "id": "packages/engine/src/marketing/talk-wake.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// no is never woken."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/talk-wake.test.ts"
+    "packages/engine/tests/marketing/talk-kept-yes.test.ts"
    ]
   },
   {
    "id": "packages/engine/src/marketing/talks.ts",
-   "rules": 6,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "// refuse. Silence, time or a finished task is never a ",
@@ -27824,16 +27814,17 @@
   },
   {
    "id": "packages/host-prod/src/job-usage.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// usage gateway reads it. A job with no cap refuses its ",
-    "paid calls at"
+    "paid calls at ⏎ * that is not the file's own never reads ",
+    "it. */"
    ],
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/job-usage.test.ts",
-    "packages/host-prod/tests/seat-agent-run.test.ts"
+    "packages/host-prod/tests/order-words-frames.test.ts"
    ]
   },
   {
@@ -27974,6 +27965,21 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/order-words.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** `work()`; where it cannot be done the ruling call is ",
+    "silent, never ⏎ * client where none is set: it is never ",
+    "only logged). */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/order-words-amended.test.ts",
+    "packages/host-prod/tests/order-words-changes.test.ts"
    ]
   },
   {
@@ -29253,10 +29259,13 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/services/no-after-ruling.ts",
     [
-     "packages/marketing/tests/marketing/services/talk-build-s",
-     "tands.test.ts"
+     "packages/marketing/tests/marketing/services/failed-roads",
+     ".test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/gate-piece-d",
+     "ate.test.ts"
     ]
    ]
   },
@@ -29613,10 +29622,13 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/services/no-after-ruling.ts",
     [
-     "packages/marketing/tests/marketing/services/talk-build-s",
-     "tands.test.ts"
+     "packages/marketing/tests/marketing/services/failed-roads",
+     ".test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/gate-piece-d",
+     "ate.test.ts"
     ]
    ]
   },
@@ -32264,11 +32276,11 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/marketing/tests/marketing/services/order-last.test.ts",
     [
      "packages/marketing/tests/marketing/services/order-lookup",
      "s.test.ts"
-    ],
-    "packages/marketing/tests/marketing/services/order-of.test.ts"
+    ]
    ]
   },
   {
@@ -32430,6 +32442,20 @@
      "packages/marketing/tests/marketing/services/action-roads",
      ".test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/post-once.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// unread is never \"nothing was posted\": the step stops"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -32729,11 +32755,13 @@
     "// the count is read from what was kept, never from ",
     "memory. ⏎ // allowance: never a count of posts"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/order-last.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/order-writte",
+     "n.test.ts"
+    ]
    ]
   },
   {
@@ -33298,12 +33326,16 @@
     [
      "packages/marketing/tests/marketing/services/order-queue.",
      "test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/order-writte",
+     "n.test.ts"
     ]
    ]
   },
   {
    "id": "packages/marketing/src/marketing/services/talk-seen.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// Where the store holds none, or cannot be read, this ",
@@ -33313,10 +33345,13 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/talk-seen-st",
-     "ates.test.ts"
+     "packages/marketing/tests/marketing/services/matter-seen.",
+     "test.ts"
     ],
-    "packages/marketing/tests/marketing/services/talk-seen.test.ts"
+    [
+     "packages/marketing/tests/marketing/services/orders-on-da",
+     "te.test.ts"
+    ]
    ]
   },
   {
@@ -33377,7 +33412,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-ask.ts",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// question, and that one task is run. It is never the ",
@@ -33387,12 +33422,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/talks-wake-c",
-     "hannels.test.ts"
+     "packages/marketing/tests/marketing/services/talk-clock-r",
+     "oads.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/talks-wake-c",
-     "lose.test.ts"
+     "packages/marketing/tests/marketing/services/talk-run-end",
+     ".test.ts"
     ]
    ]
   },
@@ -33513,12 +33548,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/talk-gate-he",
-     "ld.test.ts"
+     "packages/marketing/tests/marketing/services/failed-roads",
+     ".test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/talk-gate-wo",
-     "ken.test.ts"
+     "packages/marketing/tests/marketing/services/talk-gate-he",
+     "ld.test.ts"
     ]
    ]
   },
@@ -34500,13 +34535,10 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/marketing/tests/marketing/services/order-last.test.ts",
     [
      "packages/marketing/tests/marketing/services/order-offere",
      "d.test.ts"
-    ],
-    [
-     "packages/marketing/tests/marketing/services/order-second",
-     ".test.ts"
     ]
    ]
   },
@@ -34618,6 +34650,10 @@
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-replac",
+     "ed-posts.test.ts"
+    ],
     "packages/marketing/tests/marketing/services/sync-spend.test.ts"
    ]
   },
@@ -46082,7 +46118,7 @@
   },
   {
    "id": "packages/worker-service/src/search-order.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// approval, a hand-over pack with a guide (we guide, we ",

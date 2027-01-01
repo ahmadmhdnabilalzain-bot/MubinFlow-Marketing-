@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest";
 import { marketingSeatsAbove } from "@payroll/contract";
 import {
   marketingTalkAnswer, marketingTalkOpen, marketingTalkRuler,
-  marketingTalkUnheard, marketingTalkWakeAt, type MarketingTalk,
+  marketingTalkUnheard, marketingTalkNeedsPerson,
+  marketingTalkWakeAt, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
   MARKETING_TALK_TASK_CHANNELS, marketingWakeClient,
@@ -47,7 +48,9 @@ function silent(channel: Channel, side: Side): MarketingTalk {
   }
   const who = side === "manager" ? t.ruler!
     : side === "opener" ? ASKER : SEAT;
-  while (!marketingTalkWakeAt(t)) t = marketingTalkUnheard(t, who, AT);
+  do {
+    t = marketingTalkUnheard(t, who, AT);
+  } while (!marketingTalkNeedsPerson(t));
   return t;
 }
 
@@ -111,7 +114,8 @@ describe.each(MARKETING_TALK_TASK_CHANNELS)("%s comes back", (channel) => {
       for (let n = 0; n < 4; n += 1) {
         const had = w.said.length;
         await w.pass();
-        expect(w.said.length - had).toBeLessThanOrEqual(1);
+        const asked = w.said.slice(had);
+        expect(new Set(asked).size).toBe(asked.length);
       }
       const end = await w.read();
       expect(end.talk.state).toBe("confirmed");
@@ -136,14 +140,20 @@ describe.each(MARKETING_TALK_TASK_CHANNELS)("%s, a silent manager",
       const t = silent(channel, "manager");
       let talk: MarketingTalk = { ...t, ruler: "creative-director",
         turns: t.turns.filter((x) => x.kind === "ask") };
-      while (!marketingTalkWakeAt(talk)) {
+      do {
         talk = marketingTalkUnheard(talk, "creative-director", AT);
-      }
+      } while (!marketingTalkNeedsPerson(talk));
       talk = { ...talk, turns: [...talk.turns, ...slept] };
       const w = await world(channel, "manager", talk);
       await w.pass();
       // the manager above rules; Operations is told, once
-      expect(w.said).toEqual([boss, "operations-manager"]);
+      expect(w.said).toEqual([boss]);
+      expect((await w.read()).talk.ruler).toBe(boss);
+      // the next pass answers what was ruled: Operations and both sides
+      await w.pass();
+      // each once, in whichever order the store holds the talks
+      expect([...w.said].sort()).toEqual([boss, "operations-manager",
+        "copywriter", "creative-director"].sort());
       expect((await w.read()).talk.ruler).toBe(boss);
       for (let n = 0; n < 3; n += 1) await w.pass();
       const end = await w.read();

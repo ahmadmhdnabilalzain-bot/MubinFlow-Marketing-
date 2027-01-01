@@ -1,6 +1,6 @@
 // A seat's answer in an approval talk. One that cannot be read whole is
 // unusable: asked again saying why, never a verdict.
-import { askUntil, heldSilent } from './talk-ask.mjs';
+import { askUntil, heldSilent, runTime } from './talk-ask.mjs';
 import { rulerAsks } from './talk-manager.mjs';
 import { LATER } from './talks.mjs';
 
@@ -15,38 +15,50 @@ export async function heard(run, input, again) {
   }
 }
 
-/** Whether `who` was already asked on this talk, by its counts on file. */
+/** Whether `who`'s last answered call on this talk brought nothing that
+ * could be read, by the talk's record of its calls. */
 export function saysWhy(run, t, who) {
   const now = run.open?.(t.id) ?? t;
-  return (now.asks?.[who] ?? 0) > 1
+  const last = (now.calls ?? []).findLast((c) => c.by === who && c.end);
+  return last?.end === 'silent'
     || (who === now.ruler && rulerAsks(now) > 0);
 }
 
-/** What `read` takes from the answer to `input`. No words are silence:
- * asked three times in all, then the talk is held. Code never gives a
- * seat a view. */
-export async function askSeat(run, input, read) {
-  let unread = false;
-  for (let n = 0; n < 3; n += 1) {
-    const reply = await heard(run, input, unread);
-    const got = read(reply);
-    if (got) return got;
-    unread = reply === '';
-  }
-  return LATER;
+/** The clock of the run's calls: its own where it brings one. */
+const clockOf = (run) => {
+  const now = run.now ?? (() => new Date().toISOString());
+  return { instant: now(), now };
+};
+
+/** What `read` takes from `who`'s answer to `input`, asked once: LATER
+ * where it cannot be read. On a talk still open the call is timed by the
+ * talk's clock and on its record; the maker's word on ruled work is no turn
+ * of the talk, and its act's own hold times it. */
+export async function askSeat(run, was, who, input, read) {
+  const t = run.open?.(was.id) ?? was;
+  const ask = () => heard(run, input, saysWhy(run, t, who));
+  if (t.state === 'confirmed') return read(await ask()) || LATER;
+  const got = await runTime.run(clockOf(run), () =>
+    askUntil(t, who, ask, read, run.save));
+  return got || LATER;
 }
 
-/** The answerer's own words, the askings counted on the talk and so held
- * across runs; after the last one the talk is held. Words left empty are
+/** The answerer's own words, one asking a run, each on the talk's record;
+ * a silent one holds the talk until the clock asks again. Words left empty are
  * silence: '', which the talk refuses, and no try is counted. */
 export async function wordOf(run, was, input) {
   // the talk as it stands on file: the counts are filed on it
   const t = run.open?.(was.id) ?? was;
-  const got = await askUntil(t, t.to, async () => {
-    const reply = await heard(run, input, saysWhy(run, t, t.to));
-    const empty = typeof reply?.words === 'string' && !reply.words.trim();
-    return empty ? LATER : reply;
-  }, (r) => String(r?.words ?? '').trim() || undefined, run.save);
-  if (got === LATER) return '';
-  return got !== undefined ? got : heldSilent(t, t.to, run.save);
+  let empty = false;
+  // the run's clock is the clock of its calls
+  const got = await runTime.run(clockOf(run), () =>
+    askUntil(t, t.to, async () => {
+      const reply = await heard(run, input, saysWhy(run, t, t.to));
+      empty = typeof reply?.words === 'string' && !reply.words.trim();
+      return empty ? LATER : reply;
+    }, (r) => String(r?.words ?? '').trim() || undefined, run.save));
+  // not due: it waits; no words at all are the talk's to refuse
+  if (got === LATER) return empty ? '' : LATER;
+  return got !== undefined ? got
+    : heldSilent(t, t.to, run.save, clockOf(run).instant);
 }

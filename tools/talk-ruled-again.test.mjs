@@ -143,9 +143,10 @@ test('the clock asks the take-back once, not the question again',
     let calls = 0;
     const { t, asked, confirmed } = await pending(() => {
       calls += 1;
-      return calls > 3 ? tookIt('I take it back.') : '{"words":""}';
-    }, [NOW, WAKE]);
-    assert.deepEqual(asked, [false, false, true, true, true, true]);
+      return calls > 1 ? tookIt('I take it back.') : '{"words":""}';
+    }, [NOW, SOON, WAKE]);
+    // one asking when it is new, none before its time, one when due
+    assert.deepEqual(asked, [false, false, true, true]);
     assert.equal(t.stands, true);
     assert.equal(t.state, 'confirmed');
     assert.equal(confirmed.length, 2);
@@ -162,7 +163,11 @@ test('taken back and then ruled again: the whole ruling is followed',
     assert.ok(acted[0].includes('No: say the hour.'));
     // what was taken back is no longer ordered
     assert.ok(!acted[0].includes('Say the hour.'), acted[0]);
-    assert.deepEqual(confirms(t), BOTH);
+    // other words than the ones taken: both confirm them (rule a)
+    assert.deepEqual(confirms(t),
+      ['copywriter', 'creative-director']);
+    assert.ok(t.turns.some((x) => x.kind === 'confirm'
+      && x.by === 'copywriter'));
     assert.ok(heard.at(-1)[1].includes('No: say the hour.'));
   });
 

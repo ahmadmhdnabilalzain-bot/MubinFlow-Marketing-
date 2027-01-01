@@ -5,7 +5,7 @@ import { pointedSeats }
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkOpen, marketingTalkRuler, marketingTalkUnheard,
-  marketingTalkWakeAt,
+  marketingTalkNeedsPerson, marketingTalkWakeAt,
   type MarketingTalk, type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
 import { marketingGateTalksTakeUp } from
@@ -23,7 +23,7 @@ async function world(channel: MarketingTalk["channel"]) {
   let t = marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
     channel, opener: "arabic-editor", to: "copywriter",
     askerTask: "a1", consultTask: "c1", question: "Which line?" }, AT);
-  while (!marketingTalkWakeAt(t)) t = marketingTalkUnheard(t, t.to, AT);
+  while (!marketingTalkNeedsPerson(t)) t = marketingTalkUnheard(t, t.to, AT);
   expect(await store.create(CLIENT, "consult", t))
     .toMatchObject({ ok: true });
   return store;
@@ -53,9 +53,9 @@ describe.each(["reader-panel"] as const)("%s",
         // held by silence: the 30 minute sweep does not reach past it
         expect(called).toEqual([]);
         await run(LATER);
-        await run(LATER);
         expect(called).toEqual(["word copywriter"]);
-        await run("2026-12-06T10:00:00.000Z");
+        // the reader has something new: asked at the very next sweep
+        await run(LATER);
         expect(called).toEqual(["word copywriter", "word arabic-editor"]);
         expect(await state(store)).toBe("confirmed");
       });
@@ -69,10 +69,8 @@ describe.each(["reader-panel"] as const)("%s",
         askerTask: "a1", consultTask: "c1", question: "Which line?" }, AT);
       await store.create(CLIENT, "consult", open);
       const called: string[] = [];
+      // a new question is due at once
       await marketingGateTalksTakeUp(store, CLIENT, gate(called), LATER);
-      expect(called).toEqual([]);
-      await marketingGateTalksTakeUp(store, CLIENT, gate(called),
-        "2026-12-06T10:00:00.000Z");
       expect(called).toEqual(["ruler", "have arabic-editor",
         "have copywriter"]);
       expect(await state(store)).toBe("confirmed");
@@ -105,7 +103,7 @@ describe("team-queue", () => {
       askerTask: "a1", consultTask: "c1", question: "Which?" }, AT);
     const boss = marketingTalkRuler(t.asker, t.to);
     t = { ...t, ruler: boss };
-    while (!marketingTalkWakeAt(t)) t = marketingTalkUnheard(t, boss, AT);
+    while (!marketingTalkNeedsPerson(t)) t = marketingTalkUnheard(t, boss, AT);
     await store.create(CLIENT, "consult", t);
     const called: string[] = [];
     const say = (who: string) => { called.push(who); };
@@ -137,17 +135,19 @@ describe("team-queue", () => {
       };
       const run = (at: string) =>
         marketingTeamTalkRun(store, CLIENT, seats, at);
-      // the step counts one asking a pass, and holds after its count
-      for (let i = 0; i < 3; i += 1) await run(AT);
+      // asked at 0, 10 and 60 minutes, once each time, then held
+      for (const at of [AT, AT, "2026-12-06T09:10:00.000Z",
+        "2026-12-06T10:00:00.000Z"]) await run(at);
       expect(marketingTalkWakeAt(await talk())).toBeDefined();
       expect(called).toEqual(["copywriter", "copywriter", "copywriter"]);
       mute = false;
       called.length = 0;
-      await run("2026-12-06T09:05:00.000Z");
+      // the fourth call is due 360 minutes after the first
+      await run("2026-12-06T14:59:00.000Z");
       expect(called).toEqual([]);
-      await run(LATER);
+      await run("2026-12-06T15:00:00.000Z");
       expect(called).toEqual(["copywriter"]);
-      await run("2026-12-06T09:20:00.000Z");
+      await run("2026-12-06T15:00:00.000Z");
       expect((await talk()).state).toBe("confirmed");
     });
 });
@@ -178,7 +178,7 @@ it("a hand-up there places the Operations Manager's task", async () => {
     channel: "team-queue", opener: "arabic-editor", to: "copywriter",
     askerTask: "a1", consultTask: "c1", question: "Which?" }, AT);
   t = { ...t, ruler: "account-manager" };
-  while (!marketingTalkWakeAt(t)) {
+  while (!marketingTalkNeedsPerson(t)) {
     t = marketingTalkUnheard(t, "account-manager", AT);
   }
   await store.create(CLIENT, "consult", t);

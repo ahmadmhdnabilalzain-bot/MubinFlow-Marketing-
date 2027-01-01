@@ -69,13 +69,12 @@ it("keeps the working limits and the calls of one text", {
       MARKETING_TALK_ASKS, MARKETING_TALK_RULING_ASKS])
       .toEqual([3, 3, 3, 2]);
     // rewrites 5: three, the one a ruling sends back, and one more on the
-    // manager's own no. ruler 13: nine ruling questions and, over these
-    // seeded runs, at most four take-back questions (one for each "stands"
-    // after "does not stand")
+    // manager's own no. ruler 9: the rulings and answers, a question once
+    // answered resting, and at most four take-back questions
     // no ruling lifts a reader, so no lifted text is read again
-    expect(await most(false)).toEqual({ total: 42, editor: 5, second: 5,
-      writer: 4, ruler: 13, receipts: 18, rewrites: 4 });
-    // a writer that repeats itself is held sooner: fewer calls in one run
-    expect(await most(true)).toEqual({ total: 38, editor: 5, second: 5,
-      writer: 5, ruler: 11, receipts: 18, rewrites: 5 });
+    expect(await most(false)).toEqual({ total: 32, editor: 5, second: 5,
+      writer: 4, ruler: 9, receipts: 12, rewrites: 4 });
+    // a writer that repeats itself takes one rewrite more, one call more
+    expect(await most(true)).toEqual({ total: 33, editor: 5, second: 5,
+      writer: 5, ruler: 9, receipts: 12, rewrites: 5 });
 });

@@ -1,6 +1,6 @@
 {
   "tools/lib/talk-ruling.mjs": [
-    "if (n || (!back && r.marketingTalkSlow(now))) {"
+    "if ('end' in move) return move.end;"
   ],
   "tools/lib/file-lock.mjs":
   ["if (got?.ok !== false || !box.lock || over()) return got;"],

@@ -278,7 +278,8 @@ test('held and not released, nothing is built', async () => {
   assert.equal(heldRows(w).length, 1);
 });
 
-test('a run that died as it was asked goes on, on the yes', async () => {
+test('a run that died as it was asked goes on, on the yes', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const w = world(true);
   w.yes = 'dies';
   await assert.rejects(run(w).then((r) => {
@@ -286,6 +287,8 @@ test('a run that died as it was asked goes on, on the yes', async () => {
   }), /stopped here/);
   w.yes = true;
   w.asked = [];
+  // the lost call is on file: its seat is asked again at its time
+  t.mock.timers.tick(11 * 60_000);
   const got = await run(w);
   assert.equal(got.ok, true, got.message);
   assert.deepEqual(heldRows(w), []);

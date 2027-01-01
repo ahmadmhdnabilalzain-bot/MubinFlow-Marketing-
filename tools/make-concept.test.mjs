@@ -8,6 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { refusedWords } from './lib/card-expand-live.mjs';
 import { nextStep } from './lib/brand-source.mjs';
 import { suiteProblems } from './lib/concept-facts.mjs';
 import { conceptFingerprint } from './lib/step-loop.mjs';
@@ -240,7 +241,9 @@ test('a document that changes a council concept is revised three times, '
   const r = await make(w, {}, inOrder(makerSession(again),
     makerSession(again), makerSession(again), makerSession(again)), ask);
   assert.equal(r.code, 1, r.out);
-  assert.match(r.out, /make-out-of-step: .*headline is not the council's/);
+  assert.match(r.out, /make-out-of-step: /);
+  assert.match(refusedWords(r.out.split('\n')),
+    /headline is not the council's/);
   assert.equal(read(w.file).records.filter((x) =>
     x.artifact === 'website-concept').length, 0);
   assert.equal(seen.filter((t) => !t.startsWith('Ten')).length, 0,
@@ -313,7 +316,8 @@ test('the creative director\'s review asks for changes: a revision, '
   const bad = await make(w2, {}, inOrder(makerSession(two),
     makerSession(two), makerSession(two)), no.ask);
   assert.equal(bad.code, 1);
-  assert.match(bad.out, /make-out-of-step: .*asks for changes/);
+  assert.match(bad.out, /make-out-of-step: /);
+  assert.match(refusedWords(bad.out.split('\n')), /asks for changes/);
 });
 
 test('a document that speaks of the agent\'s tools is returned once',

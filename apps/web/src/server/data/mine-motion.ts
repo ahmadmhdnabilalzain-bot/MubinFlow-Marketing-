@@ -140,6 +140,6 @@ export async function writeMotion(client: string, job: string,
   }
   const refused = process.exitCode !== 0;
   process.exitCode = 0;
-  return refused ? no("refused", lines.join("; ").slice(0, 200))
+  return refused ? no("refused", lines.join("; "))
     : yes({ motion: motion as Motion });
 }

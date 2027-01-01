@@ -27,7 +27,7 @@ const refusing = (w) => (c) => {
     || c.task.includes('has answered. If that settles') ? ask : 'Built.';
 };
 
-test('three reruns: one talk, one ruling, one held row', async () => {
+test('three reruns: one talk, one answered ruling, one held row', async () => {
   const w = openTalkWorld();
   const order = path.join(w.dir, 'order.json');
   const calls = [];
@@ -38,8 +38,10 @@ test('three reruns: one talk, one ruling, one held row', async () => {
     if (!fs.existsSync(order)) fs.writeFileSync(order, '{}');
     sweepHeld(order, w.job);
   }
-  assert.deepEqual(calls.slice(1), [1, 0, 0], `calls ${calls}`);
+  // both sides are asked in the first run: a rerun calls no seat
+  assert.deepEqual(calls.slice(1), [0, 0, 0], `calls ${calls}`);
   assert.equal(w.talks().length, 1);
-  assert.equal(w.seen.filter((c) => c.task.includes(RULING)).length, 1);
+  // the ruling, and the answer to the maker's one question
+  assert.equal(w.seen.filter((c) => c.task.includes(RULING)).length, 2);
   assert.equal(openRows(order, w.job).length, 1);
 });

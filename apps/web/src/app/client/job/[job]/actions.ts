@@ -28,7 +28,7 @@ async function act(job: string, what: Parameters<typeof jobAct>[3],
   const u = new URLSearchParams(r.ok
     ? { r: "ok", ...(r.note ? { n: r.note } : {}) } : {
     e: lost ? "too-long" : r.code ?? "other",
-    m: String(r.message ?? "").slice(0, 200) });
+    m: String(r.message ?? "") });
   redirect(`/client/job/${encodeURIComponent(job)}?${u}`);
 }
 
@@ -57,14 +57,14 @@ export async function chooseMotionAction(f: FormData) {
   const r = await chooseMotion(seat, seat.client, job,
     String(f.get("motion") ?? ""));
   const u = new URLSearchParams(r.ok ? { r: "ok" } : { e: r.code,
-    m: r.message.slice(0, 200) });
+    m: r.message });
   redirect(`/client/job/${encodeURIComponent(job)}?${u}`);
 }
 
 const said = (job: string, r: { ok: true } | { ok: false; code: string;
   message: string }) => redirect(`/client/job/${encodeURIComponent(job)}?${
   new URLSearchParams(r.ok ? { r: "ok" }
-    : { e: r.code, m: r.message.slice(0, 200) })}`);
+    : { e: r.code, m: r.message })}`);
 
 /** 4xa: the client approves the film script on their screen (its version
  * travels in the form's `piece`), or asks for a change. */

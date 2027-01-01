@@ -10,7 +10,7 @@ import { alike, ruledWork } from './talk-baseline.mjs';
 import { talkProblems } from './talks.mjs';
 import { readFaultLists, saidWords, wholeOf }
   from './strict-answer.mjs';
-import { ASKINGS } from './talk-ask.mjs';
+import { ASKINGS } from './talk-hollow.mjs';
 import { Unreadable } from './unread-ask.mjs';
 
 export const SEATS = { writer: 'client-onboarding',

@@ -7,7 +7,7 @@ import { MarketingAlarm, rowSeat,
 } from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkAfterWord,
-  marketingTalkNeedsPerson, marketingTalkPaced,
+  marketingTalkNeedsPerson, marketingTalkPaced, marketingTalkRefusalHolds,
   marketingTalkDropped, marketingTalkDue, marketingTalkFiled,
   marketingTalkRetries,
   marketingTalkRetry, marketingTalkWaits,
@@ -160,7 +160,12 @@ Promise<boolean> {
     // opening. One a person settled stays so until something new comes
     if (was.closedWhy === undefined && was.answer !== undefined
       && !opensAgain(was, alarm)) return true;
-    if (open && was.figures === alarm.figures && was.waitsOn === waitsOn
+    // a talk's row may have two tellers: a reason it has carried while
+    // open is no change, or they would write it in turn at every pass
+    const carried = was.figures === alarm.figures || (ofTalk !== undefined
+      && (was.history ?? []).some((h) => h.figures === alarm.figures
+        && !h.closedAt && !h.answer));
+    if (open && carried && was.waitsOn === waitsOn
       && was.cause === alarm.cause) {
       return true;
     }
@@ -237,7 +242,7 @@ export async function marketingTalksHeldTold(store: MarketingStore,
   client: string, talks: readonly MarketingTalk[], what: string,
   at: string, shelf?: Shelf, order?: string): Promise<void> {
   for (const t of talks.filter((t) => marketingTalkNeedsPerson(t)
-    || marketingTalkPaced(t))) {
+    || marketingTalkPaced(t) || marketingTalkRefusalHolds(t))) {
     // a seat that never gave every point: the row says who left out what
     const left = marketingTalkAfterWord(t).find((x) => x.kind === "event"
       && x.text.includes(" left out: "));

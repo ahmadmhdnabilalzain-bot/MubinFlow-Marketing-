@@ -1,0 +1,55 @@
+Talk runs on branch claude/w-talk-tests, 31 December 2026.
+Stand-in seats only: no live-agent run.
+
+Test env: ANTHROPIC_BASE_URL=http://127.0.0.1:9 NO_PROXY=127.0.0.1,localhost
+NODE_OPTIONS="--import file://<tree>/tools/lib/points-stand-in.mjs"
+
+At commit d303469438 (vitest run, in each package)
+marketing: talk-clock-app-property (seeds 1-200)   5 files, 5 tests pass
+marketing: all talk, consult, meeting, alarm, held
+  and unread-walk files, clock files apart         108 files, 1070 pass
+worker-service: tests/*talk*.test.ts               18 files, 103 pass
+host-prod: talk, consult, meeting, alarm, held     25 files, 76 pass
+  (two halves: 13 files 40 pass, 12 files 36 pass)
+contract: talk, consult, meeting, alarm            3 files, 23 pass
+engine: talk and consult files                     21 files, 134 pass
+marketing: talk-clock-cases, talk-clock-main,
+  talk-clock-gate-property (seeds 1-200)           4 files, 63 pass
+pnpm -s typecheck: engine, marketing, contract,
+  worker-service, host-prod, apps/web              all exit 0
+node tools/check-lines.mjs                         line length ok
+npm run -s gen:text                                no file changed
+
+At commit 71ab0f7722 and the commit after it
+another base: talk-clock-property-runs sweep
+  gate seeds 1001-1200, app seeds 1001-1040        no run fails
+  (not run again on the later commits)
+
+Red, not committed as a test
+tools road, a history of "asks something new, then repeats" (case H of
+talk-clock-cases run with the tools road): at the first pass only the
+maker is called; the ruler, due by the engine, is not (world seed 1,
+every seat answering).
+
+Over 300 lines
+talks.ts and talk-verdict.ts of the engine, and several service files
+listed in the report, were near or over 300 lines before this work.
+
+At commit 4ac4ec2abd (after the later mends)
+marketing: talk-clock sweeps, gate and app roads,
+  seeds 1-200, half with passes 10-25 minutes apart  no run fails
+marketing: talk-clock-cases                          48 pass
+marketing: talk, consult, meeting, alarm, held and
+  unread-walk files, clock files apart               109 files, 1072 pass
+engine: talk and consult files                       23 files, 142 pass
+worker-service: talk files                           18 files, 103 pass
+host-prod: talk, consult, meeting, wake, alarm, held 26 files, 109 pass
+typecheck: engine, marketing, worker-service,
+  host-prod, contract, runner, apps/web              all exit 0
+contract talk sets and runner files (at 6135d3eb05)  12 and 26 pass
+
+Red, not committed as a test (replaces the note above on case H,
+which now passes on the tools road)
+tools road, case K: a side's refusal said before the last ruling. At
+the first pass only the asker is called; the maker, due by the engine,
+is not (world seed 1, every seat answering).

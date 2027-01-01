@@ -10,6 +10,7 @@ import { adsPreviewOver } from "../src/ads-preview";
 import type { AdsCreative, AdsPlan } from "../src/ads-ports";
 import { queuedMessages } from "../src/client-messages";
 import { C, ORDER, rig, START } from "./ads-kit";
+import { passClock } from "./pass-clock-kit";
 import { ALL_POINTS, pointedRead }
   from "../../../tools/lib/points-testkit.mjs";
 
@@ -38,11 +39,16 @@ function reader(ruling: "clear" | "stop" = "stop", dead = () => false) {
   return { read, asked };
 }
 
+/** The word a side is asked for on a ruling, by the side's role. */
+const receiptOf = (q: Parameters<PanelRead>[0], side: string) =>
+  q.question.startsWith("The manager has ruled") && q.role.startsWith(side);
+
 const FORM = async () => ({ goal: "more walk-ins" });
 
 function door(versions: string[], read: PanelRead) {
   const r = rig();
   const notes: string[] = [], olds: string[] = [];
+  const clock = passClock(START);
   const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
     async (_c, _o, _p, change) => {
       if (change) {
@@ -50,7 +56,8 @@ function door(versions: string[], read: PanelRead) {
         olds.push(change.old.text.en);
       }
       return [ad(versions[Math.min(notes.length, versions.length - 1)]!)];
-    }, pointedRead(read), yesSigner, FORM, () => START), () => START);
+    }, pointedRead(read), yesSigner, FORM, clock.now), clock.now);
+  preview.show = clock.pass(preview.show.bind(preview));
   const talks = async () => (await r.records.get<AdsTalks>(ADS_TALKS,
     `${C}/${ORDER}/${PLAN.id}`))?.talks ?? [];
   /** A person's "try again", put on the record. */
@@ -58,7 +65,7 @@ function door(versions: string[], read: PanelRead) {
     const key = `${C}/${ORDER}/${PLAN.id}`;
     const was = (await r.records.get<AdsTalks>(ADS_TALKS, key))!;
     await r.records.put(ADS_TALKS, key, { ...was,
-      talks: was.talks.map((t) => marketingTalkRetry(t, START)) });
+      talks: was.talks.map((t) => marketingTalkRetry(t, clock.now())) });
   };
   return { r, notes, olds, preview, talks, retry };
 }
@@ -146,7 +153,10 @@ describe("the ad talk closes only on the reader's own words", () => {
   };
   it("reads again when a pass comes with no words", async () => {
     const d = door([BAD, GOOD], mute(4));
-    await d.preview.show(C, ORDER, PLAN);
+    // one asking a pass: the words come at a later one
+    for (let n = 0; n < 4; n += 1) {
+      await d.preview.show(C, ORDER, PLAN).catch(() => undefined);
+    }
     const [t] = await d.talks();
     expect(turns(t!, "confirm")[0]!.text).toContain("plain");
   });
@@ -174,7 +184,7 @@ describe("the reader's receipt of a ruling on an ad", () => {
     const base = reader("clear");
     const read: PanelRead = async (q) => {
       const r = await base.read(q);
-      return q.question.includes("have the ruling") && on()
+      return receiptOf(q, "You read") && on()
         ? { ...r, verdict: answer, why: "I do not accept it." } : r;
     };
     return read;
@@ -187,6 +197,9 @@ describe("the reader's receipt of a ruling on an ad", () => {
     expect(turns((await d.talks())[0]!, "confirm").map((x) => x.by))
       .toEqual(["copywriter"]);
     const written = d.notes.length;
+    // one asking a pass: at 0, 10 and 60 minutes
+    await expect(run()).rejects.toThrow();
+    await expect(run()).rejects.toThrow();
     on = false;
     await expect(run()).rejects.toThrow(/gave no words when asked/);
     await d.retry();
@@ -200,9 +213,13 @@ describe("the reader's receipt of a ruling on an ad", () => {
     let on = true;
     const d = door(["Stuff in Dubai."], receipt("stop", () => on));
     const run = () => d.preview.show(C, ORDER, PLAN);
-    await expect(run()).rejects.toThrow(/not confirmed/);
+    // asked at 0, 10 and 60 minutes; no asking is left before six hours
+    for (let n = 0; n < 3; n += 1) {
+      await expect(run()).rejects.toThrow(/not confirmed/);
+    }
     const [held] = await d.talks();
-    expect(turns(held!, "ruling")).toHaveLength(3);
+    // the same question, once answered, rests: two rulings, one row
+    expect(turns(held!, "ruling")).toHaveLength(2);
     const alarms = await d.r.e.host.ports.store.list(C, "alarm");
     expect(alarms.ok && alarms.records.map((x) => x.record.kind))
       .toEqual(["talk-held"]);
@@ -239,7 +256,7 @@ describe("no turn of the ad talk is written by code", () => {
       seen.asked += 1;
       const r = await base(q);
       if (q.question.startsWith("May the ad")) seen.rulings += 1;
-      return q.question.includes("work by it") && seen.rulings <= noes
+      return receiptOf(q, "You write") && seen.rulings <= noes
         ? { ...r, verdict: "stop", why: "I will not." } : r;
     };
     return { seen, d: door(["Stuff in Dubai."], read) };
@@ -254,11 +271,14 @@ describe("no turn of the ad talk is written by code", () => {
       expect(turns(t!, "again").filter((x) => x.by === "copywriter"))
         .toHaveLength(1);
     });
-  it("holds after three rounds; ten runs on call no seat", async () => {
+  it("rests on the same question; ten runs on call no seat", async () => {
     const { d, seen } = refusing(99);
     const run = () => d.preview.show(C, ORDER, PLAN);
+    // the no is answered at the first pass, the new ruling asked on next
     await expect(run()).rejects.toThrow(/not confirmed/);
-    expect(seen.rulings).toBe(3);
+    await expect(run()).rejects.toThrow(/not confirmed/);
+    await expect(run()).rejects.toThrow(/not confirmed/);
+    expect(seen.rulings).toBe(2);
     const spent = seen.asked;
     for (let n = 0; n < 10; n += 1) {
       await expect(run()).rejects.toThrow(/not confirmed/);
@@ -269,19 +289,21 @@ describe("no turn of the ad talk is written by code", () => {
 
 describe("a silent seat on the ad's talk", () => {
   /** `mute` says which question gets no words; `asked` counts them. */
-  const silent = (mute: string) => {
+  const silent = (mute: (q: Parameters<PanelRead>[0]) => boolean) => {
     const seen = { asked: 0 };
     const base = reader("clear").read;
     const read: PanelRead = async (q) => {
       const r = await base(q);
-      if (!q.question.includes(mute)) return r;
+      if (!mute(q)) return r;
       seen.asked += 1;
       return { ...r, why: " " };
     };
     return { seen, read };
   };
-  for (const [seat, mute] of [["writer", "work by it"],
-    ["manager", "May the ad"]] as const) {
+  for (const [seat, mute] of [
+    ["writer", (q: Parameters<PanelRead>[0]) => receiptOf(q, "You write")],
+    ["manager", (q: Parameters<PanelRead>[0]) =>
+      q.question.startsWith("May the ad")]] as const) {
     it(`asks a silent ${seat} three times over ten runs`, async () => {
       const { read, seen } = silent(mute);
       // a reader that is never content takes the talk to the manager

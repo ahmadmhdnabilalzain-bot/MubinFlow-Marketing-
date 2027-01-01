@@ -116,13 +116,11 @@ export function sheetOf({ film, plan, text }) {
       loudness: film.finish?.loudness ?? null } };
 }
 
-const cut = (t, n = 90) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
-
 /** The sheet in words, for the seat that judges the film. */
 export function sheetText(sheet) {
-  const rows = sheet.rows.map((r) => `${r.shot} | plan: ${cut(r.plan.scene)
-  }${r.plan.line ? ` (line: ${cut(r.plan.line, 40)})` : ''} | film says: `
-    + `${r.says ? cut(r.says) : 'nothing'} | ${r.status} | length `
+  const rows = sheet.rows.map((r) => `${r.shot} | plan: ${r.plan.scene
+  }${r.plan.line ? ` (line: ${r.plan.line})` : ''} | film says: `
+    + `${r.says || 'nothing'} | ${r.status} | length `
     + `${r.measure.length.made} s of ${r.measure.length.asked}`
     + `${r.measure.sync ? `, mouth ${r.measure.sync}` : ''}`
     + `${r.measure.face ? `, face ${r.measure.face}` : ''}`);

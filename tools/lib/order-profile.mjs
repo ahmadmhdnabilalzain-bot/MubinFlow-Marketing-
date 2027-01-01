@@ -139,7 +139,7 @@ function intakeFacts(order) {
 }
 
 const piece = (id, order, say, at, kind) => ({ id, service: 'website',
-  order: String(jobOf(order)), say: say.slice(0, 4000), kind, seat: AM,
+  order: String(jobOf(order)), say, kind, seat: AM,
   at: stamp(at) });
 
 function newestPick(order) {

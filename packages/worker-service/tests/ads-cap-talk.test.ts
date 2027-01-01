@@ -111,12 +111,14 @@ describe("the click cap before the plan", () => {
       await w.run(2, 1);
       expect(w.asks).toHaveLength(3);
       expect(door.raised).toHaveLength(1);
-      // due at once at hour 3, then 6 hours after the hold: no other pass
-      await w.run(1, 3);
+      // the third was at hour 2: then 5 hours on, then every 6
+      await w.run(4, 3);
+      expect(w.asks).toHaveLength(3);
+      await w.run(1, 7);
       expect(w.asks).toHaveLength(4);
-      await w.run(2, 4);
+      await w.run(5, 8);
       expect(w.asks).toHaveLength(4);
-      await w.run(1, 6);
+      await w.run(1, 13);
       expect(w.asks).toHaveLength(5);
       expect(w.notes).toHaveLength(1);
       await nothing(w.r);
@@ -140,13 +142,13 @@ describe("the click cap before the plan", () => {
     const door = doorOf(w.r);
     await w.r.pay();
     await w.run(5);
-    expect(w.asks).toHaveLength(4);
+    expect(w.asks).toHaveLength(3);
     await nothing(w.r);
     down = false;
     door.answer("The service is back.");
     // before the next wake time: the answer alone opens it
     await w.run(1, 5);
-    expect(w.asks).toHaveLength(5);
+    expect(w.asks).toHaveLength(4);
     expect((await w.talks())[0]!.state).toBe("confirmed");
     expect(w.r.st.shows).toBeGreaterThan(0);
   });
@@ -228,17 +230,54 @@ describe("the click cap before the plan", () => {
       expect((await w.talks())[0]).toMatchObject({ stands: false });
     });
 
-  it("a ruling refused holds the plan and calls no seat again",
+  it("a question asked again waits for each side's own time",
     async () => {
       const w = world((a) => a.flag === "stands"
         ? { yes: true, words: "It stands." } : NO);
       await w.r.pay();
       await w.run(1);
       const calls = w.asks.length;
+      // five hourly passes: each side after 10 and after 50 minutes, then
+      // not again for 300
       await w.run(5, 1);
-      expect(w.asks).toHaveLength(calls);
+      expect(w.asks).toHaveLength(calls + 4);
       await nothing(w.r);
     });
+
+  it("opens the specialist's paid question when another side's wake "
+    + "reaches it", async () => {
+    let ruledNow = false;
+    const w = world((a) => {
+      if (a.flag === "stands") {
+        ruledNow = true;
+        return { yes: false, words: "Set it lower." };
+      }
+      return a.flag === "takeBack" ? NO : ruledNow ? { words: "" } : NO;
+    });
+    let down = true, late = 0;
+    vi.mocked(w.r.ports.bid!).mockImplementation(async () => {
+      if (ruledNow && down) throw new Error("bidding is down");
+      if (ruledNow) late += 1;
+      return { aed: 3, why: "reason" };
+    });
+    await w.r.pay();
+    for (let i = 0; i < 3; i += 1) await w.run(1, i).catch(() => undefined);
+    down = false;
+    await w.run(1, 12).catch(() => undefined);
+    expect(late).toBeGreaterThan(0);
+  });
+
+  it("goes on from a record that holds the old word", async () => {
+    const w = world((_a, n) => n === 1 ? { yes: true, words: " " } : YES);
+    await w.r.pay();
+    await w.run(1);
+    const [was] = await w.r.records.list<object>("ads-cap-talk");
+    await w.r.records.put("ads-cap-talk", was!.key,
+      { ...was!.value, held: "did not accept the ruling" });
+    await w.run(5, 1);
+    expect((await w.talks())[0]!.state).toBe("confirmed");
+    expect(w.r.st.shows).toBeGreaterThan(0);
+  });
 
   it("a specialist error during a ruling does not hold for good",
     async () => {

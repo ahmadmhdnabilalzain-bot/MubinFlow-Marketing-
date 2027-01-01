@@ -38,3 +38,15 @@ export const marketingTeamTalkRun: typeof teamRun = (s, c, seats, at) =>
         ? JSON.parse(r) : r));
     } } : {}) } as MarketingTeamSeats,
   at);
+
+/** The times a silent seat is due, one per look at one store: at once,
+ * 10 and 60 minutes on; further looks stay at the last. */
+export const dueTimes = (from: string) => {
+  const looked = new WeakMap<object, number>();
+  return (store: object) => {
+    const n = looked.get(store) ?? 0;
+    looked.set(store, n + 1);
+    return new Date(Date.parse(from)
+      + [0, 10, 60][Math.min(n, 2)]! * 60_000).toISOString();
+  };
+};

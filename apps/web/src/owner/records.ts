@@ -41,16 +41,13 @@ export function costFact(client: string, r: Rec): CostFact {
 }
 
 /** A help ticket (LEDGER 4np, 4rt): "stuck" or a complaint from the
- * client's help widget. The words are the client's own, cut short. */
+ * client's help widget. The words are the client's own, whole. */
 export function supportFact(client: string, r: Rec): SupportFact {
-  const words = str(r.words);
   return { id: str(r.id), client, kind: r.kind === "complaint"
     ? "complaint" : "stuck",
-  subject: words.length > 140 ? `${words.slice(0, 139)}…` : words,
+  subject: str(r.words),
   state: str(r.state) || "open", at: str(r.at), channel: strOr(r.page) };
 }
-
-const cut = (s: string) => s.length > 140 ? `${s.slice(0, 139)}…` : s;
 
 /** A support-form entry, with where it stands from the replies filed
  * for it (an answer, or the owner's queue). */
@@ -60,7 +57,7 @@ EntryFact {
     .map((x) => str(x["outcome"]));
   return { id: str(r["id"]), client, topic: str(r["topic"]),
     at: str(r["at"]), seat: str(r["seat"]), forward: str(r["forward"]),
-    subject: cut(str(r["message"])),
+    subject: str(r["message"]),
     stands: mine.includes("owner") ? "owner"
       : mine.some((o) => o === "answered" || o === "held") ? "answered"
         : "open" };
@@ -70,6 +67,6 @@ EntryFact {
 export const decisionFact = (client: string, r: Rec,
   answers: Rec[] = []): DecisionFact =>
   ({ id: str(r["id"]), client, topic: str(r["topic"]), at: str(r["at"]),
-    promisedDays: num(r["promisedDays"]), subject: cut(str(r["message"])),
+    promisedDays: num(r["promisedDays"]), subject: str(r["message"]),
     state: answers.some((a) => a["decision"] === r["id"]) ? "decided"
       : "open" });

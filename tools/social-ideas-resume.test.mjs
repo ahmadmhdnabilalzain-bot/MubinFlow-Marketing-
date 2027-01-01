@@ -1,7 +1,7 @@
 // A choice of idea that stopped is taken up by the same piece, though
 // what the other pieces took has changed since.
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -34,10 +34,14 @@ function world() {
   return w;
 }
 
-test('the piece takes up its own talk and its own ideas', async () => {
+test('the piece takes up its own talk and its own ideas', async (c) => {
+  mock.timers.enable({ apis: ['Date'], now: Date.UTC(2027, 0, 1) });
+  c.after(() => mock.timers.reset());
   const w = world();
   await assert.rejects(w.choose({ piece: 'p2' }), /run stopped/);
   w.stop = false;
+  // rule (b): the buyer's call broke, so it is asked again after 10 min
+  mock.timers.tick(11 * 60_000);
   const line = await w.choose({ piece: 'p2', taken: ['another idea'] });
   assert.equal(w.asked, 1, 'new ideas were asked for');
   assert.match(line, /set 1 line 1/);

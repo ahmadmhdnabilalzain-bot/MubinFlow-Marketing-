@@ -14,11 +14,11 @@ import { whoIs } from './social-buyer.mjs';
 import { missingPositioning, positioningFaults }
   from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
-import { askUntil, failedTries, onNewWork, SILENT }
-  from './talk-ruling.mjs';
+import { dataOf, FORM, onCalls } from './talk-say.mjs';
+import { failedTries, onNewWork } from './talk-ruling.mjs';
 import { orderText } from './ruled-order.mjs';
 import { settle, unsettled } from './talks.mjs';
-import { askerCheck, bossTalk } from './talk-seat.mjs';
+import { askerCheck, checked, bossTalk } from './talk-seat.mjs';
 
 const OFFER = 'Do not write any piece yet. Offer at least four truly '
   + 'different ideas for it: different in what is seen and how it is told, '
@@ -144,7 +144,8 @@ async function closed(talks, id, save) {
 // the buyer's seat (the creative director) and the writer talk until the
 // buyer takes one; after three rounds the manager above both rules
 async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
-  let { ideas: offered, a = null } = work;
+  // `rewrite`: new ideas on a ruling that the buyer has not read yet
+  let { ideas: offered, a = null, rewrite } = work;
   const renew = async (ruled) => {
     let next = await more(`\n${ruled}The buyer took none of these (${a?.why
       ?? 'no reason given'}): ${offered.map((x) => x.line).join(' | ')}. `
@@ -155,47 +156,51 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     if (next.length) offered = next;
   };
   // new ideas carry a ruling out only when the buyer, who asked, takes one
-  // of them and says so; a no holds the talk
-  const ruledOn = async (order, t) => {
+  // of them and says so; they wait, unthrown, for a buyer not yet heard
+  const ruledOn = async (order) => {
     const was = offered;
-    let taken = false;
-    try {
-      await renew(`The ruling, obey it: ${order}\n`);
-      if (offered === was) return;
-      const said = await askUntil(t, t.asker, () => pick(offered),
-        (x) => (pickOf(x, offered.length) > 0 || (x.why && x.why !== UNCHOSEN)
-          ? x : undefined), save);
-      const n = said ? pickOf(said, offered.length) : 0;
-      if (!(n > 0)) {
-        t.turns.push({ by: t.asker, kind: said ? 'again' : 'event',
-          text: said?.why ?? SILENT, at: new Date().toISOString(),
-          refusal: true, ...(said ? {} : { silent: true }) });
-        return;
+    await renew(`The ruling, obey it: ${order}\n`);
+    if (offered === was) return;
+    rewrite = offered;
+    offered = was;
+  };
+  const buyerTakes = async (t) => {
+    const had = t.turns.length;
+    // the pick and the word on it are one asking of the one who asked
+    let said = null;
+    const yes = await askerCheck(t, async () => {
+      said = await pick(rewrite);
+      const n = pickOf(said, rewrite.length);
+      if (n > 0) {
+        return say('creative-director', 'confirm',
+          `${FORM.confirm}\n${dataOf({ idea: rewrite[n - 1] })}`);
       }
-      taken = await askerCheck(t, (task) => say('creative-director',
-        'confirm', task), { idea: offered[n - 1] }, save);
-      if (taken) a = said;
-    } finally {
-      if (!taken) offered = was;
-    }
+      return said.why && said.why !== UNCHOSEN
+        ? JSON.stringify({ settled: false, words: said.why }) : '';
+    }, {}, save);
+    if (yes) [offered, a] = [rewrite, said];
+    if (yes || !t.turns.slice(had).some((x) => x.silent)) rewrite = undefined;
+    return yes;
   };
   const talk = await settle(talks, {
     id, channel: 'stranger-buyer',
     opener: 'creative-director', answerer: 'copywriter',
     event: 'answerer', about: 'Ideas were handed to the buyer.',
     answer: JSON.stringify(work.first), save,
-    work: () => ({ ...work, ideas: offered, a }),
-    read: async (_t, _answer, again) => {
-      a = await pick(offered,
-        again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '');
-      const n = pickOf(a, offered.length);
-      return { settled: n > 0, words: said(), json: true };
-    },
-    again: async () => {
-      await renew('');
-      return JSON.stringify(offered);
-    },
-    act: onNewWork(() => offered, ruledOn, { free: true }),
+    work: () => ({ ...work, ideas: offered, a, rewrite }),
+    ...onCalls({ opener: 'creative-director', answerer: 'copywriter', save },
+      async (_t, _answer, again) => {
+        a = await pick(offered,
+          again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '');
+        const n = pickOf(a, offered.length);
+        return { settled: n > 0, words: said(), json: true };
+      },
+      async () => {
+        await renew('');
+        return JSON.stringify(offered);
+      }),
+    act: checked(onNewWork(() => rewrite ?? offered, ruledOn,
+      { free: true }), buyerTakes),
     ...bossTalk(say) });
   // a talk still held is what stops the run; this only reports it
   if (unsettled(talk)) {

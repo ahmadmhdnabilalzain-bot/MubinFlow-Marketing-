@@ -132,6 +132,7 @@ const runOf = (order, artifact, ask, save) => {
   // a row is filed on the order in memory: `save` writes the order
   const run = { talks: (order.talks ??= []), artifact, ask, save,
     records: [],
+    now: () => new Date().toISOString(),
     open: (id) => run.talks.find((t) => t.id === id),
     // this road calls no maker: the ruled piece waits on one row
     nobody: (t) => rowOn(order, { order: order.jobNumber ?? order.orderId,
@@ -154,8 +155,7 @@ export async function takeUpRead(order, artifact, by, ask, save) {
   if (!heldTalks(order.talks, artifact).length) return undefined;
   const run = { ...runOf(order, artifact, ask, save), work: by.work,
     rework: (_a, [words]) => by.make(words), rows: { on: order },
-    order: order.jobNumber ?? order.orderId,
-    now: () => new Date().toISOString() };
+    order: order.jobNumber ?? order.orderId };
   await meetHandedBack(run);
   try {
     await finishPiece(run);

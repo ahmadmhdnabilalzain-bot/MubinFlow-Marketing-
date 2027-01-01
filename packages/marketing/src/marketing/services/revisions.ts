@@ -6,6 +6,7 @@
 // piece and the reason. The kind is a field of the change record, and
 // the package size is the one of the period's paid order, so
 // the count is read from what was kept, never from memory.
+import { marketingOrderOfChange } from "./order-words";
 import { MARKETING_PAST_ALLOWANCE_LINE } from "@payroll/contract";
 import { marketingPrint } from "./consent-record";
 import { marketingSentBackRow } from "./sent-back";
@@ -137,7 +138,10 @@ export async function marketingRequestRevision(
 async function orderFor(d: Deps, a: RevisionAsk,
   kind: RevisionKind, v: Extract<RevisionDecision, { ok: false }>):
   Promise<RevisionAnswer> {
+  const order = await marketingOrderOfChange(d.store, a.client,
+    { type: "piece", action: a.action });
   const w = await d.store.create(a.client, "revision-order", { id: a.id,
+    ...order ? { order } : {},
     client: a.client, period: a.period, piece: a.piece, kind,
     reason: v.reason, reasonData: v.message,
     wordsData: a.words, state: "open",

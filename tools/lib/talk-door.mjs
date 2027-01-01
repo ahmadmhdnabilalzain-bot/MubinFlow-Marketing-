@@ -5,16 +5,18 @@
 // The client's roads (chat and support replies, notices) ask for no turn
 // of a talk, so they pass as they are.
 import { CONTENT, holes, pointsOf } from './talk-content.mjs';
-import { ASKINGS, FULL } from './talk-hollow.mjs';
+import { FULL } from './talk-hollow.mjs';
+import { carried } from './paid-held.mjs';
 import { objectOf } from './strict-answer.mjs';
 
 /** A seat that never held the points: nothing of it is filed. */
 export class Unpointed extends Error {
-  constructor(seat, why) {
+  constructor(seat, why, reply) {
     super(`${seat} left out: ${why.join(' ')}`);
     this.name = 'Unpointed';
     this.seat = seat;
     this.why = why;
+    this.reply = reply;
   }
 }
 
@@ -35,6 +37,8 @@ export function turnAsked(o) {
   if (o.work || o.pointsOnly) return undefined;
   // some asks already have a "points" field of their own, a list of checks
   const field = /"points"\s*:\s*\[/.test(asked) ? 'message' : 'points';
+  // a channel says itself where its ask has no mark of a turn
+  if (o.turn) return { json: true, kind: o.turn, field };
   if (VERDICT.some((m) => asked.includes(m))) return { json: true, field };
   if (asked.includes(WORDED)) {
     return { json: true, kind: 'answer', field };
@@ -132,8 +136,11 @@ function readJson(text, kind = 'answer', name = 'points') {
   const got = objectOf(text);
   const value = got?.value;
   const listed = verdicts(value);
+  // an answer in "reasons" is filed as they read, joined
+  const spoken = (v) => v?.words ?? value?.words
+    ?? (Array.isArray(v?.reasons) ? v.reasons.join('; ').trim() : undefined);
   const turns = (listed.length ? listed : [value]).map((v) => ({
-    words: v?.words ?? value?.words, points: v?.[name], v }));
+    words: spoken(v), points: v?.[name], v }));
   const why = turns.flatMap(({ points, v }) => holes(kindOf(v) ?? kind,
     points && !Array.isArray(points) ? points : {}));
   if (why.length || !value) return { text, why, turns };
@@ -156,28 +163,24 @@ export function readTurn(how, text) {
 }
 
 /** `send` behind the door: `send(o)` is one call giving { text };
- * `seat()` names who is being asked. */
+ * `seat()` names who is being asked. Asked once: a reply that lacks a
+ * point is thrown back with its why, for the seat's next due call. */
 export const pointed = (send, seat = () => undefined) => async (o) => {
   const how = turnAsked(o);
   if (!how) return send(o);
-  let why = [];
-  let spent = 0;
-  for (let n = 0; n < ASKINGS; n += 1) {
-    const task = [o.task, pointsAsk(how), ...why].join('\n');
-    // an answer that lacks a point is never kept as paid for
-    const read = (text) => {
-      const got = readTurn(how, text);
-      return !got.why.length && (o.read ? o.read(got.text) : true);
-    };
-    const r = await send({ ...o, task, read });
-    spent += r.costUsd ?? 0;
-    const got = readTurn(how, r.text);
-    why = got.why;
-    if (why.length) continue;
-    for (const { words, points } of got.turns) {
-      if (isText(words) && points) heard.set(words.trim(), clean(points));
-    }
-    return { ...r, text: got.text, ...(n && { costUsd: spent }) };
+  const task = [o.task, pointsAsk(how), ...carried(seat())].join('\n');
+  // an answer that lacks a point is never kept as paid for
+  const read = (text) => {
+    const got = readTurn(how, text);
+    return !got.why.length && (o.read ? o.read(got.text) : true);
+  };
+  const r = await send({ ...o, task, read });
+  const got = readTurn(how, r.text);
+  if (got.why.length) {
+    throw new Unpointed(seat() ?? o.channel ?? 'the seat', got.why, r.text);
   }
-  throw new Unpointed(seat() ?? o.channel ?? 'the seat', why);
+  for (const { words, points } of got.turns) {
+    if (isText(words) && points) heard.set(words.trim(), clean(points));
+  }
+  return { ...r, text: got.text };
 };

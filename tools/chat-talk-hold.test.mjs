@@ -45,7 +45,9 @@ async function twice(passes) {
     onRecord: (r) => seen.records.push(r) })({ task });
   await assert.rejects(send(), /the run stopped/);
   run = 2;
-  return { send, seen, dir, checker };
+  // the broken call waits its gap before the checker is asked again
+  const due = () => age(dir, 11);
+  return { send, seen, dir, checker, due };
 }
 
 test('a newer message has its own talk; the older one stays', async () => {
@@ -56,7 +58,8 @@ test('a newer message has its own talk; the older one stays', async () => {
 });
 
 test('the same message again: only the open question is asked', async () => {
-  const { send, seen, checker } = await twice(true);
+  const { send, seen, checker, due } = await twice(true);
+  due();
   const calls = checker.calls;
   assert.equal((await send()).text, 'the first answer');
   assert.equal(checker.calls, calls + 1, 'the confirmation, nothing else');
@@ -65,7 +68,8 @@ test('the same message again: only the open question is asked', async () => {
 });
 
 test('words the checker does not pass are not sent', async () => {
-  const { send, seen } = await twice(false);
+  const { send, seen, due } = await twice(false);
+  due();
   await assert.rejects(send());
   assert.ok(seen.checked.length > 0);
   assert.deepEqual(seen.records, []);
@@ -77,7 +81,7 @@ function age(dir, min) {
     .map((f) => path.join(dir, 'talks', f))[0];
   const talks = JSON.parse(fs.readFileSync(file, 'utf8'));
   for (const t of talks) {
-    for (const x of t.turns) {
+    for (const x of [...t.turns, ...t.calls ?? []]) {
       x.at = new Date(Date.parse(x.at) - min * 60_000).toISOString();
     }
   }
@@ -86,7 +90,8 @@ function age(dir, min) {
 
 test('a silent checker: nothing sent until the clock asks it again',
   async () => {
-    const { send, seen, dir, checker } = await twice(true);
+    const { send, seen, dir, checker, due } = await twice(true);
+    due();
     checker.silent = true;
     await assert.rejects(send());
     const asked = seen.checked.length;
@@ -96,6 +101,10 @@ test('a silent checker: nothing sent until the clock asks it again',
     await assert.rejects(send(), /nothing is sent/);
     assert.equal(checker.calls, calls);
     age(dir, 11);
+    // the second call was made: the next is 50 minutes after it
+    await assert.rejects(send(), /nothing is sent/);
+    assert.equal(checker.calls, calls);
+    age(dir, 40);
     assert.equal((await send()).text, 'the first answer');
     assert.equal(checker.calls, calls + 1);
     assert.equal(seen.checked.length, asked + 1);
@@ -103,7 +112,8 @@ test('a silent checker: nothing sent until the clock asks it again',
 
 /** The asks of ten wakes, seven hours apart, after a first held send. */
 async function tenWakes(silent) {
-  const { send, dir, checker } = await twice(false);
+  const { send, dir, checker, due } = await twice(false);
+  due();
   checker.silent = silent;
   await assert.rejects(send());
   const before = checker.prompts.length;

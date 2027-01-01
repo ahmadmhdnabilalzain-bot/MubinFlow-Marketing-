@@ -89,7 +89,10 @@ describe("the seat whose matter it is confirms the decision", () => {
             return { text: yes };
           };
         } };
-      for (let turn = 0; turn < 10; turn += 1) await decideMatters(d);
+      // a pass a day: past every wait of a silent seat (talk-calls.ts)
+      const day = (n: number) => ({ ...d, at: new Date(Date.parse(d.at)
+        + n * 86_400_000).toISOString() });
+      for (let turn = 0; turn < 10; turn += 1) await decideMatters(day(turn));
       expect(await marketingTalkHold(r.store, "cafe"))
         .toContain(`waits for ${DEAD}`);
       // the alarm is the one telling: no notice to the operator
@@ -98,11 +101,14 @@ describe("the seat whose matter it is confirms the decision", () => {
       expect(l.ok && l.records.map((x) => [x.record.kind, x.record.owner]))
         .toEqual([["talk-held", "account-manager"]]);
       expect(await queuedMessages(r.records, "cafe")).toEqual([]);
-      // held after three askings: it is not called again
+      // not yet due again at the instant of the last pass: not called
       silent = false;
-      await decideMatters(d);
+      await decideMatters(day(9));
       expect(await marketingTalkHold(r.store, "cafe"))
         .toContain(`waits for ${DEAD}`);
+      // no count ends it (talk-calls.ts, (a)): asked again once due
+      await decideMatters(day(10));
+      expect(await marketingTalkHold(r.store, "cafe")).toBeNull();
     });
   it("opens none for a seat's own matter", async () => {
     const r = await rig({ "account-manager": say("retry") },
@@ -205,7 +211,9 @@ describe("after a ruling", () => {
       expect(await marketingTalkHold(r.store, "cafe"))
         .toContain("waits for operations-manager");
       settled = true;
-      await decideMatters(d);
+      // its one call gave nothing: due 10 minutes on (talk-calls.ts)
+      await decideMatters({ ...d,
+        at: new Date(Date.parse(d.at) + 600_000).toISOString() });
       expect(await marketingTalkHold(r.store, "cafe")).toBeNull();
     });
   it("does what the manager above rules, inside the same run", async () => {

@@ -2,7 +2,7 @@
 // (talk-outcome.mjs): the turns it files, and what holds.
 import { arrived } from './answer-arrived.mjs';
 import { dueAfter } from './talk-due.mjs';
-import { later, sameWork } from './talk-outcome.mjs';
+import { later, question, sameWork } from './talk-outcome.mjs';
 import { paidSent } from './usage-watch.mjs';
 import { isTry, NOTHING_NEW, PAID_TRIED } from './talk-held.mjs';
 import { LATER } from './talks.mjs';
@@ -69,6 +69,9 @@ export const BY_OUTCOME = {
 /** A maker's readable no: an answer, so a try. */
 export class Refused extends Error {}
 
+/** A maker's question over the ruled work, in its words. */
+export class Asked extends Error {}
+
 /** A counted try whose reason is also said aloud to the caller. */
 const loud = (why) => ({ ...sameWork(why), loud: true });
 
@@ -76,6 +79,7 @@ const loud = (why) => ({ ...sameWork(why), loud: true });
  * maker's own "I cannot", or an answer that arrived and cannot be used, is
  * a try; so is a paid make sent. Nothing arriving is asked on the clock. */
 export function broken(e, sent) {
+  if (e instanceof Asked) return question(e.message);
   if (e instanceof Refused || arrived(e)) return loud(e.message);
   if (paidSent(e, sent)) return { ...loud(e.message), lost: true };
   // the spend gate's refusal has its own row (make-gate): the talk files none
