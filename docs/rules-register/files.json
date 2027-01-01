@@ -31182,11 +31182,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-file.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// at. A seat that is silent leaves it waiting: it is ",
-    "never \"could not be"
+    "never \"could not be ⏎ /** A logo on file that was never ",
+    "read for colours (an older record, or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31654,8 +31655,8 @@
    "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "// as code counted them when it came in: never an empty ",
-    "list (4lu)."
+    "// code counted them when it came in: never an empty list. ",
+    "A file that"
    ],
    "check": "code",
    "evidence": [
@@ -32309,12 +32310,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/intake-musts",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/intake-logo-",
+     "colours-owed.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-rows.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/intake-musts",
+     ".test.ts"
     ]
    ]
   },
