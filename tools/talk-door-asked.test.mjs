@@ -113,3 +113,13 @@ test('one entry may have its points beside it, and two may not', async () => {
     JSON.stringify({ copy: entry, design: entry, points })),
   { name: 'Unpointed' });
 });
+
+test('one kind for both sides is listed once', async () => {
+  let sent;
+  await pointed(async (o) => { sent = o.task;
+    return { text: reply({ flag: 'stands', yes: 'decision', no: 'decision' },
+      true) }; })({ task: RULE_ASK });
+  const added = sent.slice(RULE_ASK.length);
+  const [id] = Object.keys(pointsFor('decision'));
+  assert.equal(added.split(`${id}:`).length - 1, 1);
+});

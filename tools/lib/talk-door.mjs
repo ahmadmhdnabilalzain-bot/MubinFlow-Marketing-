@@ -101,6 +101,7 @@ function pairAsk({ yes, no, flag }, name) {
   const when = (side) => (flag
     ? `Where ${flag} is ${flag === 'wrong' ? !side : side}`
     : `Where your answer is ${side ? 'yes' : 'no'}`);
+  if (yes === no) return `${ADD(name)}${name} holds ${fields(yes)}. ${RULES}`;
   return `${ADD(name)}${when(true)}, ${name} holds ${fields(yes)}. ${
     when(false)}, ${name} holds ${fields(no)}. ${RULES}`;
 }
