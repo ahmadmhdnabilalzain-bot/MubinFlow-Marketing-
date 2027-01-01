@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { answeredTalk } from './lib/chat-answered.mjs';
 import { replyTalk } from './lib/chat-talk.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
@@ -44,4 +45,35 @@ test('a corrected reply waits for its reviewer and is not made again',
     const got = await run();
     assert.equal(made, 1, 'nothing is corrected a second time');
     assert.equal(got.text, 'short');
+  });
+
+test('a corrected answer to several messages waits the same way',
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chat-all-'));
+    const ctx = { dir, job: 'j', role: 'account-manager' };
+    let asks = 0;
+    const say = async (_who, _model, _system, task) => {
+      asks += 1;
+      if (asks === 2) return '';
+      const yes = /\bshort\b/.test(task.slice(task.lastIndexOf('--- ')));
+      return JSON.stringify({ answered: { m1: yes, m2: yes },
+        words: yes ? 'Both are answered.' : 'Say it shorter.' });
+    };
+    let made = 0;
+    const adjust = async () => {
+      made += 1;
+      return 'short';
+    };
+    const book = () => ({ ...fileTalks(path.join(dir, 'talks.json')),
+      tag: 'abcdefabcdef', draft: { read: () => null }, order: 'j', dir });
+    const run = () => answeredTalk({ ctx, cfg: config(false), book: book(),
+      ids: ['m1', 'm2'], texts: ['one?', 'two?'], say, adjust,
+      reply: 'a long reply' });
+    await assert.rejects(run());
+    assert.equal(made, 1);
+    t.mock.timers.tick(10 * 60_000);
+    const got = await run();
+    assert.equal(made, 1, 'nothing is corrected a second time');
+    assert.equal(got, 'short');
   });
