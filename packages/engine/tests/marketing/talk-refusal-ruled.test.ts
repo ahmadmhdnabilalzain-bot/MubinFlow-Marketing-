@@ -40,6 +40,7 @@ describe("a refusal on a ruled talk", () => {
   });
   it("is lifted by a person's release", () => {
     const t = marketingTalkRetry(refused(first()), at(5));
+    expect(due(t).slice(0, 2)).toHaveLength(2);
     expect(due(t).slice(0, 2).every((x) => x !== undefined)).toBe(true);
   });
 });

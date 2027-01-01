@@ -55,14 +55,23 @@ function isRuled(t, sent) {
   assert.ok(sent.reasons.includes(RULING), sent.reasons.join('; '));
 }
 
-test('a talk left open by the last failed reading is ruled', async () => {
-  const c = await spent(false);
+/** The runs that follow a spent talk, once the asker's wait is over. */
+async function later(t, stands) {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const c = await spent(false, stands);
+  t.mock.timers.tick(360 * 60_000);
+  await c.run();
+  return c;
+}
+
+test('a talk left open by the last failed reading is ruled', async (t) => {
+  const c = await later(t);
   isRuled(await c.talk(), await c.sent());
 });
 
 // no reading came, so no maker can act: the senior has the ruling
-test('a ruling that does not stand still reaches the senior', async () => {
-  const c = await spent(false, false);
+test('a ruling that does not stand still reaches the senior', async (t) => {
+  const c = await later(t, false);
   isRuled(await c.talk(), await c.sent());
 });
 

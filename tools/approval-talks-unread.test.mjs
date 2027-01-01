@@ -103,9 +103,11 @@ for (const bad of ['answer', 'have']) {
       // each side is asked in every run, whether or not the other failed
       assert.equal(asked, bad === 'have' ? 8 : 4);
       const counts = order.talks.map((t) => t.asks ?? {});
-      // silence uses no try: a woken side keeps the one its wake left it
-      assert.ok(counts.flatMap((c) => Object.values(c)).every((n) => n === 2),
-        JSON.stringify(counts));
+      // silence uses no try: no count and no try is on any talk
+      assert.ok(order.talks.length > 0);
+      assert.deepEqual(counts, order.talks.map(() => ({})));
+      assert.doesNotMatch(JSON.stringify(order.talks),
+        /A try at the ruled work/);
       assert.deepEqual(order.talks.flatMap((t) => t.turns)
         .filter((x) => x.silent), []);
     });
