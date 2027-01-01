@@ -10,6 +10,7 @@ import {
 } from "@payroll/contract";
 import { enterPiece } from "./pieces";
 import { WORDS, type Road } from "./road";
+import { onlyLostDays, waitingSlots } from "./days-proof";
 import { monthPeriod } from "@payroll/marketing-signup";
 import { orderMonth, payOnPage, sayYes, walk } from "./steps-study";
 
@@ -60,8 +61,8 @@ export async function thirtyDays(r: Road) {
   await enterTargets(w, client, r.period, "2026-12-07");
   // the service ticked twice for silence: those days were read then
   const early: any = await w.ports.store.list(client, "daily-reading");
-  const pre = early.records.filter((x: any) => x.record.platform
-    === "instagram").length;
+  const pre = (p: string) => early.records.filter((x: any) =>
+    x.record.platform === p).length;
   const first = w.time.iso();
   for (let d = 0; d < 30; d += 1) {
     if (d < WORDS.length) await dailyPost(r, d);
@@ -77,9 +78,13 @@ export async function thirtyDays(r: Road) {
     const k = x.record.platform;
     (by[k] ??= {})[x.record.state] = (by[k]?.[x.record.state] ?? 0) + 1;
   }
-  expect(by["instagram"]).toEqual({ read: pre + 30 });
-  expect(by["tiktok"]).toEqual({ read: pre + 30 });
-  expect(by["x"]).toEqual({ read: pre + 30 });
+  for (const p of ["instagram", "tiktok", "x"]) {
+    expect(by[p]).toEqual({ read: pre(p) + 30 });
+  }
+  await onlyLostDays(r, day.records);
+  const acts: any = await w.ports.store.list(client, "action");
+  expect(acts.records.filter((a: any) => a.record.outcome === "expired"))
+    .toEqual([]);
   const posts: any = await w.ports.store.list(client, "post",
     (p: any) => p.platform === "instagram");
   const pub = posts.records.filter((p: any) => p.record.state
@@ -136,11 +141,17 @@ export async function answerAlarm(r: Road) {
   const open = al.records.filter((a: any) => !a.record.answer);
   const up = open.filter((a: any) => a.record.escalatedTo
     === "operations-manager");
-  expect(up).toHaveLength(1);
-  expect(up[0].record.kind).toBe("week-behind");
+  const waits = await waitingSlots(r);
+  expect(waits.map((x) => x.slot).sort()).toEqual(
+    [1, 2, 3, 4, 5, 6, 7].map((n) => `rim_202612_00${n}`));
+  const week = up.filter((a: any) => a.record.kind === "week-behind");
+  expect(week).toHaveLength(1);
+  expect(up.map((a: any) => `${a.record.kind}/${a.record.subject}`).sort())
+    .toEqual([`week-behind/${week[0].record.subject}`,
+      ...waits.map((x) => x.subject)].sort());
   const om = await asAgent(w, client, "operations-manager",
     "client-report", r.period);
-  const x = up[0].record;
+  const x = week[0].record;
   const a: any = await om.call("alarm_answer", { client, kind: x.kind,
     subject: x.subject, answer: { kind: "reason", words: "The week ran low "
       + "while the shop was shut for the holiday; no change to the plan." } });

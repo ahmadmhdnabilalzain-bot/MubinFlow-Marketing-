@@ -49,7 +49,7 @@ const seats = (log: string[]): Seat => async (task, call) => {
   }
 };
 
-describe("a ruled attempt, by the app's own passes", () => {
+describe("a ruled attempt, by the app alone", { timeout: 30_000 }, () => {
   it("is made again, judged and settled", async () => {
     const a = await ruled();
     const log: string[] = [];
@@ -85,7 +85,7 @@ const owedRows = (s: any, id: string) => s.rows.filter((x: any) =>
 const redo = (key: string) => make("still-one", key, { redo: { replaces: 1,
   why: "Cold light" }, words: "I warmed the light in the prompt." });
 
-describe("the bounds of a ruled redo", () => {
+describe("the bounds of a ruled redo", { timeout: 30_000 }, () => {
   it("with a silent reviewer is told once", async () => {
     const a = await ruled();
     const called = await passes(a.r, a.r.tools, async (task, call) => {

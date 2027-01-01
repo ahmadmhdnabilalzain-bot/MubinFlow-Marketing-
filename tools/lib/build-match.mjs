@@ -140,6 +140,19 @@ function entryFaults(order, m, approved, orderFile) {
   return out;
 }
 
+/** The comparison of `version`: its own, else the one made of the very
+ * bytes that stand now, which a same-page repair filed as a new version. */
+function comparisonOf(order, version, orderFile) {
+  const all = list(order.buildMatch);
+  const own = all.findLast((m) => m.version === version);
+  const rec = buildRecordOf(order);
+  // only the newest build's own number: no other version was ever built
+  if (own || !rec || version !== (rec.rec.version ?? rec.n)) return own;
+  const now = buildOf(order, orderFile)?.sha256;
+  const same = now && all.findLast((m) => m.build?.sha256 === now);
+  return same ? { ...same, version, record: rec.stamp } : undefined;
+}
+
 /** True while the newest build of a pictured order has no comparison
  * that matches: the order's own step before approval (4qh, 4lc). */
 export function matchDue(order, orderFile) {
@@ -191,8 +204,7 @@ export function buildMatchProblems(order, version, orderFile,
         + 'no approved one (4qh)'] : [])];
   }
   const bad = [...talked(order), ...approved.flatMap(pictureFaults)];
-  const last = list(order.buildMatch).findLast((m) =>
-    m.version === version);
+  const last = comparisonOf(order, version, orderFile);
   if (!last) {
     return [...bad, `build match: version ${version} was not compared `
       + 'with the approved picture; run build-match (4qh)'];

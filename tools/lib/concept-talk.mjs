@@ -13,7 +13,7 @@ import { claudeAsk } from './claude-ask.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { doorSeats, filedAs, laterAnswer, settleSoFar, spokeOf, talkFor,
   wasRuled } from './talk-seats.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { filedWork } from './talk-baseline.mjs';
 import { withUsage } from './usage.mjs';
 
 const MAKER = 'creative-director';
@@ -101,10 +101,10 @@ function sameRows(c, prefix) {
 
 /** Ruled against: the maker makes the document again under the ruling; the
  * same document again is no act. */
-const ruledRework = (c, remake) => (remake
-  ? onNewWork(() => c.doc.record.body, async (order) => {
-    await remake(`The ruling to follow: ${order}`);
-  }, { free: true }) : null);
+const ruledRework = (c, remake) => (remake ? Object.assign(filedWork({
+  now: () => c.doc.record.body, save: c.talks.save,
+  make: (order) => remake(`The ruling to follow: ${order}`),
+}), { free: true }) : null);
 
 async function hearOne(c, j, name, base, deps) {
   const m = MATTERS[name];

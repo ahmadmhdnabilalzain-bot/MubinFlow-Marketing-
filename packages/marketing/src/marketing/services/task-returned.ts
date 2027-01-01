@@ -14,7 +14,18 @@ import { marketingChangeWork, marketingMine } from "./piece-work";
 import type { MarketingView } from "./orchestrator-facts";
 import type { MarketingReturned } from "./orchestrator-todo";
 
-export function marketingStepBuilt(s: MarketingStep, v: MarketingView) {
+/** The newest brief of the order, or of no order: another order's
+ * brief says nothing of this one's work. */
+export const marketingOrderBrief = (v: MarketingView, job?: string) =>
+  v.docs.filter((d) => d.envelope.artifact === "client-brief"
+    && (job === undefined || d.jobNumber === undefined
+      || d.jobNumber === job))
+    .sort((a, b) => b.envelope.version - a.envelope.version)[0];
+
+/** What a step's task is built from. `job`: its order; what is another
+ * order's alone is no input, as the store refuses a document citing it. */
+export function marketingStepBuilt(s: MarketingStep, v: MarketingView,
+  job?: string) {
   if (s.kind !== "start") return [{ artifact: s.artifact,
     version: s.version }];
   // every input the row names, conditional and cited ones too: the
@@ -24,8 +35,16 @@ export function marketingStepBuilt(s: MarketingStep, v: MarketingView) {
     ...(row?.needsWhen ?? []),
     ...(row?.cites ?? [])].flatMap((n) => [n, ...(n.anyOf ?? [])])
     .map((n) => n.artifact);
+  const others = (h: { artifact: string; version: number }) => {
+    const all = job === undefined ? [] : v.docs.filter((d) =>
+      d.envelope.artifact === h.artifact
+      && d.envelope.version === h.version);
+    return all.length > 0 && all.every((d) =>
+      d.jobNumber !== undefined && d.jobNumber !== job);
+  };
   return [...new Set(named)].flatMap((a) => v.have.filter((h) =>
-    h.artifact === a).sort((x, y) => y.version - x.version).slice(0, 1)
+    h.artifact === a && !others(h))
+    .sort((x, y) => y.version - x.version).slice(0, 1)
     .map((h) => ({ artifact: h.artifact, version: h.version })));
 }
 
@@ -117,10 +136,10 @@ export async function marketingWithTheirs(tx: MarketingStoreOps, client: string,
 /** The floor sector of the order, for a step on a judged piece (LEDGER
  * 4pi): the sector the intake recorded on the client brief, never one
  * guessed from the facts; null for any other piece. */
-export function marketingStepSector(s: MarketingStep, v: MarketingView):
-  string | null {
+export function marketingStepSector(s: MarketingStep, v: MarketingView,
+  job?: string): string | null {
   if (marketingVisualKindOf(s.artifact) === null) return null;
-  const doc = v.docs.find((d) => d.envelope.artifact === "client-brief");
+  const doc = marketingOrderBrief(v, job);
   const sector = (doc?.body as { sector?: unknown } | undefined)?.sector;
   return typeof sector === "string" ? sector : null;
 }

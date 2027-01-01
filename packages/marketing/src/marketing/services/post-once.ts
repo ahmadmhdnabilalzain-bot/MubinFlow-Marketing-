@@ -95,3 +95,20 @@ export async function marketingExportRowsOver(store: MarketingStore,
     }
   }
 }
+
+const MAKING = ["queued", "running", "failed"];
+
+/** Whether the task that makes this slot's piece, and so exports its
+ * file, is still open: a file on its way is nobody's to be told of.
+ * Unread counts as open; the next pass asks again. */
+export async function marketingStillMaking(
+  s: Pick<MarketingStoreOps, "list">, client: string, cal: Doc,
+  slot: Slot): Promise<boolean> {
+  const key = marketingSlotKey(slot.id);
+  const l = await s.list(client, "task", (t) => t.key === key
+    && /^(design|video)-deliverable$/.test(t.artifact)
+    && ["start", "submit"].includes(t.step) && MAKING.includes(t.state)
+    && (t.jobNumber === undefined || cal.jobNumber === undefined
+      || t.jobNumber === cal.jobNumber));
+  return !l.ok || l.records.length > 0;
+}

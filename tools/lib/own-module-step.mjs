@@ -20,7 +20,7 @@ import { bound, closedOn, modulesWaiting, owedModules, putBack }
   from './module-waiting.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
 import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { filedWork } from './talk-baseline.mjs';
 import { quiet } from './talk-quiet.mjs';
 import { ruledText } from './talk-state.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
@@ -133,9 +133,14 @@ async function remade(run, need, faults) {
       continue;
     }
     inject(file, m.id, m.js);
-    run.waiting.keep(m);
+    // filed before the page is tried, beside the last one it took
+    const had = run.waiting.one(m.id);
+    run.waiting.keep({ ...m, before: had?.before ?? had });
     last = await deps.interact(file, { ...plan, needsModule: [] }, { root });
-    if (!last.length) return m;
+    if (!last.length) {
+      run.waiting.keep(m);
+      return m;
+    }
   }
   // the developer wrote each try: its call was answered
   throw Object.assign(new Error(last.join('; ')),
@@ -167,16 +172,25 @@ const readModule = ({ ctx, deps, models }, t, made, save) =>
 
 /** A ruling against the module: the developer writes it again with the
  * ruling's words. Only a module that builds otherwise (comments are not
- * code) and that the reviewer confirms meets it. One the reviewer has not
- * read stays owed and is not written again. `box.now` is the module. */
-const onModule = (run, box, faults, save) => checked(
-  onNewWork(() => box.now.js, async (order) => {
-    const told = [`The ruling, which you follow: ${order}`, ...faults()];
-    box.now = await remade(run, box.now.need, told);
-    const words = box.now.words || await wordsOf(run, told, box.now);
+ * code) and that the reviewer confirms meets it. One written and not yet
+ * read is kept on the talk, also past a dead run, and is not written
+ * again; after a no the next is written. `box.now` is the module. */
+const onModule = (run, box, faults, save) => {
+  const written = filedWork({ now: () => box.now.js, save,
+    make: async (order) => {
+      const told = [`The ruling, which you follow: ${order}`, ...faults()];
+      box.now = await remade(run, box.now.need, told);
+      return box.now.words || await wordsOf(run, told, box.now);
+    } });
+  return checked(Object.assign(written, { free: true }), async (t) => {
+    const had = t.turns.length;
     box.read = box.now.code;
-    return words;
-  }, { free: true }), (t) => readModule(run, t, box.now, save));
+    const yes = await readModule(run, t, box.now, save);
+    const silent = t.turns.slice(had).some((x) => x.silent);
+    if (!yes && !silent && t.ruledOn) t.ruledOn.was = box.now.js;
+    return yes;
+  });
+};
 
 /** The reviewer's talk with the web developer over one module. */
 async function moduleTalk(run, first, kept) {
