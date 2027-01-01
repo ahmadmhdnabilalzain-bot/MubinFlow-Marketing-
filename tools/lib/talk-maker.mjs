@@ -7,6 +7,7 @@ import { aloneOf }
 import { askerCheck, TalkHeld } from './talk-seat.mjs';
 import { Asked, onNewWork } from './talk-ruling.mjs';
 import { changed, markOf } from './really-changed.mjs';
+import { holds } from './talk-content.mjs';
 import { HAVE_ASK, haveOf, LATER, talkProblems, unsettled }
   from './talks.mjs';
 
@@ -20,7 +21,8 @@ const POINTS = 'Above are the ruling, the old answer and the new one. '
   + 'First state, for each point the ruling named, what the new answer SAYS '
   + 'about it, then yes or no. A point it says nothing on is a no. Answer '
   + 'one JSON object: {"points":[{"point":"…","says":"…, or empty"}],'
-  + '"settled":true|false,"words":"…"}.';
+  + `"settled":true|false,"words":"…"}. ${
+    holds('approval', 'change')}`;
 
 /** The asker's `reply`; a no where a point has nothing said on it, and
  * unread where it went through no points. */

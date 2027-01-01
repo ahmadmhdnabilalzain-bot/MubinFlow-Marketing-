@@ -14,7 +14,8 @@ import { openRows } from './held-rows.mjs';
  * is no talk's. A side not yet saying it has the ruling is never kept: the
  * next run asks it again, and nothing else. */
 export function talkReply(q, text) {
-  if (q.task.includes(HAVE_ASK)) {
+  // the dropper's read says its own fields
+  if (q.task.includes(HAVE_ASK) || q.task.startsWith(DROP_READ)) {
     const got = haveOf(text);
     // the dropper's first read holds or takes back its drop: a verdict
     return q.task.startsWith(DROP_READ) ? !got.unread

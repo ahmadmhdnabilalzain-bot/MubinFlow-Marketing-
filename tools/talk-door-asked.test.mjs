@@ -8,6 +8,8 @@ import test from 'node:test';
 import { pointed, turnAsked } from './lib/talk-door.mjs';
 import { holds } from './lib/talk-say.mjs';
 import { pointsFor } from './lib/points-testkit.mjs';
+import { HAVE_ASK, RULE_ASK } from './lib/talks.mjs';
+import { readAsk } from './lib/cards-drop-talk.mjs';
 
 const LIB = path.join(import.meta.dirname, 'lib');
 const PAIR = /holds\(\s*'(\w+)',\s*'(\w+)'\)/g;
@@ -67,4 +69,36 @@ test('a no with a field missing still goes back', async () => {
   delete whole.points.changes;
   await assert.rejects(through(ask(r), JSON.stringify(whole)),
     { name: 'Unpointed' });
+});
+
+// every prompt that offers a flag states what each answer to it holds
+const OFFERS = /"(settled|confirmed|stands)":\s*t/g;
+const SAID = /holds\(\s*'\w+'|(HAVE|RULE)_ASK\b/;
+
+test('no prompt offers a flag without saying its fields', () => {
+  const bare = fs.readdirSync(LIB, { recursive: true })
+    .filter((f) => f.endsWith('.mjs') && !SKIP.test(f)
+      && f !== 'talk-door.mjs')
+    .flatMap((f) => {
+      const src = fs.readFileSync(path.join(LIB, f), 'utf8')
+        .replace(/^\s*(\/\/|\/?\*).*$/gm, '')
+        .replace(/['`]\s*\n?\s*\+\s*['`]/g, '');
+      return [...src.matchAll(OFFERS)].filter((m) => !SAID.test(src.slice(
+        Math.max(0, m.index - 700), m.index + 900)))
+        .map((m) => `${f}: ${m[1]}`);
+    });
+  assert.deepEqual(bare, []);
+});
+
+test('the shared asks say their fields, and only one order each', () => {
+  const of = (ask) => turnAsked({ task: ask }).pair;
+  assert.deepEqual([of(HAVE_ASK).yes, of(HAVE_ASK).no],
+    ['answer', 'question']);
+  assert.deepEqual([of(RULE_ASK).yes, of(RULE_ASK).no],
+    ['decision', 'decision']);
+  for (const agrees of [true, false]) {
+    const read = readAsk('My answer.', agrees);
+    assert.deepEqual([of(read).yes, of(read).no], ['approval', 'change']);
+    assert.equal(read.match(/Where yes:/g).length, 1);
+  }
 });

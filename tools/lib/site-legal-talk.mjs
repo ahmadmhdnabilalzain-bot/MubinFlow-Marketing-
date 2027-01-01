@@ -9,6 +9,7 @@ import { bare, holding } from './same-words.mjs';
 import { renewPlace } from './sent-back.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { settle, talkProblems } from './talks.mjs';
+import { holds } from './talk-content.mjs';
 
 const OPENER = 'copywriter';
 const ANSWERER = 'arabic-editor';
@@ -23,7 +24,8 @@ const AGAIN = 'The writer is not content with your edit of a filed Arabic '
   + 'legal sentence. Change only what the rule allows: ';
 const CHECK = 'The manager ruled on an edit of a filed Arabic legal '
   + 'sentence you asked for. Say whether the new sentence does what was '
-  + 'ruled. Answer one JSON object {"settled":true|false,"words"}.';
+  + `ruled. Answer one JSON object {"settled":true|false,"words"}. ${
+    holds('approval', 'change')}`;
 const ALLOWED = {
   language: 'verb and pronoun endings, to address the plural.',
   'not-live': 'take out the words for what is not offered; add none but '
