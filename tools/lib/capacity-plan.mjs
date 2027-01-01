@@ -1,5 +1,5 @@
 // The steps of an order as a graph: what each waits on and what it
-// needs first. The shape follows packages/piece-make: a piece makes its
+// needs first. The shape of a piece: it makes its
 // slides, shots, clips and takes one after another (`parallel: false`),
 // the fix makes them side by side (`parallel: true`).
 import { RESOURCE_OF } from "./capacity-inputs.mjs";

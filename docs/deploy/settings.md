@@ -83,7 +83,6 @@ own (its value); the part that uses it is "not connected" without it.
   defaults.
 - `MARKETING_WRITING_METHODS`: writing methods switched on. Without it: the
   defaults.
-- `MARKETING_VIDEO_INFLIGHT`: video renders at once. Without it: the default.
 - `MARKETING_OWNER_REPLY_DAYS`: days the owner has to reply to support.
   Without it: the default.
 - `SUPPORT_FORWARD_TO`: where support entries are forwarded. Without it:

@@ -1148,9 +1148,6 @@ importers:
       '@payroll/marketing-pay-stripe':
         specifier: workspace:*
         version: link:../pay-stripe
-      '@payroll/marketing-piece-make':
-        specifier: workspace:*
-        version: link:../piece-make
       '@payroll/marketing-public-provider':
         specifier: workspace:*
         version: link:../public-provider
@@ -1625,43 +1622,6 @@ importers:
       '@payroll/marketing-signup':
         specifier: workspace:*
         version: link:../signup
-    devDependencies:
-      '@types/node':
-        specifier: 22.20.7
-        version: 22.20.7
-
-  packages/piece-make:
-    dependencies:
-      '@payroll/marketing':
-        specifier: workspace:*
-        version: link:../marketing
-      '@payroll/marketing-arabic-check':
-        specifier: workspace:*
-        version: link:../arabic-check
-      '@payroll/marketing-audio-check':
-        specifier: workspace:*
-        version: link:../audio-check
-      '@payroll/marketing-beat-gate':
-        specifier: workspace:*
-        version: link:../beat-gate
-      '@payroll/marketing-delivery-profiles':
-        specifier: workspace:*
-        version: link:../delivery-profiles
-      '@payroll/marketing-edit':
-        specifier: workspace:*
-        version: link:../edit
-      '@payroll/marketing-finish':
-        specifier: workspace:*
-        version: link:../finish
-      '@payroll/marketing-motion-html':
-        specifier: workspace:*
-        version: link:../motion-html
-      '@payroll/marketing-social-templates':
-        specifier: workspace:*
-        version: link:../social-templates
-      '@payroll/marketing-spec-cost':
-        specifier: workspace:*
-        version: link:../spec-cost
     devDependencies:
       '@types/node':
         specifier: 22.20.7

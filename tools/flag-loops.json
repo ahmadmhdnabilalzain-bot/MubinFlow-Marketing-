@@ -109,10 +109,6 @@
   {"loop": "t !== undefined",
    "ends": ["each pass reads the next id until one is missing"]}
  ],
- "packages/piece-make/src/takes.ts": [
-  {"loop": "!bestOf(verdicts)",
-   "ends": ["each pass adds a take, and the most takes allowed throws"]}
- ],
  "packages/public-provider/src/http.ts": [
   {"loop": "rd",
    "ends": ["it reads a stream: its end or the size cap breaks"]}

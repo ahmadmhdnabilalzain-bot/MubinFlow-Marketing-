@@ -267,7 +267,7 @@
     "skills/social-media-manager"
    ],
    "code": [
-    "packages/piece-make/src/index.ts"
+    "packages/social-templates/src/index.ts"
    ],
    "gap": {
     "reason": [

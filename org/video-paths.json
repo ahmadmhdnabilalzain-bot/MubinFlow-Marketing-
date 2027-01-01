@@ -134,31 +134,6 @@
    "why": "ffmpeg decode to frames for the screen mock-up; no model call"
   },
   {
-   "path": "packages/piece-make/src/ff.ts",
-   "status": "not-claude",
-   "why": "ffmpeg or pixel work; no model call"
-  },
-  {
-   "path": "packages/piece-make/src/readback.ts",
-   "status": "not-claude",
-   "why": "ffmpeg or pixel work; no model call"
-  },
-  {
-   "path": "packages/piece-make/src/recorded-sound.ts",
-   "status": "not-claude",
-   "why": "ffmpeg or pixel work; no model call"
-  },
-  {
-   "path": "packages/piece-make/src/social.ts",
-   "status": "not-claude",
-   "why": "ffmpeg or pixel work; no model call"
-  },
-  {
-   "path": "packages/piece-make/src/stills.ts",
-   "status": "not-claude",
-   "why": "ffmpeg or pixel work; no model call"
-  },
-  {
    "path": "packages/scene-sequence/src/render.ts",
    "status": "not-claude",
    "why": "ffmpeg render of a scene sequence to a film; no model call"

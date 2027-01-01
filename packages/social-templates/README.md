@@ -18,7 +18,6 @@ in English and Arabic.
 - Arabic: `dir=rtl`, an Arabic face first, no letter spacing, layouts
   mirrored with logical properties, arrows flipped, `@handles` kept
   left to right.
-- piece-make stills use it when `Refs.social` is set.
 
 Copy limits: headline 70, kicker 28, body 140, cta 24, figure 12
 characters. Needs Chromium (`findChromium` of site-look).

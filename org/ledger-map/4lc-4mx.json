@@ -595,7 +595,6 @@
    "tools/floor-all.mjs",
    "packages/social-templates/tests/pages.test.ts",
    "packages/social-templates/tests/render.test.ts",
-   "packages/piece-make/tests/social.test.ts",
    "tools/floor-social.test.mjs",
    "test: 4nt: families do not look like recolours of each other",
    "test: 4nt: ours passes the social floor only at or above the best rival"
@@ -747,8 +746,7 @@
    "packages/marketing/tests/marketing/judge-loop.test.ts",
    "packages/marketing/tests/marketing/services/judge-flow.test.ts",
    "packages/marketing/tests/marketing/standards.test.ts",
-   "packages/runner/tests/standards.test.ts",
-   "packages/piece-make/tests/judge-fixes.test.ts"
+   "packages/runner/tests/standards.test.ts"
   ],
   "fix": "None needed"
  },

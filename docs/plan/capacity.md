@@ -287,12 +287,6 @@ and replace the sizes.
   pace (24 runs a turn) is unchanged. Whether every one of these
   runs is counted by the orchestrator was read from the code, not
   driven.
-- **Vendor gate** (`packages/host-prod/src/vendor-gate.ts`):
-  `hostTakes()` puts media-gen's takes behind one gate for the process,
-  sized by `MARKETING_VIDEO_INFLIGHT` (a whole number from 1 to 200;
-  anything else is 10). Set it to the console figure (20 for 50
-  clients). Nothing in the host makes takes yet; the gate is what
-  that wiring must use.
 - **Disk clean-up** (`packages/worker-service/src/disk-clean.ts`): the
   clock job `disk-clean`, daily from 03:00 Gulf time. Takes, joins and
   renders of an approved month go to storage; the newest 5 approved

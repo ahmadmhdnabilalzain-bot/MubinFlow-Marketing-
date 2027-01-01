@@ -20,14 +20,13 @@ const NOT_DELIVERED = {
   'packages/edit/src/layers-studio.ts': 'lossless plate, composited after',
   'packages/edit/src/smart-cut.ts': 'joined by copy: keeps the source tags',
   'packages/finish/src/grade-frames.ts': 'its users end their own chains',
-  'packages/piece-make/src/recorded-takes.ts': 'recorded stand-in takes',
   'packages/studio/src/prepare.ts': 'decodes a source',
   'tools/lib/genfilm-proof-doors.mjs': 'stand-in films of a proof',
   'tools/lib/motion-gemini.mjs': 'small copy a model looks at',
   'tools/lib/motion-segments.mjs': 'small copy a model looks at',
   'tools/lib/reframe-cases.mjs': 'test fixtures',
   'tools/lib/social-motion-files-fixtures.mjs': 'test fixtures',
-  'tools/lib/visit/agent/recorder.mjs': 'our own look at a site, for study',
+  'tools/lib/visit/agent/recorder.mjs': 'our own look at a site, for study'
 };
 
 function sources(dir) {
@@ -43,7 +42,7 @@ const writers = () => [
   ...fs.readdirSync(path.join(ROOT, 'packages'))
     .flatMap((p) => sources(path.join(ROOT, 'packages', p, 'src'))),
   ...sources(path.join(ROOT, 'packages/studio/three-d/src')),
-  ...sources(path.join(ROOT, 'tools/lib')),
+  ...sources(path.join(ROOT, 'tools/lib'))
 ].filter((f) => FILM.test(fs.readFileSync(f, 'utf8')))
   .map((f) => path.relative(ROOT, f).split(path.sep).join('/'));
 

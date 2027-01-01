@@ -297,7 +297,7 @@
    "title": "Service line A — autonomous social media and growth comp",
    "status": "partial",
    "where": [
-    "packages/piece-make", "packages/social-chain", "packages/connect-meta",
+    "packages/social-chain", "packages/connect-meta",
     "packages/connect-tiktok"
    ],
    "gap": [
@@ -328,7 +328,7 @@
    "title": "Social content production pipeline",
    "status": "partial",
    "where": [
-    "packages/piece-make", "packages/social-chain", "packages/piece-post",
+    "packages/social-chain", "packages/piece-post",
     "packages/pilot", "packages/e2e-agency"
    ],
    "gap": [
@@ -1055,7 +1055,7 @@
    "title": "Phase 5 — Social Studio",
    "status": "partial",
    "where": [
-    "packages/piece-make", "packages/social-chain", "packages/connect-meta",
+    "packages/social-chain", "packages/connect-meta",
     "packages/e2e-agency"
    ],
    "gap": [

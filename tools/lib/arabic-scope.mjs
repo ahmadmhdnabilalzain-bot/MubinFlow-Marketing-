@@ -253,7 +253,7 @@ export const RULES = [
     'packages/particle-form/',
     'packages/rival-find/', 'packages/ig-study/',
     'packages/shop-read/', 'packages/edit/',
-    'packages/delivery-profiles/', 'packages/piece-make/',
+    'packages/delivery-profiles/',
     'packages/topics/', 'packages/site-check/',
     'packages/business-kit/src/', 'tools/lib/ambition-gate.mjs',
     'tools/lib/read-back.mjs', 'tools/lib/read-back-facts.mjs',

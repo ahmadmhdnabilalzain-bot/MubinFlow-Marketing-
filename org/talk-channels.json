@@ -1348,7 +1348,6 @@
     "packages/media-gen/src/fal-picture.ts",
     "packages/media-gen/src/film-chain.ts",
     "packages/media-gen/src/runpod-studio-film.ts",
-    "packages/piece-make/src/live-takes.ts",
     "packages/site-deploy/src/adapters/cpanel.ts",
     "packages/site-deploy/src/switch/forms.ts",
     "packages/site-runtime/src/scroll/frame.ts",
