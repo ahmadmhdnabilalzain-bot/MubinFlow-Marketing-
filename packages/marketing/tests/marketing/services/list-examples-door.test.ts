@@ -26,7 +26,7 @@ async function unasked(service: Service) {
         ? { ok: true as const, record: { adYes: { aed: 1000 } } }
         : record && key === marketingChatKey("c", service)
         ? { ok: true as const, record, version: 1 }
-        : { ok: false as const },
+        : { ok: false as const, code: "not-found" as const },
     create: async (_c: string, _n: string, r: unknown) => {
       record = r;
       return { ok: true as const };
