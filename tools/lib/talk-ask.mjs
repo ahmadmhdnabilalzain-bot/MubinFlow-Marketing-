@@ -40,6 +40,8 @@ export async function stillWaits(t, who) {
   // a count kept outside a talk has no clock
   if (!t.turns) return false;
   const r = await records();
+  // a take-back question is new matter the engine does not see
+  if (who === t.ruler && await takeBackNew(r, t)) return false;
   const due = r.marketingTalkDueAt(t, who);
   if (due === undefined) {
     // talks.ts holds what a ruled talk has still to be done
@@ -50,6 +52,15 @@ export async function stillWaits(t, who) {
   // a talk filed before calls were kept has them read from its turns
   return r.marketingTalkCalls(t).some((c) => c.by === who)
     && r.marketingTalkNotYet(t, who, now());
+}
+
+/** True where a take-back is owed that no call of the manager has seen. */
+async function takeBackNew(r, t) {
+  const { takeBackOwed, takeBackAt } = await import('./talk-second.mjs');
+  if (!takeBackOwed(t)) return false;
+  const seen = r.marketingTalkCalls(t).filter((c) => c.by === t.ruler)
+    .at(-1)?.seen ?? 0;
+  return seen <= takeBackAt(t);
 }
 
 /** The engine does not time the manager's second word on work refused
