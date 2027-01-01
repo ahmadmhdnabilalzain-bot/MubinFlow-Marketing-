@@ -104,7 +104,9 @@ C13 to C18 are new.
 - State: partly built
 - Backed by: skills/colour-grading/playbooks/build-a-look.md,
   skills/colour-grading/frameworks/looks-by-sector.md,
-  packages/edit/src/lut.ts
+  packages/edit/src/lut.ts,
+  packages/edit/tests/colour.test.ts,
+  packages/edit/tests/interchange.test.ts
 - Taught in: the build steps in `build-a-look.md`; starting points by
   business in `looks-by-sector.md`; one brand across film, stills and
   web in `brand-across-media.md`.
@@ -159,14 +161,15 @@ C13 to C18 are new.
   histogram read for clipping, balance and skin.
 - Proof task: grade five shots from the numbers alone and justify
   each move from a reading.
-- Measured by: the grade-measure output and a reviewer's sheet.
+- Measured by: the edit suite's measures and a reviewer's sheet.
 - Pass line: every move cites a number; no clipped highlight or crushed
   shadow remains; the reviewer finds 0 moves made by eye alone.
   Reference: published broadcast legal-range practice.
 - State: partly built
 - Backed by: skills/colour-grading/frameworks/reading-scopes.md,
   packages/edit/src/review.ts,
-  packages/finish/tests/proof.test.ts
+  packages/finish/tests/proof.test.ts,
+  packages/edit/tests/colour.test.ts
 - Taught in: reading a frame by its measures in `reading-scopes.md`;
   every number the pack uses in `measures-and-tolerances.md`.
 - Gap: measures give luma percentiles, clipped and crushed shares and
@@ -191,9 +194,9 @@ C13 to C18 are new.
 - Taught in: naming a fault and its cure in `generated-footage-
   faults.md`; the pass for model-made shots in `grade-generated-
   footage.md`; what the engine refuses in `secondary-grading.md`.
-- Gap: denoise and steady are proved (20 finish tests pass); banding
-  and flicker are not measured. The finish bound is a 25 per cent fall
-  in noise (`DENOISE_BOUNDS`), the edit test asserts 30 per cent.
+- Gap: denoise and steady are proved by the edit colour tests, which
+  assert a 30 per cent fall in noise; banding and flicker are not
+  measured.
 
 ### C08. Calibration and viewing
 
@@ -265,7 +268,8 @@ C13 to C18 are new.
 - State: partly built
 - Backed by: skills/colour-grading/playbooks/keep-the-product-true.md,
   skills/colour-grading/playbooks/grade-to-the-real-place.md,
-  packages/edit/src/review.ts
+  packages/edit/src/review.ts,
+  packages/finish/tests/picture.test.ts
 - Taught in: when colour is a claim, and when to apply no look, in
   `keep-the-product-true.md`; the place and hour in `grade-to-the-
   real-place.md`.
@@ -374,7 +378,9 @@ campaign, the grade's record, and a check that runs with no person.
 - Backed by: skills/colour-grading/playbooks/build-a-look.md,
   skills/colour-grading/templates/grade-pass.md,
   packages/edit/src/cdl.ts,
-  packages/edit/src/lut.ts
+  packages/edit/src/lut.ts,
+  packages/edit/tests/colour.test.ts,
+  packages/edit/tests/interchange.test.ts
 - Taught in: a stored look reused for a new piece in `variants-and-
   same-day.md`; the look record in `templates/grade-pass.md`; media
   beyond film in `brand-across-media.md`.
@@ -414,7 +420,8 @@ campaign, the grade's record, and a check that runs with no person.
 - State: partly built
 - Backed by: skills/colour-grading/checklists/review-check.md,
   packages/edit/src/review.ts,
-  packages/viewer-frames/src/questions.ts
+  packages/viewer-frames/src/questions.ts,
+  packages/edit/tests/colour.test.ts
 - Taught in: the checks a reviewer runs in `checklists/review-
   check.md`; the pre-send gate in `checklists/pre-handoff.md`;
   answering a refusal in `rework-after-refusal.md`.
@@ -442,7 +449,9 @@ where it is taught; neither has a proof that has run.
 - State: partly built
 - Backed by: skills/colour-grading/playbooks/resolve-node-finishing.md,
   skills/colour-grading/playbooks/secondary-grading.md,
-  packages/edit/src/lut.ts
+  packages/edit/src/lut.ts,
+  packages/edit/tests/colour.test.ts,
+  packages/finish/tests/proof.test.ts
 - Taught in: the node order and ACES set-up in
   `resolve-node-finishing.md`; windows, keys, tracking and the
   refusals in `secondary-grading.md`.

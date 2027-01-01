@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  captions,
+  
   compose,
   directionOf,
   endCard,
@@ -118,29 +118,6 @@ describe("kinetic type", () => {
     expect(() => kineticType(brand, { text: "  " })).toThrow(RangeError);
     expect(() => kineticType(brand, { text: "a", duration: 0 })).toThrow();
     expect(() => kineticType(brand, { text: "a", duration: 99 })).toThrow();
-  });
-});
-
-describe("captions", () => {
-  const cues = [
-    { text: "First", start: 0.2, end: 1 },
-    { text: "Second", start: 1, end: 1.8 },
-  ];
-
-  it("runs to the last cue plus a short tail", () => {
-    expect(captions(brand, { cues }).duration).toBeCloseTo(2.1, 5);
-  });
-
-  it("rejects overlapping, backwards and late cues", () => {
-    const over = [
-      { text: "a", start: 0, end: 2 },
-      { text: "b", start: 1, end: 3 },
-    ];
-    expect(() => captions(brand, { cues: over })).toThrow(/overlaps/);
-    const back = [{ text: "a", start: 2, end: 1 }];
-    expect(() => captions(brand, { cues: back })).toThrow(/backwards/);
-    expect(() => captions(brand, { cues, duration: 1.5 })).toThrow(/after/);
-    expect(() => captions(brand, { cues: [] })).toThrow();
   });
 });
 

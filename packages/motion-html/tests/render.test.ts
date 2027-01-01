@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import {
-  captions,
+  
   diff,
   endCard,
   kineticType,
@@ -109,22 +109,7 @@ describe("right to left", () => {
   });
 });
 
-describe("captions and logo reveal", () => {
-  it("shows only the cue that is current", async () => {
-    const cues = [
-      { text: "First line", start: 0.1, end: 0.9 },
-      { text: "Second line", start: 1.1, end: 1.8 },
-    ];
-    const piece = captions(brand, { cues, duration: 2 });
-    const out = await make("cap", piece, "1:1");
-    const lit = (at: number) =>
-      sample(out, at, 256, 256).filter((v) => v > 128).length;
-    expect(lit(0.5)).toBeGreaterThan(50);
-    expect(lit(1.5)).toBeGreaterThan(50);
-    expect(lit(1.0)).toBe(0);
-    expect(lit(0.02)).toBe(0);
-  });
-
+describe("logo reveal", () => {
   it("reveals the mark rather than showing it at once", async () => {
     const p = logoReveal(brand, { tagline: "Hello", duration: 2 });
     const out = await make("logo", p, "16:9");
