@@ -16,7 +16,7 @@ import { marketingNewDateRow } from "./date-row";
 import { marketingKeepDate, type MarketingMadePair }
   from "./post-keep-date";
 import { marketingExportRowsOver, marketingMayMake, marketingPostedWith,
-  marketingSlotDue } from "./post-once";
+  marketingSlotDue, marketingStillMaking } from "./post-once";
 import {
   marketingPayloadHash, type MarketingAction, type MarketingPost,
   type MarketingStoredDocument,
@@ -239,8 +239,8 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
 /** A post that cannot be made is told to the account manager, outside
  * the rolled-back making. */
 async function waitingOnFiles(store: Pick<
-  import("../ports").MarketingStore, "get">, client: string, cal: Doc,
-slot: Slot, made: MarketingMadePost | undefined, id: string) {
+  import("../ports").MarketingStore, "get" | "list">, client: string,
+cal: Doc, slot: Slot, made: MarketingMadePost | undefined, id: string) {
   for (const u of made?.untold ?? []) {
     await marketingAskOrder(store as never, client, u.subject, u.orders,
       new Date().toISOString());
@@ -251,7 +251,8 @@ slot: Slot, made: MarketingMadePost | undefined, id: string) {
     await marketingClientRow(store as never, client, `order ${id}`,
       `A post waits: ${made.why}.`, `${cal.envelope.date}T00:00:00Z`);
   }
-  if (!made?.noFile || !made.why) return;
+  if (!made?.noFile || !made.why
+    || await marketingStillMaking(store, client, cal, slot)) return;
   // the piece is signed and its making is over: a post that has no file
   // is never left in silence
   await marketingClientRow(store as never, client, `export ${id}`,

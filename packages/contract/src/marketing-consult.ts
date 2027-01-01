@@ -223,6 +223,8 @@ export const MarketingConsult = z.strictObject({
   piece: text(1, 120).optional(),
   /** Our own housekeeping: it holds no delivery or closing. */
   housekeeping: z.literal(true).optional(),
+  /** It sends up figures already read: it holds only their delivery. */
+  aboutFigures: z.literal(true).optional(),
   /** The order an intake chat is for, told before that has a job. */
   order: boundedText(1, 100, "id").optional(),
   /** Which of that order's chats: one order has a chat a service. */
