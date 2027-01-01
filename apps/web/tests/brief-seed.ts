@@ -3,7 +3,7 @@
 // brief page has a real brief to read back.
 import type { MarketingIntakeAgent }
   from "@payroll/marketing/marketing";
-import { ACTIONS, allOf, holding, STORY, yesReviewer } from
+import { ACTIONS, allOf, holding, STORY, heldReviewer } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { chatAct } from "../src/server/chat-run";
 import type { HostKit } from "../src/server/kit";
@@ -36,7 +36,7 @@ const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   way: "known" as const, status: "met" as const }];
 const READ = `${DIFFERENCE}. We deliver: ${LIST.join(", ")}.`;
 
-export const people = { reviewer: yesReviewer,
+export const people = { reviewer: heldReviewer,
 agent: holding(naming((async () => ({ say: `Send this? ${READ}`, ready: true,
   floor: FLOOR, needs: NEEDS,
   positioning: POSITIONING, brief: [{ heading: "Vision", text:
