@@ -10,6 +10,7 @@ import { dataOf, FORM } from './talk-say.mjs';
 import { askerCheck, checked, bossTalk, nextTalkId, verdictOf }
   from './talk-seat.mjs';
 import { atHome } from './talk-home.mjs';
+import { ruledText } from './talk-state.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 const WRITER = 'copywriter';
@@ -88,6 +89,32 @@ async function ruledOn(a, ruling) {
   Object.assign(got, { script, reading });
 }
 
+/** A rewrite made on the ruling and not yet read, as by a run that
+ * stopped, is what the director reads next: never bought again. */
+function ruledAct(run) {
+  const { got } = run;
+  const unread = (t) => got.rewrite?.on === ruledText(t);
+  // the script ruled on before, the one in hand after
+  let made = false;
+  const work = () => {
+    if (!made) return got.script;
+    made = false;
+    return inHand(got);
+  };
+  const act = onNewWork(work, async (order, t) => {
+    if (!unread(t)) await ruledOn(run, order);
+    made = true;
+  }, { free: true });
+  const takes = directorTakes(run, run.say);
+  // only new work gets here: filed as unread before anyone is asked
+  const reads = (t) => {
+    if (got.rewrite) got.rewrite.on = ruledText(t);
+    return takes(t);
+  };
+  // read even where the run that made it used the last try
+  return Object.assign(checked(act, reads), { unread });
+}
+
 /** The director reads the rewrite: taken on a yes, dropped on a no, kept
  * to be asked about again where nothing was said. */
 const directorTakes = (a, say) => async (talk) => {
@@ -141,9 +168,7 @@ export async function settleScript(a) {
   read: () => directorReads(got, say),
   again: (asks) => mended(run, say, asks),
   // a ruling is met by a new script that keeps the rules, or not at all
-  act: checked(onNewWork(() => inHand(got),
-    (order) => ruledOn(run, order), { free: true }),
-  directorTakes(run, say)),
+  act: ruledAct({ ...run, say }),
   ...boss });
   if (t.state === 'confirmed' && got.unread) {
     delete got.unread;

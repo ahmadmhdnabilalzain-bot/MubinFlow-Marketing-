@@ -89,14 +89,20 @@ function actOf(c) {
     const work = await remake.work();
     const ask = (task) => seatsOf({ ...c, signer: t.asker,
       shared: shownOf(work) })(t.asker, task);
-    return askerCheck(t, ask, { work }, c.file.save);
+    const had = t.turns.length;
+    // only new work gets here: filed as unread before anyone is asked
+    t.unread = true;
+    const yes = await askerCheck(t, ask, { work }, c.file.save);
+    if (yes || !t.turns.slice(had).some((x) => x.silent)) delete t.unread;
+    return yes;
   });
   // a spoken no is said aloud, and ends this run's work on the ruling
   return Object.assign(async (order, t) => {
     const got = await act(order, t);
     return got?.outcome === 'same-work' && got.made ? { ...got, loud: true,
       why: `${t.asker} did not take the work on the ruling` } : got;
-  }, act);
+    // read even where the run that made it used the last try
+  }, act, { unread: (t) => t.unread === true });
 }
 
 const spec = (c, id) => ({ id, channel: 'make-return', opener: c.signer,

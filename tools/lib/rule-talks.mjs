@@ -131,14 +131,34 @@ export const ruledOwed = (s) => {
  * confirmed: nothing is written for it. */
 export async function carryRead(o, s, mend, clear) {
   const t = s.talks.at(-1);
-  // a held talk is left, save where a mended draft waits on its reader
-  if (!ruledOwed(s) || (held(t) && !askerOwes(t))) return;
-  const made = onNewWork(() => s.draft.text, mend);
+  // a held talk is left, save where a mended draft waits on its reader,
+  // silent or not yet asked: it is read and never written again
+  const unread = (talk) => talk.unread === s.draft.text;
+  if (!ruledOwed(s) || (held(t) && !askerOwes(t) && !unread(t))) return;
+  // the draft ruled on before; one already waiting unread is new work
+  let mended = false;
+  const work = () => {
+    if (!mended) return unread(t) ? null : s.draft.text;
+    mended = false;
+    return s.draft.text;
+  };
+  const made = onNewWork(work, async (order, talk) => {
+    if (!unread(talk)) await mend(order);
+    mended = true;
+  });
   const ask = async (task) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${READER} of a UAE marketing agency.`,
     task })).text;
-  const passes = (talk) => askerCheck(talk, ask, { draft: s.draft.text },
-    o.save);
+  const passes = async (talk) => {
+    const had = talk.turns.length;
+    // only new work gets here: filed as unread before anyone is asked
+    talk.unread = s.draft.text;
+    const yes = await askerCheck(talk, ask, { draft: s.draft.text }, o.save);
+    if (yes || !talk.turns.slice(had).some((x) => x.silent)) {
+      delete talk.unread;
+    }
+    return yes;
+  };
   const did = async (order, talk) => {
     // brought with the round and clean: confirmed once, not mended; after
     // a no of the reader's, mended like any other
@@ -151,6 +171,7 @@ export async function carryRead(o, s, mend, clear) {
   };
   const marked = checked(Object.assign(did, { counted: true, free: true }),
     passes);
+  marked.unread = unread;
   await step(o, s, { act: marked }, t.id);
 }
 

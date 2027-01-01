@@ -29,6 +29,8 @@ const NO_MAKER = {
   'adjust-check': 'asks whether a ruling is there',
   'approval-same': 'shows the manager their own earlier rulings',
   'approval-talks': 'asks whether a ruling is there',
+  'approve-remake': 'marks the piece remade on the ruling; the maker has '
+    + 'the engine\'s order',
   'build-ruled': 'asks whether a ruling is there',
   'card-preview-talk': 'shows the reader the ruling; the maker has the '
     + 'engine\'s order',
@@ -55,6 +57,8 @@ const NO_MAKER = {
   'picture-talk': 'the ruled review a person reads',
   'ruled-order': 'the one function',
   'screen-choice': 'asks whether a ruling is there',
+  'social-film-talk': 'marks the rewrite made on the ruling; the writer has '
+    + 'the engine\'s order',
   'talk-asker': 'asks whether a ruling is there',
   'talk-due': 'the clock',
   'talk-maker': 'marks what was ruled on',

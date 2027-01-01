@@ -16,6 +16,7 @@ import { missingPositioning, positioningFaults }
 import { refusedFaults } from './social-refused.mjs';
 import { dataOf, FORM, onCalls } from './talk-say.mjs';
 import { failedTries, onNewWork } from './talk-ruling.mjs';
+import { ruledText } from './talk-state.mjs';
 import { orderText } from './ruled-order.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { askerCheck, checked, bossTalk } from './talk-seat.mjs';
@@ -145,7 +146,13 @@ async function closed(talks, id, save) {
 // buyer takes one; after three rounds the manager above both rules
 async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
   // `rewrite`: new ideas on a ruling that the buyer has not read yet
-  let { ideas: offered, a = null, rewrite } = work;
+  let { ideas: offered, a = null, rewrite, on } = work;
+  const nowWork = () => ({ ...work, ideas: offered, a, rewrite, on });
+  // new ideas are on file before the buyer is asked about them
+  const keep = async () => {
+    talks.find((x) => x.id === id).work = nowWork();
+    await save?.();
+  };
   const renew = async (ruled) => {
     let next = await more(`\n${ruled}The buyer took none of these (${a?.why
       ?? 'no reason given'}): ${offered.map((x) => x.line).join(' | ')}. `
@@ -157,14 +164,28 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
   };
   // new ideas carry a ruling out only when the buyer, who asked, takes one
   // of them and says so; they wait, unthrown, for a buyer not yet heard
-  const ruledOn = async (order) => {
-    const was = offered;
-    await renew(`The ruling, obey it: ${order}\n`);
-    if (offered === was) return;
-    rewrite = offered;
-    offered = was;
+  // the ideas ruled on before, those the buyer has not read after
+  let made = false;
+  const inHand = () => {
+    if (!made) return offered;
+    made = false;
+    return rewrite ?? offered;
+  };
+  const unread = (t) => Boolean(rewrite) && on === ruledText(t);
+  const ruledOn = async (order, t) => {
+    // ideas on file for this ruling, unread, are never bought again
+    if (!unread(t)) {
+      const was = offered;
+      await renew(`The ruling, obey it: ${order}\n`);
+      if (offered === was) return;
+      rewrite = offered;
+      offered = was;
+    }
+    made = true;
   };
   const buyerTakes = async (t) => {
+    // only new work gets here: filed as unread before anyone is asked
+    on = ruledText(t);
     const had = t.turns.length;
     // the pick and the word on it are one asking of the one who asked
     let said = null;
@@ -177,7 +198,7 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
       }
       return said.why && said.why !== UNCHOSEN
         ? JSON.stringify({ settled: false, words: said.why }) : '';
-    }, {}, save);
+    }, {}, keep);
     if (yes) [offered, a] = [rewrite, said];
     if (yes || !t.turns.slice(had).some((x) => x.silent)) rewrite = undefined;
     return yes;
@@ -187,7 +208,7 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     opener: 'creative-director', answerer: 'copywriter',
     event: 'answerer', about: 'Ideas were handed to the buyer.',
     answer: JSON.stringify(work.first), save,
-    work: () => ({ ...work, ideas: offered, a, rewrite }),
+    work: nowWork,
     ...onCalls({ opener: 'creative-director', answerer: 'copywriter', save },
       async (_t, _answer, again) => {
         a = await pick(offered,
@@ -199,8 +220,9 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
         await renew('');
         return JSON.stringify(offered);
       }),
-    act: checked(onNewWork(() => rewrite ?? offered, ruledOn,
-      { free: true }), buyerTakes),
+    // read even where the run that made them used the last try
+    act: Object.assign(checked(onNewWork(inHand, ruledOn,
+      { free: true }), buyerTakes), { unread }),
     ...bossTalk(say) });
   // a talk still held is what stops the run; this only reports it
   if (unsettled(talk)) {

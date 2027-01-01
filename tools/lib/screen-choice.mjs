@@ -35,20 +35,32 @@ const checkTask = (p, says) => `The product ${p.does}. A stranger shown `
   + `its screens said: "${says}". Is that right, wrong or vague? Answer `
   + 'JSON only: {"verdict":"right|wrong|vague","why":"..."}';
 
-/** One choice and its blind reading. */
-async function round(p, ask, back) {
+/** The director's answer to `task`: filed before anyone reads it, so a
+ * run that stops in the reading does not choose again. */
+async function choice(p, ask, task, held) {
+  if (held.choosing?.task === task) return held.choosing.answer;
   const all = p.screens.map((s) => ({ name: `${s.id}.${s.ext ?? 'png'}`,
     bytes: s.bytes }));
   const answer = (await ask({ channel: 'screen-choice', seat: 'choose',
-    task: chooseTask(p, back),
-    files: all })).text;
+    task, files: all })).text;
+  held.choosing = { task, answer };
+  await held.save?.();
+  return answer;
+}
+
+/** One choice and its blind reading. */
+async function round(p, ask, held, back) {
+  const answer = await choice(p, ask, chooseTask(p, back), held);
   const got = json(answer);
   // a screen named by its file name is that screen
   const views = list(got.views).map((v) => String(v)
     .replace(/\.(png|webp|jpe?g)$/i, '')).filter((id) => p.screens
     .some((s) => s.id === id)).slice(0, 3);
-  if (!views.length) return { views, answer, why: got.why, verdict: 'wrong',
-    says: '', reason: 'no screen on file was chosen' };
+  if (!views.length) {
+    delete held.choosing;
+    return { views, answer, why: got.why, verdict: 'wrong', says: '',
+      reason: 'no screen on file was chosen' };
+  }
   const shown = views.map((id, n) => {
     const s = p.screens.find((x) => x.id === id);
     return { name: `view-${n + 1}.${s.ext ?? 'png'}`, bytes: s.bytes };
@@ -57,6 +69,7 @@ async function round(p, ask, back) {
     seat: 'read', task: READ, files: shown })).text);
   const check = json((await ask({ channel: 'screen-choice', seat: 'check',
     task: checkTask(p, says), files: [] })).text);
+  delete held.choosing;
   return { views, answer, why: got.why, says,
     verdict: says ? check.verdict ?? 'vague' : 'vague', reason: check.why };
 }
@@ -81,7 +94,7 @@ async function chosen(p, ask, held, t, words) {
   const n = t.turns.filter((x) => x.kind === 'answer').length;
   let r = held.rounds.find((x) => x.talk === t.id && x.n === n);
   if (!r) {
-    r = { ...await round(p, ask, words), talk: t.id, n };
+    r = { ...await round(p, ask, held, words), talk: t.id, n };
     held.rounds.push(r);
     await held.save?.();
   }
@@ -98,7 +111,8 @@ function ruledChoice(p, ask, held, id, seen, asked) {
     make: async (order, t) => {
       let made = last(true);
       if (!made || alike(seen(made), before())) {
-        made = { ...await round(p, ask, asked(order, t)), ruledBy: id };
+        made = { ...await round(p, ask, held, asked(order, t)),
+          ruledBy: id };
         held.rounds.push(made);
         await held.save?.();
       }
@@ -164,13 +178,13 @@ async function taken(p, ask, held) {
 /** `p`: { name, does, screens: [{ id, bytes }] }; `ask({ seat, task,
  * files })`, and for the talk `ask({ seat: 'talk', role, system, task })`.
  * The record: { product, views, rounds, talks }; no views when no
- * stranger got it. `held` is { rounds, talks, save } of an earlier run
- * that failed. */
+ * stranger got it. `held` is { rounds, talks, choosing, save } of an
+ * earlier run that failed. */
 export async function chooseViews(p, { ask, held = {} }) {
   held.rounds ??= [];
   held.talks ??= [];
   if (!held.rounds.length) {
-    held.rounds.push(await round(p, ask));
+    held.rounds.push(await round(p, ask, held));
     await held.save?.();
   }
   const ruled = await checked(p, ask, held)

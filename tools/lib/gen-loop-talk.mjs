@@ -78,20 +78,40 @@ export async function reviewTalk(ctx, review, first, tools) {
   };
   // the reviewer reads the ruled draft; on a no the earlier one stands. The
   // earlier one is kept on the record: the answer may come in a later run
-  const ruledDraft = () => checked(onNewWork(() => text, async (order) => {
-    ctx.record.beforeRuled = text;
-    if ((await mend(order)).outcome === 'refused') {
-      // the maker's own "I cannot": an answer, so a try
-      throw new Refused('the ruling was not applied');
+  // a ruled draft on file and unread, as by a run that stopped, is what
+  // the reviewer reads: never made again
+  let made = false;
+  const work = () => {
+    if (!made) return ctx.record.unreadRuled ? ctx.record.beforeRuled : text;
+    made = false;
+    return text;
+  };
+  const unread = (t) => ctx.record.unreadRuled === ruledText(t);
+  const remade = async (order, t) => {
+    if (!unread(t)) {
+      ctx.record.beforeRuled = text;
+      if ((await mend(order)).outcome === 'refused') {
+        // the maker's own "I cannot": an answer, so a try
+        throw new Refused('the ruling was not applied');
+      }
     }
-  }, { free: true }), async (t) => {
+    made = true;
+  };
+  const taken = async (t) => {
+    // only new work gets here: filed as unread before anyone is asked
+    ctx.record.unreadRuled = ruledText(t);
     const ok = await askerCheck(t, (task) => quiet(() => say(reviewer,
       'confirm', ctx.models.review, task)),
     { ruling: ruledText(t), draft: text },
     () => save?.(text));
-    if (!ok && t.turns.at(-1).kind === 'again') text = ctx.record.beforeRuled;
+    const no = !ok && t.turns.at(-1).kind === 'again';
+    if (ok || no) delete ctx.record.unreadRuled;
+    if (no) text = ctx.record.beforeRuled;
     return ok;
-  });
+  };
+  // read even where the run that made it used the last try
+  const ruledDraft = () => Object.assign(checked(onNewWork(work, remade,
+    { free: true }), taken), { unread });
   const { maker, reviewer } = seatsOf(ctx);
   // the reviewer confirms with the craft pages it reviewed with (4zi)
   const { service } = usageContext();
