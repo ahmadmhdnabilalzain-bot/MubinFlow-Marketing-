@@ -1,9 +1,9 @@
-// Runs 101 to 150 of the tools road (lib/talk-clock-property.mjs).
+// Runs 101 to 150 of the tools road (lib/talk-clock-property-kit.mjs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { runs } from './lib/talk-clock-kit.mjs';
 import { one }
-  from './lib/talk-clock-property.mjs';
+  from './lib/talk-clock-property-kit.mjs';
 
 // two hundred random runs keep every clock
 test('tools road, runs 101 to 150', async () => {

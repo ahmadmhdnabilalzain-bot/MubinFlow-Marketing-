@@ -29,6 +29,7 @@ import { haveOf, LATER, ruleOf, takeBackOf, words }
   from './talks.mjs';
 import { acted, isOutcome, later, sameWork }
   from './talk-outcome.mjs';
+import { managerRead } from './talk-read-place.mjs';
 
 export { askUntil };
 export { against, AGREED, disowned, stopped, UNREAD }
@@ -342,11 +343,18 @@ export function failedTries(t) {
 /** A wake for the silent asker: the same work, one asking; past its
  * wakes the manager answers on that work. */
 async function recheck(r, t, spec, at, file, act) {
-  if (askerSpent(r, t)) return again(r, t, spec, at, file);
   const { made } = owedCheck(t);
   const now = structuredClone(t);
+  // rule (e): a spent asker's work is read by the manager, where one can
+  const inPlace = askerSpent(r, t) && spec.rule;
   let yes;
-  try { yes = await act.check(now, made.words); } catch (e) {
+  try {
+    yes = inPlace ? await managerRead(now, async (shown) => asRuling(
+      () => spec.rule(shown), await workNow(spec)), made.words,
+    { read: ruleOf, save: () => file(now), silent: SILENT })
+      : await act.check(now, made.words);
+    if (yes === LATER) return LATER;
+  } catch (e) {
     // not to be asked now: the made work stays, and no try is used
     if (e instanceof NotDue) return LATER;
     throw e;

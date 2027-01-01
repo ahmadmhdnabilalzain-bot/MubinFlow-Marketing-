@@ -11,8 +11,8 @@ function kept(t) {
   const now = sinceRelease(t);
   const at = now.findLastIndex((x) => x.made);
   const after = at < 0 ? [] : now.slice(at + 1);
-  const over = after.some((x) => x.by === t.asker && x.kind === 'again'
-    && x.refusal);
+  const over = after.some((x) => (x.by === t.asker || x.takes)
+    && x.kind === 'again' && x.refusal && !x.silent);
   return at < 0 || over ? {} : { turn: now[at], after };
 }
 

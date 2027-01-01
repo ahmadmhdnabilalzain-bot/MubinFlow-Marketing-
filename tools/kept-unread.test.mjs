@@ -39,6 +39,10 @@ const swallow = (p) => p.catch((e) => {
   if (e.name !== 'TalkHeld') throw e;
 });
 
+/** What was filed by the one who read in the asker's place. */
+const readInPlace = (t) => t.turns.filter((x) => x.takes
+  && x.by === t.ruler).map((x) => [x.kind, x.refusal]);
+
 /** A preview whose remakes are spent; `w.says` is the judge's word. */
 async function preview() {
   const dir = room('kept-preview-');
@@ -94,8 +98,11 @@ test('preview: after four silences the manager reads the words',
     const before = w.manager.length;
     later();
     await w.run();
-    assert.equal(w.writes, 1);
-    assert.equal(rulings(w.talk()), 2);
+    // rule (e): its no stands as the asker's, in its own name, so the
+    // maker writes once more, as after the asker's own no
+    assert.equal(w.writes, 2);
+    assert.deepEqual(readInPlace(w.talk()), [['again', true]]);
+    assert.equal(rulings(w.talk()), 1, 'read, not ruled again');
     assert.ok(w.manager.slice(before)
       .some((x) => x.includes('A cup alone on a table.')));
   });
@@ -155,7 +162,9 @@ test('study: after four silences the manager reads the new sheets',
     const before = w.manager.length;
     await w.run();
     assert.equal(w.bought(), 1);
-    assert.equal(rulings(w.talk()), 2);
+    // rule (e): its no stands as the asker's, in its own name
+    assert.deepEqual(readInPlace(w.talk()), [['again', true]]);
+    assert.equal(rulings(w.talk()), 1, 'read, not ruled again');
     assert.ok(w.manager.slice(before)
       .some((x) => x.includes('watch for the ruling')));
   });
@@ -236,7 +245,9 @@ test('media: after four silences the manager reads the same take',
     for (let n = 0; n < 4; n += 1) { await w.run(); later(); }
     const before = w.manager.length;
     await w.run();
-    assert.equal(rulings(w.talk()), 2, JSON.stringify(w.talk().turns));
+    // rule (e): its no stands as the asker's, in its own name
+    assert.deepEqual(readInPlace(w.talk()), [['again', true]]);
+    assert.equal(rulings(w.talk()), 1, 'read, not ruled again');
     assert.ok(w.manager.slice(before)
       .some((x) => x.includes('the next take')));
   });

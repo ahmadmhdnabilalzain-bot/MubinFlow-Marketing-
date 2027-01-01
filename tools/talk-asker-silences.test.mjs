@@ -33,7 +33,7 @@ function confirmed() {
 }
 
 /** One talk driven by the clock; `plan(n)` is the asker's n-th check. */
-function walk(t, plan) {
+function walk(t, plan, word = 'Keep it warm.', stands = true) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'silences-'));
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, '{"jobNumber":"o1","approvals":[]}');
@@ -59,7 +59,7 @@ function walk(t, plan) {
       opener: ASKER, answerer: MAKER, material: () => 'The piece.',
       about: 'Too cold.', again: async () => LATER, read: async () => LATER,
       rule: async () => (seen.manager += 1,
-        pointed('ruling', JSON.parse(ruled('Keep it warm.')))),
+        pointed('ruling', JSON.parse(ruled(word, stands)))),
       have: async () => pointed('receipt',
         { confirmed: true, words: 'I have it.' }),
       act, save: () => {} }, () => iso(min)).catch((e) => {
@@ -95,3 +95,27 @@ test('after an answer the count starts again', async (t) => {
   assert.equal(seen.manager, 0, 'one silence since its answer');
   assert.ok(talk().acted, 'the asker read the new work');
 });
+
+const inPlace = (x) => x.takes && x.by !== ASKER;
+
+test('the manager\'s yes in the asker\'s place ends the talk', async (t) => {
+  const { seen, run, talk } = walk(t, () => 'mute', 'It does it.', true);
+  for (let n = 0; n <= 8; n += 1) await run(n * 400);
+  assert.deepEqual([seen.made, seen.manager, seen.checks], [1, 1, 4]);
+  assert.ok(talk().acted, JSON.stringify(talk().turns));
+  const said = talk().turns.filter(inPlace);
+  assert.deepEqual(said.map((x) => [x.by, x.kind, x.text]),
+    [[talk().ruler, 'confirm', 'It does it.']]);
+  assert.equal(talk().turns.filter((x) => x.kind === 'ruling').length, 1);
+});
+
+test('its no goes to the maker, and the asker reads first again',
+  async (t) => {
+    const { seen, run, talk } = walk(t, (n) => (n < 5 ? 'mute' : 'yes'),
+      'Still cold.', false);
+    for (let n = 0; n <= 8; n += 1) await run(n * 400);
+    assert.deepEqual([seen.made, seen.manager, seen.checks], [2, 1, 5]);
+    assert.ok(talk().acted, 'the asker read the second work');
+    assert.deepEqual(talk().turns.filter(inPlace)
+      .map((x) => [x.kind, x.refusal]), [['again', true]]);
+  });

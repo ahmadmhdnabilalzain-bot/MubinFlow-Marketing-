@@ -1,9 +1,9 @@
-// Runs 1 to 100 of the tools road (lib/talk-clock-property.mjs).
+// Runs 1 to 100 of the tools road (lib/talk-clock-property-kit.mjs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { runs } from './lib/talk-clock-kit.mjs';
 import { one, PASSABLE }
-  from './lib/talk-clock-property.mjs';
+  from './lib/talk-clock-property-kit.mjs';
 
 // a manager with someone above, on uneven passes
 test('tools road, runs 1 to 100', async () => {
