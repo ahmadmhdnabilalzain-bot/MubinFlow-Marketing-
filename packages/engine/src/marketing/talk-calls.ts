@@ -152,7 +152,9 @@ export function marketingTalkDueAt(t: MarketingTalk, who: Agent):
   // something new for a party that speaks: at once
   // a side that says the very same words waits through what is new
   if (last.end === "answered" && !calls.some((c) => c.seen > from)
-    && (who === t.ruler || !marketingTalkSameAgain(t, who))) return news;
+    // on a talk not yet ruled the rounds to the manager go at once
+    && (who === t.ruler || !marketingTalkRuled(t)
+      || !marketingTalkSameAgain(t, who))) return news;
   const wait = later(last.at, GAPS[Math.min(last.n, GAPS.length) - 1]!);
   return wait > news ? wait : news;
 }
