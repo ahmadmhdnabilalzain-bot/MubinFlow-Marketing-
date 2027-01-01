@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { JUDGED_STEPS } from './judged-steps.mjs';
 import { loadLifecycle } from './split.mjs';
 import { objectOf, readSaid, saidWords } from './strict-answer.mjs';
+import { isSilence } from './seat-silence.mjs';
+import { BROKE } from './talk-ask.mjs';
 import { latest, rework } from './talk-rework.mjs';
 import { LATER, worded } from './talks.mjs';
 import { askerSignOff } from './visual-flow-records.mjs';
@@ -150,15 +152,17 @@ export function closedSeats({ c, record, reader, write, check, silent,
   return {
     unchecked: (t, made) => silent(t.id, reader(t), { record, made }),
     // one ask: a verdict that cannot be read is no answer
+    // '' is a reply that cannot be read: a silence. BROKE: the call failed
     check: async (task) => {
       let got;
       try {
         got = await check(task);
       } catch (e) {
         unread(e);
+        return isSilence(e) ? '' : BROKE;
       }
       return got !== undefined && readSaid(got).kind !== 'unreadable'
-        && saidWords(readSaid(got).words) ? got : LATER;
+        && saidWords(readSaid(got).words) ? got : '';
     },
     write: async (task, t) => {
       let got;
