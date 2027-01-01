@@ -139,8 +139,9 @@ for (const [how, broke] of [['throws', boom], ['says nothing', nothing]]) {
         const at = await thirty(w, 'adjust');
         t.diagnostic(`${kind} mend ${how}: asked at ${at}; rows ${
           w.rows().length}`);
-        assert.ok(at.at(-1) >= 1440, `asked at ${at}`);
-        assert.ok(at.length <= 9, `asked ${at.length}`);
+        // rule (c): due 10, 60, 360, 720 minutes after the first, then
+        // every six hours; a run in between (one each 10) buys nothing
+        assert.deepEqual(at, [0, 10, 60, 360, 720, 1080, 1440, 1800]);
         assert.equal(w.rows().length, 1);
         down = false;
         for (let m = 36; m <= 48 && w.rows().length; m += 6) {
