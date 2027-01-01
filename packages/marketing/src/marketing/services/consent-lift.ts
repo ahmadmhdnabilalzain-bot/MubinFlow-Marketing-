@@ -19,6 +19,7 @@ const BACK = "sent back ";
 
 const FILES = "export ";
 const UNSIGNED = "unsigned ";
+const UNANSWERED = "unanswered ";
 const MAKER = "maker ";
 const UNMADE = "unmade ";
 const CEILING = "ceiling ";
@@ -99,12 +100,18 @@ function asksLifted(all: readonly MarketingConsent[]): Cause {
   });
 }
 
+/** The attempt the row is about no longer waits for its answer. */
+async function answered(store: MarketingStore, client: string, id: string) {
+  const got = await store.get(client, "media-attempt", id);
+  return got.ok && got.record.state !== "pending";
+}
+
 export async function marketingConsentLift(store: MarketingStore,
   client: string, at: string): Promise<void> {
   const open = await store.list(client, "alarm", (a: MarketingAlarm) =>
     a.kind === "talk-held" && !a.closedAt
-    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK, FILES, UNSIGNED, MAKER, UNMADE,
-      CEILING]
+    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK, FILES, UNSIGNED, UNANSWERED,
+      MAKER, UNMADE, CEILING]
       .some((s) =>
       a.subject.startsWith(s)));
   if (!open.ok || !open.records.length) return;
@@ -121,6 +128,8 @@ export async function marketingConsentLift(store: MarketingStore,
         ? await handedIn(store, client, s)
       : s.startsWith(FILES) || s.startsWith(UNSIGNED)
         ? await made(store, client, s.slice(s.indexOf(" ") + 1))
+      : s.startsWith(UNANSWERED)
+        ? await answered(store, client, s.slice(UNANSWERED.length))
       : s.startsWith(ASKS) ? await asksLifted(all)(s)
         : await wordsLifted(store, client, all, none)(s);
     if (lifted) {
