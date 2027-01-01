@@ -76,9 +76,12 @@ const DECLARES = ["piece-is-generated", "piece-needs-compositing"];
 
 /** What a slot's own production plan declares of the piece: the latest
  * plan of its key that is signed off, read from its body. */
-function declaredOf(v: MarketingView, key: string): string[] {
+function declaredOf(v: MarketingView, key: string,
+  jobNumber: string | undefined): string[] {
   const plan = v.docs.filter((d) => d.envelope.artifact === "production-plan"
-    && d.key === key && ["signed-off", "released"].includes(d.envelope.status))
+    && d.key === key && ["signed-off", "released"].includes(d.envelope.status)
+    // never another order's plan
+    && (!jobNumber || !d.jobNumber || d.jobNumber === jobNumber))
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
   const said = (plan?.body as { piece?: { declares?: unknown } } | undefined)
     ?.piece?.declares;
@@ -90,8 +93,13 @@ function declaredOf(v: MarketingView, key: string): string[] {
 function withDeclared(v: MarketingView, ts: MarketingTrigger[]):
   MarketingTrigger[] {
   return ts.map((raw) => {
-    const t = raw as { key: string; conditions?: string[] };
-    const more = declaredOf(v, t.key);
+    const t = raw as { key: string; period: string; conditions?: string[];
+      from: { document?: { artifact: string; version: number } } };
+    const from = t.from.document;
+    const more = declaredOf(v, t.key, v.docs.find((d) =>
+      d.envelope.artifact === from?.artifact
+      && d.envelope.version === from.version
+      && (!d.period || d.period === t.period))?.jobNumber);
     return more.length === 0 ? raw : { ...t, conditions: [...new Set([
       ...(t.conditions ?? []), ...more])] };
   });

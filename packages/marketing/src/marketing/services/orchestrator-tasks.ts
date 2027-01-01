@@ -16,6 +16,8 @@ import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingStore,
 } from "../ports";
 import { marketingStepOrder } from "./job-of";
+import { marketingOrdersOf } from "./order-of";
+import { marketingChangeWork, marketingMine } from "./piece-work";
 import {
   marketingHandOverOpen, marketingHandOverTodo,
 } from "./talks-a";
@@ -61,11 +63,17 @@ function builtFrom(s: MarketingStep, v: MarketingView) {
     .map((h) => ({ artifact: h.artifact, version: h.version })));
 }
 
+/** The step's document. Where two orders have one of that name, the one
+ * sent back is meant; where that too is both, neither is read. */
 function docOf(s: MarketingStep, v: MarketingView) {
-  return v.docs.find((x) => x.envelope.artifact === s.artifact
+  const all = v.docs.filter((x) => x.envelope.artifact === s.artifact
     && x.envelope.version === s.version && x.key === s.key
     && (s.period === undefined || x.period === undefined
       || x.period === s.period));
+  const one = (rows: typeof all) =>
+    marketingOrdersOf(rows).length === 1 ? rows[0] : undefined;
+  return one(all) ?? one(all.filter((x) =>
+    x.envelope.status === "changes-requested"));
 }
 
 function openItems(s: MarketingStep, v: MarketingView): string[] {
@@ -102,7 +110,8 @@ function returned(s: MarketingStep, v: MarketingView):
 
 /** `back` with what the client wrote in sending that version back. */
 async function withTheirs(tx: MarketingStoreOps, client: string,
-  s: MarketingStep, back: MarketingReturned | undefined) {
+  s: MarketingStep, back: MarketingReturned | undefined,
+  jobNumber: string | undefined) {
   if (!back || s.kind !== "submit") return back;
   const match = (of: { artifact: string; version: number;
     key?: string | undefined }) => of.artifact === s.artifact
@@ -112,7 +121,15 @@ async function withTheirs(tx: MarketingStoreOps, client: string,
       : !!c.about.returned?.some(match));
   // unread is never "they said nothing": the task waits
   if (!sent.ok) return "unread" as const;
-  const last = sent.records.map((r) => r.record)
+  // never another order's words
+  const theirs: typeof sent.records[number]["record"][] = [];
+  for (const { record } of sent.records) {
+    const of = await marketingChangeWork(tx, record);
+    if (!of.jobNumber || !jobNumber || of.jobNumber === jobNumber) {
+      theirs.push(record);
+    }
+  }
+  const last = theirs
     .sort((a, b) => a.at.localeCompare(b.at)).at(-1);
   return last ? { ...back, theirs: last.wordsData,
     ofPost: last.about.type === "piece" } : back;
@@ -196,7 +213,8 @@ export async function marketingEnsureTask(store: MarketingStore,
       ?? (figures === undefined ? {} : await latestJob(tx, client));
     const back = await withTheirs(tx, client, s,
       await marketingFilmWords(tx, client, s, returned(s, v),
-        { jobNumber: of.jobNumber, period: s.period ?? v.period }));
+        { jobNumber: of.jobNumber, period: s.period ?? v.period }),
+      of.jobNumber);
     if (!await marketingWordsRead(tx, client, id, back !== "unread", now)) {
       return marketingRefuse("store-failed", "the row could not be filed");
     }
@@ -246,7 +264,8 @@ async function sentBackStill(tx: MarketingStoreOps, client: string,
     && d.envelope.version === task.version && d.key === task.key
     && d.envelope.status === "changes-requested");
   // unread, the walk's own row for a failing read tells the manager
-  return l.ok && l.records.length > 0;
+  return l.ok && (await marketingMine(tx, client, task.key,
+    l.records.map((r) => r.record), task)).length > 0;
 }
 
 async function decide(tx: Parameters<Parameters<
