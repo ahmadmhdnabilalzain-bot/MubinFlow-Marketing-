@@ -3,7 +3,8 @@
 // records right before each ruling, for all five services.
 import {
   marketingBriefOnFile, marketingHeldAlarm, marketingHeldOver,
-  marketingOrderWords, marketingWordsShown,
+  marketingMatterOrder, MarketingOrderAsked, marketingOrderWords,
+  marketingWordsShown,
 } from "@payroll/marketing/marketing";
 import {
   onLostRuling, requireOrderWords, withOrderWords,
@@ -24,6 +25,8 @@ async function held<T>(h: Host, client: string, subject: string,
   } catch (e) {
     if ((e as { noAnswer?: boolean }).noAnswer) throw e;
     const why = (e as Error).message;
+    // the matter's own row asks which order: no second row
+    if (e instanceof MarketingOrderAsked) throw noAnswer(why);
     await marketingHeldAlarm(h.ports.store, client, subject, "a ruling",
       `${why}. Nothing on it is ruled until this is put right.`,
       h.time.iso(), "run", "operations-manager")
@@ -57,7 +60,10 @@ async function orderCase(h: Host, client: string, of: string) {
   const brief = await marketingBriefOnFile(h.ports.store, client, order)
     ?? "No signed brief is on file yet. The answers so far: "
     + JSON.stringify(floors);
-  return { brief, words: marketingWordsShown(got) };
+  // the order file's amendments stand in the one list, by date
+  return { brief, words: marketingWordsShown(got),
+    merged: (later: typeof got.said) => marketingWordsShown({ ...got,
+      said: [...got.said, ...later] }) };
 }
 
 /** A ruling with no order is our fault, not the client's: one row for
@@ -114,8 +120,16 @@ async function oneChatOrder(h: Host, client: string,
   const l = await h.ports.store.list(client, "intake-chat", (c) =>
     !of.service || (c as Chat).service === of.service);
   if (!l.ok) throw new Error(`the client's chat: ${l.message}`);
-  const [one, more] = l.records.map((r) => r.record as Chat);
-  if (one && !more) return one.order;
+  const orders = new Set(l.records.map((r) => (r.record as Chat).order));
+  const [one, more] = orders;
+  if (one && !more) return one;
+  // an abandoned checkout's chat, or an ended order's, is no order
+  const jobs = await h.ports.store.list(client, "job");
+  if (!jobs.ok) throw new Error(`the client's jobs: ${jobs.message}`);
+  const told = await marketingMatterOrder(h.ports.store, client,
+    jobs.records.map((r) => r.record), orders,
+    { service: of.service, on: h.time.iso() });
+  if (told.of) return told.of;
   throw new Error(`no ruling: the chat of ${client} names no one order`);
 }
 

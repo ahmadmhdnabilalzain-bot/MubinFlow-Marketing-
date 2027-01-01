@@ -46,9 +46,14 @@ export async function marketingTellHandUps(store: MarketingStore,
     const r = await store.transaction(client, async (tx) => {
       const now = await tx.get(client, "alarm", row);
       if (!now.ok) return now;
-      const w = await tx.create(client, "consult", marketingTalkOpen({ id,
-        client, channel: "escalation", opener: OM, to: "account-manager",
-        event: "opener", question: matter(t, subject, handUp) }, at));
+      // the manager's talk is of the same matter and order
+      const w = await tx.create(client, "consult", { ...marketingTalkOpen({
+        id, client, channel: "escalation", opener: OM,
+        to: "account-manager", event: "opener",
+        question: matter(t, subject, handUp),
+        ...t.jobNumber ? { jobNumber: t.jobNumber } : {} }, at),
+      ...t.order ? { order: t.order } : {},
+      ...t.service ? { service: t.service } : {} });
       const got = await tx.get(client, "consult", id);
       if (!w.ok) return w;
       if (!got.ok) return got;

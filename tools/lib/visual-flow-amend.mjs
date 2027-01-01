@@ -149,7 +149,7 @@ function changesFrom(file) {
 export const amendmentsOf = (order) => (Array.isArray(order?.amendments)
   ? order.amendments : []);
 
-const describe = (c) => `${c.action} ${c.kind} "${c.name}"${c.was
+export const changeText = (c) => `${c.action} ${c.kind} "${c.name}"${c.was
   ? ` (was "${c.was}")` : ''}${c.to ? ` (to "${c.to}")` : ''}${c.status
   ? ` [${c.status}]` : ''}`;
 
@@ -217,7 +217,7 @@ export function amendmentsText(order) {
   return amendmentsOf(order).map((a, i) => [
     `Amendment ${i + 1}, ${a.date}, by ${a.by}:`,
     `  Client said: ${a.said}`,
-    ...a.changes.map((c) => `  - ${describe(c)}`)].join('\n')).join('\n');
+    ...a.changes.map((c) => `  - ${changeText(c)}`)].join('\n')).join('\n');
 }
 
 /** `amend <order.json> --said "..." --by "..." --changes <file>`. */
