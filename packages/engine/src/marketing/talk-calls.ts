@@ -108,33 +108,34 @@ function unread(t: MarketingTalk, who: Agent): number {
   return new Set(silent.map((c) => c.at)).size;
 }
 
-/** Rule (e): who reads the work made on a ruling now. */
-export function marketingTalkReader(t: MarketingTalk): Agent {
+/** The seats passed, spent, up to the one who reads now: the checker, the
+ * ruler, then each seat above. It stops on a seat already passed. */
+function readers(t: MarketingTalk): { who: Agent; stuck: boolean } {
   let who = t.asker;
-  if (t.ruler === undefined) return who;
-  // each seat spent on the reading passes it up: the ruler, then above
+  const passed = new Set<Agent>([who]);
+  if (t.ruler === undefined) return { who, stuck: false };
   while (unread(t, who) >= MARKETING_RULER_SILENCES) {
     const next = who === t.asker && t.ruler !== t.asker ? t.ruler
       : marketingSeatsAbove(who)[0] as Agent | undefined;
-    if (!next || next === who) break;
-    who = next;
+    if (!next || passed.has(next)) return { who, stuck: true };
+    passed.add(who = next);
   }
-  return who;
+  return { who, stuck: false };
 }
+
+/** Rule (e): who reads the work made on a ruling now. */
+export const marketingTalkReader = (t: MarketingTalk): Agent =>
+  readers(t).who;
 
 /** True where `who` reads filed work in the silent checker's place. */
 export const marketingTalkReadsInPlace = (t: MarketingTalk, who: string) =>
   who !== t.asker && marketingTalkFiled(t)
   && marketingTalkReader(t) === who;
 
-/** True where the reader of filed work was silent as often as allowed and
- * nobody is above it: one row holds the talk for a person. */
-export function marketingTalkReadStuck(t: MarketingTalk): boolean {
-  if (!marketingTalkFiled(t)) return false;
-  const who = marketingTalkReader(t);
-  return !marketingSeatsAbove(who).length
-    && unread(t, who) >= MARKETING_RULER_SILENCES;
-}
+/** True where the reading is spent and there is no seat left to pass it
+ * to: one row holds the talk for a person. */
+export const marketingTalkReadStuck = (t: MarketingTalk): boolean =>
+  marketingTalkFiled(t) && readers(t).stuck;
 
 /** After a ruling that stops the work: the asker who has a new version
  * to read, and the maker who was silent about acting on it. */

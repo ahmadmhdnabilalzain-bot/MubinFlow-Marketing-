@@ -154,6 +154,15 @@ describe("the reader goes up with each seat spent", () => {
     expect(ok(r.marketingTalkRead(t, above(ASKER), true, "Warm.",
       iso(100))).acted).toBeDefined();
   });
+  // the checker sits above the ruler, so going up comes back to it
+  it("stops on a seat already passed, and one row holds it", () => {
+    const start = { ...filed(), asker: "managing-director",
+      ruler: "creative-director" } as r.MarketingTalk;
+    const t = mute(mute(start, "managing-director", 10),
+      "creative-director", 60);
+    expect(r.marketingTalkReader(t)).toBe("creative-director");
+    expect(r.marketingTalkNeedsPerson(t)).toBe(true);
+  }, 5_000);
   it("passes a silent ruler reading in the place to the next above", () => {
     const start = filed("copywriter", "graphic-designer");
     const first = start.ruler!;
