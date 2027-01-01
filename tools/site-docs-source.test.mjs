@@ -11,6 +11,12 @@ import { guardFaults } from './lib/site-guard.mjs';
 import { ctxOf } from './lib/site-testkit.mjs';
 import { beforeProjects } from './lib/before-projects.mjs';
 import { byLanguage } from './lib/site-page-text.mjs';
+import { mock } from 'node:test';
+
+// the filed samples' build list is due 2027-01-05, and a past date
+// is refused: they are read on a day inside their own period
+mock.timers.enable({ apis: ['Date'],
+  now: Date.parse('2027-01-01T08:00:00Z') });
 
 const BRIEF = { sectorWords: 'Cakes and classes.',
   snapshot: { business: 'Sources: Amendments 1 to 2. Pages: Home, Bake - '
