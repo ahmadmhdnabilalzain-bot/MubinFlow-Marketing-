@@ -85,7 +85,8 @@ import { marketingActionsFault, marketingActionsKept }
 import { marketingFormFault, marketingFormGuide }
   from "./intake-chat-order-form";
 import { marketingProofPictures } from "./intake-prove";
-import { marketingLateRead } from "./intake-late-read";
+import { marketingLateRead, marketingReadFailed }
+  from "./intake-late-read";
 import { marketingStandingPrint, marketingRecordOf } from "./intake-verdict";
 import { marketingReadApply, marketingReadLines }
   from "./intake-chat-read";
@@ -424,7 +425,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   }
 
   const late = (r: Run, st: State) => marketingLateRead(d.reviewer, st,
-    () => reviewInput(r.cur));
+    () => reviewInput(r.cur),
+    marketingReadFailed(d.ports.store, r.cur, () => stamp(d.ports)));
 
   const heard = (r: Run, at: string) => marketingChatHeard(d.ports.store,
     r.cur.client, `intake/${r.cur.service}`, r.was.silences, at);
