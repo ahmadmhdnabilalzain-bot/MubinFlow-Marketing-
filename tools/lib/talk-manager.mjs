@@ -3,11 +3,9 @@
 // silences the manager above has it, up to the Managing Director, who stays
 // asked. No count ends the talk, and the tries at the work stay used.
 import fs from 'node:fs';
-import { tsImport } from 'tsx/esm/api';
 
-// the engine is TypeScript: loaded so that plain node reads it too
-const { marketingTalkRulerMute } = await tsImport(
-  '../../packages/engine/src/marketing/talk-calls.ts', import.meta.url);
+const { marketingTalkRulerMute } = await import(
+  '../../packages/engine/src/marketing/talk-calls.ts');
 
 export const RULE_AGAIN = 'No ruling was read: say in the shape asked '
   + 'whether the work stands.';

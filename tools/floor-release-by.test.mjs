@@ -73,7 +73,10 @@ test('a release that names no seat is refused aloud', async (t) => {
 
 test('a talk the run came back to reads by the contract', async (t) => {
   const w = await world(t);
+  const calls = w.shelf.get('floor:logo').calls.length;
   const talk = await w.judge(5, seatsOf(yes));
-  assert.ok(talk.turns.some((x) => x.reasked));
+  // the silent sides are asked when due and their yes ends the talk
+  assert.ok(talk.calls.length > calls);
+  assert.equal(talk.state, 'confirmed');
   reads(talk);
 });

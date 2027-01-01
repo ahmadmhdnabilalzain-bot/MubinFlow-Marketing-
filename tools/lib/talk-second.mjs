@@ -99,6 +99,10 @@ export function takeBackOwed(t) {
     answer: now[last].text.slice(ANSWERED.length) };
 }
 
+/** The turn that last filed a take-back. */
+export const takeBackAt = (t) => t.turns.findLastIndex((x) => x.kind
+  === 'event' && x.text.startsWith(ANSWERED));
+
 /** Files the take-back on `now` itself, which the next asking saves. */
 function owe(now, question, answer, at) {
   for (const text of [ASKED_ON + question, ANSWERED + answer]) {

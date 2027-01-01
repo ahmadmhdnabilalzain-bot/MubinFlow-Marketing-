@@ -47,44 +47,39 @@ test('a pass on a new piece with no maker words ends the talk',
       ['creative-director', 'It breathes now.']]);
   });
 
-test('a silent maker is asked three times, then held', async (t) => {
+/** `min` minutes after the second round. */
+const after = (min) => new Date(Date.parse('2026-01-02T00:00:00Z')
+  + min * 60_000).toISOString();
+/** The clock's times: 10, 50, 300 and 360 minutes after each call. */
+const DUE = [10, 60, 360, 720, 1080];
+
+test('a silent maker is asked once a due time, never dropped', async (t) => {
   const s = floor(t, () => '');
   await s.judge(1, 'crowded', 'Too crowded.');
-  const pass = (at) => s.judge(3, null, 'It breathes now.',
-    `2026-01-02T${at}:00Z`);
-  // rule (a): on the same matter a seat is called once a pass
-  assert.notEqual((await pass('00:00')).state, 'confirmed');
-  assert.equal(s.asked.length, 1);
-  // nine minutes on it is not due: nobody is asked
-  await pass('00:09');
-  assert.equal(s.asked.length, 1);
-  // rule (c): once each time it is due, 10 and 60 minutes on
-  await pass('00:11');
-  assert.equal(s.asked.length, 2);
-  assert.ok(held(await pass('01:01')));
-  assert.equal(s.asked.length, 3);
-  // held, and still asked again when due: no count ends it
-  await pass('06:02');
-  assert.equal(s.asked.length, 4);
+  await s.judge(2, null, 'It breathes now.');
+  assert.equal(s.asked.length, 1, 'one asking a pass');
+  let got;
+  for (const [n, min] of DUE.entries()) {
+    await s.judge(3, null, 'It breathes now.', after(min - 1));
+    assert.equal(s.asked.length, n + 1, `not due at ${min - 1}`);
+    got = await s.judge(3, null, 'It breathes now.', after(min));
+    assert.equal(s.asked.length, n + 2, `due at ${min}`);
+    // it shows as held from its third silence, and is still asked
+    assert.equal(held(got), n >= 1, `at ${min}`);
+  }
 });
 
 test('each asking is filed before it is made', async (t) => {
-  const on = [];
-  const s = floor(t, () => {
-    on.push(s.shelf.get('f1').calls.length);
-    throw new Error('run died');
-  });
+  const s = floor(t, () => { throw new Error('run died'); });
   await s.judge(1, 'crowded', 'Too crowded.');
-  const pass = (at) => s.judge(2, null, 'Fine.', `2026-01-02T${at}:00Z`);
-  // rule (c): 10, then 60 minutes after the first call
-  for (const at of ['00:00', '00:10', '01:00']) {
-    await assert.rejects(pass(at), /run died/);
-    // the same instant again: the call made is on file, nobody is asked
-    await pass(at).catch((e) => assert.fail(e));
+  await assert.rejects(s.judge(2, null, 'Fine.'), /run died/);
+  for (const [n, min] of DUE.entries()) {
+    assert.equal((await s.shelf.get('f1')).calls.length, n + 1);
+    await s.judge(3, null, 'Fine.', after(min - 1));
+    assert.equal(s.asked.length, n + 1, `not due at ${min - 1}`);
+    await assert.rejects(s.judge(3, null, 'Fine.', after(min)), /run died/);
+    assert.equal(s.asked.length, n + 2, `due at ${min}`);
   }
-  assert.equal(s.asked.length, 3);
-  assert.deepEqual(on, [1, 2, 3]);
-  assert.ok(held(s.shelf.get('f1')));
 });
 
 test('a pass the judge gave no words on is held, not left open',
