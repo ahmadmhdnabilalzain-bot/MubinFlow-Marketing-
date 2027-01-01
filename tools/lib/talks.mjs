@@ -83,6 +83,15 @@ const noRuling = (t) => (t.ruler && rulerAsks(t) > 0
   && !t.turns.some((x) => x.kind === 'ruling')
   ? ` (${t.ruler} was asked to rule and gave none)` : '');
 
+/** The one who asked and has said no since the ruling, in its whole
+ * words: the other side's yes closes nothing. */
+const stillAsked = (t) => {
+  const last = t.ruler && t.turns.findLast((x) => x.by === t.asker
+    && x.kind !== 'event');
+  return last?.kind === 'again'
+    ? ` (${t.asker} still asks: ${last.text})` : '';
+};
+
 const heldBy = (t) => {
   // another build is on its way through: that is what is waited for
   if (unlifted(t) && t.judging) return 'waiting: a new build is being judged';
@@ -90,7 +99,7 @@ const heldBy = (t) => {
   if (unasked(t)) return 'ruled "stands", not yet looked at';
   if (!waits(t)) {
     const why = silentHeld(t) ? ` (${t.turns.findLast((x) => x.refusal)
-      .text})` : noRuling(t);
+      .text})` : noRuling(t) || stillAsked(t);
     return `${t.state}, not confirmed${why}`;
   }
   if (onFile(t)) return `held: ${fileSaid(t)}`;
