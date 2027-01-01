@@ -12,6 +12,7 @@ import { had, liftingText } from './lib/had-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { FORM } from './lib/talk-say.mjs';
 import { noAnswer } from './lib/seat-silence.mjs';
+import { releaseFile } from './lib/talk-release.mjs';
 import { PNG } from './lib/preview-testkit.mjs';
 
 const T0 = Date.parse('2027-01-01T09:00:00.000Z');
@@ -44,7 +45,8 @@ function cardRoad(t, reads) {
     fs.writeFileSync(path.join(dir, f), PNG);
   }
   const state = { said: () => 'yes', sent: 0, reads: 0, asked: [],
-    clock: 0, killed: false };
+    clock: 0, killed: false,
+    managerStands: false };
   const die = () => {
     state.killed = true;
     fs.cpSync(out, copy, { recursive: true });
@@ -67,7 +69,8 @@ function cardRoad(t, reads) {
     if (liftingText(q)) return liftingText(q);
     const say = (text) => ({ text });
     if (q.task.startsWith(TALK_FORM.rule)) {
-      return say('{"stands":false,"words":"decided by the manager"}');
+      return say(JSON.stringify({ stands: state.managerStands,
+        words: 'decided by the manager' }));
     }
     if (q.task.startsWith(TALK_FORM.have)) return say(had('I have it.'));
     if (q.task.startsWith(FORM.confirm)) {
@@ -101,7 +104,7 @@ function cardRoad(t, reads) {
     path.join(out, 'talks-c1.json'), 'utf8'))[0];
   const hand = (name) => fs.writeFileSync(path.join(out, 'c1-handed.png'),
     Buffer.concat([PNG, Buffer.from(name)]));
-  return { state, run, talk, hand, die };
+  return { state, run, talk, hand, die, out };
 }
 
 /** Both paid takes faulted and ruled out; a picture is handed in. */
@@ -193,4 +196,60 @@ test('a no on a handed picture keeps the card held', async (t) => {
   }
   assert.deepEqual(w.state.asked, ['no'], 'a refused picture is read once');
   assert.ok(!w.talk().acted, JSON.stringify(w.talk().turns.slice(-4)));
+});
+
+const unmetOf = (w) => JSON.parse(fs.readFileSync(
+  path.join(w.out, 'pictures-c1.json'), 'utf8')).pictures
+  .filter((p) => p.unmet).length;
+
+test('the manager reads in a silent reader\'s place and says yes',
+  async (t) => {
+    const w = await handed(t);
+    w.state.said = () => 'mute';
+    w.state.managerStands = true;
+    let row;
+    for (let i = 0; i < 8 && row?.outcome !== 'passed'; i += 1) {
+      row = await w.run();
+    }
+    assert.equal(w.state.asked.length, 4);
+    assert.equal(row.outcome, 'passed', row.reasons.join('; '));
+    assert.equal(unmetOf(w), 0);
+    assert.equal(w.state.sent, 2);
+  });
+
+test('the ruling taken back after the reader\'s no: the card passes',
+  async (t) => {
+    const w = await handed(t);
+    w.state.said = () => 'no';
+    assert.equal((await w.run()).outcome, 'held');
+    // the engine's own take-back, filed on the talk as the manager's
+    const { marketingTalkRuledAgain } = await import(
+      '../packages/engine/src/marketing/index.ts');
+    const { tookBack } = await import('./lib/talk-second.mjs');
+    const file = path.join(w.out, 'talks-c1.json');
+    const [talk] = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const at = new Date().toISOString();
+    const back = marketingTalkRuledAgain(tookBack(talk, at), talk.ruler,
+      'It may stand as it is.', at, true);
+    assert.ok(back.ok, back.why);
+    fs.writeFileSync(file, JSON.stringify([back.talk]));
+    const row = await w.run();
+    assert.equal(row.outcome, 'passed', row.reasons.join('; '));
+    assert.equal(unmetOf(w), 0);
+    assert.equal(w.state.sent, 2);
+  });
+
+test('released after two noes, the accepted take is the card', async (t) => {
+  const w = await handed(t);
+  const says = ['no', 'no'];
+  w.state.said = () => says.shift() ?? 'yes';
+  await w.run();
+  w.hand('second');
+  await w.run();
+  releaseFile(path.join(w.out, 'talks-c1.json'), 'One more try.',
+    'account-manager', w.talk().id);
+  const row = await w.run();
+  assert.deepEqual(w.state.asked, ['no', 'no', 'yes']);
+  assert.equal(row.outcome, 'passed', row.reasons.join('; '));
+  assert.equal(w.state.sent, 3, 'the release buys its one take, no more');
 });

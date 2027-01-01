@@ -80,8 +80,11 @@ const checkOf = (ask, k, paid) => async (t) => {
     channel: 'card-preview', agent: READER, model, system, task,
     files: [{ name: p.file, bytes: k.shown.get(p.file) }] })).text,
   { work: p.file, ruling: ruledText(t), reading: p.said });
-  if (yes) delete p.unmet;
-  if (yes && p.handed) p.judged = true;
+  // the picture accepted on the ruling is the card, however it came
+  if (yes) {
+    delete p.unmet;
+    p.judged = true;
+  }
   paid.save();
   return yes;
 };
