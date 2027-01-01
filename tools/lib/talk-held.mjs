@@ -114,9 +114,10 @@ export const silent = (t) => (silentHeld(t)
 export const held = (t) => silentHeld(t) || managerOwes(t)
   || (waits(t) && (spent(t) || onFile(t)));
 
-/** Resting on a question already answered: nothing is filed for it, and a
- * person frees it as they free a hold. */
+/** Waiting on the clock: a seat gave nothing on its last call, or the talk
+ * rests on a question already answered. A person frees it as a hold. */
 export const resting = (t) => {
+  if (['silent', 'failed'].includes(t.calls?.at(-1)?.end)) return true;
   const x = t.turns.at(-1);
   return t.state !== 'confirmed' && x?.kind === 'again'
     && answeredBefore(t, x.by, x.text);
