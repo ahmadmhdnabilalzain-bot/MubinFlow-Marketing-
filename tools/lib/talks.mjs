@@ -26,7 +26,7 @@
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
 import { leftToClock } from './talk-left.mjs';
-import { NotDue, runTime } from './talk-ask.mjs';
+import { NotDue, recorded, runTime } from './talk-ask.mjs';
 import { asTalk, setKeepable } from './paid-held.mjs';
 import { aloneOf, objectOf, settledOf, worded } from './strict-answer.mjs';
 import { allJobs } from './held-rows.mjs';
@@ -379,6 +379,7 @@ async function move(r, t, spec, at, file) {
   }
   // a silent asker is read again only when the clock has woken it
   if (silentHeld(t)) return LATER;
+  const calls = t.calls?.length ?? 0;
   let v = await asTalk(() => spec.read(t, t.answer), t);
   // a reply with no words of its own is asked once more
   if (typeof v?.settled === 'boolean' && spokenOf(v) === undefined) {
@@ -394,6 +395,11 @@ async function move(r, t, spec, at, file) {
   const said = spokenOf(v);
   // still none: the seat is silent, and code settles nothing for it
   if (said === undefined) {
+    // the clock times a seat by its calls: a reader that filed none has
+    // its silent one filed here
+    if ((t.calls?.length ?? 0) === calls) {
+      (await recorded(t, t.asker))('silent');
+    }
     await file(unsaid(t, t.asker, at()));
     return LATER;
   }
@@ -413,7 +419,8 @@ export async function settle(talks, spec,
   const free = leaseTalk(spec.id, at0?.file ?? at0?.rows
     ?? (at0?.dir && path.join(at0.dir, 'order.json')));
   try {
-    return await runTime.run({ instant: at(), now: at },
+    const turn = runTime.getStore()?.turn;
+    return await runTime.run({ turn, instant: turn ?? at(), now: at },
       () => settled(talks, spec, at));
   } finally { free(); }
 }

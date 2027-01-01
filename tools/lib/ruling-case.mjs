@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { briefOf, DoorRefusal } from './model-door.mjs';
 import { chatOf, contextParts } from './order-context.mjs';
+import { amendmentsOf, changeText } from './visual-flow-amend.mjs';
 import { deciding, modelNow, questionDecided, workDecided }
   from './ruling-model.mjs';
 import { held } from './order-words-held.mjs';
@@ -44,27 +45,36 @@ export const chatFirst = (ask) => {
 const orderOf = (dir) => {
   const file = orderFileInHand()
     ?? (dir ? path.join(dir, 'order.json') : null);
-  return file && fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  // only a file that is not there is none: any other failure is thrown
+  try {
+    return file ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+    return null;
+  }
 };
 
-// the client's later changes are kept on the order file only
+// the client's later changes are kept on the order file only: each is a
+// dated word of theirs that the host puts among the others. Done once
+// the council has run again with it, else still open
 function amended(at) {
   const dir = at.job && at.root ? jobDir(at.root, at.job) : null;
   const order = orderOf(dir);
-  const said = order ? contextParts(order).amendments : 'none recorded';
-  return !said || said === 'none recorded' ? []
-    : ['--- later changes on this order ---', said];
+  const seen = order?.councilAmendments ?? 0;
+  return amendmentsOf(order).map((a, i) => ({ from: 'client',
+    at: a.date, state: i < seen ? 'done' : 'open',
+    text: `${a.said} (amendment: ${
+      (a.changes ?? []).map(changeText).join('; ')})` }));
 }
 
 // what a ruling is shown of the order in hand, or a stop
 function caseInHand(at) {
   const got = held.said.getStore();
-  if (got?.words?.length) {
+  const words = got?.merged?.(amended(at)) ?? got?.words;
+  if (words?.length) {
     held.found?.(at);
     return ['--- the client\'s brief ---', got.brief,
-      '--- the client\'s own words ---', got.words.join('\n'),
-      ...amended(at)].join('\n\n');
+      '--- the client\'s own words ---', words.join('\n')].join('\n\n');
   }
   if (held.order.getStore() || (held.strict && !ours(at.job))) {
     if (!held.order.getStore()) held.lost?.(at);

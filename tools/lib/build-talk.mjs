@@ -312,12 +312,24 @@ export async function buildRuled(ctx, kind, fact, left = false,
     keptRefused(t, { file: ctx.file, job: ctx.jobNumber });
   }
   // no build is owed: what was ruled not to stand is held
-  for (const t of owed() ? [] : [...latest(talks, kind).values()].filter(
-    (x2) => x2.stands === false && (!x2.acted || stopped(x2)))) {
+  if (!owed()) heldRefused(ctx, kind, [...latest(talks, kind).values()]);
+}
+
+/** One row for each of `mine` that the manager ruled does not stand and
+ * that no build answers. */
+function heldRefused(ctx, kind, mine) {
+  for (const t of mine.filter((x) => x.stands === false
+    && (!x.acted || stopped(x)))) {
     held(ctx, t, named(ctx.file, `${kind} is held: ${t.ruler} ruled the `
       + 'build does not stand and no further build is made'));
   }
 }
+
+/** The rows of the rulings whose last yes has since come: a talk finished
+ * outside `buildRuled` still holds the build. */
+export const ruledRows = (ctx, kind) => heldRefused(ctx, kind,
+  [...latest(talksOn(ctx.file).talks, kind).values()]
+    .filter((t) => t.state === 'confirmed'));
 
 /** True while the builder's talk on this comparison awaits its ruler. */
 export const unruled = (order, kind) => (order.talks ?? []).some((x) =>

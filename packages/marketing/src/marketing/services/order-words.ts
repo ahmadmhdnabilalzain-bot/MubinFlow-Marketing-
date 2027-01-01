@@ -5,6 +5,9 @@ import {
   MARKETING_WORD_KINDS, marketingChangeJob, type MarketingChangeAbout,
   type MarketingLinks, type MarketingSaid, type MarketingSaidState,
 } from "./order-words-kinds";
+import {
+  marketingMatterOrder, type MarketingMatterAbout,
+} from "./matter-order";
 
 type Read = Pick<MarketingStore, "list">;
 type Job = { number: string; order?: string; kind?: string };
@@ -55,13 +58,20 @@ export type MarketingOrderWords = {
   order: string | undefined; said: MarketingSaid[]; floors: unknown[];
   /** The client has more than one order. */
   several: boolean;
+  /** The orders over before the matter's date. */
+  ended: ReadonlySet<string>;
+  /** Something was said on an earlier order of the same chat. */
+  rebought: boolean;
   /** The client's words that name no order, for every order of theirs. */
   loose: Loose[] };
 type Loose = { kind: string; at: string; text: string;
   state?: MarketingSaidState | undefined };
 
+// a day with no time stands after that (UAE) day's words
+const placed = (at: string) =>
+  at.length === 10 ? `${at}T19:59:59.999Z` : at;
 const byTime = <T extends { at: string }>(all: T[]) =>
-  all.sort((a, b) => a.at.localeCompare(b.at));
+  all.sort((a, b) => placed(a.at).localeCompare(placed(b.at)));
 
 async function everything(store: Read, client: string,
   of: string | undefined) {
@@ -75,6 +85,7 @@ async function everything(store: Read, client: string,
   const floors: unknown[] = [];
   const orders = new Set<string>(jobs.flatMap((j) => j.order ?? []));
   const loose: Loose[] = [];
+  let older = false;
   const via = await links(store, client);
   for (const [kind, readKind] of Object.entries(MARKETING_WORD_KINDS)) {
     for (const r of await listed<Parameters<typeof readKind>[0]>(store,
@@ -89,6 +100,11 @@ async function everything(store: Read, client: string,
       for (const t of got.said) {
         const at = t.order ?? got.order
           ?? jobs.find((j) => j.number === got.job)?.order;
+        // an earlier order with no id on file: nobody's to be shown
+        if (at === "") {
+          older = true;
+          continue;
+        }
         const line = { ...t, order: at,
           service: t.service ?? serviceOf.get(got.job ?? "") };
         if (own || (order !== undefined && at === order)) said.push(line);
@@ -102,24 +118,35 @@ async function everything(store: Read, client: string,
       if (r["floor"] && got.order === order) floors.push(r["floor"]);
     }
   }
-  return { jobs, order, said, all, floors, orders, loose };
+  return { jobs, order, said, all, floors, orders, loose, older };
 }
 
 /** Everything said on the order `of`, oldest first. With none named (or
- * a job of none): the client's one order's; with several, all of it for a
- * matter that is the client's `whole`, else nothing is ruled. */
-export async function marketingOrderWords(store: Read, client: string,
-  of: string | undefined, whole = false): Promise<MarketingOrderWords> {
-  const got = await everything(store, client, of);
+ * a job of none): that of the order `about` tells; of a matter that is the
+ * client's `whole`, or of no one order, all of it. */
+export async function marketingOrderWords(store: MarketingStore,
+  client: string, of: string | undefined, whole = false,
+  about: MarketingMatterAbout = {}): Promise<MarketingOrderWords> {
+  let got = await everything(store, client, of);
   const job = got.jobs.find((j) => j.number === of);
   // a job opened for no order names none: as where none is given
-  const unnamed = of === undefined || (job !== undefined && !job.order);
-  const several = got.orders.size > 1;
-  if (unnamed && several && !whole) {
-    throw new Error(`no ruling: the matter belongs to one order, and which `
-      + `of the client's ${got.orders.size} orders cannot be told`);
+  let unnamed = of === undefined || (job !== undefined && !job.order);
+  let orders = got.orders.size;
+  let ended: ReadonlySet<string> = new Set<string>();
+  if (unnamed && !whole && orders > 1) {
+    const told = await marketingMatterOrder(store, client, got.jobs,
+      got.orders, about);
+    orders = told.count;
+    ended = told.ended;
+    if (told.of !== undefined) {
+      got = await everything(store, client, told.of);
+      unnamed = false;
+    }
   }
-  return { order: got.order, floors: got.floors, several,
+  const several = orders > 1;
+  const rebought = got.older || got.all.some((t) =>
+    t.order !== undefined && t.order !== got.order);
+  return { order: got.order, floors: got.floors, several, rebought, ended,
     loose: byTime(got.loose),
     said: byTime(unnamed ? got.all : got.said) };
 }
@@ -134,12 +161,16 @@ export const marketingSaidLine = (t: MarketingSaid): string =>
 
 const LOOSE = "The client's words that name no order:";
 
-/** One order's lines, then the newest of the client's that still stands. */
+/** One order's lines, then the newest of the client's that still stands,
+ * and every other ask of theirs still open. */
 function block(said: readonly MarketingSaid[]): string[] {
-  const last = said.filter((t) => t.from === "client"
-    && t.state !== "refused").at(-1);
+  const theirs = said.filter((t) => t.from === "client"
+    && t.state !== "refused");
+  const last = theirs.at(-1);
   return [...said.map(marketingSaidLine), ...last
-    ? [`What stands now: ${marketingSaidLine(last)}`] : []];
+    ? [`What stands now: ${marketingSaidLine(last)}`] : [],
+  ...theirs.filter((t) => t !== last && t.state === "open")
+    .map((t) => `Still open: ${marketingSaidLine(t)}`)];
 }
 
 /** All a ruler reads of what was said. Words that name no order stand
@@ -147,14 +178,19 @@ function block(said: readonly MarketingSaid[]): string[] {
  * each order's words under its own. */
 export function marketingWordsShown(w: {
   said: readonly MarketingSaid[]; loose: Loose[];
-  several: boolean }, headed = false): string[] {
+  several: boolean; order?: string | undefined;
+  ended?: ReadonlySet<string> }, headed = false): string[] {
+  const over = !headed && w.order !== undefined && w.ended?.has(w.order)
+    ? ["This order has ended."] : [];
+  const said = byTime([...w.said]);
   if (!w.several) {
-    return block(byTime([...w.said, ...w.loose.map((l) =>
-      ({ from: "client", text: l.text, at: l.at, state: l.state }))]));
+    return [...over, ...block(byTime([...said, ...w.loose.map((l) =>
+      ({ from: "client", text: l.text, at: l.at, state: l.state }))]))];
   }
-  const orders = headed ? [...new Set(w.said.map((t) => t.order!))] : [];
-  return [...headed ? orders.flatMap((o) => [`Order ${o}:`,
-    ...block(w.said.filter((t) => t.order === o))]) : block(w.said),
+  const orders = headed ? [...new Set(said.map((t) => t.order!))] : [];
+  return [...over, ...headed ? orders.flatMap((o) => [
+    `Order ${o}${w.ended?.has(o) ? " (ended)" : ""}:`,
+    ...block(said.filter((t) => t.order === o))]) : block(said),
   ...w.loose.length ? [LOOSE, ...w.loose.map((l) =>
     `${day(l.at)}, ${l.kind}: ${l.text}`
     + `${l.state ? ` [${l.state}]` : ""}`)] : []];

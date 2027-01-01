@@ -82,11 +82,11 @@ test('a ruling the maker refuses delivers nothing', async () => {
 
 test('the talk is saved after each move', async () => {
   const { saved, talk } = await ruled();
-  // one a move after the opening, and one before each asking of the
-  // reviewer, of each side and of the manager: the asking is on file
-  // before it is made; and, of the two seats of the "stands", each answer
-  // and their verdict
-  assert.equal(saved.length, talk.turns.length - 1 + 3 + 3 + 3);
+  // one a move after the opening, and one before each asking: the maker's
+  // two answers, the reviewer's three, each side's and the manager's on
+  // the ruling; and, of the two seats of the "stands", each answer and
+  // their verdict
+  assert.equal(saved.length, talk.turns.length - 1 + 2 + 3 + 3 + 3);
   assert.equal(saved.at(-1)[0].state, 'confirmed');
   assert.equal(saved.at(-1)[0].lifted, true);
 });

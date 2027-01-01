@@ -244,5 +244,5 @@ export async function runs(from, to, one) {
   if (!bad.length) return 'no run fails';
   const rules = [...by].map(([k, s]) =>
     `${s.length} runs: ${k} (seeds ${s.slice(0, 6).join(',')})`);
-  return [`${bad.length} runs fail`, ...rules, ...bad.slice(0, 6)].join('\n');
+  return [`${bad.length} runs fail`, ...rules, ...bad].join('\n');
 }

@@ -24,7 +24,11 @@ const HELD = /ruled and not acted on \(try 1: It is still too long\.; try 2: /;
 const yesNo = (settled) => JSON.stringify({ settled,
   words: settled ? 'Taken as it now is.' : 'It is still too long.' });
 
-async function chat(after) {
+/** The asker repeats its words, so its wait runs on through each new
+ * matter: the clock stands past it by the time it is next asked. */
+const later = (t) => t?.mock.timers.tick(360 * 60_000);
+
+async function chat(after, t) {
   const seen = { checked: [], records: [], ruled: false, rulings: 0 };
   const ask = async (a) => {
     let text = JSON.stringify(a).includes(RULING) ? 'the short answer'
@@ -32,6 +36,7 @@ async function chat(after) {
     const all = `${a.system ?? ''}\n${a.task}`;
     if (/"settled"/.test(all)) {
       if (seen.ruled) seen.checked.push(all);
+      later(t);
       text = yesNo(seen.ruled && after);
     } else if (a.system?.startsWith('Review this')) text = points;
     else if (a.system?.startsWith('Rule on')) {
@@ -61,19 +66,21 @@ test('chat reply: the reviewer reads the ruled reply and takes it',
     assert.equal(last.text, 'Taken as it now is.');
   });
 
-test('chat reply: a no on the ruled reply keeps it unsent', async () => {
-  const { run, seen } = await chat(false);
+test('chat reply: a no on the ruled reply keeps it unsent', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const { run, seen } = await chat(false, t);
   await assert.rejects(run, (e) => HELD.test(e.message)
     && /try 3: /.test(e.message) && !/try 4/.test(e.message));
   assert.equal(seen.checked.length, 3);
   assert.equal(seen.rulings, 2);
 });
 
-async function loop(after) {
+async function loop(after, t) {
   const seen = { checked: [], ruled: false, rulings: 0, makes: 0 };
   const model = fakeModel({
     confirm: (c) => {
       if (seen.ruled) seen.checked.push(String(c.task));
+      later(t);
       return yesNo(seen.ruled && after);
     },
     rule: () => {
@@ -101,8 +108,9 @@ test('loop review: the reviewer reads the ruled draft and takes it',
       x.kind === 'confirm').at(-1).text, 'Taken as it now is.');
   });
 
-test('loop review: a no on the ruled draft holds the piece', async () => {
-  const { run, seen } = await loop(false);
+test('loop review: a no on the ruled draft holds the piece', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const { run, seen } = await loop(false, t);
   await assert.rejects(run, (e) => HELD.test(e.message)
     && /try 3: /.test(e.message) && !/try 4/.test(e.message));
   assert.equal(seen.makes, 3);

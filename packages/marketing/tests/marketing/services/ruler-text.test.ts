@@ -1,6 +1,8 @@
 // LEDGER 5dp: the exact words a ruler's seat gets. Only the order's own,
 // nothing false about what was written, each line dated and with its state.
 import { describe, expect, it } from "vitest";
+import { marketingWordsShown }
+  from "../../../src/marketing/services/order-words";
 import { marketingRulerWords }
   from "../../../src/marketing/services/talk-seen";
 
@@ -40,6 +42,30 @@ describe("the ruler of one order", () => {
       "intake-chat": [chat] };
     expect(await seen(db, "w3")).toBe(
       "The client has written nothing on this order.");
+  });
+});
+
+describe("a rebought service whose older order left no record", () => {
+  const old = { order: "w2", service: "website", turns: [said("OLD", 1),
+    said(MARK, 2)] };
+  it("says nothing was written on this order, not in the chat", async () => {
+    for (const of of ["w2", undefined]) {
+      expect(await seen({ job: [], "intake-chat": [old] }, of)).toBe(
+        "The client has written nothing on this order.");
+    }
+  });
+});
+
+describe("what stands now", () => {
+  const line = (text: string, d: number, state?: "open" | "done"
+    | "refused") => ({ from: "client", text, at: at(d), state });
+  it("names an open ask beside a newer done one", () => {
+    const shown = marketingWordsShown({ several: false, loose: [],
+      said: [line("ASK", 1, "open"), line("MADE", 2, "done"),
+        line("NO", 3, "refused")] });
+    expect(shown.slice(3)).toEqual([
+      "What stands now: 2026-12-02, Client: MADE [done]",
+      "Still open: 2026-12-01, Client: ASK [open]"]);
   });
 });
 
@@ -83,7 +109,8 @@ it("says each line's state and what stands now", async () => {
     "2026-12-01, Client: ADD GOLD [open]",
     "2026-12-02, Client: FIX LOGO [done]",
     "2026-12-03, Client: ALL BLACK [refused]",
-    "What stands now: 2026-12-02, Client: FIX LOGO [done]"].join("\n"));
+    "What stands now: 2026-12-02, Client: FIX LOGO [done]",
+    "Still open: 2026-12-01, Client: ADD GOLD [open]"].join("\n"));
 });
 
 it("keeps no heading for words naming no order where there is one",

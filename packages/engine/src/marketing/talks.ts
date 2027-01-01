@@ -182,14 +182,16 @@ export const marketingTalkAskedAgain = (t: MarketingTalk) => {
 };
 
 /** Whether `x`'s words were said of a ruling before the one that followed
- * them, however they are marked. */
+ * them, however they are marked. A person's release is new matter: the
+ * same words after it are answered once more. */
 function answeredOnce(t: MarketingTalk, x: MarketingTalkTurn) {
   const now = since(t);
   const kinds = now.map((y) => y.kind);
   // what was said before the first ruling was no question on one
   const first = kinds.indexOf("ruling");
+  const from = Math.max(first, now.map(freed).lastIndexOf(true));
   const last = kinds.lastIndexOf("ruling");
-  return first >= 0 && now.slice(first, last).some((y) => y.kind === "again"
+  return first >= 0 && now.slice(from, last).some((y) => y.kind === "again"
     && y.by === x.by && marketingSameWords(y.text!, x.text!));
 }
 

@@ -1,12 +1,11 @@
 // A ruled talk closes only on both sides' yes to the words in force, and
 // new rulings never get a side asked outside its waits.
-// @ts-expect-error a tools helper with no types
 import { pointedSeats } from "../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkForced, marketingTalkOpen,
   marketingTalkUp, marketingTalkWake, marketingTalkWakeAt,
-  type MarketingTalk,
+  type MarketingTalk, type MarketingTalkSeats,
 } from "../../src/marketing";
 
 const T0 = Date.parse("2027-01-01T09:00:00.000Z");
@@ -17,10 +16,7 @@ const opened = () => marketingTalkForced(marketingTalkOpen({ id: "t1",
   client: "demo", channel: "consult", opener: ASKER, to: MAKER,
   question: "The light is cold." }, iso(0)));
 
-type Seats = {
-  rule: () => Promise<unknown>;
-  have: (who: string) => Promise<unknown>;
-};
+type Seats = Pick<MarketingTalkSeats, "rule" | "have">;
 
 /** One run of the talk at `min`; a held or silent seat ends it. */
 async function pass(was: MarketingTalk, seats: Seats, min: number) {
@@ -77,23 +73,26 @@ const RULINGS = ["Say the hour.", "Say the price.", "Say both."];
 
 /** The words ruled that `side` last said yes to. */
 function yesTo(t: MarketingTalk, side: string) {
-  const at = t.turns.findLastIndex((x) => x.by === side
-    && x.kind === "confirm");
-  return t.turns.slice(0, Math.max(at, 0))
-    .findLast((x) => x.kind === "ruling")?.text;
+  const at = t.turns.map((x) => x.by === side && x.kind === "confirm")
+    .lastIndexOf(true);
+  return ruled(t.turns.slice(0, Math.max(at, 0)));
 }
+
+/** The last words ruled among `turns`. */
+const ruled = (turns: MarketingTalk["turns"]) =>
+  turns.filter((x) => x.kind === "ruling").at(-1)?.text;
 
 async function walk(seed: number) {
   const roll = dice(seed);
   let t = opened(), min = 0;
   const seats: Seats = {
-    rule: async () => RULINGS[roll(3)],
+    rule: async () => RULINGS[roll(3)]!,
     have: async () => [
       { confirmed: true, words: "Kept." },
       { confirmed: false, words: "Still cold." },
       { confirmed: false, words: `Question ${roll(50)}?` },
       { confirmed: false, words: "" },
-    ][roll(4)] };
+    ][roll(4)]! };
   for (let n = 0; n < 40 && t.state !== "confirmed"; n += 1) {
     min += [10, 60, 360, 720][roll(4)]!;
     t = await pass(t, seats, min);
@@ -107,7 +106,7 @@ describe("two hundred random talks", () => {
     const bad: number[] = [];
     for (let seed = 0; seed < 200; seed += 1) {
       const t = await walk(seed);
-      const last = t.turns.findLast((x) => x.kind === "ruling")?.text;
+      const last = ruled(t.turns);
       if (t.state !== "confirmed" || !last) continue;
       closed += 1;
       if ([ASKER, MAKER].some((s) => yesTo(t, s) !== last)) bad.push(seed);

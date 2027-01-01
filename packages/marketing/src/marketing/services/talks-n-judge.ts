@@ -57,13 +57,14 @@ export async function marketingFloorTalk(d: MarketingJudgeTalkDeps,
     words: i.words, mended: i.made, handed: i.made,
     ...(i.made === undefined
       ? { event: `the piece, ${i.version}, was made` } : {}) } as const;
+  const before = await newest();
   try {
     return await marketingTalkJudged(shelf, verdict, d.seats);
   } catch (e) {
     // a manager with no ruling yet loses no verdict
     const held = heldForRuler<MarketingTalk>({ marketingTalkCalls,
       marketingTalkMute, marketingTalkNotYet, marketingTalkSilenced },
-    await newest(), i.at, e);
+    await newest(), i.at, e, before);
     await shelf.put(held);
     return held;
   }

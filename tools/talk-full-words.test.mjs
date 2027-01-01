@@ -106,7 +106,9 @@ test('the very same question, already answered, rests on one row',
     const w = run({ rule: async () => { rules += 1; return ruled('Do it.'); },
       have: async () => UNCLEAR });
     await w.done();
-    assert.equal(rules, 2);
+    // the ruling, then one answer to each side: a side asking its own
+    // answered question again buys no other
+    assert.equal(rules, 3);
     assert.match(talkProblems(w.talks)[0], /baked or sold\?/);
   });
 

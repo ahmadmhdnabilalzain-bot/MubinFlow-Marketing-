@@ -164,7 +164,7 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   const up = upSeats(say, onNewPiece({ rec, base, version: v.version, maker,
     say, check, save, pictures,
     // the old words, put to the manager in place of a first asking
-    asked: () => { const words = old; old = ''; return words; } }));
+    asked: () => { const filed = old; old = ''; return filed; } }));
   // a verdict filed with no sentence is asked of the judge
   const look = async () => (words ? { settled: passed, words }
     : up.reread(latestTalk(rec.talks, base)));

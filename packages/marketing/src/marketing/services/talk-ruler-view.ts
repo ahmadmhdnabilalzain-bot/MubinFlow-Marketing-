@@ -12,6 +12,7 @@ import {
   marketingBriefOnFile, marketingMatterSeen, marketingRulerWords,
   marketingSignedBrief,
 } from "./talk-seen";
+import { marketingTalkAbout } from "./matter-order";
 
 export const MARKETING_NO_BRIEF_YET = "No brief stands yet: the client's "
   + "chat is the source.";
@@ -22,11 +23,11 @@ async function briefOf(store: MarketingStore, t: MarketingTalk,
   whole: boolean) {
   if (t.jobNumber === undefined) {
     const got = await marketingMatterSeen(store, t.client, undefined, "",
-      whole);
+      whole, await marketingTalkAbout(store, t));
     return got.brief;
   }
   if (!marketingIntakeTalk(t)) {
-    return marketingSignedBrief(store, t.client, t.jobNumber);
+    return marketingSignedBrief(store, t.client, t.jobNumber, t.id);
   }
   const signed = await marketingBriefOnFile(store, t.client, t.jobNumber);
   if (signed !== null) return signed;
@@ -49,6 +50,9 @@ async function jobOf(tx: MarketingStoreOps, t: MarketingTalk) {
       && d.envelope.version === r.version)) : undefined;
   if (docs && !docs.ok) throw new Error(`the work: ${docs.message}`);
   const task = await tx.get(t.client, "task", t.askedIn ?? t.askerTask);
+  if (!task.ok && task.code !== "not-found") {
+    throw new Error(`the work: ${task.message}`);
+  }
   const jobs = new Set([...docs?.records.map((d) => d.record.jobNumber)
     ?? [], task.ok ? task.record.jobNumber : undefined].filter(Boolean));
   return jobs.size === 1 ? [...jobs][0] : undefined;
@@ -101,14 +105,17 @@ export class MarketingUnshown extends Error {
 export async function marketingRulerTodo(tx: MarketingStoreOps,
   t: MarketingTalk, todo: string): Promise<string> {
   const store = tx as unknown as MarketingStore;
-  const of = t.jobNumber ?? await jobOf(tx, t);
+  // an intake chat's talk keeps its order, before that has a job
+  const of = t.jobNumber ?? await jobOf(tx, t) ?? t.order;
   // a matter raised on no job, document or task is the client's as a whole
   const whole = of === undefined && !(t.refs ?? t.ref)
     && (t.askedIn ?? t.askerTask) === t.id;
   const on = { ...t, jobNumber: of };
+  const about = await marketingTalkAbout(store, t);
   const view = marketingSeenText({
     brief: await briefOf(store, on as MarketingTalk, whole),
-    client: await marketingRulerWords(store, t.client, of, {}, [], whole),
+    client: await marketingRulerWords(store, t.client, of, {}, [], whole,
+      about),
     work: await workOf(tx, t),
   });
   const all = `${view}\n\n${todo}`;
