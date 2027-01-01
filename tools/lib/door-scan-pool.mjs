@@ -66,7 +66,8 @@ export function unknownServices(root, check) {
 const WEB = "the website design library: website work only";
 const WEBSITE_ONLY = ["template-art", "cd-judge", "mockup-beat",
   "pack-beat", "effects-beat", "floor-gate", "media-review",
-  "concept-bench", "floor-all", "effects-imagery-judge"];
+  "concept-bench", "floor-all", "effects-imagery-judge",
+  "props-judge", "scenes-judge", "cursors-beat", "shaders-beat"];
 const ONE = { "floor-social": "social-content",
   "logo-beat": "logo-and-identity",
   "logo-live-run": "logo-and-identity" };

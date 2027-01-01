@@ -245,7 +245,7 @@ Built: 0 rows. Partly built: 12. Not built: 1. Rows: 13.
 - Taught in: playbooks/read-what-a-gulf-audience-says.md (reading),
   ../social-listening/SKILL.md (counting and sentiment test)
 - State: partly built
-- Backed by: packages/listening, packages/arabic-nlp
+- Backed by: packages/listening
 - Gap: a listening tool must be connected to pull real posts; hearing
   a spoken take is a separate gap, since no model hears audio here
   (the voice is read back by packages/audio-check). M.

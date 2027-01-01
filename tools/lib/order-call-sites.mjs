@@ -189,6 +189,7 @@ export const NOT_ON_AN_ORDER = [
       + 'from the confirmed brief and the one character; the order is '
       + 'only an id here, never the order itself (4vy)' },
   ...['effects-beat', 'effects-imagery-judge', 'logo-beat', 'mockup-beat',
-    'pack-beat'].map((n) => ({
+    'pack-beat', 'cursors-beat', 'shaders-beat', 'props-judge',
+    'scenes-judge'].map((n) => ({
     file: `tools/${n}.mjs`, why: LIB })),
 ];

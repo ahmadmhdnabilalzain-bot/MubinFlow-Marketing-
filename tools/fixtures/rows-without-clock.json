@@ -62,7 +62,8 @@
   "tools/lib/talk-shelf.mjs": 1,
   "tools/lib/talk-unfinished.mjs": 3,
   "tools/lib/visit/rental.mjs": 1,
-  "tools/lib/wish-judge.mjs": 1
+  "tools/lib/wish-judge.mjs": 1,
+  "tools/site-field-repair.mjs": 2
  },
  "handRun": {
   "tools/lib/app-look/review.mjs": "tools/app-look.mjs run <order.json>"

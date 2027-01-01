@@ -3,7 +3,6 @@
 // real assembler, and in Chromium it is hidden until the pointer heads
 // for the tab bar. No built page offers a consent choice, so none is
 // waited for.
-import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -11,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { assemble } from './lib/web-assemble.mjs';
-import { launch } from './lib/web-browser-keep.mjs';
+import test, { launch } from './lib/web-browser-testkit.mjs';
 import { FILES, mountOf, pageOf } from './live/web-capc-wire/mounts.mjs';
 
 const req = createRequire(path.resolve('packages/site-runtime/package.json'));

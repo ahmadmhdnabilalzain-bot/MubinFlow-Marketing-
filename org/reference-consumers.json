@@ -67,6 +67,15 @@
    ]
   },
   {
+   "path": "tools/cursors-beat.mjs",
+   "export": "main",
+   "needs": [],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
    "path": "tools/logo-live-run.mjs",
    "export": "main",
    "needs": [],
@@ -235,12 +244,75 @@
    ]
   },
   {
+   "path": "tools/mockup-beat.mjs",
+   "export": "main",
+   "needs": [],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/props-judge.mjs",
+   "export": "main",
+   "needs": [],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/scenes-judge.mjs",
+   "export": "main",
+   "needs": [],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/logo-beat.mjs",
+   "export": "main",
+   "needs": [],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/pack-beat.mjs",
+   "export": "main",
+   "needs": [],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
    "path": "tools/cd-judge.mjs",
    "export": "main",
    "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/shaders-beat.mjs",
+   "export": "main",
+   "needs": [],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/template-art.mjs",
+   "export": "main",
+   "needs": [],
+   "call": "ensureReferences",
+   "before": [
+    "nb3Body"
    ]
   }
  ],

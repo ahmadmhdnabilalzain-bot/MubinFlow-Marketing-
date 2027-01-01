@@ -90,6 +90,8 @@
   "tools/floor-all.mjs": ["judge:page-layout", "judge:web-copy"],
   "tools/floor-social.mjs": ["judge:caption", "judge:carousel"],
   "tools/media-review.mjs": ["judge:picture-person", "judge:film-shot"],
+  "tools/props-judge.mjs": ["judge:picture-product"],
+  "tools/scenes-judge.mjs": ["judge:picture-place"],
   "tools/effects-imagery-judge.mjs": ["judge:picture-place"],
   "apps/web/src/server/chat-people.ts": ["client-message", "client-question"],
   "packages/e2e-agency/src/practice/sessions.ts": ["client-message",
