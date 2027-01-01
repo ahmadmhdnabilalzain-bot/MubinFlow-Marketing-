@@ -1,5 +1,8 @@
 // One walk over a client: the lease, then read, plan and take a step
 // until nothing is left for an agent.
+import { marketingUnplannedStills } from "./still-remade";
+import { marketingHeldForFiles, marketingReadFilesSteps }
+  from "./awaited-steps";
 import { marketingSlotGone } from "./slot-live";
 import { marketingBriefSteps } from "./orchestrator-brief-jobs";
 import type { MarketingStep } from "@payroll/engine/marketing";
@@ -137,10 +140,18 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       s.steps = await marketingBriefSteps(ports.store, v.view, s.steps);
       s.steps = marketingByDependency(await marketingServiceSteps(
         ports.store, v.view, s.steps, at.ok ? at.instant : undefined));
+      // after the orders' own steps, which replace every slot's step
+      if (!talksOnly) {
+        s.steps.push(...await marketingUnplannedStills(ports.store, client,
+          v.view.docs), ...await marketingReadFilesSteps(ports.store,
+          client));
+      }
       // a slot no longer live opens no task
       s.steps = s.steps.filter((x) => !x.key || !marketingSlotGone(
         v.view.docs, x.key, { period: x.period,
           jobNumber: marketingOpenerOf(v.view, x)?.jobNumber }));
+      s.steps = await marketingHeldForFiles(ports.store, client, s.steps,
+        (x) => marketingOpenerOf(v.view, x)?.jobNumber);
       // before the paid gate: a step held for payment is not unmade
       if (at.ok) {
         await marketingUnmadeTold(ports.store, client, s.steps, at.instant);

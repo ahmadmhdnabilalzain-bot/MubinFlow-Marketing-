@@ -129,6 +129,11 @@ Row: design-deliverable needs generation-plan (signed-off).
 When: the piece is generated.
 Holds when in scope: the producing agent only.
 
+#### `piece-is-still`
+Row: design-deliverable needs production-plan (signed-off).
+When: the piece is a still picture.
+Holds when in scope: the producing agent only.
+
 #### `piece-carries-arabic`
 Row: design-deliverable needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -277,10 +282,3 @@ Service: always. Cadence: monthly.
 Client approval: none. Release: yes, by agent (managing-director).
 Screen: none; the client sees it.
 Needs: marketing-strategy.
-
-#### `project-plan`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: roadmap-90d, marketing-strategy, client-brief, onboarding-pack,
-content-pillars.

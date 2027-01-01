@@ -169,9 +169,9 @@ describe("the whole chain from a released calendar, by the next steps", () => {
       "creative-brief", "design-deliverable", "generation-plan",
       "production-plan"]);
   });
-  it("makes every document of the carousel, and no plan for it", () => {
+  it("plans the carousel as a still, with no generation plan", () => {
     expect(made(done(), CAROUSEL)).toEqual(["copy-deliverable",
-      "creative-brief", "design-deliverable"]);
+      "creative-brief", "design-deliverable", "production-plan"]);
   });
   it("has the film's three shots, each cut from a generated film", () => {
     const w = done();

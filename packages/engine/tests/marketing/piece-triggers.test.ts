@@ -14,6 +14,7 @@ import {
 } from "../../src/marketing/plan-triggers";
 import {
   MARKETING_PIECE_DECLARES, MARKETING_PIECE_LANGUAGES,
+  MARKETING_PIECE_TYPE_DECLARES,
 } from "@payroll/contract";
 
 const kindOf = (type: string) => (Object.entries(MARKETING_PIECE_KINDS)
@@ -21,6 +22,8 @@ const kindOf = (type: string) => (Object.entries(MARKETING_PIECE_KINDS)
   [keyof typeof MARKETING_PIECE_DOCUMENTS, unknown])[0];
 const declared = (s: { type: string; language: string }) => [...new Set([
   ...MARKETING_PIECE_DECLARES[kindOf(s.type)],
+  ...(MARKETING_PIECE_TYPE_DECLARES as Record<string,
+    readonly string[] | undefined>)[s.type] ?? [],
   ...MARKETING_PIECE_LANGUAGES[s.language as "ar"]])].sort();
 
 const TYPES = MarketingContentCalendarBody.shape.postContent.element.shape
@@ -66,7 +69,8 @@ describe("the data names the documents of a slot, by its kind", () => {
       expect(MARKETING_PIECE_STARTS_WHEN).toEqual({
         "composite-pass": ["piece-needs-compositing"],
         "generation-plan": ["piece-is-generated"],
-        "production-plan": ["piece-is-generated", "piece-is-video"] });
+        "production-plan": ["piece-is-generated", "piece-is-still",
+          "piece-is-video"] });
     });
   it("puts every document after what it needs of its own kind", () => {
     for (const ids of Object.values(MARKETING_PIECE_DOCUMENTS)) {
@@ -110,7 +114,8 @@ describe("a released calendar starts what each slot's content needs", () => {
     const of = (k: string) => t.find((x) => x.key === k)?.conditions;
     expect(of("rim-202612-001")).toEqual(["asset-carries-copy",
       "piece-carries-arabic", "piece-is-video"]);
-    expect(of("rim-202612-002")).toEqual(["asset-carries-copy"]);
+    expect(of("rim-202612-002")).toEqual(["asset-carries-copy",
+      "piece-is-still"]);
     expect(of("rim-202612-003")).toEqual(["asset-carries-copy",
       "piece-carries-arabic", "piece-is-video"]);
     expect(of("rim-202612-004")).toEqual(["asset-carries-copy",
@@ -491,7 +496,40 @@ describe("a slot says in the calendar how its piece is made", () => {
     .find((x) => x.artifact === "production-plan")?.conditions;
   it("declares a generated piece, and no other", () => {
     expect(of("generated")).toEqual(["asset-carries-copy",
-      "piece-is-generated"]);
-    expect(of("studio")).toEqual(["asset-carries-copy"]);
+      "piece-is-generated", "piece-is-still"]);
+    expect(of("studio")).toEqual(["asset-carries-copy", "piece-is-still"]);
+  });
+});
+
+describe("a studio still has a plan, so its file can be exported", () => {
+  const of = (type: string) => marketingPlanTriggers([calendar(
+    [slot(1, type, "en")])]);
+  const planned = (type: string) => {
+    const t = of(type).find((x) => x.artifact === "design-deliverable");
+    return (t?.conditions ?? []).includes("piece-is-still");
+  };
+  it.each(["carousel", "static", "story-set"])("declares a %s still",
+    (type) => expect(planned(type)).toBe(true));
+  it.each(["text", "live"])("declares no still of a %s slot",
+    (type) => expect(planned(type)).toBe(false));
+  it("declares no still of a video slot", () => {
+    for (const t of of("reel")) {
+      expect(t.conditions).not.toContain("piece-is-still");
+    }
+  });
+  it("starts the design only once the plan is signed", () => {
+    const doc = (artifact: string) => ({ artifact, version: 1,
+      status: "signed-off", clientApproved: true,
+      period: "2026-12-01-31d", key: "rim-202612-001" });
+    const ask = (...more: string[]) => marketingCanStart(
+      "design-deliverable", ["creative-brief", "creative-direction",
+        "brand-guidelines", ...more].map(doc) as never, { scope: FULL_SCOPE,
+        period: "2026-12-01-31d", key: "rim-202612-001",
+        conditions: ["piece-is-still"] });
+    const held = ask();
+    expect(held.ok).toBe(false);
+    expect(held.ok ? [] : held.missing.map((m) => m.artifact))
+      .toEqual(["production-plan"]);
+    expect(ask("production-plan").ok).toBe(true);
   });
 });

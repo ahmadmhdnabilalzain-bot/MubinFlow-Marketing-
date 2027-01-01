@@ -590,6 +590,8 @@
   "notices.siteDeliveredBody",
   "notices.siteDeliveredTitle",
   "order-notes.closed",
+  "order-notes.owesFile",
+  "order-notes.owesMissing",
   "order.ask-in-chat",
   "order.auto.build-match",
   "order.auto.card-preview",

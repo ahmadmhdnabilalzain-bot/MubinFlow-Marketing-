@@ -1,7 +1,8 @@
 // The documents a slot of a content calendar and a campaign of a paid
 // plan start, from the lifecycle data: `pieceKinds` names the kinds of
-// slot (the calendar's content types of each, and the conditions a
-// slot of that kind declares), `pieceLanguages` the conditions a
+// slot (the calendar's content types of each, the conditions a slot of
+// that kind declares, and in `typeDeclares` those of one content type),
+// `pieceLanguages` the conditions a
 // language declares, `perPiece` on a row the kinds it is made for, and
 // `perCampaignStart` marks a document each campaign of a paid plan starts,
 // and `startsWhenAny` the conditions (`whenId`s), any one of which a
@@ -28,8 +29,15 @@ function kindsOf(stages) {
           + `${seen.get(t)} and ${kind}`);
         seen.set(t, kind);
       }
+      const byType = Object.entries(k.typeDeclares ?? {});
+      for (const [t, ids] of byType) {
+        need(k.types.includes(t) && Array.isArray(ids),
+          `piece kind ${kind}: typeDeclares "${t}" is a list of its type`);
+      }
       kinds[kind] = { types: [...k.types].sort(),
-        declares: [...k.declares].sort() };
+        declares: [...k.declares].sort(),
+        byType: Object.fromEntries(byType.map(([t, ids]) =>
+          [t, [...ids].sort()])) };
     }
   }
   return kinds;
@@ -95,7 +103,8 @@ function checkOrder(documents, rows, kinds) {
 // The conditions every row of the data can name: those of its needs and
 // those a kind of slot declares.
 function knownConditions(rows, kinds) {
-  const ids = new Set(Object.values(kinds).flatMap((k) => k.declares));
+  const ids = new Set(Object.values(kinds).flatMap((k) =>
+    [...k.declares, ...Object.values(k.byType).flat()]));
   for (const r of Object.values(rows)) {
     for (const n of list(r.needsWhen)) ids.add(n.whenId);
   }
@@ -199,6 +208,8 @@ export function generatePieces(stages) {
   declares: sorted(Object.fromEntries(Object.entries(kinds)
     .map(([k, v]) => [k, v.declares]))),
   languages: sorted(languagesOf(stages)), documents, campaign,
+  typeDeclares: sorted(Object.assign({},
+    ...Object.values(kinds).map((k) => k.byType))),
   startsWhen: sorted(startsOf(rows, kinds)),
   startsOn: sorted(startsOnOf(rows)) };
 }

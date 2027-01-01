@@ -181,7 +181,7 @@ describe("walk: a released calendar with a video slot and a picture slot",
       "production-plan", "rough-cut", "grade-pass", "sound-pass",
       "video-deliverable"];
     const PICTURE_CHAIN = ["creative-brief", "copy-deliverable",
-      "design-deliverable"];
+      "production-plan", "design-deliverable"];
     const keyed = (w: ReturnType<typeof walkPieces>, key: string) =>
       w.docs.filter((_d, i) => w.keys[i] === key);
     const startsOf = (w: ReturnType<typeof walkPieces>, key: string) =>
@@ -226,8 +226,9 @@ describe("walk: a released calendar with a video slot and a picture slot",
     it("starts no video document for the picture, nor a design for it",
       () => {
         const none = startsOf(both(), PICTURE);
-        for (const a of ["video-brief", "production-plan",
-          "video-deliverable"]) expect(none).not.toContain(a);
+        for (const a of ["video-brief", "video-deliverable"]) {
+          expect(none).not.toContain(a);
+        }
         expect(startsOf(both(), VIDEO)).not.toContain("design-deliverable");
       });
     const stuck = (alter: Parameters<typeof walkPieces>[0]["alter"],
@@ -270,7 +271,7 @@ describe("walk: a released calendar with a video slot and a picture slot",
       const w = walkPieces({ language: "en",
         alter: { without: ["creative-direction"] } });
       expect(w.starts.map((x) => x.split("/")[0]).sort())
-        .toEqual(["creative-brief", "creative-brief"]);
+        .toEqual(["creative-brief", "creative-brief", "production-plan"]);
     });
   });
 
@@ -335,7 +336,8 @@ describe("walk: a generated picture and a generated film of three shots",
     it("starts no generation plan for a piece that is not generated", () => {
       const w = walkPieces({ language: "both" });
       expect(startsOf(w, VIDEO)).not.toContain("generation-plan");
-      expect(startsOf(w, PICTURE)).not.toContain("production-plan");
+      expect(startsOf(w, PICTURE)).not.toContain("generation-plan");
+      expect(startsOf(w, PICTURE)).toContain("production-plan");
     });
     it("starts no composite pass unless the plan declares compositing",
       () => {

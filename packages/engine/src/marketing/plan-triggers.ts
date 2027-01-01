@@ -3,6 +3,7 @@ import {
   MARKETING_CAMPAIGN_DOCUMENTS, MARKETING_PIECE_DECLARES,
   MARKETING_STARTS_ON,
   MARKETING_PIECE_DOCUMENTS, MARKETING_PIECE_KINDS,
+  MARKETING_PIECE_TYPE_DECLARES,
   MARKETING_PIECE_LANGUAGES, MarketingPeriod, marketingPeriodOf,
 } from "@payroll/contract";
 import { marketingParse } from "./common";
@@ -108,6 +109,14 @@ export function marketingSlotSays(types: readonly unknown[] | undefined,
     : kinds[0] as Kind;
   const held = new Set<string>([...MARKETING_PIECE_DECLARES[kind],
     ...languages.flatMap((l) => MARKETING_PIECE_LANGUAGES[l])]);
+  // A still picture's own conditions; a slot that is a video has none.
+  if (kind === "picture") {
+    const byType = MARKETING_PIECE_TYPE_DECLARES as Record<string,
+      readonly string[] | undefined>;
+    for (const t of types) {
+      for (const c of byType[String(t)] ?? []) held.add(c);
+    }
+  }
   // A slot of several rows declares what any one of its rows declares.
   for (const k of kinds as Kind[]) {
     for (const c of MARKETING_PIECE_DECLARES[k]) held.add(c);

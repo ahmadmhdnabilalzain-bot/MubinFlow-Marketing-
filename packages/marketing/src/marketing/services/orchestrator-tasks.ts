@@ -23,6 +23,9 @@ import {
   marketingHandOverOpen, marketingHandOverTodo,
 } from "./talks-a";
 import { marketingBriefLine } from "./orchestrator-brief";
+import {
+  marketingFilesLine, marketingFilesUnread,
+} from "./awaited-steps";
 import { marketingFigureTodo } from "./orchestrator-figures";
 import type { MarketingView } from "./orchestrator-facts";
 import { marketingSentBackWait } from "./sent-back-wait";
@@ -125,6 +128,7 @@ export async function marketingEnsureTask(store: MarketingStore,
     const sector = marketingStepSector(s, v, of.jobNumber);
     const todo = figures ?? marketingTodoOf(s, marketingOpenItems(s, v), back,
       signedLine(s) + marketingBriefLine(s, v, of.jobNumber)
+      + await marketingFilesLine(tx, client, s)
       + (lessons?.() ?? ""));
     const asked = ["review", "sign-off", "approve"].includes(s.kind)
       ? await marketingClientAsked(tx, client, s) : undefined;
@@ -209,6 +213,14 @@ retries: number, now: string): Promise<Step> {
       : "it ran and the step is still open";
     // a returned document that is held is the account manager's too
     await marketingHeldReopened(tx, client, task.id);
+    // nobody else would see it: the client's wait is ours meanwhile
+    if (await marketingFilesUnread(tx, client, task)
+      && !await marketingClientRow(tx as MarketingStore, client,
+        `held ${task.id}`, "A file the client sent is unread, and no "
+        + `reminder goes to them: the plan's seat did not finish, ${why}.`,
+        now)) {
+      return marketingRefuse("store-failed", "the row could not be filed");
+    }
     if (await sentBackStill(tx, client, task) && !await marketingClientRow(
       tx as MarketingStore, client, `held ${task.id}`,
       task.step === "submit"
