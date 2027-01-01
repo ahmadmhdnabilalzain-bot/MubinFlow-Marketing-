@@ -6,6 +6,8 @@ import { marketingChatKey } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { chatRig, CLIENT } from
   "../../marketing/tests/marketing/services/intake-chat-kit";
+import { LICENCE, logoFile, named }
+  from "../../marketing/tests/marketing/services/true-answers";
 import { checkoutHolds } from "../src/checkout-holds";
 
 const NONE = { logo: false, site: false };
@@ -34,8 +36,11 @@ describe("the words for an order that waits", () => {
   });
 });
 
+// a seat names the line it may be sent back on, and asks it back
+// their licence is in hand, so only the logo holds the order
 const logo = (value: string) => () => ({ say: "Thank you.",
-  floor: [{ field: "logoFiles", value }] });
+  asksBack: "logoFiles", floor: [{ field: "licence", value: LICENCE },
+    { field: "logoFiles", value }] });
 
 describe("the client's two answers", () => {
   it("'I have none' keeps the door shut and offers the design; a logo "
@@ -43,7 +48,9 @@ describe("the client's two answers", () => {
     const rig = await chatRig([() => ({ say: "Hi" }), logo("none"),
       // the line was refused: the agent is asked again, and only talks
       () => ({ say: "We can design it." }),
-      logo("the logo file is attached")] as never);
+      (i: { state: { uploads: { ref: string }[] } }) =>
+        named(i.state.uploads, logo("the logo file is attached")())
+    ] as never);
     const started = await rig.chat.start({ client: CLIENT, order: "o-1",
       service: "website" });
     expect(started.ok).toBe(true);
@@ -56,7 +63,8 @@ describe("the client's two answers", () => {
     // the chat was told to say so, and to start the logo questions
     expect(rig.seen.map((i) => JSON.stringify(i)).join())
       .toContain("If not, we design it first");
-    await rig.chat.reply(CLIENT, "here is my logo file");
+    await rig.chat.upload(CLIENT, [logoFile()],
+      `here is my logo file. ${LICENCE}`);
     expect(await door()).toBeUndefined();
   }, 60_000);
 });
@@ -65,8 +73,7 @@ describe("a website whose chat records no brand", () => {
   it("stays shut: paid, it would stop on a logo approval", async () => {
     const rig = await chatRig([() => ({ say: "Hi" }),
       () => ({ say: "Thank you.", brandSource: { kind: "none" },
-        floor: [{ field: "site", value: "none" },
-          { field: "logoFiles", value: "a friend drew something" }] })
+        floor: [{ field: "site", value: "none" }] })
     ] as never);
     await rig.chat.start({ client: CLIENT, order: "o-1",
       service: "website" });

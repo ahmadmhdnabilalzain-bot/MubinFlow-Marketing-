@@ -20,6 +20,7 @@ export * from "./services/talk-door";
 export { marketingReleaseDocument }
   from "./services/queue-document";
 export * from "./services/legal-must-rows";
+export * from "./services/pay-needs";
 export * from "./services/orchestrator-consult";
 export * from "./services/talks-a";
 export {

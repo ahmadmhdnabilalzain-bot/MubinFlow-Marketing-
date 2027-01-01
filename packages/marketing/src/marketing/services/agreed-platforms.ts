@@ -9,14 +9,14 @@
 // the order and the filed form stand for it.
 import { marketingChatKey } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
-import { marketingBriefHash } from "./intake-chat-brief";
 import { marketingFormPlatforms } from "./intake-chat-yes";
 
 export type MarketingAgreedForm = { platforms?: { platform: string }[] };
 
 /** The platform names of the order's yes. An order with no yes kept on
  * it (the plan was chosen again after the yes) is read from the chat,
- * while the chat is still this order's and unchanged since. `filed`
+ * while the chat is still this order's and confirmed: a road that
+ * changes an answer of a confirmed chat reopens it. `filed`
  * answers the form filed from a page, when the yes holds no copy, only
  * as it stood at the time of the yes. */
 export async function marketingAgreedPlatforms(
@@ -36,7 +36,7 @@ export async function marketingAgreedPlatforms(
   const chat = r.record;
   const yes = chat.briefYes;
   if (chat.order !== order || yes?.order !== order
-    || yes.hash !== marketingBriefHash(chat)) return [];
+    || !chat.confirmedAt) return [];
   return marketingFormPlatforms(chat.orderForm ?? await filed(yes.at))
     ?? [];
 }

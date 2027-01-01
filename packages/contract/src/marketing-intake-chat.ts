@@ -13,7 +13,7 @@ import {
   MarketingIntakeService,
 } from "./marketing-intake-stages";
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
-import { Timestamp } from "./primitives";
+import { MARKETING_RUNAWAY_CHARS, Timestamp } from "./primitives";
 import { MarketingSector } from "./marketing-reference-index";
 import { boundedData } from "./marketing-product-ids";
 import { MARKETING_RUNAWAY_ITEMS } from "./marketing-bounds";
@@ -51,11 +51,22 @@ export type MarketingIntakeScenario = z.infer<typeof MarketingIntakeScenario>;
  * fields and which are required come from the service's question set
  * (marketing-intake-stages.ts, LEDGER 4pj). */
 
+/** The client's or our team's words, never cut (4za). */
+// bound: rule: the runaway stop every text of a chat stands under
+const WHOLE = marketingData(MARKETING_RUNAWAY_CHARS);
+
 /** `said` is the index in `turns` of the client's message the answer
  * stands in, filed by code; an entry without it is not the client's. */
 const At = z.strictObject({ value: marketingData(600), at: Timestamp,
   // bound: id: a turn index
-  said: z.string().max(60).optional() });
+  said: z.string().max(60).optional(),
+  /** A held answer the closing read is still to decide (5dq): our
+   * question and the client's exact reply. */
+  toRead: z.strictObject({ question: WHOLE, reply: WHOLE,
+    /** The value had passed its guards: never dropped undecided. */
+    kept: z.literal(true).optional() }).optional(),
+  /** The uploaded file the answer is, where it is a file. */
+  file: boundedData(200, "id").optional() });
 
 
 /** What the survey of the client's own site gave, kept short. */
@@ -91,7 +102,9 @@ const Turn = z.strictObject({
   from: z.enum(["agent", "client"]), text: marketingData(4000),
   at: Timestamp,
   /** The client messages this client's turn holds, by their ids. */
-  ids: MarketingAnswersTo, answers: MarketingAnswersTo });
+  ids: MarketingAnswersTo, answers: MarketingAnswersTo,
+  /** Our own note of something done: for the seat, on no client page. */
+  event: z.literal(true).optional() });
 export type MarketingIntakeTurn = z.infer<typeof Turn>;
 
 /** A file the client handed over in the chat, read to text. */
@@ -100,6 +113,8 @@ export const MarketingIntakeUpload = z.strictObject({
   read: z.boolean(), summary: marketingData(1000, 0), at: Timestamp,
   /** The seat that reads or looks at it was silent: asked again. */
   waiting: z.literal(true).optional(),
+  /** On the record and being read since; no yes is given meanwhile. */
+  reading: Timestamp.optional(),
   /** The question the file answers, when it has its own: a rival's
    * logo is never read as the client's material. */
   field: z.enum(["rivalLogos"]).optional(),
@@ -125,7 +140,10 @@ export const MarketingIntakeReview = z.strictObject({
   scenario: MarketingIntakeScenario, at: Timestamp,
   /** The lines read whole, each with a mark of what it then held. */
   // bound: id: a line's field and a sha256
-  whole: z.array(z.string().max(130)).optional() });
+  whole: z.array(z.string().max(130)).optional(),
+  /** The print of all that stood when this was given. */
+  // bound: id: a sha256
+  print: z.string().max(64).optional() });
 export type MarketingIntakeReview = z.infer<typeof MarketingIntakeReview>;
 
 /** What a website visitor is to do, in the client's order, each with
@@ -135,6 +153,17 @@ export const MarketingVisitorActions = z.array(z.strictObject({
   action: marketingData(80), target: marketingData(300) })).min(1).max(8);
 export type MarketingVisitorActions =
   z.infer<typeof MarketingVisitorActions>;
+
+/** The sections that list pages, one line a page: a long list of pages
+ * never breaks them. */
+const PAGE_SECTIONS = ["What we understood from your pages",
+  "ما فهمناه من صفحاتكم", "Pages we could not open in time",
+  "صفحات لم نتمكن من فتحها في الوقت"];
+const DraftBrief = z.record(marketingData(60),
+  // bound: count: a line a page the client named
+  marketingData(100_000)).refine((b) => Object.entries(b).every(([h, v]) =>
+  PAGE_SECTIONS.includes(h) || v.length <= 2000),
+{ message: "a brief section is at most 2000 characters" });
 
 /** The chat of one order. Key: the client. */
 export const MarketingIntakeChatState = z.strictObject({
@@ -169,12 +198,58 @@ export const MarketingIntakeChatState = z.strictObject({
   product: marketingData(120).optional(),
   /** Reference sites the client named, with what they like (4pj). */
   benchmarks: z.array(MarketingBenchmark).default([]),
+  /** The permit answer the reader could not settle: asked once more,
+   * and with our team once it is still unclear (4gk). */
+  permitUnclear: z.object({ said: z.string(),
+    team: z.literal(true).optional() }).strict().optional(),
+  /** The turn that first asked for a permit not yet on the record. */
+  permitAsked: z.number().int().nonnegative().optional(),
   /** Which assets the client lacks; absent until recorded. */
   assetsMissing: MarketingAssetsMissing.optional(),
   /** The exact list of what will be delivered, and its confirmation. */
   deliverables: MarketingDeliverables.optional(),
+  /** What a word guard sent back, by field: kept when the client says
+   * it again or confirms it. */
+  sentBack: z.record(marketingData(40), z.strictObject({
+    value: marketingData(600),
+    // bound: count: a turn index
+    turn: z.number().int().min(0),
+    // bound: count: times a guard sent this line back
+    times: z.number().int().min(1).optional() })).optional(),
+  /** A must that came twice without the thing: their words and our
+   * question, for our team's row; `ruling` once the row is answered. */
+  musts: z.record(marketingData(40), z.strictObject({
+    words: WHOLE, question: WHOLE,
+    // bound: id: a turn index
+    said: z.string().max(60),
+    /** Which opening of the line, on this order, the row is for. */
+    // bound: count: times the line opened again
+    opening: z.number().int().min(0).optional(),
+    /** The line closed since: opening again files a new row. */
+    closed: z.literal(true).optional(),
+    /** They have none. */
+    lack: z.literal(true).optional(),
+    ruling: z.strictObject({ row: marketingData(60),
+      by: marketingData(40), answer: WHOLE,
+      // what it was given on
+      value: WHOLE, said: marketingData(200),
+      at: z.string().optional() }).optional()
+  })).optional(),
+  /** We asked "is this your logo?" of this upload, at this turn. */
+  askedLogo: z.strictObject({ ref: boundedData(200, "id"),
+    // bound: count: a turn index
+    turn: z.number().int().min(0),
+    /** The closing read could not tell: asked once more. */
+    again: z.literal(true).optional() }).optional(),
+  /** The held line our message at this turn asks back. */
+  askedBack: z.strictObject({ field: marketingData(40),
+    // bound: count: a turn index
+    turn: z.number().int().min(0) }).optional(),
+  /** The lines the client's yes was given over: none is added after. */
+  // bound: guard: one entry for each line of the list
+  confirmedLines: z.array(marketingData(40)).max(200).optional(),
   /** The draft brief: the agent's own headings, its own words. */
-  brief: z.record(marketingData(60), marketingData(2000)),
+  brief: DraftBrief,
   /** The order headings and form fields were first recorded in: a
    * store may hand an object's keys back in another order. */
   rowOrder: z.strictObject({ brief: z.array(marketingData(60)),
@@ -287,7 +362,7 @@ export const MarketingSignedIntake = z.strictObject({
   deliverables: MarketingDeliverables.extend({
     confirmedSha256: MarketingDeliverables.shape.sha256,
     confirmedAt: Timestamp }),
-  brief: z.record(marketingData(60), marketingData(2000)),
+  brief: DraftBrief,
   uploads: z.array(MarketingIntakeUpload),
   needs: z.array(MarketingNeed).optional(),
   materials: z.array(MarketingMaterial).optional(),

@@ -99,8 +99,10 @@ describe("a calendar filed with no order", () => {
  * never to say whose a piece of work is. */
 const OTHER_READERS = ["ads-yes.ts", "orchestrator-paid-gate.ts",
   "pay-period.ts", "revisions.ts", "sync-common.ts",
-  "agreed-platforms.ts", "billing-renewal.ts",
+  "agreed-platforms.ts", "billing-renewal.ts", "billing.ts",
   "client-record.ts", "intake-chat-yes.ts", "job-delivery.ts",
+  // a chat's own order by its number: is it paid, so closed to words
+  "intake-added.ts", "intake-confirm.ts",
   "list-missing.ts", "meter-position.ts", "orchestrator-brief-yes.ts",
   "orchestrator-facts.ts", "orchestrator-orders.ts", "paid-level.ts",
   "period-at.ts", "queue-list.ts", "talk-door.ts"];

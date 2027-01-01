@@ -14,14 +14,15 @@
    "id": "business-goal", "title": {"en": "Business and conversion goal"},
    "questions": [
     {
-     "id": "contact",
+     "id": "contact", "named": true,
+      
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
      ]
     },
     {
-     "id": "site", "field": "site", "required": true,
+     "id": "site", "takesNone": true, "field": "site", "required": true,
      "en": [
       "What is the address of your website today? If there is",
       "none, say none."
@@ -77,21 +78,21 @@
     },
     {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
-     "id": "proof",
+     "id": "proof", "takesNone": true,
      "en": [
       "What can you show for it besides what customers said? A",
       "photo, a number or a finished job is enough."
      ]
     },
     {
-     "id": "notReady",
+     "id": "notReady", "takesNone": true,
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
      ]
     },
     {
-     "id": "change", "field": "change", "required": false,
+     "id": "change", "takesNone": true, "field": "change", "required": false,
      "en": [
       "What on your site today should stay, what should go, and", "why?"
      ],
@@ -103,7 +104,8 @@
      "skipIf": {"line": "site", "is": "none"}
     },
     {
-     "id": "socialPages", "field": "socialPages", "required": true,
+     "id": "socialPages", "takesNone": true,
+     "field": "socialPages", "required": true,
      "en": [
       "Send the links to your social media pages, such as",
       "Instagram, or say you have none."
@@ -143,7 +145,7 @@
      ]
     },
     {
-     "id": "assets",
+     "id": "assets", "takesNone": true,
      "en": ["Do you have page text already written? Send it, or say", "none."]
     },
     {
@@ -158,7 +160,7 @@
      "ownYes": true
     },
     {
-     "id": "pictures",
+     "id": "pictures", "takesNone": true,
      "en": [
       "Which photos and films do you have? Do you own them, and",
       "did the people in them agree to their use? Send real",
@@ -185,7 +187,7 @@
      "ownYes": true, "touches": ["pageWords", "serviceDetail"]
     },
     {
-     "id": "tools", "field": "tools", "required": true,
+     "id": "tools", "takesNone": true, "field": "tools", "required": true,
      "en": [
       "Which tools must the site connect to: WhatsApp, booking,",
       "CRM, payment, email? Say none if none."
@@ -206,7 +208,7 @@
      ]
     },
     {
-     "id": "exports", "field": "exports", "required": true,
+     "id": "exports", "takesNone": true, "field": "exports", "required": true,
      "en": [
       "Would you like a video file of a moving scene to keep in your",
       "hand-off folder? Name the format (MP4 or WebM), the width (1280",
@@ -220,7 +222,8 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "testimonials", "field": "testimonials", "required": true,
+     "id": "testimonials", "takesNone": true,
+     "field": "testimonials", "required": true,
      "en": [
       "Has a customer said something we may show? Send their exact",
       "words in quotation marks, then their name, then (agreed) if they",
@@ -234,7 +237,7 @@
      "ownYes": true
     },
     {
-     "id": "prices", "field": "prices", "required": true,
+     "id": "prices", "takesNone": true, "field": "prices", "required": true,
      "en": [
       "Should the site show any prices? Write each as the item, a",
       "colon, then the price in AED, like this: Item: AED 100.",
@@ -280,7 +283,7 @@
      "skipIf": {"line": "site", "address": false}
     },
     {
-     "id": "shop", "field": "shop", "required": true,
+     "id": "shop", "takesNone": true, "field": "shop", "required": true,
      "en": [
       "Will the site sell anything? If so: the products and how",
       "many, prices, pictures, stock, delivery and fee,",
@@ -294,7 +297,8 @@
      "ownYes": true
     },
     {
-     "id": "legalPages", "field": "legalPages", "required": true,
+     "id": "legalPages", "takesNone": true,
+     "field": "legalPages", "required": true,
      "en": [
       "Do you give us your privacy, terms and returns text, or",
       "who will write it?"
@@ -305,7 +309,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "booking", "field": "booking", "required": true,
+     "id": "booking", "takesNone": true, "field": "booking", "required": true,
      "en": [
       "Does the site take bookings? If so: the system, each",
       "service and its length, staff, hours, deposit and",
@@ -316,7 +320,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "forms", "field": "forms", "required": true,
+     "id": "forms", "takesNone": true, "field": "forms", "required": true,
      "en": [
       "Which forms do you want: which fields each form asks the",
       "visitor, where the entries are stored, who sees them,",
@@ -328,7 +332,8 @@
      "ownYes": true
     },
     {
-     "id": "analytics", "field": "analytics", "required": true,
+     "id": "analytics", "takesNone": true,
+     "field": "analytics", "required": true,
      "en": [
       "Which analytics, advertising pixel or cookie choice do",
       "you want, and in whose account?"
@@ -339,7 +344,7 @@
      "ownYes": true
     },
     {
-     "id": "extras", "field": "extras", "required": true,
+     "id": "extras", "takesNone": true, "field": "extras", "required": true,
      "en": [
       "Are there careers or vacancies, team names with roles",
       "and photos, or a menu or price list to download? Send them",
@@ -398,7 +403,8 @@
      "inHand": "What changes and how often, who does it, dated plans",
      "answer": "fact", "ownYes": true
     },
-    {"id": "launch", "en": ["By what date do you need the site live?"]},
+    {"id": "launch", "takesNone": true,
+    "en": ["By what date do you need the site live?"]},
     {
      "id": "enquiries", "field": "enquiries", "required": true,
      "en": [
@@ -412,7 +418,7 @@
      "ownYes": true
     },
     {
-     "id": "hosting", "field": "hosting", "required": true,
+     "id": "hosting", "takesNone": true, "field": "hosting", "required": true,
      "en": [
       "Which hosting or platform will run the site, and who",
       "signs in? An existing Wix, WordPress or Shopify site:",
@@ -425,7 +431,8 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "oldAddresses", "field": "oldAddresses", "required": false,
+     "id": "oldAddresses", "takesNone": true,
+     "field": "oldAddresses", "required": false,
      "en": [
       "Which old page addresses must keep working, and which",
       "pages rank today?"

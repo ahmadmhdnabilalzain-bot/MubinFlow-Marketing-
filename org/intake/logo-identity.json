@@ -14,7 +14,8 @@
    "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact",
+     "id": "contact", "named": true,
+      
      "en": [
       "Who is the one person who approves the logo, and what is",
       "their name and best contact?"
@@ -59,14 +60,14 @@
     },
     {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
-     "id": "proof",
+     "id": "proof", "takesNone": true,
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
      ]
     },
     {
-     "id": "notReady",
+     "id": "notReady", "takesNone": true,
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
@@ -83,10 +84,12 @@
     {"id": "storyStart", "skipIf": {"line": "website", "address": true}},
     {"id": "steps", "skipIf": {"line": "website", "address": true}},
     {"id": "serviceStories", "skipIf": {"line": "website", "address": true}},
-    {"id": "onlyPlanned", "skipIf": {"line": "website", "address": true}},
+    {"id": "onlyPlanned", "takesNone": true,
+    "skipIf": {"line": "website", "address": true}},
     {"id": "yearAhead", "skipIf": {"line": "website", "address": true}},
     {
-     "id": "socialPages", "field": "socialPages", "required": true,
+     "id": "socialPages", "takesNone": true,
+     "field": "socialPages", "required": true,
      "en": [
       "Send the links to your social media pages, such as",
       "Instagram, or say you have none."
@@ -118,7 +121,7 @@
      ]
     },
     {
-     "id": "assets",
+     "id": "assets", "takesNone": true,
      "en": [
       "Do you have pictures of your sign or cards as they are",
       "today? Send them, or say none."
@@ -136,7 +139,7 @@
      "ownYes": false
     },
     {
-     "id": "existing", "field": "existing", "required": true,
+     "id": "existing", "takesNone": true, "field": "existing", "required": true,
      "en": [
       "What is already made or painted that stays: signboard,",
       "vehicle, uniform colours? Send sizes and photos if you",
@@ -162,7 +165,8 @@
    "id": "scope", "title": {"en": "Scope"},
    "questions": [
     {
-     "id": "names", "field": "names", "required": true,
+     "id": "names", "named": true,
+      "field": "names", "required": true,
      "en": [
       "Write your business name, tagline and any short form,",
       "letter for letter in English and Arabic, and how it is", "said aloud."
@@ -176,7 +180,7 @@
      "touches": ["stamp", "stampYes", "cards"]
     },
     {
-     "id": "usages", "field": "usages", "required": true,
+     "id": "usages", "takesAll": true, "field": "usages", "required": true,
      "en": [
       "Where will the logo appear: cards, stamp, letterhead,",
       "presentation, app icon, social avatar?"
@@ -189,7 +193,7 @@
      "ownYes": true
     },
     {
-     "id": "avoid", "field": "avoid", "required": true,
+     "id": "avoid", "takesNone": true, "field": "avoid", "required": true,
      "en": [
       "Is there anything we must avoid: colours, symbols or",
       "styles you dislike?"
@@ -204,7 +208,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "oldmark", "field": "oldmark", "required": true,
+     "id": "oldmark", "takesNone": true, "field": "oldmark", "required": true,
      "en": [
       "Are you changing from an old name or mark? If so, tell",
       "me what it is and what you want to keep."
@@ -216,7 +220,8 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "rivalLogos", "field": "rivalLogos", "required": true,
+     "id": "rivalLogos", "takesNone": true,
+     "field": "rivalLogos", "required": true,
      "en": [
       "Name or upload the logos of rivals we must not look",
       "like, and say which parent or sister brand there is, if", "any."
@@ -244,7 +249,7 @@
      ]
     },
     {
-     "id": "pieces", "field": "pieces", "required": true,
+     "id": "pieces", "takesNone": true, "field": "pieces", "required": true,
      "en": [
       "Which pieces are in the order: cards, e-mail signature,",
       "stamp, letterhead, presentation? Name them, or say none", "of them."
@@ -259,43 +264,47 @@
    "id": "technical-launch", "title": {"en": "Technical and launch"},
    "questions": [
     {
-     "id": "approver",
+     "id": "approver", "named": true,
+      
      "en": [
       "Does anyone besides the approver need to see the routes,",
       "and how fast do you answer?"
      ]
     },
     {
-     "id": "files", "field": "files", "required": true,
+     "id": "files", "takesAll": true, "field": "files", "required": true,
      "en": ["Which file types do you need, and who does the printing?"],
      "what": "File kinds needed and who prints",
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
      "inHand": "The kinds and the printer", "answer": "fact", "ownYes": true
     },
-    {"id": "launch", "en": ["By what date do you need the final logo?"]}
+    {"id": "launch", "takesNone": true,
+    "en": ["By what date do you need the final logo?"]}
    ]
   },
   {
    "id": "local-details", "title": {"en": "Local details"},
    "questions": [
     {
-     "id": "legalName",
+     "id": "legalName", "named": true,
+      
      "en": [
       "What is the exact name on your trade licence, in the",
       "languages you chose? Skip it if it is the same."
      ]
     },
     {
-     "id": "publicAddress",
+     "id": "publicAddress", "takesNone": true,
      "en": ["What address should your cards and documents show?"]
     },
     {
      "id": "publicPhone",
      "en": ["Which phone and WhatsApp numbers should customers see?"]
     },
-    {"id": "publicEmail", "en": ["Which email address should customers use?"]},
+    {"id": "publicEmail", "takesNone": true,
+    "en": ["Which email address should customers use?"]},
     {
-     "id": "website", "field": "website", "required": true,
+     "id": "website", "takesNone": true, "field": "website", "required": true,
      "en": ["What website address goes on your cards?"],
      "what": "The website printed on cards",
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
@@ -313,7 +322,8 @@
     },
     {"id": "services", "en": ["List your services, separated by commas."]},
     {
-     "id": "licenceNumber", "field": "licenceNumber", "required": false,
+     "id": "licenceNumber", "takesNone": true,
+     "field": "licenceNumber", "required": false,
      "en": [
       "If your cards or stamp should show your licence: what",
       "is its number and which authority issued it?"
@@ -395,7 +405,8 @@
      "requiredFor": ["health"]
     },
     {
-     "id": "trademark", "field": "trademark", "required": true,
+     "id": "trademark", "takesNone": true,
+     "field": "trademark", "required": true,
      "en": [
       "Has anyone checked that the name can be registered as a",
       "mark, and what did they find? We give no legal advice."
@@ -408,7 +419,7 @@
      "ownYes": false
     },
     {
-     "id": "cards", "field": "cards", "required": false,
+     "id": "cards", "takesNone": true, "field": "cards", "required": false,
      "en": [
       "Who gets cards (name, title, phone, e-mail in each",
       "language), how many people, what goes on the back, card",
@@ -424,7 +435,8 @@
      "skipIf": {"line": "pieces", "lacks": ["cards"]}
     },
     {
-     "id": "emailSignature", "field": "emailSignature", "required": false,
+     "id": "emailSignature", "takesNone": true,
+     "field": "emailSignature", "required": false,
      "en": [
       "E-mail signature: who needs it, which mail program and",
       "devices, which links, any disclaimer text, photo or",
@@ -437,7 +449,7 @@
      "skipIf": {"line": "pieces", "lacks": ["signature"]}
     },
     {
-     "id": "stamp", "field": "stamp", "required": false,
+     "id": "stamp", "takesNone": true, "field": "stamp", "required": false,
      "en": [
       "Your stamp: legal name in Arabic exactly as on the",
       "licence (a copy seen), number, authority, emirate, its",
@@ -452,7 +464,8 @@
      "skipIf": {"line": "pieces", "lacks": ["stamp"]}
     },
     {
-     "id": "letterhead", "field": "letterhead", "required": false,
+     "id": "letterhead", "takesNone": true,
+     "field": "letterhead", "required": false,
      "en": [
       "Letterhead: paper size (A4), a Word file or print, the",
       "legal line, address, phones, website, licence line, TRN,",
@@ -467,7 +480,8 @@
      "skipIf": {"line": "pieces", "lacks": ["letterhead"]}
     },
     {
-     "id": "presentation", "field": "presentation", "required": false,
+     "id": "presentation", "takesNone": true,
+     "field": "presentation", "required": false,
      "en": [
       "Presentation: what it is for, who sees it, number of",
       "slides, 16:9 or other, an existing deck, figures and",

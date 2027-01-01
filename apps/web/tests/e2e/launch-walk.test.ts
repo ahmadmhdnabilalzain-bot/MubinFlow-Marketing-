@@ -7,6 +7,8 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { logoFile } from
+  "../../../../packages/marketing/tests/marketing/services/true-answers";
 import { chromium, mainText, makeRun, startApp, type Server }
   from "./kit";
 import { fileSocialForm } from "./order-kit";
@@ -97,6 +99,24 @@ async function yesToEach(p: Page) {
 }
 
 /** Sign-up, the service picked at checkout, the chat to its end. */
+/** Their first message, with their logo attached where they have one,
+ * as a client sends it; a logo order is for a client who has none. */
+async function firstMessage(p: Page, intake: string, words: string) {
+  if (intake === "logo-identity") {
+    await p.fill("textarea[name=text]", words);
+    await p.locator('[data-testid="reply"] form button').first().click();
+    return;
+  }
+  // the file form is behind the card's "attach" line: open it first
+  await p.locator('[data-testid="reply"] details summary').click();
+  const form = p.locator("form", { has: p.locator("input[name=files]") });
+  const logo = logoFile();
+  await form.locator("input[name=files]").setInputFiles({ name: logo.name,
+    mimeType: "image/svg+xml", buffer: Buffer.from(logo.bytes) });
+  await form.locator("textarea[name=text]").fill(words);
+  await form.locator("button[type=submit]").click();
+}
+
 async function walk(s: typeof SERVICES[number]) {
   const ctx = await browser.newContext({ viewport: { width: 390,
     height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1 });
@@ -117,9 +137,8 @@ async function walk(s: typeof SERVICES[number]) {
   await p.locator('[data-testid="chat-none"] button').click();
   await p.waitForSelector('[data-testid="reply"]', { timeout: 60_000 });
   await shot(p, `${s.id}-3-first-question`);
-  await p.fill("textarea[name=text]", STORY + " Yes to all of these. "
+  await firstMessage(p, s.intake, STORY + " Yes to all of these. "
     + "I like https://example.com/ and @walkcafe");
-  await p.locator('[data-testid="reply"] form button').first().click();
   await yesToEach(p);
   // the brief read back: the list of what will be delivered
   expect(await p.locator("main").innerText()).toContain("We deliver");

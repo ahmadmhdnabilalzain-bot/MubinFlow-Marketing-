@@ -1,0 +1,732 @@
+
+=== website ===
+CLIENT: We bake cakes.
+AGENT: Anything more?
+CLIENT: Honestly, no idea. fine. everyone
+  [the system to the agent] "offer" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.; "buyer" is too general: say what you
+    have and ask for exactly what is missing, with two answers from research
+    Tell them plainly what you understood and ask if that is their answer, about
+    one line to a message, and name it in `asksBack`; if they say it again or
+    confirm it, record it.; "whyUs" is too general: say what you have and ask
+    for exactly what is missing, with two answers from research Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
+AGENT: That does not tell me enough yet. What exactly do you offer, and to
+    whom?
+  [lines not closed] offer, buyer, whyUs
+  [payment page, after that] shut: Your website needs your logo. Do you have
+    one? Send it to us in the chat and we go on. If not, we design it first;
+    this order stays saved, with nothing to pay until then.
+CLIENT: yes. normal prices. سأرسله غدا
+  [the system to the agent] "whyUs" needs The reasons, in the client's
+    words; a yes or no alone is not it; "goal" stays open: the client will say
+    later, and the order waits for it; say what to come back with Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.; "references" needs Two or three, with what they like, or a
+    chosen direction; a yes or no alone is not it
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
+AGENT: That does not tell me enough yet. What exactly do you offer, and to
+    whom?
+  [lines not closed] offer, whyUs, goal, references
+  [payment page, after that] shut: Your website needs your logo. Do you have
+    one? Send it to us in the chat and we go on. If not, we design it first;
+    this order stays saved, with nothing to pay until then.
+CLIENT: بعدين. عادي. I will get back to you
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [not taken] you have put this twice in the same words: ask it another way,
+    with an example
+  [lines not closed] offer, buyer, whyUs, goal, feel
+  [payment page, after that] shut: Your website needs your logo. Do you have
+    one? Send it to us in the chat and we go on. If not, we design it first;
+    this order stays saved, with nothing to pay until then.
+CLIENT: We say zqcontactzq here. none. Custom birthday cakes and dessert
+    boxes, ordered online. We say zqactionzq here. We bake to order the same day
+    and deliver it ourselves. Families in Dubai ordering cakes for children's
+    birthdays. We say zqtodayzq here. We say zqannoyszq here. We say zqproofzq
+    here. nothing. https://www.instagram.com/flourandfig.bakes/. We say
+    zqservicestorieszq here, We say zqservicestorieszq here, We say
+    zqservicestorieszq here, We say zqservicestorieszq here, We say
+    zqservicestorieszq here, We say zqservicestorieszq here, We say
+    zqservicestorieszq here. We say zqtradenamezq here. We say zqserviceszq
+    here. We say zqsincezq here. We say zqsizezq here. We say zqbrancheszq here.
+    We say zqworrieszq here. We say zqrivalszq here. We say zqproofrightszq
+    here. 40 cake orders a month by June. We say zqmeasurezq here. We say
+    zqtriedzq here. We say zqownergoaheadzq here. We say zqrebrandzq here. We
+    say zqstorystartzq here, We say zqstorystartzq here, We say zqstorystartzq
+    here, We say zqstorystartzq here, We say zqstorystartzq here, We say
+    zqstorystartzq here, We say zqstorystartzq here. We say zqstepszq here, We
+    say zqstepszq here, We say zqstepszq here, We say zqstepszq here, We say
+    zqstepszq here, We say zqstepszq here, We say zqstepszq here. We say
+    zqonlyplannedzq here. We say zqyearaheadzq here, We say zqyearaheadzq here,
+    We say zqyearaheadzq here. We say zqpartnerzq here. We say zqopeningdatezq
+    here. We say zqpayhowzq here. We say zqguaranteezq here. We say zqmailboxzq
+    here. We say zqreferenceszq here. We say zqfeelzq here. film. We say
+    zqpictureszq here. We say zqlogofileszq here. We say zqbrandcolourszq here.
+    We say zqdislikezq here. We say zqpageszq here. We say zqtoolszq here.
+    English and Arabic. We say zqexportszq here. none. We say zqpriceszq here.
+    We say zqpagewordszq here. We say zqshopzq here. We say zqlegalpageszq here.
+    We say zqbookingzq here. We say zqformszq here. We say zqanalyticszq here.
+    We say zqextraszq here. We say zqnamespellingzq here. We say zqneverzq here.
+    We say zqpeoplezq here. We say zqaimediazq here. We say zqrightszq here. We
+    say zqpricevatzq here. We say zqbrandszq here. We say zqdomainzq here. We
+    say zqtrafficzq here. We say zqmaintainerzq here. We say zqlaunchzq here. We
+    say zqenquirieszq here. We say zqhostingzq here. We say zqmappinzq here. We
+    say zqaccessgiverzq here. We say zqapproverzq here. We say zqafterpaymentzq
+    here. We say zqreportszq here. We say zqdateagreedzq here. We say
+    zqlegalnamezq here. We say zqpublicphonezq here. We say zqpublicwhatsappzq
+    here. We say zqpublicemailzq here. We say zqpublicaddresszq here. We say
+    zqhourszq here. We say zqzonezq here. DED licence 100200, We say zqlicencezq
+    here. We say zqbilltozq here. We say zqclosedzq here. We say zqchangezq
+    here. We say zqservicedetailzq here. We say zqoldaddresseszq here. We say
+    zqarabiccheckzq here. We say zqpermitszq here. Like @flourandfig. [attaches
+    logo.svg]
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] not ready:
+    https://instagram.com/flourandfig.bakes had not been opened; it has been
+    now: web_open gives it, ask the client nothing about that. keep a brief
+    section headed "What we understood from your pages" with, for each page
+    read, one line: its address and what you understood: how it looks on a phone
+    and a computer, how old it seems (only what the page shows), the services
+    and the sector; then tell the client in `say` what you understood (still to
+    write: https://instagram.com/flourandfig.bakes)
+AGENT: We deliver: a short list. Shall I send it? You see the sketch before
+    we bake, instead of hoping it matches
+  [payment page, before the yes] shut: Your order is saved and waits for
+    you. Before you pay, come back with: your yes to the list of what you will
+    get; your confirmation of the website answers.
+CLIENT: [pressed Approve]
+  [in the brief approved] What we understood from your pages:
+    flourandfig.ae: a plain page on a phone and a computer, its age cannot be
+    told, custom cakes, food
+    sector.\nhttps://www.instagram.com/flourandfig.bakes/: a plain page on a
+    phone and a computer, its age cannot be told, custom cakes, food
+    sector.\nYou like @flourandfig: warm close photos\nWe deliver:\na short
+    list"
+  [payment page, after the real answers and the yes] OPEN
+
+=== logo-identity ===
+CLIENT: We bake cakes.
+AGENT: Anything more?
+CLIENT: Honestly, no idea. fine. everyone
+  [the system to the agent] "offer" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.; "buyer" is too general: say what you
+    have and ask for exactly what is missing, with two answers from research
+    Tell them plainly what you understood and ask if that is their answer, about
+    one line to a message, and name it in `asksBack`; if they say it again or
+    confirm it, record it.; "whyUs" is too general: say what you have and ask
+    for exactly what is missing, with two answers from research Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
+AGENT: That does not tell me enough yet. What exactly do you offer, and to
+    whom?
+  [lines not closed] offer, buyer, whyUs
+  [payment page, after that] shut: Your order is saved and waits for you.
+    Before you pay, come back with: What the business does, in the client's
+    words; What the mark must do; Why customers choose this business; Who buys
+    and who decides; What buyers use or do before they come to the client; What
+    annoys buyers about that way; Proof we
+CLIENT: yes. normal prices. سأرسله غدا
+  [the system to the agent] "whyUs" needs The reasons, in the client's
+    words; a yes or no alone is not it; "goal" stays open: the client will say
+    later, and the order waits for it; say what to come back with Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.; "references" needs Two or three, with what they like, or a
+    chosen direction; a yes or no alone is not it
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
+AGENT: That does not tell me enough yet. What exactly do you offer, and to
+    whom?
+  [lines not closed] offer, whyUs, goal, references
+  [payment page, after that] shut: Your order is saved and waits for you.
+    Before you pay, come back with: What the business does, in the client's
+    words; What the mark must do; Why customers choose this business; Who buys
+    and who decides; What buyers use or do before they come to the client; What
+    annoys buyers about that way; Proof we
+CLIENT: بعدين. عادي. I will get back to you
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [not taken] you have put this twice in the same words: ask it another way,
+    with an example
+  [lines not closed] offer, buyer, whyUs, goal, feel
+  [payment page, after that] shut: Your order is saved and waits for you.
+    Before you pay, come back with: What the business does, in the client's
+    words; What the mark must do; Why customers choose this business; Who buys
+    and who decides; What buyers use or do before they come to the client; What
+    annoys buyers about that way; Proof we
+CLIENT: We say zqcontactzq here. Custom birthday cakes and dessert boxes,
+    ordered online. 40 cake orders a month by June. We bake to order the same
+    day and deliver it ourselves. Families in Dubai ordering cakes for
+    children's birthdays. We say zqtodayzq here. We say zqannoyszq here. We say
+    zqproofzq here. nothing. We say zqnamestoryzq here. We say zqstorystartzq
+    here, We say zqstorystartzq here, We say zqstorystartzq here, We say
+    zqstorystartzq here, We say zqstorystartzq here, We say zqstorystartzq here,
+    We say zqstorystartzq here. We say zqstepszq here, We say zqstepszq here, We
+    say zqstepszq here, We say zqstepszq here, We say zqstepszq here, We say
+    zqstepszq here, We say zqstepszq here. We say zqservicestorieszq here, We
+    say zqservicestorieszq here, We say zqservicestorieszq here, We say
+    zqservicestorieszq here, We say zqservicestorieszq here, We say
+    zqservicestorieszq here, We say zqservicestorieszq here. We say
+    zqonlyplannedzq here. We say zqyearaheadzq here, We say zqyearaheadzq here,
+    We say zqyearaheadzq here. https://www.instagram.com/flourandfig.bakes/.
+    Custom cakes, Cupcakes. We say zqtradenamezq here. We say zqsincezq here. We
+    say zqsizezq here. We say zqbrancheszq here. We say zqworrieszq here. We say
+    zqrivalszq here. We say zqproofrightszq here. We say zqmeasurezq here. We
+    say zqtriedzq here. We say zqownergoaheadzq here. We say zqrebrandzq here.
+    We say zqpartnerzq here. We say zqopeningdatezq here. We say zqpayhowzq
+    here. We say zqguaranteezq here. We say zqmailboxzq here. We say
+    zqreferenceszq here. We say zqfeelzq here. We say zqmarkkindzq here. We say
+    zqexistingzq here. We say zqleadscriptzq here. We say zqlogofileszq here. We
+    say zqbrandcolourszq here. We say zqdislikezq here. We say zqpictureszq
+    here. Demo Bakery / مخبز ديمو. We say zqusageszq here. We say zqavoidzq
+    here. We say zqoldmarkzq here. We say zqrivallogoszq here. English and
+    Arabic. none. We say zqnamespellingzq here. We say zqneverzq here. We say
+    zqpeoplezq here. We say zqaimediazq here. We say zqrightszq here. We say
+    zqpricevatzq here. We say zqbrandszq here. We say zqapproverzq here. We say
+    zqfileszq here. We say zqlaunchzq here. We say zqaccessgiverzq here. We say
+    zqafterpaymentzq here. We say zqreportszq here. We say zqdateagreedzq here.
+    Demo Bakery / مخبز ديمو. We say zqpublicaddresszq here. +971 4 000 0000.
+    hello@demo-bakery.example. none. We say zqaboutzq here. We say zqtrademarkzq
+    here. We say zqpublicwhatsappzq here. We say zqhourszq here. We say zqzonezq
+    here. DED licence 100200, We say zqlicencezq here. We say zqbilltozq here.
+    We say zqclosedzq here. We say zqarabiccheckzq here. We say
+    zqlicencenumberzq here. مخبز منزلي للكعك المخصص. كعك مخصص، كب كيك. القوز،
+    دبي. We say zqauthorityarzq here. We say zqstampyeszq here. We say
+    zqwordingapprovedzq here. We say zqcardszq here. We say zqemailsignaturezq
+    here. We say zqstampzq here. We say zqletterheadzq here. We say
+    zqpresentationzq here. We say zqpermitszq here. Like @flourandfig.
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] not ready:
+    https://instagram.com/flourandfig.bakes had not been opened; it has been
+    now: web_open gives it, ask the client nothing about that. keep a brief
+    section headed "What we understood from your pages" with, for each page
+    read, one line: its address and what you understood: how it looks on a phone
+    and a computer, how old it seems (only what the page shows), the services
+    and the sector; then tell the client in `say` what you understood (still to
+    write: https://instagram.com/flourandfig.bakes)
+AGENT: We deliver: a short list. Shall I send it? You see the sketch before
+    we bake, instead of hoping it matches Stamp: not in this delivery. It waits
+    for your licence number and authority and your yes to the exact words it
+    will carry.
+  [payment page, before the yes] shut: Your order is saved and waits for
+    you. Before you pay, come back with: your yes to the list of what you will
+    get; your confirmation of the logo identity answers.
+CLIENT: [pressed Approve]
+  [in the brief approved] What we understood from your pages:
+    flourandfig.ae: a plain page on a phone and a computer, its age cannot be
+    told, custom cakes, food
+    sector.\nhttps://www.instagram.com/flourandfig.bakes/: a plain page on a
+    phone and a computer, its age cannot be told, custom cakes, food
+    sector.\nYou like @flourandfig: warm close photos\nWe deliver:\na short
+    list\nStamp: not in this delivery. It waits for your licence number and aut
+  [payment page, after the real answers and the yes] OPEN
+
+=== organic-social ===
+CLIENT: We bake cakes.
+AGENT: Anything more?
+CLIENT: Honestly, no idea. fine. everyone
+  [the system to the agent] "offer" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.; "buyer" is too general: say what you
+    have and ask for exactly what is missing, with two answers from research
+    Tell them plainly what you understood and ask if that is their answer, about
+    one line to a message, and name it in `asksBack`; if they say it again or
+    confirm it, record it.; "whyUs" is too general: say what you have and ask
+    for exactly what is missing, with two answers from research Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
+AGENT: That does not tell me enough yet. What exactly do you offer, and to
+    whom?
+  [lines not closed] offer, buyer, whyUs
+  [payment page, after that] shut: Your content needs your logo. Do you have
+    one? Send it to us in the chat and we go on. If not, we design it first;
+    this order stays saved, with nothing to pay until then.
+CLIENT: yes. normal prices. سأرسله غدا
+  [the system to the agent] "whyUs" needs The reasons, in the client's
+    words; a yes or no alone is not it; "goal" stays open: the client will say
+    later, and the order waits for it; say what to come back with Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.; "references" needs Two or three, with what they like, or a
+    chosen direction; a yes or no alone is not it
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
+AGENT: That does not tell me enough yet. What exactly do you offer, and to
+    whom?
+  [lines not closed] offer, whyUs, goal, references
+  [payment page, after that] shut: Your content needs your logo. Do you have
+    one? Send it to us in the chat and we go on. If not, we design it first;
+    this order stays saved, with nothing to pay until then.
+CLIENT: بعدين. عادي. I will get back to you
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [not taken] you have put this twice in the same words: ask it another way,
+    with an example
+  [lines not closed] offer, buyer, whyUs, goal, feel
+  [payment page, after that] shut: Your content needs your logo. Do you have
+    one? Send it to us in the chat and we go on. If not, we design it first;
+    this order stays saved, with nothing to pay until then.
+CLIENT: We say zqcontactzq here. flourandfig.ae. Custom birthday cakes and
+    dessert boxes, ordered online. 40 cake orders a month by June. We say
+    zqaudiencezq here. We bake to order the same day and deliver it ourselves.
+    Families in Dubai ordering cakes for children's birthdays. We say zqtodayzq
+    here. We say zqannoyszq here. We say zqproofzq here. nothing. We say
+    zqtradenamezq here. We say zqserviceszq here. We say zqsincezq here. We say
+    zqsizezq here. We say zqbrancheszq here. We say zqworrieszq here. We say
+    zqrivalszq here. We say zqproofrightszq here. We say zqmeasurezq here. We
+    say zqtriedzq here. We say zqownergoaheadzq here. We say zqrebrandzq here.
+    We say zqstorystartzq here, We say zqstorystartzq here, We say
+    zqstorystartzq here, We say zqstorystartzq here, We say zqstorystartzq here,
+    We say zqstorystartzq here, We say zqstorystartzq here. We say zqstepszq
+    here, We say zqstepszq here, We say zqstepszq here, We say zqstepszq here,
+    We say zqstepszq here, We say zqstepszq here, We say zqstepszq here. We say
+    zqservicestorieszq here, We say zqservicestorieszq here, We say
+    zqservicestorieszq here, We say zqservicestorieszq here, We say
+    zqservicestorieszq here, We say zqservicestorieszq here, We say
+    zqservicestorieszq here. We say zqonlyplannedzq here. We say zqyearaheadzq
+    here, We say zqyearaheadzq here, We say zqyearaheadzq here. We say
+    zqpartnerzq here. We say zqopeningdatezq here. We say zqpayhowzq here. We
+    say zqguaranteezq here. We say zqmailboxzq here. We say zqreferenceszq here.
+    We say zqfeelzq here. We say zqlogofileszq here. We say zqbrandcolourszq
+    here. We say zqdislikezq here. We say zqpictureszq here. We say zqchannelszq
+    here. We say zqcadencezq here. English and Arabic. We say zqcommunityzq
+    here. 12. We say zqsubjectszq here. We say zqnevertouchzq here. We say
+    zqshowproductszq here. We say zqvoicezq here. We say zqmediazq here. We say
+    zqhistoryzq here. We say zqmusiczq here. We say zqpublisherzq here. We say
+    zqoccasionszq here. We say zqpromotionszq here. We say zqnamespellingzq
+    here. We say zqneverzq here. We say zqpeoplezq here. We say zqaimediazq
+    here. We say zqrightszq here. We say zqpricevatzq here. We say zqbrandszq
+    here. We say zqaccesszq here. We say zqapprovalszq here. We say zqlaunchzq
+    here. We say zqfirstpiecezq here. We say zqfootagezq here. We say
+    zqotherposterzq here. We say zqsignincodezq here. We say zqcomplaintszq
+    here. We say zqaccessgiverzq here. We say zqapproverzq here. We say
+    zqafterpaymentzq here. We say zqreportszq here. We say zqdateagreedzq here.
+    We say zqtermzq here. We say zqcalendarzq here. We say zqlegalnamezq here.
+    We say zqpublicphonezq here. We say zqpublicwhatsappzq here. We say
+    zqpublicemailzq here. We say zqpublicaddresszq here. We say zqhourszq here.
+    We say zqzonezq here. DED licence 100200, We say zqlicencezq here. We say
+    zqbilltozq here. We say zqclosedzq here. We say zqvideosplitzq here. We say
+    zqarabiccheckzq here. We say zqpermitszq here. Like @flourandfig. [attaches
+    logo.svg]
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] not ready: https://flourandfig.ae had not been
+    opened; it has been now: web_open gives it, ask the client nothing about
+    that. keep a brief section headed "What we understood from your pages" with,
+    for each page read, one line: its address and what you understood: how it
+    looks on a phone and a computer, how old it seems (only what the page
+    shows), the services and the sector; then tell the client in `say` what you
+    understood (still to write: https://flourandfig.ae)
+AGENT: We deliver: a short list. Shall I send it? You see the sketch before
+    we bake, instead of hoping it matches
+  [payment page, before the yes] shut: Your content order needs its form
+    first: your platforms and handles, your goal and your package. Fill it in,
+    then pay.
+CLIENT: [pressed Approve]
+  [in the brief approved] What we understood from your pages:
+    flourandfig.ae: a plain page on a phone and a computer, its age cannot be
+    told, custom cakes, food
+    sector.\nhttps://www.instagram.com/flourandfig.bakes/: a plain page on a
+    phone and a computer, its age cannot be told, custom cakes, food
+    sector.\nYou like @flourandfig: warm close photos\nWe deliver:\na short
+    list"
+  [payment page, after the real answers and the yes] OPEN
+
+=== search-optimisation ===
+CLIENT: We bake cakes.
+AGENT: Anything more?
+CLIENT: Honestly, no idea. fine. everyone
+  [the system to the agent] "offer" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.; "buyer" is too general: say what you
+    have and ask for exactly what is missing, with two answers from research
+    Tell them plainly what you understood and ask if that is their answer, about
+    one line to a message, and name it in `asksBack`; if they say it again or
+    confirm it, record it.; "whyUs" is too general: say what you have and ask
+    for exactly what is missing, with two answers from research Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
+AGENT: That does not tell me enough yet. What exactly do you offer, and to
+    whom?
+  [lines not closed] offer, buyer, whyUs
+  [payment page, after that] shut: Your search order needs its form first:
+    your site, sector, areas, goals and languages. Fill it in, then pay.
+CLIENT: yes. normal prices. سأرسله غدا
+  [the system to the agent] "whyUs" needs The reasons, in the client's
+    words; a yes or no alone is not it; "goal" stays open: the client will say
+    later, and the order waits for it; say what to come back with Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.; "references" needs Two or three, with what they like, or a
+    chosen direction; a yes or no alone is not it
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
+AGENT: That does not tell me enough yet. What exactly do you offer, and to
+    whom?
+  [lines not closed] offer, whyUs, goal, references
+  [payment page, after that] shut: Your search order needs its form first:
+    your site, sector, areas, goals and languages. Fill it in, then pay.
+CLIENT: بعدين. عادي. I will get back to you
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [not taken] you have put this twice in the same words: ask it another way,
+    with an example
+  [lines not closed] offer, buyer, whyUs, goal, feel
+  [payment page, after that] shut: Your search order needs its form first:
+    your site, sector, areas, goals and languages. Fill it in, then pay.
+CLIENT: We say zqcontactzq here. Custom birthday cakes and dessert boxes,
+    ordered online. 40 cake orders a month by June. We bake to order the same
+    day and deliver it ourselves. Families in Dubai ordering cakes for
+    children's birthdays. We say zqtodayzq here. We say zqannoyszq here. We say
+    zqproofzq here. nothing. flourandfig.ae. We say zqearlierworkzq here. We say
+    zqvaluezq here. We say zqoldnameszq here.
+    https://www.instagram.com/flourandfig.bakes/. We say zqtradenamezq here. We
+    say zqserviceszq here. We say zqsincezq here. We say zqsizezq here. We say
+    zqbrancheszq here. We say zqworrieszq here. We say zqrivalszq here. We say
+    zqproofrightszq here. We say zqmeasurezq here. We say zqtriedzq here. We say
+    zqownergoaheadzq here. We say zqrebrandzq here. We say zqstorystartzq here,
+    We say zqstorystartzq here, We say zqstorystartzq here, We say
+    zqstorystartzq here, We say zqstorystartzq here, We say zqstorystartzq here,
+    We say zqstorystartzq here. We say zqstepszq here, We say zqstepszq here, We
+    say zqstepszq here, We say zqstepszq here, We say zqstepszq here, We say
+    zqstepszq here, We say zqstepszq here. We say zqservicestorieszq here, We
+    say zqservicestorieszq here, We say zqservicestorieszq here, We say
+    zqservicestorieszq here, We say zqservicestorieszq here, We say
+    zqservicestorieszq here, We say zqservicestorieszq here. We say
+    zqonlyplannedzq here. We say zqyearaheadzq here, We say zqyearaheadzq here,
+    We say zqyearaheadzq here. We say zqpartnerzq here. We say zqopeningdatezq
+    here. We say zqpayhowzq here. We say zqguaranteezq here. We say zqmailboxzq
+    here. We say zqreferenceszq here. We say zqfeelzq here. We say zqlogofileszq
+    here. We say zqbrandcolourszq here. We say zqdislikezq here. We say
+    zqpictureszq here. We say zqprioritieszq here. We say zqlocationszq here.
+    English and Arabic. We say zqlistingzq here. We say zqwordszq here. We say
+    zqavoidtermszq here. We say zqexpertszq here. We say zqnositezq here. We say
+    zqdirectorieszq here. We say zqvolumezq here. We say zqnamespellingzq here.
+    We say zqneverzq here. We say zqpeoplezq here. We say zqaimediazq here. We
+    say zqrightszq here. We say zqpricevatzq here. We say zqbrandszq here. We
+    say zqdeveloperzq here. We say zqlaunchzq here. We say zqtoolszq here. We
+    say zqapprovalszq here. We say zqaccessgiverzq here. We say zqapproverzq
+    here. We say zqafterpaymentzq here. We say zqreportszq here. We say
+    zqdateagreedzq here. We say zqtermzq here. We say zqcalendarzq here. We say
+    zqlegalnamezq here. We say zqpublicphonezq here. We say zqpublicwhatsappzq
+    here. We say zqpublicemailzq here. We say zqpublicaddresszq here. We say
+    zqhourszq here. We say zqzonezq here. DED licence 100200, We say zqlicencezq
+    here. We say zqbilltozq here. We say zqclosedzq here. We say zqarabiccheckzq
+    here. We say zqpermitszq here. Like @flourandfig. [attaches logo.svg]
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] not ready: https://flourandfig.ae,
+    https://instagram.com/flourandfig.bakes had not been opened; it has been
+    now: web_open gives it, ask the client nothing about that. keep a brief
+    section headed "What we understood from your pages" with, for each page
+    read, one line: its address and what you understood: how it looks on a phone
+    and a computer, how old it seems (only what the page shows), the services
+    and the sector; then tell the client in `say` what you understood (still to
+    write: https://flourandfig.ae, https://instagram.com/flourandfig.bakes)
+AGENT: We deliver: a short list. Shall I send it? You see the sketch before
+    we bake, instead of hoping it matches
+  [payment page, before the yes] shut: Your search order needs its form
+    first: your site, sector, areas, goals and languages. Fill it in, then pay.
+CLIENT: [pressed Approve]
+  [in the brief approved] What we understood from your pages:
+    flourandfig.ae: a plain page on a phone and a computer, its age cannot be
+    told, custom cakes, food
+    sector.\nhttps://www.instagram.com/flourandfig.bakes/: a plain page on a
+    phone and a computer, its age cannot be told, custom cakes, food
+    sector.\nYou like @flourandfig: warm close photos\nWe deliver:\na short
+    list"
+  [payment page, after the real answers and the yes] OPEN
+
+=== paid-social ===
+CLIENT: We bake cakes.
+AGENT: Anything more?
+CLIENT: Honestly, no idea. fine. everyone
+  [the system to the agent] "offer" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.; "buyer" is too general: say what you
+    have and ask for exactly what is missing, with two answers from research
+    Tell them plainly what you understood and ask if that is their answer, about
+    one line to a message, and name it in `asksBack`; if they say it again or
+    confirm it, record it.; "whyUs" is too general: say what you have and ask
+    for exactly what is missing, with two answers from research Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
+AGENT: That does not tell me enough yet. What exactly do you offer, and to
+    whom?
+  [lines not closed] offer, buyer, whyUs
+  [payment page, after that] shut: Your ads need your logo. Do you have one?
+    Send it to us in the chat and we go on. If not, we design it first; this
+    order stays saved, with nothing to pay until then.
+CLIENT: yes. normal prices. سأرسله غدا
+  [the system to the agent] "whyUs" needs The reasons, in the client's
+    words; a yes or no alone is not it; "goal" stays open: the client will say
+    later, and the order waits for it; say what to come back with Tell them
+    plainly what you understood and ask if that is their answer, about one line
+    to a message, and name it in `asksBack`; if they say it again or confirm it,
+    record it.; "references" needs Two or three, with what they like, or a
+    chosen direction; a yes or no alone is not it
+  [the system to the agent] you asked about a line sent back: name it in
+    `asksBack`
+AGENT: That does not tell me enough yet. What exactly do you offer, and to
+    whom?
+  [lines not closed] offer, whyUs, goal, references
+  [payment page, after that] shut: Your ads need your logo. Do you have one?
+    Send it to us in the chat and we go on. If not, we design it first; this
+    order stays saved, with nothing to pay until then.
+CLIENT: بعدين. عادي. I will get back to you
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [the system to the agent] "feel" is not answered yet: say what is missing
+    and ask again Tell them plainly what you understood and ask if that is their
+    answer, about one line to a message, and name it in `asksBack`; if they say
+    it again or confirm it, record it.
+you have put this twice in the same words: ask it another way, with an
+    example
+  [not taken] you have put this twice in the same words: ask it another way,
+    with an example
+  [lines not closed] offer, buyer, whyUs, goal, feel
+  [payment page, after that] shut: Your ads need your logo. Do you have one?
+    Send it to us in the chat and we go on. If not, we design it first; this
+    order stays saved, with nothing to pay until then.
+CLIENT: We say zqcontactzq here. Custom birthday cakes and dessert boxes,
+    ordered online. 40 cake orders a month by June. We bake to order the same
+    day and deliver it ourselves. Families in Dubai ordering cakes for
+    children's birthdays. We say zqtodayzq here. We say zqannoyszq here. We say
+    zqproofzq here. nothing. We say zqtradenamezq here. We say zqserviceszq
+    here. We say zqsincezq here. We say zqsizezq here. We say zqbrancheszq here.
+    We say zqworrieszq here. We say zqrivalszq here. We say zqproofrightszq
+    here. We say zqmeasurezq here. We say zqtriedzq here. We say
+    zqownergoaheadzq here. We say zqrebrandzq here. We say zqstorystartzq here,
+    We say zqstorystartzq here, We say zqstorystartzq here, We say
+    zqstorystartzq here, We say zqstorystartzq here, We say zqstorystartzq here,
+    We say zqstorystartzq here. We say zqstepszq here, We say zqstepszq here, We
+    say zqstepszq here, We say zqstepszq here, We say zqstepszq here, We say
+    zqstepszq here, We say zqstepszq here. We say zqservicestorieszq here, We
+    say zqservicestorieszq here, We say zqservicestorieszq here, We say
+    zqservicestorieszq here, We say zqservicestorieszq here, We say
+    zqservicestorieszq here, We say zqservicestorieszq here. We say
+    zqonlyplannedzq here. We say zqyearaheadzq here, We say zqyearaheadzq here,
+    We say zqyearaheadzq here. We say zqpartnerzq here. We say zqopeningdatezq
+    here. We say zqpayhowzq here. We say zqguaranteezq here. We say zqmailboxzq
+    here. flourandfig.ae. https://www.instagram.com/flourandfig.bakes/. We say
+    zqhistoryzq here. We say zqcapacityzq here. We say zqreferenceszq here. We
+    say zqfeelzq here. We say zqlogofileszq here. We say zqbrandcolourszq here.
+    We say zqdislikezq here. We say zqpictureszq here. instagram. We say
+    zqbudgetzq here. We say zqaudiencezq here. English and Arabic. We say
+    zqnamespellingzq here. We say zqneverzq here. We say zqpeoplezq here. We say
+    zqaimediazq here. We say zqrightszq here. We say zqpricevatzq here. We say
+    zqbrandszq here. We say zqpromotezq here. We say zqansweringzq here. We say
+    zqmediazq here. We say zqemirateszq here. We say zqrundateszq here. We say
+    zqidentityzq here. We say zqverificationzq here. We say zqleadformzq here.
+    We say zqwhatsappcheckzq here. We say zqmaxcostzq here. We say zqcampaignszq
+    here. We say zqkeywordszq here. We say zqcataloguezq here. We say
+    zqsiteeditorzq here. We say zqpauserulezq here. We say zqdestinationzq here.
+    We say zqaccesszq here. We say zqlaunchzq here. We say zqaccessgiverzq here.
+    We say zqapproverzq here. We say zqafterpaymentzq here. We say zqreportszq
+    here. We say zqdateagreedzq here. We say zqtermzq here. We say zqcalendarzq
+    here. We say zqtrackingzq here. We say zqadaccountszq here. We say
+    zqadapproverzq here. We say zqlegalnamezq here. We say zqpublicphonezq here.
+    We say zqpublicwhatsappzq here. We say zqpublicemailzq here. We say
+    zqpublicaddresszq here. We say zqhourszq here. We say zqzonezq here. DED
+    licence 100200, We say zqlicencezq here. We say zqbilltozq here. We say
+    zqclosedzq here. We say zqarabiccheckzq here. We say zqmetapagezq here. We
+    say zqtiktokidentityzq here. We say zqsnapchatprofilezq here. We say
+    zqlinkedinpagezq here. We say zqyoutubefilmzq here. We say
+    zqyoutubefilmsamezq here. We say zqxpaymentzq here. We say zqredditsetupzq
+    here. We say zqpermitszq here. Like @flourandfig. [attaches logo.svg]
+  [the system to the agent] you have put this twice in the same words: ask
+    it another way, with an example
+  [the system to the agent] not ready: https://flourandfig.ae,
+    https://instagram.com/flourandfig.bakes had not been opened; it has been
+    now: web_open gives it, ask the client nothing about that. keep a brief
+    section headed "What we understood from your pages" with, for each page
+    read, one line: its address and what you understood: how it looks on a phone
+    and a computer, how old it seems (only what the page shows), the services
+    and the sector; then tell the client in `say` what you understood (still to
+    write: https://flourandfig.ae, https://instagram.com/flourandfig.bakes)
+AGENT: We deliver: a short list. Shall I send it? You see the sketch before
+    we bake, instead of hoping it matches
+  [payment page, before the yes] shut: Your ads order needs its form first:
+    the platforms you want, your goal, where in the UAE, the languages and your
+    own monthly ad budget. Fill it in, then pay.
+CLIENT: [pressed Approve]
+  [in the brief approved] What we understood from your pages:
+    flourandfig.ae: a plain page on a phone and a computer, its age cannot be
+    told, custom cakes, food
+    sector.\nhttps://www.instagram.com/flourandfig.bakes/: a plain page on a
+    phone and a computer, its age cannot be told, custom cakes, food
+    sector.\nYou like @flourandfig: warm close photos\nWe deliver:\na short
+    list"
+  [payment page, after the real answers and the yes] OPEN

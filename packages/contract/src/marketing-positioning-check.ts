@@ -168,10 +168,10 @@ export function marketingPositioningFaults(p: MarketingPositioning,
 }
 
 // an answer that means everybody: matches "everyone" and "all ages",
-// rejects "owners of small fleets"
+// rejects "owners of small fleets" and "everyone who owns a cat"
 const ANYONE = new RegExp("\\b(every ?one|any ?one|every ?body|any ?body|"
   + "all (people|customers|kinds|types|ages|businesses)|general public|"
-  + "the public)\\b", "i");
+  + "the public)\\b(?! (who|whose|with|that) )", "i");
 // a client who cannot say: matches "not sure" and "I don't know",
 // rejects "sure thing"
 const UNSURE = new RegExp("\\b(not sure|don'?t know|do not know|no idea|"

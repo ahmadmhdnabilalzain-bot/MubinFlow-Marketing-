@@ -227,11 +227,14 @@ async function shownRow(card, k, d, paid, mine) {
   // a ruling counts for the bytes it was given on, and no other
   const ruled = (p) => (paid.verdict?.on?.includes(p.print)
     ? paid.verdict : undefined);
-  // a handed picture that was judged is the card, over any ruling
+  // a ruling that stands, or was taken back, waits for no reader's yes
+  if (last?.stands) mine().forEach((p) => delete p.unmet);
+  // a picture accepted on the ruling is the card, over any ruling
   const lifted = (p) => p.judged
     || (ruled(p)?.stands && !keptRefused(last));
   const against = (p) => (lifted(p) && !open.length ? heldOf(p)
     : [...open, ...p.faults,
+      ...(p.unmet ? ['the reader has not passed it on the ruling'] : []),
       ...(ruled(p) && !p.judged ? [`ruled: ${ruled(p).words}`] : [])]);
   let shown = mine().findLast((p) => p.judged) ?? best(mine());
   if (against(shown).length && owed(paid, [k.talks])) {

@@ -27,6 +27,7 @@ export const FLOOR: Walk = {
   publicAddress: line("publicAddress"), publicPhone: line("publicPhone"),
   publicEmail: line("publicEmail"), services: line("services"),
   logoFiles: line("logoFiles"), references: line("references"),
+  permits: line("permits"),
   names: logo("names"), website: logo("website"), about: logo("about"),
   aboutAr: logo("aboutAr"), servicesAr: logo("servicesAr"),
   addressAr: logo("addressAr"), authorityAr: logo("authorityAr"),

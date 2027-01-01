@@ -12,7 +12,8 @@
    "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact",
+     "id": "contact", "named": true,
+      
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
@@ -54,14 +55,14 @@
     },
     {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
-     "id": "proof",
+     "id": "proof", "takesNone": true,
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
      ]
     },
     {
-     "id": "notReady",
+     "id": "notReady", "takesNone": true,
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
@@ -89,7 +90,7 @@
      ]
     },
     {
-     "id": "assets",
+     "id": "assets", "takesNone": true,
      "en": ["Do you have ad copy already written? Send it, or say", "none."]
     }
    ]
@@ -152,7 +153,8 @@
      "inHand": "Owner named and agreement to connect", "answer": "consent",
      "ownYes": true
     },
-    {"id": "launch", "en": ["By what date should the first ads run?"]}
+    {"id": "launch", "takesNone": true,
+    "en": ["By what date should the first ads run?"]}
    ]
   },
   {"id": "local-details", "title": {"en": "Local details"}, "questions": []}

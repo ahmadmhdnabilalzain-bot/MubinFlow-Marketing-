@@ -63,6 +63,15 @@ export const MARKETING_INTAKE_LINE = {
   /** At least one must be named: "none" does not close it. */
   oneAtLeast: z.boolean().optional(),
   minWords: z.number().int().min(1).max(60).optional(),
+  /** The line picks from a known set: "all" answers it. */
+  takesAll: z.boolean().optional(),
+  /** "None" is a real answer to this line. */
+  takesNone: z.boolean().optional(),
+  /** The answer is a name: only a whole put-off is refused. */
+  named: z.boolean().optional(),
+  /** Added to the set after records had been confirmed: a confirmed
+   * record is not held for it. */
+  addedLater: z.boolean().optional(),
   /** Asking is the must: whatever the client answers closes it. */
   free: z.boolean().optional(),
   /** The answer names exactly one of these. */

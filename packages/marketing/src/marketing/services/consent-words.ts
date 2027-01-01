@@ -2,13 +2,14 @@
 // client said: they can stop a use, never grant one, and never keep a
 // no. A refusal word with a word for a picture or a person, in a message
 // the agent did not declare, holds it in doubt.
+import { MARKETING_APOSTROPHES } from "./intake-words";
 
 /** One spelling of each letter, no harakat, one space, lower case. */
 export function marketingPlain(words: string): string {
   return words.normalize("NFKC").toLowerCase()
     .replace(/[\u064b-\u065f\u0670\u0640]/g, "")
     .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
-    .replace(/[\u2019\u02bc]/g, "'").replace(/\s+/g, " ").trim();
+    .replace(MARKETING_APOSTROPHES, "'").replace(/\s+/g, " ").trim();
 }
 
 const word = (list: string) => new RegExp(`(^|[^\\p{L}])(${list})`

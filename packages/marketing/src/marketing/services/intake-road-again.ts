@@ -22,7 +22,7 @@ export function marketingRoadLeft(st: State, order: string,
   at: string): State {
   const { safeRoad, ...rest } = marketingUnconfirmed(st);
   return { ...rest, order, earlier: [...st.earlier ?? [], st.order],
-    turns: [...st.turns, { from: "client", at,
+    turns: [...st.turns, { from: "client", at, event: true,
     text: "[the client ordered this service again]" },
   ...safeRoad?.again?.words ?? []] };
 }

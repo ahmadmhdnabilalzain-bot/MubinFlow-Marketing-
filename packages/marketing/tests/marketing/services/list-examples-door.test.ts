@@ -11,7 +11,7 @@ import { marketingFloorOf }
   from "../../../src/marketing/services/intake-chat-floor";
 import { marketingListMissing }
   from "../../../src/marketing/services/list-missing";
-import { giveList } from "./list-kit";
+import { giveList, readWhole } from "./list-kit";
 
 const EXAMPLES = /example/;
 type Service = (typeof MARKETING_SIGNUP_SERVICES)[number];
@@ -23,10 +23,11 @@ async function unasked(service: Service) {
     get: async (_c: string, n: string, key: string) =>
       // an ads order's budget yes is a must of its own (4gr)
       n === "signup-order"
-        ? { ok: true as const, record: { adYes: { aed: 1000 } } }
+        ? { ok: true as const,
+          record: { adYes: { aed: 1000 }, briefYes: {} } }
         : record && key === marketingChatKey("c", service)
         ? { ok: true as const, record, version: 1 }
-        : { ok: false as const },
+        : { ok: false as const, code: "not-found" as const },
     create: async (_c: string, _n: string, r: unknown) => {
       record = r;
       return { ok: true as const };
@@ -57,6 +58,7 @@ describe("the examples question at the payment door", () => {
       expect(filed.problems).toEqual([]);
       st.floor = filed.floor;
       // the answer changed the brief, so the client's yes is given anew
+      readWhole(st);
       st.briefYes = { ...st.briefYes, hash: marketingBriefHash(st) };
       expect(await marketingListMissing(store, "c", service, "o1"))
         .toEqual([]);

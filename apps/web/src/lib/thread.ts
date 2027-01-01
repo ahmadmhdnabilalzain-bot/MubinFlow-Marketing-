@@ -21,7 +21,9 @@ export type ThreadEntry = {
   download: { job: string; version: number; name: string; bytes: number;
     sha256: string; url: string; of: Delivered } | null;
 };
-type Turn = { from: "agent" | "client"; text: string; at: string };
+type Turn = { from: "agent" | "client"; text: string; at: string;
+  /** Our own note of something done: never shown. */
+  event?: true | undefined };
 /** What a delivery holds: the client's website, or files (posts, a logo
  * kit). Its button names what is downloaded. */
 type Delivered = "website" | "files";
@@ -81,10 +83,13 @@ export function withAsides<T extends { from: string; text: string }>(
 function turnsOf(kind: "intake" | "adjust", job: string | null,
   turns: Turn[], open: boolean): ThreadEntry[] {
   const last = turns.length - 1;
+  // numbered before our notes are left out, so an id never moves
   return turns.map((t, i) => ({ id: `${kind}:${job ?? "intake"}:${i}`,
-    at: t.at, kind, from: t.from === "agent" ? "agent" : "you",
+    at: t.at, kind, from: t.from === "agent" ? "agent" as const
+      : "you" as const,
     text: same(t.text), job, download: null, link: null,
-    unread: open && t.from === "agent" && i === last }));
+    unread: open && t.from === "agent" && i === last }))
+    .filter((_, i) => !turns[i]!.event);
 }
 
 /** What a queued message is, by the reason the flow gave it. */
