@@ -13,7 +13,10 @@ import { MARKETING_OTHERS, MARKETING_UNKNOWN, marketingPostFiles }
   from "./post-files";
 import { marketingClientRow } from "./consent-row";
 import { marketingNewDateRow } from "./date-row";
-import { marketingDatePassed } from "./given-back";
+import { marketingKeepDate, type MarketingMadePair }
+  from "./post-keep-date";
+import { marketingExportRowsOver, marketingMayMake, marketingPostedWith,
+  marketingSlotDue } from "./post-once";
 import {
   marketingPayloadHash, type MarketingAction, type MarketingPost,
   type MarketingStoredDocument,
@@ -46,8 +49,6 @@ export type MarketingMadePost = { slot: string; platform: string;
   /** Exports whose order cannot be told. */
   untold?: { subject: string; orders: string[] }[] };
 
-const gulf = (t: string) => new Date(Date.parse(`${t.replace(" ", "T")}:00Z`)
-  - 4 * HOUR).toISOString();
 const rows = (b: unknown, k: string): Record<string, any>[] =>
   Array.isArray((b as any)?.[k]) ? (b as any)[k] : [];
 
@@ -96,7 +97,7 @@ function wordsOf(copy: Doc, language: string): string | undefined {
   return seen.size ? [...seen].join("\n\n") : undefined;
 }
 
-type Made = { post: MarketingPost; action: MarketingAction };
+type Made = MarketingMadePair;
 
 type Parts = { words?: string | undefined; media: string[];
   rateClass?: MarketingPost["rateClass"];
@@ -110,7 +111,8 @@ function build(client: string, slot: Slot, cal: Doc, parts: Parts,
   const post = { id, client, platform: slot.platform, kind: parts.kind,
     ...(cal.jobNumber ? { jobNumber: cal.jobNumber } : {}),
     builtFrom: refs, media: parts.media,
-    ...(parts.words ? { words: parts.words } : {}), dueAt: gulf(slot.slot),
+    ...(parts.words ? { words: parts.words } : {}),
+    dueAt: marketingSlotDue(slot.slot),
     ...(parts.rateClass ? { rateClass: parts.rateClass } : {}),
     ...(parts.holds && Object.keys(parts.holds).length
       ? { holds: parts.holds } : {}),
@@ -197,38 +199,6 @@ async function keptBoth(s: MarketingStoreOps, client: string,
     ? { id: last.id, at: answer.record.asItWas?.at ?? last.at } : undefined;
 }
 
-function undate(m: Made) {
-  Object.assign(m.post, { undated: true });
-  const { state: _s, ...body } = m.post;
-  const { notAfter: _n, ...action } = m.action;
-  m.action = { ...action, silenceUntil: "never",
-    payload: { ...m.action.payload,
-      hash: marketingPayloadHash("post", body as never) } } as never;
-}
-
-/** A remake keeps a date a person gave, and one that waits for a date
- * still waits. True where this making leaves it without one. */
-function keepDate(m: Made, was: MarketingPost | undefined,
-  askedAt: string | undefined) {
-  if (was?.dated) {
-    Object.assign(m.post, { dueAt: was.dueAt, dated: true });
-    m.action = { ...m.action, dueAt: was.dueAt, notAfter:
-      new Date(Date.parse(was.dueAt) + 168 * HOUR).toISOString() };
-  }
-  const lifted = !!askedAt && marketingDatePassed(m.post.dueAt, askedAt);
-  if (was?.undated || lifted) {
-    if (was?.undated) Object.assign(m.post, { dueAt: was.dueAt });
-    delete (m.post as { dated?: true }).dated;
-    m.action = { ...m.action, dueAt: m.post.dueAt };
-    undate(m);
-  } else if (was?.dated) {
-    const { state: _s, ...body } = m.post;
-    m.action = { ...m.action, payload: { ...m.action.payload,
-      hash: marketingPayloadHash("post", body as never) } };
-  }
-  return lifted;
-}
-
 async function place(s: MarketingStoreOps, client: string, cal: Doc,
   slot: Slot, parts: Parts): Promise<MarketingMadePost> {
   const out = { slot: slot.id, platform: slot.platform };
@@ -252,9 +222,12 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
   const m = build(client, slot, cal, parts, id,
     again ? `${v}-${again.id.slice(0, 8)}` : v);
   // asked again after its time has passed: no date until a new one
-  const lifted = keepDate(m, have.ok ? have.record : undefined, again?.at);
+  const lifted = marketingKeepDate(m, have.ok ? have.record : undefined,
+    again?.at);
   if (lifted && !await marketingNewDateRow(s, client, again!.id, m.post,
     again!.at)) return { ...out, why: "its date row could not be raised" };
+  const other = await marketingPostedWith(s, client, id, m.post);
+  if (other) return { ...out, post: other };
   const w = have.ok ? await s.replace(client, "post", m.post, have.version)
     : await s.create(client, "post", m.post);
   if (!w.ok) return { ...out, why: w.message };
@@ -299,12 +272,12 @@ client: string): Promise<MarketingMadePost[]> {
   const out: MarketingMadePost[] = [];
   for (const cal of cals) {
     for (const slot of rows(cal.body, "postSlots") as Slot[]) {
-      const r = await store.transaction(client, async (tx) => {
+      if (!await marketingMayMake(store, client, cal, cals, slot)) continue;
+      await store.transaction(client, async (tx) => {
         const x = await one(tx, client, cal, docs, slot);
         out.push(x);
         return x.why ? marketingRefuse("not-made", x.why) : marketingOk();
       });
-      void r;
       const id = await marketingPostIdFor(store as never, client, cal, slot);
       await waitingOnFiles(store, client, cal, slot, out.at(-1), id);
       // outside the making, which a refusal rolls back
@@ -315,5 +288,7 @@ client: string): Promise<MarketingMadePost[]> {
       }
     }
   }
+  await marketingExportRowsOver(store as never, client,
+    new Date().toISOString());
   return out;
 }

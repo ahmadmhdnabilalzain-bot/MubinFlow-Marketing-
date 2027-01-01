@@ -55,6 +55,42 @@ describe("an order bought again", () => {
   });
 });
 
+describe("a start filed before tasks carried a job", () => {
+  it("counts for the one order: no second is queued", async () => {
+    const r = await rig(1);
+    await opened(r, 1);
+    const got: any = await r.ports.store.list(r.client, "task",
+      (t) => t.artifact === CAL);
+    // as filed then: no job in its id, none on the task
+    const { jobNumber: _j, ...task } = got.records[0].record;
+    const { marketingTaskId } = await import(
+      "../../../src/marketing/services/orchestrator-todo");
+    const old = { ...task, state: "done", id: marketingTaskId(r.client,
+      { ...START(CAL)[0]!, version: 1 } as never) };
+    const fresh = await rig(1);
+    expect((await fresh.ports.store.create(fresh.client, "task",
+      old as never)).ok).toBe(true);
+    await opened(fresh, 2);
+    const l: any = await fresh.ports.store.list(fresh.client, "task",
+      (t) => t.artifact === CAL);
+    expect(l.records.map((x: any) => x.record.id)).toEqual([old.id]);
+  });
+});
+
+describe("a job numbered a thousand or more", () => {
+  it("has a version of its own, from its whole number", async () => {
+    const r = await rig(1, "organic-social", false);
+    const w = await r.ports.store.create(r.client, "job", { client:
+      r.client, number: "C-0001-J1000", n: 1000, kind: "website",
+      title: "Order", order: "order-1",
+      openedBy: { kind: "system", id: "test" },
+      openedAt: "2026-12-01T00:00:00Z" } as never);
+    expect(w.ok).toBe(true);
+    const got = await stepsOf(r, CAL, START(CAL));
+    expect(got.mine.map((s) => s.version)).toEqual([99901]);
+  });
+});
+
 describe("a closed job", () => {
   it("stays closed when a note is written later", async () => {
     const r = await rig(1);

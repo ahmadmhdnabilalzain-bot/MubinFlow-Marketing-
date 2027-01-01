@@ -57,7 +57,7 @@ export const marketingWorkTag = (w: MarketingWork): string =>
 
 /** The order a stored tag (`marketingWorkTag`) says. */
 export const marketingTagWork = (tag: string): MarketingWork =>
-  /^C-\d{4}-J\d{3}$/.test(tag) ? { jobNumber: tag } : { period: tag };
+  /^C-\d{4,}-J\d{3,}$/.test(tag) ? { jobNumber: tag } : { period: tag };
 
 /** The orders a set of records names, in their order, to list them. What
  * names no job is one of the jobbed orders of its period, where there is

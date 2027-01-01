@@ -143,3 +143,38 @@ export async function marketingServiceOrders(
       .map((r) => r.record).filter((e) => e.jobNumber === job)) !== undefined };
   });
 }
+
+/** The jobs whose order makes and sends nothing more: closed, or bought
+ * again. `before`: those of them a job's own order came after. */
+export async function marketingEndedOrders(
+  store: Pick<MarketingStoreOps, "list">, client: string) {
+  const jobs = await store.list(client, "job");
+  const o = await store.list(client, "signup-order");
+  const h = await store.list(client, "job-history");
+  if (!jobs.ok || !o.ok || !h.ok) {
+    throw new Error(marketingUnreadNote(client, "the orders").why);
+  }
+  const orders = new Map(o.records.map((r) => [r.record.id, r.record]));
+  const rows = jobs.records.map(({ record: job }) => {
+    const order = job.order === undefined ? undefined
+      : orders.get(job.order);
+    const closed = marketingClosedAt(h.records.map((r) => r.record)
+      .filter((e) => e.jobNumber === job.number));
+    const next = order?.replacedBy !== undefined
+      && orders.get(order.replacedBy)?.state === "paid"
+      ? order.replacedBy : undefined;
+    return { job: job.number as string, order, closed, next };
+  });
+  const over = rows.filter((r) => r.closed || r.next);
+  return {
+    /** The client has one job: a calendar with none can only be its. */
+    only: rows.length === 1,
+    ended: new Set(over.map((r) => r.job)) as ReadonlySet<string>,
+    before(job: string | undefined): ReadonlySet<string> {
+      const mine = rows.find((r) => r.job === job)?.order;
+      return new Set(over.filter((r) => mine && (r.next === mine.id
+        || (r.closed !== undefined && r.closed <= (mine.paidAt ?? ""))))
+        .map((r) => r.job));
+    },
+  };
+}

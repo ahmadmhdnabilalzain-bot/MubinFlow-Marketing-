@@ -19,7 +19,7 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 import type { MarketingChanges } from "./changes";
-import { marketingPaidOrder } from "./paid-order";
+import { marketingPaidOrders } from "./paid-order";
 import { marketingGulfDay } from "./period-at";
 
 /** The pieces of a package month (org/packages.json). */
@@ -41,10 +41,13 @@ export async function marketingRevisionState(
       && c.about.type === "piece");
   const answers = await store.list(client, "post-answer",
     (x) => x.givenBack);
-  const order = await marketingPaidOrder(store, client,
+  const orders = await marketingPaidOrders(store, client,
     { period, service: "organic-social" });
-  // no paid order, no allowance: never a count of posts
-  const pieces = order?.package ? piecesOf(order.package) : undefined;
+  // what every paid order of the period allows, together; none, no
+  // allowance: never a count of posts
+  const each = (orders ?? []).flatMap((o) =>
+    o.package ? piecesOf(o.package) ?? [] : []);
+  const pieces = each.length ? each.reduce((a, b) => a + b) : undefined;
   if (!posts.ok || !changes.ok || !answers.ok || pieces === undefined) {
     return null;
   }

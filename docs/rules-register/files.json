@@ -32727,8 +32727,7 @@
    "kinds": "all",
    "words": [
     "// the count is read from what was kept, never from ",
-    "memory. ⏎ // no paid order, no allowance: never a count of ",
-    "posts"
+    "memory. ⏎ // allowance: never a count of posts"
    ],
    "check": "review",
    "reasonKey": "guidance",

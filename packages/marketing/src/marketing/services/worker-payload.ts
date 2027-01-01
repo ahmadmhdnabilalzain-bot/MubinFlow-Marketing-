@@ -11,6 +11,7 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
 import { marketingAdsYes, type AdsYesRefusal } from "./ads-yes";
+import { marketingEndedOrders } from "./client-orders";
 import { marketingWorkerMorePayload } from "./worker-payload-more";
 
 /** What the connector is asked to do, once the payload is read. */
@@ -39,6 +40,7 @@ export type MarketingWorkerPayload =
 export type MarketingPayloadCode =
   | "payload-unreadable" | "payload-changed" | "payload-mismatch"
   | "payload-not-carried" | "payload-not-for-class" | "amount-mismatch"
+  | "order-ended"
   | AdsYesRefusal["code"];
 
 type Read = { ok: true; payload: MarketingWorkerPayload }
@@ -217,6 +219,13 @@ export async function marketingWorkerPayload(
   }
   if (!moneyTied(a, m.payload)) {
     return no("amount-mismatch", "the amount is not the payload's money");
+  }
+  const p = m.payload;
+  // a closed or replaced order sends nothing it had not sent
+  if (p.op === "publish" && p.post.jobNumber && !marketingWorkerAlready(p)
+    && (await marketingEndedOrders(store, a.client)).ended
+      .has(p.post.jobNumber)) {
+    return no("order-ended", "the post's order is closed or replaced");
   }
   const money = await adsYes(store, a, m.payload);
   return money ? no(money.code, money.message)

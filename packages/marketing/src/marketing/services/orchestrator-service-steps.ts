@@ -9,8 +9,10 @@ import {
 import type { MarketingSignupService } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingClientRow } from "./consent-row";
-import { MARKETING_ORDER_STARTS, marketingServiceOrders }
-  from "./client-orders";
+import {
+  MARKETING_ORDER_STARTS, marketingClientOrders, marketingRunning,
+  marketingServiceOrders,
+} from "./client-orders";
 import {
   marketingHaveOf, type MarketingView,
 } from "./orchestrator-facts";
@@ -28,14 +30,16 @@ type Tasks = readonly { id: string; artifact: string; version: number;
  * from a place in a list. A start already filed without the job, for this
  * order, keeps its id. */
 function asOrders(v: MarketingView, tasks: Tasks, s: MarketingStep,
-  job: string): MarketingStep {
+  job: string, only: boolean): MarketingStep {
   if (s.kind !== "start") return { ...s, order: job };
-  const old = tasks.find((t) => t.jobNumber === job
+  // one filed with no job counts where this order alone can be its
+  const old = tasks.find((t) => (t.jobNumber === job
+    || (only && t.jobNumber === undefined))
     && t.artifact === s.artifact
     && t.period === (s.period ?? v.period)
     && t.id === marketingTaskId(v.client, { ...s, version: t.version }));
   if (old) return { ...s, order: job, version: old.version };
-  const base = (Number(job.slice(-3)) - 1) * 100;
+  const base = (Number(job.slice(job.lastIndexOf("J") + 1)) - 1) * 100;
   return { ...s, order: job, job, version: s.version > base
     && s.version <= base + 100 ? s.version : base + 1 };
 }
@@ -70,7 +74,8 @@ const ofRelease = (s: MarketingStep, artifact: string,
   || (s.key !== undefined && keys.has(s.key));
 
 async function split(store: MarketingStore, v: MarketingView,
-  artifact: string, orders: readonly Order[], tasks: Tasks):
+  artifact: string, orders: readonly Order[], tasks: Tasks,
+  only: boolean):
   Promise<MarketingStep[]> {
   const out: MarketingStep[] = [];
   for (const o of orders) {
@@ -83,7 +88,7 @@ async function split(store: MarketingStore, v: MarketingView,
     const keys = keysOf(view, artifact);
     out.push(...own.steps.filter((s) => ofRelease(s, artifact, keys))
       .map((s) => s.artifact !== artifact ? s
-        : asOrders(v, tasks, s, o.job!)));
+        : asOrders(v, tasks, s, o.job!, only)));
   }
   return out;
 }
@@ -133,17 +138,19 @@ export async function marketingServiceSteps(store: MarketingStore,
         `order unnamed ${artifact} ${v.period}`, `A ${artifact} on file `
         + "names no order and two are paid: it waits.", at);
     }
+    const only = marketingRunning(await marketingClientOrders(store,
+      v.client), v.period, service).length === 1;
     // one order, and it runs: the steps are already its own
     const one = orders.length === 1 ? orders[0]! : undefined;
     if (one?.job !== undefined && !one.closed && !v.docs.some((d) =>
       d.envelope.artifact === artifact && !!d.jobNumber
       && d.jobNumber !== one.job)) {
       out = out.map((s) => s.artifact === artifact
-        ? asOrders(v, tasks, s, one.job!) : s);
+        ? asOrders(v, tasks, s, one.job!, only) : s);
       continue;
     }
     out = [...out.filter((s) => !mine(s)),
-      ...await split(store, v, artifact, orders, tasks)];
+      ...await split(store, v, artifact, orders, tasks, only)];
   }
   return out;
 }

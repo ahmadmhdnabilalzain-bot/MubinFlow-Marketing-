@@ -30,7 +30,7 @@ const BACK = ["daily-limit", "shared-quota", "target-busy",
 const REFUSED = ["unknown-class", "not-in-product", "not-owner",
   "never-automatic", "policy-fault", "replies-not-agents",
   "payload-not-carried", "payload-mismatch", "payload-changed",
-  "payload-not-for-class", "amount-mismatch"];
+  "payload-not-for-class", "amount-mismatch", "order-ended"];
 
 /** How a refusal ends a turn: later, held for a person, or for good. */
 export function ending(code: string): "put-back" | "held" | "refused" {

@@ -99,12 +99,11 @@ async function meant(env: MarketingToolEnv, artifact: string,
 export async function marketingAskWhich(env: MarketingToolEnv,
   artifact: string, orders: string[]): Promise<boolean> {
   const got = await meant(env, artifact, orders);
-  marketingRaised(async (store) => {
-    await meant({ ...env, ports: { ...env.ports, store } }, artifact,
-      orders);
-    return true;
-  });
-  return !("asked" in got) || got.asked !== "the question was not kept";
+  const kept = (r: typeof got) => !("asked" in r)
+    || r.asked !== "the question was not kept";
+  marketingRaised(async (store) => kept(await meant({ ...env,
+    ports: { ...env.ports, store } }, artifact, orders)));
+  return kept(got);
 }
 
 /** Writes the order on the task, or takes it off; `queue` also puts a
