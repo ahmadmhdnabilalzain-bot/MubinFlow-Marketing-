@@ -20,7 +20,8 @@ async function standing(escalated: boolean) {
   };
   await put("alarm", { client: CLIENT, kind: "week-behind",
     subject: "instagram/Reach/2026-W48", raisedAt: AT, answerBy: AT,
-    ...(escalated ? { escalatedAt: AT } : {}), figures: "Reach is low.", clientWords: "Reach is low.",
+    ...(escalated ? { escalatedAt: AT } : {}), figures: "Reach is low.",
+    clientWords: "Reach is low.",
     owner: "account-manager" });
   const open = async () => {
     const got = await readWork(ports, CLIENT, PERIOD);
