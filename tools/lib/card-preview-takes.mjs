@@ -160,6 +160,7 @@ export async function readEntry(card, k, d, paid, entry) {
   // bytes changed since they were judged: no yes given on them holds
   if (entry.print && entry.print !== seen) {
     delete entry.judged;
+    delete entry.unmet;
     k.changed = true;
   }
   k.sent ??= k.refs;

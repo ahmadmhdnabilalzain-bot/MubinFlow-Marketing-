@@ -15,7 +15,7 @@ import {
   marketingSignIntake,
 } from "../../../src/marketing";
 import {
-  BRAND_NONE, BRIEF, CLIENT, GUARD, LIST, READBACK, chatRig, inFull,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, LIST, READBACK, inFull, heldRig,
 } from "./intake-chat-kit";
 
 const OPEN = (service: MarketingIntakeService) => ({ client: CLIENT,
@@ -38,7 +38,7 @@ const turn = (s: MarketingIntakeService, over: object = {}) => () => ({
 
 async function whole(s: MarketingIntakeService, over: object = {},
   said = "everything, in one go") {
-  const rig = await chatRig([ask("Tell me about the business."),
+  const rig = await heldRig([ask("Tell me about the business."),
     turn(s, over)]);
   await rig.chat.start(OPEN(s));
   // the chat of a service keeps its own key (LEDGER 5di, 4rk)
@@ -81,7 +81,7 @@ describe("the sector (LEDGER 4ph, 4pi)", () => {
     const q = marketingIntakeSet("website").stages[0]!.questions
       .find((x) => x.id === "offer")!;
     expect(q.required).toBe(true);
-    const rig = await chatRig([ask("Hi"), turn("website", { floor: [
+    const rig = await heldRig([ask("Hi"), turn("website", { floor: [
       ...answers("website"), { field: "sector", value: "bakery" }] }),
     ask("ok")]);
     await rig.chat.start(OPEN("website"));
@@ -128,7 +128,7 @@ describe("the logo intake's rival logos question", () => {
   });
 
   it("keeps its files in their own field", async () => {
-    const rig = await chatRig([ask("Hi"), ask("Noted"), ask("Noted")]);
+    const rig = await heldRig([ask("Hi"), ask("Noted"), ask("Noted")]);
     const ref = marketingChatKey(CLIENT, "logo-identity");
     await rig.chat.start(OPEN("logo-identity"));
     await rig.chat.upload(ref, [png], "our sign");
@@ -146,7 +146,7 @@ describe("missing assets", () => {
       logo: false });
     const lost = { ...st, assetsMissing: undefined };
     expect(marketingChatProblems(lost, true).join()).toMatch(/assets/);
-    const rig = await chatRig([ask("Hi"), turn("website", {
+    const rig = await heldRig([ask("Hi"), turn("website", {
       assets: { copy: true } }), ask("Which assets?")]);
     await rig.chat.start(OPEN("website"));
     const r = await rig.chat.reply(CLIENT, "go");
@@ -166,7 +166,7 @@ describe("missing assets", () => {
 describe("the scope lock", () => {
   it("needs the exact list read back in what the agent says",
     async () => {
-      const rig = await chatRig([ask("Hi"), turn("website", {
+      const rig = await heldRig([ask("Hi"), turn("website", {
         say: "Shall I send this?" }), ask("Let me read it out.")]);
       await rig.chat.start(OPEN("website"));
       const r = await rig.chat.reply(CLIENT, "go");
@@ -202,7 +202,7 @@ describe("the scope lock", () => {
   it("a list changed after the read-back voids the yes and the "
     + "confirmation", async () => {
     const more = [...LIST, "A blog page"];
-    const rig = await chatRig([ask("Hi"), turn("website"),
+    const rig = await heldRig([ask("Hi"), turn("website"),
       turn("website", { say: `Added. ${more.join(", ")}.`,
         deliverables: more, ready: false })]);
     await rig.chat.start(OPEN("website"));
@@ -254,7 +254,7 @@ describe("the client's references (decision 4)", () => {
   });
   it("never take a web address the client did not type: a handle "
     + "stays a handle", async () => {
-    const rig = await chatRig([ask("Hi"), turn("website", { benchmarks: [
+    const rig = await heldRig([ask("Hi"), turn("website", { benchmarks: [
       { url: "https://pulse.studio/", like: "real" }] }), turn("website", {
       benchmarks: [{ url: "example.com/other", like: "x" }] }),
     turn("website", { benchmarks: [{ handle: "@never.said",
@@ -267,7 +267,7 @@ describe("the client's references (decision 4)", () => {
   });
   it("refuse a word that is not an address, and a site with no "
     + "liking", async () => {
-    const rig = await chatRig([ask("Hi"), turn("website", { benchmarks: [
+    const rig = await heldRig([ask("Hi"), turn("website", { benchmarks: [
       { url: "my favourite shop", like: "x" }] }), turn("website", {
       benchmarks: [{ url: "example.com", like: "" }] }), ask("ok")]);
     await rig.chat.start(OPEN("website"));
@@ -280,7 +280,7 @@ describe("the client's references (decision 4)", () => {
 describe("a service other than the website", () => {
   it("takes only its own fields, and needs no site survey or brand "
     + "source", async () => {
-    const rig = await chatRig([ask("Hi"), turn("organic-social", {
+    const rig = await heldRig([ask("Hi"), turn("organic-social", {
       floor: [{ field: "enquiries", value: "x" }] }), ask("ok")]);
     await rig.chat.start(OPEN("organic-social"));
     await rig.chat.reply(marketingChatRef(CLIENT, "organic-social"), "go");

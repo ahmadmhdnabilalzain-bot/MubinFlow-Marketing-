@@ -7,9 +7,8 @@ import {
   marketingNeedsTaken, marketingNotAvailable,
 } from "../../../src/marketing";
 import {
-  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, NEEDS, READBACK, YES, LIKES,
-  STORY,
-  chatRig, opening, scripted, verdicts, type Script,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, NEEDS, READBACK, LIKES, STORY,
+  opening, scripted, verdicts, type Script, heldRig, HELD,
 } from "./intake-chat-kit";
 import { t9Rig } from "./t9-kit";
 
@@ -30,7 +29,7 @@ async function withLook(steps: Script[], seen = look,
   second?: "yes" | "no" | "unclear") {
   const r = await t9Rig({});
   const chat = marketingIntakeChat({ ports: r.ports,
-    agent: opening(scripted(...steps).agent), reviewer: verdicts(YES).reviewer,
+    agent: opening(scripted(...steps).agent), reviewer: verdicts(HELD).reviewer,
     looker: async () => seen,
     ...(second ? { second: async () => [{ picture: "*", says: second,
       condition: false }] } : {}) });
@@ -41,7 +40,7 @@ async function withLook(steps: Script[], seen = look,
 describe("a must-have that is missing", () => {
   it("keeps concepts from starting and names what is missing",
     async () => {
-      const { chat } = await chatRig([() => ({ say: "Hello." }),
+      const { chat } = await heldRig([() => ({ say: "Hello." }),
         ready({ needs: [...NEEDS, SCREENS] }),
         () => ({ say: "Please send the screens of the booking app." })]);
       await chat.start({ client: CLIENT, order: "o1",
@@ -157,7 +156,7 @@ describe("real material", () => {
 
 describe("a password typed into the chat", () => {
   it("is not kept, and the client is told", async () => {
-    const { chat } = await chatRig([() => ({ say: "Hello." }),
+    const { chat } = await heldRig([() => ({ say: "Hello." }),
       () => ({ say: "Thank you." })]);
     await chat.start({ client: CLIENT, order: "o1", service: "website" });
     const r = await chat.reply(CLIENT, "The password is Qz9!kettle77");
@@ -168,7 +167,7 @@ describe("a password typed into the chat", () => {
   });
 
   it("is blanked when only the agent saw that it was one", async () => {
-    const { chat } = await chatRig([() => ({ say: "Hello." }),
+    const { chat } = await heldRig([() => ({ say: "Hello." }),
       () => ({ say: "Thank you.", secretSeen: true })]);
     await chat.start({ client: CLIENT, order: "o1", service: "website" });
     await chat.reply(CLIENT, "use Qz9-kettle77 to get in");

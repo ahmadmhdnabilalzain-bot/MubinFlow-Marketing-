@@ -1,13 +1,30 @@
 // The browser of the chat's agent (LEDGER 5dq): two tools of its own
 // over the host's browsing port, and the model's web search. It
 // decides where to look; the chat says what must be learnt.
-import type { MarketingBrowser } from "@payroll/marketing/marketing";
+import {
+  MARKETING_UNDERSTOOD, MARKETING_UNDERSTOOD_AR, type MarketingBrowser,
+} from "@payroll/marketing/marketing";
 import type { RunnerExtra } from "./intake-agents";
 
 export const BROWSE_RULES = "You have your own browser. When the client "
   + "names a website, a page or a company, look for yourself before you "
   + "ask: open the page, follow the links that matter, look at the main "
   + "pages on phone and computer, and search the web for the company. "
+  + "Study every website and social page they named as theirs: how it "
+  + "looks on a phone and a computer, how old it seems (only what the "
+  + "page shows: its last dated content, copyright year and software "
+  + "hints; say you cannot tell, never guess), its services and its "
+  + "sector. Keep this in a brief section headed "
+  + `"${MARKETING_UNDERSTOOD}", each page by its address (in an `
+  + `Arabic chat written in Arabic, headed "${MARKETING_UNDERSTOOD_AR}"), and `
+  + `tell the `
+  + "client what you understood before asking only what is missing, "
+  + "one line a page (an Arabic line starts in Arabic, the address "
+  + "after). When they answer \"look at my page\": for a page, open it "
+  + "and propose what you read for their yes. A handle beside one "
+  + "platform word, with no @, is that profile: open it and name it to "
+  + "them. An @name with no platform: ask which. Never ask again for a "
+  + "page or an address they gave. "
   + "Open only an address the client wrote, a page linked or a search "
   + "found, exactly as written. Search by the business's public name, "
   + "trade and place only. A client with no website is normal: still "

@@ -18,7 +18,7 @@ import { calendarBody, put } from "./w1-kit";
 
 const SHOWN = ["content-calendar", "creative-brief", "copy-deliverable",
   "design-deliverable", "paid-media-plan", "creative-direction",
-  "budget-allocation"];
+  "budget-allocation", "video-brief", "production-plan"];
 // set-up documents: of the client, not of one order
 const CLIENTS = ["creative-direction", "budget-allocation"];
 const MONTHS = [
@@ -32,7 +32,8 @@ const log: string[] = [];
 const say = (line: string) => { log.push(line); };
 
 /** The scripted seat's submission: a calendar of two picture slots, its
- * ids the order's own, as a seat told of a taken id files them. */
+ * ids the order's own, as a seat told of a taken id files them. One slot
+ * a month is a film. */
 function script(t: any) {
   const s: any = scriptOf(t);
   const m = MONTHS.find((x) => t.period?.startsWith(x.start)) ?? MONTHS[0]!;
@@ -41,8 +42,8 @@ function script(t: any) {
     const d = c.input?.document;
     if (d?.envelope?.artifact !== "content-calendar") continue;
     const body = calendarBody();
-    body["postContent"] = body["postContent"].map((r: object) =>
-      ({ ...r, contentType: "static" }));
+    body["postContent"] = body["postContent"].map((r: object, i: number) =>
+      ({ ...r, contentType: i === 1 ? "reel" : "static" }));
     d.body = body;
   }
   // campaign names are taken once: the later order files its own
@@ -55,8 +56,11 @@ function script(t: any) {
       `$1${m.month.replace("-", "")}$2${n}`));
 }
 
-async function rig() {
-  const r = await m2aRig({ paid: false, script });
+/** `mute`: this order's video brief is never filed. */
+async function rig(mute?: string) {
+  const r = await m2aRig({ paid: false, script: (t: any) =>
+    t.artifact === "video-brief" && t.jobNumber === mute
+      ? { calls: [] } : script(t) });
   const sw: any = await r.ports.store.get(CLIENT, "switch", CLIENT);
   await r.ports.store.replace(CLIENT, "switch", { ...sw.record,
     planApproved: true, pauses: [], level: 1, review: "on" }, sw.version);
@@ -149,27 +153,50 @@ async function post(r: Rig, m: Month) {
   await marketingMakePosts(r.ports.store as never, CLIENT);
 }
 
+async function months(r: Rig) {
+  for (const m of MONTHS) {
+    const period = marketingPeriodFrom(m.start, m.days)!;
+    const key = `${period.start}-${period.days}d`;
+    say(`== ${key}`);
+    r.host.test.clock.set(`${m.month}-06T09:00:00.000Z`);
+    // the client enters each month's budget, as it does in the app
+    const got: any = await r.ports.store.get(CLIENT, "period-budget",
+      "2026-12-01-31d");
+    if (m !== MONTHS[0]) {
+      const made = await r.ports.store.create(CLIENT, "period-budget",
+        { ...got.record, period: key });
+      expect(made.ok).toBe(true);
+    }
+    await pay(r, m);
+    await walk(r, key);
+    await post(r, m);
+  }
+}
+const listed = async (r: Rig, kind: "task" | "post" | "alarm") =>
+  ((await r.ports.store.list(CLIENT, kind)) as any).records
+    .map((x: any) => x.record);
+
+/** The video brief each production plan was built from is its own
+ * order's. */
+async function plansAreOwn(r: Rig) {
+  const briefs = (await docs(r, (d) =>
+    d.envelope.artifact === "video-brief")).map((x: any) => x.record);
+  const plans = (await listed(r, "task")).filter((t: any) =>
+    t.artifact === "production-plan" && t.step === "start");
+  for (const t of plans) {
+    const used = t.builtFrom.find((b: any) => b.artifact === "video-brief");
+    expect(used, `plan of ${t.jobNumber} has a brief`).toBeDefined();
+    expect(briefs.filter((d: any) => d.envelope.version === used.version)
+      .map((d: any) => d.jobNumber)).toContain(t.jobNumber);
+  }
+  return new Set(plans.map((t: any) => t.jobNumber));
+}
+
 describe("two running orders of one service and one of another", () => {
   it("go from paid to posted, each with its own, for two months",
     async () => {
       const r = await rig();
-      for (const m of MONTHS) {
-        const period = marketingPeriodFrom(m.start, m.days)!;
-        const key = `${period.start}-${period.days}d`;
-        say(`== ${key}`);
-        r.host.test.clock.set(`${m.month}-06T09:00:00.000Z`);
-        // the client enters each month's budget, as it does in the app
-        const got: any = await r.ports.store.get(CLIENT, "period-budget",
-          "2026-12-01-31d");
-        if (m !== MONTHS[0]) {
-          const made = await r.ports.store.create(CLIENT, "period-budget",
-            { ...got.record, period: key });
-          expect(made.ok).toBe(true);
-        }
-        await pay(r, m);
-        await walk(r, key);
-        await post(r, m);
-      }
+      await months(r);
       const all = (await docs(r, (d) => SHOWN.includes(
         d.envelope.artifact))).map((x: any) => x.record);
       for (const d of all) {
@@ -192,6 +219,9 @@ describe("two running orders of one service and one of another", () => {
         writeFileSync(process.env["ORDER_JOURNEY_OUT"], log.map((l) =>
           l.match(/.{1,78}/g)!.join("\n  ")).join("\n") + "\n");
       }
+      // each order's film goes from its own brief to its own plan
+      expect([...await plansAreOwn(r)].sort()).toEqual(
+        MONTHS.flatMap((m) => m.social));
       // every record of an order's work names that order
       expect(all.filter((d: any) => !d.jobNumber
         && !CLIENTS.includes(d.envelope.artifact))).toEqual([]);
@@ -219,4 +249,15 @@ describe("two running orders of one service and one of another", () => {
         `the paid plan of ${m.ads}`).toBe(true);
       }
     }, 240000);
+});
+
+describe("an order whose own video brief is not there yet", () => {
+  it("waits for it: no plan from another order's", async () => {
+    const mute = MONTHS[0]!.social[0]!;
+    const r = await rig(mute);
+    await months(r);
+    const planned = await plansAreOwn(r);
+    expect(planned.has(mute)).toBe(false);
+    expect(planned.has(MONTHS[0]!.social[1]!)).toBe(true);
+  }, 120_000);
 });

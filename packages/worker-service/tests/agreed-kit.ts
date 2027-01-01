@@ -15,10 +15,14 @@ export function agreed(order: string, o: { held?: string[] | undefined;
   const chat = { service: "organic-social", order, floor: {}, brief: {},
     benchmarks: [], ...(o.held ? { orderForm: { platforms: o.held.map(
       (platform) => ({ platform })) } } : {}) };
+  // a yes is given by confirming, so a chat that holds one is confirmed
+  const confirmed = o.yes === false ? {}
+    : { status: "confirmed", confirmedAt: AT };
   const rows: Record<string, unknown> = {
     "signup-order": { id: order, state: o.state ?? "paid",
       ...(o.kept ? { briefYes: { at: AT, platforms: o.kept } } : {}) },
-    "intake-chat": { ...chat, ...(o.yes === false ? {} : { briefYes: {
+    "intake-chat": { ...chat, ...confirmed,
+      ...(o.yes === false ? {} : { briefYes: {
       order, at: AT, by: "Noor",
       hash: marketingBriefHash(chat as never) } }) } };
   return { store: { get: async (_c: string, kind: string) => rows[kind]

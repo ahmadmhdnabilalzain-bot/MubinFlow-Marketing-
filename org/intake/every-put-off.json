@@ -1,0 +1,181 @@
+{
+ "note": [
+  "How a put-off begins, what takes an answer back and the",
+  "short names of platforms (LEDGER 5dq). Patterns, matched at",
+  "the start of a clause; alone: only as a whole clause."
+ ],
+ "begins": [
+  "later(?! (this (year|month)|payment|closing))",
+  "maybe",
+  "perhaps",
+  "not (yet|sure|now|decided)",
+  "tbd",
+  "tba",
+  "tbc",
+  "to be (decided|confirmed|advised)",
+  "still (thinking|deciding|working)",
+  "we('re| are) still (thinking|deciding|working)",
+  "(we )?haven't decided",
+  "(i )?(really )?(don't|dont|do not) know",
+  "i? ?dunno",
+  "idk",
+  [
+   "(i (have |'ve )?)?no (idea|clue)(($| yet| about| of| what| h",
+   "ow| at all| sorry| right))"
+  ],
+  "(i'm |im |i am )?(not sure|unsure)",
+  "(i )?(can't|cant|cannot) say",
+  "(get|getting) back",
+  "ask (me|him|her|them|my|our|the)",
+  "remind me",
+  "give me (a |some )?(time|moment|day|minute|sec|week)",
+  "i (have|'ve got) (a |some |a few )?questions?",
+  [
+   "(i )?(send|share|tell|give|forward|email|provide|confirm|che",
+   "ck|update|let|get|see|think|ask|find out|look|come) (it |the",
+   "m |that )?(later|tomorrow|tmrw)"
+  ],
+  [
+   "((i|we) ?('ll|will|shall|am going to|are going to|gonna|have",
+   " to|need to|must)|i'll|we'll|ill|will|gonna|let me) (send|sh",
+   "are|tell|give|forward|email|provide|confirm|check|update|let",
+   "|get|see|think|ask|find out|look|come)( you)?( (it|that|this",
+   "|them|those|everything|to you|back|later|soon|tomorrow|tmrw|",
+   "tmr|today|tonight|next|on|and|with|know|about|the|my|our|wha",
+   "t|if)|$)"
+  ],
+  "let me (think|see|check|ask)",
+  "(as|same as) (above|before|i said|i told|mentioned)",
+  "see above",
+  [
+   "(check|see|look at) (our|my|the) (instagram|insta|website|si",
+   "te|page|profile)"
+  ],
+  "it('s| is) (on|in) (the|our|my) (instagram|insta|website|site|page|profile)",
+  "can (we|you) .{0,30}later",
+  "skip",
+  "one (sec|second|moment|minute)",
+  "hold on",
+  "brb",
+  "bear with me",
+  "بعدين",
+  "لاحقا(?! هذا)",
+  "فيما بعد",
+  "بعد شوي",
+  "ليس الآن",
+  "مو الحين",
+  "مش الآن",
+  "ما ?(أدري|أعرف|عرف)",
+  "مدري",
+  "(مو|مب|مش) ?(أدري|عارفة?|متأكد)",
+  "لا (أعرف|أعلم|أدري)",
+  "(لست|غير) متأكد(ا|ة)?",
+  "(لسه|لسا|للحين) ?ما",
+  "ما قررنا",
+  "ما عاد (أدري|أعرف)",
+  "(ما ?عندي|ليس لدي|ما لدي) (فكرة|علم)",
+  "لا فكرة",
+  "برد (عليك|عليكم)",
+  "بعطي(ك|كم) خبر",
+  [
+   "(سأ|سن|س|ب|بأ|راح أ|راح ن|رح أ|رح ن|سوف أ|سوف ن|حأ)(رسل|بعث|",
+   "دز|طرش|خبر|قول|عطي|رجع|عود|رد)(ه|ها|هم|ك|كم|لك|لكم| لك| لكم| إليك| ",
+   "عليك)"
+  ],
+  [
+   "(سأ|سن|س|ب|بأ|راح أ|راح ن|رح أ|رح ن|سوف أ|سوف ن|حأ)(رسل|بعث|",
+   "خبر|تأكد|أكد|شوف|رجع|عود|سأل|دز|طرش)($| غدا| بعدين| لاحقا| ا",
+   "ليوم| باجر)"
+  ],
+  "(مثل|كما|نفس) ما قلت",
+  "شوف(وا)? (الانستا|الموقع|صفحتنا)",
+  "موجودة? (في|على|ب)(ال)? ?(الموقع|موقعنا|الانستا)",
+  "اسأل(وا)? (المدير|شريكي)",
+  "(خلني|خليني|دعني)",
+  "لازم (أتأكد|أشوف|أسأل|أفكر)",
+  "اسألني",
+  "ذكرني",
+  "عندي (سؤال|أسئلة)",
+  "ba3d(e+|i+|ei)n",
+  "baadin",
+  "ma adri",
+  "madri",
+  "(ma|mb|mish|mo) ?3a?re?f",
+  "khalni"
+ ],
+ "alone": [
+  "latr",
+  "pass",
+  "wait",
+  "sec",
+  "maybe",
+  "bukra",
+  "bokra",
+  "لحظة",
+  "دقيقة",
+  "ثانية",
+  "بعد (العيد|رمضان)",
+  "باجر",
+  "غدا",
+  "بكرة",
+  "بكرا"
+ ],
+ "nones": [
+  "(i )?(don't|dont|do not) know (of )?(any|anyone|anybody)",
+  [
+   "(i )?(don't|dont|do not) know (of )?any ",
+   "(of them|rivals?|competitors?|(rival |their )?logos?)"
+  ],
+  "ما ?(أعرف|أدري) (شعارات|أسماء|لوقوهات)( المنافسين)?",
+  "no one (that )?i know( of)?",
+  "not that i know( of)?",
+  "ما ?(أعرف|أدري|عندي) (أحد|حد)",
+  "ما ?في(ه)?( أحد| شي)?",
+  "لا أعرف (أحدا|أحد)"
+ ],
+ "confirms": [
+  "yes|yeah|yep|yup|correct|right|exactly|confirmed|sure|indeed",
+  "akeed|aywa|eh|ah|na3am|sah",
+  "(that|this|it)('s| is) (right|correct|it)",
+  "(that|this|it)('s| is) (my|our|the) (name|answer|offer|logo|one)",
+  "نعم|أيوه|أيوا|إي|اي|ايه|صح|صحيح|بالضبط|أكيد",
+  "هذا (اسمنا|عرضنا|عرضي|هو|جوابي|الصحيح)"
+ ],
+ "retracts": [
+  "any ?more",
+  "(check|think about) (that|this|it) again",
+  "that('s| is| was) (wrong|not right)",
+  "scratch that",
+  "forget (that|it)",
+  "ما عاد",
+  "غلط",
+  "مو صحيح",
+  "من جديد"
+ ],
+ "platforms": [
+  {"base": "instagram.com/", "words": [
+   "instagram",
+   "insta",
+   "\\big\\b",
+   "انستغرام",
+   "إنستغرام",
+   "انستا",
+   "انستقرام",
+   "انستجرام"]},
+  {"base": "tiktok.com/@", "words": [
+   "tiktok",
+   "تيك توك"]},
+  {"base": "snapchat.com/add/", "words": [
+   "snapchat",
+   "\\bsnap\\b",
+   "سناب"]},
+  {"base": "facebook.com/", "words": [
+   "facebook",
+   "\\bfb\\b",
+   "فيسبوك",
+   "فيس"]},
+  {"base": "x.com/", "words": [
+   "twitter",
+   "\\bx\\b"]}
+ ]
+}

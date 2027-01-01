@@ -14,11 +14,17 @@ export function ruledWork({ before, now, make }) {
     made = false;
     return now();
   };
-  return onNewWork(work, async (order, t) => {
+  const act = onNewWork(work, async (order, t) => {
     const words = await make(order, t);
     made = words !== LATER;
     return words;
   });
+  // new work on file that no act has filed is read, on the last try too
+  const unread = () => {
+    const got = now();
+    return Boolean(got) && !alike(before(), got);
+  };
+  return Object.assign(act, { unread });
 }
 
 export const alike = (a, b) => JSON.stringify(a) === JSON.stringify(b);

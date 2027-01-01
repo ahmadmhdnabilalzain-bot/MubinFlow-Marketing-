@@ -107,7 +107,7 @@ function ruledChoice(p, ask, held, id, seen, asked) {
   const last = (ruled) => held.rounds
     .findLast((r) => (r.ruledBy === id) === ruled);
   const before = () => seen(last(false));
-  return ruledWork({ before, now: () => seen(last(true)),
+  return ruledWork({ before, now: () => last(true) && seen(last(true)),
     make: async (order, t) => {
       let made = last(true);
       if (!made || alike(seen(made), before())) {

@@ -18,8 +18,10 @@ vi.mock("../src/server/chat-desk-host", () => ({ desk: async () => ({
 vi.mock("../src/server/data/common", () => ({ seatFor: async () =>
   ({ ok: true, value: { ports: { store: {} } } }) }));
 
+import { chatDesk } from "../src/server/chat-desk";
+import { turnSaying } from "../../../tools/lib/turn-stop.mjs";
 import { postTalk } from "../src/server/chat-desk-post";
-import { asksToStop } from "../src/server/stop-request";
+import { asksToStop, passStops } from "../src/server/stop-request";
 
 const seat = { session: "s", client: "cafe", reader: "client" as const,
   signer: { userId: "u1", name: "Sara", role: "client-owner" as const } };
@@ -85,4 +87,60 @@ describe("a client who asks to stop", () => {
     await say("m3", "The logo looks great, thank you");
     expect(await rows("senior-queue")).toEqual([]);
   });
+});
+
+// the talk itself is what is owed from: nothing is held in memory
+describe("a stop request with no row yet", () => {
+  const desk = () => {
+    const calls: string[] = [];
+    const talk = memoryRecords();
+    // the record holds each turn, as the chat's own does
+    const turns: { from: string; text: string; ids?: unknown }[] = [];
+    const answer = async () => ({ ok: true });
+    const d = chatDesk({ records: talk, id: "w1", now: () => 1_000_000,
+      engine: { turns: async () => [...turns], start: answer,
+        upload: answer,
+        reply: async (_c: string, _s: string, text: string) => {
+          calls.push(text);
+          turns.push({ from: "client", text, ids: turnSaying() },
+            { from: "agent", text: "Noted." });
+          return answer();
+        }, resume: answer } as never,
+      judge: async () => ({ check: false, more: false }),
+      team: async () => {}, stops: passStops });
+    const post = async (id: string, text: string) => {
+      await d.post("cafe", "website", { id, text });
+      await d.run("cafe", "website");
+    };
+    return { post, calls };
+  };
+  const WORDS = "Please cancel our service.";
+
+  it("gets it when a turn starts, after a restart too", async () => {
+    // the process died after keeping the words and before the row
+    const { post } = desk();
+    await post("m9", WORDS);
+    expect(await rows("senior-queue")).toMatchObject([{ client: "cafe",
+      reasons: [WORDS] }]);
+    await post("m10", "Are you there?");
+    expect(await rows("senior-queue")).toHaveLength(1);
+  });
+
+  it("is logged where it cannot be filed, the turn still runs",
+    async () => {
+      const logged = vi.spyOn(console, "error")
+        .mockImplementation(() => {});
+      const held = world.records;
+      world.records = undefined as never;
+      const d = desk();
+      await d.post("m9", WORDS);
+      expect(d.calls).toContain(WORDS);
+      expect(logged.mock.calls.join(" ")).toContain("m9");
+      expect(await say("m9", WORDS)).toEqual({ ok: true });
+      world.records = held;
+      await d.post("m10", "Are you there?");
+      expect(await rows("senior-queue")).toMatchObject([
+        { reasons: [WORDS] }]);
+      logged.mockRestore();
+    });
 });

@@ -6,7 +6,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { marketingChatKey } from "@payroll/contract";
-import { marketingBriefHash } from "@payroll/marketing/marketing";
+import { marketingBriefHash, marketingFormChanged }
+  from "@payroll/marketing/marketing";
 import { NextRequest } from "next/server";
 import { prerender } from "react-dom/static";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -37,21 +38,29 @@ vi.mock("../src/server/data/mine-setup", () => ({ setupOf: async () =>
       url: `https://www.${platform}.com/demobakery` })) } }) }));
 vi.mock("../src/server/sign-in-off", () => ({
   signInOff: async () => new Set() }));
+/** The two records the platforms are read from, read and written. */
+const store = vi.hoisted(() => ({
+  get: async (_c: string, kind: string, key: string): Promise<any> => {
+    if (kind === "signup-order") {
+      return { ok: true, version: 1, record: w.kept[key] ? { id: key,
+        briefYes: { at: "2026-12-21T10:00:00.000Z",
+          platforms: w.kept[key] } } : { id: key } };
+    }
+    const chat = w.chats[key];
+    return chat ? { ok: true, version: 1, record: chat } : { ok: false };
+  },
+  replace: async (client: string, kind: string, r: any) => {
+    if (kind === "intake-chat") w.chats[`${client}/${r.service}`] = r;
+    else if (!r.briefYes) delete w.kept[r.id];
+    return { ok: true };
+  },
+}));
 vi.mock("../src/server/host", () => {
   const asked = (what: string, answer: unknown) => async () => {
     w.asked.push(what); return answer; };
   return { config: () => ({ origin: "https://app.test" }),
     kit: async () => ({ prod: { db: {}, time: { iso: () => "" } },
-      ports: { store: { get: async (_c: string, kind: string,
-        key: string) => {
-        if (kind === "signup-order") {
-          return { ok: true, record: w.kept[key] ? { briefYes: {
-            at: "2026-12-21T10:00:00.000Z", platforms: w.kept[key] } }
-            : {} };
-        }
-        const chat = w.chats[key];
-        return chat ? { ok: true, record: chat } : { ok: false };
-      } } },
+      ports: { store },
       connect: { why: () => "off",
       returnId: (p: string) => p, unlink: asked("unlink", { ok: true }),
       address: asked("address",
@@ -82,7 +91,7 @@ const listed = (names: string[]) => names.map((platform) => ({ platform }));
 function yes(order: string, service: string, names: string[],
   held = true) {
   const chat = { service, order, floor: {}, brief: {}, benchmarks: [],
-    confirmedAt: YES_AT,
+    status: "confirmed", turns: [], confirmedAt: YES_AT,
     ...(held ? { orderForm: { platforms: listed(names) } } : {}) };
   w.chats[marketingChatKey("demo-bakery", service as never)] = { ...chat,
     briefYes: { order, at: YES_AT, by: "Noor",
@@ -296,10 +305,21 @@ describe("what the client said yes to", () => {
     expect(await signIn("linkedin")).toEqual([]);
     expect(await signIn("instagram")).toEqual(OPEN);
   });
+  // the app's own road for a change on a confirmed chat: the ads form
+  // saved again on its page
+  const change = (names: string[]) => marketingFormChanged(
+    store as never, { client: "demo-bakery", order: "o1", at: LATER,
+      fields: { platforms: listed(names) } });
   it("a chat answer changed with no new yes opens nothing", async () => {
-    chat("organic-social")["orderForm"] = { platforms: listed(["linkedin"]) };
-    expect(await signIn("linkedin")).toEqual([]);
-    expect(await signIn("instagram")).toEqual([]);
+    yes("o1", "paid-social", ["google"]);
+    expect(await signIn("google-ads")).toEqual(OPEN);
+    await change(["tiktok", "linkedin"]);
+    for (const p of ["google-ads", "tiktok-ads", "linkedin"]) {
+      expect(await signIn(p)).toEqual([]);
+    }
+    yes("o1", "paid-social", ["tiktok", "linkedin"]);
+    expect(await signIn("tiktok-ads")).toEqual(OPEN);
+    expect(await signIn("google-ads")).toEqual([]);
   });
   it("a reopened brief opens nothing until the new yes", async () => {
     delete chat("organic-social")["briefYes"];

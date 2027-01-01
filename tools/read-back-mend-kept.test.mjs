@@ -24,8 +24,13 @@ for (const spent of [false, true]) {
   test(`a ruled page is not bought again${spent ? ', last try used' : ''}`,
     (t) => killed(t, spent));
 }
+// a reader silent once or four times buys no other page, and reads it
+for (const hush of [1, 4]) {
+  test(`a ruled page waits for a reader silent ${hush} times`,
+    (t) => killed(t, false, hush));
+}
 
-async function killed(t, spent) {
+async function killed(t, spent, hush = 0) {
   t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const signed = order();
   const file = path.join(path.dirname(signed.intake.file), 'order.json');
@@ -36,9 +41,14 @@ async function killed(t, spent) {
   const pages = [];
   let ruledOn = 0;
   let waste = spent;
-  let die = true;
+  let die = hush === 0;
+  let quiet = hush;
   const ask = async (a) => {
     if (a.system.includes('Confirm or not')) {
+      if (quiet && pages.length === 2) {
+        quiet -= 1;
+        return { text: '' };
+      }
       // only the page written on the ruling is taken
       return { text: JSON.stringify({ settled: ruledOn > 0 && JSON.stringify(a)
         .includes(`PAGE-${ruledOn}`), words: 'read' }) };
@@ -71,11 +81,14 @@ async function killed(t, spent) {
     if (got.order) write({ ...got.order, approvals: read().approvals });
     return got;
   };
-  for (let n = 0; n < 5; n += 1) {
-    await once().catch(() => {});
-    t.mock.timers.tick(3600_000);
+  let last;
+  for (let n = 0; n < 9; n += 1) {
+    last = await once().catch((e) => e);
+    t.mock.timers.tick(240 * 3600_000);
   }
   assert.equal(die, false, 'a run stopped after the ruled page');
+  assert.equal(quiet, 0, 'every silence was met');
+  assert.ok(last.order ?? last.ok, last.message);
   assert.equal(pages.length, ruledOn, 'the ruled page is written once');
   assert.ok(ruledOn > 0);
 }

@@ -1,6 +1,7 @@
 // What must exist before each service (LEDGER 4lu, 5dq): read from the
 // one table, org/service-order.json, by the talk (which lines close),
 // the client's list and the payment door.
+import { MARKETING_OUR_LOGO as OURS } from "./intake-guards";
 import {
   marketingChatKey, type MarketingSignupService,
 } from "@payroll/contract";
@@ -71,7 +72,7 @@ export async function marketingClientHas(
   return has;
 }
 
-const OURS = "our logo, which you approved";
+
 type Stored = Pick<MarketingStore, "get" | "transaction">;
 
 /** What the chat's agent is told about the order of work (LEDGER 4lu):
@@ -105,10 +106,13 @@ export async function marketingLogoApproved(store: Stored, client: string,
     const key = marketingChatKey(client, service);
     // read first: no write is opened where no chat waits for a logo
     const seen = await store.get(client, "intake-chat", key);
-    if (!seen.ok || seen.record.floor["logoFiles"] !== undefined) continue;
+    // a confirmed chat takes no answer: it goes on as it was agreed
+    if (!seen.ok || seen.record.confirmedAt !== undefined
+      || seen.record.floor["logoFiles"] !== undefined) continue;
     await store.transaction(client, async (tx) => {
       const r = await tx.get(client, "intake-chat", key);
       if (!r.ok || r.record.service !== service
+        || r.record.confirmedAt !== undefined
         || r.record.floor["logoFiles"] !== undefined) return r;
       const w = await tx.replace(client, "intake-chat", { ...r.record,
         floor: { ...r.record.floor, logoFiles: { value: OURS, at } } },

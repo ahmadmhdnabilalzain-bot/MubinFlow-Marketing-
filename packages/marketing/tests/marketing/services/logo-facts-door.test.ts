@@ -6,6 +6,7 @@ import { marketingListMissing }
   from "../../../src/marketing/services/list-missing";
 import { marketingIntakeOpen }
   from "../../../src/marketing/services/intake-lines";
+import { readWhole, valueOf } from "./list-kit";
 import { marketingBriefHash }
   from "../../../src/marketing/services/intake-chat-brief";
 import { t9Rig } from "./t9-kit";
@@ -28,11 +29,12 @@ async function door(more: Record<string, string>) {
       confirmedAt: AT }, confirmedAt: AT, startedAt: AT };
   const said = { ...SAID, ...more };
   const hold = (f: string) => {
-    floor[f] = { value: said[f] ?? "Said by the client", at: AT,
+    floor[f] = { value: said[f] ?? valueOf("logo-identity", f), at: AT,
       said: "0" };
   };
   Object.keys(said).forEach(hold);
   for (let n = 0; n < 4; n += 1) marketingIntakeOpen(st).forEach(hold);
+  readWhole(st);
   st.briefYes = { order: "o-1", at: AT, by: "noor-oven",
     hash: marketingBriefHash(st) };
   const store = (await t9Rig({})).ports.store;

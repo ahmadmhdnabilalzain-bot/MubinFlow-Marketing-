@@ -13,6 +13,7 @@ import { had, ruled } from './lib/had-testkit.mjs';
 import { withBasis } from './lib/judge-basis-testkit.mjs';
 import { doorSeats } from './lib/talk-seats.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
+import { noAnswer } from './lib/seat-silence.mjs';
 
 const STEP = 'website-visuals';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -27,7 +28,8 @@ const flow = { main: async ([, file, recFile]) => {
 } };
 let killed;
 
-async function road() {
+async function road(hush = 0) {
+  let quiet = hush;
   const stands = false;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pj-'));
   const png = (n) => { const f = path.join(dir, `p${n}.png`);
@@ -47,10 +49,14 @@ async function road() {
   const ask = async ({ task, model }) => {
     const units = { tokensIn: 0, tokensOut: 0 };
     let text = had('I have it.');
-    if (task.startsWith('Judge the ')) {
+    if (quiet && seen.makes === 2 && task.startsWith('Judge the ')) {
+      quiet -= 1;
+      throw noAnswer('the director gave no answer');
+    } else if (task.startsWith('Judge the ')) {
       seen.judged += 1;
       const version = /^Version: (\w+)$/m.exec(task)[1];
-      text = `VERDICT: ${approve ? 'approved' : 'changes-asked'}\n`
+      const yes = approve || (hush && seen.makes === 2);
+      text = `VERDICT: ${yes ? 'approved' : 'changes-asked'}\n`
         + `Version: ${version}\n- the light is flat\n${FOUND}`;
     } else if (task.startsWith('The manager ruled')) {
       text = 'I will compose the step from the brand.';
@@ -76,7 +82,7 @@ async function road() {
   // the dead run's file, as it stood when the ruled picture was filed
   let dead;
   killed = (f) => {
-    if (seen.rules && !dead) dead = fs.readFileSync(f);
+    if (!hush && seen.rules && !dead) dead = fs.readFileSync(f);
   };
   for (let n = 0; n < 3 && !dead; n += 1) await run();
   // both makes are spent: a person's release buys the one on the ruling
@@ -84,16 +90,13 @@ async function road() {
   await releaseRow(file, 'J-1', { matter: talk.id, by: 'account-manager',
     words: 'One more picture.' }, doorSeats((q) => ask(q), ' '));
   for (let n = 0; n < 5 && !dead; n += 1) await run();
-  console.log('PROBE', JSON.stringify(seen), !!dead, JSON.stringify(state()));
   const bought = seen.makes;
   if (dead) fs.writeFileSync(file, dead);
   approve = true;
   for (let n = 0; n < 4; n += 1) {
-    const out = await run();
-    console.log('PROBE', JSON.stringify(seen), JSON.stringify(state()),
-      String(out?.message ?? '').slice(0, 200));
+    await run();
   }
-  return { seen, bought, dead: !!dead, state: state() };
+  return { seen, bought, dead: !!dead, state: state(), quiet };
 }
 
 test('a picture made on the ruling is read, not bought again', async () => {
@@ -102,3 +105,13 @@ test('a picture made on the ruling is read, not bought again', async () => {
   assert.equal(got.seen.makes, got.bought, 'no other picture is bought');
   assert.ok(got.state.signed, 'the ruled picture is read and passed');
 });
+
+for (const hush of [1, 4]) {
+  test(`a ruled picture waits for a director silent ${hush} times`,
+    async () => {
+      const got = await road(hush);
+      assert.equal(got.quiet, 0, 'every silence was met');
+      assert.equal(got.seen.makes, 2, 'no other picture is bought');
+      assert.ok(got.state.signed, 'the ruled picture is read and passed');
+    });
+}
