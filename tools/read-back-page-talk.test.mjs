@@ -14,7 +14,8 @@ const io = (key) => ({ seat: SEAT, order: 'J-test', system: '',
   actions: ['client-message'], faults: () => [], key });
 const page = (n) => ({ summary: `page ${n}`, facts: { n } });
 
-test('facts that change under an open talk do not drop it', async () => {
+test('facts that change under an open talk do not drop it', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const state = {};
   let n = 0;
   let lost = true;
@@ -27,6 +28,8 @@ test('facts that change under an open talk do not drop it', async () => {
   const [was] = state.talks;
   assert.notEqual(was.state, 'confirmed');
   lost = false;
+  // a call that broke waits 10 minutes before that seat is called again
+  t.mock.timers.tick(10 * 60_000);
   const got = await pageTalk(io('b'), { ask }, state);
   assert.equal(got.talks.length, 1);
   assert.equal(got.talks[0].id, was.id);

@@ -37,8 +37,13 @@ test('a hard stands: asked once more, the row says who, a make closes',
     const a = { out: path.join(dir, 'r.md'), job: 'J1', step: 's', order,
       role: 'creative-director', maker: 'film-editor', piece: 'p1',
       media: [media] };
-    const run = (verdict) => mediaTalk({ a, say,
-      text: `Judged.\nVerdict: ${verdict}`, returned: verdict !== 'pass' });
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    // each run comes once every seat's wait is over (6 h at most)
+    const run = (verdict) => {
+      t.mock.timers.tick(360 * 60_000);
+      return mediaTalk({ a, say, text: `Judged.\nVerdict: ${verdict}`,
+        returned: verdict !== 'pass' });
+    };
     const rows = () => JSON.parse(fs.readFileSync(order, 'utf8')).approvals
       ?? [];
     let got;
