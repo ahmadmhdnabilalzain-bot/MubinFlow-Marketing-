@@ -29947,11 +29947,16 @@
     "// never paid is no order. A monthly order runs its ",
     "period; a site or a"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/order-starts",
+     "-own.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/order-third.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -31975,12 +31980,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/order-strict",
-     "-open.test.ts"
+     "packages/marketing/tests/marketing/services/order-renewa",
+     "l.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/task-sector.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/order-starts",
+     "-kit.ts"
     ]
    ]
   },
@@ -32160,8 +32165,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/order-strict",
-     "-open.test.ts"
+     "packages/marketing/tests/marketing/services/order-renewa",
+     "l.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/order-starts",
+     "-kit.ts"
     ]
    ]
   },
