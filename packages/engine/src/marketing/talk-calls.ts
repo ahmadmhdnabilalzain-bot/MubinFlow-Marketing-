@@ -114,6 +114,11 @@ export function marketingTalkReader(t: MarketingTalk): Agent {
   return unread(t, t.asker) >= MARKETING_RULER_SILENCES ? t.ruler : t.asker;
 }
 
+/** True where `who` reads filed work in the silent checker's place. */
+export const marketingTalkReadsInPlace = (t: MarketingTalk, who: string) =>
+  who !== t.asker && marketingTalkFiled(t)
+  && marketingTalkReader(t) === who;
+
 /** True where the reader of filed work was silent as often as allowed and
  * nobody is above it: one row holds the talk for a person. */
 export function marketingTalkReadStuck(t: MarketingTalk): boolean {
