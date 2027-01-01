@@ -6,6 +6,7 @@
 // platform; where none exists the post is not made and the reason is
 // named. A returned piece's new version replaces the post's content and
 // asks the client again.
+import { marketingLiveSlots, marketingPulledRows } from "./slot-live";
 import { marketingAskOrder } from "./order-of";
 import { marketingJudged, marketingPostIdFor, marketingSlotKey }
   from "./piece-work";
@@ -306,7 +307,12 @@ client: string, at = new Date().toISOString()):
     && d.envelope.status === "released");
   const out: MarketingMadePost[] = [];
   for (const cal of cals) {
+    const live = marketingLiveSlots<Slot>(cal, docs);
     for (const slot of rows(cal.body, "postSlots") as Slot[]) {
+      if (!live.some((x) => x.id === slot.id)) {
+        await marketingPulledRows(store as never, client, cal, slot, at);
+        continue;
+      }
       if (!await marketingMayMake(store, client, cal, cals, slot)) continue;
       await store.transaction(client, async (tx) => {
         const x = await one(tx, client, cal, docs, slot);

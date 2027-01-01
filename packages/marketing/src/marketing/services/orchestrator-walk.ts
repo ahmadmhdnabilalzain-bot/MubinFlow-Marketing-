@@ -1,5 +1,6 @@
 // One walk over a client: the lease, then read, plan and take a step
 // until nothing is left for an agent.
+import { marketingSlotGone } from "./slot-live";
 import { marketingBriefSteps } from "./orchestrator-brief-jobs";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingAnswer } from "../ports";
@@ -28,7 +29,9 @@ import { marketingOwnOwedTold } from "./talks-own-owed";
 import { marketingUnansweredTold } from "./paid-unanswered";
 import { marketingAlarmTask, marketingFigureSteps }
   from "./orchestrator-figures";
-import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
+import {
+  marketingOpenerOf, marketingStepsOf, marketingTriggers,
+} from "./orchestrator-steps";
 import {
   marketingOpening, marketingOpeningOver,
 } from "./orchestrator-opening";
@@ -134,6 +137,10 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       s.steps = await marketingBriefSteps(ports.store, v.view, s.steps);
       s.steps = marketingByDependency(await marketingServiceSteps(
         ports.store, v.view, s.steps, at.ok ? at.instant : undefined));
+      // a slot no longer live opens no task
+      s.steps = s.steps.filter((x) => !x.key || !marketingSlotGone(
+        v.view.docs, x.key, { period: x.period,
+          jobNumber: marketingOpenerOf(v.view, x)?.jobNumber }));
       // before the paid gate: a step held for payment is not unmade
       if (at.ok) {
         await marketingUnmadeTold(ports.store, client, s.steps, at.instant);
