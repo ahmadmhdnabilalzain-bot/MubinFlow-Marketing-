@@ -198,7 +198,12 @@ describe("a search talk that cannot move", () => {
       ["en", "ar"]);
     await r.tick(); await pay(r); await r.tick();
     await approve(r);
-    for (let i = 0; i < 10; i += 1) await r.tick();
+    // talk-calls.ts (b, c): a silent seat is asked again only as its
+    // waits run out, so the runs are six hours apart
+    for (let i = 0; i < 10; i += 1) {
+      await r.tick(new Date(Date.parse("2026-12-20T09:00:00Z")
+        + i * 6 * 3_600_000).toISOString());
+    }
     const l = await store.list("c1", "alarm");
     expect(l.ok && l.records.map((x) => [x.record.kind, x.record.owner]))
       .toEqual([["talk-held", "account-manager"]]);

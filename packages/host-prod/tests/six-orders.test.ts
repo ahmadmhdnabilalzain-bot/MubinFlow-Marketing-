@@ -22,11 +22,23 @@ import { marketingTalkHold } from "@payroll/marketing/marketing";
 import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
 import { pointedReply } from "../../../tools/lib/points-testkit.mjs";
+import { usageContext } from "../../../tools/lib/usage.mjs";
+
+/** Every seat start, and those that had no order in hand (5dp). */
+const starts = { all: 0, bare: [] as string[] };
+const started = () => {
+  const held = (globalThis as Record<symbol, any>)[
+    Symbol.for("mf.order-words")];
+  const { role, step, job } = usageContext();
+  starts.all += 1;
+  if (!held?.order.getStore()) starts.bare.push(`${role} ${step} ${job}`);
+};
 
 const HOUR = 3_600_000;
 /** The agents' model too is a stand-in: asked to research it finds
  * nothing, and says so as its rules ask; every other run just ends. */
 const SESSION = { run: async (r: any) => {
+  started();
   if (r.tools.some((t: { name: string }) => t.name === "findings")) {
     await r.dispatch("findings", { findings: [] });
   }
@@ -76,7 +88,7 @@ beforeAll(() => {
   process.env["MARKETING_PRICES_FILE"] = prices;
   // the model command: never the real process. It takes what it is given
   // to work from, as a seat does, and refuses to make anything
-  useSpawn(fakeSeat((m: string) => { asked += 1;
+  useSpawn(fakeSeat((m: string) => { asked += 1; started();
     return m.includes("Say whether you received it")
       ? pointedReply(m, '{"settled":true,"words":"I work from it."}')
       : "I cannot do this in this run."; }));
@@ -138,7 +150,13 @@ describe("one stand-in order of each service", () => {
     const logged = vi.spyOn(console, "error").mockImplementation((...a) => {
       errors.push(a.join(" ").slice(0, 300));
     });
+    Object.assign(starts, { all: 0, bare: [] });
     const { w, last, failed, dirs } = await drive(service);
+    // every seat the order started had that order in hand
+    expect(starts.bare).toEqual([]);
+    // the other services' stand-in orders stop before any seat starts
+    expect(starts.all > 0).toBe(["website", "organic-social"]
+      .includes(service));
     LINES.push(`== ${service}`,
       wrap(`documents: ${last.made.join(", ") || "none"}`),
       wrap(`client told: ${[...new Set(last.told)].join(" | ")

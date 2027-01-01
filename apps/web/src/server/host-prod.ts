@@ -8,6 +8,8 @@ import {
   buildHost, formRequest, hostServices, OWNER, parseConfig, pgRecords,
   type HostDeps, type ProdHost,
 } from "@payroll/marketing-host-prod";
+import { watchAppLostRulings }
+  from "@payroll/marketing-host-prod/order-words";
 import { MarketingSigner } from "@payroll/contract";
 import type { DevPerson, HostKit } from "./kit";
 import { connectDriver } from "./connect";
@@ -36,6 +38,8 @@ function servicesOf(host: ProdHost) {
 export function kitOf(host: ProdHost): HostKit {
   const records = pgRecords(host.db, () => host.time.iso());
   useHostRecords(records);
+  watchAppLostRulings(host.ports,
+    process.env["MARKETING_OPERATOR_CLIENT"]);
   return {
     ports: withEvidence(host.ports),
     capabilities: { billing: host.capabilities.billing,

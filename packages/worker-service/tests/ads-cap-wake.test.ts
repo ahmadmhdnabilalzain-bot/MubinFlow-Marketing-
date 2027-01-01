@@ -58,15 +58,17 @@ describe("the click-cap seat that says nothing", () => {
     const w = cap(() => mute ? MUTE : AYE);
     await w.hush();
     expect(w.asked).toHaveLength(3);
+    // talk-calls.ts (b, c): three first askings, then 300 minutes from
+    // the last call, and 360 from each after that
     const first = await w.wake();
-    expect(first.due).toBe(plus(START, 10));
+    expect(first.due).toBe(plus(START, 302));
     expect(first.who).toEqual(["performance-lead"]);
     const second = await w.wake();
-    expect(second.due).toBe(plus(START, 60));
+    expect(second.due).toBe(plus(START, 663));
     expect(second.who).toEqual(["performance-lead"]);
     mute = false;
     const third = await w.wake();
-    expect(third.due).toBe(plus(START, 360));
+    expect(third.due).toBe(plus(START, 1024));
     expect((await w.talk()).state).toBe("confirmed");
     expect(w.r.st.shows).toBeGreaterThan(0);
     expect(w.bids()).toBe(1);
@@ -125,7 +127,10 @@ describe("an answer a talk cannot take", () => {
         released: async (_c, t) => t };
       await w.r.pay();
       for (let m = 0; m < 120; m += 1) await w.r.tick(plus(START, m));
-      // three first askings, then the wakes at 10 and 60 minutes
+      // three first askings, then nothing for two hours
+      expect(w.asked).toHaveLength(3);
+      // talk-calls.ts (b, c): the next waits run from the last call
+      for (const m of [302, 663]) await w.r.tick(plus(START, m));
       expect(w.asked).toHaveLength(5);
       expect(w.bids()).toBe(1);
       expect(new Set(rows).size).toBe(1);

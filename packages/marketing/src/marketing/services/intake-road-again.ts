@@ -21,7 +21,8 @@ export const marketingRoadNote = (st: State) => st.safeRoad?.again
 export function marketingRoadLeft(st: State, order: string,
   at: string): State {
   const { safeRoad, ...rest } = marketingUnconfirmed(st);
-  return { ...rest, order, turns: [...st.turns, { from: "client", at,
+  return { ...rest, order, earlier: [...st.earlier ?? [], st.order],
+    turns: [...st.turns, { from: "client", at,
     text: "[the client ordered this service again]" },
   ...safeRoad?.again?.words ?? []] };
 }

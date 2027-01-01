@@ -27800,16 +27800,17 @@
   },
   {
    "id": "packages/host-prod/src/job-usage.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// usage gateway reads it. A job with no cap refuses its ",
-    "paid calls at"
+    "paid calls at ⏎ * that is not the file's own never reads ",
+    "it. */"
    ],
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/job-usage.test.ts",
-    "packages/host-prod/tests/seat-agent-run.test.ts"
+    "packages/host-prod/tests/order-words-wiring.test.ts"
    ]
   },
   {
@@ -32112,6 +32113,21 @@
    "words": [
     "* refuse a visual piece without a passing verdict. */ ⏎ * ",
     "a time. Steps on one piece never run side by side. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/order-words.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* (or a job of none), all of it only where the client has ",
+    "at most one. */"
    ],
    "check": "review",
    "reasonKey": "guidance",

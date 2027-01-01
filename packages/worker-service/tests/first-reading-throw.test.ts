@@ -42,21 +42,25 @@ describe("the first reading of an ad that throws", () => {
     };
     expect(await run(0)).toBe("held");
     const first = asked;
+    // talk-calls.ts (b, c): the silent reader's waits run from its last
+    // call, 10 minutes after the first, 50 after the second, then 300
     expect(await run(1)).toBe("held");
+    expect(asked).toBe(first);
+    expect(await run(11)).toBe("held");
     // only what was not accepted is asked again
     expect(asked - first).toBe(1);
     expect(await rows()).toBe(0);
-    expect(await run(2)).toBe("held");
+    expect(await run(62)).toBe("held");
     expect(await rows()).toBe(1);
     const silent = asked;
-    for (const m of [3, 5, 9]) expect(await run(m)).toBe("held");
+    for (const m of [63, 65, 120, 360]) expect(await run(m)).toBe("held");
     expect(asked).toBe(silent);
-    // ten minutes after the first silence: one asking, then none
-    expect(await run(11)).toBe("held");
-    expect(await run(13)).toBe("held");
+    expect(await run(363)).toBe("held");
+    expect(await run(365)).toBe("held");
     expect(asked).toBe(silent + 1);
+    expect(await rows()).toBe(1);
     broken = false;
-    expect(await run(75)).toBe("shown");
+    expect(await run(725)).toBe("shown");
     expect(await rows()).toBe(0);
   });
 });

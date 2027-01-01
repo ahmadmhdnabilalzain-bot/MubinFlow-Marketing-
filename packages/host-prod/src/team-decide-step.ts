@@ -4,7 +4,8 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { ProdHost } from "./build";
-import { inOrderFile } from "./job-usage";
+import { withOrderFile } from "../../../tools/lib/sector-bar-door.mjs";
+import { orderFileOf } from "./job-usage";
 import { askRetry } from "./launch-held";
 import { readerOf, REPO } from "./model-ask";
 import type { Seat } from "./team-decide";
@@ -27,8 +28,12 @@ export async function hostTeamSeat(env: Env): Promise<TeamSeat> {
       channel: "team-queue", service });
     if (!read) return null;
     // a website matter's sector guide is opened from the client's order
-    const seat: Seat = async (a) => ({ text: await inOrderFile(client,
-      () => read({ role: a.seat, system: a.system, task: a.task })) });
+    const file = service === "website" ? orderFileOf(client) : undefined;
+    const seat: Seat = async (a) => {
+      const ask = () => read({ role: a.seat, system: a.system,
+        task: a.task });
+      return { text: await (file ? withOrderFile(file, ask) : ask()) };
+    };
     return seat;
   };
 }

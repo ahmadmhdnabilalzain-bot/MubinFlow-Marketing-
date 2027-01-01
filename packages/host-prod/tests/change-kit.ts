@@ -10,7 +10,7 @@ import { afterAll } from "vitest";
 import { marketingAdjustmentAsked } from "@payroll/marketing/marketing";
 import { loadTools, runnerSteps, runnerTick, type OrderDeps }
   from "../src";
-import { chatOnFile, CLIENT, freshDb, hand, host } from "./kit";
+import { CLIENT, freshDb, hand, host } from "./kit";
 
 export const JOB = "C-0012-J001";
 export const CHANGE_CLIENT = CLIENT;
@@ -65,7 +65,6 @@ export async function changeWorld(makers: object = {}, flow?: unknown,
       version: 1, builtFrom: [{ artifact: "client-brief", version: 1 }] },
     body: f["body"] } as never);
   if (!put.ok) throw new Error(put.message);
-  await chatOnFile(h, "o-1");
   const file = order0 ?? orderFile(paid);
   const tools = (await loadTools())!;
   const order: OrderDeps = { tools, jobsRoot: jobs, makers, flow,

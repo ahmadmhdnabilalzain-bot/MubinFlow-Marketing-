@@ -54,7 +54,10 @@ async function one(dir, tag, o, cfg) {
   const ctx = { ...kept?.ctx, dir };
   const order = ctx.job ?? ctx.client ?? path.basename(dir);
   if (kept && unsettled(book.talks.at(-1)) && !off) {
-    await ask(dir, { tag, o, cfg, book, draft, kept, ctx, order });
+    const run = () =>
+      ask(dir, { tag, o, cfg, book, draft, kept, ctx, order });
+    // the host puts the chat's order in hand for a ruling in this talk
+    await (o.within ? o.within(ctx, run) : run());
   }
   const t = book.talks.at(-1);
   // held by something no seat answers: the row says what, and stays
@@ -95,7 +98,8 @@ async function ask(dir, { tag, o, cfg, book, draft, kept, ctx, order }) {
   }
 }
 
-/** `o`: { ask, config, orderFile }, as `chatAsk` takes them. */
+/** `o`: { ask, config, orderFile }, as `chatAsk` takes them, and
+ * `within(ctx, work)`, the host's frame round one talk. */
 export async function settleChatTalks(dir, o = {}) {
   const cfg = o.config ?? loopConfig();
   const out = [];

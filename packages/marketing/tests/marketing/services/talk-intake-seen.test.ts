@@ -35,7 +35,8 @@ describe("the manager who rules on a draft brief", () => {
       + "chat is the source. The list as filled so far: THE DRAFT",
       client: "The form, as the client filled it:\nThey typed: families\n"
         + "The chat, whole, in order, each turn with who said it:\n"
-        + "Client: we sell to families",
+        + "2026-12-26, Client: we sell to families\n"
+        + "What stands now: 2026-12-26, Client: we sell to families",
       work: "THE DRAFT" }]);
   });
 });

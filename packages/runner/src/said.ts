@@ -11,6 +11,6 @@ export function saidOf(task: MarketingTask, words: string):
   if (task.artifact !== "consult" && task.artifact !== "escalation") {
     return {};
   }
-  const said = scrubText(words).replace(BARRED, "").trim().slice(0, 2000);
+  const said = scrubText(words).replace(BARRED, "").trim();
   return said ? { saidData: said } : {};
 }

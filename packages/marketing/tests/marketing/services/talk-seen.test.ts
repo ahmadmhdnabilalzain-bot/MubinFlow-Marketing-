@@ -7,6 +7,10 @@ import { marketingClientWords, marketingRulerWords, marketingSignedBrief }
 const long = `${"w".repeat(4000)} last word`;
 const CHAT =
   "The chat, whole, in order, each turn with who said it:";
+const LINES = `2026-12-01, Client: ${long}\n`
+  + "2026-12-01, Agency: ours, shall we?\n"
+  + "2026-12-02, Client: later: no red\n"
+  + "What stands now: 2026-12-02, Client: later: no red";
 const chats: Record<string, unknown[]> = {
   "intake-chat": [{ record: { client: "c1", turns: [
     { from: "client", text: long, at: "2026-12-01T00:00:00Z" },
@@ -30,33 +34,33 @@ const store = { get: async () => ({ ok: false }),
 
 describe("what the ruler reads of the client", () => {
   it("is the whole chat, each turn with who said it", async () => {
-    const got = await marketingClientWords(store, "c1");
-    expect(got).toBe(`${CHAT}\nClient: ${long}\n`
-      + "Agency: ours, shall we?\nClient: later: no red");
-    await expect(marketingClientWords(store, "other")).rejects
+    const got = await marketingClientWords(store, "c1", undefined);
+    expect(got).toBe(`${CHAT}\n${LINES}`);
+    await expect(marketingClientWords(store, "other", undefined)).rejects
       .toThrow(/no chat message/);
   });
   it("is what was typed in a form, beside the chat", async () => {
     const form = { goal: "more walk-ins", areas: ["Deira", "Al Quoz"] };
-    const both = await marketingClientWords(store, "c1", form);
+    const both = await marketingClientWords(store, "c1", undefined, form);
     expect(both).toBe("The form, as the client filled it:\n"
       + `goal: more walk-ins\nareas: ["Deira","Al Quoz"]\n`
-      + `${CHAT}\nClient: ${long}\nAgency: ours, shall we?\n`
-      + "Client: later: no red");
-    expect(await marketingClientWords(store, "other", form))
+      + `${CHAT}\n${LINES}`);
+    expect(await marketingClientWords(store, "other", undefined, form))
       .toContain("goal: more walk-ins");
-    await expect(marketingClientWords(store, "other", {})).rejects
+    await expect(marketingClientWords(store, "other", undefined, {})).rejects
       .toThrow(/no form answers and no chat message.*account manager/);
   });
   it("tells a talk's ruler that the client wrote nothing", async () => {
     raised.length = 0;
-    expect(await marketingRulerWords(store, "nobody")).toBe("The client "
+    expect(await marketingRulerWords(store, "nobody", undefined))
+      .toBe("The client "
       + "has written nothing in the chat; their answers stand in the brief.");
     expect(raised).toEqual([]);
   });
   it("tells the account manager where there are none", async () => {
     raised.length = 0;
-    await expect(marketingClientWords(store, "nobody")).rejects.toThrow();
+    await expect(marketingClientWords(store, "nobody", undefined))
+      .rejects.toThrow();
     expect(raised).toHaveLength(1);
     expect(raised[0]).toMatchObject({ kind: "talk-held",
       owner: "account-manager", subject: "no words of client nobody" });

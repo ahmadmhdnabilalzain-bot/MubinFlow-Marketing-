@@ -18,7 +18,6 @@ import {
 import {
   brandOnOrder, briefOnOrder, keepSignedIntake, keepUploads, namesOnOrder,
 } from "./order-inputs";
-import { markApp } from "./client-profile";
 import { ensureJobFolder } from "./job-usage";
 import { underOrderFile } from "./order-file-lock";
 import { recordUploads } from "./site-assets";
@@ -120,7 +119,6 @@ async function readyForDocs(h: ProdHost, d: OrderDeps, client: string,
   file: string) {
   await namesOnOrder(h, client, file);
   brandOnOrder(file);
-  markApp(file);
   const on = JSON.parse(fs.readFileSync(file, "utf8")) as
     { jobNumber?: string; orderId?: string };
   const job = on.jobNumber;

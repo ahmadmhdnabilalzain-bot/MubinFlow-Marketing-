@@ -24,6 +24,7 @@ import { registerSchedule } from "./schedule-doors";
 import { adsDoorsOf } from "./ads-doors";
 import { adsMachine } from "./order-machines";
 import { askOf, REPO } from "./model-ask";
+import { carried, watchLostRulings } from "./order-words";
 import { websiteMakers } from "./website-makers";
 import { siteLaunchDoors } from "./site-launch";
 import { barPorts, type BarPorts } from "./site-bar-step";
@@ -98,10 +99,11 @@ export async function socialOf(h: ProdHost, env: Env,
       session?: object | undefined }):
     Promise<{ ports: RunnerWiring["social"] }> };
   const jobsRoot = env.MF_JOBS_ROOT ?? path.join(base, "jobs");
-  return (await w.socialOrderWiring({ profile: profileRecords(h),
+  const made = await w.socialOrderWiring({ profile: profileRecords(h),
     records: pgRecords(h.db,
     h.time.iso), base, jobsRoot,
-    briefOf: briefOfBook(h), session })).ports;
+    briefOf: briefOfBook(h), session });
+  return made.ports && carried(h, made.ports, "organic-social");
 }
 
 /** The rules of the search order's approval, from org/approvals.json:
@@ -165,6 +167,7 @@ export type WiringSeams = { website?: object; bar?: BarPorts;
 
 export async function wiringOf(h: ProdHost, env: Env = process.env,
   seams: WiringSeams = {}): Promise<RunnerWiring> {
+  watchLostRulings(h, env.MARKETING_OPERATOR_CLIENT);
   const orders = await ordersOf(h, env).catch(() => undefined);
   const tools = env.MARKETING_ORDERS_DIR ? await loadTools()
     .catch(() => null) : null;
@@ -187,11 +190,13 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     profile: profileDoors(h).services["search-optimisation"],
       publicOf: (c) => publicOf(h.ports.store, c) }),
   open: openSearch(h) } : undefined;
+  if (search) search.ports = carried(h, search.ports, "search-optimisation");
   const schedule = await registerSchedule(h).catch(() => undefined);
   const mail = httpsMailTransport(env);
   await sayWhat(h, env, tools, mail);
-  const comments = social?.comments || !tools ? undefined
+  const made2 = social?.comments || !tools ? undefined
     : await commentsOf(h, env).catch(() => undefined);
+  const comments = made2 && carried(h, made2, "organic-social");
   const self: { w?: RunnerWiring } = {};
   const logo = logoWiring(h, () => self.w!, "runner",
     seams.logoMakers);
