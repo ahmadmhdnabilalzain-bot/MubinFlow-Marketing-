@@ -1,0 +1,73 @@
+// What the client sent is added to the chat as it stands now: a write
+// that finds the chat moved on reads it again, so no word and no file is
+// refused or written over.
+import type { MarketingIntakeChatState } from "@payroll/contract";
+import { marketingKeyedId } from "./common";
+import { marketingMustRow } from "./legal-must-rows";
+import type { MarketingStore } from "../ports";
+
+type State = MarketingIntakeChatState;
+type Saved = { ok: true } | { ok: false; code: string; message: string };
+
+export type MarketingChatIo = {
+  load: (ref: string) => Promise<{ ok: true; record: State }
+    | { ok: false; code: string; message: string }>;
+  save: (next: State, base: State) => Promise<Saved>;
+};
+
+/** The chat with `change` made to it, as it was written. */
+export async function marketingAdded(io: MarketingChatIo, ref: string,
+  change: (now: State) => State): Promise<{ ok: true; state: State }
+  | { ok: false; code: string; message: string }> {
+  // each miss means another write landed, so it ends
+  for (;;) {
+    const now = await io.load(ref);
+    if (!now.ok) return now;
+    const w = await io.save(change(now.record), now.record);
+    if (w.ok) {
+      const on = await io.load(ref);
+      return on.ok ? { ok: true, state: on.record } : on;
+    }
+    if (w.code !== "changed") return w;
+  }
+}
+
+const AFTER_APPROVING = "the client wrote after approving";
+
+/** Adds what the client sent to a chat, whatever became of it meanwhile:
+ * approved and unpaid, it opens again; paid, the words are kept and one
+ * row tells our team. */
+export async function marketingSpoken(d: { io: MarketingChatIo;
+  store: MarketingStore; at: string;
+  reopen: (reason: string) => Promise<{ ok: boolean }> }, ref: string,
+change: (now: State) => State) {
+  let closed = false;
+  for (;;) {
+    const r = await marketingAdded(d.io, ref, (now) =>
+      closed || now.status === "open" ? change(now) : now);
+    if (!r.ok) return r;
+    const st = r.state;
+    if (st.status === "open") return r;
+    if (closed) {
+      return await rowed(d.store, st, d.at) ? r : { ok: false as const,
+        code: "store-failed", message: "our team's row was not saved" };
+    }
+    const order = await d.store.get(st.client, "signup-order", st.order);
+    // paid, or not ours to open again: kept on the record as it stands
+    closed = order.ok && order.record.state === "paid"
+      || !(await d.reopen(AFTER_APPROVING)).ok;
+  }
+}
+
+async function rowed(store: MarketingStore, st: State, at: string) {
+  const id = marketingKeyedId("late-words", st.client, st.order,
+    String(st.turns.length));
+  const r = await store.transaction(st.client, async (tx) => {
+    const was = await tx.get(st.client, "task", id);
+    return was.ok || was.code !== "not-found" ? was
+      : tx.create(st.client, "task", marketingMustRow(st.client, id, at,
+        `Late words (order ${st.order}): the client wrote after paying. `
+        + "Read the chat and answer them.", undefined));
+  });
+  return r.ok;
+}

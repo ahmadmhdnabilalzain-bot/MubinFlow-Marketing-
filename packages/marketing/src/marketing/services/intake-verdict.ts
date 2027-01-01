@@ -47,7 +47,14 @@ export function marketingStandingPrint(st: State): string {
 
 /** Whether the verdict on file read all that stands now. */
 export const marketingVerdictStands = (st: State) =>
-  st.review?.print === marketingStandingPrint(st);
+  marketingUnreadYet(st).length === 0
+  && st.review?.print === marketingStandingPrint(st);
+
+/** The files on the record that nothing has read yet: no yes covers
+ * them. */
+export const marketingUnreadYet = (st: State) =>
+  (st.uploads ?? []).filter((u) => u.reading || u.waiting)
+    .map((u) => u.name);
 
 /** What the client typed for a line, where it says more than yes; a row
  * quotes their own words, never the seat's value. */

@@ -9,7 +9,11 @@ const UPLOADS_HELD = 40;
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
 import { marketingOwedOnce, marketingRecheck } from "./intake-recheck";
-import { marketingStandingPrint, marketingVerdictStands }
+import { marketingAdded, marketingSpoken } from "./intake-added";
+import { marketingReadingsLaid, marketingUnreadRows,
+  marketingStale, type MarketingReading } from "./intake-unread";
+import { marketingStandingPrint, marketingUnreadYet,
+  marketingVerdictStands }
   from "./intake-verdict";
 import { marketingLinesAsked } from "./intake-lines";
 import { marketingMustRuled } from "./must-rulings";
@@ -17,7 +21,7 @@ import { marketingHolding } from "./chat-once";
 import { marketingLogoHoldsOf } from "./intake-logo";
 import { marketingCardRefusal } from "./card-words";
 import { marketingChatHeard } from "./chat-silence";
-import { marketingKeepFile, marketingUnreadNote }
+import { marketingReadFile, marketingStoreFile }
   from "./intake-chat-file";
 import {
   MarketingIntakeChatState, marketingChatRef, marketingChatSplit,
@@ -87,6 +91,13 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     return why ? marketingRefuse("payment-page-open", why) : null;
   };
 
+  /** What the client sent, added to their chat whatever became of it. */
+  const spoken = (chat: { reopen: (ref: string, why: string) =>
+    Promise<{ ok: boolean }> }, ref: string, at: string,
+  change: Parameters<typeof marketingSpoken>[2]) => marketingSpoken({
+    io: { load, save }, store: d.ports.store, at,
+    reopen: (why) => chat.reopen(ref, why) }, ref, change);
+
   return {
     /** Opens the chat of an order; the agent speaks first. */
     async start(i: { client: string; order: string;
@@ -150,8 +161,12 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           waits.order, at, said);
       }
       await marketingProfileLinks(d.profile, held.record, safe.words);
-      return advance({ ...held.record,
-        turns: [...held.record.turns, ...said] }, held.record, safe.seen);
+      const kept = await spoken(this, client, at, (now) => ({ ...now,
+        ready: false, turns: [...now.turns, ...said] }));
+      if (!kept.ok) return marketingRefuse("store-failed", kept.message);
+      return kept.state.status !== "open"
+        ? marketingOk({ state: kept.state, say: "" })
+        : advance(kept.state, structuredClone(kept.state), safe.seen);
     },
     /** The client hands over files, with words if it likes: kept,
      * read, and the agent answers once. */
@@ -171,35 +186,52 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("too-many", `a chat keeps ${UPLOADS_HELD} `
           + "files; nothing was taken");
       }
-      // what they said, and that a file came, are on file before it is read
+      // what they said is kept first; the files are listed as they are
+      // stored, and read only then
       const safe = marketingScrubbed(words);
       const note = (texts: string[]) => marketingHolding(texts.map((text) =>
         ({ from: "client" as const, text, at })), d.saying?.());
-      const came = { ...held.record, ready: false,
-        turns: [...held.record.turns, ...note([
-          ...marketingWordParts(safe.words), ...marketingPackNotes(
-            [`[the client sent: ${files.map((f) =>
-              marketingChatClean(f.name) || "file").join(", ")}]`])])] };
-      const filed = await save(came, held.record);
-      if (!filed.ok) return marketingRefuse("store-failed", filed.message);
-      const on = await load(ref);
-      if (!on.ok) return marketingRefuse("store-failed", on.message);
-      const st = on.record;
-      const ups: MarketingIntakeUpload[] = [];
-      d.step?.("reading-files");
-      let fault: unknown;
+      const first = held.record;
+      const add = (change: (now: typeof first) => typeof first) =>
+        spoken(this, ref, at, change);
+      const said = note(marketingWordParts(safe.words));
+      const words1 = await add((now) => ({ ...now, ready: false,
+        turns: [...now.turns, ...said] }));
+      if (!words1.ok) return marketingRefuse("store-failed",
+        words1.message);
+      const stored: { u: MarketingIntakeUpload; bytes: Uint8Array }[] = [];
       for (const f of files) {
-        const up = await marketingKeepFile(d, f, at, held.record, field);
+        const up = await marketingStoreFile(d, f, at, held.record, field);
         if (!up.ok) return up;
-        ups.push(up.upload);
-        fault ??= up.fault;
+        stored.push({ u: up.upload, bytes: f.bytes });
       }
-      const notes = ups.map((u) => `[the client uploaded ${u.name}: ${
-        u.read ? u.summary : marketingUnreadNote(u)}]`);
-      await marketingProfileLinks(d.profile, st, safe.words);
-      return advance({ ...st, uploads: [...st.uploads, ...ups],
-        turns: [...st.turns, ...note(marketingPackNotes(notes))] }, st,
-      safe.seen, fault);
+      const sent = marketingPackNotes([`[the client sent: ${stored
+        .map((x) => x.u.name).join(", ")}]`]);
+      const listed = note(sent);
+      const filed = await add((now) => ({ ...now, ready: false,
+        turns: [...now.turns, ...listed],
+        uploads: [...now.uploads, ...stored.map((x) => x.u)] }));
+      if (!filed.ok) return marketingRefuse("store-failed", filed.message);
+      d.step?.("reading-files");
+      const readings: MarketingReading[] = [];
+      for (const x of stored) {
+        readings.push(await marketingReadFile(d, filed.state, x.u,
+          x.bytes));
+      }
+      await marketingUnreadRows(d.ports.store, filed.state, readings, at);
+      const read = await add((now) =>
+        marketingReadingsLaid(now, readings, at));
+      if (!read.ok) return marketingRefuse("store-failed", read.message);
+      await marketingProfileLinks(d.profile, read.state, safe.words);
+      const refused = readings.map((r) => r.refused).find(Boolean);
+      if (refused) return marketingRefuse("upload-refused", refused);
+      const fault = readings.map((r) => r.fault).find(Boolean);
+      if (read.state.status !== "open") {
+        return marketingOk({ state: read.state, say: "" });
+      }
+      // its own copy: the turn edits the one it is given
+      return advance(read.state, structuredClone(read.state), safe.seen,
+        fault);
     },
     /** The agent tries again after it was refused or gave no answer,
      * while the chat is open; a chat that is over closes its row. */
@@ -230,7 +262,22 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const held = await load(client);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
-      const st = await marketingMustRuled(d.ports.store, held.record);
+      let st = await marketingMustRuled(d.ports.store, held.record);
+      // a file a dead run left unread is filed before any yes
+      const stale = marketingStale(d, st, at);
+      if (stale.length > 0) {
+        await marketingUnreadRows(d.ports.store, st, stale, at);
+        const filed = await marketingAdded({ load, save }, client,
+          (now) => marketingReadingsLaid(now, stale, at));
+        if (!filed.ok) return marketingRefuse("store-failed",
+          filed.message);
+        return marketingRefuse("not-ready", MARKETING_NOT_YET);
+      }
+      const unread = marketingUnreadYet(st);
+      if (unread.length > 0) {
+        return marketingRefuse("not-ready", "We are still reading your "
+          + `file (${unread.join(", ")}). Press Approve once we have.`);
+      }
       if (st.safeRoad) {
         return marketingRefuse("safe-road", MARKETING_SAFE_ROAD);
       }

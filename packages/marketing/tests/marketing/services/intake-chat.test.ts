@@ -298,9 +298,7 @@ describe("the brand source (LEDGER 4lu)", () => {
       expect(r.ok && r.state.ready).toBe(false);
       expect(rig.seen.at(-1)!.notice ?? "").toMatch(
         /a client with a site has a logo/);
-      // no brief is judged; a licence left unread is all that is asked
-      expect(rig.reviews.filter((i) => (i.lines?.length ?? 0) !== 1))
-        .toHaveLength(0);
+      expect(rig.reviews).toHaveLength(0);
     });
   it("is carried by the signed intake, existing or none", async () => {
     for (const b of [BRAND_NONE, BRAND_OWN]) {

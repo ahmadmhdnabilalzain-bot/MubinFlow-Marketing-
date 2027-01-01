@@ -111,6 +111,8 @@ export const MarketingIntakeUpload = z.strictObject({
   read: z.boolean(), summary: marketingData(1000, 0), at: Timestamp,
   /** The seat that reads or looks at it was silent: asked again. */
   waiting: z.literal(true).optional(),
+  /** On the record and being read since; no yes is given meanwhile. */
+  reading: Timestamp.optional(),
   /** The question the file answers, when it has its own: a rival's
    * logo is never read as the client's material. */
   field: z.enum(["rivalLogos"]).optional(),

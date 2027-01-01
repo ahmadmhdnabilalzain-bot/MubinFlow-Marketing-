@@ -23,7 +23,8 @@ export const again = { ...base, floor: [], ready: true };
 
 /** The seat answers each message with the turn the test names for it, and
  * with plain talk once that is sent back. */
-export async function gateChat() {
+export async function gateChat(
+  o: Parameters<typeof chatRig>[2] = {}) {
   let next: any = talk("Tell me.");
   let retry: any = talk("Noted.");
   // each reply in its own words, as a seat's are
@@ -33,7 +34,7 @@ export async function gateChat() {
     n += 1;
     return { ...turn, say: `${turn.say} (${"again, ".repeat(n)}${n})` };
   };
-  const h = await chatRig([seat as never], [], { honest });
+  const h = await chatRig([seat as never], [], { honest, ...o });
   const start = async (order = "o-1") => {
     const r = await h.chat.start({ client: CLIENT, order,
       service: "website" });

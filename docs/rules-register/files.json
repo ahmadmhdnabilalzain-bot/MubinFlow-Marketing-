@@ -31404,8 +31404,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// so its row never waits for the seat to call the brief ",
-    "ready. It can"
+    "// every turn, so its row never waits for the seat to call ",
+    "the brief"
    ],
    "check": "review",
    "reasonKey": "guidance",

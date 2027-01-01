@@ -51,6 +51,8 @@ import { marketingWordTurns } from "./chat-words";
 import { marketingUnnamed } from "./intake-ask-once";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingStudyOf } from "./intake-chat-study";
+import { marketingReadingsLaid, marketingStale, marketingUnreadRows }
+  from "./intake-unread";
 import { marketingChatBrowser, marketingTurnFault }
   from "./intake-chat-web";
 import {
@@ -393,8 +395,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const unasked = await marketingColleagueAsked(d.ports.store, r.cur, t,
       at);
     if (unasked) return marketingRefuse("store-failed", unasked);
-    const next = await marketingLateRead(d.reviewer,
-      { ...r.cur, turns: [...kept, ...said] }, () => reviewInput(r.cur));
+    const next = await late(r, { ...r.cur, turns: [...kept, ...said] });
     delete (next as { notice?: string }).notice;
     delete (next as { silences?: number }).silences;
     if (r.sa && r.sa !== before) {
@@ -411,6 +412,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     }
     return kept2;
   }
+
+  const late = (r: Run, st: State) => marketingLateRead(d.reviewer, st,
+    () => reviewInput(r.cur));
 
   const heard = (r: Run, at: string) => marketingChatHeard(d.ports.store,
     r.cur.client, `intake/${r.cur.service}`, r.was.silences, at);
@@ -449,7 +453,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const told0 = say ? { ...st, turns: [...st.turns,
       ...marketingWordTurns("agent" as const, say, at)] } : st;
     const { silences: _s, ...told } = told0;
-    const kept = await keep(told, base);
+    const kept = await keep(await late(r, told), base);
     if (kept.ok) await heard(r, at);
     return kept;
   }
@@ -469,7 +473,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** No turn passed: the record is held, not ready, with the notice.
    * The words stay unanswered, so a later try takes them up. */
   async function hold(r: Run, base: State | null) {
-    const held = { ...r.cur, ready: false,
+    const held = { ...await late(r, r.cur), ready: false,
       notice: r.notice ?? "the agent gave no turn" };
     const w = await save(held, base);
     return w.ok ? marketingRefuse("agent-refused", held.notice) : failed(w);
@@ -491,6 +495,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** Files still waiting are read first; `fault`: just asked, silent. */
   async function read(r: Run, fault: unknown) {
     const at = await stamp(d.ports);
+    const stale = at ? marketingStale(d, r.cur, at) : [];
+    if (at && stale.length > 0) {
+      await marketingUnreadRows(d.ports.store, r.cur, stale, at);
+      r.cur = marketingReadingsLaid(r.cur, stale, at);
+    }
     if (fault || !at || !r.cur.uploads.some((u) => u.waiting)) {
       r.fault = fault;
       return;
@@ -576,7 +585,13 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   async function gates(r: Run, t: Turn, at: string,
     files: MarketingTurnFile[]): Promise<Go> {
     const f = faults(r, t, files);
-    if (f !== "on") return f;
+    if (f !== "on") {
+      // refused, it still records what could not be closed
+      const a = marketingChatApply(r.cur, t, at, new Map());
+      const musts = a.ok ? a.state.musts : a.kept?.musts;
+      if (musts) r.cur = { ...r.cur, musts };
+      return f;
+    }
     const odd = await marketingColleagueFault(d.ports.store, r.cur, t);
     if (odd) { r.notice = odd; return "again"; }
     const unseen = await marketingTurnFault(d, r.cur, t);

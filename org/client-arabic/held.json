@@ -2687,6 +2687,9 @@
     "Thank you. Your answers are in. We will tell you when work ",
     "on your order starts."
    ],
+   "file-unread": [
+    "We could not read {name}. Please send it again."
+   ],
    "approve-once": [
     "Before you pay, please read your answers once more and press ",
     "Approve."

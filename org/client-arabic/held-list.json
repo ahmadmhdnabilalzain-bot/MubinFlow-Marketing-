@@ -107,6 +107,7 @@
   "ads-run.costThousand",
   "app-client-chat.answers-in",
  "app-client-chat.approve-once",
+ "app-client-chat.file-unread",
   "app-client-chat.file-secret",
   "app-client-job.change-first",
   "app-client-job.held-note",

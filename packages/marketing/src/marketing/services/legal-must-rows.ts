@@ -23,7 +23,8 @@ export const marketingLegalRowId = (client: string, order: string,
 const quoted = (value: string) => value.length <= 600
   ? JSON.stringify(value) : "(too long for this row: read the chat)";
 
-const rowOf = (client: string, id: string, at: string, todo: string,
+export const marketingMustRow = (client: string, id: string, at: string,
+  todo: string,
   job: string | undefined): MarketingTask => ({ id, client,
   ...(job === undefined ? {} : { jobNumber: job }),
   agent: "account-manager", artifact: "escalation", step: "start",
@@ -105,7 +106,7 @@ async function permitRow(store: MarketingStore,
     }
     const jobs = await tx.list(client, "job", (j) => j.order === order);
     if (!jobs.ok) return marketingRefuse("store-failed", jobs.message);
-    const row = rowOf(client, id, at,
+    const row = marketingMustRow(client, id, at,
       `Permit question (order ${order}): the client's answer has no `
       + `permit number. Their words: ${quoted(words || held.value)} Check `
       + "whether this order's subject needs one. Nothing waits on this "
@@ -175,7 +176,7 @@ export async function marketingMustRows(store: MarketingStore,
       if (met) return marketingOk({});
       const jobs = await tx.list(client, "job", (j) => j.order === order);
       if (!jobs.ok) return marketingRefuse("store-failed", jobs.message);
-      const row = rowOf(client, id, at,
+      const row = marketingMustRow(client, id, at,
         `Legal must missing (order ${order}): the client's ${line} is `
         + `not in hand. We asked ${quoted(m.question)} Their words: `
         + quoted(m.words) + asked(st, line),

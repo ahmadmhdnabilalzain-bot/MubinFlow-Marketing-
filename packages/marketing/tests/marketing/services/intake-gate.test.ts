@@ -146,4 +146,24 @@ describe("a needed licence through the chat", () => {
     expect(await c.opens()).toBe(false);
     expect(await c.rows()).toHaveLength(1);
   });
+
+  it("H: the row is raised however many turns the next message is",
+    async () => {
+      const c = await chat();
+      await c.say("Here is the rest.", { ...rest, ready: false });
+      await c.say("in process, no licence yet",
+        licence("in process, no licence yet"));
+      const long = `Also, we open at nine. ${"We are new. ".repeat(420)}`;
+      await c.say(long, talk("Noted."), true);
+      expect(await c.rows()).toHaveLength(1);
+    });
+
+  it("I: a reply refused for two questions still raises the row",
+    async () => {
+      const c = await chat();
+      const two = { ...licence("We have none"),
+        asking: ["licence", "permits"] };
+      await c.say("We have none", two, false, two);
+      expect(await c.rows()).toHaveLength(1);
+    });
 });

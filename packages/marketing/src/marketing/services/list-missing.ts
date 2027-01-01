@@ -10,7 +10,7 @@ import { marketingReadLines } from "./intake-chat-read";
 import { marketingIntakeLine, marketingIntakeOpen,
   marketingLicenceUnheld } from "./intake-lines";
 import { marketingMustRuled } from "./must-rulings";
-import { marketingVerdictStands } from "./intake-verdict";
+import { marketingUnreadYet, marketingVerdictStands } from "./intake-verdict";
 import { marketingOrderAsk } from "./service-order";
 
 const RECORD: Record<string, string> = {
@@ -54,6 +54,9 @@ export async function marketingListMissing(
   // the one yes, for this order, as they gave it: a confirmed record
   // takes no more answers, and a change of theirs reopens it
   const yes = r.record.briefYes;
+  for (const name of marketingUnreadYet(record)) {
+    out.push(`the reading of your file ${name}, under way`);
+  }
   // taken off the order, it is gone whatever the chat still says
   const onOrder = await orderOf(s, client, r.record.order);
   // paid, it is never shut or asked again

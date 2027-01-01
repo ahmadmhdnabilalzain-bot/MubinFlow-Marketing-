@@ -10,7 +10,7 @@ import {
   MARKETING_UNDERSTOOD,
   type MarketingShownList, type MarketingIntakeAgent,
   type MarketingIntakeAgentInput, type MarketingIntakeAgentTurn,
-  type MarketingIntakeReviewer, type MarketingIntakeReviewerInput,
+  type MarketingIntakeReviewer, type MarketingIntakeChatDeps, MarketingIntakeReviewerInput,
   type MarketingIntakeVerdict,
 } from "../../../src/marketing";
 import { marketingIntakeLine }
@@ -128,7 +128,8 @@ export function verdicts(...v: (Verdict | Error)[]) {
   const seen: MarketingIntakeReviewerInput[] = [];
   let n = 0;
   const reviewer: MarketingIntakeReviewer = async (i) => {
-    seen.push(i);
+    // `seen` holds the verdicts over all, not the end-of-turn reads
+    if (!i.late) seen.push(i);
     const x = v[Math.min(n++, v.length - 1)]!;
     if (x instanceof Error) throw x;
     return { lines: (i.lines ?? []).map((l) =>
@@ -157,7 +158,9 @@ export async function chatRig(steps: Script[],
   v: (Verdict | Error)[] = [YES],
   o: { reader?: boolean; logos?: Parameters<typeof worldAnswers>[1];
     saying?: () => string[] | undefined;
-    honest?: MarketingIntakeReviewer } = {}) {
+    honest?: MarketingIntakeReviewer;
+    /** A file reader of the test's own, and how long it may take. */
+    read?: MarketingIntakeChatDeps["reader"]; readLimitMs?: number } = {}) {
   const r = await t9Rig({ site: { world: worldAnswers(worldPages(),
     o.logos ?? {}) } });
   const s = scripted(...steps);
@@ -166,7 +169,9 @@ export async function chatRig(steps: Script[],
     agent: opening(s.agent),
     reviewer: o.honest ?? rv.reviewer, saying: o.saying,
     ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
-      text: new TextDecoder().decode(bytes) }) } : {}) });
+      text: new TextDecoder().decode(bytes) }) } : {}),
+    ...(o.read ? { reader: o.read } : {}),
+    ...(o.readLimitMs ? { readLimitMs: o.readLimitMs } : {}) });
   /** The client always names its favourite page, so the references the
    * scripts record are ones the client typed (LEDGER 4pj). */
   // a test with no page declares that it shows no list

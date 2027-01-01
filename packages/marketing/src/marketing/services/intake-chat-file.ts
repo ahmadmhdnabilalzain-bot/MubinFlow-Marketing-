@@ -81,29 +81,53 @@ async function recorded(d: MarketingIntakeChatDeps, st: State,
     ...(look ? { look } : {}) } satisfies MarketingIntakeUpload;
 }
 
-/** Keeps one new file and reads it; a silent seat marks it waiting. */
-export async function marketingKeepFile(d: MarketingIntakeChatDeps,
+/** How long one file may take to read. */
+export const MARKETING_READ_LIMIT_MS = 120_000;
+
+/** Stores one new file; it is listed before anything reads it. */
+export async function marketingStoreFile(d: MarketingIntakeChatDeps,
   f: { name: string; bytes: Uint8Array }, at: string, st: State,
   field?: Field) {
   const name = marketingChatClean(f.name) || "file";
   const ext = extOf(name);
-  const got = await seen(d, st, name, f.bytes);
-  if (secret(got)) {
-    return marketingRefuse("upload-refused", secretSaid(name));
-  }
   const put = await d.ports.files.put(st.client, {
     purpose: FILM.test(ext) ? "media" : "other", bytes: f.bytes,
     ...(ext ? { extension: ext } : {}) });
   if (!put.ok) return marketingRefuse("upload-refused", put.message);
-  const u = { name, ref: put.ref, at, field };
-  if ("fault" in got) {
-    const upload: MarketingIntakeUpload = { name, ref: put.ref, at,
-      read: false, summary: "", waiting: true,
-      ...(field ? { field } : {}) };
-    return marketingOk({ upload, fault: got.fault });
+  const upload: MarketingIntakeUpload = { name, ref: put.ref, at,
+    read: false, summary: "", reading: at,
+    ...(field ? { field } : {}) };
+  return marketingOk({ upload });
+}
+
+/** The reading of a stored file, within its time: one that runs past it
+ * is filed as not read. `secret`: the file is dropped for what it holds. */
+export async function marketingReadFile(d: MarketingIntakeChatDeps,
+  st: State, u: MarketingIntakeUpload, bytes: Uint8Array) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<{ r: null; look: null }>((done) => {
+    timer = setTimeout(() => done({ r: null, look: null }),
+      d.readLimitMs ?? MARKETING_READ_LIMIT_MS);
+  });
+  const got = await Promise.race([seen(d, st, u.name, bytes), late])
+    .finally(() => clearTimeout(timer));
+  const { reading: _r, ...kept } = u;
+  if (secret(got)) {
+    await d.ports.files.remove(st.client, u.ref);
+    return { upload: { ...kept, summary: SECRET },
+      refused: secretSaid(u.name) };
   }
-  const upload = await recorded(d, st, u, f.bytes, got);
-  return marketingOk({ upload, fault: undefined });
+  if ("fault" in got) {
+    return { upload: { ...kept, waiting: true as const },
+      fault: got.fault };
+  }
+  const upload = await recorded(d, st, { name: u.name, ref: u.ref,
+    at: u.at, field: u.field }, bytes, got);
+  const ext = extOf(u.name);
+  const asked = d.reader !== undefined
+    || d.looker !== undefined && PICTURE.test(ext);
+  return { upload, ...(asked && !upload.read && !FILM.test(ext)
+    ? { failed: true as const } : {}) };
 }
 
 /** The waiting files read again, each noted for the agent; `fault` where

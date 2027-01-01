@@ -103,6 +103,8 @@ export type MarketingIntakeReviewerInput = {
   /** The closing read: each line to say whole or not. */
   lines?: MarketingClosingLine[];
   /** All the client said and our team ruled, oldest first. */
+  /** The end-of-turn read of one licence line, not a verdict over all. */
+  late?: true;
   record?: MarketingRecordLine[];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
@@ -128,6 +130,8 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   ruler?: MarketingIntakeRuler;
   /** Reads an uploaded file to text (the intake reader). */
   reader?: MarketingIntakeReader; survey?: SurveyOptions;
+  /** How long one file may take to read (MARKETING_READ_LIMIT_MS). */
+  readLimitMs?: number;
   /** Makes the agent's looks into pictures it can be shown. */
   pictures?: MarketingBrowserConfig["pictures"];
   /** The company's Google listing, where a host has it connected. */
