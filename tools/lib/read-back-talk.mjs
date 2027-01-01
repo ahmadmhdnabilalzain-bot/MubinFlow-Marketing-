@@ -6,6 +6,7 @@
 import { madeOf } from './strict-answer.mjs';
 import { atHome } from './talk-home.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { ruledText } from './talk-state.mjs';
 import { dataOf, modelOfSeat, ruleAndHave, seatTalk }
   from './talk-say.mjs';
 import { unfinished } from './talk-unfinished.mjs';
@@ -20,6 +21,23 @@ const sayOf = (deps) => async (seat, system, task) =>
 
 // the page is made; the account manager's take of it is the verdict
 const parse = (text) => madeOf(String(text)) ?? undefined;
+
+/** Only a page that changed meets a ruling against it. One written on
+ * this ruling by a run that stopped is on file: never bought again. */
+function ruledPage(state, written) {
+  const unread = (t) => state.ruledOn === ruledText(t);
+  const act = (order, t) => {
+    let asked = false;
+    const page = () => (!asked && unread(t) ? null : state.got);
+    return onNewWork(page, async () => {
+      asked = true;
+      if (!unread(t)) {
+        await written(order, () => { state.ruledOn = ruledText(t); });
+      }
+    })(order, t);
+  };
+  return Object.assign(act, { counted: true, free: false, unread });
+}
 
 const askedAgain = (task, why) => (why ? `${task}\n${dataOf({
   theAccountManagerSays: why })}` : task);
@@ -52,7 +70,8 @@ export async function pageTalk(io, deps, state) {
   // each change of facts is a new reading: its page is confirmed on its
   // own, also where the facts are ones seen before
   if (state.key !== io.key) Object.assign(state, { key: io.key,
-    got: undefined, reading: (state.reading ?? 0) + 1 });
+    got: undefined,
+    ruledOn: undefined, reading: (state.reading ?? 0) + 1 });
   const fresh = state.reading > 1
     ? `read-back/${io.key}/${state.reading}` : `read-back/${io.key}`;
   const page = async (why) => {
@@ -66,14 +85,17 @@ export async function pageTalk(io, deps, state) {
   await hold();
   const shown = () => ({ page: state.got.summary, facts: state.got.facts,
     codeFound: io.faults(state.got) });
-  const again = async (words) => {
+  // `mark` runs with the new page in hand, before it is first filed
+  const written = async (words, mark) => {
     const next = await page(words);
     if (!next) throw new Error('the read-back seat did not answer in the '
       + 'shape asked');
     state.got = next;
+    mark?.();
     await hold();
     return { event: 'The page is written again.' };
   };
+  const again = (words) => written(words);
   // an open talk, or a ruled one not acted on, goes on over this page
   const open = stillHolds(state.talks)[0];
   // a talk left held files its row on the run that leaves it
@@ -84,8 +106,7 @@ export async function pageTalk(io, deps, state) {
       about: `Is this page the brief the client signed? ${io.task}`,
       handed: 'The page is written.', shown, material: shown, say: sayOf(deps),
       save: hold, again,
-      // only a page that changed meets a ruling against it
-      act: onNewWork(() => state.got, async (order) => { await again(order); }),
+      act: ruledPage(state, written),
     });
   } finally {
     await owed();

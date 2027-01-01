@@ -21,6 +21,8 @@ export function modulesWaiting(talkFile, plan) {
   return {
     get: () => (file.get()?.key === key ? file.get().made : undefined),
     put: (made) => file.put({ key, made }),
+    /** The one with this id, as it waits. */
+    one: (id) => file.get()?.made.find((x) => x.id === id),
     /** `m` written again takes its place among those waiting. */
     keep: (m) => {
       const had = file.get();
@@ -57,11 +59,21 @@ export async function putBack(at, waiting, talks) {
   const { deps, plan, file, root } = at;
   const kept = waiting.get();
   if (!kept) return { faults: [] };
-  const { made, bad } = await asOnDisk(deps, kept);
+  const disk = await asOnDisk(deps, kept);
+  const { bad } = disk;
+  let { made } = disk;
   if (bad) return { made: kept, faults: bad.map((f) => `interaction: ${f}`) };
-  for (const m of made) inject(file, m.id, m.js);
-  const faults = await deps.interact(file, { ...plan, needsModule: [] },
-    { root });
+  const tried = () => {
+    for (const m of made) inject(file, m.id, m.js);
+    return deps.interact(file, { ...plan, needsModule: [] }, { root });
+  };
+  let faults = await tried();
+  // a run died before the page had taken a new one: the one before stands
+  if (faults.length && made.some((m) => m.before)) {
+    made = made.map((m) => m.before ?? m);
+    waiting.put(made);
+    faults = await tried();
+  }
   const anew = faults.length && !made.some((m) => m.edited)
     && stillHolds(talks).length === 0;
   return anew ? { faults: [] } : { made, faults };

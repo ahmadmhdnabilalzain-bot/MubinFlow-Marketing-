@@ -18,7 +18,7 @@ import { filePhoto, FREES, photoWaits, refusedMatter }
 import { releaseRow } from './talk-release.mjs';
 import { TASTE_RULING } from './taste-class.mjs';
 import { atHome } from './talk-home.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { filedWork } from './talk-baseline.mjs';
 import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder,
   versionTag }
   from './talk-seats.mjs';
@@ -55,8 +55,14 @@ const versionNow = (file, step) => (readOrder(file).records ?? [])
 
 /** A ruling against the picture buys a new picture where one is left,
  * told the ruling's words; with none left, nothing comes of it. */
-const ruledAct = (ctx) => Object.assign(onNewWork(() => versionNow(
-  ctx.file, ctx.step), async (order) => {
+const ruledAct = (ctx, store) => Object.assign(filedWork({
+  now: () => versionNow(ctx.file, ctx.step),
+  // the talk on file may be a copy of the one the act was handed
+  save: (t) => {
+    store.talks.find((x) => x.id === t.id).ruledOn = t.ruledOn;
+    return store.save();
+  },
+  make: async (order) => {
     const now = readOrder(ctx.file);
     // looked for once more right before the act: held, nothing bought
     if (fileGone(ctx.file, ctx.step, ctx.made, ctx.jobNumber)) return LATER;
@@ -66,7 +72,8 @@ const ruledAct = (ctx) => Object.assign(onNewWork(() => versionNow(
       await remake({ ...ctx, order: now }, [order]);
     } else await filePhoto(ctx);
     return 'A new picture is made on the ruling.';
-  }, { free: true }), {
+  } }), {
+  free: true,
   // no make left and no photo of the client's: the step's row says how it
   // is freed, and nothing is tried meanwhile
   idle: () => (makeLeft(readOrder(ctx.file), ctx.step, ctx.deps)
@@ -111,7 +118,8 @@ export async function reviewTalk(ctx, { version, ok, points, taste }) {
   const refusal = ok ? store.talks.find((t) => t.id === id)?.work?.refusal
     : taste ? 'taste' : 'hard';
   const seats = { ...doorSeats(ask, refusal === 'taste' ? TASTE_RULING
-    : RULING), act: ruledAct(ctx), pinned: true };
+    : RULING), act: ruledAct(ctx, store),
+    pinned: true };
   const spec = { id,
     channel: 'picture-judge', opener: SIGNER, answerer: made.role,
     about: open ? undefined : said, fact: filedAs(version, drawn),
