@@ -3,6 +3,7 @@
 // ticker that keeps talks alive and takes up what a restart left.
 import { HELD_TO } from "../../../../tools/lib/held-to.mjs";
 import { withAsides } from "../lib/thread";
+import { sentApart } from "../lib/thread-files";
 import { randomUUID } from "node:crypto";
 import {
   marketingHeldAlarm, marketingKeyedId, marketingShown,
@@ -141,8 +142,9 @@ export function startChatDesk(): void {
 
 /** A chat's turns with what was asked while we worked, in its place. */
 export async function placed<T extends { from: string; text: string }>(
-  client: string, talk: string, turns: T[]): Promise<T[]> {
-  return withAsides(turns, await (await desk()).asides(client, talk));
+  client: string, talk: string, turns: T[]) {
+  return withAsides(turns, await (await desk()).asides(client, talk))
+    .map(sentApart);
 }
 
 /** For a thread with no live panel beside it (the client API): what was

@@ -1,5 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { LiveTalk } from "../../../../../components/client/live-talk";
+import { SentFiles }
+  from "../../../../../components/client/sent-files";
 import type { ConceptChatView } from
   "../../../../../server/data/mine-concept-chat";
 import type { DeskView } from "../../../../../server/chat-desk";
@@ -21,7 +23,8 @@ export async function ConceptChat({ job, order, chat, canSay, live }: {
         <span className="app-t-caption block">{x.from === "agent"
           ? t("agent") : t("you")}</span>
         <p dir="auto" className="app-t-body whitespace-pre-line">
-          {x.text}</p></li>)}
+          {x.text}</p>
+        <SentFiles names={x.files} /></li>)}
     </ol>
     {chat.pending ? <p className="app-t-small mt-3"
       data-testid="concept-pending">{t("pending")}</p> : null}
