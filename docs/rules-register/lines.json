@@ -37172,9 +37172,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1851",
+   "id": "org/ledger-debt.json:1854",
    "file": "org/ledger-debt.json",
-   "line": 1851,
+   "line": 1854,
    "words": [
     "\"Every line a must: early answers count, partial ones go ",
     "deeper.\""
@@ -37187,9 +37187,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1923",
+   "id": "org/ledger-debt.json:1926",
    "file": "org/ledger-debt.json",
-   "line": 1923,
+   "line": 1926,
    "words": [
     "\"Payment only when every line is closed.\""
    ],
@@ -37201,9 +37201,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1938",
+   "id": "org/ledger-debt.json:1941",
    "file": "org/ledger-debt.json",
-   "line": 1938,
+   "line": 1941,
    "words": [
     "\"No payment while a must from the client is missing.\""
    ],
@@ -37215,9 +37215,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2039",
+   "id": "org/ledger-debt.json:2042",
    "file": "org/ledger-debt.json",
-   "line": 2039,
+   "line": 2042,
    "words": [
     "\"The page plan step holds each prompt for his yes and ",
     "refuses a\","
@@ -37230,9 +37230,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2084",
+   "id": "org/ledger-debt.json:2087",
    "file": "org/ledger-debt.json",
-   "line": 2084,
+   "line": 2087,
    "words": [
     "\"a check that refuses a replacement whose old part is ",
     "still there.\""
@@ -37245,9 +37245,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2129",
+   "id": "org/ledger-debt.json:2132",
    "file": "org/ledger-debt.json",
-   "line": 2129,
+   "line": 2132,
    "words": [
     "\"and the check refuses any face that was not picked.\""
    ],
@@ -37259,9 +37259,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2144",
+   "id": "org/ledger-debt.json:2147",
    "file": "org/ledger-debt.json",
-   "line": 2144,
+   "line": 2147,
    "words": [
     "\"and a check that refuses anything else.\""
    ],
@@ -37273,9 +37273,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2159",
+   "id": "org/ledger-debt.json:2162",
    "file": "org/ledger-debt.json",
-   "line": 2159,
+   "line": 2162,
    "words": [
     "\"A check that refuses a clean pool file without its ",
     "record: tried, used,\","
@@ -37288,9 +37288,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2223",
+   "id": "org/ledger-debt.json:2226",
    "file": "org/ledger-debt.json",
-   "line": 2223,
+   "line": 2226,
    "words": [
     "\"The gateway refuses every paid picture and film while the ",
     "audit is\","
