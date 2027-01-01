@@ -13,7 +13,8 @@ import { RULE_ASK, HAVE_ASK, LATER, onRoster, settle,
 import { ruledText } from './talk-state.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
-import { unfinished } from './talk-unfinished.mjs';
+import { noteTalk, unfinished } from './talk-unfinished.mjs';
+import { stillWaits } from './talk-ask.mjs';
 import { usageContext, withUsage } from './usage.mjs';
 import { roleWords } from './role-words.mjs';
 
@@ -58,7 +59,21 @@ export async function heldRowOf(ctx, id, seats) {
   } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
   }
-  return ctx.record.talks.find((t) => t.id === id);
+  const t = ctx.record.talks.find((x) => x.id === id);
+  // a run that ends while a seat is not yet due has the row that wakes it
+  if (t && await onClock(t)) {
+    noteTalk(t, { ...rowsFor(ctx), keep: { clock: true } }, id);
+  }
+  return t;
+}
+
+/** True where a seat the unruled talk waits for is not yet due. */
+async function onClock(t) {
+  if (t.state === 'confirmed' || t.ruler !== undefined) return false;
+  const r = await import('../../packages/engine/src/marketing/talks.ts');
+  const owing = r.marketingTalkWaits(t);
+  return (await Promise.all(owing.map((w) => stillWaits(t, w))))
+    .some(Boolean);
 }
 
 /** The talk about one review's points. `tools.ask` and `tools.applied`
