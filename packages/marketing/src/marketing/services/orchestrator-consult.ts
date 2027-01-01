@@ -1,6 +1,7 @@
 // The steps a consult calls for: the colleague's answer to each open
 // consult. Like the figures' steps, one task each, made when the
 // question was asked (by the tool host), run once, closed on the answer.
+import { marketingGoneTalks } from "./slot-live";
 import {
   marketingTalkDue, marketingTalkFiled, marketingTalkNoes,
   marketingTalkWaits, type MarketingStep,
@@ -31,7 +32,12 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
       && o.askerTask === c.askerTask && o.asker === c.asker);
   // a task may carry several talks: one step for it
   const steps = new Map<string, MarketingStep>();
+  const all = await marketingKeptAll(ops, client, "consult", () => true);
+  if (all.is === "unread") return [];
+  const gone = await marketingGoneTalks(ops, client,
+    all.records.map((r) => r.record));
   for (const { record: c } of l.records) {
+    if (gone.has(c.id)) continue;
     const noes = marketingTalkNoes(c);
     for (const who of marketingTalkWaits(c)) {
       // a side that said no is not asked again on the old ruling
@@ -59,7 +65,7 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
   // with no plan to step them, an answered maker's own task goes on here
   if (noPlan) {
     for (const { record: c } of l.records) {
-      if (c.state !== "answered") continue;
+      if (c.state !== "answered" || gone.has(c.id)) continue;
       const t = await marketingKept(ops, client, "task", c.askerTask);
       if (t.is !== "found" || t.record.state !== "queued"
         || marketingTalkTask(t.record)) continue;
@@ -77,6 +83,7 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
     marketingTalkDue);
   if (owed.is === "unread") return [...steps.values()];
   for (const { record: c } of owed.records) {
+    if (gone.has(c.id)) continue;
     const read = marketingTalkFiled(c);
     const t = await marketingKept(ops, client, "task", read ? c.askerTask
       : c.consultTask);
