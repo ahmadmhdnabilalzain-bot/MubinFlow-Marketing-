@@ -877,9 +877,12 @@
     "tools/lib/floor-hold.mjs",
     "tools/floor-gate.mjs",
     "tools/floor-all.mjs",
+    "tools/cursors-beat.mjs",
     "tools/effects-beat.mjs",
     "tools/effects-imagery-judge.mjs",
-    "tools/mockup-beat.mjs"
+    "tools/mockup-beat.mjs",
+    "tools/scenes-judge.mjs",
+    "tools/shaders-beat.mjs"
    ]
   },
   {
@@ -1205,6 +1208,7 @@
     "tools/concept-bench.mjs",
     "tools/converge-replay.mjs",
     "tools/floor-social.mjs",
+    "tools/props-judge.mjs",
     "tools/logo-live-run.mjs",
     "tools/lead/replay.mjs",
     "tools/lib/bar-fresh.mjs",
