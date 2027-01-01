@@ -26,7 +26,8 @@ const handler: Handler = {
   plan: () => ({ costCeilingMicros: 100, needs: [{ vendor: "model",
     keyId: "k", want: { requests: 1, "input-tokens": 900,
       "output-tokens": 400 } }] }),
-  run: async () => ({ ok: true, costMicros: 30, used: [{ requests: 1,
+  run: async () => ({ ok: true, done: true, costMicros: 30, used: [{
+    requests: 1,
     "input-tokens": 500, "output-tokens": 100 }] }),
 };
 

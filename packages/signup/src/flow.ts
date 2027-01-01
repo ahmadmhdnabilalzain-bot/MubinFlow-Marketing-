@@ -16,7 +16,7 @@ import type { EmailProof } from "./email-proof";
 import type { Supplier } from "./invoice";
 import { settleFree, startPaid, stillOwed } from "./settle-free";
 import type { ListMissing } from "./list-door";
-import { changedOrder, replaceOrder, unclaim } from "./replace";
+import { changedOrder, replaced, replaceOrder, unclaim } from "./replace";
 import { marketingPayAsk, priceNow } from "./pay-ask";
 import { keyed, openPages, pageKey } from "./held";
 import { closePages } from "./close-page";
@@ -73,8 +73,6 @@ export { normalMobile };
 /** The owner a new client gets; the host opens its session. */
 export type Owner = { userId: string; name: string };
 
-const replaced = () => refuse("order-replaced", "You changed the dates: "
-  + "pay the newer order instead.");
 const paidAlready = () =>
   refuse("already-paid", "This order is paid.");
 

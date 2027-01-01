@@ -129,8 +129,8 @@ async function readDay(d: FigureDeps, client: string, platform: string,
   const text = `${platform} ${day}: ${why.reason}`;
   // a platform that cannot be read at all is a day not read, once
   return CANNOT.includes(why.code) || why.code === "no-totals"
-    ? { ok: true, note: `not read: ${text}` }
-    : fail("failed", text);
+    ? { ok: true, note: `not read: ${text}`, unread: why.code }
+    : { ok: false, code: "failed", message: text, why: why.code };
 }
 
 /** Reads and keeps one post at one mark. */
@@ -169,8 +169,8 @@ async function readPost(d: FigureDeps, client: string, post: string,
     : { ...base, state: "read" as const, figures: figures! });
   if (why) {
     return CANNOT.includes(why.code)
-      ? { ok: true, note: `not read: ${p.platform}: ${why.reason}`
- } : fail("failed", `post ${post} ${mark}: `
+      ? { ok: true, note: `not read: ${p.platform}: ${why.reason}`,
+        unread: why.code } : fail("failed", `post ${post} ${mark}: `
         + why.reason);
   }
   if (mark === "72h") await afterPost72(d, client, post);

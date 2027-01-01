@@ -4,6 +4,7 @@
 // (form-digest.ts) and our team is told to look whether it is an attack.
 // One source has its own share of a day, so it never reaches the site's
 // hard ceiling alone. Days are UAE days.
+import { openTeamRowOnce } from "@payroll/contract";
 import { createHash } from "node:crypto";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import type { ProdHost } from "./build";
@@ -11,7 +12,6 @@ import { pgRecords } from "./kv";
 import {
   enquiryQueued, queueEnquiry, type Enquiry,
 } from "./runner-outbox";
-import { TEAM_QUEUE } from "./team-queue";
 
 /** What one address, or one IPv6 /64, may send one site in a day. */
 export const SENDER_DAY = 50;
@@ -58,9 +58,10 @@ export async function bump(h: Keeping, key: string): Promise<number> {
 export async function tellTeam(h: Keeping, client: string, kind: string,
   mark: string, reason: string): Promise<void> {
   try {
-    await pgRecords(h.db, h.time.iso).putIfAbsent(TEAM_QUEUE,
+    await openTeamRowOnce(pgRecords(h.db, h.time.iso),
       `${client}/${kind}/${mark}`, { client, kind, status: "open",
-        reasons: [reason], at: h.time.iso() });
+        // the client's site is the web developer's
+        seat: "web-developer", reasons: [reason], at: h.time.iso() });
   } catch { console.error(`the team could not be told: ${kind} ${mark}`); }
 }
 

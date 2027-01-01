@@ -30,12 +30,12 @@ const sentences = (body) => body
 
 const isOpen = (s) => !NONE.test(s) && (LABEL.test(s) || INSIDE.test(s));
 
-/** The items a study itself lists as open, each cut short. */
+/** The items a study itself lists as open, each whole. */
 export function openList(text) {
   return sections(text).flatMap(({ head, body }) => {
     if (STANDS.test(head)) return sentences(body).filter(isOpen);
     const all = bare(body);
     return OWED.test(head) && all && !NONE.test(all)
       ? [`${head}: ${all}`] : [];
-  }).map((s) => s.slice(0, 70).trim());
+  }).map((s) => s.trim());
 }

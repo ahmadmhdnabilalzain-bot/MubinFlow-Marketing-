@@ -9,6 +9,7 @@ import { writeAtomic } from './atomic-write.mjs';
 import { fileHeld, fileHeldIn, rowGone, rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { parseJson } from './own-record.mjs';
+import { JOB_NUMBER } from './job-number.mjs';
 
 const MATTER = 'unreadable-files';
 
@@ -204,7 +205,7 @@ function jobAbove(dir) {
   let at = path.resolve(dir);
   for (let n = 0; n < 6; n += 1, at = path.dirname(at)) {
     const name = path.basename(at);
-    const client = /^(C-\d{4}-J\d{3})(-|$)/.exec(name)?.[1];
+    const client = new RegExp(`^(${JOB_NUMBER})(-|$)`).exec(name)?.[1];
     if (client) return { dir: at, job: client };
     if (path.basename(path.dirname(at)) === 'internal'
       && /^INT-[\w-]+$/.test(name)) return { dir: at, job: name };

@@ -1,17 +1,16 @@
 // The asking of an approval seat (LEDGER 4rd). A verdict with no reason is
-// nobody's words: the seat is asked once more (two chances in all, 4k), and
-// then the matter is held.
+// nobody's words: the matter is held, and the next run asks the seat again.
 import { openOf } from './approval-talks.mjs';
 
-const ASKINGS = 2;
 const VERDICTS = ['approve', 'return', 'doubt', 'consult'];
 export const STANCES = ['approve', 'return'];
 
 /** A seat that gave no reason in any asking. */
 export class Unclear extends Error {
-  constructor(seat, why) {
-    super(`${seat} ${why ?? `gave no words of its own in ${ASKINGS} askings`}`);
+  constructor(seat, why, unclear) {
+    super(`${seat} ${why ?? 'gave no words of its own'}`);
     this.seat = seat;
+    this.unclear = unclear;
     // no words at all is silence; words that decide nothing are not
     if (why === undefined) this.noAnswer = true;
   }
@@ -19,21 +18,20 @@ export class Unclear extends Error {
 
 const said = (a) => Boolean((a.reasons ?? []).join('').trim());
 
+/** The seat's answer, asked once. One that decides nothing holds the
+ * matter; the next run asks again and says what was missing. */
 export async function clearly(run, input, clear) {
-  let why = {};
-  for (let n = 1; n <= ASKINGS; n += 1) {
-    let a;
-    try {
-      a = await run.ask({ ...input, ...why });
-    } catch (e) {
-      if (!e.unusable) throw e;
-      why = { unclear: true, unreadable: true };
-      continue;
-    }
-    if (clear(a)) return a;
-    why = { unclear: true };
+  const was = run.unclear?.get(input.seat);
+  let a;
+  try {
+    a = await run.ask({ ...input, ...was && { unclear: true },
+      ...was === 'unreadable' && { unreadable: true } });
+  } catch (e) {
+    if (!e.unusable) throw e;
+    throw new Unclear(input.seat, undefined, 'unreadable');
   }
-  throw new Unclear(input.seat);
+  if (clear(a)) return a;
+  throw new Unclear(input.seat, undefined, 'bare');
 }
 
 export const askConsult = (run, seat, want) => clearly(run, {

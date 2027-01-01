@@ -38,7 +38,8 @@ export function store(docs: object[]) {
   return { all, docs, s: {
     list: async (_c: string, col: string) => col === "document"
       ? rows(docs) : col === "media-job" ? rows(jobs)
-        : col === "capability" ? rows([]) : rows([...all[col]!.values()]),
+        : col === "capability" || col === "job" ? rows([])
+          : rows([...all[col]!.values()]),
     get: async (_c: string, col: string, id: string) =>
       all[col]!.has(id) ? { ok: true, version: 1,
         record: structuredClone(all[col]!.get(id)) } : { ok: false },

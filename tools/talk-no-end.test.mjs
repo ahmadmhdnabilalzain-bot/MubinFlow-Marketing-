@@ -41,16 +41,17 @@ test('five questions, the last answered next day, then confirmed',
   async () => {
     const w = world(5);
     await w.run(0);
-    assert.deepEqual(w.count(), [2, 2], 'one question answered at once');
+    assert.deepEqual(w.count(), [3, 3], 'new questions answered at once');
     await w.run(0);
-    assert.deepEqual(w.count(), [2, 2], 'nothing more the same minute');
+    assert.deepEqual(w.count(), [3, 3], 'nothing more the same minute');
     assert.equal(w.rows().length, 1, 'the team is told');
     await w.run(11);
-    // asked again, still asking: answered; the next question waits
-    assert.deepEqual(w.count(), [3, 4]);
+    // the waiting question is ruled on first; the next one waits
+    assert.deepEqual(w.count(), [4, 4]);
     for (const day of [1, 2, 3]) await w.run(day * DAY);
     assert.equal(w.asked, 5);
-    assert.equal(w.rules, 4);
+    // every question was ruled on: none is left unanswered
+    assert.equal(w.rules, 6);
     assert.equal(w.talks[0].state, 'confirmed');
     assert.deepEqual(w.rows(), [], 'and the row goes with it');
   });
@@ -59,7 +60,7 @@ test('a side that always asks is answered once a coming back', async () => {
   const w = world(99);
   await w.run(0);
   for (let n = 0; n < 10; n += 1) await w.run(5);
-  assert.deepEqual(w.count(), [2, 2], 'no loop spends without a pause');
+  assert.deepEqual(w.count(), [3, 3], 'no loop spends without a pause');
   await w.run(DAY);
-  assert.deepEqual(w.count(), [3, 4]);
+  assert.deepEqual(w.count(), [4, 4]);
 });

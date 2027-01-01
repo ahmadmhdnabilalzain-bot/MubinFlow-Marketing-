@@ -92,10 +92,13 @@ describe("the jobs of finishing", () => {
     const a = queuedFinishJobs(db, push, now, { pollMs: 20 });
     const b = queuedFinishJobs(db, push, now, { pollMs: 20 });
     const job: any = { id: "j1", client: CLIENT, piece: "p1", key: "k1",
-      act: "export", engine: "blender", state: "running", at: at() };
-    await a.start(job, async (j) => j, { job, run: {} as never,
+      act: "export", engine: "blender", state: "running", at: at(),
+      scope: "2026-12" };
+    await a.start(job, async (j) => j, { job,
+      run: { task: { period: "2026-12" } } as never,
       input: { piece: "p1", timeline: "t" } });
-    expect((await b.byKey(CLIENT, "p1", "k1"))!.state).toBe("running");
+    expect((await b.byKey(CLIENT, "p1", "k1", "2026-12"))!.state)
+      .toBe("running");
     expect((await b.byId(CLIENT, "j1"))!.id).toBe("j1");
     const done = workRound({ db, now, id: "w", slots: 1,
       handlers: { [FINISH_KIND]: finishHandler(async (p) => ({ ...p.job,
@@ -103,6 +106,6 @@ describe("the jobs of finishing", () => {
     expect((await a.wait(CLIENT, "j1"))!.state).toBe("done");
     await done;
     expect((await b.byId(CLIENT, "j1"))!.state).toBe("done");
-    expect(await b.byKey(OTHER, "p1", "k1")).toBeNull();
+    expect(await b.byKey(OTHER, "p1", "k1", "2026-12")).toBeNull();
   });
 });

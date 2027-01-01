@@ -112,6 +112,7 @@ const FINAL = ["never-automatic", "not-owner", "unknown-class",
   "not-in-product", "policy-fault", "invalid-request",
   "payload-unreadable", "payload-changed", "payload-mismatch",
   "payload-not-carried", "payload-not-for-class", "amount-mismatch",
+  "order-ended",
   "operation-not-offered", "retries-exhausted", "idempotency-conflict",
   "platform-answer-wrong"];
 

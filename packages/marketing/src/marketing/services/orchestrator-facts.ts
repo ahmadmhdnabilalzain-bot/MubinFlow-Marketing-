@@ -1,6 +1,7 @@
 // What is true of a client now, read from the Store and the Clock:
 // the level and why, the scope, the conditions, the documents that
 // exist. The engine judges these; nothing here is a rule.
+import { marketingClientOrders, type MarketingWork } from "./order-of";
 import {
   MARKETING_ROUTES,
   MarketingPlatform,
@@ -36,6 +37,8 @@ export type MarketingView = {
   setupMissing?: boolean;
   /** With work on file, so a record of theirs is gone. */
   setupLost?: boolean;
+  /** The client's orders, from its job records (order-of.ts). */
+  jobs?: readonly MarketingWork[];
   /** True once the client has entered a budget: only then is the scope
    * the services bought, and an assessment of the rest is not made. */
   scopeKnown?: boolean;
@@ -273,6 +276,7 @@ export async function marketingReadView(ports: MarketingFactsPorts,
         : "no-plan" as const }),
     orders: book.ok ? book.records.map((x) => ({ id: x.record.id,
       paid: x.record.state === "paid" })) : [],
+    jobs: await marketingClientOrders(ops, client),
     scope, scopeKnown: full !== null && !full.out.some((o) =>
       o.reason === MARKETING_NO_BUDGET),
     conditions: held.held, major,

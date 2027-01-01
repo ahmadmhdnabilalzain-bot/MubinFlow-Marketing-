@@ -17,6 +17,8 @@ import {
 export const MarketingClientRequest = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
+  /** The order it is on, where the writer knows it (LEDGER 5dp). */
+  order: MarketingId.optional(),
   by: MarketingSigner.refine((s) => s.role !== "operator",
     { message: "a client user, never the operator" }),
   wordsData: marketingData(2000),
@@ -29,6 +31,8 @@ export type MarketingClientRequest = z.infer<typeof MarketingClientRequest>;
 export const MarketingClientChange = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
+  /** The order it is on, where the writer knows it (LEDGER 5dp). */
+  order: MarketingId.optional(),
   by: MarketingSigner.refine((s) => s.role === "client-owner",
     { message: "the client owner asks for a change" }),
   about: z.discriminatedUnion("type", [
@@ -109,6 +113,8 @@ export const MARKETING_PAST_ALLOWANCE_LINE =
 export const MarketingRevisionOrder = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
+  /** The order it is on, where the writer knows it (LEDGER 5dp). */
+  order: MarketingId.optional(),
   period: MarketingPeriod,
   piece: MarketingId,
   kind: z.enum(["minor", "full"]),

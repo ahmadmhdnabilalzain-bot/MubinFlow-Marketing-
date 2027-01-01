@@ -2,25 +2,19 @@
 // the opener says settled or not, the manager above both rules, and each
 // side says it has the ruling. `say(seat, system, task)` is one call of
 // that seat and gives its text back.
+import { spokenOf } from './said-words.mjs';
 import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
 import { FULL, RULE_ASK, HAVE_ASK, keepJson, readKept, settle }
   from './talks.mjs';
-import { CONTENT, pointsOf } from './talk-content.mjs';
+import { holds } from './talk-content.mjs';
 import { HONEST, readSaid } from './strict-answer.mjs';
 
 export { FULL };
 
 /** What a message of `kind` holds, its list's entries among them. */
-const pointsSaid = (kind) => [...pointsOf(kind),
-  ...CONTENT.kinds[kind].each?.points ?? []].map((p) => p.holds).join('; ');
 
-/** The words that ask what "words" holds, from org/talk-content.json:
- * `no`, where the reply may say no. */
-export const holds = (yes, no) => (no
-  ? `In "words", each in full. Where yes: ${pointsSaid(yes)}. `
-    + `Where no: ${pointsSaid(no)}.`
-  : `In "words", each in full: ${pointsSaid(yes)}.`);
+export { holds };
 
 export const FORM = {
   confirm: 'Confirm or not. You opened this matter; read the answer. '
@@ -83,15 +77,53 @@ export const ruleAndHave = (say) => ({
   have: (who, t) => say(who, `${DATA} ${FORM.have}`,
     dataOf({ ruling: t.answer })) });
 
+/** `ask` as one call of `who`, on the talk before it is made; LATER (null)
+ * where `who` is not to be asked now. A reply with no words of its own
+ * ends the call as silence. Loaded when asked, as the asking door reads
+ * this file's forms. */
+async function filed(t, who, ask, words, save) {
+  const { askUntil } = await import('./talk-ask.mjs');
+  let got = null;
+  await askUntil(t, who, ask, (v) => {
+    got = v;
+    return words(v) ? v : undefined;
+  }, save);
+  return got;
+}
+
+/** The asker's reading, on the talk as `filed` files it. The words asked
+ * for once more are the same call: where they come, it was answered. */
+const readOf = (reads, who, save) => async (t, answer, more) => {
+  const words = (v) => spokenOf(v) !== undefined;
+  if (!more?.wordsWanted) {
+    return filed(t, who, () => reads(t, answer, more), words, save);
+  }
+  const got = await reads(t, answer, more);
+  if (got !== null && words(got) && t.calls) {
+    const r = await import(
+      '../../packages/engine/src/marketing/talk-calls.ts');
+    t.calls = r.marketingTalkCallEnded(t, who, 'answered').calls;
+  }
+  return got;
+};
+
+/** `read` and `again` of a talk, each filed as its seat's call. */
+export const onCalls = ({ opener, answerer, save }, read, again) => ({
+  read: readOf(read, opener, save),
+  again: again && ((words, t) => filed(t, answerer,
+    () => again(words, t), Boolean, save)) });
+
 /** One talk whose every move is a seat's own call. `read` replaces the
  * confirmation call where the opener reads the work again anyway, and
  * `rule` the ruling call where the ruling must say more than words. */
 export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
   const shown = (t, answer) => dataOf({ about: spec.about, answer,
     turns: (t.turns ?? []).map((x) => ({ by: x.by, said: x.text })) });
-  return settle(talks, { ...spec, again, save,
-    read: read ?? (async (t, answer) => verdictOf(await say(spec.opener,
-      `${DATA} ${FORM.confirm}`, shown(t, spec.shown?.() ?? answer)))),
+  const reads = read ?? (async (t, answer) => verdictOf(await say(
+    spec.opener, `${DATA} ${FORM.confirm}`,
+    shown(t, spec.shown?.() ?? answer))));
+  return settle(talks, { ...spec, save,
+    ...onCalls({ ...spec, save }, reads, again),
     rule: rule ?? ruleAndHave(say).rule,
     have: ruleAndHave(say).have,
     lift: spec.lift ?? ruleAndHave(say).lift });

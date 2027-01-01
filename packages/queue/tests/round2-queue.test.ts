@@ -29,7 +29,7 @@ describe("a running worker", () => {
       plan: () => ({ needs: [], costCeilingMicros: 0 }),
       run: async (u) => {
         if (u.id === "slow") await slow;
-        return { ok: true, result: {} };
+        return { ok: true, done: true, result: {} };
       },
     };
     for (const id of ["slow", "f1", "f2", "f3"]) {
@@ -95,7 +95,7 @@ describe("a unit whose worker died twice", () => {
     const told: string[] = [], alerts: string[] = [];
     const handlers: Record<string, Handler> = { k: {
       plan: () => ({ needs: [], costCeilingMicros: 0 }),
-      run: async () => ({ ok: true }),
+      run: async () => ({ ok: true, done: true }),
       gaveUp: async (u, cause) => { told.push(`${u.id}:${cause}`); },
     } };
     await enqueue(db, now, { id: "u1", client: "acme-co", kind: "k" });
@@ -120,7 +120,7 @@ describe("a worker that claims while its own units run", () => {
     const handlers: Record<string, Handler> = { k: {
       plan: () => ({ needs: [], costCeilingMicros: 0 }),
       run: async (u) => { started.push(u.id); await slow;
-        return { ok: true }; } } };
+        return { ok: true, done: true }; } } };
     await enqueue(db, now, { id: "u1", client: "acme-co", kind: "k" });
     const stop = new AbortController();
     // no heartbeat of its own given, and the lease long past

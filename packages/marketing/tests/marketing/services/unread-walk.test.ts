@@ -38,8 +38,16 @@ const NAMED: Record<string, string> = {
   "must-rulings.ts row:task":
     "only not-found reaches it: a failed read throws first",
   "effort.ts c:consult": "the job a cost is booked to; nothing waits on it",
+  "matter-order.ts got:task":
+    "only not-found reaches it: a failed read throws first",
+  "talk-ruler-view.ts task:task":
+    "only not-found reaches it: a failed read throws first",
+  "talks-take-up.ts other:task":
+    "only not-found reaches it: a failed read places nothing",
   "support-row.ts tasks:task": "null is its own answer: not counted yet",
   "talks-held.ts got:task": "unread, the row is filed: one more word",
+  "talk-dial.ts got:consult":
+    "unread, the call stays open on file and the seat is called again",
   "talks-alarm.ts docs:document": "with no job the talk holds every order",
   "toolhost-calendar.ts l:document": SHOWN,
   "toolhost-moves.ts l:document": STRICTER,

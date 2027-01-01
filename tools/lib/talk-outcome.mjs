@@ -4,7 +4,7 @@
 
 /** The names, in the words each value carries as `outcome`. */
 export const OUTCOMES = Object.freeze(['acted', 'later', 'same-work',
-  'cannot-say', 'nobody-to-act', 'none-left']);
+  'cannot-say', 'nobody-to-act', 'none-left', 'question']);
 
 const out = (outcome, more) => Object.freeze({ outcome, ...more });
 
@@ -21,6 +21,9 @@ export const cannotSay = (why) => out('cannot-say', { why });
 export const nobodyToAct = (who) => out('nobody-to-act', { who });
 /** No try is left: to the manager, then held. */
 export const noneLeft = (why) => out('none-left', { why });
+
+/** The maker asks about the ruling: to the manager, who answers. */
+export const question = (words) => out('question', { words });
 
 /** True for one of the values above. */
 export const isOutcome = (v) => OUTCOMES.includes(v?.outcome);

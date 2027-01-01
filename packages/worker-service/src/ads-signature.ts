@@ -4,6 +4,7 @@
 // channel of org/talk-channels.json): three rounds, then the seat above.
 import { createHash } from "node:crypto";
 import { marketingRuling } from "@payroll/contract/ruling";
+import { MARKETING_RULING_STANDS as STANDS } from "@payroll/contract";
 import {
   marketingSeenText, marketingTalkJudged, type MarketingSeen,
   type MarketingTalk, type MarketingTalkSeats,
@@ -136,9 +137,9 @@ const seatsOf = (o: Signing, { files }: Seen,
       return { takeBack: r.yes, words: r.words, points: r.points };
     }),
     have: async (who, t) => {
-      const r = await reading(o, who, "The manager has ruled. Say clear if "
-        + "you accept it, stop if not, and what you accept.", history(t),
-      files);
+      const r = await reading(o, who, `The manager has ruled. ${STANDS} `
+        + "Say clear with what you now do; stop only to ask that thing.",
+        history(t), files);
       return { confirmed: r.yes, words: r.words, points: r.points };
     },
   };

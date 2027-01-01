@@ -19,7 +19,7 @@ const wordsOf = (...found) => found.map((x) => typeof x === 'string' ? x
   : x?.en ?? x?.ar).find((x) => typeof x === 'string' && x.trim());
 
 const item = (id, service, order, say, at, kind = 'approved', about) =>
-  ({ id, service, order, say: String(say).slice(0, 4000), at, kind,
+  ({ id, service, order, say: String(say), at, kind,
     ...(about ? { about } : {}) });
 
 async function social(records, client) {

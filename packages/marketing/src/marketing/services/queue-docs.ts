@@ -14,7 +14,7 @@ import {
  * key when they are known. */
 export type MarketingDocumentRef = {
   artifact: string; version: number; period?: string | undefined;
-  key?: string | undefined;
+  key?: string | undefined; jobNumber?: string | undefined;
 };
 
 /** A stored document with the version the Store holds it at. */
@@ -31,7 +31,9 @@ export async function marketingFindDocument(
     d.envelope.artifact === ref.artifact && d.envelope.version === ref.version
     && (ref.period === undefined || d.period === undefined
       || d.period === ref.period)
-    && (ref.key === undefined || d.key === ref.key));
+    && (ref.key === undefined || d.key === ref.key)
+    && (ref.jobNumber === undefined || d.jobNumber === undefined
+      || d.jobNumber === ref.jobNumber));
   if (!all.ok) return marketingActRefuse("store-failed", all.message);
   if (all.records.length === 0) {
     return marketingActRefuse("not-found", "no such document");

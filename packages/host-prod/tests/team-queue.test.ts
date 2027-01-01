@@ -20,6 +20,7 @@ async function seeded(r: ServiceRecords = memoryRecords()) {
     status: "open", reasons: ["the caption names a price"], at: AT });
   await r.put(TEAM_QUEUE, "bake/ord-2/issue", { client: "bake",
     order: "ord-2", kind: "issue-reply", status: "open",
+    seat: "account-manager",
     at: "2026-12-19T08:00:00.000Z" });
   return r;
 }

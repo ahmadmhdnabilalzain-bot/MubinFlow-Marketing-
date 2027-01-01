@@ -94,6 +94,8 @@ export const MarketingAgentRun = z.strictObject({
   startedAt: Timestamp,
   endedAt: Timestamp.optional(),
   errorData: marketingData(500).optional(),
+  /** The last words of a talk turn's run: kept where it filed none. */
+  saidData: marketingData(500).optional(),
 }).superRefine((r, ctx) => {
   if (r.state !== "running" && !r.endedAt) {
     ctx.addIssue({ code: "custom", path: ["endedAt"],

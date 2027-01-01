@@ -1,6 +1,8 @@
 // An alert is a record raised by a rule for one cause. The book keeps
 // every alert by its cause key, so a cause is raised once; sending is
 // retried (a little) without raising again.
+import type { MarketingAgentId }
+  from "../../contract/src/marketing-org";
 import type { Cause, Rule, Severity } from "./rules";
 import { DEFAULT_RULES, evaluate } from "./rules";
 import type { Notifier } from "./notifier";
@@ -12,6 +14,8 @@ export type SendState = { state: "sent" | "failed" | "refused";
 export type Alert = {
   /** The cause key: one alert for one cause, for good. */
   id: string; rule: string; severity: Severity; subject: string;
+  /** Whose it is; an alert stored before alerts named one has none. */
+  agent: MarketingAgentId;
   client: string | null; message: string; raisedAt: string;
   sends: Record<string, SendState>;
 };
@@ -81,7 +85,7 @@ export type PassResult =
   | { ok: false; code: string; message: string };
 
 const fresh = (c: Cause, at: string): Alert => ({ id: c.key,
-  rule: c.rule, severity: c.severity, subject: c.subject,
+  rule: c.rule, agent: c.agent, severity: c.severity, subject: c.subject,
   client: c.client, message: c.message, raisedAt: at, sends: {} });
 
 /** One look: read health, raise what is new, send, retry the unsent. */

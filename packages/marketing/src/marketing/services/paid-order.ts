@@ -10,12 +10,12 @@ import type { MarketingStoreOps } from "../ports";
 type Of = { period?: string; service?: MarketingSignupService };
 
 /** The paid orders that match, the last paid last; null when the store
- * cannot be read. A held or replaced order is not one. */
+ * cannot be read. A held order is not one. */
 export async function marketingPaidOrders(
   store: Pick<MarketingStoreOps, "list">, client: string, of: Of = {}):
   Promise<MarketingSignupOrder[] | null> {
   const l = await store.list(client, "signup-order", (o) =>
-    o.state === "paid" && o.replacedBy === undefined
+    o.state === "paid"
     && (of.service === undefined || o.service === of.service)
     && (of.period === undefined || marketingOrderPlanKey(o) === of.period));
   return l.ok ? l.records.map((r) => r.record).sort((a, b) =>

@@ -33,6 +33,7 @@ export function digestMessage(tasks: readonly TaskRow[],
 export function digestAlert(tasks: readonly TaskRow[],
   items: readonly DigestItem[], nowIso: string): Alert {
   return { id: digestId(nowIso), rule: "task-digest",
+    agent: "project-manager",
     severity: items.some((i) => i.kind === "overdue") ? "warn"
       : "info",
     subject: digestDay(nowIso), client: null,

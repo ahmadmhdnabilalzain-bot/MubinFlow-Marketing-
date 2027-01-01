@@ -17,7 +17,8 @@ function age(dir, min) {
   const at = path.join(dir, 'talks');
   for (const f of fs.readdirSync(at)) {
     const talks = JSON.parse(fs.readFileSync(path.join(at, f), 'utf8'));
-    for (const x of talks.flatMap((t) => t.turns)) {
+    const filed = talks.flatMap((t) => [...t.turns, ...t.calls ?? []]);
+    for (const x of filed) {
       x.at = new Date(Date.parse(x.at) - min * 60_000).toISOString();
     }
     fs.writeFileSync(path.join(at, f), JSON.stringify(talks));

@@ -25,6 +25,16 @@ export const forget = (dir) => {
   if (at >= 0) dirs.splice(at, 1);
 };
 
+/** A run of a probe that died: it left its one row, on the clock, which
+ * is that run's and not the planted step's. */
+export function died(dir) {
+  const own = rowsIn([dir]);
+  if (own.length !== 1) {
+    throw new Error(`a dead run left ${own.length} rows, not one`);
+  }
+  forget(dir);
+}
+
 /** The talks of the lists a probe keeps in memory. */
 export const listed = () => lists.flat();
 
@@ -68,8 +78,10 @@ const parsed = (file) => {
 };
 
 /** Every held row filed under the probe's folders, with its file. */
-export function heldRows() {
-  return dirs.filter((d) => fs.existsSync(d)).flatMap((dir) => fs
+export const heldRows = () => rowsIn(dirs);
+
+function rowsIn(under) {
+  return under.filter((d) => fs.existsSync(d)).flatMap((dir) => fs
     .readdirSync(dir, { recursive: true }).map(String)
     .filter((n) => n.endsWith('.json')).flatMap((n) => {
       const file = path.join(dir, n);
@@ -112,6 +124,13 @@ function talksOnFile() {
   return [...found.values()];
 }
 
+/** How every ruled talk on file ended, for the silent checker. */
+export const talkEnds = () => talksOnFile().filter((t) => t.ruler)
+  .map((t) => ({ id: t.id, acted: Boolean(t.acted),
+    takes: t.turns.filter((x) => x.takes).length,
+    mute: t.turns.filter((x) => x.silent).length,
+    last: t.turns.at(-1)?.text }));
+
 /** The most times the account manager was told of one matter. */
 export const told = () => {
   const n = {};
@@ -133,9 +152,12 @@ export const unrowed = [];
 
 async function named(row) {
   const { held } = await import('../lib/talk-ruling.mjs');
+  const { resting } = await import('../lib/talk-held.mjs');
   const talks = [...talksOnFile(), ...lists.flat()];
+  // what a release by name opens: held, or waiting on a silence or a repeat
   return talks.some((t) => (t.id === row.matter
-    || t.id.startsWith(`${row.matter}#`)) && held(t));
+    || t.id.startsWith(`${row.matter}#`)) && (held(t) || resting(t)
+    || t.turns.at(-1)?.reasked));
 }
 
 /** The account manager's release, over all of it; how many it opened.

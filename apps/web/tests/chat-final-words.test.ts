@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { chatSession } from "../../../tools/lib/gen-loop-chat.mjs";
 import { config } from "../../../tools/lib/gen-loop-testkit.mjs";
 import { inTurn } from "../../../tools/lib/turn-stop.mjs";
@@ -48,9 +48,14 @@ it("the words checked are the words sent", async () => {
       emit: (e: { text: string }) => sent.push(e.text) })));
   const a = "demo/website/m1", b = "demo/website/m2";
   await turn([a], ["What is the price?"]).catch(() => {});
+  // talk-calls.ts (b): the asker was silent, so its 10 minutes run on
+  // through the new work
+  vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 11 * 60_000 });
   w.speaks = true;
   w.adjust = true;
   await turn([a, b], ["What is the price?", "Do you work Sundays?"]);
+  vi.useRealTimers();
+  expect(w.adjust).toBe(false);
   expect(checked.at(-1)).toBe(sent.at(-1));
 });
 

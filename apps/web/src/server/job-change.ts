@@ -9,6 +9,7 @@ import {
   marketingAdjustChat, marketingSceneChat, marketingSceneStateStore,
   type MarketingAdjustAgent, type SceneAgent,
 } from "@payroll/marketing/marketing";
+import { inAppChat } from "@payroll/marketing-host-prod/order-words";
 import {
   marketingOrderSchema, marketingOrderTuneRead,
 } from "../../../../packages/site-editor/src/order-export";
@@ -59,9 +60,9 @@ async function adjust(k: HostKit, seat: Seat, client: string,
     agent: await agentOf(), heard, answers: turnAnswers, saying: turnSaying,
     second: await secondSeat() });
   // the call names its job, step and role: the door (4sk) needs them
-  return asJobCall(client, job,
+  return inAppChat(k.ports, client, { job }, () => asJobCall(client, job,
     { step: "adjust-chat", role: "account-manager" },
-    () => chat.reply(client, job, words, byClient(seat)));
+    () => chat.reply(client, job, words, byClient(seat))));
 }
 
 const sceneSlot = globalThis as unknown as { __mubinScene?: SceneAgent };
@@ -111,7 +112,7 @@ async function scene(k: HostKit, seat: Seat, client: string,
     state: marketingSceneStateStore(k.ports.store), heard,
     answers: turnAnswers, saying: turnSaying,
     second: await secondSeat() });
-  return asJobCall(client, job,
+  return inAppChat(k.ports, client, { job }, () => asJobCall(client, job,
     { step: "scene-chat", role: "account-manager" },
-    () => chat.reply(client, job, words, byClient(seat)));
+    () => chat.reply(client, job, words, byClient(seat))));
 }

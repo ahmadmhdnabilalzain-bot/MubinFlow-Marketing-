@@ -33,6 +33,7 @@ if (ends === 'talk') {
     { channel: 'floor-judge' }));
 }
 if (ends === 'held') {
-  heldRow({ order: 'INT-run', matter: 'x', seat: 's', why: 'a talk waits' });
+  heldRow({ order: 'INT-run', matter: 'x', seat: 'copywriter',
+    why: 'a talk waits' });
   process.exitCode = 1;
 }

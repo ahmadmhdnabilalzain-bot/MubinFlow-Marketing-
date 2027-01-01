@@ -83,7 +83,8 @@ describe("the service tick lease", () => {
     async () => {
       const w = await world();
       let n = 0;
-      const steps: RunnerStep[] = [{ id: "s", everyMs: PERIOD_MS,
+      const steps: RunnerStep[] = [{ id: "s", agent: "operations-manager",
+        everyMs: PERIOD_MS,
         run: async () => { n += 1; } }];
       await runnerTick(w.a, steps, "a");
       w.clock.add(10 * PERIOD_MS);

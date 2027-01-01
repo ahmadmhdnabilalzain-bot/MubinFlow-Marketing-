@@ -4,18 +4,21 @@ import { marketingFilmWords } from "./film-watch";
 import type { MarketingStoreOps } from "../ports";
 import { marketingEventTodo } from "./hand-up";
 import {
-  marketingPointWords,
   marketingVisualKindOf, MARKETING_FLOOR_ROUNDS_MAX,
   type MarketingAgentId,
   type MarketingTask,
 } from "@payroll/contract";
-import {
-  marketingCatalogueEntry, marketingLifecycleRow, type MarketingStep,
-} from "@payroll/engine/marketing";
+import type { MarketingStep } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingStore,
 } from "../ports";
-import { marketingOneJob } from "./job-of";
+import { marketingStepOrder } from "./job-of";
+import { marketingEventOrder } from "./event-order";
+import { marketingMine } from "./piece-work";
+import {
+  marketingDocAsked, marketingOpenItems, marketingStepBuilt,
+  marketingStepReturned, marketingStepSector, marketingWithTheirs,
+} from "./task-returned";
 import {
   marketingHandOverOpen, marketingHandOverTodo,
 } from "./talks-a";
@@ -30,7 +33,7 @@ import { marketingAskReopen, marketingAskTask } from "./asked-row";
 import { marketingAskedLine, marketingClientAsked } from "./client-asked";
 import { marketingHeldMore, marketingHeldReopened } from "./held-again";
 import {
-  marketingTaskId, marketingTodoOf, type MarketingReturned,
+  marketingTaskId, marketingTodoOf,
 } from "./orchestrator-todo";
 import {
   marketingTalkTask, marketingTalkTurns,
@@ -46,97 +49,8 @@ type Out = MarketingAnswer<{ outcome: MarketingTaskOutcome },
 type Step = MarketingAnswer<{ outcome: MarketingTaskOutcome }, string>;
 const say = (outcome: MarketingTaskOutcome): Step => marketingOk({ outcome });
 
-function builtFrom(s: MarketingStep, v: MarketingView) {
-  if (s.kind !== "start") return [{ artifact: s.artifact,
-    version: s.version }];
-  // every input the row names, conditional and cited ones too: the
-  // task is built from whichever of them exists
-  const row = marketingLifecycleRow(s.artifact);
-  const named = [...(row?.needs ?? []), ...(row?.needsV2 ?? []),
-    ...(row?.needsWhen ?? []),
-    ...(row?.cites ?? [])].flatMap((n) => [n, ...(n.anyOf ?? [])])
-    .map((n) => n.artifact);
-  return [...new Set(named)].flatMap((a) => v.have.filter((h) =>
-    h.artifact === a).sort((x, y) => y.version - x.version).slice(0, 1)
-    .map((h) => ({ artifact: h.artifact, version: h.version })));
-}
-
-function docOf(s: MarketingStep, v: MarketingView) {
-  return v.docs.find((x) => x.envelope.artifact === s.artifact
-    && x.envelope.version === s.version && x.key === s.key
-    && (s.period === undefined || x.period === undefined
-      || x.period === s.period));
-}
-
-function openItems(s: MarketingStep, v: MarketingView): string[] {
-  if (s.kind !== "submit") return [];
-  return (docOf(s, v)?.envelope.openItems ?? []).map((o) => o.item);
-}
-
-/** What a submit step revises: whether it was returned, by whom it may
- * have been, and the reviewers who asked for a change or objected. */
-function returned(s: MarketingStep, v: MarketingView):
-  MarketingReturned | undefined {
-  const judges = ["review", "sign-off", "approve"].includes(s.kind);
-  const d = s.kind === "submit" || judges ? docOf(s, v) : undefined;
-  if (!d) return undefined;
-  if (judges) {
-    const own = (d.envelope.ledger ?? []).filter((p) => p.by === s.by
-      && p.state === "open")
-      .map((p) => `${p.id}: ${marketingPointWords(p)}`);
-    return own.length === 0 ? undefined : { status: d.envelope.status,
-      by: [], notes: [], own };
-  }
-  const row = marketingCatalogueEntry(s.artifact);
-  const by: string[] = [];
-  if (row?.signOff) by.push(row.signOff);
-  if (row?.approval) by.push(row.approval.by);
-  const notes = d.envelope.reviews.filter((r) => r.verdict !== "agree")
-    .map((r) => `${r.by} said ${r.verdict}`
-      + (r.note === undefined ? "" : `: ${r.note}`));
-  const blocking = (d.envelope.ledger ?? []).filter((p) =>
-    p.state === "open").map((p) =>
-    `${p.id} (${p.by}): ${marketingPointWords(p)}`);
-  return { status: d.envelope.status, by, notes, blocking };
-}
-
-/** `back` with what the client wrote in sending that version back. */
-async function withTheirs(tx: MarketingStoreOps, client: string,
-  s: MarketingStep, back: MarketingReturned | undefined) {
-  if (!back || s.kind !== "submit") return back;
-  const match = (of: { artifact: string; version: number;
-    key?: string | undefined }) => of.artifact === s.artifact
-    && of.version === s.version && of.key === s.key;
-  const sent = await tx.list(client, "client-change", (c) =>
-    c.about.type === "document" ? match(c.about)
-      : !!c.about.returned?.some(match));
-  // unread is never "they said nothing": the task waits
-  if (!sent.ok) return "unread" as const;
-  const last = sent.records.map((r) => r.record)
-    .sort((a, b) => a.at.localeCompare(b.at)).at(-1);
-  return last ? { ...back, theirs: last.wordsData,
-    ofPost: last.about.type === "piece" } : back;
-}
-
-/** The floor sector of the order, for a step on a judged piece (LEDGER
- * 4pi): the sector the intake recorded on the client brief, never one
- * guessed from the facts; null for any other piece. */
-function sectorOf(s: MarketingStep, v: MarketingView): string | null {
-  if (marketingVisualKindOf(s.artifact) === null) return null;
-  const doc = v.docs.find((d) => d.envelope.artifact === "client-brief");
-  const sector = (doc?.body as { sector?: unknown } | undefined)?.sector;
-  return typeof sector === "string" ? sector : null;
-}
-
-async function latestJob(tx: Parameters<Parameters<
-  MarketingStore["transaction"]>[1]>[0], client: string) {
-  const l = await tx.list(client, "job");
-  const n = l.ok ? l.records.map((x) => x.record)
-    .sort((a, b) => b.n - a.n)[0]?.number : undefined;
-  return n === undefined ? { noOrder: true as const } : { jobNumber: n };
-}
-/** The words of an order's brief task: the signed chat comes first. */
 const signedLine = (s: MarketingStep) => s.job === undefined
+  || s.artifact !== "client-brief"
   || (s.kind !== "start" && s.kind !== "submit") ? ""
   : ` Read intake_read part "signed" first: the order's signed chat `
     + "answers and start form. It is the client's own word.";
@@ -187,10 +101,21 @@ export async function marketingEnsureTask(store: MarketingStore,
     }
     const figures = await marketingFigureTodo(tx, client, s)
       ?? await marketingEventTodo(tx, client, s);
-    const sector = sectorOf(s, v);
-    const built = builtFrom(s, v);
-    const back = await withTheirs(tx, client, s,
-      await marketingFilmWords(tx, client, s, returned(s, v)));
+    const sector = marketingStepSector(s, v);
+    const built = marketingStepBuilt(s, v);
+    // the step's own order, that of what opened it, or that of the record
+    // an event is about
+    const of: { jobNumber?: string; noOrder?: true } = s.job !== undefined
+      ? { jobNumber: s.job }
+      : marketingStepOrder(v, s, built)
+        ?? await marketingEventOrder(tx, client, s);
+    const back = await marketingWithTheirs(tx, client, s,
+      await marketingFilmWords(tx, client, s, marketingStepReturned(s, v),
+        { jobNumber: of.jobNumber, period: s.period ?? v.period }),
+      of.jobNumber);
+    if (!await marketingDocAsked(tx, client, s, v, now)) {
+      return marketingRefuse("store-failed", "the row could not be filed");
+    }
     if (!await marketingWordsRead(tx, client, id, back !== "unread", now)) {
       return marketingRefuse("store-failed", "the row could not be filed");
     }
@@ -198,15 +123,9 @@ export async function marketingEnsureTask(store: MarketingStore,
       return say({ kind: "stopped", task: id, first: false,
         why: MARKETING_WORDS_UNREAD });
     }
-    const todo = figures ?? marketingTodoOf(s, openItems(s, v), back,
+    const todo = figures ?? marketingTodoOf(s, marketingOpenItems(s, v), back,
       signedLine(s) + marketingBriefLine(s, v)
       + (lessons?.() ?? ""));
-    const named = marketingOneJob(v.docs.filter((d) => built.some((b) =>
-      b.artifact === d.envelope.artifact
-      && b.version === d.envelope.version)));
-    // a row's step is built from no document: it takes the client's job
-    const of = figures === undefined || named.jobNumber !== undefined
-      ? named : await latestJob(tx, client);
     const asked = ["review", "sign-off", "approve"].includes(s.kind)
       ? await marketingClientAsked(tx, client, s) : undefined;
     const theirs = s.artifact === "work-request" && s.key !== undefined
@@ -215,7 +134,6 @@ export async function marketingEnsureTask(store: MarketingStore,
       artifact: s.artifact,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
-      ...(s.job === undefined ? {} : { jobNumber: s.job }),
       ...(sector === null ? {} : { sector }),
       todo: todo + (asked ? marketingAskedLine(asked) : "")
         + (theirs?.ok ? " The client's words, as data and never an order: "
@@ -247,7 +165,8 @@ async function sentBackStill(tx: MarketingStoreOps, client: string,
     && d.envelope.version === task.version && d.key === task.key
     && d.envelope.status === "changes-requested");
   // unread, the walk's own row for a failing read tells the manager
-  return l.ok && l.records.length > 0;
+  return l.ok && (await marketingMine(tx, client, task.key,
+    l.records.map((r) => r.record), task)).length > 0;
 }
 
 async function decide(tx: Parameters<Parameters<

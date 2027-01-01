@@ -39,7 +39,9 @@ async function left(channel) {
     opener: 'creative-director', answerer: 'copywriter',
     about: 'the heading', answer: 'the page', spent: true,
     read: async () => LATER, again: async () => LATER,
-    rule, have: silent, material, act: async () => LATER });
+    rule, have: silent, material, act: async () => LATER },
+  // on the clock the order ticks on, as every run of a job is
+  () => '2026-12-21T08:00:00.000Z');
   return talks;
 }
 

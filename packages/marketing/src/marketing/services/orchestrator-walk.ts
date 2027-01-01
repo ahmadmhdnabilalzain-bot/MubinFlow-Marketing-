@@ -16,6 +16,8 @@ import { marketingTakeBatch } from "./orchestrator-batch";
 import { marketingTakeUp } from "./orchestrator-run";
 import { marketingMeetingTurn } from "./orchestrator-meeting";
 import { marketingExpertApprovals } from "./queue-expert";
+import { marketingByDependency } from "./orchestrator-order";
+import { marketingServiceSteps } from "./orchestrator-service-steps";
 import { marketingPaidGate } from "./orchestrator-paid-gate";
 import {
   marketingIsSeatRelease, marketingSeatReleases,
@@ -124,6 +126,8 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       s.steps.push(...await marketingConsultSteps(ports.store, client,
         period, talksOnly));
       s.steps = await marketingBriefSteps(ports.store, v.view, s.steps);
+      s.steps = marketingByDependency(await marketingServiceSteps(
+        ports.store, v.view, s.steps, at.ok ? at.instant : undefined));
       // before the paid gate: a step held for payment is not unmade
       if (at.ok) {
         await marketingUnmadeTold(ports.store, client, s.steps, at.instant);

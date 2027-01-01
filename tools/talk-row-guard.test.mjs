@@ -4,7 +4,8 @@ import test from 'node:test';
 import { heldRow } from './lib/held-row.mjs';
 
 test('a talk\'s reason with no talk id is refused', () => {
-  const row = { order: 'J-1', matter: 'm', seat: 's', why: 'held', at: 'a' };
+  const row = { order: 'J-1', matter: 'm', seat: 'copywriter',
+    why: 'held', at: 'a' };
   assert.throws(() => heldRow({ ...row, owner: 'talk' }), /names none/);
   assert.equal(heldRow({ ...row, owner: 'talk', talk: 't' }).talk, 't');
 });

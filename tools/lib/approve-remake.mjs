@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { documentOf } from './approval-gate.mjs';
 import { isVisual } from './seat-eyes.mjs';
+import { askerCheck } from './talk-seat.mjs';
+import { ruledText } from './talk-state.mjs';
 
 /** The pieces another order makes and approves on its own road. */
 const ELSEWHERE = { 'copy-deliverable': 'the social order',
@@ -53,4 +55,38 @@ export function remaker({ order, subject, ask, text }) {
     if (!words) return;
     fileNew(order, artifact, maker, words);
   } };
+}
+
+/** A piece remade on this ruling and not yet read, as by a run that
+ * stopped: what is read, never made again. */
+export const unread = (t) => t.unread === ruledText(t);
+
+export async function remakeOnce(run, order, now, t) {
+  if (unread(now)) return;
+  const was = JSON.stringify(await run.work());
+  await run.rework(run.artifact, [order], t.asker);
+  if (JSON.stringify(await run.work()) === was) return;
+  // on the talk as it was too: a run that fails puts that one back
+  now.unread = t.unread = ruledText(now);
+  // the new piece is on file before anyone is asked about it
+  await run.save?.();
+}
+
+/** The piece before and after the maker is asked, for onNewWork: one
+ * already waiting unread is new work, as nothing stood before it. */
+export function pieceOf(run, t) {
+  let asked = false;
+  return { asked: () => { asked = true; }, work: () => {
+    if (!asked) return unread(t) ? null : run.work();
+    asked = false;
+    return run.work();
+  } };
+}
+
+/** The one who consulted reads the piece; it is held until it answers. */
+export async function readsPiece(now, ask, save) {
+  const had = now.turns.length;
+  const yes = await askerCheck(now, ask, {}, save);
+  if (yes || !now.turns.slice(had).some((x) => x.silent)) delete now.unread;
+  return yes;
 }

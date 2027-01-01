@@ -3,3 +3,4 @@ import type { ModelSession } from
 export function barless(session: ModelSession, said: string[]):
 ModelSession;
 export function withOrderFile<T>(file: string, fn: () => T): T;
+export function orderFileInHand(): string | undefined;

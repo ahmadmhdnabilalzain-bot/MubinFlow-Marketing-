@@ -3,6 +3,7 @@
 // for a platform that has them, that is said by name: by the start-up
 // check read before going live, on the team's queue and by the crisis
 // watch. Nothing is refused here: what is sold is the owner's choice.
+import { openTeamRow } from "@payroll/contract";
 import {
   ADS_REPLY_DOORS, type MarketingAdsForm,
 } from "@payroll/contract";
@@ -49,6 +50,6 @@ export async function adsDoorRow(records: ServiceRecords, client: string,
   const same = had?.status === "open";
   if (same && had.reasons?.[0] === reasons[0]) return;
   // an open matter stays that matter, with whoever has taken it
-  await records.put(TEAM_QUEUE, id, { client, order, kind: "ads-door",
+  await openTeamRow(records, id, { client, order, kind: "ads-door",
     seat: "ppc-specialist", status: "open", reasons, at: same ? had.at : at });
 }

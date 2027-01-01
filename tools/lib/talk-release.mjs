@@ -15,12 +15,14 @@ import { grant } from './paid-pictures.mjs';
 import { releaseSend, stands } from './paid-release.mjs';
 import { freeTakes } from './lost-takes.mjs';
 import { refreshTalks } from './talk-seat.mjs';
+import { stillWaits } from './talk-ask.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
 import { releasePaid as releasePaidFile } from './needed-file.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { held, keepsRow, reasked, reopen, silent }
   from './talk-ruling.mjs';
+import { resting, unended } from './talk-held.mjs';
 import { refusedWhy } from './lift-words.mjs';
 import { handedBack, superseded } from './talk-superseded.mjs';
 import { owedYes, unlifted } from './talk-state.mjs';
@@ -64,7 +66,8 @@ function released(value, how, done) {
   }
   if (isTalk(value)) {
     if (how.clock) {
-      if (!silent(value) || !how.wanted(value.id)) return value;
+      if (!(silent(value) || unended(value))
+        || !how.wanted(value.id)) return value;
       done.push(value.id);
       return reasked(value, new Date().toISOString());
     }
@@ -89,7 +92,8 @@ function released(value, how, done) {
       return handedBack(value, how);
     }
     // a run that died while asking again left neither hold nor answer
-    const shut = held(value) || value.turns.at(-1)?.reasked;
+    const shut = held(value) || resting(value)
+      || value.turns.at(-1)?.reasked;
     if (!(shut || (how.matter && againstOwed(value)))
       || !how.wanted(value.id)) return value;
     if (!shut) return heard(value, how, done);
@@ -148,7 +152,9 @@ export function closeLostRow(matter) {
  * takes no words here and keeps its row. */
 function openedAt({ talkFile, talk }, words, by, matter, clock) {
   const t = talkFile && talkAt(talkFile, talk);
-  if (!t || !(held(t) || t.turns.at(-1)?.reasked)) return false;
+  if (!t || !(held(t) || resting(t) || t.turns.at(-1)?.reasked)) {
+    return false;
+  }
   return releaseFile(talkFile, words, by, matter, [], clock).length > 0;
 }
 
@@ -255,7 +261,9 @@ const floorTalk = (verdict) => talkShelf(path.dirname(verdict))
  * about ('ask'), or an asking cut off before a word came ('cut'). */
 const waiting = (t) => {
   const last = t?.turns.at(-1);
-  if (t && (held(t) || owedYes(t) || last?.reasked)) return 'ask';
+  // ruled work a seat was asked about and gave nothing on still waits
+  const mute = t && !t.acted && resting(t);
+  if (t && (held(t) || owedYes(t) || last?.reasked || mute)) return 'ask';
   return last?.released ? 'cut' : undefined;
 };
 
@@ -300,7 +308,11 @@ export async function releaseRow(orderFile, job, said, seats) {
   for (const file of new Set(verdicts)) {
     // the clock also owes a seat still silent over a "stands"
     const owed = () => said.clock && floorTalk(file)?.liftWaits;
-    if (waiting(floorTalk(file)) === 'ask' || owed()) {
+    // the clock leaves a mute seat alone until its time has come
+    const now = floorTalk(file);
+    const early = said.clock && now && !now.acted && resting(now)
+      && await stillWaits(now, now.calls.at(-1).by);
+    if (!early && (waiting(now) === 'ask' || owed())) {
       await reopenAny({ file, words, by, clock: said.clock }, seats);
     }
     // its row stays until a word has come

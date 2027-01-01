@@ -205,10 +205,12 @@ describe("a task the store refuses", () => {
       number: "C-0007", strict: true,
       createdAt: "2026-12-06T09:00:00.000Z" } as never);
     const w = { stopped: [] as { task: string; why: string }[] };
-    const step = { kind: "start", artifact: "escalation", version: 1,
+    // an order's work: an escalation is of the whole client and passes
+    const step = { kind: "start", artifact: "content-calendar", version: 1,
       period: PERIOD, key: "a1", by: "operations-manager" };
     expect(await marketingPrepareStep(r.ports, {} as never,
-      { client: CLIENT, docs: [], period: PERIOD } as never, step as never,
+      { client: CLIENT, docs: [], have: [], period: PERIOD } as never,
+      step as never,
       w as never, 9)).toBe("stopped");
     expect(w.stopped).toHaveLength(1);
     expect(w.stopped[0]!.why).toContain("names its job");

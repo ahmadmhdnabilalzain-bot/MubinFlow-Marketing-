@@ -12,6 +12,7 @@ import {
   FRESH_SYSTEM, freshAnswers, freshFaults, freshTask,
 } from './fresh-eyes.mjs';
 import { withUsage } from './usage.mjs';
+import { holds } from './talk-content.mjs';
 
 /** The spend step of the reader and the ranking. */
 export const STEP_SELECT = 'concept-select';
@@ -56,7 +57,8 @@ export const rankSystem = 'You are a senior designer choosing among '
 // the ranker's own word on a note it gave, in the call that scores again
 const CONFIRMATION = ' On each card that shows your note, its scores also '
   + 'hold "confirmation": {"confirmed": true or false, "words": "in your '
-  + 'own words and in full: what you now accept, or what is still open"}.';
+  + 'own words and in full: what you now accept, or what is still open"}. '
+  + holds('approval', 'change');
 
 /** The ranking task: the cards under letters, no writer, no lens. */
 export function rankTask(cards, t, sheetText, notes = new Map()) {

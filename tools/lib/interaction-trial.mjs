@@ -4,7 +4,7 @@
 // remade; a third failure is ruled by the manager above both.
 import { keptRefused } from './lift-gate.mjs';
 import { WORDS_AGAIN } from './said-words.mjs';
-import { acted, later, sameWork } from './talk-outcome.mjs';
+import { acted, later } from './talk-outcome.mjs';
 import { createHash } from 'node:crypto';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
@@ -21,8 +21,10 @@ import { wasRuled } from './talk-ruled.mjs';
 import { heldRow } from './held-row.mjs';
 import { held } from './talk-ruling.mjs';
 import { askerNo, goesOn, ruledText } from './talk-state.mjs';
+import { askerOwes } from './talk-asker.mjs';
 import { withRefused } from './ruled-order.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, asTry, checked } from './talk-seat.mjs';
+import { NotDue } from './talk-ask.mjs';
 import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
 import { serve } from './site-qa-serve.mjs';
@@ -134,36 +136,45 @@ const made = (page) => String(page)
   .replace(/\s+/g, ' ').trim();
 
 /** Only a page unlike the one ruled on meets the ruling, and only once the
- * director accepts it by `judge`; a no holds the talk. */
-const newPage = (dir, file, judge) => Object.assign(async (order, t) => {
+ * director accepts it by `judge`; a no holds the talk. One the director has
+ * not read is kept, and read when due: a silence costs no page. */
+const newPage = (dir, file, judge) => {
   const mark = path.join(dir, 'ruled-page.sha256');
   const print = () => createHash('sha256').update(made(fs.existsSync(file)
     ? fs.readFileSync(file) : '')).digest('hex');
-  const now = print();
-  if (!fs.existsSync(mark)) {
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(mark, now);
-    return later('the new page is not built yet');
-  }
-  if (fs.readFileSync(mark, 'utf8') === now) {
-    return later('the new page is not built yet');
-  }
-  if (await askerCheck(t, judge)) {
-    // rebuilt while it was looked at: nobody saw that page
-    if (print() !== now) return later('the page changed while looked at');
+  const built = async () => {
+    const now = print();
+    if (!fs.existsSync(mark)) {
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(mark, now);
+    }
+    if (fs.readFileSync(mark, 'utf8') === now) {
+      return later('the new page is not built yet');
+    }
     return acted({ event: 'A new page was built on the ruling.' });
-  }
-  // the refused page is marked: it is never read a second time
-  fs.writeFileSync(mark, now);
-  return sameWork('');
-// each page the director reads is a paid make: two, then held
-}, { counted: true });
+  };
+  const accepted = async (t) => {
+    const now = print();
+    const had = t.turns.length;
+    const yes = await askerCheck(t, judge);
+    // rebuilt while it was looked at: nobody saw that page
+    if (yes && print() !== now) throw new NotDue(t.asker);
+    // a page the director refused is never read a second time
+    if (!yes && !t.turns.slice(had).some((x) => x.silent)) {
+      fs.writeFileSync(mark, now);
+    }
+    return yes;
+  };
+  // each page the director reads is a paid make: two, then held
+  return checked(Object.assign(built, { counted: true }), accepted, asTry);
+};
 
 /** What the next build is told while the ruling waits for its page: the
  * rulings, what the director said of a page made on them, and the page. */
 const waits = (t, file) => `interaction: the ruling stops the trial until `
   + `a new page meets it: ${withRefused([ruledText(t),
-    ...t.turns.filter((x) => askerNo(t, x)).map((x) => x.text)].join('\n'),
+    ...t.turns.filter((x) => askerNo(t, x) && !x.silent)
+    .map((x) => x.text)].join('\n'),
   t, fs.existsSync(file) ? { text: 'The page.', files: [file] }
     : undefined)}`;
 
@@ -254,7 +265,8 @@ export function trialOf(ctx, deps, plan) {
     }
     if (ruledStop(talk)) {
       // a held talk has the door's row
-      return (judged = [held(talk) ? TEAM : waits(talk, file)]);
+      return (judged = [held(talk) && !askerOwes(talk) ? TEAM
+        : waits(talk, file)]);
     }
     holdFor(ctx, talk);
     judged = talk.state === 'confirmed'
@@ -284,10 +296,17 @@ export function trialOf(ctx, deps, plan) {
       const { talks } = talksAt(path.join(folder(file), 'talks.json'));
       const t = latestTalk(talks, base);
       if (!t || !ruledStop(t) || t.acted) return { note: '' };
-      return held(t) ? { stop: TEAM } : { note: `\n\n${waits(t, file)}` };
+      if (held(t) && !askerOwes(t)) return { stop: TEAM };
+      return { note: `\n\n${waits(t, file)}` };
     },
     talks: () => kept?.talks ?? [],
     said: (fault) => judged.includes(fault),
+    /** True while a page made on the ruling waits on the director's
+     * reading: no other page is bought and nothing goes up. */
+    unread() {
+      const t = latestTalk(kept?.talks, base);
+      return !!t && askerOwes(t);
+    },
     /** No further page: an open talk goes to the manager. The ruling says
      * whether the page as it stands goes on (true) or stops. */
     async close(why) {
@@ -309,7 +328,7 @@ export function trialOf(ctx, deps, plan) {
 /** The pages are spent: an open trial talk goes to the manager. Its ruling
  * can pass what the director faulted, never a fault of the code. */
 export async function closedTrial(trial, bad, pages) {
-  if (!bad.length || !trial?.close) return bad;
+  if (!bad.length || !trial?.close || trial.unread?.()) return bad;
   const only = bad.every((f) => trial.said(f));
   const proceed = await trial.close(`${pages} pages were generated; the last `
     + `faults: ${bad.join('; ')}`);

@@ -14,7 +14,8 @@ async function rig() {
   const handlers = { ...h.queue.handlers, "agent-run": { plan: () => ({
     needs: [], costCeilingMicros: 4_000_000 }), run: async (u: any) => {
     ran.push(u.id); await new Promise((r) => setTimeout(r, 20));
-    return { ok: true as const, result: { run: { id: u.id } },
+    return { ok: true as const, done: true as const, result: { run: {
+      id: u.id } },
       costMicros: 3_900_000 }; } } };
   const round = (id: string) => workRound({ db, now: h.time.ms,
     handlers, id, slots: 1, settings: h.queue.settings,
@@ -32,7 +33,8 @@ describe("the day's budget", () => {
       const { db, h, ran, round } = await rig();
       for (const k of ["a", "b", "c"]) {
         await h.queue.enqueue({ client: CLIENT, kind: "agent-run",
-          key: `run:${k}`, payload: { task: {} } });
+          key: `run:${k}`, payload: { task: { id: "t-1",
+            agent: "copywriter" } } });
         await round("w");
       }
       expect(ran).toHaveLength(3);

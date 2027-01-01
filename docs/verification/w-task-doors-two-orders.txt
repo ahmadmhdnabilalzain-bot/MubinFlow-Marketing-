@@ -1,0 +1,59 @@
+== 2026-12-01-31d
+paid: order-1 organic-social -> C-0001-J001
+paid: order-2 organic-social -> C-0001-J002
+paid: order-3 paid-social -> C-0001-J003
+== 2027-01-01-31d
+paid: order-4 organic-social -> C-0001-J004
+paid: order-5 organic-social -> C-0001-J005
+paid: order-6 paid-social -> C-0001-J006
+document - budget-allocation v1  released
+document - budget-allocation v1  released
+document - creative-direction v1  released
+document - creative-direction v1  released
+document C-0001-J001 content-calendar v1  released
+document C-0001-J001 copy-deliverable v1 rim-202612-001 signed-off
+document C-0001-J001 copy-deliverable v1 rim-202612-002 signed-off
+document C-0001-J001 creative-brief v1 rim-202612-001 draft
+document C-0001-J001 creative-brief v1 rim-202612-002 draft
+document C-0001-J001 design-deliverable v1 rim-202612-001 signed-off
+document C-0001-J001 design-deliverable v1 rim-202612-002 signed-off
+document C-0001-J002 content-calendar v101  released
+document C-0001-J002 copy-deliverable v1 rim-202612-101 signed-off
+document C-0001-J002 copy-deliverable v1 rim-202612-102 signed-off
+document C-0001-J002 creative-brief v1 rim-202612-101 draft
+document C-0001-J002 creative-brief v1 rim-202612-102 draft
+document C-0001-J002 design-deliverable v1 rim-202612-101 signed-off
+document C-0001-J002 design-deliverable v1 rim-202612-102 signed-off
+document C-0001-J003 paid-media-plan v1  released
+document C-0001-J004 content-calendar v1  released
+document C-0001-J004 copy-deliverable v1 rim-202701-001 signed-off
+document C-0001-J004 copy-deliverable v1 rim-202701-002 signed-off
+document C-0001-J004 creative-brief v1 rim-202701-001 draft
+document C-0001-J004 creative-brief v1 rim-202701-002 draft
+document C-0001-J004 design-deliverable v1 rim-202701-001 signed-off
+document C-0001-J004 design-deliverable v1 rim-202701-002 signed-off
+document C-0001-J005 content-calendar v101  released
+document C-0001-J005 copy-deliverable v1 rim-202701-101 signed-off
+document C-0001-J005 copy-deliverable v1 rim-202701-102 signed-off
+document C-0001-J005 creative-brief v1 rim-202701-101 draft
+document C-0001-J005 creative-brief v1 rim-202701-102 draft
+document C-0001-J005 design-deliverable v1 rim-202701-101 signed-off
+document C-0001-J005 design-deliverable v1 rim-202701-102 signed-off
+document C-0001-J006 paid-media-plan v1  released
+post C-0001-J004 28d2d32e-f298-45ce-85a2-4b1da24682ad instagram demo-bakery/me
+  dia/j004x002.jpg
+post C-0001-J005 3c46760a-87a7-4d4a-8e5f-b4d748cc9a78 instagram demo-bakery/me
+  dia/j005x101.jpg
+post C-0001-J004 59212dd9-9a69-4b3e-8f9b-fb702c3a4374 instagram demo-bakery/me
+  dia/j004x001.jpg
+post C-0001-J002 60198c50-fdf1-4da0-84ee-218be003caa4 instagram demo-bakery/me
+  dia/j002x101.jpg
+post C-0001-J001 61d0b279-1505-4662-8c71-edef43c924ed instagram demo-bakery/me
+  dia/j001x002.jpg
+post C-0001-J002 9e8de7be-4bbb-4047-8e1f-fd494dd3c605 instagram demo-bakery/me
+  dia/j002x102.jpg
+post C-0001-J001 de370da4-9db9-4377-840c-b1c738ecdc38 instagram demo-bakery/me
+  dia/j001x001.jpg
+post C-0001-J005 f805438d-9a0a-48b5-8f9b-b8870c27398b instagram demo-bakery/me
+  dia/j005x102.jpg
+tasks 100

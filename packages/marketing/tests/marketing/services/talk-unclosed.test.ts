@@ -1,6 +1,7 @@
 // A run that ends without the move it owes is asked again: three turns,
 // then the team is told once by name and the talk stays held. And an
 // escalation task that asked a colleague is run again by the walk.
+import { laterBy } from "./talk-hour-kit";
 import { appendFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { marketingTalkHold } from "../../../src/marketing";
@@ -36,7 +37,11 @@ async function rig(onTurn: (n: number, talk: string) => Move[]) {
       { to: "copywriter", question: "Warm?" })]);
   } });
   await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
-  const walk = () => r.make().runClient({ client: CLIENT, period: PERIOD });
+  // an hour between walks: the seat's next turn is due by then
+  const walk = async () => {
+    await laterBy(r);
+    return r.make().runClient({ client: CLIENT, period: PERIOD });
+  };
   const talk = async () => {
     const got = await r.ports.store.get(CLIENT, "consult", talkId);
     if (!got.ok) throw new Error(got.message);
@@ -70,8 +75,7 @@ describe("an opener whose run ends without closing its talk", () => {
   it("is given three turns, told once by name, and stays held",
     async () => {
       const x = await rig(() => []);
-      await x.walk();
-      await x.walk();
+      for (let n = 0; n < 3; n += 1) await x.walk();
       // the resumed work run is the first of the three
       expect(x.turns()).toBe(3);
       const t = await x.talk();
@@ -102,8 +106,7 @@ describe("an opener whose run ends without closing its talk", () => {
       if (n === 3) throw new Error("the process died");
       return [];
     });
-    await x.walk();
-    await x.walk();
+    for (let n = 0; n < 3; n += 1) await x.walk();
     // the one that died was a turn: three in all
     expect(x.turns()).toBe(3);
     // what a process that died with the run in hand leaves behind
@@ -144,8 +147,10 @@ describe("a talk-task opener that ends without closing", () => {
         { to: "copywriter", question: "Warm?" })]);
     } });
     await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
-    await r.make().runClient({ client: CLIENT, period: PERIOD });
-    await r.make().runClient({ client: CLIENT, period: PERIOD });
+    for (let n = 0; n < 3; n += 1) {
+      await laterBy(r);
+      await r.make().runClient({ client: CLIENT, period: PERIOD });
+    }
     const l = await r.ports.store.list(CLIENT, "consult",
       (c) => c.asker === "copywriter" && c.to === "project-manager");
     const id = l.ok ? l.records[0]!.record.id : "";

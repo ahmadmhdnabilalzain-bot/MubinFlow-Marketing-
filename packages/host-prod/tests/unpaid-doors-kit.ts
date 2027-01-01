@@ -146,7 +146,8 @@ export async function everyDoor(w: World, owner = "unpaid") {
   for (const kind of kinds) {
     await w.h.queue.enqueue({ client: CLIENT, kind: kind as never,
       key: `door:${kind}`, payload: { order: w.order, day: "2026-12-07",
-        platform: "x", post: "p" } });
+        platform: "x", post: "p", mark: "1d", piece: "p-1",
+        accountId: "a1" } });
   }
   await putPasses(w.h);
   await serviceHost(w.h).runDue!();

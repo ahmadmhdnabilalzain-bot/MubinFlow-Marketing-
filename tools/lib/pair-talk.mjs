@@ -12,12 +12,14 @@ import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { createHash } from 'node:crypto';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, SAME_WORK, upSeats }
   from './judge-talk.mjs';
-import { onNewWork, Refused } from './talk-ruling.mjs';
+import { Asked, onNewWork, Refused } from './talk-ruling.mjs';
 import { atHome } from './talk-home.mjs';
 import { jobDir } from './usage.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
+import { ruledText } from './talk-state.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { keepJson, LATER, readKept, unsettled } from './talks.mjs';
+import { oldNo } from './talk-question.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 import { AGAIN } from './strict-answer.mjs';
 import { jobHome } from './job-home.mjs';
@@ -35,9 +37,11 @@ export const versionOf = (...parts) => parts.reduce((h, p) => h
 /** `rec.ruledOn` keeps what was ruled on and what the maker answered.
  * `check(t, work)` is the judge's own reading of the new version. */
 function onNewPiece({ rec, base, version, maker, say, check, save,
-  pictures }) {
+  pictures, asked }) {
   let seen = rec.ruledOn?.[base]?.version;
-  return onNewWork(() => seen, async (order, t) => {
+  return checked(onNewWork(() => seen, async (order, t) => {
+    const old = asked();
+    if (old) throw new Asked(old);
     let had = rec.ruledOn?.[base];
     const first = had?.talk !== t.id;
     // each release of a hold brings words the maker has not yet heard
@@ -51,16 +55,14 @@ function onNewPiece({ rec, base, version, maker, say, check, save,
         task: `${TAKE_ASK}\n\n${order}${pictures.length ? '\n\nThe '
           + `refused piece is attached: ${pictures.map((p) => p.name)
             .join(', ')}` : ''}${why}` }));
-      // a refusal or silence is filed and holds the talk until reopened
-      if (!got.takes || !got.words) {
+      // silence is filed and asked again; a "no" is a question
+      if (!got.words) {
         t.turns.push({ by: maker, kind: 'event', refusal: true,
-          text: got.words || `${maker} gave no answer on the ruling.`,
-          ...(got.words ? {} : { silent: true }),
+          silent: true, text: `${maker} gave no answer on the ruling.`,
           at: new Date().toISOString() });
-        // words are the maker's "I cannot"; silence is asked again
-        const No = got.words ? Refused : Error;
-        throw new No(t.turns.at(-1).text);
+        throw new Error(t.turns.at(-1).text);
       }
+      if (!got.takes) throw new Asked(got.words);
       had = { talk: t.id, version: first ? version : had.version,
         said: got.words, freed };
       rec.ruledOn = { ...rec.ruledOn, [base]: had };
@@ -70,13 +72,10 @@ function onNewPiece({ rec, base, version, maker, say, check, save,
     if (!version || !had.version || version === had.version) return LATER;
     // an empty piece is no new work: it stays waiting on its row
     if (pictures.some((p) => !p.bytes?.length)) return LATER;
-    if (!await check(t, { ruling: order, maker: had.said })) {
-      const No = t.turns.at(-1).silent ? Error : Refused;
-      throw new No(t.turns.at(-1).text);
-    }
     seen = version;
     return had.said;
-  });
+  }), (t, said) => check(t, { ruling: ruledText(t), maker: said }),
+  undefined, (t) => new Refused(t.turns.at(-1).text));
 }
 
 /** The asker's call on new work: the two pieces themselves, ours and the
@@ -147,7 +146,8 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   const had = latestTalk(rec.talks, base);
   // a ruling covers the points it was given: a win or the same points
   // filed again need no talk, new points are a new one
-  const ruled = had?.ruler && !unsettled(had);
+  let old = oldNo(had);
+  const ruled = had?.ruler && !unsettled(had) && !old;
   if (ruled && (passed || had.turns.some((x) => x.text === words))) {
     // a run that died after closing left the row
     handInRow(had, maker, job);
@@ -160,7 +160,9 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
         { pictures, text: pieceText }, rival) })
     : JSON.stringify({ settled: false, words })), work, save);
   const up = upSeats(say, onNewPiece({ rec, base, version: v.version, maker,
-    say, check, save, pictures }));
+    say, check, save, pictures,
+    // the old words, put to the manager in place of a first asking
+    asked: () => { const filed = old; old = ''; return filed; } }));
   // a verdict filed with no sentence is asked of the judge
   const look = async () => (words ? { settled: passed, words }
     : up.reread(latestTalk(rec.talks, base)));

@@ -4,7 +4,7 @@
 import list from "../../../org/talk-content.json";
 import { MARKETING_TALK_ASKS } from "./marketing-rounds";
 import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
-import { hollow } from "../../../tools/lib/talk-hollow.mjs";
+import { hollowAt } from "../../../tools/lib/talk-hollow.mjs";
 
 type Point = { id: string; holds: string; as?: string };
 type Kind = { is: string; points: Point[];
@@ -65,7 +65,7 @@ function parsed(reply: unknown): MarketingMessage {
 function entryHoles(kind: string, v: unknown, none: string): string[] {
   if (!Array.isArray(v) || !v.length) return [refusal(kind, none)];
   return v.flatMap((entry: MarketingMessage, i) => entryPoints(kind)
-    .filter((p) => hollow(entry?.[p.id]))
+    .filter((p) => hollowAt(p.id, entry?.[p.id]))
     .map((p) => `${refusal(kind, p.holds)} (entry ${i + 1})`));
 }
 
@@ -79,7 +79,7 @@ export function marketingHoles(kind: string, message: unknown,
     const v = m[p.id];
     if (p.as && Array.isArray(v)) return entryHoles(p.as, v, p.holds);
     // "None: " and why is no wish: a list point may say it
-    return hollow(v) ? [refusal(kind, p.holds)] : [];
+    return hollowAt(p.id, v) ? [refusal(kind, p.holds)] : [];
   });
   if (!each) return own;
   const got = m[each.field];

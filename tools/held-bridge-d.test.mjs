@@ -164,18 +164,19 @@ test('a social row does not hold a website order', async () => {
 test('a row that names no order is refused where it is written', () => {
   const w = world();
   assert.throws(() => heldRow({ order: null, matter: 'made:x',
-    seat: 'designer', why: WHY, at: '2026-12-21T07:00:00Z' }),
+    seat: 'creative-director', why: WHY, at: '2026-12-21T07:00:00Z' }),
   /names no order/);
   const bare = path.join(w.jobs, 'bare');
   assert.throws(() => fileHeldIn(bare, { matter: 'made:x',
-    seat: 'designer', why: WHY }), /names no order/);
+    seat: 'creative-director', why: WHY }), /names no order/);
   assert.ok(!fs.existsSync(path.join(bare, 'held.json')));
 });
 
 test('a row filed in any folder of the order holds it', async () => {
   const w = world();
   w.step(async () => { fileHeldIn(path.join(w.dir, 'shelf'),
-    { order: 'WL-15', matter: 'made:x', seat: 'designer', why: WHY }); });
+    { order: 'WL-15', matter: 'made:x', seat: 'creative-director',
+      why: WHY }); });
   assert.equal(await w.tick(0), 'held');
   assert.equal((await w.alarms()).length, 1);
 });

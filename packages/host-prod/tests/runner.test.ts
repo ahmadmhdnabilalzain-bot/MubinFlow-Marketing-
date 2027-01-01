@@ -62,8 +62,10 @@ describe("two runners over one database", () => {
     const w = await world();
     const n: Record<string, number> = { one: 0, two: 0 };
     const steps = (): RunnerStep[] => [
-      { id: "one", everyMs: 10 * 60_000, run: async () => { n.one!++; } },
-      { id: "two", everyMs: H, run: async () => { n.two!++; } }];
+      { id: "one", agent: "operations-manager",
+        everyMs: 10 * 60_000, run: async () => { n.one!++; } },
+      { id: "two", agent: "operations-manager",
+        everyMs: H, run: async () => { n.two!++; } }];
     for (let i = 0; i < 6; i++) {
       await Promise.all([runnerTick(w.a, steps(), "a"),
         runnerTick(w.b, steps(), "b"), runnerTick(w.a, steps(), "a2")]);
@@ -77,8 +79,10 @@ describe("two runners over one database", () => {
     const w = await world();
     let ran = 0;
     const r = await runnerTick(w.a, [
-      { id: "bad", everyMs: H, run: async () => { throw new Error("x"); } },
-      { id: "good", everyMs: H, run: async () => { ran++; } }], "a");
+      { id: "bad", agent: "operations-manager",
+        everyMs: H, run: async () => { throw new Error("x"); } },
+      { id: "good", agent: "operations-manager",
+        everyMs: H, run: async () => { ran++; } }], "a");
     expect(r[0]).toMatchObject({ ran: true, error: "x" });
     expect(ran).toBe(1);
   });

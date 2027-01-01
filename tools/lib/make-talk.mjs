@@ -12,8 +12,8 @@ import { isSilence } from './seat-silence.mjs';
 import { saidSettled } from './talk-said.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { laid, markOf } from './really-changed.mjs';
-import { onNewWork, stopped, Refused } from './talk-ruling.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { onNewWork, stopped } from './talk-ruling.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { wasRuled, settleSoFar, talksAt, talksUnder, TalkWaits,
   upSeats } from './talk-seats.mjs';
@@ -66,12 +66,13 @@ function unasked(t, work) {
 
 /** A ruling against the document goes to its maker: a new version, which
  * the one who returned it takes, else the talk holds (two tries over all
- * runs). Where nothing can make it again, it is held as ruled. */
+ * runs). A version not yet read is kept and asked about, never made
+ * again. Where nothing can make it again, it is held as ruled. */
 function actOf(c) {
   const { remake } = c;
   if (!remake) return async () => LATER;
-  let accepted = null;
-  return onNewWork(() => accepted, async (order, t) => {
+  let shown = null;
+  const make = onNewWork(() => shown, async (order, t) => {
     let work = await remake.work();
     if (!unasked(t, work)) {
       const was = laid(work);
@@ -82,14 +83,26 @@ function actOf(c) {
       work = await remake.work();
       if (laid(work) === was) return;
     }
+    shown = work;
+  });
+  const act = checked(make, async (t) => {
+    const work = await remake.work();
     const ask = (task) => seatsOf({ ...c, signer: t.asker,
       shared: shownOf(work) })(t.asker, task);
-    if (!await askerCheck(t, ask, { work }, c.file.save)) {
-      const No = t.turns.at(-1).silent ? Error : Refused;
-      throw new No(`${t.asker} did not take the work on the ruling`);
-    }
-    accepted = work;
+    const had = t.turns.length;
+    // only new work gets here: filed as unread before anyone is asked
+    t.unread = true;
+    const yes = await askerCheck(t, ask, { work }, c.file.save);
+    if (yes || !t.turns.slice(had).some((x) => x.silent)) delete t.unread;
+    return yes;
   });
+  // a spoken no is said aloud, and ends this run's work on the ruling
+  return Object.assign(async (order, t) => {
+    const got = await act(order, t);
+    return got?.outcome === 'same-work' && got.made ? { ...got, loud: true,
+      why: `${t.asker} did not take the work on the ruling` } : got;
+    // read even where the run that made it used the last try
+  }, act, { unread: (t) => t.unread === true });
 }
 
 const spec = (c, id) => ({ id, channel: 'make-return', opener: c.signer,

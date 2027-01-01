@@ -3,6 +3,7 @@
 // with a chat talk still open is run when its seat is due, and its row
 // reaches the Account Manager's list. The settling and the sweep are the
 // tools' own: no second one.
+import type { RunnerStep } from "./runner-steps";
 import { HELD_TO } from "../../../tools/lib/held-to.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -16,6 +17,7 @@ import { sweepHeld } from "../../../tools/lib/held-sweep.mjs";
 import type { ProdHost } from "./build";
 import { eachClient } from "./each-client";
 import { inOrderFile } from "./job-usage";
+import { inChat } from "./order-words";
 
 /** `{ ask, config }` as `settleChatTalks` takes them. */
 export type ChatSeats = { ask?: unknown; config?: unknown };
@@ -40,7 +42,12 @@ async function run(h: ProdHost, client: string, dir: string,
   // a seat that is refused or says nothing still leaves its talk's row:
   // the rows are swept first, and the failure is said after
   let failed: unknown;
-  await inOrderFile(client, () => settleChatTalks(dir, chat))
+  type Ctx = { job?: string; service?: string; services?: string[] };
+  const within = (ctx: Ctx, work: () => Promise<void>) =>
+    inChat(h, client, { job: ctx.job, service: ctx.service
+      ?? (ctx.services?.length === 1 ? ctx.services[0] : undefined) }, work);
+  // the order file is the sector bar's; a ruling reads the chat's own order
+  await inOrderFile(client, () => settleChatTalks(dir, { ...chat, within }))
     .catch((e: unknown) => { failed = e; });
   sweepHeld(file, path.basename(dir));
   for (const row of openRows(file, path.basename(dir))) {
@@ -61,7 +68,7 @@ async function run(h: ProdHost, client: string, dir: string,
 
 export function chatTalkStep(h: ProdHost,
   env: Record<string, string | undefined>, chat: ChatSeats | undefined,
-  clients: () => Promise<string[]>) {
+  clients: () => Promise<string[]>): RunnerStep {
   return { id: "chat-talks", agent: "account-manager",
     everyMs: 60_000, run: async () => {
     const root = env["MF_JOBS_ROOT"];

@@ -12,6 +12,7 @@ import { jobTalks } from './lib/had-testkit.mjs';
 import { CONTENT, pointsOf } from './lib/talk-content.mjs';
 import { pointed, pointsAsk, turnAsked, Unpointed }
   from './lib/talk-door.mjs';
+import { asTalk } from './lib/paid-held.mjs';
 import { FORM, seatTalk } from './lib/talk-say.mjs';
 import { talkProblems } from './lib/talks.mjs';
 
@@ -49,20 +50,29 @@ test('a whole turn passes, its words uncut and without the points',
     assert.match(d.tasks[0], /field named points/);
   });
 
-test('a missing point goes back to the same seat, whole', async () => {
+/** The next call to the seat: on a talk whose note holds the refusal. */
+const next = (d, e, o) => asTalk(() => d.send(o), { id: 't', turns: [{
+  by: e.seat, kind: 'event', text: e.message, reply: e.reply }] });
+
+test('a missing point goes back with its why at the next call', async () => {
   const short = { ...full('approval'), seen: 'good' };
   const d = door([yes(short), yes(full('approval'))]);
-  await d.send({ system: FORM.confirm, task: 'the answer' });
+  const o = { system: FORM.confirm, task: 'the answer' };
+  const e = await d.send(o).then(assert.fail, (x) => x);
+  // one call: nothing is asked again in the same run
+  assert.equal(d.tasks.length, 1);
+  await next(d, e, o);
   assert.equal(d.tasks.length, 2);
   assert.match(d.tasks[1], /Sent back\. An approval must say: what was /);
+  assert.ok(d.tasks[1].includes(`Your reply was: "${yes(short)}"`));
 });
 
-test('a seat that never holds them is refused', async () => {
+test('a seat that leaves them out is refused after one call', async () => {
   const d = door([yes({})]);
   await assert.rejects(d.send({ system: FORM.confirm, task: 'x' }),
     (e) => e instanceof Unpointed && e.seat === 'copywriter'
       && e.why.length >= pointsOf('approval').length);
-  assert.equal(d.tasks.length, 3);
+  assert.equal(d.tasks.length, 1);
 });
 
 test('a reply that is no verdict at all files nothing and passes on',
@@ -77,7 +87,8 @@ test('plain words carry their points on one last line', async () => {
   const task = 'You were asked to mend these points.';
   const d = door([WORDS, `${WORDS}\nPOINTS: ${
     JSON.stringify(full('work'))}`]);
-  assert.equal((await d.send({ task })).text, WORDS);
+  const e = await d.send({ task }).then(assert.fail, (x) => x);
+  assert.equal((await next(d, e, { task })).text, WORDS);
   assert.equal(d.tasks.length, 2);
 });
 
@@ -115,7 +126,7 @@ test('the talk files the points with the turn', async () => {
 test('nothing is filed for a seat that leaves them out; a row says who',
   async () => {
     const { talks, tasks } = await talk([yes({})]);
-    assert.equal(tasks.length, 3);
+    assert.equal(tasks.length, 1);
     assert.equal(talks[0].turns.some((x) => x.text === WORDS), false);
     assert.equal(talks[0].state, 'answered');
     assert.match(talkProblems(talks)[0], /copywriter left out: Sent back/);
@@ -160,7 +171,8 @@ test('an answer asked as data is held to the points of an answer',
     const task = 'In "words", each in full: the answer.';
     const reply = (points) => JSON.stringify({ words: WORDS, points });
     const d = door([reply({}), reply(full('answer'))]);
-    const got = await d.send({ task });
+    const e = await d.send({ task }).then(assert.fail, (x) => x);
+    const got = await next(d, e, { task });
     assert.deepEqual(JSON.parse(got.text), { words: WORDS });
     assert.equal(d.tasks.length, 2);
   });

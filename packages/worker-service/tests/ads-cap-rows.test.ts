@@ -1,9 +1,10 @@
 // The click cap's held row and talk id: the reason goes whole (5dp),
 // and two orders never share a talk, however long their ids are.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { marketingModelNow } from "@payroll/contract/ruling";
 import { capTalkId, confirmCaps } from "../src/ads-cap-talk";
-import { TEAM_MATTERS } from "../src";
+
 import { C, ORDER, rig, at } from "./ads-kit";
 import { pointedCap }
   from "../../../tools/lib/points-testkit.mjs";
@@ -23,7 +24,7 @@ describe("the click cap's held row", () => {
     for (const h of [0, 1, 2]) await expect(pass(h)).rejects.toThrow();
     const e = r.e as never as { records: { get<T>(c: string, k: string):
       Promise<T> } };
-    const m = await e.records.get<{ reasons: string[] }>(TEAM_MATTERS,
+    const m = await e.records.get<{ reasons: string[] }>(TEAM_QUEUE,
       `${C}/${ORDER}/ads-click-cap/held`);
     expect(m.reasons[0]).toContain(LONG.trim());
   });

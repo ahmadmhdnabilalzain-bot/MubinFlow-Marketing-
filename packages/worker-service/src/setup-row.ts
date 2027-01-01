@@ -13,7 +13,8 @@ export type Overdue = (client: string, id: string, message: string) =>
   Promise<void>;
 
 export async function setupRow(store: MarketingStore, client: string,
-  view: MarketingView, at: string, overdue?: Overdue): Promise<void> {
+  view: MarketingView, at: string, overdue?: Overdue,
+  setUp?: (client: string) => Promise<void>): Promise<void> {
   const rows = [[`setup ${client}`, "The set-up is missing: this client has "
     + "paid, and no month is planned until it is done.",
   !view.setupLost && !!view.setupMissing && view.orders.some((o) => o.paid)],
@@ -35,4 +36,5 @@ export async function setupRow(store: MarketingStore, client: string,
     await overdue?.(client, `work-stopped:${subject}:${row.raisedAt}`,
       `${client}: ${text} Nobody has answered since ${row.raisedAt}.`);
   }
+  if (rows.every(([, , holds]) => !holds)) await setUp?.(client);
 }

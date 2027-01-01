@@ -6,6 +6,7 @@
 import path from 'node:path';
 import { withFile } from './file-lock.mjs';
 import { onePass } from './people-answers.mjs';
+import { runTime } from './talk-ask.mjs';
 import { keepJson, readKept, talksAt } from './talks.mjs';
 
 /** What another hand added to a talk that changes nothing of its course:
@@ -65,7 +66,7 @@ const queues = new Map();
  * and again where another hand moved its talk meanwhile; `stuck()` where it
  * never stops moving. */
 export function inTurn(key, fn, stuck) {
-  const run = async () => {
+  const passes = async () => {
     for (let n = 1; ; n += 1) {
       try { return await onePass(fn); } catch (e) {
         // a wait that ended is told too: no work is lost in silence
@@ -76,6 +77,13 @@ export function inTurn(key, fn, stuck) {
         }
       }
     }
+  };
+  // the passes of one turn are one pass of the talks' clock: a call left
+  // open by a write that was refused is made again from its kept answer
+  const run = () => {
+    const turn = new Date().toISOString();
+    return runTime.run({ turn, instant: turn,
+      now: () => new Date().toISOString() }, passes);
   };
   const next = (queues.get(key) ?? Promise.resolve()).then(run, run);
   queues.set(key, next);

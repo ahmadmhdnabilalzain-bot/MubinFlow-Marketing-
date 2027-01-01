@@ -71,7 +71,8 @@ describe("the scheduling doors on the host", () => {
       expect(jobsEnv(h, { env: {} } as never, "t").ports.scheduleOrders)
         .toBeUndefined();
       const r = await h.queue.enqueue({ client: "demo-bakery",
-        kind: "social-post", key: "k1", payload: {} });
+        kind: "social-post", key: "k1", payload: {
+          order: "O-1", piece: "p1", platform: "x", accountId: "a1" } });
       expect(r.unit.kind).toBe("social-post");
     });
   it("the spend rule is the real one: an unpaid client is refused, and "

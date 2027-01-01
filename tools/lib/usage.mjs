@@ -56,6 +56,7 @@ import {
 import { answerFaults } from './door-lines.mjs';
 import { PROMPT_MAX, READER_SYSTEMS, readerList }
   from './reader-prompts.mjs';
+import { CLIENT_NUMBER, JOB_NUMBER } from './job-number.mjs';
 import {
   capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
   readAnswer, readRequest, usd,
@@ -68,7 +69,7 @@ export const ORDER_FILE = path.join("order-file", "order-id.json");
 /** The shape of an order id: the same as the contract's
  * MarketingOrderId (a test holds the two together). */
 export const ORDER_ID = /^[a-z0-9][a-z0-9-]{1,98}$/;
-const JOB = /^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/;
+const JOB = new RegExp(`^(${JOB_NUMBER}|INT-[a-z0-9][a-z0-9-]*)$`);
 const store = new AsyncLocalStorage();
 let refusal = null;
 
@@ -319,7 +320,7 @@ function budgetReason(c, dir, next, provider) {
  * recorded and reported. An internal job with no order (a proof, an
  * experiment) keeps the ceiling it was given. */
 const orderWork = (c, dir) => Boolean(c.order || readOrderId(dir))
-  || /^C-\d{4}-J/.test(c.job ?? '');
+  || new RegExp(`^${CLIENT_NUMBER}-J`).test(c.job ?? '');
 
 /** The reason a paid call to `provider` of up to `next` USD is refused
  * by the cap, or null. Sends nothing, writes nothing. */

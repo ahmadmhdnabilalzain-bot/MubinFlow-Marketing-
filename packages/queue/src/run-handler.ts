@@ -43,7 +43,7 @@ export function agentRunHandler(d: AgentRunDeps): Handler {
         "output-tokens": run.usage.outputTokens };
       if (run.state === "failed") return { ok: false, retryable: true,
         costMicros: run.actualCost, cause: run.errorData ?? "failed" };
-      return { ok: true, result: { run: run.id }, costMicros:
+      return { ok: true, done: true, result: { run: run.id }, costMicros:
         run.actualCost, used: [used] };
     },
   };

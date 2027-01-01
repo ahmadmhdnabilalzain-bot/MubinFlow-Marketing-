@@ -42,6 +42,8 @@ export type MarketingStep = {
   person?: "client";
   /** The job of the order a brief step is for: one brief an order. */
   job?: string;
+  /** The job of the order a calendar's or paid plan's step is for. */
+  order?: string;
   screen?: MarketingScreenId;
   standing?: string;
 };

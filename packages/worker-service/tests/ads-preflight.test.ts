@@ -49,8 +49,8 @@ function recorded(script = SCRIPT): ModelSession & { calls: number } {
     const row = Object.entries(script).find(([k]) => r.first.includes(k));
     // the manager's question on a talk that went up is no criterion
     const asked = key(r.first);
-    // and the reader of a ruling says it has it and accepts it
-    const verdict = /(have|accept) the ruling/.test(r.first)
+    // and the reader of a ruling says what it now does by it
+    const verdict = /The manager has ruled/.test(r.first)
       ? "clear"
       : asked ? row?.[1][asked] ?? "unsure" : "stop";
     // a ruling is its own words, never the objection said back

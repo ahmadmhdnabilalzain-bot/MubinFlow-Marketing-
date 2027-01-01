@@ -169,7 +169,7 @@ test('the clock asks at its time, and a saved answer is never bought',
     let asked = 0;
     let said = 'no';
     const run = (now) => askRead({ root: dir, order: 'J', matter: 'J/x',
-      seat: 's', now, print: 'p1', ask: async () => { asked += 1;
+      seat: 'copywriter', now, print: 'p1', ask: async () => { asked += 1;
         return said; },
       read: (a) => (a === 'yes' ? { kind: 'passed', a }
         : { kind: 'unreadable', why: 'no' }) });

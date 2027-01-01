@@ -29,6 +29,8 @@ const NO_MAKER = {
   'adjust-check': 'asks whether a ruling is there',
   'approval-same': 'shows the manager their own earlier rulings',
   'approval-talks': 'asks whether a ruling is there',
+  'approve-remake': 'marks the piece remade on the ruling; the maker has '
+    + 'the engine\'s order',
   'build-ruled': 'asks whether a ruling is there',
   'card-preview-talk': 'shows the reader the ruling; the maker has the '
     + 'engine\'s order',
@@ -50,11 +52,15 @@ const NO_MAKER = {
   'made-talk': 'asks whether a ruling is there',
   'media-rows': 'the row a person reads',
   'media-take': 'counts rulings, to date a take',
+  'pair-talk': 'the asker\'s check of the new piece; the maker has the '
+    + 'engine\'s order',
   'own-module-step': 'the reviewer reads the module against the ruling; '
     + 'the maker has the engine\'s order',
   'picture-talk': 'the ruled review a person reads',
   'ruled-order': 'the one function',
   'screen-choice': 'asks whether a ruling is there',
+  'social-film-talk': 'marks the rewrite made on the ruling; the writer has '
+    + 'the engine\'s order',
   'talk-asker': 'asks whether a ruling is there',
   'talk-due': 'the clock',
   'talk-maker': 'marks what was ruled on',
@@ -62,6 +68,8 @@ const NO_MAKER = {
   'talk-rework': 'reads the turns since the ruling; the writer has the '
     + 'engine\'s order',
   'talk-points': 'names which kind of message a turn is',
+  'talk-question': 'finds the ruling in force; the question goes to the '
+    + 'manager',
   'talk-ruled': 'asks whether a ruling is there',
   'talk-seats': 'gives the words to the roads named here',
   'talk-superseded': 'files a released finding again as the ruling; the '

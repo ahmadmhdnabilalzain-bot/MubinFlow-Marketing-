@@ -139,10 +139,11 @@ test('4ta talks: a lost reading keeps the draft; a writer never content'
       'Say the next step as an offer.') };
   };
   const deps = { ask: seat, keep: (o) => { order = o; } };
-  // a reading that throws is no answer: asked again, then held
+  // a reading that throws is no answer: asked once, held, told
   await assert.rejects(briefArabic(order, lines, 1, deps),
     /gave no answer/);
-  assert.equal(calls.filter((c) => c === briefWriter()).length, 3);
+  assert.equal(calls.filter((c) => c === briefWriter()).length, 1,
+    'the next asking waits for the clock');
   assert.match(briefTalkProblems(order)[0], /not confirmed/);
   assert.equal(currentArabic(order, lines), null);
   down = false;

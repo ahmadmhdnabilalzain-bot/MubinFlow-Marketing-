@@ -3,9 +3,12 @@
 // own seat, the "received and usable" talk, and a talk file on disk.
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
+import { verdictInPlace } from './talk-asker.mjs';
+import { isSilence } from './seat-silence.mjs';
 import { stillHolds } from './talk-state.mjs';
 import { HONEST } from './strict-answer.mjs';
 import { liftSeat } from './lift-seat.mjs';
+import { NotDue, now } from './talk-ask.mjs';
 import { withPoints } from './talk-door.mjs';
 import { talkRow } from './talk-row.mjs';
 import { atHome } from './talk-home.mjs';
@@ -14,6 +17,7 @@ import { readAs } from './file-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isOutcome, later, sameWork } from './talk-outcome.mjs';
+import { broken } from './talk-by-outcome.mjs';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
   from './talk-ruling.mjs';
 import { dataOf, FORM, FULL, ruledCase, verdictOf as said }
@@ -74,15 +78,37 @@ const verdict = (reply) => {
 };
 
 const turn = (t, kind, text, more) => ({ by: t.asker, kind, text,
-  at: new Date().toISOString(), ...more });
+  at: now(), ...more });
+
+/** New work on a ruling is marked as the engine reads it, so its clock
+ * has the asker to call. */
+async function toRead(t) {
+  const r = await import('../../packages/engine/src/marketing/index.ts');
+  if (!r.marketingTalkDue(t) || r.marketingTalkFiled(t)) return;
+  // the run's clock, which every other turn is read by
+  const m = r.marketingTalkFile(t, 'the new work', now());
+  if (m.ok) t.turns.push(m.talk.turns.at(-1));
+}
 
 /** The one who asked checks ruled work before its talk `t` closes, by
  * `ask(task)`: yes or no in its own words, filed on the talk; silent in
  * every asking is a no. `by`: who takes it in the asker's place, where the
- * asker wrote the work: nobody passes their own. */
+ * asker wrote the work: nobody passes their own. NotDue is thrown where
+ * nobody was asked. */
 export async function askerCheck(t, ask, work, save, by = t.asker) {
+  await toRead(t);
+  const given = verdictInPlace();
+  if (given) {
+    t.turns.push(turn(t, given.yes ? 'confirm' : 'again', given.words,
+      { by: given.by, takes: true,
+        ...(given.yes ? {} : { refusal: true }) }));
+    withPoints(t);
+    return given.yes;
+  }
   const v = await askUntil(t, t.asker,
-    () => ask(`${FORM.confirm}\n${dataOf(work)}`), verdict, save);
+    () => ask(`${FORM.confirm}\n${dataOf(work)}`), verdict, save, true);
+  // not to be asked now: nobody was silent, and nothing is written
+  if (v === LATER) throw new NotDue(t.asker);
   t.turns.push(turn(t, v ? (v.settled ? 'confirm' : 'again') : 'event',
     v?.words ?? SILENT, { ...(v?.settled ? {}
       : { refusal: true, ...(v ? {} : { silent: true }) }),
@@ -139,19 +165,46 @@ export async function receipt(t, ask, save, who = t.asker,
 const madeOf = (did) => (typeof did === 'string' ? { words: did.trim() }
   : { event: did?.event, words: did?.words });
 
-/** `act`, met only where the one who asked then says the work is settled. */
-export const checked = (act, check) => Object.assign(async (order, t) => {
+/** `act`, met only where the one who asked then says the work is settled.
+ * `no(t)`: the error where a no ends this pass, with no second try in it. */
+export const checked = (act, ask, failed = raise, no = undefined) => {
+  const check = heard(ask);
+  return Object.assign(async (order, t) => {
   const did = await act(order, t);
   // only new work is put to the one who asked
   if (did === LATER || did?.nothing
     || (isOutcome(did) && did.outcome !== 'acted')) return did;
   const had = t.turns.length;
-  if (await check(t, did?.words)) return did;
+  let yes;
+  try { yes = await check(t, did?.words); } catch (e) {
+    // not to be asked now: the act waits, and no try is used
+    if (e instanceof NotDue) return LATER;
+    return failed(e);
+  }
+  if (yes) return did;
   // the asker's no is a counted try; its silence is none
   const silent = t.turns.slice(had).some((x) => x.silent);
+  if (!silent && no) return { ...asTry(no(t)), made: madeOf(did) };
   return { ...(silent ? later('') : sameWork('')),
     made: madeOf(did) };
-}, { counted: act?.counted, free: act?.free, check });
+  }, { counted: act?.counted, free: act?.free, check });
+};
+
+const raise = (e) => { throw e; };
+
+/** For an act whose own check was once inside its try: a call that failed
+ * is answered as a make that failed is. */
+export const asTry = (e) => broken(e, []);
+
+/** `ask`, where a seat that gave nothing back at all is the asker's silence
+ * on the talk, as an empty reply is: the made work is kept for it. */
+export const heard = (ask) => async (t, words) => {
+  try { return await ask(t, words); } catch (e) {
+    if (!isSilence(e)) throw e;
+    t.turns.push(turn(t, 'event', SILENT, { refusal: true, silent: true }));
+    return false;
+  }
+};
 
 /** `who`'s own verdict on `material`, from its own call. */
 export const readBy = async (say, who, material, channel) => verdictOf(

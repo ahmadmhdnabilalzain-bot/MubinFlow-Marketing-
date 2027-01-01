@@ -142,7 +142,8 @@ test('a maker that refuses leaves the ruling open', async (t) => {
   const s = await ruled(t, { maker: false });
   assert.equal((await s.run(win('two'))).acted, undefined);
   assert.equal((await s.run(win('three'))).acted, undefined);
-  assert.equal(handed(s.asked).length, 1);
+  // its "no" is a question: answered, it is handed the ruling again
+  assert.equal(handed(s.asked).length, 2);
 });
 
 test('comments and spacing do not make a new piece', async () => {
@@ -160,8 +161,9 @@ test('a person reopens a refused ruling; the maker is asked again',
     assert.equal((await s.run(win('two'))).acted, undefined);
     reopenHeld(s.file, 'Please take it on.');
     assert.equal((await s.run(win('two'))).acted, undefined);
-    assert.equal(handed(s.asked).length, 2);
-    assert.match(handed(s.asked)[1].task, /Please take it on/);
+    // handed, asked again on the answer, then on the person's words
+    assert.equal(handed(s.asked).length, 3);
+    assert.match(handed(s.asked)[2].task, /Please take it on/);
     assert.ok((await s.run(win('three'))).acted);
     process.exitCode = 0;
   });
@@ -186,3 +188,28 @@ test('only a held talk is reopened, and only with words', async (t) => {
   assert.throws(() => reopenHeld(r.file, ' '), /needs the words/);
   process.exitCode = 0;
 });
+
+test('an old "I will not" is answered once and the maker is asked again',
+  async (t) => {
+    const answers = { maker: false };
+    const s = await ruled(t, answers);
+    // the record as it was once filed: the maker's words as a hold
+    const kept = JSON.parse(fs.readFileSync(s.file));
+    const old = kept.talks.at(-1);
+    const from = old.turns.findLastIndex((x) => x.kind === 'ruling') + 1;
+    old.turns = [...old.turns.slice(0, from).filter((x) => x.text),
+      ...old.turns.slice(from).filter((x) => x.kind === 'confirm'),
+      { by: 'logo-designer', kind: 'event', refusal: true,
+        text: 'I will not change it.', at: old.turns.at(-1).at }];
+    old.asks = {};
+    fs.writeFileSync(s.file, JSON.stringify(kept));
+    answers.maker = true;
+    const before = s.asked.length;
+    await s.run(lost(9, 'two'));
+    const now = s.asked.slice(before);
+    assert.equal(now.filter((x) => x.task.startsWith('Rule on')).length, 1);
+    assert.equal(handed(now).length, 1);
+    assert.match(now.find((x) => x.task.startsWith('Rule on')).task,
+      /I will not change it/);
+    process.exitCode = 0;
+  });

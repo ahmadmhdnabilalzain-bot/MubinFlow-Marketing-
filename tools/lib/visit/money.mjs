@@ -25,7 +25,7 @@ export async function billed(id, fetchFn = gatedFetch) {
 function line(fields, usd, basis) {
   const costUsd = Math.round(usd * 1e4) / 1e4;
   return recordSpend({ at: nowUae(), job: 'INT-site-visit',
-    role: 'visitor', provider: 'runpod', outcome: 'ok', costUsd,
+    role: 'web-developer', provider: 'runpod', outcome: 'ok', costUsd,
     estimateUsd: costUsd, basis, ...fields }, { service: 'website' });
 }
 

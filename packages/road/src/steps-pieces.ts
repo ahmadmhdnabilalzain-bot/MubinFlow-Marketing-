@@ -1,6 +1,7 @@
 // Steps 8 to 12: the media is made, Meta is turned on, four pieces
 // wait for the client, who answers, the worker publishes at the hours,
 // and the piece nobody answered lapses.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { expect } from "vitest";
 import { profileCheck } from "@payroll/marketing-host-prod";
 import { marketingSilenceSent } from "@payroll/marketing/marketing";
@@ -204,7 +205,7 @@ export async function silenceReleases(r: Road) {
   // by nobody, each waits with an open row on our team's page
   expect(rep.pieces).toHaveLength(r.watched ? 4 : 1);
   const rows = (await pgRecords(w.h.db, w.h.time.iso).list<{ kind: string;
-    status: string }>("senior-queue", client))
+    status: string }>(TEAM_QUEUE, client))
     .map((x) => x.value).filter((x) =>
       x.kind === "film-unwatched" && x.status === "open");
   expect(rows).toHaveLength(r.watched ? 0 : 3);

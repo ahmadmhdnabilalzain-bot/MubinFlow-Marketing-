@@ -4,14 +4,18 @@
 // the one who asked passes either (LEDGER 5dp).
 import { aloneOf }
   from './strict-answer.mjs';
-import { askerCheck, TalkHeld } from './talk-seat.mjs';
-import { onNewWork, Refused } from './talk-ruling.mjs';
+import { askerCheck, asTry, checked, TalkHeld }
+  from './talk-seat.mjs';
+import { Asked, onNewWork } from './talk-ruling.mjs';
+import { later } from './talk-outcome.mjs';
 import { changed, markOf } from './really-changed.mjs';
+import { holds } from './talk-content.mjs';
 import { HAVE_ASK, haveOf, LATER, talkProblems, unsettled }
   from './talks.mjs';
 
 const RULED = 'Do what the manager ruled and give the new work as your '
-  + 'words; answer confirmed false if you will not.';
+  + 'words. The ruling stands; where one thing is unclear, answer '
+  + 'confirmed false and put that one question in your words.';
 
 // a pure question has no record to compare: the asker judges by meaning,
 // point by point (the lead's ruling), and code reads no words
@@ -19,7 +23,8 @@ const POINTS = 'Above are the ruling, the old answer and the new one. '
   + 'First state, for each point the ruling named, what the new answer SAYS '
   + 'about it, then yes or no. A point it says nothing on is a no. Answer '
   + 'one JSON object: {"points":[{"point":"…","says":"…, or empty"}],'
-  + '"settled":true|false,"words":"…"}.';
+  + `"settled":true|false,"words":"…"}. ${
+    holds('approval', 'change')}`;
 
 /** The asker's `reply`; a no where a point has nothing said on it, and
  * unread where it went through no points. */
@@ -51,24 +56,26 @@ export function newWords({ first, ask, check, save, work }) {
   const answer = async (order, t) => {
     const h = haveOf(await ask(`${RULED}\nThe ruling: ${order}\n${HAVE_ASK}`,
       t));
-    // unreadable or empty is no answer; a readable no is one
+    // unreadable or empty is no answer; a readable no is a question
     if (h.unread || !h.words) throw new Error(`${t.to} gave no answer`);
-    if (!h.confirmed) {
-      throw new Refused(`${t.to} does not confirm: ${h.words}`);
-    }
+    if (!h.confirmed) throw new Asked(h.words);
     return h.words;
   };
   if (work) return realWork(work, answer, check, save);
   let made = null;
-  return onNewWork(() => made, async (order, t) => {
+  return checked(onNewWork(() => made, async (order, t) => {
     const words = await answer(order, t);
     if (!words || saidBefore(t, first, words)) return undefined;
-    const answers = { ruling: order, old: lastSaid(t) ?? first, new: words };
-    if (!await askerCheck(t, async (task) => pointed(await check(
-      `${task}\n${POINTS}`, t)), answers, save)) return undefined;
     made = words;
     return made;
-  }, { free: true });
+  }, { free: true }), async (t, words) => {
+    const answers = { ruling: t.turns.findLast((x) => x.kind === 'ruling')
+      ?.text, old: lastSaid(t) ?? first, new: words };
+    const yes = await askerCheck(t, async (task) => pointed(await check(
+      `${task}\n${POINTS}`, t)), answers, save);
+    if (!yes) made = null;
+    return yes;
+  }, asTry);
 }
 
 // what was ruled on, filed on the talk before the maker's turn, so that
@@ -92,17 +99,19 @@ async function ruledMark(t, work) {
  * `work()`: the file or record the talk is about; `make(order, t)`: the
  * maker's turn, giving its words or LATER; `check(task, t)`: the asker. */
 export function realWork(work, make, check, save, by, taken) {
-  let passed = 0;
-  return onNewWork(() => passed, async (order, t) => {
+  let changed = 0;
+  const act = checked(onNewWork(() => changed, async (order, t) => {
     const ruled = await ruledMark(t, work);
     const words = await make(order, t);
     if (words === LATER) return LATER;
     if (await short(work) === ruled) return undefined;
-    const yes = taken?.(t) || await askerCheck(t, (task) => check(task, t),
-      { work: await work() }, save, by);
-    if (yes) passed += 1;
-    return yes ? words : undefined;
-  }, { free: true });
+    changed += 1;
+    return words;
+  }, { free: true }), async (t) => taken?.(t) || askerCheck(t,
+    (task) => check(task, t), { work: await work() }, save, by), asTry);
+  // a check not due is 'later', which counts no try
+  return Object.assign(async (order, t) => await act(order, t) ?? later(),
+    act);
 }
 
 /** `talk` of a site that runs it itself: where it still holds the work,

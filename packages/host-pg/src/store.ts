@@ -6,7 +6,8 @@
 // too long is undone, and a handle used after the transaction is dead.
 import { AsyncLocalStorage } from "node:async_hooks";
 import {
-  marketingGuard, marketingOk, marketingRefuse, type MarketingClock,
+  marketingGuard, marketingOk, marketingRefuse, marketingRowsKept,
+  type MarketingClock,
   type MarketingStore, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
 import { isClient } from "./rules";
@@ -45,7 +46,7 @@ export function pgStore(db: SqlRunner, o: PgStoreOptions): MarketingStore {
       ? Promise.resolve(refuse())
       : (op as (...x: unknown[]) => Promise<unknown>)(...a)],
   )) as unknown as MarketingStoreOps;
-  return marketingGuard({
+  const store: MarketingStore = marketingGuard({
     ...guarded, ...pgStoreCoord(db, o.clock),
     transaction: (client, step) => {
       if (inside.getStore()) return Promise.resolve(refuse());
@@ -53,12 +54,14 @@ export function pgStore(db: SqlRunner, o: PgStoreOptions): MarketingStore {
         return Promise.resolve(marketingRefuse("transaction-failed",
           "a client and a step are needed"));
       }
-      return db.transaction((tx) => run(tx, client, step, inside, limit));
+      return marketingRowsKept(() => store, () => db.transaction(
+        (tx) => run(tx, client, step, inside, limit)));
     },
     operatorViewClientIds: async () => marketingOk({
       clients: (await acrossClients(db).run(S.operatorClients)).rows
         .map((r) => String(r.client)) }),
   }, "invalid-record");
+  return store;
 }
 
 type Step = Parameters<MarketingStore["transaction"]>[1];

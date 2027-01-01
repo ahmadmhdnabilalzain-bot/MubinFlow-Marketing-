@@ -10,7 +10,8 @@ import {
   type MarketingSignupPayment,
 } from "@payroll/contract";
 import {
-  marketingOk, marketingOpenJob, type MarketingBillingCapability,
+  marketingOk, marketingRefuse, marketingOpenJob,
+  type MarketingBillingCapability,
   type MarketingStore,
 } from "@payroll/marketing/marketing";
 import { SOCIAL_CONTENT_SERVICE } from "./prices";
@@ -44,9 +45,10 @@ export interface Book {
   /** Writes a payment event and the order's new state together, or
    * neither; the new state is made from the order as it is inside the
    * write, so two payments at once lose neither. False when the event
-   * id had been written before. */
+   * id had been written before, and when `next` makes nothing of the
+   * order as it is: then neither is written. */
   settle(p: MarketingSignupPayment,
-    next: Order | ((now: Order) => Order)): Promise<boolean>;
+    next: Order | ((now: Order) => Order | null)): Promise<boolean>;
   /** Adds fields to an order as it now stands, whoever else writes. */
   amend(client: string, id: string, more: Partial<Order>
     | ((now: Order) => Partial<Order>)): Promise<void>;
@@ -180,12 +182,14 @@ export function storeBook(store: MarketingStore,
           if (!had.ok) return had;
           const now = (had as unknown as { record: Order }).record;
           const to = typeof next === "function" ? next(now) : next;
+          // not ok, so the event above is not kept either
+          if (!to) return marketingRefuse("transaction-failed", "not now");
           // a paid order stays paid
           if (now.state === "paid" && to.state !== "paid") return made;
           return tx.replace(p.client, "signup-order", to, had.version);
         });
         if (r.ok) return true;
-        if (r.code === "exists") return false;
+        if (r.code === "exists" || r.message === "not now") return false;
         if (tries >= 4) throw new Error(`payment not kept: ${r.code}`);
       }
     },

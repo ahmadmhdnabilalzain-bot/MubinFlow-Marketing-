@@ -10,7 +10,8 @@ import { fileURLToPath } from 'node:url';
 import { askRead } from './lib/unread-ask.mjs';
 
 const side = (ask, dir, n) => Promise.allSettled(Array.from({ length: n },
-  () => askRead({ root: dir, order: 'J', matter: 'J/one', seat: 's', ask,
+  () => askRead({ root: dir, order: 'J', matter: 'J/one', seat: 'copywriter',
+    ask,
     read: (a) => (a === 'yes' ? { kind: 'passed', a }
       : { kind: 'unreadable', why: 'no' }) })));
 const slow = (said, asked) => async () => {
@@ -62,7 +63,7 @@ const after = (minutes) => new Date(START + minutes * 60_000).toISOString();
 /** Passes every five minutes over `dir`; what the judge does is `judge`. */
 async function passes(dir, judge, from, to) {
   for (let m = from; m <= to; m += 5) {
-    await askRead({ root: dir, order: 'J', matter: 'J/one', seat: 's',
+    await askRead({ root: dir, order: 'J', matter: 'J/one', seat: 'copywriter',
       now: after(m), ask: judge,
       read: (a) => (a === 'yes' ? { kind: 'passed', a }
         : { kind: 'unreadable', why: 'no' }) }).catch(() => {});

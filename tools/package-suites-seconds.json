@@ -162,11 +162,7 @@
     "@payroll/marketing-web 9/28": 122,
     "@payroll/marketing-web-capture": 182,
     "@payroll/marketing-web-read": 10,
-    "@payroll/marketing-worker-service": 1460,
-    "@payroll/marketing-worker-service 1/4": 315,
-    "@payroll/marketing-worker-service 2/4": 315,
-    "@payroll/marketing-worker-service 3/4": 415,
-    "@payroll/marketing-worker-service 4/4": 415,
+    "@payroll/marketing-worker-service": 2600,
     "@payroll/proof-gpu": 11,
     "@payroll/video-tools": 7
   }

@@ -17,11 +17,16 @@ import {
 } from "@payroll/marketing-worker-service";
 import { servicesRowsOver } from "./services-held";
 import { lapseIfDead } from "./threads-renew";
+import { catchUp, type DayBook } from "./day-reads";
+import type { ActionRows } from "./action-rows";
+import type { UnitKind } from "./work-names";
 
 /** What the handlers are built over. */
 export type Work = {
   ports: MarketingPorts; cap: MarketingCapabilities;
-  figures: FigureDeps; now: () => string;
+  figures: FigureDeps; now: () => string; days: DayBook;
+  /** The row of an action that failed with nobody told of it. */
+  actions: ActionRows;
   alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
   /** The runner that really runs an agent, and its plan. */
   agent: Handler;
@@ -47,11 +52,21 @@ const nothing = { needs: [], costCeilingMicros: 0 };
 const job = (run: (u: Unit) => Promise<Outcome>): Handler =>
   ({ plan: () => nothing, run: (u) => run(u) });
 
-/** A job's answer as a unit's: not-connected ends as done. */
+/** A part that is off ends the unit well, and its work is not done. */
+const off = (why: string): Outcome =>
+  ({ ok: true, done: false, why, result: { notConnected: why } });
+const done = (result: unknown): Outcome =>
+  ({ ok: true, done: true, result });
+
+/** A job's answer as a unit's: not connected, or nothing read, ends
+ * the unit well and leaves the work not done. */
 export function outcomeOf(r: JobResult): Outcome {
-  if (r.ok) return { ok: true, result: { note: r.note ?? "done" } };
-  return r.code === "not-connected"
-    ? { ok: true, result: { notConnected: r.message } }
+  if (r.ok) {
+    const result = { note: r.note ?? "done" };
+    return r.unread ? { ok: true, done: false, why: result.note, result }
+      : done(result);
+  }
+  return r.code === "not-connected" ? off(r.message)
     : { ok: false, retryable: true, cause: `read: ${r.message}` };
 }
 
@@ -65,15 +80,21 @@ export function finishHandler(act?: (p: FinishPayload) =>
   Promise<FinishJob>): Handler {
   return job(async (u) => {
     const p = u.payload as FinishPayload;
-    if (!act) return { ok: true, result: { job: { ...p.job,
-      state: "not-connected", message: "no finishing runner on this "
-        + "host" } } };
-    return { ok: true, result: { job: await act(p) } };
+    const why = "no finishing runner on this host";
+    const made = act ? await act(p)
+      : { ...p.job, state: "not-connected" as const, message: why };
+    // a film the viewer found a problem in is not a deliverable
+    const bad = made.looked === "problem"
+      ? "the viewer found a problem" : undefined;
+    return made.state === "done" && !bad ? done({ job: made })
+      : { ok: true, done: false, why: made.message ?? bad ?? made.state,
+        result: { job: made } };
   });
 }
 
 /** The handlers of every kind. */
-export function kindHandlers(w: Work): Record<string, Handler> {
+export function kindHandlers(w: Work):
+Record<Exclude<UnitKind, "social-post">, Handler> {
   const jobs = figuresJobs(w.figures);
   const worker = marketingWorker({ ...w.ports,
     connector: deliveryGate(w.ports.connector, w.ports.store) }, w.cap.worker);
@@ -81,23 +102,32 @@ export function kindHandlers(w: Work): Record<string, Handler> {
     "agent-run": w.agent,
     "due-action": job(async (u) => {
       const r = await worker.runClient({ client: u.client });
-      return r.ok ? { ok: true, result: { ran: r.results.length } }
-        : { ok: false, retryable: true, cause: `worker: ${r.code}` };
+      if (!r.ok) {
+        return { ok: false, retryable: true, cause: `worker: ${r.code}` };
+      }
+      if (r.held) return { ok: true, done: false,
+        why: "another pass holds the client", result: { ran: 0 } };
+      const unread = await w.actions.after(u.client, r.results);
+      return unread ? { ok: false, retryable: true,
+        cause: `worker: ${unread}` } : done({ ran: r.results.length });
     }),
-    "daily-read": job(async (u) => outcomeOf(await jobs.readDay(
-      u.client, pay(u).platform!, pay(u).day!))),
+    "daily-read": job(async (u) => {
+      const { platform, day } = pay(u) as { platform: string; day: string };
+      const read = (d: string) => jobs.readDay(u.client, platform, d);
+      const first = outcomeOf(await read(day));
+      return first.ok && first.done
+        ? catchUp(w.figures, w.days, read, u.client, platform, day) : first;
+    }),
     "post-read": job(async (u) => outcomeOf(await jobs.readPost(
       u.client, pay(u).post!, (pay(u).mark ?? "72h") as never))),
     "alarm-pass": job(async (u) => {
       await servicesRowsOver(w.ports.store, u.client, w.now());
-      return { ok: true,
-        result: { sentUp: await escalateAlarms(w.figures, u.client) } };
+      return done({ sentUp: await escalateAlarms(w.figures, u.client) });
     }),
     "alert-pass": job(async () => {
       const r = await watchPass({ ...w.alerts, now: w.now });
-      return r.ok ? { ok: true, result: { raised: r.raised.length } }
-        : r.code === "not-connected"
-          ? { ok: true, result: { notConnected: r.message } }
+      return r.ok ? done({ raised: r.raised.length })
+        : r.code === "not-connected" ? off(r.message)
           : { ok: false, retryable: true, cause: `health: ${r.code}` };
     }),
     "grant-renewal": job(async (u) => {
@@ -105,38 +135,34 @@ export function kindHandlers(w: Work): Record<string, Handler> {
         pay(u).platform as never);
       if (!r.ok) await lapseIfDead(w.ports.store, u.client,
         pay(u).platform, r.code, w.now());
-      return r.ok ? { ok: true, result: { renewed: pay(u).platform } }
-        : r.code === "not-linked"
-          ? { ok: true, result: { notConnected: r.message } }
+      return r.ok ? done({ renewed: pay(u).platform })
+        : r.code === "not-linked" ? off(r.message)
           : { ok: false, retryable: r.code !== "token-lapsed",
             cause: `renew: ${r.code}` };
     }),
     "finish-act": finishHandler(w.finish),
     "website-order-start": job(async (u) => {
-      if (!w.startOrder) return { ok: true, result: { notConnected:
-        "no order runner on this host: the next tick takes it" } };
+      if (!w.startOrder) return off(
+        "no order runner on this host: the next tick takes it");
       const r = await w.startOrder(u.client, pay(u).order!);
-      if (r.ok && r.message) return { ok: true,
-        result: { notConnected: r.message } };
-      return r.ok ? { ok: true, result: { started: pay(u).order } }
+      if (r.ok && r.message) return off(r.message);
+      return r.ok ? done({ started: pay(u).order })
         : { ok: false, retryable: true, cause: `start: ${r.message}` };
     }),
     "profile-study": job(async (u) => {
-      if (!w.study) return { ok: true, result: { notConnected:
-        "no page reader on this host: the study waits" } };
+      if (!w.study) return off(
+        "no page reader on this host: the study waits");
       const order = pay(u).order;
       if (!order) return { ok: false, retryable: false,
         cause: "study: no order in the unit" };
       const r = await w.study(u.client, order);
-      return r.ok ? { ok: true, result: r.message
-        ? { notConnected: r.message } : { studied: order } }
+      return r.ok ? r.message ? off(r.message) : done({ studied: order })
         : { ok: false, retryable: true, cause: `study: ${r.message}` };
     }),
     "payment-callback": job(async (u) => {
-      if (!w.callback) return { ok: true,
-        result: { notConnected: "payments: no provider" } };
+      if (!w.callback) return off("payments: no provider");
       const r = await w.callback(pay(u).body!, pay(u).signature!);
-      return r.ok ? { ok: true, result: { applied: true } }
+      return r.ok ? done({ applied: true })
         // a provider not readable just now is asked again
         : { ok: false, retryable: r.code === "not-connected",
           cause: `pay: ${r.message}` };
@@ -189,7 +215,8 @@ Parameters<MarketingRunner["run"]>[1]["tools"], plan: (u: Unit) => {
       if (!r.ok) return { ok: false, cause: `${r.code}: ${r.message}`,
         retryable: r.code === "unavailable" };
       const run = r.run;
-      return { ok: true, result: { run }, costMicros: run.actualCost,
+      return { ok: true, done: true, result: { run },
+        costMicros: run.actualCost,
         used: [{ requests: 1, "input-tokens": run.usage.inputTokens,
           "output-tokens": run.usage.outputTokens }] };
     } };

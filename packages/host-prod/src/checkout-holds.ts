@@ -1,6 +1,8 @@
 // What holds an order before payment, and what a new order carries
 // forward: one set of hooks for the sign-up flow, used by the host and
 // by the app, so the two cannot differ (LEDGER 5bf, 4un).
+import { TEAM_QUEUE } from "@payroll/contract";
+import { openTeamRow } from "@payroll/contract";
 import { marketingChatKey } from "@payroll/contract";
 import { heldReasons, secondReason, secondsOf }
   from "@payroll/marketing-signup";
@@ -129,20 +131,20 @@ const heldOf = (prod: ProdHost | undefined) =>
     }
     const records = pgRecords(prod.db, prod.time.iso);
     const matter = (reasons: string[]) => ({ client: o.client,
-      order: o.id, seat: "account-manager", status: "open",
+      order: o.id, seat: "account-manager" as const, status: "open",
       at: prod.time.iso(), reasons,
       by: { kind: "system", id: "payments" } });
-    const filed = (key: string) => records.get("senior-queue", key);
+    const filed = (key: string) => records.get(TEAM_QUEUE, key);
     // each kind stands at its own put: team-kinds.test reads it there
     const held = `${o.client}/${o.id}/payment-held`;
     if (o.held && !await filed(held)) {
-      await records.put("senior-queue", held,
+      await openTeamRow(records, held,
         { kind: "payment-held", ...matter(heldReasons(o)) });
     }
     for (const x of secondsOf(o)) {
       const twice = `${o.client}/${o.id}/payment-twice/${x.session}`;
       if (await filed(twice)) continue;
-      await records.put("senior-queue", twice,
+      await openTeamRow(records, twice,
         { kind: "payment-twice", ...matter([secondReason(o, x)]) });
     }
   };
@@ -157,8 +159,8 @@ export const cardFailedOf = (prod: ProdHost | undefined) =>
     }
     const records = pgRecords(prod.db, prod.time.iso);
     const key = `${client}/card-failed/${o.id}`;
-    if (await records.get("senior-queue", key)) return;
-    await records.put("senior-queue", key, { client,
+    if (await records.get(TEAM_QUEUE, key)) return;
+    await openTeamRow(records, key, { client,
       order: o.id, seat: "account-manager", kind: "card-failed-thrice",
       status: "open", at: prod.time.iso(), reasons: ["the card has "
         + "failed three times on this order: the client may need help"] });

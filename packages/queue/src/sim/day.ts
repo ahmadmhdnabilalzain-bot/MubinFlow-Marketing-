@@ -134,13 +134,15 @@ class Day {
           return { ok: false, cause: "limit", retryable: true };
         }
         await this.park(sc.durMs, u.leaseOwner!, sc.durMs);
-        return heavy ? this.spent(sc) : { ok: true, costMicros: 0 };
+        return heavy ? this.spent(sc)
+          : { ok: true, done: true, costMicros: 0 };
       } };
   }
 
   private spent(sc: Script) {
     const input = Math.min(sc.inTok, ASSUME.planIn);
-    return { ok: true as const, costMicros: Math.round(input * 8
+    return { ok: true as const, done: true as const,
+      costMicros: Math.round(input * 8
       + sc.outTok * 40), used: [{ requests: ASSUME.planRequests - 2,
       "input-tokens": input,
       "output-tokens": Math.min(sc.outTok, ASSUME.planOut) }] };

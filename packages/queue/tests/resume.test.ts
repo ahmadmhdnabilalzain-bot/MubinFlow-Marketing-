@@ -6,7 +6,7 @@ import {
 import { freshQueue, hand } from "./kit";
 
 const spender: Handler = { plan: () => ({ costCeilingMicros: 100,
-  needs: [] }), run: async () => ({ ok: true }) };
+  needs: [] }), run: async () => ({ ok: true, done: true }) };
 
 async function rig() {
   const db = await freshQueue(), now = hand();

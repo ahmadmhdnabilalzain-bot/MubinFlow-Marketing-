@@ -4,8 +4,9 @@
 // more under the same key; the record of the act is kept once. The
 // agent's `wait` reads the unit's state from the database, so it is
 // the same from any process.
-import type {
-  FinishJob, FinishJobs, FinishPayload,
+import {
+  marketingWorkScope, type FinishJob, type FinishJobs,
+  type FinishPayload,
 } from "@payroll/marketing/marketing";
 import {
   unitByKey, unitsByPayload, type Unit,
@@ -14,10 +15,19 @@ import type { SqlRunner } from "@payroll/marketing-host-pg";
 import type { NewWork } from "./queue";
 
 export const FINISH_KIND = "finish-act";
-const keyOf = (piece: string, key: string) => `finish:${piece}:${key}`;
+const keyOf = (scope: string, piece: string, key: string) =>
+  `finish:${scope}:${piece}:${key}`;
+/** The key of a unit queued before the key named its work. */
+const bareKeyOf = (piece: string, key: string) => `finish:${piece}:${key}`;
+const scopeOf = (u: Unit) =>
+  marketingWorkScope((u.payload as FinishPayload).run.task);
 
-/** The job a unit stands for, as the agent may read it. */
-function jobOf(u: Unit): FinishJob {
+/** The job a unit stands for, as the agent may read it, with the work
+ * of the run that asked for it. */
+const jobOf = (u: Unit): FinishJob =>
+  ({ ...stateOf(u), scope: scopeOf(u) });
+
+function stateOf(u: Unit): FinishJob {
   const p = u.payload as FinishPayload;
   if (u.state === "done") {
     return (u.result as { job?: FinishJob } | null)?.job
@@ -39,9 +49,11 @@ export function queuedFinishJobs(db: SqlRunner,
   push: (w: NewWork) => Promise<{ unit: Unit }>, now: () => number,
   o: QueuedFinishOptions = {}): FinishJobs {
   return {
-    byKey: async (c, piece, key) => {
-      const u = await unitByKey(db, c, keyOf(piece, key));
-      return u ? jobOf(u) : null;
+    byKey: async (c, piece, key, scope) => {
+      const u = await unitByKey(db, c, keyOf(scope, piece, key));
+      if (u) return jobOf(u);
+      const bare = await unitByKey(db, c, bareKeyOf(piece, key));
+      return bare && scopeOf(bare) === scope ? jobOf(bare) : null;
     },
     byId: async (c, id) => {
       const [u] = await unitsByPayload(db, c, FINISH_KIND, ["job", "id"],
@@ -50,7 +62,7 @@ export function queuedFinishJobs(db: SqlRunner,
     },
     start: async (job, _work, again) => {
       await push({ client: job.client, kind: FINISH_KIND,
-        key: keyOf(job.piece, job.key), payload: again });
+        key: keyOf(job.scope!, job.piece, job.key), payload: again });
     },
     wait: async (c, id) => {
       const until = now() + (o.waitMs ?? 30 * 60_000);

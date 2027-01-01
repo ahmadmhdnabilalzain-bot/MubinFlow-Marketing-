@@ -2,7 +2,8 @@
 // above both rules, both confirm, and the talk is in the store, so a
 // stopped run is taken up where it stood.
 import { describe, expect, it } from "vitest";
-import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
+import { marketingTalkOpen, marketingTalkUnheard, marketingTalkCalled,
+  marketingTalkCallEnded, marketingTalkWakeAt }
   from "@payroll/engine/marketing";
 import { marketingFixture, marketingGateActions, marketingTalkHold }
   from "@payroll/marketing/marketing";
@@ -155,12 +156,14 @@ describe("the host's gate when the panel never agrees", () => {
     await h.close();
   });
   it("takes a stopped talk up again with no second ruling", async () => {
-    const h = await world();
+    const clock = hand(), h = await world(undefined, clock);
     const said: string[] = [];
     const s = session(said, { at: "copywriter" });
     await run(h, s).catch(() => undefined);
     const cut = (await talks(h)).filter((t) => t.state !== "confirmed");
     expect(cut.length).toBeGreaterThan(0);
+    // the call that broke is due again in ten minutes
+    clock.add(11 * 60_000);
     await run(h, s);
     await allConfirmed(h);
     expect(said.filter((x) => x === "creative-director")).toHaveLength(3);
@@ -225,9 +228,10 @@ describe("the host's gate when the panel never agrees", () => {
       let t = marketingTalkOpen({ id: "talk-quiet", client: CLIENT, n: 1,
         channel: "reader-panel", opener: "arabic-editor", to: "copywriter",
         askerTask: "a1", consultTask: "c1", question: "Stiff?" }, START);
-      while (!marketingTalkWakeAt(t)) {
-        t = marketingTalkUnheard(t, "copywriter", START);
-      }
+      // the writer was called and gave nothing
+      t = marketingTalkCallEnded(marketingTalkUnheard(marketingTalkCalled(
+        t, "copywriter", "yes", START), "copywriter", START), "copywriter",
+      "silent");
       await h.ports.store.create(CLIENT, "consult", t);
       await gateTalksStep(h).run();
       expect(said).toEqual([]);

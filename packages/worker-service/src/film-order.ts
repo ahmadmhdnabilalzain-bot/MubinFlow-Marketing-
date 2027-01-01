@@ -2,6 +2,7 @@
 // stands on the team's page from the day the client is shown it; the
 // client's own signed yes on those exact bytes passes it, silence never,
 // and a file our team turned down never goes out.
+import { TEAM_QUEUE } from "@payroll/contract";
 import {
   marketingFilmRefused, marketingFilmSeenByClient, marketingUnpassedSent,
 } from "@payroll/marketing/marketing";
@@ -25,7 +26,7 @@ export async function signedFilms(e: JobEnv, x: PostToRelease) {
  * films and every one of them has passed. */
 async function stillTurned(r: Run, prefix: string, left: Map<string,
   string[]>, keep: Set<string>) {
-  for (const { key } of await r.e.records.list("senior-queue", prefix)) {
+  for (const { key } of await r.e.records.list(TEAM_QUEUE, prefix)) {
     const [piece, sha] = key.slice(prefix.length).split("/") as
       [string, string];
     const now = left.get(piece);
@@ -50,7 +51,7 @@ export async function filmItems(r: Run): Promise<void> {
     unpassed.set(x.id, left);
     if (r.s.sent[x.id]) continue;
     // the content order's own item for the film is the one
-    if (left.length > 0 && (await r.e.records.list("senior-queue",
+    if (left.length > 0 && (await r.e.records.list(TEAM_QUEUE,
       `${r.client}/film/order/${x.contentOrder}/${x.id}/`)).length > 0) {
       continue;
     }

@@ -16,6 +16,8 @@ import { pointedText }
   from "../../../tools/lib/points-testkit.mjs";
 
 const AT = () => "2026-12-25T08:00:00.000Z";
+/** When the call that broke is due again. */
+const NEXT = "2026-12-25T08:10:00.000Z";
 const RULES = { seat: "performance-lead" };
 
 /** The seats' words: what is answered is by role; `lost` fails once. */
@@ -64,7 +66,7 @@ async function searchRun(say: Say) {
   o.findings = [{ id: "title-missing", level: "high",
     owner: "seo-specialist", count: 1,
     evidence: [{ url: "https://client.example/" }] }];
-  const tick = () => tickSearchOrder(o, ports, AT(), RULES);
+  const tick = (at = AT()) => tickSearchOrder(o, ports, at, RULES);
   return { o, tick, calls };
 }
 
@@ -104,7 +106,7 @@ describe("search-change-set", () => {
         lost: ["seo-specialist"] });
       await s.tick();
       expect(s.o.log.join()).toMatch(/waits for seo-specialist/);
-      await s.tick();
+      await s.tick(NEXT);
       expect(stateOf(s.o)).toEqual(["confirmed"]);
     });
 
@@ -116,7 +118,7 @@ describe("search-change-set", () => {
       store: signed, out: os.tmpdir() });
     for (const seat of ["seo-specialist", "account-manager"]) {
       await tickSearchOrder(s.o, { ...real, approve: async () => ({ seat,
-        verdict: "approved", at: "", notes: [] }) }, AT(), RULES);
+        verdict: "approved", at: "", notes: [] }) }, NEXT, RULES);
       expect(s.o.done).not.toContain("approval");
       expect(stateOf(s.o)).toEqual(["answered"]);
     }

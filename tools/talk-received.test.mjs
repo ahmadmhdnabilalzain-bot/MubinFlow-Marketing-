@@ -40,40 +40,68 @@ function world({ reads, change = true }) {
   return w;
 }
 
-test('unreadable three times: held with the reason, no fourth asking',
-  async () => {
+/** Minutes from each call to the time its seat may be asked again. */
+const WAITS = [11, 51, 301, 361, 361];
+const pass = (t, min) => t.mock.timers.tick(min * 60_000);
+const clocked = (t) =>
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+
+test('unreadable: one asking a pass, each in its time, no count ends it',
+  async (t) => {
+    clocked(t);
     const w = world({ reads: ['hm'] });
-    const talk = await w.run();
-    assert.equal(w.asks, 3);
+    let talk = await w.run();
+    assert.equal(w.asks, 1);
     assert.match(talkProblems([talk])[0], /no answer/);
-    await w.run();
-    assert.equal(w.asks, 3);
+    for (const [n, gap] of WAITS.entries()) {
+      talk = await w.run();
+      assert.equal(w.asks, n + 1, 'asked before its time');
+      pass(t, gap);
+      talk = await w.run();
+      assert.equal(w.asks, n + 2);
+      assert.match(talkProblems([talk])[0], /no answer/);
+    }
   });
 
-test('a readable answer on a later asking is taken', async () => {
+test('a readable answer on a later asking is taken', async (t) => {
+  clocked(t);
   const w = world({ reads: ['hm', YES] });
+  await w.run();
+  pass(t, WAITS[0]);
   const talk = await w.run();
   assert.equal(w.asks, 2);
   assert.deepEqual(talkProblems([talk]), []);
 });
 
-test('runs that die at the ask are counted: three in all', async () => {
-  const w = world({ reads: [new Error('OUTAGE')] });
-  for (let n = 0; n < 3; n += 1) {
-    await assert.rejects(w.run(), /OUTAGE/);
-    w.talks = jobTalks(structuredClone(w.dead));
-  }
-  const talk = await w.run();
-  assert.equal(w.asks, 3);
-  assert.match(talkProblems([talk])[0], /no answer/);
-});
+test('runs that die at the ask are on file, and spaced the same way',
+  async (t) => {
+    clocked(t);
+    const w = world({ reads: [new Error('OUTAGE')] });
+    const dies = async () => {
+      await assert.rejects(w.run(), /OUTAGE/);
+      w.talks = jobTalks(structuredClone(w.dead));
+    };
+    await dies();
+    for (const [n, gap] of WAITS.entries()) {
+      await w.run();
+      assert.equal(w.asks, n + 1, 'asked before its time');
+      w.talks = jobTalks(structuredClone(w.filed));
+      pass(t, gap);
+      await dies();
+      assert.equal(w.asks, n + 2);
+    }
+    assert.match(talkProblems(w.talks)[0], /not confirmed/);
+  });
 
-test('reopen gives three askings more', async () => {
+test('a release has it asked at once, once', async (t) => {
+  clocked(t);
   const w = world({ reads: ['hm'] });
   await w.run();
   w.talks[0] = reopen(w.talks[0], 'The line is back.');
   await w.run();
-  assert.equal(w.asks, 6);
+  assert.equal(w.asks, 2);
+  await w.run();
+  assert.equal(w.asks, 2);
   w.talks[0] = reopen(w.talks[0], 'Once more.');
   w.reads = [YES];
   assert.deepEqual(talkProblems([await w.run()]), []);
@@ -96,18 +124,24 @@ test('a ruling that changes nothing is not acted on', async () => {
   assert.match(w.problem(), /ruled and not acted on/);
 });
 
-test('an asker\'s check counts the same way over restarts', async () => {
-  let filed;
-  let asks = 0;
-  let talk = { asker: 'creative-director', turns: [] };
-  const check = () => askerCheck(talk, async () => {
-    asks += 1;
-    throw new Error('OUTAGE');
-  }, {}, () => { filed = structuredClone(talk); });
-  for (let n = 0; n < 3; n += 1) {
-    await assert.rejects(check(), /OUTAGE/);
-    talk = structuredClone(filed);
-  }
-  assert.equal(await check(), false);
-  assert.equal(asks, 3);
-});
+test('an asker\'s check is spaced the same way over restarts',
+  async (t) => {
+    clocked(t);
+    let filed;
+    let asks = 0;
+    let talk = { id: 'k', asker: 'creative-director', turns: [{
+      by: 'creative-director', kind: 'ask', text: 'Say the hour.',
+      at: new Date().toISOString() }] };
+    const check = () => askerCheck(talk, async () => {
+      asks += 1;
+      throw new Error('OUTAGE');
+    }, {}, () => { filed = structuredClone(talk); });
+    for (const [n, gap] of [...WAITS.entries()].slice(0, 3)) {
+      await assert.rejects(check(), /OUTAGE/);
+      talk = structuredClone(filed);
+      await assert.rejects(check(), { name: 'NotDue' },
+        'not to be asked now');
+      assert.equal(asks, n + 1, 'asked before its time');
+      pass(t, gap);
+    }
+  });

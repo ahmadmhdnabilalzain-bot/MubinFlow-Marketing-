@@ -5,7 +5,7 @@ import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingSeenText, type MarketingSeen,
 } from "@payroll/engine/marketing";
-import { MARKETING_SAY_FULL } from "@payroll/contract";
+import { MARKETING_RULING_STANDS, MARKETING_SAY_FULL } from "@payroll/contract";
 import { z } from "zod";
 import type {
   MarketingTalk, MarketingTalkRuling, MarketingTalkSeats,
@@ -65,9 +65,8 @@ export function panelRuler(session: ModelSession, model: string):
     word: (who, t) => call(who, "This talk waits for your word and you "
       + "have said nothing. Say in words where you stand on the point. Set "
       + "confirmed to true only if nothing is left open for you.", t, Have),
-    have: (who, t) => call(who, "Your manager has ruled and the ruling is "
-      + "final. Set confirmed to true only if you have it and accept it, "
-      + "and say in words what you now do, or your question about the "
-      + `ruling. ${MARKETING_SAY_FULL}`, t, Have),
+    have: (who, t) => call(who, `Your manager has ruled. ${
+      MARKETING_RULING_STANDS} Set confirmed to true with what you now do; `
+      + `false only to ask that one thing. ${MARKETING_SAY_FULL}`, t, Have),
   };
 }

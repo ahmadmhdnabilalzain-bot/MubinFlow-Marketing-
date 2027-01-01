@@ -36,10 +36,17 @@ export const marketingRoundLine = (n: number): { en: string; ar: string } =>
   marketingClientLine("rounds.round",
     { n, total: MARKETING_REVISION_ROUNDS });
 
+/** The one pattern of a client's and of a job's number: both grow past
+ * their padding. */
+export const MARKETING_CLIENT_PATTERN = "C-\\d{4,}";
+export const MARKETING_JOB_PATTERN =
+  `${MARKETING_CLIENT_PATTERN}-J\\d{3,}`;
 /** A client's number, as people read it: `C-0042`. */
-export const MarketingClientNumber = z.string().regex(/^C-\d{4,}$/);
+export const MarketingClientNumber = z.string()
+  .regex(new RegExp(`^${MARKETING_CLIENT_PATTERN}$`));
 /** A job's number: the client's number and the job's: `C-0042-J007`. */
-export const MarketingJobNumber = z.string().regex(/^C-\d{4,}-J\d{3,}$/);
+export const MarketingJobNumber = z.string()
+  .regex(new RegExp(`^${MARKETING_JOB_PATTERN}$`));
 
 const pad = (n: number, w: number) => String(n).padStart(w, "0");
 

@@ -5,10 +5,12 @@
 // new cap; after three rounds the manager above rules. A silent seat is
 // asked at the talk's wake times, without end. Code writes no seat's words.
 import { createHash } from "node:crypto";
-import { marketingSpoken } from "@payroll/contract";
+import { marketingSpoken, MARKETING_RULING_STANDS as STANDS }
+  from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkCalled, marketingTalkCallEnded,
   marketingTalkEvent, marketingTalkNeedsPerson, marketingTalkNoes,
   marketingTalkOpen, marketingTalkSilent, marketingTalkUnheard,
   marketingTalkSides, marketingTalkUp, marketingTalkWaits, type MarketingTalk,
@@ -30,7 +32,7 @@ const GAP_MS = 60_000;
 type Kept = { talk: MarketingTalk; caps: Record<string, AdsBid>;
   /** When each seat not yet answered was last asked. */
   asked: Record<string, string>;
-  redone?: boolean; held?: string; why?: string };
+  redone?: boolean; why?: string };
 type Run = { r: AdsRun; kept: Kept; lines: AdsPlatformPlan[];
   save: () => Promise<void> };
 
@@ -59,6 +61,14 @@ function due(o: Run, who: string) {
   }
 }
 
+type Role = MarketingTalk["asker"];
+/** The talk with the call of `who` on its record, as the one way files it,
+ * and with that call answered. */
+const called = (o: Run, who: string) => marketingTalkCalled(o.kept.talk,
+  who as Role, who === o.kept.talk.ruler ? "ruling" : "yes", o.r.at);
+const answered = (t: MarketingTalk, who: string) =>
+  marketingTalkCallEnded(t, who as Role, "answered");
+
 /** One seat's words and yes or no. The asking goes on the talk as
  * unanswered before the call; it comes off only as the talk takes the
  * answer, the move being made on the talk as it stood before. */
@@ -73,13 +83,15 @@ async function seat(o: Run, ask: CapAsk) {
       .message);
   }
   asked[ask.role] = o.r.at;
-  o.kept.talk = marketingTalkUnheard(o.kept.talk, ask.role, o.r.at);
+  const rung = called(o, ask.role);
+  o.kept.talk = marketingTalkUnheard(rung, ask.role, o.r.at);
   await o.save();
   const got = await call(o.r.client, o.r.order, ask);
   if (typeof got.yes !== "boolean" || !marketingSpoken(got.words)) {
     throw held(`${ask.role} gave no answer`);
   }
   delete asked[ask.role];
+  o.kept.talk = answered(rung, ask.role);
   return { yes: got.yes, words: whole(got.words), points: got.points };
 }
 
@@ -100,8 +112,10 @@ function hushed(o: Run) {
  * wake time, and a lost or unusable answer counts. */
 async function remake(o: Run, note: string) {
   due(o, SPECIALIST);
+  o.kept.talk = called(o, SPECIALIST);
   try {
     await again(o, note);
+    o.kept.talk = answered(o.kept.talk, SPECIALIST);
   } catch (e) {
     o.kept.talk = marketingTalkUnheard(o.kept.talk, SPECIALIST, o.r.at);
     hushed(o);
@@ -149,8 +163,8 @@ async function ruled(o: Run) {
         await o.save();
       }
       const got = await seat(o, { role: who, flag: "confirmed",
-        question: "The manager has ruled on the click cap. Do you accept "
-          + "the ruling and work by it?",
+        question: `The manager has ruled on the click cap. ${STANDS} `
+          + "Answer yes with what you now do; no only to ask that thing.",
         material: `${history(t)}\n${shown(o)}` });
       return { confirmed: got.yes, words: got.words, points: got.points };
     },
@@ -160,14 +174,9 @@ async function ruled(o: Run) {
   });
   if (next.state !== "confirmed") {
     const who = marketingTalkSides(next).join(" and ");
-    // silence is no refusal: the clock asks again
-    if (!marketingTalkNoes(next).length) {
-      throw held(`${who} gave no answer on the ruling`);
-    }
-    // a refusal of the ruling is final: no seat is called on it again
-    const no = held(`${who} did not accept the ruling`);
-    o.kept.held = no.message;
-    throw no;
+    // a question, as silence, waits: the clock asks again
+    throw held(`${who} ${marketingTalkNoes(next).length
+      ? "still asks about" : "gave no answer on"} the ruling`);
   }
 }
 
@@ -185,10 +194,10 @@ async function settle(o: Run) {
           + "you confirm the click cap and its reason?",
         material: shown(o) });
       o.kept.talk = took((got.yes ? marketingTalkConfirm
-        : marketingTalkAgain)(t, LEAD, got.words, o.r.at));
+        : marketingTalkAgain)(o.kept.talk, LEAD, got.words, o.r.at));
     } else {
       await remake(o, t.turns.filter((x) => x.kind === "again").at(-1)!.text);
-      o.kept.talk = took(marketingTalkAnswer(marketingTalkEvent(t,
+      o.kept.talk = took(marketingTalkAnswer(marketingTalkEvent(o.kept.talk,
         SPECIALIST, whole(shown(o)), o.r.at), SPECIALIST,
       whole(o.lines.map((l) => o.kept.caps[l.platform]!.why).join("; ")),
       o.r.at));
@@ -234,8 +243,11 @@ async function wake(o: Run) {
   const next = await marketingTalkWoken(o.r.e.host.ports.store,
     o.r.client, o.kept.talk, o.r.at);
   if (next === o.kept.talk) return;
+  const woke = next.turns.slice(o.kept.talk.turns.length);
   o.kept.talk = next;
-  if (next.turns.at(-1)!.by === SPECIALIST) {
+  // a redo still owed is reached by whichever side is woken
+  const owed = next.stands === false && !o.kept.redone;
+  if (woke.some((x) => x.by === SPECIALIST || (owed && x.reasked))) {
     tries(o, SPECIALIST_ASKS - 1);
   }
   await o.save();
@@ -255,7 +267,6 @@ async function release(o: Run) {
   if (!next || next.turns.length === o.kept.talk.turns.length) return;
   o.kept.talk = next;
   o.kept.asked = {};
-  delete o.kept.held;
   tries(o, 0);
   await o.save();
 }
@@ -264,8 +275,9 @@ async function release(o: Run) {
  * an aim, never a limit, so neither is left out. */
 function counted(t: Kept["talk"], row: string) {
   // each asking that brought nothing left the engine's mark of silence
-  const n = t.turns.filter((x) => x.text === marketingTalkUnheard(t, x.by,
-    x.at).turns.at(-1)!.text).length;
+  const marks = (by: string, at: string) => [false, true].map((failed) =>
+    marketingTalkUnheard(t, by, at, failed).turns.at(-1)!.text);
+  const n = t.turns.filter((x) => marks(x.by, x.at).includes(x.text)).length;
   return n > 1 ? `${row} (asked ${n} times)` : row;
 }
 
@@ -307,14 +319,13 @@ Promise<void> {
   await release(o);
   await wake(o);
   try {
-    if (kept.held) throw new Error(kept.held);
     await settle(o);
   } catch (e) {
     // the recorded reason, never a note of waiting
     const { message } = e as Error;
     if (!(e instanceof Waits)) kept.why = message;
     await o.save();
-    if (kept.held || marketingTalkNeedsPerson(kept.talk)) {
+    if (marketingTalkNeedsPerson(kept.talk)) {
       await alarm(o, kept.why ?? message);
     }
     throw e;

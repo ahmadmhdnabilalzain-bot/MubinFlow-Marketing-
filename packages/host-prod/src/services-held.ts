@@ -37,7 +37,7 @@ export async function servicesRowsOver(store: MarketingStore,
   client: string, at: string): Promise<void> {
   const open = await store.list(client, "alarm", (a) =>
     a.closedAt === undefined && a.subject.startsWith(ROW));
-  if (!open.ok) return;
+  if (!open.ok) throw new Error(`the alarms cannot be read: ${open.code}`);
   for (const { record: a } of open.records) {
     const task = await store.get(client, "task",
       a.subject.slice(ROW.length));

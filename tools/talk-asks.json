@@ -1,0 +1,323 @@
+{
+  "packages/engine/src/marketing/talk-filing.ts": {
+    "bare": 1,
+    "why": [
+      "Asks for the points themselves of a turn already filed"
+    ]
+  },
+  "tools/lib/adjust-check.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/app-look/seat.mjs": {
+    "bare": 1,
+    "why": [
+      "One blind judging look at the screens; no talk turn"
+    ]
+  },
+  "tools/lib/brief-arabic-talk.mjs": {
+    "bare": 2,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/build-match-compare.mjs": {
+    "bare": 1,
+    "why": [
+      "Compares two pictures, match or differs; no talk turn"
+    ]
+  },
+  "tools/lib/build-talk.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/card-meaning.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/card-preview-talk.mjs": {
+    "bare": 2,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/card-prompt-write.mjs": {
+    "bare": 1,
+    "why": [
+      "The writer's prompt for a card's picture; no talk turn"
+    ]
+  },
+  "tools/lib/cards-drop-talk.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/change-picture.mjs": {
+    "bare": 1,
+    "why": [
+      "Picks which picture the client meant; no talk turn"
+    ]
+  },
+  "tools/lib/comment-reading.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/comment-take.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/concept-distinct-judge.mjs": {
+    "bare": 1,
+    "why": [
+      "Rates how far two concepts differ; no talk turn"
+    ]
+  },
+  "tools/lib/concept-select.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/concept-wire.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/document-read.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/film-bar-door.mjs": {
+    "bare": 1,
+    "why": [
+      "The judge's look at a film against the bar; no talk turn"
+    ]
+  },
+  "tools/lib/gen-loop-ports.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/gen-loop-session.mjs": {
+    "bare": 2,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/hand-over.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/logo-ports-order.mjs": {
+    "bare": 1,
+    "why": [
+      "Reads back the name written in a picture; no talk turn"
+    ]
+  },
+  "tools/lib/make-concept-run.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/page-review.mjs": {
+    "bare": 2,
+    "why": [
+      "A maker's or judge's look at work: its answer is no turn of a",
+      "talk"
+    ]
+  },
+  "tools/lib/people-judge.mjs": {
+    "bare": 3,
+    "why": [
+      "A maker's or judge's look at work: its answer is no turn of a",
+      "talk"
+    ]
+  },
+  "tools/lib/people-read.mjs": {
+    "bare": 1,
+    "why": [
+      "Reads what a brief says about people; no talk turn"
+    ]
+  },
+  "tools/lib/picture-judge.mjs": {
+    "bare": 2,
+    "why": [
+      "A maker's or judge's look at work: its answer is no turn of a",
+      "talk"
+    ]
+  },
+  "tools/lib/prompt-write.mjs": {
+    "bare": 2,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/read-back-talk.mjs": {
+    "bare": 2,
+    "why": [
+      "The page is work (an event in the talk); the moves' task is",
+      "composed by the talk core"
+    ]
+  },
+  "tools/lib/read-back.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/rule-reader.mjs": {
+    "bare": 1,
+    "why": [
+      "The rule reader's reading of a draft; no talk turn"
+    ]
+  },
+  "tools/lib/rule-talks.mjs": {
+    "bare": 2,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/screen-choice.mjs": {
+    "bare": 5,
+    "why": [
+      "Choose, read and check are work; the two talk helpers send their",
+      "caller's task"
+    ]
+  },
+  "tools/lib/sector-bar-step.mjs": {
+    "bare": 1,
+    "why": [
+      "Ranks our site beside one reference, blind; no talk turn"
+    ]
+  },
+  "tools/lib/social-buyer.mjs": {
+    "bare": 1,
+    "why": [
+      "A maker's or judge's look at work: its answer is no turn of a",
+      "talk"
+    ]
+  },
+  "tools/lib/social-film-talk.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/social-genfilm-parts-ports.mjs": {
+    "bare": 1,
+    "why": [
+      "The judge picks a test take; no talk turn"
+    ]
+  },
+  "tools/lib/social-genfilm-people.mjs": {
+    "bare": 1,
+    "why": [
+      "A maker's or judge's look at work: its answer is no turn of a",
+      "talk"
+    ]
+  },
+  "tools/lib/social-ideas-first.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/social-lock.mjs": {
+    "bare": 1,
+    "why": [
+      "Reads how a picture was made before a person is locked; no talk",
+      "turn"
+    ]
+  },
+  "tools/lib/social-monitors.mjs": {
+    "bare": 1,
+    "why": [
+      "Looks for screens in a picture; no talk turn"
+    ]
+  },
+  "tools/lib/social-stranger.mjs": {
+    "bare": 1,
+    "why": [
+      "A maker's or judge's look at work: its answer is no turn of a",
+      "talk"
+    ]
+  },
+  "tools/lib/talk-points.mjs": {
+    "bare": 1,
+    "why": [
+      "Asks for the points themselves of a turn already filed"
+    ]
+  },
+  "tools/lib/talk-say.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/talk-seat.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/website-makers.mjs": {
+    "bare": 1,
+    "why": [
+      "Pass-through: it sends the task its caller composed; not judged",
+      "here"
+    ]
+  },
+  "tools/lib/wish-checks.mjs": {
+    "bare": 1,
+    "why": [
+      "Says which wishes the piece meets; no talk turn"
+    ]
+  },
+  "tools/media-review.mjs": {
+    "bare": 1,
+    "why": [
+      "A maker's or judge's look at work: its answer is no turn of a",
+      "talk"
+    ]
+  }
+}

@@ -2,7 +2,7 @@
  "host-prod/order-machines.ts run",
  "host-prod/order-retry.ts openLater",
  "host-prod/schedule-doors.ts scheduleWiringOf",
- "host-prod/service-host.ts orchestrator",
+ "host-prod/service-host.ts open",
  "host-prod/service-host.ts serviceJobs",
  "host-prod/service-host.ts serviceJobs #2",
  "host-prod/signup.ts onPaid",

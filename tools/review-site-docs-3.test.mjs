@@ -7,6 +7,12 @@ import { copyFaults, copyWordHits } from './lib/site-copy-gates.mjs';
 import { clientWords } from './lib/site-client-words.mjs';
 import { beforeProjects } from './lib/before-projects.mjs';
 import { byLanguage } from './lib/site-page-text.mjs';
+import { mock } from 'node:test';
+
+// the filed samples' build list is due 2027-01-05, and a past date
+// is refused: they are read on a day inside their own period
+mock.timers.enable({ apis: ['Date'],
+  now: Date.parse('2027-01-01T08:00:00Z') });
 
 const ORDER = 'jobs/fixtures-own-site/order.json';
 const refused = (artifact, cut) => {

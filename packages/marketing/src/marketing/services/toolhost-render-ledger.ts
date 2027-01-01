@@ -26,7 +26,7 @@ const KIND: Record<string, "short-video" | "image"> = {
  * rule of `marketingPieceIdFor`, shared with the orchestrator. */
 const pieceIdOf = (env: MarketingToolEnv, ops: MarketingStoreOps,
   key: string) => marketingPieceIdFor(ops, env.run.client, key,
-  env.run.task.artifact);
+  env.run.task.artifact, env.run.task);
 
 /** The step id of the nth render of a mode. Each render is a step of
  * its own, at attempt one, so 4k's attempts never count it and the
@@ -283,7 +283,9 @@ export async function marketingRenderSweep(env: MarketingToolEnv,
   if (!now.ok) return 0;
   const cut = Date.parse(now.instant)
     - MARKETING_RENDER_STALE_MINUTES * 60_000;
-  const id = await pieceIdOf(env, ports.store, piece);
+  // unread: noted where it is read, and nothing is swept this time
+  const id = await pieceIdOf(env, ports.store, piece).catch(() => null);
+  if (id === null) return 0;
   const l = await ports.store.list(run.client, "media-job", (j) =>
     j.piece === id && j.step === "render" && j.state === "queued"
     && Date.parse(j.createdAt) < cut);

@@ -2,8 +2,25 @@
 // the people road (people/held.json). The host reads it and tells the
 // Account Manager; the run itself ends with the record's sentence.
 
+import org from '../../org/org.json' with { type: 'json' };
 import { noteHeld } from './paid-held.mjs';
 import { HELD_TO } from './held-to.mjs';
+
+// the agents of the org: the one list, as org/org.json holds it
+const AGENTS = new Set(org.agents.map((a) => a.id));
+
+// the door of the tools road: a test run throws; a live run still files
+// the row, for the Account Manager, and logs it as an error
+export const heldSeat = (seat, matter) => {
+  if (AGENTS.has(seat)) return seat;
+  const told = `the held row for ${matter} asks ${seat}, not one of the `
+    + 'agents';
+  if (process.env.VITEST || process.env.NODE_TEST_CONTEXT) {
+    throw new Error(told);
+  }
+  console.error(`[door] ${told}`);
+  return 'account-manager';
+};
 
 const sentence = (why) => {
   const s = String(why).replace(/\s+/g, ' ').trim().replace(/\.+$/, '');
@@ -29,8 +46,9 @@ export const heldRow = ({ order, matter, seat, why, at, piece, places,
     throw new Error(`the held row for ${matter} names what is not there: ${
       why}`);
   }
+  const asked = heldSeat(seat, matter);
   noteHeld();
-  return { kind: 'held', order, matter, seat, to: HELD_TO,
+  return { kind: 'held', order, matter, seat: asked, to: HELD_TO,
     why: sentence(why), at, ...(handUp && { handUp }),
     ...(piece && { piece, places }),
     // the order's clock asks it again (order-held.ts)

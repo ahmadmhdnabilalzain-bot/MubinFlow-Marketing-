@@ -65,7 +65,7 @@ export async function answerAlarm(d: FigureDeps, client: string,
 export async function escalateAlarms(d: FigureDeps, client: string):
   Promise<number> {
   const all = await d.store.list(client, "alarm");
-  if (!all.ok) return 0;
+  if (!all.ok) throw new Error(`the alarms cannot be read: ${all.code}`);
   const now = await d.now();
   let n = 0;
   const records = all.records.map((r) => r.record);

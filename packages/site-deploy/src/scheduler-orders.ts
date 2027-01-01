@@ -10,6 +10,7 @@
 //     client matter's senior seat. The delivery is never marked
 //     accepted. A fact correction (4rl) is not a round, so it does not
 //     move the seven days.
+import { openTeamRow } from "@payroll/contract";
 import {
   marketingCloseForSilence, marketingLogIn, marketingOk, marketingTalkHold,
   type MarketingJobEnv,
@@ -134,7 +135,7 @@ async function askIssue(env: MarketingJobEnv, f: OrderFacts,
     NOTES.issue(link), "Seven days after the last round, no approval: the "
     + "client was asked what the issue is");
   if (!r.ok) return s;
-  await records.put("senior-queue", `${client}/${f.order}/issue`,
+  await openTeamRow(records, `${client}/${f.order}/issue`,
     { client, order: f.order, seat: SENIOR_SEAT, kind: "issue-reply",
       status: "open", at, by: SYSTEM });
   return { ...s, issueAskedAt: at };

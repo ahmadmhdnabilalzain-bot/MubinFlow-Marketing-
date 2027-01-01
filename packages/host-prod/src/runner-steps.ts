@@ -4,6 +4,7 @@
 // worker-service jobs table (website orders now, the rest as they are
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
+import type { MarketingAgentId } from "@payroll/contract";
 import { ownerSiteGate } from "./owner-site";
 import { lockedOut } from "./stopped";
 import { paidUnread } from "./unread-rows";
@@ -56,7 +57,7 @@ const MIN = 60_000;
 export { loadTools };
 export type RunnerStep = { id: string; everyMs: number;
   /** Who is told when the step keeps failing. */
-  agent?: string;
+  agent: MarketingAgentId;
   run(): Promise<unknown> };
 
 /** What the host that starts the runner adds: it is data, not code. */

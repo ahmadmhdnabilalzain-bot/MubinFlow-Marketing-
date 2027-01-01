@@ -1,6 +1,8 @@
 // The social order's side of the promise (promise.ts): the notice the
 // client gets when a change of choice moves a date, and the team's
 // matter for a campaign idea a "never" client has not picked.
+import { TEAM_QUEUE } from "@payroll/contract";
+import { changeTeamRow, openTeamRow } from "@payroll/contract";
 import { later } from "./answer-window";
 import { movesDate, promisedHours, type Told } from "./promise";
 import {
@@ -71,8 +73,8 @@ const IDEA_HOURS = 48;
 export async function ideaWaiting(c: Ctx, hours: number) {
   if (c.unread || c.hours !== null || hours < IDEA_HOURS) return;
   const key = `${c.client}/${c.order}/idea-not-picked`;
-  if (await c.e.records.get("senior-queue", key)) return;
-  await c.e.records.put("senior-queue", key, { client: c.client,
+  if (await c.e.records.get(TEAM_QUEUE, key)) return;
+  await openTeamRow(c.e.records, key, { client: c.client,
     order: c.order, piece: "direction", seat: "account-manager",
     kind: "idea-not-picked", status: "open", at: c.at,
     reasons: ["the campaign idea is not picked after 48 hours and this "
@@ -83,7 +85,5 @@ export async function ideaWaiting(c: Ctx, hours: number) {
 
 export async function ideaPicked(c: Ctx) {
   const key = `${c.client}/${c.order}/idea-not-picked`;
-  const was = await c.e.records.get<object>("senior-queue", key);
-  if (was) await c.e.records.put("senior-queue", key,
-    { ...was, status: "closed" });
+  await changeTeamRow(c.e.records, key, { status: "closed" });
 }

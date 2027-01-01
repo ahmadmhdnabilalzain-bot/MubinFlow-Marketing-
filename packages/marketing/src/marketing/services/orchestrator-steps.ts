@@ -1,6 +1,8 @@
 // The engine's list of open steps for a view, with the triggers that
 // call for work. The reviewers asked are those in scope; a version that
 // carries Arabic is marked so, and the engine adds the Arabic editor.
+import { marketingHaveOf } from "./orchestrator-facts";
+import { marketingSameOrder } from "./order-of";
 import { marketingKeptAll } from "./talks-read";
 import {
   marketingPeriodHas, type MarketingStoredDocument,
@@ -37,27 +39,61 @@ export type MarketingTrigger = NonNullable<
  * current of their kind: a newer version, or a superseded one, calls for
  * no work. What each starts is its row's (`startsOn`, the calendar and
  * the paid plan only once released). */
-function released(v: MarketingView) {
-  const current = marketingCurrent(v.have);
-  const live = (d: Doc) => current.some((h) => h.artifact
+/** Each order's newest versions: where the client has two, one order's
+ * later calendar never puts another's out of force. */
+function newest(v: MarketingView): (d: Doc) => boolean {
+  const apart = (v.jobs ?? []).length > 1;
+  const of = (d: Doc) => apart ? d.jobNumber ?? "" : "";
+  const groups = new Map([...new Set(v.docs.map(of))].map((job) => [job,
+    marketingCurrent(apart ? v.docs.filter((d) => of(d) === job)
+      .map(marketingHaveOf) : v.have)]));
+  return (d) => groups.get(of(d))!.some((h) => h.artifact
     === d.envelope.artifact && h.version === d.envelope.version);
+}
+
+function released(v: MarketingView) {
+  const live = newest(v);
   return v.docs.filter((d) => ["in-review", "signed-off", "released"]
     .includes(d.envelope.status) && live(d))
     .map((d) => ({ artifact: d.envelope.artifact,
       version: d.envelope.version, status: d.envelope.status,
       ...(d.key === undefined ? {} : { key: d.key }),
-      period: v.have.find((h) => h.artifact === d.envelope.artifact
-        && h.version === d.envelope.version)?.period ?? v.period,
+      // its own, never that of another document of the same version
+      period: d.period ?? v.period,
       body: d.body }));
+}
+
+/** The order of the document that opened a step: the one it is on, or
+ * the one whose release started it. `null` where none opened it. */
+export function marketingOpenerOf(v: MarketingView, s: MarketingStep):
+  { jobNumber?: string | undefined } | null {
+  const on = (artifact: string, version: number, period?: string,
+    key?: string) => v.docs.find((d) => d.envelope.artifact === artifact
+    && d.envelope.version === version
+    && (!period || !d.period || d.period === period)
+    && (key === undefined || d.key === undefined || d.key === key));
+  if (s.kind !== "start") {
+    return on(s.artifact, s.version, s.period, s.key) ?? null;
+  }
+  if (s.key === undefined) return null;
+  const t = marketingPlanTriggers(released(v)).find((x) =>
+    x.artifact === s.artifact && x.key === s.key
+    && (!s.period || x.period === s.period));
+  const from = t && "document" in t.from ? t.from.document : undefined;
+  return from ? on(from.artifact, from.version, t!.period, s.key) ?? null
+    : null;
 }
 
 const DECLARES = ["piece-is-generated", "piece-needs-compositing"];
 
 /** What a slot's own production plan declares of the piece: the latest
  * plan of its key that is signed off, read from its body. */
-function declaredOf(v: MarketingView, key: string): string[] {
+export function marketingDeclaredOf(v: MarketingView, key: string,
+  jobNumber: string | undefined): string[] {
   const plan = v.docs.filter((d) => d.envelope.artifact === "production-plan"
-    && d.key === key && ["signed-off", "released"].includes(d.envelope.status))
+    && d.key === key && ["signed-off", "released"].includes(d.envelope.status)
+    // never another order's plan
+    && marketingSameOrder(d, { jobNumber }, v.jobs ?? []) === "yes")
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
   const said = (plan?.body as { piece?: { declares?: unknown } } | undefined)
     ?.piece?.declares;
@@ -69,8 +105,13 @@ function declaredOf(v: MarketingView, key: string): string[] {
 function withDeclared(v: MarketingView, ts: MarketingTrigger[]):
   MarketingTrigger[] {
   return ts.map((raw) => {
-    const t = raw as { key: string; conditions?: string[] };
-    const more = declaredOf(v, t.key);
+    const t = raw as { key: string; period: string; conditions?: string[];
+      from: { document?: { artifact: string; version: number } } };
+    const from = t.from.document;
+    const more = marketingDeclaredOf(v, t.key, v.docs.find((d) =>
+      d.envelope.artifact === from?.artifact
+      && d.envelope.version === from.version
+      && (!d.period || d.period === t.period))?.jobNumber);
     return more.length === 0 ? raw : { ...t, conditions: [...new Set([
       ...(t.conditions ?? []), ...more])] };
   });

@@ -9,7 +9,9 @@ import {
   marketingGenerationAllows, type MarketingGenerationPlanView,
 } from "@payroll/engine/marketing";
 import { z } from "zod";
-import type { MakeAttempt } from "./make-attempts";
+import {
+  marketingAttemptByKey, marketingAttemptKey, type MakeAttempt,
+} from "./make-attempts";
 import { marketingAuditMove } from "./toolhost-moves";
 import {
   historyOf, lookAt, madeAnswer, makeKit,
@@ -34,7 +36,8 @@ export async function marketingToolFilm(env: MarketingToolEnv,
   Promise<MarketingToolAnswer> {
   const { attempts } = makeKit(env);
   const rows = await attempts.list(env.run.client, i.piece);
-  const old = await attempts.byKey(env.run.client, i.piece, i.key!);
+  const old = await marketingAttemptByKey(attempts, env.run.task,
+    env.run.client, i.piece, i.key!);
   if (old) {
     return old.asset === i.asset ? madeAnswer(old, rows, [], true)
       : marketingToolNo("key-used", "the key made another call");
@@ -88,7 +91,8 @@ async function readFilm(env: MarketingToolEnv, i: MarketingMediaMakeInput,
   const last = mine.at(-1);
   return { bytes: got.bytes, row: { client: env.run.client,
     piece: i.piece, asset: asset.id, attempt: mine.length + 1,
-    kind: "video", key: i.key!, provider: j.provider, model: j.model,
+    kind: "video", key: marketingAttemptKey(env.run.task, i.key!),
+    provider: j.provider, model: j.model,
     prompt, seed: j.seed ?? 0, estimate: j.cost, cost: j.cost,
     state: "pending", at: at.instant, ...(last ? { replaces: last.attempt,
       why: "a new film from the flow" } : {}) } };

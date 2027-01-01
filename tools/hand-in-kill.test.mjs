@@ -92,7 +92,8 @@ const KINDS = {
 };
 
 /** The whole road with the process dying after `writes` of them: each
- * command that died is run again, as a person or the clock would. */
+ * command that died is run again, as a person or the clock would, once
+ * the wait of a call the dead run made is over (6 h at most). */
 async function road(t, make, writes) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kill-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -107,6 +108,7 @@ async function road(t, make, writes) {
     }
     if (life.left > 0) return;
     life.left = Infinity;
+    t.mock.timers.tick(360 * 60_000);
     await fn();
   };
   for (let n = 1; n <= 5; n += 1) await run(() => w.first(n));
@@ -123,6 +125,7 @@ async function road(t, make, writes) {
 
 for (const [name, make] of Object.entries(KINDS)) {
   test(`${name}: a death at any write ends the same`, async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const whole = await road(t, make, Infinity);
     assert.deepEqual([whole.acted, whole.rows], [true, 0]);
     const bad = [];

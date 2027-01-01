@@ -3,7 +3,8 @@
 // once, in one process or many; the database decides who gets what.
 import { claim } from "./claim";
 import { heartbeat } from "./lease";
-import { execute, stopped, type ExecDeps } from "./execute";
+import { execute, stopped, type ExecDeps, type Executed }
+  from "./execute";
 import type { Owed } from "./settle";
 import { QUEUE_DEFAULTS, type QueueSettings, type Unit } from "./types";
 
@@ -11,7 +12,7 @@ export type WorkerOptions = ExecDeps & { id: string; slots: number;
   idleMs?: number; settings?: QueueSettings;
   sleep?: (ms: number) => Promise<void>;
   /** Told what became of each unit, for the operator's tally. */
-  onDone?: (kind: string, client: string, how: string) => void };
+  onDone?: (kind: string, client: string, how: Executed, u: Unit) => void };
 
 /** One round: claims what fits and runs it; the number run. */
 export async function workRound(o: WorkerOptions, busy = 0):
@@ -27,7 +28,7 @@ const claimed = async (o: WorkerOptions, free: number) => free <= 0 ? []
 
 async function runUnit(o: WorkerOptions, u: Unit) {
   const how = await execute(o, u);
-  o.onDone?.(u.kind, u.client, how);
+  o.onDone?.(u.kind, u.client, how, u);
 }
 
 type Running = Map<Promise<void>, { u: Unit; renewed: number }>;
@@ -41,7 +42,8 @@ Promise<void> {
   const running: Running = new Map();
   // ends not written yet: they hold no slot and are tried on their clock
   const owed = new Set<Owed>();
-  const worker = { ...o, later: (end: Owed) => { owed.add(end); } };
+  const worker = { ...o, later: (end: Owed) => { owed.add(end); },
+    late: (u: Unit, how: Executed) => o.onDone?.(u.kind, u.client, how, u) };
   while (!signal.aborted) {
     await writeOwed(o, owed);
     const n = await fill(worker, running).catch(() => 0);

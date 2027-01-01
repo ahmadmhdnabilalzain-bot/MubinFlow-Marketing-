@@ -369,7 +369,8 @@
    "answerer": "the consulted seat",
    "confirm": "the asker: settled or asks again",
    "sites": ["tools/lib/approval-run.mjs",
-    "tools/lib/approval-review.mjs", "tools/lib/approve-remake.mjs"]
+    "tools/lib/approval-review.mjs", "tools/lib/approve-remake.mjs",
+    "tools/lib/approval-seats.mjs"]
   },
   {
    "id": "second-read",
@@ -622,6 +623,8 @@
     "tools/lib/approval-heard.mjs",
     "tools/lib/talk-said.mjs",
     "tools/lib/talk-ruling.mjs",
+    "tools/lib/talk-question.mjs",
+    "tools/lib/talk-read-place.mjs",
     "tools/lib/talk-second.mjs",
     "tools/lib/talk-seat.mjs",
     "tools/lib/talk-seats.mjs",
@@ -1364,7 +1367,8 @@
     "packages/road/src/figures.ts",
     "packages/road/src/steps-pieces.ts",
     "packages/road/src/steps-silence.ts",
-    "tools/lead/proof/silent-search.rig.ts"
+    "tools/lead/proof/silent-search.rig.ts",
+    "tools/lead/proof/website-hard-testkit.ts"
    ]
   },
   {

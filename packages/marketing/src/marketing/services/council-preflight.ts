@@ -2,6 +2,8 @@
 // single paid call (LEDGER 4mq): the council runs this first, and the
 // live command shows it to the owner's gate with the rehearsal. Each
 // problem is the full sentence the run would be refused with.
+import { MARKETING_JOB_PATTERN }
+  from "@payroll/contract";
 import {
   marketingBrandKept, marketingBrandSourceProblems,
   MARKETING_COUNCIL_MEMBERS_MIN, MARKETING_COUNCIL_PICKS,
@@ -29,7 +31,7 @@ const say = (id: CouncilLine, internal: string): MarketingSplit =>
 
 /** Models that are a cheap seat: not allowed on a client job (LEDGER 4db). */
 const CHEAP = /haiku|flash|[-_]lite|[-_]mini\b|nano/i;
-const CLIENT_JOB = /^C-\d{4}-J\d{3}$/;
+const CLIENT_JOB = new RegExp(`^${MARKETING_JOB_PATTERN}$`);
 
 /** Why the brand source gives no brand to keep, or undefined. */
 export function brandProblem(i: MarketingCouncilInput): string | undefined {

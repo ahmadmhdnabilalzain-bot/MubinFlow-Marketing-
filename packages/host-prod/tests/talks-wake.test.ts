@@ -2,7 +2,8 @@
 // the client: one asking, of the silent side, and nothing is made.
 import { describe, expect, it } from "vitest";
 import {
-  marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt,
+  marketingTalkCalled, marketingTalkCallEnded, marketingTalkOpen,
+  marketingTalkUnheard,
 } from "@payroll/engine/marketing";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { talksWakeStep } from "../src/talks-wake-step";
@@ -23,17 +24,17 @@ async function world() {
   let t = marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
     channel: "consult", opener: "copywriter", to: "creative-director",
     askerTask: "a1", consultTask: "c1", question: "Which offer?" }, START);
-  while (!marketingTalkWakeAt(t)) {
-    t = marketingTalkUnheard(t, t.to, START);
-  }
+  // the seat was called and gave nothing
+  t = marketingTalkCallEnded(marketingTalkUnheard(marketingTalkCalled(t,
+    t.to, "yes", START), t.to, START), t.to, "silent");
   const made = await h.ports.store.create(CLIENT, "consult", t);
   expect(made).toMatchObject({ ok: true });
   const seen = async () => {
     const l = await h.ports.store.list(CLIENT, "consult");
     const tasks = await h.ports.store.list(CLIENT, "task");
     if (!l.ok || !tasks.ok) throw new Error("not read");
-    return { asked: l.records[0]!.record.turns!
-      .filter((x) => x.reasked).length,
+    // the calls made since the silent one: a wake files no turn
+    return { asked: (l.records[0]!.record.calls ?? []).length - 1,
     tasks: tasks.records.map((r) => r.record) };
   };
   return { h, now, seen, run: () => talksWakeStep(h).run() };

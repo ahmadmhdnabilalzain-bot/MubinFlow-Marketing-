@@ -2,6 +2,7 @@
 // brief, the client's own words and the work, each whole. A client who
 // never wrote is said to have written nothing; a part that should be
 // there and cannot be read is a fault, told.
+import { marketingMine } from "./piece-work";
 import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import {
   marketingSeenText, type MarketingTalk,
@@ -9,27 +10,53 @@ import {
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 import { marketingIntakeTalk } from "./talk-before-payment";
 import {
-  MARKETING_NO_ORDER, marketingBriefOnFile, marketingRulerWords,
+  marketingBriefOnFile, marketingMatterSeen, marketingRulerWords,
   marketingSignedBrief,
 } from "./talk-seen";
+import { marketingTalkAbout } from "./matter-order";
 
 export const MARKETING_NO_BRIEF_YET = "No brief stands yet: the client's "
   + "chat is the source.";
 
 /** The signed brief. Before one stands, an intake talk says so and shows
  * the list as filled so far. */
-async function briefOf(store: MarketingStore, t: MarketingTalk) {
-  if (t.jobNumber === undefined) return MARKETING_NO_ORDER;
+async function briefOf(store: MarketingStore, t: MarketingTalk,
+  whole: boolean) {
+  if (t.jobNumber === undefined) {
+    const got = await marketingMatterSeen(store, t.client, undefined, "",
+      whole, await marketingTalkAbout(store, t));
+    return got.brief;
+  }
   if (!marketingIntakeTalk(t)) {
-    return marketingSignedBrief(store, t.client, t.jobNumber);
+    return marketingSignedBrief(store, t.client, t.jobNumber, t.id);
   }
   const signed = await marketingBriefOnFile(store, t.client, t.jobNumber);
   if (signed !== null) return signed;
+  const jobs = await store.list(t.client, "job");
+  if (!jobs.ok) throw new Error(`the list so far: ${jobs.message}`);
+  const of = jobs.records.find((j) => j.record.number === t.jobNumber)
+    ?.record.order ?? t.jobNumber;
   const chats = await store.list(t.client, "intake-chat", (c) =>
-    c.client === t.client);
+    c.client === t.client && c.order === of);
   if (!chats.ok) throw new Error(`the list so far: ${chats.message}`);
   return `${MARKETING_NO_BRIEF_YET} The list as filled so far: `
     + JSON.stringify(chats.records.map((r) => r.record.brief));
+}
+
+/** The one job of the documents the talk names, or of the asking task. */
+async function jobOf(tx: MarketingStoreOps, t: MarketingTalk) {
+  const refs = t.refs ?? (t.ref ? [t.ref] : []);
+  const docs = refs.length ? await tx.list(t.client, "document", (d) =>
+    refs.some((r) => d.envelope.artifact === r.artifact
+      && d.envelope.version === r.version)) : undefined;
+  if (docs && !docs.ok) throw new Error(`the work: ${docs.message}`);
+  const task = await tx.get(t.client, "task", t.askedIn ?? t.askerTask);
+  if (!task.ok && task.code !== "not-found") {
+    throw new Error(`the work: ${task.message}`);
+  }
+  const jobs = new Set([...docs?.records.map((d) => d.record.jobNumber)
+    ?? [], task.ok ? task.record.jobNumber : undefined].filter(Boolean));
+  return jobs.size === 1 ? [...jobs][0] : undefined;
 }
 
 /** The documents the talk names, else the asking task's filed one, else
@@ -47,22 +74,24 @@ async function workOf(tx: MarketingStoreOps, t: MarketingTalk) {
     throw new Error(`the work is gone: task ${asking} (${got.message})`);
   }
   const task = got?.record;
-  const docs = await tx.list(t.client, "document", (d) =>
-    (t.jobNumber === undefined || d.jobNumber === t.jobNumber)
-    && (task
+  const found = await tx.list(t.client, "document", (d) =>
+    (task
       ? d.envelope.artifact === task.artifact && d.key === task.key
         && d.envelope.version === task.version
       : refs.some((r) => d.envelope.artifact === r.artifact
         && d.envelope.version === r.version)));
-  if (!docs.ok) throw new Error(`the work: ${docs.message}`);
-  if (docs.records.length === 0 && !task) {
+  if (!found.ok) throw new Error(`the work: ${found.message}`);
+  const rows = found.records.map((r) => r.record);
+  const docs = t.jobNumber === undefined ? rows
+    : await marketingMine(tx, t.client, task?.key, rows, t);
+  if (docs.length === 0 && !task) {
     throw new Error("the work is gone: none of the documents the talk "
       + "names can be read");
   }
-  return docs.records.length === 0
+  return docs.length === 0
     ? `This ${task!.artifact} is not filed yet. What was asked for: `
       + task!.todo
-    : docs.records.map(({ record: d }) => `${d.envelope.artifact}@`
+    : docs.map((d) => `${d.envelope.artifact}@`
       + `${d.envelope.version}: ${JSON.stringify(d.body)}`).join("\n");
 }
 
@@ -79,9 +108,17 @@ export class MarketingUnshown extends Error {
 export async function marketingRulerTodo(tx: MarketingStoreOps,
   t: MarketingTalk, todo: string): Promise<string> {
   const store = tx as unknown as MarketingStore;
+  // an intake chat's talk keeps its order, before that has a job
+  const of = t.jobNumber ?? await jobOf(tx, t) ?? t.order;
+  // a matter raised on no job, document or task is the client's as a whole
+  const whole = of === undefined && !(t.refs ?? t.ref)
+    && (t.askedIn ?? t.askerTask) === t.id;
+  const on = { ...t, jobNumber: of };
+  const about = await marketingTalkAbout(store, t);
   const view = marketingSeenText({
-    brief: await briefOf(store, t),
-    client: await marketingRulerWords(store, t.client),
+    brief: await briefOf(store, on as MarketingTalk, whole),
+    client: await marketingRulerWords(store, t.client, of, {}, [], whole,
+      about),
     work: await workOf(tx, t),
   });
   const all = `${view}\n\n${todo}`;

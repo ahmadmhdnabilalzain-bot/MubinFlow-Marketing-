@@ -3,12 +3,13 @@
 // that carries it reads each one: settled, or what is still wrong.
 import { createHash } from 'node:crypto';
 import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, asTry, checked } from './talk-seat.mjs';
 import { replaced } from './talk-state.mjs';
 import { bare, holding } from './same-words.mjs';
 import { renewPlace } from './sent-back.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { settle, talkProblems } from './talks.mjs';
+import { holds } from './talk-content.mjs';
 
 const OPENER = 'copywriter';
 const ANSWERER = 'arabic-editor';
@@ -23,7 +24,8 @@ const AGAIN = 'The writer is not content with your edit of a filed Arabic '
   + 'legal sentence. Change only what the rule allows: ';
 const CHECK = 'The manager ruled on an edit of a filed Arabic legal '
   + 'sentence you asked for. Say whether the new sentence does what was '
-  + 'ruled. Answer one JSON object {"settled":true|false,"words"}.';
+  + `ruled. Answer one JSON object {"settled":true|false,"words"}. ${
+    holds('approval', 'change')}`;
 const ALLOWED = {
   language: 'verb and pronoun endings, to address the plural.',
   'not-live': 'take out the words for what is not offered; add none but '
@@ -53,22 +55,35 @@ function taken(ctx, f, t, to) {
   }, { to });
 }
 
+/** The writer's noes so far. It names a ruled asking, so a run that
+ * stopped before the writer answered is handed the kept sentence again. */
+const noes = (turns, asker) => turns
+  .filter((x) => x.by === asker && x.kind === 'again').length;
+
 /** A ruled edit: the editor's new sentence, taken by the writer. The
  * same one, or a refused one, is no new work. */
 function onRuling(ctx, f, c, id, check) {
   let made;
   const now = () => made
     ?? lastAnswer(talksOf(ctx).find((t) => t.id === id));
-  return onNewWork(now, async (order, t) => {
+  const act = checked(onNewWork(now, async (order, t) => {
     const to = await redone(ctx, f, { ...c, to: now() },
-      { words: order, turn: t.turns.length }, check);
+      { words: order, turn: noes(t.turns, t.asker) }, check);
     // the refused words respaced by their maker are no new work
-    if (bare(to) === bare(now()) || !await taken(ctx, f, t, to)) {
-      return undefined;
-    }
+    if (bare(to) === bare(now())) return undefined;
     made = to;
     return to;
-  });
+  }), async (t, to) => {
+    const had = t.turns.length;
+    // only new work gets here: filed as unread before anyone is asked
+    t.unread = true;
+    const yes = await taken(ctx, f, t, to);
+    if (yes || !t.turns.slice(had).some((x) => x.silent)) delete t.unread;
+    if (!yes) made = undefined;
+    return yes;
+  }, asTry);
+  // read even where the run that made it used the last try
+  return Object.assign(act, { unread: (t) => t.unread === true });
 }
 
 /** `c`, or, where it says a held wording again, that wording itself. */

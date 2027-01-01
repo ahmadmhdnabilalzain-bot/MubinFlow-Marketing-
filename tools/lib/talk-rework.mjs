@@ -5,7 +5,7 @@
 // (talk-maker realWork), within the talk's own count of tries.
 import { realWork } from './talk-maker.mjs';
 import { NOTHING_NEW } from './talk-ruling.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, heard } from './talk-seat.mjs';
 import { LATER, whole } from './talks.mjs';
 
 const REWORK = 'A manager ruled that what you wrote cannot stay as it is. '
@@ -98,6 +98,8 @@ export function rework({ record, write, check, save, by, taker,
     unchecked(t, made);
     return LATER;
   }, { counted: real.counted, free: real.free,
-    check: (t, words) => askerCheck(t, (task) => check(task, t),
-      { work: words }, save, taker) });
+    // read even where the run that made it used the last try
+    unread: (t) => kept(t, record, taker) !== undefined,
+    check: heard((t, words) => askerCheck(t, (task) => check(task, t),
+      { work: words }, save, taker)) });
 }

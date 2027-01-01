@@ -15,7 +15,7 @@ import {
 } from "./answer-window";
 import {
   marketingAboutDocument, marketingKeyedId, marketingOk, marketingPieceIdOf,
-  marketingRefuse, marketingTalkShut,
+  marketingAskOrder, marketingJudged, marketingRefuse, marketingTalkShut,
 } from "@payroll/marketing/marketing";
 import { clientTold } from "./client-told";
 import { mailPiece } from "./piece-mail";
@@ -104,27 +104,46 @@ export async function ownerOf(ports: ServicePorts, client: string) {
   return sw.ok ? sw.record.changedBy.userId : undefined;
 }
 
-async function move(ports: ServicePorts, w: ClientWork, s: MarketingStep,
-  proof: string, today: string): Promise<boolean> {
+export async function move(ports: ServicePorts, w: ClientWork,
+  s: MarketingStep, proof: string, today: string): Promise<boolean> {
+  const m: MarketingMove = s.kind === "release"
+    ? { kind: "release", by: SILENCE_NAME, date: today,
+      level: w.view.level }
+    : { kind: "client-approve", name: SILENCE_NAME, role: SILENCE_ROLE,
+      date: today, proof };
+  // filed after: a refused move undoes what it wrote
+  let untold: { subject: string; orders: string[] } | undefined;
   const tx = await ports.store.transaction(w.client, async (t) => {
     const l = await t.list(w.client, "document", (d) =>
       d.envelope.artifact === s.artifact && d.envelope.version === s.version
-      && d.key === s.key);
-    const d = l.ok ? l.records[0] : undefined;
-    if (!d) return marketingRefuse("not-found", "the piece is gone");
-    const approval = { name: SILENCE_NAME, role: SILENCE_ROLE,
-      date: today, proof };
-    const m: MarketingMove = s.kind === "release"
-      ? { kind: "release", by: SILENCE_NAME, date: today,
-        level: w.view.level }
-      : { kind: "client-approve", ...approval };
-    const r = marketingApplyMove(d.record.envelope, m, { today,
-      major: w.view.major, newerSignedOff: false });
-    if (!r.ok) return marketingRefuse("refused", r.message);
+      && d.key === s.key
+      && (!s.period || !d.period || d.period === s.period));
+    if (!l.ok) return marketingRefuse("not-found", "the piece is gone");
+    const able = l.records.flatMap((x) => {
+      const r = marketingApplyMove(x.record.envelope, m, { today,
+        major: w.view.major, newerSignedOff: false });
+      return r.ok ? [{ ...x, envelope: r.envelope }] : [];
+    });
+    // one document left waiting under its own job is its own; else it is
+    // asked, and each answer serves the one it names
+    const rows = able.map((x) => x.record);
+    const own = rows.length === 1 && rows[0]!.jobNumber;
+    const subject = `order silence ${s.artifact} ${s.key ?? s.version} ${
+      rows.map((r) => r.jobNumber ?? "-").join("+")}`;
+    const got = own ? { mine: rows } : await marketingJudged(t, w.client,
+      rows, { period: s.period }, subject);
+    if (got.ask) untold = { subject, orders: got.ask };
+    const d = able.find((x) => x.record === got.mine[0]);
+    if (!d) return marketingRefuse("not-found", "nothing to approve");
     const put = await t.replace(w.client, "document",
-      { ...d.record, envelope: r.envelope }, d.version);
+      { ...d.record, envelope: d.envelope }, d.version);
     return put.ok ? marketingOk() : marketingRefuse("store", put.message);
   });
+  if (untold) {
+    await marketingAskOrder(ports.store, w.client, untold.subject,
+      untold.orders,
+      new Date().toISOString());
+  }
   return tx.ok;
 }
 
@@ -162,16 +181,20 @@ const pieceIds = (client: string, key: string) => [key,
   marketingPieceIdOf(client, key, "slot"),
   marketingPieceIdOf(client, key, "campaign")];
 
-async function revisedPieces(ports: ServicePorts, client: string):
-  Promise<Revised> {
+async function revisedPieces(ports: ServicePorts, client: string,
+  job: string | undefined): Promise<Revised> {
   const out: Revised = { posts: new Set(), built: new Map() };
   const l = await ports.store.list(client, "client-change");
   if (!l.ok) return out;
   for (const r of l.records) {
     const c = r.record;
     if (c.revision === undefined || c.about.type !== "piece") continue;
-    out.posts.add(c.about.post);
     const p = await ports.store.get(client, "post", c.about.post);
+    // another order's revision says nothing of this piece
+    if (p.ok && job && p.record.jobNumber && p.record.jobNumber !== job) {
+      continue;
+    }
+    out.posts.add(c.about.post);
     for (const b of p.ok ? p.record.builtFrom : []) {
       out.built.set(b.artifact, Math.min(b.version,
         out.built.get(b.artifact) ?? b.version));
@@ -191,13 +214,16 @@ export async function approveBySilence(ports: ServicePorts,
   const answer = w.view.regulated ? null : chosenHours(rules.silenceHours);
   const done: SilenceDone[] = [];
   const docs = await ports.store.list(w.client, "document");
-  const revised = await revisedPieces(ports, w.client);
   for (const s of w.waiting.filter((x) => PIECE_STEPS.includes(x.kind)
     && x.key !== undefined)) {
     const d = docs.ok ? docs.records.find((r) => r.record.key === s.key
       && r.record.envelope.artifact === s.artifact
-      && r.record.envelope.version === s.version) : undefined;
+      && r.record.envelope.version === s.version
+      && (!s.period || !r.record.period || r.record.period === s.period))
+      : undefined;
     if (!d) continue;
+    const revised = await revisedPieces(ports, w.client,
+      d.record.jobNumber);
     let since = await shownAt(records, idOf(w.client, s), now);
     let window = rules.silenceHours;
     // every document silence can approve is mailed to the client

@@ -21,6 +21,7 @@ import { heldMakers, logoMissing } from "./logo-held";
 import { hostLogoMakers } from "./logo-host";
 import { holdOrders, noteHeld } from "./outside-tools";
 import { jobsEnv } from "./runner-steps";
+import { carried } from "./order-words";
 import type { RunnerWiring } from "./runner-steps";
 import { profiled, profileRecords } from "./client-profile";
 
@@ -79,6 +80,7 @@ function gated(h: ProdHost, port: WebsiteOrderPorts,
     const id = `logo-held:${h.time.iso().slice(0, 10)}`;
     if (list.length && !await h.alerts.book.get(id)) {
       await h.alerts.book.put({ id, rule: "tool-missing", client: null,
+        agent: "operations-manager",
         severity: "critical", subject: "logo makers",
         raisedAt: h.time.iso(), sends: {},
         message: `Logo orders are held: ${why.join("; ")}.` });
@@ -111,8 +113,9 @@ export function logoWiring(h: ProdHost, w: () => RunnerWiring,
   const records = pgRecords(h.db, h.time.iso);
   const ev = logoEvents(records);
   const missing = async () => given ? [] : logoMissing(w().env ?? {});
-  const makers = given ?? whenReady(missing, () => hostLogoMakers(h,
-    records, w().env!["MF_JOBS_ROOT"]!));
+  const makers = carried(h, given ?? whenReady(missing, () =>
+    hostLogoMakers(h, records, w().env!["MF_JOBS_ROOT"]!)),
+  "logo-identity");
   const port = logoOrderPorts(ev, makers, h.time.iso);
   const run = async (client: string, at: string) => (await runJobs(
     jobsEnv(h, w(), owner), client, at)).map((x) => x.slot);

@@ -3,9 +3,10 @@
 // reply past its deadline (no agent is asked again), a matter answered
 // three times without success, and any row unanswered a day after it went
 // up to the Operations Manager.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { apart } from "./each-record";
 import {
-  answersOf, clearMatter, fileMatter, TEAM_MATTERS,
+  answersOf, clearMatter, fileMatter,
 } from "@payroll/marketing-worker-service";
 import type { MarketingAlarm } from "@payroll/contract";
 import type { ProdHost } from "./build";
@@ -76,7 +77,7 @@ export function replyWaitStep(h: ProdHost): RunnerStep {
         () => ofClient(h, env, client, waiting))) unread.push(`${client}/`);
     }
     for (const { key, value } of await env.records.list<{ kind: string }>(
-      TEAM_MATTERS)) {
+      TEAM_QUEUE)) {
       if ([KIND, STUCK, UP].includes(value.kind) && !waiting.has(key)
         && !unread.some((c) => key.startsWith(c))) {
         await clearMatter(env, key);

@@ -1,19 +1,25 @@
 // The one reader of due talks (LEDGER 5dp): the host timer calls it. A
-// talk held by silence is due at its own time; then ONE seat is asked
-// once. It makes nothing and pays for nothing, and no count ends a talk.
-import {
-  marketingTalkWake, marketingTalkWakeAt, type MarketingTalk,
+// talk held by silence is due at its own time; then each seat due is
+// asked once. It makes nothing and pays for nothing, and no count ends a talk.
+import { MARKETING_TALK_FAILED,
+  marketingTalkNeedsPerson, marketingTalkNoes, marketingTalkStillAsks,
+  marketingTalkWake,
+  marketingTalkWakeAt,
+  type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports/store";
 import { marketingTellHandUps } from "./talks-told";
+import {
+  marketingTalkDial, marketingTalkHangUp, type MarketingTalkCall,
+} from "./talk-dial";
 import {
   marketingAboutHeld, marketingHeldAlarm, marketingHeldToldUp,
   marketingTalkHeldSubject,
 } from "./talks-held";
 
 /** How one channel asks one seat, once. */
-export type MarketingTalkAsker =
-  (client: string, t: MarketingTalk, who: string) => Promise<void>;
+export type MarketingTalkAsker = (client: string, t: MarketingTalk,
+  who: string, call: MarketingTalkCall) => Promise<void>;
 
 export type MarketingTalkAskers =
   Partial<Record<MarketingTalk["channel"], MarketingTalkAsker>>;
@@ -31,6 +37,10 @@ function isDue(t: MarketingTalk, at: string, clientAt?: string) {
       && Date.parse(clientAt) > Date.parse(last));
 }
 
+/** True where the last call of `who` threw. */
+const failedLast = (t: MarketingTalk, who: string) => t.calls?.filter((c) =>
+  c.by === who).at(-1)?.end === "failed";
+
 /** The silent talk's one row, the account manager's, filed under the name
  * its release opens. Where the matter went up past a silent manager the
  * Operations Manager is told too, once a hand-up, in a talk of its own
@@ -39,9 +49,15 @@ async function alarmed(store: MarketingStore, client: string,
   t: MarketingTalk, who: string, at: string, up: boolean): Promise<void> {
   if (await marketingAboutHeld(store, t)) return;
   const subject = marketingTalkHeldSubject(t);
+  const asks = marketingTalkStillAsks(t);
+  const owed = asks !== undefined && (who === asks
+    || (who === t.ruler && marketingTalkNoes(t).length > 0));
+  const why = owed
+    ? `${asks} still asks about the ruling, and ${who} is asked again`
+    : `${who} ${failedLast(t, who)
+      ? MARKETING_TALK_FAILED : "said nothing"} and is asked again`;
   if (!await marketingHeldAlarm(store, client, { talk: t, subject },
-    subject,
-    `talk ${t.id} (${t.channel}): ${who} said nothing and is asked again`,
+    subject, `talk ${t.id} (${t.channel}): ${why}`,
     at, undefined, "account-manager", "talk-open")) {
     throw new Error(`talk ${t.id}: no alarm could be raised`);
   }
@@ -54,6 +70,10 @@ async function alarmed(store: MarketingStore, client: string,
   await marketingTellHandUps(store, client, t, subject, at);
 }
 
+/** With no manager over it one silence tells nobody: a held talk does. */
+const toTell = (was: MarketingTalk) => was.ruler !== undefined
+  || marketingTalkNeedsPerson(was);
+
 /** Whether this wake took the matter to a manager higher than before. */
 const wentUp = (was: MarketingTalk, now: MarketingTalk) =>
   was.ruler !== undefined && now.ruler !== was.ruler;
@@ -64,8 +84,10 @@ export async function marketingTalkWoken(store: MarketingStore,
   client: string, t: MarketingTalk, at: string): Promise<MarketingTalk> {
   if (!isDue(t, at)) return t;
   const { talk, who } = marketingTalkWake(t, at);
-  if (who === undefined) return t;
-  await alarmed(store, client, talk, who, at, wentUp(t, talk));
+  if (who === undefined || talk === t) return t;
+  if (toTell(t)) {
+    await alarmed(store, client, talk, who, at, wentUp(t, talk));
+  }
   return talk;
 }
 
@@ -86,17 +108,34 @@ export async function marketingTalksWake(store: MarketingStore,
       unasked.push(record.id);
       continue;
     }
-    const { talk, who } = marketingTalkWake(record, at);
+    const { talk, who, all } = marketingTalkWake(record, at);
     if (who === undefined) continue;
-    const w = await store.replace(client, "consult", talk, version);
+    const noted = talk !== record;
     // moved since it was read: the next pass reads it as it now is
-    if (!w.ok) continue;
-    try {
-      await alarmed(store, client, talk, who, at, wentUp(record, talk));
-      await ask(client, talk, who);
-      woken.push({ id: talk.id, who });
-    } catch (e) {
+    if (noted && !(await store.replace(client, "consult", talk,
+      version)).ok) continue;
+    const fail = (e: unknown) =>
       failed.push({ id: talk.id, why: String(e) });
+    try {
+      if (noted && toTell(record)) {
+        await alarmed(store, client, talk, who, at, wentUp(record, talk));
+      }
+    } catch (e) {
+      fail(e);
+    }
+    // each asking stands alone: one that throws stops no other
+    for (const seat of all) {
+      try {
+        const call = await marketingTalkDial(store, client, [talk.id], seat,
+          at);
+        if (call === "wait") continue;
+        await ask(client, talk, seat, call);
+        woken.push({ id: talk.id, who: seat });
+      } catch (e) {
+        fail(e);
+        await marketingTalkHangUp(store, client, [talk.id], seat, "failed",
+          at);
+      }
     }
   }
   return { woken, unasked, failed };

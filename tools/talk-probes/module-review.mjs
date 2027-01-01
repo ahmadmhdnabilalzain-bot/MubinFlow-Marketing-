@@ -10,6 +10,7 @@ import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, upWords } from './version-kit.mjs';
 import { makes, PASSED, seesNew, step }
   from './plant.mjs';
+import { died } from './shelf.mjs';
 
 const CODE = "export default function mount() { document.title = 'x'; }";
 const PLAN = { plan: {}, needsModule: [{ what: 'a lamp' }], behaviours: [] };
@@ -37,7 +38,7 @@ async function run(review) {
   const { faults } = await again();
   const f = path.join(dir, 'module-talks.json');
   const talks = fs.existsSync(f) ? read(f) : [];
-  return { faults, talks, again };
+  return { faults, talks, again, dir };
 }
 const score = (n) => () => JSON.stringify({ score: n, adjustments: n >= 90
   ? [] : [{ what: 'sharper', where: 'lamp', rule: 'contrast' }],
@@ -52,6 +53,7 @@ export default async function probe() {
     return score(60)();
   });
   assert.match(lost.faults.join(), /reviewer run failed/);
+  died(lost.dir);
   const good = await run(score(95));
   assert.deepEqual(good.faults, []);
   let kept;

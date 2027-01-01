@@ -44,6 +44,8 @@ export const SEAT_ROADS: Record<string, Road> = {
     "ads reader panel",
     "ads click cap"] },
   "host-prod/src/ads-edit.ts": { walks: ["ads reader panel"] },
+  "host-prod/src/order-words.ts": { walks: [],
+    notWalked: "starts no seat: it reads the order's records before one" },
   "host-prod/src/chat-talk-clock.ts": { walks: [],
     notWalked: "walked on its own in seat-chat-clock.test.ts: it asks "
       + "the tools' own claude" },

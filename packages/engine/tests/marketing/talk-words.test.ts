@@ -58,11 +58,18 @@ describe("talk words are the agent's own", () => {
     let t = marketingTalkVerdict(answered(), v)!;
     t = { ...t, ruler: "managing-director" };
     let calls = 0;
-    await expect(marketingTalkUp(t, { rule: async () => { calls++;
+    const seats = { rule: async () => { calls++;
       return " "; }, have: async () => ({ confirmed: true,
-        words: "noted" }) }, () => v.at, shelf.put))
-      .rejects.toThrow("managing-director gave no words");
-    expect(calls).toBe(3);
+      words: "noted" }) };
+    // one asking a pass, at 0, 10 and 60 minutes; none between them
+    for (const [min, asked] of [[0, 1], [9, 1], [10, 2], [60, 3],
+      [61, 3]]) {
+      const now = new Date(Date.parse(v.at) + min! * 60_000).toISOString();
+      await expect(marketingTalkUp((await shelf.get(t.id)) ?? t, seats,
+        () => now, shelf.put)).rejects
+        .toThrow("managing-director gave no words");
+      expect(calls, `${min}`).toBe(asked);
+    }
   });
   it("opens with the maker's piece only where the maker spoke", async () => {
     const shelf = marketingTalkMemory();

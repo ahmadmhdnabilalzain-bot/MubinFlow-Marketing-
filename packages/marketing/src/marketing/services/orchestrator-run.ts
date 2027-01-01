@@ -1,4 +1,6 @@
 // One step: its task, the budget rule, the run, the cost and the stop.
+import type { MarketingView } from "./orchestrator-facts";
+import { marketingOpenerOf } from "./orchestrator-steps";
 import { marketingClientRow } from "./consent-row";
 import { MARKETING_HELD, marketingHeldReopened } from "./held-again";
 import { marketingAlarmTask } from "./orchestrator-figures";
@@ -10,7 +12,6 @@ import { marketingVisualKindOf } from "@payroll/contract";
 import { marketingKeyedId } from "./common";
 import { marketingResumePaid, marketingStepGate } from "./pay-period";
 import { marketingPieceIdFor, marketingPieceIdOf } from "./piece-id";
-import type { MarketingView } from "./orchestrator-facts";
 import type {
   MarketingOrchestratorDeps, MarketingOrchestratorPorts, MarketingWalk,
 } from "./orchestrator";
@@ -32,6 +33,7 @@ import {
   marketingTellBound, marketingTellStopped,
 } from "./orchestrator-opening";
 import { marketingFinishKept } from "./orchestrator-kept";
+import { marketingTalkTaskDial, type MarketingTalkCall } from "./talk-dial";
 import { marketingKeptAll, marketingUnreadTell } from "./talks-read";
 import { marketingTalksOwed, marketingTellUnclosed } from "./talks-unclosed";
 
@@ -43,10 +45,16 @@ export { marketingPieceIdOf };
 /** Whether the run the step asks for may be made. A step on a stored
  * piece is the piece's next declared step with no accepted job; it may
  * not be attempted, or a fact is unreadable, and the run is refused. */
-async function budgetOk(p: Ports, d: Deps, client: string,
-  s: MarketingStep): Promise<"free" | "paid" | "no"> {
+export async function budgetOk(p: Ports, d: Deps, client: string,
+  s: MarketingStep, v: MarketingView): Promise<"free" | "paid" | "no"> {
   if (s.key === undefined) return "free";
-  const id = await marketingPieceIdFor(p.store, client, s.key, s.artifact);
+  // which order's piece cannot be read: the unread is noted where it is
+  // read, and the run is refused
+  const id = await marketingPieceIdFor(p.store, client, s.key, s.artifact,
+    { ...marketingOpenerOf(v, s),
+      ...(s.order ? { jobNumber: s.order } : {}), period: s.period })
+    .catch(() => null);
+  if (id === null) return "no";
   const piece = await p.store.get(client, "piece", id);
   if (!piece.ok) return piece.code === "not-found" ? "free" : "no";
   const jobs = await p.store.list(client, "media-job",
@@ -199,7 +207,7 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
     }
     return "bound";
   }
-  const money = await budgetOk(p, d, v.client, s);
+  const money = await budgetOk(p, d, v.client, s, v);
   if (money === "no") {
     const since = await marketingBlockedSince(p, v.client, o.task.id, "budget",
       now.instant);
@@ -299,8 +307,12 @@ async function judged(p: Ports, d: Deps, r: MarketingReady,
 
 /** Runs a step made ready, and notes it in the walk with its times. */
 export async function marketingExecuteStep(p: Ports, d: Deps,
-  r: MarketingReady, w: MarketingWalk, batch = 1): Promise<string> {
+  r: MarketingReady, w: MarketingWalk, batch = 1,
+  call?: MarketingTalkCall): Promise<string> {
   const from = await p.clock.now();
+  // a talk's turn is run only where its call is due and on file
+  if ((call ?? (from.ok ? await marketingTalkTaskDial(p.store, r.task,
+    from.instant) : "wait")) === "wait") return "pending";
   const state = await judged(p, d, r, w,
     await run(p, d, r.step, r.task));
   if (state === "pending") return state;

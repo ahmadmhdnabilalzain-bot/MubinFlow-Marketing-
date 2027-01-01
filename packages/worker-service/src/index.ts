@@ -216,7 +216,7 @@ export {
   type AdsFilm, type AdsReport,
 } from "./ads-signature";
 export { fileMatter, clearMatter, spendMark, stoppedMatter, FREES,
-  TEAM_MATTERS, type Matter }
+  type Matter }
   from "./team-matter";
 export { BASELINE_DAYS, crisisBaseline, recordedNegative }
   from "./ads-crisis-signals";

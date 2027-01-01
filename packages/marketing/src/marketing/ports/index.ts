@@ -10,6 +10,7 @@ export * from "./collections";
 export * from "./stored-retired";
 export * from "./stored-upgrade";
 export * from "./job-rule";
+export * from "./kept-rows";
 export * from "./built-from-rule";
 export * from "./talk-rule";
 export * from "./store";

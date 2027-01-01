@@ -41,8 +41,8 @@ export const INTAKE_RULER: MarketingIntakeRuler = pointedSeats({
   have: RULER.have,
 });
 export async function intakeRound(r: Rig, enough: boolean, n: number,
-  ruler?: MarketingIntakeRuler) {
-  const c = { client: CLIENT, order: "ord-1", at: AT,
+  ruler?: MarketingIntakeRuler, at = AT) {
+  const c = { client: CLIENT, order: "ord-1", at,
     work: { draft: n } };
   const { open } = await marketingIntakeAsked(r.ports.store,
     { ...c, words: `I named the audience, version ${n}.` });

@@ -4,11 +4,12 @@
 // next reading confirms it, in its own call. A third unsettled reading
 // goes to the manager above both, whose ruling each side confirms in its
 // own words.
+import { askerOwes } from './talk-asker.mjs';
 import { WORDS_AGAIN } from './said-words.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { held, onNewWork } from './talk-ruling.mjs';
-import { sameWork } from './talk-outcome.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { acted, sameWork } from './talk-outcome.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { RULE_ASK, HAVE_ASK, LATER, settle, talkProblems, unsettled }
   from './talks.mjs';
 import { FORM, verdictOf } from './talk-say.mjs';
@@ -130,22 +131,47 @@ export const ruledOwed = (s) => {
  * confirmed: nothing is written for it. */
 export async function carryRead(o, s, mend, clear) {
   const t = s.talks.at(-1);
-  if (!ruledOwed(s) || held(t)) return;
-  const made = onNewWork(() => s.draft.text, mend);
+  // a held talk is left, save where a mended draft waits on its reader,
+  // silent or not yet asked: it is read and never written again
+  const unread = (talk) => talk.unread === s.draft.text;
+  if (!ruledOwed(s) || (held(t) && !askerOwes(t) && !unread(t))) return;
+  // the draft ruled on before; one already waiting unread is new work
+  let mended = false;
+  const work = () => {
+    if (!mended) return unread(t) ? null : s.draft.text;
+    mended = false;
+    return s.draft.text;
+  };
+  const made = onNewWork(work, async (order, talk) => {
+    if (!unread(talk)) await mend(order);
+    mended = true;
+  });
   const ask = async (task) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${READER} of a UAE marketing agency.`,
     task })).text;
-  const passes = (talk) => askerCheck(talk, ask, { draft: s.draft.text },
-    o.save);
-  const act = async (order, talk) => {
-    if (s.broughtRuled && clear() && await passes(talk)) {
-      return { event: 'The draft as it stands reads clean.' };
+  const passes = async (talk) => {
+    const had = talk.turns.length;
+    // only new work gets here: filed as unread before anyone is asked
+    talk.unread = s.draft.text;
+    const yes = await askerCheck(talk, ask, { draft: s.draft.text }, o.save);
+    if (yes || !talk.turns.slice(had).some((x) => x.silent)) {
+      delete talk.unread;
     }
-    const did = await made(order, talk);
-    if (did.outcome !== 'acted') return did;
-    return clear() && await passes(talk) ? did : sameWork('');
+    return yes;
   };
-  const marked = Object.assign(act, { counted: true, free: true });
+  const did = async (order, talk) => {
+    // brought with the round and clean: confirmed once, not mended; after
+    // a no of the reader's, mended like any other
+    if (s.broughtRuled && clear() && !talk.turns.some((x) => x.refusal
+      && x.by === talk.asker)) {
+      return acted({ event: 'The draft as it stands reads clean.' });
+    }
+    const got = await made(order, talk);
+    return got.outcome !== 'acted' || clear() ? got : sameWork('');
+  };
+  const marked = checked(Object.assign(did, { counted: true, free: true }),
+    passes);
+  marked.unread = unread;
   await step(o, s, { act: marked }, t.id);
 }
 

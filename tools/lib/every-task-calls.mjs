@@ -7,7 +7,8 @@ const task = (kind, name, file, line, owners, how, more = {}) =>
 const under = (file) => file.replace(/^.*\/src\/|^tools\/(lib\/)?/, '');
 
 const sources = (src) => [
-  ...src.files('tools/lib', '.mjs').filter((f) => !f.includes('/every-task')),
+  ...src.walk('tools/lib').filter((f) => f.endsWith('.mjs')
+    && !f.includes('/every-task')),
   ...['host-prod', 'worker-service', 'marketing', 'arabic-gate']
     .flatMap((p) => deep(src, `packages/${p}/src`)),
   ...src.files('apps/web/src/server', '.ts')];
@@ -54,17 +55,25 @@ export function heldRows(src) {
   const reads = bare(src.read(rule)).includes('to: HELD_TO,')
     && bare(src.read('packages/worker-service/src/order-held.ts'))
       .includes('row.to,');
-  const made = sources(src).filter((f) => f !== rule);
+  // held-file.mjs builds every row it is handed with heldRow
+  const made = sources(src).filter((f) => f !== rule
+    && !f.endsWith('/held-file.mjs'));
   return [...rawRows(src), ...made.flatMap((file) => {
     const text = bare(src.read(file));
-    return [...text.matchAll(/(?<![\w.])heldRow\(\{/g)].map((m) => task(
-      'held-row', `${under(file)}:${lineAt(text, m.index)}`, file,
-      lineAt(text, m.index), to && reads ? [to] : [],
-      'told by the held alarm (order-held.ts, job-rows-step.ts)',
-      { asked: askedOf(blockAt(text, m.index + 'heldRow('.length), text),
-        road: roadOf(text.slice(Math.max(0, m.index - 80), m.index)) }));
+    return [...text.matchAll(HELD)].map((m) => {
+      const open = m.index + m[0].length - 1;
+      return task('held-row', `${under(file)}:${lineAt(text, m.index)}`,
+        file, lineAt(text, m.index), to && reads ? [to] : [],
+        'told by the held alarm (order-held.ts, job-rows-step.ts)',
+        { asked: askedOf(blockAt(text, open), text), road: m[1] ? 'held.json'
+          : roadOf(text.slice(Math.max(0, m.index - 80), m.index)) });
+    });
   })];
 }
+
+/** A row built, or one filed that is not built at the call. */
+const HELD = new RegExp('(?<![\\w.])(?:heldRow\\((?=\\{)|(fileHeld(?:In)?)'
+  + '\\((?![^;{]*?heldRow\\()(?!file, row\\b\\)\\s*\\{))', 'g');
 
 /** A call whose seat is a variable: the run fills it. */
 function passedSeats(file, text) {

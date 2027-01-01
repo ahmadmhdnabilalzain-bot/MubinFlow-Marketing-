@@ -9,6 +9,7 @@
 import 'tsx';
 import { fileURLToPath } from 'node:url';
 import { reopenFloor } from './lib/floor-hold.mjs';
+import { resting } from './lib/talk-held.mjs';
 import { held, reopen } from './lib/talk-ruling.mjs';
 import { keepJson, readKept } from './lib/talks.mjs';
 import { atHome, fromList } from './lib/talk-home.mjs';
@@ -21,8 +22,11 @@ export function reopenHeld(file, words, id, by) {
   const rec = readKept(file, {});
   // a verdict file keeps `talks`; a shelf file is the list itself
   const talks = Array.isArray(rec) ? rec : rec.talks ?? [];
-  const waiting = talks.filter((t) => (held(t) || unlifted(t))
-    && (!id || t.id === id));
+  const named = talks.filter((t) => !id || t.id === id);
+  // one that waits on a seat's time is freed as a hold, where none is held
+  const hard = named.filter((t) => held(t) || unlifted(t));
+  const waiting = hard.length ? hard
+    : named.filter((t) => t.state !== 'confirmed' && resting(t));
   if (waiting.length !== 1) {
     throw new Error(`${file}: no one held talk to reopen; held: ${
       waiting.map((t) => t.id).join(', ') || 'none'}`);

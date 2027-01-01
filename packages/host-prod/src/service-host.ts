@@ -2,6 +2,8 @@
 // orchestrator that walks one client, and the readers of figures. The
 // walk's agent runs, the due actions and the daily and post reads are
 // all units of the queue; the service only decides what is due.
+import { TEAM_QUEUE } from "@payroll/contract";
+import { pgRecords } from "./kv";
 import type { FilmCheck } from "@payroll/marketing-worker-service";
 import { profileCheck } from "./check";
 import { orderFileBusy } from "./order-file-lock";
@@ -16,7 +18,9 @@ import type { ProdHost } from "./build";
 import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { socialBookPorts } from "./social-ports";
 import { holdOrders } from "./outside-tools";
-import { lockedOut, readBlocked, tellTeam, walkEnded } from "./stopped";
+import {
+  lockedOut, readBlocked, setupDone, tellWork, walkEnded,
+} from "./stopped";
 import { studyJobs } from "./study";
 import { planHeld } from "./plan-held";
 
@@ -94,7 +98,8 @@ export function serviceHost(h: ProdHost, site = h.launch):
     },
     unreadable: (client, why) => readBlocked(h, client, why),
     overdue: (client, id, message) =>
-      tellTeam(h, id, client, "set-up", message),
+      tellWork(h, "client-onboarding", id, client, "set-up", message),
+    setUp: (client) => setupDone(h, client),
     collect: async (client, period) => {
       await orchestrator(`collect-${process.pid}`, 1, 1)
         .takeUp({ client, period });
@@ -109,21 +114,27 @@ export function serviceHost(h: ProdHost, site = h.launch):
       const all = await h.ports.store.operatorViewClientIds();
       if (!all.ok) return { ok: false, message: all.message };
       const slot = h.time.iso().slice(0, 16);
-      // a client with no action due costs no unit, but in the first
-      // minute of each hour all are asked, so what is owed to the audit
-      // is paid
+      // a client with no action due costs no unit, but one whose pass
+      // stopped is tried again, and in the first minute of each hour all
+      // are asked, so what is owed to the audit is paid
       const at = h.time.ms();
       const live = slot.slice(14) === "00" ? undefined
         : new Set((await h.db.query("select distinct client from records "
           + "where collection = 'action' and ((state = 'stored' and "
           + "due_ms <= $1) or (state = 'leased' and lease_ms <= $1) "
-          + "or state = 'held')", [at])).rows.map((x) => String(x.client)));
+          + "or state = 'held')", [at]))
+          .rows.map((x) => String(x.client)));
+      const team = pgRecords(h.db, h.time.iso);
+      let ran = 0;
       for (const client of all.clients) {
-        if (live && !live.has(client)) continue;
+        const open = async () => (await team.get<{ status: string }>(
+          TEAM_QUEUE, `${client}/stopped/due-action`))?.status === "open";
+        if (live && !live.has(client) && !await open()) continue;
         await h.queue.enqueue({ client, kind: "due-action",
           key: `due:${slot}` });
+        ran += 1;
       }
-      return { ok: true, ran: live ? live.size : all.clients.length };
+      return { ok: true, ran };
     },
   };
 }

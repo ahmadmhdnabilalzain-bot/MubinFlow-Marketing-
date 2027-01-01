@@ -48,7 +48,7 @@ export async function marketingWorkerSweep(
   const sw = await run.deps.store.get(client, "switch", client);
   const c = { ...run, owner: sw.ok ? sw.record.changedBy.userId : "" };
   const all = await c.deps.store.list(client, "action");
-  if (!all.ok) return [];
+  if (!all.ok) throw new Error(`the actions cannot be read: ${all.code}`);
   const out: MarketingWorkerResult[] = [];
   await payDebts(c, client, all.records);
   for (const { record: a, version } of all.records) {

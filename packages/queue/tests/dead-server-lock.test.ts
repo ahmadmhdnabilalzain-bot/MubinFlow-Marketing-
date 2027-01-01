@@ -38,7 +38,7 @@ describe("a killed server's file lock", () => {
       plan: () => ({ costCeilingMicros: 0, needs: [] }),
       run: async () => {
         withFile(file, () => fs.writeFileSync(file, "written"));
-        return { ok: true };
+        return { ok: true, done: true };
       },
     };
     await enqueue(db, now, { id: "u1", client: "acme-co", kind: "work" });

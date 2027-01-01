@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 /** Rows of a client, of no one order: file name and why. */
 const CLIENT_LEVEL: Record<string, string> = {
   "which-order.ts": "a question over several orders",
+  "order-of.ts": "which of several orders a record is of",
   "talks-read.ts": "the client's records cannot be read",
   "talks-take-up.ts": "a talk under an old name, closed by the code",
   "standing-row.ts": "a verdict that found no talk",
@@ -15,6 +16,7 @@ const CLIENT_LEVEL: Record<string, string> = {
   "consent-row.ts": "a client's words and pictures, for every order",
   "worker-finish.ts": "a post's send: its action names no order",
   "talk-seen.ts": "no words of the client on record",
+  "order-words.ts": "a ruling that had no order in hand to name",
   "plan-held.ts": "the client is not priced, for every order",
   "orchestrator-unheard.ts":
     "one row for all the client's tasks; the clock asks each again",

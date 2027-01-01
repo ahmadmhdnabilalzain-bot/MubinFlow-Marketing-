@@ -7,6 +7,7 @@
 // or failed; a look is never a try and never a purchase. A send with no id
 // is lost: never sent again by itself, held until a person's release, which
 // buys exactly one more. Every held state files one row.
+import './ts-load.mjs';
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { LOST } from './paid-asks.mjs';
 import fs from 'node:fs';

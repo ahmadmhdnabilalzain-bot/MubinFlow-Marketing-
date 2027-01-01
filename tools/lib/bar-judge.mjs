@@ -12,6 +12,7 @@ import { EYE_QUESTION } from './eye-question.mjs';
 import { keptAsk } from './bar-keep.mjs';
 import { shuffler } from './floor-run.mjs';
 import { assertSees } from './seat-eyes.mjs';
+import { CLIENT_NUMBER } from './job-number.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:page-layout'];
@@ -42,7 +43,9 @@ const MARKS = /\b(ours|fresh|leaders?|mubinflow-marketing)\b/gi;
 /** A concept's text without any mark of its maker: the kind words and
  * the caller's own ids (`strip`, e.g. a job or client id). */
 export function stripMarks(text, strip = []) {
-  let t = String(text).replace(MARKS, '').replace(/\bC-\d{4}(-J\d{3})?\b/g,
+  const numbers = new RegExp(
+    `\\b${CLIENT_NUMBER}(-J\\d{3,})?\\b`, 'g');
+  let t = String(text).replace(MARKS, '').replace(numbers,
     '').replace(/\bINT-[\w-]+/g, '');
   for (const s of strip) t = t.split(s).join('');
   return t;

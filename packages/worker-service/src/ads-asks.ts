@@ -4,6 +4,7 @@
 // stored row for the account manager with the order's id. Only the answer
 // goOn buys one more try; stop or settled buys none. A call is counted
 // before it is made, so one a dead process never heard of still counts.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { quietDue, quieted, unanswered, type Quiet, refused }
   from "./search-quiet";
 import { createHash } from "node:crypto";
@@ -14,7 +15,7 @@ import {
 import { COLL, type AdsRun } from "./ads-core";
 import { AdsSilent } from "./ads-ports";
 import type { JobEnv } from "./jobs";
-import { clearMatter, TEAM_MATTERS } from "./team-matter";
+import { clearMatter } from "./team-matter";
 
 /** `place` is `link`, `plan`, `make` or `build-<platform>`. */
 export type AdsAsk = { n: number; go: number; row?: true;
@@ -275,7 +276,7 @@ export async function watched<T>(r: AdsRun, place: "link" | "plan",
 export async function closeAsks(e: JobEnv, client: string, order: string,
   at: string): Promise<void> {
   // no ad of a closed order is waited for
-  for (const m of await e.records.list(TEAM_MATTERS,
+  for (const m of await e.records.list(TEAM_QUEUE,
     `${client}/${order}/ad-waits/`)) await clearMatter(e, m.key);
   const rows = await e.host.ports.store.list(client, "alarm", (x) =>
     !x.closedAt && x.order === order && x.subject.startsWith(START));

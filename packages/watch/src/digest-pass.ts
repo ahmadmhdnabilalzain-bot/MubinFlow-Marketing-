@@ -65,6 +65,7 @@ export async function digestPass(o: DigestOptions): Promise<DigestResult> {
     const c = causeFor(i);
     if (await o.book.get(c.key)) continue;
     raised.push(await settle(o.book, { id: c.key, rule: c.rule,
+      agent: "project-manager",
       severity: c.severity, subject: c.subject, client: c.client,
       message: c.message, raisedAt: at, sends: {} }, o.notifiers));
   }

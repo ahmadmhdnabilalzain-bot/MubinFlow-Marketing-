@@ -16,10 +16,15 @@ export function sourceOf(root, overlay = {}) {
   const has = (rel) => overlay[rel] !== undefined
     || (fs.existsSync(path.join(root, rel))
       && fs.statSync(path.join(root, rel)).isFile());
-  const walk = (dir) => fs.readdirSync(path.join(root, dir),
-    { withFileTypes: true }).flatMap((e) => (e.isDirectory()
-    ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]))
-    .filter((f) => !f.includes('.test.')).sort();
+  const walk = (dir, skip = /(^|\/)node_modules\//) => fs.readdirSync(
+    path.join(root, dir), { withFileTypes: true }).flatMap((e) => {
+    // a hidden folder is a run's scratch, gone before it is read
+    if (e.name.startsWith('.')) return [];
+    const at = `${dir}/${e.name}`;
+    if (e.isDirectory()) return skip.test(`${at}/`) ? [] : walk(at, skip);
+    return e.isFile() && !skip.test(at) && !e.name.includes('.test.')
+      ? [at] : [];
+  }).sort();
   return { root, read, json, files, has, walk };
 }
 
@@ -32,28 +37,35 @@ const COMMENT_OR_STRING = new RegExp([
 export const bare = (text) => text.replace(COMMENT_OR_STRING,
   (all, str) => str ?? all.replace(/[^\n]/g, ' '));
 
+/** The closing quote of the string that opens at `at`; a template's
+ * `${}` may hold strings and templates of its own. */
+export function stringEnd(text, at) {
+  const quote = text[at];
+  for (let i = at + 1; i < text.length; i += 1) {
+    if (text[i] === '\\') i += 1;
+    else if (text[i] === quote) return i;
+    else if (quote === '`' && text.startsWith('${', i)) {
+      i = blockAt(text, i + 1).end;
+    }
+  }
+  return text.length - 1;
+}
+
 /** The text of the brace or bracket that opens at `at`, to its partner,
  * and its own level only (what is nested is left out). */
 export function blockAt(text, at) {
-  let depth = 0, quote = '', own = '';
+  let depth = 0, own = '';
   for (let i = at; i < text.length; i += 1) {
     const c = text[i];
-    if (quote) {
-      if (depth === 1) own += c;
-      if (c === '\\') {
-        if (depth === 1) own += text[i + 1];
-        i += 1;
-      } else if (c === quote) quote = '';
-      continue;
-    }
     if ('{[('.includes(c)) { depth += 1; continue; }
     if ('}])'.includes(c)) {
       depth -= 1;
       if (depth === 0) return { all: text.slice(at, i + 1), own, end: i };
       continue;
     }
-    if (c === '"' || c === "'" || c === '`') quote = c;
-    if (depth === 1) own += c;
+    const end = c === '"' || c === "'" || c === '`' ? stringEnd(text, i) : i;
+    if (depth === 1) own += text.slice(i, end + 1);
+    i = end;
   }
   throw new Error(`no closing bracket from line ${lineAt(text, at)}`);
 }

@@ -54,25 +54,59 @@ test('F1 "cannot" is an answer and counts as a try', async () => {
   assert.equal(w.rows().length, 1);
 });
 
-for (const [seat, k] of [['maker', 'make'], ['checker', 'check']]) {
-  test(`F3 a silent ${seat} of the new text is asked without end`,
-    async () => {
-      const w = world({ [k]: () => '' });
-      await w.run();
-      if (k === 'make') assert.equal(count(w, k), 1, 'once at hour 0');
-      await pass(w, 72);
-      const at72 = count(w, k);
-      await pass(w, 72);
-      assert.ok(count(w, k) >= at72 + 8, `${at72} then ${count(w, k)}`);
-      assert.equal(w.rows().length, 1);
-      // silence was no try: its answer is still taken
-      w.seats[k] = k === 'make' ? () => doc(NEW)
-        : () => '{"settled":true,"words":"I take it."}';
-      await pass(w, 24);
-      assert.deepEqual(filed(w), [NEW]);
-      assert.deepEqual(w.rows(), []);
-    });
-}
+test('F3 a silent maker of the new text is asked without end', async () => {
+  const w = world({ make: () => '' });
+  await w.run();
+  assert.equal(count(w, 'make'), 1, 'once at hour 0');
+  await pass(w, 72);
+  const at72 = count(w, 'make');
+  await pass(w, 72);
+  assert.ok(count(w, 'make') >= at72 + 8, `${at72}`);
+  assert.equal(w.rows().length, 1);
+  // silence was no try: its answer is still taken
+  w.seats.make = () => doc(NEW);
+  await pass(w, 24);
+  assert.deepEqual(filed(w), [NEW]);
+  assert.deepEqual(w.rows(), []);
+});
+
+test('F3 a checker of the new text silent twice still answers', async () => {
+  const w = world({ check: () => '' });
+  await w.run();
+  await pass(w, 6);
+  assert.equal(count(w, 'check'), 2);
+  w.seats.check = GOOD.check;
+  await pass(w, 24);
+  assert.deepEqual(filed(w), [NEW]);
+  assert.equal(count(w, 'make'), 1, 'the same text is read, none made anew');
+  assert.deepEqual(w.rows(), []);
+});
+
+// rule (e): four silences, then the one above reads in the checker's place
+test('F3 a checker silent four times: the manager reads it', async () => {
+  const w = world({ check: () => '' });
+  await w.run();
+  w.seats.rule = () => '{"stands":true,"words":"It does what was ruled."}';
+  await pass(w, 72);
+  assert.equal(count(w, 'check'), 4);
+  assert.deepEqual(filed(w), [NEW]);
+  assert.equal(count(w, 'make'), 1, 'the same text is read, none made anew');
+  assert.deepEqual(w.rows(), []);
+});
+
+// its two noes in the checker's place are the second refusal of free work:
+// the manager is then asked of the ruling, and the talk ends on a row
+test('F3 the manager reads no twice: asked again, never left', async () => {
+  let n = 0;
+  const w = world({ check: () => '', rule: () => JSON.stringify({
+    stands: false, takeBack: false, words: `Name the line, ${n += 1}.` }) });
+  await w.run();
+  await pass(w, 240);
+  assert.equal(count(w, 'rule'), 5, 'ruling, two reads, ruling, one read');
+  assert.equal(count(w, 'make'), 3, 'free work refused twice: one more');
+  assert.equal(count(w, 'check'), 12, 'four on each new text');
+  assert.equal(w.rows().length, 1);
+});
 
 for (const words of ['...', '👍', '✓', '{}', 'null', '<br>']) {
   test(`F4 a verdict of no words is no answer: ${words}`, async () => {

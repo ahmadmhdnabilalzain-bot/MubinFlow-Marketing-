@@ -15,7 +15,8 @@ import { config } from '../lib/gen-loop-testkit.mjs';
 import { had, lifting, ruled } from '../lib/had-testkit.mjs';
 import { reviewed } from '../lib/sector-bar-step.mjs';
 import { refusedPage } from '../lib/site-build/refused.mjs';
-import { makes, SAME, seesNew, step, walking } from './plant.mjs';
+import { makes, SAME, seesNew, step, walking, movedOn }
+  from './plant.mjs';
 
 const rubric = JSON.stringify({ scores: Object.fromEntries(
   aspectsAsked('page', []).map((a) => [a, 9])), critique: Object.fromEntries(
@@ -84,7 +85,9 @@ export function world({ stands = false } = {}) {
         model: 'judge-probe' };
     }
     calls.push(q.step);
-    if (q.step === lost) throw new Error('the seat run failed');
+    if (typeof lost === 'function' ? lost(q) : q.step === lost) {
+      throw new Error('the seat run failed');
+    }
     if (q.step === 'rubric') {
       return { text: rubric, costUsd: 0, model: 'judge-probe' };
     }
@@ -113,7 +116,7 @@ export function world({ stands = false } = {}) {
     ask: counted(ask(ours, lost)), fileVerdict: async () => {} } });
   const run = (ours, lost) => pageReviewStep(ctx(ours, lost));
   // in the walk to `acted` the repair passes the score: `met` alone decides
-  const back = () => reviewed(ctx(walking() ? 9 : 3));
+  const back = (lost, ours = walking() ? 9 : 3) => reviewed(ctx(ours, lost));
   return { run, back, build, builds, read, calls, file, idle };
 }
 
@@ -137,8 +140,11 @@ export default async function probe() {
   }
   await assert.rejects(never.run(3, 'rule'), /seat run failed/);
   assert.equal(pageReviewDue(never.read()), true);
+  // the failed ruling call waits its gap: the next run comes after it
+  const onTime = movedOn(11);
   const ruled = await step(() => never.run(3),
     () => pageTalkProblems(never.read()).join('; '), SAME);
+  onTime();
   assert.match(ruled.returns[0], /^ruling: /);
   // a repair is left: the builder is given the ruling, nothing is held
   await never.back();

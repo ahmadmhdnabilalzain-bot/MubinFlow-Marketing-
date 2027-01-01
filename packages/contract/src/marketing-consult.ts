@@ -122,10 +122,17 @@ const Turn = z.strictObject({
   refusal: z.boolean().optional(),
   /** A person released the hold here: asks and tries start again. */
   released: z.boolean().optional(),
+  /** A reply that could not be taken, as it came: no words of the talk,
+   * only what the seat is shown when it is asked again. */
+  reply: z.string().optional(),
+  /** A person asked for another try: every seat starts afresh. */
+  tried: z.boolean().optional(),
   /** A missing confirmation is asked again: askings new, tries kept. */
   reasked: z.boolean().optional(),
   /** A hold for saying nothing: waking the seat lifts it. */
   silent: z.boolean().optional(),
+  /** Read in the asker's place: its yes or no stands as the asker's. */
+  takes: z.boolean().optional(),
   /** A file of the ruled work is not as it was: held until put back. */
   changed: z.literal(true).optional(),
 });
@@ -197,6 +204,13 @@ export const MarketingConsult = z.strictObject({
   channel: z.enum(MARKETING_TALK_CHANNELS),
   turns: z.array(Turn).min(1, "a talk with no turn was one-way: it is "
     + "not read (5dg)"),
+  /** One record a call to a seat, which the clock alone reads: written
+   * before the call, `end` after it. `seen` counts the turns there were,
+   * `n` the times this seat has been called on the same matter. */
+  calls: z.array(z.strictObject({ by: MarketingAgentId, at: Timestamp,
+    what: z.enum(["ruling", "yes", "answer"]), seen: z.number().int().min(0),
+    n: z.number().int().min(1),
+    end: z.enum(["answered", "silent", "failed"]).optional() })).optional(),
   /** A task of the talk was cancelled: who, when, and how many turns had
    * been said. The seat's own reason, if it gave one, is the next turn. */
   cancelled: z.strictObject({ by: MarketingAgentId, at: Timestamp,

@@ -12,6 +12,7 @@ import {
   type MarketingTalk, marketingTalkBookkeeping, marketingTalkEvent,
   marketingTalkUnheard,
 } from "../../src/marketing";
+import { passes } from "./talk-pass-kit";
 
 const AT = "2026-12-26T09:00:00.000Z";
 const start = { id: "t1", client: "acme", channel: "consult" as const,
@@ -35,13 +36,13 @@ describe("a side after the ruling", () => {
   });
   /** A side that never says a word: `asked` counts every call. */
   const silent = () => {
-    const shelf = { t: ask(), asked: 0 };
+    const clock = passes(AT), shelf = { t: ask(), asked: 0, clock };
     const run = async () => { shelf.t = await marketingTalkUp(shelf.t,
       pointedSeats({ rule: async () => "Keep it.", have: async (who) => {
         if (who !== start.to) return { confirmed: true, words: "Kept." };
         shelf.asked += 1;
         return { confirmed: true, words: "  " };
-      } }), () => AT, (x) => { shelf.t = x; }); };
+      } }), clock.now, (x) => { shelf.t = x; }); clock.next(); };
     return { shelf, run };
   };
   it("asks a silent side three times over ten runs, then holds", async () => {
@@ -55,8 +56,9 @@ describe("a side after the ruling", () => {
   });
   it("asks again after a person's try again, three times", async () => {
     const { shelf, run } = silent();
-    await run();
-    shelf.t = marketingTalkRetry(shelf.t, AT);
+    for (let n = 0; n < 3; n += 1) await run();
+    expect(shelf.asked).toBe(3);
+    shelf.t = marketingTalkRetry(shelf.t, shelf.clock.now());
     expect(marketingTalkSilenced(shelf.t)).toEqual([]);
     for (let n = 0; n < 4; n += 1) await run();
     expect(shelf.asked).toBe(6);
@@ -64,12 +66,14 @@ describe("a side after the ruling", () => {
   it("counts a maker silent on a ruling it must act on", async () => {
     let t: MarketingTalk = { ...ask(), state: "confirmed", stands: false };
     let asked = 0;
+    const clock = passes(AT);
     for (let n = 0; n < 10; n += 1) {
       const a = await marketingTalkAsk(t, start.to, async () => {
         if (++asked > 20) throw new Error("never counted");
         return "";
-      }, (x) => x !== "", () => AT, async (x) => { t = x; });
+      }, (x) => x !== "", clock.now, async (x) => { t = x; });
       expect(a.got).toBeNull();
+      clock.next();
     }
     expect(asked).toBe(3);
   });
@@ -81,27 +85,32 @@ describe("a side after the ruling", () => {
   });
   it("buys a ruling with no flag twice over ten runs", async () => {
     let t = ask(), asked = 0;
+    const clock = passes(AT);
     const run = () => marketingTalkUp(t, pointedSeats({ rule: async () => {
       asked += 1;
       return { words: "Warm it." } as never;
     }, have: async () => ({ confirmed: true, words: "Kept." }) }),
-    () => AT, (x) => { t = x; });
-    for (let n = 0; n < 10; n += 1) {
+    clock.now, (x) => { t = x; }).finally(clock.next);
+    // one asking a pass: the first run holds nothing for a person yet
+    await expect(run()).rejects.toThrow("");
+    for (let n = 1; n < 10; n += 1) {
       await expect(run()).rejects.toThrow("stands or not");
     }
     expect(asked).toBe(MARKETING_TALK_RULING_ASKS);
     expect(asked).toBe(2);
-    t = marketingTalkRetry(t, AT);
+    t = marketingTalkRetry(t, clock.now());
+    await expect(run()).rejects.toThrow("");
     await expect(run()).rejects.toThrow("stands or not");
     expect(asked).toBe(4);
   });
   it("counts a ruler that says nothing the same way", async () => {
     let t = ask(), asked = 0;
+    const clock = passes(AT);
     const run = () => marketingTalkUp(t, pointedSeats({ rule: async () => {
       asked += 1;
       return " ";
     }, have: async () => ({ confirmed: true, words: "Kept." }) }),
-    () => AT, (x) => { t = x; });
+    clock.now, (x) => { t = x; }).finally(clock.next);
     for (let n = 0; n < 10; n += 1) {
       await expect(run()).rejects.toThrow("gave no words");
     }
@@ -130,17 +139,30 @@ describe("a no opens a round", () => {
       const { calls, run } = rig(1);
       const t = await run();
       expect(t.state).toBe("confirmed");
+      // a ruling with other words is confirmed by both sides (rule a)
       expect(t.turns.map((x) => x.kind).slice(1)).toEqual(["ruling",
         "confirm", "again", "ruling", "confirm", "confirm"]);
       expect(calls).toEqual({ rule: 2, have: 4 });
     });
-  it("holds after three rounds, and ten runs on ask nobody", async () => {
+  it("rests on the same question, once it is answered", async () => {
     const { calls, run } = rig(99);
     expect((await run()).state).not.toBe("confirmed");
     const spent = { ...calls };
-    expect(spent.rule).toBe(3);
+    expect(spent.rule).toBe(2);
     for (let n = 0; n < 10; n += 1) await run();
     expect(calls).toEqual(spent);
+  });
+  it("answers new questions, then rests after three rounds", async () => {
+    let t = ask(), rules = 0, asked = 0;
+    const run = async () => { t = await marketingTalkUp(t, pointedSeats({
+      rule: async () => `Ruling ${rules += 1}.`,
+      have: async (who) => who === start.to
+        ? { confirmed: false, words: `Question ${asked += 1}?` }
+        : { confirmed: true, words: "Kept." },
+    }), () => AT, (x) => { t = x; }); };
+    for (let n = 0; n < 10; n += 1) await run();
+    expect(t.state).not.toBe("confirmed");
+    expect(rules).toBe(3);
   });
   it("answers a no left by a stopped run before asking again", async () => {
     let t = ask(), stop = true;
@@ -156,8 +178,9 @@ describe("a no opens a round", () => {
     let asked = 0;
     await marketingTalkUp(t, pointedSeats({ rule: async () => "Say it warmer.",
       have: async () => { asked += 1;
-        return { confirmed: true, words: "Kept." }; } }), () => AT,
-    (x) => { t = x; });
+        return { confirmed: true, words: "Kept." }; } }),
+    // the failed call of the manager waits its ten minutes
+    () => "2026-12-26T09:10:00.000Z", (x) => { t = x; });
     expect(t.state).toBe("confirmed");
     expect(asked).toBe(2);
   });
@@ -202,8 +225,18 @@ describe("whether the work stands, through the ruling in the app", () => {
   });
   it("asks again for a ruling with no flag, twice in all", async () => {
     const bare = { words: "Warm it." };
-    const t = await ruled([bare, { stands: false, words: "Warm it." }]);
+    // two passes, one asking each
+    const twice = async (say: unknown[]) => {
+      let t = ask();
+      const clock = passes(AT), seats = pointedSeats({
+        rule: async () => say.shift() as never, have: yes });
+      await expect(marketingTalkUp(t, seats, clock.now,
+        (x) => { t = x; })).rejects.toThrow("");
+      clock.next();
+      return marketingTalkUp(t, seats, clock.now, (x) => { t = x; });
+    };
+    const t = await twice([bare, { stands: false, words: "Warm it." }]);
     expect(t.stands).toBe(false);
-    await expect(ruled([bare, bare])).rejects.toThrow("stands or not");
+    await expect(twice([bare, bare])).rejects.toThrow("stands or not");
   });
 });

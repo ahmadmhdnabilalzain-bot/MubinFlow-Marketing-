@@ -62,7 +62,8 @@ describe("a client's walk with no scope stored", () => {
 describe("work that is out of tries", () => {
   it("is alerted once for one reason, with the reason", async () => {
     const h = await host(await freshDb());
-    const unit = (id: string) => ({ id, client: C, kind: "profile-study" });
+    const unit = (id: string) => ({ id, client: C, kind: "profile-study",
+      payload: { order: "O-1" } });
     const stop = unitStopped(h);
     await stop(unit("u-1") as never, "study: the page could not be read 17");
     await stop(unit("u-2") as never, "study: the page could not be read 18");
@@ -74,12 +75,13 @@ describe("work that is out of tries", () => {
   });
   it("tells the team of a clock step that fails at every slot", async () => {
     const h = await host(await freshDb());
-    for (let i = 0; i < 5; i++) await stepRan(h, "delivery", "no disk");
+    for (let i = 0; i < 5; i++) await stepRan(h, "delivery", "no disk",
+      "operations-manager");
     expect(await alerts(h, "work-stopped")).toHaveLength(1);
-    await stepRan(h, "lessons", "boom");
+    await stepRan(h, "lessons", "boom", "operations-manager");
     await stepRan(h, "lessons");
-    await stepRan(h, "lessons", "boom");
-    await stepRan(h, "lessons", "boom");
+    await stepRan(h, "lessons", "boom", "operations-manager");
+    await stepRan(h, "lessons", "boom", "operations-manager");
     expect(await alerts(h, "work-stopped")).toHaveLength(1);
     await h.close();
   });

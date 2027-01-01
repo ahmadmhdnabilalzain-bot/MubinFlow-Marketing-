@@ -2,6 +2,7 @@
 // signed production plan designed the piece for, and the brand
 // colours of the signed design specification. The agent names
 // neither; a plan or design that says nothing is a refusal.
+import { marketingMine, marketingThisPeriod } from "./piece-work";
 import { MARKETING_FINISH_PASS } from "@payroll/contract";
 import type { FinishJob } from "./finish-types";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
@@ -17,7 +18,9 @@ async function latest(env: MarketingToolEnv, artifact: string,
   const l = await marketingKeptAll(env.ports.store, env.run.client,
     "document", (d) => d.envelope.artifact === artifact && d.key === piece);
   if (l.is === "unread") return "unread";
-  return l.records.map((r) => r.record as unknown as Doc)
+  return (await marketingMine(env.ports.store, env.run.client, piece,
+    marketingThisPeriod(l.records.map((r) => r.record), env.run.task.period),
+    env.run.task)).map((d) => d as unknown as Doc)
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
 }
 
@@ -48,7 +51,7 @@ export async function marketingPictureAsk(env: MarketingToolEnv,
  * record says which placement it is for. */
 export async function marketingKeepPictures(env: MarketingToolEnv,
   j: FinishJob, id: string, first: number, record: Record_,
-  of: { docVersion?: number }) {
+  of: { docVersion?: number; work: string }) {
   const pass = MARKETING_FINISH_PASS["export-picture"];
   const files = j.out?.pictures ?? [];
   const rows = j.state === "done" && files.length > 0 ? files

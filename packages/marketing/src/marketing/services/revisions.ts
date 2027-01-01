@@ -6,6 +6,7 @@
 // piece and the reason. The kind is a field of the change record, and
 // the package size is the one of the period's paid order, so
 // the count is read from what was kept, never from memory.
+import { marketingOrderOfChange } from "./order-words";
 import { MARKETING_PAST_ALLOWANCE_LINE } from "@payroll/contract";
 import { marketingPrint } from "./consent-record";
 import { marketingSentBackRow } from "./sent-back";
@@ -19,7 +20,7 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 import type { MarketingChanges } from "./changes";
-import { marketingPaidOrder } from "./paid-order";
+import { marketingPaidOrders } from "./paid-order";
 import { marketingGulfDay } from "./period-at";
 
 /** The pieces of a package month (org/packages.json). */
@@ -41,10 +42,13 @@ export async function marketingRevisionState(
       && c.about.type === "piece");
   const answers = await store.list(client, "post-answer",
     (x) => x.givenBack);
-  const order = await marketingPaidOrder(store, client,
+  const orders = await marketingPaidOrders(store, client,
     { period, service: "organic-social" });
-  // no paid order, no allowance: never a count of posts
-  const pieces = order?.package ? piecesOf(order.package) : undefined;
+  // what every paid order of the period allows, together; none, no
+  // allowance: never a count of posts
+  const each = (orders ?? []).flatMap((o) =>
+    o.package ? piecesOf(o.package) ?? [] : []);
+  const pieces = each.length ? each.reduce((a, b) => a + b) : undefined;
   if (!posts.ok || !changes.ok || !answers.ok || pieces === undefined) {
     return null;
   }
@@ -134,7 +138,10 @@ export async function marketingRequestRevision(
 async function orderFor(d: Deps, a: RevisionAsk,
   kind: RevisionKind, v: Extract<RevisionDecision, { ok: false }>):
   Promise<RevisionAnswer> {
+  const order = await marketingOrderOfChange(d.store, a.client,
+    { type: "piece", action: a.action });
   const w = await d.store.create(a.client, "revision-order", { id: a.id,
+    ...order ? { order } : {},
     client: a.client, period: a.period, piece: a.piece, kind,
     reason: v.reason, reasonData: v.message,
     wordsData: a.words, state: "open",

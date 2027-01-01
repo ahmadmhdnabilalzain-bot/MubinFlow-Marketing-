@@ -8,7 +8,8 @@ describe("the runner's pace", () => {
   it("does not add a long tick to the wait before the next", async () => {
     const h = await host(await freshDb(), { now: () => Date.now() });
     const at: number[] = [], stop = new AbortController();
-    const slow = { id: "slow", everyMs: 1, run: async () => {
+    const slow = { id: "slow", agent: "operations-manager" as const,
+      everyMs: 1, run: async () => {
       at.push(Date.now());
       await new Promise((done) => setTimeout(done, 2000));
       if (at.length === 3) stop.abort();

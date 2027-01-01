@@ -19,7 +19,7 @@ const queue = async (e: JobEnv) => (await e.records.list<{ kind: string;
 describe("the team's matters", () => {
   it("files one matter, whatever repeats", async () => {
     const { e } = env();
-    const m = { client: "cafe", seat: "operations-manager",
+    const m = { client: "cafe", seat: "operations-manager" as const,
       kind: "schedule-config-fault", at: AT,
       reasons: ["bad file"] };
     await fileMatter(e, "cafe/o1/config", m);
@@ -43,7 +43,7 @@ describe("the team's matters", () => {
   });
   it("opens again a matter marked done while the fault stands", async () => {
     const { e } = env();
-    const m = { client: "cafe", seat: "operations-manager",
+    const m = { client: "cafe", seat: "operations-manager" as const,
       kind: "schedule-config-fault", at: AT,
       reasons: ["x"] };
     await fileMatter(e, "k", m);
@@ -75,7 +75,7 @@ describe("the team's matters", () => {
   it("takes the newest reason, and opens anew when it got worse",
     async () => {
       const { e } = env();
-      const m = { client: "cafe", seat: "operations-manager",
+      const m = { client: "cafe", seat: "operations-manager" as const,
       kind: "launch-stuck", at: AT,
         reasons: ["the host did not answer"] };
       await fileMatter(e, "k", m);

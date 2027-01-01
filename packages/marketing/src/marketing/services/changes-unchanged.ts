@@ -1,6 +1,7 @@
 // A maker answers that the client's words are not about its part: the
 // version on file stands again and nothing is bought. Where both parts
 // answer so, the round is given back and a person is told.
+import { marketingChangeWork, marketingMine } from "./piece-work";
 import type { MarketingClientChange } from "@payroll/contract";
 import {
   marketingClientQuote, marketingClientRow, marketingOneLine,
@@ -71,9 +72,12 @@ export async function marketingUnchanged(tx: MarketingStoreOps, a: Of) {
     d.envelope.artifact === a.artifact && d.envelope.version === a.version
     && d.key === a.key);
   if (!docs.ok) return marketingRefuse("store-failed", docs.message);
-  const doc = docs.records[0];
-  if (!change || !part || !returned || !doc
-    || doc.record.envelope.status !== "changes-requested") {
+  const back = docs.records.filter((d) =>
+    d.record.envelope.status === "changes-requested");
+  const mine = change ? await marketingMine(tx, a.client, a.key,
+    back.map((d) => d.record), await marketingChangeWork(tx, change)) : [];
+  const doc = back.find((d) => d.record === mine[0]);
+  if (!change || !part || !returned || !doc) {
     return marketingRefuse("unanswered-points", "`unchanged` answers only "
       + "a part of a post the client sent back");
   }

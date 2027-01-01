@@ -1,5 +1,6 @@
 // What an order job is made of: its record, its kind, its one message
 // door and the spend rule before a paid step.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import type { JobEnv } from "./jobs";
 import { timeLeft } from "./order-timing";
@@ -48,7 +49,7 @@ export const tell = (e: JobEnv, client: string, key: string, at: string,
     ...(link ? { link } : {}) });
 
 const paymentUnread = async (e: JobEnv, client: string) =>
-  (await e.records.list<{ status?: string }>("senior-queue",
+  (await e.records.list<{ status?: string }>(TEAM_QUEUE,
     `${client}/cannot-read/payment/`)).some((m) => m.value.status === "open");
 
 /** A paid step is held until the spend rule lets it through; `begin`

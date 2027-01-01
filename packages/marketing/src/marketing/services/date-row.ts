@@ -1,11 +1,11 @@
 // A post whose planned time passed waits for a date. Its row offers the
 // next free day of the order's own plan and closes only when a date
 // after now is stored on the post; no date is ever made up.
+import { marketingPostIdFor } from "./piece-work";
 import {
   marketingPayloadHash, type MarketingAction, type MarketingPost,
 } from "@payroll/contract";
 import { marketingClientRow } from "./consent-row";
-import { marketingKeyedId } from "./common";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 import { marketingHeldOver } from "./talks-held";
 
@@ -29,23 +29,28 @@ async function planOf(s: MarketingStoreOps, post: MarketingPost) {
   if (!l.ok) return "unread" as const;
   for (const { record } of l.records) {
     const slots = (record.body as { postSlots?: Slot[] }).postSlots ?? [];
-    if (slots.some((x) => marketingKeyedId("post", post.client, x.id,
-      x.platform) === post.id)) return slots;
+    for (const x of slots) {
+      if (await marketingPostIdFor(s, post.client, record, x) === post.id) {
+        return { slots, record };
+      }
+    }
   }
-  return [];
+  return { slots: [] as Slot[], record: undefined };
 }
 
 /** The days (Gulf) on which this post's platform already has a piece:
  * a made post by its own date, one not yet made by its planned slot. */
 async function takenDays(s: MarketingStoreOps, post: MarketingPost,
-  slots: readonly Slot[]) {
+  plan: Exclude<Awaited<ReturnType<typeof planOf>>, "unread">) {
   const l = await s.list(post.client, "post", (p) =>
     p.platform === post.platform);
   if (!l.ok) return "unread" as const;
   const made = new Set(l.records.map((r) => r.record.id));
-  const planned = slots.filter((x) => x.platform === post.platform
-    && !made.has(marketingKeyedId("post", post.client, x.id, x.platform)))
-    .map((x) => x.slot.slice(0, 10));
+  const planned: string[] = [];
+  for (const x of plan.slots) {
+    if (x.platform === post.platform && !made.has(await marketingPostIdFor(
+      s, post.client, plan.record!, x))) planned.push(x.slot.slice(0, 10));
+  }
   const stand = l.records.map((r) => r.record).filter((p) =>
     p.id !== post.id && !p.undated && p.state !== "removed")
     .map((p) => gulf(Date.parse(p.dueAt)).slice(0, 10));
@@ -57,11 +62,12 @@ async function takenDays(s: MarketingStoreOps, post: MarketingPost,
 export async function marketingFreeSlot(s: MarketingStoreOps,
   post: MarketingPost, now: string):
   Promise<string | undefined | "unread"> {
-  const slots = await planOf(s, post);
+  const plan = await planOf(s, post);
   // unread is never "no free day"
-  if (slots === "unread") return "unread";
-  const used = await takenDays(s, post, slots);
+  if (plan === "unread") return "unread";
+  const used = await takenDays(s, post, plan);
   if (used === "unread") return "unread";
+  const { slots } = plan;
   if (slots.length === 0) return undefined;
   const days = slots.map((x) => x.slot.slice(0, 10)).sort();
   const time = gulf(Date.parse(post.dueAt)).slice(11);
@@ -79,9 +85,9 @@ export async function marketingFreeSlot(s: MarketingStoreOps,
 /** Why this day cannot be taken, or undefined. */
 async function dayRefused(s: MarketingStoreOps, post: MarketingPost,
   at: number) {
-  const slots = await planOf(s, post);
-  const used = slots === "unread" ? slots
-    : await takenDays(s, post, slots);
+  const plan = await planOf(s, post);
+  const used = plan === "unread" ? plan
+    : await takenDays(s, post, plan);
   if (used === "unread") return "the plan could not be read: try again";
   const day = gulf(at).slice(0, 10);
   return used.has(day) ? `${day} already has a piece on this platform: `

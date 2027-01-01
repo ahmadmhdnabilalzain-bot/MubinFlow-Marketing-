@@ -12,6 +12,7 @@ import type { WebsiteOrderPorts }
   from "@payroll/marketing-worker-service";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { paymentRecord } from "@payroll/marketing-signup";
+import { forOrder } from "./order-words";
 import type { ProdHost } from "./build";
 import {
   buildsOn, syncBuild, tellDiffers, tellWaits, type Doc,
@@ -111,11 +112,19 @@ WebsiteOrderPorts {
         job: d.tools.jobNumberOf(file, id) });
     }
   };
+  /** `work` with the order in hand: its rulings read its records. */
+  const inHand = <T>(c: string, id: string, work: () => T) => {
+    const file = d.files(c)[id];
+    const own = file && fs.existsSync(file) ? (JSON.parse(
+      fs.readFileSync(file, "utf8")) as { orderId?: string }).orderId
+      : undefined;
+    return forOrder(h, c, own ?? id, "website", work);
+  };
   const alone = <T>(c: string, fn: () => Promise<T>) =>
     underOrderFile(h.db, c, fn);
   return { orders: (c) => of(c).orders(c),
     state: (c, id) => alone(c, async () => {
-      const s = await of(c).state(c, id);
+      const s = await inHand(c, id, () => of(c).state(c, id));
       // a pick or approval just taken onto the order (4zq)
       const file = d.files(c)[id];
       if (file) await fileOrder(h, c, file);
@@ -133,15 +142,16 @@ WebsiteOrderPorts {
     },
     // the answer to a held row reaches the order's own tools
     release: (c, id, said) => alone(c, async () => {
-      await of(c).release?.(c, id, said);
+      await inHand(c, id, async () => of(c).release?.(c, id, said));
     }),
     judge: (c, id, step) => alone(c, async () => {
       await jobFolder(c, id);
-      return of(c).judge!(c, id, step);
+      return inHand(c, id, () => of(c).judge!(c, id, step));
     }),
     run: (c, id, step, at) => alone(c, async () => {
       await jobFolder(c, id);
-      const r = await of(c).run(c, id, step, at) as Ran;
+      const r = await inHand(c, id,
+        () => of(c).run(c, id, step, at)) as Ran;
       await built(c, id, r.doc);
       const job = d.tools.jobNumberOf(d.files(c)[id]!, id);
       // what still differs after the repairs, or waits, is told once

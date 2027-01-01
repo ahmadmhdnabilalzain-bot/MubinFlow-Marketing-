@@ -1,5 +1,6 @@
 // A release gate's talk that no further call can move is told to the
 // account manager, once, whatever ran it.
+import { dueTimes } from "./pointed-host";
 import { pointed, pointedSeats }
   from "../../../../../tools/lib/points-testkit.mjs";
 import {
@@ -18,6 +19,7 @@ const C = "c1";
 const AT = "2026-12-25T09:00:00.000Z";
 const LATER = "2026-12-26T09:00:00.000Z";
 
+const tick = dueTimes(LATER);
 const SEEN = () => ({ brief: "b", client: "c", work: "w" });
 
 async function sweep(seats: { rule: () => Promise<unknown>;
@@ -28,7 +30,7 @@ async function sweep(seats: { rule: () => Promise<unknown>;
     client: C, channel: "reader-panel", opener: "arabic-editor",
     to: "copywriter", question: "The line reads badly." }, AT));
   for (let n = 0; n < 10; n += 1) {
-    await marketingGateTalksTakeUp(store, C, all as never, LATER)
+    await marketingGateTalksTakeUp(store, C, all as never, tick(store))
       .catch(() => 0);
   }
   const l = await store.list(C, "alarm");
@@ -78,7 +80,7 @@ describe("a gate talk ruled as not standing", () => {
       return off();
     } };
     for (let n = 0; n < 10; n += 1) {
-      await marketingGateTalksTakeUp(store, C, seats as never, LATER);
+      await marketingGateTalksTakeUp(store, C, seats as never, tick(store));
     }
     const t = (await shelf.get("g:ed"))!;
     expect([t.state, marketingTalkDue(t)]).toEqual(["confirmed", true]);
@@ -136,10 +138,28 @@ describe("a woken side whose words are none", () => {
       await shelf.put(t);
       const seats = { rule: off, have: yes,
         word: async () => ({ confirmed: true, words }) };
-      await marketingGateTalksTakeUp(store, C, seats as never, LATER);
+      await marketingGateTalksTakeUp(store, C, seats as never, tick(store));
       const after = (await shelf.get("g:ed"))!;
       expect(after.state).toBe("answered");
       expect(after.turns.filter((x) => x.kind === "confirm")).toEqual([]);
       expect(after.turns.length).toBeGreaterThan(t.turns.length + 1);
     });
+});
+
+describe("a gate talk whose manager says nothing", () => {
+  it("fails no sweep", async () => {
+    const all = { ...pointedSeats({ rule: async () => "", have: yes }),
+      seen: SEEN };
+    const store = marketingMemoryStore();
+    await marketingStoreTalks(store, C).put(marketingTalkForced(
+      marketingTalkOpen({ id: "g:ed", client: C, channel: "reader-panel",
+        opener: "arabic-editor", to: "copywriter",
+        question: "The line reads badly." }, AT)));
+    const out: unknown[] = [];
+    for (let n = 0; n < 6; n += 1) {
+      out.push(await marketingGateTalksTakeUp(store, C, all as never,
+        tick(store)).catch((e: Error) => e.message));
+    }
+    expect(out.filter((x) => typeof x === "string")).toEqual([]);
+  });
 });

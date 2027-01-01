@@ -22,9 +22,10 @@ const SILENT = '';
 const YES = '{"settled":true,"words":"It is right now."}';
 const NO = '{"settled":false,"words":"Still wrong."}';
 
-function world() {
+function world(free = false) {
   const w = { made: 0, asks: 0, rules: 0, say: SILENT, talks: [] };
-  const work = onNewWork(() => w.made, async () => { w.made += 1; });
+  const work = onNewWork(() => w.made, async () => { w.made += 1; },
+    { free });
   const act = checked(work, (t) => askerCheck(t, async () => {
     w.asks += 1;
     return w.say;
@@ -139,10 +140,12 @@ test('after unfinished() takes the wake, the real caller asks in that run',
     assert.equal(w.made, 1);
   });
 
-/** A talk whose asker is silent on the ruled work, up to the manager.
- * `shown` is the work the manager is given; `answer` its second word. */
+/** A talk whose asker says no twice to free ruled work, so the manager is
+ * asked again. `shown` is the work the manager is given; `answer` its second
+ * word. */
 async function toManager(shown, answer) {
-  const w = world();
+  const w = world(true);
+  w.say = NO;
   const asked = [];
   w.spec.material = () => shown(w);
   w.spec.rule = async (t) => {
@@ -150,9 +153,9 @@ async function toManager(shown, answer) {
     return asked.length === 1 ? { stands: false, words: 'Name the price.' }
       : answer;
   };
-  await w.run(0);
-  await w.asked([10, 60, 360]);
-  await w.run(720);
+  for (let m = 0; m < 6 && asked.length < 2; m += 1) await w.run(m);
+  // the side that said no confirms the new ruling after its wait
+  await w.run(60);
   return { w, asked, t: w.talks[0] };
 }
 
@@ -218,8 +221,9 @@ test('the work kept on a ruling holds no file bytes', async () => {
   // the bytes in no form, the points' own words included
   for (const form of ['7,7,7,7', bytes.toString('base64').slice(0, 64),
     '\\u0007\\u0007']) assert.ok(!kept.includes(form), form);
+  // the clock's record of calls is no kept work
   const bare = JSON.stringify(w.talks, (k, v) => (k === 'points'
-    ? undefined : v));
+    || k === 'calls' ? undefined : v));
   assert.ok(bare.length < 2000, `kept ${bare.length} characters`);
 });
 

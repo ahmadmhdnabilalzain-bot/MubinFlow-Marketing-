@@ -227,7 +227,8 @@ test('media-review: two names are two pieces', async () => {
 
 // the run dies at each file write in turn, then runs again
 test('media-review: no row outlives its talk, wherever the run dies',
-  async () => {
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const pass = 'Reads well.\nVerdict: pass';
     for (let n = 1, died = true; died; n += 1) {
       const w = reviews();
@@ -244,6 +245,8 @@ test('media-review: no row outlives its talk, wherever the run dies',
         await w.run('light', pass);
       } catch { /* the kill */ } finally { fs.writeFileSync = real; }
       died = writes >= n;
+      // rule (c): a dead run's filed call is a call; the seat is due later
+      t.mock.timers.tick(11 * 60_000);
       const got = await w.run('light', pass);
       assert.equal(reviewTalkFault(got.line), '', `write ${n}`);
       assert.deepEqual(w.rows(), [], `write ${n}`);

@@ -12,7 +12,12 @@ import { settle, talkProblems, talkRules } from './talks.mjs';
 import { held as isHeld, PERSON_ASKS, reopen } from './talk-ruling.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { atHome } from './talk-home.mjs';
-import { noTry } from './seat-silence.mjs';
+import { noAnswer, noTry } from './seat-silence.mjs';
+import { resting } from './talk-held.mjs';
+
+// the one door to the team's queue
+const door = () => import(
+  '../../packages/contract/src/marketing-team-door.ts');
 
 export const COMMENTS = 'client-comments';
 export const MOST_TRIES = 3;
@@ -100,7 +105,8 @@ async function unanswered(records, row, e) {
   const was = await records.get('senior-queue', matterOf(row));
   const why = e.account ? REFUSED : SILENT;
   if (was?.status === 'open' && !again && was.reasons?.[0] === why) return;
-  await records.put('senior-queue', matterOf(row), { client: row.client,
+  const { openTeamRow } = await door();
+  await openTeamRow(records, matterOf(row), { client: row.client,
     kind: 'comment-unread', silent: true, seat: 'account-manager',
     status: 'open', reasons: [why],
     at: again ? laterThan(was?.at) : was?.at ?? quiet.since });
@@ -110,8 +116,8 @@ async function unanswered(records, row, e) {
 async function answered(records, row) {
   const was = await records.get('senior-queue', matterOf(row));
   if (was?.silent && was.status === 'open') {
-    await records.put('senior-queue', matterOf(row),
-      { ...was, status: 'cleared' });
+    const { changeTeamRow } = await door();
+    await changeTeamRow(records, matterOf(row), { status: 'cleared' });
   }
 }
 
@@ -122,7 +128,7 @@ async function ruleOpenTalks(ask, talks, save, again) {
   const say = seatSay((q) => ask({ channel: 'comment-reading', ...q }),
     'comment-reading');
   const seats = ruleAndHave(say);
-  // a call that fails is an ask with no ruling: two, then the stop
+  // a call that fails is an ask with no ruling
   let lost;
   const rule = (t) => seats.rule(t).catch((e) => {
     if (noTry(e)) throw e;
@@ -134,8 +140,10 @@ async function ruleOpenTalks(ask, talks, save, again) {
     if (t.state === 'confirmed') continue;
     if (t.ruler === undefined) talks[i] = rules.marketingTalkRaise(t).talk;
     else if (again) {
-      talks[i] = rules.marketingTalkEvent(t, t.ruler, PERSON_ASKS,
-        new Date().toISOString());
+      // a person's release ends the wait: the seat is asked at once
+      talks[i] = isHeld(t) || resting(t) ? reopen(t, PERSON_ASKS)
+        : rules.marketingTalkEvent(t, t.ruler, PERSON_ASKS,
+          new Date().toISOString());
     }
     await save();
     const done = await settle(talks, { id: t.id, channel: t.channel,
@@ -143,9 +151,14 @@ async function ruleOpenTalks(ask, talks, save, again) {
       opener: t.asker, answerer: t.to, save, act: null,
       material: () => `No reading of the comment was made: ${t.question}`,
       rule, have: seats.have, lift: seats.lift }).catch((e) => {
-      throw new Error(lost ? `${e.message} (${lost})` : e.message,
-        { cause: e });
+      if (!lost) throw new Error(e.message, { cause: e });
+      // a call that broke is asked again by the clock, as a silence is
+      throw noAnswer(`${e.message} (${lost})`);
     });
+    // a yes still owed: the clock comes back, and nothing is closed on it
+    if (done.state !== 'confirmed') {
+      throw noAnswer(`talk ${done.id}: not yet confirmed`);
+    }
     ruled.push(...done.turns.filter((x) => x.kind === 'ruling')
       .map((x) => x.text));
   }
@@ -164,13 +177,13 @@ async function failed(records, was, e, ask) {
 }
 
 /** The last reading failed: the open talk is ruled and the case goes to
- * the senior. Where no ruling is had it waits there for a person. */
+ * the senior. A silent or broken ruler is asked again by the clock. */
 async function giveUp(records, row, ask) {
   const key = keyOf(row.client, row.id);
   const held = await records.get(COMMENTS, key);
   ownRow(held.talks ??= []);
   // taken up again only once a person marked it done (unreadComments)
-  const again = Boolean(held.unruled);
+  const again = Boolean(held.unruled) || await actedOn(records, row);
   delete held.unruled;
   const keep = () => records.put(COMMENTS, key, held);
   let stop;
@@ -195,7 +208,8 @@ async function giveUp(records, row, ask) {
   await keep();
   // a new filing: what a person did on the last one does not count for it
   const last = await records.get('senior-queue', matterOf(row));
-  await records.put('senior-queue', matterOf(row), {
+  const { openTeamRow } = await door();
+  await openTeamRow(records, matterOf(row), {
     client: row.client, kind: 'comment-unread', seat: 'account-manager',
     status: 'open', reasons: ['a client comment could not be read',
       ...rulings, ...(stop === undefined ? [] : [`no ruling: ${stop}; `

@@ -3,12 +3,13 @@
 // `senior-queue-work`, so a job that writes its matter again never
 // writes over who has it. Taking and finishing are one compare-and-set
 // each: of two people at once, one gets it and the other is told.
+import { changeTeamRow, TEAM_QUEUE } from "@payroll/contract";
 import { tooLong } from "../../client-api/src/limits";
 import {
   CLOSES_ITSELF, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 
-export const TEAM_QUEUE = "senior-queue";
+export { TEAM_QUEUE };
 export const TEAM_WORK = "senior-queue-work";
 
 /** A matter as a job filed it. */
@@ -162,18 +163,14 @@ export async function finishItem(records: ServiceRecords, id: string,
 export async function releaseItem(records: ServiceRecords, id: string) {
   const src = await records.get<QueueSource>(TEAM_QUEUE, id);
   if (src?.status === "open") {
-    await records.put(TEAM_QUEUE, id, { ...src, status: "released" });
+    await changeTeamRow(records, id, { status: "released" });
   }
 }
 
 /** Says on an open matter what was found, for whoever reads it next. */
 export async function sayOnItem(records: ServiceRecords, id: string,
   reason: string) {
-  const src = await records.get<QueueSource>(TEAM_QUEUE, id);
-  if (src) {
-    await records.put(TEAM_QUEUE, id,
-      { ...src, turned: true, reasons: [reason] });
-  }
+  await changeTeamRow(records, id, { turned: true, reasons: [reason] });
 }
 
 export type PieceFacts = { kind: string; platform: string; day: string;

@@ -57,7 +57,8 @@ test('planted fault: a seat that gives no points files no turn', async () => {
     asked += 1;
     return { text: '{}' };
   });
-  assert.equal(asked, 3);
+  // rule (a): one asking a pass; the clock asks again
+  assert.equal(asked, 1);
   assert.deepEqual(bareTurns(t), []);
   assert.equal(t.turns.some((x) => x.kind !== 'event'), false);
   const held = t.turns.at(-1);
@@ -66,19 +67,36 @@ test('planted fault: a seat that gives no points files no turn', async () => {
   assert.match(talkProblems([t])[0], /creative-director left out/);
 });
 
-test('a point the seat leaves out goes back to it', async () => {
+test('a point the seat leaves out goes back to it', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const tasks = [];
-  const t = await run('loop-review', async (q) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'points-'));
+  process.env.MF_JOBS_ROOT = root;
+  const { talks } = talksAt(path.join(root, 'j1', 'talks.json'));
+  const back = seatForPoints(async (q) => {
     tasks.push(q.task);
     const all = pointsFor(q.kind);
     if (tasks.length === 1) delete all.done;
     return { text: JSON.stringify(all) };
   });
-  // one asking a turn, and one more for the point left out
-  assert.equal(tasks.length, t.turns.length + 1);
+  // what was not filed, its seat says again
+  const said = { ...spec('loop-review'),
+    again: async () => 'it stays as it is' };
+  try {
+    await settle(talks, said);
+    assert.equal(tasks.length, 1);
+    assert.match(talkProblems(talks)[0], /how both will know it is done/);
+    // rule (b): the seat is asked again when due, told what it left out
+    t.mock.timers.tick(11 * 60_000);
+    await settle(talks, said);
+  } finally {
+    seatForPoints(back);
+  }
   assert.match(tasks[0], /the headline/);
   assert.match(tasks[1], /how both will know it is done\./);
   assert.match(tasks[2], /it stays as it is/);
+  assert.equal(talks[0].state, 'confirmed');
+  assert.deepEqual(bareTurns(talks[0]), []);
 });
 
 test('what code holds is not asked for', async () => {

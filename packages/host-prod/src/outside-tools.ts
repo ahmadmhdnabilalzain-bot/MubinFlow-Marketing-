@@ -50,6 +50,7 @@ Promise<string | null> {
     const id = `tool-missing:${service}:${tool}:${at.slice(0, 10)}`;
     if (await h.alerts.book.get(id)) continue;
     await h.alerts.book.put({ id, rule: "tool-missing", client: null,
+      agent: "operations-manager",
       severity: "critical", subject: tool, raisedAt: at, sends: {},
       message: `This host lacks ${tool}: ${waits(service)}.` });
   }

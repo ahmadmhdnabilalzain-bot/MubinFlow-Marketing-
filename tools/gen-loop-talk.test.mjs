@@ -17,15 +17,18 @@ const read = (f) => JSON.parse(fs.readFileSync(
 const ROSTER = read('org.json').agents.map((a) => a.id);
 const never = () => JSON.stringify({ settled: false, words: 'Still.' });
 
-async function ruled(over = {}, extra = {}) {
+async function ruled(over = {}, extra = {}, part = {}) {
   const seen = [];
   const saved = [];
   const fake = fakeModel({ confirm: never, ...over });
   // the two seats of a "stands" answer as real ones would
   const model = (c) => liftingText(c) ?? fake(c);
   const out = await generate(job(extra), { config: config(false),
-    render: fakeRender(), part: { had: null, done: () => {},
-      save: (p) => saved.push(structuredClone(p.record.talks)) },
+    render: fakeRender(), part: { had: part.had ?? null, done: () => {},
+      save: (p) => {
+        part.filed?.(p);
+        saved.push(structuredClone(p.record.talks));
+      } },
     model: (c) => {
       seen.push({ ...c, role: usageContext()?.role });
       return model(c);
@@ -79,12 +82,36 @@ test('a ruling the maker refuses delivers nothing', async () => {
 
 test('the talk is saved after each move', async () => {
   const { saved, talk } = await ruled();
-  // one a move after the opening, and one before each asking of the
-  // reviewer and of each side: the asking is on file before it is made
-  // and, of the two seats of the "stands", each answer and their verdict
-  assert.equal(saved.length, talk.turns.length - 1 + 2 + 3 + 3);
+  // one a move after the opening, and one before each asking: the maker's
+  // two answers, the reviewer's three, each side's and the manager's on
+  // the ruling; and, of the two seats of the "stands", each answer and
+  // their verdict
+  assert.equal(saved.length, talk.turns.length - 1 + 2 + 3 + 3 + 3);
   assert.equal(saved.at(-1)[0].state, 'confirmed');
   assert.equal(saved.at(-1)[0].lifted, true);
+});
+
+test('a death at any save goes on to the same end', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const whole = await ruled();
+  const moves = (x) => x.turns.filter((y) => y.kind !== 'event')
+    .map((y) => `${y.by}:${y.kind}`);
+  // the save after the last one is never reached
+  for (let k = 0; k < whole.saved.length; k += 1) {
+    let n = 0;
+    let had = null;
+    await assert.rejects(ruled({}, {}, { filed: (p) => {
+      if (n === k) throw new Error('the run died');
+      n += 1;
+      had = structuredClone(p);
+    } }), /the run died/, `save ${k}`);
+    // a call a dead run made waits its gap like any
+    t.mock.timers.tick(360 * 60_000);
+    const { talk } = await ruled({}, {}, { had });
+    assert.equal(talk.state, 'confirmed', `save ${k}`);
+    assert.equal(talk.lifted, true, `save ${k}`);
+    assert.deepEqual(moves(talk), moves(whole.talk), `save ${k}`);
+  }
 });
 
 test('no version number or missing field lets a record through', async () => {

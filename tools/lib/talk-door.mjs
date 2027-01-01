@@ -4,17 +4,20 @@
 // the same seat. The points come beside the words, never inside them.
 // The client's roads (chat and support replies, notices) ask for no turn
 // of a talk, so they pass as they are.
-import { CONTENT, holes, pointsOf } from './talk-content.mjs';
-import { ASKINGS, FULL } from './talk-hollow.mjs';
+import { CONTENT, holes, pointsOf, pointsSaid }
+  from './talk-content.mjs';
+import { FULL } from './talk-hollow.mjs';
+import { carried } from './paid-held.mjs';
 import { objectOf } from './strict-answer.mjs';
 
 /** A seat that never held the points: nothing of it is filed. */
 export class Unpointed extends Error {
-  constructor(seat, why) {
+  constructor(seat, why, reply) {
     super(`${seat} left out: ${why.join(' ')}`);
     this.name = 'Unpointed';
     this.seat = seat;
     this.why = why;
+    this.reply = reply;
   }
 }
 
@@ -28,6 +31,29 @@ const PLAIN = [FULL, HOLDS, WORKED, '"SETTLED: "'];
 // an answer that is itself asked as data, with no verdict in it
 const WORDED = 'In "words", each in';
 
+// the names a prompt gives its yes or no; `wrong` true is the no
+const FLAGS = ['settled', 'confirmed', 'stands', 'agrees', 'usable',
+  'wrong'];
+
+/** The fields a prompt itself says a yes and a no hold, and the flag it
+ * names them by: the door judges by these and asks for no others. */
+function statedPair(asked) {
+  const said = (side) => Object.keys(CONTENT.kinds).find((k) => asked
+    .includes(`Where ${side}: ${pointsSaid(k)}.`));
+  const yes = said('yes');
+  const no = yes && said('no');
+  if (!no) return undefined;
+  return { yes, no, flag: FLAGS.find((f) => new RegExp(
+    `"${f}":\\s*(true|false)`).test(asked)) };
+}
+
+/** The kind `v`'s flag says under `pair`, where it holds the flag. */
+function sideOf(v, pair) {
+  const said = v?.[pair.flag];
+  if (typeof said !== 'boolean') return undefined;
+  return (pair.flag === 'wrong' ? !said : said) ? pair.yes : pair.no;
+}
+
 /** How the turn asked for by `o` is answered, or nothing where `o` asks
  * for no turn: `json` with a verdict field, or plain words. */
 export function turnAsked(o) {
@@ -35,6 +61,10 @@ export function turnAsked(o) {
   if (o.work || o.pointsOnly) return undefined;
   // some asks already have a "points" field of their own, a list of checks
   const field = /"points"\s*:\s*\[/.test(asked) ? 'message' : 'points';
+  // a channel says itself where its ask has no mark of a turn
+  if (o.turn) return { json: true, kind: o.turn, field };
+  const pair = statedPair(asked);
+  if (pair) return { json: true, field, pair };
   if (VERDICT.some((m) => asked.includes(m))) return { json: true, field };
   if (asked.includes(WORDED)) {
     return { json: true, kind: 'answer', field };
@@ -62,20 +92,32 @@ function fields(kind) {
 
 const RULES = `${CONTENT.empty.rule} ${CONTENT.wish}`;
 
+const ADD = (name) => `Add a field named ${name} to the JSON object (to `
+  + 'each entry, where it lists several), an object with each point its '
+  + 'own field. Your words stay as long as they are. ';
+
+/** The same fields the prompt's own words ask for, side by side. */
+function pairAsk({ yes, no, flag }, name) {
+  const when = (side) => (flag
+    ? `Where ${flag} is ${flag === 'wrong' ? !side : side}`
+    : `Where your answer is ${side ? 'yes' : 'no'}`);
+  if (yes === no) return `${ADD(name)}${name} holds ${fields(yes)}. ${RULES}`;
+  return `${ADD(name)}${when(true)}, ${name} holds ${fields(yes)}. ${
+    when(false)}, ${name} holds ${fields(no)}. ${RULES}`;
+}
+
 /** The words that ask for the points beside the reply. */
-export function pointsAsk({ json, kind, field: name = 'points' }) {
+export function pointsAsk({ json, kind, pair, field: name = 'points' }) {
   if (!json) {
     return 'End with one last line, after all else: POINTS: {one JSON '
       + `object holding ${fields(kind)}}. ${RULES}`;
   }
+  if (pair) return pairAsk(pair, name);
   const { moves } = CONTENT;
   const shapes = Object.values(moves).slice(0, 3).map(({ field, of }) =>
     Object.entries(of).map(([yes, k]) => `Where ${field} is ${yes}, `
       + `${name} holds ${fields(k)}.`).join(' '));
-  return `Add a field named ${name} to the JSON object (to each entry, `
-    + 'where it lists several), an object with each point its own field. '
-    + `Your words stay as long as they are. ${
-      [...new Set(shapes)].join(' ')} `
+  return `${ADD(name)}${[...new Set(shapes)].join(' ')} `
     + (kind ? `With no such field, ${name} holds ${fields(kind)}. ` : '')
     + RULES;
 }
@@ -89,11 +131,15 @@ function kindOf(v) {
 }
 
 /** Every object in `v` that holds a verdict. */
-function verdicts(v) {
+function verdicts(v, pair) {
   if (!v || typeof v !== 'object') return [];
-  if (kindOf(v)) return [v];
-  return Object.values(v).flatMap(verdicts);
+  if (pair?.flag ? sideOf(v, pair) : kindOf(v)) return [v];
+  return Object.values(v).flatMap((x) => verdicts(x, pair));
 }
+
+/** With no flag, either side's fields whole are an answer. */
+const eitherOf = (pair, points) => (holes(pair.yes, points).length
+  ? pair.no : pair.yes);
 
 const isText = (v) => typeof v === 'string';
 const texts = (v) => isText(v) || (Array.isArray(v) && v.every((e) => e
@@ -128,16 +174,24 @@ function readPlain(text, kind) {
 }
 
 /** The JSON reply without its points, and what is missing. */
-function readJson(text, kind = 'answer', name = 'points') {
+function readJson(text, kind = 'answer', name = 'points', pair) {
   const got = objectOf(text);
   const value = got?.value;
-  const listed = verdicts(value);
+  const listed = verdicts(value, pair);
+  // an answer in "reasons" is filed as they read, joined
+  const spoken = (v) => v?.words ?? value?.words
+    ?? (Array.isArray(v?.reasons) ? v.reasons.join('; ').trim() : undefined);
+  // one entry alone may have its points beside it
+  const beside = listed.length === 1 ? value?.[name] : undefined;
   const turns = (listed.length ? listed : [value]).map((v) => ({
-    words: v?.words ?? value?.words, points: v?.[name], v }));
-  const why = turns.flatMap(({ points, v }) => holes(kindOf(v) ?? kind,
-    points && !Array.isArray(points) ? points : {}));
+    words: spoken(v), points: v?.[name] ?? beside, v }));
+  const why = turns.flatMap(({ points, v }) => {
+    const held = points && !Array.isArray(points) ? points : {};
+    if (!pair) return holes(kindOf(v) ?? kind, held);
+    return holes(sideOf(v, pair) ?? eitherOf(pair, held), held);
+  });
   if (why.length || !value) return { text, why, turns };
-  for (const { v } of turns) if (v) delete v[name];
+  for (const v of [value, ...turns.map((x) => x.v)]) if (v) delete v[name];
   return { text: got.beside ? text : JSON.stringify(value), why, turns };
 }
 
@@ -148,36 +202,34 @@ const asks = (text) => /^\s*(```(json)?\s*)?\{\s*"ask"/.test(text);
 export function readTurn(how, text) {
   // no verdict where one was asked: no turn is made of it, and the talk's
   // own asking again takes it from here
-  if (how.json && !how.kind && !verdicts(objectOf(text).value).length) {
+  const unflagged = how.pair && !how.pair.flag;
+  if (how.json && !how.kind && !unflagged
+    && !verdicts(objectOf(text).value, how.pair).length) {
     return { text, why: [], turns: [] };
   }
-  if (how.json) return readJson(text, how.kind, how.field);
+  if (how.json) return readJson(text, how.kind, how.field, how.pair);
   return readPlain(text, asks(text) ? 'question' : how.kind);
 }
 
 /** `send` behind the door: `send(o)` is one call giving { text };
- * `seat()` names who is being asked. */
+ * `seat()` names who is being asked. Asked once: a reply that lacks a
+ * point is thrown back with its why, for the seat's next due call. */
 export const pointed = (send, seat = () => undefined) => async (o) => {
   const how = turnAsked(o);
   if (!how) return send(o);
-  let why = [];
-  let spent = 0;
-  for (let n = 0; n < ASKINGS; n += 1) {
-    const task = [o.task, pointsAsk(how), ...why].join('\n');
-    // an answer that lacks a point is never kept as paid for
-    const read = (text) => {
-      const got = readTurn(how, text);
-      return !got.why.length && (o.read ? o.read(got.text) : true);
-    };
-    const r = await send({ ...o, task, read });
-    spent += r.costUsd ?? 0;
-    const got = readTurn(how, r.text);
-    why = got.why;
-    if (why.length) continue;
-    for (const { words, points } of got.turns) {
-      if (isText(words) && points) heard.set(words.trim(), clean(points));
-    }
-    return { ...r, text: got.text, ...(n && { costUsd: spent }) };
+  const task = [o.task, pointsAsk(how), ...carried(seat())].join('\n');
+  // an answer that lacks a point is never kept as paid for
+  const read = (text) => {
+    const got = readTurn(how, text);
+    return !got.why.length && (o.read ? o.read(got.text) : true);
+  };
+  const r = await send({ ...o, task, read });
+  const got = readTurn(how, r.text);
+  if (got.why.length) {
+    throw new Unpointed(seat() ?? o.channel ?? 'the seat', got.why, r.text);
   }
-  throw new Unpointed(seat() ?? o.channel ?? 'the seat', why);
+  for (const { words, points } of got.turns) {
+    if (isText(words) && points) heard.set(words.trim(), clean(points));
+  }
+  return { ...r, text: got.text };
 };

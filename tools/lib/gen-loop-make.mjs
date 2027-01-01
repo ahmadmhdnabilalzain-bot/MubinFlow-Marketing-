@@ -4,6 +4,7 @@
 // named fault makes it again, two at most, and the judge who named it
 // reads the new one (made-talk.mjs). The count is written before
 // each call, and what is on file is judged or taken, never bought again.
+import { seatsOf } from './gen-loop-talk.mjs';
 import { judgedOnClock } from "./first-judging.mjs";
 import { gated } from "./make-gate.mjs";
 import { rowsFor } from "./gen-loop-part.mjs";
@@ -17,6 +18,7 @@ import { shelfOf } from "./gen-loop-shelf.mjs";
 import { alive, askedAt, jobKey, letGo, openAtSlot } from "./paid-jobs.mjs";
 import { atPlace, placeUnder } from "./paid-place.mjs";
 import { unknownRow } from "./paid-call.mjs";
+import { leftToClock } from "./talk-left.mjs";
 import { askerOwes } from "./talk-asker.mjs";
 import { mostMakes } from "./make-count.mjs";
 import { unsettled } from "./talk-state.mjs";
@@ -256,7 +258,7 @@ async function passes(ctx, shelf, at, steps) {
 /** Files that `ctx`'s made thing is held, with why; answers `why`. */
 function held(ctx, shelf, why) {
   const { order, dir, on } = rowsFor(ctx);
-  const row = { order, matter: madeTalkId(ctx.job), seat: ctx.job.madeBy,
+  const row = { order, matter: madeTalkId(ctx.job), seat: seatsOf(ctx).maker,
     why };
   if (dir ?? shelf.dir) fileHeldIn(dir ?? shelf.dir, row);
   else rowOn(on, row);
@@ -332,7 +334,9 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
     rebuy: remake(ctx, shelf, at, steps) }, steps.seats);
   // an asker who owes a word on the new work has stopped nothing yet
   // "still faulty" is never said of a make nobody has read
+  // nor while only the clock can move the talk: its check is still owed
   const why = askerOwes(talk) || at.status === "made"
+    || await leftToClock(talk, new Date().toISOString())
     ? null : stopped(talk, at.n);
   // a talk still open passes nothing: the make waits as it is
   if (!why && unsettled(talk)) {

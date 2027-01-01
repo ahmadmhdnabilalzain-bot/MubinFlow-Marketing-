@@ -29,7 +29,7 @@ import { hostServices } from "./services";
 import {
   MARKETING_OPERATOR_BOOKS, marketingKeptApprovals,
 } from "@payroll/marketing/marketing";
-import { unitStopped, unitStuck } from "./stopped";
+import { unitRan, unitStopped, unitStuck } from "./stopped";
 
 const MIN = 60_000;
 
@@ -99,6 +99,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
       slots: h.config.queue.slots, idleMs: h.config.queue.idleMs,
       budgetFallback: h.config.queue.dailyBudgetMicros,
       onStopped: unitStopped(h), onStuck: unitStuck(h),
+      onDone: unitRan(h),
       maySpend: spendGates(h.ports.store, now).unit,
       settings: h.queue.settings, beat: intervalBeat(h.db, now,
         h.queue.settings) }, signal),

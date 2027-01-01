@@ -45,7 +45,9 @@ test('planted: under 90 is adjusted and scored again', async (t) => {
 const under = (changes, passAt = 99) => {
   const count = (calls, n) => calls.filter((c) => c.name === n).length;
   return deps({ review: (calls) => ({ score: count(calls, 'review')
-    >= passAt ? 92 : 70, words: 'My verdict.',
+    >= passAt ? 92 : 70,
+  // rule (b): a seat that repeats its words waits; this one does not
+  words: `My verdict, ${count(calls, 'review')}.`,
   adjustments: [{ what: 'x', where: 'y',
     rule: 'z' }] }), adjust: (calls) => ({ ...planOf(), ...(changes
     ? { note: `take ${count(calls, 'adjust')}` } : {}) }) });

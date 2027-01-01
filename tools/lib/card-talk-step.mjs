@@ -4,8 +4,11 @@ import { TALK_FORM } from './gen-loop-talk.mjs';
 import { DROP_READ } from './cards-drop-talk.mjs';
 import { cardSeats } from './cards-talk.mjs';
 import { readingOf } from './talk-seats.mjs';
+import { owedCheck } from './talk-asker.mjs';
 import { unfinished } from './talk-unfinished.mjs';
-import { HAVE_ASK, haveOf, ruleOf, talkProblems } from './talks.mjs';
+import { HAVE_ASK, haveOf, ruleOf, takeBackOf, talkProblems }
+  from './talks.mjs';
+import { TAKE_BACK_SHAPE } from './talk-second.mjs';
 import { fileHeld } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { openRows } from './held-rows.mjs';
@@ -14,12 +17,15 @@ import { openRows } from './held-rows.mjs';
  * is no talk's. A side not yet saying it has the ruling is never kept: the
  * next run asks it again, and nothing else. */
 export function talkReply(q, text) {
-  if (q.task.includes(HAVE_ASK)) {
+  // the dropper's read says its own fields
+  if (q.task.includes(HAVE_ASK) || q.task.startsWith(DROP_READ)) {
     const got = haveOf(text);
     // the dropper's first read holds or takes back its drop: a verdict
     return q.task.startsWith(DROP_READ) ? !got.unread
       : got.confirmed === true;
   }
+  // the manager asked to take back: its own shape, not a ruling's
+  if (q.task.includes(TAKE_BACK_SHAPE)) return takeBackOf(text) !== null;
   if (q.task.startsWith(TALK_FORM.rule)) {
     return ruleOf(text) !== null;
   }
@@ -29,9 +35,10 @@ export function talkReply(q, text) {
   return q.channel === 'cards-drop' ? Boolean(text?.trim()) : undefined;
 }
 
-/** Why a confirmed talk still holds: its ruling could not be carried out. */
-const stuck = (t) => (t.state === 'confirmed' ? talkProblems([t])[0]
-  : undefined);
+/** Why a confirmed talk still holds: its ruling could not be carried out.
+ * Work made and not yet read is the clock's, not this. */
+const stuck = (t) => (t.state === 'confirmed' && !owedCheck(t)
+  ? talkProblems([t])[0] : undefined);
 
 const why = (t) => talkProblems([t])[0];
 

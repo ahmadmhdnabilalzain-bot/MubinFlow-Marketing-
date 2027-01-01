@@ -11,7 +11,7 @@ import { fileHeld, rowGone } from './held-file.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { readSaid } from './strict-answer.mjs';
-import { ASKINGS } from './talk-ask.mjs';
+import { ASKINGS } from './talk-hollow.mjs';
 import { dueAfter } from './talk-due.mjs';
 
 const HELD = { ok: false, code: 'not-connected', message: 'page review: '

@@ -185,6 +185,18 @@ async function takenUp(run) {
   }
 }
 
+/** The seats an earlier run held for deciding nothing, each with what was
+ * missing, until it says something that counts. */
+function unclearOf(opts) {
+  const seats = new Map();
+  for (const x of opts.heldAt?.on?.approvals ?? []) {
+    if (x.kind === 'held' && x.matter === opts.artifact && x.unclear) {
+      seats.set(x.seat, x.unclear);
+    } else if (x.artifact === opts.artifact) seats.delete(x.seat);
+  }
+  return seats;
+}
+
 /** Run the approval of one artefact. Resolves to { status, by, records }:
  * 'signed-off' by the seat that approved, 'held' by the final seat
  * when it too sent the document back three times (no person is asked), or
@@ -206,7 +218,7 @@ export async function approve(opts) {
     prior: opts.prior ?? (() => 0),
     now: opts.now ?? (() => new Date().toISOString()),
     maker: opts.maker ?? makerOf(artifact), talks: opts.talks ?? [],
-    save: opts.save, order: opts.order,
+    save: opts.save, order: opts.order, unclear: unclearOf(opts),
     // where the talks' held rows are kept, where the caller has a place
     rows: opts.heldAt ?? { on: {} },
     open: (id) => run.talks.find((t) => t.id === id) };
@@ -218,7 +230,7 @@ export async function approve(opts) {
     // nothing goes back on a bare verdict: the matter waits
     run.records.push(heldRow({ order: opts.order, matter: run.artifact,
       seat: e.seat, why: `${run.artifact} is held: ${e.message}`,
-      at: run.now() }));
+      at: run.now(), ...e.unclear && { unclear: e.unclear } }));
     return { status: 'held', by: e.seat, records: run.records };
   }
 }

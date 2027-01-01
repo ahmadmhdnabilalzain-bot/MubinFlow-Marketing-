@@ -1,7 +1,8 @@
 // The roads by which running code opens a task, read at their lowest
 // point, where the record is written: a row on the team's queue, an
 // alarm, a task for an agent, a queued unit, a step named in a tool.
-import { bare, blockAt, lineAt } from './every-task-text.mjs';
+import { bare, blockAt, lineAt, stringEnd }
+  from './every-task-text.mjs';
 
 const task = (kind, file, line, how, who) =>
   ({ kind, name: `${kind}@${file}:${line}`, file, line, how, ...who });
@@ -13,8 +14,8 @@ export function code(src) {
   const packs = src.walk('packages')
     .filter((f) => /^packages\/[\w-]+\/src\//.test(f))
     .filter((f) => !/^packages\/(road|queue)\//.test(f));
-  const tools = [...src.files('tools', '.mjs'), ...src.files('tools/lib',
-    '.mjs')].filter((f) => !/every-task|scenario|seat-sees/.test(f));
+  const tools = src.walk('tools', /(^|\/)(node_modules|fixtures|tests)\//)
+    .filter((f) => !/every-task|scenario|seat-sees/.test(f));
   return [...packs, ...src.walk('apps/web/src'), ...tools]
     .filter((f) => /\.(ts|tsx|mjs)$/.test(f) && !/testkit|\.d\.m?ts$/.test(f));
 }
@@ -23,14 +24,16 @@ export function code(src) {
 function argsAt(text, at) {
   const all = blockAt(text, at).all.slice(1, -1);
   const out = [''];
-  let depth = 0, quote = '';
+  let depth = 0;
   for (let i = 0; i < all.length; i += 1) {
     const c = all[i];
-    if (quote) {
-      if (c === quote) quote = '';
-      if (c === '\\') { out[out.length - 1] += c + all[i += 1]; continue; }
-    } else if (c === '"' || c === "'" || c === '`') quote = c;
-    else if ('{[('.includes(c)) depth += 1;
+    if (c === '"' || c === "'" || c === '`') {
+      const end = stringEnd(all, i);
+      out[out.length - 1] += all.slice(i, end + 1);
+      i = end;
+      continue;
+    }
+    if ('{[('.includes(c)) depth += 1;
     else if ('}])'.includes(c)) depth -= 1;
     else if (c === ',' && depth === 0) { out.push(''); continue; }
     out[out.length - 1] += c;
@@ -90,21 +93,14 @@ function filed(src, file, text) {
 const scheduled = (src) => literals(/\bseat:\s*"[\w-]+"/.exec(src.read(
   'packages/worker-service/src/schedule-post-matter.ts'))?.[0] ?? '');
 
-/** A direct write on the team's queue, under any name the file gives it;
- * a write that only brings a row up to date (`...was`) opens nothing. */
+/** A row opened through the team queue's door (contract). */
 function written(src, file, text) {
-  if (file.endsWith('/team-matter.ts')) return [];
-  const names = [...text.matchAll(/\b(\w+)\s*=\s*["']senior-queue["']/g)]
-    .map((m) => m[1]);
-  const queue = ['["\']senior-queue["\']', 'TEAM_QUEUE', 'TEAM_MATTERS',
-    ...names].join('|');
-  const re = new RegExp(`\\.put\\(\\s*(?:${queue})\\s*,`, 'g');
-  return calls(text, re).flatMap((m) => {
-    const open = text.indexOf('(', m.index);
+  if (/\/(team-matter|marketing-team-door)\.ts$/.test(file)) return [];
+  return calls(text, /(?<![\w.])openTeamRow(?:Once)?\(/g).map((m) => {
+    const open = m.index + m[0].length - 1;
     const row = argsAt(text, open)[2] ?? '';
-    if (/^\{\s*\.\.\.\w+\s*[,}]/.test(row) && !/\bseat\b/.test(row)) return [];
-    return [task('team-row', file, lineAt(text, m.index),
-      'seat of the row written', keyed(row, text) ?? { owners: [] })];
+    return task('team-row', file, lineAt(text, m.index),
+      'seat of the row written', keyed(row, text) ?? { owners: [] });
   });
 }
 
@@ -135,7 +131,8 @@ function builtBy(row, text, before) {
   if (!/^\w+$/.test(row)) return undefined;
   // the nearest `row` above the call: a file may name many so
   const re = new RegExp(`\\bconst ${row}\\b[^;]*?\\b(\\w+)\\(`, 'g');
-  const made = [...text.slice(0, before).matchAll(re)].at(-1)?.[1];
+  const made = [...text.matchAll(re)]
+    .filter((m) => m.index + m[0].length <= before).at(-1)?.[1];
   const at = made ? text.lastIndexOf(`const ${made} = (`) : -1;
   const open = at < 0 ? -1 : text.indexOf('({', at);
   if (open < 0) return undefined;
@@ -180,8 +177,27 @@ function toolSteps(src, file, text) {
     lineAt(text, m.index), `step ${m[1]} of the tool`, { owners: [m[2]] }));
 }
 
+/** An alert written to the book, or through `tellTeam` of stopped.ts. */
+function alerts(src, file, text) {
+  const tells = /\/stopped\.ts$/.test(file)
+    || /\btell(?:Team|Work)\b[^;]*from\s+"\.\/stopped"/.test(text);
+  const re = new RegExp('\\bbook\\.put\\(\\{|\\bsettle\\(o\\.book, \\{|'
+    + 'rule: "task-digest",'
+    + (tells ? '|\\btell(?:Team|Work)\\(h, ' : ''), 'g');
+  return calls(text, re).map((m) => {
+    const rest = text.slice(m.index, m.index + 300);
+    const own = m[0].startsWith('tell')
+      ? /^tell(?:Team|Work)\(h,\s*"([\w-]+)"/.exec(rest)
+      : /\bagent:\s*"([\w-]+)"/.exec(rest);
+    return task('alert', file, lineAt(text, m.index), 'agent of the alert',
+      own ? { owners: [own[1]] }
+        : { owners: [], per: 'the agent its writer passes' });
+  });
+}
+
 export function openers(src) {
-  const readers = [filed, written, alarms, agentTasks, units, toolSteps];
+  const readers = [filed, written, alarms, agentTasks, units, toolSteps,
+    alerts];
   return code(src).flatMap((file) => {
     const text = bare(src.read(file));
     return readers.flatMap((read) => read(src, file, text));

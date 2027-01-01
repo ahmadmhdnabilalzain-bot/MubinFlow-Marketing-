@@ -1,5 +1,5 @@
 // An answer that cannot be read whole is unusable: asked again saying why,
-// three times in all, and never taken as a yes or as a no.
+// on the clock, and never taken as a yes or as a no.
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -23,14 +23,23 @@ test('a maker\'s report: only a whole yes or no is one', () => {
   }
 });
 
-/** An opener answering `replies` in turn; answers what was asked. */
+/** Rule (c): the next asking is due by the seat's last call; age them. */
+const due = (t) => t.calls.forEach((c) => {
+  c.at = new Date(Date.parse(c.at) - 721 * 60000).toISOString();
+});
+
+/** An opener asked once a pass, answering `replies` in turn. */
 async function opener(replies) {
   const t = { turns: [] };
   const asked = [];
-  const got = await saidSettled(t, 'creative-director', (why) => {
-    asked.push(why);
-    return replies[asked.length - 1] ?? '';
-  });
+  let got;
+  for (let n = 0; n < replies.length; n += 1) {
+    if (n) due(t);
+    got = await saidSettled(t, 'creative-director', (why) => {
+      asked.push(why);
+      return replies[n];
+    });
+  }
   return { got, asked, t };
 }
 
@@ -58,8 +67,11 @@ test('an unreadable approval is asked again, then unclear', async () => {
     return parseAnswer(seen.length === 2
       ? '{"verdict":"approve"}' : 'Fine: {"verdict":"approve"}');
   } };
-  const got = await clearly(run, { seat: 's' }, (a) => Boolean(a.verdict));
-  assert.equal(got.verdict, 'approve');
+  const ask = () => clearly(run, { seat: 's' }, (a) => Boolean(a.verdict));
+  // rule (a): one call a pass; the next pass says why
+  await assert.rejects(ask(), Unclear);
+  run.unclear = new Map([['s', 'unreadable']]);
+  assert.equal((await ask()).verdict, 'approve');
   assert.deepEqual(seen, [false, true]);
   const never = { ask: async () => parseAnswer('no') };
   await assert.rejects(clearly(never, { seat: 's' }, () => true), Unclear);

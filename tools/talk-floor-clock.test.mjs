@@ -64,12 +64,17 @@ test('the row of a silent maker is marked for the clock', async () => {
 });
 
 test('the clock asks the silent maker once, in nobody else\'s words',
-  async () => {
+  async (c) => {
+    c.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const f = await filed();
     await f.release(SILENT);
     assert.deepEqual(f.asked, ['graphic-designer']);
     assert.ok(!f.talk().turns.some((x) => x.released));
     assert.equal(f.rows().length, 1);
+    await f.release(SILENT);
+    assert.equal(f.asked.length, 1, 'not before its time');
+    assert.equal(f.rows().length, 1);
+    c.mock.timers.tick(50 * 60_000);
     await f.release(SILENT);
     assert.equal(f.asked.length, 2);
     assert.equal(f.rows()[0].clock, true);
@@ -97,11 +102,14 @@ async function muteRuler(lift = LIFTS) {
     have: HAD,
     take: async () => ({ takes: true, words: 'I do it.' }),
     answer: async () => 'I changed it.', lift };
+  // each round comes when the manager is next due: 10, then 60 minutes
+  // after the first call; sooner it is not called at all
   let talk;
-  for (let n = 1; n <= 3; n += 1) {
+  for (const [n, minutes] of [[1, 0], [2, 10], [3, 60]]) {
+    const at = new Date(Date.parse(AT) + minutes * 60_000).toISOString();
     talk = await marketingFloorTalk({ talks: shelf, seats }, { id: ID,
       maker: 'graphic-designer', open: 'Crowded.', words: 'Crowded.',
-      made: `Version ${n}.`, version: `round ${n}`, at: AT });
+      made: `Version ${n}.`, version: `round ${n}`, at });
   }
   keepJson(out, { jobNumber: 'WL-15', talk, orderFile: w.order });
   holdRuled({ out, job: 'WL-15', kind: 'logo', subject: 'the mark' }, talk);
@@ -110,7 +118,7 @@ async function muteRuler(lift = LIFTS) {
     { matter: rows()[0].matter, words: '', by: 'clock', clock: true },
     { ...seats, ...ruling && { rule: async (t) => {
       asked.push(t.ruler); return pointed('ruling', ruling); } } });
-  return { rows, asked, clock, talk: () => shelf.get(ID) };
+  return { rows, asked, clock, order: w.order, talk: () => shelf.get(ID) };
 }
 
 test('a manager silent mid-judging holds it, for the clock', async () => {
@@ -120,15 +128,23 @@ test('a manager silent mid-judging holds it, for the clock', async () => {
 });
 
 test('nobody is above: the clock asks the same manager each time',
-  async () => {
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const f = await muteRuler();
     for (const n of [1, 2]) {
+      // the manager's whole wait since its last call (6 h at most)
+      t.mock.timers.tick(360 * 60_000);
       const before = f.asked.length;
       await f.clock();
       assert.equal(f.asked.length, before + 1, `asking ${n}`);
       assert.equal(f.rows().length, 1);
     }
     assert.ok(f.asked.every((x) => x === BOSS));
+    // sooner than that it is not called, and nothing fails
+    const asked = f.asked.length;
+    await f.clock();
+    assert.deepEqual([f.asked.length, f.rows().length], [asked, 1]);
+    t.mock.timers.tick(360 * 60_000);
     await f.clock({ stands: true, words: 'It stands.' });
     assert.equal(f.talk().state, 'confirmed');
     assert.deepEqual(f.rows(), []);
@@ -145,9 +161,10 @@ test('a "stands" the two seats do not lift keeps the row, and says why',
   });
 
 test('a maker silent on a ruling, 30 h: asked on the clock, one row',
-  async () => {
+  async (c) => {
+    c.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const f = await filed();
-    const [first] = f.talk().turns.filter((x) => x.refusal);
+    const first = f.talk().calls.at(-1);
     const at = (min) => new Date(Date.parse(first.at) + min * 60_000)
       .toISOString();
     let talk = f.talk();
@@ -157,6 +174,7 @@ test('a maker silent on a ruling, 30 h: asked on the clock, one row',
     const times = [];
     for (let min = 0; min <= 30 * 60; min += 5) {
       const before = asked.length;
+      c.mock.timers.setTime(Date.parse(at(min)));
       talk = await come(talk, at(min));
       if (asked.length > before) times.push(min);
     }
@@ -197,3 +215,13 @@ test('a person releases a side that never gave its points', async () => {
   assert.equal(f.talk().state, 'confirmed');
   assert.deepEqual(f.rows(), []);
 });
+
+test('a person releases and the manager still says nothing: one row',
+  async () => {
+    const f = await muteRuler();
+    await releaseRow(f.order, 'WL-15', { matter: f.rows()[0].matter,
+      words: 'Try again.', by: 'account-manager' }, { have: HAD,
+      rule: async () => '', lift: LIFTS });
+    assert.equal(f.rows().length, 1);
+    assert.equal(f.rows()[0].clock, true);
+  });

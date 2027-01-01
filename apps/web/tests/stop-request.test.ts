@@ -47,6 +47,21 @@ describe("a client who asks to stop", () => {
       status: "open", reasons: [LONG.trim()] }]);
   });
 
+  it("is still told where the first message failed", async () => {
+    const records = world.records as ReturnType<typeof memoryRecords>;
+    const put = records.put.bind(records);
+    const failing = vi.spyOn(records, "put").mockImplementation(
+      async (area, key, value) => {
+        if (area !== "client-message") return put(area, key, value);
+        failing.mockImplementation(put);
+        throw new Error("the mail store is away");
+      });
+    await say("m4", "please stop the ads").catch(() => undefined);
+    await say("m4", "please stop the ads");
+    expect(await rows("client-message")).toHaveLength(1);
+    expect(await rows("senior-queue")).toHaveLength(1);
+  });
+
   it("is told the message arrived, and nothing else is done", async () => {
     await say("m2", "I want to stop. Do not post anything more.");
     expect(await rows("client-message")).toMatchObject([{ client: "cafe",

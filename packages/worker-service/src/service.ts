@@ -219,7 +219,7 @@ export function createService(o: ServiceOptions) {
       return null;
     }
     await setupRow(host.ports.store, client, r.work.view, now.at,
-      host.overdue?.bind(host));
+      host.overdue?.bind(host), host.setUp?.bind(host));
     const freed = await talkHoldsStep(host.ports, records, client,
       r.work.view.today, now.at, {
         steps: [...r.work.agent, ...r.work.waiting],

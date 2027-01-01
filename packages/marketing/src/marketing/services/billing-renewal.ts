@@ -67,7 +67,7 @@ async function tell(e: MarketingBillingEnv, i: In, userId: string,
 
 async function paidOrders(e: MarketingBillingEnv, client: string) {
   const l = await e.ports.store.list(client, "signup-order",
-    (o) => o.state === "paid" && o.replacedBy === undefined);
+    (o) => o.state === "paid");
   return l.ok ? l.records.map((r) => r.record) : null;
 }
 

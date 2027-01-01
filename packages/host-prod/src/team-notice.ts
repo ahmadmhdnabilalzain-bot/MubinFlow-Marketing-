@@ -2,6 +2,7 @@
 // gave up or ran slow, an order whose settings cannot be read), and of a
 // row both managers were silent on, by the host's own notification, at
 // most one message for each.
+import { TEAM_QUEUE } from "@payroll/contract";
 import { marketingRowAtPerson } from "@payroll/engine/marketing";
 import {
   marketingKeyedId, type MarketingStoreOps,
@@ -25,7 +26,7 @@ export async function tellTeam(records: ServiceRecords,
   notify: ProdHost["ports"]["notify"], at: string): Promise<number> {
   let told = 0;
   for (const { key, value: m } of
-    await records.list<Matter>("senior-queue")) {
+    await records.list<Matter>(TEAM_QUEUE)) {
     if (NOT_TOLD.includes(m.kind) || (m.status ?? "open") !== "open") {
       continue;
     }

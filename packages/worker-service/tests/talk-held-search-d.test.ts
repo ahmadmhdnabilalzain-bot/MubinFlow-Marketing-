@@ -20,12 +20,12 @@ import type { JobPorts } from "../src/types";
 import { sending } from "./sender-kit";
 
 const AT = "2026-12-20T08:00:00Z";
-/** Ten and eleven minutes on: well inside the hour's rest. */
-const LATER = "2026-12-20T08:10:00Z", NEXT = "2026-12-20T08:11:00Z";
+/** After the three askings, well short of the next wake at 14:00. */
+const LATER = "2026-12-20T09:10:00Z", NEXT = "2026-12-20T09:11:00Z";
 const rules = searchRules(JSON.parse(readFileSync(new URL(
   "../../../org/approvals.json", import.meta.url), "utf8")));
 
-/** `throws`: the maker's answer breaks, at passes a minute apart. */
+/** `throws`: the maker's answer breaks. */
 async function world(throws = false, first = false) {
   const records = sending(memoryRecords()), store = marketingMemoryStore();
   let speaks = false, asked = 0, approvals = 0;
@@ -62,9 +62,10 @@ async function world(throws = false, first = false) {
   }
   await tick();
   await recordClientAct(e, "c1", "S1", AT, { kind: "approve" });
-  const pass = (i: number) => tick(throws || first
-    ? new Date(Date.parse(AT) + i * 60_000).toISOString() : AT);
-  for (let i = 0; i < 6; i += 1) await pass(i);
+  // the passes a talk's clock comes due at, then two short of its wake
+  for (const m of [0, 10, 60, 61, 62, 63]) {
+    await tick(new Date(Date.parse(AT) + m * 60_000).toISOString());
+  }
   const alarms = async () => {
     const l = await store.list("c1", "alarm");
     return l.ok ? l.records.map((x) => x.record) : [];
@@ -97,7 +98,8 @@ describe("a held search talk", () => {
   it("is held again with a second alarm when still silent", async () => {
     const w = await world();
     await w.answer();
-    for (let i = 0; i < 6; i += 1) await w.tick(NEXT);
+    for (const at of [NEXT, "2026-12-20T09:21:00Z", "2026-12-20T10:11:00Z",
+      "2026-12-20T10:12:00Z"]) await w.tick(at);
     // one row a hold: the clock's telling is that same row
     expect((await w.alarms()).map((x) => x.owner).sort()).toEqual(
       ["account-manager", "account-manager"]);
@@ -111,16 +113,16 @@ describe("a search seat whose answer throws", () => {
       expect(w.asked()).toBe(3);
       expect((await w.alarms()).map((a) => a.subject))
         .toEqual([`talk ${(await w.talk()).id}`]);
-      for (const at of ["2026-12-20T08:06:00Z", "2026-12-20T08:09:00Z"]) {
+      for (const at of ["2026-12-20T09:06:00Z", "2026-12-20T13:59:00Z"]) {
         await w.tick(at);
       }
       expect(w.asked()).toBe(3);
-      await w.tick("2026-12-20T08:14:00Z");
-      await w.tick("2026-12-20T08:15:00Z");
+      await w.tick("2026-12-20T14:00:00Z");
+      await w.tick("2026-12-20T14:01:00Z");
       expect(w.asked()).toBe(4);
       expect(await w.alarms()).toHaveLength(1);
       w.speak();
-      await w.tick("2026-12-20T09:14:00Z");
+      await w.tick("2026-12-20T20:00:00Z");
       expect((await w.talk()).state).toBe("confirmed");
     });
 });
@@ -132,12 +134,12 @@ describe("a first approval that throws", () => {
     const open = async () => (await w.alarms())
       .filter((a) => a.closedAt === undefined);
     expect(await open()).toHaveLength(1);
-    await w.tick("2026-12-20T08:08:00Z");
+    await w.tick("2026-12-20T13:59:00Z");
     expect(w.approvals()).toBe(3);
-    await w.tick("2026-12-20T08:14:00Z");
+    await w.tick("2026-12-20T14:00:00Z");
     expect(w.approvals()).toBe(4);
     w.speak();
-    await w.tick("2026-12-20T09:14:00Z");
+    await w.tick("2026-12-20T20:00:00Z");
     expect(await open()).toEqual([]);
     expect((await w.order()).done).toContain("approval");
   });

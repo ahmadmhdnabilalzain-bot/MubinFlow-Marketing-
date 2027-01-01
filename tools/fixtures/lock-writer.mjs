@@ -8,7 +8,7 @@ import { inTurn, storeOf } from '../lib/people-store.mjs';
 const [dir, me, rounds] = process.argv.slice(2);
 for (let n = 0; n < Number(rounds); n += 1) {
   const id = `${me}-${n}`;
-  fileHeldIn(dir, { kind: 'held', order: 'J1', matter: id, seat: 's',
+  fileHeldIn(dir, { kind: 'held', order: 'J1', matter: id, seat: 'copywriter',
     to: 'account-manager', why: 'w', at: 'a' });
   claimRelease(dir, 'J1/talk', id);
   tellHeld(dir, id, 'the strict reader could not read it', 'J1');

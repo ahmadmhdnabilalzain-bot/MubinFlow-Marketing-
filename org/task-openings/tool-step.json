@@ -30,6 +30,7 @@
  "tools/lib/social-genfilm-parts-ports.mjs inOrderJob",
  "tools/lib/social-genfilm-people.mjs filmJudges",
  "tools/lib/social-pictures.mjs render",
+ "tools/lib/visit/rent.mjs graphql",
  "tools/logo-beat.mjs judge",
  "tools/logo-live-run.mjs dryRoutes",
  "tools/mockup-beat.mjs file",

@@ -19,8 +19,9 @@ const five = (lead) => [1, 2, 3, 4, 5].map((n) => ({
   layout: ['hero', 'menu'] }));
 
 /** `takes(n)`: whether the director takes reading n of the edit. */
-async function run(takes, held = { talks: [] },
-  root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-edit-'))) {
+export async function run(takes, held = { talks: [] },
+  root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-edit-')),
+  over = () => null) {
   let readings = 0;
   let edits = 0;
   let isRuled = false;
@@ -42,6 +43,7 @@ async function run(takes, held = { talks: [] },
     } else if (task.includes('THE COUNCIL')) {
       text = JSON.stringify({ concepts: five('Baked before the city') });
     }
+    text = over({ system, task, text }) ?? text;
     return { text, model, costUsd: 0,
       units: { tokensIn: 0, tokensOut: 0 } };
   };

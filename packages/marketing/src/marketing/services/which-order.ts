@@ -2,10 +2,13 @@
 // one is meant, in one row of that task. The answer names it, and the
 // task's next run works for that order. An answer that names no open
 // order of those is asked again, saying why.
+import { MARKETING_JOB_PATTERN }
+  from "@payroll/contract";
 import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingAlarm } from "@payroll/contract";
-import type { MarketingStore } from "../ports";
-import { marketingLastJobEvent } from "./job";
+import { marketingRaised, type MarketingStore } from "../ports";
+import { marketingClientOrders, marketingRunning } from "./order-of";
+import { marketingClosedAt } from "./client-orders";
 import { marketingOrdersAsked } from "./doc-pick";
 import { marketingStandingRow } from "./standing-row";
 import { marketingHeldAlarm, marketingHeldOver } from "./talks-held";
@@ -40,8 +43,10 @@ async function openOf(store: MarketingStore, client: string,
   const open: string[] = [];
   for (const job of orders) {
     const held = await store.get(client, "job", job);
-    const l = await marketingLastJobEvent(store, client, job);
-    if (held.ok && l.ok && l.last?.kind !== "closed") open.push(job);
+    const l = await store.list(client, "job-history",
+      (e) => e.jobNumber === job);
+    if (held.ok && l.ok && marketingClosedAt(l.records
+      .map((r) => r.record)) === undefined) open.push(job);
   }
   return open;
 }
@@ -49,7 +54,7 @@ async function openOf(store: MarketingStore, client: string,
 const wordsOf = (artifact: string, orders: readonly string[],
   open: readonly string[]) => `${artifact} is on file under ${
   orders.join(", ")}: answer with the number only: ${
-  open.join(" or ") || "none open"}`;
+  open.join(" or ")}`;
 
 /** Files the question with the orders it asks about, in one write. */
 const raise = (store: MarketingStore, client: string, subject: string,
@@ -61,7 +66,9 @@ const raise = (store: MarketingStore, client: string, subject: string,
 async function meant(env: MarketingToolEnv, artifact: string,
   orders: string[]): Promise<{ job: string } | { asked: string }> {
   const { ports, run } = env;
-  const open = await openOf(ports.store, run.client, orders);
+  const running = await openOf(ports.store, run.client, orders);
+  // all ended: they are still the choice, never an empty one
+  const open = running.length ? running : orders;
   let why = "";
   for (let n = 1; ; n++) {
     const subject = `which-order ${run.task.id} ${artifact} ${n}`;
@@ -83,10 +90,23 @@ async function meant(env: MarketingToolEnv, artifact: string,
     }
     const job = namedBy(said, got.record.asked ?? orders);
     if (job && open.includes(job)) return { job };
-    why = /^\s*c-\d{4}-j\d{3}\.?\s*$/i.test(said)
+    why = new RegExp(`^\\s*${MARKETING_JOB_PATTERN}\\.?\\s*$`, "i")
+      .test(said)
       ? `${said.trim().toUpperCase()} is not open for it. `
       : "The answer was not the number only. ";
   }
+}
+
+/** Asks in this task's one row which order its calendar or plan is of:
+ * true where it stands, though the step that asked is then refused. */
+export async function marketingAskWhich(env: MarketingToolEnv,
+  artifact: string, orders: string[]): Promise<boolean> {
+  const got = await meant(env, artifact, orders);
+  const kept = (r: typeof got) => !("asked" in r)
+    || r.asked !== "the question was not kept";
+  marketingRaised(async (store) => kept(await meant({ ...env,
+    ports: { ...env.ports, store } }, artifact, orders)));
+  return kept(got);
 }
 
 /** Writes the order on the task, or takes it off; `queue` also puts a
@@ -110,8 +130,52 @@ async function closedSince(env: MarketingToolEnv): Promise<boolean> {
   if (job === undefined) return false;
   const l = await ports.store.list(run.client, "alarm", (a) =>
     a.subject.startsWith(`which-order ${run.task.id} `));
-  return l.ok && l.records.length > 0
-    && (await openOf(ports.store, run.client, [job])).length === 0;
+  if (!l.ok || l.records.length === 0
+    || (await openOf(ports.store, run.client, [job])).length > 0) {
+    return false;
+  }
+  // with no order open, the ended one that was answered stands
+  const all = await marketingClientOrders(ports.store, run.client);
+  return (await openOf(ports.store, run.client,
+    all.map((w) => w.jobNumber!))).length > 0;
+}
+
+/** The orders one of which a calendar or paid plan being filed by a task
+ * with no order is for: every order of the client, unless an earlier
+ * version of the period is on file without. */
+async function unfiled(env: MarketingToolEnv, tool: string,
+  input: unknown): Promise<{ artifact: string; orders: string[];
+    none: boolean } | null> {
+  const e = (input as { document?: { envelope?: { artifact?: string;
+    version?: number } } }).document?.envelope;
+  const { run, ports } = env;
+  if (tool !== "artifact_submit" || run.task.jobNumber !== undefined
+    || (e?.artifact !== "content-calendar"
+      && e?.artifact !== "paid-media-plan")) return null;
+  const before = await ports.store.list(run.client, "document", (d) =>
+    d.envelope.artifact === e.artifact && d.period === run.task.period
+    && d.envelope.version < (e.version ?? 1));
+  if (!before.ok || before.records.length > 0) return null;
+  // an order that runs then, of the piece's own service; where none does,
+  // every paid one is offered and the person says, even if there is one
+  const all = await marketingClientOrders(ports.store, run.client);
+  const running = marketingRunning(all, run.task.period,
+    e.artifact === "content-calendar" ? "organic-social" : "paid-social");
+  const orders = (running.length ? running : all)
+    .map((w) => w.jobNumber!).sort();
+  return orders.length === 0 ? null
+    : { artifact: e.artifact, orders, none: running.length === 0 };
+}
+
+/** The task's order written on it, and on this call. */
+async function given(env: MarketingToolEnv, job: string): Promise<Meant> {
+  const { run, ports } = env;
+  // written on the task: every later reader of it has its order too
+  if (!await setOrder(ports.store, run.client, run.task.id, job)) {
+    return no("the answered order was not kept on the task");
+  }
+  return { env: { ...env, run: { ...run, task: { ...run.task,
+    jobNumber: job as NonNullable<typeof run.task.jobNumber> } } } };
 }
 
 /** The call's env, with the order it is for where a person had to say. */
@@ -120,6 +184,14 @@ export async function marketingOrderMeant(env: MarketingToolEnv,
   const { run } = env;
   const ref = named(tool, input);
   const client = (input as { client?: string }).client;
+  const filing = client === run.client
+    ? await unfiled(env, tool, input) : null;
+  if (filing) {
+    const [only, ...more] = filing.orders;
+    if (more.length === 0 && !filing.none) return given(env, only!);
+    const got = await meant(env, filing.artifact, filing.orders);
+    return "asked" in got ? no(got.asked) : given(env, got.job);
+  }
   if (!ref || client !== run.client) return { env };
   const stale = await closedSince(env);
   if (run.task.jobNumber !== undefined && !stale) return { env };
@@ -136,12 +208,7 @@ export async function marketingOrderMeant(env: MarketingToolEnv,
   if (orders.length === 0) return { env: at };
   const got = await meant(at, ref.artifact, orders);
   if ("asked" in got) return no(got.asked);
-  // written on the task: every later reader of it has its order too
-  if (!await setOrder(env.ports.store, run.client, run.task.id, got.job)) {
-    return no("the answered order was not kept on the task");
-  }
-  return { env: { ...env, run: { ...run, task: { ...bare,
-    jobNumber: got.job as NonNullable<typeof _j> } } } };
+  return given(at, got.job);
 }
 
 const DAY_MS = 86_400_000;

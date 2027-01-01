@@ -7,9 +7,10 @@ import { bare, filmOrder, read, readScript, rulesOf, scriptChecks }
   from './social-film-script.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { dataOf, FORM } from './talk-say.mjs';
-import { askerCheck, bossTalk, nextTalkId, verdictOf }
+import { askerCheck, checked, bossTalk, nextTalkId, verdictOf }
   from './talk-seat.mjs';
 import { atHome } from './talk-home.mjs';
+import { ruledText } from './talk-state.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 const WRITER = 'copywriter';
@@ -69,9 +70,9 @@ async function mended(a, say, asks) {
     `${HEARD}${event}\nThe director asked: ${asks}\n${ANSWER}`) };
 }
 
-/** The writer's one try at what was ruled: the script changes only where
- * the mend keeps the rules and the director, who asked, takes it. */
-async function ruledOn(a, say, ruling, talk) {
+/** The writer's one try at what was ruled: a rewrite that keeps the rules
+ * is set aside until the director, who asked, has read it. */
+async function ruledOn(a, ruling) {
   const { got } = a;
   const { script, reading, mendRefused: turned } = got;
   const why = await mendOnce(a, 'the manager ruled, and the ruling is '
@@ -83,14 +84,53 @@ async function ruledOn(a, say, ruling, talk) {
     throw new Refused(`film-script ruling not carried out: the mend broke ${
       why.join('; ')}: the script is held`);
   }
-  let taken;
-  try {
-    taken = await askerCheck(talk, (task) => say(DIRECTOR, 'confirm', task),
-      { script: got.script }, a.save);
-  } finally {
-    if (!taken) Object.assign(got, { script, reading });
-  }
+  if (got.script === script) return;
+  got.rewrite = { script: got.script, reading: got.reading };
+  Object.assign(got, { script, reading });
 }
+
+/** A rewrite made on the ruling and not yet read, as by a run that
+ * stopped, is what the director reads next: never bought again. */
+function ruledAct(run) {
+  const { got } = run;
+  const unread = (t) => got.rewrite?.on === ruledText(t);
+  // the script ruled on before, the one in hand after
+  let made = false;
+  const work = () => {
+    if (!made) return got.script;
+    made = false;
+    return inHand(got);
+  };
+  const act = onNewWork(work, async (order, t) => {
+    if (!unread(t)) await ruledOn(run, order);
+    made = true;
+  }, { free: true });
+  const takes = directorTakes(run, run.say);
+  // only new work gets here: filed as unread before anyone is asked
+  const reads = (t) => {
+    if (got.rewrite) got.rewrite.on = ruledText(t);
+    return takes(t);
+  };
+  // read even where the run that made it used the last try
+  return Object.assign(checked(act, reads), { unread });
+}
+
+/** The director reads the rewrite: taken on a yes, dropped on a no, kept
+ * to be asked about again where nothing was said. */
+const directorTakes = (a, say) => async (talk) => {
+  const { got } = a;
+  const had = talk.turns.length;
+  const yes = await askerCheck(talk, (task) => say(DIRECTOR, 'confirm',
+    task), { script: got.rewrite.script }, a.save);
+  if (yes) Object.assign(got, got.rewrite);
+  if (yes || !talk.turns.slice(had).some((x) => x.silent)) {
+    delete got.rewrite;
+  }
+  return yes;
+};
+
+/** The script in hand for the ruling: the unread rewrite, if one waits. */
+const inHand = (got) => got.rewrite?.script ?? got.script;
 
 const faultsOf = (got) => (got.reading ? buyerFaults(got.reading) : []);
 
@@ -124,12 +164,11 @@ export async function settleScript(a) {
     'film-script'), channel: 'film-seats', opener: DIRECTOR,
   answerer: WRITER, about: 'Read the script as its buyer',
   event: 'answerer', answer: JSON.stringify(got.script), save,
-  material: () => JSON.stringify(got.script),
+  material: () => JSON.stringify(inHand(got)),
   read: () => directorReads(got, say),
   again: (asks) => mended(run, say, asks),
   // a ruling is met by a new script that keeps the rules, or not at all
-  act: onNewWork(() => got.script,
-    (order, t) => ruledOn(run, say, order, t), { free: true }),
+  act: ruledAct({ ...run, say }),
   ...boss });
   if (t.state === 'confirmed' && got.unread) {
     delete got.unread;

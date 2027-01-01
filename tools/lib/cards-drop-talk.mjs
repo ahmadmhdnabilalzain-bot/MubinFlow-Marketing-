@@ -4,12 +4,12 @@
 // for three rounds, the manager above both rules whether the drop stands.
 import { keptRefused } from './lift-gate.mjs';
 import { acted, later } from './talk-outcome.mjs';
-import { atJob } from './cards-talk.mjs';
+import { atJob, takeUp } from './cards-talk.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { dataOf } from './talk-say.mjs';
 import { askerCheck, checked, receipt } from './talk-seat.mjs';
 import { doorSeats } from './talk-seats.mjs';
-import { HAVE_ASK, haveOf, LATER, settle } from './talks.mjs';
+import { FULL, haveOf, LATER, settle } from './talks.mjs';
 import { aloneOf } from './strict-answer.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
@@ -36,12 +36,16 @@ const answerAsk = (held, drops) => 'Your cards below were dropped. The '
   + `drop. ${AGREE_ASK}\n\n${dataOf({ drops })}`;
 /** How the dropper's read of the writer's answer begins. */
 export const DROP_READ = 'The writer ';
-const readAsk = (answer, agrees) => `${agrees
+// the dropper's read is its verdict on the drop, never a question
+const READ_ASK = 'Reply with one JSON object only: {"confirmed": true or '
+  + 'false, "words": "your own words, in full"}. '
+  + `${holds('approval', 'change')} ${FULL}`;
+export const readAsk = (answer, agrees) => `${agrees
   ? 'The writer agrees with your drop. confirmed true: you have that '
     + 'answer and the drop stands.'
   : 'The writer objects to your drop. confirmed true: you accept the '
     + 'objection and take the drop back; false: you hold the drop, and say '
-    + 'why.'} ${HAVE_ASK}\n\n${dataOf({ answer })}`;
+    + 'why.'} ${READ_ASK}\n\n${dataOf({ answer })}`;
 
 /** Whether the writer's own reply agrees; null where it does not say. */
 export function agreeOf(text) {
@@ -118,6 +122,7 @@ export async function answerDrops(lists, round, d, writerOf, talks) {
   for (const [dropper, dropped] of lists) {
     for (const [lens, mine] of byLens(dropped)) {
       const id = `${d.job}/drops-${round}-${lens}-${dropper}`;
+      takeUp(d, talks, id);
       const t = await talkOn(d, { id, dropper,
         writer: writerOf(mine[0].draft), mine }, talks);
       if (overturned(t)) for (const x of mine) back.add(x.id);

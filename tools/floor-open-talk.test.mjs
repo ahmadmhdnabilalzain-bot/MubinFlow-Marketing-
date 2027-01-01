@@ -47,28 +47,39 @@ test('a pass on a new piece with no maker words ends the talk',
       ['creative-director', 'It breathes now.']]);
   });
 
-test('a silent maker is asked three times, then held', async (t) => {
+/** `min` minutes after the second round. */
+const after = (min) => new Date(Date.parse('2026-01-02T00:00:00Z')
+  + min * 60_000).toISOString();
+/** The clock's times: 10, 50, 300 and 360 minutes after each call. */
+const DUE = [10, 60, 360, 720, 1080];
+
+test('a silent maker is asked once a due time, never dropped', async (t) => {
   const s = floor(t, () => '');
   await s.judge(1, 'crowded', 'Too crowded.');
-  const got = await s.judge(2, null, 'It breathes now.');
-  assert.equal(s.asked.length, 3);
-  assert.ok(held(got));
-  // nine minutes on it is not due: nobody is asked
-  await s.judge(3, null, 'It breathes now.', '2026-01-02T00:09:00Z');
-  assert.equal(s.asked.length, 3);
-  // past its time the silent maker is asked once, and no more that pass
-  await s.judge(3, null, 'It breathes now.', '2026-01-02T00:11:00Z');
-  assert.equal(s.asked.length, 4);
+  await s.judge(2, null, 'It breathes now.');
+  assert.equal(s.asked.length, 1, 'one asking a pass');
+  let got;
+  for (const [n, min] of DUE.entries()) {
+    await s.judge(3, null, 'It breathes now.', after(min - 1));
+    assert.equal(s.asked.length, n + 1, `not due at ${min - 1}`);
+    got = await s.judge(3, null, 'It breathes now.', after(min));
+    assert.equal(s.asked.length, n + 2, `due at ${min}`);
+    // it shows as held from its third silence, and is still asked
+    assert.equal(held(got), n >= 1, `at ${min}`);
+  }
 });
 
 test('each asking is filed before it is made', async (t) => {
   const s = floor(t, () => { throw new Error('run died'); });
   await s.judge(1, 'crowded', 'Too crowded.');
-  for (let n = 0; n < 3; n += 1) {
-    await assert.rejects(s.judge(2, null, 'Fine.'), /run died/);
+  await assert.rejects(s.judge(2, null, 'Fine.'), /run died/);
+  for (const [n, min] of DUE.entries()) {
+    assert.equal((await s.shelf.get('f1')).calls.length, n + 1);
+    await s.judge(3, null, 'Fine.', after(min - 1));
+    assert.equal(s.asked.length, n + 1, `not due at ${min - 1}`);
+    await assert.rejects(s.judge(3, null, 'Fine.', after(min)), /run died/);
+    assert.equal(s.asked.length, n + 2, `due at ${min}`);
   }
-  assert.ok(held(await s.judge(2, null, 'Fine.')));
-  assert.equal(s.asked.length, 3);
 });
 
 test('a pass the judge gave no words on is held, not left open',

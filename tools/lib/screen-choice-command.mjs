@@ -117,11 +117,12 @@ export async function screenChoiceCommand(orderFile, opts, io) {
     if (kept) { out.products.push(kept); continue; }
     const on = hashOfScreens(p.screens);
     const left = before.find((r) => r.product === p.name && r.on === on);
-    const held = { rounds: left?.rounds, talks: left?.talks ?? [] };
+    const held = { rounds: left?.rounds, talks: left?.talks ?? [],
+      choosing: left?.choosing };
     atHome(held.talks, { file: recordFile(orderFile) });
     held.save = () => save([...out.products, ...others(p.name),
       { product: p.name, on, views: [], rounds: held.rounds,
-        talks: held.talks }]);
+        talks: held.talks, choosing: held.choosing }]);
     const got = await chooseViews({ name: p.name, does: doesOf(order, p.name),
       screens: p.screens.map((s) => ({ ...s,
         bytes: fs.readFileSync(s.file) })) }, { ask, held });

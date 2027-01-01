@@ -69,7 +69,7 @@ describe("error logger", () => {
   it("is quiet when a unit succeeds", async () => {
     const out: string[] = [];
     const h: Handler = { plan: () => ({ needs: [], costCeilingMicros: 0 }),
-      run: async () => ({ ok: true }) };
+      run: async () => ({ ok: true, done: true }) };
     await logged("k", h, iso, (l) => out.push(l)).run(unit, ctx);
     expect(out).toEqual([]);
   });

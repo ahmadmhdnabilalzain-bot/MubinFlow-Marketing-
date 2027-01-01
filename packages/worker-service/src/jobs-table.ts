@@ -2,6 +2,7 @@
 // hour of the client's own time. A job's occurrence has a slot name; a
 // slot once done is not done again, and one the service missed while it
 // was down is made up as soon as it is back.
+import type { MarketingAgentId } from "@payroll/contract";
 import { daysBefore, localOf } from "./clock-time";
 
 export type JobRow = {
@@ -13,9 +14,10 @@ export type JobRow = {
   afterHours?: number;
   /** After a post: each mark, in hours, read in turn. */
   marks?: readonly number[];
-  /** Who is told when the job gives up or breaks. A job that only moves
-   * an order's steps on names none: the step's seat is told. */
-  agent?: string;
+  /** Who is told when the job gives up or breaks. A step that fails
+   * inside an order is told to that step's own seat (triage.ts); the
+   * loop that throws is told to this one. */
+  agent: MarketingAgentId;
 };
 
 export const JOBS: readonly JobRow[] = [
@@ -41,11 +43,14 @@ export const JOBS: readonly JobRow[] = [
   { id: "rival-study", agent: "marketing-strategist",
     every: "quarter", hour: 5,
     what: "Refresh the study of the rivals, each quarter" },
-  { id: "website-order", every: "order", hour: 0,
+  { id: "website-order", agent: "project-manager",
+    every: "order", hour: 0,
     what: "Take each website order to its next automatic step" },
-  { id: "logo-order", every: "order", hour: 0,
+  { id: "logo-order", agent: "project-manager",
+    every: "order", hour: 0,
     what: "Take each logo order to its next automatic step" },
-  { id: "search-order", every: "order", hour: 0,
+  { id: "search-order", agent: "project-manager",
+    every: "order", hour: 0,
     what: "Take each search and AI-visibility order to its next step" },
   { id: "social-order", agent: "project-manager",
     every: "order", hour: 0,
@@ -53,9 +58,11 @@ export const JOBS: readonly JobRow[] = [
   { id: "social-insights", agent: "social-media-manager",
     every: "order", hour: 0,
     what: "Read each social order's best posting hours, once a day" },
-  { id: "schedule-order", every: "order", hour: 0,
+  { id: "schedule-order", agent: "project-manager",
+    every: "order", hour: 0,
     what: "Take each scheduling and campaigns order to its next step" },
-  { id: "ads-order", every: "order", hour: 0,
+  { id: "ads-order", agent: "project-manager",
+    every: "order", hour: 0,
     what: "Take each ads management order to its next step" },
   { id: "ads-run", agent: "ppc-specialist",
     every: "order", hour: 0,

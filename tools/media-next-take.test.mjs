@@ -58,6 +58,11 @@ test('the take made after a late yes is judged', async () => {
   const talks = at('J1-pictures.talks.json');
   releaseFile(talks, '', 'clock', JSON.parse(fs.readFileSync(talks))[0].id,
     [], true);
+  // rule (c): each seat is due again an hour on from its last call
+  const aged = JSON.parse(fs.readFileSync(talks));
+  aged[0].calls.forEach((c) => { c.at = new Date(Date.parse(c.at)
+    - 61 * 60000).toISOString(); });
+  fs.writeFileSync(talks, JSON.stringify(aged));
   // the next take is in place by the run that gets the yes
   at('a.png', 'the next take');
   const before = { reviews: state.reviews.length, asks: state.asks.length };

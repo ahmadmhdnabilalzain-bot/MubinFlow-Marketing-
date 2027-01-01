@@ -2,6 +2,7 @@
 // local app in Chromium, the real comment reader and publish gate, a
 // made-up bakery. Nothing real is called, deployed, posted or mailed.
 // Run:  node --import tsx scripts/wave1-screens-live.ts <out-folder>
+import { openTeamRow } from "@payroll/contract";
 import fs from "node:fs";
 import { createServer } from "node:http";
 import os from "node:os";
@@ -59,7 +60,7 @@ async function fileMatters(folder: string) {
   await records.put("social-order", `${CLIENT}/DEMO-9`, { pieces: [{
     id: "p1", kind: "post", platform: "instagram", day: "2027-01-02",
     caption: { en: "Fresh bread every morning", ar: "" } }] });
-  await records.put("senior-queue", `${CLIENT}/DEMO-9/p1`, {
+  await openTeamRow(records, `${CLIENT}/DEMO-9/p1`, {
     client: CLIENT, order: "DEMO-9", piece: "p1", kind: "piece-held",
     seat: "account-manager", status: "open",
     at: "2026-12-22T08:00:00.000Z",

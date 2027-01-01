@@ -18,7 +18,8 @@ import { fileSource, replaced, sourceRemake, unmade }
 import { rowOn, rowsOff } from './held-file.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
-import { against, AGREED, disowned, UNREAD } from './talk-ruling.mjs';
+import { against, AGREED, disowned } from './talk-ruling.mjs';
+import { unanswered } from './talk-against.mjs';
 import { LATER, settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 import { aloneOf } from './strict-answer.mjs';
@@ -149,19 +150,6 @@ async function onOrder(ctx, agent, source, words) {
 const heard = (source, t) => `${source.at}\n${source.text}\n\n${
   t.turns.map((x) => `${x.by}: ${x.text}`).join('\n')}`;
 
-/** The maker's answer to a doubt, in its own words, and whether it
- * agrees; three askings at most, undefined where none could be read. */
-async function answerOf(ctx, source, t) {
-  for (let n = 0; n < ASKINGS; n += 1) {
-    const text = await say(ctx, source.maker, 'used-answer', 'A colleague '
-      + `questions your document.\n\n${heard(source, t)}\n\nAnswer one `
-      + 'JSON object: {"wrong":true|false (true: the point is right and '
-      + 'your document must be corrected),"words":"your answer"}.');
-    const got = wrongSaid(text);
-    if (got) return got;
-  }
-}
-
 /** A maker's answer to a doubt, said alone, else undefined. */
 export function wrongSaid(text) {
   const got = aloneOf(String(text));
@@ -170,19 +158,24 @@ export function wrongSaid(text) {
     ? { wrong: got.wrong, words } : undefined;
 }
 
-/** The maker's turn: its own words. What code makes of its answer is an
- * event beside them, and nothing more is asked of it after that. */
+/** The maker's turn: its own words, asked once by the talk's clock; no
+ * readable answer holds the talk. Where it agrees, that is an event beside
+ * its words, and nothing more is asked of it after that. */
 async function makerSays(ctx, source, t) {
   if (disowned(t)) return LATER;
-  const got = await answerOf(ctx, source, t);
-  const fact = !got ? `${source.maker}${UNREAD} in ${ASKINGS} askings`
-    : got.wrong && `${source.maker}${AGREED}${got.words}`;
-  if (fact) {
-    t.turns.push({ by: t.to, kind: 'event', text: fact,
+  const got = await askOrSilent(t, t.to, () => say(ctx, source.maker,
+    'used-answer', 'A colleague questions your document.\n\n'
+    + `${heard(source, t)}\n\nAnswer one JSON object: {"wrong":true|false `
+    + '(true: the point is right and your document must be corrected),'
+    + '"words":"your answer"}.'), wrongSaid, ctx.save);
+  if (got === LATER) return LATER;
+  if (got.wrong) {
+    t.turns.push({ by: t.to, kind: 'event',
+      text: `${source.maker}${AGREED}${got.words}`,
       at: new Date().toISOString() });
     await ctx.save?.();
   }
-  return got?.words ?? LATER;
+  return got.words;
 }
 
 /** The producer's own dispute on a source, still to be ended. */
@@ -303,7 +296,10 @@ export async function producerSays(ctx, artifact, agent, document,
     if (stale) return stale;
     // a ruled source its maker has still to meet is taken up again
     const owed = PRODUCER[name] ? undefined : unmade(talks, base);
-    const [refused] = owed ? [] : against(talks, said.at);
+    // the producer's own unanswered doubt still goes to its maker
+    const mine = openDoubt(talks, sources[i], agent);
+    const [refused] = owed ? [] : against(talks.filter((t) =>
+      !(t === mine && unanswered(t))), said.at);
     const doubt = (owed ?? openDoubt(talks, sources[i], agent))?.question
       ?? (said.wrong ? said.words : undefined);
     const { words, why } = refused || !doubt

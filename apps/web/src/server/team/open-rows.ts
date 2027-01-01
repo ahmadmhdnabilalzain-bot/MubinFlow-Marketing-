@@ -1,6 +1,8 @@
 // Every open row of every agent's matter, on the team's screen: a row
 // that only an agent is asked about is still seen by a person when that
 // agent cannot answer.
+import { MARKETING_JOB_PATTERN }
+  from "@payroll/contract";
 import type { MarketingAlarm } from "@payroll/contract";
 import {
   marketingRowAtPerson, marketingRowOpen, marketingRowWaits,
@@ -37,7 +39,8 @@ export type OpenRow = { client: string; subject: string;
   /** A date row's offered slot, as its field takes it. */
   offered: string };
 
-const ORDER = /\b(C-\d{4}-J\d{3}|INT-[\w-]+|J-[\w-]+)/;
+const ORDER = new RegExp(
+  `\\b(${MARKETING_JOB_PATTERN}|INT-[\\w-]+|J-[\\w-]+)`);
 /** Our own matters are filed under this client. */
 const OWN = "us";
 

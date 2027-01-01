@@ -395,7 +395,6 @@ export function jobFailed(job: string, client: string, at: string,
  * cleared once it runs again. */
 async function brokenRow(e: JobEnv, row: JobRow, client: string,
   at: string, x?: unknown): Promise<void> {
-  if (row.agent === undefined) return;
   const key = `${client}/step/${row.id}`;
   if (x === undefined) return clearMatter(e, key);
   await stoppedMatter(e, key, { client, kind: "triage", at,

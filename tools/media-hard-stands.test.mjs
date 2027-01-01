@@ -37,8 +37,13 @@ test('a hard stands: asked once more, the row says who, a make closes',
     const a = { out: path.join(dir, 'r.md'), job: 'J1', step: 's', order,
       role: 'creative-director', maker: 'film-editor', piece: 'p1',
       media: [media] };
-    const run = (verdict) => mediaTalk({ a, say,
-      text: `Judged.\nVerdict: ${verdict}`, returned: verdict !== 'pass' });
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    // each run comes once every seat's wait is over (6 h at most)
+    const run = (verdict) => {
+      t.mock.timers.tick(360 * 60_000);
+      return mediaTalk({ a, say, text: `Judged.\nVerdict: ${verdict}`,
+        returned: verdict !== 'pass' });
+    };
     const rows = () => JSON.parse(fs.readFileSync(order, 'utf8')).approvals
       ?? [];
     let got;
@@ -55,9 +60,12 @@ test('a hard stands: asked once more, the row says who, a make closes',
     const before = asked.length;
     got = await run('returned');
     assert.equal(got.talk.state, 'confirmed');
-    // each side that still owes its yes is asked once, nobody else
+    // only the side that still owes its yes is asked: the maker's yes was
+    // taken while the other was held, and is kept
     assert.deepEqual(asked.slice(before).map((x) => x.split(':')[0]),
-      ['creative-director', 'film-editor']);
+      ['creative-director']);
+    assert.ok(got.talk.turns.some((x) => x.kind === 'confirm'
+      && x.by === 'film-editor'));
     assert.equal(rows().length, 1);
     assert.match(rows()[0].why, /film-editor makes/);
     assert.match(rows()[0].why, /Hand it in with: /);
