@@ -30,8 +30,16 @@ describe("brand source", () => {
   it("refuses a brand with no logo or colour", () => {
     const { logo: _l, ...noLogo } = existing;
     expect(MarketingBrandSource.safeParse(noLogo).success).toBe(false);
-    expect(MarketingBrandSource.safeParse({ ...existing, colours: [] })
+    // a logo read off a site has colours to read with it
+    const site = { ...existing,
+      logo: { file: "client/logo.svg", from: "current-site" } };
+    expect(MarketingBrandSource.safeParse({ ...site, colours: [] })
       .success).toBe(false);
+  });
+  it("takes an uploaded logo with no colours yet: the file has them", () => {
+    const r = MarketingBrandSource.safeParse({ ...existing, colours: [] });
+    expect(r.success).toBe(true);
+    expect(marketingBrandKept(r.data!)).toMatchObject({ colours: [] });
   });
   it("lets a confirmed existing brand through", () => {
     expect(marketingBrandSourceProblems(existing)).toEqual([]);

@@ -149,7 +149,10 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
         target: "WhatsApp 0501234567" }] } : {}),
       sector: SECTOR,
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
-      brandSource: { kind: "none" },
+      // a logo they gave is their brand, as the seat records it
+      brandSource: file ? { kind: "existing", logo: { file,
+        from: "client-upload" }, colours: [], fonts: [], tone: [],
+      confirmedByClient: true } : { kind: "none" },
       ...(service === "organic-social" ? { benchmarks: [{
         handle: "@walkcafe", platform: "instagram", ...seen }],
       social: { material: ["shop photos"], music: "calm",
