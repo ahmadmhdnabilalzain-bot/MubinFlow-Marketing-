@@ -3,6 +3,7 @@
 // own seat, the "received and usable" talk, and a talk file on disk.
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
+import { verdictInPlace } from './talk-asker.mjs';
 import { isSilence } from './seat-silence.mjs';
 import { stillHolds } from './talk-state.mjs';
 import { HONEST } from './strict-answer.mjs';
@@ -96,6 +97,13 @@ async function toRead(t) {
  * nobody was asked. */
 export async function askerCheck(t, ask, work, save, by = t.asker) {
   await toRead(t);
+  const given = verdictInPlace();
+  if (given) {
+    t.turns.push(turn(t, given.yes ? 'confirm' : 'again', given.words,
+      { by: t.ruler, takes: true,
+        ...(given.yes ? {} : { refusal: true }) }));
+    return given.yes;
+  }
   const v = await askUntil(t, t.asker,
     () => ask(`${FORM.confirm}\n${dataOf(work)}`), verdict, save, true);
   // not to be asked now: nobody was silent, and nothing is written

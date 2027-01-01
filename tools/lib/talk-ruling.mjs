@@ -6,7 +6,7 @@ import { asRuling } from './ruling-model.mjs';
 import { askUntil, NotDue, recorded, stillWaits }
   from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
-import { askerOwes, askerSpent, muteKept, owedCheck }
+import { askerOwes, askerSpent, inPlaceOfAsker, muteKept, owedCheck }
   from './talk-asker.mjs';
 import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
   tookBack } from './talk-second.mjs';
@@ -339,11 +339,30 @@ export function failedTries(t) {
     ...out.map((why, i) => `try ${i + 1}: ${why}`)].join('; ');
 }
 
-/** A wake for the silent asker: the same work, one asking; past its
- * wakes the manager answers on that work. */
+/** The one above reads `made` in the silent asker's place: its yes or no
+ * goes through the caller's own check, so a yes applies the work and a no
+ * is a try, as the asker's own would. The ruling itself is not ruled
+ * again. */
+async function forAsker(r, t, spec, at, file, act, made) {
+  const now = structuredClone(t);
+  const q = secondAsk(now, await workNow(spec));
+  const got = await answered(now, spec, q.shown, file, takeBackOf, q.ask);
+  if (got === LATER) return LATER;
+  if (!got) {
+    return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
+      { silent: true });
+  }
+  const yes = await inPlaceOfAsker({ yes: got.takeBack, words: got.words },
+    () => act.check(now, made.words));
+  if (yes) return r.marketingTalkActed(now, made, at());
+  return unmet(now, undefined, at(), spent(now));
+}
+
+/** A wake for the silent asker: the same work, one asking; after its
+ * silences the one above reads that work. */
 async function recheck(r, t, spec, at, file, act) {
-  if (askerSpent(t)) return again(r, t, spec, at, file);
   const { made } = owedCheck(t);
+  if (askerSpent(t)) return forAsker(r, t, spec, at, file, act, made);
   const now = structuredClone(t);
   let yes;
   try { yes = await act.check(now, made.words); } catch (e) {

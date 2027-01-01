@@ -1,7 +1,8 @@
 // The film script and the ideas after a ruling that does not let them
 // stand: acted on only by new work that passes its checks, made by a maker
 // given the ruling's words; else held, with nothing bought after it.
-import { jobTalks } from './lib/had-testkit.mjs';
+import { questionDecided, workDecided } from './lib/ruling-model.mjs';
+import { jobTalks, tookIt } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -65,6 +66,11 @@ const film = (rewrite, buyer = onRuled, check = YES) => {
     ask: async (q) => {
       w.asks.push(q.task);
       if (q.task.includes('<post>')) return json(buyer(q.task));
+      // asked to read the rewrite in the director's place: yes
+      if (w.yes && /takeBack/.test(questionDecided() ?? '')) {
+        w.read = JSON.stringify(workDecided());
+        return json(JSON.parse(tookIt('It does.')));
+      }
       if (!asksCheck(q)) return verdict(q);
       // the director's reading of the script the buyer faults, not a check
       if (!q.task.includes('Loaves at 6.')) return json(YES);
@@ -272,11 +278,16 @@ test('film: after four silences the manager reads the one rewrite',
     const w = film((task) => script(task.includes(RULING)
       ? 'Loaves at 6.' : 'Bread by 6.'), onRuled, {});
     for (let n = 0; n < 4; n += 1) { await w.run(); later(361); }
-    const before = w.asks.length;
+    w.yes = true;
     await w.run();
-    const rulings = w.got.talks[0].turns.filter((t) => t.kind === 'ruling');
-    assert.deepEqual([rulings.length, w.ruled()], [2, 1]);
-    assert.ok(w.asks.slice(before).some((t) => t.includes('Loaves at 6.')));
+    // the manager's yes or no stands as the asker's: no second ruling
+    const { turns } = w.got.talks[0];
+    const rulings = turns.filter((t) => t.kind === 'ruling');
+    const read = turns.filter((t) => t.takes);
+    assert.deepEqual([rulings.length, w.ruled(), read.length], [1, 1, 1]);
+    assert.ok(w.got.talks[0].acted, 'the yes applies the rewrite');
+    // the manager read the rewrite itself
+    assert.ok(w.read.includes('Loaves at 6.'), w.read);
   });
 
 test('ideas: the asker\'s yes is on the talk in its own words', async () => {

@@ -9,11 +9,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, tookIt } from './lib/had-testkit.mjs';
 import { previewTalk } from './lib/preview-talk.mjs';
 import { studyReport } from './lib/study-talk.mjs';
 import { main } from './media-review.mjs';
-import { workDecided } from './lib/ruling-model.mjs';
+import { questionDecided, workDecided } from './lib/ruling-model.mjs';
 
 const RULING = 'Show the cup on its own.';
 const SILENT = '{}';
@@ -35,6 +35,8 @@ const decidedOn = () => {
     .map((f) => (typeof f === 'string' ? fs.readFileSync(f, 'utf8')
       : String(f.bytes)))].join('\n');
 };
+// true where the manager is asked to read in the asker's place
+const readsInPlace = () => /takeBack/.test(questionDecided() ?? '');
 const swallow = (p) => p.catch((e) => {
   if (e.name !== 'TalkHeld') throw e;
 });
@@ -48,7 +50,9 @@ async function preview() {
     if (/"confirmed"/.test(t)) return { text: had('I have it.') };
     if (/"stands"/.test(t)) {
       w.manager.push(decidedOn());
-      return { text: ruled(RULING, false) };
+      // asked to read in the judge's place: yes
+      return { text: readsInPlace() ? tookIt('It does.')
+        : ruled(RULING, false) };
     }
     if (/"settled"/.test(q.task)) {
       w.checks.push(q.task);
@@ -86,6 +90,14 @@ test('preview: the words wait unread and are not written again',
     assert.ok(w.talk().acted, JSON.stringify(w.talk().turns));
   });
 
+/** The manager's yes or no stands as the asker's: on the talk once, with
+ * no second ruling. */
+function readInPlace(talk) {
+  assert.equal(rulings(talk), 1, JSON.stringify(talk.turns));
+  assert.equal(talk.turns.filter((x) => x.takes).length, 1);
+  assert.ok(talk.acted, 'the yes applies the work');
+}
+
 test('preview: after four silences the manager reads the words',
   async (tc) => {
     const later = clock(tc);
@@ -95,7 +107,7 @@ test('preview: after four silences the manager reads the words',
     later();
     await w.run();
     assert.equal(w.writes, 1);
-    assert.equal(rulings(w.talk()), 2);
+    readInPlace(w.talk());
     assert.ok(w.manager.slice(before)
       .some((x) => x.includes('A cup alone on a table.')));
   });
@@ -115,7 +127,8 @@ function study() {
     }
     if (task.includes('did not agree') || task.includes('"stands"')) {
       w.manager.push(decidedOn());
-      return { text: ruled('Look at the hook.', false) };
+      return { text: readsInPlace() ? tookIt('It does.')
+        : ruled('Look at the hook.', false) };
     }
     if (task.includes('The ruling on the reel sheets')) {
       w.checks.push(task);
@@ -155,7 +168,7 @@ test('study: after four silences the manager reads the new sheets',
     const before = w.manager.length;
     await w.run();
     assert.equal(w.bought(), 1);
-    assert.equal(rulings(w.talk()), 2);
+    readInPlace(w.talk());
     assert.ok(w.manager.slice(before)
       .some((x) => x.includes('watch for the ruling')));
   });
@@ -177,7 +190,8 @@ async function media() {
       units: { tokensIn: 1, tokensOut: 1 } });
     if (q.task.includes('"stands"')) {
       w.manager.push(decidedOn());
-      return say(ruled('Recut it.', false));
+      return say(readsInPlace() ? tookIt('It does.')
+        : ruled('Recut it.', false));
     }
     if (q.task.includes('this ruling')) {
       w.ruled = true;
@@ -236,7 +250,7 @@ test('media: after four silences the manager reads the same take',
     for (let n = 0; n < 4; n += 1) { await w.run(); later(); }
     const before = w.manager.length;
     await w.run();
-    assert.equal(rulings(w.talk()), 2, JSON.stringify(w.talk().turns));
+    readInPlace(w.talk());
     assert.ok(w.manager.slice(before)
       .some((x) => x.includes('the next take')));
   });

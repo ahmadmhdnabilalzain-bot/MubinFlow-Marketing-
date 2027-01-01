@@ -1,10 +1,24 @@
 // The one who asked and says nothing about new work on a ruling (LEDGER
 // 5dp): a silent seat like any other. The work is kept on the talk, the
-// clock asks about that work with no new make, and after three silent
-// wakes the manager has it. A no is never a silence.
+// clock asks about that work with no new make, and after four silences,
+// each with its whole wait, the manager reads it in the asker's place:
+// its yes or no is the asker's. A no is never a silence.
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { sinceRelease } from './talk-manager.mjs';
 
-const WAKES = 3;
+const SILENCES = 4;
+const standIn = new AsyncLocalStorage();
+
+/** `run()`, the asker's check in it answered by `verdict` ({ yes, words })
+ * the one above has already given. */
+export const inPlaceOfAsker = (verdict, run) => standIn.run(verdict, run);
+
+/** That verdict, in the check now running, or undefined. */
+export const verdictInPlace = () => standIn.getStore();
+
+/** A yes or no on the work: the asker's, or one given in its place. */
+const answer = (t, x) => (x.by === t.asker || x.takes === true)
+  && (x.kind === 'confirm' || x.kind === 'again') && !x.silent;
 
 /** The turn that keeps what was made and not yet read, if any. Only the
  * asker's own no on the work ends that; having a later ruling does not. */
@@ -13,7 +27,7 @@ function kept(t) {
   const now = sinceRelease(t);
   const at = now.findLastIndex((x) => x.made);
   const after = at < 0 ? [] : now.slice(at + 1);
-  const over = after.some((x) => x.by === t.asker && x.kind === 'again'
+  const over = after.some((x) => answer(t, x) && x.kind === 'again'
     && x.refusal);
   return at < 0 || over ? {} : { turn: now[at], after };
 }
@@ -26,17 +40,17 @@ export const askerOwes = (t) => {
   return !!turn && !after.some((x) => x.reasked);
 };
 
-/** True where this wake is one more than the manager is left out of. The
- * manager is asked once; after that the work waits for the asker, at the
- * clock's times, without end: a silence is never a try. */
+/** True where the asker has been silent on made work four times since its
+ * last answer and the fourth wait is out. A call that failed or was not
+ * due files no silence, so it counts for nothing. */
 export function askerSpent(t) {
+  if (!kept(t).turn) return false;
   const now = sinceRelease(t);
-  const { turn } = kept(t);
-  if (!turn) return false;
-  const first = now.findIndex((x) => x.made);
-  const on = now.slice(first);
-  return !on.some((x) => x.kind === 'ruling')
-    && on.filter((x) => x.reasked).length > WAKES;
+  const on = now.slice(now.findLastIndex((x) => answer(t, x)) + 1);
+  // only a check's silence on made work carries it, the asker's or taker's
+  const mute = on.filter((x) => x.silent && x.made);
+  return mute.length >= SILENCES
+    && on.slice(on.indexOf(mute[SILENCES - 1])).some((x) => x.reasked);
 }
 
 /** The silent turn a check of `now` added since `had` turns, stamped with
