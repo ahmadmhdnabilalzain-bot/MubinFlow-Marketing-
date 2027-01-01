@@ -29904,6 +29904,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/calendar-numbers.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A new version of an order's calendar never drops the ",
+    "number of a slot"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/changes-post.ts",
    "rules": 2,
    "kinds": "all",
@@ -30495,6 +30510,23 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/marketing/services/date-row.test.ts"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/doc-pick.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A slot's work never takes another slot's document: it ",
+    "would build on"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/one-finder.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/task-built-o",
+     "rder.test.ts"
+    ]
    ]
   },
   {

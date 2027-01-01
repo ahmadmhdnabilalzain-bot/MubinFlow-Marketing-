@@ -233,7 +233,7 @@ export function createService(o: ServiceOptions) {
     for (const d of await marketingSilenceSweep(host.ports, client,
       now.at, win)) report.pieces.push({ ...d, client });
     for (const m of await marketingMakePosts(host.ports.store, client,
-      now.at)) {
+      now.at, host.finishing?.bind(host))) {
       if (m.post) report.posts.push({ client, slot: m.slot,
         platform: m.platform, post: m.post });
       else if (m.noFile) report.waiting.push({ client,
