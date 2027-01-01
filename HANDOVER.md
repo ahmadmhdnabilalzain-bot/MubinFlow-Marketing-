@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2027-01-01T00:58Z
+Updated: 2027-01-01T02:38Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 and task 3 are on main, nine proofs there passed; two mends are open. File
@@ -35,7 +35,7 @@ stands here or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 1 JANUARY 2027, 00:58Z
+## NOW, 1 JANUARY 2027, 02:38Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, its
   tree equal to the version checked (4165e32c28, 77 parts of 77 green) and
@@ -45,22 +45,21 @@ stands here or in the files below.
   52976420617, second start: 77 of 77 green at 16:36Z.
 - THREE MENDS go in before they are done, all from task 4's 920c6363e8. None
   is ready; the independent looks sent each back:
-  1. First chat, `claude/w-chat-gates` 59acb7339c (2gk4rTo8o345jBYriQ).
-  Ruled: a must is never closed by repeating; code never judges meaning: the
-  closing reader does; "no licence" where the sector needs one keeps payment
-  SHUT, one row to the team; a permit answered as none is true: it closes,
-  one row, holds nothing (4gk). Two looks passed its rules (200 chats). Owed:
-  18 journeys and 48 web tests whose scripted client gives no licence number
-  and no logo file (give them, never loosen), "settled" on an old row.
-  2. Talks. THE RULE stands at the head of `talk-calls.ts`. packages/ is
-  done: `claude/w-talk-tests` 5e1be31940, looked at, green, rerun by the
-  lead. tools/: `claude/w-talk-whole` (2fPSbuzpABQ3phnLpj) merges it; ALL
-  tools tests gave 94 reds in 51 files: sorted by cause now (this box, a
-  clock derived from the rule, or a real fault); the meaning never moves.
-  Then the looker's own walk again on the joined head.
-  3. A ruler's words, `claude/w-talk-asks` ddd92e0dc7 (2ejoSGLxYuHDmuktdC):
-  that order's brief, words and change requests are read; a ruling without an
-  order is held. Its whole runs go. Owed: merge 5e1be31940, its report.
+  1. First chat, `claude/w-chat-gates` 5c57372707 (2gk4rTo8o345jBYriQ).
+  Ruled: a must is never closed by repeating; code never judges meaning; "no
+  licence" where the sector needs one keeps payment SHUT, one row; a permit
+  answered as none closes, one row, holds nothing (4gk); an answer changed
+  with no new yes opens nothing: EVERY writer refuses or reopens. Two looks
+  passed its rules. Owed: that writers' test, launch walks, journeys, runs.
+  2. Talks. THE RULE stands at the head of `talk-calls.ts`. packages/:
+  `claude/w-talk-tests` 5e1be31940, done. tools/: `claude/w-talk-whole`
+  6424259551 (2fPSbuzpABQ3phnLpj). Check run 53070738771 on its 21bb262222
+  lists what is left: the app did not build (tsx loaded in tools/lib), the
+  take-back, a kill at the last yes. Then the looker's walk once more.
+  3. A ruler's words, `claude/w-talk-asks` 74c0138dac (2ejoSGLxYuHDmuktdC).
+  Its look: not yet; nine points with rulings are with it: only that
+  order's words, dated and with their state; never "has written nothing"
+  when that is untrue; an order that cannot be told: held, one row.
 - The check now has 81 parts: package suites over 24 shards, 50f4702169.
 - The limit of running sessions of the account is shared with their jewelry
   project (never touched). A worker that gets no machine is asked again by a
@@ -72,22 +71,21 @@ stands here or in the files below.
   date, not the product: a stand-in seat gives its points, a silent one
   carries the mark `noAnswer`, an order is placed without the old tiers.
 - Task 4: `claude/w-every-task-2` 6afa8cf88d: 960 tasks listed. An
-  independent look asked for more; `claude/w-task-doors` 4fb6452c53 (an
+  independent look asked for more; `claude/w-task-doors` a0fe43d5e6 (an
   agent inside the lead's session, tree rev4): one door for each kind of
-  task, rows that close only with their own work; a calendar id is given
-  once per client and every lookup checks the order; proofs in docs/proof,
-  `w-task-doors-run` and `w-two-orders-run`.
-  Owed: host-prod whole, an independent look. Then
-  the three mends and the doors join into w-every-task-2: quick doors, proof
-  on that head, one pull request, check, merge, proof on main. Tell the
-  owner of the duties no step does (private notes).
-- Task 5: `claude/w-clean-code` e3ad506c23 (2dqaQxp1hYZsZcdyPA) holds
-  w-clean-own-order and w-clean-names. The second look
-  (2dZBSRezTd2M5ezsYT): not yet: one red and a list, both with the builder;
-  the looker runs web, host-prod and worker-service whole. Joined last,
-  after task 4: own check, merge, proof. A thing stays only with a live
-  caller, a sold line or an order; skills/ is not touched (and is no
-  caller); kept screens: Insurance Brokers and Projects only (5do).
+  task; a calendar id is given once per client. Its look: not yet; ruled: a
+  task carries its opener's order; ONE function says same order, yes, no or
+  unknown; unknown waits with one row, never guessed, never lost; random
+  orders as a test. Then the same looker, then the three mends and the
+  doors join into w-every-task-2: quick doors, proof on that head, one pull
+  request, check, merge, proof on main. Tell the owner of the duties no
+  step does (private notes).
+- Task 5: `claude/w-clean-code` 8d996ee028 (2dqaQxp1hYZsZcdyPA) holds
+  w-clean-own-order and w-clean-names. The looker (2dZBSRezTd2M5ezsYT) has
+  run every suite: two lists are with the builder, then a short third look.
+  Joined last, after task 4: own check, merge, proof. A thing stays only
+  with a live caller, a sold line or an order; skills/ is not touched (and
+  is no caller); kept screens: Insurance Brokers and Projects only (5do).
 - DATES: rows 5el, 5em, 5eo (`org/ledger-debt.json`) and 5do
   (`org/old-ways.json`) are due 1 January: red from the 2nd. At the join
   close what is done and re-date the rest the way the test allows.
