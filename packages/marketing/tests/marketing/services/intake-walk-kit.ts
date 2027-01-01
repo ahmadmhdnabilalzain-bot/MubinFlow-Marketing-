@@ -1,5 +1,6 @@
 // The walk's world: dice, what a client says, files whose words matter
 // and whose reads are slow, fail or never end, and what must always hold.
+import { marketingChatKey } from "@payroll/contract";
 import { marketingListMissing, marketingRecordOf }
   from "../../../src/marketing";
 import { marketingMustRuled }
@@ -124,14 +125,17 @@ export async function deskResumes(c: Walked) {
   }
 }
 
-/** Another tab sends a message to a chat that still owes an answer:
- * the chat's own reply, and the words count as the client's. */
+/** Words from another tab land on a chat that still owes an answer. */
 async function movedOn(c: Walked) {
-  const st = await c.record();
-  if (st.turns.at(-1)?.from !== "client") return;
-  const words = `One more thing, number ${c.sent.words.length}.`;
-  c.sent.words.push(words);
-  await c.h.chat.plain(CLIENT, words);
+  const key = marketingChatKey(CLIENT, "website");
+  const had = await c.store.get(CLIENT, "intake-chat", key);
+  const last = had.ok ? had.record.turns.at(-1) : undefined;
+  // on an approved chat a client's words reopen it: never written so
+  if (had.ok && had.record.status === "open" && last?.from === "client") {
+    await c.store.replace(CLIENT, "intake-chat", { ...had.record,
+      turns: [...had.record.turns, { ...last, text: "One more thing." }],
+    }, had.version);
+  }
 }
 
 /** Looks, and sometimes presses Approve or lands another act, before
