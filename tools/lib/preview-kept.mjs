@@ -2,6 +2,7 @@
 // row of a concept with no make left, and the print a pass is kept under.
 import fs from 'node:fs';
 import path from 'node:path';
+import { anyLeftToClock } from './talk-left.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { recordMade } from './picture-record.mjs';
 import { fitting, mayBuy, pendingOf, print, releasedNote, spentRow }
@@ -29,11 +30,13 @@ export const gateAt = (c, i, k) => ({ job: i.job, dir: k.dir,
   root: i.jobsRoot ?? process.env.MF_JOBS_ROOT, piece: `concept ${c.id}` });
 
 /** Held with no make left to buy: the Account Manager's one row. */
-export function told(c, i, k, reasons) {
+export async function told(c, i, k, reasons) {
   const gate = k.paid.gate?.drawn === k.drawn;
   if (!k.ruled && !gate && mayBuy(k.paid, k.drawn, k.talks())) return;
   // a take the paid door holds has the door's row
   if (pendingOf(k.paid, k.drawn)) return;
+  // and a talk the clock can still move has its own
+  if (await anyLeftToClock(k.talks())) return;
   const note = releasedNote(k.paid);
   if (note && !reasons.includes(note)) reasons.push(note);
   spentRow({ ...spentAt(c, i, k), ledger: k.paid.file,

@@ -16,3 +16,11 @@ export async function leftToClock(t, at) {
   return marketingTalkParties(t)
     .some(({ who }) => marketingTalkNotYet(t, who, at));
 }
+
+/** True where a talk of `talks` keeps its own row for the clock: a road
+ * files none beside it. */
+export async function anyLeftToClock(talks) {
+  const now = new Date().toISOString();
+  const left = await Promise.all(talks.map((t) => leftToClock(t, now)));
+  return left.some(Boolean);
+}
