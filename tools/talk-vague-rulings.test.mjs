@@ -25,21 +25,49 @@ test('the ask of every side names the test', () => {
   assert.match(HAVE_ASK, /exactly what you will change and how/);
 });
 
+const NEXT = JSON.stringify({ confirmed: false,
+  words: 'Which of the two boxes do you mean?' });
+const rulingTurns = (t) => t.turns.filter((x) => x.kind === 'ruling');
+/** Who asked the question each ruling after the first answers. */
+const askedFor = (t) => t.turns.flatMap((x, i) => (x.kind === 'ruling'
+  ? [t.turns.slice(0, i).findLast((y) => y.kind === 'again').by] : []))
+  .slice(1);
+
 for (const vague of VAGUE) {
   test(`"${vague}" leads to no work and back to the manager`, async () => {
-    const rulings = [], shown = [];
-    const t = await settle(filed(), { id: 'J/x', channel: 'app-look',
+    const shown = [], talks = filed();
+    let rulings = 0, made = 0;
+    let now = Date.parse('2027-01-01T00:00:00.000Z');
+    const at = () => new Date(now).toISOString();
+    const spec = { id: 'J/x', channel: 'app-look',
       opener: 'creative-director', answerer: 'web-developer',
       about: ABOUT, answer: 'It fits.', save: () => {},
       material: () => 'the page',
       read: async () => ({ settled: false, words: 'It is still cut.' }),
       again: async () => 'It still fits.',
-      rule: async (x) => { rulings.push(x); return ruled(vague, false); },
-      have: async (who, x) => { shown.push(x.answer); return unclear; } });
+      rule: async () => { rulings += 1; return ruled(vague, false); },
+      // the maker's question after the third ruling is a new one
+      have: async (who, x) => {
+        shown.push(x.answer);
+        if (who === 'web-developer') made += 1;
+        return who === 'web-developer' && made > 1 ? NEXT : unclear;
+      } };
+    const t = await settle(talks, spec, at);
     assert.notEqual(t.state, 'confirmed');
-    assert.equal(rulings.length, 2);
+    // rule (a): a new question is new matter, three rulings in one pass;
+    // the third answers the other side, not the same asking again
+    assert.equal(rulings, 3);
+    assert.deepEqual(askedFor(t), ['creative-director', 'web-developer']);
     assert.match(shown.at(-1), /You asked: I cannot do this/);
-    assert.ok(!t.turns.some((x) => x.kind === 'confirm'));
+    // rule (a): past the rounds the next new question waits
+    assert.equal(rulingTurns(await settle(talks, spec, at)).length, 3);
+    assert.equal(rulings, 3);
+    // and once it is due the manager rules once more
+    now += 11 * 60_000;
+    const due = await settle(talks, spec, at);
+    assert.equal(rulings, 4);
+    assert.notEqual(due.state, 'confirmed');
+    assert.ok(!due.turns.some((x) => x.kind === 'confirm'));
   });
 }
 
