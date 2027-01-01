@@ -17,6 +17,8 @@ const TAKES_IN = [/\/services\/consent-[a-z-]+\.ts$/,
   /\/services\/intake-chat(-[a-z]+)?\.ts$/,
   /\/services\/intake-(needs|material-door)\.ts$/,
   /\/services\/toolhost-material\.ts$/, /\/ports\/collections\.ts$/,
+  // picks which upload is their logo line's; its use is logo-host's door
+  /\/services\/intake-logo-file\.ts$/,
   /runner\/src\/intake-agents\.ts$/];
 
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true })

@@ -2,7 +2,8 @@
 // "settled: <what it stands on>"; any other leaves it open and the client
 // is told. A consent is the client's own.
 import { MARKETING_INTAKE_SERVICES, marketingChatKey,
-  type MarketingIntakeChatState } from "@payroll/contract";
+  marketingClientLine, type MarketingIntakeChatState }
+  from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingAskAnswer, marketingAskGiven } from "./asked-row";
 import { marketingKeyedId } from "./common";
@@ -89,9 +90,8 @@ export async function marketingMustRuled(store:
 
 /** In the language the client wrote in. */
 const still = (words: string, question: string) =>
-  /\p{Script=Arabic}/u.test(words)
-    ? `ما زلنا نحتاج هذا منك قبل الدفع: ${question}`
-    : `We still need this from you before payment: ${question}`;
+  marketingClientLine("intake-musts.still", { question })[
+    /\p{Script=Arabic}/u.test(words) ? "ar" : "en"];
 
 /** The chat and the line a row waits on, if it is a must's row. */
 async function waiting(store: MarketingStore, client: string, id: string) {

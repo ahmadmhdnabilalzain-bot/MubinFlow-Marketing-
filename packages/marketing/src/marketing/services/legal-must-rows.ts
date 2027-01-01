@@ -1,7 +1,7 @@
 // A must a chat could not close (5dq): one row for our team, before
 // payment, with their words and our question. "We have none" to the
 // licence goes at once, and the client is told what is waited for.
-import { marketingPeriodFrom, marketingPeriodKey,
+import { marketingClientLine, marketingPeriodFrom, marketingPeriodKey,
   type MarketingIntakeChatState, type MarketingTask }
   from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingStore }
@@ -52,13 +52,6 @@ const rowOf = (client: string, id: string, at: string, todo: string,
   state: "waiting-for-person", createdAt: at, todo });
 
 /** What a client who has no licence is told, once, in their language. */
-const WAITED = {
-  en: "We still need your trade licence before payment. Our account "
-    + "manager has your answer, and nothing is charged.",
-  ar: "ما زلنا نحتاج رخصتك التجارية قبل الدفع. مدير حسابك استلم ردك، "
-    + "ولن يُخصم أي مبلغ.",
-};
-
 /** The chat with the client told of each must that waits on our team
  * and was not yet said. The line goes before our own last message, so
  * that message's question stays last. */
@@ -69,7 +62,8 @@ export function marketingWaitTold(st: MarketingIntakeChatState):
   if (due.length === 0) return st;
   const at = st.turns.at(-1)?.at ?? new Date(0).toISOString();
   const lines = due.map(([, m]) => ({ from: "agent" as const, at,
-    text: WAITED[/\p{Script=Arabic}/u.test(m.words) ? "ar" : "en"] }));
+    text: marketingClientLine("intake-musts.licence")[
+      /\p{Script=Arabic}/u.test(m.words) ? "ar" : "en"] }));
   const cut = st.turns.at(-1)?.from === "agent"
     ? st.turns.length - 1 : st.turns.length;
   return { ...st, musts: { ...st.musts, ...Object.fromEntries(due
@@ -119,11 +113,12 @@ async function permitRow(store: MarketingStore,
     }
     const jobs = await tx.list(client, "job", (j) => j.order === order);
     if (!jobs.ok) return marketingRefuse("store-failed", jobs.message);
-    return tx.create(client, "task", rowOf(client, id, at,
+    const row = rowOf(client, id, at,
       `Permit question (order ${order}): the client's answer has no `
       + `permit number. Their words: ${quoted(words || held.value)} Check `
       + "whether this order's subject needs one. Nothing waits on this "
-      + "row.", jobs.records[0]?.record.number));
+      + "row.", jobs.records[0]?.record.number);
+    return tx.create(client, "task", row);
   });
   return r.ok;
 }

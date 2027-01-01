@@ -3,6 +3,7 @@
  "marketing/marketing/services/asked-person.ts marketingAskBlocked",
  "marketing/marketing/services/asked-person.ts stored",
  "marketing/marketing/services/legal-must-rows.ts marketingMustRows",
+ "marketing/marketing/services/legal-must-rows.ts permitRow",
  "marketing/marketing/services/meeting-state.ts makeTasks",
  "marketing/marketing/services/orchestrator-tasks.ts marketingEnsureTask",
  "marketing/marketing/services/talks-acted.ts marketingActAsk",

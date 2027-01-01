@@ -1,0 +1,16 @@
+{
+  "en": {
+    "still": "We still need this from you before payment: {question}",
+    "licence": [
+      "We still need your trade licence before payment. Our account ",
+      "manager has your answer, and nothing is charged."
+    ]
+  },
+  "ar": {
+    "still": "ما زلنا نحتاج هذا منك قبل الدفع: {question}",
+    "licence": [
+      "ما زلنا نحتاج رخصتك التجارية قبل الدفع. مدير حسابك استلم ردك، ",
+      "ولن يُخصم أي مبلغ."
+    ]
+  }
+}
