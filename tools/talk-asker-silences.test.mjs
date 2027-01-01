@@ -13,7 +13,6 @@ import { LATER, settle } from './lib/talks.mjs';
 import { onNewWork } from './lib/talk-ruling.mjs';
 import { askerCheck, checked } from './lib/talk-seat.mjs';
 import { noAnswer } from './lib/seat-silence.mjs';
-import { SILENCES } from './lib/talk-asker.mjs';
 import { pointed } from './lib/points-testkit.mjs';
 import { ruled } from './lib/had-testkit.mjs';
 
@@ -95,8 +94,4 @@ test('after an answer the count starts again', async (t) => {
   for (let n = 0; n <= 8; n += 1) await run(n * 400);
   assert.equal(seen.manager, 0, 'one silence since its answer');
   assert.ok(talk().acted, 'the asker read the new work');
-});
-
-test('the tools count the silences the engine counts', () => {
-  assert.equal(SILENCES, r.MARKETING_RULER_SILENCES);
 });

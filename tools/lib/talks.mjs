@@ -60,7 +60,9 @@ let loaded;
 export const talkRules = () => (loaded ??= Promise.all([
   import('../../packages/engine/src/marketing/talks.ts'),
   import('../../packages/engine/src/marketing/talk-verdict.ts'),
-]).then(([rules, verdict]) => ({ ...rules,
+  import('../../packages/engine/src/marketing/talk-calls.ts'),
+]).then(([rules, verdict, calls]) => ({ ...rules,
+  marketingTalkReader: calls.marketingTalkReader,
   marketingTalkForced: verdict.marketingTalkForced })));
 
 /** A move not made yet. */

@@ -26292,11 +26292,12 @@
   },
   {
    "id": "packages/engine/src/marketing/talk-calls.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// is owed its next asking by the clock: it is never left ",
-    "with none."
+    "with none. ⏎ // short, so one client's talk never holds up ",
+    "the others."
    ],
    "check": "code",
    "evidence": [
