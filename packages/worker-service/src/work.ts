@@ -29,22 +29,28 @@ export async function periodOf(ports: ServicePorts, client: string,
     ?? marketingDayPeriodKey(date);
 }
 
-/** The operations manager's steps for the alarms sent up, until each is
- * over: the walk gives the same steps, and an alarm is taken up at the
- * next tick whatever else the day holds. */
-async function sentUp(ports: ServicePorts, client: string,
-  period: string): Promise<MarketingStep[]> {
+const OVER = ["done", "blocked", "cancelled"];
+
+/** The figures' steps not yet over, whoever owns them: the walk gives the
+ * same steps, and an alarm is taken up at the next tick whatever else the
+ * day holds. */
+async function figureWork(ports: ServicePorts, client: string,
+  period: string): Promise<{ ok: true; steps: MarketingStep[] }
+  | { ok: false; message: string }> {
   const now = await ports.clock.now();
-  if (!now.ok) return [];
-  const steps = (await marketingFigureSteps(ports.store, client, period,
-    now.instant)).filter((s) => s.by === "operations-manager");
-  if (steps.length === 0) return steps;
+  if (!now.ok) return { ok: false, message: "the clock cannot be read" };
+  const steps = await marketingFigureSteps(ports.store, client, period,
+    now.instant);
+  if (steps.length === 0) return { ok: true, steps };
   const t = await ports.store.list(client, "task", (x) =>
-    x.agent === "operations-manager" && x.artifact === "escalation"
-    && ["done", "blocked", "cancelled"].includes(x.state));
-  // unread: the walk itself asks no step twice
-  const over = new Set(t.ok ? t.records.map((x) => x.record.key) : []);
-  return steps.filter((s) => !over.has(s.key));
+    OVER.includes(x.state));
+  if (!t.ok) return { ok: false, message: t.message };
+  const named = (artifact: string, key: string | undefined, by: string) =>
+    `${artifact}/${key}/${by}`;
+  const over = new Set(t.records.map(({ record: x }) =>
+    named(x.artifact, x.key, x.agent)));
+  return { ok: true, steps: steps.filter((x) =>
+    !over.has(named(x.artifact, x.key, x.by))) };
 }
 
 /** Reads one client's open work, or says why it cannot be read. */
@@ -61,10 +67,13 @@ export async function readWork(ports: ServicePorts, client: string,
   // a talk still open is work, whatever period it began in
   const talks = await marketingConsultSteps(ports.store, client, period,
     v.view.setupMissing);
-  const up = v.view.setupMissing ? []
-    : await sentUp(ports, client, period);
+  const figures = v.view.setupMissing
+    ? { ok: true as const, steps: [] as MarketingStep[] }
+    : await figureWork(ports, client, period);
+  if (!figures.ok) return { ok: false, message: figures.message };
   return { ok: true, work: { client, period, view: v.view,
-    agent: [...s.steps.filter(isAgent), ...up, ...talks.filter(isAgent)],
+    agent: [...s.steps.filter(isAgent), ...figures.steps,
+      ...talks.filter(isAgent)],
     waiting: s.steps.filter((x) => !isAgent(x)) } };
 }
 
