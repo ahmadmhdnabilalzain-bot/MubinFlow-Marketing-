@@ -108,3 +108,6 @@ export function marketingTalkPointed(t: MarketingTalk, by: string,
     turns: t.turns.map((x, i) => i === at
       ? { ...x, points: points as MarketingTalkPoints } : x) };
 }
+
+/** Heads the event of a maker's question over the ruled work. */
+export const MARKETING_TALK_ASKS_HEAD = "Asks about the ruling: ";
