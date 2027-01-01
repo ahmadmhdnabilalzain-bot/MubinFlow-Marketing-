@@ -6,6 +6,7 @@ import { LATER } from './talks.mjs';
 import { isSilence } from './seat-silence.mjs';
 import { Unpointed } from './talk-door.mjs';
 import { ASKS } from './talk-question.mjs';
+import { askerSpent } from './talk-asker.mjs';
 
 /** An ask whose call broke: no other follows it before the clock. */
 export const BROKE = Symbol('the call broke');
@@ -13,7 +14,9 @@ export const BROKE = Symbol('the call broke');
 /** The run that is asking: `instant` names its askings, one time on the
  * clock of calls; `now` is the run's clock, which its turns are read by. */
 export const runTime = new AsyncLocalStorage();
-const now = () => runTime.getStore()?.now() ?? new Date().toISOString();
+/** The run's clock, which its turns are stamped by. */
+export const now = () => runTime.getStore()?.now()
+  ?? new Date().toISOString();
 const clock = () => runTime.getStore()?.instant ?? now();
 const records = () => import(
   '../../packages/engine/src/marketing/talk-calls.ts');
@@ -65,13 +68,17 @@ async function takeBackNew(r, t) {
 }
 
 /** The engine does not time the manager's word once its ruling is
- * confirmed: it is asked where the manager was never called, or answered
- * and since then the work was refused or its maker asked about it. */
+ * confirmed: it is asked where the manager was never called, where a wake
+ * names it, or where it answered and since then the work was refused, its
+ * maker asked about it or the asker stayed silent past its wakes. */
 function refusedSince(r, t, who, due) {
   if (who !== t.ruler || !due(t)) return false;
   const last = r.marketingTalkCalls(t).filter((c) => c.by === who).at(-1);
-  return !last || (last.end === 'answered' && t.turns.slice(last.seen)
-    .some((x) => (x.by === t.asker && x.refusal && !x.silent)
+  if (!last) return true;
+  const since = t.turns.slice(last.seen);
+  if (since.some((x) => x.reasked && (x.wakes ?? x.by) === who)) return true;
+  return last.end === 'answered' && (askerSpent(t) || since.some((x) =>
+    (x.by === t.asker && x.refusal && !x.silent)
       || (x.by === t.to && x.text.startsWith(ASKS))));
 }
 

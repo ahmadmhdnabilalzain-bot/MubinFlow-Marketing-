@@ -218,8 +218,9 @@ test('the work kept on a ruling holds no file bytes', async () => {
   // the bytes in no form, the points' own words included
   for (const form of ['7,7,7,7', bytes.toString('base64').slice(0, 64),
     '\\u0007\\u0007']) assert.ok(!kept.includes(form), form);
+  // the clock's record of calls is no kept work
   const bare = JSON.stringify(w.talks, (k, v) => (k === 'points'
-    ? undefined : v));
+    || k === 'calls' ? undefined : v));
   assert.ok(bare.length < 2000, `kept ${bare.length} characters`);
 });
 

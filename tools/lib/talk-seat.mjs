@@ -6,6 +6,7 @@
 import { stillHolds } from './talk-state.mjs';
 import { HONEST } from './strict-answer.mjs';
 import { liftSeat } from './lift-seat.mjs';
+import { now } from './talk-ask.mjs';
 import { withPoints } from './talk-door.mjs';
 import { talkRow } from './talk-row.mjs';
 import { atHome } from './talk-home.mjs';
@@ -74,14 +75,14 @@ const verdict = (reply) => {
 };
 
 const turn = (t, kind, text, more) => ({ by: t.asker, kind, text,
-  at: new Date().toISOString(), ...more });
+  at: now(), ...more });
 
 /** New work on a ruling is marked as the engine reads it, so its clock
  * has the asker to call. */
 async function toRead(t) {
   const r = await import('../../packages/engine/src/marketing/index.ts');
   if (!r.marketingTalkDue(t) || r.marketingTalkFiled(t)) return;
-  const m = r.marketingTalkFile(t, 'the new work', new Date().toISOString());
+  const m = r.marketingTalkFile(t, 'the new work', now());
   if (m.ok) t.turns.push(m.talk.turns.at(-1));
 }
 
