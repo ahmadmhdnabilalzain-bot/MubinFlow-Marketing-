@@ -20,6 +20,7 @@ import { alone, best, declare, fitting, heldOf, keptSeat, mayBuy,
   print, refusedToo, releasedNote, releases, spentRow }
   from './paid-pictures.mjs';
 import { unfinished } from './talk-unfinished.mjs';
+import { anyLeftToClock } from './talk-left.mjs';
 import { doorSeats, metByWork, takable, talksAt } from './talk-seats.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { talkProblems } from './talks.mjs';
@@ -160,7 +161,8 @@ async function told(card, k, d, row) {
   }
   // a take the paid door holds has the door's row
   // one row a cause: the waiting talk's row says it and releases it
-  if (row.outcome === 'held' && store.talks.some(owesPicture)) {
+  if (row.outcome === 'held' && (store.talks.some(owesPicture)
+    || await anyLeftToClock(store.talks))) {
     noSpentRow(at);
   } else if (row.outcome === 'held' && spent && !pendingOf(k.paid, k.drawn)
     && !row.reasons.some((r) => /usage refused/.test(r))) {

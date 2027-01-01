@@ -13,7 +13,7 @@ import { talkProblems } from '../lib/talks.mjs';
 import { upWords } from './version-kit.mjs';
 import { SAME, step, makes, seesNew, walking }
   from './plant.mjs';
-import { onDisk } from './shelf.mjs';
+import { died, onDisk } from './shelf.mjs';
 
 // the drawings kept beside a list of talks, as the logo flow keeps them
 const shelves = new WeakMap();
@@ -45,7 +45,7 @@ async function run(judge, talks = [], dir = orderDir()) {
         && makes(q) ? pick.id.replace(/\d+$/, '6') : pick.id,
       why: 'the cut leans like a leaf' })) });
   } catch (e) { got = { ok: false, faults: [e.message] }; }
-  return { got, talks };
+  return { got, talks, dir };
 }
 const no = async () => ({ ok: false, reasons: ['weak'] });
 
@@ -67,6 +67,7 @@ export default async function probe() {
     return no();
   });
   assert.equal(lost.got.ok, false);
+  died(lost.dir);
   const good = await run(async () => ({ ok: true, reasons: ['clear'] }));
   assert.equal(good.got.ok, true, good.got.faults?.join());
   const kept = onDisk([]);
