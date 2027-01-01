@@ -35,7 +35,8 @@ async function read(h: Host, client: string, of: string) {
 }
 
 /** A ruling with no order is our fault, not the client's: one row for
- * the seat and step, to operations, on the operator's own file. */
+ * the seat and step, to operations, on the operator's own file (our own
+ * client where none is set: it is never only logged). */
 export function watchLostRulings(h: Host, operator: string | undefined) {
   type At = { role?: string; step?: string; job?: string };
   const seat = (at: At) =>
@@ -44,19 +45,23 @@ export function watchLostRulings(h: Host, operator: string | undefined) {
     `ruling with no order: ${seat(at)}, job ${at.job ?? "none"}`;
   const say = (e: unknown) =>
     console.error(`[rulings] no row: ${String(e)}`);
+  const own = operator ?? "operator-own";
   onLostRuling((at) => {
     const why = `The ruling of ${seat(at)} (job ${at.job ?? "none"}) had `
       + "no order in hand, so it was not made. The work waits.";
-    if (!operator) return console.error(`[rulings] ${why}`);
-    void marketingHeldAlarm(h.ports.store, operator, subject(at),
+    void marketingHeldAlarm(h.ports.store, own, subject(at),
       "a ruling", why, h.time.iso(), "run", "operations-manager")
       .catch(say);
   }, (at) => {
-    if (!operator) return;
-    void marketingHeldOver(h.ports.store, operator, subject(at),
+    void marketingHeldOver(h.ports.store, own, subject(at),
       "the order is in hand", h.time.iso()).catch(say);
   });
 }
+
+/** The same watch for the app, which holds ports and no host. */
+export const watchAppLostRulings = (
+  ports: Pick<ProdHost["ports"], "store">, operator: string | undefined) =>
+  watchLostRulings(appHost(ports), operator);
 
 /** `work()` with this order in hand. */
 export const forOrder = <T>(h: Host, client: string, order: string,
@@ -90,9 +95,11 @@ export const inChat = <T>(h: Host, client: string,
 export const inAppChat = <T>(ports: Pick<ProdHost["ports"], "store">,
   client: string,
   of: { job?: string | undefined; service?: string | undefined },
-  work: () => T): T => inChat({ ports: ports as ProdHost["ports"],
-  time: { iso: () => new Date().toISOString() } as ProdHost["time"] },
-client, of, work);
+  work: () => T): T => inChat(appHost(ports), client, of, work);
+
+const appHost = (ports: Pick<ProdHost["ports"], "store">): Host => ({
+  ports: ports as ProdHost["ports"],
+  time: { iso: () => new Date().toISOString() } as ProdHost["time"] });
 
 // ports whose calls name no order, each with why
 const NO_ORDER_PORTS: Record<string, string> = {

@@ -4,6 +4,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { openFileHost } from "@payroll/marketing-host-file";
 import { MarketingSigner } from "@payroll/contract";
+import { watchAppLostRulings }
+  from "@payroll/marketing-host-prod/order-words";
 import type { DevPerson, HostKit, RunNote, ToolNote } from "./kit";
 import { realClock } from "./clock";
 import { noConnect, scriptedConnect } from "./connect";
@@ -76,6 +78,8 @@ export async function openFileKit(folder: string):
     { clock: realClock() });
   if (!r.ok) return { error: `${r.code}: ${r.message}` };
   const { host } = r;
+  watchAppLostRulings(host.ports,
+    process.env["MARKETING_OPERATOR_CLIENT"]);
   return {
     ports: withEvidence(host.ports),
     capabilities: { billing: host.capabilities.billing,
