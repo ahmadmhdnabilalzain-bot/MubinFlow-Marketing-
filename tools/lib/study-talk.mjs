@@ -64,7 +64,8 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
         orderText(t, material())), stills);
       return got.said;
     }, {}, save);
-    if (yes) [parts, report] = [next, got.report];
+    // read in the analyst's place there is no report call: written below
+    if (yes) [parts, report] = [next, got?.report];
     else if (!t.turns.slice(had).some((x) => x.silent)) unread.drop();
     return yes;
   };

@@ -2,6 +2,7 @@
 // Prints one line: PLANT {ruled, reached, files, talk, error}.
 import 'tsx';
 import { seen } from './plant.mjs';
+import { mute } from './mute.mjs';
 import { misnamed, unrowed } from './shelf.mjs';
 
 const [id] = process.argv.slice(2);
@@ -21,6 +22,8 @@ process.stdout.write(`PLANT ${JSON.stringify({ ruled: seen.ruled,
   open: seen.open, channels: seen.channels, asks: seen.asks,
   opened: seen.opened, ruledMade: seen.ruledMade,
   after: seen.after, ruledOn: seen.ruledOn, lost: seen.lost,
+  mute: { ...mute, via: [...mute.via] }, remade: seen.remade,
+  sample: seen.made.slice(0, 2), ends: seen.ends, rows: seen.rowsLeft,
   misnamed, unrowed, released: seen.released, told: seen.told, left: seen.left,
   rows0: seen.rows0, team0: seen.team0, self: seen.self,
   third: seen.third?.slice(0, 160),

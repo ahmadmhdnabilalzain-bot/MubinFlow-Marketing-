@@ -1,8 +1,19 @@
 // The one who asked and says nothing about new work on a ruling (LEDGER
 // 5dp): a silent seat like any other. The work is kept on the talk, the
 // clock asks about that work with no new make, and after four silences
-// the manager has it. A no is never a silence.
+// the manager reads it in the asker's place: its yes or no is the asker's.
+// A no is never a silence.
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { sinceRelease } from './talk-manager.mjs';
+
+const standIn = new AsyncLocalStorage();
+
+/** `run()`, the asker's check in it answered by `verdict` ({ yes, words })
+ * the one above has already given. */
+export const inPlaceOfAsker = (verdict, run) => standIn.run(verdict, run);
+
+/** That verdict, in the check now running, or undefined. */
+export const verdictInPlace = () => standIn.getStore();
 
 /** The turn that keeps what was made and not yet read, if any. Only the
  * asker's own no on the work ends that; having a later ruling does not. */
@@ -11,8 +22,9 @@ function kept(t) {
   const now = sinceRelease(t);
   const at = now.findLastIndex((x) => x.made);
   const after = at < 0 ? [] : now.slice(at + 1);
-  const over = after.some((x) => x.by === t.asker && x.kind === 'again'
-    && x.refusal);
+  // a no given in the asker's place ends it as the asker's own does
+  const over = after.some((x) => (x.by === t.asker || x.takes)
+    && x.kind === 'again' && x.refusal && !x.silent);
   return at < 0 || over ? {} : { turn: now[at], after };
 }
 

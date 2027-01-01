@@ -121,12 +121,12 @@ for (const [who, [name, seat]] of Object.entries(SEATS)) {
         + `${json(w.calls)}; renders ${w.renders}; rows ${most}`);
       assert.equal(most, 1, 'one row');
       assert.ok(w.renders <= 2);
-      assert.equal(w.rows().length, 1);
-      // a silence is never a try: the one who asked is asked without end,
-      // the manager once more after the third silence
+      // the manager's read ends the asker's talk, and its row with it
+      assert.equal(w.rows().length, who === 'asker' ? 0 : 1);
+      // a silence is never a try. After its fourth the one who asked gives
+      // way (rule (e)): the manager reads the work, and its yes ends it
       if (who === 'asker') {
-        assert.deepEqual(at.slice(0, 4), [0, 10, 60, 360]);
-        assert.ok(at.at(-1) >= 1440, `asked at ${at}`);
+        assert.deepEqual(at, [0, 10, 60, 360]);
         assert.equal(w.calls.rule, 2);
       } else if (who === 'manager') {
         // four silences, then the one above, on waits of its own

@@ -167,7 +167,10 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
       });
       if (unread) continue;
       // the 10-minute try failed too: the Account Manager is told
-      if (out.n >= 1 || out.row) throw heldError(downRow());
+      // the row's error still says it was silence: a talk counts it
+      if (out.n >= 1 || out.row) {
+        throw Object.assign(heldError(downRow()), { cause: e });
+      }
       throw e;
     } finally {
       underWay.delete(next.token);

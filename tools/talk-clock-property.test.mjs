@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { drive, world } from './lib/talk-clock-kit.mjs';
-import { opened, PASSABLE, road } from './lib/talk-clock-property.mjs';
+import { opened, PASSABLE, road } from './lib/talk-clock-property-kit.mjs';
 import { asksNewThenRepeats, refusedThenRuled }
   from '../packages/marketing/tests/marketing/services/talk-clock-history.ts';
 
