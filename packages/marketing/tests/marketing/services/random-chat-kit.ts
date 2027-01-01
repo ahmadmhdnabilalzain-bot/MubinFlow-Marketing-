@@ -92,9 +92,10 @@ function ruled(st: St, truth: Map<string, Truth>): St {
     return { ...a, proven: a.whole ? "yes" as const : "no" as const };
   }));
   if ("error" in r) throw new Error(r.error);
-  const read = { ...r.state, review: { enough: true, gaps: [], later: [],
-    by: "account-manager", briefVersion: 1, scenario: "new", at: AT,
-    whole: r.whole } };
+  const read = { ...r.state, review: { enough: true,
+    gaps: [] as string[], later: [] as string[],
+    by: "account-manager" as const, briefVersion: 1,
+    scenario: "new" as const, at: AT, whole: r.whole } };
   // the verdict stands on the record as it now is
   return { ...read, review: { ...read.review,
     print: marketingStandingPrint(read) } };
