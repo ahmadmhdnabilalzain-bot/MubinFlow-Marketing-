@@ -106,7 +106,7 @@ function filmBar(talk) {
   const seen = { asked: 0 };
   const record = { film: 'a'.repeat(64), aspects: {},
     recut: { ruled: 'Changed: sound' },
-    talks: [talk] };
+    talks: [{ ...talk, channel: 'film-bar' }] };
   const go = () => barTalk({ record, dir, id: 'f1', job: 'o1', shots: [],
     bar: { aspects: [] }, out: path.join(dir, 'film.mp4'),
     fault: () => '', save: async () => {}, held: (why) => new Error(why),
