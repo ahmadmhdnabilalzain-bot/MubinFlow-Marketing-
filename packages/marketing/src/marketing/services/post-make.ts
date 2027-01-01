@@ -272,7 +272,8 @@ slot: Slot, made: MarketingMadePost | undefined, id: string) {
     await marketingAskOrder(store as never, client, u.subject, u.orders,
       new Date().toISOString());
   }
-  if (made?.clash) {
+  // where a question says why it waits, that is the one row
+  if (made?.clash && !made.untold?.length) {
     // one row a post, to whoever looks after the client
     await marketingClientRow(store as never, client, `order ${id}`,
       `A post waits: ${made.why}.`, `${cal.envelope.date}T00:00:00Z`);

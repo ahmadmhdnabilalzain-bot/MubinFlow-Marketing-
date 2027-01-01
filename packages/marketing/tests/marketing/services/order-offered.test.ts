@@ -41,4 +41,26 @@ describe("no order ran on that date", () => {
         artifact: "content-calendar", version: 1 } } });
     expect(JSON.stringify(got)).toContain(`${J1} or ${J2}`);
   });
+
+  it("never offers a closed order for a note written later", async () => {
+    const store = ended();
+    const list = store.list.bind(store);
+    // the second is open; the first was closed, then noted on
+    store.list = async (c: string, shelf: string, f?: any) => {
+      const got = await list(c, shelf, f);
+      if (shelf !== "job-history") return got;
+      const closed = { jobNumber: J1, seq: 2, kind: "closed",
+        at: "2027-01-02T00:00:00Z" };
+      return { ...got, records: [closed, { ...closed, seq: 3,
+        kind: "follow-up" }].map((record) => ({ record, version: 1 }))
+        .filter((x) => !f || f(x.record)) };
+    };
+    const env: any = { run: { client: CLIENT, task: { id: "t1",
+      period: "2026-12-01-31d" } }, ports: { store, clock: { now:
+      async () => ({ ok: true, instant: "2026-12-06T09:00:00.000Z" }) } } };
+    const got: any = await marketingOrderMeant(env, "artifact_submit",
+      { client: CLIENT, document: { envelope: {
+        artifact: "content-calendar", version: 1 } } });
+    expect(JSON.stringify(got)).toContain(`number only: ${J2};`);
+  });
 });

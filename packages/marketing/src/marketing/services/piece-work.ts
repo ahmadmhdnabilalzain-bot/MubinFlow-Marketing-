@@ -114,7 +114,8 @@ export async function marketingJudged<T extends MarketingWork>(
   const orders = await marketingClientOrders(ops, client);
   const { mine, unknown } = marketingRowsOf(rows, work, orders);
   if (unknown.length === 0) return { mine };
-  const said = await marketingOrderSaid(ops, client, subject);
+  const said = await marketingOrderSaid(ops, client, subject)
+    ?? await marketingSlotOrder(ops, client, unknown);
   if (said !== undefined) {
     // what names none is of the order the answer names
     const its = (w: MarketingWork) => w.jobNumber ?? said;
@@ -127,6 +128,26 @@ export async function marketingJudged<T extends MarketingWork>(
   const offered = [...orders, work, ...rows].flatMap((w) =>
     w.jobNumber ?? []);
   return { mine: newer ? [] : mine, ask: [...new Set(offered)].sort() };
+}
+
+/** The order of the calendar that holds the slot these pieces were made
+ * for, where every calendar with that slot is of one order: nobody need
+ * be asked. */
+async function marketingSlotOrder(ops: Pick<MarketingStoreOps, "list">,
+  client: string, pieces: readonly MarketingWork[]):
+  Promise<string | undefined> {
+  const made = pieces as readonly Partial<Named>[];
+  const [key, ...more] = [...new Set(made.map((p) => p.envelope && p.key
+    ? marketingSlotKey(p.key) : ""))];
+  if (!key || more.length) return undefined;
+  const l = await ops.list(client, "document", (d) =>
+    d.envelope.artifact === "content-calendar" && names(d as Named, key));
+  // unread, the order cannot be told: the step stops
+  if (!l.ok) throw new Error(marketingUnreadNote(client,
+    "the document records").why);
+  const [job, ...others] = [...new Set(l.records.map((r) =>
+    r.record.jobNumber))];
+  return others.length ? undefined : job;
 }
 
 /** `marketingJudged`, the question filed in one row to the account

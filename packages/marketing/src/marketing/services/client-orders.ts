@@ -2,8 +2,12 @@
 // opens its job before any payment, so the job of a checkout that was
 // never paid is no order. A monthly order runs its period; a site or a
 // logo from its payment. A closed job, or an order bought again, ends.
-import { marketingOrderPlanKey } from "@payroll/contract";
+import {
+  MARKETING_PIECE_DOCUMENTS, MARKETING_SERVICES, MARKETING_SIGNUP_SERVICES,
+  marketingOrderPlanKey, type MarketingSignupService,
+} from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
+import { marketingPaidOrders } from "./paid-order";
 import { marketingUnreadNote } from "./talks-read";
 
 export type MarketingWork = { jobNumber?: string | undefined;
@@ -12,6 +16,46 @@ export type MarketingWork = { jobNumber?: string | undefined;
 export type MarketingOrder = MarketingWork & {
   service?: string | undefined; from?: string | undefined;
   to?: string | undefined; paid?: string | undefined };
+
+/** What is started once for each running order of a service; the ads
+ * budget is of the paid ads order it is for. */
+export const MARKETING_ORDER_STARTS:
+  readonly (readonly [string, MarketingSignupService])[] = [
+    ["content-calendar", "organic-social"],
+    ["paid-media-plan", "paid-social"],
+    ["budget-allocation", "paid-social"]];
+
+const LISTS = MARKETING_SERVICES as unknown as readonly { id: string;
+  partOf?: string; artifacts: readonly string[] }[];
+const PIECES: readonly string[] =
+  Object.values(MARKETING_PIECE_DOCUMENTS).flat();
+
+/** The services sold whose steps make `artifact`, read from the step
+ * lists: what a service lists, and for the pieces of a slot, each that
+ * plans slots. None: the kind does not tell its service. */
+export function marketingServicesMaking(artifact: string): string[] {
+  const sold = MARKETING_ORDER_STARTS.find(([a]) => a === artifact);
+  if (sold) return [sold[1]];
+  return MARKETING_SIGNUP_SERVICES.filter((service) => {
+    const own = LISTS.find((l) => l.id === service);
+    const made = LISTS.filter((l) => l.id === service
+      || l.id === own?.partOf).flatMap((l) => l.artifacts);
+    return made.includes(artifact) || (PIECES.includes(artifact)
+      && MARKETING_ORDER_STARTS.some(([a]) => made.includes(a)));
+  });
+}
+
+/** When a job was closed, by its history: a note written later reopens
+ * nothing, only a new opening does. Undefined while it is open. */
+export function marketingClosedAt(events: readonly { seq: number;
+  kind: string; at: string }[]): string | undefined {
+  let closed: string | undefined;
+  for (const e of [...events].sort((a, b) => a.seq - b.seq)) {
+    if (e.kind === "closed") closed ??= e.at;
+    else if (e.kind === "opened") closed = undefined;
+  }
+  return closed;
+}
 
 const MONTHLY: readonly string[] =
   ["organic-social", "paid-social", "search-optimisation"];
@@ -30,15 +74,17 @@ export function marketingSpan(period: string | undefined):
 const earlier = (a: string | undefined, b: string | undefined) =>
   a === undefined || (b !== undefined && b < a) ? b : a;
 
-/** The orders that run on some day of `period` and are of `service`;
- * either one unknown does not narrow. The service is known only where the
- * kind of the piece tells it (a calendar, a paid plan, the ads budget):
- * every other piece is held against orders of all services. */
+/** The orders that run on some day of `period` and are of one of
+ * `services`; either unknown does not narrow. The service is narrowed
+ * only where the kind of the piece tells it
+ * (`marketingServicesMaking`). */
 export function marketingRunning(orders: readonly MarketingOrder[],
-  period: string | undefined, service?: string): MarketingOrder[] {
+  period: string | undefined,
+  services?: string | readonly string[]): MarketingOrder[] {
   const at = marketingSpan(period);
+  const of = typeof services === "string" ? [services] : services ?? [];
   return orders.filter((o) =>
-    (!service || !o.service || o.service === service)
+    (!of.length || !o.service || of.includes(o.service))
     && (!at || ((o.from === undefined || o.from <= at.to)
       && (o.to === undefined || o.to >= at.from))));
 }
@@ -60,16 +106,15 @@ export async function marketingClientOrders(
   return l.records.flatMap(({ record: job }) => {
     const order = job.order === undefined ? undefined : paid.get(job.order);
     if (order && order.state !== "paid") return [];
-    const last = h.records.map((r) => r.record)
-      .filter((e) => e.jobNumber === job.number)
-      .sort((a, b) => a.seq - b.seq).at(-1);
+    const closed = marketingClosedAt(h.records.map((r) => r.record)
+      .filter((e) => e.jobNumber === job.number));
     let from = day(order?.paidAt), to: string | undefined;
     if (order?.service && MONTHLY.includes(order.service)) {
       const span = marketingSpan(marketingOrderPlanKey(order));
       from = span?.from;
       to = span?.to;
     }
-    if (last?.kind === "closed") to = earlier(to, day(last.at));
+    if (closed) to = earlier(to, day(closed));
     const next = order?.replacedBy === undefined ? undefined
       : paid.get(order.replacedBy);
     if (next?.state === "paid" && next.paidAt) {
@@ -77,5 +122,24 @@ export async function marketingClientOrders(
     }
     return [{ jobNumber: job.number, service: order?.service, from, to,
       paid: order?.paidAt ?? job.openedAt }];
+  });
+}
+
+/** The paid orders of a period, not bought again, each with its job where
+ * one names it; null where they cannot be read. */
+export async function marketingServiceOrders(
+  store: Pick<MarketingStoreOps, "list">, client: string,
+  of: { period: string; service?: MarketingSignupService }):
+  Promise<{ id: string; job: string | undefined; closed: boolean }[]
+    | null> {
+  const paid = await marketingPaidOrders(store, client, of);
+  const jobs = await store.list(client, "job");
+  const h = await store.list(client, "job-history");
+  if (paid === null || !jobs.ok || !h.ok) return null;
+  return paid.map((o) => {
+    const job = jobs.records.find((j) => j.record.order === o.id)
+      ?.record.number;
+    return { id: o.id, job, closed: marketingClosedAt(h.records
+      .map((r) => r.record).filter((e) => e.jobNumber === job)) !== undefined };
   });
 }

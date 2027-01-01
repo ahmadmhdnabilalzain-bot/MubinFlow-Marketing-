@@ -50,6 +50,7 @@ type Step = MarketingAnswer<{ outcome: MarketingTaskOutcome }, string>;
 const say = (outcome: MarketingTaskOutcome): Step => marketingOk({ outcome });
 
 const signedLine = (s: MarketingStep) => s.job === undefined
+  || s.artifact !== "client-brief"
   || (s.kind !== "start" && s.kind !== "submit") ? ""
   : ` Read intake_read part "signed" first: the order's signed chat `
     + "answers and start form. It is the client's own word.";

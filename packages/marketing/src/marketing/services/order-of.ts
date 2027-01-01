@@ -11,8 +11,8 @@ import {
 } from "../ports";
 import { marketingHeldAlarm } from "./talks-held";
 import {
-  marketingClientOrders, marketingRunning, type MarketingOrder,
-  type MarketingWork,
+  marketingClientOrders, marketingRunning, marketingServicesMaking,
+  MARKETING_ORDER_STARTS, type MarketingOrder, type MarketingWork,
 } from "./client-orders";
 
 export { marketingClientOrders, marketingRunning };
@@ -23,10 +23,6 @@ export type MarketingSame = "yes" | "no" | "unknown";
 export type MarketingAsked = { period?: string | undefined;
   service?: string | undefined };
 
-const SERVICE_OF: Readonly<Record<string, string>> = {
-  "content-calendar": "organic-social",
-  "budget-allocation": "paid-social",
-  "paid-media-plan": "paid-social" };
 const artifactOf = (w: MarketingWork) => (w as {
   envelope?: { artifact?: string } }).envelope?.artifact ?? "";
 
@@ -41,9 +37,15 @@ export function marketingSameOrder(a: MarketingWork, b: MarketingWork,
   }
   // the date is that of the record that names no order
   const [bare, named] = a.jobNumber ? [b, a] : [a, b];
-  const running = marketingRunning(orders, of.period ?? bare.period
-    ?? named.period, of.service ?? SERVICE_OF[artifactOf(bare)]
-    ?? SERVICE_OF[artifactOf(named)]);
+  const date = of.period ?? bare.period ?? named.period;
+  const kind = artifactOf(bare) || artifactOf(named);
+  const services = of.service ? [of.service] : marketingServicesMaking(kind);
+  let running = marketingRunning(orders, date, services);
+  // a piece's service only narrows; a plan of one service waits for it
+  if (!running.length && !of.service
+    && !MARKETING_ORDER_STARTS.some(([a]) => a === kind)) {
+    running = marketingRunning(orders, date);
+  }
   // orders, and none of them running then: it is held
   if (orders.length && !running.length) return "unknown";
   const all = new Set([...running, named].flatMap((w) => w.jobNumber ?? []));

@@ -42,10 +42,15 @@ describe("signed work that names no order", () => {
     // dated when it was asked, and due after it
     expect(Date.parse(asked[0].raisedAt)).toBeGreaterThanOrEqual(NOW);
     expect(Date.parse(asked[0].answerBy)).toBeGreaterThan(NOW);
+    // the held piece has that row and no second one about its post
+    expect((await rows(r, "order ")).map((a: any) => a.subject))
+      .toEqual([`order signed ${KEY}`]);
   });
 
   it("is posted for the order the answer names", async () => {
     const r = await rigged();
+    // two orders' calendars hold the slot: one alone would say it
+    await calendar(r, J1);
     await calendar(r, J2);
     await signedWork(r, undefined, P1);
     await exported(r, { work: J2 }, "its.png");

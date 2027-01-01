@@ -8,40 +8,36 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingSignupService } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
-import { marketingLastJobEvent } from "./job";
 import { marketingClientRow } from "./consent-row";
-import { marketingPaidOrders } from "./paid-order";
+import { MARKETING_ORDER_STARTS, marketingServiceOrders }
+  from "./client-orders";
 import {
   marketingHaveOf, type MarketingView,
 } from "./orchestrator-facts";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
+import { marketingTaskId } from "./orchestrator-todo";
+import { marketingHeldOver } from "./talks-held";
 
-const SOLD: readonly [string, MarketingSignupService][] = [
-  ["content-calendar", "organic-social"],
-  ["paid-media-plan", "paid-social"],
-  // the ads budget is of the paid ads order it is for
-  ["budget-allocation", "paid-social"]];
+/** One paid order of a service, and its job. */
+type Order = { id: string; job: string | undefined; closed: boolean };
+type Tasks = readonly { id: string; artifact: string; version: number;
+  period?: string | undefined; jobNumber?: string | undefined }[];
 
-/** One paid order of a service: its place among them, and its job. */
-type Order = { id: string; k: number; job: string | undefined;
-  closed: boolean };
-
-async function ordersOf(store: MarketingStore, client: string,
-  period: string, service: MarketingSignupService,
-  jobs: readonly { number: string; order?: string | undefined }[]):
-  Promise<Order[] | null> {
-  const paid = await marketingPaidOrders(store, client, { period, service });
-  if (paid === null) return null;
-  const out: Order[] = [];
-  for (const [k, o] of paid.entries()) {
-    const job = jobs.find((j) => j.order === o.id)?.number;
-    const last = job === undefined ? undefined
-      : await marketingLastJobEvent(store, client, job);
-    if (last && !last.ok) return null;
-    out.push({ id: o.id, k, job,
-      closed: !!last?.ok && last.last?.kind === "closed" });
-  }
-  return out;
+/** `s` for the order `job`. A start is that order's own: its task id
+ * carries the job and its version comes from the job's number, never
+ * from a place in a list. A start already filed without the job, for this
+ * order, keeps its id. */
+function asOrders(v: MarketingView, tasks: Tasks, s: MarketingStep,
+  job: string): MarketingStep {
+  if (s.kind !== "start") return { ...s, order: job };
+  const old = tasks.find((t) => t.jobNumber === job
+    && t.artifact === s.artifact
+    && t.period === (s.period ?? v.period)
+    && t.id === marketingTaskId(v.client, { ...s, version: t.version }));
+  if (old) return { ...s, order: job, version: old.version };
+  const base = (Number(job.slice(-3)) - 1) * 100;
+  return { ...s, order: job, job, version: s.version > base
+    && s.version <= base + 100 ? s.version : base + 1 };
 }
 
 /** The view one order's steps are read from: the other orders' calendars
@@ -55,7 +51,7 @@ function viewOf(v: MarketingView, others: ReadonlySet<string>,
       return d.jobNumber ? d.jobNumber === job : unnamed;
     }
     return !d.jobNumber || !others.has(d.jobNumber) || (d.key === undefined
-      && !SOLD.some(([a]) => a === d.envelope.artifact));
+      && !MARKETING_ORDER_STARTS.some(([a]) => a === d.envelope.artifact));
   });
   return { ...v, docs, have: docs.map(marketingHaveOf) };
 }
@@ -74,7 +70,8 @@ const ofRelease = (s: MarketingStep, artifact: string,
   || (s.key !== undefined && keys.has(s.key));
 
 async function split(store: MarketingStore, v: MarketingView,
-  artifact: string, orders: readonly Order[]): Promise<MarketingStep[]> {
+  artifact: string, orders: readonly Order[], tasks: Tasks):
+  Promise<MarketingStep[]> {
   const out: MarketingStep[] = [];
   for (const o of orders) {
     if (o.job === undefined || o.closed) continue;
@@ -85,10 +82,8 @@ async function split(store: MarketingStore, v: MarketingView,
     if (!own.ok) continue;
     const keys = keysOf(view, artifact);
     out.push(...own.steps.filter((s) => ofRelease(s, artifact, keys))
-      // versions apart for each order, so each has its own task and its
-      // approval names one; the first order keeps the numbers it had
-      .map((s) => s.artifact !== artifact ? s : { ...s, order: o.job!,
-        ...(s.kind === "start" ? { version: o.k * 100 + 1 } : {}) }));
+      .map((s) => s.artifact !== artifact ? s
+        : asOrders(v, tasks, s, o.job!)));
   }
   return out;
 }
@@ -99,14 +94,17 @@ export async function marketingServiceSteps(store: MarketingStore,
   Promise<MarketingStep[]> {
   const jobs = await store.list(v.client, "job");
   if (!jobs.ok || jobs.records.length === 0) return steps;
-  const all = await marketingPaidOrders(store, v.client,
+  const all = await marketingServiceOrders(store, v.client,
     { period: v.period });
   // nothing paid: the paid gate holds the plan work and says so
   if (!all?.length) return steps;
+  const filed = await store.list(v.client, "task");
+  if (!filed.ok) return steps.filter((s) => s.kind !== "start");
+  const tasks = filed.records.map((r) => r.record);
   let out = steps;
-  for (const [artifact, service] of SOLD) {
-    const orders = await ordersOf(store, v.client, v.period, service,
-      jobs.records.map((r) => r.record));
+  for (const [artifact, service] of MARKETING_ORDER_STARTS) {
+    const orders = await marketingServiceOrders(store, v.client,
+      { period: v.period, service });
     const keys = keysOf(v, artifact);
     const mine = (s: MarketingStep) => ofRelease(s, artifact, keys);
     // no paid ads order: the budget is set up as any other set-up work
@@ -117,6 +115,11 @@ export async function marketingServiceSteps(store: MarketingStore,
       continue;
     }
     for (const o of orders) {
+      // the job is there: what waited for it is over
+      if (o.job !== undefined && at !== undefined) {
+        await marketingHeldOver(store, v.client,
+          `order start ${artifact} ${o.id}`, "the job is there", at);
+      }
       if (o.job === undefined && at !== undefined) {
         await marketingClientRow(store, v.client,
           `order start ${artifact} ${o.id}`, `The ${artifact} of a paid `
@@ -136,11 +139,11 @@ export async function marketingServiceSteps(store: MarketingStore,
       d.envelope.artifact === artifact && !!d.jobNumber
       && d.jobNumber !== one.job)) {
       out = out.map((s) => s.artifact === artifact
-        ? { ...s, order: one.job! } : s);
+        ? asOrders(v, tasks, s, one.job!) : s);
       continue;
     }
     out = [...out.filter((s) => !mine(s)),
-      ...await split(store, v, artifact, orders)];
+      ...await split(store, v, artifact, orders, tasks)];
   }
   return out;
 }

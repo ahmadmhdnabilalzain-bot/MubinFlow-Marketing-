@@ -7,7 +7,8 @@ import { CLIENT } from "./m2a-kit";
 
 const BOTH = `answer with the number only: ${J[0]} or ${J[1]}`;
 
-describe("which order, through the walk", () => {
+// a whole walk of the rig takes longer than the 5 s default
+describe("which order, through the walk", { timeout: 60_000 }, () => {
   it.each([`${J[1]}`, `  ${J[1].toLowerCase()}.  `])(
     "'%s' is taken: the task is run again, once, and the row then closes",
     async (words) => {

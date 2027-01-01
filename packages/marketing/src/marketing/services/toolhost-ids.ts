@@ -9,6 +9,7 @@ import type { MarketingStoreOps } from "../ports";
 import { marketingClientOrders, marketingSameOrder, type MarketingWork }
   from "./order-of";
 import { marketingSlotKey } from "./piece-work";
+import { marketingAskWhich } from "./which-order";
 import { marketingKeptAll } from "./talks-read";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
@@ -62,14 +63,21 @@ async function noOrder(env: MarketingToolEnv, tx: MarketingStoreOps,
   const { client, task } = env.run;
   if (task.jobNumber !== undefined) return null;
   const { artifact, version } = i.document.envelope;
-  const [jobs, before] = await Promise.all([tx.list(client, "job"),
+  const [orders, before] = await Promise.all([
+    marketingClientOrders(tx, client).catch(() => null),
     tx.list(client, "document", (d) => d.envelope.artifact === artifact
       && d.envelope.version < version && d.period === task.period)]);
-  if (!jobs.ok || !before.ok) {
+  if (!orders || !before.ok) {
     return marketingToolNo("store-failed", "the orders could not be read: "
       + "submit it again");
   }
-  if (jobs.records.length === 0 || before.records.length > 0) return null;
+  if (orders.length === 0 || before.records.length > 0) return null;
+  if (!await marketingAskWhich({ ...env, ports: { ...env.ports,
+    store: tx as never } }, artifact,
+    orders.map((o) => o.jobNumber!).sort())) {
+    return marketingToolNo("store-failed", "the question was not kept: "
+      + "submit it again");
+  }
   return marketingToolNo("not-ready", "held: this task has no order, and "
     + "a calendar or paid plan is filed for one order; the account manager "
     + "says which: end your run");

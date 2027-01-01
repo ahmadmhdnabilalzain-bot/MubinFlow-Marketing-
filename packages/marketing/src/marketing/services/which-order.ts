@@ -4,9 +4,9 @@
 // order of those is asked again, saying why.
 import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingAlarm } from "@payroll/contract";
-import type { MarketingStore } from "../ports";
-import { marketingLastJobEvent } from "./job";
+import { marketingRaised, type MarketingStore } from "../ports";
 import { marketingClientOrders, marketingRunning } from "./order-of";
+import { marketingClosedAt } from "./client-orders";
 import { marketingOrdersAsked } from "./doc-pick";
 import { marketingStandingRow } from "./standing-row";
 import { marketingHeldAlarm, marketingHeldOver } from "./talks-held";
@@ -41,8 +41,10 @@ async function openOf(store: MarketingStore, client: string,
   const open: string[] = [];
   for (const job of orders) {
     const held = await store.get(client, "job", job);
-    const l = await marketingLastJobEvent(store, client, job);
-    if (held.ok && l.ok && l.last?.kind !== "closed") open.push(job);
+    const l = await store.list(client, "job-history",
+      (e) => e.jobNumber === job);
+    if (held.ok && l.ok && marketingClosedAt(l.records
+      .map((r) => r.record)) === undefined) open.push(job);
   }
   return open;
 }
@@ -90,6 +92,19 @@ async function meant(env: MarketingToolEnv, artifact: string,
       ? `${said.trim().toUpperCase()} is not open for it. `
       : "The answer was not the number only. ";
   }
+}
+
+/** Asks in this task's one row which order its calendar or plan is of:
+ * true where it stands, though the step that asked is then refused. */
+export async function marketingAskWhich(env: MarketingToolEnv,
+  artifact: string, orders: string[]): Promise<boolean> {
+  const got = await meant(env, artifact, orders);
+  marketingRaised(async (store) => {
+    await meant({ ...env, ports: { ...env.ports, store } }, artifact,
+      orders);
+    return true;
+  });
+  return !("asked" in got) || got.asked !== "the question was not kept";
 }
 
 /** Writes the order on the task, or takes it off; `queue` also puts a

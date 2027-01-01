@@ -29513,6 +29513,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/ports/kept-rows.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A question for a person is never lost with the step ",
+    "that raised it. A"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/ports/media.ts",
    "rules": 2,
    "kinds": "all",
@@ -31960,8 +31975,8 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/order-starts",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/order-strict",
+     "-open.test.ts"
     ],
     [
      "packages/marketing/tests/marketing/services/task-sector.",
@@ -32135,18 +32150,18 @@
     "packages/marketing/src/marketing/services/orchestrator-s",
     "ervice-steps.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// from its own documents, so that two orders never share ",
-    "one calendar. ⏎ // another order's, of any period, is ",
-    "never this one's; one that names"
+    "one calendar. ⏎ * carries the job and its version comes ",
+    "from the job's number, never"
    ],
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/order-starts",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/order-strict",
+     "-open.test.ts"
     ]
    ]
   },
@@ -32305,12 +32320,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/order-proper",
-     "ty.test.ts"
+     "packages/marketing/tests/marketing/services/order-offere",
+     "d.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/order-second",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/order-proper",
+     "ty.test.ts"
     ]
    ]
   },
@@ -32796,6 +32811,10 @@
     [
      "packages/marketing/tests/marketing/services/order-lookup",
      "s.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/order-row-ke",
+     "pt.test.ts"
     ]
    ]
   },
@@ -34474,12 +34493,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/order-second",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/order-offere",
+     "d.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/reads-that-f",
-     "ail.test.ts"
+     "packages/marketing/tests/marketing/services/order-second",
+     ".test.ts"
     ]
    ]
   },
