@@ -95,7 +95,8 @@ export async function askOrSilent(t, who, ask, read, save) {
   const got = await askUntil(t, who, async () => {
     try { return await ask(); } catch (e) {
       if (e instanceof Unpointed) throw e;
-      return '';
+      // a call that broke is no silence of the seat's
+      return isSilence(e) ? '' : BROKE;
     }
   }, read, save);
   return got !== undefined ? got : heldSilent(t, who, save);
