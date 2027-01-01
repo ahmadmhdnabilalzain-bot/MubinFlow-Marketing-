@@ -26,9 +26,10 @@
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
 import { leftToClock } from './talk-left.mjs';
-import { NotDue, recorded, runTime } from './talk-ask.mjs';
+import { NotDue, runTime, silentCall } from './talk-ask.mjs';
 import { asTalk, setKeepable } from './paid-held.mjs';
 import { aloneOf, objectOf, settledOf, worded } from './strict-answer.mjs';
+import { allJobs } from './held-rows.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
@@ -378,7 +379,6 @@ async function move(r, t, spec, at, file) {
   }
   // a silent asker is read again only when the clock has woken it
   if (silentHeld(t)) return LATER;
-  const calls = t.calls?.length ?? 0;
   let v = await asTalk(() => spec.read(t, t.answer), t);
   // a reply with no words of its own is asked once more
   if (typeof v?.settled === 'boolean' && spokenOf(v) === undefined) {
@@ -394,11 +394,7 @@ async function move(r, t, spec, at, file) {
   const said = spokenOf(v);
   // still none: the seat is silent, and code settles nothing for it
   if (said === undefined) {
-    // the clock times a seat by its calls: a reader that filed none has
-    // its silent one filed here
-    if ((t.calls?.length ?? 0) === calls) {
-      (await recorded(t, t.asker))('silent');
-    }
+    await silentCall(t, t.asker);
     await file(unsaid(t, t.asker, at()));
     return LATER;
   }
@@ -514,12 +510,12 @@ async function settled(talks, spec, at) {
   }
 }
 
-function told(t, { nextRun }, waiting) {
+function told(t, { nextRun }, clock) {
   if (!unsettled(t)) return rowClosed(t);
-  // a talk filed in no job has no order whose clock could come back to it
-  const clock = waiting && homeOf(t) && !homeOf(t).nowhere;
-  if (t.ruler === undefined && !silentHeld(t) && !clock) return false;
-  talkRow(t, { nextRun, clock: clock || undefined });
+  // a talk that only waits, with nowhere at all to file, wakes nothing
+  if (t.ruler === undefined && !silentHeld(t)
+    && !(clock && (homeOf(t) ?? allJobs()))) return false;
+  talkRow(t, { nextRun, clock });
   return Boolean(homeOf(t)?.on);
 }
 

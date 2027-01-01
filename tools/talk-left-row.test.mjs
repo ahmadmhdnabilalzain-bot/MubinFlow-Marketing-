@@ -80,6 +80,14 @@ test('a next-run road keeps the row while only the clock moves it', () => {
   assert.equal(rows(file).length, 1);
 });
 
+test('a waiting talk with no job to file in ends the run quietly',
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: T0 + 60_000 });
+    const talks = [left('consult')];
+    await DOORS.settle(talks, '', { calls: 0 }, 1);
+    assert.equal(talks[0].state, 'answered');
+  });
+
 test('a held throw keeps the clock mark the run had set', () => {
   const { file, talks } = place('consult');
   talkRow(talks[0], { clock: true });

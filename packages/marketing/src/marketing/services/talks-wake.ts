@@ -1,7 +1,7 @@
 // The one reader of due talks (LEDGER 5dp): the host timer calls it. A
 // talk held by silence is due at its own time; then each seat due is
 // asked once. It makes nothing and pays for nothing, and no count ends a talk.
-import {
+import { MARKETING_TALK_FAILED,
   marketingTalkNeedsPerson, marketingTalkNoes, marketingTalkStillAsks,
   marketingTalkWake,
   marketingTalkWakeAt,
@@ -37,6 +37,10 @@ function isDue(t: MarketingTalk, at: string, clientAt?: string) {
       && Date.parse(clientAt) > Date.parse(last));
 }
 
+/** True where the last call of `who` threw. */
+const failedLast = (t: MarketingTalk, who: string) => t.calls?.filter((c) =>
+  c.by === who).at(-1)?.end === "failed";
+
 /** The silent talk's one row, the account manager's, filed under the name
  * its release opens. Where the matter went up past a silent manager the
  * Operations Manager is told too, once a hand-up, in a talk of its own
@@ -50,7 +54,8 @@ async function alarmed(store: MarketingStore, client: string,
     || (who === t.ruler && marketingTalkNoes(t).length > 0));
   const why = owed
     ? `${asks} still asks about the ruling, and ${who} is asked again`
-    : `${who} said nothing and is asked again`;
+    : `${who} ${failedLast(t, who)
+      ? MARKETING_TALK_FAILED : "said nothing"} and is asked again`;
   if (!await marketingHeldAlarm(store, client, { talk: t, subject },
     subject, `talk ${t.id} (${t.channel}): ${why}`,
     at, undefined, "account-manager", "talk-open")) {

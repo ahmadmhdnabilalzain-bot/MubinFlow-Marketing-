@@ -15,7 +15,8 @@ export const BROKE = Symbol('the call broke');
  * clock of calls; `now` is the run's clock, which its turns are read by. */
 export const runTime = new AsyncLocalStorage();
 /** The run's clock, which its turns are stamped by. */
-export const now = () => runTime.getStore()?.now() ?? new Date().toISOString();
+export const now = () => runTime.getStore()?.now()
+  ?? new Date().toISOString();
 const clock = () => runTime.getStore()?.instant ?? now();
 const records = () => import(
   '../../packages/engine/src/marketing/talk-calls.ts');
@@ -36,6 +37,16 @@ export async function recorded(t, who) {
   };
 }
 
+/** A reply with no words of its own is `who`'s silence: its call is on
+ * file as one, so the clock times the next asking. */
+export async function silentCall(t, who) {
+  const r = await records();
+  // a reader may have filed this asking itself, as answered
+  const last = t.calls?.findLast((c) => c.by === who);
+  if (last?.at !== clock()) await recorded(t, who);
+  t.calls = r.marketingTalkCallEnded(t, who, 'silent').calls;
+}
+
 /** The asker's check is not due yet: thrown, so that no caller can read
  * it as a yes or a no. The move waits; nothing is filed or used up. */
 export class NotDue extends Error {
@@ -47,8 +58,9 @@ export class NotDue extends Error {
 
 /** True where `who` is not to be asked now, by the engine's one clock:
  * its wait since its last call is still running, or a ruled talk asks
- * nothing of it. `move`: the asker's check of ruled work is meant, which
- * is no ruler's word even where the asker is the ruler. */
+ * nothing of it.
+ * `move`: the asker's check of ruled work is meant, which is no ruler's
+ * word even where the asker is the ruler. */
 export async function stillWaits(t, who, move = false) {
   // a count kept outside a talk, or nothing said on it, has no clock
   if (!t.turns?.length) return false;
@@ -66,7 +78,7 @@ export async function stillWaits(t, who, move = false) {
     if ((move || who !== t.ruler) && marketingTalkDue(t)) {
       return moveWaits(r, t, who);
     }
-    return Boolean(t.ruler) && !refusedSince(r, t, who, marketingTalkDue);
+    return Boolean(t.ruler) && !askedSince(r, t, who, marketingTalkDue);
   }
   // a talk filed before calls were kept has them read from its turns
   return r.marketingTalkCalls(t).some((c) => c.by === who)
@@ -99,20 +111,19 @@ async function takeBackNew(r, t) {
 }
 
 /** The engine does not time the manager's word once its ruling is
- * confirmed: it is asked where its asker stayed silent so long that the
- * work is the manager's to look at, where the manager was never called,
- * where a wake names it, or answered and since then the work was refused,
- * its maker asked about it, or a person released the talk. */
-function refusedSince(r, t, who, due) {
+ * confirmed: it is asked where it was never called, where the asker stayed
+ * silent past its wakes, where a wake names it, or where since its answer
+ * the work was refused, its maker asked about it or a person released the
+ * talk. */
+function askedSince(r, t, who, due) {
   if (who !== t.ruler || !due(t)) return false;
-  if (askerSpent(t)) return true;
   const last = r.marketingTalkCalls(t).filter((c) => c.by === who).at(-1);
-  if (!last) return true;
+  if (!last || askerSpent(t)) return true;
   const since = t.turns.slice(last.seen);
   if (since.some((x) => x.reasked && (x.wakes ?? x.by) === who)) return true;
-  return last.end === 'answered' && since.some((x) =>
-    x.released || (x.by === t.asker && x.refusal && !x.silent)
-      || (x.by === t.to && x.text.startsWith(ASKS)));
+  return last.end === 'answered' && since.some((x) => x.released
+    || (x.by === t.asker && x.refusal && !x.silent)
+    || (x.by === t.to && x.text.startsWith(ASKS)));
 }
 
 /** `read` of `who`'s answer to `ask()`, asked once. The call is on the

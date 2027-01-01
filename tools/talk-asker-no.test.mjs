@@ -13,6 +13,15 @@ const NO = 'No: the hour is still not there. '.repeat(40).trim();
 const no = JSON.stringify({ settled: false, words: NO });
 const yes = '{"settled":true,"words":"I work from it."}';
 
+/** A run, then one 11 minutes on: an asker that says the very same words
+ * again is asked at its time, whatever is new. */
+async function twice(c, w) {
+  c.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  await w.run();
+  c.mock.timers.tick(11 * 60_000);
+  return w.run();
+}
+
 /** `checks`: the asker's answer to each make in turn. */
 function world({ checks, free = false, rulings = [['Say the hour.', false]] }) {
   const made = [];
@@ -58,10 +67,10 @@ test('paid: held when both makes are spent, over all runs', async () => {
 });
 
 test('free: after two noes the manager is asked, then one more make',
-  async () => {
+  async (c) => {
     const w = world({ free: true, checks: [no, no, yes], rulings:
       [['Say the hour.', false], ['Put it in the headline.', false]] });
-    const t = await w.run();
+    const t = await twice(c, w);
     assert.equal(w.rules(), 2);
     assert.equal(w.made.length, 3);
     assert.ok(w.made[2].includes('Put it in the headline.'));
@@ -69,21 +78,20 @@ test('free: after two noes the manager is asked, then one more make',
   });
 
 test('free: the manager says it stands, and nothing more is made',
-  async () => {
+  async (c) => {
     const w = world({ free: true, checks: [no, no], rulings:
       [['Say the hour.', false], ['I take it back: as made.', 'back']] });
-    const t = await w.run();
+    const t = await twice(c, w);
     assert.equal(w.made.length, 2);
     assert.equal(t.stands, true);
     assert.equal(t.state, 'confirmed');
     assert.equal(held(t), false);
   });
 
-test('free: a third no holds the talk', async () => {
+test('free: a third no holds the talk', async (c) => {
   const w = world({ free: true, checks: [no, no, no], rulings:
     [['Say the hour.', false], ['Put it on top.', false]] });
-  await w.run();
-  await w.run();
+  await twice(c, w);
   assert.equal(w.made.length, 3);
   assert.equal(held(w.talks[0]), true);
 });

@@ -139,7 +139,8 @@ test('an asker\'s check is spaced the same way over restarts',
     for (const [n, gap] of [...WAITS.entries()].slice(0, 3)) {
       await assert.rejects(check(), /OUTAGE/);
       talk = structuredClone(filed);
-      assert.equal(await check(), null, 'not to be asked now');
+      await assert.rejects(check(), { name: 'NotDue' },
+        'not to be asked now');
       assert.equal(asks, n + 1, 'asked before its time');
       pass(t, gap);
     }

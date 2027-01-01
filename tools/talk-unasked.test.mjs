@@ -21,10 +21,11 @@ async function waiting() {
 }
 const never = () => assert.fail('nobody is asked');
 
-test('the check answers LATER and files nothing', async () => {
+test('the check says it is not due and files nothing', async () => {
   const t = await waiting();
   const turns = t.turns.length;
-  assert.equal(await askerCheck(t, never, { work: 'w' }), LATER);
+  await assert.rejects(askerCheck(t, never, { work: 'w' }),
+    { name: 'NotDue' });
   assert.equal(t.turns.length, turns);
 });
 
