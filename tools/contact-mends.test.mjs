@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import { keepWords, sendBack } from './lib/contact-copy-road.mjs';
 import { lineOf } from './lib/contact-check.mjs';
 import { differenceNote } from './lib/website-build-maker.mjs';
@@ -179,6 +179,10 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'mends-'));
 /** The comparison step itself, with the two makers' stand-ins keeping
  * what each is handed. */
 async function bothRoads() {
+  // the copy is dated from the clock and this host's today is 2027-01-10:
+  // read it on a day before that
+  mock.timers.enable({ apis: ['Date'],
+    now: Date.parse('2027-01-05T08:00:00Z') });
   const w = site({ findings: [{ ...FAULT, evidence: 'QZ-FIRST' },
     { ...FAULT, problem: 'No price', evidence: 'QZ-SECOND' }],
     said: { 'contact-rule': { stands: false,
@@ -198,6 +202,7 @@ async function bothRoads() {
       assert.equal(await sendBack(host, asks, talk), null);
       return { ok: true };
     } });
+  mock.timers.reset();
   assert.ok(got.builder, JSON.stringify(got.out));
   return { w, got, seen };
 }
