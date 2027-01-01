@@ -42,19 +42,30 @@ function calendarOf(count: number): Row {
   postAssetsAndApprovals: rows("postAssetsAndApprovals", () => ({})) };
 }
 
-/** The seat's plan of a client's own photo names the file. */
-function script(count: number) {
+/** What the film producer writes of a client's photo once files have
+ * come: the file that is it, or what is still missing; `silent`: nothing. */
+export type Desk = Map<string, { file?: string; missing?: string }
+  | "silent">;
+
+/** The seat's plan of a client's own photo names the file; where it is
+ * not among those the task lists, it says what is still missing. */
+function script(count: number, desk: Desk) {
   return (t: MarketingTask) => {
     const s = scriptOf(t)!;
     const of = Array.from({ length: count }, (_, i) => slot(i))
       .find((x) => x.key === t.key);
+    const again = t.artifact === "production-plan" && of?.theirs
+      && t.version > 1 ? desk.get(of.key) ?? (t.todo.includes(`${of.file} (`)
+        ? {} : { missing: `the photo ${of.file} has not come yet` }) : {};
+    if (again === "silent") return { calls: [] };
     for (const c of s.calls) {
       const d = (c.input as Row)["document"];
       if (d?.envelope?.artifact !== "production-plan" || !of?.theirs) {
         continue;
       }
       d.body.routes = [{ part: "The still", route: "supplied-by-client",
-        file: of.file, reason: "The client's own photo of the product." }];
+        file: of.file, reason: "The client's own photo of the product.",
+        ...again }];
     }
     return s;
   };
@@ -66,8 +77,9 @@ const runner: FinishRunner = async (q) => ({ ok: true, out: { frames: [],
 } });
 
 /** `broken`: the finishing runner fails every export. */
-export async function rig(count: number, broken = false) {
-  const r = await m2aRig({ script: script(count) });
+export async function rig(count: number, broken = false,
+  desk: Desk = new Map()) {
+  const r = await m2aRig({ script: script(count, desk) });
   await planned(r, calendarOf(count));
   const media = fakeMedia(r.ports.files);
   const ports = { ...r.ports, media: media.media,
@@ -156,3 +168,16 @@ export const say = (line: string) => {
   const out = process.env["STILL_JOURNEY_OUT"];
   if (out) appendFileSync(out, `${line}\n`);
 };
+
+/** The order's job, as signup opens it. */
+export async function job(r: Rig) {
+  for (const [kind, record] of [["client-file", { client: CLIENT,
+    number: "C-0001", strict: false, createdAt: "2026-12-01T09:00:00Z" }],
+  ["job", { client: CLIENT, number: "C-0001-J001", n: 1, kind: "website",
+    title: "Social", order: `${CLIENT}-2026-12-01-31d`,
+    openedBy: { kind: "system",
+      id: "test" }, openedAt: "2026-12-01T09:00:00Z" }]] as const) {
+    const made = await r.ports.store.create(CLIENT, kind, record as never);
+    if (!made.ok && made.code !== "exists") throw new Error(made.message);
+  }
+}

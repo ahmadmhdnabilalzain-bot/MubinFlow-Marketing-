@@ -11,7 +11,9 @@ import {
 import { marketingConsentLift } from
   "../../../src/marketing/services/consent-lift";
 import { CLIENT } from "./m2a-kit";
-import { keysOf, listed, rig, say, slot, walk } from "./still-kit";
+import {
+  job, keysOf, listed, rig, say, slot, walk,
+} from "./still-kit";
 import { put } from "./w1-kit";
 
 describe.each([12, 24])("an order of %i still posts", (count) => {
@@ -44,6 +46,7 @@ describe.each([12, 24])("an order of %i still posts", (count) => {
           at: "2026-12-07T09:00:00Z" });
         expect(sent.ok).toBe(true);
       }
+      r.host.test.clock.set("2026-12-07T10:00:00.000Z");
       await walk(r);
       await marketingMakePosts(r.ports.store as never, CLIENT);
       expect(r.refused).toEqual([]);
@@ -69,6 +72,8 @@ describe("an order that ran before a still had a plan", () => {
     const key = slot(0).key;
     await put(r, "copy-deliverable", "signed-off", {}, key);
     await put(r, "design-deliverable", "signed-off", {}, key);
+    // an order that runs has its job
+    await job(r);
     // the calendar was signed before a still had a plan: none is started
     expect(await keysOf(r, "production-plan")).toEqual([]);
     await walk(r);

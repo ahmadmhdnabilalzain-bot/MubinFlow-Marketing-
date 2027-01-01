@@ -1,7 +1,8 @@
 // One walk over a client: the lease, then read, plan and take a step
 // until nothing is left for an agent.
 import { marketingUnplannedStills } from "./still-remade";
-import { marketingHeldForFiles } from "./awaited-files";
+import { marketingHeldForFiles, marketingReadFilesSteps }
+  from "./awaited-steps";
 import { marketingSlotGone } from "./slot-live";
 import { marketingBriefSteps } from "./orchestrator-brief-jobs";
 import type { MarketingStep } from "@payroll/engine/marketing";
@@ -130,10 +131,6 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
         s.steps.push(...await marketingFigureSteps(ports.store, client,
           period, at.instant));
       }
-      if (!talksOnly) {
-        s.steps.push(...await marketingUnplannedStills(ports.store, client,
-          v.view.docs));
-      }
       s.steps.push(...await marketingConsultSteps(ports.store, client,
         period, talksOnly));
       if (at.ok) {
@@ -143,6 +140,12 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       s.steps = await marketingBriefSteps(ports.store, v.view, s.steps);
       s.steps = marketingByDependency(await marketingServiceSteps(
         ports.store, v.view, s.steps, at.ok ? at.instant : undefined));
+      // after the orders' own steps, which replace every slot's step
+      if (!talksOnly) {
+        s.steps.push(...await marketingUnplannedStills(ports.store, client,
+          v.view.docs), ...await marketingReadFilesSteps(ports.store,
+          client));
+      }
       // a slot no longer live opens no task
       s.steps = s.steps.filter((x) => !x.key || !marketingSlotGone(
         v.view.docs, x.key, { period: x.period,

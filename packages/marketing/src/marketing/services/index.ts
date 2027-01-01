@@ -168,6 +168,7 @@ export {
 export * from "./revisions";
 export * from "./job";
 export * from "./awaited-files";
+export * from "./awaited-steps";
 export { marketingClosedAt } from "./client-orders";
 export * from "./job-folder";
 export * from "./council-index";

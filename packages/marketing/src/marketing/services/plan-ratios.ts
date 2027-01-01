@@ -8,6 +8,9 @@ import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import type { MarketingArtifactSubmitInput } from "@payroll/contract";
 import type { MarketingToolEnv } from "./toolhost-types";
 import { marketingKeptAll } from "./talks-read";
+import {
+  marketingAwaitedFiles, marketingClientFiles, marketingFileMet,
+} from "./awaited-files";
 
 /** The placement a kind of post takes a picture at. */
 const USE: Record<string, string> = { static: "feed",
@@ -74,8 +77,23 @@ function stillGap(piece: NonNullable<Body["piece"]>, slot: Slot) {
 }
 
 type Body = { piece?: { kind?: string; ratios?: string[] };
-  routes?: { route?: string; file?: string }[];
+  routes?: { route?: string; file?: string; missing?: string }[];
   steps?: { pieceEstimate?: number } };
+
+/** Files came since this piece's plan asked: its next version names
+ * the one that is the file, or says what is still missing. */
+async function unreadGap(env: MarketingToolEnv, tx: MarketingStoreOps,
+  body: Body, key: string) {
+  const asked = (await marketingAwaitedFiles(tx, env.run.client)).files
+    .filter((f) => f.key === key && f.unread > 0);
+  if (asked.length === 0) return null;
+  const have = await marketingClientFiles(tx, env.run.client);
+  const open = (body.routes ?? []).find((r) => r.route
+    === "supplied-by-client" && !r.missing && !marketingFileMet(r, have));
+  return open ? "the client has sent files since this was asked: name the "
+    + "one that is this piece in the route's `file`, or say in its "
+    + "`missing`, in words for the client, what is still needed" : null;
+}
 
 /** Refuses a still slot's plan that goes to review without a picture's
  * layout for the ratio its platform needs. Other documents pass. */
@@ -93,7 +111,8 @@ export async function marketingPlanRatioCheck(env: MarketingToolEnv,
   if (l.is === "unread") return marketingRefuse("not-ready", l.why);
   for (const r of l.records) {
     const slot = marketingSlotOf(r.record.body, key);
-    const gap = slot && (stillGap(piece, slot) ?? sourceGap(body, slot));
+    const gap = slot && (stillGap(piece, slot) ?? sourceGap(body, slot)
+      ?? await unreadGap(env, tx, body, key));
     if (gap) return marketingRefuse("not-ready", `the slot's platform `
       + `${slot.platform}: ${gap}`);
   }

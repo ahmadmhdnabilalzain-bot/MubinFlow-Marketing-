@@ -89,7 +89,7 @@ export {
   type OrderFacts, type OrderRuleState, type OrderWatch,
 } from "./scheduler-orders";
 export { storeOrderWatch, type StepSaid } from "./scheduler-orders-store";
-export { owesFile } from "./scheduler-words";
+export { owesFile, owesMissing } from "./scheduler-words";
 export { combineWatches, keptOrderWatch, type KeptOrder } from
   "./scheduler-orders-multi";
 export { flowOrderWatch, type FlowOrders } from "./scheduler-flow";

@@ -1,71 +1,111 @@
 // The client's own files a signed still plan names and we do not have
-// yet. Theirs to send: the order rules remind of them by name and close
-// the order as for any wait on the client (LEDGER 4rg).
+// yet. Code never judges what a file shows. Once any file of the
+// client's comes after the plan's seat began, the wait is ours: the
+// seat reads it, and either names it in the plan's next version or says
+// in words what is still missing (LEDGER 4rg).
 import type { MarketingStoreOps } from "../ports";
+import { MARKETING_CLIENT_CHATS } from "./consent-chats";
+
+/** A file the client gave us, and what the reading of it saw. */
+export type MarketingClientFile = { name: string; ref: string;
+  at: string; read?: boolean; saw?: string };
 
 export type MarketingAwaitedFile = { key: string; file: string;
-  jobNumber?: string | undefined;
-  /** When the plan that names it was signed. */
-  since: string };
+  /** The seat's words for what is still missing. */
+  missing?: string | undefined;
+  jobNumber?: string | undefined; period?: string | undefined;
+  version: number;
+  /** When the plan that asks was signed. */
+  since: string;
+  /** Files that came after its seat began: ours to read. */
+  unread: number };
 
-type Plan = { routes?: { route?: string; file?: string }[] };
+type Route = { route?: string; file?: string; missing?: string };
+type Plan = { routes?: Route[] };
 const SIGNED = ["signed-off", "released"];
 const plain = (name: string) => name.trim().toLowerCase();
+type Store = Pick<MarketingStoreOps, "list">;
 
-/** Every file the client gave us, by name, and when the last came. */
-async function given(store: Pick<MarketingStoreOps, "list">,
-  client: string) {
-  const [chats, assets] = await Promise.all([
-    store.list(client, "intake-chat"),
-    store.list(client, "asset-record",
-      (x) => x.origin === "client-supplied")]);
+/** Every file the client gave us, through the chat or an upload. */
+export async function marketingClientFiles(store: Store,
+  client: string): Promise<MarketingClientFile[]> {
+  const chats = await store.list(client, "intake-chat");
+  const assets = await store.list(client, "asset-record",
+    (x) => x.origin === "client-supplied");
   if (!chats.ok || !assets.ok) {
     throw new Error("the client's files could not be read");
   }
-  const uploads = chats.records.flatMap((r) => r.record.uploads);
-  const names = [...uploads.map((u) => u.name),
-    ...assets.records.flatMap((r) => r.record.upload
-      ? [r.record.upload.replace(/^uploads\//, "")] : [])];
-  const at = [...uploads.map((u) => u.at),
-    ...assets.records.map((r) => r.record.at)].sort().at(-1);
-  return { names: new Set(names.map(plain)), last: at };
+  return [...chats.records.flatMap((r) => r.record.uploads.map((u) => ({
+    name: u.name, ref: u.ref, at: u.at, read: u.read,
+    ...(u.summary ? { saw: u.summary } : {}) }))),
+  ...assets.records.flatMap((r) => r.record.upload
+    ? [{ name: r.record.upload.replace(/^uploads\//, ""),
+      ref: r.record.upload, at: r.record.at }] : [])];
 }
 
-/** The awaited files of a client, and when they last sent any file. */
-export async function marketingAwaitedFiles(
-  store: Pick<MarketingStoreOps, "list">, client: string):
-  Promise<{ files: MarketingAwaitedFile[]; lastSent?: string }> {
+/** The last time the client wrote in any chat of theirs. */
+export async function marketingLastClientTurn(store: Store,
+  client: string): Promise<string | undefined> {
+  const out: string[] = [];
+  for (const name of MARKETING_CLIENT_CHATS) {
+    const l = await store.list(client, name);
+    if (!l.ok) throw new Error(`${name}: ${l.message}`);
+    out.push(...l.records.flatMap((r) => r.record.turns
+      .filter((t) => t.from === "client").map((t) => t.at)));
+  }
+  return out.sort().at(-1);
+}
+
+/** Whether a route's file is one we hold, and nothing is missing. */
+export const marketingFileMet = (r: Route,
+  have: readonly MarketingClientFile[]) => !r.missing && have.some((f) =>
+  plain(f.name) === plain(r.file ?? "") || f.ref === r.file);
+
+/** The newest version of each piece's plan. */
+async function plans(store: Store, client: string) {
   const l = await store.list(client, "document", (d) =>
     d.envelope.artifact === "production-plan" && d.key !== undefined);
   if (!l.ok) throw new Error("the plans could not be read");
-  const latest = new Map<string, (typeof l.records)[number]["record"]>();
-  for (const { record: d } of l.records) {
+  const signed = l.records.map((r) => r.record)
+    .filter((d) => SIGNED.includes(d.envelope.status));
+  const latest = new Map<string, (typeof signed)[number]>();
+  for (const d of signed) {
     const of = `${d.jobNumber ?? ""}/${d.period ?? ""}/${d.key}`;
     const was = latest.get(of);
     if (!was || d.envelope.version > was.envelope.version) latest.set(of, d);
   }
-  const named = [...latest.values()]
-    .filter((d) => SIGNED.includes(d.envelope.status))
-    .flatMap((d) => ((d.body as Plan).routes ?? []).flatMap((r) =>
-      r.route === "supplied-by-client" && r.file ? [{ key: d.key!,
-        file: r.file, ...(d.jobNumber ? { jobNumber: d.jobNumber } : {}),
-        since: `${d.envelope.date}T00:00:00+04:00` }] : []));
-  if (named.length === 0) return { files: [] };
-  const have = await given(store, client);
-  return { files: named.filter((f) => !have.names.has(plain(f.file))),
-    ...(have.last ? { lastSent: have.last } : {}) };
+  const all = [...latest.values()];
+  // a version that names the order replaces the one that named none
+  return all.filter((d) => d.jobNumber || !all.some((x) => x !== d
+    && x.key === d.key && x.period === d.period
+    && x.envelope.version > d.envelope.version));
 }
 
-/** `steps` without the designs of a client's own file that has not
- * come: a designer has nothing to set, so none starts until it does. */
-export async function marketingHeldForFiles<S extends { kind: string;
-  artifact: string; key?: string | undefined }>(
-  store: Pick<MarketingStoreOps, "list">, client: string, steps: S[],
-  jobOf: (s: S) => string | undefined): Promise<S[]> {
-  const design = (s: S) => s.kind === "start"
-    && s.artifact === "design-deliverable" && s.key !== undefined;
-  if (!steps.some(design)) return steps;
-  const { files } = await marketingAwaitedFiles(store, client);
-  return steps.filter((s) => !design(s) || !files.some((f) =>
-    f.key === s.key && (!f.jobNumber || f.jobNumber === jobOf(s))));
+/** The awaited files of a client. */
+export async function marketingAwaitedFiles(store: Store,
+  client: string): Promise<{ files: MarketingAwaitedFile[] }> {
+  const named = (await plans(store, client)).flatMap((d) =>
+    ((d.body as Plan).routes ?? []).filter((r) =>
+      r.route === "supplied-by-client" && r.file)
+      .map((r) => ({ d, r })));
+  if (named.length === 0) return { files: [] };
+  const have = await marketingClientFiles(store, client);
+  const open = named.filter(({ r }) => !marketingFileMet(r, have));
+  if (open.length === 0) return { files: [] };
+  const tasks = await store.list(client, "task", (t) =>
+    t.artifact === "production-plan");
+  if (!tasks.ok) throw new Error("the plans' tasks could not be read");
+  return { files: open.map(({ d, r }) => {
+    const began = tasks.records.map((t) => t.record).filter((t) =>
+      t.key === d.key && t.version === d.envelope.version
+      && (t.period === undefined || t.period === d.period))
+      .map((t) => t.createdAt).sort()[0]
+      ?? `${d.envelope.date}T23:59:59+04:00`;
+    return { key: d.key!, file: r.file!, missing: r.missing,
+      jobNumber: d.jobNumber, period: d.period,
+      version: d.envelope.version,
+      since: `${d.envelope.date}T00:00:00+04:00`,
+      unread: have.filter((f) => Date.parse(f.at) > Date.parse(began))
+        .length };
+  }) };
 }

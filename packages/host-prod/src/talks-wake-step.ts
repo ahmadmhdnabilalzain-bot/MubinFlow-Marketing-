@@ -7,7 +7,8 @@ import { serviceHost } from "./service-host";
 
 /** When the client last said or did something on a job or in support:
  * a talk held before that is asked at once. */
-export async function lastClientAct(h: ProdHost, client: string):
+export async function lastClientAct(
+  h: { ports: Pick<ProdHost["ports"], "store"> }, client: string):
 Promise<string | undefined> {
   const jobs = await h.ports.store.list(client, "job-history",
     (e) => e.by.kind === "client");

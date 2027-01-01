@@ -942,6 +942,12 @@
             "minLength": 1,
             "maxLength": 100000,
             "aim": 120
+          },
+          "missing": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 100000,
+            "aim": 300
           }
         },
         "required": ["part", "route", "reason"],
