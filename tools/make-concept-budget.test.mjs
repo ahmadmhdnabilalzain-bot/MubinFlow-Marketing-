@@ -6,6 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { refusedWords } from './lib/card-expand-live.mjs';
 import { inOrder, read } from './lib/make-testkit.mjs';
 import { orderContext } from './lib/order-context.mjs';
 import { makerShared } from './lib/make-concept.mjs';
@@ -99,6 +100,9 @@ test('4mq: a refusal writes every reason in full to the run folder',
     assert.equal(r2.code, 1);
     assert.match(refusalOf(w2), /END\n$/, 'a long review is whole');
     assert.ok(r2.out.length < 2500, 'the printed text stays short');
+    assert.match(r2.out, /: \d+ reasons? \(every reason, in full: /);
+    assert.match(refusedWords(r2.out.split('\n')), /END\n$/,
+      'whoever is told of the refusal gets the reasons whole');
   });
 
 test('4py: the order context holds the suite record before the '

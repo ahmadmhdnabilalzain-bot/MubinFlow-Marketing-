@@ -210,15 +210,15 @@ async function startOf(w, order, base, kept, extra, bench0, version,
     shared };
 }
 
-/** A refusal's whole reasons, written in full to the run folder; the
- * short text that is printed names the file (4mq). */
+/** A refusal's whole reasons, written in full to the run folder; what is
+ * printed gives their number and the file, never half words (4mq). */
 function refusalOf(base, code, fix) {
   const file = path.join(base.runsDir, `${ART}-refusal.txt`);
   fs.mkdirSync(base.runsDir, { recursive: true });
   fs.writeFileSync(file, `${code}\n\n${fix.map((f, i) => `${i + 1}. ${f}`)
     .join('\n\n')}\n`);
-  return `${code}: ${fix.join(' | ')} (every reason, in `
-    + `full: ${rel(file)})`;
+  return `${code}: ${fix.length} reason${fix.length === 1 ? '' : 's'} `
+    + `(every reason, in full: ${rel(file)})`;
 }
 
 /** Card path: why the review of this version may not run, or null. */
