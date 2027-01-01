@@ -73,10 +73,14 @@ const checkOf = (ask, k, paid) => async (t) => {
   const p = fitting(paid, k.drawn).filter((x) => x.file).at(-1);
   if (p.faults?.length) return false;
   const { model, system } = await agentSeat(READER);
+  // until the reader's yes, the picture is not the card, however it reads
+  p.unmet = true;
+  paid.save();
   const yes = await askerCheck(t, async (task) => (await ask({
     channel: 'card-preview', agent: READER, model, system, task,
     files: [{ name: p.file, bytes: k.shown.get(p.file) }] })).text,
   { work: p.file, ruling: ruledText(t), reading: p.said });
+  if (yes) delete p.unmet;
   if (yes && p.handed) p.judged = true;
   paid.save();
   return yes;
@@ -152,7 +156,9 @@ export function talkCard(card, k, paid, first, ask, remake, handed) {
         (x) => x?.trim() || undefined, store.save);
     },
     read: async (t, answer) => {
-      const got = fresh;
+      // after a restart the answer still names the picture it came with
+      const got = fresh ?? mine().slice(mine().indexOf(first) + 1)
+        .findLast((p) => p.faults && p.prompt === answer);
       fresh = null;
       // a picture it faults is its no; a clean one needs its own yes
       if (got?.faults.length) {

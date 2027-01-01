@@ -232,6 +232,7 @@ async function shownRow(card, k, d, paid, mine) {
     || (ruled(p)?.stands && !keptRefused(last));
   const against = (p) => (lifted(p) && !open.length ? heldOf(p)
     : [...open, ...p.faults,
+      ...(p.unmet ? ['the reader has not passed it on the ruling'] : []),
       ...(ruled(p) && !p.judged ? [`ruled: ${ruled(p).words}`] : [])]);
   let shown = mine().findLast((p) => p.judged) ?? best(mine());
   if (against(shown).length && owed(paid, [k.talks])) {
