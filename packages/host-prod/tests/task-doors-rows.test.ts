@@ -162,6 +162,7 @@ describe("every row has its closer", () => {
       // paths the filing and clearing functions build; and the one read
       // for a lost day, which keeps a row from being cleared
       "stopped.ts": 9,
+      "study-trade.ts": 1, // rival-trade: closed by the trade (its test)
       "website-order.ts": 1, // closes website-order-start-<order>
     });
   });
