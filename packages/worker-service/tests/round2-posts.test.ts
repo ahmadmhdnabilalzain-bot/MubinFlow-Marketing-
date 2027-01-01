@@ -94,3 +94,20 @@ describe("a film that fails the export's own checks", () => {
     expect(seen).toEqual([["instagram", "short-video"]]);
   });
 });
+
+describe("a pulled slot's approved piece", () => {
+  it("is left, and becomes a post once set back", async () => {
+    const said = (publishStatus: string) => doc("content-calendar",
+      undefined, { ...calendar.body, postAssetsAndApprovals: ids.map((id) =>
+        ({ id, publishStatus })) });
+    const made = { ...film("rim-202612-001"), jobNumber: "C-0001-J001" };
+    const x = store([said("pulled"), copy, made]);
+    expect(await storeApprovedPosts(x.s, "acme", AT)).toMatchObject([
+      { piece: "rim-202612-001", state: "left",
+        why: "no released calendar slot" }]);
+    expect([...x.all["post"]?.values() ?? []]).toEqual([]);
+    const y = store([said("planned"), copy, made]);
+    expect(await storeApprovedPosts(y.s, "acme", AT))
+      .toMatchObject([{ state: "stored" }]);
+  });
+});

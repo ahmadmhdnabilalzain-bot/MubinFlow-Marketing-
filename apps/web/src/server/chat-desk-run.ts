@@ -3,7 +3,7 @@
 // message is sent to the agent twice.
 import {
   addLine, DESK, edit, LEASE_MS, nextTryAt, pending, talkKey, PARK_AFTER,
-  type Msg, type Step, type Talk,
+  placeOf, type Msg, type Step, type Talk,
 } from "./chat-desk-state";
 import { stopsOwed } from "./chat-desk-stops";
 import { quiets, silent, silentCode } from "./chat-desk-quiet";
@@ -63,14 +63,8 @@ async function claim(d: DeskDeps, client: string, service: string) {
   return mine;
 }
 
-/** The record holds the message: a client turn carries its id. A turn
- * from before ids counts only with its whole text and the same time. */
-function recorded(key: string, m: Msg, after: DeskTurn[]) {
-  const id = `${key}/${m.id}`;
-  return after.some((x) => x.from === "client" && (x.ids
-    ? x.ids.includes(id)
-    : x.text === m.text && Date.parse(x.at ?? "") === m.at));
-}
+const recorded = (key: string, m: Msg, after: DeskTurn[]) =>
+  placeOf(key, m, after) >= 0;
 
 /** What the agent is told when it is given a message put aside. */
 function retryNote(mine: Msg[], after: DeskTurn[]) {
@@ -185,6 +179,8 @@ async function finish(d: DeskDeps, client: string, service: string,
         d.engine.oneByOne?.());
     }
     if (!AGAIN.has(said.code ?? "")) {
+      // a later try of words already replied to, on a chat now approved
+      if (said.code === "closed" && held) return settle(t, ids);
       return addLine(settle(t, ids), now, "refused", undefined,
         said.message, said.code);
     }

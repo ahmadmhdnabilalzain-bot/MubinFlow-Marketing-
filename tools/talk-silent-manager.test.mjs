@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import './lib/ts-load.mjs';
 import { held, onNewWork, silent } from './lib/talk-ruling.mjs';
 import { askerCheck } from './lib/talk-seat.mjs';
@@ -32,8 +32,12 @@ function world(channel, over = {}) {
   return w;
 }
 
-/** One wake of the order's clock, and the run that follows it. */
+// A silence is counted once per time it was met: each wake has its own.
+mock.timers.enable({ apis: ['Date'], now: Date.now() });
+
+/** One wake of the order's clock, a minute on, and the run after it. */
 async function wake(w) {
+  mock.timers.tick(60_000);
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mgr-')),
     'talks.json');
   fs.writeFileSync(file, JSON.stringify(w.talks));

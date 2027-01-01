@@ -14,6 +14,7 @@ const MIN = 60_000;
 
 async function world(fails: number) {
   let left = 0;
+  let closed = false;
   const heard: string[][] = [];
   const named: (string | undefined)[] = [];
   const team: string[] = [];
@@ -38,7 +39,9 @@ async function world(fails: number) {
   let now = 1_000_000;
   const engine: DeskEngine = { turns: async () => [...await turns()],
     reply: async (_c, _s, text) => await chat.reply(KEY, text) as never,
-    resume: async () => await chat.resume(KEY) as never,
+    resume: async () => closed ? { ok: false, code: "closed",
+      message: "the client has confirmed" }
+      : await chat.resume(KEY) as never,
     start: async () => ({ ok: true }), upload: async () => ({ ok: true }) };
   const records = memoryRecords();
   const deskOf = (id: string, e: DeskEngine) => chatDesk({ records,
@@ -67,8 +70,12 @@ async function world(fails: number) {
   const said = async () => (await turns()).slice(1)
     .map((t) => `${t.from} ${t.text.split(" I like")[0]!.slice(0, 16)}`);
   const view = () => desk.view("demo-bakery", "website");
+  const fail = (n: number) => { left = n; };
+  const close = () => { closed = true; };
+  const failed = async () => (await view()).extras
+    .filter((e) => e.code === "failed").length;
   return { post, crash, after, said, view, team, tries: () => heard.length - 1,
-    heard, named };
+    heard, named, fail, failed, close };
 }
 
 describe("a turn that failed", () => {
@@ -141,6 +148,38 @@ describe("a turn that failed", () => {
     await w.after(10 * MIN);
     expect(w.tries()).toBe(5);
     expect((await w.view()).busy).toBe(false);
+  });
+
+  it("two put aside say so on one line, no more", async () => {
+    const w = await world(Infinity);
+    await w.post("m1", "ok");
+    for (const ms of [5_000, 30_000]) await w.after(ms);
+    await w.post("m2", "sorry, I was away");
+    for (const ms of [5_000, 30_000]) await w.after(ms);
+    expect(await w.failed()).toBe(1);
+  });
+
+  it("the line goes once a reply stands after those words", async () => {
+    const w = await world(3);
+    await w.post("m1", "ok");
+    for (const ms of [5_000, 30_000]) await w.after(ms);
+    expect(await w.failed()).toBe(1);
+    await w.post("m2", "here is my logo");
+    expect(await w.failed()).toBe(0);
+    // nor does its own later try bring one back
+    await w.after(10 * MIN);
+    expect(await w.failed()).toBe(0);
+  });
+
+  it("no line follows an approval over words replied to", async () => {
+    const w = await world(3);
+    await w.post("m1", "ok");
+    for (const ms of [5_000, 30_000]) await w.after(ms);
+    await w.post("m2", "here is my logo");
+    w.close();
+    await w.after(10 * MIN);
+    expect((await w.view()).busy).toBe(false);
+    expect((await w.view()).extras).toEqual([]);
   });
 
   it("names the message a retry answers, a newer one anew", async () => {

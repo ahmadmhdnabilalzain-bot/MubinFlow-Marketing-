@@ -5,7 +5,7 @@
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import {
   addLine, DESK, edit, fresh, HUNG_MS, LEASE_MS, MAX_RESTARTS, pending,
-  STEP_AFTER_MS, talkKey,
+  STEP_AFTER_MS, talkKey, failedShown,
   WORD_AFTER_MS, type LineCode, type Msg, type Step, type Talk,
 } from "./chat-desk-state";
 import { runTalk } from "./chat-desk-run";
@@ -178,8 +178,9 @@ async function view(d: DeskDeps, client: string,
   const t = await d.records.get<Talk>(DESK, talkKey(client, service))
     ?? fresh(client, service);
   // the record is read only to tell whether a taken message is in it
-  const turns = t.said.some((m) => m.state === "taken")
-    ? await d.engine.turns(client, service) : [];
+  const turns = t.said.some((m) => m.state === "taken" || m.parked
+    && m.state !== "done") ? await d.engine.turns(client, service) : [];
+  const failed = failedShown(t, turns);
   // an answered question leaves here for its place in the talk
   const open = pending(t).length > 0;
   const shown = t.said.filter((m) =>
@@ -189,8 +190,9 @@ async function view(d: DeskDeps, client: string,
   const extras: Extra[] = [...shown.filter((m) => m.text || m.files)
     .map((m) => ({ id: m.id, at: m.at, from: "client" as const,
       text: m.text || m.files!.map((f) => f.name).join(", ") })),
-  ...t.lines.filter((l, i) => i >= (t.cleared ?? 0)
-    || l.code === "secret" || l.code === "refused")
+  ...t.lines.filter((l, i) => l.code === "failed" ? l.id === failed
+    : i >= (t.cleared ?? 0) || l.code === "secret"
+      || l.code === "refused")
     .map((l) => ({ ...l, from: "agent" as const, text: "" }))];
   extras.sort((a, b) => a.at - b.at);
   const busy = open;
