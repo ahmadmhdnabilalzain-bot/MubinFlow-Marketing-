@@ -2,9 +2,10 @@
 // stopped the last try, the record says what already happened, so no
 // message is sent to the agent twice.
 import {
-  addLine, edit, LEASE_MS, nextTryAt, pending, talkKey, PARK_AFTER,
+  addLine, DESK, edit, LEASE_MS, nextTryAt, pending, talkKey, PARK_AFTER,
   type Msg, type Step, type Talk,
 } from "./chat-desk-state";
+import { stopsOwed } from "./chat-desk-stops";
 import { quiets, silent, silentCode } from "./chat-desk-quiet";
 import { untilFree } from "../../../../tools/lib/file-lock.mjs";
 import { inTurn } from "../../../../tools/lib/turn-stop.mjs";
@@ -296,6 +297,7 @@ export async function runTalk(d: DeskDeps, client: string,
   for (;;) {
     const mine = await claim(d, client, service);
     if (mine.length === 0) return;
+    await stopsOwed(d, client, service);
     const turn: Turn = {};
     const said = await attempt(d, client, service, mine, held, turn);
     held.stop = undefined;

@@ -11,7 +11,7 @@ import {
 } from "../../../src/marketing";
 import {
   BRAND_NONE, BRIEF, CLIENT, GUARD, LIST, NEW_FLOOR, READBACK, SITE,
-  UPGRADE_FLOOR, chatRig,
+  UPGRADE_FLOOR, heldRig,
 } from "./intake-chat-kit";
 
 const OPEN = { client: CLIENT, order: "o-1", service: "website" as const };
@@ -21,7 +21,7 @@ const ready = (floor = NEW_FLOOR, sector?: { words: string; id: string }) =>
     ...(sector ? { sector } : {}) });
 
 async function confirmable() {
-  const rig = await chatRig([() => ({ say: "What does the business do?" }),
+  const rig = await heldRig([() => ({ say: "What does the business do?" }),
     ready()]);
   await rig.chat.start(OPEN);
   const r = await rig.chat.reply(CLIENT, "A bakery");
@@ -62,7 +62,7 @@ describe("confirming", () => {
     expect(st.ok && st.record.status).toBe("open");
   });
   it("says nothing of the process when it is not ready yet", async () => {
-    const rig = await chatRig([() => ({ say: "What does the business do?" })]);
+    const rig = await heldRig([() => ({ say: "What does the business do?" })]);
     await rig.chat.start(OPEN);
     const a = await rig.chat.approve(CLIENT);
     const b = await rig.chat.confirm(CLIENT, "yes");
@@ -97,7 +97,7 @@ describe("the permit", () => {
   });
   it("is required for a clinic and not for a software house", async () => {
     const noLicence = NEW_FLOOR.filter((f) => f.field !== "permits");
-    const rig = await chatRig([() => ({ say: "What do you do?" }),
+    const rig = await heldRig([() => ({ say: "What do you do?" }),
       ready(noLicence, { words: "A dental clinic in Dubai", id: "health" })]);
     await rig.chat.start(OPEN);
     const r = await rig.chat.reply(CLIENT, "A dental clinic");
@@ -116,7 +116,7 @@ describe("the examples the client likes", () => {
   it("lets a client with none go on", async () => {
     const floor = NEW_FLOOR.map((f) => f.field === "references"
       ? { field: "references", value: "none" } : f);
-    const rig = await chatRig([() => ({ say: "What do you do?" }), () => ({
+    const rig = await heldRig([() => ({ say: "What do you do?" }), () => ({
       say: `Shall I send this? ${READBACK}`, floor, brief: BRIEF,
       brandSource: BRAND_NONE, assets: GUARD.assets, deliverables: LIST,
       ready: true })]);
@@ -128,7 +128,7 @@ describe("the examples the client likes", () => {
 
 describe("what is already known", () => {
   async function seeded(site?: string) {
-    const rig = await chatRig([() => ({ say: "Hello" }),
+    const rig = await heldRig([() => ({ say: "Hello" }),
       () => ({ say: "Thanks" })]);
     const { store } = rig.r.ports;
     await store.create(CLIENT, "signup-account", { client: CLIENT,
@@ -157,7 +157,7 @@ describe("what is already known", () => {
       .toMatch(/still to be confirmed or corrected.*contact/);
   });
   it("clears it when the client confirms or corrects", async () => {
-    const rig2 = await chatRig([() => ({ say: "Hi" }), () => ({
+    const rig2 = await heldRig([() => ({ say: "Hi" }), () => ({
       say: "Noted", floor: [{ field: "contact", value: "Palm, 0509998888" }],
       sector: { words: "A dental clinic", id: "health" } })]);
     await rig2.r.ports.store.create(CLIENT, "signup-account", {

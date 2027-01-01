@@ -55,7 +55,8 @@ const said = (v: unknown): string => Array.isArray(v)
 
 function text(st: MarketingIntakeChatState, keys: Keys): string {
   const answers = floorRows(st).map(([field, v]) =>
-    `${marketingIntakeLine(st.service, field)?.what ?? field}: ${v.value}`);
+    `${marketingIntakeLine(st.service, field)?.what
+      ?? field}: ${v.value}`);
   const form = keys.form.map((k) => `${k}: ${said(st.orderForm![k])}`);
   const draft = keys.brief.map((h) => `${h}: ${st.brief[h]}`);
   const liked = st.benchmarks.map((b) =>

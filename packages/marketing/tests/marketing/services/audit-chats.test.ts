@@ -11,7 +11,7 @@ import {
   marketingComboChat, type ComboAgentTurn, type ComboRecord,
 } from "../../../src/marketing/services/combo-chat";
 import {
-  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, chatRig,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, heldRig,
 } from "./intake-chat-kit";
 import { C, world } from "../zip-kit";
 
@@ -70,7 +70,7 @@ describe("combined-order chat", () => {
 });
 
 describe("intake chat with two calls at once", () => {
-  it("a slow reply does not undo the client's approval", async () => {
+  it("no yes is taken while a reply is still coming", async () => {
     const list = `We deliver: ${GUARD.deliverables.join(", ")}.`;
     const done = () => ({ say: list, floor: NEW_FLOOR, brief: BRIEF,
       brandSource: BRAND_NONE, ...GUARD, ready: true });
@@ -78,17 +78,17 @@ describe("intake chat with two calls at once", () => {
     const gate = new Promise<void>((ok) => { release = ok; });
     const slow = (async () => { await gate;
       return { say: "Noted. Anything else?" }; }) as never;
-    const rig = await chatRig([() => ({ say: "Hi" }), done, slow]);
+    const rig = await heldRig([() => ({ say: "Hi" }), done, slow]);
     await rig.chat.start({ client: CLIENT, order: "o-1",
       service: "website" });
     await rig.chat.reply(CLIENT, "everything");
     const late = rig.chat.reply(CLIENT, "one more thing");
     await new Promise((ok) => setTimeout(ok, 20));
     expect(await rig.chat.confirm(CLIENT, "Confirmed"))
-      .toMatchObject({ ok: true });
+      .toMatchObject({ ok: false, code: "not-ready" });
     release();
-    expect(await late).toMatchObject({ ok: false, code: "changed" });
+    expect(await late).toMatchObject({ ok: true });
     const held: any = await rig.chat.state(CLIENT);
-    expect(held.record.status).toBe("confirmed");
+    expect(held.record.status).toBe("open");
   });
 });

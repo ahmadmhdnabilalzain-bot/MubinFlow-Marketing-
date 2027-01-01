@@ -20,8 +20,11 @@ import { ARABIC, type Lang } from "./kit";
 import type { World } from "./world";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
-import { allOf, holding, opening, yesReviewer }
+import { allOf, holding, opening, heldReviewer }
   from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
+import { logoFile, named } from "./signed-intake";
+import { LICENCE } from
+  "../../packages/marketing/tests/marketing/services/true-answers";
 
 export const PLATFORMS: AdsPlatform[] = ["meta", "tiktok", "google"];
 export const DAY = 864e5, D0 = Date.UTC(2026, 11, 21);
@@ -118,8 +121,8 @@ const FLOOR = [["contact", "Noor, 0500000001"], ["offer", "Custom cakes "
 ["channels", "Instagram, TikTok, Google"], ["budget", "AED 18000 a month"],
 ["audience", "Families in Dubai and Sharjah"], ["language", "English "
   + "and Arabic"], ["destination", "WhatsApp"], ["access", "Admin held"],
-["launch", "Monday 21 December"], ["licence", "Trade licence shown as "
-  + "given"]].map(([field, value]) => ({ field, value }));
+["launch", "Monday 21 December"],
+["licence", LICENCE]].map(([field, value]) => ({ field, value }));
 const DELIVER = ["3 platforms, your ad budget of AED 18000 a month, paid "
   + "to the platforms", "ads shown first"];
 
@@ -143,16 +146,17 @@ export async function briefChat(w: World, client: string, order: string,
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     form: async () => [`AED ${(await kept())!.adBudget.monthlyAed} a month`],
     // consent lines stand as ones the client agreed earlier
-    agent: opening(holding(async () => wholeTurn(
-      turns[Math.min(n++, 2)] as never))),
+    agent: opening(holding(async (i) => named(wholeTurn(
+      turns[Math.min(n++, 2)] as never), i))),
     // their yes to the list is also their yes to the budget on the form
-    reviewer: yesReviewer, forms: chatFormsPort(w.h) });
+    reviewer: heldReviewer, forms: chatFormsPort(w.h) });
   const st = await chat.start({ client, order, service: "paid-social" });
   const ref = `${client}/paid-social`;
   await chat.reply(ref, "We bake cakes.");
   // an answer is kept only where the client's own words hold it
-  const a = await chat.reply(ref, "Meta, TikTok, Google. I like "
-    + `@flourandfig. ${floor.map((f) => f.value).join(". ")}`);
+  // their logo goes with it, as a client sends it
+  const a = await chat.upload(ref, [logoFile()], "Meta, TikTok, Google. "
+    + `I like @flourandfig. ${floor.map((f) => f.value).join(". ")}`);
   const b = await chat.reply(ref, "Yes, send it.");
   // the client's own yes to the list: the till waits for it (5dp)
   // no page here: the test declares that it shows no list

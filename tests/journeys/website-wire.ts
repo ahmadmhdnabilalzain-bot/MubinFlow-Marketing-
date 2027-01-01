@@ -2,6 +2,8 @@
 // chat run for real over the production store (its agent and reviewer
 // are recorded stand-ins, 4sm), confirmed by the client and handed over
 // as the signed intake the flow's `init` opens the order file from.
+import { LICENCE } from
+  "../../packages/marketing/tests/marketing/services/true-answers";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -9,8 +11,8 @@ import {
 } from "../../packages/marketing/src/marketing";
 import type { Lang } from "./kit";
 import type { World } from "./world";
-import { answersOf } from "./signed-intake";
-import { opening, yesReviewer } from
+import { answersOf, logoFile, named } from "./signed-intake";
+import { opening, heldReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
@@ -37,7 +39,7 @@ const own = (lang: Lang) => [
   { field: "domain", value: "None yet: we will buy demobakery.ae" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "enquiries", value: "WhatsApp, answered by Noor" },
-  { field: "licence", value: "Trade licence number shown as given" }];
+  { field: "licence", value: LICENCE }];
 /** The whole list, the walk's own words over the stand-in's. */
 const floor = (lang: Lang) => {
   const mine = own(lang);
@@ -50,8 +52,6 @@ const BRIEF = [{ heading: "The business",
   text: "A home bakery selling custom cakes in Dubai." },
 { heading: "Sections wanted", text: "Hero, signature cakes, how to "
   + "order, reviews, contact." }];
-const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 10">'
-  + '<rect width="40" height="10" fill="#C9A227"/></svg>';
 const BRAND = { kind: "existing", logo: { file: "logo.svg",
   from: "client-upload" }, colours: [{ hex: "C9A227",
   from: "client-upload" }], fonts: [], tone: [],
@@ -81,23 +81,21 @@ export async function briefChat(w: World, client: string, order: string,
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     // consent lines stand as ones the client agreed earlier, and each
     // example is opened before it is recorded
-    agent: opening(holding(async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never))),
-    reviewer: yesReviewer });
+    agent: opening(holding(async (i) => named(wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never), i))),
+    reviewer: heldReviewer });
   const started = await chat.start({ client, order, service: "website" });
   const said: { ok: boolean }[] = [started];
-  // the whole list is said in the message it is recorded from
-  for (const words of ["We bake custom cakes in Dubai for families.",
-    `${floor(lang).map((f) => f.value).join(". ")}. `
-      + "I like example.com/cakes.",
-    "Yes, that is everything. I like example.com/cakes."]) {
-    said.push(await chat.reply(client, words));
-  }
-  // the client sends the logo the brief names and a picture of the
-  // product, as a client does
-  said.push(await chat.upload(client, [{ name: "logo.svg",
-    bytes: new TextEncoder().encode(LOGO) }, { name: "product-shot.jpg",
-    bytes: fs.readFileSync(SHOT) }], "Our logo and a product picture."));
+  // the whole list is said in the message it is recorded from, and the
+  // client sends with it the logo the brief names and a product picture
+  said.push(await chat.reply(client,
+    "We bake custom cakes in Dubai for families."));
+  said.push(await chat.upload(client, [logoFile(), {
+    name: "product-shot.jpg", bytes: fs.readFileSync(SHOT) }],
+  `${floor(lang).map((f) => f.value).join(". ")}. `
+    + "I like example.com/cakes."));
+  said.push(await chat.reply(client,
+    "Yes, that is everything. I like example.com/cakes."));
   // no page here: the test declares that it shows no list
   const confirmed = await chat.confirm(client, "yes", false,
     MARKETING_NO_LIST_SHOWN);

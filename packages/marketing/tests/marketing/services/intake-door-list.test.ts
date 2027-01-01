@@ -6,7 +6,7 @@ import { marketingChatProblems }
 import { marketingIntakeOpen }
   from "../../../src/marketing/services/intake-lines";
 import {
-  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, chatRig,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, heldRig,
 } from "./intake-chat-kit";
 
 const OPEN = { client: CLIENT, order: "o-1", service: "website" as const };
@@ -15,7 +15,7 @@ const turn = (floor: typeof NEW_FLOOR) => () => ({ say: READ, floor,
   brief: BRIEF, brandSource: BRAND_NONE, ...GUARD, ready: true });
 
 async function run(floor: typeof NEW_FLOOR) {
-  const rig = await chatRig([() => ({ say: "Hi" }), turn(floor)]);
+  const rig = await heldRig([() => ({ say: "Hi" }), turn(floor)]);
   await rig.chat.start(OPEN);
   await rig.chat.reply(CLIENT, "everything");
   const c = await rig.chat.confirm(CLIENT, "Confirmed");

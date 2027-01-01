@@ -11,6 +11,8 @@ import { marketingBriefHash } from "@payroll/marketing/marketing";
 import { marketingYesOnOrder } from
   "../../../packages/marketing/src/marketing/services/intake-chat-yes";
 import { giveList } from "../../../packages/signup/tests/list-kit";
+import { readWhole } from
+  "../../../packages/marketing/tests/marketing/services/list-kit";
 import {
   socialFormRecords, writeSocialForm,
 } from "../../../packages/host-prod/src/social-form";
@@ -104,9 +106,9 @@ describe("a brand-new client orders", () => {
     if (!chat.ok) throw new Error(chat.message);
     const at = new Date().toISOString();
     const st: any = { ...chat.record, floor: { ...chat.record.floor,
-      logoFiles: { value: "logo.svg", at, said: "0" },
       website: { value: "example.com", at, said: "0" },
       cardWebsite: { value: "example.com", at, said: "0" } } };
+    readWhole(st);
     // their one yes, to the whole brief as it now stands
     const hash = marketingBriefHash(st);
     st.briefYes = { ...st.briefYes, hash };
