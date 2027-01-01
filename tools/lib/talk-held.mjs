@@ -16,8 +16,16 @@ export const FREE_TRIED = `${TRIED}, which costs no make, begins.`;
 export const NOTHING_NEW = 'No new work came on the ruling.';
 const MAKER_AGAIN = 'The maker is asked again.';
 
-const refusals = (t) => {
+/** The turns since the release, without a refusal a later ruling has
+ * answered; a silence stays, and its seat waits on. */
+const standing = (t) => {
   const now = sinceRelease(t);
+  const ruled = now.findLastIndex((x) => x.kind === 'ruling');
+  return now.filter((x, i) => i >= ruled || !x.refusal || x.silent);
+};
+
+const refusals = (t) => {
+  const now = standing(t);
   return now.slice(now.findLastIndex((x) => x.reasked) + 1)
     .filter((x) => x.refusal && !askerNo(t, x));
 };
@@ -77,7 +85,7 @@ export function makerOwes(t) {
 
 /** The hold of one side, open until the clock wakes that side. */
 export function sideHeld(t, side) {
-  const now = sinceRelease(t);
+  const now = standing(t);
   const woken = now.findLastIndex((x) => x.reasked && x.by === side);
   // what waited for the manager is lifted by the manager's own wake
   const manager = now.findLast(marked);

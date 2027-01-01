@@ -9,7 +9,7 @@ import { pointed } from './lib/points-testkit.mjs';
 import { drive, END, iso, runs, uneven, WIDEST, world }
   from './lib/talk-clock-kit.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
-import { asksNewThenRepeats }
+import { asksNewThenRepeats, refusedThenRuled }
   from '../packages/marketing/tests/marketing/services/talk-clock-history.ts';
 
 const ASKER = 'quality-reviewer', MAKER = 'generation-specialist';
@@ -127,4 +127,13 @@ test('a run from a history counts a silence at its first pass', async () => {
   } };
   const { bad } = await drive(w, road, 360);
   assert.deepEqual(bad.filter((x) => x.startsWith('handed up')), []);
+});
+
+test('a refusal before the last ruling holds nobody', async () => {
+  const w = world(1, { asker: 'yes', maker: 'yes', ruler: 'yes' });
+  const x = road(w, [], false, refusedThenRuled(opened()));
+  await x.tick(0);
+  assert.deepEqual(w.seen.calls.map((c) => c.who).sort(),
+    ['asker', 'maker']);
+  assert.equal(x.talk().state, 'confirmed');
 });
