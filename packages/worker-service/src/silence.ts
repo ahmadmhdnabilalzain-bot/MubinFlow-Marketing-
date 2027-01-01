@@ -112,7 +112,7 @@ export async function move(ports: ServicePorts, w: ClientWork,
     : { kind: "client-approve", name: SILENCE_NAME, role: SILENCE_ROLE,
       date: today, proof };
   // filed after: a refused move undoes what it wrote
-  let ask: { subject: string; orders: string[] } | undefined;
+  let untold: { subject: string; orders: string[] } | undefined;
   const tx = await ports.store.transaction(w.client, async (t) => {
     const l = await t.list(w.client, "document", (d) =>
       d.envelope.artifact === s.artifact && d.envelope.version === s.version
@@ -132,15 +132,16 @@ export async function move(ports: ServicePorts, w: ClientWork,
       rows.map((r) => r.jobNumber ?? "-").join("+")}`;
     const got = own ? { mine: rows } : await marketingJudged(t, w.client,
       rows, { period: s.period }, subject);
-    if (got.ask) ask = { subject, orders: got.ask };
+    if (got.ask) untold = { subject, orders: got.ask };
     const d = able.find((x) => x.record === got.mine[0]);
     if (!d) return marketingRefuse("not-found", "nothing to approve");
     const put = await t.replace(w.client, "document",
       { ...d.record, envelope: d.envelope }, d.version);
     return put.ok ? marketingOk() : marketingRefuse("store", put.message);
   });
-  if (ask) {
-    await marketingAskOrder(ports.store, w.client, ask.subject, ask.orders,
+  if (untold) {
+    await marketingAskOrder(ports.store, w.client, untold.subject,
+      untold.orders,
       new Date().toISOString());
   }
   return tx.ok;
