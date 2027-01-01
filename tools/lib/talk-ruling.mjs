@@ -370,7 +370,7 @@ async function forAsker(r, t, spec, at, file, act, made) {
  * silences the one above reads that work. */
 async function recheck(r, t, spec, at, file, act) {
   const { made } = owedCheck(t);
-  if (askerSpent(t)) return forAsker(r, t, spec, at, file, act, made);
+  if (askerSpent(r, t)) return forAsker(r, t, spec, at, file, act, made);
   const now = structuredClone(t);
   let yes;
   try { yes = await act.check(now, made.words); } catch (e) {

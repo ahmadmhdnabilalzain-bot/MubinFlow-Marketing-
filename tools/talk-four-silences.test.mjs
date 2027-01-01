@@ -125,6 +125,8 @@ test('a call that failed or was not due is no silence', async (t) => {
   for (let i = 0; i < 20; i += 1) await w.run(0);
   await w.mute(4);
   assert.equal(w.bossAsks, 0, 'a failure or a wait was counted');
+  // two asks in one instant are one wait: one more, then the manager
+  await w.run();
   await w.run();
   assert.equal(w.bossAsks, 1);
 });
