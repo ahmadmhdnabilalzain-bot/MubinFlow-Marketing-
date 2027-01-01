@@ -96,10 +96,10 @@ export async function marketingGoneTalks(
   const byId = new Map(tasks.records.map((r) => [r.record.id, r.record]));
   for (const t of talks) {
     const about = new Map<string, Of>();
-    for (const of of [byId.get(t.askerTask), byId.get(t.consultTask),
+    for (const at of [byId.get(t.askerTask), byId.get(t.consultTask),
       t.piece ? { key: t.piece, jobNumber: t.jobNumber } : undefined]) {
-      const key = of?.key && marketingSlotKey(of.key);
-      if (key && docs.some((d) => named(d, key))) about.set(key, of!);
+      const key = at?.key && marketingSlotKey(at.key);
+      if (key && docs.some((d) => named(d, key))) about.set(key, at!);
     }
     const [one, ...more] = [...about];
     if (one && !more.length && marketingSlotGone(docs, ...one)) out.add(t.id);
