@@ -140,7 +140,9 @@ function askedSince(r, t, who, due) {
   if (last.end !== 'answered') {
     return !since.some((x) => x.refusal && x.silent) && !moveWaits(r, t, who);
   }
-  return since.some((x) => x.released || askerNo(t, x)
+  // a no of the asker's, or the ruler's own in its place: no other taker's
+  return since.some((x) => x.released
+    || (askerNo(t, x) && (x.by === t.asker || x.by === who))
     || (x.by === t.to && x.text.startsWith(ASKS)));
 }
 

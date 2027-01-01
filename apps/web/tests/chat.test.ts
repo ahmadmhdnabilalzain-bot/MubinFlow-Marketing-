@@ -13,7 +13,7 @@ import {
 import {
   chatAct, chatView, noChatAgent, noChatReviewer,
 } from "../src/server/chat-run";
-import { ACTIONS, allOf, holding, opening, verdicts, STORY } from
+import { ACTIONS, allOf, holding, opening, HELD, verdicts, STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { named, logoFile } from
   "../../../packages/marketing/tests/marketing/services/true-answers";
@@ -49,7 +49,8 @@ const agentOf = (...turns: Awaited<ReturnType<MarketingIntakeAgent>>[]) => {
   return holding(opening(naming(agent)));
 };
 const says = (enough: boolean): MarketingIntakeReviewer => (i) =>
-  verdicts({ enough, gaps: enough ? [] : ["no photos"] }).reviewer(i);
+  verdicts({ ...HELD, enough, gaps: enough ? [] : ["no photos"] })
+    .reviewer(i);
 const world = () => marketingMemoryHost({ start: "2026-12-16T09:00:00.000Z" })
   .ports;
 const act = (p: ReturnType<typeof world>, who: Parameters<typeof chatAct>[1],

@@ -887,6 +887,7 @@
    "sites": [
     "apps/web/src/server/chat-people.ts",
     "packages/marketing/src/marketing/services/intake-chat-core.ts",
+    "packages/runner/src/intake-agents.ts",
     "packages/runner/src/intake-ruler.ts",
     "packages/marketing/src/marketing/services/talks-n.ts"
    ]
@@ -1150,6 +1151,11 @@
    "why": "a turn code wrote is filled by its own author before it is filed",
    "files": ["packages/engine/src/marketing/talk-filing.ts",
     "packages/host-prod/src/points-seat.ts"]
+  },
+  {
+   "why": "keeps what a client sent, with one row to the team; asks no agent",
+   "files": ["packages/marketing/src/marketing/services/intake-added.ts",
+    "packages/marketing/src/marketing/services/intake-unread.ts"]
   },
   {
    "why": "files one row to the team for a legal must; it asks no agent",

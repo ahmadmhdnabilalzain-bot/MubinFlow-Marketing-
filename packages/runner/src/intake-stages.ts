@@ -260,7 +260,7 @@ const NON_ANSWERS = ["These are no answer to a line, in any wording or "
   + `"أشوف وأرد عليك", "I'll tell you after Eid", "ba3dain"`,
   `- hands it to someone else: "my accountant knows", "اسأل أبوي", `
   + `"as2al abooy"`,
-  `- asks us back: "what do you think?", "شو رأيكم؟", "enta shu taba?"`,
+  `- asks us back: "what do you think", "شو رأيكم", "enta shu taba"`,
   `- says nothing: "gimme a bit", "صبر شوي", "wallah mdri"`,
   `- forgot: "I don't remember", "مب متذكر", "nasait"`,
   `- points to a page: "check our instagram", "شوف الموقع", `

@@ -86,6 +86,7 @@ export { marketingGateActions, type MarketingGateConfig }
 export { marketingKeptApprovals } from "./gate-kept";
 export { marketingPieceIdOf, marketingSlotKey } from "./piece-id";
 export { marketingPostIdFor } from "./piece-work";
+export { marketingLiveBody } from "./slot-live";
 export { marketingJudged, marketingMine } from "./piece-work";
 export { marketingAskOrder, marketingClientOrders,
   marketingRunning,

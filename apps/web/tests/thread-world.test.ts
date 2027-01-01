@@ -133,20 +133,20 @@ describe("the thread over the flow's records", () => {
 });
 
 describe("replies where a reply is allowed", () => {
-  it("the open intake chat takes one; the adjust chat is refused then",
+  it("the open intake chat takes one, and one from a stale change box",
     async () => {
       const t = await threadOf(w.owner, CLIENT);
       expect(t.ok && t.value.reply).toEqual({ chat: "intake", job: null });
-      const no = await threadSay(w.owner, CLIENT, { chat: "adjust",
+      const stale = await threadSay(w.owner, CLIENT, { chat: "adjust",
         job: w.job }, "Larger phone number, please.");
-      expect(no).toMatchObject({ ok: false, code: "not-open" });
+      expect(stale).toMatchObject({ ok: true });
       const ok = await threadSay(w.owner, CLIENT, { chat: "intake" },
         "We sell bread and cakes.");
       expect(ok.ok).toBe(true);
       // the words went through the desk: kept before the agent ran
       const held = await (await deskRecords()).get<Talk>(DESK,
         talkKey(CLIENT, "website"));
-      expect(held?.said.map((m) => m.state)).toEqual(["done"]);
+      expect(held?.said.map((m) => m.state)).toEqual(["done", "done"]);
       const after = await threadOf(w.owner, CLIENT);
       expect(after.ok && after.value.entries.some((e) =>
         e.kind === "intake" && e.text.en === "We sell bread and cakes."))
@@ -162,7 +162,7 @@ describe("replies where a reply is allowed", () => {
     const t = await threadOf(w.owner, CLIENT);
     expect(t.ok && t.value.reply).toEqual({ chat: "adjust", job: w.job });
     expect(await threadSay(w.owner, CLIENT, { chat: "intake" }, "hello"))
-      .toMatchObject({ ok: false, code: "not-open" });
+      .toMatchObject({ ok: true });
     expect(await threadSay(w.owner, CLIENT, { chat: "adjust",
       job: "C-9999-J001" }, "hello")).toMatchObject({ ok: false });
     const ok = await threadSay(w.owner, CLIENT, { chat: "adjust",

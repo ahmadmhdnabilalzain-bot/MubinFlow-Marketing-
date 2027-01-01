@@ -78,7 +78,8 @@ async function walk(seed: number, tally: Tally) {
     turned = true;
   };
   await say("Here is the rest.", { ...answers, ready: false }, false);
-  betweenWrites(c, roll, async () => note(await broken(c, order, ruled)));
+  betweenWrites(c, roll, dice(seed + SEEDS),
+    async () => note(await broken(c, order, ruled)));
   const seat = (words: string | undefined) => {
     const full = roll() < 0.6;
     // a seat does not always map what was said onto the line

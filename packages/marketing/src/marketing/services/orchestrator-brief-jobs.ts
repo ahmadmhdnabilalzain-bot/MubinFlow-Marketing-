@@ -29,7 +29,7 @@ function viewOf(v: MarketingView, job: string): MarketingView {
   const { stockHolds: _s, ...rest } = v;
   return { ...rest, docs, have: docs.map(marketingHaveOf),
     briefUnknown: marketingBriefUnknownOf(docs),
-    ...marketingStoredFactsOf(docs) };
+    ...marketingStoredFactsOf(docs, v.jobs ?? [], v.today) };
 }
 
 /** `steps` with the brief's steps taken order by order. Versions are

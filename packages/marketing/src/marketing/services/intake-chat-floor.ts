@@ -267,8 +267,8 @@ export function marketingFloorOf(had: MarketingIntakeChatState,
         ? marketingLogoCandidate(st) : undefined;
       if (maybe) {
         askedLogo = { ref: maybe.ref, turn: st.turns.length };
-        problems.push(`ask them, in their language, "is this your logo?" `
-          + `of the file ${maybe.name}`);
+        problems.push("ask them, in their language, if their logo is "
+          + `the file ${maybe.name}`);
         continue;
       }
       problems.push((closeRefusal(st, f.field, v, own, kept) ?? must!)
