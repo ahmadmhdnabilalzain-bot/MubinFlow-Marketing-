@@ -5,6 +5,9 @@ import {
   MARKETING_WORD_KINDS, marketingChangeJob, type MarketingChangeAbout,
   type MarketingLinks, type MarketingSaid, type MarketingSaidState,
 } from "./order-words-kinds";
+import {
+  marketingMatterOrder, type MarketingMatterAbout,
+} from "./matter-order";
 
 type Read = Pick<MarketingStore, "list">;
 type Job = { number: string; order?: string; kind?: string };
@@ -114,19 +117,26 @@ async function everything(store: Read, client: string,
 }
 
 /** Everything said on the order `of`, oldest first. With none named (or
- * a job of none): the client's one order's; with several, all of it for a
- * matter that is the client's `whole`, else nothing is ruled. */
-export async function marketingOrderWords(store: Read, client: string,
-  of: string | undefined, whole = false): Promise<MarketingOrderWords> {
-  const got = await everything(store, client, of);
+ * a job of none): that of the order `about` tells; of a matter that is the
+ * client's `whole`, or of no one order, all of it. */
+export async function marketingOrderWords(store: MarketingStore,
+  client: string, of: string | undefined, whole = false,
+  about: MarketingMatterAbout = {}): Promise<MarketingOrderWords> {
+  let got = await everything(store, client, of);
   const job = got.jobs.find((j) => j.number === of);
   // a job opened for no order names none: as where none is given
-  const unnamed = of === undefined || (job !== undefined && !job.order);
-  const several = got.orders.size > 1;
-  if (unnamed && several && !whole) {
-    throw new Error(`no ruling: the matter belongs to one order, and which `
-      + `of the client's ${got.orders.size} orders cannot be told`);
+  let unnamed = of === undefined || (job !== undefined && !job.order);
+  let orders = got.orders.size;
+  if (unnamed && !whole && orders > 1) {
+    const told = await marketingMatterOrder(store, client, got.jobs,
+      got.orders, about);
+    orders = told.count;
+    if (told.of !== undefined) {
+      got = await everything(store, client, told.of);
+      unnamed = false;
+    }
   }
+  const several = orders > 1;
   const rebought = got.older || got.all.some((t) =>
     t.order !== undefined && t.order !== got.order);
   return { order: got.order, floors: got.floors, several, rebought,

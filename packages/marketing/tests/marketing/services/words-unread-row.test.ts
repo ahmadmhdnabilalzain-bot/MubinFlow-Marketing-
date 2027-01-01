@@ -16,7 +16,7 @@ it("drops each matter as it is ruled, and closes with the last",
             message: "down" })
           : t.list(c, kind as never, keep) });
     const read = (matter: string) => marketingMatterSeen(store, "c1",
-      undefined, "work", false, matter);
+      undefined, "work", false, { matter });
     const row = async () => {
       const l = await real.list("c1", "alarm");
       return l.ok ? l.records.map((r) => r.record as

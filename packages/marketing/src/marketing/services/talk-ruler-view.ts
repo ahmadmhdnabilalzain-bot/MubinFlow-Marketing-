@@ -12,6 +12,7 @@ import {
   marketingBriefOnFile, marketingMatterSeen, marketingRulerWords,
   marketingSignedBrief,
 } from "./talk-seen";
+import { marketingTalkAbout } from "./matter-order";
 
 export const MARKETING_NO_BRIEF_YET = "No brief stands yet: the client's "
   + "chat is the source.";
@@ -22,7 +23,7 @@ async function briefOf(store: MarketingStore, t: MarketingTalk,
   whole: boolean) {
   if (t.jobNumber === undefined) {
     const got = await marketingMatterSeen(store, t.client, undefined, "",
-      whole, t.id);
+      whole, await marketingTalkAbout(store, t));
     return got.brief;
   }
   if (!marketingIntakeTalk(t)) {
@@ -106,10 +107,11 @@ export async function marketingRulerTodo(tx: MarketingStoreOps,
   const whole = of === undefined && !(t.refs ?? t.ref)
     && (t.askedIn ?? t.askerTask) === t.id;
   const on = { ...t, jobNumber: of };
+  const about = await marketingTalkAbout(store, t);
   const view = marketingSeenText({
     brief: await briefOf(store, on as MarketingTalk, whole),
     client: await marketingRulerWords(store, t.client, of, {}, [], whole,
-      t.id),
+      about),
     work: await workOf(tx, t),
   });
   const all = `${view}\n\n${todo}`;

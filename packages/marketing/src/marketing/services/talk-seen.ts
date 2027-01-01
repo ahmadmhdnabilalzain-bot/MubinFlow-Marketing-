@@ -6,6 +6,7 @@ import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingPorts } from "../ports";
 import { marketingHeldAlarm, marketingHeldOver } from "./talks-held";
 import { MarketingUnread } from "./talks-read";
+import { MarketingOrderAsked, type MarketingMatterAbout } from "./matter-order";
 import {
   marketingOrderWords, marketingWordsShown,
 } from "./order-words";
@@ -19,8 +20,8 @@ type Said = { from: string; text: string; at: string };
  * turns of the chat in hand. */
 export async function marketingChatted(store: Store, client: string,
   of: string | undefined, live: readonly Said[] = [],
-  whole = false): Promise<string[]> {
-  const got = await marketingOrderWords(store, client, of, whole);
+  whole = false, about: MarketingMatterAbout = {}): Promise<string[]> {
+  const got = await marketingOrderWords(store, client, of, whole, about);
   const { said, loose, several } = got;
   const all = [...said, ...marketingOwnTurns(live).filter((t) =>
     !said.some((s) => s.at === t.at && s.text === t.text))
@@ -28,7 +29,7 @@ export async function marketingChatted(store: Store, client: string,
     .sort((a, b) => a.at.localeCompare(b.at));
   return loose.length || all.some((t) => t.from === "client")
     ? marketingWordsShown({ said: all, loose, several },
-      whole && of === undefined) : [];
+      of === undefined && got.order === undefined) : [];
 }
 
 /** One row for the client's missing words: answered with them still
@@ -95,6 +96,8 @@ async function told<T>(store: Store, client: string, what: string,
     got = await read();
   } catch (e) {
     const why = (e as Error).message;
+    // the matter's own row asks which order: no second row
+    if (e instanceof MarketingOrderAsked) throw new MarketingUnread(why);
     const row = await missRow(store, client, what);
     await tell(store, client, what, row.subject, why,
       [...new Set([...row.waiting, matter])]);
@@ -112,13 +115,13 @@ export const MARKETING_NO_WORDS = "The client has written nothing in "
  * wrote nothing. `live`: the turns of a chat in hand. */
 async function words(store: Store, client: string,
   of: string | undefined, form: object, live: readonly Said[],
-  whole = false, matter = of ?? "a matter"):
-  Promise<string | null> {
+  whole = false, about: MarketingMatterAbout = {}): Promise<string | null> {
   const filled = Array.isArray(form) ? form.map(String)
     : Object.entries(form).map(([q, a]) =>
       `${q}: ${typeof a === "string" ? a : JSON.stringify(a)}`);
   const said = await told(store, client, `words of ${client} unread`,
-    matter, () => marketingChatted(store, client, of, live, whole));
+    about.matter ?? of ?? "a matter",
+    () => marketingChatted(store, client, of, live, whole, about));
   if (!filled.length && !said.length) return null;
   return [...filled.length
     ? ["The form, as the client filled it:", ...filled] : [],
@@ -131,9 +134,9 @@ async function words(store: Store, client: string,
  * nothing is said to have, so no talk waits on words that never come. */
 export async function marketingRulerWords(store: Store, client: string,
   of: string | undefined, form: object = {},
-  live: readonly Said[] = [], whole = false, matter?: string):
+  live: readonly Said[] = [], whole = false, about?: MarketingMatterAbout):
   Promise<string> {
-  const got = await words(store, client, of, form, live, whole, matter);
+  const got = await words(store, client, of, form, live, whole, about);
   if (got !== null) return got;
   // "nothing" is said only of what was looked at
   const seen = await marketingOrderWords(store, client, of, true);
@@ -200,20 +203,24 @@ const NOT_YET = "No signed brief is on file for this order yet.";
  * order. Something sold under a named order (a job) must have its signed
  * brief; before that there is none to wait for. */
 async function matterBrief(store: Store, client: string,
-  of: string | undefined, matter?: string): Promise<string> {
+  named: string | undefined, whole: boolean, about: MarketingMatterAbout):
+  Promise<string> {
+  // the order the matter's words were read of, where it names none
+  const seen = named === undefined
+    ? await marketingOrderWords(store, client, named, whole, about)
+    : undefined;
+  const of = named ?? seen?.order;
   const jobs = await store.list(client, "job");
   if (!jobs.ok) throw new Error(`the order's job: ${jobs.message}`);
   const all = jobs.records.map((r) => r.record);
   const orders = [...new Set(all.flatMap((j) => j.order ?? []))];
   if (of === undefined) {
-    if ((await marketingOrderWords(store, client, of, true)).several) {
-      return MARKETING_WHOLE_CLIENT;
-    }
+    if (seen!.several) return MARKETING_WHOLE_CLIENT;
     if (orders.length !== 1) return MARKETING_NO_ORDER;
   }
   if (of !== undefined
     && all.some((j) => j.order === of || j.number === of)) {
-    return marketingSignedBrief(store, client, of, matter);
+    return marketingSignedBrief(store, client, of, about.matter ?? of);
   }
   return await marketingBriefOnFile(store, client, of ?? orders[0]!)
     ?? NOT_YET;
@@ -222,10 +229,11 @@ async function matterBrief(store: Store, client: string,
 /** The ruler's view of a matter that may name no order. `whole`: the
  * matter is the client's as a whole, not one piece of work. */
 export async function marketingMatterSeen(store: Store, client: string,
-  of: string | undefined, work: string, whole = false, matter?: string) {
+  of: string | undefined, work: string, whole = false,
+  about: MarketingMatterAbout = {}) {
   const said = await marketingRulerWords(store, client, of, {}, [], whole,
-    matter);
-  return { brief: await matterBrief(store, client, of, matter),
+    about);
+  return { brief: await matterBrief(store, client, of, whole, about),
     client: said, work };
 }
 

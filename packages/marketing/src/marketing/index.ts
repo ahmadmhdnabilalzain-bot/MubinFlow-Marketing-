@@ -8,6 +8,7 @@ export * from "./services/talks-d";
 export * from "./services/talks-alarm";
 export * from "./services/talks-n-judge";
 export * from "./services/talk-seen";
+export * from "./services/matter-order";
 export * from "./services/order-words";
 export * from "./services/order-words-kinds";
 export * from "./services/gate-seen";
