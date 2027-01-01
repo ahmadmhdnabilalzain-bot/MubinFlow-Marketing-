@@ -86,7 +86,7 @@ async function talkOn(at, id, note) {
   const role = d.writerOf(card()).role;
   const up = doorSeats(door(d), RULING);
   return settleSoFar(talks, { id: `${d.job}/card-${id}`,
-    channel: 'cards-review',
+    channel: 'cards-review', save: () => d.saveTalks?.(talks),
     opener: RANKER, answerer: role, about: note, handed: answer(),
     material: answer,
     read: async (t) => {

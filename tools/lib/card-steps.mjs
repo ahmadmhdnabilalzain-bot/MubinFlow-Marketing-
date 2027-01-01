@@ -4,6 +4,7 @@
 // journals every answer, and files its record. `deps`: { ask, image,
 // expand, models, readerModel, live, jobsRoot, brandDir, screensDir }.
 import { keptJson } from './needed-file.mjs';
+import { cardTalksKept } from './card-talks-kept.mjs';
 import path from 'node:path';
 import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
@@ -80,8 +81,9 @@ async function cardsStep({ file, deps, jobNumber }) {
   const waits = heldAsFiled(file, before, jobNumber);
   if (waits) return fail('failed', waits);
   const asked = reworkAgain(askedAfresh(before), before, file, jobNumber);
+  const talks = cardTalksKept(file, before?.talks);
   const d = { models: deps.models, job: jobNumber, jobsRoot: deps.jobsRoot,
-    filed: before?.talks,
+    filed: talks.filed, saveTalks: talks.save,
     ask: afreshAsk(keptOnly(deps.ask), (call) => journaled(dir, 'cards',
       call), deps.models, asked) };
   const rec = await carryTalks(heldForRules(await runCards(order, d)),
@@ -90,6 +92,7 @@ async function cardsStep({ file, deps, jobNumber }) {
     ...(talkWaits(rec) ? { rowFiled: true } : {}),
     at: new Date().toISOString() };
   const doc = fileDoc(file, 'concept-cards', body);
+  talks.done();
   await fileCardRows(file, rec, d);
   if (rec.status !== 'ready') {
     return fail('failed', `concept-cards held: ${rec.reasons
