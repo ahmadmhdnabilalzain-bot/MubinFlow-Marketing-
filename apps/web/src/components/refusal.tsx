@@ -4,7 +4,8 @@ import en from "../messages/en.json";
 import { appLine } from "../lib/app-lines";
 
 /** Codes whose line is held in English until its Arabic passes (4wa). */
-const HELD: Record<string, string> = { "change-first": "app-client-job" };
+const HELD: Record<string, string> = { "change-first": "app-client-job",
+  "press-again": "app-client-job" };
 
 /** A refusal in the person's language. A client reads only the plain
  * line of its code; the service's own reason and the code itself

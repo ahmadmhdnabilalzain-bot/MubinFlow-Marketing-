@@ -117,3 +117,6 @@ export const MARKETING_LIST_CHANGED = "The list has changed since you "
   + "saw it. Please read it again, then approve.";
 export const MARKETING_NOT_YET = "Almost there: we are finishing a "
   + "few last details and will ask you to approve in a moment.";
+/** Where nothing asks again by itself: the client's next press does. */
+export const MARKETING_PRESS_AGAIN = "We could not finish our last check, "
+  + "so your yes is not recorded yet. Please press Approve again shortly.";

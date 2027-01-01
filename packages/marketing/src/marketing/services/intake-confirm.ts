@@ -22,7 +22,7 @@ import {
   marketingChatReviewed,
 } from "./intake-chat-fields";
 import {
-  MARKETING_LIST_CHANGED, MARKETING_NOT_YET,
+  MARKETING_LIST_CHANGED, MARKETING_NOT_YET, MARKETING_PRESS_AGAIN,
   marketingDeliverablesHash, marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
 import { marketingFormFiled } from "./intake-chat-order-form";
@@ -168,8 +168,9 @@ export function marketingConfirm(d: MarketingIntakeChatDeps,
         ...(marketingLogoUnfiled(st) ? [LOGO_OWED] : [])];
       const read = short.length > 0 ? "short"
         : await marketingRecheck(d, st, at);
-      if (read === "silent") {
-        return marketingRefuse("not-ready", MARKETING_NOT_YET);
+      if (read !== "short" && "unread" in read) {
+        await save({ ...st, silences: read.unread }, held.record);
+        return marketingRefuse("press-again", MARKETING_PRESS_AGAIN);
       }
       if (read !== "short") return keep(read, held.record);
       const why = [ONE_MORE, ...lacking(st, [...problems, ...short])]

@@ -18,7 +18,8 @@ const subjectOf = (chat: string) => `chat ${chat} silent`;
  * `intake/<service>` or `<kind>/<job>`. */
 export async function marketingChatSilent(store: MarketingStore,
   client: string, chat: string, had: number | undefined, fault: unknown,
-  at: string) {
+  at: string, next = "The client's words are on file and are asked again "
+    + "by themselves.") {
   const silences = (had ?? 0) + 1;
   const f = fault as { account?: unknown; ours?: unknown } | null;
   const key = f?.account === true, ours = Boolean(f?.ours);
@@ -32,8 +33,8 @@ export async function marketingChatSilent(store: MarketingStore,
     : chat.slice(chat.indexOf("/") + 1);
   const filed = !atOnce && silences < TOLD_AT ? true
     : await marketingHeldAlarm(store, client, subjectOf(chat),
-      "your chat with us", `chat ${client}/${chat}: ${why}. The client's `
-      + "words are on file and are asked again by themselves.", at, "run",
+      "your chat with us", `chat ${client}/${chat}: ${why}. ${next}`, at,
+      "run",
       "operations-manager", undefined, undefined, undefined, order);
   if (!filed) console.error(`no held row for chat ${client}/${chat}`);
   return { silences, refusal: marketingRefuse(code, why) };
