@@ -9,7 +9,7 @@ import {
 } from "../../packages/marketing/src/marketing";
 import type { Lang } from "./kit";
 import type { World } from "./world";
-import { answersOf } from "./signed-intake";
+import { answersOf, logoFile, named } from "./signed-intake";
 import { opening, yesReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { wholeTurn } from
@@ -50,8 +50,6 @@ const BRIEF = [{ heading: "The business",
   text: "A home bakery selling custom cakes in Dubai." },
 { heading: "Sections wanted", text: "Hero, signature cakes, how to "
   + "order, reviews, contact." }];
-const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 10">'
-  + '<rect width="40" height="10" fill="#C9A227"/></svg>';
 const BRAND = { kind: "existing", logo: { file: "logo.svg",
   from: "client-upload" }, colours: [{ hex: "C9A227",
   from: "client-upload" }], fonts: [], tone: [],
@@ -64,17 +62,6 @@ const SHOT = path.resolve(import.meta.dirname, "../..",
 const GUARD = { benchmarks: [{ url: "https://example.com/cakes",
   like: "calm layout" }], assets: { copy: true, photos: true,
   logo: true }, deliverables: LIST };
-
-/** As the seat must: the logo line is recorded from the attached file,
- * which it names. */
-const named = <T extends { floor?: { field: string }[] }>(t: T,
-  i: unknown): T => {
-  const file = (i as { state: { uploads: { name: string; ref: string }[] } })
-    .state.uploads.find((u) => u.name === "logo.svg")?.ref;
-  return t.floor ? { ...t, floor: file ? t.floor.map((f) =>
-    f.field === "logoFiles" ? { ...f, file } : f)
-    : t.floor.filter((f) => f.field !== "logoFiles") } : t;
-};
 
 /** The chat to the signed intake: start, three client turns, the
  * client's yes, the hand-over. Returns each step's answer. */
@@ -97,18 +84,16 @@ export async function briefChat(w: World, client: string, order: string,
     reviewer: yesReviewer });
   const started = await chat.start({ client, order, service: "website" });
   const said: { ok: boolean }[] = [started];
-  // the whole list is said in the message it is recorded from
-  for (const words of ["We bake custom cakes in Dubai for families.",
-    `${floor(lang).map((f) => f.value).join(". ")}. `
-      + "I like example.com/cakes.",
-    "Yes, that is everything. I like example.com/cakes."]) {
-    said.push(await chat.reply(client, words));
-  }
-  // the client sends the logo the brief names and a picture of the
-  // product, as a client does
-  said.push(await chat.upload(client, [{ name: "logo.svg",
-    bytes: new TextEncoder().encode(LOGO) }, { name: "product-shot.jpg",
-    bytes: fs.readFileSync(SHOT) }], "Our logo and a product picture."));
+  // the whole list is said in the message it is recorded from, and the
+  // client sends with it the logo the brief names and a product picture
+  said.push(await chat.reply(client,
+    "We bake custom cakes in Dubai for families."));
+  said.push(await chat.upload(client, [logoFile(), {
+    name: "product-shot.jpg", bytes: fs.readFileSync(SHOT) }],
+  `${floor(lang).map((f) => f.value).join(". ")}. `
+    + "I like example.com/cakes."));
+  said.push(await chat.reply(client,
+    "Yes, that is everything. I like example.com/cakes."));
   // no page here: the test declares that it shows no list
   const confirmed = await chat.confirm(client, "yes", false,
     MARKETING_NO_LIST_SHOWN);

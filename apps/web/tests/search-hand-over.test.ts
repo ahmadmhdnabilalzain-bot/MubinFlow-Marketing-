@@ -11,6 +11,7 @@ import { memoryRecords } from "@payroll/marketing-worker-service";
 import { marketingIntakeLine }
   from "../../../packages/marketing/src/marketing/services/intake-lines";
 import { chatAct, type ChatPeople } from "../src/server/chat-run";
+import { logoFiles, naming } from "./logo-send";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 import { STORY, yesReviewer } from
@@ -32,6 +33,7 @@ function people(said: Record<string, string>): ChatPeople {
   const lines = () => [...f.required, ...f.optional]
     .filter((x) => !(heard && consent(x))).map((field) => ({
     field, value: said[field] ?? (field === "notReady" ? "nothing"
+      : field === "licence" ? "DED licence 100200"
       : `answer for ${field}`),
     // a consent line says the answer and the question that asked for it
     answer: "yes" as const, question: "Tell me about it." }));
@@ -41,7 +43,7 @@ function people(said: Record<string, string>): ChatPeople {
     return now;
   };
   return { reviewer: yesReviewer,
-  agent: (async () => n++ < 1 ? { say: "Tell me about it." }
+  agent: naming((async () => n++ < 1 ? { say: "Tell me about it." }
     : { say: `Send this? ${DIFFERENCE}. We deliver: Your search, as `
       + "agreed.", positioning: POSITIONING, ready: true, floor: floor(),
     needs: NEEDS, brief: [{ heading: "Business", text: "A home bakery." }],
@@ -49,7 +51,7 @@ function people(said: Record<string, string>): ChatPeople {
     sector: { words: "A home bakery", id: "food-drink" },
     benchmarks: [],
     assets: { copy: true, photos: false, logo: false },
-    deliverables: ["Your search, as agreed"] }) as MarketingIntakeAgent };
+    deliverables: ["Your search, as agreed"] }) as MarketingIntakeAgent) };
 }
 
 /** `onFile`: a language as an older record holds it, which the chat no
@@ -70,7 +72,8 @@ async function handOver(said: Record<string, string>, onFile?: string) {
     if (!w.ok) throw new Error(w.message);
   };
   for (const [kind, more] of [["start", {}],
-    ["reply", { text: `all, I like example.com. ${STORY}` }],
+    ["upload", { files: logoFiles(),
+      text: `all, I like example.com. ${STORY}` }],
     ["confirm", { text: "Confirmed",
       // the page showed no list to approve
       shown: MARKETING_NO_LIST_SHOWN }]] as const) {

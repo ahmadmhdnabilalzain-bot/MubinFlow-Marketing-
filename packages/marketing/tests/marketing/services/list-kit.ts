@@ -13,7 +13,7 @@ const RECORDS = ["assets", "deliverables"];
 const HASH = "a".repeat(64);
 /** The lines a maker reads by their shape; the rest are words. */
 export const SHAPED: Readonly<Record<string, string>> = {
-  names: "Noor Oven", language: "english",
+  names: "Noor Oven", language: "english", licence: "DED licence 100200",
   publicPhone: "+971 4 555 0182", publicEmail: "hello@noor-oven.example" };
 
 /** A value a line may hold: a line with a list takes one of its names. */
@@ -21,6 +21,15 @@ export function valueOf(service: any, field: string): string {
   const q = marketingIntakeLine(service, field);
   return SHAPED[field] ?? q?.oneOf?.[0]
     ?? (q?.ruled ? inFull(service, field) : "Said by the client");
+}
+
+/** A logo line of a list stands on a file the client attached. */
+export function attachLogo(st: any) {
+  if (!st.floor.logoFiles) return;
+  const ref = "evidence/logo.svg";
+  st.uploads = [{ name: "logo.svg", ref, read: true, summary: "Their logo.",
+    at: AT }];
+  st.floor.logoFiles.file = ref;
 }
 
 /** The closing reader's yes to every line, as each value stands. */
@@ -48,6 +57,7 @@ export async function giveList(store: MarketingStore, client: string,
         ...(unsaid.includes(f) ? {} : { said: "0" }) };
     }
   }
+  attachLogo(st);
   readWhole(st);
   // their one yes, to the brief as it stands
   st.briefYes = { order, at: AT, by: client, hash: marketingBriefHash(st) };

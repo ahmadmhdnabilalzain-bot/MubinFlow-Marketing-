@@ -12,6 +12,7 @@ import {
   marketingIntakeChat, marketingMeter,
   marketingOrchestrator, type MarketingPorts, MARKETING_NO_LIST_SHOWN,
   marketingFixture,
+  type MarketingIntakeAgentInput, type MarketingIntakeAgentTurn,
 } from "../../packages/marketing/src/marketing";
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
@@ -101,6 +102,25 @@ export function turnsOf(s: MarketingIntakeService, site: string) {
         : {}) }];
 }
 
+const LOGO_NAME = "logo.svg";
+const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 10">'
+  + '<rect width="40" height="10" fill="#0E3A53"/></svg>';
+/** The client's logo, attached in the chat as a client does. */
+export const logoFile = () =>
+  ({ name: LOGO_NAME, bytes: new TextEncoder().encode(LOGO) });
+
+/** As the seat must: the logo line is recorded from the attached file,
+ * which it names; with no file it records none. A logo order is for a
+ * client who has none: its line stays as they said it. */
+export function named(t: MarketingIntakeAgentTurn,
+  i: MarketingIntakeAgentInput): MarketingIntakeAgentTurn {
+  const file = i.state.uploads.find((u) => u.name === LOGO_NAME)?.ref;
+  if (!t.floor || i.state.service === "logo-identity") return t;
+  return { ...t, floor: file
+    ? t.floor.map((f) => f.field === "logoFiles" ? { ...f, file } : f)
+    : t.floor.filter((f) => f.field !== "logoFiles") };
+}
+
 /** The client answers, says yes and the intake is handed over. */
 export async function signedChat(w: World, client: string, order: string,
   service: MarketingIntakeService, site = SITE,
@@ -111,8 +131,8 @@ export async function signedChat(w: World, client: string, order: string,
   if (o.orderForm) Object.assign(turns[2]!, { orderForm: o.orderForm });
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: opening(holding(async () => wholeTurn(turns[Math.min(n++,
-      turns.length - 1)] as never))),
+    agent: opening(holding(async (i) => named(wholeTurn(turns[Math.min(
+      n++, turns.length - 1)] as never), i))),
     reviewer: yesReviewer,
     social: socialChatPort(socialFormRecords(w.h)!),
     forms: chatFormsPort(w.h) });
@@ -122,8 +142,14 @@ export async function signedChat(w: World, client: string, order: string,
   if (!held.ok || held.record.order !== order) {
     const st = await chat.start({ client, order, service });
     if (!st.ok) throw new Error(st.message);
-    for (const words of wordsOf(service, site)) {
-      const said = await chat.reply(ref, words);
+    // a service that builds on their logo takes the file itself, sent
+    // with the message that lists their answers
+    const logo = service !== "logo-identity"
+      && answersOf(service).some((f) => f.field === "logoFiles");
+    for (const [at, words] of wordsOf(service, site).entries()) {
+      const said = logo && at === 1
+        ? await chat.upload(ref, [logoFile()], words)
+        : await chat.reply(ref, words);
       o.heard?.push(said);
       if (!said.ok) throw new Error(said.message);
     }

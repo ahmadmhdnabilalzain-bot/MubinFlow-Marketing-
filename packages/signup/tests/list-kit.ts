@@ -4,7 +4,7 @@ import {
   marketingBriefHash, marketingIntakeOpen, marketingReadApply,
   marketingReadLines, type MarketingStore,
 } from "@payroll/marketing/marketing";
-import { valueOf }
+import { attachLogo, valueOf }
   from "../../marketing/tests/marketing/services/list-kit";
 
 const AT = "2026-12-07T09:00:00.000Z";
@@ -27,6 +27,7 @@ export async function giveList(store: MarketingStore, client: string,
         ...(unsaid.includes(f) ? {} : { said: "0" }) };
     }
   }
+  attachLogo(st);
   // their one yes, to the brief as it stands
   // the closing reader's yes to every line
   const read = marketingReadApply(st, marketingReadLines(st)

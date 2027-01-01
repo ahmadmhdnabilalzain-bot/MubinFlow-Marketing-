@@ -4,6 +4,7 @@ import { MARKETING_INTAKE_FIELDS } from "@payroll/contract";
 import { marketingMemoryHost } from "@payroll/marketing/marketing";
 import { chatAct, chatView } from "../src/server/chat-run";
 import { chatStandIn } from "../src/server/chat-standin";
+import { logoFiles } from "./logo-send";
 import { STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
@@ -18,8 +19,11 @@ describe("the chat stand-in", () => {
     const start = await chatAct(ports, who, { kind: "start", client: C,
       order: "o-1", service } as never);
     expect(start).toMatchObject({ ok: true });
-    const reply = await chatAct(ports, who, { kind: "reply", client: C, service,
-      text: "A home bakery. Yes to all of these. https://example.com/ "
+    const reply = await chatAct(ports, who, { client: C, service,
+      // a logo order is for a client who has none
+      ...(service === "logo-identity" ? { kind: "reply" }
+        : { kind: "upload", files: logoFiles() }), text:
+        "A home bakery. Yes to all of these. https://example.com/ "
         + `@walkcafe ${STORY}` } as never);
     expect(reply.message ?? "").toBe("");
     // one question a turn: the client says yes to each as it comes

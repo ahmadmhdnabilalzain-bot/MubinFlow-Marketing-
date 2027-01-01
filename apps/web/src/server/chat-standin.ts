@@ -15,7 +15,8 @@ import {
 type Env = Record<string, string | undefined>;
 
 const ANSWERS: Record<string, string> = { site: "none",
-  notReady: "nothing", testimonials: "none" };
+  notReady: "nothing", testimonials: "none",
+  licence: "Trade licence 1234567, Dubai" };
 
 /** A line a skip rule reads takes only its canonical names. */
 const NAMES: Record<string, string> = { pieces: "none",

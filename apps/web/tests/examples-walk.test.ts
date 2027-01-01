@@ -11,6 +11,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { chatAct, chatView } from "../src/server/chat-run";
 import { chatStandIn } from "../src/server/chat-standin";
+import { logoFiles } from "./logo-send";
 import { STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
@@ -49,13 +50,17 @@ async function yesToTheRest(ports: Parameters<typeof chatAct>[0],
   }
 }
 
+/** Their first message, with their logo where they have one. */
+const sent = (service: string) => service === "logo-identity"
+  ? { kind: "reply" } : { kind: "upload", files: logoFiles() };
+
 async function talk(service: string, words: string, p:
   ReturnType<typeof people>) {
   const ports = marketingMemoryHost({
     start: "2026-12-16T09:00:00.000Z" }).ports;
   const at = { client: C, service };
   await chatAct(ports, p.who, { kind: "start", order: "o-1", ...at });
-  await chatAct(ports, p.who, { kind: "reply", ...at, text: words });
+  await chatAct(ports, p.who, { ...at, text: words, ...sent(service) });
   await yesToTheRest(ports, p.who, at);
   const confirmed = await chatAct(ports, p.who, { kind: "confirm", ...at,
     text: "Confirmed", shown: MARKETING_NO_LIST_SHOWN });
@@ -144,7 +149,8 @@ describe.each(MARKETING_SIGNUP_SERVICES)("%s: an example already given",
         asksConsent("Tell us more.", { benchmarks: [ATLAS] }), brief);
       await chatAct(ports, p.who, { kind: "start", order: "o-1", ...at });
       await chatAct(ports, p.who, { kind: "reply", ...at, text: NAMES });
-      await chatAct(ports, p.who, { kind: "reply", ...at, text: WORDS });
+      await chatAct(ports, p.who, { ...at, text: WORDS,
+        ...sent(service) } as never);
       expect(p.seen[2]!.floorMissing).not.toContain("references");
       await yesToTheRest(ports, p.who, at);
       expect(await chatAct(ports, p.who, { kind: "confirm", ...at,
