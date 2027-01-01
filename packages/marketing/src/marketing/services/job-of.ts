@@ -1,6 +1,7 @@
 // The job a piece of work belongs to, read from the documents it is
 // made from. Named only where they agree: a number is never guessed.
 
+import { MARKETING_CLIENT_WIDE } from "../ports/job-rule";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import type { MarketingView } from "./orchestrator-facts";
 import { marketingOpenerOf } from "./orchestrator-steps";
@@ -35,12 +36,6 @@ export function marketingStepOrder(v: MarketingView, s: MarketingStep,
     .sort().at(-1);
   return top === undefined ? undefined : { jobNumber: top };
 }
-
-/** The kinds that are the client's and of no order: a matter raised by an
- * event, a request, or what is learnt of the client. A task of one files
- * nothing of a slot or a campaign; no other kind is let through as one. */
-export const MARKETING_CLIENT_WIDE: readonly string[] = [
-  "escalation", "work-request", "learning-log"];
 
 export const marketingClientWide = (s: MarketingStep):
   { noOrder?: true } => MARKETING_CLIENT_WIDE.includes(s.artifact)

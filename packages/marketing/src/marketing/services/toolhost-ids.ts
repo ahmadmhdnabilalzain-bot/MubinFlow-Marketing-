@@ -6,7 +6,7 @@
 import type { MarketingArtifactSubmitInput } from "@payroll/contract";
 import { marketingCampaignKey } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
-import { marketingOrdersOf, marketingSameOrder, type MarketingWork }
+import { marketingClientOrders, marketingSameOrder, type MarketingWork }
   from "./order-of";
 import { marketingSlotKey } from "./piece-work";
 import { marketingKeptAll } from "./talks-read";
@@ -101,14 +101,13 @@ export async function marketingIdsCheck(env: MarketingToolEnv,
   const mine: MarketingWork = task;
   const theirs = new Set<string>();
   const own = new Set<string>();
-  const named = marketingOrdersOf<MarketingWork>(
-    l.records.map((r) => r.record));
+  const orders = await marketingClientOrders(tx, client);
   for (const { record } of l.records) {
     // a campaign goes on into its order's next month under its name; a
     // slot id is new in every period
     const same = artifact === "paid-media-plan" && record.jobNumber
       && task.jobNumber ? record.jobNumber === task.jobNumber
-      : marketingSameOrder(record, mine, named) === "yes"
+      : marketingSameOrder(record, mine, orders) === "yes"
         && record.period === task.period;
     for (const k of keysOf(artifact, record.body as Body).keys()) {
       (same ? own : theirs).add(k);

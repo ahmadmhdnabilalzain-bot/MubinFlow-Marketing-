@@ -104,29 +104,36 @@ export async function ownerOf(ports: ServicePorts, client: string) {
   return sw.ok ? sw.record.changedBy.userId : undefined;
 }
 
-export async function move(ports: ServicePorts, w: ClientWork, s: MarketingStep,
-  proof: string, today: string): Promise<boolean> {
+export async function move(ports: ServicePorts, w: ClientWork,
+  s: MarketingStep, proof: string, today: string): Promise<boolean> {
+  const m: MarketingMove = s.kind === "release"
+    ? { kind: "release", by: SILENCE_NAME, date: today,
+      level: w.view.level }
+    : { kind: "client-approve", name: SILENCE_NAME, role: SILENCE_ROLE,
+      date: today, proof };
   const tx = await ports.store.transaction(w.client, async (t) => {
     const l = await t.list(w.client, "document", (d) =>
       d.envelope.artifact === s.artifact && d.envelope.version === s.version
-      && d.key === s.key);
-    // silence never approves one order's piece for another's
-    const mine = l.ok ? await marketingMine(t, w.client, undefined,
-      l.records.map((r) => r.record), { period: s.period },
-      { subject: `order silence ${s.artifact} ${s.key ?? s.version}` }) : [];
-    const d = l.ok ? l.records.find((r) => r.record === mine[0]) : undefined;
-    if (!d) return marketingRefuse("not-found", "the piece is gone");
-    const approval = { name: SILENCE_NAME, role: SILENCE_ROLE,
-      date: today, proof };
-    const m: MarketingMove = s.kind === "release"
-      ? { kind: "release", by: SILENCE_NAME, date: today,
-        level: w.view.level }
-      : { kind: "client-approve", ...approval };
-    const r = marketingApplyMove(d.record.envelope, m, { today,
-      major: w.view.major, newerSignedOff: false });
-    if (!r.ok) return marketingRefuse("refused", r.message);
+      && d.key === s.key
+      && (!s.period || !d.period || d.period === s.period));
+    if (!l.ok) return marketingRefuse("not-found", "the piece is gone");
+    const able = l.records.flatMap((x) => {
+      const r = marketingApplyMove(x.record.envelope, m, { today,
+        major: w.view.major, newerSignedOff: false });
+      return r.ok ? [{ ...x, envelope: r.envelope }] : [];
+    });
+    // one document left waiting under its own job is its own; else it is
+    // asked, and each answer serves the one it names
+    const rows = able.map((x) => x.record);
+    const own = rows.length === 1 && rows[0]!.jobNumber;
+    const mine = own ? rows : await marketingMine(t, w.client, undefined,
+      rows, { period: s.period }, { subject: `order silence ${s.artifact} ${
+        s.key ?? s.version} ${rows.map((r) => r.jobNumber ?? "-").join(
+        "+")}` });
+    const d = able.find((x) => x.record === mine[0]);
+    if (!d) return marketingRefuse("not-found", "nothing to approve");
     const put = await t.replace(w.client, "document",
-      { ...d.record, envelope: r.envelope }, d.version);
+      { ...d.record, envelope: d.envelope }, d.version);
     return put.ok ? marketingOk() : marketingRefuse("store", put.message);
   });
   return tx.ok;

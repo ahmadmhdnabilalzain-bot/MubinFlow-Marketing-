@@ -214,6 +214,8 @@ async function dateAnswer(store: MarketingStoreOps,
 }
 
 /** Records an answer on an alarm: once, but for a declared reply. */
+const ORDER_ROW = /^order /;
+
 export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
   by: "account-manager" | "operations-manager",
@@ -232,6 +234,18 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const unsaid = marketingAnswerUnsaid(a.words)
     ?? (a.forClient ? marketingAnswerUnsaid(a.forClient) : undefined);
   if (unsaid) return { ok: false, why: unsaid };
+  // which order: taken only where it holds exactly one number offered
+  const asked: readonly string[] = got.record.asked ?? [];
+  if (kind === "talk-held" && ORDER_ROW.test(subject) && asked.length
+    && !a.settled) {
+    const named = [...new Set((a.words.match(/C-\d{4}-J\d{3}/gi) ?? [])
+      .map((w) => w.toUpperCase()))];
+    if (named.length !== 1 || !asked.includes(named[0]!)) {
+      return { ok: false, why: "not taken: answer with one of these order "
+        + `numbers: ${asked.join(" or ")}` };
+    }
+    a = { ...a, words: named[0]! };
+  }
   if (kind === "talk-held" && subject.startsWith(MARKETING_DATE_ROW)) {
     return dateAnswer(store, got, at, by, a);
   }

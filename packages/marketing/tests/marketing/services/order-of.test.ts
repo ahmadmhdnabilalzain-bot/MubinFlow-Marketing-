@@ -28,22 +28,36 @@ describe("same order", () => {
 
 describe("an export made by a task with no job, or for a calendar with "
   + "none", () => {
-  it("goes out where only one order names the slot", async () => {
+  // two orders in all: what names none waits, though one alone names the
+  // slot
+  const waits = async (r: R, order: string, post: string[]) => {
+    await make(r);
+    expect(await posts(r)).toEqual([]);
+    for (const a of await rows(r, "order signed ")) {
+      await marketingAnswerAlarm(S(r), r.client, a.kind, a.subject,
+        "2026-12-07T09:00:00.000Z", "account-manager",
+        { kind: "action", words: order });
+    }
+    await make(r);
+    await answer(r, order);
+    await make(r);
+    expect(await posts(r)).toEqual([post]);
+  };
+
+  it("waits where only one order names the slot", async () => {
     const r = await rigged();
     await put(r, "content-calendar", J1);
     await signedWork(r, J1);
     await exported(r, { work: "2027-02-01-28d" }, "a1.jpg");
-    await make(r);
-    expect(await posts(r)).toEqual([[J1, "a1.jpg"]]);
+    await waits(r, J1, [J1, "a1.jpg"]);
   });
 
-  it("goes out where the calendar has no job and the task had", async () => {
+  it("waits where the calendar has no job and the task had", async () => {
     const r = await rigged();
     await put(r, "content-calendar");
     await signedWork(r);
     await exported(r, { work: J1 }, "a1.jpg");
-    await make(r);
-    expect(await posts(r)).toEqual([["-", "a1.jpg"]]);
+    await waits(r, J1, ["-", "a1.jpg"]);
   });
 });
 
@@ -57,12 +71,15 @@ describe("an export main filed under the plain piece, second order", () => {
     return r;
   };
 
-  it("goes out once, found by the version it was made from", async () => {
+  it("is not given one by the version it was made from", async () => {
     const r = await inFlight(1);
     await make(r);
     await make(r);
+    expect(await posts(r)).toEqual([]);
+    expect((await rows(r, "order export ")).length).toBe(1);
+    await answer(r, J2);
+    await make(r);
     expect(await posts(r)).toEqual([[J2, "b2.jpg"]]);
-    expect(await rows(r, "order export ")).toEqual([]);
   });
 
   it("waits with one row where it cannot be told, and the answer settles"

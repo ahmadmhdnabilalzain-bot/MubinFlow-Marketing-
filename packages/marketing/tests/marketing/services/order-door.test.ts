@@ -39,6 +39,19 @@ const idsOf = async (r: M2aRig, job: string) => {
 };
 
 describe("the door of a calendar", () => {
+  it("refuses ids an old calendar with no order holds", async () => {
+    RIG.job = J1;
+    const r = await m2aRig();
+    await r.ports.store.create(r.client, "job", { client: r.client,
+      number: J2, n: 2, kind: "website", title: "Second",
+      openedBy: { kind: "system", id: "test" },
+      openedAt: "2026-12-01T00:00:00Z" } as never);
+    RIG.job = undefined;
+    await storeDoc(r, "content-calendar", 1, "draft", {}, r.client);
+    RIG.job = J2;
+    expect(said(await submit(r) as never)).toMatch(/given once/);
+  });
+
   it("is refused once, and filed by an agent that does as told",
     async () => {
       RIG.job = J1;

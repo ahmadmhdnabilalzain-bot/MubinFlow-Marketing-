@@ -1,6 +1,7 @@
 // The engine's list of open steps for a view, with the triggers that
 // call for work. The reviewers asked are those in scope; a version that
 // carries Arabic is marked so, and the engine adds the Arabic editor.
+import { marketingSameOrder } from "./order-of";
 import { marketingKeptAll } from "./talks-read";
 import {
   marketingPeriodHas, type MarketingStoredDocument,
@@ -81,7 +82,7 @@ export function declaredOf(v: MarketingView, key: string,
   const plan = v.docs.filter((d) => d.envelope.artifact === "production-plan"
     && d.key === key && ["signed-off", "released"].includes(d.envelope.status)
     // never another order's plan
-    && (!jobNumber || !d.jobNumber || d.jobNumber === jobNumber))
+    && marketingSameOrder(d, { jobNumber }, v.jobs ?? []) === "yes")
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
   const said = (plan?.body as { piece?: { declares?: unknown } } | undefined)
     ?.piece?.declares;

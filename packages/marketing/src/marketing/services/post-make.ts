@@ -6,9 +6,8 @@
 // platform; where none exists the post is not made and the reason is
 // named. A returned piece's new version replaces the post's content and
 // asks the client again.
-import { marketingAskOrder, marketingOrdersOf,
-  marketingRowsOf, type MarketingWork } from "./order-of";
-import { marketingPostIdFor, marketingSlotKey }
+import { marketingAskOrder } from "./order-of";
+import { marketingJudged, marketingPostIdFor, marketingSlotKey }
   from "./piece-work";
 import { MARKETING_OTHERS, MARKETING_UNKNOWN, marketingPostFiles }
   from "./post-files";
@@ -58,13 +57,20 @@ function signedAll(docs: Doc[], artifact: string, key: string) {
     && d.key === key && DONE.includes(d.envelope.status));
 }
 
-/** The newest of them that is of the calendar's order. */
-function signed(docs: Doc[], artifact: string, key: string, cal: Doc) {
-  const all = signedAll(docs, artifact, key);
-  const named = marketingOrdersOf<MarketingWork>(docs.filter((d) =>
-    d.key === key));
-  return marketingRowsOf(all, cal, named).mine
-    .sort((a, b) => b.envelope.version - a.envelope.version)[0];
+type Untold = { subject: string; orders: string[] };
+
+/** The newest of them that is of the calendar's order; `ask` where some
+ * cannot be told. */
+async function signed(s: MarketingStoreOps, client: string, docs: Doc[],
+  artifact: string, key: string, cal: Doc):
+  Promise<{ doc?: Doc | undefined; ask?: Untold }> {
+  // one question for a slot: its answer serves its picture and its words
+  const subject = `order signed ${key}`;
+  const got = await marketingJudged(s, client,
+    signedAll(docs, artifact, key), cal, subject);
+  return { doc: got.mine.sort((a, b) =>
+    b.envelope.version - a.envelope.version)[0],
+  ...(got.ask ? { ask: { subject, orders: got.ask } } : {}) };
 }
 
 /** The words of one block of the copy: headline, then body. */
@@ -136,14 +142,18 @@ async function one(s: MarketingStoreOps, client: string, cal: Doc,
     || content?.["contentType"] === "reel" || content?.["contentType"]
     === "short";
   const artifact = video ? "video-deliverable" : "design-deliverable";
-  const made = signed(docs, artifact, key, cal);
+  const work = await signed(s, client, docs, artifact, key, cal);
+  const made = work.doc;
   const text = content?.["contentType"] === "text";
-  const copy = signed(docs, "copy-deliverable", key, cal);
+  const said = await signed(s, client, docs, "copy-deliverable", key, cal);
+  const copy = said.doc;
   const lacks = !made && !text ? [artifact, "deliverable"] as const
     : !copy && !text ? ["copy-deliverable", "copy"] as const : undefined;
   if (lacks) {
     const other = signedAll(docs, lacks[0], key).length > 0;
+    const untold = [work.ask, said.ask].filter((x) => x !== undefined);
     return { ...out, ...(other ? { clash: true as const } : {}),
+      ...(untold.length ? { untold } : {}),
       why: `the ${lacks[1]} is not signed` + (other
         ? `: ${MARKETING_OTHERS}its signed one is not taken` : "") };
   }
@@ -260,7 +270,7 @@ async function waitingOnFiles(store: Pick<
 slot: Slot, made: MarketingMadePost | undefined, id: string) {
   for (const u of made?.untold ?? []) {
     await marketingAskOrder(store as never, client, u.subject, u.orders,
-      `${cal.envelope.date}T00:00:00Z`);
+      new Date().toISOString());
   }
   if (made?.clash) {
     // one row a post, to whoever looks after the client

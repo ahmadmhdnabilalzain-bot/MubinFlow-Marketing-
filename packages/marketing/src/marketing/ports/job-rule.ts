@@ -16,6 +16,26 @@ export function marketingJobNamed(record: unknown): string | undefined {
   return typeof n === "string" ? n : undefined;
 }
 
+/** The kinds that are the client's and of no order: a matter raised by an
+ * event, a request, or what is learnt of the client. */
+export const MARKETING_CLIENT_WIDE: readonly string[] = [
+  "escalation", "work-request", "learning-log"];
+
+/** "No order", said outright: a task of a client-wide kind or of the
+ * account manager's support work, its run, and a client-wide document.
+ * A task of any other kind that lost its job is refused. */
+function clientWide(collection: unknown, record: unknown): boolean {
+  const r = record as { noOrder?: boolean; agent?: string;
+    artifact?: string; envelope?: { artifact?: string } };
+  if (collection === "document") {
+    return MARKETING_CLIENT_WIDE.includes(r.envelope?.artifact ?? "");
+  }
+  if (r.noOrder !== true) return false;
+  return collection === "agent-run" || collection === "task"
+    && (r.agent === "account-manager"
+      || MARKETING_CLIENT_WIDE.includes(r.artifact ?? ""));
+}
+
 /** Why a write is refused, or null. `file` is the client's folder
  * record (null for a client from before folders); `job` is the stored
  * job the record names, null when none is stored. */
@@ -25,10 +45,7 @@ export function marketingJobRule(
   if (!marketingJobNeeds(collection)) return null;
   const named = marketingJobNamed(record);
   if (named === undefined) {
-    // "no order", said outright, for the account manager's support work
-    const r = record as { noOrder?: boolean; agent?: string };
-    if ((collection === "task" || collection === "agent-run")
-      && r.noOrder === true && r.agent === "account-manager") return null;
+    if (clientWide(collection, record)) return null;
     return (file as { strict?: boolean } | null)?.strict === true
       ? "a new record of this client names its job" : null;
   }

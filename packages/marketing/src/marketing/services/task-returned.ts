@@ -10,7 +10,7 @@ import type { MarketingStore, MarketingStoreOps } from "../ports";
 import {
   marketingAskOrder, marketingOrdersOf, marketingWorkTag,
 } from "./order-of";
-import { marketingChangeWork } from "./piece-work";
+import { marketingChangeWork, marketingMine } from "./piece-work";
 import type { MarketingView } from "./orchestrator-facts";
 import type { MarketingReturned } from "./orchestrator-todo";
 
@@ -101,15 +101,14 @@ export async function marketingWithTheirs(tx: MarketingStoreOps, client: string,
       : !!c.about.returned?.some(match));
   // unread is never "they said nothing": the task waits
   if (!sent.ok) return "unread" as const;
-  // never another order's words
-  const theirs: typeof sent.records[number]["record"][] = [];
+  // never another order's words; where it cannot be told, one row asks
+  const held = [];
   for (const { record } of sent.records) {
-    const of = await marketingChangeWork(tx, record);
-    if (!of.jobNumber || !jobNumber || of.jobNumber === jobNumber) {
-      theirs.push(record);
-    }
+    held.push({ ...await marketingChangeWork(tx, record), record });
   }
-  const last = theirs
+  const last = (await marketingMine(tx, client, s.key, held,
+    { jobNumber }, { subject: `order words ${s.artifact} ${s.key
+      ?? s.version} ${jobNumber ?? ""}`.trim() })).map((h) => h.record)
     .sort((a, b) => a.at.localeCompare(b.at)).at(-1);
   return last ? { ...back, theirs: last.wordsData,
     ofPost: last.about.type === "piece" } : back;

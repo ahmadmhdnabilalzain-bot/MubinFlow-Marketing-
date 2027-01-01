@@ -6,6 +6,7 @@ import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingAlarm } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingLastJobEvent } from "./job";
+import { marketingClientOrders } from "./order-of";
 import { marketingOrdersAsked } from "./doc-pick";
 import { marketingStandingRow } from "./standing-row";
 import { marketingHeldAlarm, marketingHeldOver } from "./talks-held";
@@ -114,12 +115,51 @@ async function closedSince(env: MarketingToolEnv): Promise<boolean> {
     && (await openOf(ports.store, run.client, [job])).length === 0;
 }
 
+/** The orders one of which a calendar or paid plan being filed by a task
+ * with no order is for: every order of the client, unless an earlier
+ * version of the period is on file without. */
+async function unfiled(env: MarketingToolEnv, tool: string,
+  input: unknown): Promise<{ artifact: string; orders: string[] } | null> {
+  const e = (input as { document?: { envelope?: { artifact?: string;
+    version?: number } } }).document?.envelope;
+  const { run, ports } = env;
+  if (tool !== "artifact_submit" || run.task.jobNumber !== undefined
+    || (e?.artifact !== "content-calendar"
+      && e?.artifact !== "paid-media-plan")) return null;
+  const before = await ports.store.list(run.client, "document", (d) =>
+    d.envelope.artifact === e.artifact && d.period === run.task.period
+    && d.envelope.version < (e.version ?? 1));
+  if (!before.ok || before.records.length > 0) return null;
+  const orders = (await marketingClientOrders(ports.store, run.client))
+    .map((w) => w.jobNumber!).sort();
+  return orders.length === 0 ? null : { artifact: e.artifact, orders };
+}
+
+/** The task's order written on it, and on this call. */
+async function given(env: MarketingToolEnv, job: string): Promise<Meant> {
+  const { run, ports } = env;
+  // written on the task: every later reader of it has its order too
+  if (!await setOrder(ports.store, run.client, run.task.id, job)) {
+    return no("the answered order was not kept on the task");
+  }
+  return { env: { ...env, run: { ...run, task: { ...run.task,
+    jobNumber: job as NonNullable<typeof run.task.jobNumber> } } } };
+}
+
 /** The call's env, with the order it is for where a person had to say. */
 export async function marketingOrderMeant(env: MarketingToolEnv,
   tool: string, input: unknown): Promise<Meant> {
   const { run } = env;
   const ref = named(tool, input);
   const client = (input as { client?: string }).client;
+  const filing = client === run.client
+    ? await unfiled(env, tool, input) : null;
+  if (filing) {
+    const [only, ...more] = filing.orders;
+    if (more.length === 0) return given(env, only!);
+    const got = await meant(env, filing.artifact, filing.orders);
+    return "asked" in got ? no(got.asked) : given(env, got.job);
+  }
   if (!ref || client !== run.client) return { env };
   const stale = await closedSince(env);
   if (run.task.jobNumber !== undefined && !stale) return { env };
@@ -136,12 +176,7 @@ export async function marketingOrderMeant(env: MarketingToolEnv,
   if (orders.length === 0) return { env: at };
   const got = await meant(at, ref.artifact, orders);
   if ("asked" in got) return no(got.asked);
-  // written on the task: every later reader of it has its order too
-  if (!await setOrder(env.ports.store, run.client, run.task.id, got.job)) {
-    return no("the answered order was not kept on the task");
-  }
-  return { env: { ...env, run: { ...run, task: { ...bare,
-    jobNumber: got.job as NonNullable<typeof _j> } } } };
+  return given(at, got.job);
 }
 
 const DAY_MS = 86_400_000;

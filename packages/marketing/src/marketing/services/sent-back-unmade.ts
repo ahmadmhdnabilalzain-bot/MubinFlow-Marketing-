@@ -1,7 +1,7 @@
 // Something the client sent back that no maker's step takes up (the
 // service it belongs to is not running): one row to the account manager
 // with their words, so they never vanish.
-import { marketingOrdersOf, marketingRowsOf } from "./order-of";
+import { marketingClientOrders, marketingRowsOf } from "./order-of";
 import { marketingChangeWork } from "./piece-work";
 import type { MarketingClientChange } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
@@ -21,14 +21,18 @@ type Part = ReturnType<typeof sent>[number];
 /** Whether the part's own order still holds that version as returned;
  * where it cannot be told whose it is, any order's counts. */
 export async function marketingPartBack(
-  store: Pick<MarketingStoreOps, "get">, c: MarketingClientChange,
+  store: Pick<MarketingStoreOps, "get" | "list">,
+  c: MarketingClientChange,
   p: { version: number; period?: string | undefined },
   docs: Parameters<typeof marketingNewestBack>[0]) {
   const work = await marketingChangeWork(store, c, p.period);
-  const orders = work.jobNumber ? [work] : marketingOrdersOf(docs);
-  return orders.some((o) => marketingNewestBack(
-    marketingRowsOf(docs, o, orders.length > 1 ? [o, o] : [o]).mine)
-    .some((d) => d.envelope.version === p.version));
+  const all = await marketingClientOrders(store, c.client);
+  const asked = work.jobNumber || all.length === 0 ? [work] : all;
+  return asked.some((o) => {
+    const { mine, unknown } = marketingRowsOf(docs, o, all);
+    return marketingNewestBack([...mine, ...unknown])
+      .some((d) => d.envelope.version === p.version);
+  });
 }
 
 /** Still waiting on a maker: returned, and no newer version filed. */

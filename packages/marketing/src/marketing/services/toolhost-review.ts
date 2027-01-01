@@ -5,7 +5,7 @@
 // stored for that file holds a viewer report, `none` is refused when a
 // final exists, and the platform expert read is by the right person.
 import { marketingPostWork, type MarketingWork } from "./piece-work";
-import { marketingOrdersOf, marketingSameOrder } from "./order-of";
+import { marketingClientOrders, marketingSameOrder } from "./order-of";
 import {
   MARKETING_ATTENTION_QUESTIONS, type MarketingArtifactSubmitInput,
 } from "@payroll/contract";
@@ -251,9 +251,9 @@ export async function marketingAttentionShown(r: Reads, client: string,
   const docs = await r.list(client, "document", (d) =>
     d.envelope.artifact === "review-decision" && d.key === key);
   const of = work ?? {};
+  const orders = await marketingClientOrders(r, client);
   const top = docs.ok ? docs.records.map((x) => x.record)
-    .filter((d, _i, all) => marketingSameOrder(d, of,
-      marketingOrdersOf(all)) === "yes")
+    .filter((d) => marketingSameOrder(d, of, orders) === "yes")
     .sort((a, b) => b.envelope.version - a.envelope.version)[0]
     : undefined;
   const rows = (top?.body as { attentionReview?: { onViewer?: unknown } })

@@ -2,6 +2,7 @@
 export type Rows = Record<string, any[]>;
 
 export function fakeStore(data: Rows) {
+  data["job"] ??= [{ number: J1 }, { number: J2 }];
   const replaced: { shelf: string; record: any }[] = [];
   const store: any = {
     replaced,

@@ -4,10 +4,10 @@ import type { MarketingFinishingAct, MarketingPost,
   MarketingStoredDocument } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 import { marketingPieceIdOf } from "./piece-id";
-import { marketingOrderSaid, marketingSameOrder,
+import { marketingClientOrders, marketingOrderSaid, marketingSameOrder,
   marketingTagWork, marketingWorkTag, type MarketingWork }
   from "./order-of";
-import { marketingKeyWorks, marketingPieceKeyIn, marketingSlotKey }
+import { marketingPieceKeyIn, marketingSlotKey }
   from "./piece-work";
 import { marketingActsOf } from "./records-act";
 
@@ -22,30 +22,24 @@ type Files = { media: string[]; unknown: boolean;
 type Act = MarketingFinishingAct;
 
 /** The order of an export that names none, found through the record: the
- * maker's task whose run made it, else the order whose deliverable had
- * the version it was made from. */
+ * maker's task whose run made it. Nothing else says it. */
 async function madeFor(s: MarketingStoreOps, client: string, key: string,
   a: Act): Promise<MarketingWork> {
-  const [docs, tasks, runs] = await Promise.all([
-    s.list(client, "document", (d) => DELIVERABLE.has(d.envelope.artifact)
-      && marketingSlotKey(d.key ?? "") === key
-      && d.envelope.version === a.docVersion),
+  const [tasks, runs] = await Promise.all([
     s.list(client, "task", (t) => DELIVERABLE.has(t.artifact)
       && marketingSlotKey(t.key ?? "") === key),
     s.list(client, "agent-run")]);
-  if (!docs.ok || !tasks.ok || !runs.ok) {
+  if (!tasks.ok || !runs.ok) {
     throw new Error("an export's order could not be read");
   }
   const at = Date.parse(a.at);
   const ran = new Set(runs.records.filter(({ record: r }) =>
     Date.parse(r.startedAt) <= at && at <= Date.parse(r.endedAt ?? a.at))
     .map((r) => r.record.task));
-  for (const rows of [tasks.records.map((t) => t.record)
-    .filter((t) => ran.has(t.id)), docs.records.map((d) => d.record)]) {
-    // one name only: records with a job and without are never joined
-    const names = new Set(rows.map(marketingWorkTag));
-    if (names.size === 1) return rows[0]!;
-  }
+  const rows = tasks.records.map((t) => t.record)
+    .filter((t) => ran.has(t.id));
+  // one name only: records with a job and without are never joined
+  if (new Set(rows.map(marketingWorkTag)).size === 1) return rows[0]!;
   return {};
 }
 
@@ -57,7 +51,7 @@ export async function marketingPostFiles(s: MarketingStoreOps,
   many: boolean, version: number):
   Promise<Files & { untold: { subject: string; orders: string[] }[] }> {
   const key = marketingSlotKey(slot.id);
-  const named = await marketingKeyWorks(s, client, key);
+  const orders = await marketingClientOrders(s, client);
   const plain = marketingPieceIdOf(client, key, "slot");
   const own = marketingPieceIdOf(client,
     await marketingPieceKeyIn(s, client, key, cal), "slot");
@@ -71,21 +65,21 @@ export async function marketingPostFiles(s: MarketingStoreOps,
       // a later order's own piece holds its work alone
       if (piece !== plain) { all.push(a); continue; }
       const of = a.work ? marketingTagWork(a.work)
-        : named.length > 1 ? await madeFor(s, client, key, a) : {};
-      let same = marketingSameOrder(of, cal, named);
+        : orders.length > 1 ? await madeFor(s, client, key, a) : {};
+      let same = marketingSameOrder(of, cal, orders);
       // one row for one export: its answer settles it for good
       const subject = `order export ${piece} ${a.n}`;
       if (same === "unknown") {
         const said = await marketingOrderSaid(s as never, client, subject);
         if (said) {
-          // an answer naming no order on record is the jobless one's
-          same = said === cal.jobNumber || !cal.jobNumber
-            && !named.some((w) => w.jobNumber === said) ? "yes" : "no";
+          // what names none is of the order the answer names
+          same = (of.jobNumber ?? said) === (cal.jobNumber ?? said)
+            ? "yes" : "no";
         }
       }
       if (same === "yes") all.push(a);
       if (same === "unknown") {
-        untold.push({ subject, orders: named.map(marketingWorkTag) });
+        untold.push({ subject, orders: orders.map(marketingWorkTag) });
       }
     }
   }

@@ -10,7 +10,8 @@ import { marketingGulfDay } from "./period-at";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingUnreadNote } from "./talks-read";
-import { marketingAskOrder, marketingOrderSaid, marketingOrdersOf,
+import { marketingAskOrder, marketingClientOrders, marketingOrderSaid,
+  marketingOrdersOf,
   marketingRowsOf, marketingSameOrder, marketingWorkTag,
   type MarketingWork } from "./order-of";
 
@@ -51,22 +52,16 @@ export async function marketingKeyWorks(ops: MarketingStoreOps,
     .map((d) => ({ jobNumber: d.jobNumber, period: d.period,
       date: d.envelope.date }))
     .sort((a, b) => at(a).localeCompare(at(b)));
-  // one calendar is one order: a calendar with no job beside another
-  // order's of its month is not that order
-  const cals = l.records.map((r) => r.record).filter((d) =>
-    d.envelope.artifact === "content-calendar");
-  const two = new Set(cals.filter((d) => !d.jobNumber && cals.some((x) =>
-    x.jobNumber && x.period === d.period)).map((d) => d.period));
-  return marketingOrdersOf(all, (w) => two.has(w.period));
+  return marketingOrdersOf(all);
 }
 
 /** The key the piece records of one order's `key` are filed under: the
  * key itself for the order that named it first, else one of its own. */
 export async function marketingPieceKeyIn(ops: MarketingStoreOps,
   client: string, key: string, work: MarketingWork): Promise<string> {
-  const named = await marketingKeyWorks(ops, client, key);
-  const [first] = named;
-  return !first || marketingSameOrder(first, work, named) === "yes" ? key
+  const [first] = await marketingKeyWorks(ops, client, key);
+  const orders = await marketingClientOrders(ops, client);
+  return !first || marketingSameOrder(first, work, orders) === "yes" ? key
     : `${key}~${marketingWorkTag(work)}`;
 }
 
@@ -106,37 +101,54 @@ export const marketingThisPeriod = <T extends MarketingWork>(rows: T[],
   period: string | undefined): T[] => rows.filter((r) => !r.period
   || !period || r.period === period);
 
-/** The rows that are of `work`'s order, among those that name `key` (or,
- * for work with no id, among these rows). Where none can be told, the
- * account manager is asked in one row, and the answer settles it. */
+type Versioned = MarketingWork & { envelope?: { version: number } };
+const versionOf = (r: Versioned) => r.envelope?.version ?? 0;
+
+/** The rows that are of `work`'s order, and the question where some
+ * cannot be told: `ask` is filed by the caller. A newer version that
+ * cannot be told is never passed over for an older one: none is taken. */
+export async function marketingJudged<T extends MarketingWork>(
+  ops: Pick<MarketingStoreOps, "get" | "list">, client: string,
+  rows: readonly T[], work: MarketingWork, subject: string):
+  Promise<{ mine: T[]; ask?: string[] }> {
+  const orders = await marketingClientOrders(ops, client);
+  const { mine, unknown } = marketingRowsOf(rows, work, orders);
+  if (unknown.length === 0) return { mine };
+  const said = await marketingOrderSaid(ops, client, subject);
+  if (said !== undefined) {
+    // what names none is of the order the answer names
+    const its = (w: MarketingWork) => w.jobNumber ?? said;
+    return { mine: rows.filter((r) => mine.includes(r)
+      || unknown.includes(r) && its(r) === its(work)) };
+  }
+  const top = Math.max(0, ...mine.map(versionOf));
+  const newer = unknown.some((r) => versionOf(r) > top);
+  if (mine.length > 0 && !newer) return { mine };
+  const offered = [...orders, work, ...rows].flatMap((w) =>
+    w.jobNumber ?? []);
+  return { mine: newer ? [] : mine, ask: [...new Set(offered)].sort() };
+}
+
+/** `marketingJudged`, the question filed in one row to the account
+ * manager; the answer settles it. */
 export async function marketingMine<T extends MarketingWork>(
   ops: MarketingStoreOps, client: string, key: string | undefined,
   rows: readonly T[], work: MarketingWork,
   ask: { subject?: string; at?: string } = {}): Promise<T[]> {
-  const told = work.jobNumber && rows.every((r) => r.jobNumber);
-  const named = key === undefined || told ? marketingOrdersOf<MarketingWork>(
-    rows) : await marketingKeyWorks(ops, client, key);
-  const { mine, unknown } = marketingRowsOf(rows, work, named);
-  if (unknown.length === 0) return mine;
   const subject = ask.subject
     ?? `order ${key ?? "work"} ${marketingWorkTag(work)}`.trim();
-  const store = ops as unknown as MarketingStore;
-  const said = await marketingOrderSaid(store, client, subject);
-  if (said !== undefined) {
-    return [...mine, ...unknown.filter((r) => work.jobNumber
-      ? said === work.jobNumber : r.jobNumber === said)];
-  }
-  if (mine.length === 0 && !await marketingAskOrder(store, client, subject,
-    named.map(marketingWorkTag), ask.at ?? new Date(0).toISOString())) {
+  const got = await marketingJudged(ops, client, rows, work, subject);
+  if (got.ask && !await marketingAskOrder(ops as unknown as MarketingStore,
+    client, subject, got.ask, ask.at ?? new Date().toISOString())) {
     throw new Error(`nobody could be asked which order ${subject} is of`);
   }
-  return mine;
+  return got.mine;
 }
 
 /** The order a returned part is of: its post's, where a post sent it
  * back, else its own period. */
 export async function marketingChangeWork(
-  ops: Pick<MarketingStoreOps, "get">, c: MarketingClientChange,
+  ops: Pick<MarketingStoreOps, "get" | "list">, c: MarketingClientChange,
   period?: string | undefined): Promise<MarketingWork> {
   if (c.about.type === "piece") {
     const post = await ops.get(c.client, "post", c.about.post);
@@ -144,7 +156,21 @@ export async function marketingChangeWork(
       return { jobNumber: post.record.jobNumber, period };
     }
   }
-  return { period };
+  const about = c.about;
+  if (about.type !== "document") return { period };
+  // a document sent back carries its job, where one alone holds it
+  const l = await ops.list(c.client, "document", (d) =>
+    d.envelope.artifact === about.artifact && d.key === about.key
+    && d.envelope.version === about.version
+    && d.envelope.status === "changes-requested"
+    && (!about.period || d.period === about.period));
+  if (!l.ok) {
+    throw new Error(marketingUnreadNote(c.client,
+      "the document records").why);
+  }
+  const jobs = new Set(l.records.map((r) => r.record.jobNumber));
+  const [jobNumber] = jobs;
+  return jobs.size === 1 && jobNumber ? { jobNumber, period } : { period };
 }
 
 /** The order a post is of: its job, or for one with none the period of
