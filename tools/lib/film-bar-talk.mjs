@@ -4,6 +4,7 @@
 // one. After a ruling the maker works once more on all of it and the judge
 // confirms the changed film. Code writes no one's word, and no ruling lifts
 // the bar.
+import { NotDue } from './talk-ask.mjs';
 import { silentRow } from './silent-row.mjs';
 import { acted, later, sameWork } from './talk-outcome.mjs';
 import { heldError } from './held-row.mjs';
@@ -28,7 +29,7 @@ const linesOf = (record, bar) => bar.aspects.map(({ id }) => ({ id,
 
 /** The film held, with one row that shows all of it. */
 function holdRow({ record, dir, id, job, shots, fault, held }, ruling,
-  open) {
+  open, mark) {
   const takes = shots.map((s) => `${s.id} ${takesOf(dir, id, s.id)} of `
     + `${TAKES} takes`).join(', ');
   const unmet = fault() || open || 'the ruling is not confirmed by both';
@@ -38,7 +39,7 @@ function holdRow({ record, dir, id, job, shots, fault, held }, ruling,
   // held only because a seat said nothing: the order's clock asks again
   const last = record.talks?.at(-1);
   return heldError(tellHeld(dir, `film-bar/${id}`, why, job, OPENER,
-    record.talks, last && silent(last) ? silentRow({}) : {}));
+    record.talks, mark ?? (last && silent(last) ? silentRow({}) : {})));
 }
 
 /** One go of the makers at `points`: their words, and `what` they changed
@@ -122,10 +123,10 @@ function spec(a, talkId) {
 const FRESH = 2;
 
 /** The hold as filed; `held` marks it, so that its row's going is seen. */
-async function hold(a, ruling, open) {
+async function hold(a, ruling, open, mark) {
   a.record.held = true;
   await a.save();
-  return { hold: holdRow(a, ruling, open) };
+  return { hold: holdRow(a, ruling, open, mark) };
 }
 
 /** A released hold's next try: { remake } where the maker changed it. */
@@ -190,10 +191,17 @@ export async function barTalk(a) {
         await save();
         return { remake: true };
       }
-    } else if (!fault() && record.recut.ruled && !await askerCheck(talk,
-      (task) => a.d.barSay(OPENER, 'confirm', task),
-      { ruling, film: record.aspects }, save)) {
-      return hold(a, ruling);
+    } else if (!fault() && record.recut.ruled) {
+      let yes = false;
+      try {
+        yes = await askerCheck(talk, (task) => a.d.barSay(OPENER, 'confirm',
+          task), { ruling, film: record.aspects }, save);
+      } catch (e) {
+        // not due yet: held for the clock, and nothing is refused
+        if (!(e instanceof NotDue)) throw e;
+        return hold(a, ruling, 'the check is not due yet', { clock: true });
+      }
+      if (!yes) return hold(a, ruling);
     }
   }
   const unsure = ruling && talk.stands === false && !talk.acted;
