@@ -36,7 +36,8 @@ test('4rd: an approval held for no reason leaves the one record, prints its '
   process.exitCode = 0;
   assert.equal(code, 1);
   const [row] = order.approvals;
-  assert.deepEqual(Object.keys(row), FIELDS);
+  // an unreadable reply goes back to its seat: the row keeps that it does
+  assert.deepEqual(Object.keys(row), [...FIELDS, 'unclear']);
   assert.deepEqual([row.kind, row.order, row.matter, row.to],
     ['held', 'C-0001-J001', 'scope-change', 'account-manager']);
   assert.ok(sentence(row.why), row.why);
