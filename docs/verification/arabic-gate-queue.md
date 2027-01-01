@@ -3268,7 +3268,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: What to expect
   AR: ما يمكن توقعه
 
-### app-start-ads (40 lines, gated)
+### app-start-ads (36 lines, gated)
 
 - `app-start-ads.title`
   EN: Manage my paid ads
@@ -3314,9 +3314,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `app-start-ads.leadLink`
   EN: Enquiries and bookings: the page people go to (https://)
   AR: استفسارات وحجوزات: الصفحة التي يذهب إليها الناس (https://)
-- `app-start-ads.tier`
-  EN: Package
-  AR: الباقة
 - `app-start-ads.save`
   EN: Save my ads form
   AR: حفظ نموذج إعلاناتي
@@ -3383,15 +3380,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `app-start-ads.languages.emirati-arabic`
   EN: Emirati Arabic
   AR: العربية الإماراتية
-- `app-start-ads.tiers.start`
-  EN: Start
-  AR: البداية
-- `app-start-ads.tiers.grow`
-  EN: Grow
-  AR: النمو
-- `app-start-ads.tiers.everywhere`
-  EN: Everywhere
-  AR: في كل مكان
 
 ### app-start-social (38 lines, gated)
 
@@ -7086,7 +7074,7 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-82 lines sit in gated parts; 1449 lines sit in parts with no gate record at
+75 lines sit in gated parts; 1444 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 69
@@ -7097,7 +7085,7 @@ all and are served as they are. Lines per part:
 - client: 2
 - costs: 35
 - decide: 22
-- docKeys: 76
+- docKeys: 74
 - firstShot: 24
 - health: 73
 - me.account: 6
@@ -7124,7 +7112,6 @@ all and are served as they are. Lines per part:
 - me.tabs: 9
 - me.talk: 22
 - me.thread: 26
-- me.tier: 3
 - me.waiting: 11
 - operator: 77
 - orderConfirm: 22

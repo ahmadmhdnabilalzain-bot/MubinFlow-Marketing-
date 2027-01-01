@@ -624,6 +624,7 @@
     "tools/lib/talk-said.mjs",
     "tools/lib/talk-ruling.mjs",
     "tools/lib/talk-question.mjs",
+    "tools/lib/talk-read-place.mjs",
     "tools/lib/talk-second.mjs",
     "tools/lib/talk-seat.mjs",
     "tools/lib/talk-seats.mjs",

@@ -3,6 +3,7 @@
 // own seat, the "received and usable" talk, and a talk file on disk.
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
+import { verdictInPlace } from './talk-asker.mjs';
 import { isSilence } from './seat-silence.mjs';
 import { stillHolds } from './talk-state.mjs';
 import { HONEST } from './strict-answer.mjs';
@@ -96,6 +97,14 @@ async function toRead(t) {
  * nobody was asked. */
 export async function askerCheck(t, ask, work, save, by = t.asker) {
   await toRead(t);
+  const given = verdictInPlace();
+  if (given) {
+    t.turns.push(turn(t, given.yes ? 'confirm' : 'again', given.words,
+      { by: t.ruler, takes: true,
+        ...(given.yes ? {} : { refusal: true }) }));
+    withPoints(t);
+    return given.yes;
+  }
   const v = await askUntil(t, t.asker,
     () => ask(`${FORM.confirm}\n${dataOf(work)}`), verdict, save, true);
   // not to be asked now: nobody was silent, and nothing is written
@@ -156,8 +165,9 @@ export async function receipt(t, ask, save, who = t.asker,
 const madeOf = (did) => (typeof did === 'string' ? { words: did.trim() }
   : { event: did?.event, words: did?.words });
 
-/** `act`, met only where the one who asked then says the work is settled. */
-export const checked = (act, ask, failed = raise) => {
+/** `act`, met only where the one who asked then says the work is settled.
+ * `no(t)`: the error where a no ends this pass, with no second try in it. */
+export const checked = (act, ask, failed = raise, no = undefined) => {
   const check = heard(ask);
   return Object.assign(async (order, t) => {
   const did = await act(order, t);
@@ -174,6 +184,7 @@ export const checked = (act, ask, failed = raise) => {
   if (yes) return did;
   // the asker's no is a counted try; its silence is none
   const silent = t.turns.slice(had).some((x) => x.silent);
+  if (!silent && no) return { ...asTry(no(t)), made: madeOf(did) };
   return { ...(silent ? later('') : sameWork('')),
     made: madeOf(did) };
   }, { counted: act?.counted, free: act?.free, check });
@@ -187,7 +198,7 @@ export const asTry = (e) => broken(e, []);
 
 /** `ask`, where a seat that gave nothing back at all is the asker's silence
  * on the talk, as an empty reply is: the made work is kept for it. */
-const heard = (ask) => async (t, words) => {
+export const heard = (ask) => async (t, words) => {
   try { return await ask(t, words); } catch (e) {
     if (!isSilence(e)) throw e;
     t.turns.push(turn(t, 'event', SILENT, { refusal: true, silent: true }));

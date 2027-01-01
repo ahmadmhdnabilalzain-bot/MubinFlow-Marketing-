@@ -15,7 +15,8 @@ import { judgeTalk, latestTalk, ruledMet, ruledStop, SAME_WORK, upSeats }
 import { Asked, onNewWork, Refused } from './talk-ruling.mjs';
 import { atHome } from './talk-home.mjs';
 import { jobDir } from './usage.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
+import { ruledText } from './talk-state.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { keepJson, LATER, readKept, unsettled } from './talks.mjs';
 import { oldNo } from './talk-question.mjs';
@@ -38,7 +39,7 @@ export const versionOf = (...parts) => parts.reduce((h, p) => h
 function onNewPiece({ rec, base, version, maker, say, check, save,
   pictures, asked }) {
   let seen = rec.ruledOn?.[base]?.version;
-  return onNewWork(() => seen, async (order, t) => {
+  return checked(onNewWork(() => seen, async (order, t) => {
     const old = asked();
     if (old) throw new Asked(old);
     let had = rec.ruledOn?.[base];
@@ -71,13 +72,10 @@ function onNewPiece({ rec, base, version, maker, say, check, save,
     if (!version || !had.version || version === had.version) return LATER;
     // an empty piece is no new work: it stays waiting on its row
     if (pictures.some((p) => !p.bytes?.length)) return LATER;
-    if (!await check(t, { ruling: order, maker: had.said })) {
-      const No = t.turns.at(-1).silent ? Error : Refused;
-      throw new No(t.turns.at(-1).text);
-    }
     seen = version;
     return had.said;
-  });
+  }), (t, said) => check(t, { ruling: ruledText(t), maker: said }),
+  undefined, (t) => new Refused(t.turns.at(-1).text));
 }
 
 /** The asker's call on new work: the two pieces themselves, ours and the

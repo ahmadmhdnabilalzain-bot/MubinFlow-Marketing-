@@ -37,8 +37,10 @@ export async function answeredTalk(o) {
   const { maker, reviewer } = seatsOf({ cfg, job: { kind: 'text',
     madeBy: ctx.role } });
   const had = talks.findLast((t) => t.covers);
-  let text = o.reply;
   const open = had && unsettled(had);
+  // a reply corrected and not yet passed is kept on its talk
+  const from = tagOf(o.reply);
+  let text = open && had.mended?.from === from ? had.mended.text : o.reply;
   if (had && !open && had.covers.said === text) return text;
   const list = ids.map((id, i) => `${id}: ${texts[i]}`).join('\n');
   const spec = { id: open ? had.id : `${ctx.job ?? 'chat'}/answered-${
@@ -70,6 +72,10 @@ export async function answeredTalk(o) {
   } finally {
     const last = talks.at(-1);
     if (last && !last.covers) last.covers = { ids, texts, said: text };
+    if (last && text !== o.reply) {
+      last.mended = { from, text };
+      await save?.();
+    }
     await copied(book);
     await rows(o, talks);
   }

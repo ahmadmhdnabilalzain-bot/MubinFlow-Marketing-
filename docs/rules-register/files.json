@@ -26291,6 +26291,21 @@
    ]
   },
   {
+   "id": "packages/engine/src/marketing/talk-calls.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// is owed its next asking by the clock: it is never left ",
+    "with none. ⏎ // short, so one client's talk never holds up ",
+    "the others."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/talk-never-stranded.test.ts",
+    "packages/engine/tests/marketing/talk-wake.test.ts"
+   ]
+  },
+  {
    "id": "packages/engine/src/marketing/talk-filing.ts",
    "rules": 1,
    "kinds": "all",
@@ -45459,7 +45474,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/one-row-a-matter.test.ts",
-    "packages/worker-service/tests/order-held-changed.test.ts"
+    "packages/worker-service/tests/order-clock-one-list.test.ts"
    ]
   },
   {

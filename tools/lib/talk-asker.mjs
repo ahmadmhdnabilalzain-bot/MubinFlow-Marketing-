@@ -1,10 +1,19 @@
 // The one who asked and says nothing about new work on a ruling (LEDGER
 // 5dp): a silent seat like any other. The work is kept on the talk, the
-// clock asks about that work with no new make, and after three silent
-// wakes the manager has it. A no is never a silence.
+// clock asks about that work with no new make, and after four silences
+// the manager reads it in the asker's place: its yes or no is the asker's.
+// A no is never a silence.
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { sinceRelease } from './talk-manager.mjs';
 
-const WAKES = 3;
+const standIn = new AsyncLocalStorage();
+
+/** `run()`, the asker's check in it answered by `verdict` ({ yes, words })
+ * the one above has already given. */
+export const inPlaceOfAsker = (verdict, run) => standIn.run(verdict, run);
+
+/** That verdict, in the check now running, or undefined. */
+export const verdictInPlace = () => standIn.getStore();
 
 /** The turn that keeps what was made and not yet read, if any. Only the
  * asker's own no on the work ends that; having a later ruling does not. */
@@ -13,8 +22,9 @@ function kept(t) {
   const now = sinceRelease(t);
   const at = now.findLastIndex((x) => x.made);
   const after = at < 0 ? [] : now.slice(at + 1);
-  const over = after.some((x) => x.by === t.asker && x.kind === 'again'
-    && x.refusal);
+  // a no given in the asker's place ends it as the asker's own does
+  const over = after.some((x) => (x.by === t.asker || x.takes)
+    && x.kind === 'again' && x.refusal && !x.silent);
   return at < 0 || over ? {} : { turn: now[at], after };
 }
 
@@ -26,18 +36,11 @@ export const askerOwes = (t) => {
   return !!turn && !after.some((x) => x.reasked);
 };
 
-/** True where this wake is one more than the manager is left out of. The
- * manager is asked once; after that the work waits for the asker, at the
- * clock's times, without end: a silence is never a try. */
-export function askerSpent(t) {
-  const now = sinceRelease(t);
-  const { turn } = kept(t);
-  if (!turn) return false;
-  const first = now.findIndex((x) => x.made);
-  const on = now.slice(first);
-  return !on.some((x) => x.kind === 'ruling')
-    && on.filter((x) => x.reasked).length > WAKES;
-}
+/** True where the manager reads the kept work in the asker's place: the
+ * engine's rule (e) says who reads (`r` is the engine, handed in, as plain
+ * node loads this file with no loader). */
+export const askerSpent = (r, t) => !!kept(t).turn
+  && r.marketingTalkReader(t) !== t.asker;
 
 /** The silent turn a check of `now` added since `had` turns, stamped with
  * the talk's own time and the work it was asked about. */

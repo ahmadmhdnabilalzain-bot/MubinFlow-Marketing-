@@ -2,7 +2,8 @@
 // client, document identity, step and version.
 import {
   marketingTalkBookkeeping, marketingTalkTakeBackOwed, marketingTalkSentWhy,
-  marketingTalkTakeBackQuestion, type MarketingStep, type MarketingTalk,
+  marketingTalkTakeBackQuestion, marketingTalkReadsInPlace,
+  type MarketingStep, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
 import { marketingTalkAnswers } from "./talk-dial";
@@ -184,6 +185,12 @@ export function marketingTalkTodo(t: {
   cancelled?: { by: string; after: number } | undefined;
   question: string;
 }, who: string): string {
+  // rule (e): the manager reads in the silent checker's place
+  if (marketingTalkReadsInPlace(t as unknown as MarketingTalk, who)) {
+    return `${t.asker} has not read the work made on your ruling: read it `
+      + "in their place, and say whether it does what was asked. "
+      + marketingTalkTodo(t, t.asker);
+  }
   if (who === t.ruler
     && marketingTalkTakeBackOwed(t as unknown as MarketingTalk)) {
     return marketingTalkTakeBackQuestion(

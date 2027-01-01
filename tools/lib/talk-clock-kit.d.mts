@@ -19,7 +19,8 @@ export const ROLES: Role[];
 export function iso(min: number): string;
 export function dice(seed: number): (n: number) => number;
 export function world(seed: number,
-  fixed?: Partial<Record<Role, string | string[]>>, crash?: boolean): World;
+  fixed?: Partial<Record<Role, string | string[]>>, crash?: boolean,
+  each?: boolean): World;
 export function mortal<S extends object>(store: S, w: World): S;
 export function talkScript(w: World, ids: { client: string; talk: string;
   asker: string; maker: string }, other: (t: any) => any): (t: any) => any;

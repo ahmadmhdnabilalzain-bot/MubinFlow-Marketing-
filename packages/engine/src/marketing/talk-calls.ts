@@ -10,14 +10,23 @@
 //     matter; words a side has said of a ruling before are not.
 // (b) a silent, failing or repeating seat's waits go on through new matter.
 // (c) a wait runs from the seat's last call; past the rounds, a new
-//     question's wait runs from the question.
+//     question's wait runs from the question. A maker held on a question
+//     is owed its next asking by the clock: it is never left with none.
+//     The app makes one step of a talk a pass, by choice: its pass stays
+//     short, so one client's talk never holds up the others.
 // (d) a ruler silent MARKETING_RULER_SILENCES times (four), each with its
 //     whole wait, gives way to the one above. A failure is no silence.
+// (e) a checker (the asker) silent as often since its last word gives way
+//     to the ruler, who reads the same work: its yes or no stands as the
+//     checker's, in the ruler's name. A failure, or a check not due, is no
+//     silence. A new version goes to the checker first again.
+import { marketingSeatsAbove } from "@payroll/contract";
 import {
   marketingTalkNoes, marketingTalkFirstNew,
   marketingTalkRepeats, marketingTalkRuled,
   marketingTalkSides, marketingTalkSlow, marketingTalkTakeBackOwed,
   marketingTalkRulings, marketingTalkDue, marketingTalkFiled,
+  marketingTalkFiles,
   marketingTalkSilent, marketingTalkWaits, marketingTalkAskedAgain,
   marketingTalkSameAgain, TAKE_BACK_ASKED,
   type MarketingTalk,
@@ -26,7 +35,8 @@ import { marketingSameWords, MARKETING_TALK_ROUNDS }
   from "@payroll/contract";
 import { marketingTalkCallsFrom } from "./talk-calls-from";
 import {
-  MARKETING_TALK_RETRY, marketingTalkSince, marketingTalkStuck,
+  MARKETING_TALK_ASKS_HEAD, MARKETING_TALK_RETRY, marketingTalkSince,
+  marketingTalkStuck,
 } from "./talk-asked";
 
 export type MarketingTalkCall = NonNullable<MarketingTalk["calls"]>[number];
@@ -35,8 +45,10 @@ type What = MarketingTalkCall["what"];
 type End = NonNullable<MarketingTalkCall["end"]>;
 
 /** Minutes a party waits after its first, second, third and later calls:
- * on time, due 10, 60, 360, 720, ... after the first. */
-const GAPS = [10, 50, 300, 360];
+ * on time, due 10, 60, 360, 720, ... after the first. The one list: every
+ * other clock of a talk is read from it. */
+export const MARKETING_TALK_GAPS = [10, 50, 300, 360] as const;
+const GAPS = MARKETING_TALK_GAPS;
 export const MARKETING_RULER_SILENCES = 4;
 
 export const marketingTalkCalls = (t: MarketingTalk) =>
@@ -62,18 +74,84 @@ export const marketingTalkOnFile = (t: MarketingTalk): MarketingTalk =>
 const freed = (t: MarketingTalk) => t.turns.map((x) => x.released === true
   || x.tried === true || oldTry(t, x)).lastIndexOf(true);
 
+/** The maker's question the ruled work is held on, silently: where its
+ * turn is, and whether the maker has asked those words before. -1 where
+ * the maker waits on no question, or has since said it has the ruling or
+ * takes it. */
+function heldQuestion(t: MarketingTalk): { at: number; again: boolean } {
+  const ruled = t.turns.map((x) => x.kind).lastIndexOf("ruling");
+  const head = `${t.to} still asks: `;
+  const at = t.turns.map((x, i) => i > ruled && x.by === t.to
+    && x.refusal === true && x.silent === true && x.text.startsWith(head))
+    .lastIndexOf(true);
+  const done = t.turns.slice(at + 1).some((x) => x.by === t.to
+    && (x.kind === "confirm" || x.text.startsWith("Takes the ruling:")));
+  if (at < 0 || done) return { at: -1, again: false };
+  const asked = `${MARKETING_TALK_ASKS_HEAD}${t.turns[at]!.text
+    .slice(head.length)}`;
+  return { at, again: t.turns.filter((x) => x.by === t.to
+    && marketingSameWords(x.text, asked)).length > 1 };
+}
+
+/** A turn that answers for the checker: its own word, or the word of the
+ * one who read in its place. A note or a silence is none. */
+export const marketingTalkAnswersWork = (t: MarketingTalk,
+  x: MarketingTalk["turns"][number]) => !x.silent
+    && (x.takes === true || (x.by === t.asker && x.kind !== "event"));
+
+/** The times `who` was silent on reading since the last word on the work. */
+function unread(t: MarketingTalk, who: Agent): number {
+  const since = t.turns.map((x) => marketingTalkAnswersWork(t, x)
+    || marketingTalkFiles(x) || x.kind === "ruling").lastIndexOf(true);
+  const silent = mine(t, who)
+    .filter((c) => c.seen > since && c.end === "silent");
+  return new Set(silent.map((c) => c.at)).size;
+}
+
+/** The seats passed, spent, up to the one who reads now: the checker, the
+ * ruler, then each seat above. It stops on a seat already passed. */
+function readers(t: MarketingTalk): { who: Agent; stuck: boolean } {
+  let who = t.asker;
+  const passed = new Set<Agent>([who]);
+  if (t.ruler === undefined) return { who, stuck: false };
+  while (unread(t, who) >= MARKETING_RULER_SILENCES) {
+    const next = who === t.asker && t.ruler !== t.asker ? t.ruler
+      : marketingSeatsAbove(who)[0] as Agent | undefined;
+    if (!next || passed.has(next)) return { who, stuck: true };
+    passed.add(who = next);
+  }
+  return { who, stuck: false };
+}
+
+/** Rule (e): who reads the work made on a ruling now. */
+export const marketingTalkReader = (t: MarketingTalk): Agent =>
+  readers(t).who;
+
+/** True where `who` reads filed work in the silent checker's place. */
+export const marketingTalkReadsInPlace = (t: MarketingTalk, who: string) =>
+  who !== t.asker && marketingTalkFiled(t)
+  && marketingTalkReader(t) === who;
+
+/** True where the reading is spent and there is no seat left to pass it
+ * to: one row holds the talk for a person. */
+export const marketingTalkReadStuck = (t: MarketingTalk): boolean =>
+  marketingTalkFiled(t) && readers(t).stuck;
+
 /** After a ruling that stops the work: the asker who has a new version
  * to read, and the maker who was silent about acting on it. */
 function afterEnd(t: MarketingTalk, who: Agent): number | undefined {
   if (!marketingTalkDue(t)) return undefined;
+  const question = heldQuestion(t).at;
+  if (who === t.to && question >= 0) return question;
   // the maker asked to act who gave nothing owes it still
   const last = mine(t, who).at(-1);
   const acted = t.turns.map((x) => x.by === who && x.kind !== "event")
     .lastIndexOf(true);
-  const owes = who === t.asker ? marketingTalkFiled(t)
-    : who === t.to && (marketingTalkSilent(t, who)
-      || (last !== undefined && last.seen > acted
-        && last.end !== "answered"));
+  // the work is read by one: the checker, or the ruler in its place
+  const reads = marketingTalkFiled(t) && who === marketingTalkReader(t);
+  const owes = who === t.to ? marketingTalkSilent(t, who)
+    || (last !== undefined && last.seen > acted && last.end !== "answered")
+    : reads;
   return owes ? t.turns.map((x) => x.by !== who).lastIndexOf(true)
     : undefined;
 }
@@ -156,6 +234,17 @@ export function marketingTalkDueAt(t: MarketingTalk, who: Agent):
     const past = marketingTalkRulings(t) - MARKETING_TALK_ROUNDS;
     news = later(news, GAPS[Math.min(past, GAPS.length - 1)]!);
   }
+  // a held question waits from when it was asked, longer past the rounds
+  // and longer each time the very same words come again
+  const question = who === t.to ? heldQuestion(t).at : -1;
+  if (question >= 0) {
+    const past = marketingTalkRulings(t) - MARKETING_TALK_ROUNDS;
+    const soon = later(t.turns[question]!.at, GAPS[Math.max(0, Math.min(past,
+      GAPS.length - 1))]!);
+    const wait = last === undefined ? soon
+      : later(last.at, GAPS[Math.min(last.n, GAPS.length) - 1]!);
+    return wait > soon ? wait : soon;
+  }
   if (last === undefined) return news;
   // something new for a party that speaks: at once
   // a side that says the very same words waits through what is new
@@ -170,7 +259,8 @@ export function marketingTalkDueAt(t: MarketingTalk, who: Agent):
 /** Each party that owes, the earliest due first. */
 export function marketingTalkParties(t: MarketingTalk):
   { who: Agent; due: string }[] {
-  const parties = new Set([t.asker, t.to, ...(t.ruler ? [t.ruler] : [])]);
+  const parties = new Set([t.asker, t.to, ...(t.ruler ? [t.ruler] : []),
+    ...(marketingTalkFiled(t) ? [marketingTalkReader(t)] : [])]);
   return [...parties].flatMap((who) => {
     const due = marketingTalkDueAt(t, who);
     return due === undefined ? [] : [{ who, due }];
@@ -203,7 +293,8 @@ export function marketingTalkCalled(t: MarketingTalk, who: Agent,
   // so do a side's that says the very same words again
   const same = last !== undefined && (last.seen > from
     || last.end !== "answered"
-    || (who !== t.ruler && marketingTalkSameAgain(t, who)));
+    || (who !== t.ruler && marketingTalkSameAgain(t, who))
+    || (who === t.to && heldQuestion(t).again));
   const n = !same ? 1 : last.at === at ? last.n : last.n + 1;
   // a call left open by a run that died is read as failed
   return { ...read, calls: [...calls.map((c) => c.by === who

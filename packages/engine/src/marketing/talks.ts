@@ -16,6 +16,8 @@ import {
 import {
   MARKETING_TALK_ASKS_HEAD, MARKETING_TALK_RETRY as RETRY,
 } from "./talk-asked";
+import { marketingTalkAnswersWork, marketingTalkReader }
+  from "./talk-calls";
 export type MarketingTalk = MarketingConsult;
 export type MarketingTalkMove =
   { ok: true; talk: MarketingTalk } | { ok: false; why: string };
@@ -619,13 +621,16 @@ export function marketingTalkStopped(t: MarketingTalk,
 
 const FILED = "filed for the asker to read: ";
 
-/** A new version of the ruled work is filed and the asker has not said
- * yet whether it does what was ruled. */
+export const marketingTalkFiles = (x: MarketingTalkTurn) =>
+  x.kind === "event" && x.text.startsWith(FILED);
+
+/** A new version of the ruled work is filed and nobody has said yet
+ * whether it does what was ruled (THE RULE (e)). */
 export function marketingTalkFiled(t: MarketingTalk): boolean {
   let filed = false;
   for (const x of t.turns ?? []) {
-    if (x.kind === "event" && x.text.startsWith(FILED)) filed = true;
-    else if (x.by === t.asker) filed = false;
+    if (marketingTalkFiles(x)) filed = true;
+    else if (marketingTalkAnswersWork(t, x)) filed = false;
   }
   return filed && marketingTalkDue(t);
 }
@@ -636,13 +641,17 @@ export function marketingTalkFile(t: MarketingTalk, what: string,
   return yes(add(t, t.to, "event", FILED + what, at));
 }
 
-/** The asker read it: only a yes, in own words, is the act. */
+/** The one whose turn it is to read it has read it: only a yes, in own
+ * words, is the act. One reading in the asker's place is noted so. */
 export function marketingTalkRead(t: MarketingTalk, by: string,
   good: boolean, text: string, at: string): MarketingTalkMove {
-  if (!marketingTalkFiled(t) || by !== t.asker) {
+  const reader = marketingTalkReader(t);
+  if (!marketingTalkFiled(t) || (by !== t.asker && by !== reader)) {
     return no(`nothing filed waits for ${by}`);
   }
-  const next = add(t, t.asker, good ? "confirm" : "answer", text, at);
+  const said = add(t, by as Agent, good ? "confirm" : "answer", text, at);
+  const next = by === t.asker ? said : { ...said, turns: [
+    ...said.turns.slice(0, -1), { ...said.turns.at(-1)!, takes: true }] };
   return yes(good ? { ...next, acted: at } : next);
 }
 
@@ -651,7 +660,8 @@ export function marketingTalkUnmet(t: MarketingTalk): number {
   const from = t.turns.findIndex((x) => x.kind === "event"
     && x.text.startsWith(FILED));
   return from < 0 ? 0 : t.turns.slice(from)
-    .filter((x) => x.by === t.asker && x.kind === "answer").length;
+    .filter((x) => x.kind === "answer"
+      && marketingTalkAnswersWork(t, x)).length;
 }
 
 /** The talk goes up before its third round, where the client may not be
