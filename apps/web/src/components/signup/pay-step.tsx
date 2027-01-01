@@ -31,23 +31,24 @@ export async function PayStep({ client, order, waiting, missing, mend,
   // the home page's own words for an order that waits for answers
   const same = (id: string) => <AppHome id={id} lang={lang} />;
   return <section data-testid="pay-step" className="mt-3 grid gap-2">
-    <h3 className="font-semibold">{t("title")}</h3>
-    <p className="text-sm">{t("why")} {t("opens")}</p>
+    <h3 dir="auto" className="font-semibold">{t("title")}</h3>
+    <p className="text-sm">
+      <bdi>{t("why")}</bdi> <bdi>{t("opens")}</bdi></p>
     {waiting === null ? <>
-      <p className="text-sm" role="status">{t("ready")}</p>
+      <p className="text-sm" role="status" dir="auto">{t("ready")}</p>
       <form action={action}>
         <input type="hidden" name="client" value={client} />
         <input type="hidden" name="order" value={order} />
-        <Button type="submit">{t("action")}</Button></form></>
+        <Button type="submit"><bdi>{t("action")}</bdi></Button></form></>
       : waiting === "order-waits" && missing && service
       ? <OrderWaits service={service} words={missing} />
       : <>{owesAnswers(waiting)
         ? <p className="font-semibold">{same("answers-title")}</p> : null}
       <p className="text-sm text-ink-3" role="status"
         data-testid="pay-waiting" data-code={waiting}>
-        {waiting === "list-not-complete" && missing ? missing
+        <bdi>{waiting === "list-not-complete" && missing ? missing
           : t.has(waiting as never) ? t(waiting as never)
-            : t("payments-off")} {same("work-starts")}</p></>}
+            : t("payments-off")}</bdi> {same("work-starts")}</p></>}
     {owesAnswers(waiting) && mend
       ? <Link className="underline" data-testid="pay-mend" href={mend}>
         {same("answers-go")}</Link> : null}

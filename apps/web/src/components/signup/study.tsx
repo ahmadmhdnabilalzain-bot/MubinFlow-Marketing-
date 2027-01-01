@@ -11,8 +11,9 @@ export async function Questions({ rows }: { rows: AskLabel[] }) {
     ? t("document", { name: catalogue(r.artifact).name, n: r.version })
     : t(r.kind);
   return <Card data-testid="questions">
-    <h2 className="text-lg font-semibold">{t("title")}</h2>
-    {rows.length === 0 ? <p className="mt-2 text-sm">{t("none")}</p>
+    <h2 dir="auto" className="text-lg font-semibold">{t("title")}</h2>
+    {rows.length === 0 ? <p dir="auto" className="mt-2 text-sm">
+      {t("none")}</p>
       : <ul className="mt-2 text-sm">{rows.map((r, i) =>
         <li key={i} className="border-t border-line py-1.5">
           <p className="font-medium">{label(r)}</p></li>)}</ul>}
