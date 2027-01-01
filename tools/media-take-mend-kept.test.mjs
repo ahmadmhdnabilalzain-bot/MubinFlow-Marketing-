@@ -86,7 +86,7 @@ async function road(t) {
     'One more take.', 'account-manager', talk().id);
   const row = () => JSON.parse(fs.readFileSync(at('order.json'), 'utf8'))
     .approvals.find((r) => r.matter === talk().id);
-  return { state, run, take, talk, release, row };
+  return { state, run, take, talk, release, row, dir, copy };
 }
 
 test('killed before the read: the take is read, nothing bought again',
@@ -100,6 +100,57 @@ test('killed before the read: the take is read, nothing bought again',
     assert.deepEqual(w.state.read, ['killed', 'yes']);
     assert.equal(w.state.reviews, had + 1, 'one judgement of the take');
     assert.ok(w.talk().acted, JSON.stringify(w.talk().turns));
+  });
+
+/** Kills the run after its first change on disk once the checker has
+ * answered: what is there then is all the next run finds. */
+function killNext(t, w) {
+  const { writeFileSync, renameSync } = fs;
+  const die = (hit) => {
+    if (!w.armed || !hit) return;
+    w.armed = false;
+    w.killed = true;
+    fs.cpSync(w.dir, w.copy, { recursive: true });
+    // a dead run's locks are stale; this process is still alive
+    fs.readdirSync(w.copy, { recursive: true }).map(String)
+      .filter((f) => f.endsWith('.lock'))
+      .forEach((f) => fs.rmSync(path.join(w.copy, f), { recursive: true }));
+    throw new Error('the run was killed');
+  };
+  t.mock.method(fs, 'writeFileSync', (file, ...rest) => {
+    writeFileSync(file, ...rest);
+    die(String(file).includes('.ruled-take'));
+  });
+  t.mock.method(fs, 'renameSync', (from, to) => {
+    renameSync(from, to);
+    die(String(to).endsWith('talks.json'));
+  });
+}
+
+test('killed at the first change after the no: the no is not lost',
+  async (t) => {
+    const w = await road(t);
+    w.state.said = () => {
+      w.armed = !w.killed;
+      return 'no';
+    };
+    const had = w.state.reviews;
+    killNext(t, w);
+    for (let i = 0; i < 4; i += 1) await w.run();
+    assert.ok(w.killed);
+    assert.equal(w.state.reviews, had + 1, 'one judgement of the take');
+    assert.ok(w.talk().turns.some((x) => x.text
+      === 'No further take is bought: two are made.'),
+    JSON.stringify(w.talk().turns.slice(-5).map((x) => x.text)));
+    const reads = w.state.read.length;
+    w.state.said = () => 'yes';
+    w.release();
+    await w.run();
+    assert.equal(w.state.read.length, reads, 'the old take is not re-read');
+    w.take('after the release');
+    await w.run();
+    await w.run();
+    assert.ok(w.talk().acted, JSON.stringify(w.talk().turns.slice(-5)));
   });
 
 test('silent, then yes: the same take closes the talk', async (t) => {
