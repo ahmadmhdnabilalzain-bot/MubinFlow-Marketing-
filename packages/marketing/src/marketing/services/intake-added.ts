@@ -43,17 +43,22 @@ export async function marketingSpoken(d: { io: MarketingChatIo;
   reopen: (reason: string) => Promise<{ ok: boolean }> }, ref: string,
 change: (now: State) => State) {
   let closed = false;
-  // it goes round only where another write shut the chat again
+  // it goes round only where another write shut or opened the chat
   for (;;) {
-    const r = await marketingAdded(d.io, ref, (now) =>
-      closed || now.status === "open" ? change(now) : now);
+    let added = false;
+    const r = await marketingAdded(d.io, ref, (now) => {
+      added = closed || now.status === "open";
+      return added ? change(now) : now;
+    });
     if (!r.ok) return r;
     const st = r.state;
-    if (st.status === "open") return r;
-    if (closed) {
+    if (added) {
+      if (!closed || st.status === "open") return r;
       return await rowed(d.store, st, d.at) ? r : { ok: false as const,
         code: "store-failed", message: "our team's row was not saved" };
     }
+    // opened from elsewhere since: what was sent is still to be added
+    if (st.status === "open") continue;
     const order = await d.store.get(st.client, "signup-order", st.order);
     // paid, or not ours to open again: kept on the record as it stands
     closed = order.ok && order.record.state === "paid"
