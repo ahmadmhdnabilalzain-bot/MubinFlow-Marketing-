@@ -59,6 +59,8 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   ruler?: NonNullable<MarketingIntakeChatDeps["ruler"]>;
   /** Looks at the pictures a client hands over. */
   looker?: NonNullable<MarketingIntakeChatDeps["looker"]>;
+  /** A logo file's colours, by code. */
+  colours?: NonNullable<MarketingIntakeChatDeps["colours"]>;
   /** Reads the client's words alone, for consent. */
   second?: MarketingIntakeChatDeps["second"];
   /** The service's records: the search order is filed here. */

@@ -188,7 +188,11 @@ const replyTool = (st: MarketingIntakeChatState,
       + "colours:[{hex,from}], fonts:[{name,from}], "
       + "tone:[{note,from}], confirmedByClient:true} (`from` is "
       + "client-upload or current-site; hex is 6 capital digits) or "
-      + "{kind:\"none\"}." },
+      + "{kind:\"none\"}. A client who gave their own logo file has a "
+      + "brand: existing, from client-upload, their giving it is the "
+      + "confirmation, and `colours` is an empty list: they are read from "
+      + "the file. Ask their brand colours only when told the file gave "
+      + "none." },
     remember: { type: "array", items: str, description: "Each thing the "
       + "client typed this turn about their business, or that they will "
       + "not have or do, which no field holds: all of it, in "

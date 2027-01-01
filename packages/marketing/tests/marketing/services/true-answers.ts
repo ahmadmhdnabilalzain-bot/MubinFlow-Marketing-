@@ -13,6 +13,30 @@ export const logoFile = () =>
 
 type Lines = { field: string }[];
 
+type Brand = { brandSource?: unknown };
+const isNone = (b: unknown) =>
+  (b as { kind?: string } | undefined)?.kind === "none";
+
+/** The turn's brand follows its logo file, as the seat's must: with a
+ * file of theirs on the logo line, "none" is the brand that file is. */
+export function branded<T extends object>(
+  state: { uploads: { ref: string }[]; brandSource?: unknown;
+    floor: Record<string, { file?: string | undefined }> }, turn: T): T {
+  const line = (turn as { floor?: { field: string;
+    file?: string | undefined }[] }).floor
+    ?.find((f) => f.field === "logoFiles") ?? state.floor["logoFiles"];
+  const file = line?.file;
+  const said = (turn as Brand).brandSource ?? state.brandSource;
+  if (!isNone(said) || !state.uploads.some((u) => u.ref === file)) {
+    return turn;
+  }
+  return { ...turn, brandSource: { kind: "existing",
+    logo: { file, from: "client-upload" },
+    // as the file holds them
+    colours: [{ hex: "0E3A53", from: "client-upload" }], fonts: [],
+    tone: [], confirmedByClient: true } };
+}
+
 /** The agent's turn with the attached file named on its logo line, as
  * the seat must. With no file yet the line stays as it is, or is left
  * out where `unfiled` says "leave". */
@@ -21,6 +45,7 @@ export function named<T extends { floor?: Lines | undefined }>(
   T {
   const file = uploads.at(-1)?.ref;
   if (!turn.floor || !file && unfiled === "keep") return turn;
-  return { ...turn, floor: turn.floor.flatMap((f) =>
-    f.field !== "logoFiles" ? [f] : file ? [{ ...f, file }] : []) };
+  return branded({ uploads, floor: {} }, { ...turn,
+    floor: turn.floor.flatMap((f) => f.field !== "logoFiles" ? [f]
+      : file ? [{ ...f, file }] : []) });
 }

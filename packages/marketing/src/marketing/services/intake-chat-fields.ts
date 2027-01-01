@@ -115,6 +115,13 @@ export function marketingChatProblems(st: MarketingIntakeChatState,
   }
   if (st.brandSource === undefined) out.push("whether the client has a "
     + "brand is not recorded");
+  // their own logo on the line is their brand: never "none" (4lu)
+  if (st.brandSource?.kind === "none" && st.uploads.some((u) =>
+    u.ref === st.floor["logoFiles"]?.file)) {
+    out.push("the client gave their logo, record the brand from it "
+      + "(brandSource existing, logo from client-upload; leave `colours` "
+      + "empty, they are read from the file), never kind none");
+  }
   if (marketingChatScenario(st) === "upgrade"
     && st.brandSource?.kind === "none"
     && !(st.study?.read === true && st.study.logoFound === "no"
