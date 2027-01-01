@@ -204,12 +204,13 @@ test('the judge dies on the remade thing: asked again on the clock, held',
   });
 
 test('an unreadable confirmation is asked again of the judge itself',
-  async () => {
+  async (t) => {
+    clock(t);
     let drawn = 0;
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-twice-'));
     let ruledYet = false;
     const reads = [];
-    const out = await generate(job({ kind: 'picture', madeBy: 'gateway',
+    const run = () => generate(job({ kind: 'picture', madeBy: 'gateway',
       premakeConfig: openGate(), shelf: { dir, take: true } }), {
       config: config(false), folder: { dir },
       model: fakeModel({ review,
@@ -230,7 +231,13 @@ test('an unreadable confirmation is asked again of the judge itself',
         } }),
       render: async () => ({ content: `made ${drawn += 1}`, model: 'm',
         files: [{ name: 'x.png', bytes: Buffer.from('x') }] }) });
+    // rule (b): an unreadable reply is a silence, asked again when due
+    await assert.rejects(run(), /gave no answer on the new work/);
+    const made = drawn;
+    clock(t, 10);
+    const out = await run();
     assert.equal(out.content, `made ${drawn}`);
+    assert.equal(drawn, made);
     assert.equal(reads.length, 2);
   });
 
