@@ -509,10 +509,12 @@ async function settled(talks, spec, at) {
   }
 }
 
-function told(t, { nextRun }, clock) {
+function told(t, { nextRun }, waiting) {
   if (!unsettled(t)) return rowClosed(t);
+  // a talk filed in no job has no order whose clock could come back to it
+  const clock = waiting && homeOf(t) && !homeOf(t).nowhere;
   if (t.ruler === undefined && !silentHeld(t) && !clock) return false;
-  talkRow(t, { nextRun, clock });
+  talkRow(t, { nextRun, clock: clock || undefined });
   return Boolean(homeOf(t)?.on);
 }
 
