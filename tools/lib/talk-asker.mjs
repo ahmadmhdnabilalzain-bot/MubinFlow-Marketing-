@@ -23,8 +23,8 @@ function kept(t) {
   const at = now.findLastIndex((x) => x.made);
   const after = at < 0 ? [] : now.slice(at + 1);
   // a no given in the asker's place ends it as the asker's own does
-  const over = after.some((x) => (x.by === t.asker || x.takes === true)
-    && x.kind === 'again' && x.refusal);
+  const over = after.some((x) => (x.by === t.asker || x.takes)
+    && x.kind === 'again' && x.refusal && !x.silent);
   return at < 0 || over ? {} : { turn: now[at], after };
 }
 

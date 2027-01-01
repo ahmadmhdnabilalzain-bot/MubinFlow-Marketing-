@@ -25,11 +25,11 @@ import { Asked, broken, BY_OUTCOME, holding, LOST, noted, Refused, unmet }
   from './talk-by-outcome.mjs';
 import { answeredBefore, askedBack } from './talk-question.mjs';
 export { Asked, broken, Refused };
-import { aloneOf } from './strict-answer.mjs';
 import { haveOf, LATER, ruleOf, takeBackOf, words }
   from './talks.mjs';
 import { acted, isOutcome, later, sameWork }
   from './talk-outcome.mjs';
+import { readAsk } from './talk-read-place.mjs';
 
 export { askUntil };
 export { against, AGREED, disowned, stopped, UNREAD }
@@ -340,37 +340,32 @@ export function failedTries(t) {
     ...out.map((why, i) => `try ${i + 1}: ${why}`)].join('; ');
 }
 
-/** The manager's read in the asker's place: only a plain yes or no; any
- * other reply is no answer. */
-const inPlace = (reply) => {
-  const said = typeof reply === 'string' ? aloneOf(reply) : reply;
-  return typeof said?.takeBack === 'boolean' ? takeBackOf(said) : null;
-};
-
 /** The one above reads `made` in the silent asker's place: its yes or no
  * goes through the caller's own check, so a yes applies the work and a no
  * is a try, as the asker's own would. The ruling itself is not ruled
  * again. */
 async function forAsker(r, t, spec, at, file, act, made) {
   const now = structuredClone(t);
-  const q = secondAsk(now, await workNow(spec));
-  const got = await answered(now, spec, q.shown, file, inPlace, q.ask);
+  const q = await readAsk(now, made.words);
+  const got = await answered(now, spec, q.shown, file, ruleOf, q.ask);
   if (got === LATER) return LATER;
   if (!got) {
     return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
       { silent: true });
   }
-  const yes = await inPlaceOfAsker({ yes: got.takeBack, words: got.words },
+  const yes = await inPlaceOfAsker({ yes: got.stands, words: got.words },
     () => act.check(now, made.words));
   if (yes) return r.marketingTalkActed(now, made, at());
   return unmet(now, undefined, at(), spent(now));
 }
 
 /** A wake for the silent asker: the same work, one asking; after its
- * silences the one above reads that work. */
+ * silences the one above reads that work, where one can be asked. */
 async function recheck(r, t, spec, at, file, act) {
   const { made } = owedCheck(t);
-  if (askerSpent(r, t)) return forAsker(r, t, spec, at, file, act, made);
+  if (spec.rule && askerSpent(r, t)) {
+    return forAsker(r, t, spec, at, file, act, made);
+  }
   const now = structuredClone(t);
   let yes;
   try { yes = await act.check(now, made.words); } catch (e) {

@@ -102,6 +102,7 @@ export async function askerCheck(t, ask, work, save, by = t.asker) {
     t.turns.push(turn(t, given.yes ? 'confirm' : 'again', given.words,
       { by: t.ruler, takes: true,
         ...(given.yes ? {} : { refusal: true }) }));
+    withPoints(t);
     return given.yes;
   }
   const v = await askUntil(t, t.asker,

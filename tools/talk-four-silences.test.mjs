@@ -49,7 +49,7 @@ function world(t) {
         return { stands: false, words: 'Mend it.' };
       }
       w.bossAsks += 1;
-      return { stands: false, takeBack: w.boss, words: 'I have read it.' };
+      return { stands: w.boss, words: 'I have read it.' };
     } };
   /** A run `min` minutes after the last one. */
   w.run = async (min = 721) => {

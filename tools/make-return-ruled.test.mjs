@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { mock, test } from 'node:test';
 import { BAKERY_AR } from './fixtures/talk-probe-samples.mjs';
-import { had, ruled, tookIt }
+import { had, ruled }
   from './lib/had-testkit.mjs';
 import { talkProblems } from './lib/talks.mjs';
 import { reopenHeld } from './talk-reopen.mjs';
@@ -225,7 +225,7 @@ test('a returner silent at every wake: the manager reads that version',
     const runs = await play('ruled-mute',
       (o) => [...toRuling(o), anew(o, 5), says('')],
       wake(sign, says('')), wake(says('')), wake(says('')),
-      wake(says(tookIt('It does what was ruled.'))));
+      wake(says(ruled('It does what was ruled.'))));
     const end = runs.at(-1);
     // the manager's own prompt, on the last run, quotes the words too
     assert.equal(runs.slice(1, 4).reduce((n, r) => n + told(r), 0), 0,

@@ -124,7 +124,7 @@ test('the one who asked is silent on the new work: after four whole waits '
     rule: async () => {
       if (ruledYet) {
         seen.read = (seen.read ?? 0) + 1;
-        return '{"takeBack":true,"words":"It is straight now."}';
+        return '{"stands":true,"words":"It is straight now."}';
       }
       ruledYet = true;
       return '{"stands":false,"words":"Draw it straight."}';

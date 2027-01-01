@@ -2,7 +2,7 @@
 // stand: acted on only by new work that passes its checks, made by a maker
 // given the ruling's words; else held, with nothing bought after it.
 import { questionDecided, workDecided } from './lib/ruling-model.mjs';
-import { jobTalks, tookIt } from './lib/had-testkit.mjs';
+import { jobTalks, ruled } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -67,9 +67,9 @@ const film = (rewrite, buyer = onRuled, check = YES) => {
       w.asks.push(q.task);
       if (q.task.includes('<post>')) return json(buyer(q.task));
       // asked to read the rewrite in the director's place: yes
-      if (w.yes && /takeBack/.test(questionDecided() ?? '')) {
+      if (w.yes && /in their place/.test(questionDecided() ?? '')) {
         w.read = JSON.stringify(workDecided());
-        return json(JSON.parse(tookIt('It does.')));
+        return json(JSON.parse(ruled('It does.')));
       }
       if (!asksCheck(q)) return verdict(q);
       // the director's reading of the script the buyer faults, not a check

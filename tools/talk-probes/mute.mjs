@@ -34,6 +34,10 @@ const planned = (n) => {
 /** The reply to the call `given` asks for, or undefined where the silent
  * checker has no part in it. `wrap` shapes it as the seat's reply is. */
 export function muted(given, wrap, v) {
+  if (/Read it in their place/.test(questionDecided() ?? '')) {
+    mute.boss += 1;
+    return wrap({ stands: true, words: 'I have read it: it will do.' });
+  }
   if (/takeBack/.test(questionDecided() ?? '')) {
     mute.boss += 1;
     return wrap({ takeBack: true, words: 'I have read it: it will do.' });
