@@ -230,8 +230,10 @@ export function releasedNote(paid) {
   const last = paid?.pictures.findLast((p) => p.released);
   if (!last) return '';
   if (!last.file) return LOST_TOO;
-  return last.faults?.length || (last.judged
-    && last.judged.verdict.outcome !== 'pass') ? REFUSED_TOO : '';
+  // a card's `judged` is its reader's yes; a floor verdict has `verdict`
+  const against = last.judged?.verdict;
+  return last.faults?.length || (against && against.outcome !== 'pass')
+    ? REFUSED_TOO : '';
 }
 
 /** The same, as a held talk's row adds it. */
