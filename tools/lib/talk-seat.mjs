@@ -7,7 +7,7 @@ import { isSilence } from './seat-silence.mjs';
 import { stillHolds } from './talk-state.mjs';
 import { HONEST } from './strict-answer.mjs';
 import { liftSeat } from './lift-seat.mjs';
-import { now } from './talk-ask.mjs';
+import { NotDue, now } from './talk-ask.mjs';
 import { withPoints } from './talk-door.mjs';
 import { talkRow } from './talk-row.mjs';
 import { atHome } from './talk-home.mjs';
@@ -16,7 +16,6 @@ import { readAs } from './file-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isOutcome, later, sameWork } from './talk-outcome.mjs';
-import { NotDue } from './talk-ask.mjs';
 import { broken } from './talk-by-outcome.mjs';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
   from './talk-ruling.mjs';
