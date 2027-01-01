@@ -125,15 +125,22 @@ test('a manager silent mid-judging holds it, for the clock', async () => {
 });
 
 test('nobody is above: the clock asks the same manager each time',
-  async () => {
+  async (c) => {
+    c.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const f = await muteRuler();
-    for (const n of [1, 2]) {
+    // the piece is dated long ago, so the first look is due at once; each
+    // next one waits its own gap after the call before it
+    for (const [n, gap] of [[1, 0], [2, 50]]) {
       const before = f.asked.length;
+      c.mock.timers.tick(gap * 60_000);
       await f.clock();
       assert.equal(f.asked.length, before + 1, `asking ${n}`);
       assert.equal(f.rows().length, 1);
+      await f.clock();
+      assert.equal(f.asked.length, before + 1, 'not before its time');
     }
     assert.ok(f.asked.every((x) => x === BOSS));
+    c.mock.timers.tick(300 * 60_000);
     await f.clock({ stands: true, words: 'It stands.' });
     assert.equal(f.talk().state, 'confirmed');
     assert.deepEqual(f.rows(), []);

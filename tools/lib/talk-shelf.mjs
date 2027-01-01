@@ -230,10 +230,11 @@ async function askRuled(t, at, seats, keep) {
     return plain(await engine.marketingTalkUp(talk, seats, () => at,
       async (x) => { last = x; await keep?.(plain(x)); }));
   } catch (e) {
-    const { marketingTalkMute, marketingTalkSilenced } = engine;
-    const mute = marketingTalkSilenced(last)[0];
-    if (mute === undefined || mute !== last.ruler) throw e;
-    return plain(marketingTalkMute(last, mute, at));
+    // one asking with no ruling waits for the clock; a failed call throws
+    const call = engine.marketingTalkCalls(last)
+      .findLast((c) => c.by === last.ruler);
+    if (call?.end !== 'silent') throw e;
+    return plain(engine.marketingTalkMute(last, last.ruler, at));
   }
 }
 

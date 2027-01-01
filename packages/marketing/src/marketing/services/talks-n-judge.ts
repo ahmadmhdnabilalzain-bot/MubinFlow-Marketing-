@@ -5,9 +5,8 @@
 // the next round's judging, or the talk cannot be carried.
 import { aloneOf, saidWords } from "../../../../../tools/lib/strict-answer.mjs";
 import {
-  marketingTalkJudged, marketingTalkLine, marketingTalkMemory,
-  marketingTalkMute,
-  marketingTalkSilenced, type MarketingTalk,
+  marketingTalkCalls, marketingTalkJudged, marketingTalkLine,
+  marketingTalkMemory, marketingTalkMute, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
@@ -37,6 +36,11 @@ export function marketingJudgeWords(text: string): string | null {
   return saidWords(aloneOf(text)?.["words"])?.trim() ?? null;
 }
 
+/** True where the last call of `who` brought no ruling: one such call is
+ * enough to wait for the clock. A call that failed is no silence. */
+const unheard = (t: MarketingTalk, who: string) =>
+  marketingTalkCalls(t).findLast((c) => c.by === who)?.end === "silent";
+
 /** `open`: what is still wrong, null when content, undefined when this
  * verdict says nothing about the maker's work. `words` are the judge's
  * own, `made` the maker's on the piece; neither is written here. */
@@ -61,7 +65,7 @@ export async function marketingFloorTalk(d: MarketingJudgeTalkDeps,
   } catch (e) {
     // a silent manager loses no verdict: the talk is held for the clock
     const t = await newest();
-    if (!t?.ruler || !marketingTalkSilenced(t).includes(t.ruler)) throw e;
+    if (!t?.ruler || !unheard(t, t.ruler)) throw e;
     const held = marketingTalkMute(t, t.ruler, i.at);
     await shelf.put(held);
     return held;
