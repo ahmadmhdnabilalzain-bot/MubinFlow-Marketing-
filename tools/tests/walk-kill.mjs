@@ -1,6 +1,7 @@
 // Preloaded into a walked command (lib/paid-walk-kit.mjs): counts every file
 // write under WALK_ROOT and kills the process at write number WALK_KILL,
-// before it is made. A run that ends files how many it counted.
+// before it is made. A run that ends files how many it counted. WALK_AHEAD
+// minutes puts the run that far on, as the clock's later wake would be.
 import fs from 'node:fs';
 import { syncBuiltinESMExports } from 'node:module';
 import path from 'node:path';
@@ -10,6 +11,16 @@ const kill = Number(process.env.WALK_KILL ?? 0);
 const under = (f) => typeof f === 'string'
   && path.resolve(f).startsWith(root);
 let count = 0;
+
+const ahead = Number(process.env.WALK_AHEAD ?? 0) * 60_000;
+if (ahead) {
+  const Real = Date;
+  const now = () => Real.now() + ahead;
+  globalThis.Date = class extends Real {
+    constructor(...a) { super(...(a.length ? a : [now()])); }
+    static now() { return now(); }
+  };
+}
 const real = { writeFileSync: fs.writeFileSync };
 
 function seen(file) {

@@ -54,11 +54,28 @@ export async function stillWaits(t, who) {
     // talks.ts holds what a ruled talk has still to be done
     const { marketingTalkDue } = await import(
       '../../packages/engine/src/marketing/talks.ts');
-    return Boolean(t.ruler) && !askedSince(r, t, who, marketingTalkDue);
+    if (who !== t.ruler && marketingTalkDue(t)) return moveWaits(r, t, who);
+    return Boolean(t.ruler) && !refusedSince(r, t, who, marketingTalkDue);
   }
   // a talk filed before calls were kept has them read from its turns
   return r.marketingTalkCalls(t).some((c) => c.by === who)
     && r.marketingTalkNotYet(t, who, now());
+}
+
+/** The engine's waits between askings, in minutes; the last repeats. */
+const WAITS = [10, 50, 300, 360];
+
+/** The move a side owes on a ruling not yet acted on (the new work, or
+ * the check of it) is no reply the engine keeps a time for: only a call of
+ * `who` that broke or said nothing holds it back, until a wake or its wait
+ * is over. */
+function moveWaits(r, t, who) {
+  const last = r.marketingTalkCalls(t).findLast((c) => c.by === who);
+  if (!last || last.end === 'answered') return false;
+  const woken = t.turns.slice(last.seen + 1)
+    .some((x) => x.reasked && (x.wakes ?? x.by) === who);
+  const wait = WAITS[Math.min(last.n, WAITS.length) - 1] * 60_000;
+  return !woken && Date.parse(now()) - Date.parse(last.at) < wait;
 }
 
 /** True where a take-back is owed that no call of the manager has seen. */
@@ -70,28 +87,20 @@ async function takeBackNew(r, t) {
   return seen <= takeBackAt(t);
 }
 
-/** The engine times no word on a confirmed ruling that a seat answered:
- * the manager is asked where it was never called, where a wake names it,
- * or where since its answer the work was refused, its maker asked about
- * it or the asker stayed silent past its wakes. The maker is asked where
- * its answer was only that it has the ruling, or where the asker has
- * since refused what it did. */
-function askedSince(r, t, who, due) {
-  if ((who !== t.ruler && who !== t.to) || !due(t)) return false;
+/** The engine does not time the manager's word once its ruling is
+ * confirmed: it is asked where the manager was never called, where a wake
+ * names it or a person released the talk, or where it answered and since
+ * then the work was refused, its maker asked about it or the asker stayed
+ * silent past its wakes. */
+function refusedSince(r, t, who, due) {
+  if (who !== t.ruler || !due(t)) return false;
   const last = r.marketingTalkCalls(t).filter((c) => c.by === who).at(-1);
-  if (who === t.to && who !== t.ruler) return makerOwes(t, last);
   if (!last) return true;
   const since = t.turns.slice(last.seen);
   if (since.some((x) => x.reasked && (x.wakes ?? x.by) === who)) return true;
   return last.end === 'answered' && (askerSpent(t) || since.some((x) =>
-    (x.by === t.asker && x.refusal && !x.silent)
+    x.released || (x.by === t.asker && x.refusal && !x.silent)
       || (x.by === t.to && x.text.startsWith(ASKS))));
-}
-
-function makerOwes(t, last) {
-  return last?.end === 'answered' && t.turns.slice(last.seen).some((x) =>
-    (x.by === t.to && x.kind === 'confirm')
-      || (x.by === t.asker && x.refusal && !x.silent));
 }
 
 /** `read` of `who`'s answer to `ask()`, asked once. The call is on the

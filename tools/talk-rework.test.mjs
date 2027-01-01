@@ -78,11 +78,20 @@ test('studies choice: the same record again holds, no one asked',
   });
 
 test('studies choice: a rework the developer does not take holds',
-  async () => {
-    const { got, order } = await studies({ taken: false });
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    const s = seats({ taken: false });
+    const same = job(s.seat);
+    const pass = () => openingReceipt(...same,
+      { actions: ['website:build'], material: OLD });
+    // the same question is asked once a pass: the rest waits its time
+    assert.match((await pass()).refusal.message, /not confirmed/);
+    t.mock.timers.tick(11 * 60_000);
+    const got = await pass();
     assert.match(got.refusal.message, /not acted on|did not take/);
     // two makes, and a third only after the manager is called again
-    assert.deepEqual(order, ['ruling', 'make', 'make', 'ruling', 'make']);
+    assert.deepEqual(s.order,
+      ['ruling', 'make', 'make', 'ruling', 'make']);
     assert.doesNotMatch(got.note ?? '', /first screen named/);
   });
 

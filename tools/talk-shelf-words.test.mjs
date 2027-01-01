@@ -31,11 +31,17 @@ test('an unreadable take is asked again saying why', async () => {
   let t = { ...talk, ruler: 'managing-director', turns: [] };
   const engine = await import(
     '../packages/engine/src/marketing/talk-asked.ts');
-  const got = await engine.marketingTalkAsked(t, t.to,
-    'its work on the ruling', at, async () => {}, seats.take,
-    (x) => x.words !== '');
-  assert.equal(got.got, null);
-  assert.equal(tasks.length, 3);
+  // one asking a pass; the next at its time, told why the last one failed
+  const passes = ['10:00', '10:11', '11:01'].map((h) =>
+    `2026-12-27T${h}:00.000Z`);
+  for (const [i, when] of passes.entries()) {
+    const got = await engine.marketingTalkAsked(t, t.to,
+      'its work on the ruling', when, async () => {}, seats.take,
+      (x) => x.words !== '');
+    t = got.t;
+    assert.equal(got.got, null);
+    assert.equal(tasks.length, i + 1);
+  }
   assert.doesNotMatch(tasks[0], /could not be read/);
   assert.match(tasks[1], /could not be read/);
   assert.match(tasks[2], /could not be read/);
