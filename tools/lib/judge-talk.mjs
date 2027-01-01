@@ -44,8 +44,9 @@ export const meteredSay = ({ job, step, root, door,
   return r.text;
 };
 
-/** Thrown by a `remake` with no try left: the manager rules now. */
-export class TriesSpent extends Error {}
+/** Thrown by a `remake` with no try left: the manager rules now. The
+ * maker was heard, so its call is filed as answered, not failed. */
+export class TriesSpent extends Error { answered = true; }
 
 /** True where the talk ended in a ruling to stop. */
 export const ruledStop = (t) => t?.stands === false;

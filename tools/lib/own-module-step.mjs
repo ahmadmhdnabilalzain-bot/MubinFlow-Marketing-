@@ -137,7 +137,9 @@ async function remade(run, need, faults) {
     last = await deps.interact(file, { ...plan, needsModule: [] }, { root });
     if (!last.length) return m;
   }
-  throw Object.assign(new Error(last.join('; ')), { faults: last });
+  // the developer wrote each try: its call was answered
+  throw Object.assign(new Error(last.join('; ')),
+    { faults: last, answered: true });
 }
 
 const SAY_TASK = 'You wrote the module again after the review below. Say '
