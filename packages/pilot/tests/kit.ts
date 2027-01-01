@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import type { MarketingTask } from "@payroll/contract";
 import type { MarketingClock } from "@payroll/marketing/marketing";
 import type { ModelSession } from "@payroll/marketing-runner";
-import { scriptOf } from
+import { asPicture, scriptOf } from
   "../../marketing/tests/marketing/services/m2a-kit";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { withUsed } from
@@ -86,6 +86,8 @@ async function dispatched(t: MarketingTask,
     ...(t.builtFrom ?? []).filter((f) => gone.some((c) =>
       c.artifact === f.artifact && !e.builtFrom.some((h) =>
         h.artifact === f.artifact && !gone.includes(h))))];
+  // a still slot of the order has no video brief: its plan is a picture's
+  if (t.artifact === "production-plan") asPicture(input, e.builtFrom as never);
   await r.dispatch(tool, input as never);
 }
 
