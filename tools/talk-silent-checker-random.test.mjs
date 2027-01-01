@@ -6,9 +6,11 @@ import * as r from '../packages/engine/src/marketing/index.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { marketingSeatsAbove }
+  from '../packages/contract/src/marketing-seats.ts';
 import { ruled } from './lib/had-testkit.mjs';
 import { noAnswer } from './lib/seat-silence.mjs';
-import { confirmed, walk } from './lib/talk-silences-testkit.mjs';
+import { confirmed, walk } from './talk-silences-testkit.mjs';
 
 const HABITS = [['mute'], ['mute', 'down'], ['mute', 'mute', 'yes'],
   ['mute', 'down', 'no', 'yes']];
@@ -36,32 +38,40 @@ const forPerson = (w) => r.marketingTalkNeedsPerson(w.talk())
   && held(w.dir).length > 0;
 
 /** One talk to its end: 'acted', 'row' or 'stranded'. */
-async function end(t, seed) {
+async function end(t, seed, unacted) {
   const pick = dice(seed);
   const odd = pick(HABITS);
-  const manager = () => {
-    const did = pick(odd);
+  // in half the talks the ruler is silent for good: only the one above
+  // it can end them
+  const deaf = pick([true, false]);
+  const manager = (n, who) => {
+    const did = deaf && who === start.ruler ? 'mute' : pick(odd);
     if (did === 'down') throw new Error('the service failed');
     if (did === 'mute') throw noAnswer('no answer');
     return ruled('Read.', did === 'yes');
   };
-  const w = walk(t, () => 'mute', 'Read.', true, manager,
-    confirmed(pick(PAIRS)));
+  const start = confirmed(pick(PAIRS));
+  const w = walk(t, () => 'mute', 'Read.', true, manager, start);
   // long enough for a late reader: a row comes early and ends nothing
   for (let n = 0; n < 20 && !w.talk().acted; n += 1) await w.run(n * 400);
   t.mock.timers.reset();
+  // a seat above that says yes or nothing ends it acted on
+  if (odd.includes('yes') && !odd.includes('no') && !w.talk().acted
+    && marketingSeatsAbove(deaf ? start.ruler : start.asker)[0]
+    && start.asker !== 'managing-director') unacted.push(seed);
   if (w.talk().acted) return 'acted';
   return forPerson(w) ? 'row' : 'stranded';
 }
 
 test('a checker silent for good ends acted on or with a row', async (t) => {
-  const ends = { acted: 0, row: 0, stranded: [] };
+  const ends = { acted: 0, row: 0, stranded: [] }, unacted = [];
   for (let seed = 1; seed <= 200; seed += 1) {
-    const got = await end(t, seed);
+    const got = await end(t, seed, unacted);
     if (got === 'stranded') ends.stranded.push(seed);
     else ends[got] += 1;
   }
   t.diagnostic(`acted ${ends.acted}, row ${ends.row}`);
   assert.deepEqual(ends.stranded, []);
+  assert.deepEqual(unacted, []);
   assert.ok(Math.min(ends.acted, ends.row) > 15, JSON.stringify(ends));
 });

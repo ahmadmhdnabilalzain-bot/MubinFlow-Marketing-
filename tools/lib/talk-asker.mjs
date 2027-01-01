@@ -8,8 +8,8 @@ import { sinceRelease } from './talk-manager.mjs';
 
 const standIn = new AsyncLocalStorage();
 
-/** `run()`, the asker's check in it answered by `verdict` ({ yes, words })
- * the one above has already given. */
+/** `run()`, the asker's check in it answered by `verdict` ({ yes, words,
+ * by }) the reader has already given. */
 export const inPlaceOfAsker = (verdict, run) => standIn.run(verdict, run);
 
 /** That verdict, in the check now running, or undefined. */

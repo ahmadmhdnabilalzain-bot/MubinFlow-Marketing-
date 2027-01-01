@@ -3,16 +3,16 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import * as r from '../../packages/engine/src/marketing/index.ts';
+import * as r from '../packages/engine/src/marketing/index.ts';
 import { marketingTalkForced }
-  from '../../packages/engine/src/marketing/talk-verdict.ts';
-import { atHome, fromList } from './talk-home.mjs';
-import { LATER, settle } from './talks.mjs';
-import { onNewWork } from './talk-ruling.mjs';
-import { askerCheck, checked } from './talk-seat.mjs';
-import { noAnswer } from './seat-silence.mjs';
-import { pointed } from './points-testkit.mjs';
-import { ruled } from './had-testkit.mjs';
+  from '../packages/engine/src/marketing/talk-verdict.ts';
+import { atHome, fromList } from './lib/talk-home.mjs';
+import { LATER, settle } from './lib/talks.mjs';
+import { onNewWork } from './lib/talk-ruling.mjs';
+import { askerCheck, checked } from './lib/talk-seat.mjs';
+import { noAnswer } from './lib/seat-silence.mjs';
+import { pointed } from './lib/points-testkit.mjs';
+import { ruled } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 
 const T0 = Date.parse('2027-01-01T09:00:00.000Z');
@@ -40,7 +40,7 @@ export function walk(t, plan, word = 'Keep it warm.', stands = true,
   const talks = [start];
   atHome(talks, { rows: file, job: 'o1' });
   fromList(talks, talks[0]);
-  const seen = { made: 0, checks: 0, manager: 0 };
+  const seen = { made: 0, checks: 0, manager: 0, asked: [] };
   const act = checked(onNewWork(() => seen.made, async () => {
     seen.made += 1;
     return 'made';
@@ -58,8 +58,8 @@ export function walk(t, plan, word = 'Keep it warm.', stands = true,
     await settle(talks, { id: talks[0].id, channel: 'consult',
       opener: start.asker, answerer: start.to, material: () => 'The piece.',
       about: 'Too cold.', again: async () => LATER, read: async () => LATER,
-      rule: async () => (seen.manager += 1,
-        pointed('ruling', JSON.parse(manager(seen.manager)))),
+      rule: async (shown) => (seen.manager += 1, seen.asked.push(shown.ruler),
+        pointed('ruling', JSON.parse(manager(seen.manager, shown.ruler)))),
       have: async () => pointed('receipt',
         { confirmed: true, words: 'I have it.' }),
       act, save: () => {} }, () => iso(min)).catch((e) => {
@@ -67,5 +67,5 @@ export function walk(t, plan, word = 'Keep it warm.', stands = true,
       if (!e.noAnswer && !/service failed|held/i.test(e.message)) throw e;
     });
   };
-  return { seen, run, talk: () => talks[0], dir };
+  return { seen, run, talk: () => talks[0], dir, file };
 }

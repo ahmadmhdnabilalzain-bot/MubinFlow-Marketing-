@@ -2,7 +2,7 @@
 // four times. A check that fails is no silence, whatever the clock did.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { walk } from './lib/talk-silences-testkit.mjs';
+import { walk } from './talk-silences-testkit.mjs';
 
 const ASKER = 'quality-reviewer';
 
