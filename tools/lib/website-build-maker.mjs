@@ -396,7 +396,8 @@ export function buildMaker(deps = {}) {
         // every planned behaviour is tried as a visitor would
         if (!bad.length) bad = await tried(file, out);
       }
-      if (bad.length === 0 || round === ROUNDS - 1) break;
+      if (bad.length === 0 || round === ROUNDS - 1
+        || opening.trial?.unread?.()) break;
       const fix = `${full}\n\nYour page was refused: ${bad
         .join('; ')}. Answer with the whole corrected page.`;
       said = await gen(fix);

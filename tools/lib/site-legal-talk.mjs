@@ -3,12 +3,13 @@
 // that carries it reads each one: settled, or what is still wrong.
 import { createHash } from 'node:crypto';
 import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, asTry, checked } from './talk-seat.mjs';
 import { replaced } from './talk-state.mjs';
 import { bare, holding } from './same-words.mjs';
 import { renewPlace } from './sent-back.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { settle, talkProblems } from './talks.mjs';
+import { holds } from './talk-content.mjs';
 
 const OPENER = 'copywriter';
 const ANSWERER = 'arabic-editor';
@@ -23,7 +24,8 @@ const AGAIN = 'The writer is not content with your edit of a filed Arabic '
   + 'legal sentence. Change only what the rule allows: ';
 const CHECK = 'The manager ruled on an edit of a filed Arabic legal '
   + 'sentence you asked for. Say whether the new sentence does what was '
-  + 'ruled. Answer one JSON object {"settled":true|false,"words"}.';
+  + `ruled. Answer one JSON object {"settled":true|false,"words"}. ${
+    holds('approval', 'change')}`;
 const ALLOWED = {
   language: 'verb and pronoun endings, to address the plural.',
   'not-live': 'take out the words for what is not offered; add none but '
@@ -59,16 +61,18 @@ function onRuling(ctx, f, c, id, check) {
   let made;
   const now = () => made
     ?? lastAnswer(talksOf(ctx).find((t) => t.id === id));
-  return onNewWork(now, async (order, t) => {
+  return checked(onNewWork(now, async (order, t) => {
     const to = await redone(ctx, f, { ...c, to: now() },
       { words: order, turn: t.turns.length }, check);
     // the refused words respaced by their maker are no new work
-    if (bare(to) === bare(now()) || !await taken(ctx, f, t, to)) {
-      return undefined;
-    }
+    if (bare(to) === bare(now())) return undefined;
     made = to;
     return to;
-  });
+  }), async (t, to) => {
+    const yes = await taken(ctx, f, t, to);
+    if (!yes) made = undefined;
+    return yes;
+  }, asTry);
 }
 
 /** `c`, or, where it says a held wording again, that wording itself. */

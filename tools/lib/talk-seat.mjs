@@ -3,6 +3,7 @@
 // own seat, the "received and usable" talk, and a talk file on disk.
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
+import { isSilence } from './seat-silence.mjs';
 import { stillHolds } from './talk-state.mjs';
 import { HONEST } from './strict-answer.mjs';
 import { liftSeat } from './lift-seat.mjs';
@@ -15,6 +16,7 @@ import { readAs } from './file-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isOutcome, later, sameWork } from './talk-outcome.mjs';
+import { broken } from './talk-by-outcome.mjs';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
   from './talk-ruling.mjs';
 import { dataOf, FORM, FULL, ruledCase, verdictOf as said }
@@ -155,7 +157,9 @@ const madeOf = (did) => (typeof did === 'string' ? { words: did.trim() }
   : { event: did?.event, words: did?.words });
 
 /** `act`, met only where the one who asked then says the work is settled. */
-export const checked = (act, check) => Object.assign(async (order, t) => {
+export const checked = (act, ask, failed = raise) => {
+  const check = heard(ask);
+  return Object.assign(async (order, t) => {
   const did = await act(order, t);
   // only new work is put to the one who asked
   if (did === LATER || did?.nothing
@@ -165,14 +169,31 @@ export const checked = (act, check) => Object.assign(async (order, t) => {
   try { yes = await check(t, did?.words); } catch (e) {
     // not to be asked now: the act waits, and no try is used
     if (e instanceof NotDue) return LATER;
-    throw e;
+    return failed(e);
   }
   if (yes) return did;
   // the asker's no is a counted try; its silence is none
   const silent = t.turns.slice(had).some((x) => x.silent);
   return { ...(silent ? later('') : sameWork('')),
     made: madeOf(did) };
-}, { counted: act?.counted, free: act?.free, check });
+  }, { counted: act?.counted, free: act?.free, check });
+};
+
+const raise = (e) => { throw e; };
+
+/** For an act whose own check was once inside its try: a call that failed
+ * is answered as a make that failed is. */
+export const asTry = (e) => broken(e, []);
+
+/** `ask`, where a seat that gave nothing back at all is the asker's silence
+ * on the talk, as an empty reply is: the made work is kept for it. */
+const heard = (ask) => async (t, words) => {
+  try { return await ask(t, words); } catch (e) {
+    if (!isSilence(e)) throw e;
+    t.turns.push(turn(t, 'event', SILENT, { refusal: true, silent: true }));
+    return false;
+  }
+};
 
 /** `who`'s own verdict on `material`, from its own call. */
 export const readBy = async (say, who, material, channel) => verdictOf(

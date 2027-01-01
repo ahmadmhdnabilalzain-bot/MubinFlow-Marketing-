@@ -7,21 +7,14 @@ import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
 import { FULL, RULE_ASK, HAVE_ASK, keepJson, readKept, settle }
   from './talks.mjs';
-import { CONTENT, pointsOf } from './talk-content.mjs';
+import { holds } from './talk-content.mjs';
 import { HONEST, readSaid } from './strict-answer.mjs';
 
 export { FULL };
 
 /** What a message of `kind` holds, its list's entries among them. */
-const pointsSaid = (kind) => [...pointsOf(kind),
-  ...CONTENT.kinds[kind].each?.points ?? []].map((p) => p.holds).join('; ');
 
-/** The words that ask what "words" holds, from org/talk-content.json:
- * `no`, where the reply may say no. */
-export const holds = (yes, no) => (no
-  ? `In "words", each in full. Where yes: ${pointsSaid(yes)}. `
-    + `Where no: ${pointsSaid(no)}.`
-  : `In "words", each in full: ${pointsSaid(yes)}.`);
+export { holds };
 
 export const FORM = {
   confirm: 'Confirm or not. You opened this matter; read the answer. '

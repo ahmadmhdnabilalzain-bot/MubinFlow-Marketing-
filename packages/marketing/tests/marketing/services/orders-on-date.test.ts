@@ -51,7 +51,7 @@ const CASES: Case[] = [
     "FIRST"],
   ["renewal, after the change", renewed, "organic-social", "2026-12-02",
     "SECOND"],
-  ["two services", [live, social("2026-11-01", "2026-11-01")],
+  ["a pair of orders", [live, social("2026-11-01", "2026-11-01")],
     "organic-social", "2026-11-10", "SECOND"],
   ["two of one service overlapping", [live, live], "website",
     "2026-11-10", "held"],
