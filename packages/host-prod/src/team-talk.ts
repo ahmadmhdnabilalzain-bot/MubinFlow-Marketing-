@@ -99,7 +99,7 @@ async function caseOf(d: DecideDeps, client: string, t: Talk,
   const of = named && named !== "no-order" ? named : undefined;
   // a matter on no piece of work is the client's as a whole
   return `${marketingSeenText(await marketingMatterSeen(d.store, client,
-    of, work, of === undefined && !m?.piece))}\nThe talk, as data:\n`;
+    of, work, of === undefined && !m?.piece, t.id))}\nThe talk, as data:\n`;
 }
 
 type Ask = NonNullable<Awaited<ReturnType<DecideDeps["seat"]>>>;

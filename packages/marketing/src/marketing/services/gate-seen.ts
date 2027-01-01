@@ -57,5 +57,5 @@ export async function marketingGateSeen(store: Store, client: string,
     .join("\n");
   if (!work) throw new Error(`the piece of action ${id} has no words`);
   return marketingMatterSeen(store, client,
-    await marketingActionJob(store, a), work);
+    await marketingActionJob(store, a), work, false, id);
 }

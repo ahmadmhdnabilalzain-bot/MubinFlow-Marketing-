@@ -22,11 +22,11 @@ async function briefOf(store: MarketingStore, t: MarketingTalk,
   whole: boolean) {
   if (t.jobNumber === undefined) {
     const got = await marketingMatterSeen(store, t.client, undefined, "",
-      whole);
+      whole, t.id);
     return got.brief;
   }
   if (!marketingIntakeTalk(t)) {
-    return marketingSignedBrief(store, t.client, t.jobNumber);
+    return marketingSignedBrief(store, t.client, t.jobNumber, t.id);
   }
   const signed = await marketingBriefOnFile(store, t.client, t.jobNumber);
   if (signed !== null) return signed;
@@ -108,7 +108,8 @@ export async function marketingRulerTodo(tx: MarketingStoreOps,
   const on = { ...t, jobNumber: of };
   const view = marketingSeenText({
     brief: await briefOf(store, on as MarketingTalk, whole),
-    client: await marketingRulerWords(store, t.client, of, {}, [], whole),
+    client: await marketingRulerWords(store, t.client, of, {}, [], whole,
+      t.id),
     work: await workOf(tx, t),
   });
   const all = `${view}\n\n${todo}`;
