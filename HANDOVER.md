@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2027-01-01T20:45Z
+Updated: 2027-01-01T22:30Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 and task 3 are on main, nine proofs there passed; their mends are open. File
@@ -34,39 +34,44 @@ stands here or in the files below.
 9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
    needed, finish all five tasks today, archive the finished ones.
 
-## NOW, 1 JANUARY 2027, 20:45Z
+## NOW, 1 JANUARY 2027, 22:30Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, checked
   77 of 77 and proven before it (`docs/verification/task3-proof/before-main-*`).
 - STEP 2 AND TASK 3 ARE NOT "DONE": all nine proofs on main PASS
   (`after-main-*` there), main's own check is 77 of 77 green, but mends of
   the talks and the first chat go in first.
-- THE ONE JOINED VERSION IS `claude/w-join-4`, pushed at 86472979ea; in the
-  lead's tree rev3: ef28c539de, that plus the hard order's rig. It holds task
-  4, the talks, the orders and all mends up to 20:30Z, each read and its near
-  tests rerun by the lead: the first chat's tests, sent files by name, the
-  permit asked once, "our fault" once, a pulled slot as a dropped row, its
-  open talks wait with it, stock holds of running orders only, a still
-  slot's plan names its ratios when written.
+- THE ONE JOINED VERSION IS `claude/w-join-4`, pushed at 9579fe73b4 (the
+  lead's tree: rev3). It holds task 4, the talks, the orders and all mends
+  up to 22:25Z, each read and its near tests rerun by the lead. Run on it or
+  just before it: 300 random chats (all reach payment), all of host-prod
+  (its last reds green alone), all of marketing on 33c21fdc23 (7,589 of
+  7,590, the last one since green), the permit and licence walk 15 of 15.
 - STILL OUT, then the version is final:
-  - `claude/w-chat-mends` (the lead's own agent, tree rev6): a sent logo never
-  recorded as "no brand"; English lines on the Arabic page; then the pages
-  walked again;
-  - `claude/w-join-4-road` (the lead's own agent, tree rev4): the stand-in
-  cites only its task's papers everywhere; then the whole 30-day road;
-  - `claude/w-chat-gates` (2gk4rTo8o345jBYriQ): a silent reader at a second
-  Approve is told truly, with one row (tools/silent-catch is red till then);
-  - results of wide runs: workers 1 (2fPSbuzpABQ3phnLpj, all of marketing),
-  3 (2dZBSRezTd2M5ezsYT, tools part 3), 4 (2gXixRDe4RrbHqewgN, three long
-  kill files alone), 5 (2fHTC1iQwior726yeX, doors), and the answers of
-  2ctvoXV3EVDzgLyXeZ on the hard website order.
+  - `claude/w-chat-mends` (the lead's own agent, tree rev6): ac9e015cde is
+  HELD BACK: it lets a brand stand with no colours, which empties a
+  concept's palette. The mend asked for: colours read from the client's
+  logo file by code; then the pages walked, English and Arabic;
+  - `claude/w-join-4-road` (the lead's own agent, tree rev4) e4bb248659,
+  not finished: a still post of the client's own photo or our designer's
+  picture could never be posted; a production plan now starts for each.
+  Owed: running orders get it too, no slot without `made` passes silently,
+  the photo's reminder; then the 12 and 24 post walks;
+  - `claude/w-talk-whole-2` (2ctvoXV3EVDzgLyXeZ): a silent reader at Approve
+  is counted, one row at the third, closed when it answers;
+  - `claude/w-join-4-review` (2fPSbuzpABQ3phnLpj): two tabs at once in the
+  app's own chat: nothing the client wrote goes unanswered;
+  - `claude/w-chat-gates` (2gk4rTo8o345jBYriQ): its last plant and reds;
+  - 2gXixRDe4RrbHqewgN: 129 of 130 other packages pass on 86472979ea;
+  packages/road 10 of 54 red there, cause not found, rerun on cc98903c99;
+  the journeys run.
 - THEN: quick doors, random talks, a full check by hand, every proof on that
   exact head, one pull request, merge, proof on main. Tell the owner of
   the duties no step does and of what is not built (private notes): a paid
   picture whose run died is told after an hour and, settled by a person, is
   made again; fetching that same picture is NOT built.
-- Full check 53183942587 runs on the older 13b9a843ee only to find reds: each
-  red so far is mended on w-join-4. The final version needs its own.
+- Full check 53183942587, on the older 13b9a843ee, ended 63 green and 18
+  red; each red is mended on w-join-4. The final version needs its own.
   GitHub gives few machines at a time: a full check takes about 3 hours.
 - RULED, in force: a side's yes holds only for the SAME ruling words on the
   SAME work, its own later question withdraws it; made work is kept until
@@ -87,10 +92,10 @@ stands here or in the files below.
   `claude/w-prove` a15e6052e4, then step 2's `proof-tools.patch`, then
   `docs/verification/task3-proof/runner-mends.patch` (after the clean-up
   read both patches from commit 783e564d98).
-- Task 5: `claude/w-clean-join` 5cc8c9588f (2dqaQxp1hYZsZcdyPA): read and
-  accepted; its suites run; takes the final version when the lead names
-  it. Joined last, after task 4; on a clash take theirs and run its delete
-  tool again; a short last look (2dZBSRezTd2M5ezsYT), own check, merge,
+- Task 5: `claude/w-clean-join` 1e78601f4a (2dqaQxp1hYZsZcdyPA): read and
+  accepted; its suites run (two reds not yet compared); takes the final version when the lead names
+  merge, it. Joined last, after task 4; on a clash take theirs and run its delete
+  tool again; a short last look by a worker, own check, merge,
   proof.
   A thing stays only with a live caller, a sold line or an order; skills/ is
   not touched (and is no caller); kept screens: Insurance Brokers and
