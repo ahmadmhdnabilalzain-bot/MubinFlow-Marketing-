@@ -126,8 +126,9 @@ for (const [name, make] of Object.entries(ROADS)) {
     const mute = on(() => ({ confirmed: true, words: ' ' }));
     await mute.road.start();
     await days(mute.road, mute.s, 0, 40);
-    assert.ok(s.seen.calls.length <= mute.s.seen.calls.length,
-      `${s.seen.calls.length} against ${mute.s.seen.calls.length}`);
+    // the one call over: its question was answered, new matter at once
+    assert.equal(s.seen.calls[1], 0);
+    assert.deepEqual(s.seen.calls.slice(1), mute.s.seen.calls);
     assert.deepEqual(s.seen.calls.slice(2, 6), [10, 60, 360, 720]);
     assert.equal(s.seen.rulings, 2);
   });
@@ -190,11 +191,13 @@ test('work: a question repeated for days, then the work is taken',
 
 test('work: the tools\' clock comes back to a repeated question',
   async () => {
-    const before = toMake();
+    const ruled = toMake();
     const said = { by: MAKER, kind: 'event', at: iso(0),
       text: 'Asks about the ruling: How warm?' };
-    const now = { ...before,
-      turns: [...before.turns, said, before.turns.at(-1)] };
+    // the maker is asked to act only once both have the ruling given again
+    const now = ['quality-reviewer', MAKER].reduce((t, side) =>
+      r.marketingTalkConfirm(t, side, 'I have it.', iso(0)).talk, { ...ruled,
+      turns: [...ruled.turns, said, ruled.turns.at(-1)] });
     let held;
     await askedBack({ r, now, at: () => iso(0), words: 'How warm?',
       later: Symbol(), ask: async () => assert.fail('no manager is asked'),

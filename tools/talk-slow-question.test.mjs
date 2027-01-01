@@ -36,6 +36,7 @@ test('the manager rules on the waiting question before the side is asked',
     min = 10;
     done = true;
     await run();
-    assert.deepEqual(calls.slice(before), ['rule', MAKER], `${calls}`);
+    // new words from the manager ask both sides for their yes again
+    assert.deepEqual(calls.slice(before), ['rule', MAKER, ASKER], `${calls}`);
     assert.ok(talks[0].turns.filter((x) => x.kind === 'ruling').length > 3);
   });

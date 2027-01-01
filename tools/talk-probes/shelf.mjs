@@ -25,6 +25,16 @@ export const forget = (dir) => {
   if (at >= 0) dirs.splice(at, 1);
 };
 
+/** A run of a probe that died: it left its one row, on the clock, which
+ * is that run's and not the planted step's. */
+export function died(dir) {
+  const own = rowsIn([dir]);
+  if (own.length !== 1) {
+    throw new Error(`a dead run left ${own.length} rows, not one`);
+  }
+  forget(dir);
+}
+
 /** The talks of the lists a probe keeps in memory. */
 export const listed = () => lists.flat();
 
@@ -68,8 +78,10 @@ const parsed = (file) => {
 };
 
 /** Every held row filed under the probe's folders, with its file. */
-export function heldRows() {
-  return dirs.filter((d) => fs.existsSync(d)).flatMap((dir) => fs
+export const heldRows = () => rowsIn(dirs);
+
+function rowsIn(under) {
+  return under.filter((d) => fs.existsSync(d)).flatMap((dir) => fs
     .readdirSync(dir, { recursive: true }).map(String)
     .filter((n) => n.endsWith('.json')).flatMap((n) => {
       const file = path.join(dir, n);
