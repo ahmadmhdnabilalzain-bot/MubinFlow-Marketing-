@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2027-01-01T11:56Z
+Updated: 2027-01-01T13:50Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 and task 3 are on main, nine proofs there passed; two mends are open. File
@@ -32,38 +32,43 @@ stands here or in the files below.
 8. In another account: merge this branch into your own, `pnpm install`,
    keys only by the secure form; this account's sessions cannot be reached.
 9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
-   needed, finish all five tasks today, archive the finished ones. 29 were
-   archived at 07:58Z, every head checked on GitHub.
+   needed, finish all five tasks today, archive the finished ones.
 
-## NOW, 1 JANUARY 2027, 11:56Z
+## NOW, 1 JANUARY 2027, 13:50Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, checked
   77 of 77 and proven before it (`docs/verification/task3-proof/before-main-*`).
 - STEP 2 AND TASK 3 ARE NOT "DONE". All nine proofs on main PASS
   (`after-main-*` there); main's own check 77 of 77 green at 16:36Z.
 - TWO MENDS go in before they are done, all from task 4's 920c6363e8:
-  1. First chat, `claude/w-chat-gates` 283605324b (2gk4rTo8o345jBYriQ).
-  ONE GATE is built: payment opens only on a verdict that read all that
-  stands. Last look at a9183f0574: NOT safe, four ways. Ruled 10:55Z, half
-  built: a client's words and files are written down before anything reads
-  them and never refused; no yes while a file is unread; an unreadable one
-  is told once and gets one row; the row of a must goes by its value, never
-  by position; code adds no question to the seat's reply, what is missing
-  stands as a list on the page; words after an unpaid approve reopen; paid
-  counts for that very order only; an unclear permit gets one row. The 300
-  chats must see all of it; then the looker (tree rev6) walks it, page too.
-  2. Talks. THE RULE stands at the head of `talk-calls.ts`. Joined head:
-  `claude/w-talk-whole` 8126d9d8e7 (worker 1, 2fPSbuzpABQ3phnLpj), its full
-  check is run 53134585103. It holds the mend of talks refused halfway (17
-  of 17 kill walks green), the stranded talk and the clock reds. The lead's
-  420 random talks: clean on b3cbca1440, once more on the last head.
-  Open: worker 3 (2dZBSRezTd2M5ezsYT, -3 16b1fb1b71, to be merged) builds
-  rule (e) in the engine for both roads: four silences since a checker's
-  last answer, then the manager reads in its place. Worker 4
-  (2gXixRDe4RrbHqewgN, -4): every caller of the talk ask silent, refused,
-  killed, in one table. Worker 2 (2ctvoXV3EVDzgLyXeZ, -2): a paid website
-  order the hard way, each talk the old journey only replays really run
-  somewhere. Worker 1: the hard social order kept; no "no" is ever lost.
+  1. First chat, `claude/w-chat-gates` 9bb5adc3dd (2gk4rTo8o345jBYriQ),
+  not yet named. ONE GATE is built: payment opens only on a
+  verdict that read all that stands. Ruled 10:55Z, being built: a client's
+  words and files are written down before anything reads them and never
+  refused; no yes while a file is unread; an unreadable one is told once
+  and gets one row; the row of a must goes by its value, never by position;
+  code adds no question to the seat's reply, what is missing stands as a
+  list on the page; words after an unpaid approve reopen; paid counts for
+  that very order only; an unclear permit gets one row and holds nothing
+  (4gk). Its walk of 300 chats sees all of it and still finds faults. Then
+  the looker (the lead's own agent, tree rev6) walks it, page too.
+  2. Talks. THE RULE stands at the head of `talk-calls.ts`. The full check
+  of 8126d9d8e7 is GREEN, 81 of 81 (run 53134585103). Newer than that, so
+  not in it: `claude/w-talk-whole` 5a0ca829fa (worker 1,
+  2fPSbuzpABQ3phnLpj: one list of waits, the hard social order as a kept
+  test, a mend kept on the concept and reel study roads; now guards for the
+  five paid roads) and -3 285baa1054 (worker 3, 2dZBSRezTd2M5ezsYT: rule
+  (e), read and accepted: after four silences the next seat above reads the
+  work, its yes or no stands as the checker's; 600 random talks with a
+  checker silent for good). Worker 4 (2gXixRDe4RrbHqewgN, -4) joins -3 with
+  its own: ITS road (the verdict goes through the caller's own check),
+  worker 3's plain question; it also has the table of every caller. Worker
+  1 merges the head it names, quick doors, then the final full check by
+  hand, and the lead's 420 random talks once more. Worker 2
+  (2ctvoXV3EVDzgLyXeZ, -2): a paid website order the hard way, not yet
+  through (stops at the compare with the approved picture).
+  `claude/w-talk-roads` (agent of the lead's session, tree rev3): the
+  second half of "an improved version is never lost".
   RULED: a side's yes holds only for the SAME ruling words on the SAME
   work, and its own later question withdraws it; made work is kept until
   its checker has read it, never bought twice, silence costs no try; a
@@ -73,30 +78,26 @@ stands here or in the files below.
   for its own time only; two alike or none: held, one row, the team names
   it. One table of eight cases in both; one reader stays at the join.
 - TESTS BOUND TO A DECEMBER DATE are red since 1 January, on main too: the
-  test's clock is pinned inside its period, never the product changed. All
-  suites are run ten days ahead on `claude/w-test-dates` (2dqaQxp1hYZsZcdyPA).
-- The account's limit of sessions is shared with their jewelry project
-  (never touched). A worker with no machine: ask again by a short message.
+  test's clock is pinned, never the product changed. All suites are run ten
+  days ahead on `claude/w-test-dates` 840778f634 (2dqaQxp1hYZsZcdyPA).
+- The limit of sessions is shared with their jewelry project: not touched.
 - How to run them: `docs/briefs/next-lead/2-proof.md`, with
   `claude/w-prove` a15e6052e4, then step 2's `proof-tools.patch`, then
   `docs/verification/task3-proof/runner-mends.patch` (after the clean-up
-  read both patches from commit 783e564d98). The rigs were out of
-  date, not the product: a stand-in seat gives its points, a silent one
-  carries the mark `noAnswer`, an order is placed without the old tiers.
+  read both patches from commit 783e564d98).
 - Task 4: `claude/w-every-task-2` a75be312da: 960 tasks listed, one door for
   each kind of task; ONE function says same order, yes, no or unknown;
   unknown waits with one row; two orders' revisions are added up; a slot is
   posted once; a closed order posts nothing. Read and accepted by the lead
-  08:38Z. `claude/w-join-4` c913e14e76 (an agent inside the lead's session,
-  tree rev4) joins it with the talks as they come, one reader of orders.
+  08:38Z. `claude/w-join-4` 0f10e0f126 (the lead's own agent, tree rev4)
+  joins it with the talks: one reader of orders, numbers past J999, a
+  replaced order never paid, a free practice order to its first post.
   Then the first chat joins too, and w-join-4 is the version: quick doors,
   proof on that head, one pull request, check, merge, proof on main. Tell
   the owner of the duties no step does (private notes).
-- Task 5: `claude/w-clean-code` 78fd025dcd (2dqaQxp1hYZsZcdyPA). Full check
-  53098348707 on 0ee55bbd30: 63 of 73 parts green; eleven reds of its own,
-  mended at 78fd025dcd, and one December date. Joined last, after task 4;
-  on a clash take theirs and run its delete tool again; a short last look
-  (2dZBSRezTd2M5ezsYT), own check, merge, proof.
+- Task 5: `claude/w-clean-code` 78fd025dcd (2dqaQxp1hYZsZcdyPA). Joined
+  last, after task 4; on a clash take theirs and run its delete tool again;
+  a short last look (2dZBSRezTd2M5ezsYT), own check, merge, proof.
   A thing stays only with a live caller, a sold line or an order; skills/ is
   not touched (and is no caller); kept screens: Insurance Brokers and
   Projects only (5do).
@@ -109,8 +110,7 @@ stands here or in the files below.
   WAIT for their next word (5eo).
 - Every worker is a sub-session of this one; briefs: `docs/briefs/day-30/`.
   The trunk `claude/w-closed-loop` is kept equal to the lead's branch.
-- A push of notes: [skip ci]. The check of a branch by hand: check.yml's
-  dispatch, 81 parts. Push nothing to a branch while its check runs.
+- A push of notes: [skip ci]. A check by hand: check.yml's dispatch.
 - Tools tests run ONLY through `node tools/tmp.mjs --tsx node --test ...`:
   a plain start has no stand-in for the points and is red for nothing. Run
   `npm run gen:text` after EVERY change of this file.
