@@ -50,25 +50,41 @@ test('a pass on a new piece with no maker words ends the talk',
 test('a silent maker is asked three times, then held', async (t) => {
   const s = floor(t, () => '');
   await s.judge(1, 'crowded', 'Too crowded.');
-  const got = await s.judge(2, null, 'It breathes now.');
-  assert.equal(s.asked.length, 3);
-  assert.ok(held(got));
+  const pass = (at) => s.judge(3, null, 'It breathes now.',
+    `2026-01-02T${at}:00Z`);
+  // rule (a): on the same matter a seat is called once a pass
+  assert.notEqual((await pass('00:00')).state, 'confirmed');
+  assert.equal(s.asked.length, 1);
   // nine minutes on it is not due: nobody is asked
-  await s.judge(3, null, 'It breathes now.', '2026-01-02T00:09:00Z');
+  await pass('00:09');
+  assert.equal(s.asked.length, 1);
+  // rule (c): once each time it is due, 10 and 60 minutes on
+  await pass('00:11');
+  assert.equal(s.asked.length, 2);
+  assert.ok(held(await pass('01:01')));
   assert.equal(s.asked.length, 3);
-  // past its time the silent maker is asked once, and no more that pass
-  await s.judge(3, null, 'It breathes now.', '2026-01-02T00:11:00Z');
+  // held, and still asked again when due: no count ends it
+  await pass('06:02');
   assert.equal(s.asked.length, 4);
 });
 
 test('each asking is filed before it is made', async (t) => {
-  const s = floor(t, () => { throw new Error('run died'); });
+  const on = [];
+  const s = floor(t, () => {
+    on.push(s.shelf.get('f1').calls.length);
+    throw new Error('run died');
+  });
   await s.judge(1, 'crowded', 'Too crowded.');
-  for (let n = 0; n < 3; n += 1) {
-    await assert.rejects(s.judge(2, null, 'Fine.'), /run died/);
+  const pass = (at) => s.judge(2, null, 'Fine.', `2026-01-02T${at}:00Z`);
+  // rule (c): 10, then 60 minutes after the first call
+  for (const at of ['00:00', '00:10', '01:00']) {
+    await assert.rejects(pass(at), /run died/);
+    // the same instant again: the call made is on file, nobody is asked
+    await pass(at).catch((e) => assert.fail(e));
   }
-  assert.ok(held(await s.judge(2, null, 'Fine.')));
   assert.equal(s.asked.length, 3);
+  assert.deepEqual(on, [1, 2, 3]);
+  assert.ok(held(s.shelf.get('f1')));
 });
 
 test('a pass the judge gave no words on is held, not left open',
