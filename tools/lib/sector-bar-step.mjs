@@ -23,7 +23,8 @@ import {
 import { noteTry, repairsSince } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, latestMaker, owedRuling,
-  owedTalk, ranked, ruledYes, withRuling } from './build-talk.mjs';
+  owedTalk, ranked, ruledRows, ruledYes, withRuling }
+  from './build-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
@@ -218,7 +219,7 @@ async function sentBack(ctx, entry) {
     if (!talk || !unsettled(talk)) {
       await heard(ctx);
       await ruled(ctx, 'no build is left', true, true);
-    }
+    } else ruledRows(ctx, BAR);
     return heldOut(ctx, why);
   }
   const onRuling = () => ctx.maker && mine.length

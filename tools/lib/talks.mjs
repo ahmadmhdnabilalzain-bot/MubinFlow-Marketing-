@@ -29,6 +29,7 @@ import { leftToClock } from './talk-left.mjs';
 import { NotDue, runTime, silentCall } from './talk-ask.mjs';
 import { asTalk, setKeepable } from './paid-held.mjs';
 import { aloneOf, objectOf, settledOf, worded } from './strict-answer.mjs';
+import { allJobs } from './held-rows.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
@@ -413,7 +414,8 @@ export async function settle(talks, spec,
   const free = leaseTalk(spec.id, at0?.file ?? at0?.rows
     ?? (at0?.dir && path.join(at0.dir, 'order.json')));
   try {
-    return await runTime.run({ instant: at(), now: at },
+    const turn = runTime.getStore()?.turn;
+    return await runTime.run({ turn, instant: turn ?? at(), now: at },
       () => settled(talks, spec, at));
   } finally { free(); }
 }
@@ -510,7 +512,9 @@ async function settled(talks, spec, at) {
 
 function told(t, { nextRun }, clock) {
   if (!unsettled(t)) return rowClosed(t);
-  if (t.ruler === undefined && !silentHeld(t) && !clock) return false;
+  // a talk that only waits, with nowhere at all to file, wakes nothing
+  if (t.ruler === undefined && !silentHeld(t)
+    && !(clock && (homeOf(t) ?? allJobs()))) return false;
   talkRow(t, { nextRun, clock });
   return Boolean(homeOf(t)?.on);
 }
