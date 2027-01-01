@@ -124,11 +124,13 @@ const CALLERS = {
   'talk-maker': 'new work', 'talk-rework': 'checked',
 };
 
+const LIB = path.join(import.meta.dirname, 'lib');
+// collected as talk-lifts collects its places, then compared
+const calling = fs.readdirSync(LIB).filter((f) => f.endsWith('.mjs')
+  && f !== 'talk-seat.mjs'
+  && /\baskerCheck\(/.test(fs.readFileSync(path.join(LIB, f), 'utf8')))
+  .map((f) => f.slice(0, -4)).sort();
+
 test('every caller of the check is named with its shape', () => {
-  const dir = path.join(import.meta.dirname, 'lib');
-  const found = fs.readdirSync(dir).filter((f) => f.endsWith('.mjs')
-    && f !== 'talk-seat.mjs'
-    && /\baskerCheck\(/.test(fs.readFileSync(path.join(dir, f), 'utf8')))
-    .map((f) => f.slice(0, -4)).sort();
-  assert.deepEqual(found, Object.keys(CALLERS).sort());
+  assert.deepEqual(calling, Object.keys(CALLERS).sort());
 });

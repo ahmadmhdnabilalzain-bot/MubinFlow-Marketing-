@@ -203,6 +203,7 @@
   "tools/lib/brief-arabic-talk.mjs",
   "tools/lib/media-piece.mjs",
   "tools/lib/media-judged.mjs",
+  "tools/lib/talk-ask.mjs",
   "tools/lib/talk-asker.mjs",
   "tools/lib/talk-due.mjs",
   "tools/lib/talk-manager.mjs",
