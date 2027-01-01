@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   marketingMakePosts, marketingPieceIdOf, marketingRecordAct,
 } from "../../../src/marketing";
+import { marketingConsentLift } from
+  "../../../src/marketing/services/consent-lift";
 import { document, peopleRig } from "./people-kit";
 import { createCited } from "./inputs-kit";
 
@@ -205,4 +207,97 @@ describe("a signed piece becomes a post", () => {
     const a = (await actions(r)).find((x: any) => x.payload.ref === p.id);
     expect(a.carriesArabic).toBe(false);
   });
+});
+
+describe("a post that waits is a row", () => {
+  const rows = async (r: R) => ((await S(r).list(r.client, "alarm")) as any)
+    .records.map((x: any) => x.record).filter((x: any) => !x.closedAt
+      && x.figures.startsWith("A post waits"));
+  const make = (r: R, at: string) =>
+    marketingMakePosts(S(r) as any, r.client, at);
+
+  it("for films of two frame-rate classes, once", async () => {
+    const r = await rigged();
+    await put(r, "design-deliverable", {}, KEY);
+    await put(r, "copy-deliverable", SIGNED, KEY);
+    await exported(r, 1, "instagram.carousel-item",
+      `${r.client}/media/a.mp4`, "film");
+    await exported(r, 2, "instagram.carousel-item",
+      `${r.client}/media/b.mp4`, "cinematic");
+    await make(r, "2026-12-06T10:00:00.000Z");
+    await make(r, "2026-12-07T10:00:00.000Z");
+    const told = await rows(r);
+    expect(told.filter((x: any) => x.figures.includes("frame-rate")))
+      .not.toHaveLength(0);
+    expect(new Set(told.map((x: any) => x.subject)).size).toBe(told.length);
+  });
+
+  it("for a piece still unsigned when its day comes, and closes once "
+    + "the post is made", async () => {
+    const r = await rigged();
+    await make(r, "2026-12-06T10:00:00.000Z");
+    expect(await rows(r)).toEqual([]);
+    await make(r, "2028-01-01T10:00:00.000Z");
+    const told = await rows(r);
+    expect(told.some((x: any) => x.figures.includes("is not signed")))
+      .toBe(true);
+    await make(r, "2028-01-02T10:00:00.000Z");
+    expect(await rows(r)).toHaveLength(told.length);
+    await put(r, "design-deliverable", {}, KEY);
+    await put(r, "copy-deliverable", SIGNED, KEY);
+    await exported(r, 1, "instagram.carousel-item",
+      `${r.client}/media/a1.jpg`);
+    await exported(r, 2, "instagram.carousel-item",
+      `${r.client}/media/a2.jpg`);
+    const out = await make(r, "2028-01-02T11:00:00.000Z");
+    const made = out.find((x) => x.slot === SLOT)!.post!;
+    await marketingConsentLift(S(r) as any, r.client,
+      "2028-01-02T11:00:00.000Z");
+    expect((await rows(r)).some((x: any) => x.subject.includes(made)))
+      .toBe(false);
+  });
+});
+
+describe("a signed piece with no exported file", () => {
+  const rows = async (r: R) => ((await S(r).list(r.client, "alarm")) as any)
+    .records.map((x: any) => x.record)
+    .filter((a: any) => a.subject.startsWith("export "));
+  const signedPiece = async () => {
+    const r = await rigged();
+    await put(r, "design-deliverable", {}, KEY, "C-0001-J001");
+    await put(r, "copy-deliverable", SIGNED, KEY);
+    return r;
+  };
+  const task = async (r: R, state: string) => {
+    const w = await S(r).create(r.client, "task", { id:
+      "00000000-0000-4000-8000-0000000000a1", client: r.client,
+    jobNumber: "C-0001-J001", agent: "graphic-designer",
+    artifact: "design-deliverable", step: "start", version: 2, key: KEY,
+    todo: "Make it.", builtFrom: [], period: "2027-02-01-30d", state,
+    createdAt: "2026-12-06T09:00:00Z" } as never);
+    if (!w.ok) throw new Error(w.message);
+  };
+
+  for (const state of ["queued", "running", "failed"]) {
+    it(`files no row while its maker's task is ${state}`, async () => {
+      const r = await signedPiece();
+      await task(r, state);
+      await marketingMakePosts(S(r) as any, r.client);
+      expect(await rows(r)).toEqual([]);
+    });
+  }
+
+  it("files one row, which closes by itself when the file comes",
+    async () => {
+      const r = await signedPiece();
+      await task(r, "done");
+      await marketingMakePosts(S(r) as any, r.client);
+      await marketingMakePosts(S(r) as any, r.client);
+      expect(await rows(r)).toHaveLength(1);
+      await exported(r, 1, "instagram.feed-image",
+        `${r.client}/media/a1.jpg`);
+      await marketingMakePosts(S(r) as any, r.client);
+      await marketingConsentLift(S(r), r.client, "2026-12-07T07:30:00.000Z");
+      expect((await rows(r))[0].closedAt).toBeDefined();
+    });
 });

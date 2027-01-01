@@ -31999,6 +31999,24 @@
   },
   {
    "id": [
+    "packages/marketing/src/marketing/services/orchestrator-c",
+    "onsult.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the maker's is a task on a document or a tool's redo, ",
+    "never a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
     "packages/marketing/src/marketing/services/orchestrator-f",
     "acts.ts"
    ],
@@ -32277,11 +32295,9 @@
     "* refuse a visual piece without a passing verdict. */ ⏎ * ",
     "a time. Steps on one piece never run side by side. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/talk-redo-kit.ts"
    ]
   },
   {
@@ -32449,11 +32465,46 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/post-make.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// unread is never \"nothing was sent back\": the post waits ",
-    "⏎ // is never left in silence"
+    "⏎ // its day has come and a piece is still unsigned: never ",
+    "in silence"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/action-roads",
+     ".test.ts"
+    ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/post-make.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// unread is never \"nothing was sent back\": the post waits ",
+    "⏎ // its day has come and a piece is still unsigned: never ",
+    "in silence"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/action-roads",
+     ".test.ts"
+    ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/post-make.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// unread is never \"nothing was sent back\": the post waits ",
+    "⏎ // its day has come and a piece is still unsigned: never ",
+    "in silence"
    ],
    "check": "code",
    "evidence": [
@@ -33313,6 +33364,10 @@
     [
      "packages/marketing/tests/marketing/services/reads-that-f",
      "ail.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/talk-figures",
+     ".test.ts"
     ]
    ]
   },
@@ -33444,10 +33499,7 @@
      "packages/marketing/tests/marketing/services/talk-clock-r",
      "oads.ts"
     ],
-    [
-     "packages/marketing/tests/marketing/services/talk-run-end",
-     ".test.ts"
-    ]
+    "packages/marketing/tests/marketing/services/talk-redo-kit.ts"
    ]
   },
   {
@@ -33577,6 +33629,20 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/talks-own-owed.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never held in silence."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/talks-read.ts",
    "rules": 2,
    "kinds": "all",
@@ -33638,18 +33704,22 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/task-returned.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "// unread is never \"they said nothing\": the task waits ⏎ ",
-    "// never another order's words; where it cannot be told, ",
-    "one row asks"
+    "* order's alone is no input, as the store refuses a ",
+    "document citing it. */ ⏎ // unread is never \"they said ",
+    "nothing\": the task waits"
    ],
    "check": "code",
    "evidence": [
     [
      "packages/marketing/tests/marketing/services/order-lookup",
      "s.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/task-built-o",
+     "rder.test.ts"
     ]
    ]
   },
@@ -37863,6 +37933,22 @@
    "words": [
     "// string is the one the metered session uses; the live ",
     "proof must"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/road/src/days-proof.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// What the thirty days must prove beyond their counts: ",
+    "which days were ⏎ /** The row of every slot's post that ",
+    "waits for a file never exported,"
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -28,11 +28,12 @@ import {
   marketingTalkRulings, marketingTalkDue, marketingTalkFiled,
   marketingTalkFiles,
   marketingTalkSilent, marketingTalkWaits, marketingTalkAskedAgain,
-  marketingTalkSameAgain, TAKE_BACK_ASKED,
+  marketingTalkSameAgain, marketingTalkDropped, TAKE_BACK_ASKED,
   type MarketingTalk,
 } from "./talks";
 import { marketingSameWords, MARKETING_TALK_ROUNDS }
   from "@payroll/contract";
+import { marketingTalkByTool } from "./talk-acts";
 import { marketingTalkCallsFrom } from "./talk-calls-from";
 import {
   MARKETING_TALK_ASKS_HEAD, MARKETING_TALK_RETRY, marketingTalkSince,
@@ -149,7 +150,9 @@ function afterEnd(t: MarketingTalk, who: Agent): number | undefined {
     .lastIndexOf(true);
   // the work is read by one: the checker, or the ruler in its place
   const reads = marketingTalkFiled(t) && who === marketingTalkReader(t);
-  const owes = who === t.to ? marketingTalkSilent(t, who)
+  const byTool = who === t.to && marketingTalkByTool(t.channel)
+    && !marketingTalkFiled(t) && !marketingTalkDropped(t);
+  const owes = who === t.to ? byTool || marketingTalkSilent(t, who)
     || (last !== undefined && last.seen > acted && last.end !== "answered")
     : reads;
   return owes ? t.turns.map((x) => x.by !== who).lastIndexOf(true)

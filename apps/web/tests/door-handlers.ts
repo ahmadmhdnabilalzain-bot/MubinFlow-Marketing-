@@ -33,12 +33,18 @@ const imported = (file: string) => [...read(file).matchAll(
   return found ? [found] : [];
 });
 
+/** An alert's agent is who is told of a fault, not who runs the route. */
+const ALERTED = /\bseverity\s*:\s*["']\w+["'],\s*agent\s*:\s*["'][a-z-]+["']/g;
+
+/** The roster seats a handler's text names as its own. */
+export const seatsIn = (text: string) => [...new Set([...text
+  .replace(ALERTED, "").matchAll(
+    /(?:\b(?:role|seat|agent)\s*:|\bTOLD\s*=)\s*["']([a-z-]+)["']/g)]
+  .map((m) => m[1]!).filter((s) => ROSTER.includes(s)))];
+
 /** The text of the route's handlers, and the roster seats it names. */
 export function handlersOf(route: string) {
   const own = ROUTE_FILES.get(route) ?? [];
   const text = [...own, ...own.flatMap(imported)].map(read).join("\n");
-  const seats = [...text.matchAll(
-    /(?:\b(?:role|seat|agent)\s*:|\bTOLD\s*=)\s*["']([a-z-]+)["']/g)]
-    .map((m) => m[1]!).filter((s) => ROSTER.includes(s));
-  return { text, seats: [...new Set(seats)] };
+  return { text, seats: seatsIn(text) };
 }

@@ -2,10 +2,10 @@
 // (the one rule, engine talks.ts). The account manager opened it, with
 // the alarm's own figures; the operations manager answers in its own
 // words through `alarm_answer`; only the account manager ends it. It
-// holds the delivery and closing of the order its subject belongs to (every
-// order where it names none) until the account manager confirms, unless
-// it is our own housekeeping (a stale price list), which holds none. It stops
-// no post, no ad and no work on the late thing.
+// holds the order its subject belongs to (every delivery where it names
+// none) until the account manager confirms. One about figures already read
+// (talk-figures.ts) holds only their delivery: no post, ad or making. Our
+// own housekeeping (a stale price list) holds nothing.
 import {
   marketingAlarmKey, type MarketingAlarm, type MarketingPost,
 } from "@payroll/contract";
@@ -16,7 +16,10 @@ import {
   marketingOk, marketingRefuse, type MarketingStore,
 } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingAlarmTalkId, marketingFigureAlarm } from "./talk-figures";
 import { marketingTalkFollow } from "./talks";
+
+export { marketingAlarmTalkId };
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
@@ -37,15 +40,6 @@ export async function marketingPostsJob(store: MarketingStore,
   return jobs.size === 1 ? [...jobs][0] : undefined;
 }
 
-/** One talk a rise of the row: each reopening is a new one. */
-export function marketingAlarmTalkId(client: string,
-  a: Pick<MarketingAlarm, "kind" | "subject" | "history">) {
-  const rises = (a.history ?? []).filter((h) => h.closedAt || h.answer)
-    .length;
-  return marketingKeyedId("talk", client, "alarm", a.kind, a.subject,
-    ...rises ? [String(rises)] : []);
-}
-
 async function open(tx: Tx, a: MarketingAlarm, at: string) {
   const id = marketingAlarmTalkId(a.client, a);
   const had = await tx.get(a.client, "consult", id);
@@ -59,7 +53,9 @@ async function open(tx: Tx, a: MarketingAlarm, at: string) {
   // an old price list is ours to read again, and no client's wait
   const w = await tx.create(a.client, "consult", { ...t,
     ...(a.piece ? { piece: a.piece } : {}),
-    ...(a.kind === "price-stale" ? { housekeeping: true as const } : {}) });
+    ...(a.kind === "price-stale" ? { housekeeping: true as const } : {}),
+    ...(marketingFigureAlarm(a.kind)
+      ? { aboutFigures: true as const } : {}) });
   return w.ok ? null : marketingRefuse("store-failed", w.message);
 }
 
