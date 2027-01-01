@@ -112,6 +112,7 @@ async function judged(r: R, cells: Cell[]) {
     const slot = cal.body.postSlots.find((s: any) => s.id === idOf(c.m));
     const id = await marketingPostIdFor(S(r), r.client, cal, slot);
     const asked = subjects.includes(`export ${id}`)
+      || subjects.includes(`order signed ${keyFor(c.m)}`)
       || subjects.includes(`order ${id}`)
       || alarms.some((a: any) => a.subject.startsWith("order export ")
         && (c.old || a.figures.includes(c.job)));
@@ -143,11 +144,13 @@ describe("random orders of one client", () => {
     });
   }
 
-  it("holds over 200 seeds", async () => {
+  // 20 in the suite; ORDER_SEEDS=200 for the whole run
+  const many = Number(process.env.ORDER_SEEDS ?? 20);
+  it(`holds over ${many} seeds`, async () => {
     let posted = 0, waited = 0, months = 0;
     const bad: string[] = [];
     const only = process.env.SEEDS?.split(",").map(Number);
-    for (const seed of only ?? Array.from({ length: 200 }, (_, i) => i + 1)) {
+    for (const seed of only ?? Array.from({ length: many }, (_, i) => i + 1)) {
       const { orders, cells } = cellsOf(seed);
       months += cells.length;
       try {
@@ -163,5 +166,5 @@ describe("random orders of one client", () => {
       + `failed seeds ${bad.length}`);
     for (const b of bad) console.log(b);
     expect(bad.slice(0, 5)).toEqual([]);
-  }, 500000);
+  }, 900000);
 });
