@@ -1,5 +1,6 @@
 // The walk's world: dice, what a client says, files whose words matter
 // and whose reads are slow, fail or never end, and what must always hold.
+import { marketingChatKey } from "@payroll/contract";
 import { marketingListMissing, marketingRecordOf }
   from "../../../src/marketing";
 import { marketingMustRuled }
@@ -114,9 +115,19 @@ export async function settled(c: Walked, turned: boolean) {
   return undefined;
 }
 
-/** Looks, and sometimes presses Approve, before each write of the chat. */
+/** Another act lands on a chat that owes their words an answer. */
+async function movedOn(c: Walked) {
+  const key = marketingChatKey(CLIENT, "website");
+  const had = await c.store.get(CLIENT, "intake-chat", key);
+  if (had.ok && had.record.turns.at(-1)?.from === "client") {
+    await c.store.replace(CLIENT, "intake-chat", had.record, had.version);
+  }
+}
+
+/** Looks, and sometimes presses Approve or lands another act, before
+ * each write of the chat. */
 export function betweenWrites(c: Walked, roll: () => number,
-  look: () => Promise<void>) {
+  other: () => number, look: () => Promise<void>) {
   const write = c.store.transaction.bind(c.store);
   let inside = false;
   c.store.transaction = (async (...a: Parameters<typeof write>) => {
@@ -125,6 +136,7 @@ export function betweenWrites(c: Walked, roll: () => number,
       try {
         if (roll() < 0.1) await c.h.chat.approve(CLIENT);
         await look();
+        if (other() < 0.05) await movedOn(c);
       } finally {
         inside = false;
       }
