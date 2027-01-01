@@ -44,8 +44,10 @@ type What = MarketingTalkCall["what"];
 type End = NonNullable<MarketingTalkCall["end"]>;
 
 /** Minutes a party waits after its first, second, third and later calls:
- * on time, due 10, 60, 360, 720, ... after the first. */
-const GAPS = [10, 50, 300, 360];
+ * on time, due 10, 60, 360, 720, ... after the first. The one list: every
+ * other clock of a talk is read from it. */
+export const MARKETING_TALK_GAPS = [10, 50, 300, 360] as const;
+const GAPS = MARKETING_TALK_GAPS;
 export const MARKETING_RULER_SILENCES = 4;
 
 export const marketingTalkCalls = (t: MarketingTalk) =>
