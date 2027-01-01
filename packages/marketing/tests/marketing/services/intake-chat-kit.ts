@@ -164,7 +164,8 @@ export async function chatRig(steps: Script[],
     saying?: () => string[] | undefined;
     honest?: MarketingIntakeReviewer;
     /** A file reader of the test's own, and how long it may take. */
-    read?: MarketingIntakeChatDeps["reader"]; readLimitMs?: number } = {}) {
+    read?: MarketingIntakeChatDeps["reader"]; readLimitMs?: number;
+    profile?: MarketingIntakeChatDeps["profile"] } = {}) {
   const r = await t9Rig({ site: { world: worldAnswers(worldPages(),
     o.logos ?? {}) } });
   const s = scripted(...steps);
@@ -175,6 +176,7 @@ export async function chatRig(steps: Script[],
     ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
       text: new TextDecoder().decode(bytes) }) } : {}),
     ...(o.read ? { reader: o.read } : {}),
+    ...(o.profile ? { profile: o.profile } : {}),
     ...(o.readLimitMs ? { readLimitMs: o.readLimitMs } : {}) });
   /** The client always names its favourite page, so the references the
    * scripts record are ones the client typed (LEDGER 4pj). */

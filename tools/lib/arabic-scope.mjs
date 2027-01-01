@@ -385,8 +385,6 @@ export const RULES = [
     'tools/lib/media-withdrawal.mjs'],
   'the Arabic question mark a text is split into sentences by; never '
     + 'shown'),
-  M('packages/marketing/src/marketing/services/legal-must-rows.ts',
-    'words a client says "we have none" with; never shown'),
   S('apps/web/src/server/chat-standin.ts',
     'stand-in seats of the browser walks; refused in production'),
   M('packages/marketing/src/marketing/services/consent-words.ts',
