@@ -176,3 +176,7 @@ export async function fullAsk(ask, kind, task, opts) {
   }
   return { message: undefined, holes: why };
 }
+
+/** What a message of `kind` holds, as a prompt's own words say it. */
+export const pointsSaid = (kind) => [...pointsOf(kind),
+  ...CONTENT.kinds[kind].each?.points ?? []].map((p) => p.holds).join('; ');
