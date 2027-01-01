@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2027-01-01T08:05Z
+Updated: 2027-01-01T10:08Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 and task 3 are on main, nine proofs there passed; two mends are open. File
@@ -35,38 +35,39 @@ stands here or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 1 JANUARY 2027, 08:05Z
+## NOW, 1 JANUARY 2027, 10:08Z
 
 - TASK 3 IS ON MAIN since 13:51Z: pull request 72, merge 34e8e7c494, its
   tree equal to the version checked (4165e32c28, 77 parts of 77 green) and
   proven before the merge (`docs/verification/task3-proof/before-main-*`).
 - STEP 2 AND TASK 3 ARE NOT "DONE". All nine proofs on main PASS
-  (`docs/verification/task3-proof/after-main-*`). Main's own check: run
-  52976420617, second start: 77 of 77 green at 16:36Z.
+  (`after-main-*` there); main's own check 77 of 77 green at 16:36Z.
 - THREE MENDS go in before they are done, all from task 4's 920c6363e8:
-  1. First chat, `claude/w-chat-gates` 66c037ab6d (2gk4rTo8o345jBYriQ).
+  1. First chat, `claude/w-chat-gates` 76593866d1 (2gk4rTo8o345jBYriQ).
   Ruled: a must is never closed by repeating; code never judges meaning; "no
   licence" where the sector needs one keeps payment SHUT, one row; a permit
-  answered as none closes, one row, holds nothing (4gk). Last look: NOT yet,
-  five points being mended, ruled 07:20Z: a team's ruling belongs to the
-  exact words it was given on; a client's new message takes "ready" away
-  till it is answered; a reopen first takes the yes away; the closing
-  reader says whether a licence is HELD (no digit test) and is given the
-  logo file. Then the same steps are walked again, then it joins.
+  answered as none closes, one row, holds nothing (4gk). Last look: NOT safe,
+  four ways on a stale answer. Ruled 08:53Z, being built: ONE GATE. Payment
+  opens only on a verdict that read all that stands now (every message,
+  file and team ruling, by a fingerprint compared in approve's own
+  transaction); 300 random chats; then the same looker walks it again.
   2. Talks. THE RULE stands at the head of `talk-calls.ts`. Joined head:
-  `claude/w-talk-whole` 72785e4b66 (2fPSbuzpABQ3phnLpj), with -3
-  (2dZBSRezTd2M5ezsYT), -4 (2gXixRDe4RrbHqewgN) and mend 3; its full check
-  is run 53106883943. Still to come: -2 (2ctvoXV3EVDzgLyXeZ; NOT its
-  c6f74fddc8 or e152edf5ce alone, a new head follows) and the ten roads
-  that threw made work away unread (-2, -3, -4; -4's three at 704d2101d7).
+  `claude/w-talk-whole` 2c88b71faa (2fPSbuzpABQ3phnLpj), with -3 1a335f0663
+  (2dZBSRezTd2M5ezsYT), -4 8630e6585e (2gXixRDe4RrbHqewgN) and mend 3; its
+  full check is run 53122533697. -2 (2ctvoXV3EVDzgLyXeZ, 9158114e4a) has the
+  mend of talks refused halfway; run 53117316008 on its 310c7ec502 shows
+  seven reds of its own: mended first, then it joins. Worker 3 owns the
+  engine's talk files and builds: no open talk without a next time or a row
+  (a second ruling stranded one), and rule (e): a checker silent four times
+  gives way, the manager reads in its place. Worker 1: a no followed by a
+  mend is never lost, on every road; the table of all prompts at talk-door.
   RULED: a side's yes holds only for the SAME ruling words on the SAME
-  work; made work is kept until its checker has read it, never bought
-  twice, silence costs no try, after four silences the manager reads; a
+  work, and its own later question withdraws it; made work is kept until
+  its checker has read it, never bought twice, silence costs no try; a
   person's release buys one answer of the manager; "not due" is never a no.
-  The lead's walk (420 random talks, with a manager who repeats the ruling) was
-  clean on e152edf5ce; once more on the last joined head.
+  The lead's walk of 420 random talks: once more on the last joined head.
   3. A ruler's words, `claude/w-talk-asks` c3d18e231c
-  (2ejoSGLxYuHDmuktdC): all six points done, inside the joined head.
+  (2ejoSGLxYuHDmuktdC): done, inside the joined head; then archived.
 - RULED 04:25Z, for mend 3 and task 4 alike: a piece or matter belongs to
   the PAID order of its service that ran ON ITS DATE; an ended order counts
   for its own time only; two alike or none: held, one row, the team names
@@ -82,13 +83,13 @@ stands here or in the files below.
   read both patches from commit 783e564d98). The rigs were out of
   date, not the product: a stand-in seat gives its points, a silent one
   carries the mark `noAnswer`, an order is placed without the old tiers.
-- Task 4: `claude/w-every-task-2` 6afa8cf88d: 960 tasks listed, and
-  `claude/w-task-doors` b2b913a5db (an agent inside the lead's session, tree
-  rev4): one door for each kind of task; ONE function says same order, yes,
-  no or unknown; unknown waits with one row. Fourth look: SAFE to join. A
-  last small round runs (two orders' revisions are added up; one slot is
-  posted once; a closed order posts nothing); the lead reads it, then joins.
-  Then the three mends and the doors join into w-every-task-2: quick doors,
+- Task 4: `claude/w-every-task-2` a75be312da: 960 tasks listed, one door for
+  each kind of task; ONE function says same order, yes, no or unknown;
+  unknown waits with one row; two orders' revisions are added up; a slot is
+  posted once; a closed order posts nothing. Read and accepted by the lead
+  08:38Z. `claude/w-join-4` 6e3657f9ef (an agent inside the lead's session,
+  tree rev4) joins it with the talks as they come, one reader of orders.
+  Then the first chat joins too, and w-join-4 is the version: quick doors,
   proof on that head, one pull request, check, merge, proof on main. Tell
   the owner of the duties no step does (private notes).
 - Task 5: `claude/w-clean-code` 78fd025dcd (2dqaQxp1hYZsZcdyPA). Full check
