@@ -42,3 +42,9 @@ for (const who of SIDES) {
     }
   });
 }
+
+test('a ruler who asked is not held back from checking the work', async () => {
+  const t = { ...owed(), asker: 'managing-director' };
+  (await recorded(t, t.asker))('answered');
+  assert.equal(await stillWaits(t, t.asker, true), false);
+});

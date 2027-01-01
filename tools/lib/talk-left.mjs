@@ -11,7 +11,8 @@ const calls = () =>
 export async function leftToClock(t, at) {
   if (!unsettled(t)) return false;
   // a ruled act not yet carried out waits on the asker's next check
-  if (t.state === 'confirmed' && await stillWaits(t, t.asker)) return true;
+  if (t.state === 'confirmed'
+    && await stillWaits(t, t.asker, true)) return true;
   const { marketingTalkParties, marketingTalkNotYet } = await calls();
   return marketingTalkParties(t)
     .some(({ who }) => marketingTalkNotYet(t, who, at));
