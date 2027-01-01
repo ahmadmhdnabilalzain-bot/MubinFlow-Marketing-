@@ -1,11 +1,12 @@
 // One seeded run of a store road under every rule of the clock; every
 // other seed with the process dying inside a call. Some seeds make the
-// asker repeat itself beside a new question, in either order; and half of
-// them have uneven passes, 10 to 25 minutes apart.
+// asker repeat itself beside a new question, in either order, and some
+// start refused then ruled again; half have passes 10 to 25 minutes apart.
 import {
   check, dice, DAYS, drive, owing, ROLES, runs, world, type Road, type World,
 } from "../../../../../tools/lib/talk-clock-kit.mjs";
-import { asksNewThenRepeats } from "./talk-clock-history";
+import { asksNewThenRepeats, refusedThenRuled }
+  from "./talk-clock-history";
 import { ROADS } from "./talk-clock-roads";
 
 /** A repeat, then something new, then the repeat once more. */
@@ -73,11 +74,13 @@ async function uneven(w: World, road: Road, seed: number) {
 // silence there out of its count to the hand-up.
 export const sweep = (road: keyof typeof ROADS, from: number, to: number) =>
   runs(from, to, async (seed) => {
-    const mixed = seed % 5 === 3;
+    const mixed = seed % 5 === 3, refused = seed % 5 === 4;
     const fixed = seed % 5 === 1 ? { asker: MIXES }
-      : mixed ? { ruler: "yes" } : {};
+      : mixed || refused ? { ruler: "yes" } : {};
     const w = world(seed, fixed, seed % 2 === 0);
-    const start = !mixed ? undefined : asksNewThenRepeats(
+    const history = mixed ? asksNewThenRepeats
+      : refused ? refusedThenRuled : undefined;
+    const start = history && history(
       await (await ROADS[road](world(seed))).talk());
     const at = await ROADS[road](w, start);
     return (Math.floor(seed / 2) % 2 === 1

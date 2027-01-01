@@ -26,6 +26,7 @@ import {
 } from "./talks";
 import {
   marketingTalkCalled, marketingTalkCallEnded, marketingTalkNotYet,
+  marketingTalkRefusalHolds,
 } from "./talk-calls";
 import {
   marketingTakeBackRead, marketingTalkTakeBack,
@@ -432,6 +433,7 @@ export async function marketingTalkUp(was: MarketingTalk,
   let t = was;
   const by = t.ruler;
   if (by === undefined) return t;
+  if (t.state !== "confirmed" && marketingTalkRefusalHolds(t)) return t;
   if (t.state === "confirmed") {
     t = await marketingTalkTake(t, seats, now(), keep);
     // an answered question is a new ruling: both sides are asked on it

@@ -94,11 +94,19 @@ const sentUp = (t: MarketingTalk) => t.turns.map((x, i) =>
   && !t.turns.slice(0, i).some((y) => y.by === x.by
     && marketingSameWords(y.text, x.text))).lastIndexOf(true);
 
+/** True where a refusal holds the talk for a person: one said since the
+ * last ruling and since a person last freed the talk. */
+export function marketingTalkRefusalHolds(t: MarketingTalk): boolean {
+  const from = Math.max(freed(t),
+    t.turns.map((x) => x.kind).lastIndexOf("ruling"));
+  return t.turns.slice(from + 1).some((x) => x.refusal && !x.silent);
+}
+
 /** The turn that gave `who` something new to answer; undefined where it
  * owes nothing. */
 function given(t: MarketingTalk, who: Agent): number | undefined {
   if (t.state === "confirmed") return afterEnd(t, who);
-  if (t.turns.some((x) => x.refusal && !x.silent)) return undefined;
+  if (marketingTalkRefusalHolds(t)) return undefined;
   // held by a seat's silence on a judge's shelf: that seat alone
   // a ruled talk has each party reckoned alone
   if (t.ruler === undefined && marketingTalkStuck(t)

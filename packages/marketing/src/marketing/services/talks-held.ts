@@ -6,7 +6,7 @@ import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import { MarketingAlarm } from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkAfterWord,
-  marketingTalkNeedsPerson, marketingTalkPaced,
+  marketingTalkNeedsPerson, marketingTalkPaced, marketingTalkRefusalHolds,
   marketingTalkDropped, marketingTalkDue, marketingTalkFiled,
   marketingTalkRetries,
   marketingTalkRetry, marketingTalkWaits,
@@ -235,7 +235,7 @@ export async function marketingTalksHeldTold(store: MarketingStore,
   client: string, talks: readonly MarketingTalk[], what: string,
   at: string, shelf?: Shelf, order?: string): Promise<void> {
   for (const t of talks.filter((t) => marketingTalkNeedsPerson(t)
-    || marketingTalkPaced(t))) {
+    || marketingTalkPaced(t) || marketingTalkRefusalHolds(t))) {
     // a seat that never gave every point: the row says who left out what
     const left = marketingTalkAfterWord(t).find((x) => x.kind === "event"
       && x.text.includes(" left out: "));
