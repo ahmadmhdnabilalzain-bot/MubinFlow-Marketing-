@@ -31456,11 +31456,12 @@
     "* \"ok\", \"approve\", \"نعم\", \"موافق\"). The reviewer's yes ",
     "must stand"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/worker-scan.",
+     "test.ts"
+    ]
    ]
   },
   {
