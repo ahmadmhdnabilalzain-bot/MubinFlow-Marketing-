@@ -379,6 +379,13 @@ async function forAsker(r, t, spec, at, file, act, made) {
     { yes: got.stands, words: got.words, by: who },
     () => act.check(now, made.words));
   if (yes) return r.marketingTalkActed(now, made, at());
+  return readNo(now, at);
+}
+
+/** The kept work was read and is not met: it is owed no second reading,
+ * also where the road's own check said no with nothing asked of anyone. */
+function readNo(now, at) {
+  delete owedCheck(now)?.made;
   return unmet(now, undefined, at(), spent(now));
 }
 
@@ -400,7 +407,7 @@ async function recheck(r, t, spec, at, file, act) {
   if (muteKept(now, t.turns.length, made, at())) {
     return { ok: true, held: true, talk: now };
   }
-  return unmet(now, undefined, at(), spent(now));
+  return readNo(now, at);
 }
 
 /** A ruling that does not stand: the maker does what it says (`act`, else

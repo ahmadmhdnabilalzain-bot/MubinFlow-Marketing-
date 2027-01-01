@@ -33,7 +33,8 @@ export function confirmed([opener, to] = [ASKER, MAKER]) {
 
 /** One talk driven by the clock; `plan(n)` is the asker's n-th check. */
 export function walk(t, plan, word = 'Keep it warm.', stands = true,
-  manager = () => ruled(word, stands), start = confirmed()) {
+  manager = () => ruled(word, stands), start = confirmed(),
+  own = () => false) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'silences-'));
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, '{"jobNumber":"o1","approvals":[]}');
@@ -44,7 +45,7 @@ export function walk(t, plan, word = 'Keep it warm.', stands = true,
   const act = checked(onNewWork(() => seen.made, async () => {
     seen.made += 1;
     return 'made';
-  }, { free: true }), (talk) => askerCheck(talk, () => {
+  }, { free: true }), (talk) => own() ? false : askerCheck(talk, () => {
     seen.checks += 1;
     const got = plan(seen.checks);
     if (got === 'down') throw new Error('the service failed');
