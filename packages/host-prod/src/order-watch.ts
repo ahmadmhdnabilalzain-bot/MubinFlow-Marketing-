@@ -11,6 +11,7 @@ import {
   nextSearchStep, type SearchOrder, type SocialRecord,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { clientFileWatch } from "./client-file-watch";
 import { pgRecords } from "./kv";
 import type { RunnerWiring } from "./runner-steps";
 import { unpaidWatch } from "./unpaid-watch";
@@ -101,7 +102,10 @@ export function logoWatch(h: ProdHost): OrderWatch {
 /** Every watch of this host, as one. */
 export function allOrderWatch(h: ProdHost, w: RunnerWiring):
 OrderWatch | undefined {
-  const list = [w.orders, socialWatch(h, w), searchWatch(h, w), logoWatch(h),
-    ...(w.watches ?? [])].filter((x): x is OrderWatch => !!x);
+  // first, so that a machine's own watch of the same order closes it
+  const files = clientFileWatch(h.ports.store);
+  const list = [files, w.orders, socialWatch(h, w), searchWatch(h, w),
+    logoWatch(h), ...(w.watches ?? [])]
+    .filter((x): x is OrderWatch => !!x);
   return combineWatches(list, unpaidWatch(h, w));
 }

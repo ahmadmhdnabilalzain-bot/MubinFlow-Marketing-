@@ -13,6 +13,9 @@ const say = (key: string, vars: Record<string, string> = {}): Note =>
 
 export const OWES_WORDS: Note = say("owes");
 
+/** The client's own files an order waits for, by name. */
+export const owesFile = (name: string): Note => say("owesFile", { name });
+
 export const NOTES = {
   nudge: (owes: Note): Note => ({
     en: say("nudge", { owes: owes.en }).en,

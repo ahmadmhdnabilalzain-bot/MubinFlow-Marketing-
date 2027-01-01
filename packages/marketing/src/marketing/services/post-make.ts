@@ -19,6 +19,7 @@ import { marketingKeepDate, type MarketingMadePair }
 import { marketingExportRowsOver, marketingMayMake, marketingPostedWith,
   marketingSlotDue, marketingStillMaking,
   type MarketingFinishing } from "./post-once";
+import { marketingAwaitedFiles } from "./awaited-files";
 import {
   marketingPayloadHash, type MarketingAction, type MarketingPost,
   type MarketingStoredDocument,
@@ -262,6 +263,14 @@ async function besideIds(s: MarketingStoreOps, client: string, cal: Doc,
 
 /** A post that cannot be made is told to the account manager, outside
  * the rolled-back making. */
+async function clientsWait(store: Pick<
+  import("../ports").MarketingStore, "list">, client: string, cal: Doc,
+slot: Slot) {
+  const key = marketingSlotKey(slot.id);
+  return (await marketingAwaitedFiles(store, client)).files.some((f) =>
+    f.key === key && (!f.jobNumber || f.jobNumber === cal.jobNumber));
+}
+
 async function waitingOnFiles(store: Pick<
   import("../ports").MarketingStore, "get" | "list">, client: string,
 cal: Doc, slot: Slot, made: MarketingMadePost | undefined, id: string,
@@ -288,7 +297,9 @@ at: string, finishing?: MarketingFinishing) {
       `${cal.envelope.date}T00:00:00Z`);
   }
   if (!made?.noFile || !made.why
-    || await marketingStillMaking(store, client, cal, slot, finishing)) {
+    || await marketingStillMaking(store, client, cal, slot, finishing)
+    // the client's own file is still to come: their wait, not a fault
+    || await clientsWait(store, client, cal, slot)) {
     return;
   }
   // the piece is signed and its making is over: a post that has no file

@@ -28,6 +28,9 @@
    ]
   },
   "order-notes": {
+   "owesFile": [
+    "send us your file {name}"
+   ],
    "closed": [
     "We asked you to {owes} on {day} and have not heard back for ",
     "30 days, so we have closed this order. As the terms say, there ",
