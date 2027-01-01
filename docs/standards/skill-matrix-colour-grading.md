@@ -39,7 +39,7 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 2 rows. Partly built: 17. Not built: 1. Rows: 20.
+Built: 2 rows. Partly built: 15. Not built: 3. Rows: 20.
 
 Re-marked on 2026-12-11 (round 49). The proofs re-run: the edit suite
 (81 passed, 2 skipped) and finish (20 passed, 1 skipped). C01 to C12
@@ -167,9 +167,9 @@ C13 to C18 are new.
   Reference: published broadcast legal-range practice.
 - State: partly built
 - Backed by: skills/colour-grading/frameworks/reading-scopes.md,
-  packages/edit/src/review.ts,
   packages/finish/tests/proof.test.ts,
-  packages/edit/tests/colour.test.ts
+  packages/edit/src/look.ts,
+  tools/social-genfilm-finish.test.mjs
 - Taught in: reading a frame by its measures in `reading-scopes.md`;
   every number the pack uses in `measures-and-tolerances.md`.
 - Gap: measures give luma percentiles, clipped and crushed shares and
@@ -268,8 +268,9 @@ C13 to C18 are new.
 - State: partly built
 - Backed by: skills/colour-grading/playbooks/keep-the-product-true.md,
   skills/colour-grading/playbooks/grade-to-the-real-place.md,
-  packages/edit/src/review.ts,
-  packages/finish/tests/picture.test.ts
+  packages/finish/tests/picture.test.ts,
+  packages/edit/src/look.ts,
+  tools/social-genfilm-finish.test.mjs
 - Taught in: when colour is a claim, and when to apply no look, in
   `keep-the-product-true.md`; the place and hour in `grade-to-the-
   real-place.md`.
@@ -286,14 +287,13 @@ C13 to C18 are new.
 - Pass line: every shot has before and after measures; the spread of
   balance across shots falls on every channel. Reference: published
   grade-review practice in colour finishing.
-- State: partly built
+- State: not built
 - Backed by: skills/colour-grading/playbooks/prove-consistency.md,
-  skills/colour-grading/checklists/pre-handoff.md,
-  packages/edit/src/grade.ts,
-  packages/edit/tests/colour.test.ts
+  skills/colour-grading/checklists/pre-handoff.md
 - Taught in: the before-and-after sheet and spread in `prove-
   consistency.md`; the evidence list in `checklists/pre-handoff.md`.
-- Gap: the sheet and measures exist; no spread rule and no trial.
+- Gap: not proven: the before-and-after sheet is made only by the
+  edit service, which no live road reaches.
 
 ## Rows added in round 49
 
@@ -417,16 +417,15 @@ campaign, the grade's record, and a check that runs with no person.
 - Pass line: every shot has before and after measures; a spread that
   grew blocks delivery; the report says "checked by automated
   readers". Reference: `docs/standards/automated-review.md`.
-- State: partly built
+- State: not built
 - Backed by: skills/colour-grading/checklists/review-check.md,
-  packages/edit/src/review.ts,
-  packages/viewer-frames/src/questions.ts,
-  packages/edit/tests/colour.test.ts
+  packages/viewer-frames/src/questions.ts
 - Taught in: the checks a reviewer runs in `checklists/review-
   check.md`; the pre-send gate in `checklists/pre-handoff.md`;
   answering a refusal in `rework-after-refusal.md`.
-- Gap: the parts exist; no rule on the spread and no blocking gate;
-  the model viewer needs the key (4eg).
+- Gap: not proven: the edit service's sheet and measures reach no
+  live road; no rule on the spread and no blocking gate; the model
+  viewer needs the key (4eg).
 
 ## Rows added in round 58
 
