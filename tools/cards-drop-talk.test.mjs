@@ -74,10 +74,14 @@ test('a dropper who says no closes nothing: the talk goes on', async () => {
   }
 });
 
-test('a silent writer is asked three times, then held', async () => {
+test('a silent writer is asked once a run, filed, and told', async () => {
   const { rec, asked } = await run({ silent: true });
   assert.equal(rec.status, 'held');
   assert.match(rec.reasons.join(' '), /gave no answer/);
   const first = asked.filter((q) => q.task === asked[0].task);
-  assert.equal(first.length, 3);
+  assert.equal(first.length, 1, 'the next asking waits for the clock');
+  // on record as silence, and the talk stays open: no count ends it
+  const [talk] = drops(rec);
+  assert.deepEqual(talk.calls.map((x) => x.end), ['silent']);
+  assert.equal(talk.state, 'open');
 });

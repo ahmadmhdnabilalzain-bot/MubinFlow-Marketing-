@@ -408,8 +408,11 @@ async function takeUp(r, talks, i, spec, at) {
   // a talk held by silence whose time has come is asked before anything;
   // a call that only opens a talk has no one to ask
   if ((spec.have || spec.read) && due(talks[i], at())) {
-    talks[i] = woken(talks[i], at());
-    await kept(talks, i, spec);
+    const up = woken(talks[i], at());
+    // a wake that lifts no hold writes nothing
+    const lifted = up !== talks[i];
+    talks[i] = up;
+    if (lifted) await kept(talks, i, spec);
   }
   // the caller has no try left: the manager rules now
   if (spec.spent && !talks[i].ruler && talks[i].state !== 'confirmed') {

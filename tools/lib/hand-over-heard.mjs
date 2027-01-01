@@ -38,9 +38,11 @@ export async function heard(c, t, who, call, read = (x) => x) {
     }
   };
   let got;
+  let failed = false;
   try {
     got = await askUntil(t, who, call, taken, () => c.save());
   } catch (e) {
+    failed = true;
     broke(c, who, e);
   }
   if (got !== undefined) return got;

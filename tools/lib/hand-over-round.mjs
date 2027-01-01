@@ -3,6 +3,7 @@
 // next round beside the old one. That yes is its sign-off, unless the
 // document needs another approver or the client: then it waits unsigned,
 // and nobody uses it, or builds on the ruled one, before it is signed.
+import { BROKE, recorded } from './talk-ask.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,6 @@ import { JUDGED_STEPS } from './judged-steps.mjs';
 import { loadLifecycle } from './split.mjs';
 import { objectOf, readSaid, saidWords } from './strict-answer.mjs';
 import { isSilence } from './seat-silence.mjs';
-import { BROKE } from './talk-ask.mjs';
 import { latest, rework } from './talk-rework.mjs';
 import { LATER, worded } from './talks.mjs';
 import { askerSignOff } from './visual-flow-records.mjs';
@@ -165,12 +165,17 @@ export function closedSeats({ c, record, reader, write, check, silent,
         && saidWords(readSaid(got).words) ? got : '';
     },
     write: async (task, t) => {
+      const end = await recorded(t, t.to);
+      await c.save();
       let got;
+      let failed = false;
       try {
         got = answerIn(await write(`${task}${extra}\n${DECLARE}`), record);
       } catch (e) {
+        failed = true;
         unread(e);
       }
+      end(got ? 'answered' : failed ? 'failed' : 'silent');
       if (got?.why) {
         t.turns.push({ by: t.to, kind: 'event',
           text: `Gave no new document: ${got.why}`,

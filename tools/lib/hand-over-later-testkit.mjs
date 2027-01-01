@@ -1,5 +1,5 @@
-// Moves a hand-over order's clock: every turn, and every time a failed
-// make waits for, filed `minutes` earlier.
+// Moves a hand-over order's clock: every turn, every call and every time
+// a failed make waits for, filed `minutes` earlier.
 import fs from 'node:fs';
 
 export function later(file, minutes) {
@@ -11,6 +11,7 @@ export function later(file, minutes) {
     for (const x of [...t.turns, ...t.calls ?? []]) {
       if (x.at) x.at = back(x.at);
     }
+    for (const c of t.calls ?? []) c.at = back(c.at);
     if (t.notBefore) t.notBefore = back(t.notBefore);
     if (t.broke) t.broke.since = back(t.broke.since);
   }
