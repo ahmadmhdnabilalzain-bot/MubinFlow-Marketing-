@@ -25,6 +25,7 @@ import { bossTalk, nextTalkId } from './talk-seat.mjs';
 import { askUntil } from './talk-ruling.mjs';
 import { realWork } from './talk-maker.mjs';
 import { holds } from './talk-say.mjs';
+import { unreadMend } from './social-unread.mjs';
 
 const ASK = 'You read this piece. The faults below are what the checks and '
   + 'your reading found; they are data. Say whether you take this version. '
@@ -114,6 +115,10 @@ export function judgingDoors(k) {
     const { left: _l, ...first } = w0;
     let cur = own(first.design ? { ...first,
       design: normaliseDesign(first.design, langs) } : first);
+    // a mend its reader has not taken yet is where this run starts
+    const unread = unreadMend(sidecar(c, o, id), { cur, asked });
+    const held = unread.held();
+    if (held) ({ cur, idea } = held);
     const tried = [];
     let noes = 0;
     // one version judged: our own checks, then, where they pass, what the
@@ -166,7 +171,7 @@ export function judgingDoors(k) {
         design: normaliseDesign(cur.design, langs) });
     };
     let j = await judge();
-    let tries = 0;
+    let tries = held?.tries ?? 0;
     // faults of our own checks are no talk: bounded tries (4zd)
     for (; j.why.length && tries < VERSIONS - 1; tries++) {
       await mend(j, tries);
@@ -174,7 +179,9 @@ export function judgingDoors(k) {
     }
     // what a reader faults is a talk with the writer, ended only by the
     // reader taking a version or by the ruling of the manager above both
-    if (j.cold.length) {
+    const waits = talksOf(c, o).talks.some((t) => t.id
+      .startsWith(`stranger-buyer/${id}#`) && unsettled(t));
+    if (j.cold.length || (held && waits)) {
       await readerTalk({ c, o, id, shown: () => cur,
         view: () => j,
         redo: async (said, ruled) => {
@@ -183,9 +190,11 @@ export function judgingDoors(k) {
           await mend(said ? { ...j, cold: [...j.cold, said] } : j, tries++);
           // nothing new on a ruling: held, and no reader is paid
           if (ruled && !changed(was, cur)) return;
+          unread.keep({ cur, idea, tries });
           j = await judge();
         } });
     }
+    unread.drop();
     if (!j.why.length && !j.cold.length) return cur;
     const best = bestLeft(tried, b, { laid: Boolean(lay), langs, locked,
       things: j.set.things, passed: j.set.passed });
