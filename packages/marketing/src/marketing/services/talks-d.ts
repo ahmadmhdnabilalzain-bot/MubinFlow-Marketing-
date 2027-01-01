@@ -240,7 +240,11 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       const m = await moveOf(t, seat, seats, now);
       if (m === "undone" || m === "held" || m === "key" || m === "failed") {
         if (m === "key") await keyRefused(store, client, t, seat, now);
-        if (!await failed() || m === "undone") break;
+        // a call that threw brought no words, as a silent one: counted,
+        // so the team is told; the call itself stays "failed" (rule (d))
+        if (!await (m === "failed" ? keep(marketingTalkCallEnded(
+          marketingTalkUnheard(t, seat, now), rang, "failed")) : failed())
+          || m === "undone") break;
         continue;
       }
       if (m === null || vague(m) || lacking(m) || !m.ok) {

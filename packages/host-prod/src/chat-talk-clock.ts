@@ -15,6 +15,7 @@ import { openRows } from "../../../tools/lib/held-rows.mjs";
 import { sweepHeld } from "../../../tools/lib/held-sweep.mjs";
 import type { ProdHost } from "./build";
 import { eachClient } from "./each-client";
+import { inOrderFile } from "./job-usage";
 import { inChat } from "./order-words";
 
 /** `{ ask, config }` as `settleChatTalks` takes them. */
@@ -44,7 +45,8 @@ async function run(h: ProdHost, client: string, dir: string,
   const within = (ctx: Ctx, work: () => Promise<void>) =>
     inChat(h, client, { job: ctx.job, service: ctx.service
       ?? (ctx.services?.length === 1 ? ctx.services[0] : undefined) }, work);
-  await settleChatTalks(dir, { ...chat, within })
+  // the order file is the sector bar's; a ruling reads the chat's own order
+  await inOrderFile(client, () => settleChatTalks(dir, { ...chat, within }))
     .catch((e: unknown) => { failed = e; });
   sweepHeld(file, path.basename(dir));
   for (const row of openRows(file, path.basename(dir))) {

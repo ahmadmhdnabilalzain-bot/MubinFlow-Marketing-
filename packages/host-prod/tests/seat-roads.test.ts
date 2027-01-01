@@ -17,7 +17,7 @@ import { checkClientMessage, claudeSeatDrafter, claudeWatchAfter }
   from "@payroll/marketing-worker-service";
 import { marketingFixture, marketingGateActions }
   from "@payroll/marketing/marketing";
-import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
+import { marketingTalkOpen, marketingTalkUnheard }
   from "@payroll/engine/marketing";
 import { hostServices } from "../src";
 import { commentsOf } from "../src/comment-wiring";
@@ -222,9 +222,9 @@ const WALKS: Record<string, () => Promise<void>> = {
       n: 1, channel: "reader-panel", opener: "arabic-editor",
       to: "copywriter", askerTask: "a1", consultTask: "c1",
       question: "Stiff?" }, START);
-    while (!marketingTalkWakeAt(t)) {
-      t = marketingTalkUnheard(t, "copywriter", START);
-    }
+    // a talk is due as it opens (talk-calls.ts, (a)): one asking that
+    // brought nothing makes this side the silent one, due 10 minutes on
+    t = marketingTalkUnheard(t, "copywriter", START);
     await h.ports.store.create("walk-client", "consult", t);
     clock.add(31 * 60_000);
     await gateTalksStep(h).run().catch(() => undefined);
