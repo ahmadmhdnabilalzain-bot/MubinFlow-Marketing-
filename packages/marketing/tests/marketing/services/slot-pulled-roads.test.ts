@@ -10,7 +10,7 @@ describe("the send of a pulled slot", () => {
       const h = await workerHost();
       const cal: any = document("content-calendar", h.client, {});
       cal.body.postAssetsAndApprovals[0].publishStatus = status;
-      const w = await createCited(h.s, h.client, cal);
+      const w = await createCited(h.s, h.client, cal as never);
       expect(w).toMatchObject({ ok: true });
       const a = await postAction(h, 1, { item: { type: "calendar-slot",
         id: cal.body.postSlots[0].id.replaceAll("_", "-") } });

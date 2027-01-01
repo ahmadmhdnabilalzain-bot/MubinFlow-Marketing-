@@ -41,7 +41,8 @@ async function keysAfterWalk(status: string) {
     const { signOff: _, ...envelope } = d.envelope;
     expect(await createCited(r.ports.store, CLIENT, { ...d,
       envelope: { ...envelope, status: "draft" },
-      key: `rim-202612-${n}`, period: PERIOD })).toMatchObject({ ok: true });
+      key: `rim-202612-${n}`, period: PERIOD } as never))
+      .toMatchObject({ ok: true });
   }
   const tools = marketingToolHost(r.ports, marketingFlagger({ ...r.ports,
     classifier: marketingScriptedClassifier(() => undefined) }), {});
