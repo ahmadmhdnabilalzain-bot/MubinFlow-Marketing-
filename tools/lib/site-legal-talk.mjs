@@ -74,16 +74,11 @@ function onRuling(ctx, f, c, id, check) {
     made = to;
     return to;
   }), async (t, to) => {
-    const had = t.turns.length;
-    // only new work gets here: filed as unread before anyone is asked
-    t.unread = true;
     const yes = await taken(ctx, f, t, to);
-    if (yes || !t.turns.slice(had).some((x) => x.silent)) delete t.unread;
     if (!yes) made = undefined;
     return yes;
   }, asTry);
-  // read even where the run that made it used the last try
-  return Object.assign(act, { unread: (t) => t.unread === true });
+  return act;
 }
 
 /** `c`, or, where it says a held wording again, that wording itself. */
