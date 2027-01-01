@@ -98,6 +98,8 @@ export function rework({ record, write, check, save, by, taker,
     unchecked(t, made);
     return LATER;
   }, { counted: real.counted, free: real.free,
+    // read even where the run that made it used the last try
+    unread: (t) => kept(t, record, taker) !== undefined,
     check: heard((t, words) => askerCheck(t, (task) => check(task, t),
       { work: words }, save, taker)) });
 }

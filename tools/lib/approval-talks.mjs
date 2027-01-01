@@ -13,7 +13,10 @@ import { askerCheck, checked } from './talk-seat.mjs';
 import { otherWork } from './talk-second.mjs';
 import { ruledText, sentBack } from './talk-state.mjs';
 import { printsOf } from './work-print.mjs';
-import { wordOf, heard, saysWhy, askSeat } from './approval-heard.mjs';
+import { wordOf, heard, saysWhy, askSeat, doneWord }
+  from './approval-heard.mjs';
+import { pieceOf, readsPiece, remakeOnce, unread }
+  from './approve-remake.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 let producers;
@@ -228,17 +231,16 @@ export function actOn(run, t) {
   }
   if (run.handIn) return handedIn(run, t);
   let done = false;
+  const piece = pieceOf(run, t);
   const maker = run.maker ?? t.to;
-  const act = onNewWork(run.work, async (order, now) => {
-    await run.rework(run.artifact, [order], t.asker);
-    const got = await askSeat(run, t, maker, { kind: 'answer',
-      ruling: true, seat: maker, asker: t.asker, artifact: run.artifact,
-      question: order }, (r) => {
-      const words = String(r?.words ?? '').trim();
-      return typeof r?.confirmed === 'boolean' && words
-        && { confirmed: r.confirmed, words };
-    });
+  const act = onNewWork(piece.work, async (order, now) => {
+    await remakeOnce(run, order, now, t);
+    const got = await doneWord(run, t, maker, order);
     done = got?.confirmed === true;
+    // a maker not heard is asked again on a counted try; its no ends it
+    now.unheard = got === LATER || undefined;
+    piece.asked();
+    if (got?.confirmed === false) delete now.unread;
     // words are filed under who said them, never under the answerer
     if (maker === t.to || !got) return got?.words ?? '';
     now.turns.push({ by: maker, kind: 'answer', text: got.words,
@@ -247,14 +249,17 @@ export function actOn(run, t) {
   });
   const made = Object.assign(async (order, now) => {
     const got = await act(order, now);
+    // work that is not new is not held for a reader
+    if (got.outcome === 'same-work') delete now.unread;
     // new work whose maker has not confirmed it counts as the same
-    return done || got.outcome !== 'acted' ? got
-      : sameWork('');
+    return done || got.outcome !== 'acted' ? got : sameWork('');
   }, { counted: true });
+  const reads = (now) => readsPiece(now, () => changed(run, now), run.save);
   // one who consulted reads the changed piece; a no leaves it unmet
-  return step(run, t, { act: t.channel !== 'approval-consult' ? made
-    : checked(made, (now) => askerCheck(now, () => changed(run, now), {},
-      run.save)) });
+  const read = t.channel !== 'approval-consult' ? made : checked(made, reads);
+  // read even where the run that made it used the last try
+  Object.assign(read, { unread: (now) => unread(now) && !now.unheard });
+  return step(run, t, { act: read });
 }
 
 /** A doubt or a split view handed up: the opener asks the seat above. */
@@ -262,8 +267,7 @@ export async function handUp(run, seat, up, why) {
   if (up === seat) return;
   const n = run.talks.length + 1;
   await step(run, { id: `approval-consult:${run.artifact}:up:${n}`,
-    channel: 'approval-consult', asker: seat, to: up,
-    question: why });
+    channel: 'approval-consult', asker: seat, to: up, question: why });
 }
 
 /** Ends every open talk of the artefact. A seat reads once for all its

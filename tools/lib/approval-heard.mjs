@@ -62,3 +62,12 @@ export async function wordOf(run, was, input) {
   return got !== undefined ? got
     : heldSilent(t, t.to, run.save, clockOf(run).instant);
 }
+
+/** The maker's word on ruled work: done or not, in its own words. */
+export const doneWord = (run, t, maker, order) => askSeat(run, t, maker, {
+  kind: 'answer', ruling: true, seat: maker, asker: t.asker,
+  artifact: run.artifact, question: order }, (r) => {
+  const words = String(r?.words ?? '').trim();
+  return typeof r?.confirmed === 'boolean' && words
+    && { confirmed: r.confirmed, words };
+});

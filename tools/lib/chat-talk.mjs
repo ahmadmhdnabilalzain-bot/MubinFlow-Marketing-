@@ -51,7 +51,7 @@ function ruledReply({ o, save, reviewer, cfg, get, set, adjust }) {
     set(was);
     return write(order, t);
   }, write);
-  return checked(act, async (t) => {
+  const passes = async (t) => {
     // asked again on a later run, what is read comes from the talk alone
     if (t.unread) {
       was = t.unread.was;
@@ -69,7 +69,10 @@ function ruledReply({ o, save, reviewer, cfg, get, set, adjust }) {
     }
     if (yes || !t.turns.slice(had).some((x) => x.silent)) delete t.unread;
     return yes;
-  });
+  };
+  // read even where the run that made it used the last try
+  return Object.assign(checked(act, passes),
+    { unread: (t) => Boolean(t.unread) });
 }
 
 /** `o`: { ctx, cfg, book, points, reply, words (the maker's answer),

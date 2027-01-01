@@ -111,6 +111,7 @@ export function sourceRemake(ctx, agent, source, say) {
     talk = t;
     return act(order, t);
   }, { counted: act.counted, free: act.free, check: act.check,
+    unread: act.unread,
     wake: (talks, id) => {
       const i = talks.findIndex((t) => t.id === id);
       const again = talks[i] && rewriteDue(talks[i], new Date().toISOString());
