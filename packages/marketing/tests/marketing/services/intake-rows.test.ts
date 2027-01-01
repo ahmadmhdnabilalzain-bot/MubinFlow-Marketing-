@@ -89,7 +89,8 @@ describe("a must's row", () => {
     st = { ...st, floor: {} };
     st = turn(st, "licence", "none");
     st = turn(st, "licence", "none");
-    expect(st.musts?.["licence"]?.opening).toBe(1);
+    // their number renewed the row once, and the take-back opened it anew
+    expect(st.musts?.["licence"]?.opening).toBe(2);
     expect(st.musts?.["licence"]?.closed).toBeUndefined();
   });
 });

@@ -13,7 +13,7 @@ import { marketingAskRowKey }
 import { marketingKeyedId }
   from "../../../src/marketing/services/common";
 import { chatRig, CLIENT } from "./intake-chat-kit";
-import { giveList } from "./list-kit";
+import { giveList, readWhole } from "./list-kit";
 
 const AT = "2026-12-07T09:00:00.000Z";
 
@@ -89,11 +89,15 @@ describe("the team's answer to an earlier row", () => {
     expect(await marketingAskAnswer(x.s, CLIENT, x.id,
       "settled: exempt, DET letter seen")).toBe(true);
     expect(await x.state()).toBe("queued");
-    expect(await x.door()).toEqual([]);
+    // the ruling came after the verdict: one over it is owed
+    expect(await x.door()).toEqual(["our check of your latest answers"]);
     const got = await x.s.get(CLIENT, "intake-chat", x.key);
     if (!got.ok) throw new Error(got.message);
     const ruled = await marketingMustRuled(x.s, got.record);
     expect(ruled.musts?.["licence"]?.ruling).toMatchObject({ row: x.id });
+    readWhole(ruled);
+    await x.s.replace(CLIENT, "intake-chat", ruled, got.version);
+    expect(await x.door()).toEqual([]);
   });
   it.each(["not settled", "Seen: none needed"])(
     "\"%s\" keeps the row and the door", async (answer) => {

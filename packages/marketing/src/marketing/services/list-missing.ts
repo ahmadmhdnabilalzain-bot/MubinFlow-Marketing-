@@ -10,6 +10,7 @@ import { marketingReadLines } from "./intake-chat-read";
 import { marketingIntakeLine, marketingIntakeOpen,
   marketingLicenceUnheld } from "./intake-lines";
 import { marketingMustRuled } from "./must-rulings";
+import { marketingVerdictStands } from "./intake-verdict";
 import { marketingOrderAsk } from "./service-order";
 
 const RECORD: Record<string, string> = {
@@ -66,7 +67,8 @@ export async function marketingListMissing(
     out.push("your yes to the monthly ad budget");
   }
   // no money without the closing reader's yes to each value as it is
-  if (out.length === 0 && marketingReadLines(record).length > 0) {
+  if (out.length === 0 && (!marketingVerdictStands(record)
+    || marketingReadLines(record).length > 0)) {
     out.push("our check of your latest answers");
   }
   return out;

@@ -2,8 +2,8 @@
 // that very version of it, and nothing came between.
 import { describe, expect, it } from "vitest";
 import {
-  BRAND_NONE, BRIEF, CLIENT, GUARD, LIST, NEW_FLOOR, READBACK, chatRig,
-  type Script,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, LIST, NEW_FLOOR, READBACK, type Script,
+  heldRig,
 } from "./intake-chat-kit";
 
 const OPEN = { client: CLIENT, order: "o-1", service: "website" as const };
@@ -12,7 +12,7 @@ const ready = (list = LIST, back = READBACK): Script => () => ({
   brandSource: BRAND_NONE, ...GUARD, deliverables: list, ready: true });
 
 async function shown(...more: Script[]) {
-  const rig = await chatRig([() => ({ say: "What does the business do?" }),
+  const rig = await heldRig([() => ({ say: "What does the business do?" }),
     ready(), ...more]);
   await rig.chat.start(OPEN);
   await rig.chat.reply(CLIENT, "A bakery");

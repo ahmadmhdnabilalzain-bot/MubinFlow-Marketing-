@@ -38,6 +38,7 @@ export * from "./intake-chat-fields";
 export * from "./intake-chat-positioning";
 export * from "./intake-chat-profile";
 export * from "./intake-chat-read";
+export * from "./intake-verdict";
 export * from "./intake-chat-sign";
 export * from "./intake-chat-watch";
 export * from "./intake-watch-after";

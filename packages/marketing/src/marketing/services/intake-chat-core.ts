@@ -3,7 +3,7 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
-import { marketingMustRows, marketingWaitTold }
+import { marketingMustRows, marketingWaitSaid, marketingWaitTold }
   from "./legal-must-rows";
 import { marketingMustRuled } from "./must-rulings";
 import { marketingStudyFault } from "./intake-study-gate";
@@ -80,6 +80,8 @@ import { marketingActionsFault, marketingActionsKept }
 import { marketingFormFault, marketingFormGuide }
   from "./intake-chat-order-form";
 import { marketingProofPictures } from "./intake-prove";
+import { marketingLateRead } from "./intake-late-read";
+import { marketingStandingPrint, marketingRecordOf } from "./intake-verdict";
 import { marketingReadApply, marketingReadLines }
   from "./intake-chat-read";
 import {
@@ -191,7 +193,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const { open, silent } = asked;
     if (silent) return { silent: true as const };
     const input = { ...work, ...(open.length ? { open } : {}),
-      lines: marketingReadLines(st) };
+      record: marketingRecordOf(st), lines: marketingReadLines(st) };
     const shown = { ...input, lines: await marketingProofPictures(
       d.ports.files, st.client, input.lines) };
     const ask = () => d.reviewer(shown).catch(asError);
@@ -221,7 +223,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       by: "account-manager",
       briefVersion: st.briefVersion,
       scenario: marketingChatScenario(st) ?? "new", at,
-      whole: read.whole };
+      whole: read.whole, print: marketingStandingPrint(read.state) };
     return { state: { ...read.state, review: r,
       ready: r.enough && read.short.length === 0 },
     held: j.held, short: read.short };
@@ -381,8 +383,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       : r.cur.turns;
     const say = r.cur.ready
       ? marketingLogoUnsaid(t.say, r.cur.deliverables) : t.say;
+    const own = marketingWaitSaid(r.cur, t.asking) ? "" : say;
     const told2 = secret || t.secretSeen
-      ? `${MARKETING_SECRET_SAID} ${say}` : say;
+      ? `${MARKETING_SECRET_SAID} ${own}`.trim() : own;
     const answers = d.answers?.();
     const said = [...marketingWordTurns("agent" as const, told2, at),
       ...marketingWordTurns("agent" as const, back, at)]
@@ -390,7 +393,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const unasked = await marketingColleagueAsked(d.ports.store, r.cur, t,
       at);
     if (unasked) return marketingRefuse("store-failed", unasked);
-    const next = { ...r.cur, turns: [...kept, ...said] };
+    const next = await marketingLateRead(d.reviewer,
+      { ...r.cur, turns: [...kept, ...said] }, () => reviewInput(r.cur));
     delete (next as { notice?: string }).notice;
     delete (next as { silences?: number }).silences;
     if (r.sa && r.sa !== before) {

@@ -9,7 +9,7 @@ import {
   MARKETING_INTAKE_SERVICES, marketingChatKey, MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
-  marketingIntakeOpen, marketingListMissing,
+  marketingIntakeOpen, marketingListMissing, marketingStandingPrint,
 } from "../../../src/marketing";
 import records from "../../fixtures/main-records.json";
 import { rig } from "./kit.js";
@@ -36,8 +36,16 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     const got = await host.ports.store.get("client-main", "intake-chat",
       marketingChatKey("client-main", service));
     expect(got.ok).toBe(true);
-    expect(await marketingListMissing(host.ports.store, "client-main",
-      service)).toEqual([]);
+    // confirmed with no verdict over all that stands: one is owed
+    const door = () => marketingListMissing(host.ports.store,
+      "client-main", service);
+    expect(await door()).toEqual(["our check of your latest answers"]);
+    if (!got.ok) return;
+    const now = got.record;
+    await host.ports.store.replace("client-main", "intake-chat", { ...now,
+      review: { ...now.review!, print: marketingStandingPrint(now) } },
+    got.version);
+    expect(await door()).toEqual([]);
   });
 
   it("waits at the door while an answer is on the reader's desk",

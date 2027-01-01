@@ -8,8 +8,7 @@ import {
 import { MARKETING_COLLEAGUE_OPEN }
   from "../../../src/marketing/services/intake-chat-colleague";
 import {
-  BRAND_NONE, BRIEF, chatRig, CLIENT, GUARD, NEW_FLOOR, READBACK,
-  type Script,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, type Script, heldRig,
 } from "./intake-chat-kit";
 import { answer, talkOf } from "./talk-kit";
 
@@ -25,7 +24,7 @@ const no: Script = (i) => say({ talk: { id: i.colleagues![0]!.id,
   confirm: false, why: "It does not say which offer leads." } })(i);
 
 async function open(...steps: Script[]) {
-  const g = await chatRig(steps);
+  const g = await heldRig(steps);
   await g.chat.start({ client: CLIENT, order: "o1", service: "website" });
   const tell = async (w: string) => {
     const out = await g.chat.reply(CLIENT, w);

@@ -5,6 +5,8 @@ import { marketingClientLine,
   type MarketingIntakeChatState } from "@payroll/contract";
 import { marketingIntakeLine, type MarketingIntakeAsked }
   from "./intake-lines";
+import { marketingLatest, marketingLineWords,
+  marketingRenewed } from "./intake-verdict";
 import type { MarketingFiles } from "../ports";
 
 type State = MarketingIntakeChatState;
@@ -70,12 +72,32 @@ function told(st: State, text: string): State {
     { from: "agent", at, text }, ...st.turns.slice(cut)] };
 }
 
+/** The words of a row opened again: the old ones and the latest. */
+function after(st: State, was: string) {
+  const newer = marketingLatest(st);
+  return newer && !was.includes(newer.words)
+    ? { said: newer.said, words: marketingRenewed(was, newer.words) } : {};
+}
+
+/** A ruling the reader did not keep was given on older words: the line
+ * opens again, with a new row that quotes the latest. */
+export function marketingOutruled(st: State, field: string): State {
+  const was = st.musts?.[field];
+  if (!was?.ruling) return st;
+  const { ruling: _r, closed: _c, ...open } = was;
+  return { ...st, musts: { ...st.musts, [field]: { ...open,
+    ...after(st, open.words),
+    opening: (was.opening ?? 0) + 1 } } };
+}
+
 /** The record after a line the reader did not find proven: a licence
  * goes to our team, once; the client is told what is still wanted. */
 export function marketingUnproven(st: State, field: string,
   asked: string): State {
   const at = st.floor[field]!;
   const words = at.toRead?.reply ?? at.value;
+  const outruled = marketingOutruled(st, field);
+  if (outruled !== st) return outruled;
   if (field === "logoFiles") {
     // a reply we still ask about says so itself
     if (at.toRead) return st;
@@ -83,13 +105,22 @@ export function marketingUnproven(st: State, field: string,
       /\p{Script=Arabic}/u.test(words) ? "ar" : "en"]);
   }
   const was = st.musts?.[field];
-  if (was && !was.closed) return st;
-  return { ...st, musts: { ...st.musts, [field]: { words, question: asked,
-    said: at.said ?? "", lack: true,
+  // an open row is renewed by newer words, never left quoting the old
+  const newer = marketingLatest(st);
+  const open = was && !was.closed;
+  if (open && (!newer || Number(newer.said) <= Math.max(0,
+    ...was.said.split(",").filter(Boolean).map(Number))
+    || was.words.includes(newer.words))) return st;
+  const own = open ? { said: newer!.said,
+    words: marketingRenewed(was.words, newer!.words) }
+    : { words: marketingLineWords(st, at.said) || newer?.words || words,
+      said: at.said ?? "" };
+  return { ...st, musts: { ...st.musts, [field]: { ...own,
+    question: asked, lack: true,
     ...(was ? { opening: (was.opening ?? 0) + 1 } : {}) } } };
 }
 
-/** The must of a proven line is over. */
+/** The must of a line the reader found whole is over. */
 export function marketingProven(st: State, field: string): State {
   const was = st.musts?.[field];
   return !was || was.closed ? st

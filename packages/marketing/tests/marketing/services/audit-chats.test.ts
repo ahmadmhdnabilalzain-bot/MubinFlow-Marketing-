@@ -11,7 +11,7 @@ import {
   marketingComboChat, type ComboAgentTurn, type ComboRecord,
 } from "../../../src/marketing/services/combo-chat";
 import {
-  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, chatRig,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, heldRig,
 } from "./intake-chat-kit";
 import { C, world } from "../zip-kit";
 
@@ -78,7 +78,7 @@ describe("intake chat with two calls at once", () => {
     const gate = new Promise<void>((ok) => { release = ok; });
     const slow = (async () => { await gate;
       return { say: "Noted. Anything else?" }; }) as never;
-    const rig = await chatRig([() => ({ say: "Hi" }), done, slow]);
+    const rig = await heldRig([() => ({ say: "Hi" }), done, slow]);
     await rig.chat.start({ client: CLIENT, order: "o-1",
       service: "website" });
     await rig.chat.reply(CLIENT, "everything");

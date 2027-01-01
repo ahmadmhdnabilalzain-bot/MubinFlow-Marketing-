@@ -10,7 +10,7 @@ import { ATTEMPT_MAKER, refusedAttempt, remake } from "./talk-n-probes";
 import { moveOf, talkOf } from "./talk-kit";
 import {
   BRAND_NONE, BRIEF, CLIENT as CHAT_CLIENT, GUARD, NEW_FLOOR, READBACK,
-  YES, chatRig,
+  heldRig, HELD,
 } from "./intake-chat-kit";
 
 const AT = "2026-12-26T09:00:00.000Z";
@@ -92,13 +92,13 @@ const fin = { say: `Shall I send this? ${READBACK}`, floor: NEW_FLOOR,
 
 describe("the chat asks the agent again for its words", () => {
   it("calls no reviewer on a revised brief with no words", async () => {
-    const rig = await chatRig([ask2("Business?"), () => fin,
+    const rig = await heldRig([ask2("Business?"), () => fin,
       () => ({ say: "Do you have photos?" }),
       () => ({ ...fin, say: `Now? ${READBACK}` }),
       () => ({ ...fin, say: `So? ${READBACK}`,
         words: "The client has photos." })],
     [{ enough: false, gaps: ["no photos held"] },
-      { ...YES, words: "Photos are held." }]);
+      { ...HELD, words: "Photos are held." }]);
     await rig.chat.start(OPEN);
     await rig.chat.reply(CHAT, "all of it");
     const out = await rig.chat.reply(CHAT, "yes, photos");

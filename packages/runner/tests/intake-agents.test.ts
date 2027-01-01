@@ -161,6 +161,7 @@ describe("the reviewer over the runner", () => {
     // the picture is shown, not typed into the brief
     expect(seen[0]!.first).not.toContain('"bytes"');
     expect(seen[0]!.system).toContain("`proven`");
+    expect(seen[0]!.system).toContain("`record`");
     expect(existsSync(seen[0]!.firstImages![0]!.path)).toBe(false);
   });
   it("gives a verdict from the brief alone", async () => {

@@ -2,7 +2,7 @@
 import { marketingChatKey } from "@payroll/contract";
 import {
   marketingBriefHash, marketingIntakeOpen, marketingReadApply,
-  marketingReadLines, type MarketingStore,
+  marketingStandingPrint, marketingReadLines, type MarketingStore,
 } from "../../../src/marketing";
 import { marketingIntakeLine }
   from "../../../src/marketing/services/intake-lines";
@@ -41,6 +41,7 @@ export function readWhole(st: any) {
   if ("error" in read) throw new Error(read.error);
   st.review = { enough: true, gaps: [], later: [], by: "account-manager",
     briefVersion: 1, scenario: "new", at: AT, whole: read.whole };
+  st.review.print = marketingStandingPrint(st);
 }
 
 export async function giveList(store: MarketingStore, client: string,

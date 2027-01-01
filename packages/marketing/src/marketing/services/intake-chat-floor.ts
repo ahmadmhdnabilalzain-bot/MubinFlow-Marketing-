@@ -1,6 +1,8 @@
 // The answers one turn of the intake agent records (LEDGER 4le, 5dq):
 // each against its line of the list, closed only with what counts as in
 // hand, and what a changed line touches opened again.
+import { marketingLicenceNeeded } from "./intake-prove";
+import { marketingLatestWords, marketingRenewed } from "./intake-verdict";
 import { marketingSaidAlone, marketingSaidBare,
   marketingSaidWords } from "./intake-words";
 import { marketingDodged, marketingPlainNone } from "./intake-guards";
@@ -14,7 +16,7 @@ import {
   marketingLogoReply, marketingLogoYes,
 } from "./intake-logo-file";
 import {
-  alsoSaid, answered, closeMusts, closeRefusal, lastSaid, latestExchange,
+  alsoSaid, answered, closeRefusal, lastSaid, latestExchange,
   listedAgain, openingOf, outside, squash, unmet, weaker,
 } from "./intake-floor-line";
 import { marketingChatAddress } from "./intake-chat-fields";
@@ -68,6 +70,22 @@ function consentOf(st: MarketingIntakeChatState, f: Given) {
 function lastWords(st: MarketingIntakeChatState): number[] {
   const after = st.turns.map((x) => x.from !== "client").lastIndexOf(true);
   return st.turns.map((_, n) => n).slice(after + 1);
+}
+
+/** An open must given again from newer words is filed anew with them. */
+function renew(st: MarketingIntakeChatState,
+  musts: NonNullable<MarketingIntakeChatState["musts"]>,
+  given: readonly { field: string; said: string }[]) {
+  for (const { field, said } of given) {
+    const m = musts[field];
+    const words = marketingLatestWords(st);
+    if (!m || m.closed || m.ruling || said === m.said || !words
+      || m.words.includes(words) || !st.musts?.[field]) continue;
+    const q = marketingIntakeLine(st.service, field)!;
+    if (!marketingLicenceNeeded(q, st.sector)) continue;
+    musts[field] = { ...m, words: marketingRenewed(m.words, words), said,
+      opening: (m.opening ?? 0) + 1 };
+  }
 }
 
 /** The messages each answer of a turn is taken from. */
@@ -153,7 +171,7 @@ export function marketingFloorOf(had: MarketingIntakeChatState,
       && !unmet(st, f.field, v, facts)) continue;
     else if (v === "") problems.push(`"${f.field}" has no value`);
     // with our team, or settled by it: the same "none" changes nothing
-    else if (answered(st, musts[f.field], f.field, v, facts)) continue;
+    else if (answered(st, musts[f.field], f.field, v)) continue;
     else if (f.field === "logoFiles" && logoReply
       && (!named || named === logoReply.ref)) continue;
     else if (f.field === "logoFiles" && wantsFile && named) {
@@ -277,7 +295,7 @@ export function marketingFloorOf(had: MarketingIntakeChatState,
       said: String(st.turns.length - 1), file: logoReply.ref,
       toRead: { question: logoReply.question, reply: logoReply.reply } };
   }
-  closeMusts(st, floor, musts, facts);
+  renew(st, musts, marketingSaidFor(st, t));
   const given = new Set((t.floor ?? []).map((x) => x.field));
   const re = marketingReopened(st.service, st.floor, floor, given);
   const seen = marketingFoundTaken(st, t, re.floor, at);

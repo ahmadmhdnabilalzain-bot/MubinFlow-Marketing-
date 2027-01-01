@@ -5143,7 +5143,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Local details
   AR: التفاصيل المحلية
 
-### intake-musts (2 lines, waiting)
+### intake-musts (3 lines, waiting)
 
 - `intake-musts.still`
   EN: We still need this from you before payment: {question}
@@ -5153,6 +5153,9 @@ then add the group to `org/client-arabic/gated.json`.
   your answer, and nothing is charged.
   AR: ما زلنا نحتاج رخصتك التجارية قبل الدفع. مدير حسابك استلم ردك، ولن يُخصم
   أي مبلغ.
+- `intake-musts.logo`
+  EN: We still need your logo file before payment. Attach it here.
+  AR: ما زلنا نحتاج ملف شعارك قبل الدفع. أرفقه هنا.
 
 ### intake-organic-social (17 lines, waiting)
 

@@ -95,34 +95,13 @@ export function weaker(st: MarketingIntakeChatState, field: string, v: string,
 export const openingOf = (was: { opening?: number | undefined } | undefined) =>
   was ? { opening: (was.opening ?? 0) + 1 } : {};
 
-/** True where this value adds nothing to the line's open must: "we have
- * none" again while our team has it, or a value short of the must on a
- * line the team settled. */
+/** True where "we have none" is said again while our team has it: nothing
+ * to ask or file. Their words stay on record, and the reader has them. */
 export function answered(st: MarketingIntakeChatState,
   m: NonNullable<MarketingIntakeChatState["musts"]>[string] | undefined,
-  field: string, v: string, facts: MarketingMustFacts) {
-  if (!m || m.closed) return false;
-  return m.ruling ? st.floor[field]?.said !== undefined
-    && Boolean(unmet(st, field, v, facts))
-    : Boolean(m.lack) && marketingPlainNone(field, v);
-}
-
-/** A must whose line now holds its thing, or lost what the team settled:
- * that opening is over. */
-export function closeMusts(st: MarketingIntakeChatState,
-  floor: MarketingIntakeChatState["floor"],
-  musts: NonNullable<MarketingIntakeChatState["musts"]>,
-  facts: MarketingMustFacts) {
-  for (const [field, m] of Object.entries(musts)) {
-    const at = floor[field];
-    const q = marketingIntakeLine(st.service, field)!;
-    // a needed licence is over on the reader's yes, not on words
-    if (marketingLicenceNeeded(q, st.sector) && !m.ruling) continue;
-    const met = at?.said !== undefined && !unmet(st, field, at.value, facts);
-    if (!m.closed && (met || m.ruling && at?.said === undefined)) {
-      musts[field] = { ...m, closed: true };
-    }
-  }
+  field: string, v: string) {
+  return !!m && !m.closed && !m.ruling && !!m.lack
+    && st.floor[field] === undefined && marketingPlainNone(field, v);
 }
 
 /** Their words on a held line since it was last decided, each once. */

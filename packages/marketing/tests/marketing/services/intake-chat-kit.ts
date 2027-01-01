@@ -133,12 +133,22 @@ export function verdicts(...v: (Verdict | Error)[]) {
     if (x instanceof Error) throw x;
     return { lines: (i.lines ?? []).map((l) =>
       ({ field: l.field, whole: true, ...(l.prove
-        ? { proven: x.proven?.[l.field] ?? "yes" as const } : {}) })), ...x };
+        ? { ...(x.proven?.[l.field] ? { proven: x.proven[l.field] } : {}) }
+        : {}) })), ...x };
   };
   return { reviewer, seen };
 }
 
 export const YES: MarketingIntakeVerdict = { enough: true, gaps: [] };
+/** A yes that also says the licence and the logo file are theirs: a test
+ * whose client holds them says so with this. */
+export const HELD: Verdict = { ...YES,
+  proven: { licence: "yes", logoFiles: "yes" } };
+/** The chat of a client who holds their licence and their logo. */
+export const heldRig: typeof chatRig = (steps, v = [HELD], o) =>
+  chatRig(steps, v, o);
+export const heldReviewer: MarketingIntakeReviewer = (i) =>
+  verdicts(HELD).reviewer(i);
 /** A reviewer that says yes and reads every line whole. */
 export const yesReviewer: MarketingIntakeReviewer = (i) =>
   verdicts(YES).reviewer(i);
@@ -146,14 +156,15 @@ export const yesReviewer: MarketingIntakeReviewer = (i) =>
 export async function chatRig(steps: Script[],
   v: (Verdict | Error)[] = [YES],
   o: { reader?: boolean; logos?: Parameters<typeof worldAnswers>[1];
-    saying?: () => string[] | undefined } = {}) {
+    saying?: () => string[] | undefined;
+    honest?: MarketingIntakeReviewer } = {}) {
   const r = await t9Rig({ site: { world: worldAnswers(worldPages(),
     o.logos ?? {}) } });
   const s = scripted(...steps);
   const rv = verdicts(...v);
   const base = marketingIntakeChat({ ports: r.ports,
     agent: opening(s.agent),
-    reviewer: rv.reviewer, saying: o.saying,
+    reviewer: o.honest ?? rv.reviewer, saying: o.saying,
     ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
       text: new TextDecoder().decode(bytes) }) } : {}) });
   /** The client always names its favourite page, so the references the

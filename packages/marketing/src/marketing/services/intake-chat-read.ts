@@ -9,7 +9,8 @@ import { marketingListed } from "./intake-guards";
 import { marketingIntakeLine } from "./intake-lines";
 import { marketingRulingStands } from "./intake-ruled";
 import { marketingProofFile, marketingProve, marketingProven,
-  marketingUnproven } from "./intake-prove";
+  marketingOutruled, marketingUnproven } from "./intake-prove";
+import { marketingVerdictStands } from "./intake-verdict";
 import { marketingSaidBare } from "./intake-words";
 
 type State = MarketingIntakeChatState;
@@ -84,16 +85,26 @@ function undecided(st: State, next: State, field: string): string {
   return "; tell the client, once, that we look at it with them";
 }
 
-/** The lines still to be read: in hand, and changed since a whole one. */
+/** A line nothing but a verdict over all may keep: a needed licence, the
+ * logo file, a consent, and any line with a must. */
+const legal = (st: State, field: string) =>
+  marketingProve(st, field) !== undefined
+  || st.musts?.[field] !== undefined
+  || marketingIntakeLine(st.service, field)?.answer === "consent";
+
+/** The lines still to be read: in hand and changed since a whole one; a
+ * legal line again whenever anything it rests on changed. */
 export function marketingReadLines(st: State): MarketingClosingLine[] {
+  const fresh = !marketingVerdictStands(st);
   const whole = new Set(st.review?.whole ?? []);
   return Object.entries(st.floor).flatMap(([field, at]) => {
     const q = marketingIntakeLine(st.service, field);
-    // our team's ruling is not the reader's to take back
-    if (!q || whole.has(marketingReadMark(st, field))
-      || marketingRulingStands(st, field) && !at.toRead) {
-      return [];
-    }
+    if (!q) return [];
+    // our team's ruling on another line is not the reader's to take back
+    const done = legal(st, field) ? !fresh && !at.toRead
+      : whole.has(marketingReadMark(st, field))
+        || marketingRulingStands(st, field) && !at.toRead;
+    if (done) return [];
     const names = q.oneOf?.join(", ") ?? (q.ruled
       ? marketingNamesRefusal(field, "?") : undefined);
     const prove = marketingProve(st, field);
@@ -127,7 +138,7 @@ export function marketingReadApply(st: State,
     if (l.prove && a && a.proven !== "yes") {
       by.set(l.field, { ...a, whole: false,
         missing: a.missing?.trim() || "their own word that they have it" });
-    } else if (l.prove && a) by.set(l.field, { ...a, whole: true });
+    }
   }
   const bad = sent.filter((l) => {
     const a = by.get(l.field);
@@ -151,7 +162,8 @@ export function marketingReadApply(st: State,
         && a.value.trim().length <= 600
         ? { ...was, value: a.value.trim() } : was;
       whole.push(marketingReadMark(st, l.field, floor[l.field]!));
-      if (l.prove) next = marketingProven(next, l.field);
+      // only here is a must closed
+      next = marketingProven(next, l.field);
       continue;
     }
     // the licence goes to our team; the logo is asked for, as ever
@@ -160,6 +172,7 @@ export function marketingReadApply(st: State,
         ?? String(marketingIntakeLine(st.service, l.field)!.what));
       if (l.field === "licence") delete next.floor[l.field];
     }
+    if (!l.prove) next = marketingOutruled(next, l.field);
     short.push(`${l.field}: missing ${a.missing!.trim()} (you had saved: ${
       l.saved})${st.floor[l.field]!.toRead
       ? undecided(st, next, l.field) : ""}`);

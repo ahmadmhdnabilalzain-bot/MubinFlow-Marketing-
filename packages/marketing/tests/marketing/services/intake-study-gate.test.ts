@@ -10,7 +10,7 @@ import { marketingBrowser }
 import { marketingNamedPages, marketingStudyFault }
   from "../../../src/marketing/services/intake-study-gate";
 import {
-  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, chatRig,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, heldRig,
 } from "./intake-chat-kit";
 import { PROFILES } from "../site-world";
 
@@ -27,7 +27,7 @@ const ready = (pages: string, brief = BRIEF) => () => ({
   brandSource: BRAND_NONE, ...GUARD, ready: true });
 
 async function run(pages: string, brief = BRIEF) {
-  const rig = await chatRig([() => ({ say: "Hello?" }),
+  const rig = await heldRig([() => ({ say: "Hello?" }),
     ready(pages, brief)]);
   await rig.chat.start(OPEN);
   await rig.chat.reply(CLIENT, `Everything. ${pages}`);
@@ -79,7 +79,7 @@ describe("what was understood", () => {
 
 /** A chat whose browser fails in the given way. */
 async function broken(read: (...a: unknown[]) => Promise<unknown>) {
-  const rig = await chatRig([() => ({ say: "Hello?" }),
+  const rig = await heldRig([() => ({ say: "Hello?" }),
     ready(PAGE, [...BRIEF, understood(PAGE)])]);
   Object.assign(rig.r.ports.site, { read });
   await rig.chat.start(OPEN);
@@ -123,7 +123,7 @@ describe("a page the browser cannot bring never stops the chat", () => {
 describe("a seat that never writes the section", () => {
   it("is tried within the bound, and the chat is held as for any fault",
     async () => {
-      const rig = await chatRig([() => ({ say: "Hello?" }), ready(PAGE)]);
+      const rig = await heldRig([() => ({ say: "Hello?" }), ready(PAGE)]);
       await rig.chat.start(OPEN);
       const before = rig.seen.length;
       const r = await rig.chat.reply(CLIENT, `Everything. ${PAGE}`);
@@ -143,7 +143,7 @@ describe("in an Arabic chat", () => {
     + "الربيع الماضي، كيك حسب الطلب، قطاع الأغذية.";
   /** The gate over a chat whose agent answers in Arabic. */
   const gate = async (heading: string, body: string) => {
-    const rig = await chatRig([() => ({ say: "Hello?" })]);
+    const rig = await heldRig([() => ({ say: "Hello?" })]);
     await rig.chat.start(OPEN);
     const st = { client: CLIENT, order: "o-1", study: null,
       floor: { socialPages: { value: PAGE } },
@@ -195,7 +195,7 @@ describe("a profile as the client writes it", () => {
 
 describe("many pages", () => {
   const gate = async (floorOf: string, brief: string, open: () =>
-    Promise<unknown>) => marketingStudyFault({ ports: (await chatRig(
+    Promise<unknown>) => marketingStudyFault({ ports: (await heldRig(
     [() => ({ say: "Hello?" })])).r.ports, client: CLIENT, order: "o-1" },
   { client: CLIENT, order: "o-1", study: null, turns: [],
     floor: { socialPages: { value: floorOf } },
@@ -218,7 +218,7 @@ describe("the study's limits", () => {
     `page${i}.example`);
   const over = async (floorOf: string, brief: string, open: () =>
     Promise<unknown>, note?: (h: string, t: string) => void) =>
-    marketingStudyFault({ ports: (await chatRig([() => ({ say: "Hi?" })]))
+    marketingStudyFault({ ports: (await heldRig([() => ({ say: "Hi?" })]))
       .r.ports, client: CLIENT, order: "o-1" },
     { client: CLIENT, order: "o-1", study: null, turns: [],
       floor: { socialPages: { value: floorOf } },

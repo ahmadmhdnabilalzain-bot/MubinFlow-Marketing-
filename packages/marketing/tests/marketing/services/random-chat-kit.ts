@@ -3,7 +3,8 @@ import { MARKETING_INTAKE_SERVICES, marketingChatKey,
   type MarketingIntakeChatState }
   from "@payroll/contract";
 import { marketingAskAnswer, marketingAsks, marketingIntakeOpen,
-  marketingReadApply, marketingReadLines, type MarketingStore }
+  marketingReadApply, marketingStandingPrint, marketingReadLines,
+  type MarketingStore }
   from "../../../src/marketing";
 import { marketingFloorOf }
   from "../../../src/marketing/services/intake-chat-floor";
@@ -91,9 +92,12 @@ function ruled(st: St, truth: Map<string, Truth>): St {
     return { ...a, proven: a.whole ? "yes" as const : "no" as const };
   }));
   if ("error" in r) throw new Error(r.error);
-  return { ...r.state, review: { enough: true, gaps: [], later: [],
+  const read = { ...r.state, review: { enough: true, gaps: [], later: [],
     by: "account-manager", briefVersion: 1, scenario: "new", at: AT,
     whole: r.whole } };
+  // the verdict stands on the record as it now is
+  return { ...read, review: { ...read.review,
+    print: marketingStandingPrint(read) } };
 }
 
 const openOf = (st: St, played: Line[]) => {

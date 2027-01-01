@@ -2,6 +2,7 @@
 // given and what they give back, and what the service is built from.
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
+import type { MarketingRecordLine } from "./intake-verdict";
 import type { MarketingSecondSeat } from "./consent-said";
 import type { MarketingClosingAnswer, MarketingClosingLine }
   from "./intake-chat-read";
@@ -101,6 +102,8 @@ export type MarketingIntakeReviewerInput = {
   open?: string[];
   /** The closing read: each line to say whole or not. */
   lines?: MarketingClosingLine[];
+  /** All the client said and our team ruled, oldest first. */
+  record?: MarketingRecordLine[];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
 export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];

@@ -27,8 +27,8 @@ export function marketingRulingsEnded(st: State,
   const musts = { ...st.musts };
   for (const field of over) {
     delete floor[field];
-    const { ruling: _r, ...was } = musts[field]!;
-    musts[field] = { ...was, closed: true };
+    const { ruling: _r, closed: _c, ...was } = musts[field]!;
+    musts[field] = { ...was, opening: (was.opening ?? 0) + 1 };
   }
   return { ...st, floor, musts };
 }

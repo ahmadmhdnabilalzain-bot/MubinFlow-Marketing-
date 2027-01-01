@@ -11,8 +11,8 @@ import { marketingAskRowKey } from "./asked-row";
 import { marketingKeyedId } from "./common";
 import { marketingIntakeLine, marketingLinesMissing }
   from "./intake-lines";
-import { marketingReadMark } from "./intake-chat-read";
-import { marketingLicenceNeeded, marketingProve } from "./intake-prove";
+import { marketingProve } from "./intake-prove";
+import { marketingVerdictStands } from "./intake-verdict";
 
 /** One row for each order, line and opening of the line. */
 export const marketingLegalRowId = (client: string, order: string,
@@ -51,6 +51,14 @@ export function marketingWaitTold(st: MarketingIntakeChatState):
   turns: [...st.turns.slice(0, cut), ...lines, ...st.turns.slice(cut)] };
 }
 
+/** Whether a line this reply asks is one our own text is about to say we
+ * wait for: then ours alone is shown. */
+export const marketingWaitSaid = (st: MarketingIntakeChatState,
+  asking: readonly string[] | undefined) => (asking ?? []).some((line) => {
+  const m = st.musts?.[line];
+  return !!m?.lack && !m.told && !m.closed;
+});
+
 export const marketingMustConsent = (st: MarketingIntakeChatState,
   line: string) =>
   marketingIntakeLine(st.service, line)?.answer === "consent";
@@ -69,8 +77,7 @@ const given = (st: MarketingIntakeChatState, line: string) => {
   if (at?.said === undefined || at.toRead
     || marketingLinesMissing(st).includes(line)) return false;
   return marketingProve(st, line)
-    ? st.review?.whole?.includes(marketingReadMark(st, line)) === true
-    : /\p{Nd}/u.test(at.value);
+    ? marketingVerdictStands(st) : /\p{Nd}/u.test(at.value);
 };
 
 const permitRowId = (client: string, order: string) =>
@@ -139,13 +146,21 @@ export async function marketingMustRows(store: MarketingStore,
   const { client, order } = st;
   for (const [line, m] of Object.entries(st.musts ?? {})) {
     if (m.ruling) continue;
-    const q = marketingIntakeLine(st.service, line)!;
-    const met = marketingLicenceNeeded(q, st.sector) ? m.closed === true
-      : st.floor[line] !== undefined
-        && !marketingLinesMissing(st).includes(line);
+    // done on the verdict that closed it, and on nothing else
+    const met = m.closed === true;
     const r = await store.transaction(client, async (tx) => {
       const id = marketingLegalRowId(client, order, line,
         m.opening);
+      // rows of earlier openings quote words that no longer stand
+      for (let n = 0; n < (m.opening ?? 0); n += 1) {
+        const old = await tx.get(client, "task",
+          marketingLegalRowId(client, order, line, n));
+        if (old.ok && old.record.state === "waiting-for-person") {
+          const w = await tx.replace(client, "task",
+            { ...old.record, state: "done" as const }, old.version);
+          if (!w.ok) return w;
+        }
+      }
       const was = await tx.get(client, "task", id);
       if (!was.ok && was.code !== "not-found") {
         return marketingRefuse("store-failed", was.message);
@@ -155,7 +170,7 @@ export async function marketingMustRows(store: MarketingStore,
           : tx.replace(client, "task", { ...was.record,
             state: "done" as const }, was.version);
       }
-      if (met || m.closed) return marketingOk({});
+      if (met) return marketingOk({});
       const jobs = await tx.list(client, "job", (j) => j.order === order);
       if (!jobs.ok) return marketingRefuse("store-failed", jobs.message);
       const row = rowOf(client, id, at,

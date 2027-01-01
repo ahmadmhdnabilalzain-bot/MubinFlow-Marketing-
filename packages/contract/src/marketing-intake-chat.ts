@@ -136,7 +136,10 @@ export const MarketingIntakeReview = z.strictObject({
   scenario: MarketingIntakeScenario, at: Timestamp,
   /** The lines read whole, each with a mark of what it then held. */
   // bound: id: a line's field and a sha256
-  whole: z.array(z.string().max(130)).optional() });
+  whole: z.array(z.string().max(130)).optional(),
+  /** The print of all that stood when this was given. */
+  // bound: id: a sha256
+  print: z.string().max(64).optional() });
 export type MarketingIntakeReview = z.infer<typeof MarketingIntakeReview>;
 
 /** What a website visitor is to do, in the client's order, each with
@@ -216,7 +219,8 @@ export const MarketingIntakeChatState = z.strictObject({
     ruling: z.strictObject({ row: marketingData(60),
       by: marketingData(40), answer: WHOLE,
       // what it was given on
-      value: WHOLE, said: marketingData(200) }).optional()
+      value: WHOLE, said: marketingData(200),
+      at: z.string().optional() }).optional()
   })).optional(),
   /** We asked "is this your logo?" of this upload, at this turn. */
   askedLogo: z.strictObject({ ref: boundedData(200, "id"),

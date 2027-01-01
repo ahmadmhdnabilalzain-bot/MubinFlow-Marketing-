@@ -6,9 +6,10 @@ import {
 } from "@payroll/contract";
 import {
   marketingListMissing, marketingReadApply, marketingReadLines,
+  marketingStandingPrint,
 } from "../../../src/marketing";
 import {
-  BRAND_NONE, BRIEF, chatRig, GUARD, inFull, NEW_FLOOR, READBACK, YES,
+  BRAND_NONE, BRIEF, chatRig, GUARD, HELD, inFull, NEW_FLOOR, READBACK, YES,
 } from "./intake-chat-kit";
 import { rig } from "./kit.js";
 import { valueOf, giveList, SHAPED } from "./list-kit";
@@ -70,14 +71,18 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
       expect(got.short).toEqual([]);
       expect(await marketingListMissing(store, "client-read",
         service as never)).toEqual([]);
-      const read = { ...got.state, review: { whole: got.whole } } as never;
+      const review = { whole: got.whole,
+        print: marketingStandingPrint(got.state) };
+      const read = { ...got.state, review } as never;
       expect(marketingReadLines(read)).toEqual([]);
       const one = lines[0]!.field;
-      const changed = { ...got.state, review: { whole: got.whole },
+      const changed = { ...got.state, review,
         floor: { ...got.state.floor, [one]: { value: "new words",
           at: r.record.startedAt, said: "0" } } } as never;
-      expect(marketingReadLines(changed).map((l) => l.field))
-        .toEqual([one]);
+      // the changed line, and the legal ones again
+      const again = marketingReadLines(changed).map((l) => l.field);
+      expect(again).toContain(one);
+      expect(again.length).toBeLessThan(lines.length);
     });
 
   it("no payment while a line's value has no yes from the reader",
@@ -148,7 +153,7 @@ describe("in the chat", () => {
     const h = await chatRig([() => ({ say: "What does the business do?" }),
       () => ready,
       () => ({ say: "What are your prices?" }), () => again],
-    [halfOffer, YES]);
+    [halfOffer, HELD]);
     await h.chat.start({ client: "demo-bakery", order: "o-1",
       service: "website" });
     const a = await h.chat.reply("demo-bakery", "Here is all of it.");
@@ -158,9 +163,12 @@ describe("in the chat", () => {
       .toMatch(/offer: missing the prices/);
     const b = await h.chat.reply("demo-bakery", "Cakes from AED 90.");
     expect(b.ok && b.state.ready).toBe(true);
-    expect(h.reviews.at(-1)!.lines!.map((l) => l.field)).toEqual(["offer"]);
+    // the changed line, and the legal ones again: a verdict is over all
+    const reread = h.reviews.at(-1)!.lines!;
+    expect(reread.map((l) => l.field)).toContain("offer");
+    expect(reread.length).toBeLessThan(NEW_FLOOR.length / 2);
     // the client's words went whole to the reader
-    expect(h.reviews.at(-1)!.lines![0]!.said.join(" "))
+    expect(reread.find((l) => l.field === "offer")!.said.join(" "))
       .toContain("Cakes from AED 90.");
   });
 

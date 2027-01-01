@@ -8,6 +8,8 @@ const UPLOADS_HELD = 40;
 // own site for an upgrade, a second agent's recorded yes on the brief
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
+import { marketingStandingPrint, marketingVerdictStands }
+  from "./intake-verdict";
 import { marketingLinesAsked } from "./intake-lines";
 import { marketingMustRuled } from "./must-rulings";
 import { marketingHolding } from "./chat-once";
@@ -168,6 +170,20 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("too-many", `a chat keeps ${UPLOADS_HELD} `
           + "files; nothing was taken");
       }
+      // what they said, and that a file came, are on file before it is read
+      const safe = marketingScrubbed(words);
+      const note = (texts: string[]) => marketingHolding(texts.map((text) =>
+        ({ from: "client" as const, text, at })), d.saying?.());
+      const came = { ...held.record, ready: false,
+        turns: [...held.record.turns, ...note([
+          ...marketingWordParts(safe.words), ...marketingPackNotes(
+            [`[the client sent: ${files.map((f) =>
+              marketingChatClean(f.name) || "file").join(", ")}]`])])] };
+      const filed = await save(came, held.record);
+      if (!filed.ok) return marketingRefuse("store-failed", filed.message);
+      const on = await load(ref);
+      if (!on.ok) return marketingRefuse("store-failed", on.message);
+      const st = on.record;
       const ups: MarketingIntakeUpload[] = [];
       d.step?.("reading-files");
       let fault: unknown;
@@ -179,14 +195,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const notes = ups.map((u) => `[the client uploaded ${u.name}: ${
         u.read ? u.summary : marketingUnreadNote(u)}]`);
-      const safe = marketingScrubbed(words);
-      const texts = [...marketingWordParts(safe.words),
-        ...marketingPackNotes(notes)];
-      const st = held.record;
       await marketingProfileLinks(d.profile, st, safe.words);
       return advance({ ...st, uploads: [...st.uploads, ...ups],
-        turns: [...st.turns, ...marketingHolding(texts.map((text) =>
-          ({ from: "client" as const, text, at })), d.saying?.())] }, st,
+        turns: [...st.turns, ...note(marketingPackNotes(notes))] }, st,
       safe.seen, fault);
     },
     /** The agent tries again after it was refused or gave no answer,
@@ -243,7 +254,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!st.ready && st.turns.at(-1)?.from === "client") {
         return marketingRefuse("not-ready", MARKETING_UNANSWERED);
       }
-      if (!st.ready || problems.length > 0) {
+      if (!st.ready || problems.length > 0 || !marketingVerdictStands(st)) {
         // the client is told by name what is still missing
         const owed = problems.filter((p) => p.startsWith("still needed"));
         return marketingRefuse("not-ready", [MARKETING_NOT_YET,
@@ -268,13 +279,16 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
         yes, st.orderForm, agreed)) return marketingRefuse("store-failed",
         "your yes was not kept: say yes again");
-      return keep({ ...st, status: "confirmed", confirmedAt: at,
+      const agreedState: typeof st = { ...st, status: "confirmed",
+        confirmedAt: at,
         confirmedLines: marketingLinesAsked(st),
         briefYes: { order: st.order, ...yes },
         deliverables: { ...list, confirmedAt: at,
           confirmedSha256: marketingDeliverablesHash(list.list) },
-        turns: [...st.turns, { from: "client", text: said, at }] },
-      held.record);
+        turns: [...st.turns, { from: "client", text: said, at }] };
+      // their yes is the one thing added to what the verdict read
+      return keep({ ...agreedState, review: { ...st.review!,
+        print: marketingStandingPrint(agreedState) } }, held.record);
     },
     /** One click on Approve: the same as typing yes. */
     approve(client: string, shown?: MarketingShownList,

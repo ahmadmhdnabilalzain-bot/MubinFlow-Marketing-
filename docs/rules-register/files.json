@@ -31019,12 +31019,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-floor.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "// an unmet value said again is the second time, never ",
-    "skipped ⏎ // refused again: our team's row, as for any ",
-    "must"
+    "/** An open must given again from newer words is filed ",
+    "anew with them. */ ⏎ // an unmet value said again is the ",
+    "second time, never skipped"
    ],
    "check": "code",
    "evidence": [
@@ -31111,7 +31111,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-read.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// The closing read before payment: each line with what it ",
@@ -31316,7 +31316,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-floor-line.ts",
-   "rules": 7,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// in hand and the row of a must. ⏎ /** The must this ",
@@ -31391,6 +31391,21 @@
     "// at first. A secret is refused and never stored; the ",
     "refusal names ⏎ // the kinds found, never the secrets. ",
     "Card numbers keep their own"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-late-read.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// so its row never waits for the seat to call the brief ",
+    "ready. It can"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31476,6 +31491,37 @@
    "words": [
     "/** The text cut into parts of at most `size` characters, ",
     "at line ends"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-prove.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "/** What the reader must answer of this line, or nothing. ",
+    "*/ ⏎ // an open row is renewed by newer words, never left ",
+    "quoting the old"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-ruled.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Any later words of the client on its line end it: the ",
+    "line, its must,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31605,6 +31651,20 @@
    "words": [
     "/** Most characters kept from one file, at most 2000. ",
     "Default 2000. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-verdict.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* quotes their own words, never the seat's value. */"
    ],
    "check": "review",
    "reasonKey": "guidance",

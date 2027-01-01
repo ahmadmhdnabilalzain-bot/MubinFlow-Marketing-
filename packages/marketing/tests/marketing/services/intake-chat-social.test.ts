@@ -17,7 +17,7 @@ import {
 } from "../../../src/marketing/services/intake-chat-social";
 import { t9Rig } from "./t9-kit";
 import {
-  allOf, opening, scripted, STORY, type Script, yesReviewer,
+  allOf, opening, scripted, STORY, type Script, heldReviewer,
 } from "./intake-chat-kit";
 
 const CLIENT = "demo-bakery";
@@ -62,7 +62,7 @@ async function rig(steps: Script[]) {
   const form = formPort();
   const base = marketingIntakeChat({ ports: r.ports,
     agent: opening(s.agent),
-    reviewer: yesReviewer, social: form.port });
+    reviewer: heldReviewer, social: form.port });
   const chat = { ...base, reply: (w: string) =>
     base.reply(REF, `${w} ${LIKE} ${STORY}`) };
   return { chat, form, seen: s.seen, base };
@@ -120,7 +120,7 @@ describe("the social chat", () => {
     async () => {
       const r = await t9Rig({});
       const chat = marketingIntakeChat({ ports: r.ports,
-        agent: async () => ({ say: "hi" }), reviewer: yesReviewer });
+        agent: async () => ({ say: "hi" }), reviewer: heldReviewer });
       expect((await chat.start(OPEN)).ok).toBe(true);
     });
 

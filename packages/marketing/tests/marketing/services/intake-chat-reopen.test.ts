@@ -4,7 +4,7 @@
 // client must type the confirming word again before a new hand-over.
 import { describe, expect, it } from "vitest";
 import {
-  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, chatRig,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, heldRig,
 } from "./intake-chat-kit";
 
 const OPEN = { client: CLIENT, order: "o-1", service: "website" as const };
@@ -19,7 +19,7 @@ const first = fin(`We deliver: ${GUARD.deliverables.join(", ")}.`,
 
 /** A chat confirmed and handed over, then two scripted turns. */
 async function handed(more: (() => object)[] = []) {
-  const rig = await chatRig([ask("Hi"), first, fin(READ2, LIST2),
+  const rig = await heldRig([ask("Hi"), first, fin(READ2, LIST2),
     ...more] as never);
   await rig.chat.start(OPEN);
   await rig.chat.reply(CLIENT, "everything");
@@ -31,7 +31,7 @@ async function handed(more: (() => object)[] = []) {
 
 describe("reopen", () => {
   it("refuses an unknown chat and one never confirmed", async () => {
-    const rig = await chatRig([ask("Hi"), first]);
+    const rig = await heldRig([ask("Hi"), first]);
     expect(await rig.chat.reopen("nobody", "x")).toMatchObject({
       ok: false, code: "no-chat" });
     await rig.chat.start(OPEN);
@@ -41,7 +41,7 @@ describe("reopen", () => {
   });
   it("opens a confirmed chat: confirmation cleared, history kept",
     async () => {
-      const rig = await chatRig([ask("Hi"), first, fin(READ2, LIST2)]);
+      const rig = await heldRig([ask("Hi"), first, fin(READ2, LIST2)]);
       await rig.chat.start(OPEN);
       await rig.chat.reply(CLIENT, "everything");
       await rig.chat.confirm(CLIENT, "Confirmed");

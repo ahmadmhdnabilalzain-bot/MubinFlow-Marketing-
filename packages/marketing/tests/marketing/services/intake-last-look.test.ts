@@ -10,7 +10,8 @@ import { marketingFloorOf }
   from "../../../src/marketing/services/intake-chat-floor";
 import { marketingIntakeKnown, marketingIntakeSet }
   from "../../../src/marketing/services/intake-chat-sets";
-import { BRAND_NONE, BRIEF, chatRig, CLIENT, GUARD, NEW_FLOOR, READBACK, YES,
+import { BRAND_NONE, BRIEF, chatRig, heldRig, CLIENT, GUARD, NEW_FLOOR,
+  READBACK, YES,
   type Verdict } from "./intake-chat-kit";
 
 type St = MarketingIntakeChatState;
@@ -61,7 +62,7 @@ type Step = () => unknown;
 /** A website chat the reviewer passed, before the client's yes. */
 async function ready(...after: Step[]) {
   const steps = [() => ({ say: "Tell me." }), () => READY, ...after];
-  const h = await chatRig(steps as never);
+  const h = await heldRig(steps as never);
   await h.chat.start({ client: CLIENT, order: "o-1", service: "website" });
   const r = await h.chat.reply(CLIENT, "Here is everything.");
   if (!r.ok) throw new Error(r.message);

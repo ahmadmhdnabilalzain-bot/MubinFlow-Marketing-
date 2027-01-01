@@ -2,7 +2,7 @@
 import { marketingChatKey } from "@payroll/contract";
 import {
   marketingBriefHash, marketingIntakeOpen, marketingReadApply,
-  marketingReadLines, type MarketingStore,
+  marketingStandingPrint, marketingReadLines, type MarketingStore,
 } from "@payroll/marketing/marketing";
 import { attachLogo, valueOf }
   from "../../marketing/tests/marketing/services/list-kit";
@@ -36,6 +36,7 @@ export async function giveList(store: MarketingStore, client: string,
   if ("error" in read) throw new Error(read.error);
   st.review = { enough: true, gaps: [], later: [], by: "account-manager",
     briefVersion: 1, scenario: "new", at: AT, whole: read.whole };
+  st.review.print = marketingStandingPrint(st);
   st.briefYes = { order, at: AT, by: client, hash: marketingBriefHash(st) };
   const key = marketingChatKey(client, service);
   const had = await store.get(client, "intake-chat", key);

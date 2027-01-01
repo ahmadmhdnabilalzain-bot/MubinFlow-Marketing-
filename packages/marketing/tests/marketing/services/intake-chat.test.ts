@@ -12,7 +12,7 @@ import {
 } from "../../../src/marketing";
 import {
   BRAND_NONE, BRAND_OWN, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, SITE,
-  UPGRADE_FLOOR, YES, chatRig,
+  UPGRADE_FLOOR, YES, chatRig, heldRig, HELD,
 } from "./intake-chat-kit";
 
 const OPEN = { client: CLIENT, order: "o-1", service: "website" as const };
@@ -30,7 +30,7 @@ async function ready(rig: Awaited<ReturnType<typeof chatRig>>) {
 describe("the floor", () => {
   it("refuses ready while a floor fact is missing, and does not ask "
     + "the reviewer", async () => {
-    const rig = await chatRig([ask("Hello, what do you do?"),
+    const rig = await heldRig([ask("Hello, what do you do?"),
       () => ({ say: `Done? ${READBACK}`, ready: true, brief: BRIEF,
         ...GUARD, floor: [NEW_FLOOR[0]!, NEW_FLOOR[2]!] }),
       ask("And the language?")]);
@@ -43,7 +43,7 @@ describe("the floor", () => {
     expect((await rig.chat.confirm(CLIENT, "Confirmed")).ok).toBe(false);
   });
   it("records nothing before the client speaks", async () => {
-    const rig = await chatRig([
+    const rig = await heldRig([
       () => ({ say: "Hi", floor: [NEW_FLOOR[0]!] }), ask("Hi")]);
     const s = await rig.chat.start(OPEN);
     expect(s.ok && s.state.floor).toEqual({});
@@ -51,14 +51,14 @@ describe("the floor", () => {
   });
   it("takes only floor facts there; the rest goes in the brief",
     async () => {
-      const rig = await chatRig([ask("Hello"), () => ({ say: "y",
+      const rig = await heldRig([ask("Hello"), () => ({ say: "y",
         floor: [{ field: "colour", value: "gold" }] }), ask("z")]);
       await rig.chat.start(OPEN);
       await rig.chat.reply(CLIENT, "hello");
       expect(rig.seen[2]!.notice).toMatch(/not a field of the questions/);
     });
   it("sends a run of questions back to the agent (5dq)", async () => {
-    const rig = await chatRig([ask("Who? What? Why? Where?"),
+    const rig = await heldRig([ask("Who? What? Why? Where?"),
       ask("Who buys it?")]);
     const s = await rig.chat.start(OPEN);
     expect(s.ok && s.say).toBe("Who buys it?");
@@ -68,7 +68,7 @@ describe("the floor", () => {
 describe("a new site (no site, no survey)", () => {
   it("hands over with the reviewer's yes and the client's confirm",
     async () => {
-      const rig = await chatRig([ask("Tell me about the business."),
+      const rig = await heldRig([ask("Tell me about the business."),
         () => fin]);
       const st = await ready(rig);
       expect(st).toMatchObject({ scenario: "new", ready: true });
@@ -90,7 +90,7 @@ describe("an upgrade (the site is surveyed)", () => {
   const give = UPGRADE_FLOOR;
   it("runs the survey when the site is given and shows the agent its "
     + "facts; the study is in the signed intake", async () => {
-    const rig = await chatRig([ask("Do you have a site?"),
+    const rig = await heldRig([ask("Do you have a site?"),
       () => ({ say: "Looking.", floor: give, brief: BRIEF }),
       () => ({ say: `Confirm? ${READBACK}`, ready: true, brief: BRIEF,
         brandSource: BRAND_OWN, ...GUARD })]);
@@ -107,7 +107,7 @@ describe("an upgrade (the site is surveyed)", () => {
   });
   it("cannot hand over a record that has the site but no survey",
     async () => {
-      const rig = await chatRig([ask("x"), () => fin]);
+      const rig = await heldRig([ask("x"), () => fin]);
       const st = await ready(rig);
       const bad = { ...st, floor: { ...st.floor, site: { value: SITE,
         at: st.floor["site"]!.at } }, scenario: "upgrade" as const };
@@ -116,7 +116,7 @@ describe("an upgrade (the site is surveyed)", () => {
     });
   it("says plainly when the site cannot be read, and goes on",
     async () => {
-      const rig = await chatRig([ask("Site?"), () => ({ say: "ok",
+      const rig = await heldRig([ask("Site?"), () => ({ say: "ok",
         floor: [...NEW_FLOOR.slice(0, 2), { field: "site",
           value: "https://no-such-site.example/" }], brief: BRIEF }),
       ask("What went wrong with it?")]);
@@ -129,12 +129,13 @@ describe("an upgrade (the site is surveyed)", () => {
 describe("the reviewer's gate", () => {
   it("sends its gaps back to the agent, which asks in its own words",
     async () => {
-      const rig = await chatRig([ask("Business?"), () => fin,
+      const rig = await heldRig([ask("Business?"), () => fin,
         () => ({ say: "One more thing: do you have photos?" }),
         () => ({ ...fin, say: `Now? ${READBACK}`,
           words: "The client has photos." })],
-      [{ enough: false, gaps: ["no photos or words held"] },
-        { ...YES, words: "Photos are held now." }]);
+      [{ ...HELD, enough: false,
+        gaps: ["no photos or words held"] },
+        { ...HELD, words: "Photos are held now." }]);
       await rig.chat.start(OPEN);
       const a = await rig.chat.reply(CLIENT, "all of it");
       expect(a.ok && a.say).toBe("One more thing: do you have photos?");
@@ -147,10 +148,10 @@ describe("the reviewer's gate", () => {
     });
   it("will not hand over or confirm without a recorded yes, and a "
     + "later change of the brief takes the yes away", async () => {
-    const rig = await chatRig([ask("x"), () => fin, () => ({
+    const rig = await heldRig([ask("x"), () => fin, () => ({
       say: "I changed a heading.", brief: [{ heading: "Pages wanted",
         text: "Home, shop, blog." }] }), () => fin],
-    [YES]);
+    [HELD]);
     await ready(rig);
     const c = await rig.chat.reply(CLIENT, "add a blog");
     expect(c.ok && c.state.ready).toBe(false);
@@ -159,7 +160,7 @@ describe("the reviewer's gate", () => {
     expect(rig.reviews).toHaveLength(1);
   });
   it("refuses loudly when the reviewer fails", async () => {
-    const rig = await chatRig([ask("x"), () => fin],
+    const rig = await heldRig([ask("x"), () => fin],
       [new Error("reviewer down") as never]);
     await rig.chat.start(OPEN);
     const r = await rig.chat.reply(CLIENT, "all");
@@ -167,7 +168,7 @@ describe("the reviewer's gate", () => {
     expect((r as { message: string }).message).toMatch(/reviewer down/);
   });
   it("closes the chat after the client confirms", async () => {
-    const rig = await chatRig([ask("x"), () => fin]);
+    const rig = await heldRig([ask("x"), () => fin]);
     await ready(rig);
     await rig.chat.confirm(CLIENT, "Confirmed");
     expect(await rig.chat.reply(CLIENT, "wait")).toMatchObject({
@@ -177,8 +178,8 @@ describe("the reviewer's gate", () => {
 
 describe("uploads", () => {
   it("keeps the file, reads it and tells the agent", async () => {
-    const rig = await chatRig([ask("Hi"), ask("Thanks for the list.")],
-      [YES], { reader: true });
+    const rig = await heldRig([ask("Hi"), ask("Thanks for the list.")],
+      [HELD], { reader: true });
     await rig.chat.start(OPEN);
     const r = await rig.chat.upload(CLIENT, [{ name: "products.csv",
       bytes: new TextEncoder().encode("cake,60\nbread,12") }], "my list");
@@ -189,7 +190,7 @@ describe("uploads", () => {
       /uploaded products.csv: cake,60/);
   });
   it("says so when no reader can read the file", async () => {
-    const rig = await chatRig([ask("Hi"), ask("Could you send it as a "
+    const rig = await heldRig([ask("Hi"), ask("Could you send it as a "
       + "list?")]);
     await rig.chat.start(OPEN);
     const r = await rig.chat.upload(CLIENT, [{ name: "a.png",
@@ -202,7 +203,7 @@ describe("uploads", () => {
 
 describe("the signing refuses what the gates did not pass", () => {
   const sign = async () => {
-    const rig = await chatRig([ask("x"), () => fin]);
+    const rig = await heldRig([ask("x"), () => fin]);
     const st = await ready(rig);
     const at = "2026-12-16T10:00:00.000Z";
     return { rig, st, at,
@@ -251,7 +252,7 @@ describe("the signing refuses what the gates did not pass", () => {
   });
   it("drops the survey when the client says there is no site after "
     + "all", async () => {
-    const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+    const rig = await heldRig([ask("Site?"), () => ({ say: "Looking.",
       floor: UPGRADE_FLOOR }), ask("I see your pages."),
     () => ({ say: "Ah, none?", floor: [{
       field: "site", value: "none" }] })]);
@@ -265,7 +266,7 @@ describe("the signing refuses what the gates did not pass", () => {
 
 describe("the brand source (LEDGER 4lu)", () => {
   it("is needed before the brief goes to the reviewer", async () => {
-    const rig = await chatRig([ask("x"), () => ({ ...fin,
+    const rig = await heldRig([ask("x"), () => ({ ...fin,
       brandSource: undefined }), ask("Do you have a logo?")]);
     await rig.chat.start(OPEN);
     const r = await rig.chat.reply(CLIENT, "all");
@@ -276,7 +277,7 @@ describe("the brand source (LEDGER 4lu)", () => {
   it("refuses an existing brand the client did not confirm, or with no "
     + "logo", async () => {
     const bad = { ...BRAND_OWN, confirmedByClient: false };
-    const rig = await chatRig([ask("x"), () => ({ ...fin,
+    const rig = await heldRig([ask("x"), () => ({ ...fin,
       brandSource: bad }), ask("Can you confirm the logo?")]);
     await rig.chat.start(OPEN);
     await rig.chat.reply(CLIENT, "all");
@@ -286,7 +287,7 @@ describe("the brand source (LEDGER 4lu)", () => {
   it("is never none on an upgrade unless the survey found no logo",
     async () => {
       const give = UPGRADE_FLOOR;
-      const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+      const rig = await heldRig([ask("Site?"), () => ({ say: "Looking.",
         floor: give, brief: BRIEF }), ask("I see your site."),
       () => ({ say: `Do you have a logo? ${READBACK}`,
         brandSource: BRAND_NONE, ...GUARD, ready: true }),
@@ -297,11 +298,13 @@ describe("the brand source (LEDGER 4lu)", () => {
       expect(r.ok && r.state.ready).toBe(false);
       expect(rig.seen.at(-1)!.notice ?? "").toMatch(
         /a client with a site has a logo/);
-      expect(rig.reviews).toHaveLength(0);
+      // no brief is judged; a licence left unread is all that is asked
+      expect(rig.reviews.filter((i) => (i.lines?.length ?? 0) !== 1))
+        .toHaveLength(0);
     });
   it("is carried by the signed intake, existing or none", async () => {
     for (const b of [BRAND_NONE, BRAND_OWN]) {
-      const rig = await chatRig([ask("x"), () => ({ ...fin,
+      const rig = await heldRig([ask("x"), () => ({ ...fin,
         brandSource: b })]);
       await ready(rig);
       await rig.chat.confirm(CLIENT, "Confirmed");
@@ -314,10 +317,11 @@ describe("the brand source (LEDGER 4lu)", () => {
 describe("the reviewer's list and how a turn is read", () => {
   it("keeps every blocking gap, and a later list that does "
     + "not block", async () => {
-    const rig = await chatRig([ask("x"), () => fin, () => ({
+    const rig = await heldRig([ask("x"), () => fin, () => ({
       say: "One thing.", brief: BRIEF }), () => ({ ...fin,
       words: "The four points are in the brief." })],
-    [{ enough: false, gaps: ["a", "b", "c", "d"], later: ["e"] }, {
+    [{ ...HELD, enough: false, gaps: ["a", "b", "c", "d"],
+      later: ["e"] }, { ...HELD,
       enough: true, gaps: [], later: ["nice photos"],
       words: "They are all there." }]);
     await rig.chat.start(OPEN);
@@ -340,7 +344,7 @@ describe("the reviewer's list and how a turn is read", () => {
 describe("the site comes first (LEDGER 4lz)", () => {
   it("takes no brief item, brand or ready before `site` is recorded",
     async () => {
-      const rig = await chatRig([ask("Hello"), () => ({ say: "Pages?",
+      const rig = await heldRig([ask("Hello"), () => ({ say: "Pages?",
         brief: BRIEF }), () => ({ say: "Ready?", brandSource: BRAND_NONE }),
       ask("Do you have a website?")]);
       await rig.chat.start(OPEN);
@@ -351,7 +355,7 @@ describe("the site comes first (LEDGER 4lz)", () => {
     });
   it("lets the same turn record the site and the brief, and runs no "
     + "survey before the site", async () => {
-    const rig = await chatRig([ask("Do you have a website?"),
+    const rig = await heldRig([ask("Do you have a website?"),
       () => ({ say: "Noted.", floor: [NEW_FLOOR[2]!], brief: BRIEF })]);
     await rig.chat.start(OPEN);
     expect((await rig.r.ports.store.get(CLIENT, "site-survey", CLIENT)).ok)
@@ -364,7 +368,7 @@ describe("the site comes first (LEDGER 4lz)", () => {
   it("refuses an upgrade brand whose logo has no origin", async () => {
     const give = UPGRADE_FLOOR;
     const noOrigin = { ...BRAND_OWN, logo: { file: "logo.svg" } };
-    const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+    const rig = await heldRig([ask("Site?"), () => ({ say: "Looking.",
       floor: give }), ask("I see the site."), () => ({ ...fin, floor: [],
       brandSource: noOrigin }), ask("Is the logo from you or the site?")]);
     await rig.chat.start(OPEN);
@@ -400,8 +404,8 @@ describe("the logo the survey found (LEDGER 4lx, 4lz-a)", () => {
   const give = UPGRADE_FLOOR;
   it("is in the study with its address, and a finding for the agent",
     async () => {
-      const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
-        floor: give }), ask("I see your logo.")], [YES], { logos: {
+      const rig = await heldRig([ask("Site?"), () => ({ say: "Looking.",
+        floor: give }), ask("I see your logo.")], [HELD], { logos: {
         logos: [{ address: `${SITE}logo.svg`, hint: "header-image" }] } });
       await rig.chat.start(OPEN);
       const r = await rig.chat.reply(CLIENT, SITE);
@@ -413,10 +417,10 @@ describe("the logo the survey found (LEDGER 4lx, 4lz-a)", () => {
     + "found no logo AND the client said so in the chat", async () => {
     const run = async (logos: { address: string; hint: "icon" }[],
       noLogo: boolean) => {
-      const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+      const rig = await heldRig([ask("Site?"), () => ({ say: "Looking.",
         floor: give, brief: BRIEF }), ask("I see."), () => ({ ...fin,
         floor: [], brandSource: BRAND_NONE, noLogo }),
-      ask("Is that your logo?")], [YES], { logos: { logos } });
+      ask("Is that your logo?")], [HELD], { logos: { logos } });
       await rig.chat.start(OPEN);
       await rig.chat.reply(CLIENT, SITE);
       const r = await rig.chat.reply(CLIENT, "I have no logo");
@@ -436,7 +440,7 @@ const pack = (f: string) => readFileSync(new URL(
 describe("two scenarios, two sets of questions (LEDGER 4ls)", () => {
   it("the code asks different things of an upgrade and a new site",
     async () => {
-      const rig = await chatRig([ask("x"), () => fin]);
+      const rig = await heldRig([ask("x"), () => fin]);
       const st = await ready(rig);
       const asUpgrade = { ...st, scenario: "upgrade" as const,
         floor: { ...st.floor, site: { value: SITE,
@@ -472,10 +476,10 @@ describe("an upgrade asks for the original logo file (4lz-a)", () => {
     const own = (from: "client-upload" | "current-site") => ({
       ...BRAND_OWN, logo: { file: "logo.svg", from } });
     for (const from of ["client-upload", "current-site"] as const) {
-      const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+      const rig = await heldRig([ask("Site?"), () => ({ say: "Looking.",
         floor: give, brief: BRIEF }), ask("I see the site."),
       () => ({ ...fin, floor: [], brandSource: own(from) }),
-      ask("Is that your logo?")], [YES]);
+      ask("Is that your logo?")], [HELD]);
       await rig.chat.start(OPEN);
       await rig.chat.reply(CLIENT, SITE);
       const r = await rig.chat.reply(CLIENT, "use my logo");
