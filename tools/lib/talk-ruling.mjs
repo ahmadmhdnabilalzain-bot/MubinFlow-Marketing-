@@ -112,8 +112,9 @@ const haveRead = (reply) => {
 };
 
 /** The manager's answer to `who`'s question on the ruling, or LATER. */
-const answered = (now, spec, shown, file, read = ruleOf, asked) => askUntil(
-  now, now.ruler,
+const answered = (now, spec, shown, file, read = ruleOf, asked,
+  who = now.ruler) => askUntil(
+  now, who,
   async () => asRuling(() => spec.rule(shown), await workNow(spec), asked),
   (x) => read(x) ?? undefined,
   () => file(now));
@@ -340,20 +341,24 @@ export function failedTries(t) {
     ...out.map((why, i) => `try ${i + 1}: ${why}`)].join('; ');
 }
 
-/** The one above reads `made` in the silent asker's place: its yes or no
- * goes through the caller's own check, so a yes applies the work and a no
- * is a try, as the asker's own would. The ruling itself is not ruled
- * again. */
+/** The engine's reader, and no other seat, reads `made` in the silent
+ * asker's place: its yes or no goes through the caller's own check, so a
+ * yes applies the work and a no is a try, as the asker's own would. The
+ * ruling itself is not ruled again. */
 async function forAsker(r, t, spec, at, file, act, made) {
   const now = structuredClone(t);
+  const who = r.marketingTalkReader(t);
   const q = await readAsk(now, made.words);
-  const got = await answered(now, spec, q.shown, file, ruleOf, q.ask);
+  // the seat run is the one its talk's ruler names
+  const got = await answered(now, spec, { ...q.shown, ruler: who }, file,
+    ruleOf, q.ask, who);
   if (got === LATER) return LATER;
   if (!got) {
-    return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
+    return holding(now, at, who, `${NO_WORD_ON_WORK}${t.to}.`,
       { silent: true });
   }
-  const yes = await inPlaceOfAsker({ yes: got.stands, words: got.words },
+  const yes = await inPlaceOfAsker(
+    { yes: got.stands, words: got.words, by: who },
     () => act.check(now, made.words));
   if (yes) return r.marketingTalkActed(now, made, at());
   return unmet(now, undefined, at(), spent(now));

@@ -5,6 +5,8 @@
 import { arrived } from './answer-arrived.mjs';
 import { askUntil, BROKE, recorded, stillWaits } from './talk-ask.mjs';
 import { sinceRelease } from './talk-manager.mjs';
+import { isSilence } from './seat-silence.mjs';
+import { Unpointed } from './talk-door.mjs';
 import { silentHeld } from './talk-ruling.mjs';
 import { readSaid, saidWords } from './strict-answer.mjs';
 import { LATER } from './talks.mjs';
@@ -13,13 +15,14 @@ import { UsageRefusal } from './usage.mjs';
 /** True where the fault is our own: it is never taken for silence. */
 export const ours = (e) => e instanceof UsageRefusal || e?.ours === true;
 
-/** `ask()`, or BROKE where the call broke. */
+/** `ask()`; '', a reply that cannot be read, where the seat said nothing or
+ * its reply was turned back for its points; BROKE where the call broke. */
 export const quiet = async (ask) => {
   try {
     return await ask();
   } catch (e) {
     if (ours(e)) throw e;
-    return BROKE;
+    return isSilence(e) || e instanceof Unpointed ? '' : BROKE;
   }
 };
 
