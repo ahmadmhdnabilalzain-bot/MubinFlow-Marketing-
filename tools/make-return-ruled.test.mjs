@@ -9,6 +9,7 @@ import { mock, test } from 'node:test';
 import { BAKERY_AR } from './fixtures/talk-probe-samples.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { talkProblems } from './lib/talks.mjs';
+import { reopenHeld } from './talk-reopen.mjs';
 import {
   briefInput, inOrder, openOrder, read, readText, says, signs, submits,
   workdir, write, writesRead,
@@ -75,7 +76,7 @@ async function play(name, ...runs) {
     const got = [];
     for (const steps of runs) {
       const from = tasks.length;
-      await make('client-brief', steps(read(file)));
+      await make('client-brief', steps(read(file), at));
       got.push({ talk: JSON.parse(fs.readFileSync(at, 'utf8'))[0],
         tasks: tasks.slice(from), out: out.splice(0).join('\n') });
     }
@@ -191,3 +192,44 @@ test('an unchanged business read holds', async () => {
   assert.ok(!r.order.businessRead, r.out);
   assert.match(r.out, /make-held/);
 });
+
+test('a silent returner: the new version waits, and is not made again',
+  async (t) => {
+    mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    t.after(() => mock.timers.reset());
+    const later = (...steps) => () => {
+      mock.timers.setTime(Date.now() + 400 * 60_000);
+      return steps;
+    };
+    const sign = signs('demo-bakery', 'client-brief', 'pass', 5);
+    const [a, b, c] = await play('ruled-silent',
+      (o) => [...toRuling(o), anew(o, 5), says('')],
+      later(sign, says('')), later(answer(true)));
+    assert.ok(!a.talk.acted && !b.talk.acted, b.out);
+    assert.equal(told(b) + told(c), 0, 'the maker is not asked again');
+    assert.ok(c.talk.acted, c.out);
+    assert.deepEqual(talkProblems([c.talk]), []);
+  });
+
+// LEDGER 5dp: kept work, and past its wakes the manager has it
+test('a returner silent at every wake: the manager reads that version',
+  async (t) => {
+    mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    t.after(() => mock.timers.reset());
+    const sign = signs('demo-bakery', 'client-brief', 'pass', 5);
+    const wake = (...steps) => () => {
+      mock.timers.setTime(Date.now() + 800 * 60_000);
+      return steps;
+    };
+    const runs = await play('ruled-mute',
+      (o) => [...toRuling(o), anew(o, 5), says('')],
+      wake(sign, says('')), wake(says('')), wake(says('')),
+      wake(says(ruled('It stands as made.', true))),
+      wake(says(had('I have it.'))));
+    const end = runs.at(-1);
+    // the manager's own prompt, on the fifth run, quotes the words too
+    assert.equal(runs.slice(1, 4).reduce((n, r) => n + told(r), 0), 0,
+      'the maker is not asked again');
+    assert.ok(end.talk.turns.filter((x) => x.kind === 'ruling').length > 1,
+      `the manager never had it: ${runs.at(-2).out}`);
+  });

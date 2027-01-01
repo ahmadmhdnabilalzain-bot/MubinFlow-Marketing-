@@ -15,7 +15,7 @@ const points = JSON.stringify({ adjustments: [{ what: 'shorter',
 
 function world() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chat-unread-'));
-  const w = { dir, drafts: 0, reads: [], silent: true };
+  const w = { dir, drafts: 0, reads: [], rulings: 0, silent: true };
   const ask = async (a) => {
     const all = `${a.system ?? ''}\n${a.task}`;
     const say = (v) => ({ costUsd: 0, text: JSON.stringify(v) });
@@ -27,7 +27,10 @@ function world() {
       return w.silent ? { costUsd: 0, text: '' }
         : say({ settled: true, words: 'This may go out.' });
     }
-    if (/"stands"/.test(all)) return say({ stands: false, words: ORDER });
+    if (/"stands"/.test(all)) {
+      w.rulings += 1;
+      return say({ stands: false, words: ORDER });
+    }
     if (/"confirmed"/.test(all)) {
       return say({ confirmed: true, words: 'I have it.' });
     }
@@ -83,3 +86,17 @@ test('a run before the checker is due loses nothing', async () => {
   assert.equal(w.drafts, made, 'nothing is written a second time');
   assert.equal(sent.text, rewrite);
 });
+
+// LEDGER 5dp: kept work, and past its wakes the manager has it
+test('a checker silent at every wake: the manager is asked of that one',
+  async () => {
+    const w = world();
+    await assert.rejects(w.send());
+    const made = w.drafts, ruled = w.rulings;
+    for (let n = 0; n < 4; n += 1) {
+      w.later(800);
+      await w.send().catch(() => {});
+    }
+    assert.equal(w.drafts, made, 'nothing is written a second time');
+    assert.ok(w.rulings > ruled, 'the manager never had it');
+  });
