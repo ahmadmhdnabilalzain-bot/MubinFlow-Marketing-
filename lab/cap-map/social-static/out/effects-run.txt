@@ -1,3 +1,0 @@
-ok  halftone-generator
-ok  riso-offset
-ok  linocut

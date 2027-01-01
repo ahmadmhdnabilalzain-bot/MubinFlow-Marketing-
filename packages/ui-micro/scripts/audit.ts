@@ -92,26 +92,3 @@ export function overflow(): Issue[] {
 
 export type Measure = { spec: string; minTarget: number;
   minContrast: number; controls: number };
-
-/** Smallest control side and weakest text contrast, per control. */
-export function measure(): Measure[] {
-  const sel = "button,a[href],input,select,[role=switch]";
-  return [...document.querySelectorAll("[data-spec]")].map((spec) => {
-    const s = spec.querySelector("[data-sample]")!;
-    const sides = [...s.querySelectorAll(sel)].map((e) =>
-      e.getBoundingClientRect()).filter((r) => r.width && r.height)
-      .map((r) => Math.min(r.width, r.height));
-    const ratios = [...s.querySelectorAll("*")].flatMap((e) => {
-      const own = [...e.childNodes].some((n) => n.nodeType === 3
-        && n.textContent!.trim());
-      const st = getComputedStyle(e);
-      if (!own || !e.getBoundingClientRect().width
-        || st.visibility === "hidden" || (e as HTMLButtonElement).disabled)
-        return [];
-      const a = lum(parse(st.color)), b = lum(backdrop(e));
-      return [(Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)];
-    });
-    return { spec: spec.getAttribute("data-spec")!, controls: sides.length,
-      minTarget: Math.min(...sides), minContrast: Math.min(...ratios) };
-  });
-}

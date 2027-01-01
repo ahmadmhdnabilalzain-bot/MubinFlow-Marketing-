@@ -532,13 +532,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/approvals-live.mjs",
-            "tools/order-callers.list.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -740,14 +734,8 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/approvals-live.mjs",
             "tools/check-org.mjs",
-            "tools/site-build-run.mjs",
-            "tools/social-order-scenario.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -969,10 +957,7 @@
             "tools/lib/website-state.mjs"
           ],
           "runners": [
-            "tools/handover-scenario.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -986,12 +971,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs",
-            "tools/website-tick.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1002,11 +982,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         }
       ]
@@ -1246,12 +1222,7 @@
           "runners": [
             "tools/concept-gates.mjs",
             "tools/converge-replay.mjs",
-            "tools/order-callers.list.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         }
       ]
@@ -1373,14 +1344,8 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/approvals-live.mjs",
             "tools/check-org.mjs",
-            "tools/site-build-run.mjs",
-            "tools/social-order-scenario.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1413,15 +1378,9 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
             "tools/converge-replay.mjs",
-            "tools/create-pass.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1436,15 +1395,9 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
             "tools/converge-replay.mjs",
-            "tools/create-pass.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1457,15 +1410,9 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
             "tools/converge-replay.mjs",
-            "tools/create-pass.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1478,15 +1425,9 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
             "tools/converge-replay.mjs",
-            "tools/create-pass.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1500,14 +1441,11 @@
             "tools/lib/gate-rules-concept.mjs",
             "tools/lib/make-concept-run.mjs",
             "tools/lib/make-preview.mjs",
-            "tools/lib/preview-flow.mjs",
-            "tools/w-makers-live.mjs"
+            "tools/lib/preview-flow.mjs"
           ],
           "runners": [
             "tools/concept-distinct.mjs",
-            "tools/order-callers.list.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         }
       ]
@@ -1647,9 +1585,7 @@
             "tools/lib/preview-write.mjs",
             "tools/lib/rules-prompt-words.mjs"
           ],
-          "runners": [
-            "tools/asset-3d.mjs"
-          ]
+          "runners": []
         },
         {
           "file": "tools/lib/preview-flow.mjs",
@@ -1659,11 +1595,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1676,13 +1608,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/approvals-live.mjs",
-            "tools/order-callers.list.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1842,13 +1768,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/approvals-live.mjs",
-            "tools/order-callers.list.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1861,11 +1781,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1876,11 +1792,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1892,11 +1804,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1907,9 +1815,7 @@
             "tools/lib/visual-flow-send.mjs"
           ],
           "runners": [
-            "tools/order-callers.list.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1924,7 +1830,6 @@
           ],
           "runners": [
             "tools/check-org.mjs",
-            "tools/order-callers.list.mjs",
             "tools/watermark.mjs"
           ]
         }
@@ -1984,9 +1889,7 @@
             "tools/lib/visual-flow-moves.mjs"
           ],
           "runners": [
-            "tools/handover-scenario.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -1997,11 +1900,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         }
       ]
@@ -2239,13 +2138,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/approvals-live.mjs",
-            "tools/order-callers.list.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -2258,11 +2151,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -2273,11 +2162,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -2288,11 +2173,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -2395,13 +2276,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/approvals-live.mjs",
-            "tools/order-callers.list.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -2414,11 +2289,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -2429,11 +2300,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         }
       ]
@@ -2555,13 +2422,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/approvals-live.mjs",
-            "tools/order-callers.list.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -2574,11 +2435,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -2724,19 +2581,10 @@
           "proven": true,
           "probes": [
             {
-              "file": [
-                "packages/marketing/src/marketing/services/",
-                "job-launch.ts"
-              ],
-              "fn": "marketingAskAdjustment",
-              "test": [
-                "packages/marketing/tests/marketing/",
-                "job-launch.test.ts"
-              ],
-              "label": [
-                "packages/marketing/src/marketing/services/",
-                "job-launch.ts marketingAskAdjustment"
-              ],
+              "file": "apps/web/src/server/job-delivery.ts",
+              "fn": "askChange",
+              "test": "apps/web/tests/review-comment-filing.test.ts",
+              "label": "apps/web/src/server/job-delivery.ts askChange",
               "problems": []
             }
           ]
@@ -2994,13 +2842,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/approvals-live.mjs",
-            "tools/order-callers.list.mjs",
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -3013,11 +2855,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/site-build-run.mjs",
-            "tools/visual-flow.mjs",
-            "tools/w-makers-live.mjs",
-            "tools/web-orders-live.mjs",
-            "tools/web-reach-bake-live.mjs"
+            "tools/visual-flow.mjs"
           ]
         },
         {
@@ -5055,14 +4893,8 @@
             "proven": true,
             "probes": [
               {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "job-launch.ts marketingAskAdjustment"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/",
-                  "job-launch.test.ts"
-                ],
+                "label": "apps/web/src/server/job-delivery.ts askChange",
+                "test": "apps/web/tests/review-comment-filing.test.ts",
                 "problems": []
               }
             ]
@@ -6526,6 +6358,10 @@
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
       ]
+    },
+    {
+      "step": "previews",
+      "gap": "promptFaults is run by no tool"
     },
     {
       "step": "details",

@@ -81,14 +81,6 @@
    1,
    "reads the judging hold, no seat is asked"
   ],
-  "tools/prompt-pair-scenario.mjs": [
-   1,
-   "a scenario script run by hand"
-  ],
-  "tools/social-people-live.mjs": [
-   1,
-   "a live script run by hand"
-  ],
   "tools/visual-flow.mjs": [
    1,
    "reads the order hold before a command, no seat is asked"

@@ -77,10 +77,6 @@ const theirAds = (l) =>
   !PRICING.test(l) && !OUR_FEE.test(l)
   && (ADS.test(l) || PLATFORM.test(l));
 
-/** The sums a text states, as written (digits plain). */
-export const statedSums = (text) => [SUM, BARE].flatMap((re) =>
-  [...plainNumbers(text).matchAll(re)].map((m) => m[0].trim()));
-
 /** The line with the client's own sums taken out, and whether a sum
  * that is not theirs (nor one of `ours`, a set price) is left. */
 export function judgeSums(line, theirs, ours = [], mail = false) {

@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { DICT } from "../src/content";
-import { ratio } from "../src/contrast";
 import { DIST, buildSite } from "../scripts/build";
 
 beforeAll(async () => { await buildSite(); });
@@ -48,23 +47,3 @@ describe("one source, two languages", () => {
   });
 });
 
-describe("contrast of every text pair, WCAG AA", () => {
-  const pairs: Array<[string, string, string, number]> = [
-    ["body on paper", "#062033", "#f3f8fa", 4.5],
-    ["muted on paper", "#3b5668", "#f3f8fa", 4.5],
-    ["ink on white card", "#3b5668", "#ffffff", 4.5],
-    ["text on deep", "#eaf7fb", "#051a2a", 4.5],
-    ["muted on deep", "#a9c9d8", "#051a2a", 4.5],
-    ["cyan on deep", "#6fe7f5", "#051a2a", 4.5],
-    ["text on deep 2", "#eaf7fb", "#0a2d45", 4.5],
-    ["muted on deep 2", "#a9c9d8", "#0a2d45", 4.5],
-    ["cyan on deep 2", "#6fe7f5", "#0a2d45", 4.5],
-    ["button text", "#04202e", "#6fe7f5", 4.5],
-    ["focus ring on paper", "#f2a84d", "#f3f8fa", 1.5],
-    ["focus ring on deep", "#f2a84d", "#051a2a", 3],
-  ];
-  for (const [name, fg, bg, min] of pairs)
-    it(`${name} is at least ${min}`, () => {
-      expect(ratio(fg, bg)).toBeGreaterThanOrEqual(min);
-    });
-});

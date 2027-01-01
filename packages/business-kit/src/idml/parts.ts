@@ -40,14 +40,15 @@ export function fontsXml(fonts: Font[]): string {
 const ALIGN = { left: "LeftAlign", right: "RightAlign",
   centre: "CenterAlign" } as const;
 
-function paraStyle(s: ParaStyle, rtl: boolean): string {
+function paraStyle(s: ParaStyle): string {
+  const rtl = s.rtl;
   const props = el("Properties", {}, [
     el("AppliedFont", { type: "string" }, s.font.family),
     el("Leading", { type: "unit" }, n(s.leading))]);
   return el("ParagraphStyle", { Self: `ParagraphStyle/${s.name}`,
     Name: s.name, FillColor: `Color/${s.colour}`, PointSize: s.size,
     FontStyle: s.font.style, Justification: ALIGN[s.align],
-    SpaceAfter: s.spaceAfter ?? 0, KeyboardShortcut: "0 0",
+    KeyboardShortcut: "0 0",
     ParagraphDirection: rtl ? "RightToLeftDirection"
       : "LeftToRightDirection",
     CharacterDirection: rtl ? "RightToLeftDirection"
@@ -56,7 +57,7 @@ function paraStyle(s: ParaStyle, rtl: boolean): string {
       : "$ID/HL Composer" }, props);
 }
 
-export function stylesXml(styles: ParaStyle[], rtl: boolean): string {
+export function stylesXml(styles: ParaStyle[]): string {
   const none = el("ParagraphStyle", { Self:
     "ParagraphStyle/$ID/[No paragraph style]", Name:
     "$ID/[No paragraph style]", Imported: false });
@@ -66,7 +67,7 @@ export function stylesXml(styles: ParaStyle[], rtl: boolean): string {
   return HEAD + el("idPkg:Styles", {}, [
     el("RootCharacterStyleGroup", { Self: "rcsg" }, [chr]),
     el("RootParagraphStyleGroup", { Self: "rpsg" },
-      [none, ...styles.map((s) => paraStyle(s, rtl))])])
+      [none, ...styles.map(paraStyle)])])
     .replace("<idPkg:Styles", `<idPkg:Styles ${NS}`);
 }
 

@@ -29,7 +29,7 @@ Tools named: **the engine checks** (`packages/engine`) and **the marketing
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
+Built: 2 rows. Partly built: 14. Not built: 1. Rows: 17.
 
 ## Rows
 
@@ -65,16 +65,16 @@ Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
   public national-day and Hijri calendars for dates.
 - Pass line: zero posts on a blocked date; every moving date carries its one-day
   note; slot count is at most the intake sizing; the test run prints no failure.
-- State: built
-- Backed by: packages/engine/src/marketing/gulf-calendar-check.ts,
-  packages/engine/tests/marketing/gulf-calendar-check.test.ts,
-  packages/engine/src/marketing/schedule-check.ts,
-  skills/social-media-manager/playbooks/monthly-calendar.md,
+- State: partly built
+- Backed by: skills/social-media-manager/playbooks/monthly-calendar.md,
   skills/social-media-manager/templates/content-calendar.md,
-  skills/social-media-manager/checklists/calendar-review.md
+  skills/social-media-manager/checklists/calendar-review.md,
+  packages/worker-service/src/social-work-days.ts
 - Gap: the check proves the rules, not that the ideas are strong; no blind
   quality judgement of a calendar. Re-run 2026-12-11: calendar and schedule
-  tests pass.
+  tests pass. In place of gulf-calendar-check.ts: social-work-days.ts does
+  public holidays for deadlines only. Removed, as no flow called it:
+  gulf-calendar-check.test.ts, schedule-check.ts.
 
 ### SM03. Hooks and short-video craft
 
@@ -149,14 +149,15 @@ Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
 - Pass line: zero faults from the checks; the Gulf reader marks 0 sentences as
   translated-sounding.
 - State: partly built
-- Backed by: packages/engine/src/marketing/arabic-copy-check.ts,
-  packages/engine/tests/marketing/arabic-copy.test.ts,
-  packages/arabic-check/src/check.ts,
+- Backed by: packages/arabic-check/src/check.ts,
   packages/delivery-profiles/src/copy-check.ts,
   skills/social-media-manager/frameworks/bilingual-posting.md,
-  skills/social-media-manager/frameworks/localisation.md
+  skills/social-media-manager/frameworks/localisation.md,
+  tools/gates/text-hygiene.mjs
 - Gap: the checks run and pass; they find faults, not voice. The panel has run
-  on recorded answers only.
+  on recorded answers only. In place of arabic-copy-check.ts: text-hygiene.mjs
+  does digits and text hygiene. Removed, as no flow called it:
+  arabic-copy.test.ts.
 
 ### SM07. Pre-publish gate
 
@@ -174,13 +175,14 @@ Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
   packages/marketing/src/marketing/services/prepublish-rules.ts,
   packages/marketing/tests/marketing/services/prepublish.test.ts,
   packages/delivery-profiles/src/copy-check.ts,
-  packages/engine/src/marketing/preflight-claims.ts,
-  skills/social-media-manager/checklists/pre-publish.md
+  skills/social-media-manager/checklists/pre-publish.md,
+  tools/lib/social-claims.mjs
 - Gap: the gate runs four rules: AI label, alt text, plan days and slot count,
   and the 30-minute mark. Caption length (copy-check), banned claims
   (preflight), file size and ratio (delivery-profiles) exist but the gate does
   not call them; no credit check. The five-fault proof cannot run through it
-  today. S to M.
+  today. S to M. In place of preflight-claims.ts: social-claims.mjs does
+  figures and best-of claims in social pieces.
 
 ### SM08. Weekly social report with true figures
 
@@ -313,12 +315,11 @@ Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
 - Pass line: every planted red item is a stop; text in a language not screened
   is a stop, never a pass.
 - State: partly built
-- Backed by: packages/engine/src/marketing/trend-screen.ts,
-  packages/engine/tests/marketing/trend-screen.test.ts,
-  packages/listening/src/share-of-voice.ts,
+- Backed by: packages/listening/src/share-of-voice.ts,
   skills/social-media-manager/playbooks/trend-monitoring.md
-- Gap: the screen is built; a stop is cleared by a named person today, which 4er
-  does not allow: it should rewrite out or leave out. No live trend feed. M.
+- Gap: the screen is built; a stop is cleared by a named person today, which
+  4er does not allow: it should rewrite out or leave out. No live trend feed.
+  M. Removed, as no flow called it: trend-screen.ts, trend-screen.test.ts.
 
 ### SM15. Boosting a post
 

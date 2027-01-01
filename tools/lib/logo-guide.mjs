@@ -12,14 +12,16 @@ const H = await import(new URL(
   '../../packages/marketing/src/marketing/services/zip-guide-html.ts',
   import.meta.url).href);
 
-export const CARD_MM = [85, 55];
-export const BLEED_MM = 3;
-export const GUIDE_PATHS = ['guide/index.html', 'guide/ar/index.html'];
+const K = await import(new URL(
+  '../../packages/business-kit/src/card-size.ts', import.meta.url).href);
+const CARD_FIGURES = { w: K.CARD[0], h: K.CARD[1], bleed: K.BLEED,
+  safe: K.CARD_SAFE };
 
 // The Arabic of the guide is read from the client store (group
 // `logo-guide`, LEDGER 4me): English until its gate record passes.
 const A = (k, v) => groupLine('logo-guide', k, v).ar;
-const AL = (k) => groupList('logo-guide', k).map((l) => l.ar);
+const AL = (k) => groupList('logo-guide', k, CARD_FIGURES)
+  .map((l) => l.ar);
 
 const T = {
   en: {
@@ -42,8 +44,10 @@ const T = {
       'letterhead/: your letterhead as Word files, to type your letters in; '
       + 'its print-ready PDF files are in print/',
       'deck/: your presentation as PowerPoint files'],
-    print: ['Business card size: 85 x 55 mm, with 3 mm bleed on every side '
-      + '(the PDF files carry crop marks).', 'Send the print/ PDF files '
+    print: [`Business card size: ${K.CARD[0]} x ${K.CARD[1]} mm, with `
+      + `${K.BLEED} mm bleed on every side (the PDF files carry crop `
+      + `marks). Text stays ${K.CARD_SAFE} mm inside the cut.`,
+      'Send the print/ PDF files '
       + 'to your printer as they are. Ask for 350 gsm uncoated or silk '
       + 'board for cards unless you prefer another stock.',
       'Colours are set for screen (RGB). Ask your printer to proof the '

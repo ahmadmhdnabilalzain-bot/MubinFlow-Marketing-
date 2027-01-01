@@ -554,17 +554,14 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/web-fix-site.test.mjs",
-   "tools/web-rebuild.test.mjs"
+   "tools/web-fix-site.test.mjs"
   ]
  },
  {
   "id": "4xo",
-  "class": "rule",
+  "class": "fact",
   "grade": "enforced",
-  "evidence": [
-   "tools/own-site-brief-signoff.test.mjs"
-  ]
+  "why": "one sign-off of our own old order, which is gone with it"
  },
  {
   "id": "4xp",
@@ -669,7 +666,6 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/own-site-brief-v9.test.mjs",
    "tools/concept-gate-wiring.test.mjs"
   ]
  },
@@ -678,7 +674,6 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/own-site-brief-v9.test.mjs",
    "tools/review-own-site-4.test.mjs"
   ]
  },
@@ -880,9 +875,9 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/site-social-links.test.mjs"
+   "tools/site-build-social.test.mjs"
   ],
-  "why": "the order files all five accounts; the build links only those"
+  "why": "the build links only the accounts the order files"
  },
  {
   "id": "4yx",
@@ -1138,10 +1133,10 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/image-effects/tests/round2-spend.test.ts",
-   "packages/scene-kit/tests/round2-spend.test.ts"
+   "tools/spend-rule.test.mjs",
+   "packages/media-gen/tests/routed.test.ts"
   ],
-  "why": "both runs go past a dollar already spent and print the total"
+  "why": "the two scripts left; no spend rule stops a paid send"
  },
  {
   "id": "5aa",

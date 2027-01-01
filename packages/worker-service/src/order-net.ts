@@ -19,7 +19,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { marketingAnswerBy } from "@payroll/engine/marketing";
 import {
-  marketingPeriodKey, type MarketingPlanPeriod, type MarketingTask,
+  marketingPeriodKey, type MarketingTask,
 } from "@payroll/contract";
 import { PLAN_DAYS, type AdsState } from "./ads-core";
 import { logError } from "./error-log";
@@ -341,9 +341,6 @@ export const orderIds = (order: string,
     order?: string | undefined } }[]) =>
   [order, ...jobs.filter((j) => j.record.order === order)
     .map((j) => j.record.number)];
-
-type Order = { service?: string | undefined; paidAt?: string | undefined;
-  planned?: string | undefined; period?: MarketingPlanPeriod | undefined };
 
 /** The rule below, as the filer of its rows. */
 const BEFORE = "unbegun";

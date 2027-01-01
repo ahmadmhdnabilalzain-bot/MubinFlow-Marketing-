@@ -171,5 +171,4 @@ licence this build does not hold.
 `commerce-*.ts`: the public doors at `/site/<client>/` (`book`, `shop`),
 the client's settings (`host_kv`), mail through the outbox, the client's
 list (`/client/commerce` in the app) and the runner step
-`commerce-release`. Live run on a real PostgreSQL:
-`MARKETING_PG_URL=... node --import tsx scripts/commerce-live.ts`.
+`commerce-release`.

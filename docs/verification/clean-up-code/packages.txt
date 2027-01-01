@@ -1,0 +1,28 @@
+Sold-line check, packages deleted whole and connect-google files.
+Lines are from org/service-scope.json.
+
+arabic-nlp: paid-ads "daily comment and DM replies" (could serve). Now:
+  the replies door answers; packages/listening counts sentiment. No
+  code on main called arabic-nlp.
+copy-lint: "every page written", "eight pieces a month" (could serve).
+  Now: tools/gates, engine Arabic copy checks and the site facts check.
+  Its callers on main were feed-opt only.
+feed-opt: no sold line (no product feed line). No code on main called it.
+image-score: no sold line of its own; it never passes work. Now: the
+  quality judge (pair judge) does it. No code on main called it.
+shop-read: social packages "agents' work for the month" (could serve).
+  Now: the order form and brief give the client facts. Its caller was
+  the social-chain chain step, which the live order did not call.
+connect-wordpress: seo-geo "monthly crawl and fixes". Restored.
+
+connect-google, all restored (nothing else on the branch does it):
+ga4-report: paid-ads "dashboard and reports".
+ga4-standard: the report names ga4-report uses.
+gtm-read: tracking, for "daily monitoring".
+gads-waste: search terms and waste, "daily monitoring".
+gads-print: "per-ad set-up"; a person reads the dry run with it, and
+  skills/ppc-specialist/tools.md names it.
+
+Not deleted whole (the package stands): rival-find, pilot, scene-kit,
+scroll-kit, shader-library, business-kit, brand-kit, site-look,
+delivery-profiles, vector-kit.

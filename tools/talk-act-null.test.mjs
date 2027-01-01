@@ -48,9 +48,6 @@ const SEATED = {
   'lib/website-interaction.mjs': ['lib/website-interaction.mjs',
     /if \(ruledStop\(talk\)\)/],
 };
-const BEATS = Object.fromEntries(['interface-beat.mjs', 'logo-beat.mjs',
-  'pack-beat.mjs', 'templates-beat.mjs']
-  .map((f) => [f, [f, /stopIfRuled\(await pairTalk\(/]]));
 
 test('every act: null is listed with the line that stops on it', () => {
   same(/act: null\b(?!`)/, SETS);
@@ -63,10 +60,6 @@ test('every flow on the judge talk\'s seats stops on a ruling', () => {
   stops(SEATED);
 });
 
-test('every beat fails its command on a ruling against it', () => {
-  same(/import \{[^}]*\bpairTalk\b/, BEATS);
-  stops(BEATS);
-});
 
 /** The judges' shelf (talk-shelf.mjs): nothing inside a judge remakes a
  * piece, so a ruled one is never acted there. The two floor gates file it

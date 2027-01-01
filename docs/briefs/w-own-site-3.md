@@ -91,7 +91,7 @@ answered (no address or secret in any committed file):
 The capture test and the owner-judge test pass; run4.txt is in
 lab/w-site-mubinflow/preview/; jobs/mubinflow-ae-site/docs/
 concept-preview.json is written by the flow with five concepts in
-`awaiting-owner`; docs/verification/w-own-site-3.txt lists each
+`awaiting-owner`; (removed record) lists each
 concept, its picture paths, the hard-check results and the spend.
 check-lines ok; vitest and tsc clean in every package you touch.
 

@@ -254,8 +254,9 @@ export const REQS = {
   adjustments: [
     { id: 'adjust-record', ledger: '4lo', text: 'each adjustment ' +
       'round is asked and done on a record', probes: [fn(
-      `${MK}job-launch.ts`, 'marketingAskAdjustment',
-      `${MT}job-launch.test.ts`)] },
+      'apps/web/src/server/' +
+      'job-delivery.ts', 'askChange',
+      'apps/web/tests/review-comment-filing.test.ts')] },
     { id: 'adjust-chat', ledger: '4lo', text: 'the client asks in the ' +
       'chat; the request is said back, confirmed, made by the maker and ' +
       'reviewed', probes: [{ ...fn(`${MK}adjust-chat.ts`,

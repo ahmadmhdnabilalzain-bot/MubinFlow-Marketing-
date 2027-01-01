@@ -27,14 +27,3 @@ export function makeStage(canvas, tier, { bg = '#07090f', fov = 40 } = {}) {
   stage.resize();
   return stage;
 }
-
-// Hide the poster once the first frame is on screen.
-export function revealCanvas(canvas) {
-  requestAnimationFrame(() => canvas.classList.add('on'));
-}
-
-// No GL, software GL or the reduced tier: keep the poster visible.
-export function showPoster(why) {
-  document.documentElement.dataset.poster = why;
-  window.__ready = true;
-}

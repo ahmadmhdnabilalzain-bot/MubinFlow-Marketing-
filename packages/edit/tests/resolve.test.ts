@@ -1,22 +1,15 @@
-// The Resolve engine against a recorded stand-in. The transcript was
-// made by running the real bridge script against a stand-in for
-// Resolve's scripting module (engines/resolve/stand-in): it proves the
-// engine's calls and the bridge's mapping, not Resolve. The live proof
-// (a GPU machine and a licence) is MARKETING_RESOLVE_LIVE=1.
+// The Resolve engine against a recorded transcript: it proves the
+// engine's calls, in order, not Resolve. No bridge is built.
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ffmpeg } from "../src/ff";
 import { oneCdl, resolveEngine } from "../src/resolve";
 import type { CdlWire } from "../src/resolve-api";
-import { processSession, recordedSession, recording, type Call }
-  from "../src/resolve-bridge";
 import { readTimeline } from "../src/timeline";
 import { work } from "./support/env";
 
 const FIX = path.join(__dirname, "fixtures/resolve-transcript.json");
-const STAND = path.join(__dirname, "../engines/resolve/stand-in");
-const BRIDGE = path.join(__dirname, "../engines/resolve/bridge.py");
 // the work folder's name inside the transcript; each run has its own
 const HOME = "/tmp/edit-proof-out/resolve-engine";
 
@@ -51,47 +44,4 @@ describe("the Resolve engine", () => {
     expect(oneCdl({ ...a, power: [1.1, 1, 1] }, b)).toBe("power");
   });
 
-  it("records the bridge against the stand-in, then replays it",
-    async () => {
-      const dir = work("resolve-engine");
-      const t = await film(dir);
-      const rec: Call[] = [];
-      if (process.env.MARKETING_RECORD_RESOLVE) {
-        const live = processSession(["python3", BRIDGE],
-          { PYTHONPATH: STAND });
-        const r = await resolveEngine({ session: recording(live, rec),
-          pollMs: 1 }).render(t, { base: "/", work: dir, mode: "final" });
-        live.kill();
-        expect(r.ok).toBe(true);
-        fs.writeFileSync(FIX,
-          JSON.stringify(rec, null, 1).replaceAll(dir, HOME));
-      }
-      const replay = recordedSession(JSON.parse(fs.readFileSync(FIX,
-        "utf8").replaceAll(HOME, dir)) as Call[]);
-      const r = await resolveEngine({ session: replay, pollMs: 1 })
-        .render(t, { base: "/", work: dir, mode: "final" });
-      if (!r.ok) throw new Error(JSON.stringify(r.refusals));
-      expect(r.engine?.id).toBe("resolve-studio");
-      expect(r.draft).toBe(false);
-      expect(replay.left()).toBe(0);
-    });
 });
-
-// The live proof: a machine with a GPU, a licence and Resolve started
-// with -nogui; the lead runs it, with RESOLVE_BRIDGE (the command that
-// starts the bridge beside Resolve, e.g. "python3 bridge.py").
-describe.skipIf(process.env.MARKETING_RESOLVE_LIVE !== "1")(
-  "Resolve Studio, live", () => {
-    it("finishes a made-up film and names the product", async () => {
-      const dir = work("resolve-live");
-      const t = await film(dir);
-      const live = processSession((process.env.RESOLVE_BRIDGE ?? "")
-        .split(" "));
-      const r = await resolveEngine({ session: live }).render(t,
-        { base: "/", work: dir, mode: "final" });
-      live.kill();
-      if (!r.ok) throw new Error(JSON.stringify(r.refusals));
-      expect(r.engine?.id).toBe("resolve-studio");
-      expect(r.measures.bytes).toBeGreaterThan(1000);
-    });
-  });

@@ -1,0 +1,29 @@
+# LIBRARY (order 4oa): can a running agent reach it today, by which door.
+# Kept: an order names the thing itself. The rest of LIBRARY went to GO.
+
+site-shaders: YES. packages/library-mcp serves its sources (4ng, 4pb).
+  The only group with an agent's door.
+edit (the editor's bench): no door for these files; the app renders through
+  other parts of the package (4au, 4jt).
+media-gen: no door for these files; the film step uses the rest (4x, 4bt, 4dk).
+studio sound: no door (4jv). video-tools, finish denoise: no door (4au, 4x).
+motion-html, walkthrough tool: no door (4pb names them).
+mockup-studio judge, scene-kit checks, cursor react: no door (4pb).
+reader-panel blind: read only by a LIBRARY file (4x).
+shadcn, ui-library index-views: no door (4ni).
+site-runtime effect parts: no block or step offers them (5af).
+shader-library look list: no door (4ng).
+sound library and tools/lib/sound: no door; kept because the walkthrough
+  mixer takes its cues from it (4pb).
+Also kept: asset-pipe fracture (a website effect script imports it),
+  scene-kit raster (a kept check imports it).
+
+# Moved to GO: no agent reaches it and no order names it itself:
+3D props and their pipeline, 3D scenes, textures, the logo library's brand
+pack and exports, vector-kit, asset-pipe (the rest), cursor comparison runs,
+the logo, interface and template comparison runs.
+# Said plainly: rival matrix rows lose the files that were their proof.
+
+Kept after the rehearsal, against the lines above: the parts of these
+groups that a ledger rule, a register row or a live test stands on
+(kept-as-proof.txt). Deleting them needs that rule or row settled.

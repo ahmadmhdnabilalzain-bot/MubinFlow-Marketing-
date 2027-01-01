@@ -2,7 +2,6 @@
 // share button, squircle corners, keyboard shortcuts and one exit prompt.
 // Words come from the mount; for keys they are the help line that names
 // the shortcuts, for exit they are the prompt itself.
-import { createStore } from '@rt/consent';
 import { mountExit, mountHide, mountProgress, mountShare, mountShortcuts,
   mountSquircle } from '@rt/fx/site-utils';
 import { clientLine } from '../../../../org/client-arabic/lines';
@@ -11,7 +10,7 @@ import { langOf } from '../lang';
 import { takeover, textOf } from './util';
 
 /** The mount's own words, kept out of sight until the pointer heads for
- * the tab bar once consent is decided; one calm dialog with a close mark. */
+ * the tab bar; one calm dialog with a close mark. */
 function exitPrompt(host: HTMLElement) {
   const doc = host.ownerDocument, kept = host.style.cssText;
   const back = doc.activeElement as HTMLElement | null;
@@ -30,9 +29,7 @@ function exitPrompt(host: HTMLElement) {
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') shut(); };
   close.addEventListener('click', shut);
   host.addEventListener('keydown', onKey);
-  // A store of the page's own cookie, read fresh: the banner may be the
-  // one that records the choice, and it keeps its own copy.
-  const exit = mountExit(doc, { get: () => createStore(doc).get() }, {
+  const exit = mountExit(doc, {
     show() {
       host.setAttribute('role', 'dialog');
       host.setAttribute('aria-label', textOf(host).slice(0, 80));

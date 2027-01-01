@@ -7,6 +7,12 @@
  ],
  "infra": [
     {
+   "why": "reads the usage files",
+   "files": [
+    "tools/usage-report.mjs"
+   ]
+  },
+  {
       "why": "media_make's writer seat: prompt-write.mjs drafts and reviews",
       "files": ["tools/lib/prompt-write.mjs"]
     },
@@ -50,12 +56,6 @@
    "why": "price table of the gateway",
    "files": [
     "tools/lib/usage-meter.mjs"
-   ]
-  },
-  {
-   "why": "reads the usage files",
-   "files": [
-    "tools/usage-report.mjs"
    ]
   },
   {
@@ -232,10 +232,6 @@
     "apps/web/src/server/chat-presence.ts"
    ]
   },
-  {
-   "why": "the invented client of the live chat proof; no order",
-   "files": ["apps/web/scripts/live-chat-player.ts"]
-  },
     {
       "why": "a judge: the director reviews named pages of an order",
       "files": ["tools/lib/copy-review-command.mjs"]
@@ -246,16 +242,10 @@
     },
     {
       "why": "no-paid proofs of the prompt door, writer and vendor stood in",
-      "files": ["tools/prompt-door-make-scenario.mjs",
-        "tools/lib/prompt-pair-testkit.mjs",
-        "tools/prompt-pair-scenario.mjs"]
+      "files": [
+        "tools/lib/prompt-pair-testkit.mjs"
+        ]
     },
-  {
-   "why": "a stand-in proof of the gateway's refusal; no model, no vendor",
-   "files": [
-    "tools/prompt-door-scenario.mjs"
-   ]
-  },
   {
    "why": "free voice list reads: names, traits and expiry",
    "files": [
@@ -271,14 +261,12 @@
   {
    "why": "reads a client's comments or files; a read",
    "files": [
-    "packages/host-prod/src/comment-wiring.ts",
-    "tools/lib/document-read.mjs"
+    "packages/host-prod/src/comment-wiring.ts"
    ]
   },
   {
    "why": "a live proof and smoke phases over a local server; no model call",
    "files": [
-    "tools/health-while-checking.mjs",
     "tools/lib/host-smoke-phases.mjs"
    ]
   },
@@ -299,12 +287,6 @@
    "files": [
     "tools/lib/social-genfilm-cases.mjs",
     "tools/lib/social-genfilm-record-cases.mjs"
-   ]
-  },
-  {
-   "why": "free proof of the film's takes, finish and record: fake doors",
-   "files": [
-    "tools/genfilm-proof-b.mjs"
    ]
   },
   {
@@ -331,27 +313,24 @@
   {
    "why": "a judge or beat check: it scores a made piece, makes none",
    "files": [
+      "tools/pack-beat.mjs",
+      "tools/mockup-beat.mjs",
+      "tools/logo-beat.mjs",
     "tools/cd-judge.mjs",
+    "tools/cursors-beat.mjs",
+    "tools/shaders-beat.mjs",
+    "tools/props-judge.mjs",
+    "tools/scenes-judge.mjs",
     "tools/lib/build-match-command.mjs",
     "tools/concept-bench.mjs",
-    "tools/cursors-beat.mjs",
     "tools/effects-beat.mjs",
     "tools/effects-imagery-judge.mjs",
     "tools/floor-all.mjs",
     "tools/floor-gate.mjs",
     "tools/lib/talk-shelf.mjs",
     "tools/floor-social.mjs",
-    "tools/interface-beat.mjs",
     "tools/lib/judge-talk.mjs",
-    "tools/logo-beat.mjs",
     "tools/media-review.mjs",
-    "tools/mockup-beat.mjs",
-    "tools/pack-beat.mjs",
-    "tools/props-judge.mjs",
-    "tools/scenes-judge.mjs",
-    "tools/shaders-beat.mjs",
-    "tools/templates-beat.mjs",
-    "packages/image-effects/live/beat.mjs",
     "tools/lib/bar-judge.mjs",
     "tools/lib/concept-distinct-paid.mjs"
    ]
@@ -369,35 +348,9 @@
    ]
   },
   {
-   "why": "measures token cost only",
-   "files": [
-    "apps/web/scripts/measure-picture-tokens.ts"
-   ]
-  },
-  {
    "why": "runs a pack's evals and judges them",
    "files": [
     "packages/eval-run/src/cli.ts"
-   ]
-  },
-  {
-   "why": "probe script, delivers nothing",
-   "files": [
-    "packages/runner/scripts/probe.ts"
-   ]
-  },
-  {
-   "why": "proof script, delivers nothing; its call is the loop's",
-   "files": [
-    "tools/social-order-live.mjs"
-   ]
-  },
-  {
-   "why": "live-proof script, delivers nothing; its calls are the proof",
-   "files": [
-    "tools/social-3d-live.mjs",
-    "tools/social-film-live.mjs",
-    "tools/web-reach-bake-live.mjs"
    ]
   },
   {
@@ -461,12 +414,6 @@
    ]
   },
   {
-   "why": "scenario over a local server",
-   "files": [
-    "tools/scheduler-scenario.mjs"
-   ]
-  },
-  {
    "why": "transport of a connector",
    "files": [
     "packages/connect-x/src/http.ts"
@@ -476,12 +423,6 @@
    "why": "transport of a public lookup",
    "files": [
     "packages/public-provider/src/http.ts"
-   ]
-  },
-  {
-   "why": "procedural builder, refused by pre-make (4tn)",
-   "files": [
-    "tools/asset-3d.mjs"
    ]
   },
   {
@@ -533,12 +474,6 @@
    ]
   },
   {
-   "why": "one-word brief check, not a generation",
-   "files": [
-    "apps/web/scripts/w-c8-chat-run.ts"
-   ]
-  },
-  {
    "why": "the briefing proof: test chats, nothing goes to a client",
    "files": [
     "tools/social-briefing-ask.mjs"
@@ -552,22 +487,9 @@
    ]
   },
   {
-   "why": "a live proof: asks the door six questions, makes no piece",
-   "files": [
-    "tools/fixtures/socpack-live.mjs"
-   ]
-  },
-  {
    "why": "a live proof run: delivers nothing; metered by the gateway",
    "files": [
-    "packages/depth-relight/live/run.ts",
-    "tools/seat-sees-social-live.mjs",
-    "tools/seat-sees-website-live.mjs",
-    "tools/social-video-live.mjs",
-    "tools/social-design-live.mjs",
-    "tools/web-orders-live.mjs",
-    "tools/live/web-media/live.mjs",
-    "tools/live/web-b-adapt/live.mjs"
+    "packages/depth-relight/live/run.ts"
    ]
   },
   {
@@ -577,28 +499,10 @@
    ]
   },
   {
-   "why": "free proof: request sheets from the prompt builder; no call",
-   "files": [
-    "tools/nb3-request-sheets.mjs"
-   ]
-  },
-  {
-   "why": "free proof: the prompt builder with and without cues; no call",
-   "files": [
-    "tools/video-acting-proof.mjs"
-   ]
-  },
-  {
    "why": "test cases: real clips, the paid calls stood in",
    "files": [
     "tools/lib/social-genfilm-assemble-cases.mjs",
     "tools/lib/social-motion-files-film-cases.mjs"
-   ]
-  },
-  {
-   "why": "live proof of an order; its shots go through the flow's ports",
-   "files": [
-    "tools/social-doors-live.mjs"
    ]
   },
   {

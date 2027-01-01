@@ -26,11 +26,6 @@
     },
     {
      "kind": "code",
-     "path": "packages/site-look/src/audit-run.ts",
-     "needle": "auditSite"
-    },
-    {
-     "kind": "code",
      "path": "tools/lib/site-basics.mjs",
      "needle": "checkSiteBasics"
     }
@@ -47,11 +42,6 @@
      "kind": "pack",
      "path": "skills/seo-specialist/frameworks/core-web-vitals.md",
      "needle": "marketingReadVitals"
-    },
-    {
-     "kind": "code",
-     "path": "packages/site-look/src/vitals.ts",
-     "needle": "marketingVitalsBands"
     },
     {
      "kind": "code",
@@ -102,11 +92,6 @@
      "kind": "code",
      "path": "packages/ai-visibility/src/llms-txt.ts",
      "needle": "buildLlmsTxt"
-    },
-    {
-     "kind": "code",
-     "path": "packages/site-look/src/audit-llms.ts",
-     "needle": "parseLlms"
     }
    ]
   },

@@ -1,0 +1,1173 @@
+# Part 1: a verdict for each file named in read-1.txt. A file stays
+# only if its chain ends at the running program, CI enforcing an order,
+# deployment, or a tool a current guide names. GO: nothing needs it.
+# KEEP: the end of its chain. LATER: the owner's next step (knowledge
+# pool, site study). LIBRARY: maker material no order step offers.
+# UNWIRED: an order in force that nothing carries out. A GO takes its
+# index export, tests and registry rows with it. Nothing is deleted.
+
+## packages/ai-visibility
+packages/ai-visibility/src/audit-sheet.ts
+  UNWIRED: search service line "weekly rank and AI-answer analysis"
+  (org/service-scope.json): no order step runs it
+packages/ai-visibility/src/port.ts
+  UNWIRED: search service line "weekly rank and AI-answer analysis"
+  (org/service-scope.json): no order step runs it
+packages/ai-visibility/src/read.ts
+  UNWIRED: search service line "weekly rank and AI-answer analysis"
+  (org/service-scope.json): no order step runs it
+packages/ai-visibility/src/sentiment.ts
+  UNWIRED: search service line "weekly rank and AI-answer analysis"
+  (org/service-scope.json): no order step runs it
+packages/ai-visibility/src/share.ts
+  UNWIRED: search service line "weekly rank and AI-answer analysis"
+  (org/service-scope.json): no order step runs it
+packages/ai-visibility/src/track.ts
+  UNWIRED: search service line "weekly rank and AI-answer analysis"
+  (org/service-scope.json): no order step runs it
+## packages/asset-pipe
+packages/asset-pipe/src/fetch.ts
+  GO: fetch and zip steps of the asset pipeline; no order or guide runs them
+  (web-orders uses other parts; drop their lines in the package index)
+packages/asset-pipe/src/fracture.ts
+  LIBRARY: 3D material
+packages/asset-pipe/src/licences.ts
+  LIBRARY: 3D material
+packages/asset-pipe/src/paid.ts
+  LIBRARY: 3D material
+packages/asset-pipe/src/zip.ts
+  GO: fetch and zip steps of the asset pipeline; no order or guide runs them
+  (web-orders uses other parts; drop their lines in the package index)
+## packages/audio-check
+packages/audio-check/py/separate.py
+  GO: voice splitting; only an old study paper names it
+packages/audio-check/src/separate.ts
+  GO: voice splitting; only an old study paper names it
+packages/audio-check/src/stems.ts
+  GO: Approved stems are frozen by their bytes, so a later version can be
+  shown to have left them alone. Why: voice-free check and stem lock; no
+  order, step, skill or plan names them
+packages/audio-check/src/voicefree.ts
+  GO: Checks that a supplied track has no voice in it. Why: voice-free check
+  and stem lock; no order, step, skill or plan names them
+## packages/captions
+packages/captions/py/accuracy.py
+  GO: the film captions step (tools/lib/captions-*) does this job; move the
+  rows in org/settled/words.json
+packages/captions/src/cues.ts
+  GO: the film captions step (tools/lib/captions-*) does this job; move the
+  rows in org/settled/words.json
+packages/captions/src/cuts.ts
+  GO: the film captions step (tools/lib/captions-*) does this job; move the
+  rows in org/settled/words.json
+packages/captions/src/formats.ts
+  GO: the film captions step (tools/lib/captions-*) does this job; move the
+  rows in org/settled/words.json
+## packages/copy-lint
+packages/copy-lint/src/cli.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/data/claims-promise.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/data/claims-trust.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/data/tells-a.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/data/tells-b.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/data/tells-c.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/index.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/lint.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/rules/doc-checks.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/rules/doc-rule.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/rules/index.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/rules/mic-drop.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/rules/pattern-rule.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/rules/voice-rule.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/types.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/verdict.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/voice.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+packages/copy-lint/src/words.ts
+  GO: the Arabic gate and word checks do this job; only skills/ and dead
+  feed-opt call it; move its registry rows
+## packages/cursor-library
+packages/cursor-library/live/gallery.ts
+  GO: A contact sheet for study. Why: hand-run picture script that no script,
+  README or guide names
+packages/cursor-library/live/zoom.ts
+  GO: Pointer art at close range. Why: hand-run picture script that no script,
+  README or guide names
+packages/cursor-library/src/react.tsx
+  LIBRARY: cursors
+## packages/edit-remote
+packages/edit-remote/src/collect.ts
+  UNWIRED: 4bv, the only ledger order on where editing renders (rented
+  machine); the app uses local Blender
+packages/edit-remote/src/gateway.ts
+  UNWIRED: 4bv, the only ledger order on where editing renders (rented
+  machine); the app uses local Blender
+packages/edit-remote/src/index.ts
+  UNWIRED: 4bv, the only ledger order on where editing renders (rented
+  machine); the app uses local Blender
+packages/edit-remote/src/kept.ts
+  UNWIRED: 4bv, the only ledger order on where editing renders (rented
+  machine); the app uses local Blender
+packages/edit-remote/src/open-pods.ts
+  UNWIRED: 4bv, the only ledger order on where editing renders (rented
+  machine); the app uses local Blender
+packages/edit-remote/src/remote.ts
+  UNWIRED: 4bv, the only ledger order on where editing renders (rented
+  machine); the app uses local Blender
+packages/edit-remote/src/results.ts
+  UNWIRED: 4bv, the only ledger order on where editing renders (rented
+  machine); the app uses local Blender
+packages/edit-remote/src/runpod.ts
+  UNWIRED: 4bv, the only ledger order on where editing renders (rented
+  machine); the app uses local Blender
+packages/edit-remote/src/stage.ts
+  UNWIRED: 4bv, the only ledger order on where editing renders (rented
+  machine); the app uses local Blender
+## packages/eval-run
+packages/eval-run/src/agreement.ts
+  LATER: the pack exam
+packages/eval-run/src/answer.ts
+  LATER: the pack exam
+packages/eval-run/src/assessed.ts
+  LATER: the pack exam
+packages/eval-run/src/bare.ts
+  LATER: the pack exam
+packages/eval-run/src/cli.ts
+  LATER: the pack exam
+packages/eval-run/src/graded.ts
+  LATER: the pack exam
+packages/eval-run/src/host.ts
+  LATER: the pack exam
+packages/eval-run/src/index.ts
+  LATER: the pack exam
+packages/eval-run/src/judge.ts
+  LATER: the pack exam
+packages/eval-run/src/length-control.ts
+  LATER: the pack exam
+packages/eval-run/src/pack.ts
+  LATER: the pack exam
+packages/eval-run/src/pairwise-judge.ts
+  LATER: the pack exam
+packages/eval-run/src/pairwise-report.ts
+  LATER: the pack exam
+packages/eval-run/src/pairwise.ts
+  LATER: the pack exam
+packages/eval-run/src/report.ts
+  LATER: the pack exam
+packages/eval-run/src/result.ts
+  LATER: the pack exam
+packages/eval-run/src/run.ts
+  LATER: the pack exam
+packages/eval-run/src/style.ts
+  LATER: the pack exam
+## packages/host-pg
+packages/host-pg/src/folders.ts
+  GO: the job-folder service (job-folder.ts) does this; only this unused
+  database wrapper goes
+## packages/ig-fetch
+packages/ig-fetch/src/index.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-fetch/src/store.ts
+  LATER: 53-website study and profile study (SOC-18)
+## packages/ig-study
+packages/ig-study/src/adapters.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/beats.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/compare.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/direction.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/dossier-parts.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/dossier-types.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/dossier-write.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/dossier.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/ff.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/findings.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/list.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/piece.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/pixels.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/profile-report.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/report.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/scores.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/study.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/ig-study/src/watch.ts
+  LATER: 53-website study and profile study (SOC-18)
+## packages/logo-library
+packages/logo-library/live/pack-sheet.ts
+  GO: A look at one pack's slides. Why: one-off sheet script that no script,
+  README or guide names
+packages/logo-library/live/packs.ts
+  LIBRARY: logos
+packages/logo-library/live/refsheet.ts
+  GO: A contact sheet of the HorizonX desktop captures of the logo rows (held
+  by hash; pulled with tools/references.mjs). Why: one-off sheet script that
+  no script, README or guide names
+packages/logo-library/live/sheet.ts
+  GO: named only by the package README
+packages/logo-library/src/export.ts
+  LIBRARY: logos
+packages/logo-library/src/mock-a.ts
+  LIBRARY: logos
+packages/logo-library/src/mock-b.ts
+  LIBRARY: logos
+packages/logo-library/src/mock-kit.ts
+  LIBRARY: logos
+packages/logo-library/src/pack-board.ts
+  LIBRARY: logos
+packages/logo-library/src/pack-brands.ts
+  LIBRARY: logos
+packages/logo-library/src/pack-docs.ts
+  LIBRARY: logos
+packages/logo-library/src/pack-logo.ts
+  LIBRARY: logos
+packages/logo-library/src/pack-slides.ts
+  LIBRARY: logos
+packages/logo-library/src/pack-types.ts
+  LIBRARY: logos
+packages/logo-library/src/pack.ts
+  LIBRARY: logos
+packages/logo-library/src/pptx.ts
+  LIBRARY: logos
+packages/logo-library/src/schema.ts
+  LIBRARY: logos
+packages/logo-library/src/slide-kit.ts
+  LIBRARY: logos
+packages/logo-library/src/zip.ts
+  LIBRARY: logos
+## packages/lottie-kit
+packages/lottie-kit/live/check.ts
+  GO: Reads the played frames back and reports facts. Why: hand checks not
+  used by live/run.ts (play.ts has a browser-starts row)
+packages/lottie-kit/live/play.ts
+  GO: Stand-in player for the live proof. Why: hand checks not used by
+  live/run.ts (play.ts has a browser-starts row)
+## packages/media-studio
+packages/media-studio/scripts/large-media-proof.ts
+  GO: Free proof for 4wj. Why: one-off 4wj proof, output already filed; no
+  guide names it
+## packages/mockup-studio
+packages/mockup-studio/live/sheet.ts
+  GO: one-off sheet script that no script, README or guide names
+packages/mockup-studio/src/judge.ts
+  LIBRARY: mockups
+## packages/piece-make
+packages/piece-make/src/recorded-costs.ts
+  KEEP: CI: stand-ins of the piece-make tests (piece-make runs in host-prod)
+packages/piece-make/src/recorded-gate.ts
+  KEEP: CI: stand-ins of the piece-make tests (piece-make runs in host-prod)
+packages/piece-make/src/recorded-sound.ts
+  KEEP: CI: stand-ins of the piece-make tests (piece-make runs in host-prod)
+packages/piece-make/src/recorded-takes.ts
+  KEEP: CI: stand-ins of the piece-make tests (piece-make runs in host-prod)
+## packages/proof-cafe
+packages/proof-cafe/checks/run.mjs
+  KEEP: no chain end found; kept only for the owner's open keep-or-remove
+  decision on the proof sites
+packages/proof-cafe/scripts/fps.ts
+  KEEP: no chain end found; kept only for the owner's open keep-or-remove
+  decision on the proof sites
+packages/proof-cafe/scripts/pages-shots.ts
+  KEEP: no chain end found; kept only for the owner's open keep-or-remove
+  decision on the proof sites
+packages/proof-cafe/scripts/reveal-check.ts
+  KEEP: no chain end found; kept only for the owner's open keep-or-remove
+  decision on the proof sites
+packages/proof-cafe/scripts/shots.ts
+  KEEP: no chain end found; kept only for the owner's open keep-or-remove
+  decision on the proof sites
+packages/proof-cafe/scripts/story-shots.ts
+  KEEP: no chain end found; kept only for the owner's open keep-or-remove
+  decision on the proof sites
+packages/proof-cafe/scripts/throttled.ts
+  KEEP: no chain end found; kept only for the owner's open keep-or-remove
+  decision on the proof sites
+## packages/proof-scroll
+packages/proof-scroll/checks/run.mjs
+  KEEP: no chain end found; kept only for the owner's open keep-or-remove
+  decision on the proof sites
+## packages/shop-read
+packages/shop-read/src/availability.ts
+  GO: Words for stock, as shops write them, mapped to three states. Why: only
+  social-chain calls it and no order names reading a shop; goes with
+  social-chain
+packages/shop-read/src/brand.ts
+  GO: Colours and type. Why: only social-chain calls it and no order names
+  reading a shop; goes with social-chain
+packages/shop-read/src/crawl.ts
+  GO: Product pages when the shop has no API. Why: only social-chain calls it
+  and no order names reading a shop; goes with social-chain
+packages/shop-read/src/fetcher.ts
+  GO: The live fetcher. Why: only social-chain calls it and no order names
+  reading a shop; goes with social-chain
+packages/shop-read/src/index.ts
+  GO: only social-chain calls it and no order names reading a shop; goes with
+  social-chain
+packages/shop-read/src/jsonld.ts
+  GO: Product facts from schema.org JSON-LD. Why: only social-chain calls it
+  and no order names reading a shop; goes with social-chain
+packages/shop-read/src/markdown.ts
+  GO: The profile as markdown. Why: only social-chain calls it and no order
+  names reading a shop; goes with social-chain
+packages/shop-read/src/offers.ts
+  GO: Offers the shop shows. Why: only social-chain calls it and no order
+  names reading a shop; goes with social-chain
+packages/shop-read/src/page.ts
+  GO: One product page into a Product. Why: only social-chain calls it and no
+  order names reading a shop; goes with social-chain
+packages/shop-read/src/profile.ts
+  GO: Counts, categories and price bands of a catalogue. Why: only
+  social-chain calls it and no order names reading a shop; goes with
+  social-chain
+packages/shop-read/src/read-shop.ts
+  GO: readShop. Why: only social-chain calls it and no order names reading a
+  shop; goes with social-chain
+packages/shop-read/src/shopify.ts
+  GO: A Shopify shop's whole catalogue from /products.json, paged to the end.
+  Why: only social-chain calls it and no order names reading a shop; goes with
+  social-chain
+packages/shop-read/src/social.ts
+  GO: Social links of a page. Why: only social-chain calls it and no order
+  names reading a shop; goes with social-chain
+packages/shop-read/src/types.ts
+  GO: What the shop reader gives back. Why: only social-chain calls it and no
+  order names reading a shop; goes with social-chain
+packages/shop-read/src/woo.ts
+  GO: A WooCommerce shop's catalogue from its public Store API, paged to the
+  end (100 a page). Why: only social-chain calls it and no order names reading
+  a shop; goes with social-chain
+## packages/site-blog
+packages/site-blog/scripts/proof.ts
+  UNWIRED: 4sn website rival row (unit rv-site-blog): no order step publishes
+  a blog
+packages/site-blog/src/feed.ts
+  UNWIRED: 4sn website rival row (unit rv-site-blog): no order step publishes
+  a blog
+packages/site-blog/src/plan.ts
+  UNWIRED: 4sn website rival row (unit rv-site-blog): no order step publishes
+  a blog
+packages/site-blog/src/publish.ts
+  UNWIRED: 4sn website rival row (unit rv-site-blog): no order step publishes
+  a blog
+## packages/social-chain
+packages/social-chain/src/bars.ts
+  GO: Step 6. Why: the 4ez one-call chain; sold social work runs through
+  orders (move its rows in ledger-map, rules-register, social-matrix first)
+packages/social-chain/src/brief.ts
+  GO: Step 1 to step 2. Why: the 4ez one-call chain; sold social work runs
+  through orders (move its rows in ledger-map, rules-register, social-matrix
+  first)
+packages/social-chain/src/chain.ts
+  GO: runSocialChain. Why: the 4ez one-call chain; sold social work runs
+  through orders (move its rows in ledger-map, rules-register, social-matrix
+  first)
+packages/social-chain/src/findings.ts
+  GO: What the study tells the plan. Why: the 4ez one-call chain; sold social
+  work runs through orders (move its rows in ledger-map, rules-register,
+  social-matrix first)
+packages/social-chain/src/make.ts
+  GO: Steps 7 to 10. Why: the 4ez one-call chain; sold social work runs
+  through orders (move its rows in ledger-map, rules-register, social-matrix
+  first)
+packages/social-chain/src/study.ts
+  GO: Steps 3 to 5. Why: the 4ez one-call chain; sold social work runs through
+  orders (move its rows in ledger-map, rules-register, social-matrix first)
+packages/social-chain/src/types.ts
+  GO: Shapes of the social chain (LEDGER 4ez steps 1 to 10). Why: the 4ez
+  one-call chain; sold social work runs through orders (move its rows in
+  ledger-map, rules-register, social-matrix first)
+packages/social-chain/tests/measure-run.mjs
+  GO: Live measure for LEDGER 4nm. Why: the 4ez one-call chain; sold social
+  work runs through orders (move its rows in ledger-map, rules-register,
+  social-matrix first)
+## packages/topics
+packages/topics/py/cluster.py
+  UNWIRED: 4ma keyword clustering; nothing calls it
+packages/topics/py/comments.py
+  UNWIRED: 4ma keyword clustering; nothing calls it
+packages/topics/py/dupes.py
+  UNWIRED: 4ma keyword clustering; nothing calls it
+packages/topics/py/embed.py
+  UNWIRED: 4ma keyword clustering; nothing calls it
+packages/topics/py/topics_job.py
+  UNWIRED: 4ma keyword clustering; nothing calls it
+packages/topics/src/index.ts
+  UNWIRED: 4ma keyword clustering; nothing calls it
+packages/topics/src/run.ts
+  UNWIRED: 4ma keyword clustering; nothing calls it
+packages/topics/src/schema.ts
+  UNWIRED: 4ma keyword clustering; nothing calls it
+## packages/viewer-av
+packages/viewer-av/src/claude.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/compare.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/describe-ask.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/describe.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/detail-ask.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/frames.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/local-files.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/notes.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/probe.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/prompt.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/report.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/schema-ask.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/schema-call.ts
+  LATER: 53-website study and profile study (SOC-18)
+packages/viewer-av/src/times.ts
+  LATER: 53-website study and profile study (SOC-18)
+## tools/lib
+tools/lib/actions-scan.mjs
+  KEEP: CI: rule check, run by actions-sites.test.mjs
+tools/lib/app-look/apply.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/brief.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/build.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/carried.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/checks.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/comp-checks.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/css.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/directions.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/held-talk.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/judging.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/library.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/order.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/page.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/probes.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/read.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/review.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/seat.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-look/walk.mjs
+  UNWIRED: 4wx, 5ac: the app's own look; its tool is run by no order step and
+  no current guide
+tools/lib/app-visuals.mjs
+  KEEP: CI: rule check, run by app-look-apply.test.mjs
+tools/lib/arabic-apply-record.mjs
+  GO: one-off apply of seat records; no guide names it
+tools/lib/arabic-apply-source.mjs
+  GO: one-off apply of seat records; no guide names it
+tools/lib/arabic-scan.mjs
+  KEEP: CI: rule check, run by arabic-bypass.test.mjs
+tools/lib/arabic-scope.mjs
+  KEEP: CI: rule check, run by arabic-bypass.test.mjs
+tools/lib/asset-3d/pipeline.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/builders.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/classify.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/docs.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/fam-box.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/fam-device.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/fam-kit.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/fam-light.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/fam-misc.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/fam-nature.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/fam-round.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/fam-seat.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/fam-small.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/fam-tool.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/index.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/kit.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/props/library-page.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/render.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/viewer.html
+  LIBRARY: maker material or its comparison run
+tools/lib/asset-3d/viewer.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/assets-plan.mjs
+  UNWIRED: 4pj plan for assets a client lacks; no other module makes the
+  placeholders (searched)
+tools/lib/bed-measure.mjs
+  KEEP: CI: test support, run by film-bed-measure.test.mjs
+tools/lib/before-projects.mjs
+  KEEP: CI: test support, run by gate-rules-card.test.mjs
+tools/lib/brand-rivals.mjs
+  KEEP: CI: rule check, run by brand-rivals.test.mjs
+tools/lib/briefing-gate.mjs
+  GO: no product call names its gate; only the unnamed social-briefing-run
+  does (goes with its org/model-door row)
+tools/lib/browser-fn-probe.mjs
+  KEEP: CI: rule check, run by browser-fn.test.mjs
+tools/lib/capacity-disk.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/capacity-orders.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/capacity-sweep.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/captions-live-say.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/card-ban-plants.mjs
+  KEEP: CI: rule check, run by card-bans-surface.test.mjs
+tools/lib/card-fidelity.mjs
+  KEEP: CI: rule check, run by card-fidelity.test.mjs
+tools/lib/case-study.mjs
+  UNWIRED: search-service page checks (org/seo-matrix.json); run by no order
+  step
+tools/lib/chat-text.mjs
+  KEEP: writes the chat history the clean-up brief keeps
+tools/lib/claude-only.mjs
+  KEEP: CI: test support, run by claude-only.test.mjs
+tools/lib/clean-pool-cites.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/clean-pool-facts.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/clean-pool-rows.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/clean-pool-sheets.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/client-ai-word.mjs
+  KEEP: CI: rule check, run by arabic-bypass.test.mjs
+tools/lib/client-docs.mjs
+  GO: intake profile and client dossier already carry document facts to seats;
+  this check runs on no brief
+tools/lib/client-words.mjs
+  KEEP: CI: rule check, run by council-client-lines.test.ts
+tools/lib/comment-kit.mjs
+  KEEP: CI: test support, run by app-lessons-once.test.mjs
+tools/lib/concept-distinct-paid.mjs
+  UNWIRED: 4rf paid blind judge; by hand only
+tools/lib/concept-flow-kit.mjs
+  KEEP: CI: test support, run by concept-preview-run.test.mjs
+tools/lib/concepts-written.mjs
+  KEEP: CI: rule check, run by concepts-written.test.mjs
+tools/lib/contra-pool.mjs
+  KEEP: CI: rule check, run by contra-pool.test.mjs
+tools/lib/contra-vat-kept.mjs
+  KEEP: CI: rule check, run by contra-pool.test.mjs
+tools/lib/cost-gaps.mjs
+  UNWIRED: 4ro cost report; run by hand only
+tools/lib/cost-types.mjs
+  UNWIRED: 4ro cost report; run by hand only
+tools/lib/cursor-rows.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/cursor-shoot.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/demo-capture.mjs
+  UNWIRED: 4wq own site pictures; by hand only
+tools/lib/document-read.mjs
+  GO: the intake reader does this job (4zd)
+tools/lib/door-scan-pool.mjs
+  KEEP: CI: rule check, run by arabic-site-samples.test.mjs
+tools/lib/drawn-lines.mjs
+  KEEP: CI: rule check, run by code-backgrounds-lines.test.mjs
+tools/lib/dying-writes.mjs
+  KEEP: CI: test support, run by build-match-new-piece.test.mjs
+tools/lib/effects-shoot.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/endless-loops.mjs
+  KEEP: CI: rule check, run by endless-loops.test.mjs
+tools/lib/entry-start.mjs
+  KEEP: CI: test support, run by talk-entries.test.mjs
+tools/lib/exam-repeats.mjs
+  KEEP: CI: rule check, run by exam-repeats.test.mjs
+tools/lib/export-probe.mjs
+  GO: film review tools named only by skills/; no ledger order found
+tools/lib/export-review.mjs
+  GO: film review tools named only by skills/; no ledger order found
+tools/lib/export-scan.mjs
+  GO: film review tools named only by skills/; no ledger order found
+tools/lib/family.mjs
+  KEEP: CI: rule check, run by order-amend.test.mjs
+tools/lib/film-board-frame.mjs
+  UNWIRED: script and board the owner approves before a film (our social
+  order); run only by tools/social-film-board
+tools/lib/film-board-page.mjs
+  UNWIRED: script and board the owner approves before a film (our social
+  order); run only by tools/social-film-board
+tools/lib/five-services.mjs
+  KEEP: CI: rule check, run by five-services.test.mjs
+tools/lib/flag-loops.mjs
+  KEEP: CI: rule check, run by endless-loops.test.mjs
+tools/lib/floor-median.mjs
+  LATER: pack exam floors and pool audit
+tools/lib/floor-runs.mjs
+  LATER: pack exam floors and pool audit
+tools/lib/floor-social.mjs
+  LATER: pack exam floors and pool audit
+tools/lib/floors-doc.mjs
+  KEEP: CI: rule check, run by floors-doc.test.mjs
+tools/lib/gap-lib-style-pages.mjs
+  GO: Pages for the style and scene gaps (W-GAP-LIB-STYLE). Why: one-off proof
+  of unit W-GAP-LIB-STYLE; goes with tools/gap-lib-style-run and its test
+tools/lib/gap-lib-style-shoot.mjs
+  GO: The browser side of the W-GAP-LIB-STYLE proof. Why: one-off proof of
+  unit W-GAP-LIB-STYLE; goes with tools/gap-lib-style-run and its test
+tools/lib/gen-loop-scan.mjs
+  KEEP: CI: rule check, run by actions-sites.test.mjs
+tools/lib/gen-models.mjs
+  KEEP: CI: rule check, run by gen-models.test.mjs
+tools/lib/genfilm-assemble-run.mjs
+  KEEP: CI: test support, run by social-genfilm-assemble.test.mjs
+tools/lib/genfilm-fakes.d.mts
+  KEEP: types of the module of the same name
+tools/lib/genfilm-fakes.mjs
+  KEEP: CI: test support, run by audit-genfilm-paid.test.mjs
+tools/lib/genfilm-finish-run.mjs
+  KEEP: CI: test support, run by social-genfilm-finish.test.mjs
+tools/lib/genfilm-parts-kit.d.mts
+  KEEP: types of the module of the same name
+tools/lib/genfilm-parts-kit.mjs
+  KEEP: CI: test support, run by film-death.test.mjs
+tools/lib/genfilm-prepared-kit.d.mts
+  KEEP: types of the module of the same name
+tools/lib/genfilm-prepared-kit.mjs
+  KEEP: CI: test support, run by film-death.test.mjs
+tools/lib/genfilm-proof-doors.mjs
+  KEEP: CI: test support, run by film-colour.test.mjs
+tools/lib/genfilm-standins.mjs
+  KEEP: CI: test support, run by arabic-bypass.test.mjs
+tools/lib/gone-names.mjs
+  KEEP: CI: rule check, run by org-23.test.mjs
+tools/lib/guide-media.mjs
+  UNWIRED: 5ei client PDF guide: made by domain-connect cli-guide, run by no
+  order step
+tools/lib/horizonx-catalogue.mjs
+  KEEP: CI: rule check, run by horizonx-catalogue.test.mjs
+tools/lib/horizonx-convert.mjs
+  KEEP: CI: rule check, run by horizonx-catalogue.test.mjs
+tools/lib/horizonx-matrix.mjs
+  KEEP: CI: rule check, run by horizonx-matrix.test.mjs
+tools/lib/host-smoke-claude.mjs
+  KEEP: CI: test support, run by clean-pool-sheets.test.mjs
+tools/lib/host-smoke-phases.mjs
+  KEEP: CI: test support, run by paid-door-walk.test.mjs
+tools/lib/host-smoke-world.mjs
+  KEEP: CI: test support, run by paid-door-walk.test.mjs
+tools/lib/intake-plain.mjs
+  KEEP: CI: test support, run by no-small-limits.test.mjs
+tools/lib/interaction-journey-seat.mjs
+  KEEP: CI: test support, run by website-seats.ts
+tools/lib/interface-beat.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/invoice-hold.mjs
+  KEEP: CI: rule check, run by invoice-hold.test.mjs
+tools/lib/journey-skips.mjs
+  KEEP: CI: test support, run by parked-journeys.test.mjs
+tools/lib/judge-held.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/judge-probe-job.mjs
+  KEEP: CI: rule check, run by pre-make.test.mjs
+tools/lib/leaders-study.mjs
+  UNWIRED: 4qn leaders' first screens; by hand only
+tools/lib/ledger-quote.mjs
+  KEEP: CI: rule check, run by price-truth.test.mjs
+tools/lib/ledger-replaced.mjs
+  KEEP: CI: rule check, run by ledger-replaced.test.mjs
+tools/lib/ledger-supersedes.mjs
+  KEEP: CI: rule check, run by rules-in-force.test.mjs
+tools/lib/lettering-sample.mjs
+  KEEP: CI: test support, run by logo-kit-files.test.mjs
+tools/lib/library-door.mjs
+  KEEP: CI: rule check, run by library-door.test.mjs
+tools/lib/library-parity.mjs
+  KEEP: CI: rule check, run by library-door.test.mjs
+tools/lib/lifecycle-walk.mjs
+  GO: A scripted walk of the lifecycle. Why: walks the lifecycle data; nothing
+  imports it
+tools/lib/limits-allow.mjs
+  KEEP: CI: rule check, run by no-small-limits.test.mjs
+tools/lib/line-audit-data.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/line-audit-generated.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/line-audit-git.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/live-gather.mjs
+  LATER: pack exam floors and pool audit
+tools/lib/live-ours.mjs
+  LATER: pack exam floors and pool audit
+tools/lib/live-run-exec.mjs
+  UNWIRED: 4sm run of owner-held steps; by hand only
+tools/lib/live-run-table.mjs
+  UNWIRED: 4sm run of owner-held steps; by hand only
+tools/lib/live-run.mjs
+  UNWIRED: 4sm run of owner-held steps; by hand only
+tools/lib/load-engine.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/logo-bans-live.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/logo-more-gates.mjs
+  KEEP: CI: rule check, run by logo-more-gates.test.mjs
+tools/lib/logo-pair.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/logo-pay.mjs
+  KEEP: CI: test support, run by door-roads.test.ts
+tools/lib/logo-rows.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/logo-stage.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/logo-symbol-sample.mjs
+  KEEP: CI: test support, run by logo-host-makers.test.mjs
+tools/lib/lost-cut-run.mjs
+  KEEP: CI: test support, run by pre-make.test.mjs
+tools/lib/lost-still-kit.mjs
+  KEEP: CI: test support, run by social-lost-still.test.mjs
+tools/lib/made-order.mjs
+  KEEP: CI: test support, run by brief-arabic.test.mjs
+tools/lib/meaning-pick.d.mts
+  KEEP: types of the module of the same name
+tools/lib/meaning-pick.mjs
+  GO: Picking a client's earlier lines by meaning (LEDGER 5bz). Why: left from
+  the pool search 5dt removed (b3180484); no code calls it (its row in
+  org/talk-channels.json goes with it)
+tools/lib/mistakes-of-agents.mjs
+  KEEP: CI: rule check, run by mistakes-of-agents.test.mjs
+tools/lib/model-places.mjs
+  KEEP: CI: rule check, run by one-model.test.mjs
+tools/lib/motion-model-testfile.mjs
+  KEEP: CI: test support, run by motion-true-rate.test.mjs
+tools/lib/negative-tests.mjs
+  KEEP: CI: rule check, run by check-negative-tests.test.mjs
+tools/lib/no-aceternity.mjs
+  KEEP: CI: rule check, run by no-aceternity.test.mjs
+tools/lib/no-email-marketing.mjs
+  KEEP: CI: rule check, run by no-email-marketing.test.mjs
+tools/lib/no-gemini-arabic.mjs
+  KEEP: CI: rule check, run by claude-only.test.mjs
+tools/lib/no-person-waits.mjs
+  KEEP: CI: rule check, run by no-person-waits.test.mjs
+tools/lib/no-whatsapp-marketing.mjs
+  KEEP: CI: rule check, run by owner-noes-product.test.mjs
+tools/lib/non-empty.mjs
+  KEEP: CI: test support, run by build-agents.test.mjs
+tools/lib/note-overlap.mjs
+  KEEP: CI: rule check, run by note-overlap-wiring.test.mjs
+tools/lib/old-pool-allowed.mjs
+  KEEP: CI: rule check, run by old-pool-cut.test.mjs
+tools/lib/old-pool-cut.mjs
+  KEEP: CI: rule check, run by old-pool-cut.test.mjs
+tools/lib/old-ways.mjs
+  KEEP: CI: rule check, run by old-ways.test.mjs
+tools/lib/old-work.mjs
+  KEEP: CI: rule check, run by old-work.test.mjs
+tools/lib/option-sites.mjs
+  KEEP: CI: rule check, run by option-keep.test.mjs
+tools/lib/order-call-sites.mjs
+  KEEP: CI: rule check, run by order-context.test.mjs
+tools/lib/order-consistency.mjs
+  KEEP: CI: rule check, run by no-small-limits.test.mjs
+tools/lib/own-pieces-web.d.mts
+  KEEP: types of the module of the same name
+tools/lib/own-pieces-web.mjs
+  KEEP: CI: rule check, run by no-drawn-objects.test.mjs
+tools/lib/owner-noes-kit.mjs
+  KEEP: CI: test support, run by owner-noes-product.test.mjs
+tools/lib/owner-noes-services.mjs
+  KEEP: CI: rule check, run by owner-noes-product.test.mjs
+tools/lib/pace-review.mjs
+  GO: film review tools named only by skills/; no ledger order found
+tools/lib/pack-mentions.mjs
+  KEEP: CI: rule check, run by pack-mentions.test.mjs
+tools/lib/paid-folder-run.mjs
+  KEEP: CI: test support, run by paid-folder.test.mjs
+tools/lib/paid-kill-fal.mjs
+  KEEP: CI: test support, run by film-lead-faces.test.mjs
+tools/lib/paid-kill-fs.mjs
+  KEEP: CI: test support, run by site-film-run.mjs
+tools/lib/paid-kill-roads.mjs
+  KEEP: CI: test support, run by film-lead-faces.test.mjs
+tools/lib/paid-kill-run.mjs
+  KEEP: CI: test support, run by paid-place-guard.test.mjs
+tools/lib/paid-piece-run.mjs
+  KEEP: CI: test support, run by paid-piece-cover.test.mjs
+tools/lib/paid-reader-fal.mjs
+  KEEP: CI: test support, run by paid-reader-film-direct.test.mjs
+tools/lib/paid-reader-run.mjs
+  KEEP: CI: test support, run by paid-reader-film-direct.test.mjs
+tools/lib/paid-seen.mjs
+  KEEP: CI: test support, run by paid-place-guard.test.mjs
+tools/lib/paid-two-order.mjs
+  KEEP: CI: test support, run by film-lead-faces.test.mjs
+tools/lib/paid-two-website.mjs
+  KEEP: CI: test support, run by paid-two.test.mjs
+tools/lib/paid-yes-run.mjs
+  KEEP: CI: test support, run by paid-yes-film-direct-1of2.test.mjs
+tools/lib/pair-talk.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/picture-fit.mjs
+  LATER: pack exam floors and pool audit
+tools/lib/practical-tests.mjs
+  KEEP: CI: rule check, run by practical-tests.test.mjs
+tools/lib/preview-flowkit.mjs
+  KEEP: CI: test support, run by concept-preview-run.test.mjs
+tools/lib/preview-kill-kit.mjs
+  KEEP: CI: test support, run by preview-door-collect.test.mjs
+tools/lib/preview-release-kit.mjs
+  KEEP: CI: test support, run by preview-release-kill-card-1of4.test.mjs
+tools/lib/probe-dom.mjs
+  KEEP: CI: rule check, run by site-overflow.test.mjs
+tools/lib/probe-jobs.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/proof-wall.mjs
+  UNWIRED: search-service page checks (org/seo-matrix.json); run by no order
+  step
+tools/lib/py-need.mjs
+  KEEP: CI: test support, run by captions-wiring.test.mjs
+tools/lib/real-addresses.mjs
+  KEEP: CI: rule check, run by debt-w1.test.mjs
+tools/lib/reference-consumers.mjs
+  KEEP: CI: rule check, run by reference-consumers.test.mjs
+tools/lib/refused-kill-run.mjs
+  KEEP: CI: test support, run by refused-takes-kill-1.test.mjs
+tools/lib/release-roads.mjs
+  KEEP: CI: rule check, run by release-roads.test.mjs
+tools/lib/review-film-support.mjs
+  KEEP: CI: test support, run by review-film.test.mjs
+tools/lib/rules-gates.mjs
+  KEEP: CI: rule check, run by rules-register.test.mjs
+tools/lib/rules-list-faults.mjs
+  KEEP: CI: rule check, run by rules-in-force.test.mjs
+tools/lib/rules-prompt-words.mjs
+  KEEP: CI: rule check, run by rules-prompt-words.test.mjs
+tools/lib/rules-register-check.mjs
+  KEEP: CI: rule check, run by rules-register.test.mjs
+tools/lib/save-first-run.mjs
+  KEEP: CI: test support, run by pre-make.test.mjs
+tools/lib/scenes/engine.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/scenes/heroes.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/scenes/layers.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/scenes/player.html
+  LIBRARY: maker material or its comparison run
+tools/lib/scenes/presets.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/scenes/shoot.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/scratch-folder.mjs
+  KEEP: CI: test support, run by social-languages.test.mjs
+tools/lib/script-test.mjs
+  KEEP: CI: test support, run by audit-finish-nested-test.test.mjs
+tools/lib/seat-yes.mjs
+  KEEP: CI: test support, run by approve-elsewhere.test.mjs
+tools/lib/senior-bar.mjs
+  KEEP: CI: rule check, run by senior-bar.test.mjs
+tools/lib/seo-geo-faults-b.mjs
+  KEEP: CI: rule check, run by seo-geo-gates.test.mjs
+tools/lib/seo-geo-faults-c.mjs
+  KEEP: CI: rule check, run by seo-geo-gates.test.mjs
+tools/lib/seo-geo-faults.mjs
+  KEEP: CI: rule check, run by seo-geo-gates.test.mjs
+tools/lib/seo-rivals.mjs
+  KEEP: CI: rule check, run by seo-rivals.test.mjs
+tools/lib/settled-lines.mjs
+  KEEP: CI: rule check, run by settled-lines.test.mjs
+tools/lib/shaders-beat.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/signed-headlines.mjs
+  LATER: pack exam floors and pool audit
+tools/lib/site-basics.mjs
+  UNWIRED: search-service page checks (org/seo-matrix.json); run by no order
+  step
+tools/lib/site-build-setup.mjs
+  KEEP: CI: rule check, run by site-build-wave1.test.mjs
+tools/lib/site-build/preflight.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/site-fonts/subset-display.py
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/site-fonts/subset.py
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/site-standins-parts.mjs
+  KEEP: CI: test support, run by client-docs.test.ts
+tools/lib/site-standins-repair.mjs
+  KEEP: CI: test support, run by website-seats.ts
+tools/lib/site-standins-rich.mjs
+  KEEP: CI: test support, run by client-docs.test.ts
+tools/lib/smoothstep-edges.mjs
+  KEEP: CI: rule check, run by smoothstep-edges.test.mjs
+tools/lib/social-approved-seams.mjs
+  KEEP: CI: test support, run by design-road-kit.ts
+tools/lib/social-calendar-dry-agents.d.mts
+  KEEP: types of the module of the same name
+tools/lib/social-calendar-dry-agents.mjs
+  KEEP: CI: test support, run by social-writer.ts
+tools/lib/social-design-orders.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/social-film-script.mjs
+  UNWIRED: script and board the owner approves before a film (our social
+  order); run only by tools/social-film-board
+tools/lib/social-film-seats.mjs
+  UNWIRED: script and board the owner approves before a film (our social
+  order); run only by tools/social-film-board
+tools/lib/social-film-talk.mjs
+  UNWIRED: script and board the owner approves before a film (our social
+  order); run only by tools/social-film-board
+tools/lib/social-order-pay.mjs
+  KEEP: CI: test support, run by arabic-bypass.test.mjs
+tools/lib/social-rehearsal-standins.d.mts
+  KEEP: types of the module of the same name
+tools/lib/social-rehearsal-standins.mjs
+  KEEP: CI: test support, run by social-remake-order.test.mjs
+tools/lib/social-rehearsal.mjs
+  GO: helper of a one-off or by-hand run that no current guide names
+tools/lib/social-rivals.mjs
+  KEEP: CI: rule check, run by social-rivals.test.mjs
+tools/lib/social-round.mjs
+  KEEP: CI: rule check, run by packs-match-rules.test.mjs
+tools/lib/social-storyboard.mjs
+  UNWIRED: script and board the owner approves before a film (our social
+  order); run only by tools/social-film-board
+tools/lib/socpack-4un-rules.mjs
+  KEEP: CI: rule check, run by socpack-4un.test.mjs
+tools/lib/socpack-4un.mjs
+  KEEP: CI: rule check, run by socpack-4un.test.mjs
+tools/lib/sound-craft-questions.mjs
+  GO: Ten paraphrased questions on the sound craft (W-CRAFT sfx-music). Why:
+  ten sound questions; nothing imports them, the test it names does not
+tools/lib/sound/checks.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/sound/licence.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/sound/pack.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/sound/page.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/stage-blank.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/step-tools.mjs
+  KEEP: guide tool: tools/step-tools.mjs, run by tools/lead/regen.sh
+tools/lib/strategy-statements.mjs
+  UNWIRED: 4ih statements step of the website order; run only by hand
+tools/lib/study-claude.mjs
+  LATER: readers of the profile study (SOC-18)
+tools/lib/study-talk.mjs
+  LATER: readers of the profile study (SOC-18)
+tools/lib/talk-channels.mjs
+  KEEP: CI: rule check, run by lift-walk.test.mjs
+tools/lib/talk-costs.mjs
+  GO: report of the unnamed talk-table / count-talk-calls commands
+tools/lib/talk-count.mjs
+  GO: report of the unnamed talk-table / count-talk-calls commands
+tools/lib/talk-exceptions.mjs
+  KEEP: CI: rule check, run by talk-share-p.test.ts
+tools/lib/talk-guard-judge.mjs
+  KEEP: CI: rule check, run by talk-guard-judge.test.mjs
+tools/lib/talk-guard-turns.mjs
+  KEEP: CI: rule check, run by talk-guard.test.mjs
+tools/lib/talk-order-rows.mjs
+  GO: report of the unnamed talk-table / count-talk-calls commands
+tools/lib/talk-pool.mjs
+  GO: report of the unnamed talk-table / count-talk-calls commands
+tools/lib/talk-proof-row.mjs
+  GO: report of the unnamed talk-table / count-talk-calls commands
+tools/lib/talk-report.mjs
+  GO: report of the unnamed talk-table / count-talk-calls commands
+tools/lib/talk-returned-rows.mjs
+  KEEP: CI: rule check, run by arabic-bypass.test.mjs
+tools/lib/talk-rows.mjs
+  KEEP: CI: test support, run by media-taste-walk.test.mjs
+tools/lib/talk-ruled-sites.mjs
+  KEEP: CI: rule check, run by talk-ruled.test.mjs
+tools/lib/talk-table-line.mjs
+  GO: report of the unnamed talk-table / count-talk-calls commands
+tools/lib/talk-unhad-verdict.mjs
+  KEEP: CI: test support, run by media-taste-walk.test.mjs
+tools/lib/talk-verdict.mjs
+  KEEP: CI: rule check, run by talk-verdict.test.mjs
+tools/lib/talk-waits.mjs
+  KEEP: CI: rule check, run by talk-ruled.test.mjs
+tools/lib/talk-walks.mjs
+  KEEP: CI: test support, run by talk-late-yes-late.test.mjs
+tools/lib/templates-beat.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/test-kept-folders.mjs
+  KEEP: CI: the vitest configs of web, host-prod and worker-service load it
+tools/lib/texture/build.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/colour.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/kit.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/maps.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/noise.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/pack.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/png.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/recipes-craft.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/recipes-ground.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/recipes-metal.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/recipes-stone.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/recipes-tile.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/recipes.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/render.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/seam.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/worker.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/texture/zip.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/token-count.mjs
+  LATER: pack exam floors and pool audit
+tools/lib/told-crash-kit.mjs
+  KEEP: CI: test support, run by talk-told-crash-copy.test.mjs
+tools/lib/unjudged.mjs
+  KEEP: CI: rule check, run by arabic-bypass.test.mjs
+tools/lib/verdict-void-rows.mjs
+  LIBRARY: maker material or its comparison run
+tools/lib/visit/agent/boot.sh
+  LATER: site study and the new knowledge pool
+tools/lib/visit/agent/cdp.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/agent/commands.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/agent/copier.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/agent/failed.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/agent/figures.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/agent/guards.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/agent/hands.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/agent/light.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/agent/main.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/agent/pageops.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/agent/recorder.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/agent/screen.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/open-list.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/pass.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/robots.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/seen.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/visit/settle.mjs
+  LATER: site study and the new knowledge pool
+tools/lib/walk-throws.mjs
+  KEEP: CI: test support, run by arabic-bypass.test.mjs
+tools/lib/web-browser-keep.mjs
+  KEEP: CI: test support, run by web-adapters-markup.test.mjs
+tools/lib/web-rebuild.mjs
+  GO: Rebuilds a committed build with no model call (W-WEB-FIX-SITE). Why:
+  one-off rebuild of six lab builds; goes with tools/web-rebuild-lab and its
+  test
+tools/lib/wish-runs-kit.mjs
+  KEEP: CI: test support, run by talk-wish-runs-death-make-1.test.mjs
+tools/lib/within.d.mts
+  KEEP: running program: time limit used by media-gen and others
+tools/lib/within.mjs
+  KEEP: running program: time limit used by media-gen and others
+tools/lib/word-check-scan.mjs
+  KEEP: CI: rule check, run by meaning-check.test.mjs

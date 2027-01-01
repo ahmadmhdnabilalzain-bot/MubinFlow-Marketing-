@@ -16,8 +16,7 @@ and replaced or run several times at once.
 
 `createService({ host, jobs, records })` gives `tick()` and
 `run(signal)`. `pilotHost(pilot)` is the host over the pilot's
-folder; `pnpm --filter @payroll/marketing-worker-service serve <folder>`
-runs it until SIGINT or SIGTERM.
+folder. The server (`host-prod`) is what runs it.
 
 ## Limits (settings, `src/settings.ts`)
 

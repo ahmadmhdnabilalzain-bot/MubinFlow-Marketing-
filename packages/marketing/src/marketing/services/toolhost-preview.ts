@@ -14,10 +14,6 @@ export type PreviewAddress =
   | { kind: "found"; url: string; host: string }
   | { kind: "refused"; why: string };
 
-/** Whether the text is written as a preview address. */
-export const marketingIsPreviewAddress = (a: string) =>
-  MARKETING_PREVIEW_ADDRESS.test(a.trim());
-
 /** Resolves a preview address for the run's own client and task. */
 export async function marketingPreviewOf(env: MarketingToolEnv,
   address: string): Promise<PreviewAddress> {

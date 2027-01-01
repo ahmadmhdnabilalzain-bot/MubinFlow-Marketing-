@@ -15,9 +15,6 @@ export interface LlmsInput {
   sections: LlmsSectionIn[];
 }
 
-export const LLMS_TXT_NOTE = "llms.txt is a proposal. No study shows "
-  + "it raises citations in AI answers; Google says Search ignores it.";
-
 export const INSTRUCTION = [
   /ignore (all |any )?(previous|prior|above)/i,
   /\byou (must|should|will|are)\b/i,

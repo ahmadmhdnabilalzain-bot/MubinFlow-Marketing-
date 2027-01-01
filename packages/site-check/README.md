@@ -10,8 +10,8 @@ width and a few scroll frames.
 
 - `src/bar/*.mjs`: the bar checks (voids, font sizes, type ratio,
   overflow, covered controls, states, placeholders, timing, Arabic,
-  first frame). Plain modules: `tools/site-bar-check.mjs` is a thin CLI
-  over `src/bar/index.mjs`, and the CLI tests import from here.
+  first frame). Plain modules; `runBar` in `src/bar/index.mjs` runs them,
+  and `packages/host-prod/src/site-bar-step.ts` calls it for an order.
 - `src/tablet.ts`: the `tablet layout` check (widths 768 to 1023): it
   fails on a sideways scroll or a first frame covered past its limit
   at a tablet width, read from the bar's own results.
@@ -37,7 +37,6 @@ the widest desktop width asked, else the widest.
 
 ## Debug
 
-- `node tools/site-bar-check.mjs <url> [--lang ar] [--json]`.
 - `BAR_CHECK_SHOTS=<dir>` saves every tour screenshot.
 - Tests: `pnpm --filter @payroll/marketing-site-check test`; the
   real-browser ones skip when no Chromium is found.

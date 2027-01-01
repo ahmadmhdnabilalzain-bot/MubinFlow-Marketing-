@@ -7,7 +7,8 @@
 // camera stops.
 import type { Env } from "../../capabilities";
 import { frameLoop, makeBudget } from "../../interact/budget";
-import type { Lang, Store } from "../../consent";
+import type { Store } from "../../consent";
+import type { Lang } from "./texts";
 import { createCameraGate, type CameraState } from "./consent";
 import { cellPx, drawGrid, gridFor, quantise, resampleCells, sampleGrid,
   type Cells,

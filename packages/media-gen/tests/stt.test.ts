@@ -3,7 +3,7 @@
 // VTT in English and Arabic. No live call, no real key.
 import { describe, expect, it } from "vitest";
 import {
-  buildCues, LIMITS_WIDE, toSrt, toVtt,
+  buildCues, LIMITS_WIDE,
 } from "../../delivery-profiles/src/index";
 import {
   crossCheck, geminiTranscribe, scribeTranscribe, speechToText,
@@ -288,28 +288,21 @@ describe("through the host's keys", () => {
   });
 });
 
-describe("a Scribe answer as caption files", () => {
-  const caps = async (answer: object, lang: "en" | "ar") => {
+describe("a Scribe answer as caption cues", () => {
+  const cuesOf = async (answer: object, lang: "en" | "ar") => {
     const r: any = await scribeTranscribe(
       { key: "k", http: scripted(ok(answer)).http }, AUDIO, { language: lang });
-    const cues = buildCues(r.transcript.words, lang, LIMITS_WIDE[lang]);
-    return { cues, srt: toSrt(cues), vtt: toVtt(cues) };
+    return buildCues(r.transcript.words, lang, LIMITS_WIDE[lang]);
   };
-  it("gives English SRT and VTT with the times in the answer", async () => {
-    const { srt, vtt } = await caps(EN_ANSWER, "en");
-    expect(srt).toBe("1\n00:00:00,100 --> 00:00:01,500\nFresh bread daily.\n"
-      + "\n2\n00:00:02,200 --> 00:00:03,400\nBaked at dawn.\n");
-    expect(vtt).toBe("WEBVTT\n\n1\n00:00:00.100 --> 00:00:01.500\n"
-      + "Fresh bread daily.\n\n2\n00:00:02.200 --> 00:00:03.400\n"
-      + "Baked at dawn.\n");
+  it("gives English cues with the times in the answer", async () => {
+    const cues = await cuesOf(EN_ANSWER, "en");
+    expect(cues.map((c) => [c.start, c.end, c.lines.join(" ")])).toEqual([
+      [0.1, 1.5, "Fresh bread daily."], [2.2, 3.4, "Baked at dawn."]]);
   });
-  it("gives Arabic SRT and VTT, right to left, in order", async () => {
-    const { cues, srt, vtt } = await caps(AR_ANSWER, "ar");
-    expect(cues.every((c) => c.direction === "rtl")).toBe(true);
+  it("gives Arabic cues, right to left, in order", async () => {
+    const cues = await cuesOf(AR_ANSWER, "ar");
+    expect(cues.map((c) => c.direction)).toEqual(cues.map(() => "rtl"));
     expect(cues.map((c) => c.lines.join(" ")).join(" ")).toBe(AR_TEXT);
-    expect(srt.startsWith("1\n00:00:00,200 --> ")).toBe(true);
-    expect(srt).toContain("‫مرحبا بكم في مخبزنا.‬");
-    expect(vtt.startsWith("WEBVTT\n\n1\n00:00:00.200 --> ")).toBe(true);
-    expect(dec(enc(vtt))).toBe(vtt);
+    expect(cues[0]?.start).toBe(0.2);
   });
 });

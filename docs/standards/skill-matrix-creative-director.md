@@ -42,7 +42,7 @@ a person checked anything.
 
 ## Summary of state
 
-Built: 1 row. Partly built: 8. Not built: 0. Rows: 9.
+Built: 0 rows. Partly built: 9. Not built: 0. Rows: 9.
 These are rows CD01 to CD09.
 Part 2 (CD10 to CD18): Built: 1, partly built 7, not built 1.
 All 18 rows: Built: 2. Partly built: 15. Not built: 1.
@@ -124,18 +124,19 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
 - Pass line: the score tool accepts the sheet (written figures equal the
   computed ones, no maker-scored sheet); lint finds zero stock tells in
   the final copy. Reference: Cannes Lions and D&AD published criteria.
-- State: built
+- State: partly built
 - Backed by: packages/engine/src/marketing/taste-score.ts,
-  packages/engine/src/marketing/taste-lint.ts,
   packages/engine/tests/marketing/taste-score.test.ts,
-  skills/creative-director/frameworks/critique-method.md
+  skills/creative-director/frameworks/critique-method.md,
+  tools/gates/translated-tells.mjs
 - Taught in: naming lines and phrasing a note in
   `frameworks/critique-method.md`; the sign-off sheet in
   `checklists/signoff-review.md`; the decision record in
   `playbooks/review-decision.md` and `templates/review-decision.md`;
   chairing in `playbooks/meeting-creative-review.md`.
-- Gap: None for the mechanics (taste-score and taste-lint tests pass). Whether
-  scores match a jury is not measured. A scorer model waits for the key.
+- Gap: Whether scores match a jury is not measured. A scorer model waits for
+  the key. In place of taste-lint.ts: translated-tells.mjs does Arabic tells
+  only.
 
 ### CD05. Art direction of generated images
 
@@ -173,8 +174,7 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
 - State: partly built
 - Backed by: skills/creative-director/frameworks/ramadan-phases.md,
   skills/creative-director/checklists/cultural-review.md,
-  packages/engine/src/marketing/gulf-calendar-check.ts,
-  packages/engine/src/marketing/taste-entries-gulf.ts
+  packages/worker-service/src/social-work-days.ts
 - Taught in: phase tone in `frameworks/ramadan-phases.md`, with
   `ramadan-copy.md`, `ramadan-image.md`, `ramadan-sound.md` and
   `playbooks/ramadan-and-eid-creative.md`; faith, symbols and representation
@@ -182,7 +182,9 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
   `checklists/cultural-review.md`; `uae.md`.
 - Gap: Calendar and Gulf cliche checks pass (gulf-calendar, taste lint). Tone
   and image are not checked; the Gulf reader is a model on recorded answers.
-  Size M.
+  Size M. In place of gulf-calendar-check.ts: social-work-days.ts does public
+  holidays for deadlines only. Removed, as no flow called it:
+  taste-entries-gulf.ts.
 
 ### CD07. Typography in two scripts
 
@@ -198,12 +200,13 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
 - State: partly built
 - Backed by: skills/creative-director/frameworks/typography-arabic-latin.md,
   packages/studio/src/layout-check.ts, packages/brand-kit/src/lockups.ts,
-  packages/vector-kit/src/weight.ts
+  tools/lib/lettering-weight.mjs
 - Taught in: pairing and sizes in `frameworks/typography-arabic-latin.md`;
   logo marks in `frameworks/logo-identity.md`; colour in
   `frameworks/colour-accessibility.md`.
 - Gap: Layout is measured; vector-kit matchWeights now measures the stroke
-  match between scripts but nothing calls it from this role. Size S.
+  match between scripts but nothing calls it from this role. Size S. In place
+  of weight.ts: lettering-weight.mjs does the pairing of two faces only.
 
 ### CD08. Campaign system
 

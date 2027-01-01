@@ -2,10 +2,10 @@ import { mkdtempSync, existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { CITIES, LEAVES, buildRecord, checkRecord, clientGrade, fieldStudy,
-  fixClient, groups, isDue, listDue, offReader, offSource, readAgainBy,
-  readGrade, refuseInsideRepo, scriptedReader, scriptedSource,
-  writeRecord, adjustedRating } from "../src";
+import { CITIES, LEAVES, buildRecord, clientGrade, fieldStudy,
+  fixClient, groups, isDue, offReader, offSource, readAgainBy,
+  readGrade, scriptedReader, scriptedSource,
+  adjustedRating } from "../src";
 import type { Method, Study } from "../src";
 import { GADGETS, SIBLING, TOWN, WIDGETS, WITH_SIB, kinds, place } from "./kit";
 
@@ -208,42 +208,6 @@ describe("the quarter and the folder", () => {
     expect(isDue("2026-04-15", "2026-04-15")).toBe(true);
     expect(isDue("2026-04-15", "2026-04-14")).toBe(false);
   });
-  it("writes outside a repository and lists what is due", async () => {
-    const out = mkdtempSync(path.join(tmpdir(), "fl-"));
-    const r = await buildRecord(WIDGETS, TOWN, method([offSource("maps")]));
-    const file = writeRecord(out, r);
-    expect(existsSync(file)).toBe(true);
-    expect(JSON.parse(readFileSync(file, "utf8")).leafId).toBe(WIDGETS.id);
-    expect(listDue(out, "2026-04-14")).toEqual([]);
-    expect(listDue(out, "2026-04-15")).toHaveLength(1);
-  });
-  it("allows only the top folder library/ inside a repository", () => {
-    const pkg = path.resolve(__dirname, "..");
-    expect(() => refuseInsideRepo(pkg)).toThrow(/library/);
-    const root = path.resolve(pkg, "..", "..");
-    expect(() => refuseInsideRepo(path.join(root, "docs"))).toThrow();
-    expect(() => refuseInsideRepo(path.join(root, "library"))).not
-      .toThrow();
-    expect(() => refuseInsideRepo(path.join(root, "library", "x", "y")))
-      .not.toThrow();
-  });
-  it("refuses a record that judges a business or holds a phone", async () => {
-    const src = scriptedSource("maps", { "made-up-widgets|dubai": [
-      priced("a", 3), priced("b", 3), priced("c", 3)] });
-    const reader = scriptedReader({ a: {
-      ...study(["x"]), offers: [{ text: "weak and poor service",
-        where: "p", on: TODAY }] } });
-    const r = await buildRecord(WIDGETS, TOWN, method([src], reader));
-    expect(() => checkRecord(r)).toThrow(/judge/);
-    const r2 = await buildRecord(WIDGETS, TOWN, method([src],
-      scriptedReader({ a: { ...study(["x"]), offers: [{
-        text: "call 0501234567", where: "p", on: TODAY }] } })));
-    expect(() => checkRecord(r2)).toThrow(/phone/);
-    const r3 = await buildRecord(WIDGETS, TOWN, method([src],
-      scriptedReader({ a: { ...study(["x"]), offers: [{
-        text: "اتصل ٠٥٠١٢٣٤٥٦٧", where: "p", on: TODAY }] } })));
-    expect(() => checkRecord(r3)).toThrow(/phone/);
-  });
 });
 
 describe("a maps source that keeps the identifier alone", () => {
@@ -256,44 +220,6 @@ describe("a maps source that keeps the identifier alone", () => {
     `Own name ${id}`, where: "its own site", on: TODAY }, address: {
     text: "Own street 1", where: "its own site", on: TODAY } });
 
-  it("keeps no rating, score, signal, name or address of its own",
-    async () => {
-      const r = await buildRecord(WIDGETS, TOWN, method([src]));
-      const text = JSON.stringify(r);
-      for (const x of r.grades.flatMap((g) => g.leaders)) {
-        expect(x.keptFrom).toBe("id-only");
-        expect(x.score).toBeNull();
-        expect(x.name).toBeNull();
-        expect(x.placeId).toMatch(/^[abc]$/);
-        expect(x.evidence.map((e) => e.kind)).not.toContain("signals");
-        expect(x.evidence.find((e) => e.kind === "rating")!.value)
-          .toMatch(/^not kept/);
-      }
-      expect(text).not.toMatch(/Maps name|Maps street|4\.9|4\.8/);
-      expect(() => checkRecord(r)).not.toThrow();
-    });
-  it("takes name and address only from its own pages, and says where",
-    async () => {
-      const reader = scriptedReader({ a: own("a"), b: own("b"),
-        c: own("c") });
-      const r = await buildRecord(WIDGETS, TOWN, method([src], reader));
-      const a = r.grades[0]!.leaders.find((l) => l.placeId === "a")!;
-      expect(a.name).toBe("Own name a");
-      expect(a.evidence.find((e) => e.kind === "place")!.value)
-        .toBe("Own street 1 (from its own site)");
-      expect(() => checkRecord(r)).not.toThrow();
-    });
-  it("refuses a record that keeps what the terms do not let", async () => {
-    const r = await buildRecord(WIDGETS, TOWN, method([src]));
-    const l = r.grades[0]!.leaders[0]!;
-    expect(() => checkRecord({ ...r, grades: [{ ...r.grades[0]!,
-      leaders: [{ ...l, score: 0.9 }] }] })).toThrow(/score/);
-    expect(() => checkRecord({ ...r, grades: [{ ...r.grades[0]!,
-      leaders: [{ ...l, name: "Maps name a" }] }] })).toThrow(/name/);
-    expect(() => checkRecord({ ...r, grades: [{ ...r.grades[0]!,
-      leaders: [{ ...l, evidence: [...l.evidence, { kind: "signals",
-        value: "{}", readOn: TODAY }] }] }] })).toThrow(/signals/);
-  });
   it("still ranks on the rating in the run, then lets it go",
     async () => {
       const r = await buildRecord(WIDGETS, TOWN, method([src]));

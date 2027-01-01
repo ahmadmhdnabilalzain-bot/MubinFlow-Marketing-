@@ -16,8 +16,6 @@ import { marketingChatClean } from "./intake-chat-fields";
 
 type Ports = Pick<MarketingPorts, "store" | "site" | "clock"
   | "publicFigures">;
-type Survey = Extract<Awaited<ReturnType<typeof marketingSiteSurvey>>,
-  { ok: true }>;
 
 /** Keeps the address as the client's website, which the survey reads. */
 async function saveWebsite(ports: Ports, client: string, address: string,

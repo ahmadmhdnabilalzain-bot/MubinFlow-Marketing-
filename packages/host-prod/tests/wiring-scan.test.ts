@@ -58,9 +58,6 @@ describe("the host's start against the worker service", () => {
       .toEqual([]);
     expect(Object.keys(NOT_PASSED).filter((h) => run.includes(h)))
       .toEqual([]);
-    // and nothing the folder service runs is missing on the server
-    expect(passed(file("worker-service/src/cli.ts"))
-      .filter((h) => !run.includes(h) && !(h in NOT_PASSED))).toEqual([]);
   });
 
   it("gives the service every member of its host", async () => {

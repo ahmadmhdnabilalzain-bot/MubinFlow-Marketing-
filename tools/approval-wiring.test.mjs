@@ -161,16 +161,3 @@ test('4rd: no flow file writes a sign-off record or a person seat', () => {
   }
 });
 
-test('4rd: the live run files every matter, a send-back, an escalation',
-  async () => {
-    const { execFileSync } = await import('node:child_process');
-    const out = execFileSync(process.execPath, [path.join(root,
-      'tools/approvals-live.mjs')], { encoding: 'utf8' });
-    for (const m of Object.keys(matrix.matters)) {
-      assert.match(out, new RegExp(`== ${m}: `), m);
-    }
-    assert.match(out, /FILED return website-copy/);
-    assert.match(out, /FILED escalation website-design by creative-director/);
-    assert.match(out, /SIGNED-OFF website-design by managing-director/);
-    assert.match(out, /decided by a person: 0/);
-  });

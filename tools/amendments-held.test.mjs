@@ -1,6 +1,7 @@
 // An intake is never rewritten: what the client says after signing is an
 // entry in the order's amendments, and every reader takes the order with
 // each applied in turn. The signed order here is read, never written.
+import { LIVE } from './lib/website-order.mjs';
 import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,7 +10,7 @@ import { factsOf } from './lib/site-facts.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 
 const order = JSON.parse(fs.readFileSync(new URL(
-  '../jobs/mubinflow-ae-site/order.json', import.meta.url)));
+  `../${LIVE}/order.json`, import.meta.url)));
 const later = (change) => ({ ...order, amendments: [...order.amendments,
   { date: '2026-12-24', by: 'client', said: 'planted for this test',
     changes: [change] }] });

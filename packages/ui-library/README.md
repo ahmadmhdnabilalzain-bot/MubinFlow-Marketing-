@@ -64,16 +64,12 @@ There is no axe dependency in the repository, so `src/audit.ts`
 ```
 pnpm --filter @payroll/marketing-ui-library test
 pnpm --filter @payroll/marketing-ui-library docs        # rewrite docs
-pnpm --filter @payroll/marketing-ui-library capture     # pictures, loops
 ```
 
 ## Gallery and pictures
 
 `scripts/build-gallery.ts` bundles every component into one page
-(`?lang=ar&mode=dark&only=tabs`). `scripts/capture.ts` shoots it:
-`lab/w-component-library/covers/<id>-1440.webp` and `-390.webp`, and a
-12 second loop `loops/<id>.mp4` that fades between light, dark, Arabic
-light and Arabic dark. `catalogue.json` lists everything.
+(`?lang=ar&mode=dark&only=tabs`). `catalogue.json` lists everything.
 
 Nothing here claims compliance with any law or standard; the checks are
 measured by script, not a certificate.

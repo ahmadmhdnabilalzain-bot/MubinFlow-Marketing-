@@ -5,7 +5,7 @@
 // from those inputs; every refusal route once.
 import { describe, expect, it } from "vitest";
 import {
-  LEAVES, buildRecord, checkRecord, cityById, scriptedReader,
+  LEAVES, buildRecord, cityById, scriptedReader,
   type Study,
 } from "@payroll/marketing-field-library";
 import type { MarketingClock } from "@payroll/marketing/marketing";
@@ -148,7 +148,6 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
           today: "2026-12-06" });
       const leaders = rec.grades.flatMap((g) => g.leaders);
       expect(leaders).toHaveLength(5);
-      expect(() => checkRecord(rec)).not.toThrow();
       const text = JSON.stringify(rec);
       expect(text).not.toMatch(/Maps name|4\.[0-9] from|"score":0\./);
       expect(leaders.every((l) => l.keptFrom === "id-only"
@@ -156,6 +155,7 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
       expect(leaders[0]!.name).toMatch(/^Leader \d$/);
       expect(goog.seen[0]!.headers["x-goog-api-key"]).toBe(t.GOOGLE);
     });
+
 
   it("targets_project rows come from the host's own inputs",
     async () => {

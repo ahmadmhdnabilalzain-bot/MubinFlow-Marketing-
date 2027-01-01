@@ -35,10 +35,9 @@ avoid a duplicate live check, run it from one place at a time.
 
 ## Entry points
 
-- `tools/scheduler-tick.mjs <host folder> [--builds dir]`
-  runs one pass and prints a JSON report. Call it from cron, a platform
-  cron job or a systemd timer:
-  `*/10 * * * * node --import tsx tools/scheduler-tick.mjs /srv/host`.
+- The host's runner runs it (`packages/host-prod/src/runner-steps.ts`,
+  step `scheduler`, every 10 minutes): `pnpm --filter
+  ./packages/host-prod run runner`.
 - `runScheduler(deps)` in `packages/site-deploy` is the function; the
   service (`createService({ timed })`) can call it for each client on
   its own tick instead.
@@ -68,9 +67,6 @@ avoid a duplicate live check, run it from one place at a time.
 - A planted `next: "operator"` fallback is caught by the scan, and the
   sources of the service, site deploy and the scheduler are clean.
 
-Live run: `docs/verification/scheduler-run.txt`
-(`node --import tsx tools/scheduler-scenario.mjs`).
-
 ## Order rules (4rg, 4rm)
 
 With `--orders <dir>` (`<dir>/<client>/order.json`, the flow's own order
@@ -89,6 +85,3 @@ the approval from the store.
   issue, filed for the `account-director` seat.
 - The worker's own stage notes (`client-message` records) are handed to
   the channel once each too.
-
-Live run: `docs/verification/w-e3-run.txt`
-(`node --import tsx tools/w-e3-scenario.fixture.mjs`).

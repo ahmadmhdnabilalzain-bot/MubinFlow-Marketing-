@@ -20,7 +20,7 @@ export { fetchHttp, withTimeout } from "./http";
 export type { CrmLedger, Entry } from "./ledger";
 export { memoryLedger } from "./ledger";
 export type { Code } from "./call";
-export { BASES, LeadInput, SOURCES } from "./lead";
+export { LeadInput, SOURCES } from "./lead";
 export type { HeldLead, HeldStore } from "./held";
 export { memoryHeld } from "./held";
 export type { Seen, Verdict } from "./screen";

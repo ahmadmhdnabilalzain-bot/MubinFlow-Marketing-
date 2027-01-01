@@ -1,7 +1,7 @@
 # Coverage: project-manager against its senior bar
 
 Bar: `docs/assessment/bars/project-manager.md` (25 bullets, bar order).
-Rating used as a start: `docs/assessment/rating-project-manager.md`.
+Rating used as a start: (removed record).
 I read the pack files myself; the before status below is my own, and
 it agrees with the rating except where noted. Pack files are under
 `skills/project-manager/`; eval items under `evals/project-manager/`

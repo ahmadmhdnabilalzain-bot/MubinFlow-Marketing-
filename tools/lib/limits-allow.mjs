@@ -88,7 +88,6 @@ export const ALLOW = [
     ['visual-flow-council.mjs', 'lit.length > 20'],
     ['visual-flow-council.mjs', 'p.length > 20'],
     // which lines are long enough to be missed, none refused
-    ['client-docs.mjs', 'wordsOf(l).length > 2'],
   ]),
   ...stays('a search query: a long description is shortened to what a '
     + 'search carries; the order keeps it whole', [

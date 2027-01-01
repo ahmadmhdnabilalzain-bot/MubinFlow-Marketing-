@@ -124,18 +124,6 @@ const live = (state) => [...state.values()].filter((s) => !s.done);
 const toMend = (state) => live(state).filter((s) =>
   !s.last.setAside && !letStand(s) && !ruledOwed(s) && open(s.last));
 
-/** The writer's new draft, with the ruling's own words where one stands. */
-async function mend(o, s, ruling) {
-  const found = s.last.findings.length ? s.last.findings
-    : s.last.answers.filter((a) => a.breaks);
-  const order = ruling && `The ruling, which you follow: ${ruling}`;
-  const all = order ? [...found, { why: order, fix: order, words: '' }]
-    : found;
-  s.draft = { ...s.draft, text: await o.write(s.draft.text, all,
-    s.draft.id), earlier: s.last.findings };
-  s.rounds += 1;
-}
-
 /** One mend round: the writer corrects each open draft, and only those
  * are read again, only against the batches that held their fault; what
  * now stands clear is read whole once more, and then the reader says

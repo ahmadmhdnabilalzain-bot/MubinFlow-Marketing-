@@ -393,10 +393,6 @@ test("the system text puts the rules first", () => {
 
 // ---- LEDGER 4tz: the pool before every action ----
 
-const call = (j) => j.run(() => gatedCommand({ provider: "anthropic",
-  model: "claude-sonnet-5-6", estimateUsd: 0.01 }, async () => ({
-  costUsd: 0.001, units: {}, requestId: "r", text: "Big." })));
-
 test("a call with no service is refused before it runs", async () => {
   const keep = process.env.MF_USAGE_SERVICE;
   delete process.env.MF_USAGE_SERVICE;

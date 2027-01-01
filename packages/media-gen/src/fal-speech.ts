@@ -20,7 +20,7 @@ import { falSpec } from "./adapter-fal";
 import { FAL_PRICES } from "./prices-fal";
 import { priceOf } from "./prices";
 import { runQueued } from "./queue-film";
-import type { CallContext, Failure, KeyConfig, MediaAdapter }
+import type { CallContext, Failure, MediaAdapter }
   from "./types";
 
 export const FAL_VOICE_MODEL = "eleven_v3_on_fal";
@@ -81,15 +81,6 @@ Promise<{ ok: true; bytes: Uint8Array; id: string; cost: number;
   if (!got.ok) return got;
   return { ok: true, bytes: got.got.bytes, id: got.got.id, cost: op.cost,
     ...letGo(got.got) };
-}
-
-/** Which provider speaks: ElevenLabs, when its key is named in the
- * host's secrets. A host without it is told so, in words. */
-export function voiceProvider(k: Pick<KeyConfig, "slots">):
-{ ok: true; provider: "elevenlabs" } | Failure {
-  if (k.slots.elevenlabs?.ref) return { ok: true, provider: "elevenlabs" };
-  return { ok: false, code: "not-connected", message: "no voice provider "
-    + "is connected: the ElevenLabs key is not set" };
 }
 
 /** A request that names fal for speech is refused, in words. */

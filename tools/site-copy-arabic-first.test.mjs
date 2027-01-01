@@ -1,6 +1,7 @@
 // LEDGER 5bf: when Arabic is the only language, the home sections, the
 // product questions and the tour lines are written in Arabic from the
 // facts, never translated from English, and go to the Arabic gate.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,7 +16,7 @@ import { standInSeat } from './lib/site-standins-testkit.mjs';
 import { legalRow } from './lib/site-legal.mjs';
 
 const order = { ...JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8')), languages: ['ar'] };
+  `${FROZEN}/order.json`, 'utf8')), languages: ['ar'] };
 
 const run = async (draft) => {
   const log = [];

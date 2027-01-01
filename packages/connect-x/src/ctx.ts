@@ -53,7 +53,6 @@ export type XCtx = {
 
 export const API = "https://api.x.com";
 export const AUTHORIZE = "https://x.com/i/oauth2/authorize";
-export const APP_PURPOSE = "platform-app";
 export const TOKEN_PURPOSE = "platform-token";
 /** Scopes the sign-in asks for (the scopes table, read 2026-12-07). */
 export const SCOPES = ["tweet.read", "tweet.write", "users.read",

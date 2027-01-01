@@ -253,11 +253,3 @@ export async function buildMsdfAtlas(bytes: Uint8Array, corpus: string[],
   return { json: { version: 1, unitsPerEm: upem, size, range, width,
     height, glyphs }, png };
 }
-
-/** A PNG as 8-bit grey, for comparing two renders of the same text. */
-export async function decodeGrey(png: string | Buffer): Promise<{
-  d: Uint8Array; w: number; h: number }> {
-  const { data, info } = await sharp(png).greyscale().raw()
-    .toBuffer({ resolveWithObject: true });
-  return { d: data, w: info.width, h: info.height };
-}

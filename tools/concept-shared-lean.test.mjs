@@ -1,5 +1,6 @@
 // The concept maker reads the order context; its shared block carries
 // only what that context does not, never a whole file beside it.
+import { LIVE } from './lib/website-order.mjs';
 import { usableUploads } from './lib/client-pictures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +12,7 @@ import { gateBrief } from './lib/gate-rules.mjs';
 import { amendmentsText } from './lib/visual-flow-amend.mjs';
 
 const order = JSON.parse(fs.readFileSync(
-  'jobs/mubinflow-ae-site/order.json', 'utf8'));
+  `${LIVE}/order.json`, 'utf8'));
 const read = fs.readFileSync(order.businessRead.file, 'utf8');
 const intake = JSON.parse(fs.readFileSync(order.intake.file, 'utf8'));
 

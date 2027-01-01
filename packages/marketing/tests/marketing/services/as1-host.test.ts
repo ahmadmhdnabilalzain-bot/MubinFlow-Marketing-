@@ -49,7 +49,6 @@ async function rig(budget = "5000.00") {
   };
   return { ...r, run };
 }
-type Rig = Awaited<ReturnType<typeof rig>>;
 
 describe("intake_read sizing with a sum and days", () => {
   it("answers the account manager for the sum and days given", async () => {

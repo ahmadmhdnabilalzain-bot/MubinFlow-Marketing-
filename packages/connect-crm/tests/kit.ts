@@ -50,7 +50,6 @@ export async function rig(route: Route, extra: Partial<CrmOptions> = {},
     ...extra });
   return { host, keys, crm, ...w, cap: host.capabilities.worker };
 }
-export type Rig = Awaited<ReturnType<typeof rig>>;
 
 export const lead = (over: object = {}) => ({
   idempotencyKey: "lead-" + randomUUID(), provider: "hubspot",

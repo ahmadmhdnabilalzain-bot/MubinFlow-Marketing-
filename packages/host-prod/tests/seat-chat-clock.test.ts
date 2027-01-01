@@ -63,9 +63,6 @@ afterAll(() => {
   rmSync(box, { recursive: true, force: true });
 });
 
-const POINTS = JSON.stringify({ adjustments: [{ what: "shorter",
-  where: "all", rule: "support/bar" }], checked: [] });
-
 /** A talk left waiting by a silent confirmer, eleven minutes old. */
 async function waiting(service: string) {
   const job = `INT-intake-${CLIENT}`;

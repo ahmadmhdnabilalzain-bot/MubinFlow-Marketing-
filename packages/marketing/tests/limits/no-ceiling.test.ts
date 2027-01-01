@@ -140,7 +140,6 @@ const MAX_ROWS: [string, string[]][] = [
     "packages/host-prod/src/study-order.ts:MAX_RIVALS",
     "packages/host-prod/src/ads-zernio-find.ts:MAX_PAGES",
     "packages/host-prod/src/ads-zernio-redate.ts:MAX_PAGES",
-    "packages/engine/src/marketing/ai-answer-run.ts:MAX_RUNS",
     "packages/engine/src/marketing/utm-names.ts:MAX_CAMPAIGN",
     "packages/engine/src/marketing/regulated.ts:MAX_ACTIVITIES",
     "packages/contract/src/marketing-tools.ts:MAX_READ_PARAMS",

@@ -4,10 +4,6 @@ import { bundledProfile, loadProfile, readIcc, type PrintProfile }
 import { buildPage, geometry, MM, markOps, type PrintJob }
   from "../src/print-page";
 import { makePrintPdf } from "../src/print-pdfx";
-import { convertHex } from "../src/print-cmyk";
-import { inkOf, measureInk } from "../src/print-ink";
-import { inkCheck, preflight, resolutionCheck, structureCheck }
-  from "../src/print-preflight";
 import { gsVersion, PrintRefused } from "../src/print-run";
 
 // Ghostscript and its CMYK profile come together on most hosts, but
@@ -84,62 +80,12 @@ describe.skipIf(!gs)("PDF/X-3 output through Ghostscript", () => {
     expect(n[2]! - n[0]!).toBeCloseTo(85 * MM, 1);
     expect(text).toMatch(/\/BleedBox/);
   });
-  it("holds no RGB", () => {
-    expect(text).not.toContain("DeviceRGB");
-    expect(structureCheck(pdf).ok).toBe(true);
-  });
-  it("gives the profile's CMYK, not a naive sum", () => {
-    const [c, m, y, k] = convertHex("#1F4D3A", prof);
-    expect(c).toBeGreaterThan(50);
-    expect(c + m + y + k).toBeLessThan(prof.inkLimit + 60);
-    expect(k).toBeGreaterThan(10);
-  });
 });
 
-describe.skipIf(!gs)("pre-flight", () => {
-  it("passes a modest job", () => {
-    const j = job(green);
-    const pdf = makePrintPdf(j, "ok", prof);
-    expect(preflight(j, pdf, prof).every((c) => c.ok)).toBe(true);
-  });
-  it("names total ink over the limit", () => {
-    const rich = job("0.9 0.9 0.9 0.9 k -8.5 -8.5 110 80 re f");
-    const pdf = makePrintPdf(rich, "rich", prof);
-    const c = inkCheck(pdf, prof);
-    expect(c.ok).toBe(false);
-    expect(c.detail[0]).toMatch(/total ink reaches \d+/);
-    expect(measureInk(pdf, 300).overShare).toBeGreaterThan(0.05);
-  });
-  it("leaves the registration marks out of the ink count", () => {
-    const pdf = makePrintPdf(job("0 0 0 0 k 0 0 1 1 re f"), "w", prof);
-    expect(inkCheck(pdf, prof).ok).toBe(true);
-  });
-  it("flags a bleed under 3 mm", () => {
-    const j = job(green, { bleed: 1 });
-    const pdf = makePrintPdf(j, "thin", prof);
-    const c = preflight(j, pdf, prof).find((x) => x.name === "bleed")!;
-    expect(c.ok).toBe(false);
-  });
-});
 
 describe("resolution", () => {
   const img = (px: number, mm: number) => ({ rgb: Buffer.alloc(px * px * 3),
     pxW: px, pxH: px, x: 0, y: 0, w: mm, h: mm });
-  it("computes ppi from pixels and placed size", () => {
-    expect(resolutionCheck([img(1200, 100)]).ok).toBe(true);
-    const c = resolutionCheck([img(600, 100)]);
-    expect(c.ok).toBe(false);
-    expect(c.detail[0]).toMatch(/152 ppi, below the 300/);
-    expect(resolutionCheck([img(300, 100)]).detail[0]).toMatch(/soft/);
-  });
-  it.skipIf(!gs)("embeds an image and keeps its ppi in the file", () => {
-    const im = img(40, 20);
-    im.rgb.fill(200);
-    const j = job("", { images: [im] });
-    const pdf = makePrintPdf(j, "img", prof);
-    expect(pdf.length).toBeGreaterThan(1000);
-    expect(preflight(j, pdf, prof)[0]!.ok).toBe(false);
-  });
   it("rejects an image with the wrong byte count", () => {
     const bad = { ...img(10, 10), rgb: Buffer.alloc(5) };
     expect(() => buildPage(job("", { images: [bad] }))).toThrow(/byte/);
@@ -147,14 +93,6 @@ describe("resolution", () => {
 });
 
 describe("ink reading", () => {
-  it("sums the four channels per pixel", () => {
-    const hdr = "P7\nWIDTH 2\nHEIGHT 1\nDEPTH 4\nMAXVAL 255\n" +
-      "TUPLTYPE CMYK\nENDHDR\n";
-    const d = Buffer.from([255, 255, 255, 255, 0, 0, 0, 51]);
-    const r = inkOf(Buffer.concat([Buffer.from(hdr), d]), 300);
-    expect(r.maxTac).toBe(400);
-    expect(r.overShare).toBe(0.5);
-  });
   it("runs only where Ghostscript exists", () => {
     expect(it2).toBeDefined();
   });

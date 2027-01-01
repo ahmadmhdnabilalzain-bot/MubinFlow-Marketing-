@@ -21,12 +21,9 @@ rows apart by rule of the database.
 - `src/execute.ts`: one unit (budget, limits, handler, settling),
   `takeMore`, `intervalBeat`.
 - `src/worker.ts`: `workRound`, `runWorker`; any number of processes.
-- `src/run-handler.ts`: the kind `agent-run` through the runner's
-  port.
 - `src/metered-session.ts`: the model provider's metered interface as
   a `ModelSession`; `src/choose-session.ts` picks it and says which.
 - `src/isolation.ts`: row-level rules, `asClient`, `asOperator`.
-- `src/client-blobs.ts`: a client reaches only its own file prefix.
 - `src/sim/`: the load proof's day, workload and audit.
 - `data/`: vendor limits and model prices, each with page and date.
 
@@ -62,8 +59,7 @@ rows apart by rule of the database.
   `marketing_app` sees and writes only the client it bound; the
   operator role sees all (`tests/isolation.test.ts`: a session that
   tries to read, write, change or delete another client's rows gets
-  nothing or an error). Files: `prefixedBlobs` refuses any reference
-  outside `<client>/`.
+  nothing or an error).
 
 ## Vendor limits (`data/vendor-limits.json`)
 

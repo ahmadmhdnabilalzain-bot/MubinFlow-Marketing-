@@ -2,7 +2,6 @@
 // mounts all five behaviours (and the exit prompt) on one long page.
 // Results: window.__su = { shares, keysHit, exits, ... } for the test.
 import { detectEnv } from "../../capabilities";
-import { createStore, decide } from "../../consent";
 import {
   mountExit, mountHide, mountProgress, mountShare, mountShortcuts,
   mountSquircle,
@@ -15,7 +14,6 @@ const su = { shares: [] as string[], keysHit: [] as string[], exits: 0,
   env };
 (window as unknown as { __su: typeof su }).__su = su;
 
-const store = createStore(doc);
 const q = new URLSearchParams(location.search);
 // ?nonative=1 removes the share sheet so the copy-link path runs.
 if (q.get("nonative") === "1") {
@@ -33,7 +31,6 @@ mountShortcuts(doc, {
 for (const c of doc.querySelectorAll<HTMLElement>(".card")) {
   mountSquircle(c, { radius: 36 });
 }
-mountExit(doc, store, { show: () => {
+mountExit(doc, { show: () => {
   su.exits++; $("#exit").hidden = false;
 } });
-$("#accept").addEventListener("click", () => store.set(decide({})));

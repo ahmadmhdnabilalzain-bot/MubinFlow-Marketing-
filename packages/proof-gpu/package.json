@@ -6,8 +6,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run --passWithNoTests",
-    "build": "tsx scripts/build.ts",
-    "judge": "tsx scripts/judge.ts"
+    "build": "tsx scripts/build.ts"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-sans": "5.3.1",

@@ -256,15 +256,15 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Backed by: packages/field-library/src/gather.ts,
   packages/engine/src/marketing/targets-project.ts,
   packages/engine/tests/marketing/targets.test.ts,
-  packages/host-prod/src/study.ts,
-  packages/pilot/src/page-phase1.ts
+  packages/host-prod/src/study.ts
 - Taught in: the baseline and competitor record in
   `baseline-snapshot.md` and `competitors-and-customers.md`; the
   sign-off check in `signoff-review.md`. Field study and targets belong
   to the strategist and analyst packs.
-- Gap: field-library (24) and the engine tests pass on recorded data;
-  no live map or platform read; the places carry no handles, so a
-  rival's own figures are read only where a handle is given.
+- Gap: field-library (24) and the engine tests pass on recorded data; no live
+  map or platform read; the places carry no handles, so a rival's own figures
+  are read only where a handle is given. Removed, as no flow called it:
+  page-phase1.ts.
 
 ### CO12. Trade licence, consent and data at intake
 

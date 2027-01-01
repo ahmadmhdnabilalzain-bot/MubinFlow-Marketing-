@@ -8,7 +8,6 @@ import {
 } from "@payroll/contract";
 import {
   marketingOk, marketingParse, marketingRefuse,
-  type MarketingConnector,
 } from "@payroll/marketing/marketing";
 import { openAds, readAcct, type Opened } from "./ads-account";
 import { build, type Plan } from "./ads-build";
@@ -162,5 +161,3 @@ export async function createCampaign(ctx: MetaCtx, client: string,
   return once(ctx, client, i.idempotencyKey, "createCampaign", i,
     (st) => create(ctx, client, o, st, r.made));
 }
-
-export type Creates = Pick<MarketingConnector, "createCampaign">;

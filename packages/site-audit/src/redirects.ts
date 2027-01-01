@@ -32,10 +32,6 @@ export function checkRules(rules: Rule[]): RuleIssue[] {
   return out;
 }
 
-/** The hops of one answered request, as rules. */
-export const rulesOf = (chain: Hop[]): Rule[] => chain.slice(0, -1)
-  .map((h, i) => ({ from: h.url, to: (chain[i + 1] as Hop).url }));
-
 /** True when the first hop is a temporary move (302, 303, 307). */
 export const temporary = (chain: Hop[]): boolean =>
   chain.length > 1 && [302, 303, 307].includes(chain[0]?.status ?? 0);

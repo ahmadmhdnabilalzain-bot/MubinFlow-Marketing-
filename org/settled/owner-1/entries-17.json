@@ -106,7 +106,6 @@
   "dont put limits on cost. we still didnt laun..",
   "-",
   14,
-  "packages/image-effects/live/sources.mjs",
   "test"
  ],
  ["4yt","2026-12-21","Keep the check","-",0,"","test"],
@@ -271,7 +270,7 @@
   "agents knowing what is there in the pool, an..",
   "-",
   36,
-  "apps/web/scripts/w-briefs-run.ts",
+  "tools/actions.test.mjs",
   "test"
  ],
  [

@@ -9,7 +9,7 @@ import { NotifyOptIn } from "../src/components/client/notify-optin";
 import { KINDS, kindOfReason, notificationFor, uiWords }
   from "../src/lib/notify-words";
 import { doublePort, gulfHour, notify, offPort, quietAt, releaseHeld }
-  from "../src/server/notify-port";
+  from "@payroll/marketing-notify";
 import { notifyStore, subId, type WebSub }
   from "../src/server/notify-store";
 import { notifyApiPorts } from "../src/server/notify-api";

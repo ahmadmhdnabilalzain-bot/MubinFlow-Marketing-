@@ -14,8 +14,6 @@ const NAMES: Record<ConversionEvent["name"], string> = {
   begin_checkout: "InitiateCheckout", view_content: "ViewContent",
   signup: "CompleteRegistration",
 };
-/** Meta drops events older than seven days. */
-export const META_MAX_AGE_S = 7 * 86400;
 
 function userData(c: Contact, ev: ConversionEvent, share: boolean) {
   const s = ev.signals;

@@ -6,15 +6,13 @@
   "exports": { ".": "./src/index.ts" },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
-    "prove": "tsx scripts/prove.ts"
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@payroll/marketing-motion-html": "workspace:*",
     "@payroll/marketing-site-runtime": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "22.20.7",
-    "tsx": "4.23.15"
+    "@types/node": "22.20.7"
   }
 }

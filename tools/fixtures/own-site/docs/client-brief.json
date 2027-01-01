@@ -1,0 +1,16 @@
+{
+  "envelope": {
+    "artifact": "client-brief",
+    "version": 1,
+    "status": "signed-off"
+  },
+  "body": {
+    "snapshot": {
+      "tradeName": "MubinFlow",
+      "business": "MubinFlow - Insurance Brokers (covers quotations)"
+    },
+    "customers": {
+      "idealCustomerTrigger": "A made-up reason to buy"
+    }
+  }
+}

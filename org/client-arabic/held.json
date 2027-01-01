@@ -123,6 +123,11 @@
    ],
    "inside_8": [
     "deck/: your presentation as PowerPoint files"
+   ],
+   "print_1": [
+    "Business card size: {w} x {h} mm, with {bleed} mm ",
+    "bleed on every side (the PDF files carry crop ",
+    "marks). Text stays {safe} mm inside the cut."
    ]
   },
   "app-start-ads": {

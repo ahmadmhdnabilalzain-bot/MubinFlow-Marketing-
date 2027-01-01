@@ -20,7 +20,6 @@ export type { Http, HttpRequest, HttpResponse } from "./http";
 export { fetchHttp, withTimeout } from "./http";
 export type { YtLedger } from "./ledger";
 export { memoryLedger } from "./ledger";
-export { estimatePublish } from "./quota";
 export { ALLOWANCE, COST, NEEDS, PAGE, READ_ON, SCOPE } from "./pages";
 
 const NOT_OFFERED = "this connector does not offer it in this release";

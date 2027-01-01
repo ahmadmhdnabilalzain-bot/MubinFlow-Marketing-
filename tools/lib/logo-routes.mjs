@@ -27,7 +27,7 @@ const BKK = { ...await import(new URL('../../packages/brand-kit/src/'
 
 /** The marks the kit can carry through cards, signatures and stamps:
  * the ones that pass the brand kit's own gates, from some size
- * (tools/logo-kit-marks.mjs keeps the list; a test keeps it true). */
+ * (a test keeps the list true). */
 export const KIT_MARKS = JSON.parse(readFileSync(new URL(
   './logo-kit-marks.json', import.meta.url), 'utf8'));
 

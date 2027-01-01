@@ -19,15 +19,10 @@
     "@payroll/marketing-queue": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",
     "@payroll/marketing-signup": "workspace:*",
-    "@payroll/marketing-watch": "workspace:*",
     "@payroll/marketing-worker-service": "workspace:*",
-    "zod": "4.6.7",
-    "@payroll/marketing-pay-stripe": "workspace:*",
     "@payroll/engine": "workspace:*"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "0.6.1",
-    "@types/node": "22.20.7",
-    "tsx": "4.23.15"
+    "@types/node": "22.20.7"
   }
 }

@@ -3,7 +3,7 @@ export { createBooking } from "./service";
 export { memoryBookings, storedBookings } from "./store";
 export type { BookingStore } from "./store";
 export type {
-  BookingService, Done, Input, Options, Refusal, Result,
+  Done, Input, Options, Refusal, Result,
 } from "./service";
 export { UAE_WEEK, isOpen, openSpans } from "./hours";
 export { freeSlots, overlaps } from "./slots";

@@ -101,7 +101,7 @@ export function updateRows(rows: Record<string, unknown>[],
     const won = vs.every((v) => v.outcome === "win");
     const best = vs.find((v) => v.outcome === (won ? "win" : "lose"))!;
     const ours = new Set([...(r["ours"] as string[] ?? []), LOOKS_FILE,
-      sourceOf(look.tech), "packages/shader-library/src/looks/export.ts"]);
+      sourceOf(look.tech)]);
     r["ours"] = [...ours];
     r["look"] = look.id;
     r["verdict"] = best.file;

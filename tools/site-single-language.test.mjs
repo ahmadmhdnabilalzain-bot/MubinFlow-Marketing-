@@ -1,6 +1,8 @@
 // LEDGER 5bf: an order in one language builds pages in that language
 // only: addresses, front door, menu, switcher, direction, search data
 // and the 404 page follow the answer.
+import './lib/own-site-live.mjs';
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -48,7 +50,7 @@ for (const [lang, other] of [['ar', 'en'], ['en', 'ar']]) {
 test("5bf: replay, the owner's order plans as before, both languages",
   () => {
     const order = JSON.parse(fs.readFileSync(
-      new URL('../jobs/fixtures-own-site/order.json', import.meta.url)));
+      new URL(`../${FROZEN}/order.json`, import.meta.url)));
     const plan = sitePlanOf(docOf(order, 'website-brief'),
       docOf(order, 'website-copy'));
     assert.deepEqual(plan.faults, []);

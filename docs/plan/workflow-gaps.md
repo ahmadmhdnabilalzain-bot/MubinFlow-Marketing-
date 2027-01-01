@@ -3,7 +3,7 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 22 open, 104 proven.
+All journeys: 22 open, 102 proven.
 
 ## Website (website): 5 open, 14 proven
 
@@ -140,8 +140,9 @@ All journeys: 22 open, 104 proven.
   - code:
     packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeCh
     at
-  - test: tools/w-briefs.test.mjs:brief passes the owner-terms gate
-  - live: docs/verification/w-briefs-logo-identity.txt
+  - test: tools/owner-terms-gate.test.mjs:gateClientText returns a clean
+    text
+  - live: docs/verification/w-z-journeys.txt
 - **LOGO-04** read-back and the client's confirm: proven, unit W-Z3
   - code: packages/signup/src/brief-confirmed.ts:storeBriefConfirmed
   - test: packages/signup/tests/pay-first.test.ts:refuses while the list is
@@ -377,8 +378,9 @@ All journeys: 22 open, 104 proven.
   - code:
     packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeCh
     at
-  - test: tools/w-briefs.test.mjs:brief passes the owner-terms gate
-  - live: docs/verification/w-briefs-search-optimisation.txt
+  - test: tools/owner-terms-gate.test.mjs:gateClientText returns a clean
+    text
+  - live: docs/verification/w-z-journeys.txt
 - **SEO-04** read-back and the client's confirm: proven, unit w-j-readback
   - code: packages/worker-service/src/search-order.ts:clientStep
   - test: packages/worker-service/tests/search-order.test.ts:stops at the
@@ -698,45 +700,34 @@ All journeys: 22 open, 104 proven.
     changes nothing
   - live: docs/verification/w-z-journeys.txt
 
-## mubinflow.ae (site): 1 open, 6 proven
+## mubinflow.ae (site): 1 open, 4 proven
 
 - **SITE-01** Marketing shows as Live (4sx): proven, unit w-site-mubinflow
-  - code: site-v2/src/content/products.js:PRODUCTS
-  - test: site-v2/tests/site.test.mjs:4ih/4ir: the eight products, live
+  - code: org/own-site/products.js:PRODUCTS
+  - test: tools/own-site-source.test.mjs:4ih/4ir: the eight products, live
     flags, no HR product
   - live: docs/verification/w-z-journeys.txt
 - **SITE-02** Start links to the client app, not Contact (4sx): proven, unit
     W-Z2
-  - code: site-v2/src/content/products.js:hrefFor
-  - test: site-v2/tests/site.test.mjs:4sx: Marketing is Live and its Start
-    opens the client app
+  - code: org/own-site/products.js:hrefFor
+  - test: tools/own-site-source.test.mjs:4il/4is/4sx: Marketing leads to the
+    app, others to contact
   - live: docs/verification/w-z-journeys.txt
 - **SITE-03** other products offer Contact only (4sw): proven, unit
     w-site-mubinflow
-  - code: site-v2/src/content/products.js:hrefFor
-  - test: site-v2/tests/site.test.mjs:4is: a coming-soon card is name and
-    mark only
-  - live: docs/verification/w-z-journeys.txt
-- **SITE-04** no price or VAT on the page (4io): proven, unit w-site-mubinflow
-  - code: site-v2/src/render/family.js:
-  - test: site-v2/tests/site.test.mjs:4io: no VAT line and no price on the
-    page
-  - live: docs/verification/w-z-journeys.txt
-- **SITE-05** both languages on the home page: proven, unit w-site-mubinflow
-  - code: site-v2/src/content/ar.js:
-  - test: site-v2/tests/site.test.mjs:4ih/4ir: the eight products, live
-    flags, no HR product
+  - code: org/own-site/products.js:hrefFor
+  - test: tools/own-site-source.test.mjs:4il/4is/4sx: Marketing leads to the
+    app, others to contact
   - live: docs/verification/w-z-journeys.txt
 - **SITE-07** contact, terms and privacy pages exist in both languages: open,
     unit mubinflow.ae site order (brief v7)
-  - code: site-v2/src/content/en.js:
-  - test: site-v2/tests/site.test.mjs:4kl: contact, terms, privacy pages
-    exist in both languages
+  - code: none found
+  - test: none found
   - gap: waits for owner sign-off of brief v7: the Privacy, Terms and
     Contact pages belong to the mubinflow.ae site order and are made by that
     order, not by hand (4ky, 4lc)
 - **SITE-06** the app's sign-up page reachable from the site: proven, unit W-Z3
-  - code: site-v2/src/content/products.js:hrefFor
+  - code: org/own-site/products.js:hrefFor
   - test: tests/journeys/site.test.ts:a visitor lands on sign-up with the
     language kept
   - live: docs/verification/w-z-journeys.txt

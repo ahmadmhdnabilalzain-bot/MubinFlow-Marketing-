@@ -149,14 +149,6 @@
     "ads that need the client's tracking code; organic Pinter",
     "est posting;"]
   ],
-  "docs/plan/gaps-units.md": [
-   ["record",
-    "- **gu-ads-x-pinterest** (about 3 h) closes CAM-28. Crea",
-    "tes"],
-   ["record",
-    "**gu-soc-guard**, **gu-ads-snap-linkedin**, **gu-ads-x-p",
-    "interest**."]
-  ],
   "packages/host-prod/tests/ads-platforms.test.ts": [
    ["guard",
     "// Paid ads management runs on eight platforms and never",
@@ -774,11 +766,6 @@
     "- A statement fills letter by letter; six services, words left and",
     " photo"]
   ],
-  "apps/web/scripts/u5-services-run.ts": [
-   ["subset",
-    "// four services' hooks run on their own jobs. Nothing real is tou",
-    "ched."]
-  ],
   "packages/marketing/tests/stored-upgrade.test.ts": [
    ["guard","for (const cameBy of [\"self-serve\", \"proposal\"]) {"],
    ["guard","for (const cameBy of [\"self-serve\", \"proposal\"]) {"]
@@ -814,11 +801,6 @@
    ["feature",
     "4. At least one stays close to what thei",
     "r trade shows its visitors, told"]
-  ],
-  "docs/knowledge-drafts/cm-b-know.md": [
-   ["clientsite",
-    "Use for furniture, lighting, signage, a ",
-    "large product the buyer wants"]
   ],
   "docs/plan/cap-map/social-static.md": [
    ["record",
@@ -1019,14 +1001,6 @@
    ["fault",
     "157. Never interrupt users with newslett",
     "er popups within 2 seconds of landing"]
-  ],
-  "docs/superpowers/specs/2026-12-06-stage-3-product-design.md": [
-   ["record",
-    "1. Intake in one sitting: logo, company ",
-    "profile, trade licence,"],
-   ["record",
-    "Payments to influencers; more than one b",
-    "rand per client."]
   ],
   "evals/account-manager/rubric.md": [
    ["refused",
@@ -2002,24 +1976,10 @@
     "[\"a kind that does not exist\", \"weights.",
     "0.kind\", \"podcast\"],"]
   ],
-  "packages/delivery-profiles/src/display-data.ts": [
-   ["sense",
-    "[970, 90, \"large-leaderboard\"], [970, 25",
-    "0, \"billboard\"],"]
-  ],
-  "packages/engine/src/marketing/taste-entries-ar.ts": [
-   ["sense",
-    "const R = \"Brochure phrase from a transl",
-    "ated pitch; \";"]
-  ],
   "packages/engine/tests/marketing/proposal.test.ts": [
    ["guard",
     "for (const id of [\"newsletter\", \"message",
     "-campaign\", \"paid-ads\"]) {"]
-  ],
-  "packages/engine/tests/marketing/taste-lint.test.ts": [
-   ["sense",
-    "it(\"finds a brochure phrase\", () => {"]
   ],
   "packages/engine/tests/marketing/utm-build.test.ts": [
    ["clientown",

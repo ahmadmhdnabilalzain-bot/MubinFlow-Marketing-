@@ -61,7 +61,7 @@ site and its API documentation show (for example cut-out, enlarge,
 reframe, outpaint, stems, voice change, motion control, editing room,
 presets). For each: what it does, inputs and outputs, published
 price, whether the API offers it, and which of our gaps in
-`docs/assessment/code-coverage/CC1.md` it would close. Compare it to
+(removed record) it would close. Compare it to
 what we are building ourselves (cut-out, captions, ElevenLabs work in
 round 1) and say which is better for quality, with evidence from its
 samples. Write this to `docs/benchmarks/higgsfield-tools.md`. Do not

@@ -98,24 +98,6 @@
    ]
   },
   {
-   "path": "tools/app-art.mjs",
-   "export": "main",
-   "needs": [],
-   "call": "ensureReferences",
-   "before": [
-    "nb3Body"
-   ]
-  },
-  {
-   "path": "tools/card-art.mjs",
-   "export": "main",
-   "needs": [],
-   "call": "ensureReferences",
-   "before": [
-    "nb3Body"
-   ]
-  },
-  {
    "path": "tools/concept-bench.mjs",
    "export": "main",
    "needs": [
@@ -253,15 +235,6 @@
    ]
   },
   {
-   "path": "tools/effects-imagery.mjs",
-   "export": "main",
-   "needs": [],
-   "call": "ensureReferences",
-   "before": [
-    "nb3Body"
-   ]
-  },
-  {
    "path": "tools/effects-imagery-judge.mjs",
    "export": "main",
    "needs": [],
@@ -272,15 +245,6 @@
   },
   {
    "path": "tools/mockup-beat.mjs",
-   "export": "main",
-   "needs": [],
-   "call": "ensureReferences",
-   "before": [
-    "claudeAsk"
-   ]
-  },
-  {
-   "path": "tools/templates-beat.mjs",
    "export": "main",
    "needs": [],
    "call": "ensureReferences",
@@ -319,17 +283,6 @@
    "path": "tools/pack-beat.mjs",
    "export": "main",
    "needs": [],
-   "call": "ensureReferences",
-   "before": [
-    "claudeAsk"
-   ]
-  },
-  {
-   "path": "tools/interface-beat.mjs",
-   "export": "main",
-   "needs": [
-    "pictures"
-   ],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -378,11 +331,6 @@
    "path": "tools/motion-notes.mjs",
    "export": "main",
    "why": "describes video for judges; judges nothing, makes no piece (4or)"
-  },
-  {
-   "path": "tools/seat-sees-website-live.mjs",
-   "export": "(script)",
-   "why": "a live proof run: delivers nothing (4ny)"
   }
  ]
 }

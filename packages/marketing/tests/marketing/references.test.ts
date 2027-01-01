@@ -20,7 +20,6 @@ import { marketingLiveJudge } from
 import { marketingToolJudge } from
   "../../src/marketing/services/toolhost-make-judge";
 
-const REAL = path.resolve(__dirname, "../../../..");
 const dirs: string[] = [];
 const sum = (b: string) => createHash("sha256").update(b).digest("hex");
 const put = (root: string, rel: string, body: string | Buffer) => {

@@ -1,6 +1,7 @@
 // A concept binds the build (LEDGER 4qh): the owner's go keeps the
 // preview, the command captures the built page itself and compares, and
 // the final approval is refused until that very build matches.
+import { LIVE } from './lib/website-order.mjs';
 import './lib/open-hold-for-tests.mjs';
 import { barPassed } from './lib/sector-bar-testkit.mjs';
 import test from 'node:test';
@@ -159,8 +160,8 @@ test('4qh: else the seat compares the two pictures', async () => {
 });
 
 test('4qh: the card pick of a real order is the same fingerprint', () => {
-  const real = JSON.parse(fs.readFileSync(path.join(root, 'jobs',
-    'mubinflow-ae-site', 'order.json'), 'utf8'));
+  const real = JSON.parse(fs.readFileSync(path.join(root, LIVE,
+    'order.json'), 'utf8'));
   const [p] = approvedPictures(real);
   assert.equal(pictureFingerprint(path.join(root, p.image)), p.sha256);
   assert.equal(fileSha(path.join(root, p.image)), p.sha256);

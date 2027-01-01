@@ -52,7 +52,7 @@ export { profileRecords } from "./client-profile";
 export { recordVerifiedPayment, applyPayments, deliverDue, filesIn,
   loadTools, websiteOrders, zipPath, type Deliver, type OrderDeps }
   from "./runner-orders";
-export { machinesOf, orderStarter, type OrderMachine,
+export { machinesOf, orderStarter, searchMachine, type OrderMachine,
   type SearchWiring, type Started } from "./order-machines";
 export { allOrderWatch, socialWatch, searchWatch } from "./order-watch";
 export { fixDoor, searchDoors, searchWiring, verdictOf,

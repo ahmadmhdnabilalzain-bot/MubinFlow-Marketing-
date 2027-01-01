@@ -1,14 +1,11 @@
 # Walk-in opening
 
 A hinged 3D folio whose screens the visitor walks into. One JSON file
-directs it (shape: `spec.ts`; example:
-`jobs/mubinflow-ae-site/walk-in/walk-in.json`). Leaves show in list
+directs it (shape: `spec.ts`). Leaves show in list
 order; each `id` is the product's address (`#/id`).
 
 ## Commands (from `packages/site-runtime`)
 
-- build the double-click folder:
-  `pnpm exec tsx scripts/build-walk-in.ts <data.json> <out>`
 - prove it: `pnpm exec vitest run tests/walk-in*.test.ts`
 - rebuild the folio model (needs Python 3.13 with `bpy==5.3.0`, numpy):
   `python -I engines/blender-image/folio.py <out.glb>`

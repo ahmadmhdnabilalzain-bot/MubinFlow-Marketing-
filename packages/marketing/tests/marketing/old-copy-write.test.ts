@@ -1,12 +1,13 @@
 // LEDGER 5bf: a website copy in the old shape is read from old records
 // only; a new write in it is refused.
+import { LIVE } from "../../../../tools/lib/website-order.mjs";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { marketingCopyByLanguage } from "@payroll/contract";
 import { marketingMemoryStore, marketingSaveVersion }
   from "../../src/marketing";
 
-const file = new URL("../../../../jobs/mubinflow-ae-site/docs/website-copy"
+const file = new URL(`../../../../${LIVE}/docs/website-copy`
   + ".json", import.meta.url);
 const filed = () => {
   const d = JSON.parse(readFileSync(file, "utf8"));

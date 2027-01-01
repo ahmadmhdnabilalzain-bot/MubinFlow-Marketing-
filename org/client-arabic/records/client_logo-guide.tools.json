@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:logo-guide",
  "textHash": [
-  "5ae88319f7109c0f663737c994b97208bfc4fe11397373229a8b",
-  "ca5508d8a44a"
+  "58314cc3188dff29c5ae1f2a849472ad511e7c45d146a2f269ce",
+  "19414bb3d626"
  ],
  "lines": [
   {
@@ -83,12 +83,14 @@
   {
    "id": "client.logo-guide.print_1",
    "ar": [
-    "مقاس بطاقة العمل: 85 × 55 مم، مع هامش قص 3 مم من كل ",
-    "جانب (ملفات PDF تحمل علامات القص)."
+    "مقاس بطاقة العمل: {w} × {h} مم، مع هامش قص {bleed} ",
+    "مم من كل جانب (ملفات PDF تحمل علامات القص). تبقى ",
+    "الكتابة داخل حد القص بمسافة {safe} مم."
    ],
    "en": [
-    "Business card size: 85 x 55 mm, with 3 mm bleed on ",
-    "every side (the PDF files carry crop marks)."
+    "Business card size: {w} x {h} mm, with {bleed} mm ",
+    "bleed on every side (the PDF files carry crop ",
+    "marks). Text stays {safe} mm inside the cut."
    ]
   },
   {
@@ -378,11 +380,11 @@
    "en": "Made for you by MubinFlow - Marketing."
   }
  ],
- "date": "2026-12-21",
+ "date": "2026-12-31",
  "tools": [
   {
    "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 6cb0978f4bc9",
    "ran": true,
    "findings": 0
   },
@@ -465,16 +467,5 @@
    "message": "unknown to the lexicon of Modern Standard Arabic",
    "clearedBecause": "correct dual of الوضع (the mode); not in the lexicon"
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "f149a8042d4889b735fcbf45a4b70cbb6dcfa563d9e10cdcc2e2",
-   "511709bbc613"
-  ],
-  "rows": [
-   {
-    "mark": "0ade6d3faf460bf0"
-   }
-  ]
- }
+ ]
 }

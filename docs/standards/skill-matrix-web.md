@@ -142,16 +142,16 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Taught in: frameworks/performance-budget.md, playbooks/core-web-vitals.md,
   frameworks/never-ship-may-bend.md (first paint)
 - Backed by: packages/connect-google/src/pagespeed.ts,
-  packages/scroll-kit/src/budget.ts,
   skills/web-developer/frameworks/performance-budget.md,
   skills/web-developer/playbooks/core-web-vitals.md,
   packages/site-judge/src/judge.ts, packages/site-judge/src/inp.ts
-- Gap: site-judge (merged) reads LCP, CLS, INP, bytes and a throttled phone run
-  from a local build. Ran 2026-12-11 (audit 49): five proof sites judged: LCP 60
-  to 448 ms unthrottled, up to 520 ms throttled; CLS under 0.05; worst INP 216
-  ms (proof-cafe desktop, over the 200 ms line, software GL, five runs at once).
-  Missing: the byte budget is not an input, so a broken budget is not caught;
-  one run, not three; PageSpeed on a live URL not run (no key).
+- Gap: site-judge (merged) reads LCP, CLS, INP, bytes and a throttled phone
+  run from a local build. Ran 2026-12-11 (audit 49): five proof sites judged:
+  LCP 60 to 448 ms unthrottled, up to 520 ms throttled; CLS under 0.05; worst
+  INP 216 ms (proof-cafe desktop, over the 200 ms line, software GL, five runs
+  at once). Missing: the byte budget is not an input, so a broken budget is
+  not caught; one run, not three; PageSpeed on a live URL not run (no key).
+  Removed, as no flow called it: budget.ts.
 
 ### W06. Scroll choreography
 
@@ -167,17 +167,17 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Taught in: frameworks/award-techniques.md (motion),
   frameworks/motion-design.md, frameworks/open-motion-stack.md,
   frameworks/gsap-to-open-map.md
-- Backed by: packages/scroll-kit/src/pacing.ts,
-  packages/scroll-kit/src/budget.ts, packages/site-runtime/src/reveal.ts,
+- Backed by: packages/site-runtime/src/reveal.ts,
   skills/web-developer/frameworks/motion-design.md,
   packages/site-runtime/src/scroll-timeline/pin.ts,
   packages/site-runtime/src/scroll-timeline/scrub.ts,
   packages/proof-scroll/PROOF.md
 - Gap: Pin and scrub now exist on CSS scroll timelines with a Motion fallback
-  (site-runtime 194 and proof-scroll 9 tests pass). Frame rate cannot be read as
-  a pass: the judge uses software GL. Ran 2026-12-11 (audit 49): proof-scroll
-  desktop 40.4 fps mean; phone 0 (a still page reads 0, so the number means
-  nothing there). Needs a GPU-backed measure.
+  (site-runtime 194 and proof-scroll 9 tests pass). Frame rate cannot be read
+  as a pass: the judge uses software GL. Ran 2026-12-11 (audit 49):
+  proof-scroll desktop 40.4 fps mean; phone 0 (a still page reads 0, so the
+  number means nothing there). Needs a GPU-backed measure. Removed, as no flow
+  called it: pacing.ts, budget.ts.
 
 ### W07. Interactive 3D
 
@@ -284,12 +284,13 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Taught in: playbooks/eight-widths.md, playbooks/pre-launch-qa.md,
   playbooks/automated-ux-checks.md
 - Backed by: packages/site-look/src/shots.ts,
-  packages/site-look/src/audit-run.ts,
   skills/web-developer/playbooks/pre-launch-qa.md,
   skills/web-developer/playbooks/automated-ux-checks.md,
-  packages/site-judge/src/run.ts
-- Gap: site-judge shoots 1440 and 390 px, English and Arabic, from a local build
-  or local URL. No 768 px, no image diff, so the changed-block proof cannot run.
+  packages/site-judge/src/run.ts, apps/web/src/server/site-reports.ts
+- Gap: site-judge shoots 1440 and 390 px, English and Arabic, from a local
+  build or local URL. No 768 px, no image diff, so the changed-block proof
+  cannot run. In place of audit-run.ts: site-reports.ts does the reports of a
+  site we made only.
 
 ### W12. Design rules and critique
 
@@ -543,12 +544,13 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - State: partly built
 - Taught in: playbooks/tracking-implementation.md,
   frameworks/consent-and-data-layer.md, frameworks/consent-and-trust-design.md
-- Backed by: packages/site-look/src/tags-inspect.ts,
-  packages/site-look/src/tags-rules.ts,
-  skills/web-developer/playbooks/tracking-implementation.md,
-  skills/web-developer/frameworks/consent-and-data-layer.md
+- Backed by: skills/web-developer/playbooks/tracking-implementation.md,
+  skills/web-developer/frameworks/consent-and-data-layer.md,
+  tools/gates/check-tracking-plan.mjs
 - Gap: site-look reads the tags of a live site and tests pass; nothing writes
-  them into our builds and no consent banner component exists.
+  them into our builds and no consent banner component exists. In place of
+  tags-inspect.ts, tags-rules.ts: check-tracking-plan.mjs does a tracking plan
+  only.
 
 ### W26. Domains, DNS and migration
 

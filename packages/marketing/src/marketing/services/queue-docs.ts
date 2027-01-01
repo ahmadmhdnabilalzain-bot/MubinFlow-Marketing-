@@ -3,7 +3,7 @@
 // strategy stored about being major. The Store's own key is not
 // relied on.
 import {
-  marketingDocumentIdentity, type MarketingStoredDocument,
+  type MarketingStoredDocument,
 } from "@payroll/contract";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import {
@@ -54,6 +54,3 @@ export function marketingMajorOf(docs: readonly MarketingStoredDocument[]):
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
   return top?.major ?? true;
 }
-
-/** The identity of a stored document, as the contract gives it. */
-export const marketingIdentityOf = marketingDocumentIdentity;

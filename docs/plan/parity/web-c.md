@@ -117,13 +117,13 @@ evidence follows.
   Block text-gl (warp, ascii, assemble), adapter fx/text.ts textGl. Tests:
   packages/site-runtime/src/fx/text-gl/text-gl.test.ts (+ browser),
   tools/web-assemble-fx.test.mjs, tools/web-orders.test.mjs. Proof:
-  docs/verification/capc-text-gl.txt.
+  (removed record).
 - CU04 Image trail along the pointer: Code
   packages/site-runtime/src/fx/cursor-image/image-trail.ts. Block cursor-image
   mode trail, adapter fx/cursor.ts cursorImage. Tests:
   packages/site-runtime/src/fx/cursor-image/image-trail.test.ts,
   tools/web-assemble-fx.test.mjs, tools/web-orders.test.mjs. Proof:
-  docs/verification/capc-cursor-image.txt.
+  (removed record).
 - CU06 Live visitor cursors: Code packages/site-runtime/src/fx/live-cursors/,
   relay packages/site-runtime/relay/. Block live-cursors is off by default,
   only speaks to the site's own relay path, refused in words otherwise. The
@@ -143,13 +143,13 @@ evidence follows.
 - CU10 Cursor burns a halftone or dither image: Code
   packages/site-runtime/src/fx/cursor-image/burn-through.ts. Block
   cursor-image mode burn (veil halftone or dither). Tests as CU04. Proof:
-  docs/verification/capc-cursor-image.txt.
+  (removed record).
 - BG07 CRT, radar, dither backgrounds: Code
   packages/site-runtime/src/fx/bg-retro/{crt,radar,dither}.ts. Block bg-retro,
   adapter fx/backgrounds.ts bgRetro. Tests:
   packages/site-runtime/src/fx/bg-retro/*.test.ts,
   tools/web-assemble-fx.test.mjs, tools/web-fx-browser.test.mjs,
-  tools/web-orders.test.mjs. Proof: docs/verification/capc-bg-retro.txt.
+  tools/web-orders.test.mjs. Proof: (removed record).
 - BG07b Glyph columns: Code packages/site-runtime/src/fx/bg-retro/glyphs.ts is
   built; closed 21 December (gs-web-enums, the lead ruled yes): kind glyphs is
   in the bg-retro enum, in cool grey and paper only. Test:
@@ -176,7 +176,7 @@ evidence follows.
   packages/site-runtime/src/fx/path-scrub/. Block path-scrub, adapter
   fx/pathscrub.ts. Tests: packages/site-runtime/src/fx/path-scrub/spec.test.ts
   (+ beam browser), tools/web-gap-ban-fit-b.test.mjs. Proof:
-  docs/verification/gap-ban-fit-b.txt, docs/verification/capc-path-scrub.txt.
+  docs/verification/gap-ban-fit-b.txt, (removed record).
 - CP04 Dock, gooey and flowing menus: Code
   packages/site-runtime/src/fx/nav-fx/{dock,gooey,flowing}.ts. Block nav-fx,
   adapter fx/nav.ts navFx. Tests:
@@ -187,16 +187,16 @@ evidence follows.
   fx/gallery.ts. Tests:
   packages/site-runtime/src/fx/gallery-fx/gallery-fx.test.ts (+ browser),
   tools/web-assemble-fx.test.mjs, tools/web-orders.test.mjs. Proof:
-  docs/verification/capc-gallery-fx.txt.
+  (removed record).
 - CP06 Hold and slide-to-confirm controls: Code
   packages/site-runtime/src/fx/micro-tactile/{hold,slide}.ts. Block
   micro-tactile (hold, slide), adapter fx/micro.ts microTactile. Tests:
   packages/site-runtime/src/fx/micro-tactile/logic.test.ts, live.test.ts (+
   browser), tools/web-assemble-fx.test.mjs, tools/web-orders.test.mjs. Proof:
-  docs/verification/capc-micro-tactile.txt.
+  (removed record).
 - CP06b Squish/scrub: Code
   packages/site-runtime/src/fx/micro-tactile/{squish,scrub}.ts is built and
-  proved in docs/verification/capc-micro-tactile.txt. Closed 21 December
+  proved in (removed record). Closed 21 December
   (gs-web-enums): modes squish and scrub drive the checkbox or range the
   mount holds. Test: tools/web-parity-enums.test.mjs. Proof:
   docs/verification/gs-web-enums.txt.
@@ -221,7 +221,7 @@ evidence follows.
   tear), adapter fx/paper.ts. Tests:
   packages/site-runtime/src/fx/paper-fx/*.test.ts (+ browser),
   tools/web-assemble-fx.test.mjs, tools/web-orders.test.mjs. Proof:
-  docs/verification/capc-paper-fx.txt.
+  (removed record).
 - CP11b Sticker peel: Found BUILT-UNREACHED (held out because the flap was a
   beige gradient, 4se E) and built here: the back is one colour (grey by
   default, flap.ts), mode corner (the peel) is in the enum, a beige props.flap
@@ -234,13 +234,13 @@ evidence follows.
   webcam-grid, adapter fx/webcam.ts. Tests:
   packages/site-runtime/src/fx/webcam-grid/*.test.ts,
   tools/web-assemble-fx.test.mjs, tools/web-fx-browser.test.mjs. Proof:
-  docs/verification/capc-webcam-grid.txt. Arabic words are DEFERRED (4wa).
+  (removed record). Arabic words are DEFERRED (4wa).
 - CP13 Progress, hide on scroll, share, squircle: Code
   packages/site-runtime/src/fx/site-utils/{progress,hide,share,squircle}.ts.
   Block site-utils, adapter fx/utils.ts siteUtils. Tests:
   packages/site-runtime/src/fx/site-utils/site-utils.test.ts (+ browser),
   tools/web-assemble-fx.test.mjs, tools/web-orders.test.mjs. Proof:
-  docs/verification/capc-site-utils.txt.
+  (removed record).
 - CP13b Key shortcuts: Found BUILT-UNREACHED (the enum held it out for want of
   a script callback) and built here. Code
   packages/site-runtime/src/fx/site-utils/keys.ts (guarded against typing;

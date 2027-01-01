@@ -54,12 +54,9 @@ it true at every handover (LEDGER 4zr).
 
 ## Commands
 
-- Website run (unset TMPDIR first): NODE_USE_ENV_PROXY=1,
-  ARABIC_TOOLS_PYTHON and CAMELTOOLS_DATA as printed by
-  `bash tools/arabic-tools-setup.sh`, MF_JOBS_ROOT=$PWD/jobs,
-  SITE_APP_URL (the app's address), LIGHTHOUSE_BIN; then `node --import
-  tsx tools/site-build-run.mjs jobs/mubinflow-ae-site/order.json --go`.
-  Seat answers are cached: a rebuild is free.
+- Website run: the order's `website-build` step, through the service
+  (`packages/worker-service`, `tools/lib/website-steps.mjs`); its
+  approval check is `tools/lib/website-build-maker.mjs`.
 - A client's change to approved words: `node --import tsx
   tools/client-wording.mjs <order.json> <change.json>`.
 - Social order: MARKETING_SOCIAL_MODEL set to the current Sonnet, then
@@ -516,7 +513,7 @@ two approval lines, lines listed by w-comments and w-positioning.
   Remotion needs a paid licence above a company size; HyperFrames not.
 - His answer (5ap): the three are taken in now, for the pool, only what
   we lack and only what is free for commercial use. One worker:
-  docs/briefs/w-three-video-sources.md. The other ten are skipped.
+  (removed record). The other ten are skipped.
 
 ## 23 December, 21:55Z
 

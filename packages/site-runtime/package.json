@@ -10,16 +10,13 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
-    "test": "node ../../tools/test-alone.mjs",
-    "build:demo": "tsx scripts/build-demo.ts",
-    "build:shaders": "tsx scripts/build-shader-demo.ts"
+    "test": "node ../../tools/test-alone.mjs"
   },
   "dependencies": {
     "@google/model-viewer": "4.4.0",
     "hls.js": "1.7.4",
     "motion": "15.0.2",
-    "three": "0.187.0",
-    "vanilla-cookieconsent": "3.3.1"
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

@@ -45,7 +45,7 @@ campaign service (4uf): list rows are advice only.
 
 ## Summary of state
 
-Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
+Built: 5 rows. Partly built: 8. Not built: 7. Rows: 20.
 
 ## Rows
 
@@ -60,16 +60,14 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
   before consent in the fixture container; the record test passes.
 - State: partly built
 - Backed by: packages/contract/src/marketing-art-measurement-plan.ts,
-  packages/connect-google/src/gtm-read.ts,
-  packages/connect-google/tests/gtm.test.ts,
   skills/marketing-analyst/playbooks/tracking-audit.md,
   skills/marketing-analyst/playbooks/measurement-plan.md
 - Taught in: playbooks/measurement-plan.md and tracking-audit.md (plan, audit,
   test order); templates/measurement-plan.md; frameworks/consent-and-
   privacy.md (consent-blind tags); examples/measurement-plan-sahaab.md.
 - Gap: The container is read (5 tests), but no rule finds a double or a
-  consent-blind tag and no fixture container exists; the measurement-plan record
-  test passes.
+  consent-blind tag and no fixture container exists; the measurement-plan
+  record test passes. Removed, as no flow called it: gtm-read.ts, gtm.test.ts.
 - Reference: Google's GA4 and Tag Manager documentation; the published
   measurement-planning method (Simo Ahava, Analytics Mania guides).
 
@@ -104,16 +102,14 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
 - Pass line: reports use standard names only; the call stops when the
   hour's tokens are spent; the answer names what it left out.
 - State: partly built
-- Backed by: packages/connect-google/src/ga4-report.ts,
-  packages/connect-google/src/ga4-standard.ts,
-  packages/connect-google/tests/ga4.test.ts,
-  skills/marketing-analyst/frameworks/analytics-data-model.md
+- Backed by: skills/marketing-analyst/frameworks/analytics-data-model.md
 - Taught in: frameworks/analytics-data-model.md; frameworks/reporting-apis.md
   (quota, limits); frameworks/platform-vs-analytics.md; tools.md;
   frameworks/sql-and-bigquery.md.
 - Gap: Seven tests read and pass (standard names, token stop, 429 memory,
   AI-referral filter). No run on a live property; the answer does not carry
-  sampling or threshold notes.
+  sampling or threshold notes. Removed, as no flow called it: ga4-report.ts,
+  ga4-standard.ts, ga4.test.ts.
 - Reference: the GA4 Data API quotas and report documentation.
 
 ### M04. Data cleaning and quality checks
@@ -183,14 +179,13 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
 - Pass line: the figure that does not follow is named; a missing rate
   stops the tree and says where; targets below break-even are marked;
   all 3 cases give the stated result.
-- State: built
-- Backed by: packages/engine/src/marketing/kpi-tree.ts,
-  packages/engine/tests/marketing/kpi-tree.test.ts,
-  skills/marketing-analyst/playbooks/measurement-plan.md
+- State: partly built
+- Backed by: skills/marketing-analyst/playbooks/measurement-plan.md
 - Taught in: playbooks/measurement-plan.md (KPI map); frameworks/opportunity-
   sizing.md; frameworks/retired-metrics.md.
 - Gap: Seven tests read and pass, all 3 cases asserted. It checks arithmetic
-  only; whether the targets are sensible is judgement.
+  only; whether the targets are sensible is judgement. Removed, as no flow
+  called it: kpi-tree.ts, kpi-tree.test.ts.
 
 ### M08. Experiment analysis
 
@@ -342,13 +337,12 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
 - Measured by: the GA4 report adapter and its tests.
 - Pass line: the report is built from standard names only; AI referrers are
   filtered by the named list; a bad request is refused before any call.
-- State: built
-- Backed by: packages/connect-google/src/ga4-report.ts,
-  packages/connect-google/tests/ga4.test.ts
+- State: not built
+- Backed by: skills/marketing-analyst/SKILL.md
 - Taught in: frameworks/analytics-data-model.md; frameworks/platform-vs-
   analytics.md; the ai-search pack (AI referrals).
 - Gap: Stub transport; no run on a live property; the referrer list drifts and
-  is read by hand.
+  is read by hand. Removed, as no flow called it: ga4-report.ts, ga4.test.ts.
 
 ### M16. Reports in Arabic and in Gulf time
 

@@ -136,7 +136,6 @@
   "a read or a sort of the client's own files: it makes nothing": [
    "packages/intake-reader/src/sdk-see.ts",
    "packages/runner/src/sorter.ts",
-   "tools/lib/document-read.mjs",
    "tools/intake-refile.mjs"
   ],
   "a dry run, paid services stood in: makes nothing for an order": [

@@ -5,6 +5,7 @@
 import { PDFDocument } from "pdf-lib";
 import type { Check, Identity } from "@payroll/marketing-brand-kit";
 import { allowedColours, done, secretCheck } from "./checks";
+import { cardParts, htmlFaces, htmlQr } from "./card-parts";
 import { tokensOf } from "./design";
 import { pdfCheck } from "./file-checks";
 import type { View } from "./gate";
@@ -89,9 +90,8 @@ async function htmlPrintCheck(name: string, pdf: Buffer, html: string,
  *  marks. Takumi writes RGB only, so there is no CMYK file. */
 async function sheetOf(id: Identity, art: Uint8Array, name: string,
   title: string, author: string, date: string, size: [number, number],
-  html: string, checks: Check[]): Promise<Made> {
-  const t = tokensOf(id);
-  const pdf = await titled(await withBleedAndMarks(art, t.paper),
+  html: string, checks: Check[], ground: string): Promise<Made> {
+  const pdf = await titled(await withBleedAndMarks(art, ground),
     title, author, date);
   const w = mm(size[0] + 2 * SLUG_MM), h = mm(size[1] + 2 * SLUG_MM);
   return { path: `print/${name}.pdf`, bytes: pdf, checks: [
@@ -105,22 +105,16 @@ export async function htmlCards(id: Identity, front: View,
   back: View | undefined,
   plan: QrPlan | null, held: string[], date: string): Promise<Made[]> {
   const out: Made[] = [];
-  const qr = plan ? { svg: plan.svg.bytes.toString("utf8"),
-    sideMm: plan.sideMm } : undefined;
   const [w, h] = CARD_MM;
-  for (let i = 0; i < front.people.length; i++) {
-    const faces: [View, "front" | "back", typeof qr][] = back
-      ? [[front, "front", undefined], [back, "back", qr]]
-      : [[front, "back", qr]];
-    for (const [v, side, q] of faces) {
-      const name = back ? `card-${i + 1}-${side}-${v.lang}`
-        : `card-${i + 1}-${v.lang}`;
-      const html = cardHtml(id, v, i, q, side);
-      out.push(await sheetOf(id, await cardPdf(id, v, i, q, side), name,
-        `${v.people[i]!.name} card ${back ? side : ""}`.trim(), v.name,
-        date, [w, h],
-        html, await htmlChecks(id, name, html, held, w, h)));
-    }
+  for (const f of htmlFaces(front, back, htmlQr(plan))) {
+    const { v, i, face, qr } = f;
+    const name = back ? `card-${i + 1}-${f.side}-${v.lang}`
+      : `card-${i + 1}-${v.lang}`;
+    const html = cardHtml(id, v, i, qr, face);
+    out.push(await sheetOf(id, await cardPdf(id, v, i, qr, face), name,
+      `${v.people[i]!.name} card ${back ? f.side : ""}`.trim(), v.name,
+      date, [w, h], html, await htmlChecks(id, name, html, held, w, h),
+      cardParts(id, v, i, qr, face).ground));
   }
   return out;
 }
@@ -133,7 +127,7 @@ export async function htmlLetterheads(id: Identity, vs: View[],
     const name = `letterhead-${v.lang}`, html = letterheadHtml(id, v);
     out.push(await sheetOf(id, await letterheadPdf(id, v), name,
       `${v.name} letterhead`, v.name, date, [w, h],
-      html, await htmlChecks(id, name, html, held, w, h)));
+      html, await htmlChecks(id, name, html, held, w, h), tokensOf(id).paper));
   }
   return out;
 }

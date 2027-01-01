@@ -6,9 +6,6 @@ import {
   communityMedian, communityMetrics, communityMetricsByClass,
   communityPercentile, communityResponseMinutes,
 } from "../../src/marketing/community-metrics";
-import {
-  communityFigureProblems, communityFigureWords,
-} from "../../src/marketing/community-check";
 
 const T0 = "2026-12-01T10:00:00.000Z";
 const plus = (m: number) => new Date(Date.parse(T0) + m * 60_000)
@@ -99,23 +96,3 @@ describe("records", () => {
   });
 });
 
-describe("written figures are compared with computed", () => {
-  const m = communityMetrics([item("a", "complaint", 30),
-    item("b", "complaint", 90)], plus(600));
-  it("passes figures that match", () => {
-    expect(communityFigureProblems({ shareInsidePercent: 50, due: 2,
-      missed: 1, medianMinutes: 60, p90Minutes: 90 }, m)).toEqual([]);
-  });
-  it("names each figure that differs", () => {
-    const p = communityFigureProblems({ shareInsidePercent: 95,
-      p90Minutes: 12, due: 2 }, m);
-    expect(p.map((x) => x.figure)).toEqual(["shareInsidePercent",
-      "p90Minutes"]);
-    expect(communityFigureWords(p[0]!)).toContain("written 95");
-  });
-  it("flags a figure written where nothing can be computed", () => {
-    const empty = communityMetrics([], plus(600));
-    const p = communityFigureProblems({ medianMinutes: 5 }, empty);
-    expect(communityFigureWords(p[0]!)).toContain("nothing to compute");
-  });
-});

@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PRODUCTS, hrefFor }
-  from "../../site-v2/src/content/products.js";
+  from "../../org/own-site/products.js";
 import { startTarget } from "../../apps/web/src/lib/start-route";
 
 const marketing = PRODUCTS.find((p: { id: string }) => p.id === "marketing")!;

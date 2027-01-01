@@ -3,6 +3,7 @@
 // awaiting-owner with its picture and hard-check results, and none is
 // passed without an owner answer; an order without judgeBy still calls
 // the judge. Every seam is a fake.
+import { LIVE } from './lib/website-order.mjs';
 import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -108,12 +109,6 @@ test('4xe: the contract carries the new state and refuses it bare',
   assert.deepEqual(c.marketingConceptPreviewProblems(body(ok)), []);
   assert.equal(c.marketingConceptPreviewProblems(body({ ...ok,
     hardChecks: [] })).length, 1);
-});
-
-test('4xe: the own-site order carries judgeBy owner', () => {
-  const o = JSON.parse(fs.readFileSync(new URL(
-    '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));
-  assert.equal(ownerJudges(o), true);
 });
 
 test('4xl: the director may sign off concepts that await the owner',

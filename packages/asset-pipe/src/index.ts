@@ -8,15 +8,10 @@ export type { OptimiseOptions, Optimised } from "./optimise";
 export { measure, checkBudget } from "./measure";
 export { buildReport, formatReport } from "./report";
 export { buildSample, buildAll, SAMPLES } from "./build";
-export { paidModel, connectPaidModel, PaidModelRefused } from "./paid";
-export type { PaidModelRequest, PaidModelProvider } from "./paid";
-export { fetchPolyHavenHdri, fetchAmbientCgMaterial } from "./fetch";
-export type { Fetcher, FetchOptions } from "./fetch";
-export { readLedger } from "./licences";
 export { defaultCache } from "./cache";
 export * as ktx2 from "./ktx2";
 export {
-  buildMsdfAtlas, decodeGrey, defaultCorpus, hbShaper, shapeIds,
+  buildMsdfAtlas, defaultCorpus, hbShaper, shapeIds,
   type AtlasJson, type MsdfAtlas,
 } from "./msdf-atlas";
 export * as fracture from "./fracture";

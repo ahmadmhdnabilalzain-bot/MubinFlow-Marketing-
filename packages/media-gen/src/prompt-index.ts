@@ -4,7 +4,7 @@
 export { buildPrompt } from "./prompt-build";
 export { buildFilm } from "./prompt-grammar-film";
 export { buildPictureWith } from "./prompt-grammar-picture";
-export { DIALECTS, KINDS as PICTURE_KINDS } from "./prompt-dialects";
+export { DIALECTS } from "./prompt-dialects";
 export type {
   Dialect, FilmDialect, PictureDialect,
 } from "./prompt-dialect-types";

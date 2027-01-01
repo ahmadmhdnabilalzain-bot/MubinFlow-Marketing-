@@ -86,8 +86,5 @@ export const APP_KEY = "*";
 
 /** The product's one Meta Graph API version. */
 export const GRAPH_VERSION = MARKETING_META_GRAPH_VERSION;
-export const GRAPH_HOST = "https://graph.facebook.com";
-/** The purpose the application's id and secret are sealed under. */
-export const APP_PURPOSE = "platform-app";
 /** The purpose a token is sealed under. */
 export const TOKEN_PURPOSE = "platform-token";

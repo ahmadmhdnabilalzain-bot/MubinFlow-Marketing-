@@ -1,5 +1,5 @@
 // LEDGER 4ng: the phone frame rate and the weight of each effect are
-// measured (tools/effects-measure.mjs) and filed in lab/w-effects-beat/
+// measured and filed in lab/w-effects-beat/
 // measures.json; the weight is held to a limit here. The rate is from
 // software WebGL, a floor for a phone's chip, so it is filed, not
 // limited.

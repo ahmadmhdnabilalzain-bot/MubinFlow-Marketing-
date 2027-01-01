@@ -15,7 +15,7 @@ import { runJobs, type JobEnv } from "../src/jobs";
 import { memoryRecords } from "../src/records";
 import { serviceSettings } from "../src/settings";
 import {
-  answerAlarm, figuresJobs, hourToPost, writeLearningNote,
+  answerAlarm, figuresJobs, 
 } from "../src";
 import { dayPlus, gulfDay, isoWeekOf } from "../src/figures-time";
 import type { JobPorts } from "../src/types";
@@ -246,83 +246,5 @@ describe("figures every day, each post at 72 hours, and alarms", () => {
         (st.ok ? st.record.pathLow : 0) ?? 0);
     }, 120_000);
 
-  it("writes one learning note held to its evidence", async () => {
-    const s = await setup();
-    for (const d of days30) {
-      await s.tick(gulfAt(dayPlus(d, 1), 6));
-      await s.tick(gulfAt(dayPlus(d, 1), 8));
-    }
-    for (let d = "2026-12-02"; d <= "2026-12-08"; d = dayPlus(d, 1)) {
-      await s.tick(gulfAt(d, 6));
-    }
-    const weeks = new Set([...Array(12).keys()].map((i) =>
-      isoWeekOf(gulfDay(postedAt(i)))));
-    let written = 0;
-    for (const w of weeks) {
-      if ((await writeLearningNote(s.deps, C, w)).ok) written += 1;
-    }
-    expect(written).toBeGreaterThan(0);
-    const all = await s.store.list(C, "learning-note");
-    const notes = all.ok ? all.records.map((x) => x.record) : [];
-    expect(notes.length).toBe(written);
-    const judged = await s.store.list(C, "post-judgement");
-    const ids = new Set((judged.ok ? judged.records : [])
-      .map((x) => x.record.post));
-    for (const n of notes) {
-      expect(n.signedBy).toBe("marketing-analyst");
-      for (const f of n.findings) {
-        expect(f.posts.every((p) => ids.has(p))).toBe(true);
-        if (f.strength === "finding") expect(f.posts.length)
-          .toBeGreaterThanOrEqual(5);
-      }
-    }
-    expect(notes.some((n) => n.findings.some((f) =>
-      f.strength === "early-sign"))).toBe(true);
-    // a second note for the same week is refused: written once
-    const again = await writeLearningNote(s.deps, C,
-      notes[0]!.week);
-    expect(again.ok).toBe(false);
-    // the next calendar cites it or says why not
-    const cal = { calendarHeader: { learningNote: { week: notes[0]!.week,
-      applied: true, line: "evening reels first, hooks as asked" } } };
-    expect(marketingCalendarCitesNote(cal, notes[0]!.week)).toBe(true);
-    expect(marketingCalendarCitesNote({ calendarHeader: {} },
-      notes[0]!.week)).toBe(false);
-  }, 120_000);
 
-  it("answers the hour by each of its four routes", async () => {
-    const s = await setup();
-    for (const d of days30) {
-      await s.tick(gulfAt(dayPlus(d, 1), 6));
-      await s.tick(gulfAt(dayPlus(d, 1), 8));
-    }
-    for (let d = "2026-12-02"; d <= "2026-12-08"; d = dayPlus(d, 1)) {
-      await s.tick(gulfAt(d, 6));
-    }
-    // the platform gives the hours (UTC 14, 16 read as Gulf 18, 20)
-    const a = await hourToPost(s.deps, C, "instagram");
-    expect(a).toMatchObject({ route: "audience-hours", hours: [18, 20] });
-    // none given: the account's own twelve posts, by hour
-    const noAudience = { ...s.deps, read: (async (c: string, i: any) =>
-      i.question === "audiences" ? { ok: false, code: "platform-error",
-        message: "no hours" } : (s.deps.read as any)(c, i)) as never };
-    const own = await hourToPost(noAudience, C, "instagram");
-    expect(own).toMatchObject({ route: "own-results", hours: [19] });
-    // a platform with no posts of its own and no leaders: the pack
-    const none = await hourToPost(noAudience, C, "tiktok");
-    expect(none).toMatchObject({ route: "pack-default", hours: [12, 19] });
-    // twenty public posts of the leaders on it
-    for (let i = 0; i < 24; i++) {
-      const r = await s.store.create(C, "public-post", {
-        platform: "tiktok", handle: "leader.one", id: `lead${i}`,
-        address: `https://example.org/p/${i}`,
-        postedAt: gulfAt(dayPlus("2026-11-01", i), i % 2 ? 21 : 13),
-        kind: "video", views: i % 2 ? 900 : 100,
-        readAt: "2026-12-01T06:00:00.000Z",
-        source: { kind: "provider", providerData: "scripted" } });
-      expect(r.ok).toBe(true);
-    }
-    const lead = await hourToPost(noAudience, C, "tiktok");
-    expect(lead).toMatchObject({ route: "leaders", hours: [13, 21] });
-  }, 120_000);
 });

@@ -11,12 +11,12 @@ export { pageSpeed, LAB_AUDITS, FIELD_NAMES } from "./pagespeed";
 export type { PageSpeedReport, View } from "./pagespeed";
 export { createDoor, bound } from "./call";
 export type { GoogleOptions } from "./call";
-export { fetchHttp, makeFetchHttp } from "./http";
+export { makeFetchHttp } from "./http";
 export { RELAY_ENV, relayBase, viaRelay } from "./relay";
 export type { Http, HttpRequest, HttpResponse } from "./http";
 export type { KeyConfig, KeySlot, Service } from "./keys";
-export { HEADER_READ, PLACES_LIMITS, YOUTUBE_LIMITS, PAGESPEED_LIMITS,
-  estimatePlaces, estimateYoutube, youtubeKeepUntil, youtubeKeepable }
+export { HEADER_READ, PLACES_LIMITS, YOUTUBE_LIMITS, estimatePlaces,
+  estimateYoutube, youtubeKeepUntil, youtubeKeepable }
   from "./limits";
 
 // Read-only OAuth services: Search Console, GA4 Data API, Tag Manager.
@@ -40,7 +40,7 @@ export { googleReadSpend } from "./gads-spend";
 export type { AdsRange, AdsTarget } from "./gads-read";
 export { createAdsReader, adsNotRead } from "./gads-auth";
 export type { AdsOptions, AdsOp } from "./gads-auth";
-export { ADS_VERSION, ADS_SEARCH, ADS_SCOPE, ADS_MAX_DAYS, adsBase }
+export { ADS_VERSION, ADS_SEARCH, ADS_SCOPE, ADS_MAX_DAYS }
   from "./gads-limits";
 export { GAQL } from "./gads-query";
 export { figures, byDay } from "./gads-map";

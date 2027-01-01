@@ -1,5 +1,6 @@
 // W-WAVE1: what a build owes the customer when something goes wrong: the
 // last good site stays, and a held review stops the spend.
+import './lib/own-site-live.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

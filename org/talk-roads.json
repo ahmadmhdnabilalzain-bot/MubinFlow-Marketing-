@@ -48,16 +48,6 @@
   "concept-edit": "website"
  },
  "noRoad": {
-  "templates-beat": {
-   "startedBy": "the tech lead, by tools/templates-beat.mjs",
-   "why": "a library check of our own templates",
-   "servesClient": false
-  },
-  "interface-beat": {
-   "startedBy": "the tech lead, by tools/interface-beat.mjs",
-   "why": "a check of our own agent interface",
-   "servesClient": false
-  },
   "study-sheet": {
    "startedBy": "the tech lead, by tools/social-study.mjs",
    "why": "a study of a public profile, billed to an internal job",

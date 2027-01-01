@@ -1,5 +1,0 @@
-== default screens (dark+light, EN+AR, phone+desktop) ==
-all screens pass
-
-== every state ==
-all screens pass

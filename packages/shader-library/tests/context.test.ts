@@ -8,7 +8,6 @@ import looksJson from "../src/looks/looks.json";
 import { marketingLookDefaults, marketingLookSchema }
   from "../src/looks/schema";
 import { marketingTechniqueById } from "../src/looks/techniques";
-import { marketingLookExport } from "../src/looks/export";
 import type { MarketingLookRow } from "../src/looks/types";
 import { bundle, chromiumFound, openPage } from "../live/bundle";
 
@@ -100,29 +99,3 @@ describe.skipIf(!has)("dispose() frees the GL objects", () => {
     }, 30_000);
 });
 
-describe.skipIf(!has)("an exported look that loses its context", () => {
-  const l = (looksJson as MarketingLookRow[])[0]!;
-  const v = marketingLookDefaults(marketingLookSchema(l,
-    marketingTechniqueById(l.tech)));
-  it("takes its canvas away so the box's own gradient shows",
-    async () => {
-      const p = await browser.newPage({ viewport:
-        { width: 200, height: 300 } });
-      await p.setContent("<body style=\"margin:0\">"
-        + marketingLookExport(l, v, "html").code + "</body>");
-      await p.waitForTimeout(500);
-      expect(await p.evaluate(() =>
-        document.querySelectorAll("canvas").length)).toBe(1);
-      await p.evaluate(() => document.querySelector("canvas")!
-        .getContext("webgl2")!.getExtension("WEBGL_lose_context")!
-        .loseContext());
-      await p.waitForTimeout(300);
-      const after = await p.evaluate(() => ({
-        canvases: document.querySelectorAll("canvas").length,
-        bg: getComputedStyle(document.querySelector("body > div")!)
-          .backgroundImage }));
-      await p.close();
-      expect(after.canvases).toBe(0);
-      expect(after.bg).toContain("gradient");
-    }, 30_000);
-});

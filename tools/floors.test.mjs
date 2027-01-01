@@ -7,7 +7,6 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { MAIN, dead, lost, lowered, readReasons }
   from './exam-floors.mjs';
-import { gonePages } from './pages-gone.mjs';
 
 const read = (f) => fs.readFileSync(`docs/verification/${f}`, 'utf8');
 const has = () => {
@@ -51,7 +50,3 @@ test('no reason row is dead; a planted one is found', { skip }, () => {
     [planted]);
 });
 
-test('page floors total matches the tree', { skip }, () => {
-  assert.equal(stated(read('pages-gone.md'), 'and not here'),
-    gonePages().length);
-});

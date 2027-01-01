@@ -1,7 +1,4 @@
 // Pure builders for the web block catalogue (R1): every descriptor
-// listed by a package becomes org/web-blocks.json and the pages of
-// (org/web-blocks.json). No file is read or written here.
-export const LIMIT = 80;
 
 export function wrap(text, width = 70) {
   const lines = [];

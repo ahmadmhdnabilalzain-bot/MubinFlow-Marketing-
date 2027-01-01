@@ -103,7 +103,7 @@ test('every tool name the runner defines counts', async () => {
   const found = execFileSync('git', ['grep', '-hoE',
     '\\{ name: "[a-z]+(_[a-z0-9]+)+"', '--', 'packages/runner/src'],
   { cwd: ROOT, encoding: 'utf8' }).match(/[a-z]+(_[a-z0-9]+)+/g) ?? [];
-  assert.ok(found.includes('read_page'), found.join());
+  assert.ok(found.includes('web_open'), found.join());
   for (const name of new Set(found)) {
     assert.equal(await showsInternals(`I ran ${name}.`), true, name);
   }

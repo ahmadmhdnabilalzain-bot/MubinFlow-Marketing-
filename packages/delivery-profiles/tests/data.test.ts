@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { MarketingPlatformId } from "@payroll/contract";
 import {
-  DeliveryProfile, NOT_FOUND, PROFILES, SOURCES, factFor, getProfile,
+  DeliveryProfile, PROFILES, SOURCES, factFor, getProfile,
   profilesFor, readOn,
 } from "../src/index";
 
@@ -101,7 +101,4 @@ describe("the profile data", () => {
     expect(reel.filters).toContain("scale=1080:1920:flags=lanczos");
   });
 
-  it("lists what was not found", () => {
-    expect(NOT_FOUND.length).toBeGreaterThan(0);
-  });
 });

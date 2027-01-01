@@ -189,13 +189,9 @@ export const GOOGLE_ROUTES = [
   'tools/lib/motion-gemini.mjs',
   'tools/lib/no-gemini-arabic.mjs',
   // the card pictures of the demo atlas: Nano Banana 3, a picture route
-  'tools/card-art.mjs',
   // the curated picture sets and studio light of the lost effects pairs
-  'tools/effects-imagery.mjs',
   // the sample pictures of the client app screens: also Nano Banana 3
-  'tools/app-art.mjs',
   // the page-template pictures: also Nano Banana 3, a picture route
-  'tools/template-art.mjs',
 ];
 const CALL = new RegExp([
   'geminiReview\\(', 'geminiTranscribe\\(', 'marketingGeminiCouncilMember\\(',

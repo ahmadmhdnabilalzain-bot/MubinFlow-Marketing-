@@ -16,7 +16,7 @@
       "output": "org/acceptance/runs/lines.txt"
     }
   ],
-  "live": "lab/w-site-mubinflow/readback-run.txt",
+  "live": "docs/verification/w-z-journeys.txt",
   "visual": false,
   "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
   "gaps": [],

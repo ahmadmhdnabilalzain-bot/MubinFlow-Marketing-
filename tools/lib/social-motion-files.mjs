@@ -26,7 +26,6 @@ export const FILE_LIMITS = { glbBytes: 20 * 1024 * 1024,
   glbTriangles: 500_000, lottieBytes: 500_000, lottieFrames: 450,
   riveBytes: 5 * 1024 * 1024, clipBytes: 100e6, clipMin: 4, clipMax: 30,
   photoBytes: 20 * 1024 * 1024 };
-export const FILE_KINDS = ['glb', 'lottie', 'rive', 'clip', 'photo'];
 export const PHOTO_OF = ['product', 'place', 'person'];
 const at = (b, i, s) => [...s].every((c, k) => b[i + k] === c.charCodeAt(0));
 

@@ -4,7 +4,6 @@
 // retrieve, and a shot or a beat that names none. The reviewer is given
 // the same claims to check against the piece. Free: no call, no file.
 
-export const MAX_HOW = 200;
 const str = (x) => typeof x === 'string' && x.trim() !== '';
 
 /** The claim list of one place, checked against the ids the step read. */

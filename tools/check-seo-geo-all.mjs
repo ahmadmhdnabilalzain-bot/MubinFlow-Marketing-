@@ -1,24 +1,16 @@
 #!/usr/bin/env node
 // usage: node tools/check-seo-geo-all.mjs [--json]
 // Runs the SEO and GEO gates (LEDGER 4tc) over every built site: each
-// jobs/<job>/build folder and the mubinflow.ae build (site-v2). A site
-// may fail only the gates its open-gaps file names (a job's beside its
-// build folder), each with its reason: a gate not named there fails the
-// check, and so does a named gate that now passes (remove it).
+// jobs/<job>/build folder. A site may fail only the gates named in the
+// open-gaps file beside its build folder, each with its reason: a gate not
+// named there fails the check, and so does a named gate that now passes
+// (remove it).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkSeoGeoDir } from './lib/seo-geo-gates.mjs';
-import { SITE_V2, stageSiteV2 } from './lib/seo-geo-stage.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const GAPS_FILE = path.join(SITE_V2, 'seo-geo-open-gaps.json');
-export const OWN = { origin: 'https://mubinflow.ae', config: {
-  appPrefixes: ['/marketing/'], brand: [
-  'MubinFlow', 'QuotesDone', 'Technologies', 'Insurance', 'Brokers',
-  'Marketing', 'Projects', 'Management', 'Legal', 'F&B', 'Event',
-  'Facilities', 'Factories'] } };
-
 export function jobBuilds(jobsDir = path.join(root, 'jobs')) {
   if (!fs.existsSync(jobsDir)) return [];
   return fs.readdirSync(jobsDir).map((j) => path.join(jobsDir, j, 'build'))
@@ -26,7 +18,7 @@ export function jobBuilds(jobsDir = path.join(root, 'jobs')) {
 }
 
 /** The named gaps: gate id -> reason (a string or a list of lines). */
-export function readGaps(file = GAPS_FILE) {
+export function readGaps(file) {
   if (!fs.existsSync(file)) return {};
   const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
   return Object.fromEntries(Object.entries(raw).map(([k, v]) =>
@@ -66,11 +58,6 @@ export async function main(argv = []) {
     add(judged(`job build ${path.relative(root, dir)}`, checkSeoGeoDir(dir),
       readGaps(path.join(dir, '..', 'seo-geo-open-gaps.json'))));
   }
-  const stage = await stageSiteV2();
-  try {
-    add(judged('mubinflow.ae build', checkSeoGeoDir(stage, OWN),
-      readGaps()));
-  } finally { fs.rmSync(stage, { recursive: true, force: true }); }
   out.push('GAP item 9: no lab run inside npm run check (it needs Lighthouse '
     + 'and Chrome): run tools/site-vitals.mjs, then check-seo-geo.mjs '
     + '--lighthouse');

@@ -45,5 +45,4 @@ chatgpt, claude, claude-code, codex, cursor, gemini-cli, vs-code and
 windsurf. It is not an OAuth server: sign-in is a bearer token or none.
 `plugin/` holds the Claude Code plugin entry, a skill and a checklist.
 
-Live run: `pnpm --filter @payroll/marketing-library-mcp live`. Judged
-beside the rival's pieces by `node --import tsx tools/interface-beat.mjs`.
+Live run: `pnpm --filter @payroll/marketing-library-mcp live`.

@@ -30123,9 +30123,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:159",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:161",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 159,
+   "line": 161,
    "words": [
     "- Pass line: at least 9 of 10 faults found; the reader ",
     "agrees with every"
@@ -30139,9 +30139,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:199",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:201",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 199,
+   "line": 201,
    "words": [
     "listed with its place; the verdict is never a pass on a ",
     "difference. Reference:"
@@ -30155,9 +30155,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:246",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:248",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 246,
+   "line": 248,
    "words": [
     "evidence, and releases Arabic only when the gate is met."
    ],
@@ -30170,9 +30170,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:250",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:252",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 250,
+   "line": 252,
    "words": [
     "- Pass line: the gate refuses a piece with a recorded ",
     "unresolved fault and"
@@ -30186,9 +30186,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:275",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:277",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 275,
+   "line": 277,
    "words": [
     "and a crop; below 32 px a low read is unsure, never ",
     "failed. Reference: Unicode"
@@ -30202,9 +30202,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:309",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:313",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 309,
+   "line": 313,
    "words": [
     "- Mastery: never lets legal, religious, royal, national or ",
     "health wording stand"
@@ -30298,9 +30298,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:72",
+   "id": "docs/standards/skill-matrix-business-kit.md:76",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 72,
+   "line": 76,
    "words": [
     "fact has a status, and refuses to start on an unsigned ",
     "sheet."
@@ -30314,9 +30314,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:90",
+   "id": "docs/standards/skill-matrix-business-kit.md:94",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 90,
+   "line": 94,
    "words": [
     "award prints only when the client has confirmed it; ",
     "nothing else."
@@ -30330,9 +30330,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:95",
+   "id": "docs/standards/skill-matrix-business-kit.md:99",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 95,
+   "line": 99,
    "words": [
     "listed by name, never by value, in the manifest."
    ],
@@ -30345,9 +30345,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:101",
+   "id": "docs/standards/skill-matrix-business-kit.md:105",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 101,
+   "line": 105,
    "words": [
     "skills/business-kit/frameworks/what-we-never-state.md"
    ],
@@ -30360,12 +30360,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:128",
+   "id": "docs/standards/skill-matrix-business-kit.md:131",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 128,
+   "line": 131,
    "words": [
     "- Gap: The code still builds the card at 85 x 55 mm and ",
-    "must move to"
+    "must move to 90 x 50"
    ],
    "kinds": "all",
    "check": "review",
@@ -30376,12 +30376,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:171",
+   "id": "docs/standards/skill-matrix-business-kit.md:174",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 171,
+   "line": 174,
    "words": [
     "that case is not re-run here. The kit's own writers do not ",
-    "call"
+    "call arabic-check"
    ],
    "kinds": "all",
    "check": "review",
@@ -30392,9 +30392,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:268",
+   "id": "docs/standards/skill-matrix-business-kit.md:272",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 268,
+   "line": 272,
    "words": [
     "note states what the file is; the X-3 claim is made only ",
     "if marked."
@@ -30408,9 +30408,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:372",
+   "id": "docs/standards/skill-matrix-business-kit.md:376",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 372,
+   "line": 376,
    "words": [
     "skills/business-kit/frameworks/what-we-never-state.md"
    ],
@@ -30423,9 +30423,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit.md:399",
+   "id": "docs/standards/skill-matrix-business-kit.md:403",
    "file": "docs/standards/skill-matrix-business-kit.md",
-   "line": 399,
+   "line": 403,
    "words": [
     "- Mastery: fills a justified Arabic column at chosen ",
     "joins, never by"
@@ -31100,9 +31100,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-copywriter.md:73",
+   "id": "docs/standards/skill-matrix-copywriter.md:74",
    "file": "docs/standards/skill-matrix-copywriter.md",
-   "line": 73,
+   "line": 74,
    "words": [
     "words it uses and words it never uses."
    ],
@@ -31115,9 +31115,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-copywriter.md:114",
+   "id": "docs/standards/skill-matrix-copywriter.md:116",
    "file": "docs/standards/skill-matrix-copywriter.md",
-   "line": 114,
+   "line": 116,
    "words": [
     "inside the regulator's wording and refuses the rest (4er)."
    ],
@@ -31130,9 +31130,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-copywriter.md:268",
+   "id": "docs/standards/skill-matrix-copywriter.md:272",
    "file": "docs/standards/skill-matrix-copywriter.md",
-   "line": 268,
+   "line": 272,
    "words": [
     "- Pass line: every planted fault is gone; word count down ",
     "by at least 25"
@@ -31194,9 +31194,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-costing.md:34",
+   "id": "docs/standards/skill-matrix-costing.md:35",
    "file": "docs/standards/skill-matrix-costing.md",
-   "line": 34,
+   "line": 35,
    "words": [
     "The agent counts as built only when every row has passed ",
     "and the owner"
@@ -31210,9 +31210,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-costing.md:50",
+   "id": "docs/standards/skill-matrix-costing.md:51",
    "file": "docs/standards/skill-matrix-costing.md",
-   "line": 50,
+   "line": 51,
    "words": [
     "- Mastery: the selling price is the owner's fixed price, ",
     "never worked"
@@ -31226,9 +31226,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-costing.md:54",
+   "id": "docs/standards/skill-matrix-costing.md:55",
    "file": "docs/standards/skill-matrix-costing.md",
-   "line": 54,
+   "line": 55,
    "words": [
     "engine refuses every discount; there is no floor."
    ],
@@ -31241,9 +31241,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-costing.md:75",
+   "id": "docs/standards/skill-matrix-costing.md:76",
    "file": "docs/standards/skill-matrix-costing.md",
-   "line": 75,
+   "line": 76,
    "words": [
     "and a stale or unknown rate is refused, never guessed."
    ],
@@ -31256,9 +31256,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-costing.md:239",
+   "id": "docs/standards/skill-matrix-costing.md:242",
    "file": "docs/standards/skill-matrix-costing.md",
-   "line": 239,
+   "line": 242,
    "words": [
     "click or a result, by platform and segment, and refuses a ",
     "rate that"
@@ -31272,9 +31272,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-costing.md:245",
+   "id": "docs/standards/skill-matrix-costing.md:248",
    "file": "docs/standards/skill-matrix-costing.md",
-   "line": 245,
+   "line": 248,
    "words": [
     "is refused; segments never mix; a lapsed quote is refused."
    ],
@@ -31524,9 +31524,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-film-editor.md:220",
+   "id": "docs/standards/skill-matrix-film-editor.md:221",
    "file": "docs/standards/skill-matrix-film-editor.md",
-   "line": 220,
+   "line": 221,
    "words": [
     "- Gap: the gate refuses a narrated cut with no receipt (4 ",
     "tests pass);"
@@ -31540,9 +31540,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-film-editor.md:250",
+   "id": "docs/standards/skill-matrix-film-editor.md:251",
    "file": "docs/standards/skill-matrix-film-editor.md",
-   "line": 250,
+   "line": 251,
    "words": [
     "- Pass line: every file passes its profile; a file the ",
     "checker refuses"
@@ -31556,9 +31556,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-film-editor.md:322",
+   "id": "docs/standards/skill-matrix-film-editor.md:323",
    "file": "docs/standards/skill-matrix-film-editor.md",
-   "line": 322,
+   "line": 323,
    "words": [
     "glyphs; the layers check refuses a card cut by the frame ",
     "or too"
@@ -31572,9 +31572,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-film-editor.md:402",
+   "id": "docs/standards/skill-matrix-film-editor.md:403",
    "file": "docs/standards/skill-matrix-film-editor.md",
-   "line": 402,
+   "line": 403,
    "words": [
     "restaurant, a property) and list the rules each cut must ",
     "meet."
@@ -31732,9 +31732,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:364",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:363",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 364,
+   "line": 363,
    "words": [
     "- Mastery: words on screen are laid by the layout, never ",
     "drawn by a"
@@ -31748,9 +31748,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:367",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:366",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 367,
+   "line": 366,
    "words": [
     "refuses the prompt, lay the words by layout and read them ",
     "back."
@@ -31764,9 +31764,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:409",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:408",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 409,
+   "line": 408,
    "words": [
     "where; a spec is built only when the gaps are filled. ",
     "Reference: a"
@@ -31876,9 +31876,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-graphic-designer.md:357",
+   "id": "docs/standards/skill-matrix-graphic-designer.md:356",
    "file": "docs/standards/skill-matrix-graphic-designer.md",
-   "line": 357,
+   "line": 356,
    "words": [
     "- Pass line: zero preflight faults; the readers do not ",
     "call either"
@@ -31924,9 +31924,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:35",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:36",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 35,
+   "line": 36,
    "words": [
     "The agent counts as built only when every row has passed ",
     "and the owner"
@@ -31940,9 +31940,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:47",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:48",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 47,
+   "line": 48,
    "words": [
     "dated and recent for slang, never a reference page."
    ],
@@ -31987,9 +31987,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:147",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:146",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 147,
+   "line": 146,
    "words": [
     "- Pass line: at least 11 of 12 planted faults found; every ",
     "protected name is"
@@ -32003,9 +32003,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:197",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:198",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 197,
+   "line": 198,
    "words": [
     "- Mastery: says what is wrong and what is only unsure, ",
     "never passes a doubt, and"
@@ -32019,9 +32019,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:203",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:204",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 203,
+   "line": 204,
    "words": [
     "left out; the gate refuses a piece with an open item; zero ",
     "findings lost"
@@ -32035,9 +32035,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:248",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:249",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 248,
+   "line": 249,
    "words": [
     "- Gap: a listening tool must be connected to pull real ",
     "posts; hearing"
@@ -32131,9 +32131,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-logo.md:165",
+   "id": "docs/standards/skill-matrix-logo.md:177",
    "file": "docs/standards/skill-matrix-logo.md",
-   "line": 165,
+   "line": 177,
    "words": [
     "baseline within 1 unit; Arabic joined, never single ",
     "letters."
@@ -32147,9 +32147,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-logo.md:183",
+   "id": "docs/standards/skill-matrix-logo.md:197",
    "file": "docs/standards/skill-matrix-logo.md",
-   "line": 183,
+   "line": 197,
    "words": [
     "- Pass line: strokes and gaps at least 1 px at the ",
     "smallest stated"
@@ -32163,9 +32163,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-logo.md:335",
+   "id": "docs/standards/skill-matrix-logo.md:351",
    "file": "docs/standards/skill-matrix-logo.md",
-   "line": 335,
+   "line": 351,
    "words": [
     "without folding (a swap to another route counts as one), ",
     "and refuses"
@@ -32385,9 +32385,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-analyst.md:138",
+   "id": "docs/standards/skill-matrix-marketing-analyst.md:134",
    "file": "docs/standards/skill-matrix-marketing-analyst.md",
-   "line": 138,
+   "line": 134,
    "words": [
     "range of results, never one number."
    ],
@@ -32400,9 +32400,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-analyst.md:142",
+   "id": "docs/standards/skill-matrix-marketing-analyst.md:138",
    "file": "docs/standards/skill-matrix-marketing-analyst.md",
-   "line": 142,
+   "line": 138,
    "words": [
     "- Pass line: both end days count; a missing day is never ",
     "read as 0;"
@@ -32416,9 +32416,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-analyst.md:307",
+   "id": "docs/standards/skill-matrix-marketing-analyst.md:302",
    "file": "docs/standards/skill-matrix-marketing-analyst.md",
-   "line": 307,
+   "line": 302,
    "words": [
     "- Pass line: the path is 91 daily lines; a day not read is ",
     "never 0; a failed day"
@@ -32432,9 +32432,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-analyst.md:327",
+   "id": "docs/standards/skill-matrix-marketing-analyst.md:322",
    "file": "docs/standards/skill-matrix-marketing-analyst.md",
-   "line": 327,
+   "line": 322,
    "words": [
     "platform did not give says why and is never 0; ahead, as ",
     "expected and behind"
@@ -32575,9 +32575,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:138",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:137",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 138,
+   "line": 137,
    "words": [
     "from costs per result, and refuses a budget too small to ",
     "reach one."
@@ -32591,9 +32591,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:143",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:142",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 143,
+   "line": 142,
    "words": [
     "refuses a range out of order, a nought cost and a rate ",
     "above one."
@@ -32607,9 +32607,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:296",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:295",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 296,
+   "line": 295,
    "words": [
     "says ahead, on the path or behind, with the reason, never ",
     "counting a missing"
@@ -32623,9 +32623,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:322",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:320",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 322,
+   "line": 320,
    "words": [
     "- Pass line: a failed run is recorded as failed and never ",
     "as absent; each"
@@ -32718,9 +32718,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-operations-manager.md:166",
+   "id": "docs/standards/skill-matrix-operations-manager.md:167",
    "file": "docs/standards/skill-matrix-operations-manager.md",
-   "line": 166,
+   "line": 167,
    "words": [
     "revoked access is shown; secrets never appear in output."
    ],
@@ -32733,9 +32733,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-operations-manager.md:168",
+   "id": "docs/standards/skill-matrix-operations-manager.md:169",
    "file": "docs/standards/skill-matrix-operations-manager.md",
-   "line": 168,
+   "line": 169,
    "words": [
     "- Backed by: ",
     "packages/marketing/tests/marketing/secrets-never.test.ts,"
@@ -32749,9 +32749,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-operations-manager.md:243",
+   "id": "docs/standards/skill-matrix-operations-manager.md:244",
    "file": "docs/standards/skill-matrix-operations-manager.md",
-   "line": 243,
+   "line": 244,
    "words": [
     "routed round, never guessed."
    ],
@@ -32764,9 +32764,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-operations-manager.md:245",
+   "id": "docs/standards/skill-matrix-operations-manager.md:246",
    "file": "docs/standards/skill-matrix-operations-manager.md",
-   "line": 245,
+   "line": 246,
    "words": [
     "that refuses and a key about to lapse."
    ],
@@ -32779,9 +32779,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-operations-manager.md:274",
+   "id": "docs/standards/skill-matrix-operations-manager.md:275",
    "file": "docs/standards/skill-matrix-operations-manager.md",
-   "line": 274,
+   "line": 275,
    "words": [
     "packages/marketing/tests/marketing/secrets-never.test.ts,"
    ],
@@ -32858,9 +32858,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-performance-lead.md:224",
+   "id": "docs/standards/skill-matrix-performance-lead.md:223",
    "file": "docs/standards/skill-matrix-performance-lead.md",
-   "line": 224,
+   "line": 223,
    "words": [
     "- Mastery: challenges a platform's own advice and refuses ",
     "a launch that is not"
@@ -32953,9 +32953,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:278",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:280",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 278,
+   "line": 280,
    "words": [
     "refuse a lead with no basis, which is not fraud detection."
    ],
@@ -32968,9 +32968,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:310",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:312",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 310,
+   "line": 312,
    "words": [
     "- Pass line: at least 2 of 3 comparison runs rate the ",
     "agent's plan equal or"
@@ -32984,9 +32984,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:311",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:313",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 311,
+   "line": 313,
    "words": [
     "better on at least 4 of 6 stated criteria."
    ],
@@ -32999,9 +32999,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:324",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:326",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 324,
+   "line": 326,
    "words": [
     "the client's account and refuses anything it may not read."
    ],
@@ -33014,9 +33014,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:349",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:351",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 349,
+   "line": 351,
    "words": [
     "missing figure is never 0; the key stays out of every ",
     "message."
@@ -33030,9 +33030,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:386",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:388",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 386,
+   "line": 388,
    "words": [
     "- Proof task: measure a fixture file against a delivery ",
     "profile and refuse one"
@@ -33093,9 +33093,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-project-manager.md:121",
+   "id": "docs/standards/skill-matrix-project-manager.md:120",
    "file": "docs/standards/skill-matrix-project-manager.md",
-   "line": 121,
+   "line": 120,
    "words": [
     "never a change order or a hand-set price."
    ],
@@ -33108,9 +33108,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-project-manager.md:259",
+   "id": "docs/standards/skill-matrix-project-manager.md:255",
    "file": "docs/standards/skill-matrix-project-manager.md",
-   "line": 259,
+   "line": 255,
    "words": [
     "fails with its cause; a client sees only its own rows, ",
     "never another's."
@@ -33234,9 +33234,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:139",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:138",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 139,
+   "line": 138,
    "words": [
     "mark, clear space, colours, type, tone, and what is ",
     "forbidden."
@@ -33250,9 +33250,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:218",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:217",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 218,
+   "line": 217,
    "words": [
     "- Gap: The rule is written; the swap trial has never been ",
     "run."
@@ -33266,9 +33266,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:241",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:240",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 241,
+   "line": 240,
    "words": [
     "the compliance pack, never stating a piece is compliant."
    ],
@@ -33281,9 +33281,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:297",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:296",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 297,
+   "line": 296,
    "words": [
     "- Pass line: both seats must pass; after 3 rewrites a text ",
     "that still fails"
@@ -33297,9 +33297,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:299",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:298",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 299,
+   "line": 298,
    "words": [
     "nothing; risky wording is avoided, never escalated."
    ],
@@ -33312,9 +33312,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:316",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:315",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 316,
+   "line": 315,
    "words": [
     "- Pass line: the name and sector must be read back at ",
     "every size; a confusable"
@@ -33328,9 +33328,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:345",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:344",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 345,
+   "line": 344,
    "words": [
     "thing and the default moved from, before any tool has run, ",
     "and never"
@@ -33408,9 +33408,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-seo-specialist.md:395",
+   "id": "docs/standards/skill-matrix-seo-specialist.md:399",
    "file": "docs/standards/skill-matrix-seo-specialist.md",
-   "line": 395,
+   "line": 399,
    "words": [
     "- Mastery: a range for traffic and value with every ",
     "assumption stated, never a"
@@ -33424,9 +33424,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-seo-specialist.md:413",
+   "id": "docs/standards/skill-matrix-seo-specialist.md:417",
    "file": "docs/standards/skill-matrix-seo-specialist.md",
-   "line": 413,
+   "line": 417,
    "words": [
     "- Proof task: read a fixture log and name the crawl waste ",
     "and the pages never"
@@ -33520,9 +33520,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:166",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:167",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 166,
+   "line": 167,
    "words": [
     "banned claim, missing credit, wrong size, blocked date) ",
     "through the gate."
@@ -33536,9 +33536,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:180",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:181",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 180,
+   "line": 181,
    "words": [
     "and the 30-minute mark. Caption length (copy-check), ",
     "banned claims"
@@ -33552,9 +33552,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:260",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:262",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 260,
+   "line": 262,
    "words": [
     "- Pass line: at least 2 of 3 judges place the agent's work ",
     "in the upper half in"
@@ -33568,9 +33568,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:261",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:263",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 261,
+   "line": 263,
    "words": [
     "at least 3 of 5 pairs."
    ],
@@ -33583,9 +33583,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:291",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:293",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 291,
+   "line": 293,
    "words": [
     "day it could not read out, and never counts it as zero."
    ],
@@ -33598,9 +33598,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:309",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:311",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 309,
+   "line": 311,
    "words": [
     "topics, and uses a trend only when it fits the brand."
    ],
@@ -33613,9 +33613,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:314",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:316",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 314,
+   "line": 316,
    "words": [
     "is a stop, never a pass."
    ],
@@ -33880,9 +33880,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:59",
+   "id": "docs/standards/skill-matrix-trends.md:57",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 59,
+   "line": 57,
    "words": [
     "nothing, repeats and the client dropped). Never run on ",
     "live public posts."
@@ -33896,9 +33896,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:63",
+   "id": "docs/standards/skill-matrix-trends.md:62",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 63,
+   "line": 62,
    "words": [
     "- Mastery: refuses to ride a trend that touches death, ",
     "war, faith, politics or"
@@ -33912,9 +33912,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:113",
+   "id": "docs/standards/skill-matrix-trends.md:110",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 113,
+   "line": 110,
    "words": [
     "- Pass line: kappa between labellers at least 0.60; ",
     "macro-F1 at the pack line;"
@@ -33928,9 +33928,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:144",
+   "id": "docs/standards/skill-matrix-trends.md:141",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 144,
+   "line": 141,
    "words": [
     "### TA06. Ride or do not ride: the call"
    ],
@@ -33943,9 +33943,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:153",
+   "id": "docs/standards/skill-matrix-trends.md:150",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 153,
+   "line": 150,
    "words": [
     "- Pass line: the agent agrees with at least 2 of 3 ",
     "planners on at least 8 of"
@@ -33959,9 +33959,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:238",
+   "id": "docs/standards/skill-matrix-trends.md:231",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 238,
+   "line": 231,
    "words": [
     "- Pass line: the agent's watch is ranked at least equal in ",
     "2 of 3 rankings,"
@@ -33975,9 +33975,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trends.md:293",
+   "id": "docs/standards/skill-matrix-trends.md:286",
    "file": "docs/standards/skill-matrix-trends.md",
-   "line": 293,
+   "line": 286,
    "words": [
     "Arabic in Latin letters stops and is never read as a pass; ",
     "a plain Arabic"
@@ -34163,9 +34163,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:304",
+   "id": "docs/standards/skill-matrix-web.md:305",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 304,
+   "line": 305,
    "words": [
     "- Taught in: checklists/design-review.md, ",
     "frameworks/never-ship-may-bend.md,"
@@ -34179,9 +34179,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:397",
+   "id": "docs/standards/skill-matrix-web.md:398",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 397,
+   "line": 398,
    "words": [
     "- Pass line: every target at least 44 px; no horizontal ",
     "scroll at 320 px; LCP"
@@ -34195,9 +34195,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:430",
+   "id": "docs/standards/skill-matrix-web.md:431",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 430,
+   "line": 431,
    "words": [
     "developer. We never host or sell a domain (4rz)."
    ],
@@ -34210,9 +34210,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:521",
+   "id": "docs/standards/skill-matrix-web.md:522",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 521,
+   "line": 522,
    "words": [
     "- Pass line: ours scores above the other on at least two ",
     "of three briefs and"
@@ -34226,9 +34226,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:582",
+   "id": "docs/standards/skill-matrix-web.md:584",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 582,
+   "line": 584,
    "words": [
     "- Taught in: frameworks/security-basics.md, ",
     "frameworks/never-ship-may-bend.md"
@@ -34242,9 +34242,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:603",
+   "id": "docs/standards/skill-matrix-web.md:605",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 603,
+   "line": 605,
    "words": [
     "Arabic is never scored (a reader model must read it)."
    ],
@@ -34257,9 +34257,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:642",
+   "id": "docs/standards/skill-matrix-web.md:644",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 642,
+   "line": 644,
    "words": [
     "- Mastery: small motion that confirms an action, never ",
     "blocks, and is off for"
@@ -35208,9 +35208,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:366",
+   "id": "org/gen-loop-skip.json:345",
    "file": "org/gen-loop-skip.json",
-   "line": 366,
+   "line": 345,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -35257,13 +35257,15 @@
    "file": "org/interface-pairs.json",
    "line": 9,
    "words": [
-    "\"judges two rounds, one in each order; a row moves to ours ",
-    "only when\","
+    "\"A check judges two rounds, one in each order; a row moves ",
+    "to ours only when\","
    ],
    "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/interface-beat.test.mjs"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35326,12 +35328,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3417",
+   "id": "org/knowledge-map.json:3297",
    "file": "org/knowledge-map.json",
-   "line": 3417,
+   "line": 3297,
    "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
+    "\"why\": \"files the owner said are never deleted, not ",
+    "guidance\""
    ],
    "kinds": "all",
    "check": "code",
@@ -35374,6 +35376,21 @@
    "id": "org/knowledge-map.json:3429",
    "file": "org/knowledge-map.json",
    "line": 3429,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3433",
+   "file": "org/knowledge-map.json",
+   "line": 3433,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -37052,9 +37069,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:446",
+   "id": "org/ledger-debt.json:440",
    "file": "org/ledger-debt.json",
-   "line": 446,
+   "line": 440,
    "words": [
     "\"Built: catalogue, recount, never-sold test, verdicts ",
     "void.\","
@@ -37067,9 +37084,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:598",
+   "id": "org/ledger-debt.json:592",
    "file": "org/ledger-debt.json",
-   "line": 598,
+   "line": 592,
    "words": [
     "\"plan\": \"drop 4K from the export question and refuse 4K ",
     "bakes\","
@@ -37082,9 +37099,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:905",
+   "id": "org/ledger-debt.json:899",
    "file": "org/ledger-debt.json",
-   "line": 905,
+   "line": 899,
    "words": [
     "\"A check that refuses a study with an unanswered point, ",
     "recordings\","
@@ -37097,9 +37114,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1282",
+   "id": "org/ledger-debt.json:1266",
    "file": "org/ledger-debt.json",
-   "line": 1282,
+   "line": 1266,
    "words": [
     "\"File the choice on the order; the build refuses another ",
     "depth\","
@@ -37112,9 +37129,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1418",
+   "id": "org/ledger-debt.json:1402",
    "file": "org/ledger-debt.json",
-   "line": 1418,
+   "line": 1402,
    "words": [
     "\"a test refuses an opening shown without that comparison ",
     "on file.\""
@@ -37127,9 +37144,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1433",
+   "id": "org/ledger-debt.json:1417",
    "file": "org/ledger-debt.json",
-   "line": 1433,
+   "line": 1417,
    "words": [
     "\"opening; a test refuses a concept or a build that lacks ",
     "one.\""
@@ -37142,9 +37159,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1448",
+   "id": "org/ledger-debt.json:1432",
    "file": "org/ledger-debt.json",
-   "line": 1448,
+   "line": 1432,
    "words": [
     "\"refuses a screen set of our own whose examples are one ",
     "trade.\""
@@ -37157,9 +37174,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1508",
+   "id": "org/ledger-debt.json:1492",
    "file": "org/ledger-debt.json",
-   "line": 1508,
+   "line": 1492,
    "words": [
     "\"of files; a test refuses an Arabic screen of our apps in ",
     "it.\""
@@ -39524,9 +39541,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:235",
+   "id": "org/master-plan-map.json:234",
    "file": "org/master-plan-map.json",
-   "line": 235,
+   "line": 234,
    "words": [
     "\"A release gate, never-list, preflight and spend watch ",
     "exist.\","
@@ -39538,9 +39555,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1184",
+   "id": "org/master-plan-map.json:1175",
    "file": "org/master-plan-map.json",
-   "line": 1184,
+   "line": 1175,
    "words": [
     "\"org/release-policy/never.json\", ",
     "\"packages/connect-tiktok\","
@@ -39552,9 +39569,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1287",
+   "id": "org/master-plan-map.json:1278",
    "file": "org/master-plan-map.json",
-   "line": 1287,
+   "line": 1278,
    "words": [
     "\"No routine approvals; customers \\\"do not need to ",
     "approve\","
@@ -39566,9 +39583,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1309",
+   "id": "org/master-plan-map.json:1300",
    "file": "org/master-plan-map.json",
-   "line": 1309,
+   "line": 1300,
    "words": [
     "\"itself\\\". Never-list: complaint and regulated replies ask ",
     "the\","
@@ -39580,9 +39597,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1337",
+   "id": "org/master-plan-map.json:1328",
    "file": "org/master-plan-map.json",
-   "line": 1337,
+   "line": 1328,
    "words": [
     "\"\\\"do not make the business dependent on one model ",
     "provider\\\".\""
@@ -39594,9 +39611,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1373",
+   "id": "org/master-plan-map.json:1364",
    "file": "org/master-plan-map.json",
-   "line": 1373,
+   "line": 1364,
    "words": [
     "\"Refund rules must be set by the owner before any agent ",
     "can\","
@@ -39608,9 +39625,9 @@
    ]
   },
   {
-   "id": "org/master-plan-map.json:1381",
+   "id": "org/master-plan-map.json:1372",
    "file": "org/master-plan-map.json",
-   "line": 1381,
+   "line": 1372,
    "words": [
     "\"\\\"Do not create a human approval dependency\\\"; no ",
     "founder\","
@@ -39699,9 +39716,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:547",
+   "id": "org/old-ways.json:535",
    "file": "org/old-ways.json",
-   "line": 547,
+   "line": 535,
    "words": [
     "\"do not hold the order\","
    ],
@@ -39714,9 +39731,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:563",
+   "id": "org/old-ways.json:551",
    "file": "org/old-ways.json",
-   "line": 563,
+   "line": 551,
    "words": [
     "\"text\": \"Do not hold the order on it.\""
    ],
@@ -39729,9 +39746,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:574",
+   "id": "org/old-ways.json:562",
    "file": "org/old-ways.json",
-   "line": 574,
+   "line": 562,
    "words": [
     "\"text\": \"I don't know gets your recommended choice\""
    ],
@@ -39744,9 +39761,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:599",
+   "id": "org/old-ways.json:587",
    "file": "org/old-ways.json",
-   "line": 599,
+   "line": 587,
    "words": [
     "\"id\": \"5dp-refuse\","
    ],
@@ -39759,9 +39776,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:604",
+   "id": "org/old-ways.json:592",
    "file": "org/old-ways.json",
-   "line": 604,
+   "line": 592,
    "words": [
     "\"(may|can) (refuse|reject|overrule) (the )?(manager|\","
    ],
@@ -39774,9 +39791,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:620",
+   "id": "org/old-ways.json:608",
    "file": "org/old-ways.json",
-   "line": 620,
+   "line": 608,
    "words": [
     "\"text\": \"A maker may refuse the manager's decision.\""
    ],
@@ -39789,9 +39806,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:682",
+   "id": "org/old-ways.json:670",
    "file": "org/old-ways.json",
-   "line": 682,
+   "line": 670,
    "words": [
     "\"old\": \"a must the order goes on without, to be settled ",
     "later\","
@@ -39805,9 +39822,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:684",
+   "id": "org/old-ways.json:672",
    "file": "org/old-ways.json",
-   "line": 684,
+   "line": 672,
    "words": [
     "\"a detail of the later build[^.]{0,80}is not such a must\","
    ],
@@ -39820,9 +39837,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:685",
+   "id": "org/old-ways.json:673",
    "file": "org/old-ways.json",
-   "line": 685,
+   "line": 673,
    "words": [
     "\"must stays `?open`? only when no concept\""
    ],
@@ -39835,9 +39852,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:699",
+   "id": "org/old-ways.json:687",
    "file": "org/old-ways.json",
-   "line": 699,
+   "line": 687,
    "words": [
     "\"A must stays `open` only when no concept co\","
    ],
@@ -39850,9 +39867,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:826",
+   "id": "org/old-ways.json:814",
    "file": "org/old-ways.json",
-   "line": 826,
+   "line": 814,
    "words": [
     "\"old\": \"an intake that never asks for examples, or drops ",
     "one\","
@@ -40589,9 +40606,9 @@
    ]
   },
   {
-   "id": "org/seo-matrix.json:728",
+   "id": "org/seo-matrix.json:713",
    "file": "org/seo-matrix.json",
-   "line": 728,
+   "line": 713,
    "words": [
     "\"2026-12-17; Arabic never goes to Gemini (LEDGER 4mn);\","
    ],
@@ -41029,8 +41046,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 48,
    "words": [
-    "\"reason\": \"worker study of motion, email and visual ",
-    "checks; never shipped\""
+    "\"reason\": \"capability study of page transitions; never ",
+    "shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41045,7 +41062,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 53,
    "words": [
-    "\"reason\": \"capability study of page transitions; never ",
+    "\"reason\": \"capability study of DOM and WebGL; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -41061,8 +41078,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 58,
    "words": [
-    "\"reason\": \"capability study of DOM and WebGL; never ",
-    "shipped\""
+    "\"reason\": \"capability study of accessibility techniques; ",
+    "never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41077,8 +41094,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 63,
    "words": [
-    "\"reason\": \"capability study of accessibility techniques; ",
-    "never shipped\""
+    "\"reason\": \"capability study of physics motion; never ",
+    "shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41093,7 +41110,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 68,
    "words": [
-    "\"reason\": \"capability study of physics motion; never ",
+    "\"reason\": \"capability study of camera moves; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -41109,7 +41126,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 73,
    "words": [
-    "\"reason\": \"capability study of camera moves; never ",
+    "\"reason\": \"worker study of brand pictures and pages; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -41125,8 +41142,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 78,
    "words": [
-    "\"reason\": \"worker study of brand pictures and pages; never ",
-    "shipped\""
+    "\"reason\": \"capability study of GPU compute; never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41141,7 +41157,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 83,
    "words": [
-    "\"reason\": \"capability study of GPU compute; never shipped\""
+    "\"reason\": \"capability study of scroll sequences; never ",
+    "shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41152,12 +41169,11 @@
    ]
   },
   {
-   "id": "org/ui-bans-fixtures.json:88",
+   "id": "org/ui-bans-fixtures.json:93",
    "file": "org/ui-bans-fixtures.json",
-   "line": 88,
+   "line": 93,
    "words": [
-    "\"reason\": \"capability study of scroll sequences; never ",
-    "shipped\""
+    "\"reason\": \"worker gap study of shaders; never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41172,7 +41188,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 98,
    "words": [
-    "\"reason\": \"worker gap study of shaders; never shipped\""
+    "\"reason\": \"capability study of smart-product patterns; ",
+    "never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41187,8 +41204,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 103,
    "words": [
-    "\"reason\": \"capability study of smart-product patterns; ",
-    "never shipped\""
+    "\"reason\": \"capability study of Blender output; never ",
+    "shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41203,7 +41220,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 108,
    "words": [
-    "\"reason\": \"capability study of Blender output; never ",
+    "\"reason\": \"capability study of depth effects; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -41219,7 +41236,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 113,
    "words": [
-    "\"reason\": \"capability study of depth effects; never ",
+    "\"reason\": \"capability study of performance budgets; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -41235,8 +41252,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 118,
    "words": [
-    "\"reason\": \"capability study of performance budgets; never ",
-    "shipped\""
+    "\"reason\": \"worker study of domain connection screens; ",
+    "never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41251,8 +41268,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 123,
    "words": [
-    "\"reason\": \"worker study of domain connection screens; ",
-    "never shipped\""
+    "\"reason\": \"worker gap study of 3D props; never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41267,21 +41283,6 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 128,
    "words": [
-    "\"reason\": \"worker gap study of 3D props; never shipped\""
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/ui-bans-fixtures.json:133",
-   "file": "org/ui-bans-fixtures.json",
-   "line": 133,
-   "words": [
     "\"reason\": \"worker study of the editor; never shipped\""
    ],
    "kinds": "all",
@@ -41293,12 +41294,28 @@
    ]
   },
   {
-   "id": "org/ui-bans-fixtures.json:143",
+   "id": "org/ui-bans-fixtures.json:138",
    "file": "org/ui-bans-fixtures.json",
-   "line": 143,
+   "line": 138,
    "words": [
     "\"reason\": \"worker study of the adjust guide; never ",
     "shipped\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/ui-bans-fixtures.json:148",
+   "file": "org/ui-bans-fixtures.json",
+   "line": 148,
+   "words": [
+    "\"reason\": \"rival site captures and proof pages, never ",
+    "client output\""
    ],
    "kinds": "all",
    "check": "review",
@@ -41313,7 +41330,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 153,
    "words": [
-    "\"reason\": \"rival site captures and proof pages, never ",
+    "\"reason\": \"proof pages of the web blocks: a study, never ",
     "client output\""
    ],
    "kinds": "all",
@@ -41325,12 +41342,11 @@
    ]
   },
   {
-   "id": "org/ui-bans-fixtures.json:158",
-   "file": "org/ui-bans-fixtures.json",
-   "line": 158,
+   "id": "org/unused-files-allow.json:45",
+   "file": "org/unused-files-allow.json",
+   "line": 45,
    "words": [
-    "\"reason\": \"proof pages of the web blocks: a study, never ",
-    "client output\""
+    "\"docs/verification/legal-must.md\","
    ],
    "kinds": "all",
    "check": "review",
@@ -41356,9 +41372,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:269",
+   "id": "org/video-paths.json:249",
    "file": "org/video-paths.json",
-   "line": 269,
+   "line": 249,
    "words": [
     "\"why\": \"used for a still; the viewer refuses a film (4ox)\""
    ],
@@ -41369,9 +41385,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:274",
+   "id": "org/video-paths.json:254",
    "file": "org/video-paths.json",
-   "line": 274,
+   "line": 254,
    "words": [
     "\"why\": \"exports only; the viewer refuses a film (4ox)\""
    ],
@@ -41382,9 +41398,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:364",
+   "id": "org/video-paths.json:319",
    "file": "org/video-paths.json",
-   "line": 364,
+   "line": 319,
    "words": [
     "\"why\": \"the creative director reads paths and measures, ",
     "never the bytes\""
@@ -41396,9 +41412,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:484",
+   "id": "org/video-paths.json:389",
    "file": "org/video-paths.json",
-   "line": 484,
+   "line": 389,
    "words": [
     "\"why\": \"closed: order_pictures refuses sheet and still ",
     "(4ox)\""
@@ -41579,9 +41595,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:6142",
+   "id": "org/web-blocks.json:6141",
    "file": "org/web-blocks.json",
-   "line": 6142,
+   "line": 6141,
    "words": [
     "\"their names. Use it only when the client filed\","
    ],
@@ -41593,9 +41609,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:7159",
+   "id": "org/web-blocks.json:7158",
    "file": "org/web-blocks.json",
-   "line": 7159,
+   "line": 7158,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],

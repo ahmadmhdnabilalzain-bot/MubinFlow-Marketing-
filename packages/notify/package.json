@@ -13,7 +13,6 @@
   },
   "dependencies": {
     "@payroll/contract": "workspace:*",
-    "@payroll/engine": "workspace:*",
     "@payroll/marketing": "workspace:*",
     "@payroll/marketing-host-pg": "workspace:*",
     "web-push": "3.6.7"

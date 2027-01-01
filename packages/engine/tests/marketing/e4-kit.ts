@@ -1,6 +1,5 @@
 import {
   MARKETING_ARTIFACTS,
-  MARKETING_SERVICES,
   MarketingServiceId,
 } from "@payroll/contract";
 import type { MarketingArtifactId } from "@payroll/contract";
@@ -26,11 +25,6 @@ export const facts = (over: Partial<MarketingNextFacts> = {}):
   MarketingNextFacts => ({ client: CLIENT, period: PERIOD, today: TODAY,
   level: 1, scope: FULL, major: false, conditions: [],
   paidAdvertising: "allowed", ...over });
-
-/** The same, held at level 0 for the reason given. */
-export const heldFacts = (hold: "no-plan" | "paused",
-  over: Partial<MarketingNextFacts> = {}): MarketingNextFacts =>
-  facts({ level: 0, hold, ...over });
 
 /** The next steps, failing the test when they are refused. */
 export function stepsOf(have: readonly MarketingHaveDoc[],
@@ -104,11 +98,6 @@ export function heldFor(inScope: readonly MarketingServiceId[],
   if (!r.ok) throw new Error(r.message);
   return r.held;
 }
-
-/** The artifacts of the services given. */
-export const artifactsOf = (services: readonly string[]): string[] =>
-  MARKETING_SERVICES.filter((s) => services.includes(s.id))
-    .flatMap((s) => [...s.artifacts]);
 
 /** The catalogue entry of an artifact. */
 export const entryOf = (id: string) =>

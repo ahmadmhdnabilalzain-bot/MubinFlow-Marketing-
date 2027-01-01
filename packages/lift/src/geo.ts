@@ -31,10 +31,6 @@ export const GCC_COUNTRIES: readonly Geo[] = [
 export const DEFAULT_GEOGRAPHIES: readonly Geo[] =
   [...UAE_EMIRATES, ...GCC_COUNTRIES];
 
-export function geoName(id: string): string {
-  return DEFAULT_GEOGRAPHIES.find((g) => g.id === id)?.name ?? id;
-}
-
 /** Treated and control pairs likely to leak into each other. */
 export function spilloverPairs(treated: readonly string[],
   controls: readonly string[]): [string, string][] {

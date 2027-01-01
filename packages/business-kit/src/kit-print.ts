@@ -71,6 +71,17 @@ export function cardRecs(id: Identity, front: View, back: View | undefined,
     back: face(back, i) } : { front: face(front, i) });
 }
 
+/** The pieces of each confirmed person's card: front then back in two
+ * languages, one face with the QR in one. */
+export function cardFaces(id: Identity, front: View,
+  back: View | undefined, plan: QrPlan | null): [string, Piece][] {
+  const qr = plan ? { qr: plan.qr, qrSideMm: plan.sideMm } : {};
+  return front.people.flatMap((p, i): [string, Piece][] => back ? [
+    [`${p.name} front`, cardFace(id, front, i, { face: "front" })],
+    [`${p.name} back`, cardFace(id, back, i, { ...qr, face: "back" })]]
+    : [[p.name, cardFace(id, front, i, { ...qr, face: "back" })]]);
+}
+
 /** Card faces for each confirmed person: in two languages, front in one
  * and back in the other with the QR; in one language, one face in it. */
 export async function cards(id: Identity, front: View,

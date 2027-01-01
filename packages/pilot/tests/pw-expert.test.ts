@@ -12,7 +12,6 @@ import { planned } from
 import { marketingFileVisualVerdict } from "../../marketing/src/marketing";
 import { evidenceOf, visualVerdictOf } from
   "../../marketing/tests/marketing/floor-kit";
-import { buildPage } from "../src/page";
 import { CLIENT, ROOT, answerAll, decisionsOf, scripted, tempRun }
   from "./kit";
 
@@ -83,26 +82,6 @@ const picture = (r: Awaited<ReturnType<typeof run>>) => r.docs.find((x) =>
   x.record.envelope.artifact === "design-deliverable")?.record.envelope;
 
 describe("let the expert decide, in the run", () => {
-  it("with it on file a picture piece goes through, and the page "
-    + "shows the use", async () => {
-    const folder = tempRun();
-    const r = await run(folder, [expertOn]);
-    const e = picture(r);
-    expect(e?.status).toBe("released");
-    expect(e?.clientApproval?.proof).toContain("expert-decides");
-    expect(r.stop.waiting.some((s) => s.artifact === "design-deliverable"))
-      .toBe(false);
-    const ids = readEntered(folder).map((x) => x.id);
-    expect(ids).toContain("expert-1");
-    expect(ids.some((i) => i.startsWith("standing-") && i.includes(
-      "design-deliverable"))).toBe(false);
-    const p = await buildPage(folder);
-    if (!p.ok) throw new Error(p.message);
-    const html = readFileSync(p.file, "utf8");
-    expect(html).toContain("let the expert decide");
-    expect(html).toContain("The expert decided piece design-deliverable");
-    expect(html).toContain("on the choice of Sam Owner");
-  }, 300_000);
 
   it("without it the run stops for the client", async () => {
     const r = await run(tempRun(), []);

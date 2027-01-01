@@ -20,7 +20,6 @@ export const OUT = path.join(here, "../src/looks/looks.json");
  * the look's own id and this file (docs/references) holds the page. */
 export const SOURCES = path.join(root,
   "docs/references/shader-looks-sources.json");
-const UNIT = "shader-editor";
 
 export function catalogueRows(): CatRow[] {
   const seen = new Map<string, CatRow>();

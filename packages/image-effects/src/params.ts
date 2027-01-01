@@ -28,14 +28,6 @@ export interface MarketingParams {
   brightness(): number;
 }
 
-const camel = (s: string): string => s.toLowerCase()
-  .replace(/[^a-z0-9]+(.)?/g, (_, c: string | undefined) =>
-    (c ? c.toUpperCase() : ''));
-
-export function marketingColourKey(label: string): string {
-  return camel(label);
-}
-
 export function marketingParams(look: MarketingLook | string,
   base: MarketingOverrides = {}, over: MarketingOverrides = {}):
   MarketingParams {

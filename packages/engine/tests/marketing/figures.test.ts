@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { MarketingTargetRow } from "@payroll/contract";
 import {
   marketingAddDays, marketingAnswerBy, marketingCalendarCitesNote,
-  marketingDayFromAnswer, marketingJudgePost, marketingNoteFindings,
-  marketingNoteProblems, marketingNotReadRunning, marketingPostFromAnswer,
+  marketingJudgePost, marketingNoteFindings,
+  marketingNoteProblems, marketingNotReadRunning, 
   marketingPostHour, marketingStanding, marketingTargetPath,
   marketingWeekBehind,
 } from "../../src/marketing";
@@ -205,23 +205,3 @@ describe("the week's note", () => {
   });
 });
 
-describe("a platform's answer into figures", () => {
-  const data = { days: [{ day: "2026-11-02", figures: { reach: 120,
-    views: 300, total_interactions: 12, profile_links_taps: 3 } }],
-  posts: [{ id: "99", kind: "reel", figures: { reach: 50, likes: 4 } }],
-  notRead: [{ what: "profile visits, by day", why: "ended in January" }] };
-  it("names every figure; one not given says why, never 0", () => {
-    const d = marketingDayFromAnswer(data, "2026-11-02", "instagram")!;
-    expect(d.reach).toBe(120);
-    expect(d.interactions).toBe(12);
-    expect(d.profileVisits).toEqual({ notGiven: "ended in January" });
-    expect(d.followers).toMatchObject({ notGiven: expect.any(String) });
-    expect(marketingDayFromAnswer(data, "2026-11-03", "x")).toBeUndefined();
-  });
-  it("reads a post by the platform's id", () => {
-    const p = marketingPostFromAnswer(data, "99", "instagram")!;
-    expect(p.reach).toBe(50);
-    expect(p.shares).toMatchObject({ notGiven: expect.any(String) });
-    expect(marketingPostFromAnswer(data, "1", "instagram")).toBeUndefined();
-  });
-});

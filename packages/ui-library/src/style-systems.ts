@@ -14,7 +14,7 @@ export type MarketingStyleSystem = {
   /** Spacing in theme.space units. */
   rhythm: { section: number; gap: number; measure: number };
   icon: { stroke: number; cap: "round" | "butt"; opacity: number };
-  /** A material of tools/texture-pack.mjs and a shader of the library. */
+  /** A material of the texture pack and a shader of the library. */
   texture: string; backdrop: { shader: string; look: string };
 };
 

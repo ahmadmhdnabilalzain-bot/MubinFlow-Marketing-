@@ -2,7 +2,7 @@
 // in linear light. Runs after the blur average and the downscale and
 // before encoding: the same numbers on every machine.
 import type { Canvas } from './node';
-import { type PropSpec, propsSchema, withDefaults } from './props';
+import { type PropSpec, withDefaults } from './props';
 
 /** RGBA, linear light, 0 to 1, row by row from the top left. */
 export interface FinishImage {
@@ -47,10 +47,6 @@ export interface FinishDef<P = Record<string, unknown>> {
 export function defineFinish<P>(def: FinishDef<P>): FinishDef {
   return def as unknown as FinishDef;
 }
-
-export const finishSchemaOf = (
-  def: FinishDef,
-): ReturnType<typeof propsSchema> => propsSchema(def.props);
 
 export const resolveFinishProps = (
   def: FinishDef, given: Record<string, unknown>,

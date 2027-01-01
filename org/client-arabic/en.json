@@ -1106,41 +1106,6 @@
     "denied": "The camera was not allowed. Showing a sample picture.",
     "unavailable": "No camera is available. Showing a sample picture."
   },
-  "consent": {
-    "title": "Your choice about cookies",
-    "description": [
-      "We use cookies the site needs to work. With ",
-      "your agreement we also measure visits and ",
-      "show relevant adverts. Nothing else runs ",
-      "until you choose."
-    ],
-    "acceptAll": "Accept all",
-    "rejectAll": "Reject all",
-    "manage": "Manage choices",
-    "prefsTitle": "Cookie choices",
-    "save": "Save my choices",
-    "close": "Close",
-    "accept": "Accept all",
-    "necessary.title": "Needed for the site",
-    "necessary.description": [
-      "Keeps the site working and remembers this ",
-      "choice. Always on."
-    ],
-    "analytics.title": "Measuring visits",
-    "analytics.description": [
-      "Counts visits and pages so we can improve ",
-      "the site."
-    ],
-    "marketing.title": "Adverts",
-    "marketing.description": [
-      "Lets us measure our adverts and show you ",
-      "relevant ones, including by sending sign-up ",
-      "and purchase events to advertising ",
-      "platforms."
-    ],
-    "preferences.title": "Your settings",
-    "preferences.description": "Remembers choices such as language."
-  },
   "editor-words": {
     "title": "Live editor",
     "preset": "Effect",

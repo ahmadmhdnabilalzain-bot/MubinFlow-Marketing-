@@ -39,7 +39,7 @@ engine, connector, site-audit and site-look tests were run on
 
 ## Summary of state
 
-Built: 2 rows. Partly built: 13. Not built: 8. Rows: 23.
+Built: 0 rows. Partly built: 15. Not built: 8. Rows: 23.
 
 ## Rows
 
@@ -243,13 +243,13 @@ Built: 2 rows. Partly built: 13. Not built: 8. Rows: 23.
   failed and not as "not named"; the trend reads both runs.
 - Taught in: `frameworks/zero-click-ai.md`, `geo-aeo-strategy.md`, `multi-
   channel-search-alignment.md`; the shared `ai-search` pack.
-- State: built
-- Backed by: packages/engine/src/marketing/ai-answer-run.ts,
-  packages/engine/src/marketing/ai-answer-trend.ts,
-  packages/engine/tests/marketing/ai-answer.test.ts,
-  skills/ai-search/measurement.md
-- Gap: None for the recorder. Ran 2026-12-11 (audit 49): ai-answer tests pass. A
-  live model caller is the client's key.
+- State: partly built
+- Backed by: skills/ai-search/measurement.md,
+  packages/host-prod/src/search-facts.ts
+- Gap: Ran 2026-12-11 (audit 49): ai-answer tests pass. A live model caller is
+  the client's key. In place of ai-answer-run.ts: search-facts.ts does whether
+  an answer names the brand, not the trend. Removed, as no flow called it:
+  ai-answer-trend.ts, ai-answer.test.ts.
 - Reference: the public AI visibility methods in the ai-search pack.
 
 ### S10. Migration and redirect protection
@@ -289,9 +289,9 @@ Built: 2 rows. Partly built: 13. Not built: 8. Rows: 23.
 - State: partly built
 - Backed by: skills/seo-specialist/playbooks/traffic-drop-diagnosis.md,
   skills/seo-specialist/playbooks/update-and-spam-watch.md,
-  packages/connect-google/src/ga4-report.ts,
   packages/connect-google/src/gsc-query.ts
-- Gap: No fixture series and no key; no trial yet.
+- Gap: No fixture series and no key; no trial yet. Removed, as no flow called
+  it: ga4-report.ts.
 - Reference: Google's debugging drops in traffic guidance.
 
 ### S12. Local and map search
@@ -323,11 +323,13 @@ Built: 2 rows. Partly built: 13. Not built: 8. Rows: 23.
   decides it; a bad sitemap address is listed.
 - Taught in: `frameworks/crawl-render-index.md` (robots, sitemaps, crawler
   fetch limits), `zero-click-ai.md` (AI crawlers), `tools.md`.
-- State: built
+- State: partly built
 - Backed by: packages/site-look/src/audit-robots.ts,
-  packages/site-look/src/audit-llms.ts, packages/site-look/tests/audit.test.ts
-- Gap: Ran 2026-12-11 (audit 49): site-look 91 tests pass on a local fixture; no
-  live site, and what AI crawlers do with the answer is not measured.
+  tools/lib/seo-geo-g-reach.mjs
+- Gap: Ran 2026-12-11 (audit 49): site-look 91 tests pass on a local fixture;
+  no live site, and what AI crawlers do with the answer is not measured. In
+  place of audit-llms.ts: seo-geo-g-reach.mjs does the llms files of a site we
+  build only. Removed, as no flow called it: audit.test.ts.
 
 ### S14. JavaScript rendering
 
@@ -340,9 +342,11 @@ Built: 2 rows. Partly built: 13. Not built: 8. Rows: 23.
 - Taught in: `playbooks/javascript-rendering-diagnostics.md` (raw against
   rendered, what to list and fix).
 - State: partly built
-- Backed by: packages/site-look/src/browse.ts, packages/web-read/src/render.ts,
-  skills/seo-specialist/playbooks/javascript-rendering-diagnostics.md
-- Gap: both readers exist; no step compares raw with rendered text. Size S.
+- Backed by: packages/web-read/src/render.ts,
+  skills/seo-specialist/playbooks/javascript-rendering-diagnostics.md,
+  apps/web/src/server/site-reports.ts
+- Gap: both readers exist; no step compares raw with rendered text. Size S. In
+  place of browse.ts: site-reports.ts does the reports of a site we made only.
 
 ### S15. Content briefs and refresh
 
@@ -484,4 +488,3 @@ Built: 2 rows. Partly built: 13. Not built: 8. Rows: 23.
 - State: not built
 - Backed by: skills/seo-specialist/playbooks/first-90-days.md
 - Gap: knowledge only; no fixture client and no answer key. Size S.
-

@@ -7,10 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { run as barRun } from './talk-probes/concept-bar.mjs';
-import { fileBeat } from './templates-beat.mjs';
 import { readComment } from './lib/comment-reading.mjs';
-import { rowAfter, verdictProblems } from './lib/interface-beat.mjs';
-import { held2 } from './lib/logo-rows.mjs';
 import { agentSeat } from './lib/talk-seats.mjs';
 import { makerWords } from './talk-probes/version-kit.mjs';
 import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
@@ -66,48 +63,4 @@ for (const silent of ['copywriter', 'account-manager']) {
   });
 }
 
-const lost = (round) => ({ template: 't', round, outcome: 'lose',
-  rival: { slug: 'r' }, reasons: { verdict: ['weak type'] } });
 
-for (const silent of ['web-developer', 'creative-director']) {
-  test(`templates beat, ${silent} never confirms: the command fails`,
-    async (t) => {
-      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beat-'));
-      const file = path.join(dir, 'v.json');
-      // the beat's held row goes to its job folder under this root
-      const root = process.env.MF_JOBS_ROOT;
-      process.env.MF_JOBS_ROOT = dir;
-      t.after(() => (root === undefined ? delete process.env.MF_JOBS_ROOT
-        : (process.env.MF_JOBS_ROOT = root)));
-      const say = capped(async (who, c) => {
-        if (c.task.includes('"stands"')) return ruled('It stands.', true);
-        if (c.task.includes('"confirmed"')) return haveOf(silent, who);
-        return makerWords(c.task);
-      });
-      const was = process.exitCode;
-      try {
-        for (let n = 1; n <= 4; n += 1) await fileBeat(file, lost(n), say);
-        assert.equal(process.exitCode, 1);
-      } finally {
-        process.exitCode = was;
-        fs.rmSync(dir, { recursive: true, force: true });
-      }
-    });
-}
-
-test('no row is filed from a verdict whose ruled talk is open', () => {
-  const talks = [{ ruler: 'managing-director', state: 'answered',
-    stands: true }];
-  const at = '2099-01-01T00:00:00Z';
-  const wins = [1, 2].map(() => ({ outcome: 'win', at }));
-  assert.equal(held2({ rounds: wins }), true);
-  assert.equal(held2({ rounds: wins, talks }), false);
-  const v = { outcome: 'ours', date: at, talks, rounds:
-    [1, 2].map(() => ({ ours: 8, rival: 7, oursLacks: [], reason: 'r' })) };
-  const row = rowAfter({ gap: { unit: 'u' } }, { id: 'p', files: ['f'] }, v);
-  assert.ok(row.gap, 'the row stays a gap');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rows-'));
-  fs.writeFileSync(path.join(dir, 'v.json'), JSON.stringify(v));
-  assert.match(verdictProblems(dir, 'v.json').join(), /ruled talk/);
-  fs.rmSync(dir, { recursive: true, force: true });
-});

@@ -11,7 +11,6 @@ export const HASH = "a".repeat(64);
 export const HASH2 = "b".repeat(64);
 export const MASTER = "assets/demo-bakery/clip-master.mp4";
 const PIECE = uid(1);
-const ASSET = uid(2);
 
 function sheetBody() {
   const url = new URL("../../../../contract/tests/fixtures/marketing/"
@@ -22,8 +21,6 @@ function sheetBody() {
     arabicForm: "رمال" }];
   return raw;
 }
-
-export type Setup = Awaited<ReturnType<typeof arabicRig>>;
 
 /** A rig with the facts of a piece stored; `more` turns each off. */
 export async function arabicRig(o: {

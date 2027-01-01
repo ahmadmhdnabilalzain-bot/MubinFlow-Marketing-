@@ -8,7 +8,7 @@ export { score } from "./share";
 export type { Score } from "./share";
 export { append, compare, MIN_RUNS } from "./track";
 export type { Change, Snapshot } from "./track";
-export { buildLlmsTxt, checkLlms, LLMS_TXT_NOTE } from "./llms-txt";
+export { buildLlmsTxt, checkLlms } from "./llms-txt";
 export type { LlmsInput } from "./llms-txt";
 export { toMarkdown, twinPath } from "./twin";
 export { crawlerFindings, pageFindings, readiness } from "./readiness";

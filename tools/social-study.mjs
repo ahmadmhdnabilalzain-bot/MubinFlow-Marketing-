@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The profile study step (LEDGER 4uk, 4um): reads one public business
 // profile the way a person browsing would and files a study report.
-// Path (docs/verification/social-study-bakeoff.md): collect logged out
+// Path (LEDGER 4um): collect logged out
 // (never a login); Gemini Flash watches each reel twice and writes the
 // 4ou/4oy sheet; Claude reads the still pictures, the sheets and the
 // embed facts, and writes the report. No frames reach Claude (4ox):

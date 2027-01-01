@@ -14,7 +14,6 @@ import { mediaTalk } from './media-talk.mjs';
 import { pageHeld, pageTalk } from './page-review-talk.mjs';
 import { peopleTalks } from './people-talk.mjs';
 import { settledSaid } from './site-testkit.mjs';
-import { repairField } from '../site-field-repair.mjs';
 import { writerGate } from './arabic-talk.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 
@@ -163,46 +162,6 @@ function page() {
   return { hold, close: () => see('pass'), rows: () => rowsAt(file) };
 }
 
-function field() {
-  const dir = tmp();
-  const from = { en: '## Old\n\nThe screens show a calendar.',
-    ar: '## قديم\n\nتعرض الشاشات تقويمًا.' };
-  const copy = put(path.join(dir, 'docs', 'website-copy.json'),
-    { envelope: {}, body: { pages: [{ english: from.en,
-      arabic: from.ar }] } });
-  const file = put(path.join(dir, 'order.json'), { jobNumber: 'J1',
-    records: [{ artifact: 'website-copy', files: [copy] }] });
-  const text = { en: `## Who plans\n\n${'word '.repeat(25).trim()}`,
-    ar: '## من يخطط\n\nمدير تسويق واحد مع تطبيقنا.' };
-  let takes = 0;
-  let accepts = false;
-  const ctx = { order: {}, jobNumber: 'J1',
-    cacheDir: path.join(dir, 'cache'),
-    seat: async ({ step, task }) => {
-      if (step.startsWith('talk-have')) return had('I have it.');
-      if (step === 'talk-rule') return ruled('Name who plans.', false);
-      if (step !== 'talk-field') {
-        return JSON.stringify({ ar: `${text.ar} ${takes}`,
-          en: `${text.en} ${'more '.repeat(takes % 9)}`.trim(),
-          words: `Draft ${takes}.` });
-      }
-      const said = JSON.parse(settledSaid(task));
-      if (!accepts) Object.assign(said.verdicts[0], { settled: false,
-        words: 'Say who plans.' });
-      return JSON.stringify(said);
-    } };
-  const gate = async () => ({ approved: true, models: ['claude-x'] });
-  const run = (why) => repairField(file, { name: 'x', why, from,
-    never: ['screen'], by: 'gulf-reader', said: 'mend it' }, { ctx, gate })
-    .catch((e) => e);
-  // one passage a hold, so no ruling is met; a new one at the close
-  return { hold: () => { accepts = false; takes += 1;
-    return run(`hold ${takes}`); },
-  close: () => { accepts = true; takes += 1;
-    return run(`close ${takes}`); },
-    rows: () => rowsAt(file) };
-}
-
 function arabic() {
   const dir = tmp();
   const order = put(path.join(dir, 'order.json'), { jobNumber: 'J1' });
@@ -225,5 +184,5 @@ function arabic() {
     rows: () => rowsAt(order) };
 }
 
-export const ROADS = { decision, floor, media, people, filmBar, page, field,
+export const ROADS = { decision, floor, media, people, filmBar, page,
   arabic };

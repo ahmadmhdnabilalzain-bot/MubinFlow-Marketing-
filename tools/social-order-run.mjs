@@ -76,7 +76,7 @@ if (verb === 'next') {
 const kept = await orderPictures(home);
 await restoreAccepted(kept);
 const records = fileRecords(path.join(home, 'records'));
-await openOwnOrder(records, languages);
+await openOwnOrder(records, languages).catch((e) => usage(e.message));
 const run = await openRun({ records, folder: path.join(home, 'work'),
   say: console.log, wiring: { capUsd: null, spend: NO_CAP,
     // a redraw may not ask, or pay, anyone

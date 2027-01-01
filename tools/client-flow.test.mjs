@@ -18,7 +18,6 @@ import { holdProblems } from './lib/order-holds.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'client-flow-'));
-const AR = (t) => `ar: ${t} ٠`;
 
 test('amend covers launch date, languages and brand items', () => {
   const ok = (c) => amendProblems('said', 'by', [c]);

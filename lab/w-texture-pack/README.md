@@ -34,8 +34,7 @@ leather (2), tile (4), organic (1). `--list` prints them.
 
 ## Files here
 
-- `covers/*.webp` cover pictures (sphere and plane), 1024 by 512.
-- `contact-sheet.webp` all 38 covers on one sheet (checked by eye).
+- Covers and the contact sheet are not kept: the tool draws them again.
 - `manifest.json`, `maps-sha256.txt`: sha256 and size of every map, zip,
   cover and loop; seam scores. The maps and zips are not in git.
 - `run-log.txt`: the live run of 17 Dec 2026 (38 materials, 4 workers,

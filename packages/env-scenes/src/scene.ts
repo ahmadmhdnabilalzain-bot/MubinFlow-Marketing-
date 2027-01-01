@@ -9,7 +9,7 @@ import { buildSky } from "./sky";
 import { buildSkyline } from "./skyline";
 import { buildStudio } from "./studio";
 import { buildTerrain } from "./terrain";
-import { FAMILY_IDS, FINISH_IDS, RIG_IDS, TIME_IDS, type EnvOptions,
+import { FINISH_IDS, RIG_IDS, TIME_IDS, type EnvOptions,
   type EnvScene, type FamilyId, type Three } from "./types";
 
 const BUILDERS = {
@@ -47,5 +47,3 @@ export function buildEnvironment(T: Three, family: FamilyId,
   if (!build) throw new Error(`unknown family: ${family}`);
   return build(T, envNormalise(options));
 }
-
-export const familyIds = (): readonly FamilyId[] => FAMILY_IDS;

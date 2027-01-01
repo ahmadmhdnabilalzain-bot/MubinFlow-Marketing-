@@ -1,5 +1,6 @@
 // Filed pictures reach the order: as screens with their source, date and
 // permission; a picture nobody placed is named, never guessed.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,9 +11,9 @@ import { screenAssetsOf } from './lib/preview-screens.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'filed-'));
 const order = JSON.parse(fs.readFileSync(
-  'jobs/mubinflow-ae-site/order.json', 'utf8'));
+  `${LIVE}/order.json`, 'utf8'));
 const { screenAssets: _a, agencyCaptures: _c, ...bare } = order;
-const LIVE = order.screenAssets.map((a) => a.product)[0];
+const FIRST_PRODUCT = order.screenAssets.map((a) => a.product)[0];
 
 const filed = (name, product) => ({ bytes: Buffer.from('png'),
   record: { name, product, source: 'https://client.example/',
@@ -20,17 +21,18 @@ const filed = (name, product) => ({ bytes: Buffer.from('png'),
 
 test('a filed picture becomes a screen with where it came from', () => {
   const dir = tmp();
-  const { after, skipped } = withFiled(bare, [filed('board', LIVE)], dir);
+  const { after, skipped } = withFiled(bare,
+    [filed('board', FIRST_PRODUCT)], dir);
   assert.deepEqual(skipped, []);
   const [a] = screenAssetsOf(after);
   assert.equal(a.id, 'board');
-  assert.equal(a.product, LIVE);
+  assert.equal(a.product, FIRST_PRODUCT);
   const [c] = after.agencyCaptures;
   assert.equal(c.date, '2026-12-24');
   assert.equal(c.allowedBy, 'client: yes, use it');
   assert.equal(c.sha256.length, 64);
   // the same again changes nothing
-  assert.deepEqual(withFiled(after, [filed('board', LIVE)], dir).after,
+  assert.deepEqual(withFiled(after, [filed('board', FIRST_PRODUCT)], dir).after,
     after);
 });
 
@@ -68,7 +70,8 @@ test('the `next` command reads what the product store holds', async () => {
   const made = await r.host.ports.store.create(bare.client, 'web-material',
     { client: bare.client, name: 'board', ref: put.ref, from: 'walk',
       source: 'https://client.example/', date: '2026-12-24T10:00:00Z',
-      permission: 'client: yes, use it', shows: 'the board', product: LIVE,
+      permission: 'client: yes, use it', shows: 'the board',
+      product: FIRST_PRODUCT,
       width: 800, height: 600, covered: [], print });
   assert.ok(made.ok, made.message);
   await r.host.close();

@@ -3,10 +3,11 @@
 // around it. Takumi writes RGB only and has no bleed, marks or CMYK of
 // its own, so no CMYK file comes from this path; the existing outline
 // pieces (print.ts) keep the Ghostscript CMYK branch.
+import { BLEED } from "./card-size";
 import { PDFDocument, rgb } from "pdf-lib";
 import { MM } from "./page";
 
-export const BLEED_MM = 3, SLUG_MM = 8;
+export const BLEED_MM = BLEED, SLUG_MM = 8;
 
 const channel = (hex: string, i: number): number =>
   parseInt(hex.slice(i, i + 2), 16) / 255;

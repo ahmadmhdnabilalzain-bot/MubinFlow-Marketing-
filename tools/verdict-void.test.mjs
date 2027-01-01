@@ -26,9 +26,6 @@ import { evidenceFile, FRESH, passRow, passVisualRow }
 import { holds } from './effects-imagery-judge.mjs';
 import { wonPairs } from './effects-beat.mjs';
 import { main as voidRows } from './verdict-void-rows.mjs';
-import { verdictOf as propVerdict } from './props-rows.mjs';
-import { verdictOf as fxVerdict } from
-  '../packages/image-effects/live/rows.mjs';
 
 register();
 const c = await import('../packages/contract/src/index.ts');
@@ -231,28 +228,6 @@ test('4op: no catalogue row stands on a verdict before the cut', () => {
   }
 });
 
-test('4op: the props and image-effect movers read no old verdict', () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'void-mv-'));
-  try {
-    const put = (rel, body) => {
-      fs.mkdirSync(path.join(tmp, path.dirname(rel)), { recursive: true });
-      fs.writeFileSync(path.join(tmp, rel), JSON.stringify(body));
-    };
-    const prop = 'lab/w-gap-props/verdicts/lamp--r1.json';
-    put(prop, { outcome: 'win', at: OLD });
-    assert.equal(propVerdict('verdicts', 'lamp', tmp), null);
-    put(prop, { outcome: 'win' });
-    assert.equal(propVerdict('verdicts', 'lamp', tmp), null);
-    put(prop, { outcome: 'win', at: FRESH });
-    assert.equal(propVerdict('verdicts', 'lamp', tmp).v.outcome, 'win');
-    const fx = 'lab/w-gap-image-fx/verdicts/ink.json';
-    put(fx, { rounds: [{ outcome: 'win', at: OLD }] });
-    assert.equal(fxVerdict('ink', tmp), null);
-    put(fx, { rounds: [{ outcome: 'win', at: OLD },
-      { outcome: 'win', at: FRESH }] });
-    assert.equal(fxVerdict('ink', tmp).last.outcome, 'win');
-  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
-});
 
 test('a pass does not count while its ruled talk is not acted on', () => {
   const pass = (more) => ({ at: CUT, outcome: 'pass',

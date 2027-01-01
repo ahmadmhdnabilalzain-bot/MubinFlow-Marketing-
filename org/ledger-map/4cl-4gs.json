@@ -651,9 +651,6 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/social-chain/tests/chain.test.ts",
-   "packages/social-chain/tests/stops.test.ts",
-   "packages/social-chain/tests/ez.test.ts",
    "packages/e2e-agency/tests/agency.test.ts",
    "tools/rules-u07-b.test.mjs"
   ]
@@ -664,8 +661,7 @@
   "grade": "enforced",
   "evidence": [
    "packages/ig-fetch/tests/source.test.ts",
-   "packages/ig-study/tests/list.test.ts",
-   "packages/social-chain/tests/chain.test.ts"
+   "packages/ig-study/tests/list.test.ts"
   ],
   "fix": "none"
  },

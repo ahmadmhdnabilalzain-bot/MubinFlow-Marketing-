@@ -17,8 +17,10 @@ import { type Logo, letterheadDocx } from "./docx-out";
 import { docxCheck, pptxCheck, signatureCheck } from "./file-checks";
 import type { SurfRec } from "./surface-rec";
 import { type View, viewOf } from "./gate";
-import { type Made, cardQr, cardRecs, cards, letterheads } from
-  "./kit-print";
+import { type Made, cardQr, cardRecs, cards, letterheads }
+  from "./kit-print";
+import { classicEditFaces, htmlEditFaces } from "./card-faces";
+import { editableCard, editableCheck } from "./editable-card";
 import type { Rec } from "./print";
 import { installGuide, sigRecs, signature } from "./signature";
 import { KitRefused, type DataSheet, type Lang, langsOf, parseSheet }
@@ -113,6 +115,16 @@ async function cardFiles(id: Identity, vs: View[], inp: Input,
   return [...(plan ? [plan.svg] : []), ...made];
 }
 
+/** The same faces as live text (LEDGER 4hy), as the writer that made
+ *  the print files drew them. */
+async function editable(id: Identity, vs: View[], inp: Input,
+  html: boolean): Promise<Made[]> {
+  const front = vs.find((v) => v.lang === inp.front) ?? vs[0]!;
+  const back = vs.find((v) => v !== front);
+  const make = html ? htmlEditFaces : classicEditFaces;
+  return editableCard(id, await make(id, front, back, cardQr(front)));
+}
+
 /** Every finished card back carries a code that reads as the address. */
 async function readBack(made: Made[], address: string): Promise<void> {
   for (const f of made) {
@@ -164,6 +176,7 @@ async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
   if (main) files.push(...contactFiles(id, main, other, sheet, held),
     ...await cardFiles(id, vs, inp, notes,
       useHtml ? { held, date } : undefined));
+  if (main?.people.length) files.push(...await editable(id, vs, inp, useHtml));
   return files;
 }
 
@@ -178,6 +191,8 @@ export async function buildBusinessKit(inp: Input): Promise<BusinessKit> {
   const notes: string[] = [];
   files.push(...await madeFiles(id, sheet, vs, inp, held, notes));
   checks.push(...files.flatMap((f) => f.checks));
+  const names = vs.flatMap((v) => v.people.map((p) => p.name));
+  if (names.length) checks.push(editableCheck(files, names));
   const bad = checks.filter((c) => !c.ok);
   if (bad.length) throw new KitRefused(bad.flatMap((c) =>
     c.detail.map((d) => `${c.name}: ${d}`)));

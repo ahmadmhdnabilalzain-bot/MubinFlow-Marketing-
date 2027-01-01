@@ -11,9 +11,7 @@ of the last day with a cause code, each vendor key's use of its minute
 and day limit (with the page and date the limits were read, and any
 "slow down" until), cost today by client and by vendor against
 budgets, connector grants with their end, and each client's daily read.
-`src/view.ts` derives what a screen shows (failures by cause in the
-hour and day, late units, a vendor's state, lapsing grants, one
-client's slice). `scriptedPort`, `quietDay`, `scriptedDay` and
+`scriptedPort`, `quietDay`, `scriptedDay` and
 `unjoinedHealth` are the stand-ins.
 
 ### What part Q must supply

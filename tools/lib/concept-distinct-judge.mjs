@@ -21,7 +21,6 @@ export const JUDGE_MODEL = JSON.parse(readFileSync(
   .models['marketing-strategist'];
 /** A pair rated under this is one design twice. */
 export const DISTINCT_BAR = 7;
-export const PAIRS = 10;
 
 export const JUDGE_SYSTEM = 'You judge whether two landing-page concepts '
   + 'are totally different designs. Different layout, font or colour '

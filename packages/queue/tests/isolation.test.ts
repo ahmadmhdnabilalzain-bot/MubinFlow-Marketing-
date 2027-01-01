@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dbBlobs } from "@payroll/marketing-host-pg";
 import {
-  applyIsolation, asClient, asOperator, enqueue, prefixedBlobs,
+  applyIsolation, asClient, asOperator, enqueue, 
 } from "../src";
 import { freshQueue, hand } from "./kit";
 
@@ -67,43 +67,3 @@ describe("each client apart in the database", () => {
   });
 });
 
-describe("each client apart in the object store", () => {
-  it("keeps a client under its own prefix", async () => {
-    const db = await freshQueue(true);
-    const seen: string[] = [];
-    const inner = dbBlobs(db);
-    const store = prefixedBlobs({ ...inner, put: (c, r, b) => {
-      seen.push(r); return inner.put(c, r, b);
-    } });
-    const bytes = new TextEncoder().encode("hello");
-    await store.put("acme-co", "acme-co/post/abc.png", bytes);
-    expect(seen).toEqual(["acme-co/post/abc.png"]);
-    await expect(store.put("acme-co", "rival-co/post/abc.png", bytes))
-      .rejects.toThrow(/own prefix/);
-    await expect(store.get("rival-co", "acme-co/post/abc.png"))
-      .rejects.toThrow(/own prefix/);
-    await expect(store.get("acme-co", "acme-co/../rival-co/x.png"))
-      .rejects.toThrow(/own prefix/);
-    await expect(store.remove("acme-co", "acme-co//x")).rejects
-      .toThrow(/own prefix/);
-    expect(new TextDecoder().decode((await store.get("acme-co",
-      "acme-co/post/abc.png"))!)).toBe("hello");
-  });
-  it("keeps the stream calls under the client's own prefix too",
-    async () => {
-      const db = await freshQueue(true);
-      const store = prefixedBlobs(dbBlobs(db));
-      async function* one() { yield new TextEncoder().encode("hello"); }
-      await store.putStream("acme-co", "acme-co/post/abc.png", one());
-      await expect(store.putStream("acme-co", "rival-co/post/abc.png",
-        one())).rejects.toThrow(/own prefix/);
-      await expect(store.getStream("rival-co", "acme-co/post/abc.png"))
-        .rejects.toThrow(/own prefix/);
-      await expect(store.move("acme-co", "acme-co/post/abc.png",
-        "rival-co/post/abc.png")).rejects.toThrow(/own prefix/);
-      await store.move("acme-co", "acme-co/post/abc.png",
-        "acme-co/post/def.png");
-      const got = await store.getStream("acme-co", "acme-co/post/def.png");
-      expect(got?.size).toBe(5);
-    });
-});

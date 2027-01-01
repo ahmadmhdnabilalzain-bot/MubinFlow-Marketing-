@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://marsa-roasters.example/sitemap.xml

@@ -30,8 +30,6 @@
       "lib/visit/agent/main.mjs",
       "lib/web-bake-blocks.mjs",
       "claude-seat.mjs",
-      "host-smoke.mjs",
-      "scope-alert-run.mjs",
       "social-briefing-ask.mjs"
     ]
   },
@@ -53,10 +51,7 @@
       "rival scan"],
     "files": [
       "lib/rival-scan.mjs",
-      "social-study-collect.mjs",
-      "social-study-ig.mjs",
-      "social-study-probe.mjs",
-      "social-study-tt.mjs"
+      "social-study-collect.mjs"
     ]
   },
   {
@@ -64,30 +59,13 @@
       "running it"],
     "files": [
       "converge-replay.mjs",
-      "film-long-proof.mjs",
-      "genfilm-proof-b.mjs",
-      "prompt-door-make-scenario.mjs",
-      "prompt-door-scenario.mjs",
-      "prompt-pair-scenario.mjs",
-      "rule-hunt-words-find.mjs",
-      "social-3d-live.mjs",
-      "social-design-live.mjs",
-      "social-doors-live.mjs",
       "social-film-board.mjs",
-      "social-order-live.mjs",
-      "social-video-live.mjs",
-      "web-blocks-live.mjs",
-      "web-orders-live.mjs",
-      "web-reach-bake-live.mjs",
       "visual-recapture.mjs"
     ]
   },
   {
     "who": ["an art script's HTTP error; the person running it"],
     "files": [
-      "app-art.mjs",
-      "card-art.mjs",
-      "effects-imagery.mjs",
       "template-art.mjs",
       "social-study-read.mjs"
     ]

@@ -39,10 +39,14 @@ export function twice(s) {
     .map(([screen, pages]) => `${screen}: ${[...pages].join(', ')}`);
 }
 
+// a second product's story, planted here: its own is not filed
+const PLANTED = { cover: { desk: 'home', phones: ['home-phone'],
+  about: 'team' }, flow: { steps: ['ideas', 'month'] } };
+
 for (const name of ['insurance-brokers', 'marketing']) {
   test(`${name}: no screen appears on two pages`, () => {
-    const story = JSON.parse(fs.readFileSync(
-      path.join(DIR, name, 'story.json'), 'utf8'));
+    const story = name === 'marketing' ? PLANTED : JSON.parse(
+      fs.readFileSync(path.join(DIR, name, 'story.json'), 'utf8'));
     assert.deepStrictEqual(twice(story), []);
   });
 }

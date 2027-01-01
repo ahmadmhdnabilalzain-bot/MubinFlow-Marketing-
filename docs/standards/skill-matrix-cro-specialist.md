@@ -35,7 +35,7 @@ engine tests were run on 2026-12-11 after a workspace install.
 
 ## Summary of state
 
-Built: 0 rows. Partly built: 8. Not built: 1. Rows: 9.
+Built: 0 rows. Partly built: 7. Not built: 2. Rows: 9.
 
 ## Rows
 
@@ -162,10 +162,12 @@ Built: 0 rows. Partly built: 8. Not built: 1. Rows: 9.
 - Pass line: the leak named matches the key; no step counted twice; every tag
   listed with an owner.
 - Taught in: `tools.md`.
-- State: partly built
-- Backed by: packages/connect-google/src/ga4-report.ts,
-  packages/site-look/src/tags-inspect.ts
-- Gap: tests use stubs; no live property read; no funnel fixture. Size S.
+- State: not built
+- Backed by: skills/cro-specialist/SKILL.md,
+  tools/gates/check-tracking-plan.mjs
+- Gap: tests use stubs; no live property read; no funnel fixture. Size S. In
+  place of tags-inspect.ts: check-tracking-plan.mjs does a tracking plan only.
+  Removed, as no flow called it: ga4-report.ts.
 
 ### C07. WhatsApp, call and form routes
 

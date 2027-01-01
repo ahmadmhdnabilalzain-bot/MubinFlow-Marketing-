@@ -1,0 +1,21 @@
+{
+ "envelope": {
+  "artifact": "website-copy",
+  "version": 1
+ },
+ "body": {
+  "pages": [
+   {
+    "path": "/insurance-brokers",
+    "english": "# Insurance Brokers\n\nOne system for a brokerage.",
+    "arabic": "# وسطاء التأمين\n\nنظام واحد لأعمال الوساطة.",
+    "seo": {
+     "titleEn": "Brokers",
+     "descriptionEn": "Made up.",
+     "titleAr": "وسطاء",
+     "descriptionAr": "نموذج."
+    }
+   }
+  ]
+ }
+}

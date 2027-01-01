@@ -3,6 +3,7 @@
 import { MM } from "../page";
 import { HEAD, NS, el, n } from "./xml";
 import type { Frame, PageSpec, Template } from "./model";
+import { polygonXml } from "./polygon";
 
 const pt = (mm: number): number => mm * MM;
 
@@ -27,14 +28,11 @@ const rectPath = (w: number, h: number): string =>
 
 function frameXml(f: Frame, id: string, ox: number, oy: number,
   story: string | null): string {
+  if (f.kind === "shape") return polygonXml(f, id, ox, oy);
   const w = pt(f.w), h = pt(f.h);
   const at = { Self: id, Name: f.label, ItemTransform:
     `1 0 0 1 ${n(ox + pt(f.x))} ${n(oy + pt(f.y))}` };
   const props = el("Properties", {}, rectPath(w, h));
-  if (f.kind === "rect") {
-    return el("Rectangle", { ...at, FillColor: `Color/${f.fill}`,
-      StrokeColor: "Swatch/None", ContentType: "GraphicType" }, props);
-  }
   return el("TextFrame", { ...at, ParentStory: story ?? "",
     ContentType: "TextType", FillColor: "Swatch/None",
     StrokeColor: "Swatch/None" }, props);

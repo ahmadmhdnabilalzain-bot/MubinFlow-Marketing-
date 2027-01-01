@@ -84,9 +84,9 @@ what a conform needs, and give back the same measures and frames.
   Python (`packages/studio/three-d/scripts/install-blender.sh`).
 - **Blender on a rented machine** (`packages/edit-remote`): the same
   engine run on a RunPod pod per edit.
-- **DaVinci Resolve Studio** (`src/resolve.ts`, `engines/resolve/`):
-  written against the scripting document and proved against a recorded
-  stand-in only; see `docs/finishing-resolve.md`.
+- **DaVinci Resolve Studio** (`src/resolve.ts`): the calls only,
+  proved against a recorded transcript; no bridge to the application
+  is built. See `docs/finishing-resolve.md`.
 
 Both answer `engine`, `draft` and a `report` (device, version). The
 timeline gained `reframe` on a clip (a window into the source) and

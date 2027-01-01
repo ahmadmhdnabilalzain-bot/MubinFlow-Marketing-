@@ -67,4 +67,3 @@ const res = await placeToFlyover(
 
 `standInTown` makes a seeded town in OSM shape for tests and for
 when the map servers cannot be reached; a scene says so in its notes.
-`proof.ts` is the proof run.

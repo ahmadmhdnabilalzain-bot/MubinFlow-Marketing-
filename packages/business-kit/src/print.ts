@@ -12,18 +12,15 @@ import { contrast } from "@payroll/marketing-brand-kit";
 import type { View } from "./gate";
 import { phoneRun } from "./gate";
 import { label } from "./labels";
+import { BLEED, CARD, CARD_SAFE, SAFE } from "./card-size";
 import { MM, type Page, lockupItems, mm, pageOps, rect } from
   "./page";
 import { bbox_ } from "./page-geom";
 import { type Qr, qrCmds } from "./qr";
 import { type Anchor, type Item, setLine, wrap } from "./typeset";
 
-export const BLEED = 3, SAFE = 5;
-/** A business card keeps 6 mm; every other printed item keeps SAFE. */
-export const CARD_SAFE = 6;
+export { BLEED, CARD, CARD_SAFE, SAFE };
 export const MAX_CARD_QR_MM = 14;
-/** The UAE business card: 90 x 50 mm trim, 3 mm bleed, 5 mm safe. */
-export const CARD: [number, number] = [90, 50];
 export const A4MM: [number, number] = [210, 297];
 
 /** One line of type of a card face, in millimetres (y down; `baselineMm`
@@ -55,7 +52,9 @@ export function cmykOf(hex: string): number[] {
 }
 
 export type Piece = { page: Page; art: Item[]; trim: [number, number];
-  minTypePt: number; rec?: Rec };
+  minTypePt: number; rec?: Rec;
+  /** A card face without its type: ground, plate, logo and QR. */
+  marks?: Item[] };
 
 const inMm = (items: Item[]): { x: number; y: number; w: number;
   h: number } => {
@@ -150,6 +149,7 @@ export function cardFace(id: Identity, v: View, i: number,
     true).items, x, rtl);
   art.push(...lock);
   rec.boxes.push(boxOf("logo", inMm(lock)));
+  const code: Item[] = [];
   art.push(...put(rec, "name", t.heading, t.heading, p.name, 12, fg, x,
     mm(21), a, v.dir));
   art.push(...put(rec, "title", t.body, t.heading, p.title, rtl ? 8 : 7.5,
@@ -162,7 +162,8 @@ export function cardFace(id: Identity, v: View, i: number,
     const qy = mm(th) - m - side, q = mm(2.5);
     const pl = rect(qx - q, qy - q, side + 2 * q, side + 2 * q, t.paper);
     plate.push(pl);
-    art.push(qrItem(o.qr, qx, qy, side, ink));
+    code.push(qrItem(o.qr, qx, qy, side, ink));
+    art.push(...code);
     rec.boxes.push(boxOf("qr", { x: qx / MM, y: qy / MM, w: side / MM,
       h: side / MM }, ink));
   }
@@ -173,6 +174,7 @@ export function cardFace(id: Identity, v: View, i: number,
   const page: Page = { w: W, h: mm(th), items: [bgFor(ground, tw, th),
     ...plate, ...art], clip: clipOf(tw, th) };
   return { page, art, trim: CARD, rec,
+    marks: [bgFor(ground, tw, th), ...plate, ...lock, ...code],
     minTypePt: Math.min(...rec.lines.map((l) => l.sizePt)) };
 }
 

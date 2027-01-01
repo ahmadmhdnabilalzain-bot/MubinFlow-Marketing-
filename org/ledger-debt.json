@@ -116,10 +116,7 @@
    "coded site build writes no privacy or terms page yet (own site)."
   ],
   "files": [
-   "site-v2/tests/site.test.mjs",
-   "test: 4kl: copy has no AI, in either language",
-   "test: 4kl: footer links lead to built pages",
-   "test: 4kl: after the build, every internal link has a built file"
+   "tools/own-site-source.test.mjs"
   ],
   "due": "2027-01-31",
   "redatedBy": "5ae"
@@ -299,7 +296,6 @@
   ],
   "files": [
    "packages/contract/tests/marketing-product-kept.test.ts",
-   "packages/media-gen/tests/retain.test.ts",
    "packages/contract/tests/marketing-product-ids.test.ts"
   ],
   "due": "2027-01-21"
@@ -431,9 +427,7 @@
   "grade": "missing",
   "unit": "W-I5",
   "plan": "Projects Management facts from its repo; read-back fact",
-  "files": [
-   "jobs/mubinflow-ae-site/order.json"
-  ],
+  "files": [],
   "due": "2027-01-31",
   "redatedBy": "5ae",
   "added": "2026-12-20"
@@ -1146,9 +1140,7 @@
    "The order's own amendment adds the third product to the signed brief;",
    "a test fails when a page set of the site leaves it out."
   ],
-  "files": [
-   "jobs/mubinflow-ae-site/order.json"
-  ],
+  "files": [],
   "due": "2027-01-15",
   "redatedBy": "5db",
   "added": "2026-12-24"
@@ -1161,9 +1153,7 @@
    "Record the go on the order through its own path, for pictures by",
    "Nano Banana 3 only; a film or another model stays refused."
   ],
-  "files": [
-   "jobs/mubinflow-ae-site/order.json"
-  ],
+  "files": [],
   "due": "2027-01-15",
   "redatedBy": "5db",
   "added": "2026-12-24"
@@ -1176,9 +1166,7 @@
    "Amend the order with his words; a test fails when a product of this",
    "site is marked live or coming soon in its brief, copy or page."
   ],
-  "files": [
-   "jobs/mubinflow-ae-site/order.json"
-  ],
+  "files": [],
   "due": "2027-01-15",
   "redatedBy": "5db",
   "added": "2026-12-24"
@@ -1207,9 +1195,7 @@
    "Sign version 11 with his words and open the new round; a test fails",
    "when Projects or Insurance Brokers does not lead to the form."
   ],
-  "files": [
-   "jobs/mubinflow-ae-site/order.json"
-  ],
+  "files": [],
   "due": "2027-01-15",
   "redatedBy": "5db",
   "added": "2026-12-24"
@@ -1222,9 +1208,7 @@
    "File the pick with his words; a round of concepts cannot be",
    "shown until a reader's check against the rules is on record."
   ],
-  "files": [
-   "jobs/mubinflow-ae-site/order.json"
-  ],
+  "files": [],
   "due": "2027-01-15",
   "redatedBy": "5db",
   "added": "2026-12-24"

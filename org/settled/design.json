@@ -91,12 +91,6 @@
 "becomes": "6 for card pieces"
 },
 {
-"file": "packages/business-kit/src/idml/tpl-common.ts",
-"line": 7,
-"says": "SAFE = 5",
-"becomes": "6 for card templates"
-},
-{
 "file": "packages/business-kit/src/file-checks.ts",
 "line": 161,
 "says": "file check passes ink 5 mm inside",

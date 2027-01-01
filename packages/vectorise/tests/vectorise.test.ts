@@ -121,11 +121,3 @@ describe("simplifySvg (hand-made paths)", () => {
   });
 });
 
-describe("vectoriseForKit", () => {
-  it("passes the result through vector-kit's clean-up", async () => {
-    const { vectoriseForKit } = await import("../src/kit");
-    const { svg, report } = vectoriseForKit(disc);
-    expect(svg).toMatch(/<svg/);
-    expect(report.circles).toBe(1);
-  });
-});

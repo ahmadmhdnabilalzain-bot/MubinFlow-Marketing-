@@ -194,15 +194,15 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   direction, numeral or term fault.
 - State: partly built
 - Backed by: skills/account-manager/frameworks/bilingual-memo.md,
-  packages/engine/tests/marketing/arabic-copy.test.ts,
   packages/reader-panel/tests/panel.test.ts,
   packages/arabic-check/tests/check.test.ts
 - Taught in: the fixed shape and both-language rules in `bilingual-memo.md`;
   culture and numerals in `uae.md`.
-- Gap: faults are detected by code (run, pass); the Arabic gate (4me)
-  passes on recorded answers (15 tests) and the machine Arabic checks
-  run keyless (32 pass, 20 skipped: browser and OCR). No memo is
-  drafted by the agent and read live; that waits for the key (4er).
+- Gap: faults are detected by code (run, pass); the Arabic gate (4me) passes
+  on recorded answers (15 tests) and the machine Arabic checks run keyless (32
+  pass, 20 skipped: browser and OCR). No memo is drafted by the agent and read
+  live; that waits for the key (4er). Removed, as no flow called it:
+  arabic-copy.test.ts.
 
 ### AM10. Approval, a "no", and silence
 
@@ -264,14 +264,15 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   closed period is named; moving dates follow the stated rule; the
   note names each move and its reason.
 - State: partly built
-- Backed by: packages/engine/src/marketing/gulf-calendar-check.ts,
-  packages/engine/src/marketing/gulf-calendar-ramadan.ts,
-  packages/engine/tests/marketing/gulf-calendar-check.test.ts,
-  packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts
+- Backed by: packages/engine/src/marketing/gulf-calendar-ramadan.ts,
+  packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts,
+  packages/worker-service/src/social-work-days.ts
 - Taught in: Ramadan
   and payment timing in `uae.md`. A note to the client is not templated.
-- Gap: dates are proven; the note to the client has no scored run;
-  the calendar tool is not offered to the agent as a tool.
+- Gap: dates are proven; the note to the client has no scored run; the
+  calendar tool is not offered to the agent as a tool. In place of
+  gulf-calendar-check.ts: social-work-days.ts does public holidays for
+  deadlines only. Removed, as no flow called it: gulf-calendar-check.test.ts.
 
 ### AM13. Pause, cancel and offboarding
 

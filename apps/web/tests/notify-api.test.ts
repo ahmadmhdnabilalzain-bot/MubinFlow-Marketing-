@@ -4,7 +4,7 @@ import { forgetTries } from "../src/server/api-tokens";
 import { handleApi } from "../src/server/api-v1";
 import { scriptedCode } from "../src/server/auth";
 import { theNotifyStore } from "../src/server/notify-store";
-import { notify, doublePort } from "../src/server/notify-port";
+import { notify, doublePort } from "@payroll/marketing-notify";
 import { fresh } from "../src/server/vapid";
 import { CLIENT, jobWorld } from "./job-world";
 

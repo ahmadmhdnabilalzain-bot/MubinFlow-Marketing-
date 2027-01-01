@@ -24,6 +24,7 @@ Tools named here:
 
 - **lexicon** (`packages/engine/src/marketing/lexicon-*.ts`): whether
   a word is attested for a country on a day, by owners and dates.
+  Removed: no flow called it.
 - **gulf calendar** (`gulf-calendar-*.ts`): Ramadan, Eid, national
   days and the consumer window.
 - **taste lint** (`taste-*.ts`): Gulf and Arabic stock phrasing.
@@ -37,7 +38,7 @@ has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
+Built: 0 rows. Partly built: 12. Not built: 1. Rows: 13.
 
 ## Rows
 
@@ -55,14 +56,14 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
   templates/review-attested-usage-sheet.md,
   checklists/gulf-read-before-release.md (the check that stands in for a
   native reader), tools.md (the lexicon and its limits)
-- State: built
-- Backed by: packages/engine/src/marketing/lexicon-attest.ts,
-  packages/engine/src/marketing/lexicon-check.ts,
-  packages/engine/tests/marketing/lexicon.test.ts,
-  skills/gulf-reader/frameworks/attested-usage.md
-- Gap: none for the rule. The seed list is small and every entry is reference
-  only until dated sources from two owners are recorded by the system. Re-run
-  2026-12-11: lexicon tests pass.
+- State: partly built
+- Backed by: skills/gulf-reader/frameworks/attested-usage.md,
+  tools/gates/dialect-markers.mjs
+- Gap: The seed list is small and every entry is reference only until dated
+  sources from two owners are recorded by the system. Re-run 2026-12-11:
+  lexicon tests pass. In place of lexicon-attest.ts, lexicon-check.ts:
+  dialect-markers.mjs does the dialect word list only. Removed, as no flow
+  called it: lexicon.test.ts.
 
 ### GR02. Dialect markers by country
 
@@ -78,11 +79,11 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
   playbooks/read-a-piece.md (the dialect pass)
 - State: partly built
 - Backed by: skills/gulf-reader/frameworks/emirati-markers.md,
-  packages/engine/src/marketing/lexicon-match.ts,
-  packages/engine/tests/marketing/lexicon.test.ts,
-  packages/reader-panel/src/prompts.ts
+  packages/reader-panel/src/prompts.ts, tools/gates/dialect-markers.mjs
 - Gap: the tool judges listed words only; the Gulf reader of the panel has run
-  on recorded answers only.
+  on recorded answers only. In place of lexicon-match.ts: dialect-markers.mjs
+  does the dialect word list only. Removed, as no flow called it:
+  lexicon.test.ts.
 
 ### GR03. Register by audience and channel
 
@@ -116,11 +117,10 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
 - Taught in: frameworks/words-that-shift-meaning.md (one word, six markets),
   examples/daleel-reel-read.md (a fail on a cross-Gulf word)
 - State: partly built
-- Backed by: skills/gulf-reader/frameworks/words-that-shift-meaning.md,
-  packages/engine/src/marketing/lexicon-sensitive.ts,
-  packages/engine/tests/marketing/lexicon.test.ts
+- Backed by: skills/gulf-reader/frameworks/words-that-shift-meaning.md
 - Gap: the sensitive list is short and the proof set has not been written; the
-  panel has run on recorded answers only.
+  panel has run on recorded answers only. Removed, as no flow called it:
+  lexicon-sensitive.ts, lexicon.test.ts.
 
 ### GR05. Humour and wordplay
 
@@ -133,10 +133,9 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
   advertising awards as technique.
 - Taught in: frameworks/humour-and-wordplay.md (puns, proverbs, what offends)
 - State: partly built
-- Backed by: skills/gulf-reader/frameworks/humour-and-wordplay.md,
-  packages/engine/src/marketing/taste-entries-gulf.ts,
-  packages/engine/tests/marketing/taste-lint.test.ts
-- Gap: the panel judges a joke; it has run on recorded answers only.
+- Backed by: skills/gulf-reader/frameworks/humour-and-wordplay.md
+- Gap: the panel judges a joke; it has run on recorded answers only. Removed,
+  as no flow called it: taste-entries-gulf.ts, taste-lint.test.ts.
 
 ### GR06. Names, honorifics and address
 
@@ -168,10 +167,11 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
   uae.md (what the UAE calendar changes)
 - State: partly built
 - Backed by: skills/gulf-reader/frameworks/ramadan-and-eid-tone.md,
-  packages/engine/src/marketing/gulf-calendar-check.ts,
-  packages/engine/tests/marketing/gulf-calendar-check.test.ts
-- Gap: dates are checked; tone is not, and the panel has run on recorded answers
-  only.
+  packages/worker-service/src/social-work-days.ts
+- Gap: dates are checked; tone is not, and the panel has run on recorded
+  answers only. In place of gulf-calendar-check.ts: social-work-days.ts does
+  public holidays for deadlines only. Removed, as no flow called it:
+  gulf-calendar-check.test.ts.
 
 ### GR08. Sensitivities
 
@@ -186,11 +186,12 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
   playbooks/mark-findings-and-unsure.md (ranking, refused-risky)
 - State: partly built
 - Backed by: skills/gulf-reader/frameworks/sensitivities.md,
-  packages/engine/src/marketing/preflight-words.ts,
   packages/engine/tests/marketing/preflight.test.ts,
-  packages/reader-panel/src/risk.ts
+  packages/reader-panel/src/risk.ts, tools/gates/promise-check.mjs
 - Gap: the lists are finite: held words in preflight, refused risk classes in
   the panel (no model call). The proof set of ten drafts has not been written.
+  In place of preflight-words.ts: promise-check.mjs does absolute promises in
+  page text only.
 
 ### GR09. Mark findings, mark unsure, work with the editor
 
@@ -226,11 +227,11 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
   playbooks/read-a-piece.md,
   frameworks/words-that-shift-meaning.md, uae.md
 - State: partly built
-- Backed by: packages/engine/src/marketing/lexicon-check.ts,
-  packages/engine/tests/marketing/lexicon.test.ts,
-  skills/gulf-reader/frameworks/emirati-markers.md
-- Gap: the seed list is small; rules beyond words are pack knowledge with
-  no check. M.
+- Backed by: skills/gulf-reader/frameworks/emirati-markers.md,
+  tools/gates/dialect-markers.mjs
+- Gap: the seed list is small; rules beyond words are pack knowledge with no
+  check. M. In place of lexicon-check.ts: dialect-markers.mjs does the dialect
+  word list only. Removed, as no flow called it: lexicon.test.ts.
 
 ### GR11. Listening: what a Gulf audience says
 
@@ -244,7 +245,7 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
 - Taught in: playbooks/read-what-a-gulf-audience-says.md (reading),
   ../social-listening/SKILL.md (counting and sentiment test)
 - State: partly built
-- Backed by: packages/listening, packages/arabic-nlp
+- Backed by: packages/listening
 - Gap: a listening tool must be connected to pull real posts; hearing
   a spoken take is a separate gap, since no model hears audio here
   (the voice is read back by packages/audio-check). M.
@@ -261,10 +262,9 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
 - Taught in: frameworks/words-that-shift-meaning.md,
   frameworks/names-and-transliteration.md
 - State: partly built
-- Backed by: packages/engine/src/marketing/lexicon-sensitive.ts,
-  packages/engine/tests/marketing/lexicon.test.ts,
-  skills/gulf-reader/frameworks/words-that-shift-meaning.md
+- Backed by: skills/gulf-reader/frameworks/words-that-shift-meaning.md
 - Gap: short list; no check of how a name sounds or what it is close to. S.
+  Removed, as no flow called it: lexicon-sensitive.ts, lexicon.test.ts.
 
 ### GR13. Building the attestation base
 
@@ -278,7 +278,7 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
 - Taught in: frameworks/attested-usage.md (two owners, one country, a recent
   date)
 - State: not built
-- Backed by: packages/engine/src/marketing/lexicon-attest.ts,
-  packages/listening/src/index.ts
-- Gap: no job collects dated posts by owner and country into the lexicon; every
-  seed entry stays reference only. M to L.
+- Backed by: packages/listening/src/index.ts, tools/gates/dialect-markers.mjs
+- Gap: no job collects dated posts by owner and country into the lexicon;
+  every seed entry stays reference only. M to L. In place of
+  lexicon-attest.ts: dialect-markers.mjs does the dialect word list only.

@@ -65,6 +65,9 @@ export async function main() {
     'business-read.md') } }));
 
   const DRY = process.argv.includes('--dry');
+  // a dry run stands in the seat that writes each turn's points too; a
+  // real run never loads it
+  if (DRY) await import('./lib/points-stand-in.mjs');
   const dryRoutes = (t = '') => standInRoutes(Number(
     /Make set (\d)/.exec(t)?.[1] ?? 1));
   const loopAsk = routeWriter({ job: JOB, orderFile,

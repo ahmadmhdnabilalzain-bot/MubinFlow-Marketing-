@@ -19,8 +19,7 @@ const SENDERS: Record<string, string> = {
   "packages/notify/src/hooks.ts":
     "packages/host-prod/tests/send-once.test.ts",
   // the web's own only wraps the push channel around the given one
-  "apps/web/src/server/notify-run.ts":
-    "packages/host-prod/tests/send-once.test.ts" };
+   };
 
 const m = { id: "m-1", client: "c1", to: "a@example.com",
   subject: "s", en: "e", ar: "ا" };

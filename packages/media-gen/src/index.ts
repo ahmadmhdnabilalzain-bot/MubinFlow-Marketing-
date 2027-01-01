@@ -42,7 +42,7 @@ export type { CostFacts } from "./fal-cost";
 export { falAdapter, falSpec } from "./adapter-fal";
 export {
   falVoice, planFalDub, planFalSpeech, runFalDub,
-  voiceProvider, FAL_VOICE_MODEL,
+  FAL_VOICE_MODEL,
 } from "./fal-speech";
 export { planFal } from "./fal-plan";
 export { planFalEndpoint, planFalOp, resumeFalJob, runFalOp }
@@ -253,14 +253,14 @@ export { parseHook } from "./hook-parse";
 export type { Finished } from "./hook-parse";
 export { memoryHookStore, receiveHook, settleOnce } from "./hook-receive";
 export type {
-  HookConfig, HookReply, HookStore, Settle, Settled,
+  HookConfig, HookReply, HookStore, Settle,
 } from "./hook-receive";
 export { classify, retryAfterMs } from "./fault-classify";
 export { Breakers } from "./fault-breaker";
 export { backoffMs, callOnce, callRead } from "./fault-retry";
 export { guardedRead } from "./fault-guard";
 export { FAULT_ACTIONS, FAULT_KINDS, faultSchema } from "./fault-types";
-export type { Fault, FaultAction, FaultKind } from "./fault-types";
+export type { Fault } from "./fault-types";
 export * from "./lock-types";
 export {
   addDraft, isLocked, latest, lockAsset, newState, versionsOf,
@@ -277,7 +277,6 @@ export type {
   ModeRule, ModelRules, RuleBreak, RulesFields, RulesMedia,
   RulesRequest, RulesVerdict,
 } from "./rules-types";
-export * from "./retain-index";
 export { gateNarration } from "./narration-gate";
 export type {
   GateOptions as NarrationGateOptions, GateOut as NarrationGateOut,
@@ -307,7 +306,6 @@ export type {
 export { jobGuard, readStatus, settleJob, submitOnce } from "./job-join";
 export type { JobGuard, QueueJoin } from "./job-join";
 export { deliveredOf } from "./job-retain";
-export { defaultSlotName } from "./keys";
 export {
   CLIP_MAX_SAMPLES, LIMITS as TAKE_LIMITS, TRUE_PEAK_MAX_DBTP, WER_MAX,
   checkTake, wordErrorRate,

@@ -268,5 +268,3 @@ export function createBooking(o: Options) {
     all: () => store.all(),
   };
 }
-
-export type BookingService = ReturnType<typeof createBooking>;

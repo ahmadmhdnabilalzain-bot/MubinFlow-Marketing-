@@ -10,7 +10,9 @@ import { OWN } from './social-own-order.mjs';
 import { onGateShelf } from './talk-shelf.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
-const SHEET = 'jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json';
+const SHEET = 'org/own-site/arabic-brand-sheet.json';
+// its long texts are filed as split lines
+const joined = (k, v) => (v?.$lines ? v.$lines.join(' ') : v);
 const OUR_BRAND = 'MubinFlow';
 
 /** The seat, told the client's signed Arabic register first. */
@@ -33,7 +35,7 @@ const liveGateOf = ({ jobsRoot, jobOf, repo }) => async (lines, { o, id }) => {
     `${root}org/runtime.json`, 'utf8'));
   const rt = g.marketingRuntimeSeats(runtime);
   const sheet = ours(o) ? JSON.stringify(JSON.parse(fs.readFileSync(
-    `${root}${SHEET}`, 'utf8')).body) : '';
+    `${root}${SHEET}`, 'utf8'), joined).body) : '';
   const seat = (name, role, model) => withSheet(g.marketingClaudeSeat(
     name, { repo, role, job: jobOf(o), jobsRoot,
       service: 'social-content', order: o,

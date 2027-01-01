@@ -54,7 +54,5 @@ export type LiCtx = {
 export const LI_VERSION = "202611";
 export const REST = "https://api.linkedin.com/rest";
 export const AUTH = "https://www.linkedin.com/oauth/v2";
-/** The purpose the application's id and secret are sealed under. */
-export const APP_PURPOSE = "platform-app";
 /** The purpose a token is sealed under. */
 export const TOKEN_PURPOSE = "platform-token";

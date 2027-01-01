@@ -15,8 +15,6 @@ import { MARKETING_TECHNIQUES, marketingTechniqueById }
 import { marketingLookDefaults, marketingLookNormalise,
   marketingLookSchema } from "../src/looks/schema";
 import { marketingLookUniforms } from "../src/looks/uniforms";
-import { marketingLookExport, marketingLookPrompt }
-  from "../src/looks/export";
 import { LOOK_SLOTS, marketingLookFragment } from "../src/looks/glsl";
 import type { MarketingLookRow } from "../src/looks/types";
 
@@ -139,37 +137,6 @@ describe("every control reaches the shader's numbers", () => {
   });
 });
 
-describe("exports", () => {
-  const l = LOOKS.find((x) => x.tech === "fluid")!;
-  const v = marketingLookDefaults(schemaOf(l));
-  for (const f of ["html", "react", "svelte"] as const) {
-    it(`${f}: self-contained, carries the shader and the numbers`, () => {
-      const e = marketingLookExport(l, v, f);
-      expect(e.code).toContain("#version 300 es");
-      expect(e.code).toContain("prefers-reduced-motion");
-      expect(e.code).toContain("visibilitychange");
-      expect(e.code).not.toMatch(/\bimport .* from "(?!react|svelte)/);
-      expect(e.file).toMatch(/\.(html|tsx|svelte)$/);
-      const k = marketingLookUniforms(l, marketingTechniqueById(l.tech),
-        schemaOf(l), v);
-      expect(e.code).toContain(`g: ${k.g}`);
-    });
-  }
-  it("a changed setting changes the export", () => {
-    const s = schemaOf(l);
-    const r = s.controls.find((c) => c.kind === "range"
-      && c.role === "param")!;
-    const a = marketingLookExport(l, v, "html").code;
-    const b = marketingLookExport(l, { ...v, [r.key]: (r as { max:
-      number }).max }, "html").code;
-    expect(a).not.toBe(b);
-  });
-  it("the prompt names the technique and every setting", () => {
-    const p = marketingLookPrompt(l, v);
-    for (const c of schemaOf(l).controls.filter((x) => x.kind !== "colour"))
-      expect(p).toContain(c.label);
-  });
-});
 
 describe("a row leaves the gap list only with a winning verdict", () => {
   const parts = ["d", "d2", "d3"].flatMap((p) => JSON.parse(readFileSync(

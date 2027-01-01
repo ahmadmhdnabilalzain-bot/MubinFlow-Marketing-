@@ -1,6 +1,7 @@
 // LEDGER 4yk: rivals give a visual look only and are never followed; our
 // website block library must equal or beat HorizonX's. The kinds still
 // behind are on a list that only shrinks.
+import { LIVE } from './lib/website-order.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
@@ -31,7 +32,7 @@ test('4yk: planted: a new gap, a fallen count and a stale row fail', () => {
 
 test('4yk: the card sheet holds rivals to a look, and our bar higher',
   () => {
-    const order = read('jobs/mubinflow-ae-site/order.json');
+    const order = read(`${LIVE}/order.json`);
     const s = conceptSheet(order).text;
     assert.match(s, /general outlook only/);
     assert.match(s, /Do not follow them: our standard is far higher/);
@@ -40,7 +41,7 @@ test('4yk: the card sheet holds rivals to a look, and our bar higher',
 
 test('4yj 4yk: our site studies the global leaders, never Odoo or Zoho',
   () => {
-    const order = read('jobs/mubinflow-ae-site/order.json');
+    const order = read(`${LIVE}/order.json`);
     const names = rivalsOf(order).rivals.map((r) => r.name);
     assert.ok(names.length >= 4, names.join());
     assert.doesNotMatch(rivalNames(order).join(), /odoo|zoho/i);

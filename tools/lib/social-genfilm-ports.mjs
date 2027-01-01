@@ -6,7 +6,7 @@
 // and names a plan call that carried the pool (the order's own writer
 // call, LEDGER 4tz). `via: 'loop'` runs each shot through the
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
-// is the sanctioned proof path (tools/fal-proof.mjs) and sends the
+// is the sanctioned proof path and sends the
 // shot's own prompt. Run under tsx.
 import { filmNotes } from './social-video-brief.mjs';
 import { directDoor } from './social-genfilm-mend.mjs';

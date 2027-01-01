@@ -11,17 +11,14 @@ import { generate } from "./lib/gen-loop.mjs";
 import { config, fakeModel, job } from "./lib/gen-loop-testkit.mjs";
 import { openGate } from "./lib/pre-make.mjs";
 import { unnamedProblem } from "./lib/call-name.mjs";
-import { had, ruled, ruleFolder, lifting } from './lib/had-testkit.mjs';
+import { had, ruled, ruleFolder } from './lib/had-testkit.mjs';
 import { upSeats } from "./lib/judge-talk.mjs";
 import { withUsage } from "./lib/usage.mjs";
 import { mendRound } from "./lib/rule-reader.mjs";
-import { fileBeat as templatesFile } from "./templates-beat.mjs";
-import { fileBeat as interfaceFile } from "./interface-beat.mjs";
 
 const FAULT = { what: "the handle is bent", where: "left", rule: "bar" };
 const kinds = (t) => t.turns.map((x) => x.kind);
 const yes = JSON.stringify({ settled: true, words: "Mended." });
-const HAD = JSON.stringify({ confirmed: true, words: "I have it." });
 const no = JSON.stringify({ settled: false, words: "Still bent." });
 const STOP = ruled('Send it to our own team.', false);
 const judged = (c) => c.task.includes("--- the made thing ---");
@@ -192,42 +189,8 @@ const tmp = (t) => {
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return path.join(dir, "v.json");
 };
-const talksIn = (f) => JSON.parse(fs.readFileSync(f, "utf8")).talks;
-const TOOK = '{"takes": true, "words": "I will mend it."}';
-const up = async (_, c) => {
-  if (c.task.startsWith("The manager ruled")) return TOOK;
-  if (lifting(c.task)) return lifting(c.task);
-  return c.task.startsWith("Rule on") ? STOP : had("I have it");
-};
 
-test("E: a lost template is a talk with its maker, one per piece",
-  async (t) => {
-    const file = tmp(t);
-    const v = (template, outcome) => ({ template, round: 1,
-      rival: { slug: "r" }, outcome, reasons: { verdict: ["weak type"] } });
-    await templatesFile(file, v("a", "lose"), up);
-    await templatesFile(file, v("b", "lose"), up);
-    const talks = talksIn(file);
-    assert.deepEqual(talks.map((x) => [x.channel, x.to, x.state]), [
-      ["templates-beat", "web-developer", "open"],
-      ["templates-beat", "web-developer", "open"]]);
-    await templatesFile(file, { ...v("a", "win"), round: 2 }, up);
-    assert.equal(talksIn(file)[0].state, "confirmed");
-    assert.equal(talksIn(file)[1].state, "open");
-  });
 
-test("F: a lost interface pair is a talk that a new verdict keeps",
-  async (t) => {
-    const file = tmp(t);
-    const v = (outcome) => ({ pair: "robots", outcome, date: "d",
-      rounds: [{ reason: "no sign-in steps", outcome }] });
-    await interfaceFile(file, v("rival"), up);
-    const [open] = talksIn(file);
-    assert.equal(open.channel, "interface-beat");
-    assert.ok(open.turns.some((x) => /no sign-in steps/.test(x.text)));
-    await interfaceFile(file, v("ours"), up);
-    assert.equal(talksIn(file)[0].state, "confirmed");
-  });
 
 test("a ruling call of the judged talks names its channel", async () => {
   let call;
@@ -237,52 +200,7 @@ test("a ruling call of the judged talks names its channel", async () => {
   assert.equal(unnamedProblem(call), null);
 });
 
-test("G: a losing round after a ruling is a new talk, heard again",
-  async (t) => {
-    const file = tmp(t);
-    const v = (round, weak, version = "one") => ({ template: "a", round,
-      version, rival: { slug: "r" },
-      outcome: "lose", reasons: { verdict: [weak] } });
-    for (const n of [1, 2, 3, 4]) await templatesFile(file, v(n, "type"), up);
-    const [ruled] = talksIn(file);
-    assert.ok(kinds(ruled).includes("ruling"));
-    assert.equal(ruled.state, "confirmed");
-    // the same round filed again brings nothing new
-    await templatesFile(file, v(4, "type"), up);
-    assert.equal(talksIn(file).length, 1);
-    // the ruled piece unchanged: it holds, and nothing opens over it
-    await templatesFile(file, v(5, "crowded phone"), up);
-    assert.equal(talksIn(file).length, 1);
-    assert.equal(process.exitCode, 1);
-    process.exitCode = 0;
-    // changed but still losing is the judge's no: held, nothing opens
-    await templatesFile(file, v(6, "crowded phone", "two"), up);
-    const [held, more] = talksIn(file);
-    assert.equal(held.acted, undefined);
-    assert.equal(more, undefined);
-    assert.equal(process.exitCode, 1);
-    process.exitCode = 0;
-  });
 
-test("G: once the judge confirms the change, a new fault is heard",
-  async (t) => {
-    const file = tmp(t);
-    const v = (round, weak, version, outcome = "lose") => ({ template: "a",
-      round, version, outcome, rival: { slug: "r" },
-      reasons: { verdict: [weak] } });
-    const say = async (who, c) => (c.task.includes('"settled"')
-      ? '{"settled": true, "words": "It is right now."}' : up(who, c));
-    for (const n of [1, 2, 3, 4]) {
-      await templatesFile(file, v(n, "type", "one"), say);
-    }
-    await templatesFile(file, v(5, "type", "two", "win"), say);
-    assert.ok(talksIn(file)[0].acted);
-    await templatesFile(file, v(6, "crowded phone", "two"), say);
-    const [, next] = talksIn(file);
-    assert.equal(next.state, "open");
-    assert.match(next.turns.at(-1).text, /crowded phone/);
-    process.exitCode = 0;
-  });
 
 /** One chat ask on a job folder; `verdict` reads the changed answer. */
 async function filedAsk(dir, { adj, verdict, answers,

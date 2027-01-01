@@ -40,16 +40,8 @@ export const checkConnected = async (f: FormData) =>
   act(String(f.get("job")), "checkConnected", f);
 export const approveFinal = async (f: FormData) =>
   act(String(f.get("job")), "approveFinal", f);
-export const adjustSay = async (f: FormData) =>
-  act(String(f.get("job")), "adjustSay", f);
 export const sceneSay = async (f: FormData) =>
   act(String(f.get("job")), "sceneSay", f);
-export const quoteChange = async (f: FormData) =>
-  act(String(f.get("job")), "quoteChange", f);
-export const payChange = async (f: FormData) =>
-  act(String(f.get("job")), "payChange", f);
-export const startChange = async (f: FormData) =>
-  act(String(f.get("job")), "startChange", f);
 /** The client's choice of motion, written to the order file (WL-6). */
 export async function chooseMotionAction(f: FormData) {
   const seat = await requireClientPerson();

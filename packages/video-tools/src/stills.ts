@@ -2,13 +2,10 @@
 // calm, sharp moments that differ from one another; the caller then
 // picks one by looking at the sheet, not by the second. Also the small
 // image work the filing road needs: size, blankness, covering boxes.
-import { execFile, execFileSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { promisify } from "node:util";
 import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
-const run = promisify(execFile);
 /** Large enough that a line of text on an app screen still shows. */
 export const STILL_THUMB = { w: 256, h: 160 } as const;
 const W = STILL_THUMB.w;
@@ -19,22 +16,6 @@ const MOVED = 32;
 /** Share of changed pixels under which two thumbnails show the same: a
  * cursor, not a line of text. */
 const SAME = 0.0025;
-
-export class StillsError extends Error {}
-
-/** One grey thumbnail every half second, with its time. */
-async function thumbs(video: string): Promise<Buffer[]> {
-  const args = ["-v", "error", "-i", video, "-vf",
-    `fps=2,scale=${W}:${H}:flags=area,format=gray`, "-f", "rawvideo", "-"];
-  const r = await run("ffmpeg", args, { encoding: "buffer",
-    maxBuffer: 256 * 1024 * 1024, ...ffLimit("ffmpeg", args) })
-    .catch(() => { throw new StillsError("the file could not be read as "
-      + "a film"); });
-  const all = r.stdout as Buffer;
-  const size = W * H;
-  return Array.from({ length: Math.floor(all.length / size) },
-    (_, i) => all.subarray(i * size, (i + 1) * size));
-}
 
 /** The share of pixels that changed. An average would call two white
  * screens with different text the same. */
@@ -73,33 +54,6 @@ export function candidates(frames: readonly Uint8Array[]): Candidate[] {
 function ffmpeg(args: string[]): void {
   execFileSync("ffmpeg", ["-y", "-v", "error", ...args], {
     stdio: ["ignore", "ignore", "pipe"], ...ffLimit("ffmpeg", args) });
-}
-
-/** The full-size picture showing at `seconds`. */
-export function stillAt(video: string, out: string, seconds: number): string {
-  ffmpeg(["-ss", String(seconds), "-i", video, "-frames:v", "1",
-    "-update", "1", out]);
-  return out;
-}
-
-/** The candidates and a numbered sheet of them, four to a row. */
-export async function stillSheet(video: string, dir: string):
-  Promise<{ sheet: string; candidates: Candidate[] }> {
-  mkdirSync(dir, { recursive: true });
-  const list = candidates(await thumbs(video));
-  if (!list.length) throw new StillsError("no calm, clear moment was found");
-  const cells = list.map((c) => {
-    const file = stillAt(video, join(dir, `cell-${c.n}.png`), c.seconds);
-    const marked = join(dir, `marked-${String(c.n).padStart(3, "0")}.png`);
-    ffmpeg(["-i", file, "-vf", `scale=360:-2,drawtext=text='${c.n}':x=8:y=8:`
-      + "fontsize=28:fontcolor=white:box=1:boxcolor=red", marked]);
-    return marked;
-  });
-  const sheet = join(dir, "sheet.png");
-  const rows = Math.ceil(cells.length / 4);
-  ffmpeg(["-framerate", "1", "-i", join(dir, "marked-%03d.png"), "-vf",
-    `tile=4x${rows}:padding=4:color=gray`, "-frames:v", "1", sheet]);
-  return { sheet, candidates: list };
 }
 
 export type Picture = { width: number; height: number; spread: number };

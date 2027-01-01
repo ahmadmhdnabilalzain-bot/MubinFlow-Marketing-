@@ -1,5 +1,4 @@
 import { createHash } from "node:crypto";
-import type { Anim, Ease } from "../runtime";
 import { directionOf, esc, type Direction } from "../tokens";
 
 export type Common = {
@@ -15,34 +14,6 @@ export function dirFor(opts: Common, ...texts: string[]): Direction {
 
 export function words(text: string): string[] {
   return text.split(/\s+/).filter((w) => w.length > 0);
-}
-
-/** Fade in at `at`, fade out ending at `end`. */
-export function inOut(
-  sel: string,
-  at: number,
-  end: number,
-  rise = 0,
-  ease: Ease = "out",
-): Anim[] {
-  return [
-    {
-      sel,
-      start: at,
-      dur: 0.45,
-      from: { opacity: 0, y: rise },
-      to: { opacity: 1, y: 0 },
-      ease,
-    },
-    {
-      sel,
-      start: end - 0.3,
-      dur: 0.3,
-      from: { opacity: 1 },
-      to: { opacity: 0 },
-      ease: "linear",
-    },
-  ];
 }
 
 /** The name a picture gets inside the project's assets folder: its own

@@ -59,8 +59,6 @@ function filesOf(dir, id) {
     .map((name) => path.join(dir, `talk-${name}.json`));
 }
 
-const first = (t) => t?.turns?.[0];
-
 /** A talk as it was opened: who spoke first, what, and when. */
 const opening = (t) => {
   const x = t?.turns?.[0];

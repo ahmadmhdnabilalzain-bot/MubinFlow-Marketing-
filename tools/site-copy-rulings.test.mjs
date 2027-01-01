@@ -1,4 +1,5 @@
 // The lead's four rulings for the website copy, each tested both ways.
+import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -84,7 +85,7 @@ test('4 records: the Arabic gate, sources and cultural review', () => {
 });
 
 test('1 the judge reads the headline from the signed order only', () => {
-  const file = 'jobs/fixtures-own-site/order.json';
+  const file = `${FROZEN}/order.json`;
   if (!fs.existsSync(file)) return;
   // the client took the first word off after signing (LEDGER 4zc): the
   // judge reads the words that stand now, never the ones replaced

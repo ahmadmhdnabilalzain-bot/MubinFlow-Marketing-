@@ -41,17 +41,6 @@ export function liveAsk(job, service, send) {
   };
 }
 
-/** Arabic for a list of English texts, through `ask`. */
-export const translatorOf = (ask) => async (texts) => {
-  const r = await ask({ work: 'client-brief', seat: 'account-manager',
-    system: 'Translate each '
-    + 'English text into Modern Standard Arabic for a UAE business owner. '
-    + 'Answer with a JSON array of strings, same order, nothing else.',
-  task: JSON.stringify(texts) });
-  const m = /\[[\s\S]*\]/.exec(r.text);
-  try { return m ? JSON.parse(m[0]) : []; } catch { return []; }
-};
-
 const say = (r) => console.log(r);
 const withAsk = (opts, deps) => ({ ...deps, ask: deps.ask
   ?? liveAsk(opts['job-number']) });

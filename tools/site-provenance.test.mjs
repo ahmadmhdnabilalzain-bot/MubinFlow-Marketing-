@@ -5,7 +5,6 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { hostRightsFont } from './site-provenance-kit.mjs';
 import { installFonts } from './lib/site-fonts.mjs';
 import { noteProvenance, PROVENANCE } from './lib/site-provenance.mjs';
 
@@ -20,14 +19,6 @@ function built(files = {}) {
   return { root, out };
 }
 
-test('every shipped font has its licence file in a font folder', () => {
-  const { root, out } = built();
-  const notes = noteProvenance(out, null);
-  assert.equal(notes.length, 6);
-  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,
-    PROVENANCE), 'utf8')), notes);
-  for (const n of notes) assert.match(hostRightsFont(n.font), /SIL OPEN/i);
-});
 
 const ICONS = { 'icon-192.png': 'i', 'favicon.ico': 'f' };
 const iconsOf = (out, logo) => noteProvenance(out, logo)

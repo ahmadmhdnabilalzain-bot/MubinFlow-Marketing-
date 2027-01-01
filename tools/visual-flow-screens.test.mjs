@@ -11,8 +11,9 @@ import { assetFaults } from './lib/visual-flow-screens.mjs';
 import { screenAssetsOf } from './lib/preview-screens.mjs';
 import { BOOKINGS, madeOrder, SCREEN_LIST, STOCK }
   from './lib/made-order.mjs';
+import { plantedDir } from './lib/planted-screens.mjs';
 
-const DIR = 'docs/briefs/site-v3-client/screens/marketing';
+const DIR = plantedDir();
 const LIVE = [STOCK, BOOKINGS];
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const LIST = SCREEN_LIST;

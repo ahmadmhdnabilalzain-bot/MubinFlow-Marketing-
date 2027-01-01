@@ -20,17 +20,6 @@ export function weight(b, frame, fade = 6, total = 150) {
   return Math.min(inK, outK);
 }
 
-// Beats must be separated and long enough to read: a build-time test.
-export function checkBeats(beats = BEATS, fade = 6) {
-  const bad = [];
-  beats.forEach((b, i) => {
-    if (b.to - b.from < fade * 2) bad.push(`beat ${i} too short`);
-    const next = beats[i + 1];
-    if (next && next.from <= b.to) bad.push(`beat ${i} overlaps next`);
-  });
-  return bad;
-}
-
 export function applyBeats(els, frame, fade = 6, total = 150) {
   els.forEach((el, i) => {
     const w = weight(BEATS[i], frame, fade, total);

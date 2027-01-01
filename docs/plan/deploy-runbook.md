@@ -195,10 +195,7 @@ Paths the app writes and reads (set to a persistent disk):
   so none is bought twice after a deploy. **ready**: the image sets it to
   `/var/lib/marketing/paid-jobs`; mount a volume there. A live host
   refuses paid renders without it.
-- `MARKETING_SITE_HOST_IP`, `MARKETING_SITE_HOST_CNAME`: the address
-  and name a client's own domain points at when the site is delivered
-  by hosting. `MARKETING_OPERATIONS_EMAIL`: where the invitations go.
-  **missing**
+- `MARKETING_OPERATIONS_EMAIL`: where the invitations go. **missing**
 - `MARKETING_CHAT`: `on` switches the chats on. **missing**
 - `MARKETING_SOCIAL`: `on` switches the social content order on.
   **missing**. Neither takes a model: the old `..._MODEL` names are not
@@ -361,8 +358,7 @@ Per part, only when switched on:
   DENY` and `noindex`; the proxy must keep them.
 - If the app is first shown on its own address, set `APP_ORIGIN` to it
   and add a certificate for that name (managed or issued by the owner).
-- Clients' own domains (site hosting) use `MARKETING_SITE_HOST_IP` or
-  `MARKETING_SITE_HOST_CNAME`; those need a machine that serves sites.
+- Hosting clients' own domains needs a machine that serves sites.
   **missing**, separate from the app launch.
 
 ## 10. Smoke test after a deploy

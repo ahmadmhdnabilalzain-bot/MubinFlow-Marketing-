@@ -5,51 +5,12 @@
 // for real) and the scheduler's own records as files.
 import fs from 'node:fs';
 import path from 'node:path';
-import { gatedFetch } from './usage.mjs';
-import { fileRecords } from
-  '../../packages/worker-service/src/records.ts';
-import { marketingFolderChannel } from
-  '../../packages/marketing/src/marketing/index.ts';
-import { flowOrderWatch, readBuildOf } from
+import { flowOrderWatch } from
   '../../packages/site-deploy/src/index.ts';
 import { CLIENT_STEPS } from
   '../../packages/worker-service/src/order-steps.ts';
 import { orderIsPaid } from './order-wiring.mjs';
 import { websiteOrderPort } from './website-order-port.mjs';
-
-/** `host` is a file host (ports.store); `folder` holds the outbox and
- * the scheduler's records. `http` defaults to the real one; a scenario
- * passes a local server. */
-export function schedulerDeps({ host, folder, builds, now, http,
-  channel, records }) {
-  const store = host.ports.store;
-  return {
-    env: { store, now },
-    records: records ?? fileRecords(path.join(folder, 'scheduler')),
-    channel: channel ?? marketingFolderChannel(path.join(folder, 'outbox')),
-    emailOf: async (client) => {
-      const a = await store.get(client, 'signup-account', client);
-      return a.ok ? a.record.email : null;
-    },
-    clients: async () => {
-      const r = await store.operatorViewClientIds();
-      return r.ok ? r.clients : [];
-    },
-    liveInput: async (_client, job, domain) => {
-      let pages;
-      try {
-        pages = readBuildOf({ root: builds, name: job.toLowerCase() });
-      } catch { return null; }
-      return pages.length === 0 ? null : { jobNumber: job, domain,
-        version: 1, pages };
-    },
-    http: http ?? (async (r) => {
-      const res = await gatedFetch(r.url, { redirect: 'manual' });
-      return { status: res.status, headers: {},
-        body: new Uint8Array(await res.arrayBuffer()) };
-    }),
-  };
-}
 
 /** The job number the order's reminders, rounds and approval are filed
  * under (WL-14): the file's `jobNumber`, never its kind (`client`). */

@@ -31,7 +31,7 @@ router and no link is dead. Each row now names where it is taught.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
+Built: 2 rows. Partly built: 9. Not built: 0. Rows: 11.
 
 ## Rows
 
@@ -70,13 +70,12 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
   dependency-chains.md, playbooks/estimate-and-schedule.md,
   templates/project-plan.md; scenario 1
   (under `skills/project-manager/`, evals under `evals/project-manager/`)
-- State: built
-- Backed by: packages/engine/src/marketing/schedule-check.ts,
-  packages/engine/src/marketing/schedule-core.ts,
-  packages/engine/tests/marketing/schedule-check.test.ts,
-  packages/engine/tests/marketing/schedule-plan.test.ts,
+- State: partly built
+- Backed by: packages/engine/tests/marketing/schedule-plan.test.ts,
   skills/project-manager/frameworks/critical-path-and-buffers.md
 - Reference: PMI scheduling method; Goldratt critical chain, buffers.
+- Gap: Removed, as no flow called it: schedule-check.ts, schedule-core.ts,
+  schedule-check.test.ts.
 
 ### PM03. UAE working calendar
 
@@ -149,12 +148,12 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
   unblock.md; scenarios 2 and 3
   (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: partly built
-- Backed by: packages/engine/tests/marketing/schedule-check.test.ts,
-  skills/project-manager/playbooks/client-input-chasing.md
-- Gap: the re-plan is proven; wording has no scored run. The chase
-  has a daily digest and one alert per cause (watch, 23 tests pass)
-  for overdue and at-risk tasks, but no ladder of dated steps to the
-  client. The silence tests cover release by silence only.
+- Backed by: skills/project-manager/playbooks/client-input-chasing.md
+- Gap: the re-plan is proven; wording has no scored run. The chase has a daily
+  digest and one alert per cause (watch, 23 tests pass) for overdue and
+  at-risk tasks, but no ladder of dated steps to the client. The silence tests
+  cover release by silence only. Removed, as no flow called it:
+  schedule-check.test.ts.
 
 ### PM07. Meetings and notes
 
@@ -216,15 +215,13 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
   playbooks/project-dashboard.md; scenario 9
   (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: partly built
-- Backed by: packages/engine/src/marketing/agency-flow.ts,
-  packages/engine/src/marketing/agency-items.ts,
-  packages/engine/tests/marketing/agency-flow.test.ts,
-  skills/project-manager/playbooks/retrospective.md,
+- Backed by: skills/project-manager/playbooks/retrospective.md,
   skills/project-manager/frameworks/delivery-metrics.md
-- Gap: lead and cycle time, throughput, rework and first-attempt
-  share are computed from the task log (tests pass). On-time against
-  the promised date and cost against plan are not; no rule is
-  written from a miss and no later plan was changed by one.
+- Gap: lead and cycle time, throughput, rework and first-attempt share are
+  computed from the task log (tests pass). On-time against the promised date
+  and cost against plan are not; no rule is written from a miss and no later
+  plan was changed by one. Removed, as no flow called it: agency-flow.ts,
+  agency-items.ts, agency-flow.test.ts.
 
 ### PM10. What is late: the daily digest
 
@@ -240,12 +237,11 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
   frameworks/status-and-alerts.md
   (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: partly built
-- Backed by: packages/watch/src/digest-build.ts,
-  packages/watch/src/alerts.ts,
-  packages/watch/tests/digest.test.ts,
+- Backed by: packages/watch/src/digest-build.ts, packages/watch/src/alerts.ts,
   skills/project-manager/playbooks/client-input-chasing.md
-- Gap: proven on a fake task list; not run against the live task log;
-  the digest is sent to the owner and not to the project's agents.
+- Gap: proven on a fake task list; not run against the live task log; the
+  digest is sent to the owner and not to the project's agents. Removed, as no
+  flow called it: digest.test.ts.
 
 ### PM11. Batches and the queue at scale
 

@@ -31,7 +31,7 @@ is in the loop; a client note is sent by the system after its check.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
+Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
 
 ## Rows
 
@@ -127,15 +127,16 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Measured by: engine rights-gate and release tests.
 - Pass line: all named tests pass, and: unknown rights are held, never passed; a
   regulated claim needs its named approver; the tests pass.
-- State: built
-- Backed by: packages/engine/src/marketing/rights-gate.ts,
-  packages/engine/src/marketing/release.ts,
-  packages/engine/tests/marketing/rights-gate.test.ts,
+- State: partly built
+- Backed by: packages/engine/src/marketing/release.ts,
   packages/engine/tests/marketing/release.test.ts,
-  skills/operations-manager/frameworks/client-assurance.md
+  skills/operations-manager/frameworks/client-assurance.md,
+  packages/marketing/src/marketing/services/asset-rights.ts
 - Taught in: `frameworks/client-assurance.md` and
   `playbooks/sign-off-gates.md`; the licence and approval rules also sit in
   the shared compliance pack.
+- Gap: In place of rights-gate.ts: asset-rights.ts does the licence line of an
+  asset only. Removed, as no flow called it: rights-gate.test.ts.
 
 ### OM06. SOPs and automation
 

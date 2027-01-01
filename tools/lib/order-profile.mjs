@@ -241,7 +241,7 @@ export function keepOrderFile(file, order, { open = false } = {}) {
   const named = fileOf(order);
   // a copy of one of our orders, outside the repository, never writes
   // the filed profile: it takes its own copy of it
-  const copy = named && inside(path.join(ROOT, 'jobs'), named)
+  const copy = named && inside(ROOT, named)
     && !inside(ROOT, path.resolve(file));
   const at = named && !copy ? named : beside;
   const client = clientOf(order);

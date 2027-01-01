@@ -1,0 +1,8 @@
+# settings: 4
+# path | why it is useless | what was searched | size
+## packages/host-prod/deploy
+packages/host-prod/deploy/example.env#OBJECT_KEY_ID | setting no program reads | the name in all code and scripts | 1 line
+packages/host-prod/deploy/example.env#OBJECT_SECRET | setting no program reads | the name in all code and scripts | 1 line
+## packages/host-prod/src
+packages/host-prod/src/settings-list.ts#MARKETING_SITE_HOST_CNAME | setting told to the operator that no program reads | the name in all code but the list and tests | 1 row
+packages/host-prod/src/settings-list.ts#MARKETING_SITE_HOST_IP | setting told to the operator that no program reads | the name in all code but the list and tests | 1 row

@@ -38,20 +38,9 @@ export function scripted(
   } };
 }
 
-export async function rig() {
-  const files = marketingMemoryFiles(clock);
-  const put = await files.put("demo-cafe", { purpose: "media",
-    bytes: clip(), extension: "mp4" });
-  if (!put.ok) throw new Error(put.message);
-  return { files, file: put.ref };
-}
-
 export const good = (q: string, extra = {}) => ({ question: q,
   result: "answered", problemFound: false, answer: "Looks steady.",
   confidence: 0.8, fromFrame: 1, toFrame: 2, ...extra });
-export const SEEN_IDS = ["motion", "artefacts", "product-true",
-  "words-on-screen-readable", "about-after-two-seconds",
-  "first-frame-stops-a-scroll", "one-thing-remembered"];
 
 /** A made-up still picture: a test pattern, as a JPEG. */
 export function still(): Uint8Array {

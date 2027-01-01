@@ -14,8 +14,6 @@ const FOUND = { lost: ['a date'], wrong: [],
   said: '{"lost":["a date"],"wrong":[]}' };
 const ruling = JSON.stringify({ stands: false, words: RULED });
 const have = '{"confirmed":true,"words":"I have it."}';
-const moves = (step) => (step === 'rule' ? ruling
-  : step === 'have' ? have : no);
 const ofTask = (system, task) => (/Rule on|did not agree/.test(
   `${system}${task}`) ? ruling : /have this ruling/.test(`${system}${task}`)
   ? have : no);

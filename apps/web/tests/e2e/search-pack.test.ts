@@ -1,7 +1,7 @@
-// A search client's delivery, walked whole in a real browser: they read
-// and approve the change set, the host delivers, they follow the message
+// A search client's order, walked whole from payment to delivery in a
+// real browser: the host takes the payment, they read and approve the
+// change set, the host delivers and tells them, they follow the message
 // and download the pack, and it is still there after a restart.
-import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -10,30 +10,27 @@ import { readZip as unzip }
   from "../../../../packages/marketing/tests/marketing/zip-kit";
 import { chromium, mainText, makeRun, signInAs, startApp, type Server, loaded }
   from "./kit";
+import { searchHost } from "./host-pass";
 
-const WEB = path.resolve(import.meta.dirname, "../..");
-// the server's own start folder, never the web app's (as deployed)
-const HOST = path.resolve(WEB, "../../packages/host-prod");
 let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
-let run: string, records: string, env: Record<string, string>;
-const script = (name: string, from: string, ...args: string[]) => {
-  const r = spawnSync("npx", ["tsx",
-    path.join(WEB, "scripts", `${name}.ts`), ...args],
-    { cwd: from, encoding: "utf8", env: { ...process.env, ...env } });
-  if (r.status !== 0) throw new Error(r.stderr || r.stdout);
-};
+let run: string, env: Record<string, string>;
+let hosted: Awaited<ReturnType<typeof searchHost>>;
 
 beforeAll(async () => {
   run = makeRun();
-  records = mkdtempSync(path.join(tmpdir(), "pack-records-"));
+  const records = mkdtempSync(path.join(tmpdir(), "pack-records-"));
   env = { MARKETING_SERVICE_FOLDER: records,
     MARKETING_ZIPS_DIR: mkdtempSync(path.join(tmpdir(), "pack-zips-")) };
-  script("add-search-order", WEB, records, "demo-bakery", "S1");
+  Object.assign(process.env, env);
+  hosted = await searchHost(records,
+    mkdtempSync(path.join(tmpdir(), "pack-out-")));
   app = await startApp(run, 3153, env);
   browser = await chromium.launch();
 }, 300_000);
-afterAll(async () => { await browser?.close(); app?.stop(); });
+afterAll(async () => {
+  await browser?.close(); app?.stop(); hosted?.close();
+});
 
 async function signedIn() {
   const ctx = await browser.newContext({ acceptDownloads: true,
@@ -59,6 +56,9 @@ async function download() {
 
 describe("a delivered search pack", () => {
   it("has no button before delivery, then downloads whole", async () => {
+    expect(await hosted.pay()).toMatchObject({ ok: true });
+    expect((await hosted.told()).join("\n"))
+      .toContain("Your change set is ready to read.");
     const { p, ctx } = await signedIn();
     await p.goto(`${app.url}/client/messages?piece=search/S1`);
     await loaded(p);
@@ -67,8 +67,8 @@ describe("a delivered search pack", () => {
     await p.waitForSelector("main [role=status]");
     expect(await mainText(p)).toContain("You approved it.");
     await ctx.close();
-    script("deliver-search-order", HOST, records,
-      mkdtempSync(path.join(tmpdir(), "pack-out-")));
+    await hosted.next();
+    expect((await hosted.told()).join("\n")).toContain("Your pack is ready");
     const got = await download();
     expect(got.name).toBe("search-pack.zip");
     const files = [...unzip(got.bytes).keys()];

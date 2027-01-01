@@ -75,14 +75,10 @@
  "packages/asset-pipe/tests/msdf-atlas.test.ts": [
   "every:b564c5296b"
  ],
- "packages/asset-pipe/tests/seams.test.ts": [
-  "every:0a06fee33e"
- ],
  "packages/attribution/tests/review-shapley.test.ts": [
   "loop-only:99c17d4be2"
  ],
  "packages/beat-gate/tests/judge.test.ts": [
-  "every:4fbf4110b6",
   "every:1f58da3a12"
  ],
  "packages/brand-kit/tests/bk2.test.ts": [
@@ -93,13 +89,6 @@
  ],
  "packages/brand-kit/tests/drawn-masters.test.ts": [
   "every:f1a494eb79"
- ],
- "packages/brand-kit/tests/print.test.ts": [
-  "every:64fb827b37"
- ],
- "packages/business-kit/tests/idml.test.ts": [
-  "loop-only:fc8235db34",
-  "loop-only:9591c95a62"
  ],
  "packages/business-kit/tests/kit-fallback.test.ts": [
   "every:0d0ca73adc"
@@ -179,9 +168,6 @@
  "packages/contract/tests/marketing-registry.test.ts": [
   "loop-only:1d6a65ec5d"
  ],
- "packages/conversions/tests/conversions.test.ts": [
-  "every:594e77c7c9"
- ],
  "packages/cursor-library/tests/sim.test.ts": [
   "loop-only:1a73036db6"
  ],
@@ -217,9 +203,6 @@
  "packages/effects-stylise/tests/mondrian.test.ts": [
   "loop-only:e97083268c"
  ],
- "packages/engine/tests/marketing/arabic-copy.test.ts": [
-  "every:e750aec07d"
- ],
  "packages/engine/tests/marketing/arabic-review.test.ts": [
   "loop-only:411909efa1"
  ],
@@ -249,9 +232,6 @@
   "loop-only:8873315dfc",
   "loop-only:6580047cb3",
   "loop-only:7af258236e"
- ],
- "packages/engine/tests/marketing/preflight.test.ts": [
-  "every:a34620b038"
  ],
  "packages/engine/tests/marketing/release.test.ts": [
   "loop-only:6f17d0d653"
@@ -312,12 +292,6 @@
  ],
  "packages/image-effects/tests/looks.test.ts": [
   "loop-only:345f595164"
- ],
- "packages/image-effects/tests/render.test.ts": [
-  "every:b29b42c4ad"
- ],
- "packages/image-score/tests/aesthetic.test.ts": [
-  "every:da9d86fd17"
  ],
  "packages/layer-stack/tests/plan.test.ts": [
   "loop-only:78315e4474"
@@ -512,8 +486,7 @@
   "every:c955760c07"
  ],
  "packages/media-gen/tests/stt.test.ts": [
-  "every:f2e1d947da",
-  "every:084b209d6f"
+  "every:f2e1d947da"
  ],
  "packages/mockup-studio/tests/models.test.ts": [
   "loop-only:79306ca854"
@@ -564,9 +537,6 @@
   "every:cab6768d73",
   "every:48c0aeaf9a"
  ],
- "packages/rival-find/tests/find.test.ts": [
-  "every:7b7e4fb1ca"
- ],
  "packages/runner/tests/council-members.test.ts": [
   "loop-only:115c0cbe8f"
  ],
@@ -580,22 +550,12 @@
   "loop-only:d26617dd3e",
   "loop-only:d75ba111c8"
  ],
- "packages/scene-kit/src/terrain/drone.test.ts": [
-  "loop-only:10343cc936"
- ],
- "packages/scene-kit/tests/proc.test.ts": [
-  "loop-only:83a98cfaa1"
- ],
  "packages/shader-library/tests/looks.test.ts": [
   "loop-only:db6595be8d",
-  "loop-only:048e039aa8",
   "loop-only:f6d24efb87"
  ],
  "packages/shader-library/tests/named-looks.test.ts": [
   "loop-only:53a2126e37"
- ],
- "packages/shop-read/tests/shop.test.ts": [
-  "every:578e2ef8d0"
  ],
  "packages/site-audit/tests/audit.test.ts": [
   "every:59b0bf5da5"
@@ -723,14 +683,6 @@
  "packages/site-shaders/tests/pause.browser.test.ts": [
   "loop-only:7bbdbbaec1"
  ],
- "packages/social-chain/tests/chain.test.ts": [
-  "every:2188b3adc9",
-  "loop-only:468bd0c854",
-  "every:1a246413c7"
- ],
- "packages/social-chain/tests/stops.test.ts": [
-  "every:05e4bb06d0"
- ],
  "packages/social-chain/tests/variants.test.ts": [
   "every:03d5897edf"
  ],
@@ -835,9 +787,9 @@
   "loop-only:d9023e1900",
   "loop-only:c9d162bb5b",
   "loop-only:4f7d29bb43",
-  "loop-only:50b1002a62",
   "loop-only:eb5c601301",
-  "every:5c6ebf16c0"
+  "every:5c6ebf16c0",
+  "loop-only:50b1002a62"
  ],
  "packages/video-tools/tests/sheet.test.ts": [
   "every:2ffa64e7c2"
@@ -892,9 +844,6 @@
  ],
  "packages/worker-service/tests/schedule-ports.test.ts": [
   "every:85d9548eda"
- ],
- "packages/worker-service/tests/search-fixes.test.ts": [
-  "every:fdb8eb73bd"
  ],
  "packages/worker-service/tests/search-jobs.test.ts": [
   "every:91e0a26cc3"
@@ -968,10 +917,6 @@
  ],
  "tools/arabic-site-samples.test.mjs": [
   "source-search:497c7a1f6d"
- ],
- "tools/asset-3d.test.mjs": [
-  "loop-only:a2e217c70f",
-  "loop-only:c7726ea5a5"
  ],
  "tools/brand-positioning.test.mjs": [
   "loop-only:87d688ac89"
@@ -1049,9 +994,6 @@
  "tools/council-flow.test.mjs": [
   "every:6c96b77983"
  ],
- "tools/cursor-library.test.mjs": [
-  "loop-only:9e5c98841f"
- ],
  "tools/device-profiles.test.mjs": [
   "source-search:dedbc01526"
  ],
@@ -1088,12 +1030,6 @@
  "tools/intake-stages.test.mjs": [
   "loop-only:99e5145311",
   "loop-only:c131803cab"
- ],
- "tools/interface-beat.test.mjs": [
-  "loop-only:302b094b94",
-  "loop-only:5e93fb3735",
-  "loop-only:b39abc058c",
-  "loop-only:bb51fb851f"
  ],
  "tools/judged-runs.test.mjs": [
   "source-search:3692e03471"
@@ -1225,9 +1161,6 @@
  "tools/reference-consumers.test.mjs": [
   "loop-only:5830e7f03f"
  ],
- "tools/review-arabic-gate.test.mjs": [
-  "loop-only:bd96b5a82b"
- ],
  "tools/review-blocks.test.mjs": [
   "source-search:c2c6570fdc",
   "loop-only:c6694c8424"
@@ -1260,9 +1193,6 @@
  ],
  "tools/rules-u03b.test.mjs": [
   "source-search:73cf2b83c1"
- ],
- "tools/rules-u03c.test.mjs": [
-  "source-search:942e4aae56"
  ],
  "tools/rules-u06.test.mjs": [
   "source-search:c14e4b9954"
@@ -1390,5 +1320,11 @@
  ],
  "tools/workflow-gaps.test.mjs": [
   "loop-only:d4ba40c50c"
+ ],
+ "tools/rules-u03c.test.mjs": [
+  "source-search:942e4aae56"
+ ],
+ "packages/worker-service/tests/search-fixes.test.ts": [
+  "every:fdb8eb73bd"
  ]
 }

@@ -180,12 +180,16 @@ export const HISTORY = [
   ['docs/research/', 'studies as read'],
   ['docs/benchmarks/', 'studies as read'],
   ['spend/', 'record of money paid, never edited'],
+  ['org/gone-by-owner.json', 'the list of deleted files, by path'],
+  ['org/clean-up-same.json', 'a list of files, by path'],
+  ['org/unused-files-allow.json', 'a list of files, by path'],
   ['internal/INT-seo-launch/usage.jsonl',
     'record of money paid, never edited'],
   ['docs/assessment/', 'assessments as made'],
   ['org/acceptance/', 'acceptance records'],
   ['lab/', 'experiments'],
   ['jobs/', 'built jobs'],
+  ['jobs/fixtures/website-order/', 'records of one old order'],
 ];
 
 /** History whose lines may name a removed thing but may not miscount the

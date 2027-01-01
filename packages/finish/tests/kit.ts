@@ -95,4 +95,3 @@ export async function finishRig(work: string, jobs?: FinishJobs) {
   const pieceId = marketingKeyedId("piece", CLIENT, PIECE);
   return { ...r, ports, tools, media: m, run, attempts, pieceId, runner };
 }
-export type FinishRig = Awaited<ReturnType<typeof finishRig>>;

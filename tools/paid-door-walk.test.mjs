@@ -34,10 +34,8 @@ const NAMED = {
   'lib/host-smoke-phases.mjs': 'local',
   'lib/host-smoke-world.mjs': 'local',
   'lib/languagetool-server.mjs': 'local',
-  'health-while-checking.mjs': 'local',
   // reads, or takes a free file
   'usage-report.mjs': 'reads',
-  'lib/scheduler-wiring.mjs': 'reads',
   'lib/voice-cast.mjs': 'reads',
   'lib/visit/money.mjs': 'reads',
   'lib/spend-fal.mjs': 'reads',
@@ -45,9 +43,6 @@ const NAMED = {
   // experiments: by hand, never by the program
   'social-briefing-ask.mjs': 'by hand',
   // pictures for our own screens, made by hand into the repository
-  'app-art.mjs': 'by hand',
-  'card-art.mjs': 'by hand',
-  'effects-imagery.mjs': 'by hand',
   'template-art.mjs': 'by hand',
 };
 
@@ -107,7 +102,7 @@ const sends = (name) => source(name).split('\n')
 
 test('local: every address asked is this machine', () => {
   const named = of('local');
-  assert.equal(named.length, 5);
+  assert.equal(named.length, 4);
   const bad = named.flatMap((name) => {
     const calls = sends(name);
     if (!calls.length) return [`${name}: no call seen`];
@@ -132,7 +127,7 @@ function notReading(name) {
 
 test('reads: a GET, or a listed free call', () => {
   const named = of('reads');
-  assert.equal(named.length, 6);
+  assert.equal(named.length, 5);
   assert.deepEqual(named.flatMap(notReading), []);
 });
 
@@ -167,8 +162,8 @@ echo '{"type":"result","result":"a name","total_cost_usd":0.01,'\\
 
 /** The hand tools that send by themselves, and all that may import them. */
 const BY_HAND = { 'social-briefing-ask.mjs': ['social-briefing-run.mjs'],
-  'social-briefing-run.mjs': [], 'app-art.mjs': [],
-  'card-art.mjs': [], 'effects-imagery.mjs': [], 'template-art.mjs': [] };
+  'social-briefing-run.mjs': [], 
+   };
 
 test('no order or host road calls an experiment that sends by itself', () => {
   const all = files(import.meta.dirname).map((f) => [path.basename(f),

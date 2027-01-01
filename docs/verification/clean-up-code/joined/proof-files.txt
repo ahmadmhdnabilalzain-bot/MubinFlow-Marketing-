@@ -1,0 +1,197 @@
+# The files once kept only as proof. Each goes with the row or
+# test that held it, or stays for the reason given.
+## goes (53)
+engines/files-gateway/worker.d.mts
+engines/files-gateway/worker.mjs
+packages/business-kit/src/idml/index.ts
+packages/business-kit/src/idml/model.ts
+packages/business-kit/src/idml/parts.ts
+packages/business-kit/src/idml/pdf.ts
+packages/business-kit/src/idml/spread.ts
+packages/business-kit/src/idml/tpl-card.ts
+packages/business-kit/src/idml/tpl-common.ts
+packages/business-kit/src/idml/tpl-sheets.ts
+packages/business-kit/src/idml/writer.ts
+packages/business-kit/src/idml/xml.ts
+packages/business-kit/src/idml/zipw.ts
+packages/business-kit/src/pdf-out.ts
+packages/image-score/py/aesthetic.py
+packages/image-score/py/score.py
+packages/image-score/py/scorers.py
+packages/image-score/src/index.ts
+packages/image-score/src/run.ts
+packages/image-score/src/screen.ts
+packages/rival-find/src/find.ts
+packages/rival-find/src/index.ts
+packages/rival-find/src/instagram.ts
+packages/rival-find/src/niche.ts
+packages/rival-find/src/queries.ts
+packages/rival-find/src/uae.ts
+packages/shop-read/src/availability.ts
+packages/shop-read/src/brand.ts
+packages/shop-read/src/crawl.ts
+packages/shop-read/src/fetcher.ts
+packages/shop-read/src/index.ts
+packages/shop-read/src/jsonld.ts
+packages/shop-read/src/offers.ts
+packages/shop-read/src/page.ts
+packages/shop-read/src/profile.ts
+packages/shop-read/src/read-shop.ts
+packages/shop-read/src/shopify.ts
+packages/shop-read/src/social.ts
+packages/shop-read/src/types.ts
+packages/shop-read/src/woo.ts
+packages/social-chain/src/bars.ts
+packages/social-chain/src/brief.ts
+packages/social-chain/src/chain.ts
+packages/social-chain/src/findings.ts
+packages/social-chain/src/make.ts
+packages/social-chain/src/study.ts
+packages/social-chain/src/types.ts
+packages/worker-service/src/cli.ts
+tools/interface-beat.mjs
+tools/lib/interface-beat.mjs
+tools/lib/pair-talk.mjs
+tools/lib/templates-beat.mjs
+tools/templates-beat.mjs
+## stays (70): file, then why on the next line
+packages/brand-kit/src/capture-tokens.ts
+  ruled, 4nk
+packages/brand-kit/src/shadows.ts
+  imported by packages/brand-kit/src/site-tokens.ts
+packages/brand-kit/src/site-tokens.ts
+  ruled, 4nk
+packages/brand-kit/src/tokens.ts
+  imported by packages/brand-kit/src/capture-tokens.ts
+packages/copy-lint/src/index.ts
+  ruled, 4sn
+packages/domain-connect/src/discover.ts
+  ruled, 5ei
+packages/domain-connect/src/guide-pictures.ts
+  ruled, 5ei
+packages/domain-connect/src/guide-plain-check.ts
+  ruled, 5ei
+packages/domain-connect/src/link.ts
+  ruled, 5ei
+packages/domain-connect/src/offer.ts
+  ruled, 5ei
+packages/domain-connect/src/providers.ts
+  ruled, 5ei
+packages/domain-connect/src/route.ts
+  ruled, 5ei
+packages/domain-connect/src/sign.ts
+  ruled, 5ei
+packages/domain-connect/src/template.ts
+  ruled, 5ei
+packages/domain-connect/tests/guide-plain.test.ts
+  ruled, 5ei
+packages/domain-connect/tests/route.test.ts
+  ruled, 5ei
+packages/e2e-agency/src/answers.ts
+  ruled, 4gd
+packages/e2e-agency/src/arabic.ts
+  ruled, 4gd
+packages/e2e-agency/src/chain.ts
+  ruled, 4gd
+packages/e2e-agency/src/client.ts
+  ruled, 4gd
+packages/e2e-agency/src/clock.ts
+  ruled, 4gd
+packages/e2e-agency/src/decisions.ts
+  ruled, 4gd
+packages/e2e-agency/src/evidence.ts
+  ruled, 4gd
+packages/e2e-agency/src/findings.ts
+  ruled, 4gd
+packages/e2e-agency/src/gate.ts
+  ruled, 4gd
+packages/e2e-agency/src/later.ts
+  ruled, 4gd
+packages/e2e-agency/src/probes.ts
+  ruled, 4gd
+packages/e2e-agency/src/recorded.ts
+  ruled, 4gd
+packages/e2e-agency/src/run.ts
+  ruled, 4gd
+packages/e2e-agency/src/sheet.ts
+  ruled, 4gd
+packages/e2e-agency/src/trace.ts
+  ruled, 4gd
+packages/e2e-agency/tests/agency.test.ts
+  ruled, 4gd
+packages/engine/src/marketing/health-score.ts
+  ruled, plan-row
+packages/image-effects/live/sources.mjs
+  imported by packages/image-effects/tests/round2-spend.test.ts
+packages/image-effects/tests/round2-spend.test.ts
+  ruled, 4zz
+packages/lift/src/index.ts
+  ruled, 4sn
+packages/lift/src/rng.ts
+  imported by packages/lift/tests/kit.ts
+packages/lift/tests/kit.ts
+  ruled, 4sn
+packages/package-plan/src/check.ts
+  imported by packages/package-plan/src/plan.ts
+packages/package-plan/src/index.ts
+  imported by packages/piece-post/src/types.ts
+packages/package-plan/src/mix.ts
+  ruled, 4sn
+packages/package-plan/src/plan.ts
+  imported by packages/piece-post/tests/post.test.ts
+packages/package-plan/src/refused.ts
+  imported by packages/package-plan/src/plan.ts
+packages/package-plan/src/types.ts
+  imported by packages/package-plan/src/check.ts
+packages/piece-post/src/adapters.ts
+  ruled, 4gq
+packages/piece-post/src/confirm.ts
+  ruled, 4gq
+packages/piece-post/src/fingerprint.ts
+  ruled, 4gq
+packages/piece-post/src/gulf.ts
+  ruled, 4gq
+packages/piece-post/src/index.ts
+  ruled, 4gq
+packages/piece-post/src/period.ts
+  ruled, 4gq
+packages/piece-post/src/post.ts
+  ruled, 4gq
+packages/piece-post/src/types.ts
+  ruled, 4gq
+packages/piece-post/src/words.ts
+  ruled, 4gq
+packages/piece-post/tests/audit-periods.test.ts
+  ruled, 4gq
+packages/piece-post/tests/cover.test.ts
+  ruled, 4gq
+packages/piece-post/tests/spread.test.ts
+  ruled, 4gq
+packages/scene-kit/src/textures/generate.ts
+  imported by packages/scene-kit/src/textures/media-port.ts
+packages/scene-kit/src/textures/media-port.ts
+  imported by packages/scene-kit/tests/round2-spend.test.ts
+packages/scene-kit/src/textures/pbr.ts
+  imported by packages/scene-kit/src/textures/generate.ts
+packages/scene-kit/src/textures/prompt.ts
+  imported by packages/scene-kit/src/textures/generate.ts
+packages/scene-kit/src/textures/seamless.ts
+  imported by packages/scene-kit/src/textures/generate.ts
+packages/scene-kit/tests/round2-spend.test.ts
+  ruled, 4zz
+packages/social-templates/src/reflow-css.ts
+  live code calls it
+packages/social-templates/src/reflow.ts
+  live code calls it
+packages/social-templates/tests/reflow.test.ts
+  live code calls it
+packages/vector-kit/src/small.ts
+  imported by packages/vector-kit/src/wordmark.ts
+packages/vector-kit/src/svg.ts
+  imported by packages/vector-kit/src/wordmark.ts
+packages/vector-kit/src/wordmark.ts
+  ruled, 4nk
+packages/vector-kit/tests/wordmark.test.ts
+  ruled, 4ej
+tools/lead/sheet.py
+  live code calls it

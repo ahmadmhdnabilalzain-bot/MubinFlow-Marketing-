@@ -84,4 +84,3 @@ export const MARKETING_FAMILIES = ["phone", "laptop", "tablet", "monitor",
 export type MarketingFamily = typeof MARKETING_FAMILIES[number];
 
 export type MarketingFrame = "fill" | "9:16" | "4:5" | "1:1" | "16:9";
-export type MarketingFormat = "png" | "jpg" | "mp4" | "html";

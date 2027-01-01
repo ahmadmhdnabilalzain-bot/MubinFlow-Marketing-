@@ -1,6 +1,7 @@
 // The card preview (LEDGER 4yg, 4yh), with recorded stand-ins (4sm):
 // the prompt from the card, the references, the reader's refusal, one
 // remake and the hold. Nothing is paid.
+import { LIVE } from './lib/website-order.mjs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -279,8 +280,8 @@ test('a writer\'s call id is filed on each of its cards', async () => {
   const ask = async () => ({ callId: 'w-1', costUsd: 0, text: JSON
     .stringify({ cards: Array(PER_WRITER).fill(Object.fromEntries(FIELDS
       .map((f) => [f, f === 'suits' ? 'film' : MOVES]))) }) });
-  const order = JSON.parse(fs.readFileSync(path.join(ROOT, 'jobs',
-    'mubinflow-ae-site', 'order.json'), 'utf8'));
+  const order = JSON.parse(fs.readFileSync(path.join(ROOT, LIVE,
+    'order.json'), 'utf8'));
   const cwd = process.cwd();
   process.chdir(ROOT);
   try {

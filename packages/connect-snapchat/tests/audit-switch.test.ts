@@ -8,7 +8,6 @@ import {
 const ACCT = randomUUID(), CAMP = randomUUID();
 const SPEC = "7d0a0000-0000-4000-8000-0000000000e1";
 const AUD = "7d0a0000-0000-4000-8000-0000000000a1";
-const AUD2 = "7d0a0000-0000-4000-8000-0000000000a2";
 const CR = "7d0a0000-0000-4000-8000-0000000000c1";
 const KEY = (n: number) => `snap-key-${String(n).padStart(8, "0")}`;
 const aud = (id = AUD, over: object = {}) => ({ id, client: CLIENT,
@@ -65,8 +64,6 @@ async function ready(o: Opts = {}, auds = [aud()]) {
 const run = (x: Awaited<ReturnType<typeof ready>>, n: number,
   sp: unknown = spec()) => x.r.connector.createCampaign(x.w, CLIENT,
   { idempotencyKey: KEY(n), spec: sp } as never) as Promise<any>;
-const none = (x: Awaited<ReturnType<typeof ready>>) =>
-  expect(x.s.posts).toHaveLength(0);
 
 describe("a campaign Snapchat made live, whose pause fails", () => {
   it("is not said to be paused", async () => {

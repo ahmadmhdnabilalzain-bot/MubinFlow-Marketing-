@@ -51,7 +51,6 @@ import { CARDS, cardDeps } from './card-deps.mjs';
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['picture-place', 'picture-product'];
 
-const list = (v) => (Array.isArray(v) ? v : []);
 export { conceptOf };
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');

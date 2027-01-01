@@ -12,5 +12,3 @@ export function fitCamera(camera, aspect, content, margin = 1.08) {
   const h = 2 * t * camera.position.z;
   return { w: h * aspect, h, dist: camera.position.z };
 }
-
-export const isPortrait = () => innerHeight > innerWidth * 1.1;

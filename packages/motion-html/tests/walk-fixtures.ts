@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { deflateSync } from "node:zlib";
-import { brand, brandAr } from "./fixtures";
+import { brand } from "./fixtures";
 import { marketingDeriveCues, type MarketingWalkthroughInput }
   from "../src";
 
@@ -103,5 +103,3 @@ export function validSpec(lang: "en" | "ar", files: [string, string],
   parsed.audio.cues = marketingDeriveCues(parsed);
   return parsed;
 }
-
-export const brands = { en: brand, ar: brandAr };

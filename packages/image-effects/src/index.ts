@@ -26,7 +26,6 @@ export {
 export type { MarketingRaster } from './raster';
 export { marketingRender } from './render';
 export { marketingSampleScene } from './sample';
-export { marketingControlActs, marketingExportsOf } from './check';
 export {
   IMAGE_LOOK_SLUGS, MARKETING_WEB_BLOCKS,
 } from './web-blocks';

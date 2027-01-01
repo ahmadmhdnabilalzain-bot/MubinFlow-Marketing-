@@ -1,6 +1,7 @@
 // A reel's still whose answer is lost: the piece is held on its row; one
 // goOn on it buys the still once more and the order is delivered; with
 // no answer nothing is bought; settled leaves the reel out.
+import './lib/own-site-live.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { liftsKept, lostStill } from './lib/lost-still-kit.mjs';

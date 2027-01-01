@@ -89,7 +89,6 @@ describe.skipIf(!has)("a cursor that stays inside its stage", () => {
   });
 });
 
-type Dom = { before: string; during: string; after: string };
 describe.skipIf(!has)("cursors that move page elements", () => {
   const run = <T,>(fn: string) => page.evaluate(fn) as Promise<T>;
   it("magnetic leans a button and puts it back", async () => {

@@ -78,7 +78,6 @@
   "In parallel. Start building the app. It will..",
   "-",
   10,
-  "apps/web/scripts/notify-live-run.ts",
   "test"
  ],
  [
@@ -321,7 +320,6 @@
   "make sure not a single sub session is left o..",
   "-",
   1,
-  "apps/web/scripts/notify-live-run.ts",
   "test"
  ],
  [
@@ -330,7 +328,6 @@
   "website / logo including (business cards, em..",
   "-",
   32,
-  "apps/web/scripts/u5-services-run.ts",
   "test"
  ],
  [

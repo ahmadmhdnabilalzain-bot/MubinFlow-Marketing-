@@ -1,4 +1,4 @@
-// Seeds the made-up clients of the host smoke run (tools/host-smoke.mjs)
+// Seeds the made-up clients of the host smoke run
 // in an empty database, each with its one website job, numbered as given
 // (`client=C-0001-J001`). Needs DATABASE_URL; the migrations have run.
 import { connectPg, openPgHost } from "@payroll/marketing-host-pg";

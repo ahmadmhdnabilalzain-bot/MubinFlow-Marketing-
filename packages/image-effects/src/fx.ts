@@ -62,18 +62,6 @@ export function grain(r: MarketingRaster, amount: number, seed = 1,
   });
 }
 
-/** Darkens toward the edges by `amount` (0..1). */
-export function vignette(r: MarketingRaster, amount: number):
-  MarketingRaster {
-  if (amount <= 0) return r;
-  const cx = r.width / 2, cy = r.height / 2;
-  return mapPixels(r, (x, y, c) => {
-    const d = Math.hypot((x - cx) / cx, (y - cy) / cy) / Math.SQRT2;
-    const k = 1 - amount * d * d;
-    return [c[0] * k, c[1] * k, c[2] * k];
-  });
-}
-
 /** A colour of hue h (0..1) at full saturation and value. */
 export function hue(h: number, s = 1, v = 1): Rgb {
   const k = (n: number): number => {

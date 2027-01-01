@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { memoryBook, scriptedNotifier, scriptedPort, scriptedDay,
-  quietDay, evaluate, watchPass, webhookNotifier, failuresByCause,
-  lapsing, vendorUse, queueView, unjoinedHealth } from "../src";
+  quietDay, evaluate, watchPass, webhookNotifier, 
+  unjoinedHealth } from "../src";
 
 const NOW = "2026-12-07T10:00:00.000Z";
 const later = (min: number) =>
@@ -108,20 +108,3 @@ describe("the webhook", () => {
   });
 });
 
-describe("the view", () => {
-  const s = scriptedDay(NOW);
-  it("counts failures by cause in the hour and the day", () => {
-    const c = failuresByCause(s);
-    expect(c[0]).toEqual({ cause: "vendor-refused", hour: 7, day: 7 });
-    expect(c.find((x) => x.cause === "vendor-timeout"))
-      .toMatchObject({ hour: 0, day: 1 });
-  });
-  it("marks the late queue, the refusing vendor, the lapsing", () => {
-    expect(queueView(s).find((q) => q.kind === "agent-run")!.late)
-      .toBe(true);
-    expect(vendorUse(s.vendors[0]!, NOW)).toBe("refusing");
-    expect(vendorUse(s.vendors[1]!, NOW)).toBe("ok");
-    expect(lapsing(s).map((g) => g.client))
-      .toEqual(["demo-garage", "demo-bakery"]);
-  });
-});

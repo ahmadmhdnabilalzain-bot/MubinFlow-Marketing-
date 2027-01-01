@@ -134,11 +134,6 @@
    "why": "ffmpeg decode to frames for the screen mock-up; no model call"
   },
   {
-   "path": "packages/motion-html/src/probe.ts",
-   "status": "not-claude",
-   "why": "ffmpeg or pixel work; no model call"
-  },
-  {
    "path": "packages/piece-make/src/ff.ts",
    "status": "not-claude",
    "why": "ffmpeg or pixel work; no model call"
@@ -167,21 +162,6 @@
    "path": "packages/scene-sequence/src/render.ts",
    "status": "not-claude",
    "why": "ffmpeg render of a scene sequence to a film; no model call"
-  },
-  {
-   "path": "packages/scroll-kit/live/address-bar.ts",
-   "status": "not-claude",
-   "why": "a test film for a browser run; no model call"
-  },
-  {
-   "path": "packages/scroll-kit/src/extract.ts",
-   "status": "not-claude",
-   "why": "web scroll assets for a page build; no model call"
-  },
-  {
-   "path": "packages/scroll-kit/src/seam.ts",
-   "status": "not-claude",
-   "why": "ffmpeg or pixel work; no model call"
   },
   {
    "path": "packages/sdf-solids/live/run.ts",
@@ -294,24 +274,9 @@
    "why": "names a contact sheet file; a model reads the note"
   },
   {
-   "path": "tools/live/frame-rate/proof.mjs",
-   "status": "not-claude",
-   "why": "draws test-pattern frames for the rate proof; no model call"
-  },
-  {
-   "path": "tools/film-long-proof.mjs",
-   "status": "not-claude",
-   "why": "grabs the last frame for a proof; no model call"
-  },
-  {
    "path": "tools/lib/captions-run.mjs",
    "status": "not-claude",
    "why": "grabs one frame for a proof; no model call"
-  },
-  {
-   "path": "tools/lib/export-probe.mjs",
-   "status": "not-claude",
-   "why": "reads a frame header of an export; no model call"
   },
   {
    "path": "tools/lib/genfilm-proof-doors.mjs",
@@ -329,11 +294,6 @@
    "why": "crop of an Arabic caption only (4na)"
   },
   {
-   "path": "tools/lib/pace-review.mjs",
-   "status": "not-claude",
-   "why": "measures frame change in code; no model call"
-  },
-  {
    "path": "tools/lib/people-size.mjs",
    "status": "not-claude",
    "why": "scales one still picture up; no film and no model call"
@@ -342,11 +302,6 @@
    "path": "tools/lib/reframe.mjs",
    "status": "not-claude",
    "why": "makes a test frame; no model call"
-  },
-  {
-   "path": "tools/lib/shaders-beat.mjs",
-   "status": "notes",
-   "why": "code pixel check; judge gets the film note"
   },
   {
    "path": "tools/lib/social-calendar-dry-agents.mjs",
@@ -399,54 +354,9 @@
    "why": "cuts a poster frame for the page; no model is shown it"
   },
   {
-   "path": "tools/live/parity-image-look.mjs",
-   "status": "not-claude",
-   "why": "makes a test picture; no model call"
-  },
-  {
-   "path": "tools/live/parity-mockup-still.mjs",
-   "status": "not-claude",
-   "why": "makes a test picture; no model call"
-  },
-  {
-   "path": "tools/live/web-reach-bake/proof.mjs",
-   "status": "not-claude",
-   "why": "hashes frames to prove a clip moves; no model call"
-  },
-  {
-   "path": "tools/props-3d.mjs",
-   "status": "not-claude",
-   "why": "ffmpeg or pixel work; no model call"
-  },
-  {
-   "path": "tools/shaders-beat.mjs",
-   "status": "notes",
-   "why": "rival film goes to the judge as its note"
-  },
-  {
-   "path": "tools/social-3d-live.mjs",
-   "status": "not-claude",
-   "why": "makes a stand-in plate frame with ffmpeg; no model call"
-  },
-  {
-   "path": "tools/social-design-live.mjs",
-   "status": "not-claude",
-   "why": "makes one plate image with ffmpeg; no model sees a film cut"
-  },
-  {
-   "path": "tools/social-video-live.mjs",
-   "status": "notes",
-   "why": "live proof prints the sheet path; a model gets the note, not frames"
-  },
-  {
    "path": "tools/visit-shots.mjs",
    "status": "not-claude",
    "why": "pictures of a website visit; no model call"
-  },
-  {
-   "path": "tools/lib/genfilm-standins.mjs",
-   "status": "not-claude",
-   "why": "a grey stand-in picture; no model judges it"
   },
   {
    "path": "tools/lib/social-genfilm-block.mjs",
@@ -474,11 +384,6 @@
    "why": "the reduced-motion still for the site; no model is given it"
   },
   {
-   "path": "tools/walk-live.mjs",
-   "status": "not-claude",
-   "why": "shrinks filed still pictures for the proof folder"
-  },
-  {
    "path": "packages/video-tools/src/stills.ts",
    "status": "not-claude",
    "why": "closed: order_pictures refuses sheet and still (4ox)"
@@ -492,6 +397,31 @@
    "path": "tools/talk-probes/card-preview.mjs",
    "status": "not-claude",
    "why": "draws a one-colour stand-in picture with ffmpeg; no model call"
+  },
+  {
+    "path": "packages/motion-html/src/probe.ts",
+    "status": "not-claude",
+    "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+    "path": "tools/lib/export-probe.mjs",
+    "status": "not-claude",
+    "why": "reads a frame header of an export; no model call"
+  },
+  {
+    "path": "tools/props-3d.mjs",
+    "status": "not-claude",
+    "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "tools/lib/shaders-beat.mjs",
+   "status": "notes",
+   "why": "code pixel check; judge gets the film note"
+  },
+  {
+   "path": "tools/shaders-beat.mjs",
+   "status": "notes",
+   "why": "rival film goes to the judge as its note"
   }
  ]
 }

@@ -1,4 +1,4 @@
-// The five things the host smoke run proves (tools/host-smoke.mjs), each
+// The five things the host smoke run proves, each
 // a phase over the same database, orders and hosts.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';

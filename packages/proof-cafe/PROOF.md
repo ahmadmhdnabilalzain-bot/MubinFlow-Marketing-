@@ -12,8 +12,6 @@ Build and look:
     P="$PWD/packages/proof-cafe"
     pnpm --filter ./packages/site-judge judge \
       "$P/dist" --out "$P/.cache/judge"
-    pnpm --filter ./packages/proof-cafe exec tsx scripts/throttled.ts
-    pnpm --filter ./packages/proof-cafe exec tsx scripts/story-shots.ts
 
 ## What it is
 
@@ -68,7 +66,7 @@ Build and look:
 Site-judge (software GL, desktop 1440 by 900, phone 390 by 844, home
 page, video on; the desktop scroll runs through the whole pinned
 story). Throttled phone: 390 by 844, CPU 4x, 1.6 Mbps down, 150 ms
-round trip, own script `scripts/throttled.ts` (INP from
+round trip, a script since removed (INP from
 PerformanceObserver `event`, durationThreshold 16, after a key press,
 a Tab and a click; 0 means no interaction reached the threshold).
 

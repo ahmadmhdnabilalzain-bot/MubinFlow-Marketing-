@@ -19,7 +19,6 @@ import { rowClosed } from './talk-row.mjs';
 import { noteTalk } from './talk-unfinished.mjs';
 import { withUsage } from './usage.mjs';
 
-const list = (v) => (Array.isArray(v) ? v : []);
 export const CHANNEL = 'contact-check';
 export const SPECIALIST = 'cro-specialist';
 const ASK = `${CHANNEL}:ask:`;

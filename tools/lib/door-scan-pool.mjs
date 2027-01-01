@@ -16,9 +16,9 @@ export const NOT_POOL_SERVICE = {
   "tools/lib/fal-scribe.mjs": "the speech vendor's name",
   "tools/cost-report.mjs": "a report row label",
   "packages/connect-google/src/ga4-report.ts": "a Google API name",
+  "packages/connect-google/src/gtm-read.ts": "a Google API name",
   "packages/connect-google/src/gsc-inspect.ts": "a Google API name",
   "packages/connect-google/src/gsc-query.ts": "a Google API name",
-  "packages/connect-google/src/gtm-read.ts": "a Google API name",
   "packages/marketing/src/marketing/services/survey-map.ts":
     "page words a survey looks for",
   "apps/web/src/server/signup-world.ts": "a signup form field",
@@ -65,13 +65,12 @@ export function unknownServices(root, check) {
  * that defaults a service is a fault. */
 const WEB = "the website design library: website work only";
 const WEBSITE_ONLY = ["template-art", "cd-judge", "mockup-beat",
-  "effects-imagery", "pack-beat", "effects-beat", "floor-gate",
-  "media-review", "props-judge", "scenes-judge", "interface-beat",
-  "templates-beat", "cursors-beat", "concept-bench", "app-art",
-  "shaders-beat", "floor-all", "effects-imagery-judge"];
-const ONE = { "scheduler-scenario": "social-campaigns",
-  "floor-social": "social-content", "logo-beat": "logo-and-identity",
-  "logo-live-run": "logo-and-identity", "card-art": "logo-and-identity" };
+  "pack-beat", "effects-beat", "floor-gate", "media-review",
+  "concept-bench", "floor-all", "effects-imagery-judge",
+  "props-judge", "scenes-judge", "cursors-beat", "shaders-beat"];
+const ONE = { "floor-social": "social-content",
+  "logo-beat": "logo-and-identity",
+  "logo-live-run": "logo-and-identity" };
 export const SERVICE_BY_PATH = {
   ...Object.fromEntries(WEBSITE_ONLY.map((n) => [`tools/${n}.mjs`,
     ["website", WEB]])),

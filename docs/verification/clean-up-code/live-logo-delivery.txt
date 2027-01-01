@@ -1,0 +1,51 @@
+$ node --import tsx tools/logo-live-run.mjs --dry --out <dir>
+head 64d67a7990 + the --dry fix, 2026-12-31T23:47:02Z. Stand-in agents; no paid 
+call.
+
+== before payment (nothing may run): payment:waiting-client -> next: payment
+payment asked: {"ok":true,"session":"cs_test_logo_1","url":"https://checkout.str
+ipe.test/c/cs_test_logo_1"} (full amount, no deposit)
+forged call-back: {"paid":false,"why":"bad-signature: The call-back is not signe
+d."}
+signed Stripe test event: {"paid":true,"event":"evt_test_logo_1","record":{"orde
+r":"logo-cafe-1","paid":true,"event":{"id":"evt_test_logo_1","amount":150000,"cu
+rrency":"AED","at":"2026-12-31T23:47:06.247Z"}}}
+
+== after payment: the logo brief and five routes: L1:brief:done, L1:routes:done,
+ pick:waiting-client -> next: pick
+routes: Route 0; Route 1; Route 2; Route 3; Route 4
+client asks for five more -> {"ok":true}
+
+== the second set of five: L1:routes-more:done, pick:waiting-client -> next: pic
+k
+set 2: Route 0; Route 1; Route 2; Route 3; Route 4
+client asks for a third set -> {"ok":false,"code":"no-third-set","message":"no t
+hird set: adjust one concept (4rq)"}
+
+== feedback: one route adjusted: L1:adjust:done, pick:waiting-client -> next: pi
+ck
+pick changed after 2 minutes: {"ok":true}
+
+== inside the five minutes: no work starts: pick:waiting-client -> next: pick
+a change at 6 minutes: {"ok":false,"code":"pick-locked","message":"the pick is l
+ocked after 5 minutes (4rn)"}
+
+== pick locked: kit, gates, approval: L1:kit:done, L1:kit-gates:done, L1:approva
+l:done, review:waiting-client -> next: review
+rounds: {"ok":true}
+
+== revision and correction, kit rebuilt: L1:fix:done, L1:revise:done, L1:kit:2:d
+one, L1:kit-gates:2:done, L1:approval:2:done, review:waiting-client -> next: rev
+iew
+
+== accepted: delivery: L1:delivery:done -> next: done
+
+model calls: 0; cost USD 0.0000 (cap 3); models:
+LIVE RUN COMPLETE
+exit=0
+== the delivered zip
+zip opens
+   160343  2026-01-01 00:00   print/card-editable.idml
+  5038737                     288 files
+idml opens
+application/vnd.adobe.indesign-idml-package

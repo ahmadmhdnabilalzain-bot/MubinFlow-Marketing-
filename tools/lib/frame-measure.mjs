@@ -84,16 +84,6 @@ export async function measureRate(cls, file, holds) {
   return judge(cls, f.times, f.changed, holds);
 }
 
-/** Refuses a file outside its class, naming the span. */
-export async function assertFileRate(cls, file, holds) {
-  const v = await measureRate(cls, file, holds);
-  if (!v.ok) {
-    throw new Error(`${path.basename(file)} is outside the ${cls} frame `
-      + `rate: ${v.faults.join('; ')}`);
-  }
-  return v;
-}
-
 if (process.argv[1] && import.meta.url.endsWith(
   path.basename(process.argv[1]))) {
   const [cls, file] = process.argv.slice(2);

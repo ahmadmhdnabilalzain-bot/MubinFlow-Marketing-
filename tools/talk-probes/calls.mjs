@@ -1,5 +1,5 @@
-// The one counter every probe's model stand-in is wrapped in. Under
-// tools/collect-talks.mjs each answered call is written beside the moves
+// The one counter every probe's model stand-in is wrapped in. While
+// talks are collected each answered call is written beside the moves
 // of the talks, in the order they happen, with the size of what it was
 // given and gave; otherwise it does nothing.
 import 'tsx';

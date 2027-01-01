@@ -53,9 +53,6 @@ async function settle(at, had, look) {
     + 'nothing is bought again');
 }
 
-/** The slot of the paid call under way, or undefined. */
-export const slotNow = () => slots.getStore()?.slot;
-
 /** The slot with its order's folder: the same card of two orders is two. */
 export function slotPlace() {
   const at = slots.getStore();

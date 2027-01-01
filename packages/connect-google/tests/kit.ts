@@ -44,5 +44,3 @@ export async function rig(on: Service[] = ["places", "youtube",
     cap: minted.capabilities.adapter, holder: "operator", slots };
   return { key, keys, options: { keys, ...more } as GoogleOptions };
 }
-
-export const header = (r: HttpRequest, n: string) => r.headers[n];

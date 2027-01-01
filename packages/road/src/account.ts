@@ -49,4 +49,3 @@ export function accountBook() {
     },
   };
 }
-export type AccountBook = ReturnType<typeof accountBook>;

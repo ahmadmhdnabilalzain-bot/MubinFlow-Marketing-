@@ -8,7 +8,6 @@ export { marketingRenderer, marketingLoopAngle,
 export { marketingMountShader, type MarketingMounted,
   type MarketingMountOptions, type MarketingShaderMode }
   from "./runtime";
-export { MarketingShader, type MarketingShaderProps } from "./react";
 export { marketingShaderCatalogue, type MarketingShaderRow }
   from "./catalogue";
 export { createSceneVariables, type SceneVariableDef,

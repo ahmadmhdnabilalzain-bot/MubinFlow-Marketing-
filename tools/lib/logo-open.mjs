@@ -21,6 +21,8 @@ const FORMATS = {
   pdf: (b) => at(b, 0, '%PDF') && b.includes('%%EOF'),
   eps: starts('%!PS'), ico: starts('\x00\x00\x01\x00'),
   docx: starts('PK'), pptx: starts('PK'),
+  // InDesign's package: a zip that names its own type first
+  idml: (b) => at(b, 0, 'PK') && b.includes('vnd.adobe.indesign-idml'),
   svg: (b) => /<svg[\s>]/.test(b.toString()) && !!viewBoxOf(b.toString()),
   html: (b) => /<[a-z!]/i.test(b.toString()), json, webmanifest: json,
   xml: (b) => b.toString().startsWith('<?xml'),

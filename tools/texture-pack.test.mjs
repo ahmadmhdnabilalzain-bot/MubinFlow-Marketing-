@@ -14,7 +14,7 @@ import { decodePng, encodePng } from './lib/texture/png.mjs';
 import { seamScore, seamOk, SEAM_LIMIT } from './lib/texture/seam.mjs';
 import { zipFiles, unzip } from './lib/texture/zip.mjs';
 import { LICENCE } from './lib/texture/pack.mjs';
-import { PALETTE, oklch } from './lib/texture/colour.mjs';
+import { PALETTE } from './lib/texture/colour.mjs';
 import { buildTex, renderFrame } from './lib/texture/render.mjs';
 import { parseArgs } from './texture-pack.mjs';
 
@@ -226,18 +226,6 @@ test('4oa: licence is ours, CC0 style, and makes no compliance claim',
     assert.match(LICENCE, /no\s+photograph/i);
     assert.doesNotMatch(LICENCE, /certif|complian|regulator|approved/i);
   });
-
-test('4oa: the palette matches the site tokens', () => {
-  const css = fs.readFileSync(path.join(ROOT,
-    'site-v2/src/css/tokens.css'), 'utf8');
-  for (const [name, key] of [['ink', 'ink'], ['paper', 'paper'],
-    ['mark', 'mark'], ['ink-2', 'ink2']]) {
-    const m = css.match(new RegExp(`--${name}: oklch\\(([^)]+)\\)`));
-    assert.ok(m, `token ${name}`);
-    const [L, C, H] = m[1].split(/\s+/).map(Number);
-    assert.deepEqual(PALETTE[key], oklch(L, C, H), name);
-  }
-});
 
 test('4oa: the preview renders, moves with the light, and loops', () => {
   const r = RECIPES.find((x) => x.id === 'copper-hammered');

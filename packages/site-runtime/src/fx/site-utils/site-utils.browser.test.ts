@@ -166,23 +166,19 @@ for (const [label, w, h] of [["1440", 1440, 900], ["375", 375, 700]] as
       await shot(p, `squircle-${label}.png`);
       await p.context().close();
     });
-    it("exit prompt stays silent until consent is decided", async () => {
+    it("exit prompt shows once on the first exit", async () => {
       const p = await open(w, h);
       const leave = (): Promise<void> => p.evaluate(() => {
         document.dispatchEvent(new MouseEvent("mouseout",
           { clientY: 0, relatedTarget: null }));
       });
-      await leave();
-      const before = await p.evaluate(() =>
+      const seen = (): Promise<number> => p.evaluate(() =>
         (window as unknown as { __su: { exits: number } }).__su.exits);
-      await p.click("#accept");
+      expect(await seen()).toBe(0);
       await leave();
       await leave();
-      const after = await p.evaluate(() =>
-        (window as unknown as { __su: { exits: number } }).__su.exits);
-      expect(before).toBe(0); expect(after).toBe(1);
-      note(`${label}: exit prompts before consent ${before}, after the `
-        + `choice and two exits ${after}`);
+      expect(await seen()).toBe(1);
+      note(`${label}: exit prompts after two exits ${await seen()}`);
       await shot(p, `exit-${label}.png`);
       await p.context().close();
     });

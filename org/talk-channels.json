@@ -259,32 +259,6 @@
    ]
   },
   {
-   "id": "templates-beat",
-   "road": "tools",
-   "gate": "tools",
-   "built": true,
-   "opener": "creative-director",
-   "answerer": "web-developer",
-   "confirm": "the judge sees the mended template: settled or open",
-   "sites": [
-    "tools/templates-beat.mjs",
-    "tools/lib/pair-talk.mjs"
-   ]
-  },
-  {
-   "id": "interface-beat",
-   "road": "tools",
-   "gate": "tools",
-   "built": true,
-   "opener": "creative-director",
-   "answerer": "web-developer",
-   "confirm": "the next blind verdict: settled or open",
-   "sites": [
-    "tools/interface-beat.mjs",
-    "tools/lib/pair-talk.mjs"
-   ]
-  },
-  {
    "id": "loop-review",
    "road": "tools",
    "gate": "tools",
@@ -337,7 +311,6 @@
     "tools/lib/prompt-set.mjs",
     "tools/lib/prompt-write.mjs",
     "tools/lib/card-prompt-write.mjs",
-    "tools/prompt-set.mjs",
     "tools/lib/gen-loop-rules.mjs"
    ]
   },
@@ -757,7 +730,6 @@
    "confirm": "the reader confirms nothing is lost",
    "sites": [
     "tools/lib/document-sheet.mjs",
-    "tools/lib/document-read.mjs",
     "tools/lib/document-sheet-talk.mjs"
    ]
   },
@@ -858,7 +830,6 @@
    "confirm": "the judge sees the mended piece: settled or open",
    "sites": [
     "tools/lib/logo-pair.mjs",
-    "packages/image-effects/live/beat.mjs",
     "tools/logo-beat.mjs",
     "tools/pack-beat.mjs",
     "tools/lib/pair-talk.mjs",
@@ -1057,7 +1028,6 @@
     "packages/marketing/src/marketing/services/talks-s.ts",
     "tools/lib/adjust-check.mjs",
     "packages/domain-connect/src/guide-talk.ts",
-    "packages/runner/src/guide-agents.ts",
     "tools/lib/delivery-cli.mjs"
    ]
   },
@@ -1237,24 +1207,17 @@
    "why": "measures our library or bench; no maker is answered in the run",
    "files": [
     "packages/site-workspace/starters/cap-aiux-starter/src/mock/turn.js",
-    "tools/lib/talk-report.mjs",
     "tools/cd-judge.mjs",
     "tools/concept-bench.mjs",
     "tools/converge-replay.mjs",
     "tools/floor-social.mjs",
     "tools/props-judge.mjs",
-    "tools/seat-sees-website-live.mjs",
     "tools/logo-live-run.mjs",
     "tools/lead/replay.mjs",
     "tools/lib/bar-fresh.mjs",
     "tools/lib/bar-judge.mjs",
     "tools/lib/live-run-exec.mjs",
     "tools/lib/sector-bar-seats-testkit.mjs",
-    "apps/web/scripts/live-chat-player.ts",
-    "apps/web/scripts/live-security.ts",
-    "apps/web/scripts/measure-picture-tokens.ts",
-    "apps/web/scripts/shoot-tiktok-choices.ts",
-    "apps/web/scripts/u5-guard.ts",
     "packages/e2e-agency/src/practice/ask.ts",
     "packages/e2e-agency/src/practice/converse.ts",
     "packages/e2e-agency/src/practice/planted.ts",
@@ -1265,17 +1228,7 @@
     "packages/pilot/src/real.ts",
     "tools/lib/live-run-table.mjs",
     "tools/lib/live-run.mjs",
-    "tools/lib/social-rehearsal.mjs",
-    "tools/live/limits-proof.mjs",
-    "tools/live/web-b-adapt/live.mjs",
-    "tools/live/web-media/live.mjs",
-    "tools/result-lessons-dry-run.mjs",
-    "tools/seat-sees-social-live.mjs",
-    "tools/social-order-live.mjs",
     "tools/talk-probes/loop-review.mjs",
-    "tools/web-orders-live.mjs",
-    "tools/web-reach-bake-live.mjs",
-    "tools/rule-reach.mjs",
     "tools/social-briefing-ask.mjs"
    ]
   },
@@ -1344,7 +1297,6 @@
     "packages/marketing/src/marketing/services/scene-chat.ts",
     "packages/marketing/src/marketing/services/toolhost-intake.ts",
     "packages/worker-service/src/social-direction.ts",
-    "tools/client-profile.mjs",
     "tools/lib/client-dossier-store.mjs",
     "tools/lib/client-dossier.mjs",
     "tools/lib/logo-adjust.mjs",
@@ -1358,8 +1310,6 @@
   {
    "why": "test-practice harness or road proof; not an agency agent",
    "files": [
-    "tools/fal-proof.mjs",
-    "tools/social-seat-live.mjs",
     "packages/e2e-agency/src/practice/client.ts",
     "packages/e2e-agency/src/practice/compare.ts",
     "packages/e2e-agency/src/practice/judge.ts",
@@ -1380,7 +1330,6 @@
     "only names a door in code; no agent is reached"
    ],
    "files": [
-    "tools/lib/talk-report.mjs",
     "packages/connect-crm/src/zoho-token.ts",
     "packages/connect-meta/src/ad-library.ts",
     "packages/connect-shopify/src/read.ts",
@@ -1400,7 +1349,6 @@
     "packages/media-gen/src/film-chain.ts",
     "packages/media-gen/src/runpod-studio-film.ts",
     "packages/piece-make/src/live-takes.ts",
-    "packages/scroll-kit/src/runtime/scrub.cjs",
     "packages/site-deploy/src/adapters/cpanel.ts",
     "packages/site-deploy/src/switch/forms.ts",
     "packages/site-runtime/src/scroll/frame.ts",
@@ -1445,8 +1393,7 @@
     "tools/lib/site-build-setup.mjs",
     "tools/lib/social-layout.mjs",
     "tools/lib/social-order-seams.mjs",
-    "tools/lib/social-order-senior.mjs",
-    "tools/site-build-run.mjs"
+    "tools/lib/social-order-senior.mjs"
    ]
   },
   {
@@ -1457,11 +1404,7 @@
    "files": [
     "packages/marketing/src/marketing/services/flagger-text.ts",
     "packages/runner/src/sorter.ts",
-    "tools/app-art.mjs",
-    "tools/card-art.mjs",
-    "tools/effects-imagery.mjs",
     "tools/lib/logo-routes.mjs",
-    "tools/lib/meaning-pick.mjs",
     "tools/lib/motion-gemini.mjs",
     "tools/lib/sector-notes.mjs",
     "tools/motion-notes.mjs",
@@ -1490,6 +1433,7 @@
     "tools/talk-probes/comment-reading.mjs",
     "tools/talk-probes/copy-review.mjs",
     "tools/talk-probes/ruled-app-judging.mjs",
+    "tools/talk-probes/ruled-field-repair.mjs",
     "tools/talk-probes/ruled-copy-command.mjs",
     "tools/talk-probes/document-sheet.mjs",
     "tools/talk-probes/film-seats.mjs",
@@ -1509,8 +1453,6 @@
     "scripted"
    ],
    "files": [
-    "tools/count-talk-calls.mjs",
-    "tools/gen-loop-session-scenario.mjs",
     "tools/lib/app-look/standin.mjs",
     "tools/lib/comment-reading-cases.mjs",
     "tools/talk-probes/ruled-approval-seats.mjs",
@@ -1530,10 +1472,7 @@
     "tools/lib/told-testkit.mjs",
     "tools/lib/sector-bar-step-testkit.mjs",
     "tools/lib/social-layout-lift-cases.mjs",
-    "tools/lib/social-motion-files-film-cases.mjs",
-    "tools/meaning-check-scenario.mjs",
-    "tools/prompt-door-make-scenario.mjs",
-    "tools/prompt-door-scenario.mjs"
+    "tools/lib/social-motion-files-film-cases.mjs"
    ]
   }
  ]

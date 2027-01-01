@@ -15574,7 +15574,6 @@
    ],
    "also": [
     "packages/contract/tests/marketing-product-kept.test.ts",
-    "packages/media-gen/tests/retain.test.ts",
     "packages/contract/tests/marketing-product-ids.test.ts"
    ],
    "kinds": "all"
@@ -18188,9 +18187,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/social-chain/tests/chain.test.ts",
-    "packages/social-chain/tests/stops.test.ts",
-    "packages/social-chain/tests/ez.test.ts",
     "packages/e2e-agency/tests/agency.test.ts",
     "tools/rules-u07-b.test.mjs"
    ],
@@ -18212,8 +18208,7 @@
    "check": "code",
    "evidence": [
     "packages/ig-fetch/tests/source.test.ts",
-    "packages/ig-study/tests/list.test.ts",
-    "packages/social-chain/tests/chain.test.ts"
+    "packages/ig-study/tests/list.test.ts"
    ],
    "kinds": "all"
   },
@@ -19892,7 +19887,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs",
+    "tools/own-site-source.test.mjs",
     "tools/family-suite.test.mjs"
    ],
    "kinds": "all"
@@ -19911,7 +19906,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs"
+    "tools/own-site-source.test.mjs"
    ],
    "kinds": "all"
   },
@@ -19955,7 +19950,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs"
+    "tools/own-site-source.test.mjs"
    ],
    "kinds": "all"
   },
@@ -20037,8 +20032,7 @@
    "check": "code",
    "evidence": [
     "tools/services.test.mjs",
-    "apps/web/tests/plain-words.test.ts",
-    "site-v2/tests/site.test.mjs"
+    "apps/web/tests/plain-words.test.ts"
    ],
    "kinds": "seo-geo"
   },
@@ -20081,7 +20075,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs",
+    "tools/own-site-source.test.mjs",
     "tools/family-suite.test.mjs"
    ],
    "kinds": "all"
@@ -20105,7 +20099,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs",
+    "tools/own-site-source.test.mjs",
     "tools/family-suite.test.mjs"
    ],
    "kinds": "all"
@@ -20877,7 +20871,6 @@
    "check": "code",
    "evidence": [
     "packages/host-file/tests/folders.test.ts",
-    "packages/host-pg/tests/folders.test.ts",
     "packages/signup/tests/folder.test.ts"
    ],
    "kinds": "all"
@@ -21102,8 +21095,7 @@
    "check": "code",
    "evidence": [
     "tools/services.test.mjs",
-    "apps/web/tests/plain-words.test.ts",
-    "site-v2/tests/site.test.mjs"
+    "apps/web/tests/plain-words.test.ts"
    ],
    "kinds": "seo-geo"
   },
@@ -21308,8 +21300,7 @@
    "check": "code",
    "evidence": [
     "tools/services.test.mjs",
-    "apps/web/tests/plain-words.test.ts",
-    "site-v2/tests/site.test.mjs"
+    "apps/web/tests/plain-words.test.ts"
    ],
    "kinds": "all"
   },
@@ -27824,8 +27815,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/web-fix-site.test.mjs",
-    "tools/web-rebuild.test.mjs"
+    "tools/web-fix-site.test.mjs"
    ],
    "kinds": "seo-geo"
   },
@@ -27839,11 +27829,13 @@
     "\"brief is fine\""
    ],
    "applies": [
-    "flow"
+    "process"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/own-site-brief-signoff.test.mjs"
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): one sign-off of our own old order, ",
+    "which is gone with it"
    ],
    "kinds": "all"
   },
@@ -28107,7 +28099,6 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/own-site-brief-v9.test.mjs",
     "tools/concept-gate-wiring.test.mjs"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
@@ -28134,7 +28125,6 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/own-site-brief-v9.test.mjs",
     "tools/review-own-site-4.test.mjs"
    ],
    "kinds": "all"
@@ -28609,7 +28599,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/site-social-links.test.mjs"
+    "tools/site-build-social.test.mjs"
    ],
    "kinds": "all"
   },
@@ -29275,8 +29265,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/image-effects/tests/round2-spend.test.ts",
-    "packages/scene-kit/tests/round2-spend.test.ts"
+    "tools/spend-rule.test.mjs",
+    "packages/media-gen/tests/routed.test.ts"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
   },

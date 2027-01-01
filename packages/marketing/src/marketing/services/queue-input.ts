@@ -12,9 +12,6 @@ import { MARKETING_CARD_ISSUE } from "./input";
 
 const session = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$/);
 const client = MarketingClientId;
-const free = (max: number) => z.string().min(1).max(max)
-  .refine((v) => !marketingLooksLikeCardNumber(v),
-    { message: MARKETING_CARD_ISSUE });
 const shown = z.array(z.strictObject({ action: Id, hash: MarketingHash }));
 
 /** Whose queue to read; an operator may leave the client out. */

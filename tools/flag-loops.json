@@ -187,10 +187,6 @@
   {"loop": "i < task.length && ok",
    "ends": ["the count in its head rises each pass: i"]}
  ],
- "packages/site-look/src/audit-run.ts": [
-  {"loop": "todo.length > 0 && out.length < 10",
-   "ends": ["each pass takes one off the queue, or ends at its limit"]}
- ],
  "packages/site-runtime/src/web-b/loader/progress.ts": [
   {"loop": "u !== undefined",
    "ends": ["each pass takes one off the queue, or ends at its limit"]}
@@ -248,10 +244,6 @@
   {"loop": "talks[i]!.state !== \"confirmed\"",
    "ends": ["move files a turn or throws; a ruling not had by both throws in",
      "up()"]}
- ],
- "tools/health-while-checking.mjs": [
-  {"loop": "!done",
-   "ends": ["a measuring tool: done is set when the checked run ends"]}
  ],
  "tools/lib/adjust-check.mjs": [
   {"loop": ["kind === 'ruled' && !(words(ruled) && typeof ruled.stands",
@@ -324,13 +316,6 @@
  "tools/lib/lift-ask.mjs": [
   {"loop": "n < 2 && !rows",
    "ends": ["two asks at once, the count in its head; then the clock"]}
- ],
- "tools/lib/load-engine.mjs": [
-  {"loop": ["this.nextArrival < this.arrivals.length &&",
-     "this.arrivals[this.nextArrival].at <= this.T"],
-   "ends": ["the count in its head rises each pass: this.nextArrival"]},
-  {"loop": "await this.claims()",
-   "ends": ["a load test: every pass claims a job and the jobs are finite"]}
  ],
  "tools/lib/lost-still-kit.mjs": [
   {"loop": "d < n && !(await run.state())?.delivered",
@@ -411,10 +396,6 @@
   {"loop": "j.why.length && tries < VERSIONS - 1",
    "ends": ["the count in its head rises each pass: tries"]}
  ],
- "tools/lib/social-rehearsal.mjs": [
-  {"loop": "i < 60 && idle < 4",
-   "ends": ["the count in its head rises each pass: i"]}
- ],
  "tools/lib/social-storyboard.mjs": [
   {"loop": "!got.ok && n < 2",
    "ends": ["the count in its head rises each pass: n"]}
@@ -461,14 +442,6 @@
   {"loop": "!lockRun(file)",
    "ends": ["a time limit in the loop throws"]}
  ],
- "tools/live/web-blocks/adapters-web-b.ts": [
-  {"loop": "i < 40 && !seen",
-   "ends": ["the count in its head rises each pass: i"]}
- ],
- "tools/live/web-gap-ban-fit-b/proof.mjs": [
-  {"loop": "t < 9000 && still < 600",
-   "ends": ["the count in its head rises each pass: t"]}
- ],
  "tools/logo-beat.mjs": [
   {"loop": "t",
    "ends": ["each pass takes one off the queue, or ends at its limit"]}
@@ -476,26 +449,6 @@
  "tools/pack-beat.mjs": [
   {"loop": "t",
    "ends": ["each pass takes one off the queue, or ends at its limit"]}
- ],
- "tools/site-build-run.mjs": [
-  {"loop": "BOUND.includes(step)",
-   "ends": ["a step that did not move the order returns"]}
- ],
- "tools/social-design-live.mjs": [
-  {"loop": "i < 4 && !(rec = await state()).done",
-   "ends": ["the count in its head rises each pass: i"]}
- ],
- "tools/social-film-live.mjs": [
-  {"loop": "i < 10 && !(rec = await state()).done",
-   "ends": ["the count in its head rises each pass: i"]}
- ],
- "tools/social-order-scenario.mjs": [
-  {"loop": "i < 12 && !(await state()).done",
-   "ends": ["the count in its head rises each pass: i"]}
- ],
- "tools/social-video-live.mjs": [
-  {"loop": "i < 10 && !(rec = await state()).done",
-   "ends": ["the count in its head rises each pass: i"]}
  ],
  "tools/talk-probes/picture-judge.mjs": [
   {"loop": "n < 6 && !order.signed.includes(STEP)",
@@ -508,9 +461,5 @@
  "tools/lib/lost-cut-testkit.mjs": [
   {"loop": "writes.length",
    "ends": ["each pass takes one off the list"]}
- ],
- "tools/talk-row.mjs": [
-  {"loop": "queue.length",
-   "ends": ["each pass takes one off the queue"]}
  ]
 }

@@ -58,7 +58,7 @@ export function writeIdml(t: Template): Buffer {
     { name: "designmap.xml", data: buf(map) },
     { name: "Resources/Graphic.xml", data: buf(graphicXml(t.swatches)) },
     { name: "Resources/Fonts.xml", data: buf(fontsXml(fonts)) },
-    { name: "Resources/Styles.xml", data: buf(stylesXml(t.styles, t.rtl)) },
+    { name: "Resources/Styles.xml", data: buf(stylesXml(t.styles)) },
     { name: "Resources/Preferences.xml", data: buf(prefsXml(t)) },
     { name: "XML/Tags.xml", data: buf(tagsXml()) },
     { name: "XML/BackingStory.xml", data: buf(backingXml()) },

@@ -4,7 +4,6 @@
 // its own review. `ORG23_WALK=<file>` also writes what happened.
 import { writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import {
@@ -15,8 +14,6 @@ import {
 vi.mock("../../../../../org/prices.json", () =>
   import("../../../../engine/tests/marketing/frozen-prices.json"));
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
-  "../../../../..");
 const WALKS = [
   { agent: "film-editor", artifact: "grade-pass", key: "k1" },
   { agent: "social-media-manager", artifact: "community-rules" },

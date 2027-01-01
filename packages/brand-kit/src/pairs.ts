@@ -28,10 +28,3 @@ export function pickText(r: Step[], ground: string,
   if (reads.length === 0) return null;
   return reads.reduce((a, b) => (a.wcag <= b.wcag ? a : b));
 }
-
-/** Every step of the ramp read against one ground, in ramp order. */
-export function readRamp(r: Step[], ground: string,
-  use: LcUse = "body"): (PairRead & { step: string })[] {
-  return r.map((s) => ({ ...readPair(s.hex, ground, use),
-    step: s.name }));
-}

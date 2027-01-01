@@ -11,8 +11,6 @@ import {
 import type { MarketingEngine } from './types';
 
 const BAYER2 = [[0, 2], [3, 1]];
-const BAYER4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9],
-  [15, 7, 13, 5]];
 const bayerN = (n: number): number[][] => {
   if (n === 2) return BAYER2;
   const h = bayerN(n / 2), m = n / 2;
@@ -83,7 +81,6 @@ const STYLES: Record<string, string> = { 'Bayer 2x2': 'bayer2',
   'Bayer 4x4': 'bayer4', 'Bayer 8x8': 'bayer8', 'Floyd-Steinberg': 'floyd',
   Atkinson: 'atkinson', Sierra: 'sierra', Random: 'random',
   'Interleaved noise': 'gradient', Halftone: 'halftone' };
-export const MARKETING_DITHER_STYLES = Object.keys(STYLES);
 
 function dithered(src: MarketingRaster, p: Parameters<MarketingEngine>[1],
   px: number): MarketingRaster {

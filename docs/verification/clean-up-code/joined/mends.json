@@ -1,0 +1,949 @@
+{
+ "mends": [
+  {
+   "file": "tools/review-ci-legs.test.mjs",
+   "find": "'npm run test:files && npm run test:py'",
+   "replace": "'npm run test:py'"
+  },
+  {
+   "file": "packages/site-runtime/scripts/build-demo.ts",
+   "find": "import { consentPages } from \"./consent-page\";\n",
+   "replace": ""
+  },
+  {
+   "file": "packages/site-runtime/scripts/build-demo.ts",
+   "find": ",\n      join(root, \"demo\", \"consent.ts\")]",
+   "replace": "\n    ]"
+  },
+  {
+   "file": "packages/site-runtime/scripts/build-demo.ts",
+   "find": ",\n    ...consentPages };",
+   "replace": " };"
+  },
+  {
+   "file": "packages/site-runtime/scripts/build-demo.ts",
+   "find": [
+    "  copyFileSync(createRequire(import.meta.url).resolve(\n    \"vani",
+    "lla-cookieconsent/dist/cookieconsent.css\"),\n    join(OUT, \"cook",
+    "ieconsent.css\"));\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": "packages/shader-library/live/update-catalogue.ts",
+   "find": [
+    "\n      sourceOf(look.tech), \"packages/shader-library/src/looks/e",
+    "xport.ts\"]);"
+   ],
+   "replace": "\n      sourceOf(look.tech)]);"
+  },
+  {
+   "file": "tools/lib/held-roads-testkit.mjs",
+   "find": "import { repairField } from '../site-field-repair.mjs';\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/lib/held-roads-testkit.mjs",
+   "find": [
+    "function field() {\n  const dir = tmp();\n  const from = { en: '##",
+    " Old\\n\\nThe screens show a calendar.',\n    ar: '## قديم\\n\\nتع",
+    "رض الشاشات تقويمًا.' };\n  const copy = put(path.join(dir, 'docs',",
+    " 'website-copy.json'),\n    { envelope: {}, body: { pages: [{ engl",
+    "ish: from.en,\n      arabic: from.ar }] } });\n  const file = put(",
+    "path.join(dir, 'order.json'), { jobNumber: 'J1',\n    records: [{ ",
+    "artifact: 'website-copy', files: [copy] }] });\n  const text = { e",
+    "n: `## Who plans\\n\\n${'word '.repeat(25).trim()}`,\n    ar: '## ",
+    "من يخطط\\n\\nمدير تسويق واحد مع تطبيقنا.' };\n  let takes = 0;\n  ",
+    "let accepts = false;\n  const ctx = { order: {}, jobNumber: 'J1',",
+    "\n    cacheDir: path.join(dir, 'cache'),\n    seat: async ({ step,",
+    " task }) => {\n      if (step.startsWith('talk-have')) return had(",
+    "'I have it.');\n      if (step === 'talk-rule') return ruled('Name",
+    " who plans.', false);\n      if (step !== 'talk-field') {\n       ",
+    " return JSON.stringify({ ar: `${text.ar} ${takes}`,\n          en:",
+    " `${text.en} ${'more '.repeat(takes % 9)}`.trim(),\n          word",
+    "s: `Draft ${takes}.` });\n      }\n      const said = JSON.parse(s",
+    "ettledSaid(task));\n      if (!accepts) Object.assign(said.verdict",
+    "s[0], { settled: false,\n        words: 'Say who plans.' });\n    ",
+    "  return JSON.stringify(said);\n    } };\n  const gate = async () ",
+    "=> ({ approved: true, models: ['claude-x'] });\n  const run = (why",
+    ") => repairField(file, { name: 'x', why, from,\n    never: ['scree",
+    "n'], by: 'gulf-reader', said: 'mend it' }, { ctx, gate })\n    .ca",
+    "tch((e) => e);\n  // one passage a hold, so no ruling is met; a ne",
+    "w one at the close\n  return { hold: () => { accepts = false; take",
+    "s += 1;\n    return run(`hold ${takes}`); },\n  close: () => { acc",
+    "epts = true; takes += 1;\n    return run(`close ${takes}`); },\n  ",
+    "  rows: () => rowsAt(file) };\n}\n\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": "tools/lib/held-roads-testkit.mjs",
+   "find": [
+    "export const ROADS = { decision, floor, media, people, filmBar, pa",
+    "ge, field,\n  arabic };"
+   ],
+   "replace": [
+    "export const ROADS = { decision, floor, media, people, filmBar, pa",
+    "ge,\n  arabic };"
+   ]
+  },
+  {
+   "file": "tools/lib/limits-allow.mjs",
+   "find": "    ['client-docs.mjs', 'wordsOf(l).length > 2'],\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/lib/order-call-sites.mjs",
+   "find": [
+    "  ...['cursors-beat', 'effects-beat', 'interface-beat', 'logo-beat",
+    "',\n    'mockup-beat', 'pack-beat', 'shaders-beat', 'templates-bea",
+    "t',\n    'props-judge', 'scenes-judge', 'effects-imagery-judge'].m",
+    "ap"
+   ],
+   "replace": [
+    "  ...['effects-beat', 'interface-beat', 'templates-beat',\n    'ef",
+    "fects-imagery-judge'].map"
+   ]
+  },
+  {
+   "file": "packages/audio-check/package.json",
+   "find": [
+    "    \"test:py\": \"python3 -I -B -m pytest -q -p no:cacheprovider ",
+    "py\",\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": ".github/workflows/check.yml",
+   "find": "audio-check, captions",
+   "replace": "captions"
+  },
+  {
+   "file": "tools/lib/arabic-scope.mjs",
+   "find": "S(['tools/craft-sound-dry-run.mjs', ",
+   "replace": "S(["
+  },
+  {
+   "file": "tools/endless-loops.json",
+   "find": [
+    " \"packages/connect-wordpress/src/http.ts\":\n  [\"if (n > max) { ",
+    "await reader?.cancel()\"],\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": "tools/endless-loops.json",
+   "find": [
+    " \"packages/edit-remote/src/collect.ts\": [\"if (now() - t0 > limi",
+    "t)\"],\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": "tools/endless-loops.json",
+   "find": [
+    " \"packages/edit-remote/src/results.ts\": [\"if (i >= 3) throw e\"",
+    "],\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": "tools/endless-loops.json",
+   "find": [
+    " \"packages/edit-remote/src/runpod.ts\": [\"if (!cursor) return nu",
+    "ll\"],\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": "tools/endless-loops.json",
+   "find": " \"tools/interface-beat.mjs\": [\"if (i === 1) throw e\"],\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/endless-loops.json",
+   "find": [
+    " \"tools/lib/load-engine.mjs\": [\"if (to === null) return this\"]",
+    ",\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": "tools/flag-loops.json",
+   "find": [
+    " \"tools/lib/load-engine.mjs\": [\n  {\"loop\": [\"this.nextArriva",
+    "l < this.arrivals.length &&\",\n     \"this.arrivals[this.nextArri",
+    "val].at <= this.T\"],\n   \"ends\": [\"the count in its head rises",
+    " each pass: this.nextArrival\"]},\n  {\"loop\": \"await this.claim",
+    "s()\",\n   \"ends\": [\"a load test: every pass claims a job and t",
+    "he jobs are finite\"]}\n ],\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": "tools/judge-walk-unfed.json",
+   "find": " \"../cursors-beat\": \"outside lib, not fed\",\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/judge-walk-unfed.json",
+   "find": " \"../interface-beat\": \"outside lib, not fed\",\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/judge-walk-unfed.json",
+   "find": " \"../logo-beat\": \"outside lib, not fed\",\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/judge-walk-unfed.json",
+   "find": " \"../props-judge\": \"outside lib, not fed\",\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/judge-walk-unfed.json",
+   "find": " \"../shaders-beat\": \"outside lib, not fed\",\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/judge-walk-unfed.json",
+   "find": " \"../site-field-repair\": \"outside lib, not fed\",\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/judge-walk-unfed.json",
+   "find": " \"../templates-beat\": \"outside lib, not fed\",\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/fixtures/kept-looks.json",
+   "find": "  \"arabic-apply-record.mjs\": 1,\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/fixtures/browser-starts.json",
+   "find": "    \"packages/lottie-kit/live/play.ts\",\n",
+   "replace": ""
+  },
+  {
+   "file": "tools/open-talk-pieces.test.mjs",
+   "find": " 'social-rehearsal',\n",
+   "replace": "\n"
+  },
+  {
+   "file": "org/option-sites.json",
+   "find": [
+    "  {\n   \"dir\": \"tools\",\n   \"file\": \"drop-concepts.mjs\",\n",
+    "   \"export\": \"dropConcepts\",\n   \"keeps\": \"marketingShownOp",
+    "tions\",\n   \"shows\": \"the concepts the owner is shown; filed a",
+    "s a showing\"\n  },\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": "org/option-sites.json",
+   "find": [
+    "  {\n   \"dir\": \"packages/brand-kit/src\",\n   \"file\": \"lette",
+    "rforms.ts\",\n   \"export\": \"drawnOptions\",\n   \"why\": [\n   ",
+    " \"draws the marks; what is shown is kept at logo-routes\",\n    ",
+    "\"submit\"\n   ]\n  },\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": "tools/lib/order-call-sites.mjs",
+   "find": "'interface-beat', ",
+   "replace": ""
+  },
+  {
+   "file": "org/master-plan-map.json",
+   "find": "\"packages/image-score\", ",
+   "replace": ""
+  },
+  {
+   "file": "org/master-plan-map.json",
+   "find": "\"packages/business-kit/src/idml\", ",
+   "replace": ""
+  },
+  {
+   "file": "tools/lib/old-pool-allowed.mjs",
+   "find": " pages-gone\n",
+   "replace": "\n"
+  },
+  {
+   "file": "tools/lib/old-pool-allowed.mjs",
+   "find": " rule-hunt-words-find rule-net\n",
+   "replace": "\n"
+  },
+  {
+   "file": "tools/lib/old-pool-allowed.mjs",
+   "find": "\n    craft-cgi-vfx-dry-run`",
+   "replace": "`"
+  },
+  {
+   "file": "tools/paid-door-walk.test.mjs",
+   "find": "assert.equal(named.length, 5);",
+   "replace": "assert.equal(named.length, 4);"
+  },
+  {
+   "file": "tools/paid-door-walk.test.mjs",
+   "find": "assert.equal(named.length, 6);",
+   "replace": "assert.equal(named.length, 5);"
+  },
+  {
+   "file": "tools/lib/flow-map-reqs.mjs",
+   "find": [
+    "`${MK}job-launch.ts`, 'marketingAskAdjustment',\n      `${MT}job-l",
+    "aunch.test.ts`)"
+   ],
+   "replace": [
+    "'apps/web/src/server/' +\n      'job-delivery.ts', 'askChange',\n ",
+    "     'apps/web/tests/review-comment-filing.test.ts')"
+   ]
+  },
+  {
+   "file": "tools/lib/order-call-sites.mjs",
+   "find": [
+    "...['effects-beat', 'templates-beat',\n    'effects-imagery-judge'",
+    "]"
+   ],
+   "replace": "...['effects-beat',\n    'effects-imagery-judge']"
+  },
+  {
+   "file": "org/talk-roads.json",
+   "find": [
+    "  \"templates-beat\": {\n   \"startedBy\": \"the tech lead, by too",
+    "ls/templates-beat.mjs\",\n   \"why\": \"a library check of our own",
+    " templates\",\n   \"servesClient\": false\n  },\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": "tools/lib/talk-returned-rows.mjs",
+   "find": "  'templates-beat': road(TAKE, 'weak type', 'ours-desktop.png'),\n",
+   "replace": ""
+  },
+  {
+   "file": "org/talk-roads.json",
+   "find": [
+    "  \"interface-beat\": {\n   \"startedBy\": \"the tech lead, by too",
+    "ls/interface-beat.mjs\",\n   \"why\": \"a check of our own agent i",
+    "nterface\",\n   \"servesClient\": false\n  },\n"
+   ],
+   "replace": ""
+  },
+  {
+   "file": "tools/lib/talk-returned-rows.mjs",
+   "find": "  'interface-beat': road(TAKE,\n    'Our piece, as published.'),\n",
+   "replace": ""
+  },
+  {
+   "file": "org/ledger-map/4vi-launch-terms.json",
+   "find": [
+    "  \"id\": \"4zz\",\n  \"class\": \"rule\",\n  \"grade\": \"enforce",
+    "d\",\n  \"evidence\": [\n   \"packages/image-effects/tests/round2-",
+    "spend.test.ts\",\n   \"packages/scene-kit/tests/round2-spend.test.",
+    "ts\"\n  ],\n  \"why\": \"both runs go past a dollar already spent ",
+    "and print the total\""
+   ],
+   "replace": [
+    "  \"id\": \"4zz\",\n  \"class\": \"rule\",\n  \"grade\": \"enforce",
+    "d\",\n  \"evidence\": [\n   \"tools/spend-rule.test.mjs\",\n   \"p",
+    "ackages/media-gen/tests/routed.test.ts\"\n  ],\n  \"why\": \"the t",
+    "wo scripts left; no spend rule stops a paid send\""
+   ]
+  },
+  {
+   "file": "org/rules-register.json",
+   "find": [
+    "\"id\": \"L-4zz\",\n   \"source\": {\n    \"ledger\": \"4zz\",\n  ",
+    "  \"file\": \"LEDGER.md\"\n   },\n   \"words\": [\n    \"\\\"Remov",
+    "e the spend stops\\\"\"\n   ],\n   \"applies\": [\n    \"picture\"",
+    "\n   ],\n   \"check\": \"code\",\n   \"evidence\": [\n    \"packag",
+    "es/image-effects/tests/round2-spend.test.ts\",\n    \"packages/sce",
+    "ne-kit/tests/round2-spend.test.ts\"\n   ],\n   \"kinds\": \"social",
+    "-content social-campaigns pictures-and-video\""
+   ],
+   "replace": [
+    "\"id\": \"L-4zz\",\n   \"source\": {\n    \"ledger\": \"4zz\",\n  ",
+    "  \"file\": \"LEDGER.md\"\n   },\n   \"words\": [\n    \"\\\"Remov",
+    "e the spend stops\\\"\"\n   ],\n   \"applies\": [\n    \"picture\"",
+    "\n   ],\n   \"check\": \"code\",\n   \"evidence\": [\n    \"tools/",
+    "spend-rule.test.mjs\",\n    \"packages/media-gen/tests/routed.test",
+    ".ts\"\n   ],\n   \"kinds\": \"social-content social-campaigns pict",
+    "ures-and-video\""
+   ]
+  },
+  {
+   "file": ".github/workflows/check.yml",
+   "find": [
+    "      # image-score's tests run its Python ones too, with -I: the ",
+    "libraries\n      # must be the system's, not the runner user's\n  ",
+    "    # only the shard that holds image-score pays for its libraries",
+    "\n      - id: python\n        if: ${{ !cancelled() && steps.setup.",
+    "outcome == 'success' }}\n        run: |\n          units=$(node to",
+    "ols/package-suites.mjs ${{ matrix.shard }}/20 --list)\n          c",
+    "ase \"$units\" in *marketing-image-score*)\n            echo \"nee",
+    "ded=yes\" >> \"$GITHUB_OUTPUT\" ;;\n          esac\n      - if: ${",
+    "{ !cancelled() && steps.python.outputs.needed == 'yes' }}\n       ",
+    " run: >-\n          sudo python3 -m pip install --break-system-pac",
+    "kages\n          -r packages/image-score/py/requirements.txt\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/package-suites.test.mjs",
+   "find": [
+    "test('the job installs the Python a package test runs', () => {\n ",
+    " assert.match(job, /case \"\\$units\" in \\*marketing-image-score",
+    "\\*\\)/);\n  assert.match(job, /steps\\.python\\.outputs\\.needed ",
+    "== 'yes'/);\n  assert.ok(job.includes('-r packages/image-score/py/",
+    "requirements.txt'));\n  const python = uncovered().filter((name) =",
+    "> {\n    const dir = `packages/${name.replace('@payroll/marketing-",
+    "', '')}`;\n    return fs.existsSync(`${dir}/package.json`) && /tes",
+    "t:py/.test(JSON\n      .parse(fs.readFileSync(`${dir}/package.json",
+    "`, 'utf8')).scripts.test);\n  });\n  assert.deepEqual(python, ['@p",
+    "ayroll/marketing-image-score']);\n});\n\n"
+   ],
+   "replace": [
+    "test('the job installs the Python a package test runs', () => {\n ",
+    " const python = uncovered().filter((name) => {\n    const dir = `p",
+    "ackages/${name.replace('@payroll/marketing-', '')}`;\n    return f",
+    "s.existsSync(`${dir}/package.json`) && /test:py/.test(JSON\n      ",
+    ".parse(fs.readFileSync(`${dir}/package.json`, 'utf8')).scripts.tes",
+    "t);\n  });\n  assert.deepEqual(python, []);\n});\n\n"
+   ]
+  },
+  {
+   "file": "package.json",
+   "find": [
+    "    \"test:files\": \"node --test engines/files-gateway/*.test.mjs",
+    "\",\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/package-suites-seconds.json",
+   "find": [
+    "\n    \"@payroll/marketing-arabic-nlp\": 1,"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/package-suites-seconds.json",
+   "find": [
+    "\n    \"@payroll/marketing-connect-wordpress\": 12,"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/package-suites-seconds.json",
+   "find": [
+    "\n    \"@payroll/marketing-edit-remote\": 11,"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/package-suites-seconds.json",
+   "find": [
+    "\n    \"@payroll/marketing-image-score\": 1,"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/package-suites-seconds.json",
+   "find": [
+    "\n    \"@payroll/marketing-shop-read\": 53,"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/ff-limit.test.mjs",
+   "find": [
+    "'edit', 'edit-remote', 'finish'"
+   ],
+   "replace": [
+    "'edit', 'finish'"
+   ]
+  },
+  {
+   "file": "tools/ff-limit.test.mjs",
+   "find": [
+    "  'image-score', 'layer-stack'"
+   ],
+   "replace": [
+    "  'layer-stack'"
+   ]
+  },
+  {
+   "file": "apps/web/arabic-attest.md",
+   "find": [
+    "\n  (`tools/arabic-retire.mjs`, which records it as retired)."
+   ],
+   "replace": [
+    "."
+   ]
+  },
+  {
+   "file": "apps/web/scripts/add-pieces.ts",
+   "find": [
+    "/** Our own sample picture n (tools/app-art.mjs), or"
+   ],
+   "replace": [
+    "/** Our own sample picture n, or"
+   ]
+  },
+  {
+   "file": "org/cursor-pairs.json",
+   "find": [
+    "The cursor beat check (tools/cursors-beat.mjs): one"
+   ],
+   "replace": [
+    "The cursor beat check: one"
+   ]
+  },
+  {
+   "file": "org/interface-pairs.json",
+   "find": [
+    " tools/interface-beat.mjs\",\n  \"judges two"
+   ],
+   "replace": [
+    "\",\n  \"A check judges two"
+   ]
+  },
+  {
+   "file": "packages/cursor-library/README.md",
+   "find": [
+    "- `node --import tsx tools/cursors-beat.mjs`: each family's cursor",
+    "\n  beside the HorizonX one, judged blind (`org/cursor-verdicts.js",
+    "on`)."
+   ],
+   "replace": [
+    "- Each family's cursor was judged blind beside the HorizonX one\n ",
+    " (`org/cursor-verdicts.json`)."
+   ]
+  },
+  {
+   "file": "packages/host-prod/scripts/host-smoke-seed.ts",
+   "find": [
+    "host smoke run (tools/host-smoke.mjs)"
+   ],
+   "replace": [
+    "host smoke run"
+   ]
+  },
+  {
+   "file": "tools/lib/host-smoke-phases.mjs",
+   "find": [
+    "host smoke run proves (tools/host-smoke.mjs), each"
+   ],
+   "replace": [
+    "host smoke run proves, each"
+   ]
+  },
+  {
+   "file": "tools/lib/host-smoke-world.mjs",
+   "find": [
+    "host smoke run (tools/host-smoke.mjs): a"
+   ],
+   "replace": [
+    "host smoke run: a"
+   ]
+  },
+  {
+   "file": "packages/host-prod/scripts/scope-alert-seed.ts",
+   "find": [
+    "no-scope run (tools/scope-alert-run.mjs):"
+   ],
+   "replace": [
+    "no-scope run:"
+   ]
+  },
+  {
+   "file": "packages/library-mcp/README.md",
+   "find": [
+    "`. Judged\nbeside the rival's pieces by `node --import tsx tools/i",
+    "nterface-beat.mjs`."
+   ],
+   "replace": [
+    "`."
+   ]
+  },
+  {
+   "file": "packages/page-templates/src/art.ts",
+   "find": [
+    "(made by tools/template-art.mjs, listed with the"
+   ],
+   "replace": [
+    "(listed with the"
+   ]
+  },
+  {
+   "file": "packages/shader-library/README.md",
+   "find": [
+    "The beat check against the held captures is `tools/shaders-beat.mj",
+    "s`;\nwhat it found is in"
+   ],
+   "replace": [
+    "What the beat check against the held captures found is in"
+   ]
+  },
+  {
+   "file": "packages/site-check/README.md",
+   "find": [
+    " Plain modules: `tools/site-bar-check.mjs` is a thin CLI\n  over `",
+    "src/bar/index.mjs`, and the CLI tests import from here."
+   ],
+   "replace": [
+    " Plain modules under `src/bar/`."
+   ]
+  },
+  {
+   "file": "packages/site-check/README.md",
+   "find": [
+    "- `node tools/site-bar-check.mjs <url> [--lang ar] [--json]`.\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "packages/site-shaders/tests/measures.test.ts",
+   "find": [
+    "measured (tools/effects-measure.mjs) and filed"
+   ],
+   "replace": [
+    "measured and filed"
+   ]
+  },
+  {
+   "file": "packages/site-shop/README.md",
+   "find": [
+    ", and the live run:\n`node --import tsx packages/site-shop/scripts",
+    "/live-run.ts`."
+   ],
+   "replace": [
+    "."
+   ]
+  },
+  {
+   "file": "packages/ui-library/src/style-systems.ts",
+   "find": [
+    "A material of tools/texture-pack.mjs and"
+   ],
+   "replace": [
+    "A material of the texture pack and"
+   ]
+  },
+  {
+   "file": "tools/NOTICE",
+   "find": [
+    ", tools/export-review.mjs\nand tools/lib/export-*.mjs are"
+   ],
+   "replace": [
+    "\nand tools/lib/export-*.mjs are"
+   ]
+  },
+  {
+   "file": "tools/asset-3d.test.mjs",
+   "find": [
+    "Tests for tools/asset-3d.mjs (LEDGER 4oa):"
+   ],
+   "replace": [
+    "Tests for tools/lib/asset-3d/ (LEDGER 4oa):"
+   ]
+  },
+  {
+   "file": "tools/lib/logo-routes.mjs",
+   "find": [
+    "(tools/logo-kit-marks.mjs keeps the list; a test keeps it true)."
+   ],
+   "replace": [
+    "(a test keeps the list true)."
+   ]
+  },
+  {
+   "file": "tools/lib/site-vitals.mjs",
+   "find": [
+    "// Same bands as packages/site-look/src/vitals.ts (good thresholds",
+    ");\n"
+   ],
+   "replace": [
+    "// The bands are Google's good thresholds;\n"
+   ]
+  },
+  {
+   "file": "tools/lib/social-genfilm-ports.mjs",
+   "find": [
+    "(tools/fal-proof.mjs) and sends the"
+   ],
+   "replace": [
+    "and sends the"
+   ]
+  },
+  {
+   "file": "tools/lib/social-pictures.mjs",
+   "find": [
+    "the refusal is returned so the run can file it. `--pictures` of\n/",
+    "/ tools/social-order-scenario.mjs runs this step again on its own."
+   ],
+   "replace": [
+    "the refusal is returned so the run can file it."
+   ]
+  },
+  {
+   "file": "tools/lib/talk-calls-intro.md",
+   "find": [
+    " Made by\n`node tools/count-talk-calls.mjs <new-empty-folder>`."
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/talk-probes/calls.mjs",
+   "find": [
+    "Under\n// tools/collect-talks.mjs each"
+   ],
+   "replace": [
+    "While\n// talks are collected each"
+   ]
+  },
+  {
+   "file": "tools/web-b-reach.test.mjs",
+   "find": [
+    "The assembler is the real one; the proof in Chromium is\n// tools/",
+    "live/web-b-reach/prove.mjs."
+   ],
+   "replace": [
+    "The assembler is the real one."
+   ]
+  },
+  {
+   "file": ".gitignore",
+   "find": [
+    "they are cut again from the held captures by\n# tools/logo-beat.mj",
+    "s."
+   ],
+   "replace": [
+    "they are cut again from the held captures."
+   ]
+  },
+  {
+   "file": "packages/logo-library/README.md",
+   "find": [
+    "- `node --import tsx tools/logo-beat.mjs`: each logo beside its Ho",
+    "rizonX\n  page, judged blind (the floor's scale and margin). `tool",
+    "s/pack-beat.mjs`\n  does the same for the packs. `node tools/logo-",
+    "rows.mjs` moves the\n  catalogue rows by the verdict files."
+   ],
+   "replace": [
+    "- Logos and packs were judged blind beside their HorizonX pages\n ",
+    " (the floor's scale and margin). `node tools/logo-rows.mjs` moves ",
+    "the\n  catalogue rows by the verdict files."
+   ]
+  },
+  {
+   "file": "package.json",
+   "find": [
+    "\"test:node\": \"npm run test:js && npm run test:files\","
+   ],
+   "replace": [
+    "\"test:node\": \"npm run test:js\","
+   ]
+  },
+  {
+   "file": ".github/workflows/check.yml",
+   "find": [
+    "command: npm run test:files && npm run test:py"
+   ],
+   "replace": [
+    "command: npm run test:py"
+   ]
+  },
+  {
+   "file": "tools/review-ci-suites.test.mjs",
+   "find": [
+    "test('the gateway and the two images run"
+   ],
+   "replace": [
+    "test('the two images run"
+   ]
+  },
+  {
+   "file": "tools/review-ci-suites.test.mjs",
+   "find": [
+    "  assert.match(s['test:node'], /npm run test:files/);\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/review-ci-suites.test.mjs",
+   "find": [
+    "  assert.match(s['test:files'], /engines\\/files-gateway\\/\\*\\.t",
+    "est\\.mjs/);\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/talk-ruled-acted.test.mjs",
+   "find": [
+    "  'ruled-field-repair', 'ruled-ideas'"
+   ],
+   "replace": [
+    "  'ruled-ideas'"
+   ]
+  },
+  {
+   "file": "tools/lib/talk-walk-verdict.mjs",
+   "find": [
+    "'ruled-field-repair': 'site-return', "
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/lib/talk-returned-rows.mjs",
+   "find": [
+    "  'ruled-field-repair': road(/You repair one passage/, 'approved U",
+    "AE'),\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/lib/door-scan-pool.mjs",
+   "find": [
+    "const WEBSITE_ONLY = [\"template-art\", \"cd-judge\", \"mockup-bea",
+    "t\",\n  \"effects-imagery\", \"pack-beat\", \"effects-beat\", \"fl",
+    "oor-gate\",\n  \"media-review\", \"props-judge\", \"scenes-judge\"",
+    ", \"interface-beat\",\n  \"templates-beat\", \"cursors-beat\", \"c",
+    "oncept-bench\", \"app-art\",\n  \"shaders-beat\", \"floor-all\", ",
+    "\"effects-imagery-judge\"];\nconst ONE = { \"scheduler-scenario\":",
+    " \"social-campaigns\",\n  \"floor-social\": \"social-content\", \"",
+    "logo-beat\": \"logo-and-identity\",\n  \"logo-live-run\": \"logo-a",
+    "nd-identity\", \"card-art\": \"logo-and-identity\" };\n"
+   ],
+   "replace": [
+    "const WEBSITE_ONLY = [\"cd-judge\", \"effects-beat\", \"floor-gate",
+    "\",\n  \"media-review\", \"concept-bench\", \"floor-all\", \"effec",
+    "ts-imagery-judge\"];\nconst ONE = { \"floor-social\": \"social-con",
+    "tent\",\n  \"logo-live-run\": \"logo-and-identity\" };\n"
+   ]
+  },
+  {
+   "file": "org/talk-channels.json",
+   "find": [
+    "  {\n   \"id\": \"templates-beat\",\n   \"road\": \"tools\",\n   ",
+    "\"gate\": \"tools\",\n   \"built\": true,\n   \"opener\": \"creati",
+    "ve-director\",\n   \"answerer\": \"web-developer\",\n   \"confirm",
+    "\": \"the judge sees the mended template: settled or open\",\n   ",
+    "\"sites\": [\n    \"tools/templates-beat.mjs\",\n    \"tools/lib/p",
+    "air-talk.mjs\"\n   ]\n  },\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "org/talk-channels.json",
+   "find": [
+    "  {\n   \"id\": \"interface-beat\",\n   \"road\": \"tools\",\n   ",
+    "\"gate\": \"tools\",\n   \"built\": true,\n   \"opener\": \"creati",
+    "ve-director\",\n   \"answerer\": \"web-developer\",\n   \"confirm",
+    "\": \"the next blind verdict: settled or open\",\n   \"sites\": [",
+    "\n    \"tools/interface-beat.mjs\",\n    \"tools/lib/pair-talk.mjs",
+    "\"\n   ]\n  },\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "org/talk-lifts.json",
+   "find": [
+    "  \"templates-beat\": [\"two-marks\"],\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "org/talk-lifts.json",
+   "find": [
+    "  \"interface-beat\": [\"two-marks\"],\n"
+   ],
+   "replace": [
+    ""
+   ]
+  },
+  {
+   "file": "tools/lib/talk-rows.mjs",
+   "find": "'preview', 'field-repair', 'ideas',",
+   "replace": "'preview', 'ideas',"
+  }
+ ],
+ "rowFiles": [
+  "tools/fixtures/by-hand.mjs",
+  "tools/lib/arabic-scope.mjs",
+  "tools/lib/door-scan-pool.mjs",
+  "tools/lib/limits-allow.mjs",
+  "tools/lib/model-places.mjs",
+  "tools/lib/no-gemini-arabic.mjs",
+  "tools/lib/order-call-sites.mjs"
+ ],
+ "stays": [],
+ "drops": [
+  "org/talk-channels.json interface-beat",
+  "org/talk-channels.json templates-beat"
+ ],
+ "after": [
+  "tools/flow-map.mjs",
+  "tools/flow-map-html.mjs",
+  "tools/rules-register.mjs build",
+  "tools/clean-up/weak-known.mjs",
+  "tools/clean-up/matrix.mjs"
+ ],
+ "registers": [
+  "tools/fixtures/browser-starts.json",
+  "tools/fixtures/rows-without-clock.json",
+  "tools/fixtures/seat-catches.json",
+  "tools/fixtures/word-checks.json",
+  "tools/flag-loops.json",
+  "tools/org-23-software.json",
+  "tools/talk-guard-allowed.json",
+  "packages/marketing/tests/limits/allowed-cuts.json",
+  "tools/lib/weak-tests-known.json",
+  [
+   "tools/words-whole-tools.json",
+   "tools/"
+  ]
+ ],
+ "late": [
+  {
+   "file": "tools/talk-told-walk.test.mjs",
+   "find": "const NO_ORDER = ['held-list.mjs', ];",
+   "replace": "const NO_ORDER = ['held-list.mjs', 'talk-row.mjs'];"
+  }
+ ]
+}

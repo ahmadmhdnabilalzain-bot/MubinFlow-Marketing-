@@ -1,12 +1,8 @@
-import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { drive } from "../src/driver";
 import { openPilot } from "../src/host";
-import { buildPage } from "../src/page";
-import { readEntered, readWalks } from "../src/ledger";
-import { readRuns } from "../src/sinks";
 import { answerHeld, ranOnce, running } from "./held-kit";
 import { CLIENT, ROOT, decisionsOf, scripted, tempRun, pinnedClock }
   from "./kit";
@@ -63,12 +59,5 @@ describe("a run killed and started again", () => {
     expect(stop.state).toBe("waiting");
     const end = await names(cut);
     expect(end.docs).toEqual((await names(whole)).docs);
-    expect(readEntered(cut).map((e) => e.id)).toEqual(["intake"]);
-    expect(readWalks(cut).length).toBeGreaterThan(1);
-    // the run cut short keeps its record, without an end
-    const html = readFileSync((await buildPage(cut) as {
-      file: string }).file, "utf8");
-    expect(html).toContain("cut short: no end was recorded");
-    expect(readRuns(cut, "none")).toEqual([]);
   }, 180_000);
 });

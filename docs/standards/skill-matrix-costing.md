@@ -28,6 +28,7 @@ Tools named here:
   client.
 - **run costs** (`tools/run-costs.mjs`): what runs cost, by role,
   document and stage, from run logs.
+  Removed: no flow called it.
 - **A provider page set**: the provider price pages the pack lists in
   `skills/costing/sources.md`, read on the day.
 
@@ -41,7 +42,7 @@ and passed; the rows below were re-read against their pass lines.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
+Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 
 ## Rows
 
@@ -78,14 +79,14 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 - Measured by: the rate table and cost parts faults, with tests.
 - Pass line: the missing rate answers "not known" with no figure; the
   row older than the stale limit is named as stale; 0 invented rates.
-- State: built
+- State: partly built
 - Taught in: frameworks/rate-card.md, playbooks/refresh-rate-card.md
-- Backed by: packages/engine/src/marketing/rates-table.ts,
-  packages/engine/src/marketing/cost-parts.ts,
-  packages/engine/tests/marketing/rates-table.test.ts,
+- Backed by: packages/engine/src/marketing/cost-parts.ts,
   packages/engine/tests/marketing/cost-parts.test.ts,
-  skills/costing/frameworks/rate-card.md
-- Gap: none for the table. Reading the live price page is row K03.
+  skills/costing/frameworks/rate-card.md, tools/cost-report.mjs
+- Gap: Reading the live price page is row K03. In place of rates-table.ts:
+  cost-report.mjs does our own run cost only. Removed, as no flow called it:
+  rates-table.test.ts.
 
 ### K03. Reading a provider price page
 
@@ -191,12 +192,14 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   log to the micro-dollar; every line over 10 percent is named.
 - State: partly built
 - Taught in: playbooks/monthly-variance-check.md, tools.md
-- Backed by: tools/run-costs.mjs, tools/run-costs.test.mjs,
-  skills/costing/playbooks/monthly-variance-check.md
-- Gap: the tool reads cost; it does not compare with a sheet or flag a
-  10 percent move. The marketing meter records each paid call in
-  dirhams once and settles a piece to the fil (meter tests pass), so
-  actuals per client exist; no code sets them against the estimate.
+- Backed by: skills/costing/playbooks/monthly-variance-check.md,
+  tools/cost-report.mjs
+- Gap: the tool reads cost; it does not compare with a sheet or flag a 10
+  percent move. The marketing meter records each paid call in dirhams once and
+  settles a piece to the fil (meter tests pass), so actuals per client exist;
+  no code sets them against the estimate. In place of run-costs.mjs:
+  cost-report.mjs does our own run cost only. Removed, as no flow called it:
+  run-costs.test.mjs.
 
 ### K09. Margin and the owner's view
 
@@ -247,10 +250,10 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 - Taught in: frameworks/media-rates.md,
   frameworks/pass-through-lines.md
 - Backed by: packages/engine/src/marketing/rates-reach.ts,
-  packages/engine/src/marketing/rates-table.ts,
-  packages/engine/tests/marketing/rates-table.test.ts
-- Gap: the tests pass on fixture rates; no UAE platform rate
-  is read from a live page or quote.
+  tools/cost-report.mjs
+- Gap: the tests pass on fixture rates; no UAE platform rate is read from a
+  live page or quote. In place of rates-table.ts: cost-report.mjs does our own
+  run cost only. Removed, as no flow called it: rates-table.test.ts.
 
 ### K12. Agency price benchmarks for the UAE
 

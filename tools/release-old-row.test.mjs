@@ -87,13 +87,6 @@ function world(t, seat) {
   return w;
 }
 
-const refused = () => 'changes-asked';
-const times = async (w, n) => {
-  let got;
-  for (let i = 0; i < n; i += 1) got = await w.run();
-  return got;
-};
-
 const OLD = 'website-visuals/picture';
 const by = { words: 'Once more.', by: 'Sam' };
 const runs = async (w) => {

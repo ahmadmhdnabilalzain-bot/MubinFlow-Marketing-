@@ -3,7 +3,7 @@
 // of its posts of each kind), the leaders' stored public readings
 // where the client has none, and the operator's published figures.
 import type {
-  MarketingGrowthTargets, MarketingPlatformReadInput,
+  MarketingPlatformReadInput,
 } from "@payroll/contract";
 import {
   marketingSummary, targetPublished, type BaselineReading, type Ranged,
@@ -101,5 +101,3 @@ export async function costOfThousand(env: MarketingToolEnv,
   return targetPublished(latest, "cost for a thousand reached",
     platform as never, today);
 }
-
-export type Held = { record: MarketingGrowthTargets; version: number };

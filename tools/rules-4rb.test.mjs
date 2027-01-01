@@ -1,5 +1,6 @@
 // LEDGER 4rb: every order's vision is big and ambitious, whatever the
 // client's size; nothing frames a client as small or lowers the bar.
+import { LIVE } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ import { makeTodo } from './lib/make-text.mjs';
 import { conceptShared } from './lib/make-concept.mjs';
 import { orderContext } from './lib/order-context.mjs';
 
-const REAL = 'jobs/mubinflow-ae-site/docs/';
+const REAL = `${LIVE}/docs/`;
 const GOOD = 'Ambition: to be the system every UAE sector runs on, the '
   + 'region\'s best-made business software, in Arabic and English.\n\n'
   + '1. Category: base technology.\n'
@@ -124,10 +125,4 @@ test('4rb: the gate is wired into the read and the concept checks', () => {
   // the concept gate is a rule the reader judges, not a word run (5br)
   assert.match(gates, /id: 'ambition', ledger: '4rb', by: 'host'/);
   assert.match(runs, /gateFaults\(ART,/);
-});
-
-test('4rb: the order\'s live concept document passes the rule', () => {
-  const d = JSON.parse(fs.readFileSync(`${REAL}website-concept.json`,
-    'utf8'));
-  assert.deepEqual(conceptAmbitionFaults(d.body), []);
 });

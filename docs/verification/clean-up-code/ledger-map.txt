@@ -1,0 +1,25 @@
+# ledger-map: 22
+# path | why it is useless | what was searched | size
+## org/ledger-map
+org/ledger-map/1a-4ck.json#4bw | ledger-map row proved by a listed file: tools/lead-edit-guard.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4cl-4gs.json#4fy | ledger-map row proved by a listed file: tools/lib/intake-plain.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4gt-4lb.json#4ih | ledger-map row proved by a listed file: tools/lib/family.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4gt-4lb.json#4jt | ledger-map row proved by a listed file: packages/edit/src/deinterlace.ts | evidence of every row against the file lists | 1 line
+org/ledger-map/4gt-4lb.json#4jt | ledger-map row proved by a listed file: packages/edit/src/dead-air.ts | evidence of every row against the file lists | 1 line
+org/ledger-map/4lc-4mx.json#4na | ledger-map row proved by a listed file: tools/lib/claude-only.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4lc-4mx.json#4na | ledger-map row proved by a listed file: tools/lib/no-gemini-arabic.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4lc-4mx.json#4nb | ledger-map row proved by a listed file: tools/lib/claude-only.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4lc-4mx.json#4nb | ledger-map row proved by a listed file: tools/lib/no-gemini-arabic.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4lc-4mx.json#4nc | ledger-map row proved by a listed file: tools/lib/claude-only.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4lc-4mx.json#4nj | ledger-map row proved by a listed file: tools/lib/seo-rivals.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4lc-4mx.json#4nl | ledger-map row proved by a listed file: tools/lib/horizonx-matrix.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4lc-4mx.json#4nt | ledger-map row proved by a listed file: tools/owner-show.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4lc-4mx.json#4nt | ledger-map row proved by a listed file: tools/floor-all.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4lc-4mx.json#4px | ledger-map row proved by a listed file: tools/lib/order-call-sites.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4mn-no-gemini-arabic.json#4mn | ledger-map row proved by a listed file: tools/lib/no-gemini-arabic.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4uw-fresh.json#4uw | ledger-map row proved by a listed file: tools/check-handover-fresh.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4uw-fresh.json#5en | ledger-map row proved by a listed file: tools/check-handover-fresh.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4ux-host.json#4ux | ledger-map row proved by a listed file: tools/pick-host.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4vi-launch-terms.json#5aj | ledger-map row proved by a listed file: tools/lib/visit/pass.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4vi-launch-terms.json#5bg | ledger-map row proved by a listed file: tools/line-audit.mjs | evidence of every row against the file lists | 1 line
+org/ledger-map/4vi-launch-terms.json#5bh | ledger-map row proved by a listed file: tools/line-audit.mjs | evidence of every row against the file lists | 1 line
