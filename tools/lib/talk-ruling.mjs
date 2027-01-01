@@ -385,7 +385,8 @@ async function forAsker(r, t, spec, at, file, act, made) {
 /** The kept work was read and is not met: it is owed no second reading,
  * also where the road's own check said no with nothing asked of anyone. */
 function readNo(now, at) {
-  delete owedCheck(now)?.made;
+  // every silence noted the same work: none of them is owed after this
+  for (const x of now.turns) delete x.made;
   return unmet(now, undefined, at(), spent(now));
 }
 
