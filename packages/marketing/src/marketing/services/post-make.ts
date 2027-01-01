@@ -44,8 +44,8 @@ export type MarketingMadePost = { slot: string; platform: string;
   post?: string; why?: string;
   /** No file was exported: the post waits for one. */
   noFile?: true;
-  /** Answered with another slot's post: never in silence. */
-  twin?: true;
+  /** Answered with the post of this other order: never in silence. */
+  twin?: string;
   /** A piece of it is not signed. */
   unsigned?: true;
   /** Only another order's work is there: it is not taken. */
@@ -233,8 +233,10 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
     again!.at)) return { ...out, why: "its date row could not be raised" };
   const other = await marketingPostedWith(s, client, id, m.post,
     () => besideIds(s, client, cal, slot));
+  // the same order's: this slot under its earlier name. Another's is told
   if (other) {
-    return { ...out, post: other, twin: true };
+    return { ...out, post: other.id, ...(other.jobNumber === cal.jobNumber
+      ? {} : { twin: other.jobNumber ?? "with no number" }) };
   }
   const w = have.ok ? await s.replace(client, "post", m.post, have.version)
     : await s.create(client, "post", m.post);
@@ -278,16 +280,17 @@ at: string) {
     await marketingClientRow(store as never, client, `unsigned ${id}`,
       `A post waits: ${made.why}.`, at);
   }
-  const why = made?.twin
-    ? `its files are already in the post ${made.post}` : made?.why;
-  if (!(made?.noFile || made?.twin) || !why
-    || !made.twin && await marketingStillMaking(store, client, cal, slot)) {
-    return;
+  if (made?.twin) {
+    await marketingClientRow(store as never, client, `twin ${id}`,
+      `A post waits: its files are already in a post of order ${made.twin}.`,
+      `${cal.envelope.date}T00:00:00Z`);
   }
+  if (!made?.noFile || !made.why
+    || await marketingStillMaking(store, client, cal, slot)) return;
   // the piece is signed and its making is over: a post that has no file
   // is never left in silence
   await marketingClientRow(store as never, client, `export ${id}`,
-    `A post waits: ${why}.`, `${cal.envelope.date}T00:00:00Z`);
+    `A post waits: ${made.why}.`, `${cal.envelope.date}T00:00:00Z`);
 }
 
 /** Makes the posts the signed pieces of a client call for. */

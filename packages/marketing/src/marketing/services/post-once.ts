@@ -63,7 +63,7 @@ export async function marketingMayMake(s: Pick<MarketingStoreOps, "list">,
 export async function marketingPostedWith(
   s: Pick<MarketingStoreOps, "list">, client: string, id: string,
   post: MarketingPost, beside: () => Promise<ReadonlySet<string>>):
-  Promise<string | undefined> {
+  Promise<MarketingPost | undefined> {
   if (!post.media.length) return undefined;
   const { ended } = await marketingEndedOrders(s, client);
   const day = marketingGulfDay(post.dueAt);
@@ -74,7 +74,7 @@ export async function marketingPostedWith(
     && p.media.some((f) => post.media.includes(f)));
   if (!same.length) return undefined;
   const other = await beside();
-  return same.find((p) => !other.has(p.id))?.id;
+  return same.find((p) => !other.has(p.id));
 }
 
 /** A question about an export is over once its file is in a post. */

@@ -19,6 +19,7 @@ const BACK = "sent back ";
 
 const FILES = "export ";
 const UNSIGNED = "unsigned ";
+const TWIN = "twin ";
 const UNANSWERED = "unanswered ";
 const MAKER = "maker ";
 const UNMADE = "unmade ";
@@ -110,7 +111,8 @@ export async function marketingConsentLift(store: MarketingStore,
   client: string, at: string): Promise<void> {
   const open = await store.list(client, "alarm", (a: MarketingAlarm) =>
     a.kind === "talk-held" && !a.closedAt
-    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK, FILES, UNSIGNED, UNANSWERED,
+    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK, FILES, UNSIGNED, TWIN,
+      UNANSWERED,
       MAKER, UNMADE, CEILING]
       .some((s) =>
       a.subject.startsWith(s)));
@@ -126,7 +128,7 @@ export async function marketingConsentLift(store: MarketingStore,
       ? none : s.startsWith(BACK) ? await remade(store, client, s)
       : s.startsWith(MAKER) || s.startsWith(UNMADE)
         ? await handedIn(store, client, s)
-      : s.startsWith(FILES) || s.startsWith(UNSIGNED)
+      : [FILES, UNSIGNED, TWIN].some((x) => s.startsWith(x))
         ? await made(store, client, s.slice(s.indexOf(" ") + 1))
       : s.startsWith(UNANSWERED)
         ? await answered(store, client, s.slice(UNANSWERED.length))
