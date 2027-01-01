@@ -13,7 +13,9 @@ import {
   marketingSpoken, marketingSameWords,
 } from "@payroll/contract";
 
-import { MARKETING_TALK_RETRY as RETRY } from "./talk-asked";
+import {
+  MARKETING_TALK_ASKS_HEAD, MARKETING_TALK_RETRY as RETRY,
+} from "./talk-asked";
 export type MarketingTalk = MarketingConsult;
 export type MarketingTalkMove =
   { ok: true; talk: MarketingTalk } | { ok: false; why: string };
@@ -204,7 +206,8 @@ const newWork = (x: MarketingTalkTurn) => x.kind === "event"
   && (x.text.startsWith(FILED) || x.text === "The work was made again.");
 
 /** A side's yes is kept only for the ruling's very words on the very
- * work it was given on: any other new ruling asks both sides again. */
+ * work it was given on, and only until it asks about the ruling: any other
+ * new ruling asks both sides again. */
 function keptYes(t: MarketingTalk, side: string): boolean {
   const now = since(t);
   const all = now.slice(now.map(freed).lastIndexOf(true) + 1);
@@ -213,7 +216,8 @@ function keptYes(t: MarketingTalk, side: string): boolean {
   if (all[at]?.kind !== "confirm") return false;
   const after = all.slice(at + 1);
   if (after.some((x) => newWork(x) || (x.kind === "event"
-    && x.text === TAKE_BACK_ASKED))) return false;
+    && (x.text === TAKE_BACK_ASKED || (x.by === side
+      && x.text.startsWith(MARKETING_TALK_ASKS_HEAD)))))) return false;
   const ruled = (x: MarketingTalkTurn) => x.kind === "ruling";
   const inForce = all.filter(ruled).at(-1)?.text;
   const saidTo = all.slice(0, at).filter(ruled).at(-1)?.text;

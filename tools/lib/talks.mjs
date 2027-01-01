@@ -25,8 +25,9 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
+import { askerOwes } from './talk-asker.mjs';
 import { leftToClock } from './talk-left.mjs';
-import { NotDue, recorded, runTime } from './talk-ask.mjs';
+import { NotDue, runTime, silentCall } from './talk-ask.mjs';
 import { asTalk, setKeepable } from './paid-held.mjs';
 import { aloneOf, objectOf, settledOf, worded } from './strict-answer.mjs';
 import { allJobs } from './held-rows.mjs';
@@ -39,6 +40,7 @@ import { writeAtomic } from './atomic-write.mjs';
 import { fileSaid, onFile } from './work-print.mjs';
 import { readAs, writeRead } from './file-lock.mjs';
 import { FULL, UNCLEAR_ASK } from './talk-hollow.mjs';
+import { holds } from './talk-content.mjs';
 import { Unpointed } from './talk-door.mjs';
 import { copyOf, leftOut, onRecord, onRoster, pointTurns, unfiled }
   from './talk-points.mjs';
@@ -157,12 +159,14 @@ export const HAVE_ASK = 'Reply with one JSON object only: {"confirmed": '
   + 'do this without guessing? The ruling stands; you do not refuse it. '
   + '"confirmed": true only if you can. "confirmed": false means the ruling '
   + 'does not tell you: put your question in "words", and the manager '
-  + `answers it in full. ${UNCLEAR_ASK} ${FULL}`;
+  + `answers it in full. ${UNCLEAR_ASK} ${FULL} ${
+    holds('answer', 'question')}`;
 /** What the manager above both is asked, after what was said. */
 export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'false, "words": "your ruling; where it does not stand, what the maker '
   + 'must now do"}. stands true: the work goes on as it is. stands false: the '
-  + `maker does what you say before anything goes on or is paid. ${FULL}`;
+  + `maker does what you say before anything goes on or is paid. ${FULL} ${
+    holds('decision', 'decision')}`;
 
 export { worded };
 
@@ -379,7 +383,6 @@ async function move(r, t, spec, at, file) {
   }
   // a silent asker is read again only when the clock has woken it
   if (silentHeld(t)) return LATER;
-  const calls = t.calls?.length ?? 0;
   let v = await asTalk(() => spec.read(t, t.answer), t);
   // a reply with no words of its own is asked once more
   if (typeof v?.settled === 'boolean' && spokenOf(v) === undefined) {
@@ -395,11 +398,7 @@ async function move(r, t, spec, at, file) {
   const said = spokenOf(v);
   // still none: the seat is silent, and code settles nothing for it
   if (said === undefined) {
-    // the clock times a seat by its calls: a reader that filed none has
-    // its silent one filed here
-    if ((t.calls?.length ?? 0) === calls) {
-      (await recorded(t, t.asker))('silent');
-    }
+    await silentCall(t, t.asker);
     await file(unsaid(t, t.asker, at()));
     return LATER;
   }
@@ -431,8 +430,10 @@ const sameTalk = (a, b) => JSON.stringify(a) === JSON.stringify(b);
  * and a talk with no try left goes up. */
 async function takeUp(r, talks, i, spec, at) {
   // a talk held by silence whose time has come is asked before anything;
-  // a call that only opens a talk has no one to ask
-  if ((spec.have || spec.read) && due(talks[i], at())) {
+  // a call that only opens a talk has no one to ask, unless its act has
+  // the asker's check and made work waits for it
+  if ((spec.have || spec.read
+    || (spec.act?.check && askerOwes(talks[i]))) && due(talks[i], at())) {
     const up = woken(talks[i], at());
     // a wake that lifts no hold writes nothing
     const lifted = up !== talks[i];

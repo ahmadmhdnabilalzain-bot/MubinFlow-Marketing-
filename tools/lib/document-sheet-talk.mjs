@@ -6,6 +6,7 @@
 import { WORDS_AGAIN } from './said-words.mjs';
 import { Refused } from './talk-ruling.mjs';
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
+import { holds } from './talk-content.mjs';
 import { alike, ruledWork } from './talk-baseline.mjs';
 import { talkProblems } from './talks.mjs';
 import { readFaultLists, saidWords, wholeOf }
@@ -22,7 +23,8 @@ const MEND = 'The second reader held your sheet against the document and '
 const RULING = 'Rule on this talk: the writer and the second reader of a '
   + 'fact sheet did not agree. Answer JSON only: {"stands": true (the sheet '
   + 'is used as it is) or false, "words": "your decision; where it does not '
-  + 'stand, what the writer must now put into the sheet"}.';
+  + `stand, what the writer must now put into the sheet"}. ${
+    holds('decision', 'decision')}`;
 
 const fact = (v) => (v && typeof v === 'object' && !Array.isArray(v)
   ? v : saidWords(v));

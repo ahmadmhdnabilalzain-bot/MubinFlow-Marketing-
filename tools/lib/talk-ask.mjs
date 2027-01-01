@@ -37,6 +37,16 @@ export async function recorded(t, who) {
   };
 }
 
+/** A reply with no words of its own is `who`'s silence: its call is on
+ * file as one, so the clock times the next asking. */
+export async function silentCall(t, who) {
+  const r = await records();
+  // a reader may have filed this asking itself, as answered
+  const last = t.calls?.findLast((c) => c.by === who);
+  if (last?.at !== clock()) await recorded(t, who);
+  t.calls = r.marketingTalkCallEnded(t, who, 'silent').calls;
+}
+
 /** The asker's check is not due yet: thrown, so that no caller can read
  * it as a yes or a no. The move waits; nothing is filed or used up. */
 export class NotDue extends Error {
@@ -75,7 +85,13 @@ export async function stillWaits(t, who) {
     // talks.ts holds what a ruled talk has still to be done
     const { marketingTalkDue } = await import(
       '../../packages/engine/src/marketing/talks.ts');
-    if (who !== t.ruler && marketingTalkDue(t)) return moveWaits(r, t, who);
+    // a side's move, also where that side is the manager who asked
+    // a ruling that lets the work stand owes the asker nothing here, and
+    // a road that checks changed work on it all the same is timed as one
+    if ((who !== t.ruler || who === t.asker)
+      && (marketingTalkDue(t) || (who === t.asker && t.stands === true))) {
+      return moveWaits(r, t, who);
+    }
     return Boolean(t.ruler) && !askedSince(r, t, who, marketingTalkDue);
   }
   // a talk filed before calls were kept has them read from its turns

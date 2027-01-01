@@ -7,7 +7,7 @@ import { gateOnce } from './site-gate-lines.mjs';
 import { returnedCopy } from './site-copy-return.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { say } from './site-used.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, asTry, checked } from './talk-seat.mjs';
 import { orderText } from './ruled-order.mjs';
 import { laid } from './really-changed.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -99,23 +99,21 @@ export async function remade({ ctx, due, read, make }) {
     ? ruledVersion(due[0]) : undefined)).body;
   const words = wordsOf(due);
   let made;
-  let now;
   const left = [];
   let why;
   for (const { id, asker } of due) {
-    let accepted;
+    let got = before;
     // a try that fails leaves the talk held, never a loose error
     const talk = await settle(ctx.order.talks, { id, save: ctx.save,
       // waiting for the next make files no row
       nextRun: true,
-      act: onNewWork(() => accepted ?? before, async (_order, t) => {
+      act: checked(onNewWork(() => got, async () => {
         made ??= await make(words);
-        now = (await read()).body;
-        if (laid(now) === laid(before)) return undefined;
-        const ask = (task) => say(ctx, asker, 'used-check', task);
-        if (await askerCheck(t, ask, now, ctx.save)) accepted = now;
+        const now = (await read()).body;
+        got = laid(now) === laid(before) ? before : now;
         return undefined;
-      }) }).catch((e) => {
+      }), async (t) => askerCheck(t, (task) => say(ctx, asker, 'used-check',
+        task), (await read()).body, ctx.save), asTry) }).catch((e) => {
       if (isSilence(e)) throw e;
       why ??= e.message;
       return ctx.order.talks.find((t) => t.id === id);

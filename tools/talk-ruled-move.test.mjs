@@ -42,3 +42,12 @@ for (const who of SIDES) {
     }
   });
 }
+
+// a second read: the manager who rules is also the one who asked
+test('a manager who asked is not held back from its check', async () => {
+  const t = owed();
+  const by = (x) => (x.by === t.asker ? { ...x, by: t.ruler } : x);
+  Object.assign(t, { asker: t.ruler, turns: t.turns.map(by) });
+  (await recorded(t, t.asker))('answered');
+  assert.equal(await stillWaits(t, t.asker), false);
+});

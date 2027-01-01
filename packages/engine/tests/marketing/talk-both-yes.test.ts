@@ -4,7 +4,8 @@ import { pointedSeats } from "../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkConfirm, marketingTalkForced, marketingTalkOpen,
-  marketingTalkRule, marketingTalkRuledAgain, marketingTalkWaits,
+  marketingTalkRule, marketingTalkRuledAgain, marketingTalkSides,
+  marketingTalkWaits,
   marketingTalkUp, marketingTalkWake, marketingTalkWakeAt,
   type MarketingTalk, type MarketingTalkSeats,
 } from "../../src/marketing";
@@ -121,6 +122,23 @@ async function walk(seed: number) {
   }
   return t;
 }
+
+describe("a side that asks about a ruling it had said yes to", () => {
+  it("is asked again, though the manager answers in the same words",
+    async () => {
+      const ruledT = await pass(opened(), {
+        rule: async () => "Say the hour.",
+        have: async () => ({ confirmed: true, words: "Kept." }) }, 0);
+      expect(marketingTalkSides(ruledT)).toEqual([]);
+      const asking = { ...ruledT, state: "answered" as const, turns: [
+        ...ruledT.turns,
+        { ...ruledT.turns.at(-1)!, by: MAKER, kind: "event" as const,
+          text: "Asks about the ruling: Which hour?" },
+        { ...ruledT.turns.findLast((x) => x.kind === "ruling")!,
+          at: iso(1) }] };
+      expect(marketingTalkSides(asking)).toEqual([MAKER]);
+    });
+});
 
 describe("two hundred random talks", () => {
   it("close none without both yeses to the words in force", async () => {

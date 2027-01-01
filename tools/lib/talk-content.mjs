@@ -176,3 +176,14 @@ export async function fullAsk(ask, kind, task, opts) {
   }
   return { message: undefined, holes: why };
 }
+
+/** What a message of `kind` holds, as a prompt's own words say it. */
+export const pointsSaid = (kind) => [...pointsOf(kind),
+  ...CONTENT.kinds[kind].each?.points ?? []].map((p) => p.holds).join('; ');
+
+/** The words that ask what "words" holds, from org/talk-content.json:
+ * `no`, where the reply may say no. */
+export const holds = (yes, no) => (no
+  ? `In "words", each in full. Where yes: ${pointsSaid(yes)}. `
+    + `Where no: ${pointsSaid(no)}.`
+  : `In "words", each in full: ${pointsSaid(yes)}.`);
