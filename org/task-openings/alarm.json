@@ -26,6 +26,7 @@
  "marketing/marketing/services/talks-acted.ts marketingDroppedTold",
  "marketing/marketing/services/talks-d.ts keyRefused",
  "marketing/marketing/services/talks-held.ts marketingTalkHeldAlarm",
+ "marketing/marketing/services/talks-own-owed.ts marketingOwnOwedTold",
  "marketing/marketing/services/talks-read.ts row",
  "marketing/marketing/services/talks-wake.ts alarmed",
  "marketing/marketing/services/which-order.ts raise",

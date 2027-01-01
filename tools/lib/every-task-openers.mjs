@@ -126,19 +126,31 @@ function alarms(src, file, text) {
   })];
 }
 
-/** The agent written by the function of this file that builds `row`. */
-function builtBy(row, text, before) {
+/** The agent written by the function `made`, in `text` or in the file
+ * beside it that `text` takes it from. */
+function builderAgent(made, text, src, file) {
+  const from = new RegExp(`import \\{[^}]*\\b${made}\\b[^}]*\\}`
+    + '\\s*from\\s*["\']\\.\\/([\\w-]+)["\']').exec(text)?.[1];
+  const home = from
+    ? src.read(`${file.slice(0, file.lastIndexOf('/'))}/${from}.ts`) : text;
+  const at = home.lastIndexOf(`const ${made} = (`);
+  const open = at < 0 ? -1 : home.indexOf('({', at);
+  const agent = open < 0 ? undefined
+    : /\bagent:\s*["']([\w-]+)["']/.exec(blockAt(home, open + 1).all)?.[1];
+  return agent ? { owners: [agent] } : undefined;
+}
+
+/** The agent of a row built by a function: called where the row is
+ * written, or above it. */
+function builtBy(row, text, before, src, file) {
+  const here = /^(\w+)\(/.exec(row)?.[1];
+  if (here) return builderAgent(here, text, src, file);
   if (!/^\w+$/.test(row)) return undefined;
   // the nearest `row` above the call: a file may name many so
   const re = new RegExp(`\\bconst ${row}\\b[^;]*?\\b(\\w+)\\(`, 'g');
   const made = [...text.matchAll(re)]
     .filter((m) => m.index + m[0].length <= before).at(-1)?.[1];
-  const at = made ? text.lastIndexOf(`const ${made} = (`) : -1;
-  const open = at < 0 ? -1 : text.indexOf('({', at);
-  if (open < 0) return undefined;
-  const agent = /\bagent:\s*["']([\w-]+)["']/
-    .exec(blockAt(text, open + 1).all)?.[1];
-  return agent ? { owners: [agent] } : undefined;
+  return made ? builderAgent(made, text, src, file) : undefined;
 }
 
 /** A task record made for an agent. */
@@ -146,7 +158,8 @@ function agentTasks(src, file, text) {
   return calls(text, /\.create\(\s*[^,()]+,\s*["']task["']\s*,/g).map((m) => {
     const row = argsAt(text, text.indexOf('(', m.index))[2] ?? '';
     return task('seat-task', file, lineAt(text, m.index), 'agent of the task',
-      keyed(row, text) ?? builtBy(row.trim(), text, m.index)
+      keyed(row, text)
+        ?? builtBy(row.trim(), text, m.index, src, file)
         ?? { owners: [], per: `the agent of ${row}` });
   });
 }

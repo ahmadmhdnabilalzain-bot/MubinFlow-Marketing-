@@ -54,7 +54,7 @@ it.each(MARKETING_INTAKE_SERVICES)(
       "asks us back", "says nothing", "forgot", "points to a page",
       "a bare yes"]) expect(rules).toContain(`- ${kind}:`);
     for (const example of ["I'll send it later", "بعدين أخبرك",
-      "my accountant knows", "what do you think?", "مب متذكر",
+      "my accountant knows", "what do you think", "مب متذكر",
       "as2al abooy", "check our instagram", "wallah mdri"]) {
       expect(rules).toContain(example);
     }
