@@ -26,7 +26,7 @@
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
 import { leftToClock } from './talk-left.mjs';
-import { recorded, runTime } from './talk-ask.mjs';
+import { NotDue, recorded, runTime } from './talk-ask.mjs';
 import { asTalk, setKeepable } from './paid-held.mjs';
 import { aloneOf, objectOf, settledOf, worded } from './strict-answer.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
@@ -487,8 +487,13 @@ async function settled(talks, spec, at) {
 
   async function moves() {
     while (talks[i].state !== 'confirmed' || r.marketingTalkDue(talks[i])) {
-      const m = await (talks[i].state === 'confirmed' ? carryOut : move)(r,
-        talks[i], spec, at, file);
+      let m = LATER;
+      try {
+        m = await (talks[i].state === 'confirmed' ? carryOut : move)(r,
+          talks[i], spec, at, file);
+      } catch (e) {
+        if (!(e instanceof NotDue)) throw e;
+      }
       if (m === LATER) break;
       if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
       // the same talk would ask the same move again, and pay for it

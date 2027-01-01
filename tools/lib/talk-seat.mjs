@@ -12,9 +12,11 @@ import { talkRow } from './talk-row.mjs';
 import { atHome } from './talk-home.mjs';
 import { waitingAt } from './waiting-work.mjs';
 import { readAs } from './file-lock.mjs';
+import { now } from './talk-ask.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isOutcome, later, sameWork } from './talk-outcome.mjs';
+import { NotDue } from './talk-ask.mjs';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
   from './talk-ruling.mjs';
 import { dataOf, FORM, FULL, ruledCase, verdictOf as said }
@@ -82,6 +84,7 @@ const turn = (t, kind, text, more) => ({ by: t.asker, kind, text,
 async function toRead(t) {
   const r = await import('../../packages/engine/src/marketing/index.ts');
   if (!r.marketingTalkDue(t) || r.marketingTalkFiled(t)) return;
+  // the run's clock, which every other turn is read by
   const m = r.marketingTalkFile(t, 'the new work', now());
   if (m.ok) t.turns.push(m.talk.turns.at(-1));
 }
@@ -89,14 +92,14 @@ async function toRead(t) {
 /** The one who asked checks ruled work before its talk `t` closes, by
  * `ask(task)`: yes or no in its own words, filed on the talk; silent in
  * every asking is a no. `by`: who takes it in the asker's place, where the
- * asker wrote the work: nobody passes their own. LATER, falsy as a no,
- * where nobody was asked. */
+ * asker wrote the work: nobody passes their own. NotDue is thrown where
+ * nobody was asked. */
 export async function askerCheck(t, ask, work, save, by = t.asker) {
   await toRead(t);
   const v = await askUntil(t, t.asker,
     () => ask(`${FORM.confirm}\n${dataOf(work)}`), verdict, save);
   // not to be asked now: nobody was silent, and nothing is written
-  if (v === LATER) return LATER;
+  if (v === LATER) throw new NotDue(t.asker);
   t.turns.push(turn(t, v ? (v.settled ? 'confirm' : 'again') : 'event',
     v?.words ?? SILENT, { ...(v?.settled ? {}
       : { refusal: true, ...(v ? {} : { silent: true }) }),
@@ -160,10 +163,13 @@ export const checked = (act, check) => Object.assign(async (order, t) => {
   if (did === LATER || did?.nothing
     || (isOutcome(did) && did.outcome !== 'acted')) return did;
   const had = t.turns.length;
-  const yes = await check(t, did?.words);
+  let yes;
+  try { yes = await check(t, did?.words); } catch (e) {
+    // not to be asked now: the act waits, and no try is used
+    if (e instanceof NotDue) return LATER;
+    throw e;
+  }
   if (yes) return did;
-  // not to be asked now: the act waits, and no try is used
-  if (yes === LATER) return LATER;
   // the asker's no is a counted try; its silence is none
   const silent = t.turns.slice(had).some((x) => x.silent);
   return { ...(silent ? later('') : sameWork('')),

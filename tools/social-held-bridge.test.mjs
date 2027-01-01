@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import { SEAT_YES } from './lib/seat-yes.mjs';
 import './lib/ts-load.mjs';
 
@@ -51,6 +51,9 @@ function seats() {
   return s;
 }
 
+// the talks are stamped by the machine's clock: the job runner's is it
+mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-21T08:00Z') });
+
 function world() {
   const jobs = fs.mkdtempSync(path.join(os.tmpdir(), 'social-bridge-'));
   process.env.MF_JOBS_ROOT = jobs;
@@ -84,6 +87,7 @@ function world() {
   let now = '2026-12-21T08:00:00Z';
   return { s, dir, records,
     tick: async (day) => { now = `2026-12-${21 + day}T08:00:00Z`;
+      mock.timers.setTime(Date.parse(now));
       await runJobs(env, 'demo-bakery', now); },
     piece: async () => (await records.get('social-order',
       'demo-bakery/o1')).pieces[0],
@@ -109,13 +113,19 @@ test('held on a social piece: a row and an alarm a talk, no queue note; '
   assert.equal(alarms.length, 2);
   assert.equal(await x.records.get('senior-queue',
     'demo-bakery/o1/p1/held'), undefined);
-  // unanswered, no time starts it again
-  const before = x.s.asked.length;
+  // unanswered: a side that repeats itself is asked again once its wait
+  // is over, once each (both on talk 1, the copywriter on talk 2);
+  // nothing is made again and nobody is told twice
+  let before = x.s.asked.length;
+  const repairs = x.s.repairs;
   await x.tick(2);
-  assert.equal(x.s.asked.length, before);
+  assert.deepEqual(x.s.asked.slice(before), ['have', 'have', 'have']);
+  assert.equal(x.s.repairs, repairs);
+  assert.equal(x.rows().length, 2);
   assert.equal((await x.alarms()).length, 2);
   // one answer of two starts nothing
   await x.answer(alarms[0].subject);
+  before = x.s.asked.length;
   await x.tick(2);
   assert.equal(x.s.asked.length, before);
   x.s.fixed = true;
@@ -159,6 +169,7 @@ function making() {
   let now = '2026-12-21T08:00:00Z';
   return { dir, make: (fn) => { work = fn; }, tries: () => tries,
     tick: async (day) => { now = `2026-12-${21 + day}T08:00:00Z`;
+      mock.timers.setTime(Date.parse(now));
       await runJobs(env, 'demo-bakery', now); },
     record: async () => records.get('social-order', 'demo-bakery/o1'),
     alarms: async () => (await store.list('demo-bakery', 'alarm',

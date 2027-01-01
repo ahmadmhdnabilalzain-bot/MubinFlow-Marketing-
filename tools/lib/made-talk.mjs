@@ -122,8 +122,7 @@ function ruledRemake(ctx, make, seats, reviewer) {
   const act = checked(remake, async (t) => {
     const ok = await askerCheck(t, (task) => quiet(() => seats.say(reviewer,
       'confirm', task, make.made().files)), make.sheet(), () => seats.save());
-    // not due yet is no verdict: the make stays unread
-    if (ok !== LATER && !t.turns.at(-1).silent) {
+    if (!t.turns.at(-1).silent) {
       heard(ctx, make, ok ? [] : [{ what: t.turns.at(-1).text }]);
     }
     return ok;

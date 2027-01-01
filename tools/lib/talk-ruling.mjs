@@ -3,7 +3,7 @@
 import { isSilence } from './seat-silence.mjs';
 import { asTalk } from './paid-held.mjs';
 import { asRuling } from './ruling-model.mjs';
-import { askUntil, recorded, stillWaits }
+import { askUntil, NotDue, recorded, stillWaits }
   from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
 import { askerOwes, askerSpent, muteKept, owedCheck }
@@ -281,6 +281,7 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
   try {
     words = await watch(sent, () => make(order, t));
   } catch (e) {
+    if (e instanceof NotDue) return later();
     return broken(e, sent);
   }
   if (words === LATER) return later();
@@ -344,9 +345,12 @@ async function recheck(r, t, spec, at, file, act) {
   if (askerSpent(t)) return again(r, t, spec, at, file);
   const { made } = owedCheck(t);
   const now = structuredClone(t);
-  const yes = await act.check(now, made.words);
-  // not to be asked now: the made work stays as it is, and no try is used
-  if (yes === LATER) return LATER;
+  let yes;
+  try { yes = await act.check(now, made.words); } catch (e) {
+    // not to be asked now: the made work stays, and no try is used
+    if (e instanceof NotDue) return LATER;
+    throw e;
+  }
   if (yes) return r.marketingTalkActed(now, made, at());
   if (muteKept(now, t.turns.length, made, at())) {
     return { ok: true, held: true, talk: now };
@@ -365,6 +369,8 @@ export async function carryOut(r, t, spec, at, file) {
   // a call that only opens a talk brings neither ruler nor maker: the
   // ruling waits for one that does
   if (act === undefined && !spec.rule) return LATER;
+  // the check the act leads to is still waiting: nothing is made for it
+  if (await stillWaits(t, t.asker)) return LATER;
   // work already made waits only on the asker: nothing is made again
   if (act?.check && owedCheck(t)) {
     return askerOwes(t) ? LATER : recheck(r, t, spec, at, file, act);
