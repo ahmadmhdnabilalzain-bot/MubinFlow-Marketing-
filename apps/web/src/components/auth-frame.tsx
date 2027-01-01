@@ -60,8 +60,9 @@ export async function AuthFrame({ brand, title, lead, children, narrow,
           </div>
           <div>
             {step ? <Steps {...step} label={a("step", step)} /> : null}
-            <h1 className="app-t-h1">{title}</h1>
-            {lead ? <p className="app-t-lead mt-2">{lead}</p> : null}
+            <h1 dir="auto" className="app-t-h1">{title}</h1>
+            {lead ? <p dir="auto" className="app-t-lead mt-2">{lead}</p>
+              : null}
           </div>
           {children}
         </div>
