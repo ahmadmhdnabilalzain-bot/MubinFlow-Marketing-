@@ -20,10 +20,14 @@ const rulings = (st: Pick<State, "musts">) => Object.entries(st.musts ?? {})
 
 /** Every message of the client in order, our own beside them as what they
  * answer, and each ruling of our team right after the words it was given
- * on: whatever the client said later comes after it. */
+ * on: whatever the client said later comes after it. A file read late
+ * stands where it was sent. */
 export function marketingRecordOf(st: State): MarketingRecordLine[] {
   const ruled = rulings(st);
-  return st.turns.flatMap((t, n) => [{ text: t.text, at: t.at,
+  const aged = st.turns.map((t, n) => ({ t, n, age: t.of === undefined
+    ? n : t.of + 0.5 })).sort((a, b) => a.age - b.age || a.n - b.n);
+  return aged.flatMap(({ t, n }) => [{ text: t.text,
+    at: t.of === undefined ? t.at : st.turns[t.of]?.at ?? t.at,
     who: t.from === "client" ? "client" as const : "us" as const },
   ...ruled.filter((r) => r.after === n).map((r) => ({
     who: "team" as const, text: `${r.line}: ${r.value}`, on: r.on,

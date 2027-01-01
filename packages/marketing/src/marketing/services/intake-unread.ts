@@ -17,6 +17,19 @@ type State = MarketingIntakeChatState;
 export type MarketingReading = { upload: MarketingIntakeUpload;
   refused?: string; failed?: true; fault?: unknown };
 
+/** The turn that sent this file, where the client has spoken since: its
+ * reading is as old as that message, never as the moment we read it. */
+function sentBefore(st: State, name: string) {
+  const sent = st.turns.map((t) => t.event === true
+    && t.text.startsWith("[the client sent: ")
+    && t.text.slice(18, -1).split(", ").includes(name)).lastIndexOf(true);
+  return sent >= 0 && st.turns.slice(sent + 1)
+    .some((t) => t.from === "client" && !t.event) ? sent : undefined;
+}
+
+const OLDER = ", sent before their later words, which stand: where it says "
+  + "otherwise, ask them once which is right";
+
 /** The chat with each reading laid on it; a file taken off meanwhile
  * stays off. */
 export function marketingReadingsLaid(st: State,
@@ -28,15 +41,17 @@ export function marketingReadingsLaid(st: State,
     const pending = (x: MarketingIntakeUpload) => x.ref === u.ref
       && x.reading !== undefined && x.field === u.field;
     if (!now.uploads.some(pending)) continue;
+    const of = sentBefore(now, u.name);
     const note = `[the client uploaded ${u.name}: ${u.read ? u.summary
-      : u.summary || marketingUnreadNote(u)}]`;
+      : u.summary || marketingUnreadNote(u)}${of === undefined ? "" : OLDER}]`;
     const told = got.failed
       ? marketingClientLine("app-client-chat.file-unread",
         { name: u.name })[marketingChatTongue(st)] : undefined;
     now = { ...now,
       uploads: now.uploads.map((x) => pending(x) ? u : x),
       turns: [...now.turns, ...marketingPackNotes([note]).map((text) =>
-        ({ from: "client" as const, text, at, event: true as const })),
+        ({ from: "client" as const, text, at, event: true as const,
+          ...(of === undefined ? {} : { of }) })),
       ...(told && !now.turns.some((t) => t.text === told)
         ? [{ from: "agent" as const, text: told, at }] : [])] };
   }
