@@ -14,9 +14,8 @@ import { whoIs } from './social-buyer.mjs';
 import { missingPositioning, positioningFaults }
   from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
-import { onCalls } from './talk-say.mjs';
-import { askUntil, failedTries, onNewWork, SILENT }
-  from './talk-ruling.mjs';
+import { dataOf, FORM, onCalls } from './talk-say.mjs';
+import { failedTries, onNewWork } from './talk-ruling.mjs';
 import { orderText } from './ruled-order.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { askerCheck, bossTalk } from './talk-seat.mjs';
@@ -163,18 +162,18 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     try {
       await renew(`The ruling, obey it: ${order}\n`);
       if (offered === was) return;
-      const said = await askUntil(t, t.asker, () => pick(offered),
-        (x) => (pickOf(x, offered.length) > 0 || (x.why && x.why !== UNCHOSEN)
-          ? x : undefined), save);
-      const n = said ? pickOf(said, offered.length) : 0;
-      if (!(n > 0)) {
-        t.turns.push({ by: t.asker, kind: said ? 'again' : 'event',
-          text: said?.why ?? SILENT, at: new Date().toISOString(),
-          refusal: true, ...(said ? {} : { silent: true }) });
-        return;
-      }
-      taken = await askerCheck(t, (task) => say('creative-director',
-        'confirm', task), { idea: offered[n - 1] }, save);
+      // the pick and the word on it are one asking of the one who asked
+      let said = null;
+      taken = await askerCheck(t, async () => {
+        said = await pick(offered);
+        const n = pickOf(said, offered.length);
+        if (n > 0) {
+          return say('creative-director', 'confirm',
+            `${FORM.confirm}\n${dataOf({ idea: offered[n - 1] })}`);
+        }
+        return said.why && said.why !== UNCHOSEN
+          ? JSON.stringify({ settled: false, words: said.why }) : '';
+      }, {}, save);
       if (taken) a = said;
     } finally {
       if (!taken) offered = was;
