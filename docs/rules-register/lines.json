@@ -37189,9 +37189,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1854",
+   "id": "org/ledger-debt.json:1838",
    "file": "org/ledger-debt.json",
-   "line": 1854,
+   "line": 1838,
    "words": [
     "\"Every line a must: early answers count, partial ones go ",
     "deeper.\""
@@ -37204,9 +37204,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1926",
+   "id": "org/ledger-debt.json:1910",
    "file": "org/ledger-debt.json",
-   "line": 1926,
+   "line": 1910,
    "words": [
     "\"Payment only when every line is closed.\""
    ],
@@ -37218,9 +37218,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1941",
+   "id": "org/ledger-debt.json:1925",
    "file": "org/ledger-debt.json",
-   "line": 1941,
+   "line": 1925,
    "words": [
     "\"No payment while a must from the client is missing.\""
    ],
@@ -37232,9 +37232,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2042",
+   "id": "org/ledger-debt.json:2026",
    "file": "org/ledger-debt.json",
-   "line": 2042,
+   "line": 2026,
    "words": [
     "\"The page plan step holds each prompt for his yes and ",
     "refuses a\","
@@ -37247,9 +37247,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2087",
+   "id": "org/ledger-debt.json:2071",
    "file": "org/ledger-debt.json",
-   "line": 2087,
+   "line": 2071,
    "words": [
     "\"a check that refuses a replacement whose old part is ",
     "still there.\""
@@ -37262,9 +37262,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2132",
+   "id": "org/ledger-debt.json:2116",
    "file": "org/ledger-debt.json",
-   "line": 2132,
+   "line": 2116,
    "words": [
     "\"and the check refuses any face that was not picked.\""
    ],
@@ -37276,9 +37276,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2147",
+   "id": "org/ledger-debt.json:2131",
    "file": "org/ledger-debt.json",
-   "line": 2147,
+   "line": 2131,
    "words": [
     "\"and a check that refuses anything else.\""
    ],
@@ -37290,9 +37290,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2162",
+   "id": "org/ledger-debt.json:2146",
    "file": "org/ledger-debt.json",
-   "line": 2162,
+   "line": 2146,
    "words": [
     "\"A check that refuses a clean pool file without its ",
     "record: tried, used,\","
@@ -37305,9 +37305,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:2226",
+   "id": "org/ledger-debt.json:2210",
    "file": "org/ledger-debt.json",
-   "line": 2226,
+   "line": 2210,
    "words": [
     "\"The gateway refuses every paid picture and film while the ",
     "audit is\","
@@ -39716,9 +39716,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:535",
+   "id": "org/old-ways.json:547",
    "file": "org/old-ways.json",
-   "line": 535,
+   "line": 547,
    "words": [
     "\"do not hold the order\","
    ],
@@ -39731,9 +39731,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:551",
+   "id": "org/old-ways.json:563",
    "file": "org/old-ways.json",
-   "line": 551,
+   "line": 563,
    "words": [
     "\"text\": \"Do not hold the order on it.\""
    ],
@@ -39746,9 +39746,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:562",
+   "id": "org/old-ways.json:574",
    "file": "org/old-ways.json",
-   "line": 562,
+   "line": 574,
    "words": [
     "\"text\": \"I don't know gets your recommended choice\""
    ],
@@ -39761,9 +39761,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:587",
+   "id": "org/old-ways.json:599",
    "file": "org/old-ways.json",
-   "line": 587,
+   "line": 599,
    "words": [
     "\"id\": \"5dp-refuse\","
    ],
@@ -39776,9 +39776,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:592",
+   "id": "org/old-ways.json:604",
    "file": "org/old-ways.json",
-   "line": 592,
+   "line": 604,
    "words": [
     "\"(may|can) (refuse|reject|overrule) (the )?(manager|\","
    ],
@@ -39791,9 +39791,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:608",
+   "id": "org/old-ways.json:620",
    "file": "org/old-ways.json",
-   "line": 608,
+   "line": 620,
    "words": [
     "\"text\": \"A maker may refuse the manager's decision.\""
    ],
@@ -39806,9 +39806,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:670",
+   "id": "org/old-ways.json:682",
    "file": "org/old-ways.json",
-   "line": 670,
+   "line": 682,
    "words": [
     "\"old\": \"a must the order goes on without, to be settled ",
     "later\","
@@ -39822,9 +39822,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:672",
+   "id": "org/old-ways.json:684",
    "file": "org/old-ways.json",
-   "line": 672,
+   "line": 684,
    "words": [
     "\"a detail of the later build[^.]{0,80}is not such a must\","
    ],
@@ -39837,9 +39837,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:673",
+   "id": "org/old-ways.json:685",
    "file": "org/old-ways.json",
-   "line": 673,
+   "line": 685,
    "words": [
     "\"must stays `?open`? only when no concept\""
    ],
@@ -39852,9 +39852,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:687",
+   "id": "org/old-ways.json:699",
    "file": "org/old-ways.json",
-   "line": 687,
+   "line": 699,
    "words": [
     "\"A must stays `open` only when no concept co\","
    ],
@@ -39867,9 +39867,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:814",
+   "id": "org/old-ways.json:826",
    "file": "org/old-ways.json",
-   "line": 814,
+   "line": 826,
    "words": [
     "\"old\": \"an intake that never asks for examples, or drops ",
     "one\","
@@ -39897,9 +39897,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:111",
+   "id": "org/option-sites.json:104",
    "file": "org/option-sites.json",
-   "line": 111,
+   "line": 104,
    "words": [
     "\"why\": \"refuses a document that shows what it may not; no ",
     "option\""
@@ -39911,9 +39911,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:181",
+   "id": "org/option-sites.json:174",
    "file": "org/option-sites.json",
-   "line": 181,
+   "line": 174,
    "words": [
     "\"why\": \"says why the filed screen choices do not stand; no ",
     "option set\"},"
@@ -39925,9 +39925,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:238",
+   "id": "org/option-sites.json:231",
    "file": "org/option-sites.json",
-   "line": 238,
+   "line": 231,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -39939,9 +39939,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:271",
+   "id": "org/option-sites.json:264",
    "file": "org/option-sites.json",
-   "line": 271,
+   "line": 264,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -39953,9 +39953,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:313",
+   "id": "org/option-sites.json:306",
    "file": "org/option-sites.json",
-   "line": 313,
+   "line": 306,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -39966,9 +39966,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:352",
+   "id": "org/option-sites.json:345",
    "file": "org/option-sites.json",
-   "line": 352,
+   "line": 345,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -39980,9 +39980,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:364",
+   "id": "org/option-sites.json:357",
    "file": "org/option-sites.json",
-   "line": 364,
+   "line": 357,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
@@ -40715,9 +40715,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:423",
+   "id": "org/talk-channels.json:396",
    "file": "org/talk-channels.json",
-   "line": 423,
+   "line": 396,
    "words": [
     "\"answerer\": \"the specialist, or who must mend the page\","
    ],
@@ -40732,9 +40732,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1019",
+   "id": "org/talk-channels.json:990",
    "file": "org/talk-channels.json",
-   "line": 1019,
+   "line": 990,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -40750,9 +40750,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1128",
+   "id": "org/talk-channels.json:1098",
    "file": "org/talk-channels.json",
-   "line": 1128,
+   "line": 1098,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -40768,9 +40768,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1155",
+   "id": "org/talk-channels.json:1125",
    "file": "org/talk-channels.json",
-   "line": 1155,
+   "line": 1125,
    "words": [
     "\"why\": \"files one row to the team for a legal must; it ",
     "asks no agent\","
@@ -40786,9 +40786,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1156",
+   "id": "org/talk-channels.json:1126",
    "file": "org/talk-channels.json",
-   "line": 1156,
+   "line": 1126,
    "words": [
     "\"files\": ",
     "[\"packages/marketing/src/marketing/services/legal-must-row",
@@ -40805,9 +40805,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1188",
+   "id": "org/talk-channels.json:1158",
    "file": "org/talk-channels.json",
-   "line": 1188,
+   "line": 1158,
    "words": [
     "\"why\": \"the walk's planted kind that never ends; the walk ",
     "goes red\","
@@ -40823,9 +40823,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1202",
+   "id": "org/talk-channels.json:1172",
    "file": "org/talk-channels.json",
-   "line": 1202,
+   "line": 1172,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -40841,9 +40841,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1215",
+   "id": "org/talk-channels.json:1185",
    "file": "org/talk-channels.json",
-   "line": 1215,
+   "line": 1185,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","

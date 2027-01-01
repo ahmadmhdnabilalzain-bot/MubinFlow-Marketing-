@@ -36276,7 +36276,7 @@
    "check": "code",
    "evidence": [
     "packages/pilot/tests/before.test.ts",
-    "packages/pilot/tests/costs.test.ts"
+    "packages/pilot/tests/child.ts"
    ]
   },
   {
@@ -36305,7 +36305,7 @@
    "check": "code",
    "evidence": [
     "packages/pilot/tests/before.test.ts",
-    "packages/pilot/tests/costs.test.ts"
+    "packages/pilot/tests/child.ts"
    ]
   },
   {
