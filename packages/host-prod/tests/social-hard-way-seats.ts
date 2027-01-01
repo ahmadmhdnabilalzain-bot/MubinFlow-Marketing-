@@ -9,7 +9,7 @@ const HELD = "Warmer.";
 export const MENDS = 3;
 export const mended = (caption: string) => caption.split(HELD).length - 1;
 
-export type Call = { at: string; what: string };
+type Call = { at: string; what: string };
 
 export async function talkSeats(now: () => string) {
   const { pointed } = await tool("talk-door.mjs");

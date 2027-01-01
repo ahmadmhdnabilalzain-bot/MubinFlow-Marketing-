@@ -26,7 +26,7 @@ const imports = (f) => [...read(f).matchAll(/from '(\.[^']+\.mjs)'/g)]
   .map((m) => path.join(path.dirname(f), m[1]))
   .filter((x) => !DOORS.test(x) && fs.existsSync(path.join(ROOT, x)));
 /** A channel's asks: in its own files, or in what they import. */
-export const unmarked = (rows, text = read, near = imports) => rows
+const unmarked = (rows, text = read, near = imports) => rows
   .filter((c) => c.built && c.road === 'tools')
   .filter((c) => !c.sites.filter((f) => f.endsWith('.mjs'))
     .flatMap((f) => [f, ...near(f)]).some((f) => MARK.test(text(f))))

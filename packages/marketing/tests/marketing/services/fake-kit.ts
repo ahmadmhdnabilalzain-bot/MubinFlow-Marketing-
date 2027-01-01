@@ -1,5 +1,5 @@
 // A store of plain rows, for a lookup that only reads and replaces.
-export type Rows = Record<string, any[]>;
+type Rows = Record<string, any[]>;
 
 export function fakeStore(data: Rows) {
   data["job"] ??= [{ number: J1 }, { number: J2 }];

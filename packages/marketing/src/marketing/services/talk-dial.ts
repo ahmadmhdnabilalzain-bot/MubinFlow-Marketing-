@@ -21,7 +21,7 @@ export type MarketingTalkCall = { client: string; who: Agent; at: string;
 
 /** What a task may do now: make its call, wait for its time, or run as
  * any task where no talk waits on it. */
-export type MarketingTalkDialled = MarketingTalkCall | "wait" | "free";
+type MarketingTalkDialled = MarketingTalkCall | "wait" | "free";
 
 const due = (t: MarketingTalk, who: Agent, at: string) => {
   const when = marketingTalkDueAt(t, who);

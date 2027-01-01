@@ -14,7 +14,7 @@ const AM = "account-manager", CO = "client-onboarding",
   PPC = "ppc-specialist", CD = "creative-director";
 
 /** By order kind, the steps no other declaration covers. */
-export const STEP_SEATS: Readonly<Record<string,
+const STEP_SEATS: Readonly<Record<string,
   Readonly<Record<string, string>>>> = {
   website: { intake: CO, "logo-job": LOGO, pick: AM,
     "website-film-script": AM, "brief-confirm": CO, approve: AM,

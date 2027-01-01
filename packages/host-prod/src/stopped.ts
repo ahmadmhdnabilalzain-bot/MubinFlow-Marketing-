@@ -27,7 +27,7 @@ const STEP_TRIES = 3;
 
 /** One alert for each `id`, for our own team and the agent it is for;
  * true where it was raised now. */
-export async function tellTeam(h: ProdHost, agent: MarketingAgentId,
+async function tellTeam(h: ProdHost, agent: MarketingAgentId,
   id: string, client: string | null, subject: string,
   message: string): Promise<boolean> {
   if (await h.alerts.book.get(id)) return false;

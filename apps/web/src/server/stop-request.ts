@@ -7,7 +7,7 @@ import type * as Node from "./stop-request-node";
 import { STOP_WORDS } from "./stop-words";
 
 /** Who is told. */
-export const TOLD = "account-manager";
+const TOLD = "account-manager";
 
 export const asksToStop = (words: string): boolean =>
   STOP_WORDS.some((w) => w.test(words));

@@ -24,7 +24,7 @@ export type Need = { vendor: string; keyId: string; want: Want };
 export type Plan = { needs: Need[]; costCeilingMicros: number };
 
 /** Whether a run that ended well did its work: each handler says. */
-export type Worked = { done: true }
+type Worked = { done: true }
 | { done: false; why: string };
 
 export type Outcome =

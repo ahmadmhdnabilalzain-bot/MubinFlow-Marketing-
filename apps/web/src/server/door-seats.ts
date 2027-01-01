@@ -111,7 +111,7 @@ export const DOOR_SEATS: Readonly<Record<string, Door>> = {
 
 /** The entry of a route; none for a route that declares none: nothing is
  * taken from a parent, so a new route is seen (door-routes.test.ts). */
-export function doorOf(route: string): Door | undefined {
+function doorOf(route: string): Door | undefined {
   return DOOR_SEATS[route];
 }
 
