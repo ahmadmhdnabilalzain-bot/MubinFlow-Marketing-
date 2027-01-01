@@ -35,6 +35,15 @@ export async function recorded(t, who) {
   };
 }
 
+/** The asker's check is not due yet: thrown, so that no caller can read
+ * it as a yes or a no. The move waits; nothing is filed or used up. */
+export class NotDue extends Error {
+  constructor(who) {
+    super(`talk: ${who} is not due to be asked yet`);
+    this.name = 'NotDue';
+  }
+}
+
 /** True where `who` is not to be asked now, by the engine's one clock:
  * its wait since its last call is still running, or a ruled talk asks
  * nothing of it. */
