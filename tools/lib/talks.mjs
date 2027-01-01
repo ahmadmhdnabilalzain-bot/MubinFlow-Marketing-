@@ -25,6 +25,7 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
+import { askerOwes } from './talk-asker.mjs';
 import { leftToClock } from './talk-left.mjs';
 import { NotDue, runTime, silentCall } from './talk-ask.mjs';
 import { asTalk, setKeepable } from './paid-held.mjs';
@@ -429,8 +430,10 @@ const sameTalk = (a, b) => JSON.stringify(a) === JSON.stringify(b);
  * and a talk with no try left goes up. */
 async function takeUp(r, talks, i, spec, at) {
   // a talk held by silence whose time has come is asked before anything;
-  // a call that only opens a talk has no one to ask
-  if ((spec.have || spec.read) && due(talks[i], at())) {
+  // a call that only opens a talk has no one to ask, unless its act has
+  // the asker's check and made work waits for it
+  if ((spec.have || spec.read
+    || (spec.act?.check && askerOwes(talks[i]))) && due(talks[i], at())) {
     const up = woken(talks[i], at());
     // a wake that lifts no hold writes nothing
     const lifted = up !== talks[i];
