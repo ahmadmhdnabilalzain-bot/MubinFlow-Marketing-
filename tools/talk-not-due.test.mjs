@@ -69,6 +69,17 @@ const rows = (file) => [file, path.join(path.dirname(file), 'held.json')]
     return (got.approvals ?? got).filter((x) => x.kind === 'held');
   });
 
+// the property is the asker reading made work again, on whatever channel
+for (const channel of ['film-bar', 'consult', 'study-sheet']) {
+  test(`${channel}: made work is read after a ruling that let it stand`,
+    async (t) => {
+      t.mock.timers.enable({ apis: ['Date'], now: T0 + 11 * 60_000 });
+      const seen = { asked: 0 };
+      assert.equal(await word(seen)({ ...waiting(true), channel }), true);
+      assert.equal(seen.asked, 1);
+    });
+}
+
 /** One shape's road, not due at minute 1 and due at minute 11. */
 async function roundShape(shape, t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'not-due-'));
@@ -106,7 +117,7 @@ function filmBar(talk) {
   const seen = { asked: 0 };
   const record = { film: 'a'.repeat(64), aspects: {},
     recut: { ruled: 'Changed: sound' },
-    talks: [{ ...talk, channel: 'film-bar' }] };
+    talks: [talk] };
   const go = () => barTalk({ record, dir, id: 'f1', job: 'o1', shots: [],
     bar: { aspects: [] }, out: path.join(dir, 'film.mp4'),
     fault: () => '', save: async () => {}, held: (why) => new Error(why),
