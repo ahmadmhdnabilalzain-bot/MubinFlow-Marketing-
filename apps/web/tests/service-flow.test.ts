@@ -16,7 +16,7 @@ import { SERVICE_HOOKS, startServiceOrder } from
   "../src/server/service-hooks";
 import { SERVICE_CHATS } from "../src/lib/service-chats";
 import { CLIENT, jobWorld } from "./job-world";
-import { allOf, holding, opening, yesReviewer, STORY } from
+import { allOf, holding, opening, heldReviewer, STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
@@ -53,7 +53,7 @@ const floorOf = (service: MarketingIntakeService) => {
 };
 const peopleFor = (service: MarketingIntakeService): ChatPeople => {
   let n = 0;
-  return { reviewer: yesReviewer,
+  return { reviewer: heldReviewer,
   agent: holding(opening(async () => n++ < 1 ? { say: "Tell me about it." }
     : { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", positioning: POSITIONING,

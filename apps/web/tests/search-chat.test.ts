@@ -6,7 +6,7 @@ import { memoryRecords, type SearchOrder }
   from "@payroll/marketing-worker-service";
 import { chatAct, noChatReviewer } from "../src/server/chat-run";
 import { siteOf, startSearchFromChat } from "../src/server/search-start";
-import { allOf, holding, opening, yesReviewer, STORY } from
+import { allOf, holding, opening, heldReviewer, STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
@@ -127,7 +127,7 @@ describe("from the chat to a started search order", () => {
             must: true, way: "known", status: "met" }],
           sector: { words: "A home bakery.", id: "food-drink" } });
       const who = { agent: holding(opening(turn as never)), records,
-        reviewer: yesReviewer };
+        reviewer: heldReviewer };
       const act = (a: Parameters<typeof chatAct>[2]) =>
         chatAct(ports, who, a);
       await act({ kind: "start", client: "c9", order: "o-9",
