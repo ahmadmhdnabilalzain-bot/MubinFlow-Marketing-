@@ -1,73 +1,10 @@
 // The manager has the made work only after the one who asked was silent
 // four times. A check that fails is no silence, whatever the clock did.
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import test from 'node:test';
-import * as r from '../packages/engine/src/marketing/index.ts';
-import { marketingTalkForced }
-  from '../packages/engine/src/marketing/talk-verdict.ts';
-import { atHome, fromList } from './lib/talk-home.mjs';
-import { LATER, settle } from './lib/talks.mjs';
-import { onNewWork } from './lib/talk-ruling.mjs';
-import { askerCheck, checked } from './lib/talk-seat.mjs';
-import { noAnswer } from './lib/seat-silence.mjs';
-import { pointed } from './lib/points-testkit.mjs';
-import { ruled } from './lib/had-testkit.mjs';
+import { walk } from './lib/talk-silences-testkit.mjs';
 
-const T0 = Date.parse('2027-01-01T09:00:00.000Z');
-const iso = (min) => new Date(T0 + min * 60_000).toISOString();
-const ASKER = 'quality-reviewer', MAKER = 'generation-specialist';
-const ok = (m) => { assert.ok(m.ok, m.why); return m.talk; };
-
-function confirmed() {
-  let t = marketingTalkForced(r.marketingTalkOpen({ id: 'o1:piece',
-    client: 'demo', channel: 'consult', opener: ASKER, to: MAKER,
-    question: 'Too cold.' }, iso(0)));
-  t = ok(r.marketingTalkRule(t, t.ruler, 'Warm it.', iso(0), false));
-  for (const side of [ASKER, MAKER]) {
-    t = ok(r.marketingTalkConfirm(t, side, 'I have it.', iso(0)));
-  }
-  return t;
-}
-
-/** One talk driven by the clock; `plan(n)` is the asker's n-th check. */
-function walk(t, plan, word = 'Keep it warm.', stands = true) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'silences-'));
-  const file = path.join(dir, 'order.json');
-  fs.writeFileSync(file, '{"jobNumber":"o1","approvals":[]}');
-  const talks = [confirmed()];
-  atHome(talks, { rows: file, job: 'o1' });
-  fromList(talks, talks[0]);
-  const seen = { made: 0, checks: 0, manager: 0 };
-  const act = checked(onNewWork(() => seen.made, async () => {
-    seen.made += 1;
-    return 'made';
-  }, { free: true }), (talk) => askerCheck(talk, () => {
-    seen.checks += 1;
-    const got = plan(seen.checks);
-    if (got === 'down') throw new Error('the service failed');
-    if (got === 'mute') throw noAnswer('no answer');
-    if (got === 'no') return '{"settled":false,"words":"Still cold."}';
-    return '{"settled":true,"words":"Warm now."}';
-  }, { work: 'new' }, () => {}));
-  t.mock.timers.enable({ apis: ['Date'], now: T0 });
-  const run = async (min) => {
-    t.mock.timers.setTime(T0 + min * 60_000);
-    await settle(talks, { id: talks[0].id, channel: 'consult',
-      opener: ASKER, answerer: MAKER, material: () => 'The piece.',
-      about: 'Too cold.', again: async () => LATER, read: async () => LATER,
-      rule: async () => (seen.manager += 1,
-        pointed('ruling', JSON.parse(ruled(word, stands)))),
-      have: async () => pointed('receipt',
-        { confirmed: true, words: 'I have it.' }),
-      act, save: () => {} }, () => iso(min)).catch((e) => {
-      if (!/service failed|held/i.test(e.message)) throw e;
-    });
-  };
-  return { seen, run, talk: () => talks[0] };
-}
+const ASKER = 'quality-reviewer';
 
 test('a check that fails counts no step towards the manager', async (t) => {
   const { seen, run, talk } = walk(t, (n) => (n === 1 ? 'mute'
