@@ -36,11 +36,9 @@ export async function answerHeld(p: Pilot, cut: string[]) {
     .toEqual([...undone].sort());
   // nothing was bought for a held step by itself
   expect(undone.filter((id) => s.done.has(id))).toEqual([]);
-  // dated when it is said: an answer dated before its row answers nothing
-  const now = new Date().toISOString();
   for (const row of s.rows) {
     await marketingAnswerAlarm(p.ports.store, CLIENT, "talk-held", row,
-      now, "account-manager",
+      "2027-01-01T00:00:00.000Z", "account-manager",
       { kind: "action", words: "Run it again.", goOn: true });
   }
   return undone;
