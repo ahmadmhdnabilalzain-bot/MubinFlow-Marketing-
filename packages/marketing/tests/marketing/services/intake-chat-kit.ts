@@ -120,7 +120,11 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
 }
 
 /** A reviewer that gives each verdict in turn, then the last again. */
-export function verdicts(...v: (MarketingIntakeVerdict | Error)[]) {
+/** `proven`: what the reader says of a line it must also prove. */
+export type Verdict = MarketingIntakeVerdict
+  & { proven?: Record<string, "yes" | "no" | "unclear"> };
+
+export function verdicts(...v: (Verdict | Error)[]) {
   const seen: MarketingIntakeReviewerInput[] = [];
   let n = 0;
   const reviewer: MarketingIntakeReviewer = async (i) => {
@@ -128,7 +132,8 @@ export function verdicts(...v: (MarketingIntakeVerdict | Error)[]) {
     const x = v[Math.min(n++, v.length - 1)]!;
     if (x instanceof Error) throw x;
     return { lines: (i.lines ?? []).map((l) =>
-      ({ field: l.field, whole: true })), ...x };
+      ({ field: l.field, whole: true, ...(l.prove
+        ? { proven: x.proven?.[l.field] ?? "yes" as const } : {}) })), ...x };
   };
   return { reviewer, seen };
 }
@@ -139,7 +144,7 @@ export const yesReviewer: MarketingIntakeReviewer = (i) =>
   verdicts(YES).reviewer(i);
 
 export async function chatRig(steps: Script[],
-  v: (MarketingIntakeVerdict | Error)[] = [YES],
+  v: (Verdict | Error)[] = [YES],
   o: { reader?: boolean; logos?: Parameters<typeof worldAnswers>[1];
     saying?: () => string[] | undefined } = {}) {
   const r = await t9Rig({ site: { world: worldAnswers(worldPages(),

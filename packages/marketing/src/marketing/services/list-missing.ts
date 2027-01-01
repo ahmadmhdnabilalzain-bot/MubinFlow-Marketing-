@@ -17,13 +17,13 @@ const RECORD: Record<string, string> = {
   assets: "which words, photos and logo you already have",
   deliverables: "your yes to the list of what you will get" };
 
-/** An ads order's must: the client's yes to its monthly ad budget. A
- * read that fails is thrown, never taken as agreed or as missing. */
-async function budgetAgreed(s: Pick<MarketingStore, "get">,
-  client: string, order: string): Promise<boolean> {
+/** The order's own record, if on file. A read that fails is thrown,
+ * never taken as agreed or as missing. */
+async function orderOf(s: Pick<MarketingStore, "get">, client: string,
+  order: string) {
   const r = await s.get(client, "signup-order", order);
   if (!r.ok && r.code !== "not-found") throw new Error(r.message);
-  return r.ok && r.record.adYes !== undefined;
+  return r.ok ? r.record : undefined;
 }
 
 /** The missing things in words; empty when all is in hand. With an
@@ -53,12 +53,16 @@ export async function marketingListMissing(
   // the one yes, for this order, as they gave it: a confirmed record
   // takes no more answers, and a change of theirs reopens it
   const yes = r.record.briefYes;
+  // taken off the order, it is gone whatever the chat still says
+  const onOrder = await orderOf(s, client, r.record.order);
   if (!r.record.confirmedAt) {
     out.push(`your confirmation of the ${name} answers`);
-  } else if (out.length === 0 && yes?.order !== r.record.order) {
+  } else if (out.length === 0 && (yes?.order !== r.record.order
+    || onOrder && !onOrder.briefYes)) {
     out.push(`your yes to the whole ${name} brief as it is now`);
   } else if (out.length === 0 && service === "paid-social"
-    && order !== undefined && !await budgetAgreed(s, client, order)) {
+    && order !== undefined
+    && !(await orderOf(s, client, order))?.adYes) {
     out.push("your yes to the monthly ad budget");
   }
   // no money without the closing reader's yes to each value as it is

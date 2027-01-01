@@ -1,6 +1,7 @@
 // A must a chat could not close (5dq): one row for our team, before
 // payment, with their words and our question. "We have none" to the
-// licence goes at once, and the client is told what is waited for.
+// licence, and a licence the reader finds unheld, go at once, and the
+// client is told what is waited for.
 import { marketingClientLine, marketingPeriodFrom, marketingPeriodKey,
   type MarketingIntakeChatState, type MarketingTask }
   from "@payroll/contract";
@@ -8,31 +9,10 @@ import { marketingOk, marketingRefuse, type MarketingStore }
   from "../ports";
 import { marketingAskRowKey } from "./asked-row";
 import { marketingKeyedId } from "./common";
-import { MARKETING_PENDING } from "./intake-guards";
 import { marketingIntakeLine, marketingLinesMissing }
   from "./intake-lines";
-import { marketingPromised, marketingSaidPlain }
-  from "./intake-words";
-
-// a bare no is not here: it may only be turning the question down
-const NONE = [/^(none|nothing|nil)\b/,
-  /^(no,? )?(we )?(have (none|no )|do not have|don't have|haven't )/,
-  /^(no,? )?we've (none|no )/,
-  /^no (trade )?licen[cs]e\b/,
-  /^(لا يوجد|لا توجد|ما عند|ليس لدي|لا نملك|ما في)/u];
-
-/** "We have none", however it is typed; "I" speaks for "we". */
-const saysNone = (value: string) => {
-  const v = marketingSaidPlain(value)
-    .replace(/^((?:no,? )?)i(?='ve | )/, "$1we");
-  return !/\p{Nd}/u.test(v) && !MARKETING_PENDING.test(v)
-    && !marketingPromised(v) && NONE.some((p) => p.test(v));
-};
-
-/** A plain "we have none" to the licence: not one still coming. It is
- * an answer and not the thing, so our team has it at once. */
-export const marketingPlainNone = (field: string, value: string) =>
-  field === "licence" && saysNone(value);
+import { marketingReadMark } from "./intake-chat-read";
+import { marketingLicenceNeeded, marketingProve } from "./intake-prove";
 
 /** One row for each order, line and opening of the line. */
 export const marketingLegalRowId = (client: string, order: string,
@@ -82,12 +62,15 @@ const asked = (st: MarketingIntakeChatState, line: string) =>
     : ' Answer "settled: <the value or file it stands on>" or "not '
       + 'settled": anything else leaves the line open.';
 
-/** The thing itself, with its number, not a word about it. */
+/** The thing itself: a needed licence on the reader's yes, else one
+ * with its number. */
 const given = (st: MarketingIntakeChatState, line: string) => {
   const at = st.floor[line];
-  return at?.said !== undefined && !at.toRead && /\p{Nd}/u.test(at.value)
-    && !MARKETING_PENDING.test(marketingSaidPlain(at.value))
-    && !marketingLinesMissing(st).includes(line);
+  if (at?.said === undefined || at.toRead
+    || marketingLinesMissing(st).includes(line)) return false;
+  return marketingProve(st, line)
+    ? st.review?.whole?.includes(marketingReadMark(st, line)) === true
+    : /\p{Nd}/u.test(at.value);
 };
 
 const permitRowId = (client: string, order: string) =>
@@ -156,8 +139,10 @@ export async function marketingMustRows(store: MarketingStore,
   const { client, order } = st;
   for (const [line, m] of Object.entries(st.musts ?? {})) {
     if (m.ruling) continue;
-    const met = st.floor[line] !== undefined
-      && !marketingLinesMissing(st).includes(line);
+    const q = marketingIntakeLine(st.service, line)!;
+    const met = marketingLicenceNeeded(q, st.sector) ? m.closed === true
+      : st.floor[line] !== undefined
+        && !marketingLinesMissing(st).includes(line);
     const r = await store.transaction(client, async (tx) => {
       const id = marketingLegalRowId(client, order, line,
         m.opening);

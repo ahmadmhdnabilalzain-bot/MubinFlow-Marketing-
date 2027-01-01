@@ -303,7 +303,11 @@ export function stagedReviewRules(
     + "your `lines`: whole only when every part it must hold is there, "
     + "saved as the client said it; otherwise `whole: false` and "
     + "`missing` names exactly the part to ask for. A line with no words "
-    + "of the client came from our records: judge what was saved. Of "
+    + "of the client came from our records: judge what was saved. A "
+    + "line with `prove` asks one thing more: answer it in `proven`, "
+    + "yes, no or unclear; only yes closes the line. A picture headed "
+    + "with a line's name is that line's file; with none, judge the "
+    + "file's name and kind against their words. Of "
     + "each line ask: is this answer a fact a stranger could work "
     + "from? A bare yes, a put-off or a word that says nothing is not: "
     + "`whole: false`.",

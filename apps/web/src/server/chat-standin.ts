@@ -162,7 +162,8 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
 
 const reviewer: MarketingIntakeReviewer = async (i) =>
   ({ enough: true, gaps: [],
-    lines: (i.lines ?? []).map((l) => ({ field: l.field, whole: true })) });
+    lines: (i.lines ?? []).map((l) => ({ field: l.field, whole: true,
+      proven: "yes" as const })) });
 
 /** The stand-in people, or null when the walk is not asked for. */
 export function chatStandIn(env: Env = process.env):

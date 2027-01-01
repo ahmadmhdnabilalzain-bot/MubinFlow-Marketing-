@@ -23,7 +23,8 @@ async function unasked(service: Service) {
     get: async (_c: string, n: string, key: string) =>
       // an ads order's budget yes is a must of its own (4gr)
       n === "signup-order"
-        ? { ok: true as const, record: { adYes: { aed: 1000 } } }
+        ? { ok: true as const,
+          record: { adYes: { aed: 1000 }, briefYes: {} } }
         : record && key === marketingChatKey("c", service)
         ? { ok: true as const, record, version: 1 }
         : { ok: false as const, code: "not-found" as const },

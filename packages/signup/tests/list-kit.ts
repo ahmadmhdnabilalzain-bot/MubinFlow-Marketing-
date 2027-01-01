@@ -31,7 +31,8 @@ export async function giveList(store: MarketingStore, client: string,
   // their one yes, to the brief as it stands
   // the closing reader's yes to every line
   const read = marketingReadApply(st, marketingReadLines(st)
-    .map((l) => ({ field: l.field, whole: true })));
+    .map((l) => ({ field: l.field, whole: true,
+      proven: "yes" as const })));
   if ("error" in read) throw new Error(read.error);
   st.review = { enough: true, gaps: [], later: [], by: "account-manager",
     briefVersion: 1, scenario: "new", at: AT, whole: read.whole };
@@ -42,6 +43,7 @@ export async function giveList(store: MarketingStore, client: string,
     ? await store.replace(client, "intake-chat", st, had.version)
     : await store.create(client, "intake-chat", st);
   if (!w.ok) throw new Error(w.message);
+  if (st.confirmedAt) await onOrder(store, client, order, st.briefYes);
 }
 
 /** The stand-in client's answers to every line of one service's list, for
@@ -68,4 +70,14 @@ export async function completeList(store: MarketingStore, client: string,
     directionPicked: got.directionPicked,
     floor: { ...got.floor, ...floor } }, now.version);
   if (!kept.ok) throw new Error(kept.message);
+}
+
+/** The yes on the order too, where it is on file, as Approve leaves it. */
+async function onOrder(store: any, client: string, order: string,
+  { order: _o, ...yes }: Record<string, string>) {
+  const r = await store.get(client, "signup-order", order);
+  if (!r.ok || r.record.briefYes) return;
+  const w = await store.replace(client, "signup-order",
+    { ...r.record, briefYes: yes }, r.version);
+  if (!w.ok) throw new Error(w.message);
 }

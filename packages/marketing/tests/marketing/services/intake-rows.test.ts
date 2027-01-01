@@ -1,6 +1,8 @@
 // A given answer is not replaced by a weaker one, a must's row is one
 // for each order and opening, an unmet value said again is the second
 // time, and "we have no licence" goes to our team at once (LEDGER 5dq).
+import { marketingReadApply, marketingReadLines }
+  from "../../../src/marketing";
 import { describe, expect, it } from "vitest";
 import { marketingClientLine } from "@payroll/contract";
 import type { MarketingIntakeChatState } from "@payroll/contract";
@@ -63,7 +65,7 @@ describe("a must's row", () => {
   it("is one for each order, and each opening of the line", async () => {
     const s = await store();
     const unheld = (order: string) => turn(turn(chat({}, order),
-      "licence", "in process"), "licence", "in process");
+      "licence", "none"), "licence", "none");
     const first = unheld("o-1");
     const [row] = await rows(first, s);
     expect(await rows(first, s)).toHaveLength(1);
@@ -74,11 +76,17 @@ describe("a must's row", () => {
     expect((await marketingMustRuled(s, other)).floor["licence"])
       .toBeUndefined();
     // given, taken back, then none: a new row
-    let st = turn(chat(), "licence", "in process");
-    st = turn(st, "licence", "in process");
+    let st = turn(chat(), "licence", "none");
+    st = turn(st, "licence", "none");
     st = turn(st, "licence", "DED licence 100200");
-    st = turn(st, "licence", "scratch that");
-    expect(st.floor["licence"]?.said).toBeUndefined();
+    // the reader's yes ends that opening
+    const read = marketingReadApply(st, marketingReadLines(st).map((l) =>
+      ({ field: l.field, whole: true, proven: "yes" as const })));
+    if ("error" in read) throw new Error(read.error);
+    st = read.state;
+    expect(st.musts?.["licence"]?.closed).toBe(true);
+    // taken back
+    st = { ...st, floor: {} };
     st = turn(st, "licence", "none");
     st = turn(st, "licence", "none");
     expect(st.musts?.["licence"]?.opening).toBe(1);

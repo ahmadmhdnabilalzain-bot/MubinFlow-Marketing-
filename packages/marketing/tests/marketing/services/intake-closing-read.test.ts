@@ -46,7 +46,8 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     const half = marketingReadLines(unread)[0]!.field;
     const verdict = marketingReadLines(unread).map((l) =>
       l.field === half ? { field: l.field, whole: false,
-        missing: "the price of each" } : { field: l.field, whole: true });
+        missing: "the price of each" } : { field: l.field, whole: true,
+          proven: "yes" as const });
     const got = marketingReadApply(unread, verdict);
     if ("error" in got) throw new Error(got.error);
     expect(got.short).toEqual([`${half}: missing the price of each `
@@ -63,7 +64,8 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
       const unread = { ...r.record, review: undefined };
       const lines = marketingReadLines(unread);
       const got = marketingReadApply(unread,
-        lines.map((l) => ({ field: l.field, whole: true })));
+        lines.map((l) => ({ field: l.field, whole: true,
+      proven: "yes" as const })));
       if ("error" in got) throw new Error(got.error);
       expect(got.short).toEqual([]);
       expect(await marketingListMissing(store, "client-read",
@@ -111,9 +113,11 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
       const lines = marketingReadLines(st);
       const made = { field: "no-such-line", whole: true };
       expect(marketingReadApply(st, [made, ...lines.slice(1).map((l) =>
-        ({ field: l.field, whole: true }))])).toHaveProperty("error");
+        ({ field: l.field, whole: true,
+      proven: "yes" as const }))])).toHaveProperty("error");
       const got = marketingReadApply(st, [made, ...lines.map((l) =>
-        ({ field: l.field, whole: true }))]);
+        ({ field: l.field, whole: true,
+      proven: "yes" as const }))]);
       if ("error" in got) throw new Error(got.error);
       expect(got.whole).toHaveLength(lines.length);
       expect(got.whole.join()).not.toContain("no-such-line");
@@ -124,7 +128,8 @@ describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
     const unread = { ...r.record, review: undefined };
     const got = marketingReadApply(unread,
       marketingReadLines(unread).slice(1)
-        .map((l) => ({ field: l.field, whole: true })));
+        .map((l) => ({ field: l.field, whole: true,
+      proven: "yes" as const })));
     expect(got).toEqual({ error: expect.stringMatching(
       /did not answer every line/) });
   });
@@ -135,7 +140,7 @@ describe("in the chat", () => {
     brief: BRIEF, brandSource: BRAND_NONE, ...GUARD, ready: true };
   const halfOffer = { ...YES, lines: NEW_FLOOR.map((f) => f.field === "offer"
     ? { field: f.field, whole: false, missing: "the prices" }
-    : { field: f.field, whole: true }) };
+    : { field: f.field, whole: true, proven: "yes" as const }) };
 
   it("reopens the half line, asks for it, and reads it again", async () => {
     const again = { ...ready, floor: [{ field: "offer",
@@ -161,7 +166,8 @@ describe("in the chat", () => {
 
   it("opens no payment when the reader leaves one line out", async () => {
     const leftOut = { ...YES, lines: NEW_FLOOR.slice(1)
-      .map((f) => ({ field: f.field, whole: true })) };
+      .map((f) => ({ field: f.field, whole: true,
+      proven: "yes" as const })) };
     const h = await chatRig([() => ({ say: "What does the business do?" }),
       () => ready, () => ready, () => ready, () => ready, () => ready,
       () => ready, () => ready, () => ready], [leftOut, leftOut, leftOut,
@@ -180,7 +186,8 @@ describe("in the chat", () => {
   it("opens it when the same reader answers every line", async () => {
     const h = await chatRig([() => ({ say: "What does the business do?" }),
       () => ready], [{ ...YES, lines: NEW_FLOOR
-      .map((f) => ({ field: f.field, whole: true })) }]);
+      .map((f) => ({ field: f.field, whole: true,
+      proven: "yes" as const })) }]);
     await h.chat.start({ client: "demo-bakery", order: "o-1",
       service: "website" });
     const a = await h.chat.reply("demo-bakery", "Here is all of it.");
@@ -194,7 +201,8 @@ describe("in the chat", () => {
         f.field === "offer" ? { field: "offer", value: v } : f) };
       const no = { ...YES, lines: NEW_FLOOR.map((f) =>
         f.field === "offer" ? { field: f.field, whole: false,
-          missing: "what they sell" } : { field: f.field, whole: true }) };
+          missing: "what they sell" } : { field: f.field, whole: true,
+            proven: "yes" as const }) };
       const h = await chatRig([() => ({ say: "What do you sell?" }),
         () => sent, () => ({ say: "What do you sell?" })], [no, no]);
       await h.chat.start({ client: "demo-bakery", order: "o-1",

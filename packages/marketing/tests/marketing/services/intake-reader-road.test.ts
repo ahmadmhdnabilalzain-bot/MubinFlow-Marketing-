@@ -45,8 +45,9 @@ words, extra: Record<string, string> = {}, ask = `About ${field}?`) {
 function read(st: St, field: string, whole: boolean, value?: string) {
   const r = marketingReadApply(st, marketingReadLines(st).map((l) =>
     l.field === field ? { field, whole, value,
+      proven: whole ? "yes" as const : "no" as const,
       ...(whole ? {} : { missing: "cannot tell" }) }
-      : { field: l.field, whole: true }));
+      : { field: l.field, whole: true, proven: "yes" as const }));
   if ("error" in r) throw new Error(r.error);
   return r;
 }
@@ -197,12 +198,14 @@ describe("the smaller cases", () => {
     expect(r.state.floor["motion"]).toBeUndefined();
     expect(r.state.musts?.["motion"]?.words).toBe("radio");
   });
-  it("sets no pending check on a line our team settled", () => {
+  it("reads the client's later words on a line our team settled", () => {
     let st = chat({ licence: held("needs none") });
     st = { ...st, musts: { licence: { words: "none", question: "q",
       said: "0", ruling: { row: "r", by: "account-manager",
-        answer: "settled: needs none" } } } } as St;
+        answer: "settled: needs none", value: "needs none",
+        said: "0" } } } } as St;
     st = turn(st, "licence", "why?");
-    expect(st.floor["licence"]).toEqual(held("needs none"));
+    expect(st.musts?.["licence"]?.ruling).toBeUndefined();
+    expect(st.floor["licence"]?.value).not.toBe("needs none");
   });
 });

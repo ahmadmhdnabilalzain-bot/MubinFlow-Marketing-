@@ -214,7 +214,9 @@ export const MarketingIntakeChatState = z.strictObject({
     lack: z.literal(true).optional(),
     told: z.literal(true).optional(),
     ruling: z.strictObject({ row: marketingData(60),
-      by: marketingData(40), answer: WHOLE }).optional()
+      by: marketingData(40), answer: WHOLE,
+      // what it was given on
+      value: WHOLE, said: marketingData(200) }).optional()
   })).optional(),
   /** We asked "is this your logo?" of this upload, at this turn. */
   askedLogo: z.strictObject({ ref: boundedData(200, "id"),

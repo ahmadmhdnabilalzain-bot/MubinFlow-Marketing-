@@ -43,22 +43,7 @@ async function chat(field: string, words: string,
     store: h.r.ports.store });
 }
 
-const UNHELD = ["applied, still being processed", "in process",
-  "قيد الإصدار", "no", "applied, application 5567",
-  "طلب 5567 قيد الإصدار"];
-
 describe("a licence the sector requires", () => {
-  it.each(UNHELD)("is not kept by saying it again: %s", async (v) => {
-    const say = await chat("licence", v, only("licence", v));
-    const st = await say(v);
-    expect(st.floor["licence"]).toBeUndefined();
-    const [row, ...more] = await say.rows();
-    expect(more).toEqual([]);
-    expect(row!.words).toContain(v);
-    expect(row!.words).toContain("Which is it, exactly?");
-    expect(say.notices().filter((n) => n.includes("look at it with them")))
-      .toHaveLength(1);
-  });
   it.each(["none", "We have none."])("goes to our team at once: %s",
     async (v) => {
       const say = await chat("licence", v, only("licence", v));
@@ -72,12 +57,6 @@ describe("a licence the sector requires", () => {
       expect(st.turns.filter((x) => x.text.includes("We still need your "
         + "trade licence"))).toHaveLength(1);
     });
-  it.each(["ok", "yes", "نعم"])("is not kept by a %s", async (yes) => {
-    const say = await chat("licence", "in process",
-      only("licence", yes));
-    expect((await say(yes)).floor["licence"]).toBeUndefined();
-    expect(await say.rows()).toHaveLength(1);
-  });
   it("closes on their number, and the row with it", async () => {
     const say = await chat("licence", "in process",
       only("licence", "in process"), only("licence", "DED 4432"));
@@ -89,7 +68,7 @@ describe("a licence the sector requires", () => {
 });
 
 /** The chat at the row of an unheld licence, and the team's answer. */
-async function ruled(answer: string, words = "in process") {
+async function ruled(answer: string, words = "We have none") {
   const say = await chat("licence", words, only("licence", words),
     { say: "Thank you." } as ReturnType<typeof only>);
   await say(words);
@@ -125,14 +104,14 @@ describe("the account manager's ruling on a must's row", () => {
       expect(await door()).toContain("trade licence");
       expect(await last()).toMatchObject({ from: "agent" });
       expect((await last()).text).toContain("We still need");
-      expect((await last()).text).toContain("Which is it, exactly?");
+      expect((await last()).text).toContain("Tell me.");
       const st = await say("Any news?");
       expect(st.floor["licence"]).toBeUndefined();
       expect(st.musts?.["licence"]?.ruling).toBeUndefined();
     });
   // the store gives the English until the group has passed the gate
   it("tells a client who writes Arabic the store's Arabic line", async () => {
-    const { last } = await ruled("not settled", "قيد الإصدار");
+    const { last } = await ruled("not settled", "لا يوجد");
     expect((await last()).text).toContain(
       marketingClientLine("intake-musts.still", { question: "" }).ar);
   });

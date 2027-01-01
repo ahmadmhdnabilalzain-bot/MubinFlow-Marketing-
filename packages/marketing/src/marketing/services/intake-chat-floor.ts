@@ -3,10 +3,7 @@
 // hand, and what a changed line touches opened again.
 import { marketingSaidAlone, marketingSaidBare,
   marketingSaidWords } from "./intake-words";
-import {
-  marketingDodged,
-} from "./intake-guards";
-import { marketingPlainNone } from "./legal-must-rows";
+import { marketingDodged, marketingPlainNone } from "./intake-guards";
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -21,6 +18,7 @@ import {
   listedAgain, openingOf, outside, squash, unmet, weaker,
 } from "./intake-floor-line";
 import { marketingChatAddress } from "./intake-chat-fields";
+import { marketingRulingsEnded } from "./intake-ruled";
 import { marketingFoundTaken } from "./intake-chat-found";
 import { marketingIntakeKnown } from "./intake-chat-sets";
 import {
@@ -65,16 +63,31 @@ function consentOf(st: MarketingIntakeChatState, f: Given) {
   return { ok: true as const, answer, words: x.said.join(" ") };
 }
 
+/** The whole of the client's last word: a long message and a file are
+ * kept as several turns. */
+function lastWords(st: MarketingIntakeChatState): number[] {
+  const after = st.turns.map((x) => x.from !== "client").lastIndexOf(true);
+  return st.turns.map((_, n) => n).slice(after + 1);
+}
+
+/** The messages each answer of a turn is taken from. */
+const marketingSaidFor = (st: MarketingIntakeChatState,
+  t: MarketingIntakeAgentTurn) => (t.floor ?? []).map((f) => ({
+  field: f.field,
+  said: (f.from?.length ? f.from : lastWords(st)).join(",") }));
+
 /** The answers of one turn, checked against their lines. */
-export function marketingFloorOf(st: MarketingIntakeChatState,
+export function marketingFloorOf(had: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, at: string) {
+  // the sector may be named by this very turn
+  const st = { ...marketingRulingsEnded(had, marketingSaidFor(had, t)),
+    sector: had.sector ?? t.sector?.id };
   const floor = { ...st.floor };
   const problems: string[] = [];
   const withdrawn: string[] = [];
   let sentBack = { ...st.sentBack };
   const musts = { ...st.musts };
-  const facts = marketingMustFacts({ ...st,
-    sector: st.sector ?? t.sector?.id });
+  const facts = marketingMustFacts(st);
   // the logo line's file: the one the seat names, else the one their
   // plain yes speaks of, else the one it holds
   const logoYes = marketingLogoYes(st);
@@ -91,10 +104,7 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
     !== undefined;
   let askedLogo = st.askedLogo;
   let site: string | null = null;
-  // the whole of the client's last word: a long message and a file
-  // are kept as several turns
-  const after = st.turns.map((x) => x.from !== "client").lastIndexOf(true);
-  const latest = st.turns.map((_, n) => n).slice(after + 1);
+  const latest = lastWords(st);
   /** Lines whose held answer waits for the closing read with new words. */
   const noted: string[] = [];
   const hold = (field: string) => {

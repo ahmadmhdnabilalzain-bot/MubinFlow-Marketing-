@@ -240,6 +240,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!click && !marketingIsConfirmWord(set, typed)) {
         return marketingRefuse("not-a-yes", MARKETING_CONFIRM_HINT);
       }
+      if (!st.ready && st.turns.at(-1)?.from === "client") {
+        return marketingRefuse("not-ready", MARKETING_UNANSWERED);
+      }
       if (!st.ready || problems.length > 0) {
         // the client is told by name what is still missing
         const owed = problems.filter((p) => p.startsWith("still needed"));
@@ -300,9 +303,15 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (refused) return refused;
       const { review: _r, ...open } = marketingReopenedState(st, why, at,
         `[the client reopened the confirmed intake: ${why}]`);
+      // the first write takes the confirmation away: a run that dies
+      // after it leaves the payment page shut
+      const shut = await keep({ ...open, ready: false }, st);
+      if (!shut.ok) return shut;
       if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
         null)) return marketingRefuse("store-failed", "not reopened");
-      return advance({ ...open, ready: false }, st);
+      const now = await load(client);
+      if (!now.ok) return marketingChatUnheld(now);
+      return advance(now.record, now.record);
     },
     /** Signs the intake of a confirmed chat and keeps it as a file. */
     async handOver(ref: string) {
@@ -335,6 +344,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
  * none. Left out, the list is asked again. */
 export const MARKETING_NO_LIST_SHOWN = { noList: true } as const;
 export type MarketingShownList = string | typeof MARKETING_NO_LIST_SHOWN;
+
+const MARKETING_UNANSWERED = "We have not answered your last message "
+  + "yet. Press Approve once we have.";
 
 const MARKETING_BRIEF_MOVED = "The brief has changed since this page "
   + "was opened. Read it again, then say yes.";

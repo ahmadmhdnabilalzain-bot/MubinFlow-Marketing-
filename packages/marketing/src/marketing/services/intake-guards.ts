@@ -12,6 +12,7 @@ import { marketingNamesRefusal } from "./intake-canon";
 import {
   marketingBareNo, marketingBareNone, marketingKnowsNone,
   marketingOnlyPutOff, marketingPromised, marketingPutOff,
+  marketingSaidPlain,
   marketingSaysNothing,
 } from "./intake-words";
 
@@ -57,13 +58,33 @@ const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
 const REFUSE = /^((i|we) )?(refuse|won't|will not)\b/;
 const ASKED = new Set<string>(MARKETING_POSITIONING_FIELDS);
 
+// a bare no is not here: it may only be turning the question down
+const NONE = [/^(none|nothing|nil)\b/,
+  /^(no,? )?(we )?(have (none|no )|do not have|don't have|haven't )/,
+  /^(no,? )?we've (none|no )/,
+  /^no (trade )?licen[cs]e\b/,
+  /^(لا يوجد|لا توجد|ما عند|ليس لدي|لا نملك|ما في)/u];
+
+/** "We have none", however it is typed; "I" speaks for "we". */
+const saysNone = (value: string) => {
+  const v = marketingSaidPlain(value)
+    .replace(/^((?:no,? )?)i(?='ve | )/, "$1we");
+  return !/\p{Nd}/u.test(v) && !MARKETING_PENDING.test(v)
+    && !marketingPromised(v) && NONE.some((p) => p.test(v));
+};
+
+/** A plain "we have none" to the licence: not one still coming. It is
+ * an answer and not the thing, so our team has it at once. */
+export const marketingPlainNone = (field: string, value: string) =>
+  field === "licence" && saysNone(value);
+
 export const MARKETING_GUARDS: readonly Guard[] = [
+  // shuts only: what closes a needed licence is the reader's yes
   { name: "licence-held", kind: "must", refuses: (q, v, _value, f) =>
-    q.field === "licence" && f?.sector !== undefined
-    && q.requiredFor?.includes(f.sector)
-    && (!/\p{Nd}/u.test(v) || MARKETING_PENDING.test(v))
+    f?.sector !== undefined && q.requiredFor?.includes(f.sector)
+    && marketingPlainNone(q.field!, v)
       ? '"licence" stays open: your sector needs it, so give its number, '
-        + "authority and end date; applied for is not issued" : undefined },
+        + "authority and end date" : undefined },
   { name: "logo-file", kind: "must", refuses: (q, _v, _value, f) =>
     q.field === "logoFiles" && q.waitsFor !== undefined && f !== undefined
     && !f.files

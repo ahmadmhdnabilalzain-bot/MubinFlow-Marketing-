@@ -30,7 +30,7 @@ function says(st: State, field: string, text: string) {
 /** For each guard, an answer it sends back. */
 /** Guards on the thing itself: each refuses, again and again. */
 const MUSTS: Record<string, [string, string][]> = {
-  "licence-held": [["licence", "in process"], ["licence", "none"]],
+  "licence-held": [["licence", "none"], ["licence", "we have none"]],
   "logo-file": [["logoFiles", "we haven't got one"],
     ["logoFiles", "mafi logo"]],
   "consent": [["proofRights", "no"], ["proofRights", "I refuse"]],

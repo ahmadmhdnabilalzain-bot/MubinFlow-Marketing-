@@ -71,7 +71,7 @@ function filled(service: string, order: string, played: string[]) {
 function ruled(st: St, truth: Map<string, Truth>): St {
   const lines = marketingReadLines(st);
   if (lines.length === 0) return st;
-  const r = marketingReadApply(st, lines.map((l) => {
+  const judged = (l: (typeof lines)[number]) => {
     const t = truth.get(l.field);
     if (!t) return { field: l.field, whole: true };
     if (t.now === undefined) {
@@ -84,6 +84,11 @@ function ruled(st: St, truth: Map<string, Truth>): St {
       ? { field: l.field, whole: true,
         value: t.insisted.has(l.saved) ? l.saved : t.now }
       : { field: l.field, whole: false, missing: "their answer" };
+  };
+  // what is whole by the truth is proven by it too
+  const r = marketingReadApply(st, lines.map((l) => {
+    const a = judged(l);
+    return { ...a, proven: a.whole ? "yes" as const : "no" as const };
   }));
   if ("error" in r) throw new Error(r.error);
   return { ...r.state, review: { enough: true, gaps: [], later: [],

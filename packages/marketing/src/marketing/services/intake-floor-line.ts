@@ -1,12 +1,13 @@
 // What one answer is judged against (5dq): the line's guards, the answer
 // in hand and the row of a must.
 import type { MarketingIntakeChatState } from "@payroll/contract";
-import { marketingListed, marketingMust,
+import { marketingListed, marketingMust, MARKETING_PENDING,
+  marketingPlainNone,
   type MarketingMustFacts } from "./intake-guards";
 import { marketingExchange } from "./intake-ask-once";
 import { marketingPlain } from "./consent-words";
 import { marketingIntakeLine, marketingLineRefusal } from "./intake-lines";
-import { marketingPlainNone } from "./legal-must-rows";
+import { marketingLicenceNeeded } from "./intake-prove";
 import { marketingConfirms, marketingRetracts,
   marketingSaidBare } from "./intake-words";
 
@@ -17,6 +18,10 @@ type ToRead = NonNullable<
 export function closeRefusal(st: MarketingIntakeChatState, field: string,
   v: string, own: string, kept = false) {
   const q = marketingIntakeLine(st.service, field)!;
+  // no "pending" word decides a needed licence: the reader does. One
+  // already in hand is not overwritten by it before the reader has
+  if (marketingLicenceNeeded(q, st.sector) && MARKETING_PENDING.test(v)
+    && st.floor[field]?.said === undefined) return undefined;
   // a story held and agreed to is judged as held, not as their yes
   return marketingLineRefusal(q, q.minWords && !kept ? own : v, kept, true);
 }
@@ -110,6 +115,9 @@ export function closeMusts(st: MarketingIntakeChatState,
   facts: MarketingMustFacts) {
   for (const [field, m] of Object.entries(musts)) {
     const at = floor[field];
+    const q = marketingIntakeLine(st.service, field)!;
+    // a needed licence is over on the reader's yes, not on words
+    if (marketingLicenceNeeded(q, st.sector) && !m.ruling) continue;
     const met = at?.said !== undefined && !unmet(st, field, at.value, facts);
     if (!m.closed && (met || m.ruling && at?.said === undefined)) {
       musts[field] = { ...m, closed: true };

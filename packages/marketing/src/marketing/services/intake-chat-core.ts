@@ -79,6 +79,7 @@ import { marketingActionsFault, marketingActionsKept }
   from "./intake-chat-actions";
 import { marketingFormFault, marketingFormGuide }
   from "./intake-chat-order-form";
+import { marketingProofPictures } from "./intake-prove";
 import { marketingReadApply, marketingReadLines }
   from "./intake-chat-read";
 import {
@@ -191,7 +192,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (silent) return { silent: true as const };
     const input = { ...work, ...(open.length ? { open } : {}),
       lines: marketingReadLines(st) };
-    const ask = () => d.reviewer(input).catch(asError);
+    const shown = { ...input, lines: await marketingProofPictures(
+      d.ports.files, st.client, input.lines) };
+    const ask = () => d.reviewer(shown).catch(asError);
     let v = await ask();
     // a verdict on open points carries the reviewer's own words, and a
     // refusal says what is missing: asked once more, then it stops
@@ -472,8 +475,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
    * them, so a run that dies leaves them there. */
   async function onFile(st: State, base: State) {
     if (st.turns.length <= base.turns.length) return { base };
+    // and no yes is taken over words not yet answered
     const w = await save({ ...base, turns: st.turns,
-      uploads: st.uploads }, base);
+      uploads: st.uploads, ready: false }, base);
     if (!w.ok) return { refused: failed(w) };
     const now = await d.ports.store.get(st.client, "intake-chat",
       marketingChatKey(st.client, st.service));

@@ -7,6 +7,9 @@ import type { MarketingIntakeChatState } from "@payroll/contract";
 import { marketingNamesRefusal } from "./intake-canon";
 import { marketingListed } from "./intake-guards";
 import { marketingIntakeLine } from "./intake-lines";
+import { marketingRulingStands } from "./intake-ruled";
+import { marketingProofFile, marketingProve, marketingProven,
+  marketingUnproven } from "./intake-prove";
 import { marketingSaidBare } from "./intake-words";
 
 type State = MarketingIntakeChatState;
@@ -14,17 +17,28 @@ type State = MarketingIntakeChatState;
 /** One line as the reader gets it. */
 export type MarketingClosingAnswer = { field: string; whole: boolean;
   missing?: string | undefined;
+  /** The answer to a line's `prove`; only yes closes it. */
+  proven?: "yes" | "no" | "unclear" | undefined;
   /** The answer the reply gives in place of the saved one. */
   value?: string | undefined };
 export type MarketingClosingLine = { field: string; holds: string;
   said: string[]; saved: string;
+  /** What must also be answered, and the file it is answered of. */
+  prove?: string; file?: { ref: string; name: string; kind: string };
+  /** The file itself, where the reader's seat can look at it. */
+  picture?: { bytes: Uint8Array; mediaType: string };
   /** Our question and their reply, where no plain yes followed. */
   asked?: string; reply?: string };
 
 type Held = State["floor"][string];
-const mark = (field: string, at: Held) => `${field}:${createHash("sha256")
+/** One reading of one line as it is: a line to prove is read again where
+ * it was read before it had to be. */
+export const marketingReadMark = (st: State, field: string,
+  at: Held = st.floor[field]!) => `${field}:${createHash("sha256")
   .update(JSON.stringify([at.value, at.said ?? "",
-    ...(at.toRead ? [at.toRead.reply] : [])])).digest("hex")}`;
+    ...(at.toRead ? [at.toRead.reply] : []),
+    ...(marketingProve(st, field) ? [at.file ?? "", "proven"] : [])]))
+  .digest("hex")}`;
 
 /** The client's messages a line was taken from, in full. */
 const words = (st: State, said: string | undefined) => (said ?? "")
@@ -76,13 +90,16 @@ export function marketingReadLines(st: State): MarketingClosingLine[] {
   return Object.entries(st.floor).flatMap(([field, at]) => {
     const q = marketingIntakeLine(st.service, field);
     // our team's ruling is not the reader's to take back
-    if (!q || whole.has(mark(field, at))
-      || st.musts?.[field]?.ruling && !at.toRead) {
+    if (!q || whole.has(marketingReadMark(st, field))
+      || marketingRulingStands(st, field) && !at.toRead) {
       return [];
     }
     const names = q.oneOf?.join(", ") ?? (q.ruled
       ? marketingNamesRefusal(field, "?") : undefined);
-    return [{ field, holds: `${q.what} In hand: ${q.inHand}${
+    const prove = marketingProve(st, field);
+    const file = marketingProofFile(st, field);
+    return [{ field, ...(prove ? { prove, ...(file ? { file } : {}) } : {}),
+      holds: `${q.what} In hand: ${q.inHand}${
       names ? `. Only: ${names}` : ""}${at.toRead ? readBoth(st, field) : ""}`,
       said: words(st, at.said), saved: at.value,
       ...(at.toRead ? { asked: at.toRead.question,
@@ -106,6 +123,11 @@ export function marketingReadApply(st: State,
     const why = a?.whole
       ? marketingListed(q, marketingSaidBare(final), final) : undefined;
     if (why) by.set(l.field, { field: l.field, whole: false, missing: why });
+    // a line to prove closes on a yes to that, and on nothing else
+    if (l.prove && a && a.proven !== "yes") {
+      by.set(l.field, { ...a, whole: false,
+        missing: a.missing?.trim() || "their own word that they have it" });
+    } else if (l.prove && a) by.set(l.field, { ...a, whole: true });
   }
   const bad = sent.filter((l) => {
     const a = by.get(l.field);
@@ -116,10 +138,10 @@ export function marketingReadApply(st: State,
       + bad.join(", ") };
   }
   const floor = { ...st.floor };
-  const whole = Object.entries(st.floor).map(([f, at]) => mark(f, at))
+  const whole = Object.keys(st.floor).map((f) => marketingReadMark(st, f))
     .filter((m) => st.review?.whole?.includes(m));
   const short: string[] = [];
-  const next: State = { ...st, floor };
+  let next: State = { ...st, floor };
   for (const l of sent) {
     const a = by.get(l.field)!;
     if (a.whole) {
@@ -128,8 +150,15 @@ export function marketingReadApply(st: State,
       if (toRead) floor[l.field] = a.value?.trim()
         && a.value.trim().length <= 600
         ? { ...was, value: a.value.trim() } : was;
-      whole.push(mark(l.field, floor[l.field]!));
+      whole.push(marketingReadMark(st, l.field, floor[l.field]!));
+      if (l.prove) next = marketingProven(next, l.field);
       continue;
+    }
+    // the licence goes to our team; the logo is asked for, as ever
+    if (l.prove) {
+      next = marketingUnproven(next, l.field, l.asked
+        ?? String(marketingIntakeLine(st.service, l.field)!.what));
+      if (l.field === "licence") delete next.floor[l.field];
     }
     short.push(`${l.field}: missing ${a.missing!.trim()} (you had saved: ${
       l.saved})${st.floor[l.field]!.toRead

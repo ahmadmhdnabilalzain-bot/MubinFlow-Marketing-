@@ -19,6 +19,7 @@ import {
 import {
   marketingOrderAsk, marketingSaysNone, marketingServiceWaits,
 } from "./service-order";
+import { marketingRulingStands } from "./intake-ruled";
 import {
   marketingBareYes, marketingPutOff, marketingKnowsNone, marketingPromised,
   marketingSaidBare, marketingSaysAll,
@@ -135,7 +136,7 @@ function marketingUnmet(st: MarketingIntakeChatState, field: string) {
   const q = marketingIntakeLine(st.service, field);
   const at = st.floor[field];
   return q !== undefined && at !== undefined
-    && !st.musts?.[field]?.ruling
+    && !marketingRulingStands(st, field)
     // our own approval wrote it, with no message of theirs
     && !(at.said === undefined && at.value === MARKETING_OUR_LOGO)
     && marketingMust(q, marketingSaidBare(at.value), at.value,

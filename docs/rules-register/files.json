@@ -31111,11 +31111,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-read.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// The closing read before payment: each line with what it ",
-    "must hold, the"
+    "must hold, the ⏎ /** What must also be answered, and the ",
+    "file it is answered of. */"
    ],
    "check": "code",
    "evidence": [
@@ -31870,12 +31871,10 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/list-missing.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "/** An ads order's must: the client's yes to its monthly ",
-    "ad budget. A ⏎ * read that fails is thrown, never taken as ",
-    "agreed or as missing. */"
+    "* never taken as agreed or as missing. */"
    ],
    "check": "code",
    "evidence": [
@@ -32002,7 +32001,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/must-rulings.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// The team's answer to a must's row (5dq). It closes the ",

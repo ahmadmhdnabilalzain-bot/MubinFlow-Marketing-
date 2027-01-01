@@ -13,6 +13,7 @@ import { marketingKeyedId }
   from "../../../src/marketing/services/common";
 import { marketingFloorOf }
   from "../../../src/marketing/services/intake-chat-floor";
+import { readWhole } from "./list-kit";
 import { marketingMustRows }
   from "../../../src/marketing/services/legal-must-rows";
 import { chatRig, CLIENT } from "./intake-chat-kit";
@@ -166,6 +167,8 @@ describe("rows the earlier road left, keyed by client and line", () => {
       .toEqual(["waiting-for-person", "waiting-for-person"]);
     st = turn(st, "licence", "DED licence 4432, ends 2027");
     st = turn(st, "permits", "DM food permit 22, ours, ends 2027");
+    // the licence row waits for the reader's yes
+    readWhole(st);
     await marketingMustRows(s, st, AT);
     expect([await licence(), await permits()]).toEqual(["done", "done"]);
   });

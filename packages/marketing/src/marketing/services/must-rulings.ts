@@ -51,13 +51,15 @@ async function earlierRuled(store: Pick<MarketingStore, "get">,
   let next = st;
   for (const line of EARLIER) {
     const must = earlierMust(st, line);
-    if (!must || st.musts?.[line]?.ruling) continue;
+    // a must of this road, open or over, speaks for the line
+    if (!must || st.musts?.[line]) continue;
     const row = await earlierRow(store, st, line);
     const answer = row ? marketingAskGiven(row) : null;
     if (!row || answer === null || settledOn(answer) === undefined) continue;
-    next = { ...next, musts: { ...next.musts, [line]: {
-      ...next.musts?.[line], ...must,
-      ruling: { row: row.id, by: row.agent, answer } } } };
+    const { value, said } = st.floor[line]!;
+    next = { ...next, musts: { ...next.musts, [line]: { ...must,
+      ruling: { row: row.id, by: row.agent, answer, value,
+        said: said! } } } };
   }
   return next;
 }
@@ -77,13 +79,13 @@ export async function marketingMustRuled(store:
     const answer = row.ok ? marketingAskGiven(row.record) : null;
     const value = answer === null ? undefined : settledOn(answer);
     if (!row.ok || value === undefined) continue;
-    next = { ...next, floor: { ...next.floor, [line]: {
-      value: value.length <= 600 ? value
-        : "settled by our account manager, in the words on record",
-      at: row.record.createdAt,
-      said: m.said } }, musts: { ...next.musts, [line]: { ...m,
-      ruling: { row: id, by: row.record.agent,
-        answer: answer! } } } };
+    const held = { value: value.length <= 600 ? value
+      : "settled by our account manager, in the words on record",
+    said: m.said };
+    next = { ...next, floor: { ...next.floor,
+      [line]: { ...held, at: row.record.createdAt } },
+    musts: { ...next.musts, [line]: { ...m, ruling: { row: id,
+      by: row.record.agent, answer: answer!, ...held } } } };
   }
   return earlierRuled(store, next);
 }

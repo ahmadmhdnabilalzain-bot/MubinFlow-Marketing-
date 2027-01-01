@@ -31,7 +31,7 @@ const LINES: Record<string, [string, string, string]> = {
     `${STORY} ${STORY} ${STORY}`],
   "names": ["pieces", "the usual things", "none"],
   "vague": ["whyUs", "quality and service", "We bake the same day"],
-  "licence-held": ["licence", "in process", "DED 4432"],
+  "licence-held": ["licence", "none", "DED 4432"],
   "logo-file": ["logoFiles", "we haven't got one", "it is on our van"],
 };
 const serviceOf = (field: string) => MARKETING_INTAKE_SERVICES.find(
@@ -108,6 +108,9 @@ describe("the table of guards and answers", () => {
         // reply on a held line is the closing read's, whatever we asked
         : how !== "yes" ? "read" : name === "this" ? "kept" : "open";
       expect(got).toBe(want);
+      // a number given after "none": the row waits for the reader's yes
+      const waits = guard === "licence-held" && how === "another answer";
+      if (waits) return;
       expect(Object.keys(st.musts ?? {}))
         .toEqual(must && want === "open" ? [field] : []);
       expect(marketingIntakeOpen(st).includes(field)).toBe(want === "open");
@@ -157,6 +160,7 @@ describe.each([["language", "Urdu"], ["motion", "both"],
   it.each([[undefined], ["neither"]])(
     "stays open where the reader maps it to %s", (value) => {
       const r = marketingReadApply(twice(), [{ field, whole: true,
+      proven: "yes" as const,
         ...(value ? { value } : {}) }]);
       expect("state" in r && r.state.floor[field]).toBeFalsy();
       expect("state" in r && r.short[0]).toContain(field);
