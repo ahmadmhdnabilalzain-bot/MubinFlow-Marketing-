@@ -3,9 +3,7 @@
 // silences the manager above has it, up to the Managing Director, who stays
 // asked. No count ends the talk, and the tries at the work stay used.
 import fs from 'node:fs';
-
-const { marketingTalkRulerMute } = await import(
-  '../../packages/engine/src/marketing/talk-calls.ts');
+import { talkCalls } from './talk-engine.mjs';
 
 export const RULE_AGAIN = 'No ruling was read: say in the shape asked '
   + 'whether the work stands.';
@@ -63,7 +61,8 @@ export function managerOwes(t) {
 /** The talk woken for its silent manager; silent as often as the engine
  * allows, it is the manager above who is asked. */
 export function askManagerAgain(t, at) {
-  const up = marketingTalkRulerMute(t) ? above(t.ruler) : undefined;
+  const up = talkCalls().marketingTalkRulerMute(t)
+    ? above(t.ruler) : undefined;
   const ruler = up ?? t.ruler;
   const text = up ? `${t.ruler} gave no answer: ${up}${HANDED}` : AGAIN;
   return { ...t, ruler, asks: {}, turns: [...t.turns,

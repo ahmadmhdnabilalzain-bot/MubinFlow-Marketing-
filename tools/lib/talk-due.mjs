@@ -11,9 +11,7 @@ import { askerOwes } from './talk-asker.mjs';
 import { heldSides, makerOwes, NOTHING_NEW, sideHeld }
   from './talk-held.mjs';
 import { reasked } from './talk-ruling.mjs';
-
-const { marketingTalkParties } = await import(
-  '../../packages/engine/src/marketing/talk-calls.ts');
+import { talkCalls } from './talk-engine.mjs';
 
 /** The come-back rhythm, in minutes after the hold; the last repeats. */
 export const COME_BACK = [10, 60, 360];
@@ -82,7 +80,7 @@ function ripe(t, held, side, at, rerun) {
  * reading of it are the flow's own tries. */
 const seats = (t) => t.state !== 'confirmed' && !askerOwes(t);
 
-const partiesDue = (t, at) => marketingTalkParties(t)
+const partiesDue = (t, at) => talkCalls().marketingTalkParties(t)
   .filter((p) => p.due <= at).map((p) => p.who);
 
 /** True where the clock asks `t` again at `at`. */
