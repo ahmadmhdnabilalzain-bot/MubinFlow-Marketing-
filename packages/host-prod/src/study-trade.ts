@@ -70,7 +70,7 @@ export async function tradeOf(h: ProdHost, client: string,
   await openTeamRow(records, key, { client, kind: "triage",
     at: h.time.iso(), seat: "account-manager", status: "open",
     reasons: ["The rivals' study needs this client's trade: what they "
-      + "sell, in a few words (for example: bakery, dental clinic, car "
+      + "sell (for example: bakery, dental clinic, car "
       + "rental). Mark this done with the trade as the note; the study "
       + "then runs.", ...answers[0] ? [`The last answer "${answers[0]}" `
       + "names no one field."] : []] });
