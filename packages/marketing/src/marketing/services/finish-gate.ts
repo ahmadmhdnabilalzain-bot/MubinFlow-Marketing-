@@ -2,7 +2,7 @@
 // document of the roster, and the tool refuses a pass whose earlier
 // pass is not signed. The rows are data; the lifecycle's own table
 // says the same of the documents.
-import { marketingSameWork } from "./piece-work";
+import { marketingOwnPeriod, marketingSameWork } from "./piece-work";
 import type { MarketingToolEnv } from "./toolhost-types";
 import { marketingToolNo } from "./toolhost-types";
 import { makeKit } from "./toolhost-make-view";
@@ -34,7 +34,8 @@ async function latest(env: MarketingToolEnv, artifact: string,
     d.envelope.artifact === artifact && d.key === piece
     && marketingSameWork(d, run.task));
   if (!l.ok) return l;
-  const docs = l.records.map((r) => r.record)
+  const docs = marketingOwnPeriod(l.records.map((r) => r.record),
+    run.task.period)
     .sort((a, b) => b.envelope.version - a.envelope.version);
   return { ok: true as const, doc: docs[0] };
 }

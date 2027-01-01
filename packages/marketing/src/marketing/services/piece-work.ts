@@ -4,6 +4,8 @@
 // work, export, post, attempt or render checks the order too: the job
 // number, and the period where there is no job. The order that named an
 // id first keeps the plain piece; any later one has a piece of its own.
+import { marketingPeriodHas } from "@payroll/contract";
+import { marketingGulfDay } from "./period-at";
 import type { MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingKeptAll } from "./talks-read";
@@ -89,4 +91,27 @@ export async function marketingPostIdFor(ops: MarketingStoreOps,
     && (!job || !cal.jobNumber);
   return own ? plain : marketingKeyedId("post", client, slot.id,
     slot.platform, marketingWorkTag(cal));
+}
+
+/** The rows of this period where it has any, else all: a later month of
+ * one ads order reads its own signed documents under the same key. */
+export function marketingOwnPeriod<T extends { period?: string | undefined }>(
+  rows: T[], period: string | undefined): T[] {
+  const own = rows.filter((r) => r.period === period);
+  return own.length > 0 ? own : rows;
+}
+
+/** The order a post is of: its job, or for one with none the period of
+ * the calendar that names its slot and holds its due day. */
+export async function marketingPostWork(
+  r: Pick<MarketingStoreOps, "list">, client: string,
+  post: { jobNumber?: string | undefined; dueAt: string },
+  slot: string): Promise<MarketingWork> {
+  if (post.jobNumber) return { jobNumber: post.jobNumber };
+  const day = marketingGulfDay(post.dueAt);
+  const l = await r.list(client, "document", (d) =>
+    d.envelope.artifact === "content-calendar" && d.period !== undefined
+    && marketingPeriodHas(d.period, day) && names(d, marketingSlotKey(slot)));
+  const period = l.ok ? l.records[0]?.record.period : undefined;
+  return period === undefined ? {} : { period };
 }

@@ -189,8 +189,15 @@ export async function marketingEnsureTask(store: MarketingStore,
       ?? await marketingEventTodo(tx, client, s);
     const sector = sectorOf(s, v);
     const built = builtFrom(s, v);
+    const named = marketingOneJob(v.docs.filter((d) => built.some((b) =>
+      b.artifact === d.envelope.artifact
+      && b.version === d.envelope.version)));
+    // a row's step is built from no document: it takes the client's job
+    const of = figures === undefined || named.jobNumber !== undefined
+      ? named : await latestJob(tx, client);
     const back = await withTheirs(tx, client, s,
-      await marketingFilmWords(tx, client, s, returned(s, v)));
+      await marketingFilmWords(tx, client, s, returned(s, v),
+        { jobNumber: s.job ?? of.jobNumber, period: s.period ?? v.period }));
     if (!await marketingWordsRead(tx, client, id, back !== "unread", now)) {
       return marketingRefuse("store-failed", "the row could not be filed");
     }
@@ -201,12 +208,6 @@ export async function marketingEnsureTask(store: MarketingStore,
     const todo = figures ?? marketingTodoOf(s, openItems(s, v), back,
       signedLine(s) + marketingBriefLine(s, v)
       + (lessons?.() ?? ""));
-    const named = marketingOneJob(v.docs.filter((d) => built.some((b) =>
-      b.artifact === d.envelope.artifact
-      && b.version === d.envelope.version)));
-    // a row's step is built from no document: it takes the client's job
-    const of = figures === undefined || named.jobNumber !== undefined
-      ? named : await latestJob(tx, client);
     const asked = ["review", "sign-off", "approve"].includes(s.kind)
       ? await marketingClientAsked(tx, client, s) : undefined;
     const theirs = s.artifact === "work-request" && s.key !== undefined

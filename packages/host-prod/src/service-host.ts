@@ -3,6 +3,7 @@
 // walk's agent runs, the due actions and the daily and post reads are
 // all units of the queue; the service only decides what is due.
 import { TEAM_QUEUE } from "@payroll/contract";
+import { pgRecords } from "./kv";
 import type { FilmCheck } from "@payroll/marketing-worker-service";
 import { profileCheck } from "./check";
 import { orderFileBusy } from "./order-file-lock";
@@ -121,17 +122,19 @@ export function serviceHost(h: ProdHost, site = h.launch):
         : new Set((await h.db.query("select distinct client from records "
           + "where collection = 'action' and ((state = 'stored' and "
           + "due_ms <= $1) or (state = 'leased' and lease_ms <= $1) "
-          + "or state = 'held') union select split_part(key, '/', 1) from "
-          + "host_kv where area = $2 and split_part(key, '/', 2) = "
-          + "'stopped' and split_part(key, '/', 3) = 'due-action' and "
-          + "value::jsonb->>'status' = 'open'", [at, `svc/${TEAM_QUEUE}`]))
+          + "or state = 'held')", [at]))
           .rows.map((x) => String(x.client)));
+      const team = pgRecords(h.db, h.time.iso);
+      let ran = 0;
       for (const client of all.clients) {
-        if (live && !live.has(client)) continue;
+        const open = async () => (await team.get<{ status: string }>(
+          TEAM_QUEUE, `${client}/stopped/due-action`))?.status === "open";
+        if (live && !live.has(client) && !await open()) continue;
         await h.queue.enqueue({ client, kind: "due-action",
           key: `due:${slot}` });
+        ran += 1;
       }
-      return { ok: true, ran: live ? live.size : all.clients.length };
+      return { ok: true, ran };
     },
   };
 }

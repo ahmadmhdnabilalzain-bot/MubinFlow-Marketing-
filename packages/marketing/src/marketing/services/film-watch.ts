@@ -244,7 +244,7 @@ type Back = { notes: readonly string[] };
 export async function marketingFilmWords<B extends Back>(
   tx: MarketingStoreOps, client: string, s: { kind: string;
     artifact: string; version: number; key?: string | undefined },
-  back: B | undefined): Promise<B | undefined> {
+  back: B | undefined, work: MarketingWork): Promise<B | undefined> {
   if (!back || s.kind !== "submit" || s.artifact !== "video-deliverable"
     || s.key === undefined) return back;
   const key = marketingSlotKey(s.key);
@@ -252,8 +252,12 @@ export async function marketingFilmWords<B extends Back>(
   const l = await tx.list(client, "film-watch", (w) =>
     w.verdict === "not-good" && w.version === s.version && w.piece === key);
   if (!l.ok) throw new Error(`film-watch: ${l.message}`);
-  const said = l.records.map((x) =>
-    `our team watched the film and said: ${x.record.words}`);
+  const said: string[] = [];
+  for (const { record } of l.records) {
+    const of = await workOf(tx, client, record.action);
+    if (!marketingSameWork(of, work)) continue;
+    said.push(`our team watched the film and said: ${record.words}`);
+  }
   return said.length === 0 ? back
     : { ...back, notes: [...back.notes, ...said] };
 }

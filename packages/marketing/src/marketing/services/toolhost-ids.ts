@@ -2,7 +2,7 @@
 // per client, for ever: each becomes the id of a piece, its post and its
 // files. A calendar or plan that uses one another order's already holds
 // is held, naming each and the next free one. A new version of the same
-// document keeps its own.
+// document keeps its own, and so does a later month of one ads order.
 import type { MarketingArtifactSubmitInput } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 import { marketingSameWork, marketingSlotKey, type MarketingWork }
@@ -59,8 +59,11 @@ export async function marketingIdsCheck(env: MarketingToolEnv,
   const theirs = new Set<string>();
   const own = new Set<string>();
   for (const { record } of l.records) {
-    const same = marketingSameWork(record, mine)
-      && record.period === task.period;
+    // a campaign goes on into its order's next month under its name; a
+    // slot id is new in every period
+    const same = artifact === "paid-media-plan" && record.jobNumber
+      && task.jobNumber ? record.jobNumber === task.jobNumber
+      : marketingSameWork(record, mine) && record.period === task.period;
     for (const k of keysOf(artifact, record.body as Body).keys()) {
       (same ? own : theirs).add(k);
     }

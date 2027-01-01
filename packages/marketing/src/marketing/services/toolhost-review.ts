@@ -4,7 +4,8 @@
 // the hash is that of the latest final of the piece, the analysis
 // stored for that file holds a viewer report, `none` is refused when a
 // final exists, and the platform expert read is by the right person.
-import { marketingSameWork, type MarketingWork } from "./piece-work";
+import { marketingPostWork, marketingSameWork, type MarketingWork }
+  from "./piece-work";
 import {
   MARKETING_ATTENTION_QUESTIONS, type MarketingArtifactSubmitInput,
 } from "@payroll/contract";
@@ -194,7 +195,7 @@ export async function marketingUnpassedFilms(r: Reads, client: string,
   if (films.length === 0 || !got.record.builtFrom.some((b) =>
     b.artifact === "video-deliverable")) return null;
   return unpassed(r, client, piece, films,
-    { jobNumber: got.record.jobNumber });
+    await marketingPostWork(r, client, got.record, piece));
 }
 
 /** Whether the viewer's report on the latest final of the piece an
@@ -219,11 +220,16 @@ export async function marketingAttentionHoldOf(r: Reads, client: string,
   if (Array.isArray(sent) && sent.length > 0) {
     return (await marketingUnpassedSent(r, client, sent)).length > 0;
   }
-  const seen = await seenOf(r, client, item, work);
+  let of = work;
+  if (slot !== undefined && typeof sent === "string" && !work?.jobNumber) {
+    const post = await r.get(client, "post", sent);
+    if (post.ok) of = await marketingPostWork(r, client, post.record, slot);
+  }
+  const seen = await seenOf(r, client, item, of);
   if (seen === null) return false;
   if (seen === "unreadable") return true;
   if (slot !== undefined
-    && await marketingFilmWatched(r, client, slot, seen.file, work)) {
+    && await marketingFilmWatched(r, client, slot, seen.file, of)) {
     return false;
   }
   return doubted(seen.answers,

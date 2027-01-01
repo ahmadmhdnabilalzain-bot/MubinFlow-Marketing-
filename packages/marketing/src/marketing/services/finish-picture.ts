@@ -2,7 +2,7 @@
 // signed production plan designed the piece for, and the brand
 // colours of the signed design specification. The agent names
 // neither; a plan or design that says nothing is a refusal.
-import { marketingSameWork } from "./piece-work";
+import { marketingOwnPeriod, marketingSameWork } from "./piece-work";
 import { MARKETING_FINISH_PASS } from "@payroll/contract";
 import type { FinishJob } from "./finish-types";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
@@ -19,7 +19,8 @@ async function latest(env: MarketingToolEnv, artifact: string,
     "document", (d) => d.envelope.artifact === artifact && d.key === piece
     && marketingSameWork(d, env.run.task));
   if (l.is === "unread") return "unread";
-  return l.records.map((r) => r.record as unknown as Doc)
+  return marketingOwnPeriod(l.records.map((r) => r.record),
+    env.run.task.period).map((d) => d as unknown as Doc)
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
 }
 
