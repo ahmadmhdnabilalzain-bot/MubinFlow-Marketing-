@@ -8,7 +8,7 @@ import { confirmed, walk } from './talk-silences-testkit.mjs';
 test('the road\'s own no reads the kept work, once', async (t) => {
   let own = 0;
   const w = walk(t, () => 'mute', 'Keep it warm.', true, undefined,
-    confirmed(), () => {
+    confirmed(), undefined, () => {
       // the first check reaches the silent checker, the rest stop at a gate
       if (w.seen.checks === 0) return false;
       assert.ok((own += 1) < 6, 'the same work is read over and over');

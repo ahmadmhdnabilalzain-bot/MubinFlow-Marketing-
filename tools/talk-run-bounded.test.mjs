@@ -28,8 +28,10 @@ for (const [name, plan, word, gate] of CASES) {
       assert.ok(now <= 3 * MOST, 'the run does not end');
     };
     let w;
-    w = walk(t, (n) => { count(); return plan(n); }, word, true,
-      () => { count(); return ruled(word, false); }, confirmed(), () => {
+    const check = (n) => { count(); return plan(n); };
+    w = walk(t, check, word, true,
+      () => { count(); return ruled(word, false); }, confirmed(), undefined,
+      () => {
         if (!gate || w.seen.checks < gate) return false;
         count();
         return true;
