@@ -7,7 +7,7 @@
 //     at once, in the same pass too, up to MARKETING_TALK_ROUNDS rulings;
 //     then each next new question waits, longer after each ruling (up to
 //     six hours), and no count ends it. The take-back question is new
-//     matter; words a side had said before are not.
+//     matter; words a side has said of a ruling before are not.
 // (b) a silent, failing or repeating seat's waits go on through new matter.
 // (c) a wait runs from the seat's last call; past the rounds, a new
 //     question's wait runs from the question.
@@ -19,10 +19,11 @@ import {
   marketingTalkSides, marketingTalkSlow, marketingTalkTakeBackOwed,
   marketingTalkRulings, marketingTalkDue, marketingTalkFiled,
   marketingTalkSilent, marketingTalkWaits, marketingTalkAskedAgain,
-  marketingTalkSameAgain, marketingTalkSaidBefore, TAKE_BACK_ASKED,
+  marketingTalkSameAgain, TAKE_BACK_ASKED,
   type MarketingTalk,
 } from "./talks";
-import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
+import { marketingSameWords, MARKETING_TALK_ROUNDS }
+  from "@payroll/contract";
 import { marketingTalkCallsFrom } from "./talk-calls-from";
 import {
   MARKETING_TALK_RETRY, marketingTalkSince, marketingTalkStuck,
@@ -89,7 +90,8 @@ function asked(t: MarketingTalk, who: Agent): number | undefined {
  * and not the same words it had said before. -1 where there is none. */
 const sentUp = (t: MarketingTalk) => t.turns.map((x, i) =>
   x.kind !== "event" && !x.silent && x.by !== t.ruler
-  && !marketingTalkSaidBefore(t, t.turns, i, x)).lastIndexOf(true);
+  && !t.turns.slice(0, i).some((y) => y.by === x.by
+    && marketingSameWords(y.text, x.text))).lastIndexOf(true);
 
 /** The turn that gave `who` something new to answer; undefined where it
  * owes nothing. */
