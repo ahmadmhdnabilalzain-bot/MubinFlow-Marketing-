@@ -1,7 +1,9 @@
 // A store holding any job's signed brief and one message of its client
 // on each order, which a manager who rules is shown.
 const ORDERS = ["o1", "S-1"];
-export const signed = { list: async (client: string, kind: string,
+export const signed = { get: async () =>
+  ({ ok: false, code: "not-found", message: "none" }),
+list: async (client: string, kind: string,
   keep?: (d: unknown) => boolean) => {
   const briefs = ORDERS.map((jobNumber) => ({ jobNumber,
     envelope: { artifact: "client-brief", status: "signed-off",
