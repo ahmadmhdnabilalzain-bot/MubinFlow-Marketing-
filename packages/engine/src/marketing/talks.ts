@@ -197,8 +197,12 @@ function answeredOnce(t: MarketingTalk, x: MarketingTalkTurn) {
 export const marketingTalkStillAsks = (t: MarketingTalk) =>
   replies(t).filter((x) => x.kind === "again").at(-1)?.by;
 
-/** A side's yes is kept while the other still asks: every ruling since it
- * only answered the other side's question. */
+/** Work handed in: what a yes was given on is no longer what is ruled. */
+const newWork = (x: MarketingTalkTurn) => x.kind === "event"
+  && (x.text.startsWith(FILED) || x.text === "The work was made again.");
+
+/** A side's yes is kept only for the ruling's very words on the very
+ * work it was given on: any other new ruling asks both sides again. */
 function keptYes(t: MarketingTalk, side: string): boolean {
   const now = since(t);
   const all = now.slice(now.map(freed).lastIndexOf(true) + 1);
@@ -206,19 +210,12 @@ function keptYes(t: MarketingTalk, side: string): boolean {
     && (x.kind === "confirm" || x.kind === "again")).lastIndexOf(true);
   if (all[at]?.kind !== "confirm") return false;
   const after = all.slice(at + 1);
-  if (after.some((x) => x.kind === "event"
-    && x.text === TAKE_BACK_ASKED)) return false;
-  const before = all.slice(0, at);
-  let asked = before
-    .slice(before.map((x) => x.kind).lastIndexOf("ruling") + 1)
-    .some((x) => x.kind === "again");
-  return after.every((x) => {
-    if (x.kind === "again") asked = true;
-    if (x.kind !== "ruling") return true;
-    const answered = asked;
-    asked = false;
-    return answered;
-  });
+  if (after.some((x) => newWork(x) || (x.kind === "event"
+    && x.text === TAKE_BACK_ASKED))) return false;
+  const ruled = (x: MarketingTalkTurn) => x.kind === "ruling";
+  const inForce = all.filter(ruled).at(-1)?.text;
+  const saidTo = all.slice(0, at).filter(ruled).at(-1)?.text;
+  return !!inForce && !!saidTo && marketingSameWords(inForce, saidTo);
 }
 
 /** The sides still to give their word on the ruling in force. */

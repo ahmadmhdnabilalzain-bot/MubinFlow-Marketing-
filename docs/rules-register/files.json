@@ -26317,7 +26317,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/talk-cancel-ruled.test.ts",
-    "packages/engine/tests/marketing/talk-manager-mute.test.ts"
+    "packages/engine/tests/marketing/talk-kept-yes.test.ts"
    ]
   },
   {
