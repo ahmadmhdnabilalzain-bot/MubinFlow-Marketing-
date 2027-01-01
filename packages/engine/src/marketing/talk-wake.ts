@@ -5,12 +5,13 @@ import { marketingSeatsAbove } from "@payroll/contract";
 import { marketingTalkNoes, type MarketingTalk } from "./talks";
 import {
   marketingTalkParties, marketingTalkOnFile, marketingTalkRulerMute,
+  MARKETING_TALK_GAPS,
 } from "./talk-calls";
 
 type Agent = MarketingTalk["asker"];
 
-const FIRST_SLOTS = [10, 60];
-const EVERY = 360;
+const [FIRST, SECOND, , EVERY] = MARKETING_TALK_GAPS;
+const FIRST_SLOTS = [FIRST, FIRST + SECOND];
 const minute = (iso: string) => Date.parse(iso) / 60_000;
 
 /** The first of 10, 60, 360, 720, ... minutes after the hold that is

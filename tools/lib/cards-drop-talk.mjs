@@ -4,7 +4,7 @@
 // for three rounds, the manager above both rules whether the drop stands.
 import { keptRefused } from './lift-gate.mjs';
 import { acted, later } from './talk-outcome.mjs';
-import { atJob } from './cards-talk.mjs';
+import { atJob, takeUp } from './cards-talk.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { dataOf } from './talk-say.mjs';
 import { askerCheck, checked, receipt } from './talk-seat.mjs';
@@ -122,6 +122,7 @@ export async function answerDrops(lists, round, d, writerOf, talks) {
   for (const [dropper, dropped] of lists) {
     for (const [lens, mine] of byLens(dropped)) {
       const id = `${d.job}/drops-${round}-${lens}-${dropper}`;
+      takeUp(d, talks, id);
       const t = await talkOn(d, { id, dropper,
         writer: writerOf(mine[0].draft), mine }, talks);
       if (overturned(t)) for (const x of mine) back.add(x.id);

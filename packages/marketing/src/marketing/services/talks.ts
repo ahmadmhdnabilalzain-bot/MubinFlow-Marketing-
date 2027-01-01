@@ -13,7 +13,7 @@ import {
   marketingTalkDropped,
   marketingTalkFiled, marketingTalkUnmet,
   marketingTalkNoDue, marketingTalkNoes, marketingTalkRuled,
-  marketingTalkWaits,
+  marketingTalkWaits, marketingTalkReader, marketingTalkReadsInPlace,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingTalkHeldAlarm } from "./talks-held";
@@ -119,7 +119,7 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
       + `${r.record.to}, job ${r.record.jobNumber ?? "not told"}, waits for `
       + `${marketingTalkWaits(r.record).join(", ")
         || (marketingTalkFiled(r.record)
-          ? `${r.record.asker} to read what was filed`
+          ? `${marketingTalkReader(r.record)} to read what was filed`
           : `${r.record.to} to act on the ruling`)})`).join("; ");
 }
 
@@ -132,7 +132,7 @@ export async function marketingTalkMoveTask(tx: Tx, t: MarketingTalk,
   Promise<string | null> {
   const held = await waitingTask(tx, t, who);
   if (held === null) return null;
-  const ruling = who === t.ruler;
+  const ruling = who === t.ruler && !marketingTalkReadsInPlace(t, who);
   if (ruling) {
     todo = await marketingRulerTodo(tx, t, todo).catch((e: unknown) => {
       throw new MarketingUnshown(e);

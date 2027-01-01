@@ -11,7 +11,7 @@ import 'tsx';
 import { appendFileSync, writeSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { folders, heldRows, released, ruledTalks,
+import { folders, heldRows, released, ruledTalks, talkEnds,
   talkChannels, told, unconfirmed }
   from './shelf.mjs';
 
@@ -19,6 +19,7 @@ import { end, walkEnd } from './held-end.mjs';
 import { renewed } from './renewed.mjs';
 import { onReplay } from '../lib/call-journal.mjs';
 import { TALK } from './talk-asks.mjs';
+import { muted, muteRuns, muting } from './mute.mjs';
 
 export const SHORT = 'PLANTED-RULING 7Q: move the thing that was named';
 /** A ruling of 2,500 characters and more, its last sentence its own. */
@@ -43,7 +44,7 @@ const mode = () => process.env.TALK_PLANT;
 // passes only work it is handed that carries it. `old`: the maker gives the
 // work as it was, and the talk must not end acted.
 export const DONE = 'MOVED7Q';
-export const walking = () => ['fresh', 'old'].includes(mode());
+export const walking = () => ['fresh', 'old'].includes(mode()) || muting();
 /** The same, once the ruling is given: what a probe sets up before it is
  * judged as it always was. */
 export const walkingRuled = () => walking() && seen.ruled > 0;
@@ -58,7 +59,7 @@ function holds(x, mark, been = new Set()) {
 }
 
 /** What the maker's stand-in adds to the work it makes now, or ''. */
-export const makes = (...given) => (mode() === 'fresh'
+export const makes = (...given) => ((mode() === 'fresh' || muting())
   && holds(given, MARK) ? ` ${DONE}` : '');
 /** True where what the judge is handed carries that change. */
 export const seesNew = (...given) => holds(given, DONE);
@@ -158,7 +159,9 @@ function heard(a, out, said) {
 
 function counted() {
   seen.calls += 1;
-  if (seen.calls <= Number(process.env.TALK_CAP ?? 200)) return;
+  // a silent checker reruns the road many times over
+  const cap = Number(process.env.TALK_CAP ?? (muting() ? 2000 : 200));
+  if (seen.calls <= cap) return;
   writeSync(1, `PLANT ${JSON.stringify({ looped: true, calls: seen.calls,
     ruled: seen.ruled })}\n`);
   process.exit(0);
@@ -255,11 +258,15 @@ async function closing(fn, read) {
  * command on the same state, nothing answered in between: SAME where `fn`
  * is that command. */
 export async function step(fn, read = () => '', again) {
+  // the silent checker speaks for the step alone, not a probe's other cases
+  seen.inStep = true;
   let got;
   let failed;
   try { got = await fn(); } catch (e) { failed = e; }
   seen.step = failed ? String(failed.message || failed)
     : String(await read(got) ?? '');
+  // a probe with no second command of its own runs the same one again
+  if (muting()) again ??= SAME;
   if (again) {
     seen.rows0 = heldRows().length;
     const team = `${process.env.MF_JOBS_ROOT}/held.json`;
@@ -271,6 +278,21 @@ export async function step(fn, read = () => '', again) {
     // but not where the road says nobody is to be asked. A side that has
     // said the same words twice waits 50 minutes, the longest these
     // roads reach
+    if (muting()) {
+      rerun = true;
+      await muteRuns(async () => {
+        seen.again = await worded(again === SAME ? fn : again, read);
+      // the clock's own release of a due row, as the job runner makes it
+      }, movedOn, async () => {
+        await swept();
+        await released(true);
+      });
+      rerun = false;
+      seen.ends = talkEnds();
+      seen.rowsLeft = heldRows().length;
+      if (failed) throw failed;
+      return got;
+    }
     const due = quiet() || (stops() && !process.env.TALK_NOWAIT
       && !end.truth?.stop?.asks?.every((n) => n === 0));
     const back = due ? movedOn(51) : undefined;
@@ -356,6 +378,10 @@ export function plant(fn) {
         return refusing(v);
       }
       // unhad0: the same standing ruling, confirmed by both
+      const ours = muting() && seen.inStep && seen.ruled > 0;
+      const mine = ours ? muted(given, (x) => (
+        inShape(v, x)), v) : undefined;
+      if (mine !== undefined) return mine;
       const made = turned(v, files, given);
       if (made !== v || have) return made;
       if (!after) {
@@ -368,7 +394,7 @@ export function plant(fn) {
         appendFileSync(process.env.TALK_PROMPTS,
           `${JSON.stringify(given)}\n`);
       }
-      if (mode() === 'fresh' && !asked && !TALK.test(given)) {
+      if ((mode() === 'fresh' || muting()) && !asked && !TALK.test(given)) {
         return renewed(v, seen.calls, inShape);
       }
       if (mode() !== 'same') return v;

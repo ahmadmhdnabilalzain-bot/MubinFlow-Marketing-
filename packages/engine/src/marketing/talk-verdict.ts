@@ -26,7 +26,7 @@ import {
 } from "./talks";
 import {
   marketingTalkCalled, marketingTalkCallEnded, marketingTalkNotYet,
-  marketingTalkRefusalHolds,
+  marketingTalkRefusalHolds, marketingTalkReadStuck,
 } from "./talk-calls";
 import {
   marketingTakeBackRead, marketingTalkTakeBack,
@@ -289,7 +289,8 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
 export function marketingTalkNeedsPerson(t: MarketingTalk): boolean {
   if (t.state === "confirmed") {
     return marketingTalkDue(t)
-      && (marketingTalkSilent(t, t.to) || marketingTalkActStuck(t));
+      && (marketingTalkSilent(t, t.to) || marketingTalkActStuck(t)
+        || marketingTalkReadStuck(t));
   }
   return marketingTalkSilenced(t).length > 0
     || (t.ruler !== undefined && marketingTalkUnclear(t, t.ruler));
