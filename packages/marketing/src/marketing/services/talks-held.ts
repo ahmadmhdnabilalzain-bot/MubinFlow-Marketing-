@@ -158,7 +158,12 @@ Promise<boolean> {
     // opening. One a person settled stays so until something new comes
     if (was.closedWhy === undefined && was.answer !== undefined
       && !opensAgain(was, alarm)) return true;
-    if (open && was.figures === alarm.figures && was.waitsOn === waitsOn
+    // a talk's row may have two tellers: a reason it has carried while
+    // open is no change, or they would write it in turn at every pass
+    const carried = was.figures === alarm.figures || (ofTalk !== undefined
+      && (was.history ?? []).some((h) => h.figures === alarm.figures
+        && !h.closedAt && !h.answer));
+    if (open && carried && was.waitsOn === waitsOn
       && was.cause === alarm.cause) {
       return true;
     }
