@@ -37,8 +37,8 @@ The owner is "they". Never ask again what stands here or in the files below.
 - ON MAIN (34e8e7c494): task 1 done; steps 2 and 3, nine proofs passed there
   and main's own check 77 of 77 green. They are NOT "done": mends of the
   talks and the first chat, and task 4, wait in the joined version.
-- THE ONE JOINED VERSION: `claude/w-join-4` c01aef91c5. Everything finished is in
-  it, each piece read by the lead. What is unfinished stands under NEXT.
+- THE ONE JOINED VERSION: `claude/w-join-4` c01aef91c5. Everything finished is
+  in it, each piece read by the lead. What is unfinished stands under NEXT.
 - GITHUB'S LONG CHECK runs on exactly that version: run 53218912293 (81 parts,
   about 3 hours, started 1 January 23:51Z). Its result, when it has one:
   RUNNING when this was written.
