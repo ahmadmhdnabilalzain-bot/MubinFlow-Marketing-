@@ -7,6 +7,7 @@ import { type MarketingTask } from "@payroll/contract";
 import {
   marketingTalkDue, marketingTalkFiled, marketingTalkRetries,
   marketingTalkSilent, marketingTalkUnheard, marketingTalkWaits,
+  marketingTalkReader,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type {
@@ -34,7 +35,7 @@ export async function marketingTalksOwed(ops: MarketingStoreOps,
   const l = await marketingKeptAll(ops, task.client, "consult", (c) =>
     (c.askerTask === task.id || c.consultTask === task.id)
     && (marketingTalkWaits(c).includes(task.agent)
-      || (marketingTalkFiled(c) ? c.asker === task.agent
+      || (marketingTalkFiled(c) ? marketingTalkReader(c) === task.agent
         : marketingTalkDue(c) && c.to === task.agent)));
   return l.is === "found" ? l.records.map((r) => r.record) : null;
 }
