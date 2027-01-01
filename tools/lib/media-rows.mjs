@@ -3,9 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { withFile } from './file-lock.mjs';
-import { byCommand, commandNow, handInWhy } from './hand-in.mjs';
+import { byCommand, commandNow, handInWhy, releaseThenHandInWhy }
+  from './hand-in.mjs';
 import { rowGone, rowOn } from './held-file.mjs';
 import { ruledStop } from './judge-talk.mjs';
+import { talksFile } from './media-piece.mjs';
+import { silent } from './talk-held.mjs';
 import { held } from './talk-ruling.mjs';
 import { atHome } from './talk-home.mjs';
 import { rowClosed } from './talk-row.mjs';
@@ -37,6 +40,17 @@ export function fileRow(a, matter, why, clock) {
 const command = (a) => commandNow(a.order
   ? { MF_ORDER_FILE: path.resolve(a.order) } : {});
 
+/** What the row of a ruled talk waiting for its take says. */
+function takeWhy(a, talk) {
+  if (onFile(talk)) {
+    return `${talk.id} is held: ${fileSaid(talk)} ${byCommand(command(a))}`;
+  }
+  // a silence is the clock's to ask again, and needs no release
+  return held(talk) && !silent(talk)
+    ? releaseThenHandInWhy(talk, talksFile(a), command(a))
+    : handInWhy(talk, a.maker, command(a));
+}
+
 /** A talk that holds delivery always has its row, which names it: while
  * it is not confirmed, while no take has met the ruling (the take itself
  * is made by the step's worker), or while the ruling could not lift what
@@ -47,9 +61,7 @@ export function holdFor(a, talk, unlifted) {
     fileRow(a, talk.id, `${talk.id} is held: ${unlifted}. ${a.maker} makes `
       + `it. ${byCommand(command(a))}`, false);
   } else if (owed(talk)) {
-    fileRow(a, talk.id, onFile(talk)
-      ? `${talk.id} is held: ${fileSaid(talk)} ${byCommand(command(a))}`
-      : handInWhy(talk, a.maker, command(a)), true);
+    fileRow(a, talk.id, takeWhy(a, talk), true);
   } else if (talk && talk.state !== 'confirmed' && held(talk)) {
     fileRow(a, talk.id, `${talk.id} holds delivery: not yet confirmed`);
   }
