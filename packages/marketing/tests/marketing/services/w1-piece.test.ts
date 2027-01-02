@@ -22,8 +22,9 @@ import {
 const VIDEO_CHAIN = ["creative-brief", "copy-deliverable", "video-brief",
   "production-plan", "generation-plan", "rough-cut", "grade-pass",
   "sound-pass", "composite-pass", "video-deliverable"];
+// every still has its plan, a generated one the plan of its picture too
 const PICTURE_CHAIN = ["creative-brief", "copy-deliverable",
-  "design-deliverable"];
+  "production-plan", "design-deliverable"];
 const STILL_CHAIN = ["creative-brief", "copy-deliverable",
   "production-plan", "generation-plan", "design-deliverable"];
 
@@ -71,7 +72,7 @@ describe("a released calendar starts the documents of each slot", () => {
       expect(t.find((x) => x.key === VIDEO_KEY)?.conditions).toEqual([
         "asset-carries-copy", "piece-carries-arabic", "piece-is-video"]);
       expect(t.find((x) => x.key === PICTURE_KEY)?.conditions)
-        .toEqual(["asset-carries-copy"]);
+        .toEqual(["asset-carries-copy", "piece-is-still"]);
     });
 
   it("walks the video to the client's approval of the deliverable",
@@ -98,13 +99,21 @@ describe("a released calendar starts the documents of each slot", () => {
     const r = await w1Rig();
     await planned(r);
     const walks = await walkPieces(r);
+    const l = await r.ports.store.list(CLIENT, "task");
+    if (!l.ok) throw new Error(l.message);
+    const slot = new Map(l.records.map((x) => [x.record.id, x.record.key]));
     const starts = walks.flatMap((w) => w.ran).filter((x) =>
-      x.step === "start").map((x) => x.artifact);
-    const first = (a: string) => starts.indexOf(a);
+      x.step === "start").map((x) => `${slot.get(x.task)} ${x.artifact}`);
+    const after = (key: string, a: string, b: string) => {
+      expect(starts).toContain(`${key} ${b}`);
+      expect(starts.indexOf(`${key} ${a}`), a)
+        .toBeGreaterThan(starts.indexOf(`${key} ${b}`));
+    };
     for (let i = 1; i < VIDEO_CHAIN.length; i += 1) {
-      expect(first(VIDEO_CHAIN[i] as string),
-        VIDEO_CHAIN[i]).toBeGreaterThan(first(VIDEO_CHAIN[i - 1] as string));
+      after(VIDEO_KEY, VIDEO_CHAIN[i]!, VIDEO_CHAIN[i - 1]!);
     }
+    after(PICTURE_KEY, "production-plan", "creative-brief");
+    after(PICTURE_KEY, "design-deliverable", "production-plan");
   }, 60_000);
 
   it("keeps the picture as it was: no video document for it", async () => {
@@ -112,7 +121,7 @@ describe("a released calendar starts the documents of each slot", () => {
     await planned(r);
     await walkPieces(r);
     const m = await made(r);
-    for (const a of ["video-brief", "production-plan", "generation-plan",
+    for (const a of ["video-brief", "generation-plan",
       "rough-cut", "video-deliverable"]) {
       expect(names(m.of(PICTURE_KEY))).not.toContain(a);
     }
@@ -168,9 +177,10 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
       const r = await w1Rig();
       await planned(r, calendarBody(), ["creative-direction"]);
       await walkPieces(r);
-      for (const k of [VIDEO_KEY, PICTURE_KEY]) {
-        expect(await startedOf(r, k)).toEqual(["creative-brief"]);
-      }
+      expect(await startedOf(r, VIDEO_KEY)).toEqual(["creative-brief"]);
+      // the plan of a still rests on its brief alone; its design waits
+      expect(await startedOf(r, PICTURE_KEY))
+        .toEqual(["creative-brief", "production-plan"]);
     }, 60_000);
 
     it("starts a slot's brief with no client request", async () => {

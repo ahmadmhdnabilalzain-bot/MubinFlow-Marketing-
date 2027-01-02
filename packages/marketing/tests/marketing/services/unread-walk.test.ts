@@ -37,6 +37,8 @@ const NAMED: Record<string, string> = {
     "null is 'not saved': the agent is told nobody was asked",
   "must-rulings.ts row:task":
     "only not-found reaches it: a failed read throws first",
+  "intake-logo-colours.ts row:task":
+    "only not-found reaches it: a failed read throws first",
   "effort.ts c:consult": "the job a cost is booked to; nothing waits on it",
   "matter-order.ts got:task":
     "only not-found reaches it: a failed read throws first",

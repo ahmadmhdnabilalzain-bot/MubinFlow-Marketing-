@@ -1,7 +1,7 @@
 "use client";
 // The files of the intake chat, sent without leaving the page; the
 // live talk above shows what stands.
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { uploadTalk } from "../../app/client/talk/actions";
 import type { TalkWords } from "../../lib/talk-words";
 import { Button, Textarea } from "../app";
@@ -12,6 +12,9 @@ export function TalkFiles({ talk, words, labels }: { talk: string;
   const form = useRef<HTMLFormElement>(null);
   const [state, setState] = useState<"ready" | "going" | "bad">("ready");
   const id = useRef("");
+  // until the page is awake a press would leave it, the files unsent
+  const [awake, setAwake] = useState(false);
+  useEffect(() => setAwake(true), []);
   async function send(e: FormEvent) {
     e.preventDefault();
     const data = new FormData(form.current!);
@@ -37,7 +40,8 @@ export function TalkFiles({ talk, words, labels }: { talk: string;
     <Textarea name="text" dir="auto" aria-label={labels.say} />
     {state === "bad" ? <p role="alert"
       className="app-t-small text-app-bad">{words.notSent}</p> : null}
-    <Button type="submit" variant="secondary" disabled={state === "going"}>
+    <Button type="submit" variant="secondary"
+      disabled={!awake || state === "going"}>
       {state === "going" ? words.sending : labels.upload}</Button>
   </form>;
 }

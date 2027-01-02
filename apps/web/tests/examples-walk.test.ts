@@ -9,6 +9,7 @@ import {
   marketingExamplesOf, marketingMemoryHost, MARKETING_NO_LIST_SHOWN,
   type MarketingIntakeAgent, type MarketingIntakeAgentInput,
 } from "@payroll/marketing/marketing";
+import { logoColours } from "@payroll/marketing-intake-reader/colours";
 import { chatAct, chatView } from "../src/server/chat-run";
 import { chatStandIn } from "../src/server/chat-standin";
 import { logoFile } from
@@ -37,7 +38,9 @@ function people(examples: Example[], references?: string) {
       references && f.field === "references"
         ? { ...f, value: references } : f) } as unknown as Turn;
   };
-  return { who: { agent, reviewer: s.reviewer }, seen };
+  // a logo's colours are read by code, as in the app
+  return { who: { agent, reviewer: s.reviewer, colours: logoColours },
+    seen };
 }
 
 /** One question a turn: yes to each consent as it is asked. */
@@ -130,7 +133,8 @@ function scripted(...turns: ((i: MarketingIntakeAgentInput) =>
   let n = 0;
   const reviewer = chatStandIn({ MARKETING_CHAT_STANDIN: "1",
     MARKETING_DEV_SIGNIN: "1" })!.reviewer;
-  return { seen, who: { reviewer, agent: (async (i) => {
+  return { seen, who: { reviewer, colours: logoColours,
+    agent: (async (i) => {
     seen.push(i);
     return turns[Math.min(n++, turns.length - 1)]!(i);
   }) as MarketingIntakeAgent } };

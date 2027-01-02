@@ -114,8 +114,19 @@ export function TalkComposer({ talk, words, button, initial = "",
   onSending(s: Sent | null): void; onSent(): Promise<void> }) {
   const [draft, setDraft] = useState<Draft>({ id: "", text: initial });
   const [bad, setBad] = useState(false);
+  // until the page is awake a press would leave it, the words unsent
+  const [awake, setAwake] = useState(false);
+  const box = useRef<HTMLTextAreaElement>(null);
   useEffect(() => setDraft(held(talk)
     ?? { ...empty(), text: initial }), [talk, initial]);
+  useEffect(() => {
+    // what was typed before the page woke is the client's latest
+    const early = box.current?.value ?? "";
+    if (early && early !== initial) setDraft({ ...empty(), text: early });
+    setAwake(true);
+    // once, on waking: later words come through the box itself
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const type = (text: string) => {
     const next = { id: draft.id || crypto.randomUUID(), text };
     setDraft(next);
@@ -146,7 +157,7 @@ export function TalkComposer({ talk, words, button, initial = "",
     data-testid="talk-form">
     {label ? <label htmlFor={inputId} className="app-t-label">{label}
     </label> : null}
-    <Textarea id={inputId} name="text" dir="auto" required
+    <Textarea ref={box} id={inputId} name="text" dir="auto" required
       value={draft.text} onChange={(e) => type(e.target.value)}
       aria-label={label ?? words.say} placeholder={words.say} />
     {bad ? <p role="alert" className="app-t-small text-app-bad">
@@ -157,7 +168,7 @@ export function TalkComposer({ talk, words, button, initial = "",
       {outbox.waiting.map((o) => <p key={o.id} dir="auto"
         className="app-t-small whitespace-pre-line">{o.text}</p>)}
     </div> : null}
-    <Button type="submit"
+    <Button type="submit" disabled={!awake}
       data-testid={sendTestId ?? "talk-send"}>
       {button ?? words.send}</Button>
   </form>;

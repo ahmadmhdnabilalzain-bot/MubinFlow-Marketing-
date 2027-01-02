@@ -101,7 +101,33 @@ async function walk(lang: "en" | "ar") {
   await ctx.close();
 }
 
+/** The page's scripts held back, as on a slow phone. */
+async function early() {
+  const { p, ctx } = await phone();
+  let wake = () => {};
+  const held = new Promise<void>((done) => { wake = done; });
+  await p.route("**/_next/static/**/*.js*", async (r:
+    { continue(): Promise<void> }) => {
+    await held;
+    await r.continue();
+  });
+  const here = `${app.url}/client/job/${jobs["en"]}?lang=en`;
+  await p.goto(here, { waitUntil: "commit" });
+  const send = p.locator('[data-testid="scene-chat"] form button');
+  await send.waitFor({ timeout: 90_000 });
+  await p.fill("#scene-words", "Slow the scene down");
+  expect(await send.isDisabled()).toBe(true);
+  wake();
+  await p.waitForSelector('[data-testid="scene-chat"] form button:enabled',
+    { timeout: 60_000 });
+  expect(await p.inputValue("#scene-words")).toBe("Slow the scene down");
+  expect(p.url()).toBe(here);
+  await ctx.close();
+}
+
 describe("the scene chat on the job page", () => {
+  it("keeps what is typed before the page is awake, and sends nothing",
+    early, 300_000);
   it("asks, confirms and uses a round (en, 390 px)", async () => {
     await walk("en");
   }, 180_000);

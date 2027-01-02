@@ -123,7 +123,8 @@ export const MarketingIntakeUpload = z.strictObject({
   field: z.enum(["rivalLogos"]).optional(),
   /** What an agent saw when it looked at a picture. */
   look: MarketingUploadLook.optional(),
-  /** A logo file's own colours, counted by code; none: unreadable. */
+  /** A logo file's own colours, counted by code; none: unreadable.
+   * bound: guard, our own reader keeps four and no client writes it */
   colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).max(4)
     .optional(),
   /** The door's answer for this picture, written when the intake is

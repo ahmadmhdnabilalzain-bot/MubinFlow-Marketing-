@@ -116,7 +116,7 @@ describe("a generated picture and a generated film of three shots", () => {
       await walk(r);
       const ds = await docs(r);
       expect(names(ds, PICTURE_KEY)).toEqual(["copy-deliverable",
-        "creative-brief", "design-deliverable"]);
+        "creative-brief", "design-deliverable", "production-plan"]);
       expect(names(ds, VIDEO_KEY)).toEqual([...FILM].sort());
     }, 120_000);
 

@@ -176,20 +176,29 @@ const listed = async (r: Rig, kind: "task" | "post" | "alarm") =>
   ((await r.ports.store.list(CLIENT, kind)) as any).records
     .map((x: any) => x.record);
 
-/** The video brief each production plan was built from is its own
- * order's. */
+/** The slots the calendars make films. */
+const filmsOf = (all: any[]) => new Set(all.filter((d) =>
+  d.envelope.artifact === "content-calendar").flatMap((d) =>
+  d.body.postContent.filter((p: any) => p.contentType === "reel")
+    .map((p: any) => p.id.replaceAll("_", "-"))));
+
+/** The brief each production plan was built from is its own order's: a
+ * video's rests on the video brief, a still's on the creative brief. */
 async function plansAreOwn(r: Rig) {
-  const briefs = (await docs(r, (d) =>
-    d.envelope.artifact === "video-brief")).map((x: any) => x.record);
+  const all = (await docs(r)).map((x: any) => x.record);
+  const films = filmsOf(all);
   const plans = (await listed(r, "task")).filter((t: any) =>
     t.artifact === "production-plan" && t.step === "start");
   for (const t of plans) {
-    const used = t.builtFrom.find((b: any) => b.artifact === "video-brief");
-    expect(used, `plan of ${t.jobNumber} has a brief`).toBeDefined();
-    expect(briefs.filter((d: any) => d.envelope.version === used.version)
-      .map((d: any) => d.jobNumber)).toContain(t.jobNumber);
+    const kind = films.has(t.key) ? "video-brief" : "creative-brief";
+    const used = t.builtFrom.find((b: any) => b.artifact === kind);
+    expect(used, `plan of ${t.jobNumber} has a ${kind}`).toBeDefined();
+    expect(all.filter((d: any) => d.envelope.artifact === kind
+      && d.key === t.key && d.envelope.version === used.version)
+      .map((d: any) => d.jobNumber)).toEqual([t.jobNumber]);
   }
-  return new Set(plans.map((t: any) => t.jobNumber));
+  return new Set(plans.filter((t: any) => films.has(t.key))
+    .map((t: any) => t.jobNumber));
 }
 
 describe("two running orders of one service and one of another", () => {
