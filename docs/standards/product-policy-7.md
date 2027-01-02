@@ -2,6 +2,12 @@
 
 Part 7 of 7.
 
+#### `assessment-website`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
 #### `qa-report`
 Service: website. Cadence: once.
 Client approval: none. Release: no.

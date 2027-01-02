@@ -12,7 +12,8 @@ import type { Seat } from "../seat";
 import { seatFor, yes, type Result } from "./common";
 
 type Change = typeof import("../job-change");
-export type SceneTurn = { from: "client" | "agent"; text: string };
+export type SceneTurn = { from: "client" | "agent"; text: string;
+  files?: string[] };
 export type SceneCard = { open: boolean; turns: SceneTurn[];
   pending: string | null;
   /** Rounds still left on the order. */

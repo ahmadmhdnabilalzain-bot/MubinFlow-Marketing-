@@ -14,6 +14,7 @@ import {
 } from "./intake-walk-kit";
 
 const SEEDS = Number(process.env["SEEDS"] ?? 300);
+const FROM = Number(process.env["FROM"] ?? 1);
 const STEPS = 10;
 const FATES: Fate[] = ["read", "slow", "fails", "never"];
 
@@ -246,13 +247,13 @@ async function walk(seed: number, tally: Tally) {
 }
 
 describe("the gate, walked", () => {
-  it(`holds over ${SEEDS} random chats`, async () => {
+  it(`holds over ${SEEDS} random chats from seed ${FROM}`, async () => {
     const tally: Tally = { chats: 0, steps: 0, opened: 0, rulings: 0,
       late: 0, uploads: 0, long: 0,
       after: { words: 0, file: 0, paidWords: 0, paidFile: 0 },
       reads: {}, second: 0, box: 0, yesAgain: 0, mute: 0,
       breaks: [], stuck: [] };
-    for (let seed = 1; seed <= SEEDS; seed += 1) {
+    for (let seed = FROM; seed < FROM + SEEDS; seed += 1) {
       await walk(seed, tally);
       tally.chats += 1;
     }

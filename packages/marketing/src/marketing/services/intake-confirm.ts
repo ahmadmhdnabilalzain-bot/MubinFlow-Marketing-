@@ -89,7 +89,7 @@ export function marketingConfirm(d: MarketingIntakeChatDeps,
   return async function confirm(client: string, typed: string, click = false,
     shown?: MarketingShownList,
     who: { by?: string | undefined; seen?: string | undefined } = {}) {
-    const held = await load(client);
+    let held = await load(client);
     const at = await stamp(d.ports);
     if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
     // words in any box are kept on the reply's road; only a yes is a yes
@@ -101,6 +101,10 @@ export function marketingConfirm(d: MarketingIntakeChatDeps,
       && !marketingOwedOnce(held.record)) {
       const had = await already(client, who.seen);
       if (had) return had;
+      // reopened from elsewhere since: this yes is read on the chat as
+      // it stands now, and passes what any yes passes
+      const now = await load(client);
+      if (now.ok && now.record.status === "open") held = now;
     }
     // paid comes first: nothing of a paid order is read or opened
     const order = await d.ports.store.get(held.record.client,

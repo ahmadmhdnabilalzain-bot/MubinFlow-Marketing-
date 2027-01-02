@@ -151,11 +151,10 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
       sector: SECTOR,
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       // a logo they gave is their brand, as the seat records it: its
-      // colours come from the file, or as the client would name one
+      // colours are read from the file
       brandSource: file ? { kind: "existing", logo: { file,
-        from: "client-upload" }, colours: i.state.uploads.at(-1)?.colours
-        ? [] : [{ hex: "000000", from: "client-upload" }], fonts: [],
-      tone: [], confirmedByClient: true } : { kind: "none" },
+        from: "client-upload" }, colours: [], fonts: [], tone: [],
+      confirmedByClient: true } : { kind: "none" },
       ...(service === "organic-social" ? { benchmarks: [{
         handle: "@walkcafe", platform: "instagram", ...seen }],
       social: { material: ["shop photos"], music: "calm",

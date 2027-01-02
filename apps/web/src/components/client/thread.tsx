@@ -1,9 +1,10 @@
 // The message thread of the client's Messages tab: bubbles for the
 // chats, small cards for what the system sends (delivery with its
 // download, reminders, notices). Phone first; logical utilities only.
-import { Bot, Download, FileArchive, Globe, Bell, Paperclip }
+import { Bot, Download, FileArchive, Globe, Bell }
   from "lucide-react";
 import { Badge, Button } from "../app";
+import { SentFiles } from "./sent-files";
 import { withBase } from "../../lib/base-path";
 import { dateTime, DOT } from
   "../../lib/format";
@@ -41,10 +42,7 @@ function Bubble({ e, lang, t }: { e: ThreadEntry; lang: Locale;
         : "rounded-se-md bg-app-mark-wash")}>
       {e.text[lang] ? <p dir="auto" className="whitespace-pre-line">
         {e.text[lang]}</p> : null}
-      {e.files?.map((name, i) => <p key={i} data-testid="sent-file"
-        className="flex min-w-0 items-center gap-2">
-        <Paperclip size={16} aria-hidden className="shrink-0" />
-        <bdi className="min-w-0 break-all">{name}</bdi></p>)}
+      <SentFiles names={e.files} />
     </div>
     <time dateTime={e.at} className="app-t-caption">
       {dateTime(lang, e.at)}</time>

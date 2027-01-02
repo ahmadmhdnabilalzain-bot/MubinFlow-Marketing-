@@ -7,6 +7,7 @@ import { sceneWords } from "../../lib/scene-words";
 import type { SceneCard } from "../../server/data/mine-scene";
 import { Card, CardHeader } from "../app";
 import { LiveTalk } from "./live-talk";
+import { SentFiles } from "./sent-files";
 import type { DeskView } from "../../server/chat-desk";
 import type { Typed } from "../../server/job-typed";
 
@@ -29,6 +30,7 @@ export function JobScene({ job, card, lang, live = QUIET, typed }: {
           <span className="app-t-label">
             {t.from === "client" ? w.you : w.us}</span>
           <p className="app-t-body mt-1" dir="auto">{t.text}</p>
+          <SentFiles names={t.files} />
         </li>)}</ol>}
     {card.pending ? <p className="app-t-label mt-3"
       data-testid="scene-waiting">{w.waiting}</p> : null}

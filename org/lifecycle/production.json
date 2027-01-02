@@ -8,7 +8,12 @@
     },
     "picture": {
       "types": ["carousel", "live", "static", "story-set", "text"],
-      "declares": ["asset-carries-copy"]
+      "declares": ["asset-carries-copy"],
+      "typeDeclares": {
+        "carousel": ["piece-is-still"],
+        "static": ["piece-is-still"],
+        "story-set": ["piece-is-still"]
+      }
     }
   },
   "pieceLanguages": {
@@ -421,6 +426,13 @@
           "holdsWhen": "agent"
         },
         {
+          "artifact": "production-plan",
+          "status": "signed-off",
+          "when": "the piece is a still picture",
+          "whenId": "piece-is-still",
+          "holdsWhen": "agent"
+        },
+        {
           "artifact": "arabic-brand-sheet",
           "status": "signed-off",
           "when": "the piece carries Arabic",
@@ -466,7 +478,8 @@
       ],
       "cadence": "per-campaign",
       "perPiece": ["video", "picture"],
-      "startsWhenAny": ["piece-is-video", "piece-is-generated"],
+      "startsWhenAny": ["piece-is-video", "piece-is-generated",
+        "piece-is-still"],
       "clientApproval": "none",
       "release": false,
       "feeds": ["generation-plan", "rough-cut", "video-deliverable"]

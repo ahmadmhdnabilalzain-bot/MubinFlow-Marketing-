@@ -173,6 +173,8 @@ function pieceConstants(stages) {
     constant('MARKETING_PIECE_KINDS', p.kinds),
     '/** The conditions a slot of each kind declares of its piece. */',
     constant('MARKETING_PIECE_DECLARES', p.declares),
+    '/** The conditions a slot of one content type declares besides. */',
+    constant('MARKETING_PIECE_TYPE_DECLARES', p.typeDeclares),
     '/** The conditions the language of a slot declares of its piece. */',
     constant('MARKETING_PIECE_LANGUAGES', p.languages),
     '/** Documents that are not a slot\'s piece but that the client',

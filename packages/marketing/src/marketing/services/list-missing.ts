@@ -4,6 +4,8 @@
 import {
   marketingChatKey, type MarketingSignupService,
 } from "@payroll/contract";
+import { marketingColoursOwed, MARKETING_COLOURS_NEEDED }
+  from "./intake-logo-colours";
 import { marketingLogoLacks } from "./logo-lacks";
 import type { MarketingStore } from "../ports";
 import { marketingReadLines } from "./intake-chat-read";
@@ -55,6 +57,7 @@ export async function marketingListMissing(
         marketingOrderAsk(service, { logo: false, site: false })})`;
   });
   if (service === "logo-identity") out.push(...marketingLogoLacks(r.record));
+  if (marketingColoursOwed(record)) out.push(MARKETING_COLOURS_NEEDED);
   // the one yes, for this order, as they gave it: a confirmed record
   // takes no more answers, and a change of theirs reopens it
   const yes = r.record.briefYes;

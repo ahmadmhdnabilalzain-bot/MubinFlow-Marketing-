@@ -66,6 +66,26 @@ export function operatorCosts() {
   return t as never;
 }
 
+type Plan = { declares?: unknown; routes?: unknown; steps?: unknown;
+  piece?: { kind?: string } };
+
+/** The stand-in's still plan is our designer's; where the calendar says
+ * the slot is generated, it plans the generation, as the sample does. */
+async function generatedStill(r: Dispatch, client: string, key: string,
+  body: Plan) {
+  const q = await r.dispatch("artifact_read", { client,
+    artifact: "content-calendar",
+    part: { kind: "sections", names: ["postContent"] } });
+  const rows = JSON.parse(q.text.split("\n")[1] ?? "{}").output?.body
+    ?.postContent as { id: string; made?: string }[] | undefined;
+  if (rows?.find((x) => x.id.replace(/_/g, "-") === key)?.made
+    !== "generated") return;
+  const sample = (marketingFixture("production-plan") as
+    { body: Plan }).body;
+  Object.assign(body, { declares: sample.declares, routes: sample.routes,
+    steps: sample.steps });
+}
+
 /** The model of a test: it makes the calls the step asks for, citing
  * what its task was built from, as a real agent does. */
 export function scripted(seen: MarketingTask[] = []):
@@ -88,6 +108,12 @@ export function scripted(seen: MarketingTask[] = []):
         if (cap) {
           bb.budget["mediaMonthly"] = cap.boostingAndOthers;
         }
+      }
+      const plan = (c.input as { document?: { body?: Plan } }).document
+        ?.body;
+      if (t.artifact === "production-plan" && plan?.piece?.kind
+        === "picture" && t.key) {
+        await generatedStill(r, t.client, t.key, plan);
       }
       await r.dispatch(c.tool, c.input as never);
     }

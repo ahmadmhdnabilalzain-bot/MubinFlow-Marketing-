@@ -117,12 +117,18 @@ function unsaid(body: any) {
 type Todo = { step: string; artifact: string; version: number };
 
 /** The one sample plans a video. Where no video-brief is on file the
- * piece is a still one, and its plan says so. */
+ * piece is a still one of our designer's, and its plan says so: a
+ * ratio, no generation and nothing bought. */
 function asPicture(given: unknown, refs: MarketingTask["builtFrom"]) {
   if (refs!.some((r) => r.artifact === "video-brief")) return;
   const b = (given as { document: { body: any } }).document.body;
   b.piece.kind = "picture";
-  b.piece.ratios ??= ["1:1"];
+  // a square for the feed, a tall one for a story
+  b.piece.ratios ??= ["1:1", "9:16"];
+  b.piece.declares = [];
+  b.routes = [{ part: "The still", route: "drawn-in-code",
+    reason: "Our designer sets it from the signed direction." }];
+  b.steps = { pieceEstimate: 0, steps: [] };
 }
 
 /** What each stand-in's first version cited, for its revisions. */

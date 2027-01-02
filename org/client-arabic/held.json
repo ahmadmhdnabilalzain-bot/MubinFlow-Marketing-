@@ -28,6 +28,12 @@
    ]
   },
   "order-notes": {
+   "owesFile": [
+    "send us your file {name}"
+   ],
+   "owesMissing": [
+    "send us what is still needed: {words}"
+   ],
    "closed": [
     "We asked you to {owes} on {day} and have not heard back for ",
     "30 days, so we have closed this order. As the terms say, there ",
@@ -2690,6 +2696,13 @@
    "answers-in": [
     "Thank you. Your answers are in. We will tell you when work ",
     "on your order starts."
+   ],
+   "logo-colours-ask": [
+    "We could not read the colours of your logo. Which colours are ",
+    "they? Your own words are enough."
+   ],
+   "logo-colours-team": [
+    "Our team is reading your logo's colours."
    ],
    "file-unread": [
     "We could not read {name}. Please send it again."

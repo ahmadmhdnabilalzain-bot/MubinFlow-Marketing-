@@ -50,6 +50,10 @@ const Route = z.strictObject({
   route: z.enum(["drawn-in-code", "filmed-by-person", "generated",
     "supplied-by-client"]),
   reason: marketingProse(300),
+  /** The client's own file, by the name they send it under. */
+  file: text(1, 120).optional(),
+  /** What the client has still to send, in words for them. */
+  missing: text(3, 300).optional(),
 });
 
 const EditAndMotion = marketingOrNotApplicable(marketingTable(

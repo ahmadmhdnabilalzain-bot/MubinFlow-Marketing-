@@ -165,6 +165,8 @@ export async function chatRig(steps: Script[],
     honest?: MarketingIntakeReviewer;
     /** A file reader of the test's own, and how long it may take. */
     read?: MarketingIntakeChatDeps["reader"]; readLimitMs?: number;
+    /** The logo file's colours, as code reads them. */
+    colours?: MarketingIntakeChatDeps["colours"];
     profile?: MarketingIntakeChatDeps["profile"] } = {}) {
   const r = await t9Rig({ site: { world: worldAnswers(worldPages(),
     o.logos ?? {}) } });
@@ -177,6 +179,7 @@ export async function chatRig(steps: Script[],
       text: new TextDecoder().decode(bytes) }) } : {}),
     ...(o.read ? { reader: o.read } : {}),
     ...(o.profile ? { profile: o.profile } : {}),
+    ...(o.colours ? { colours: o.colours } : {}),
     ...(o.readLimitMs ? { readLimitMs: o.readLimitMs } : {}) });
   /** The client always names its favourite page, so the references the
    * scripts record are ones the client typed (LEDGER 4pj). */

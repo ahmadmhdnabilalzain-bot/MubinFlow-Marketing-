@@ -23,7 +23,8 @@ const json = (v: unknown) => new TextEncoder().encode(JSON.stringify(v));
  * request sheet (a master still and the composition behind it); no
  * tool of an agent stores one, so the road stores it as the studio
  * would have drawn it. */
-async function sheet(w: World, client: string, piece: string) {
+async function sheet(w: World, client: string, piece: string,
+  count: number) {
   const comp = JSON.parse(COMPOSITION);
   comp.canvas = { ...comp.canvas, width: 1200, height: 1200 };
   comp.safe = { top: 90, bottom: 90, left: 22, right: 22 };
@@ -37,8 +38,10 @@ async function sheet(w: World, client: string, piece: string) {
   const png: any = await w.ports.files.read(client, r.rendered.frames[0]
     .ref);
   const master = await stored(w, client, "media", "png", png.bytes);
-  return stored(w, client, "request-sheet", "json", json({ pictures: [{
-    master, ratio: "1:1", composition, at: 0.2 }] }));
+  const one = { master, ratio: "1:1", composition, at: 0.2 };
+  // a carousel is two pictures or more
+  return stored(w, client, "request-sheet", "json",
+    json({ pictures: Array.from({ length: count }, () => one) }));
 }
 
 const keysOf = async (r: Road, artifact: string) => {
@@ -50,42 +53,32 @@ const keysOf = async (r: Road, artifact: string) => {
 
 export async function finishPicture(r: Road) {
   const { w, client } = r;
-  const dk = await keysOf(r, "design-deliverable");
   const pk = await keysOf(r, "production-plan");
-  const plain = dk.find((k) => !pk.includes(k))!;
-  const generated = dk.find((k) => pk.includes(k))!;
-  const asDesigner = (piece: string) => asAgent(w, client,
-    "graphic-designer", "design-deliverable", r.period, piece);
-  // a picture that is not generated has no production plan, and the
-  // export needs one signed
-  const t1 = await asDesigner(plain);
-  const a: any = await t1.call("film_finish", { client, piece: plain,
-    act: "export-picture", key: "key-pic-road-1", timeline: await sheet(
-      w, client, plain), profiles: ["instagram.feed-image"] });
-  expect(a.ok).toBe(false);
-  expect(a.message).toContain("no production-plan");
-  // a generated still slot has one, a picture's with its ratio: the
-  // picture is finished
-  expect(generated).toBe("rim-202612-005");
-  const t2 = await asDesigner(generated);
-  const b: any = await t2.call("film_finish", { client, piece: generated,
-    act: "export-picture", key: "key-pic-road-2", timeline: await sheet(
-      w, client, generated), profiles: ["instagram.feed-image"] });
-  expect(b.ok, b.message).toBe(true);
-  const done: any = await t2.call("film_finish", { client,
-    piece: generated, act: "wait", job: b.output.job });
-  expect(done.output.state, done.output.why).toBe("done");
-  expect(done.output.deliverable).toBe(true);
-  expect(done.output.pictures).toHaveLength(1);
-  r.acct.add("A picture is not finished", "Two designs were exported "
-    + "through film_finish. The generated one has a signed picture plan "
-    + "and is finished. The other has no production plan (only a generated "
-    + "or video piece gets one) and the export needs one signed: refused.",
-  { plain, generated },
-  "the rules: production-plan is started only for a generated or video "
-    + "piece and export-picture needs a signed production plan, so a "
-    + "picture that is not generated cannot be exported or made a post; "
-    + "no tool stores the request sheet, so the road stored it");
+  // a studio still and a generated one: each has its own signed plan
+  const studio = "rim-202612-001", generated = "rim-202612-005";
+  expect(pk).toEqual(expect.arrayContaining([studio, generated]));
+  const finish = async (piece: string, key: string, profile: string,
+    count: number) => {
+    const t = await asAgent(w, client, "graphic-designer",
+      "design-deliverable", r.period, piece);
+    const b: any = await t.call("film_finish", { client, piece,
+      act: "export-picture", key,
+      timeline: await sheet(w, client, piece, count),
+      profiles: [profile] });
+    expect(b.ok, b.message).toBe(true);
+    const done: any = await t.call("film_finish", { client, piece,
+      act: "wait", job: b.output.job });
+    expect(done.output.state, done.output.why).toBe("done");
+    expect(done.output.deliverable).toBe(true);
+    expect(done.output.pictures).toHaveLength(count);
+  };
+  await finish(studio, "key-pic-road-1", "instagram.carousel-item", 2);
+  await finish(generated, "key-pic-road-2", "instagram.feed-image", 1);
+  r.acct.add("Pictures finished", "Two designs were exported through "
+    + "film_finish, a studio still and a generated one, each under its "
+    + "own signed picture plan. A studio still's plan buys nothing.",
+  { studio, generated },
+  "no tool stores the request sheet, so the road stored it");
 }
 
 export async function filmFinishRefused(r: Road) {

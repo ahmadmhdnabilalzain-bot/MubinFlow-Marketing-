@@ -40,6 +40,8 @@ import {
   MARKETING_COLLEAGUE_OPEN, marketingColleagueOpen,
 } from "./intake-chat-colleague";
 import { marketingSignIntake } from "./intake-chat-sign";
+import { marketingColoursOwed } from "./intake-logo-colours";
+import { marketingMustRuled } from "./must-rulings";
 import { marketingRoadLeft, marketingRoadWaits }
   from "./intake-road-again";
 import { MARKETING_NOT_RELEASED } from "./intake-release";
@@ -69,7 +71,12 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
    * act, it runs once more where they are still unanswered; the words
    * stay kept either way. */
   const answered = async (ref: string, state: MarketingIntakeChatState,
-    seen?: boolean, fault?: unknown) => {
+    seen?: boolean, fault?: unknown, wrote = Infinity) => {
+    // another tab's turn came after what was just written and answered
+    // it: never a second reply
+    if (state.turns.length > wrote && state.turns.at(-1)?.from === "agent") {
+      return marketingOk({ state, say: "" });
+    }
     const one = await advance(state, structuredClone(state), seen, fault);
     if (one.ok || one.code !== "changed") return one;
     const now = await load(ref);
@@ -103,12 +110,16 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         waits.order, at, said);
     }
     await marketingProfileLinks(d.profile, held.record, safe.words);
-    const kept = await spoken(client, at, (now) => ({ ...now,
-      ready: false, turns: [...now.turns, ...said] }));
+    let wrote = 0;
+    const kept = await spoken(client, at, (now) => {
+      const turns = [...now.turns, ...said];
+      wrote = turns.length;
+      return { ...now, ready: false, turns };
+    });
     if (!kept.ok) return marketingRefuse("store-failed", kept.message);
     return kept.state.status !== "open"
       ? told(client, at, safe.words)
-      : answered(client, kept.state, safe.seen);
+      : answered(client, kept.state, safe.seen, undefined, wrote);
   };
   const confirm = marketingConfirm(d, { core, after, words: reply });
 
@@ -210,8 +221,12 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           x.bytes));
       }
       await marketingUnreadRows(d.ports.store, filed.state, readings, at);
-      const read = await add((now) =>
-        marketingReadingsLaid(now, readings, at));
+      let wrote = 0;
+      const read = await add((now) => {
+        const laid = marketingReadingsLaid(now, readings, at);
+        wrote = laid.turns.length;
+        return laid;
+      });
       if (!read.ok) return marketingRefuse("store-failed", read.message);
       await marketingProfileLinks(d.profile, read.state, safe.words);
       const refused = readings.map((r) => r.refused).find(Boolean);
@@ -221,7 +236,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return told(ref, at, safe.words);
       }
       // its own copy: the turn edits the one it is given
-      return answered(ref, read.state, safe.seen, fault);
+      return answered(ref, read.state, safe.seen, fault, wrote);
     },
     /** The agent tries again after it was refused or gave no answer,
      * while the chat is open; a chat that is over closes its row. */
@@ -258,7 +273,10 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const held = await load(ref);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
-      const s = marketingSignIntake(held.record, at);
+      // colours our team gave since are on the record signed
+      const record = await marketingMustRuled(d.ports.store, held.record);
+      const s = marketingColoursOwed(record) ? { ok: false as const }
+        : marketingSignIntake(record, at);
       // our own reasons are not the client's to read
       if (!s.ok) return marketingRefuse("not-ready", MARKETING_NOT_YET);
       if (await marketingColleagueOpen(d.ports.store, held.record)) {
@@ -272,7 +290,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         extension: "json", bytes: new TextEncoder().encode(
           JSON.stringify(signed, null, 2)) });
       if (!f.ok) return marketingRefuse("store-failed", f.message);
-      const w = await save({ ...held.record, status: "handed-over",
+      const w = await save({ ...record, status: "handed-over",
         signedRef: f.ref }, held.record);
       return w.ok ? marketingOk({ signed: signed as MarketingSignedIntake,
         ref: f.ref }) : marketingRefuse("store-failed", w.message);

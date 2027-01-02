@@ -833,6 +833,8 @@ tools:
     `brand-guidelines` (signed-off)
   - needs first when the asset carries copy: `copy-deliverable` (draft)
   - needs first when the piece is generated: `generation-plan` (signed-off)
+  - needs first when the piece is a still picture: `production-plan`
+    (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - needs first when the client bought a logo alone: `logo-routes` (signed-off)
   - hands off to: `social-media-manager`, `ppc-specialist`, `web-developer` (one

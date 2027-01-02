@@ -27,6 +27,16 @@ test('names the documents of each kind in order of work', () => {
   assert.deepEqual(p.campaign, ['b']);
 });
 
+test('gives one content type its own conditions', () => {
+  const picture = (typeDeclares) => stage({ pieceKinds: {
+    video: { types: ['reel'], declares: ['is-video'] },
+    picture: { types: ['static'], declares: [], typeDeclares } } });
+  assert.deepEqual(generatePieces([picture({ static: ['still'] })])
+    .typeDeclares, { static: ['still'] });
+  assert.throws(() => generatePieces([picture({ reel: ['still'] })]),
+    /typeDeclares "reel"/);
+});
+
 test('refuses a content type in two kinds', () => {
   bad(stage({ pieceKinds: { video: { types: ['reel'], declares: [] },
     picture: { types: ['reel'], declares: [] } } }), /reel/);
@@ -75,7 +85,8 @@ test('refuses kinds that declare no list, or a language not a list', () => {
 test('gives empty lists when the data names no kinds', () => {
   const p = generatePieces([{ stage: 's', order: [], artifacts: {} }]);
   assert.deepEqual(p, { kinds: {}, declares: {}, languages: {},
-    documents: {}, campaign: [], startsWhen: {}, startsOn: {} });
+    documents: {}, campaign: [], startsWhen: {}, startsOn: {},
+    typeDeclares: {} });
 });
 
 test('names the conditions that a document starts only under', () => {

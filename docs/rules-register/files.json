@@ -29872,6 +29872,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/awaited-files.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// The client's own files a signed still plan names and we ",
+    "do not have ⏎ // yet. Code never judges what a file shows. ",
+    "Once any file of the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/billing-charge.ts",
    "rules": 1,
    "kinds": "all",
@@ -31182,11 +31198,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-file.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// at. A seat that is silent leaves it waiting: it is ",
-    "never \"could not be"
+    "never \"could not be ⏎ /** A logo on file that was never ",
+    "read for colours (an older record, or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31463,12 +31480,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// the act that won may have answered: never a second ",
-    "reply ⏎ * recorded. The agent reads the list back; the ",
-    "client must type"
+    "// it: never a second reply ⏎ // the act that won may have ",
+    "answered: never a second reply"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31654,8 +31670,8 @@
    "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "// as code counted them when it came in: never an empty ",
-    "list (4lu)."
+    "// code counted them when it came in: never an empty list. ",
+    "A file that"
    ],
    "check": "code",
    "evidence": [
@@ -32324,12 +32340,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/intake-musts",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/intake-logo-",
+     "colours-owed.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-rows.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/intake-musts",
+     ".test.ts"
     ]
    ]
   },

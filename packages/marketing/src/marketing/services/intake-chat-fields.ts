@@ -113,8 +113,9 @@ export function marketingChatProblems(st: MarketingIntakeChatState,
     if (Object.keys(st.brief).length === 0) out.push("the brief is empty");
     return out;
   }
-  if (st.brandSource === undefined) out.push("whether the client has a "
-    + "brand is not recorded");
+  if (st.brandSource === undefined && !st.logoColours?.team) {
+    out.push("whether the client has a brand is not recorded");
+  }
   // their own logo on the line is their brand: never "none" (4lu)
   if (st.brandSource?.kind === "none" && st.uploads.some((u) =>
     u.ref === st.floor["logoFiles"]?.file)) {
