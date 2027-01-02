@@ -7,7 +7,6 @@ GitHub's long check running, save this file with the report, and they carry
 on from their OTHER account. The five tasks and their order did not change,
 nor did their order of 30 December (LEDGER 5eo): finish all five, each
 tested, green, merged and proven on main; then save this file and wait.
-File renewed every 2 hours while working (5en).
 
 Last lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
 The owner is "they". Never ask again what stands here or in the files below.
@@ -219,7 +218,7 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
 
 - NO ONE runs host-prod/tests/six-orders.test.ts without 7eaf52c2: it
   starts the REAL model. No paid run, no picture, no service test.
-- No worker is held back for the weekly allowance (5eb).
+- This file: every 2 hours (5en). No worker waits for the weekly balance (5eb).
 - Models: only Sonnet 5.6 and Opus 5.6; workers run Sonnet.
 - No film is watched by Google Flash without their yes. Films 1080p or
   720p. No GSAP. UAE only. Website pictures by Nano Banana 3 only.
