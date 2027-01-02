@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2027-01-02T00:00Z
+Updated: 2027-01-02T00:35Z
 
 The owner, 1 January 23:34Z: wrap up every sub-session where it stands, leave
 GitHub's long check running, save this file with the report, and they carry
@@ -32,31 +32,32 @@ The owner is "they". Never ask again what stands here or in the files below.
 9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
    needed, finish all five tasks today, archive the finished ones.
 
-## NOW, 2 JANUARY 2027, 00:00Z: THE REPORT
+## NOW, 2 JANUARY 2027, 00:35Z: THE REPORT
 
 - ON MAIN (34e8e7c494): task 1 done; steps 2 and 3, nine proofs passed there
   and main's own check 77 of 77 green. They are NOT "done": mends of the
   talks and the first chat, and task 4, wait in the joined version.
-- THE ONE JOINED VERSION: `claude/w-join-4` c01aef91c5. Everything finished is
+- THE ONE JOINED VERSION: `claude/w-join-4` 8df31a9f07. Everything finished is
   in it, each piece read by the lead. What is unfinished stands under NEXT.
-- GITHUB'S LONG CHECK runs on exactly that version: run 53218912293 (81 parts,
-  about 3 hours, started 1 January 23:51Z). Its result, when it has one:
+- GITHUB'S LONG CHECK runs on exactly that version: run 53223121024 (81 parts,
+  about 3 hours, started 2 January 00:29Z). Its result, when it has one:
   RUNNING when this was written.
-  Read it yourself: `gh api repos/<owner>/<repo>/actions/runs/53218912293`,
+  Read it yourself: `gh api repos/<owner>/<repo>/actions/runs/53223121024`,
   then `/jobs?per_page=100`. NOTHING may be pushed to w-join-4 before a red
   part needs a mend; then the check is started again by hand.
-- RUN BY THE LEAD on that version or just before it: see
-  `docs/verification/task3-mends/` and the private file. Workers' own runs:
-  all of worker-service, 129 of 130 other packages, the journeys.
+- RUN BY THE LEAD on that version, all green: the first chat's tests 302 of
+  302, types of marketing and the web app, generated text, line length, and
+  the registers 65 of 65. Just before its last small join: file sizes, all
+  53 packs, the A2 check, the owner's noes, the web build, and the scans of
+  the whole tree once their five reds were mended. Not run on it: the whole
+  suites, the walks, the nine proofs.
+- Every worker is wrapped up and archived. Nothing else runs.
 
 ## NEXT, IN THIS ORDER
 
 1. Read the long check. Each red: its cause, its mend, then again. At most
    one re-run of a part; no test is skipped or loosened.
-2. A file read late counts as old as the message that sent it: branch
-   `claude/w-talk-whole-2`, its newest commit (the worker ran 900 random
-   chats without a break; two scanning tests were still red at 23:55Z).
-   And two small leftovers of two tabs at once in the first chat, before the
+2. Two small leftovers of two tabs at once in the first chat, before the
    merge: branch `claude/w-join-4-review`, last commit 60fc77082a, marked
    UNFINISHED. Its message and the private file name the seeds and the place
    (`intake-chat-core.ts`, onFile). Red test first, then 300 chats from
@@ -68,8 +69,9 @@ The owner is "they". Never ask again what stands here or in the files below.
 5. All nine proofs on that exact version (`2-proof.md`), one pull request,
    merge, the same proofs on main, main's own check. Then tell the owner
    that steps 2, 3 and 4 are done.
-6. Task 5: `claude/w-clean-join` cb76b5f5ff. It takes the final version, a
-   short last look, its check, proof, merge, proof on main.
+6. Task 5: `claude/w-clean-join` 4ba6fb3d75. It holds the joined
+   version up to b80d5c73ec: merge the final one in, then the steps in
+   `3-left.md`, its check, proof, merge, proof on main.
 7. The merged branches are deleted after a re-check that each is in main,
    never the 233 old ones. The lead lifts the judging hold in
    `org/gen-loop.json` (4vx). Renew `docs/owner-orders.md` (its status words
