@@ -513,7 +513,9 @@ describe("a studio still has a plan, so its file can be exported", () => {
   it.each(["text", "live"])("declares no still of a %s slot",
     (type) => expect(planned(type)).toBe(false));
   it("declares no still of a video slot", () => {
-    for (const t of of("reel")) {
+    const all = of("reel");
+    expect(all.length).toBeGreaterThan(0);
+    for (const t of all) {
       expect(t.conditions).not.toContain("piece-is-still");
     }
   });

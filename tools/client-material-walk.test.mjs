@@ -23,6 +23,8 @@ const TAKES_IN = [/\/services\/consent-[a-z-]+\.ts$/,
   // intake's own book-keeping: which line names which file, what was
   // read of it and a print of the record; none hands a file on
   /\/services\/intake-(lines|unread|verdict)\.ts$/,
+  // colour figures code counted as the logo came in; no file is handed on
+  /\/services\/intake-logo-colours\.ts$/,
   // the closing read's look at what was just taken in; a file the client
   // removed goes by name only (intake-removed-file.test.ts)
   /\/services\/intake-prove\.ts$/];

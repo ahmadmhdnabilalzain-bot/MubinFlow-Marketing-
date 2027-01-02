@@ -30,7 +30,7 @@ async function withLook(steps: Script[], seen = look,
   const r = await t9Rig({});
   const chat = marketingIntakeChat({ ports: r.ports,
     agent: opening(scripted(...steps).agent), reviewer: verdicts(HELD).reviewer,
-    looker: async () => seen,
+    looker: async () => seen, colours: async () => ["C9A227"],
     ...(second ? { second: async () => [{ picture: "*", says: second,
       condition: false }] } : {}) });
   await chat.start({ client: CLIENT, order: "o1", service: "website" });

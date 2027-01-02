@@ -57,7 +57,8 @@ export const holding = (agent: MarketingIntakeAgent): MarketingIntakeAgent =>
   };
 
 export const LOGO_FILE = { name: "logo.png", ref: "evidence/logo.png",
-  read: true, summary: "Their logo.", at: "2026-12-06T09:00:00Z" };
+  read: true, summary: "Their logo.", at: "2026-12-06T09:00:00Z",
+  colours: ["C9A227"] };
 
 /** One logo file on the record, as an upload leaves it. */
 function attach(i: MarketingIntakeAgentInput) {

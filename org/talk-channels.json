@@ -1155,7 +1155,10 @@
   {
    "why": "keeps what a client sent, with one row to the team; asks no agent",
    "files": ["packages/marketing/src/marketing/services/intake-added.ts",
-    "packages/marketing/src/marketing/services/intake-unread.ts"]
+    "packages/marketing/src/marketing/services/intake-unread.ts"]},
+  {"why": "asks the client once for their logo's colours, then files one row",
+   "files": [
+    "packages/marketing/src/marketing/services/intake-logo-colours.ts"]
   },
   {
    "why": "files one row to the team for a legal must; it asks no agent",

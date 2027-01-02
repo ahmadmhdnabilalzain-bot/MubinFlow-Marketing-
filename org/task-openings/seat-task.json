@@ -3,6 +3,7 @@
  "marketing/marketing/services/asked-person.ts marketingAskBlocked",
  "marketing/marketing/services/asked-person.ts stored",
  "marketing/marketing/services/intake-added.ts rowed",
+ "marketing/marketing/services/intake-logo-colours.ts marketingColourRows",
  "marketing/marketing/services/intake-unread.ts marketingUnreadRows",
  "marketing/marketing/services/legal-must-rows.ts marketingMustRows",
  "marketing/marketing/services/legal-must-rows.ts permitRow",

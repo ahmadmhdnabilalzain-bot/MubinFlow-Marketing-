@@ -73,7 +73,9 @@ function script(count: number, desk: Desk) {
 
 const runner: FinishRunner = async (q) => ({ ok: true, out: { frames: [],
   measures: {}, device: "cpu", machineMs: 10, pictures: (q.profiles ?? [])
-    .map((p) => ({ profile: p, ref: `${q.client}/media/${q.piece}.jpg` })),
+    .map((p, slide) => ({ profile: p, slide, ratio: "1:1", width: 1080,
+      height: 1080, from: "master" as const, encoding: "jpeg",
+      ref: `${q.client}/media/${q.piece}.jpg` })),
 } });
 
 /** `broken`: the finishing runner fails every export. */

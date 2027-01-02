@@ -126,7 +126,7 @@
   ],
  "packages/marketing/src/marketing/services/intake-added.ts": [
     "if (w.code !== \"changed\") return w;",
-    "if (st.status === \"open\") return r;"
+    "if (added) {"
   ],
  "packages/marketing/src/marketing/services/legal-must-rows.ts": [
     "if (!was.ok) return marketingOk({});"
