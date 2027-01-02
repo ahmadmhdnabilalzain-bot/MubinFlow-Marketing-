@@ -46,10 +46,11 @@ async function people(): Promise<Partial<ChatPeople>> {
     if (!chatOn()) return {};
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
-  const { agent, reviewer, reader, looker, watch, second } =
-    m.runnerChatPeople();
+  // every seat the runner gives: one left out here is lost to the client
+  const { agent, reviewer, reader, looker, watch, second, colours,
+    ruler } = m.runnerChatPeople();
   return (slot.__mubinChat = { agent, reviewer, reader, looker, second,
-    watch: { read: watch.read, notify: tellSafeRoad } });
+    colours, ruler, watch: { read: watch.read, notify: tellSafeRoad } });
 }
 
 /** Our team is told that a conversation left the normal road. */
@@ -144,6 +145,7 @@ export async function runChat(a: ChatAct,
         ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
       ...(p.reader ? { reader: p.reader } : {}),
       ...(p.looker ? { looker: p.looker } : {}),
+      ...(p.colours ? { colours: p.colours } : {}),
       ...(p.second ? { second: p.second } : {}),
       ...(p.watch ? { watch: p.watch } : {}),
       ...(p.ruler ? { ruler: p.ruler } : {}),

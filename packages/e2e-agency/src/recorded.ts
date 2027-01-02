@@ -4,6 +4,7 @@
 // Arabic put over them. No model is called.
 import type { MarketingTask } from "@payroll/contract";
 import type { ModelSession } from "@payroll/marketing-runner";
+import { loadFixture } from "../../contract/tests/marketing-fixture";
 import { scripted } from "../../pilot/tests/kit";
 import { CLIENT, NAME_EN, PERIOD, POST } from "./client";
 
@@ -89,10 +90,14 @@ function copyAssets(assets: any[]) {
 }
 
 /** The plan of a post's picture: a picture designed for one ratio,
- * generated, which is what the calendar said of the piece. */
+ * generated, which is what the calendar said of the piece: its routes
+ * and steps are the sample's generated ones, not a designer's. */
 function picturePlan(body: any) {
-  return { ...body, piece: { ...body.piece, kind: "picture",
-    declares: ["piece-is-generated"], ratios: ["1:1"] } };
+  const { routes, steps } = (loadFixture("production-plan") as
+    { body: any }).body;
+  return { ...body, routes, steps, piece: { ...body.piece,
+    kind: "picture", declares: ["piece-is-generated"],
+    ratios: ["1:1"] } };
 }
 
 /** The recorded body of a document, for the client. */
