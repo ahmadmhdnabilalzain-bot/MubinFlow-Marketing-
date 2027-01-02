@@ -6359,7 +6359,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -6426,7 +6426,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -6496,7 +6496,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -6801,7 +6801,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -6960,7 +6960,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -7027,7 +7027,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -7218,7 +7218,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -7282,7 +7282,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -7709,7 +7709,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -7971,7 +7971,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -8346,7 +8346,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -9116,7 +9116,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -9618,7 +9618,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -9682,7 +9682,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -9869,7 +9869,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -10164,7 +10164,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -10357,7 +10357,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -10544,7 +10544,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -10611,7 +10611,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -10875,7 +10875,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -11069,7 +11069,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -11400,7 +11400,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -11654,7 +11654,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -11882,7 +11882,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -12453,7 +12453,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -12687,7 +12687,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -19029,7 +19029,7 @@
   },
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -19902,7 +19902,7 @@
   "focus": "sound effects",
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -21555,7 +21555,7 @@
   "quote": "Tap any card to hear it, then download it as WAV or MP3.",
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {
@@ -21935,7 +21935,7 @@
   ],
   "ours": [
    "packages/media-gen/src/eleven-sound.ts",
-   "packages/piece-make/src/sound.ts",
+   "tools/lib/social-genfilm-effects.mjs",
    "agents/film-editor/agent.md"
   ],
   "gap": {

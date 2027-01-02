@@ -22,7 +22,7 @@ const ONE_PIECE = ['adjust-check', 'app-look/build', 'approval-asks',
   'site-seat', 'site-used-asks',
   'social-buyer', 'social-buyer-profile',
   'social-stranger',
-  'social-directions', 'social-ideas-first', 'social-rehearsal',
+  'social-directions', 'social-ideas-first',
   'strategy-statements', 'talk-content',
   // its loops go over the two sides of one talk
   'talk-ruling',

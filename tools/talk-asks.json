@@ -105,13 +105,6 @@
       "here"
     ]
   },
-  "tools/lib/document-read.mjs": {
-    "bare": 1,
-    "why": [
-      "Pass-through: it sends the task its caller composed; not judged",
-      "here"
-    ]
-  },
   "tools/lib/film-bar-door.mjs": {
     "bare": 1,
     "why": [
