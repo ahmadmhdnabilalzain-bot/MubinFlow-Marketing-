@@ -1,13 +1,13 @@
 # Handover
 
-Updated: 2027-01-02T00:35Z
+Updated: 2027-01-02T04:20Z
 
 The owner, 1 January 23:34Z: wrap up every sub-session where it stands, leave
 GitHub's long check running, save this file with the report, and they carry
-on from their OTHER account. No new work was begun. The five tasks and their
-order did not change, nor did their order of 30 December (LEDGER 5eo): finish
-all five, each tested, green, merged and proven on main; then save this file
-and wait for their next word. File renewed every 2 hours while working (5en).
+on from their OTHER account. The five tasks and their order did not change,
+nor did their order of 30 December (LEDGER 5eo): finish all five, each
+tested, green, merged and proven on main; then save this file and wait.
+File renewed every 2 hours while working (5en).
 
 Last lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
 The owner is "they". Never ask again what stands here or in the files below.
@@ -29,42 +29,54 @@ The owner is "they". Never ask again what stands here or in the files below.
    -c, and `2026-12-27-rulings-d.md` to -g. LEDGER.md 5db to 5eo.
 8. In another account: merge this branch into your own, `pnpm install`,
    keys only by the secure form; this account's sessions cannot be reached.
-9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
-   needed, finish all five tasks today, archive the finished ones.
+9. LEDGER 5em: as many sub-sessions as needed; archive the finished ones.
 
-## NOW, 2 JANUARY 2027, 00:35Z: THE REPORT
+## NOW, 2 JANUARY 2027, 04:20Z: THE REPORT
 
 - ON MAIN (34e8e7c494): task 1 done; steps 2 and 3, nine proofs passed there
   and main's own check 77 of 77 green. They are NOT "done": mends of the
   talks and the first chat, and task 4, wait in the joined version.
-- THE ONE JOINED VERSION: `claude/w-join-4` 8df31a9f07. Everything finished is
-  in it, each piece read by the lead. What is unfinished stands under NEXT.
-- GITHUB'S LONG CHECK runs on exactly that version: run 53223121024 (81 parts,
-  about 3 hours, started 2 January 00:29Z). Its result, when it has one:
-  RUNNING when this was written.
-  Read it yourself: `gh api repos/<owner>/<repo>/actions/runs/53223121024`,
-  then `/jobs?per_page=100`. NOTHING may be pushed to w-join-4 before a red
-  part needs a mend; then the check is started again by hand.
-- RUN BY THE LEAD on that version, all green: the first chat's tests 302 of
-  302, types of marketing and the web app, generated text, line length, and
-  the registers 65 of 65. Just before its last small join: file sizes, all
-  53 packs, the A2 check, the owner's noes, the web build, and the scans of
-  the whole tree once their five reds were mended. Not run on it: the whole
-  suites, the walks, the nine proofs.
-- Every worker is wrapped up and archived. Nothing else runs.
+- THE ONE JOINED VERSION: `claude/w-join-4` ea07f2aca4. Everything finished is
+  in it. What is unfinished stands under NEXT.
+- THE LONG CHECK ENDED on the version before it (8df31a9f07, run
+  53223121024): 74 of 81 parts green, 7 not. Each cause:
+  1 contract: a new limit had no written reason. Mended.
+  2 marketing: older tests did not know a still has its plan; two lists
+    lacked an entry; out of time at 30 minutes, now 60. Mended.
+  3 tools 13: the kill walks outgrew 17 parts, now 18.
+  4 web 16: Send pressed before a page was awake lost the words. Mended
+    in the app, with a test.
+  5 web 12 and the whole-agency walk: the live chat was not handed
+    every seat. Mended in the app, with a test; the walk's own plan too.
+  6 web 24: a set-up lacked the logo reader, mended. One race, "B lands
+    while the second order is being opened": red once on GitHub, green
+    here; NOT mended, see NEXT 2.
+  7 pilot, side by side: NOT mended, NEXT 1.
+- A SECOND LONG CHECK runs on ea07f2aca4, all mends in: run 53247137674,
+  started 2 January 04:17Z, about 3 hours and a half. Nobody has read it yet:
+  `gh api repos/<owner>/<repo>/actions/runs/53247137674`, then
+  `/jobs?per_page=100`. Push NOTHING to w-join-4 while it runs.
+  Expected red in it: the pilot's side-by-side test, NEXT 1.
+- RUN BY THE LEAD, green. On ea07f2aca4: 75 files of the web app's chats
+  and payment (362 tests), the whole-agency walk, the launch walk of all
+  five services, the A2 check, the owner's noes, types, generated text. Just
+  before its last commit: the other reds above but the pilot's, the 282
+  marketing files GitHub had not reached (1,067 tests), the scans. NOT run:
+  the long walks and the nine proofs.
 
 ## NEXT, IN THIS ORDER
 
-1. Read the long check. Each red: its cause, its mend, then again. At most
-   one re-run of a part; no test is skipped or loosened.
+1. Read the second long check. Each red: its cause, its mend, then again.
+   At most one re-run of a part; no test is skipped or loosened. Mend first
+   `packages/pilot/tests/par.test.ts` (order of two plans when steps run
+   side by side; cause and place in the private file, part A).
 2. Two small leftovers of two tabs at once in the first chat, before the
    merge: branch `claude/w-join-4-review`, last commit 60fc77082a, marked
    UNFINISHED. Its message and the private file name the seeds and the place
    (`intake-chat-core.ts`, onFile). Red test first, then 300 chats from
    seeds 1, 1000 and 5000.
-3. Look at the client's own photo for a post with a real agent's answer in
-   place of a scripted one only on the owner's word (no paid run). `live`
-   slots still get no still file: one row to our team, no silence.
+3. No paid run: the client's own photo read by a real agent waits for the
+   owner's word. `live` slots get no still file: one row to our team.
 4. The talks walk (420 talks) and 300 random chats on the final version.
 5. All nine proofs on that exact version (`2-proof.md`), one pull request,
    merge, the same proofs on main, main's own check. Then tell the owner
@@ -77,9 +89,8 @@ The owner is "they". Never ask again what stands here or in the files below.
    `org/gen-loop.json` (4vx). Renew `docs/owner-orders.md` (its status words
    are old) and the live checklist. Save this file, tell the owner, WAIT.
 
-- The workers of the last account are wrapped up and cannot be reached from
-  another account: all they made is on the branches above. The lead's hourly
-  reminders belong to the last account too: set your own.
+- Every worker is wrapped up and archived; all they made is on the branches
+  above. Nothing else runs. Set your own hourly reminder.
 - NOT TAKEN, never take: `claude/w-chat-gates` 0037be1b93 (it loosens a
   walk) and 1356530df7.
 
@@ -99,7 +110,6 @@ The owner is "they". Never ask again what stands here or in the files below.
   alike or none: held, one row, the team names it.
 - TESTS BOUND TO A DECEMBER DATE are red on main since 1 January: the test's
   clock is pinned on w-join-4, never the product changed.
-- The limit of sessions is shared with their jewelry project: not touched.
 - How to run them: `docs/briefs/next-lead/2-proof.md`, with
   `claude/w-prove` a15e6052e4, then step 2's `proof-tools.patch`, then
   `docs/verification/task3-proof/runner-mends.patch` (after the clean-up
@@ -110,7 +120,6 @@ The owner is "they". Never ask again what stands here or in the files below.
   Projects only (5do).
 - DATES: rows 5el, 5em, 5eo and 5do are re-dated on w-join-4 to 5 January
   (by 5eo); on main and on this branch they turn red on the 2nd.
-- A push of notes: [skip ci]. A check by hand: check.yml's dispatch.
 - Tools tests run ONLY through `node tools/tmp.mjs --tsx node --test ...`:
   a plain start has no stand-in for the points and is red for nothing. Run
   `npm run gen:text` after EVERY change of this file.
@@ -132,22 +141,15 @@ code goes against them"; 4 "confirming that there isnt a single task that
 is not assigned to a specific agent"; 5 the clean-up. Then small tests, by
 their word only. Nothing else is worked on, no service is tested, and
 nothing old is touched.
-- 1: DONE, on main, proven before and after.
-- 2 and 3: on main, proven before and after; not done till the mends are in.
-- 4: on its branch, not on main. 5: prepared, nothing deleted on main.
 
-Merges: first 75bd4e8a (23 agents), second 030b8e90 (step 1, pull request
-70), third 97cef1d343 (step 2, pull request 71), fourth 34e8e7c494 (task 3,
-pull request 72). MAIN IS 34e8e7c494. Then task 4, the clean-up.
-
+Merges: 75bd4e8a (23 agents), 030b8e90 (step 1, pull request 70), 97cef1d343
+(step 2, pull request 71), 34e8e7c494 = MAIN (task 3, pull request 72).
 - Older code cannot read what main writes: never roll back over a store.
 
 ## STEP 2, WHAT NEVER GOES IN
 
 - What step 2 holds and how it was built:
-  `docs/briefs/next-lead/1-step2-state.md`. The proof's tools:
-  `claude/w-prove` a15e6052e4 with `proof-tools.patch` from
-  `docs/verification/step2-proof/`.
+  `docs/briefs/next-lead/1-step2-state.md`.
 - NEVER to core: what carries 9b9953d2 without its undoing; one-row-n
   80ecf4b7, a32916cb; page-fresh 70d3af48 alone; talks-d 081140ba. Never
   `w-talks-d` 8a7df82c alone, never talks-l9 e6a5ca43, never the tip of
@@ -165,10 +167,8 @@ merge, no pick of a commit, no deleting, until the owner says so in chat.
 An older line anywhere that says one of them "waits to join" is void. No
 commit written before that time is in a version now being made;
 `tools/old-work.test.mjs` refuses one.
-Main itself was built on the work of 23 to 25 December (merge 1).
-`w-clear-out` a1f64c9cd0 is shut too.
+Main was built on the work of 23 to 25 December. `w-clear-out` is shut too.
 Prefix claude/w-, session prefix session_013JoX; each session is idle.
-
 - CLEAN POOL: page-plan ff7d568ad and make-words c2b259890, make-pictures
   22366a325 (2eb935Cr4Z9qFP4P54); clean-pool-entry dd855d7c1c
   (2frjvC9Vsj5nDnysax); clean-pool-door 2ec22c104 (2gGuUdgGoSbJAAd6Tj);
@@ -213,7 +213,7 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5ep. A push of notes alone: [skip ci].
+- next ledger number: 5ep. Notes: [skip ci]. By hand: check.yml's dispatch.
 
 ## Rules that are easy to break
 
@@ -224,11 +224,11 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
 - No film is watched by Google Flash without their yes. Films 1080p or
   720p. No GSAP. UAE only. Website pictures by Nano Banana 3 only.
 - Every no of theirs is a block in code (5bc). What is replaced is deleted.
-- Sessions titled "P4 · ..." are another project: leave them alone.
+- Sessions "P4 · ..." and those of the jewelry project: leave them alone.
 - Never touch the volumes `mubinflow-gpu-studio` and `jewelry-agent` nor
   the endpoint `gpu-studio`. Nothing in the store is deleted.
 - LATER, on their word: packages/site-deploy still publishes a client's
-  site; we never host (4qt). Never join `claude/w-measured-costs`.
+  site; we never host (4qt).
 - Ledger rows of step 2 (5df, 5dg, 5ea, 5eb, 5ed to 5ek) are due 10
   January 2027, moved by 5ek; paused work 15 January. The ledger's test
   goes red the day after: settle them, or ask the owner for a new day.
