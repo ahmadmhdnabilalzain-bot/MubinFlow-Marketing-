@@ -31906,6 +31906,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-unread.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* reading is as old as that message, never as the moment ",
+    "we read it. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-verdict.ts",
    "rules": 1,
    "kinds": "all",

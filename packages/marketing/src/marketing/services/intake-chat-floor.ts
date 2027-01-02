@@ -69,7 +69,9 @@ function consentOf(st: MarketingIntakeChatState, f: Given) {
  * kept as several turns. */
 function lastWords(st: MarketingIntakeChatState): number[] {
   const after = st.turns.map((x) => x.from !== "client").lastIndexOf(true);
-  return st.turns.map((_, n) => n).slice(after + 1);
+  // an older file's reading, noted now, is not their last word
+  return st.turns.map((_, n) => n).slice(after + 1)
+    .filter((n) => st.turns[n]!.of === undefined);
 }
 
 /** An open must given again from newer words is filed anew with them. */

@@ -104,7 +104,10 @@ const Turn = z.strictObject({
   /** The client messages this client's turn holds, by their ids. */
   ids: MarketingAnswersTo, answers: MarketingAnswersTo,
   /** Our own note of something done: for the seat, on no client page. */
-  event: z.literal(true).optional() });
+  event: z.literal(true).optional(),
+  /** On a file's reading that came after later words of the client: the
+   * turn that sent the file, whose age the reading has. */
+  of: z.number().int().min(0).optional() });
 export type MarketingIntakeTurn = z.infer<typeof Turn>;
 
 /** A file the client handed over in the chat, read to text. */
